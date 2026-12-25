@@ -4,7 +4,7 @@
 import { define, give, isControlled, named, set } from './core.js';
 
 const PART = 'wide', AIR = 12; // px of the empty margin that stay in view before the drawing
-const seen = new WeakSet();
+const seen = new WeakSet(), stops = new WeakSet(); // the frames that are heard; those that this file made a stop for the keyboard
 const cueOf = el => el.nextElementSibling?.dataset.el === 'cue' ? el.nextElementSibling : null;
 
 function edges(el) {
@@ -27,7 +27,8 @@ function measure(el) {
   const more = el.scrollWidth > el.clientWidth + 1, cue = cueOf(el);
   if (cue && cue.hidden === more) cue.hidden = !more;
   // the arrows scroll it: a stop for the keyboard, when the app gave it a name
-  if (more && (el.ariaLabel || el.hasAttribute('aria-labelledby'))) { give(el, 'tabindex', 0); give(el, 'role', 'region'); }
+  if (more && !el.hasAttribute('tabindex') && (el.ariaLabel || el.hasAttribute('aria-labelledby'))) { stops.add(el); set(el, 'tabindex', 0); give(el, 'role', 'region'); }
+  else if (!more && stops.delete(el)) el.removeAttribute('tabindex');
   if (more) begin(el);
   edges(el);
 }

@@ -17,7 +17,7 @@
     "where the place is kept: listen to partchange, and write data-at before mount()",
     "for an address with a part in it: reveal() after the page is there",
     "the words round the number: \"Section 3 of 9\"",
-    "tabindex=\"-1\" on the headings of the steps"
+    "tabindex=\"-1\" on the headings of the steps, or the focus is lost with each step"
   ],
   "words": ["a link to the next step has the words of its heading, not only \"Next\"", "the bar says the number and the title of the step"],
   "examples": [
@@ -37,5 +37,5 @@
     "before the script runs all steps are shown"
   ],
   "related": ["contents", "pager", "tabs", "continue"],
-  "status": {"state": "trial", "since": "9514fb4", "reviewed": null}
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
 }

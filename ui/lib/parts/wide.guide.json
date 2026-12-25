@@ -27,10 +27,11 @@
   ],
   "limits": [
     "trial: one app has it",
+    "a frame that is taken out of the page and put back begins at its left end again",
     "a content that grows in a frame of the same size is measured at the next change of size, or when the app calls sync(part)",
     "where the drawing begins is not counted from right to left",
     "stop() does not end the listener of a frame that was there"
   ],
   "related": ["table", "pager"],
-  "status": {"state": "trial", "since": "9514fb4", "reviewed": null}
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
 }

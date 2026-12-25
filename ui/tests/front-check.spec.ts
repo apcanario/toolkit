@@ -197,7 +197,7 @@ for (const [name, part, file, from, to, want] of [
 });
 // the reading parts: what the check asks of them alone, and of what opens over the page
 for (const [name, part, file, from, to, want] of [
-  ['the place where one is looks as the others', 'contents', 'reader.css', /\.r-links a\[aria-current\], \.r-jumps a\[aria-current\] \{[^}]*\}/g, '', ['state / contents / current']],
+  ['the place where one is looks as the others', 'contents', 'reader.css', /\.r-links a\[aria-current\][^{}]*\{[^}]*\}/g, '', ['state / contents / current']],
   ['an edge that says nothing at the left', 'wide', 'reader.css', /\.r-wide\[data-more\*="l"\] \{[^}]*\}/, '', ['state / wide / more at the left', 'state / wide / more on both sides']],
   ['sun and moon at the same time', 'theme', 'reader.css', '.r-sun { display: none; } :host([data-mode="dark"]) .r-sun', ':host([data-mode="dark"]) .r-sun', ['state / theme / light']],
   ['"copied" is a word alone, and it is not to be read', 'copy', 'reader.css', '.r-put[data-state="copied"] { background: var(--work); color: var(--press); }', '.r-put[data-state="copied"] { background: var(--work); color: var(--stock); }', ['contrast / copy / copied']],

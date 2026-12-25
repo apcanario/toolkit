@@ -13,7 +13,7 @@
 .r-links a, .r-jumps a { position: relative; display: flex; align-items: center; min-height: 44px; text-decoration: none; overflow-wrap: anywhere; }
 /* the reader: its bar, then one step */
 .r-page { padding: 0; overflow: auto; } .r-reader { display: block; } .r-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; } .r-sum::-webkit-details-marker { display: none; } details[open] > .r-sum > .r-chev { rotate: 180deg; }
-.r-where { display: grid; min-width: 0; } .r-now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r-count { white-space: pre-wrap; } .r-sum:hover .r-count, .r-sum:active .r-count, .r-sum:hover .r-count b, .r-sum:active .r-count b { color: inherit; } .r-track { height: 4px; }
+.r-bar .r-sum { min-height: 58px; } .r-where { display: grid; min-width: 0; } .r-now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r-count { white-space: pre-wrap; } .r-sum:hover .r-count, .r-sum:active .r-count, .r-sum:hover .r-count b, .r-sum:active .r-count b { color: inherit; } .r-track { height: 4px; }
 .r-title { margin: 0; } .r-text { margin: 0; } .r-ways { display: flex; flex-wrap: wrap; gap: 10px; } .r-ways > * { flex: 1 1 0; padding-block: 4px !important; } .r-whole { min-height: 44px; }
 /* the list beside the text, and the text that it follows */
 .r-beside { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(104px, 2fr) 3fr; align-items: start; gap: 14px; } .r-pane { height: 100%; overflow: auto; position: relative; } .r:has(> .r-beside) { align-content: stretch; } .r-pane h3, .r-pane p { margin: 0 0 8px; } .r-pane p { margin-bottom: 26px; }

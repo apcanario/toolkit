@@ -6,8 +6,8 @@
   "states": {"more at the right": "[data-more=\"r\"]", "more at the left": "[data-more=\"l\"]", "more on both sides": "[data-more=\"lr\"]", "all in view": ":not([data-more]), and the cue is hidden", "focus": ":focus-visible"},
   "events": {},
   "keys": {"the arrows": "scroll the frame when it has the focus (native)"},
-  "layout": "wide.css, one for all looks: the frame scrolls to the side and the page does not",
-  "sets": ["data-more", "hidden on the cue", "data-begin: the px at which it opened", "tabindex 0 and role region, when it has a name and there is more"],
+  "layout": "wide.css, one for all looks: the frame scrolls to the side and the page does not; on paper it does not scroll and the cue is not there",
+  "sets": ["data-more", "hidden on the cue", "data-begin: the px at which it opened", "tabindex 0 and role region, when it has a name and there is more; the tabindex goes when all is in view"],
   "controlled": "the app writes data-more and hidden",
   "front_draws": ["the edge with more: a line at that side, or a fade that no word stands in", "the cue", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
   "library_never": ["makes the content smaller", "adds buttons", "makes the cue: the app writes its words"]

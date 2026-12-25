@@ -3,12 +3,14 @@
 //   import './reader.js'; import { mount } from './core.js'; mount(document);   the list of the steps (contents) and the button of the whole come with it
 //   el.addEventListener('partchange', e => { if (e.target === el && e.detail.at) localStorage.setItem('page', e.detail.at); });   data-at="3" is where it begins
 import './button.js';
-import './contents.js';
+import { placeOf } from './contents.js';
 import { all, define, named, partOf, send, set, sync, write } from './core.js';
 
 const PART = 'reader', STEP = '[data-el="step"]';
 const drawn = new WeakMap(); // reader -> the place, the whole and the count that it shows: what a link opened after the last step stays open until one of them changes
-const stepsOf = el => all(el, STEP), isWhole = el => el.hasAttribute('data-whole');
+// a pager in the text has steps too: those of this reader stand in no other part
+const stepsOf = el => all(el, STEP).filter(step => step.parentElement.closest('[data-part]') === el), isWhole = el => el.hasAttribute('data-whole');
+const stepOf = (el, target) => stepsOf(el).find(step => step.contains(target));
 const shut = el => { const menu = named(el, 'menu'); if (menu?.open) menu.open = false; };
 
 /** The step at the head of the page: the first one from the top of what scrolls, each other one from its heading. */
@@ -18,11 +20,19 @@ function head(el) {
   let pane = step.parentElement;
   while (pane && pane !== document.body && !/auto|scroll/.test(getComputedStyle(pane).overflowY)) pane = pane.parentElement;
   (pane && pane !== document.body ? pane : window).scrollTo(0, 0);
+  // something stands over the reader, and its first step is not there yet
+  const top = (named(step, 'head') ?? step).getBoundingClientRect().top;
+  if (top > (pane && pane !== document.body ? pane.getBoundingClientRect().bottom : innerHeight)) (named(step, 'head') ?? step).scrollIntoView();
 }
-/** The link that was used went away with its step. A heading that can take the focus (tabindex="-1") gets it: a screen reader reads on there. */
-function follow(el) {
-  const at = named(stepsOf(el)[+el.dataset.at - 1], 'head'), root = /** @type {any} */ (el.getRootNode());
-  if (at?.hasAttribute('tabindex') && !root.activeElement?.checkVisibility({ visibilityProperty: true })) at.focus({ preventScroll: true });
+/** Was the focus on something that is not shown now? */
+function lost(el) {
+  const at = /** @type {any} */ (el.getRootNode()).activeElement;
+  return !!at && at !== document.body && !at.checkVisibility({ visibilityProperty: true });
+}
+/** The link that was used went away with its step or with the list. A heading that can take the focus (tabindex="-1") gets it: a screen reader reads on there. */
+function follow(el, step) {
+  const at = step && named(step, 'head');
+  if (at?.hasAttribute('tabindex') && lost(el)) at.focus({ preventScroll: true });
 }
 function move(el, to, by) {
   const count = stepsOf(el).length, at = Math.min(Math.max(to, 1), count);
@@ -39,16 +49,18 @@ function turnWhole(el, on) {
   el.toggleAttribute('data-whole', on);
   shut(el);
   sync(el);
+  // the button can stand in the list that is closed now: then the way into the list has the focus
+  if (lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
   if (!on || +el.dataset.at > 1) head(el);
   return true;
 }
 /** Show what an element sits in, its step and each details round it, and bring it into view. It works for an element in no reader too. */
 export function reveal(target) {
-  const el = target.closest(`[data-part="${PART}"]`), step = target.closest(STEP);
+  const el = target.closest(`[data-part="${PART}"]`), step = el && stepOf(el, target);
   if (el && step && !isWhole(el)) { const at = stepsOf(el).indexOf(step) + 1; if (at && at !== +el.dataset.at && !move(el, at, 'link')) return; }
   if (el && target.closest('[data-el="end"]')) el.setAttribute('data-end', '');
   for (let round = target.closest('details'); round; round = round.parentElement?.closest('details')) round.open = true;
-  if (el) { shut(el); follow(el); }
+  if (el) { shut(el); follow(el, step); }
   target.scrollIntoView();
 }
 
@@ -73,13 +85,13 @@ define(PART, {
       // a tap beside the open list closes it
       for (const menu of all(root, `[data-part="${PART}"] [data-el="menu"][open]`)) if (!menu.contains(e.target) && !menu.closest('[hidden]')) menu.open = false;
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = e.target.closest?.('a[href^="#"]'), el = link && partOf(e, PART), target = el && root.getElementById(link.getAttribute('href').slice(1));
+      const link = e.target.closest?.('a[href^="#"]'), el = link && partOf(e, PART), target = el && placeOf(link, root);
       if (!target || !el.contains(target)) return;
       e.preventDefault();
-      const at = link.dataset.el === 'link' ? stepsOf(el).indexOf(target.closest(STEP)) + 1 : 0;
+      const at = link.dataset.el === 'link' ? stepsOf(el).indexOf(stepOf(el, target)) + 1 : 0;
       if (!at || isWhole(el)) return reveal(target);
       shut(el);
-      if (move(el, at, 'link')) { follow(el); head(el); }
+      if (move(el, at, 'link')) { follow(el, stepsOf(el)[at - 1]); head(el); }
     },
     partchange(e) {
       const el = partOf(e, PART), { on, at } = e.detail ?? {};

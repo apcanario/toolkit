@@ -21,7 +21,7 @@
     {"name": "a button that says nothing", "good": false, "markup": "copy.bad-icon.html", "why": "a sign with no name: a screen reader says \"button\", and nobody sees what is copied"}
   ],
   "access": ["the button keeps the focus, and its words change under it", "\"Copied\" is told when the element said is there; without it not each screen reader says it"],
-  "limits": ["trial: one app has it", "an old browser with no clipboard only selects the text"],
+  "limits": ["trial: one app has it", "an old browser with no clipboard only selects the text", "in a shadow root the browser does not say what is selected"],
   "related": ["button", "field", "toast"],
-  "status": {"state": "trial", "since": "9514fb4", "reviewed": null}
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
 }

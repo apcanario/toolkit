@@ -3,8 +3,9 @@
 //   import './copy.js'; import { mount } from './core.js'; mount(document);
 import { define, isOff, named, partOf, send } from './core.js';
 
-const PART = 'copy', SAID = 1600; // ms that the button says it
-const own = new WeakMap(); // button -> its words at rest
+const PART = 'copy', SAID = 1600, HELD = 8000; // ms that the button says it: done, and refused, for then a person has something to do
+const shown = new WeakMap(); // button -> what it says now for a while: { words, own: its words at rest, timer }
+const waits = new WeakSet(); // the clipboard has not answered yet
 
 // the first words in the button: a sign beside them stays
 function wordsIn(button) {
@@ -12,13 +13,21 @@ function wordsIn(button) {
   while (texts.nextNode()) { const text = /** @type {Text} */ (texts.currentNode); if (text.data.trim()) return text; }
   return null;
 }
-function say(button, state, words) {
-  const text = wordsIn(button);
-  if (text && !own.has(button)) own.set(button, text.data);
-  if (state) button.dataset.state = state; else delete button.dataset.state;
-  if (text) text.data = words ?? own.get(button);
+function say(el, button, state, words) {
+  const text = wordsIn(button), was = shown.get(button);
+  clearTimeout(was?.timer);
+  if (state) {
+    button.dataset.state = state;
+    shown.set(button, { words, own: was ? was.own : text?.data, timer: setTimeout(() => say(el, button), state === 'copied' ? SAID : HELD) });
+    if (text) text.data = words;
+  } else {
+    delete button.dataset.state;
+    shown.delete(button);
+    // new words that the app wrote meanwhile stay
+    if (text && text.data === was?.words) text.data = was.own;
+  }
   // a screen reader hears it from a live region; not each one reads a button again
-  const said = named(button.closest(`[data-part="${PART}"]`), 'said');
+  const said = named(el, 'said');
   if (said) said.textContent = words ?? '';
 }
 
@@ -26,14 +35,16 @@ define(PART, {
   on: {
     click(e) {
       const el = partOf(e, PART), button = el && e.target.closest('[data-el="button"]'), from = button && named(el, 'text');
-      if (!from || isOff(button) || button.dataset.state === 'copied') return;
+      if (!from || isOff(button) || button.dataset.state === 'copied' || waits.has(button)) return;
       const text = from.value ?? from.textContent, [done, refused] = (el.dataset.words ?? 'Copied|Selected: copy it by hand').split('|');
       if (!send(el, { text })) return;
-      const ok = () => { say(button, 'copied', done); setTimeout(() => say(button), SAID); };
+      const ok = () => { waits.delete(button); say(el, button, 'copied', done); };
       const no = () => {
+        waits.delete(button);
         if (from.select) from.select(); else getSelection().selectAllChildren(from);
-        say(button, 'refused', refused);
+        say(el, button, 'refused', refused);
       };
+      waits.add(button);
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(ok, no); else no();
     },
   },

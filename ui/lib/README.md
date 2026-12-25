@@ -65,7 +65,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - The layout is of the library, one for all looks: `drawer.css`, `reader.css`, `wide.css`, `copy.css`. `take.py reader` brings contents and button too.
 - The library stores nothing: the app keeps the step, the last page and the light, and writes them before `mount()`. How, in a few lines: the first example of each guide.
 - **With a look of this library** the theme button says `data-attribute="data-mode"`: that is what its looks read.
-- A drawer is no sheet: from its width on the same element is a list in the page, and a native `dialog` cannot be both. A wide frame is no table: a table keeps its head and its names in view.
+- The reader hides steps as soon as one has `data-on`, and the library writes that: with no script all of the text is there.
+- A drawer is no sheet: from its width on the same element is a list in the page, and a native `dialog` cannot be both. Its groups are no disclosures: one closes for another, and the app opens one with no event. A wide frame is no table: a table keeps its head and its names in view.
 - A look says a mode with `:host([data-mode="light"])` and never with `:host(:not(…))`: in a page of an app each box round the look would fit that.
 
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-25 — Step LIB-LEARN: the reading parts of learning are in the library (no version)
+Eight parts that came out of the course site learning (its `docs/plans/learn-1/lib/`), each with contract, guide, examples and a drawing in 15 looks and the starter, light and dark.
+- **New parts:** `drawer` (the menu of a site: over the page on a phone, a list in the page where there is room), `reader` (a long text in steps, or whole), `contents` (the list that goes along with the scroll), `continue` (back to the last page, or begin), `wide` (a drawing wider than the screen), `copy`, `theme` (dark and light), `questions` (no code: a contract, made of the disclosure).
+- **The layout is of the library:** `drawer.css`, `reader.css`, `wide.css`, `copy.css`, with no colour. A closed drawer is out of the way of the keyboard, and on paper each step of a reader is there.
+- **Not in learning before:** after a move the focus is on the heading of the new step (when it has `tabindex="-1"`); "Copied" is told by a live region (the element `said`); a wide frame with a name is a stop for the keyboard; the theme button can write another attribute (`data-attribute="data-mode"`, what the looks here read); the drawer comes from the right in a page from right to left. A page without those words behaves as before.
+- **Repaired on the way, and so not as in learning:** with no script the whole text of a reader is there; a drawer gives the focus to the opener that was used, and the opener of an open one closes it; steps of a pager in the text are not steps of the reader; the copy button takes one copy at a time and says a refusal for 8 s; a wide drawing that is all in view is no stop for the keyboard, and on paper it does not scroll; ids with signs in them (`%20`, accents) are found by the list of the places.
+- `take.py reader` brings contents and button. `take.py --look` brings `reader.css` with one of the parts.
+- **`<look>/reader.css`** has the drawing, beside `components.css`. The front check opens the drawer and the list of a reader as it opens a sheet, looks at the drawer at the side too, and asks three things more: a mark at the side of a wide frame with more, one of the two signs of the theme button, a scrim.
+- Guides that lead to the new parts: sheet, tabs, pager, table, disclosure, button, switch, link. `docs/plans/ds-2/which.md`: eight needs and five pairs more.
+- `ui/docs/`: the tables of access and of browsers know them. The check of the site takes a `pre` with no `code` for text.
+- To play: `docs/plans/lib-learn/reading.html`. All in one picture: `docs/plans/lib-learn/sheet.jpg`.
+
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).
 - **The plain set of a form met the checks for right to left and for longer words for the first time: 49 faults in 14 looks**, all repaired. Signs, rows and the names of a table stand by the start and the end of a line. Two causes were in the check: it read the room of a search field from left to right only, and it judged the side of a link that stands in a sentence.

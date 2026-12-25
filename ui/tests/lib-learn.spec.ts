@@ -88,6 +88,19 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(page.locator('[data-el="close"]')).toBeHidden(); await expect(page.locator('[data-drawer]')).toHaveAttribute('aria-expanded', 'false');
     await page.setViewportSize({ width: 390, height: 640 }); await expect(drawer).toHaveAttribute('aria-hidden', 'true'); await expect(drawer).not.toBeVisible();
     await page.evaluate(() => { document.documentElement.dir = 'rtl'; }); await press(page, '[data-drawer]'); expect(await box()).toEqual([390 - 335, 0, 'fixed']);
+    await page.evaluate(() => { (window as any).answer.no = () => true; }); await page.setViewportSize({ width: 900, height: 640 }); await expect.poll(async () => (await told(page)).length).toBeGreaterThan(1); await expect(drawer, 'the app can refuse here too').toHaveAttribute('data-open');
+  });
+
+  test('drawer: two openers, and the one that was used gets the focus back; on an open drawer it closes; a head in a heading folds; it lies over a bar that stays', async ({ page }) => {
+    await open(page, `<button data-drawer="drawer" hidden>Hidden</button>${bare('drawer').replace(/<button type="button" data-el="head"[^]*?<\/button>/g, '<h3>$&</h3>')}<button data-drawer="drawer" id="second">Second</button>${bare('reader')}`, shadow);
+    await press(page, '#second'); await page.keyboard.press('Escape'); expect(await at(page)).toBe('Second');
+    await press(page, '[data-drawer]:visible'); await page.keyboard.press('Escape'); expect(await at(page)).toBe('Contents');
+    await press(page, '#second'); await press(page, '#second'); await expect(page.locator('aside')).not.toHaveAttribute('data-open'); await expect(page.locator('#second')).toHaveAttribute('aria-expanded', 'false');
+    await press(page, '#second'); expect(await seen(page, 'aside a')).toEqual(['Rivers', 'Hills']);
+    expect(await page.evaluate(() => { const w = window as any, r = w.one('summary').getBoundingClientRect(); return w.root.elementFromPoint(innerWidth - 20, r.top + 10).dataset.el; }), 'the scrim takes the tap').toBe('scrim');
+    await page.evaluate(() => { const d = Object.assign(document.createElement('dialog'), { id: 'over', textContent: 'x' }); (window as any).one('main, article').append(d); d.showModal(); });
+    await page.keyboard.press('Escape'); await expect(page.locator('#over')).toBeHidden(); await expect(page.locator('aside'), 'Escape was for the dialog').toHaveAttribute('data-open');
+    await page.evaluate(() => (window as any).one('aside').remove()); await page.mouse.click(page.viewportSize()!.width - 10, 400); await expect(page.locator('[data-scrim]'), 'its drawer is gone').not.toHaveAttribute('data-open');
   });
 
   test('reader: one step at a time; a link, the list, the whole; the number, the title, the progress and the end follow; the app can refuse', async ({ page }) => {
@@ -116,6 +129,27 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'section[data-on] a'); expect(await at(page)).not.toBe('The river');
   });
 
+  test('reader: in the whole text a choice in the list has the focus on its own heading; the button of the whole gives it to the list; a field outside keeps it', async ({ page }) => {
+    await open(page, bare('reader'), shadow);
+    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page)).toContain('Step 1');
+    await press(page, 'summary'); await press(page, 'nav a >> nth=2'); expect(await at(page)).toBe('The city');
+    await page.evaluate(() => { const w = window as any, field = document.createElement('input'); document.body.append(field); field.focus(); w.lib.reveal(w.one('#r-land')); });
+    expect(await page.evaluate(() => document.activeElement!.localName)).toBe('input');
+  });
+
+  test('reader: a pager in the text, a second reader, an id with an accent, words over the reader; what the app draws stays', async ({ page }) => {
+    const second = bare('reader').replace(/r-(land|river|city)/g, 's-$1');
+    await open(page, `<p style="height: 2000px">Intro</p>${bare('reader').replace('Its walls are older', '<span data-part="pager" id="pages"><button data-el="step" data-step="-1">Before</button><output></output><button data-el="step" data-step="1">After</button></span>Its walls are older').replaceAll('r-river', 'r-caf%C3%A9').replace('id="r-caf%C3%A9"', 'id="r-café"')}<div id="two">${second}</div>`, shadow);
+    const first = page.locator('article').first(), other = page.locator('#two article');
+    await expect(page.locator('[data-el="progress"]').first()).toHaveCSS('--at', '0.3333');
+    await press(page, 'section[data-on] a'); await expect(first).toHaveAttribute('data-at', '2'); expect(await at(page)).toBe('The river'); await expect(other).toHaveAttribute('data-at', '1');
+    await press(page, 'section[data-on] a >> nth=1'); await expect(page.locator('#pages button')).toHaveCount(2); expect(await seen(page, '#pages button')).toEqual(['Before', 'After']);
+    await press(page, 'section[data-on] a'); await press(page, 'section[data-on] a'); await expect(first).toHaveAttribute('data-at', '1');
+    await expect.poll(() => page.locator('h3').first().evaluate(e => { const y = e.getBoundingClientRect().top; return y >= 0 && y < innerHeight; }), 'the first heading is in view').toBe(true);
+    await press(page, '#two section[data-on] a'); await expect(other).toHaveAttribute('data-at', '2'); await expect(first).toHaveAttribute('data-at', '1');
+    await page.evaluate(() => { const w = window as any; w.one('article').dataset.controlled = ''; w.told.length = 0; }); await press(page, 'section[data-on] a'); expect((await told(page))[0]).toEqual({ at: 2, count: 3, by: 'link' }); await expect(first).toHaveAttribute('data-at', '1');
+  });
+
   test('reader: reveal() opens the step and each details round a place; a tap beside the open list closes it; on paper all steps are there and the bar is not', async ({ page }) => {
     await open(page, bare('reader').replace('Its walls are older', '<details><summary>More</summary><b id="deep">Deep</b></details>Its walls are older'), shadow);
     await page.evaluate(() => { const w = window as any; w.lib.reveal(w.one('#deep')); });
@@ -134,6 +168,15 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.evaluate(() => { const w = window as any, nav = w.one('nav'); nav.removeAttribute('data-follow'); nav.dataset.at = '3'; }); await expect.poll(now).toEqual([null, null, 'true']);
   });
 
+  test('contents: a text that comes later is followed, a bar over the text counts, another word for the mark, a place with an accent; what the app draws stays', async ({ page }) => {
+    await open(page, `<div id="bar" style="position: fixed; inset: 0 0 auto; height: 60px"></div><nav data-part="contents" data-follow data-under="bar" data-current="location"><a data-el="link" href="#one">One</a><a data-el="link" href="#caf%C3%A9">Two</a></nav><div id="pane" style="position: absolute; top: 0; height: 200px; overflow: auto"></div>`, shadow);
+    const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('#pane').evaluate((e, y) => { e.scrollTop = y; }, y);
+    await page.evaluate(() => { (window as any).one('#pane').innerHTML = '<h3 id="one" style="margin: 0; height: 300px">One</h3><h3 id="café" style="margin: 0; height: 600px">Two</h3>'; });
+    await to(190); await page.waitForTimeout(50); expect(await now(), '110 px from the top: under the bar and 40 px more').toEqual(['location', null]);
+    await to(210); await expect.poll(now).toEqual([null, 'location']);
+    await page.evaluate(() => { (window as any).one('nav').dataset.controlled = ''; }); await to(0); await page.waitForTimeout(50); expect(await now()).toEqual([null, 'location']);
+  });
+
   test('continue: a place, no place, and a place again', async ({ page }) => {
     await open(page, bare('continue'), shadow);
     const go = (place: any) => page.evaluate(p => { const w = window as any; w.lib.resume(w.one('[data-part]'), p); }, place), links = () => page.locator('a:visible').evaluateAll(l => l.map(a => `${a.textContent!.trim()} ${a.getAttribute('href')}`));
@@ -147,11 +190,18 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const frame = page.locator('[data-part="wide"]'), more = () => frame.evaluate(e => [e.getAttribute('data-more'), e.nextElementSibling!.hasAttribute('hidden')]), to = (x: number) => frame.evaluate((e, x) => { e.scrollLeft = x; }, x), room = (css: string) => page.evaluate(css => { (window as any).one('#room').style.cssText = css; }, css);
     await expect.poll(more).toEqual(['r', false]); await expect(page.getByRole('region', { name: 'The way of the river' })).toHaveAttribute('tabindex', '0');
     await to(60); await expect.poll(more).toEqual(['lr', false]); await to(9999); await expect.poll(more).toEqual(['l', false]);
-    await room('width: 900px'); await expect.poll(more).toEqual([null, true]);
+    await room('width: 900px'); await expect.poll(more).toEqual([null, true]); await expect(frame, 'all in view: no stop').not.toHaveAttribute('tabindex');
     await room('display: none'); await room('width: 300px'); await expect.poll(async () => (await more())[1]).toBe(false);
     await page.evaluate(() => { const w = window as any; w.one('#room').dir = 'rtl'; w.one('#room').style.width = '301px'; }); await to(0); await expect.poll(more, 'from right to left it begins at the right').toEqual(['l', false]);
     await page.evaluate(() => { const w = window as any; w.one('#room').insertAdjacentHTML('beforeend', '<div data-part="wide" id="none" style="width: 100px"><div style="width: 300px">x</div></div><div data-part="wide" id="fits" aria-label="Fits"><i>x</i></div><div data-part="wide" id="late" dir="ltr" style="width: 100px"><div data-el="drawing" style="width: 300px">x</div></div>'); });
     await expect(page.locator('#none')).toHaveAttribute('data-more', 'l'); await expect(page.locator('#none'), 'no name: the app makes it a stop').not.toHaveAttribute('tabindex'); await expect(page.locator('#fits')).not.toHaveAttribute('tabindex');
+  });
+
+  test('wide: paper does not scroll; a frame that the app draws is left alone', async ({ page }) => {
+    await open(page, `<div style="width: 300px">${bare('wide')}</div>`, shadow, 'ol { width: 700px }'); await expect(page.locator('[data-el="cue"]')).toBeVisible();
+    await page.emulateMedia({ media: 'print' }); await expect(page.locator('[data-el="cue"]')).toBeHidden(); await expect(page.locator('[data-part="wide"]')).toHaveCSS('overflow-x', 'visible');
+    await page.unrouteAll(); await open(page, `<div style="width: 300px">${bare('wide').replace('data-part="wide"', 'data-part="wide" data-controlled')}</div>`, shadow, 'ol { width: 700px }');
+    await page.waitForTimeout(50); expect(await page.locator('[data-part="wide"]').evaluate(e => e.getAttributeNames().filter(n => /more|begin|tabindex/.test(n)))).toEqual([]);
   });
 
   test('wide: it opens past the empty margin of the drawing, and far enough', async ({ page }) => {
@@ -172,11 +222,21 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.evaluate(() => { (window as any).answer.no = () => true; }); await press(page, 'button'); await expect(button).toHaveText('Copy prompt');
   });
 
-  test('copy: when the browser refuses, the text is selected and the button says so', async ({ page }) => {
-    await clipboard(page, true); await open(page, bare('copy'), shadow); await press(page, 'button');
+  test('copy: a slow clipboard, words that the app writes meanwhile, a button that is drawn again', async ({ page }) => {
+    await page.addInitScript(() => { const w = window as any; w.copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t: string) => new Promise<void>(ok => { w.copied.push(t); w.ends = ok; }) } }); });
+    await page.clock.install(); await open(page, bare('copy'), shadow); const button = page.locator('button'), end = () => page.evaluate(() => (window as any).ends()), write = (words: string) => page.evaluate(w => { (window as any).one('button').firstChild.data = w; }, words);
+    await press(page, 'button'); await press(page, 'button'); expect(await page.evaluate(() => (window as any).copied.length), 'one time').toBe(1); await end(); await expect(button).toHaveText('Copied');
+    await page.clock.runFor(1700); await write('Copiar'); await press(page, 'button'); await end(); await expect(button).toHaveText('Copied'); await page.clock.runFor(1700); await expect(button, 'its words of today').toHaveText('Copiar');
+    await press(page, 'button'); await end(); await expect(button).toHaveText('Copied'); await write('Copier'); await page.clock.runFor(1700); await expect(button).toHaveText('Copier');
+    await press(page, 'button'); await end(); await expect(button).toHaveText('Copied'); await page.evaluate(() => { const b = (window as any).one('button'); b.replaceWith(Object.assign(document.createElement('button'), { textContent: 'New' })); (window as any).one('button').dataset.el = 'button'; }); await page.clock.runFor(1700); await expect(button).toHaveText('New');
+  });
+
+  test('copy: when the browser refuses, the text is selected and the button says so for eight seconds', async ({ page }) => {
+    await clipboard(page, true); await page.clock.install(); await open(page, bare('copy'), shadow); await press(page, 'button');
     await expect(page.locator('button')).toHaveText('Selected: copy it by hand'); await expect(page.locator('button')).toHaveAttribute('data-state', 'refused');
     // a browser does not give the selection of a shadow root to the document
     if (!shadow) expect(await page.evaluate(() => String(getSelection()))).toBe('Write the first page of a course on rivers.');
+    await page.clock.runFor(8100); await expect(page.locator('button')).toHaveText('Copy prompt'); await expect(page.locator('button')).not.toHaveAttribute('data-state');
   });
 
   for (const light of [false, true]) test(`theme: it begins at what the system asks for, ${light ? 'light' : 'dark'}, and turns; one element alone; another attribute; the app can refuse`, async ({ page }) => {
@@ -186,6 +246,11 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await told(page)).toEqual([{ value: first }, { value: second }]); await expect(page.getByRole('button', { name: 'Switch theme' })).toBeVisible();
     await set('for', 'tile'); await set('attribute', 'data-mode'); await press(page, 'button'); await expect(page.locator('#tile')).toHaveAttribute('data-mode', first); await expect(root).toHaveAttribute('data-theme', second);
     await page.evaluate(() => { (window as any).answer.no = () => true; }); await press(page, 'button'); await expect(page.locator('#tile')).toHaveAttribute('data-mode', first);
+  });
+
+  test('theme: for a look of the library a page that says no mode gets the one of the system at once, and the first tap turns it', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' }); await open(page, bare('theme').replace('data-part="theme"', 'data-part="theme" data-attribute="data-mode"'), shadow);
+    const root = page.locator('html'); await expect(root).toHaveAttribute('data-mode', 'dark'); await press(page, 'button'); await expect(root).toHaveAttribute('data-mode', 'light'); await expect(root).not.toHaveAttribute('data-theme');
   });
 
   test('questions: a key opens an answer, the question stays, and an app that counts hears it', async ({ page }) => {
@@ -201,6 +266,12 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, '[data-drawer]'); await press(page, '[data-part="copy"] button'); await press(page, '[data-part="theme"]');
     expect((await told(page)).map(d => Object.keys(d)[0])).toEqual(['open', 'text', 'value']); expect(await all()).toBe(was); await expect(page.locator('html')).not.toHaveAttribute('data-theme');
   });
+});
+
+test('with no script all of the text is there, each question too, and the drawer is not in the way', async ({ page }) => {
+  await page.setContent(`<!doctype html><html lang="en"><title>x</title><style>${LAYOUT.map(read).join('\n')}</style>${['drawer', 'reader', 'contents', 'continue', 'wide', 'copy', 'questions'].map(bare).join('')}</html>`);
+  expect(await seen(page, 'article h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('aside')).not.toBeVisible(); expect(await seen(page, '[data-part="continue"] a')).toEqual(['Continue 7 The walls']);
+  await page.getByText('Answer').first().click(); await expect(page.getByText('The third.')).toBeVisible();
 });
 
 test('drawer: the page behind it does not scroll while it is open, and stop() takes the listeners away', async ({ page }) => {

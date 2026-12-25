@@ -6,6 +6,7 @@ import { all, define, give, isControlled, named, partOf, send, set, within } fro
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
+const used = new WeakMap(); // drawer -> the opener that a person used
 const isSide = el => !!el.dataset.side && matchMedia(el.dataset.side).matches;
 const headOf = group => named(group, 'head'), isUnfolded = group => headOf(group)?.getAttribute('aria-expanded') === 'true';
 const of = (root, name, el) => all(root, `[data-${name}="${CSS.escape(el.id)}"]`);
@@ -31,7 +32,7 @@ export function shut(el) {
   draw(el, el.getRootNode(), false);
   return true;
 }
-const back = (el, root) => { if (shut(el)) of(root, 'drawer', el)[0]?.focus(); };
+const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && opener.checkVisibility({ visibilityProperty: true }))?.focus(); };
 // the other groups that must close when this one opens
 const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
@@ -43,7 +44,7 @@ export function unfold(group) {
 define(PART, {
   sync(el, root = el.getRootNode()) {
     const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
-    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one)) draw(one, root, false); }); }
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one) && !one.hasAttribute('data-open')) draw(one, root, false); }); }
     if (isSide(el) && el.hasAttribute('data-open')) shut(el);
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
@@ -58,8 +59,13 @@ define(PART, {
       const at = e.target.closest?.('[data-drawer], [data-scrim]');
       if (at) {
         const el = root.getElementById(at.dataset.drawer ?? at.dataset.scrim);
-        if (el?.dataset.part === PART) at.dataset.drawer ? open(el, root) : back(el, root);
-        return;
+        // its drawer was taken out of the page while it was open: what it left goes too
+        if (!el) { at.removeAttribute('data-open'); if (at.dataset.drawer) set(at, 'aria-expanded', false); return; }
+        if (el.dataset.part !== PART) return;
+        // the keyboard can reach an opener behind the open drawer: there it closes
+        if (!at.dataset.drawer || el.hasAttribute('data-open')) return back(el, root);
+        used.set(el, at);
+        return open(el, root);
       }
       const el = partOf(e, PART), head = el && e.target.closest('[data-el="head"]'), group = head?.closest('[data-el="group"]');
       if (!el) return;
@@ -70,6 +76,9 @@ define(PART, {
       // a link goes to another place: the drawer is out of its way
       } else if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.target.closest('a[href]')) shut(el);
     },
-    keydown(e, root) { if (e.key === 'Escape' && !e.defaultPrevented) for (const el of all(root, OPEN)) back(el, root); },
+    keydown(e, root) {
+      // a dialog over it takes Escape for itself
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) back(el, root);
+    },
   },
 });

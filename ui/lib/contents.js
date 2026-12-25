@@ -4,9 +4,13 @@
 import { all, define, isControlled, send, set } from './core.js';
 
 const PART = 'contents', SLACK = 40; // px: a place that is this near under the line is read already
-const following = new Set(), panes = new WeakSet();
+const following = new Set(), roots = new WeakSet();
 const linksOf = el => all(el, '[data-el="link"]');
-const placeOf = (link, root) => root.getElementById(link.getAttribute('href')?.slice(1) ?? '');
+/** The place in the page that a link goes to: as the browser finds it, by the name as it is written, or with its signs read (caf%C3%A9). */
+export function placeOf(link, root) {
+  const name = link.getAttribute('href')?.slice(1) ?? '';
+  try { return root.getElementById(name) ?? root.getElementById(decodeURIComponent(name)); } catch { return null; }
+}
 
 function mark(el) {
   linksOf(el).forEach((link, i) => {
@@ -31,19 +35,17 @@ function follow(root) {
     if (at && at !== +el.dataset.at && send(el, { at, link: linksOf(el)[at - 1], by: 'scroll' })) { el.dataset.at = at; mark(el); }
   }
 }
-// a pane that scrolls in the page: its event does not go up, so the pane itself is heard
-function hear(el, root) {
-  for (let up = linksOf(el).map(link => placeOf(link, root)).find(Boolean)?.parentElement; up && up !== document.body; up = up.parentElement) {
-    if (!/auto|scroll/.test(getComputedStyle(up).overflowY)) continue;
-    if (!panes.has(up)) { panes.add(up); up.addEventListener('scroll', () => follow(root), { passive: true }); }
-    return;
-  }
+// a pane that scrolls in the page: its event does not go up, so it is heard on the way down. A text that comes later has its pane then
+function hear(root) {
+  if (roots.has(root)) return;
+  roots.add(root);
+  root.addEventListener('scroll', e => { if (e.target !== root && following.size) follow(root); }, { capture: true, passive: true });
 }
 
 define(PART, {
   sync(el, root = el.getRootNode()) {
     if (el.hasAttribute('data-follow') && !isControlled(el)) {
-      if (!following.has(el)) { following.add(el); hear(el, root); }
+      if (!following.has(el)) { following.add(el); hear(root); }
       if (!el.hasAttribute('data-at')) el.dataset.at = read(el, root) || 1;
     } else following.delete(el);
     if (el.hasAttribute('data-at')) mark(el);
