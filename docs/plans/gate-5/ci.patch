@@ -1,6 +1,8 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index fd9d950..79a7c26 100644
 --- a/.github/workflows/ci.yml
 +++ b/.github/workflows/ci.yml
-@@ -16,7 +16,7 @@
+@@ -16,7 +16,7 @@ jobs:
      strategy:
        fail-fast: false
        matrix:
@@ -9,7 +11,7 @@
      runs-on: ubuntu-latest
      steps:
        - uses: actions/checkout@v4
-@@ -115,11 +115,38 @@
+@@ -115,11 +115,38 @@ jobs:
            python3 ui/gallery/build.py --check
            cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
  
@@ -17,7 +19,7 @@
 +      - name: The front check finds one planted fault per rule
 +        run: cd ui && npx playwright test front-check --workers 4
 +
-+      # the time of a swap is measured with no other test beside it. WebKit does it in the job `board`, 1/6
++      # the time of a swap is measured with no other test beside it. WebKit: webkit-nightly.yml
 +      - name: A change of look in Chromium at CPU 6x
          run: |
            set -euo pipefail
@@ -49,9 +51,9 @@
 +      - name: Front check (each look of ui/fronts and ui/concepts, all compared with each other)
 +        run: node ui/front-check.mjs ui/fronts/* ui/concepts/* --known ui/front-known.json
  
-   # the library and the switchboard, one browser and one part of its tests in each job: WebKit alone took longer than
-   # the limit of 20 minutes on 24 December 2026, with 480 tests. More parts in the library: more shards here.
-@@ -129,8 +156,10 @@
+   # the library and the switchboard in Chromium, one part of the tests in each job. More parts in the library: more
+   # shards here. WebKit runs the same tests each night: webkit-nightly.yml.
+@@ -129,8 +156,10 @@ jobs:
        fail-fast: false
        matrix:
          include:
@@ -61,21 +63,20 @@
 +          - { browser: chromium, shard: 2/4 }
 +          - { browser: chromium, shard: 3/4 }
 +          - { browser: chromium, shard: 4/4 }
-           - { browser: webkit, shard: 1/6 }
-           - { browser: webkit, shard: 2/6 }
-           - { browser: webkit, shard: 3/6 }
-@@ -166,8 +195,8 @@
+     runs-on: ubuntu-latest
+     timeout-minutes: 20
+     env:
+@@ -159,9 +188,6 @@ jobs:
            python3 ui/gallery/board_build.py --one-file --files
            cd ui
            npx playwright test swap board lib --project "$BROWSER" --grep-invert "CPU 6x" --max-failures 6 --shard "$SHARD"
 -          # the time of a swap is measured with no other test beside it, one time for each browser
 -          case "$SHARD" in 1/*) ;; *) exit 0 ;; esac
-+          # the time of a swap is measured with no other test beside it, one time for each browser. Chromium: the job `ui`
-+          case "$BROWSER $SHARD" in "webkit 1/"*) ;; *) exit 0 ;; esac
-           npx playwright test swap.spec --project "$BROWSER" --grep "CPU 6x" --workers 1
+-          npx playwright test swap.spec --project "$BROWSER" --grep "CPU 6x" --workers 1
  
    design:
-@@ -213,11 +242,11 @@
+     runs-on: ubuntu-latest
+@@ -206,11 +232,11 @@ jobs:
            done
  
    check:

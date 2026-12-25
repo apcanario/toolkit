@@ -1,7 +1,8 @@
 # Next
 
 **The check of a pull request has 5 minutes (`v0.31.0`, 2026-12-25, step GATE-5):** `docs/plans/gate-5/README.md` (the plan, the roll-out, what waits for Pedro), `apps.md` (for the session that repairs an app), `guard/README.md`, "Times".
-- **Waits for Pedro:** green with a fault above 5 minutes (as built) or red; the lines of `docs/plans/gate-5/ci.patch` for the toolkit's own check (16 minutes today, 10 as target): `git apply docs/plans/gate-5/ci.patch`; the roll-out, repo by repo.
+- **Waits for Pedro:** green with a fault above 5 minutes (as built) or red; the lines of `docs/plans/gate-5/webkit-night.patch` (WebKit at night) and then `ci.patch` (the longest jobs cut) for the toolkit's own check, 16 minutes today, 10 as target: `git apply` in that order; the roll-out, repo by repo.
+- **Two tests of `ui/` run in no job:** the ones with "CPU 6x" in `lib-facets.spec.ts` and `lib-glossary.spec.ts`. Both are red in Chromium on a slow machine (plan, part D). A row in `ui/`.
 - **The roll-out:** one, for v0.30.0 was never rolled out. In each repo `copier update`, then `[split.seconds]`, then `guard/install.py`: it chooses the `gate.yml` by these numbers. wado-ryu without them gets one job.
 - After it: `check = { flow = "ci.yml", job = "check", limit = 10 }` for the toolkit in the config of the drift page, and the page new. Until a repo has v0.31.0 its line says "not corrected".
 - Then the slow apps, with `apps.md`: wado-ryu `cases`, groovebox `pages`, rstr.
