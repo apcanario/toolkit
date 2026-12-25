@@ -5900,12 +5900,15 @@ function mount(root = document) {
   const roots = globalThis[KEY] ??= new Set();
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
-  const off = new AbortController();
+  const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble: they are heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal: off.signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
   }
   sync(root);
+  // a reset, and the way back: the browser puts values in after it, and says no input
+  root.addEventListener('reset', ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
+  addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
@@ -6003,7 +6006,6 @@ define('checkbox', {
       if (e.target.matches(LEADER) && send(el, { on })) for (const box of others(el)) box.checked = on;
       if (!isControlled(el)) follow(el);
     },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, '[data-part="checkbox"]')) if (!isControlled(el)) follow(el); }); },
   },
 });
 return {  };
@@ -6374,6 +6376,9 @@ let hand = null, key = null; // what the last press began on: null when nobody p
 let lifted = -Infinity; // ms: when a finger went up. Some browsers send the press of a mouse right after it, where the finger was: that is no new press
 /** A control by what it is and by its row, so the same one that was drawn anew is the same. */
 const controlOf = target => { const button = target.closest?.(BUTTON); return button ? `${button.dataset.el} ${rowOf(button)?.dataset.value ?? ''}` : ''; };
+// A key can go up outside the root of the part, or in another window, which says nothing here: so the window is heard, and its loss of the focus ends the press too.
+globalThis.addEventListener?.('keyup', e => { if (['Enter', ' ', 'Meta'].includes(e.key)) setTimeout(() => { key = null; }); }, true); // the click of the space bar comes after this. A Mac says only the way up of Cmd, not that of a key with it
+globalThis.addEventListener?.('blur', () => { key = null; });
 
 define(PART, {
   sync(part) {
@@ -6384,9 +6389,8 @@ define(PART, {
     change(e) { const part = partOf(e, PART); if (part && e.target.matches(NAME)) rename(part, e.target); },
     pointerdown(e) { if (e.pointerType === 'mouse' && e.timeStamp - lifted < 50) return; hand = controlOf(e.target); key = null; },
     pointerup(e) { if (e.pointerType === 'touch') lifted = e.timeStamp; },
-    keyup(e) { if (e.key === 'Enter' || e.key === ' ') setTimeout(() => { key = null; }); }, // the click of the space bar comes after this
     keydown(e) {
-      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) key = controlOf(e.target);
+      if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) key = controlOf(e.target); else key ??= ''; } // held since before the window had the focus: it began on nothing here
       const part = partOf(e, PART);
       if (!part || e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
       if (e.target.matches('[data-el="field"]')) { e.preventDefault(); add(part); }
@@ -6797,7 +6801,6 @@ define('search', {
     click(e) { if (e.target.closest?.('[data-el="clear"]')) { const el = partOf(e, 'search'); if (el) empty(el); } },
     // some browsers do it and some do not. With words in it the key is for the search, and a sheet round it stays open
     keydown(e) { const el = e.key === 'Escape' && !e.isComposing && !e.defaultPrevented && partOf(e, 'search'); if (el && e.target === named(el, 'input') && e.target.value) { e.preventDefault(); empty(el); } },
-    reset({ target }) { setTimeout(() => { for (const el of target.querySelectorAll('[data-part="search"]')) if (!isControlled(el)) show(el); }); },
   },
 });
 return {  };
@@ -6879,7 +6882,7 @@ const $slider = (() => {
 // Slider: a native range. The library writes --at (0 to 1), the app's words into the output, and aria-valuetext.
 // The output is in the part, or anywhere in the page with for="<the id of the range>", and that id alone.
 // data-ticks="10": partchange with { tick, from, value } at each new step, and data-held while a finger is on the range.
-const { all, define, give, named, partOf, send, set, sync, within, write } = $core;
+const { define, give, named, partOf, send, set, sync, within, write } = $core;
 
 const last = new WeakMap(), held = new Set(); // range -> the step that its value was in; the sliders with a finger on them
 // the step of the value now: 0 to data-ticks. Only the highest value is in the last one
@@ -6924,8 +6927,6 @@ define('slider', {
     pointerup: letGo,
     pointercancel: letGo,
     keydown: read,
-    // after the event, and the event has no target then in a shadow root
-    reset({ target }) { setTimeout(() => { for (const el of all(target, '[data-part="slider"]')) sync(el); }); },
   },
 });
 return {  };
@@ -7759,7 +7760,7 @@ const $dial = (() => {
 // and the typing are of the library.
 //   import './instruments/dial.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { value, at, by } = e.detail; … });   a value of the app: input.value = 40; sync(part)
-const { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } = $core;
+const { define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } = $core;
 
 const PART = 'dial', ROOTS = Symbol.for('toolkit.lib.roots');
 const WAY = 220, NUMBER_WAY = 400;     // px from one end to the other
@@ -7983,8 +7984,6 @@ define(PART, {
       if (!isControlled(part) && typed(part)) done(part);
       part.removeAttribute('data-typing');
     },
-    // after the event: only then the input has its first value
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
 });
 return {  };
@@ -8574,7 +8573,7 @@ return { WORDS, fill, set, chosen, close };
 })();
 const $place = (() => {
 // The place under a finger. Something opens or closes, and what the finger is on stays where it is: hold(). An address that names a thing opens it: address(). A page that is printed shows all that folds: printed().
-// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder.
+// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder; and what scrolls round a list, for finder.js.
 const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 const isPage = box => box === document.scrollingElement;
 /** What scrolls round an element, also outside its shadow root; the page when nothing else does. */
@@ -8676,7 +8675,7 @@ addEventListener('afterprint', () => { for (const again of back.splice(0)) again
 const printed = (part, all) => folds.set(part, all);
 /** What printed() needs for native details: they open, and after the print the ones that were closed close again. */
 const unfold = list => { const shut = list.filter(d => !d.open); for (const d of shut) d.open = true; return () => { for (const d of shut) d.open = false; }; };
-return { scroller, hold, bring, inView, address, printed, unfold };
+return { up, isPage, scroller, topOf, hold, bring, inView, address, printed, unfold };
 })();
 const $find_all = (() => {
 // Find all: one field that looks through different kinds of things. What fits stands under it in groups by kind, while a person types.
@@ -8934,6 +8933,7 @@ const $finder = (() => {
 // What the glossary and the picture dictionary share: a list in sections, a search that knows no accents and no hyphens, a mark on what fits, and a strip with the name of each section, to jump there.
 // It has no colour and no word. The parts that use it: glossary, picture-dictionary.
 const { give, isOff, named, rove, set } = $core;
+const { isPage, scroller, topOf, up } = $place;
 
 const make = (tag, data = {}, ...inside) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(data)) if (v !== undefined && v !== null && v !== false) el.dataset[k] = v === true ? '' : v; el.append(...inside.filter(x => x || x === 0)); return el; };
 const button = (data, ...inside) => { const b = make('button', data, ...inside); b.type = 'button'; return b; };
@@ -8984,18 +8984,11 @@ function mark(el, text, words, name) {
 }
 
 // ---- what scrolls ----
-const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
-const page = () => document.scrollingElement, isPage = el => el === document.body || el === document.documentElement;
-function scroller(el) {
-  for (let at = el; at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
-  return page();
-}
-const topOf = el => el.getBoundingClientRect().top;
 /** What scrolls the list: the list itself, in a place that has a height, also when all of it can be seen there; else a box round the part, or the page. */
 function boxOf(part) {
   const list = named(part, 'list'), last = [...list.children].findLast(x => !x.hidden);
   if (/auto|scroll/.test(getComputedStyle(list).overflowY) && list.clientHeight && (list.scrollHeight > list.clientHeight + 1 || last && list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom > parseFloat(getComputedStyle(list).paddingBottom) + 1)) return list;
-  return scroller(up(list));
+  return scroller(list);
 }
 /** The line on the screen from which a person reads the list: under the head, when the head stands over the list. */
 function line(part) {
@@ -9011,7 +9004,7 @@ function bring(part, el, gap = 0) { const box = boxOf(part), by = topOf(el) - li
 function reads(part, all) {
   const from = line(part), first = named(part, 'list').querySelector('[data-section]:not([hidden])');
   if (!first || topOf(first) >= from - 1) return null;
-  const box = boxOf(part), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
+  const box = boxOf(part), end = isPage(box) ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
   const one = seen.find(r => r.top >= from - 4) ?? seen[0];
   return one ? { id: one.id, gap: one.top - from } : null;
 }
@@ -9128,7 +9121,7 @@ function escapes(input, empty) {
   heardOn.add(input);
   input.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.isComposing || !input.value) return; e.preventDefault(); e.stopPropagation(); input.value = ''; empty(); });
 }
-return { make, button, said, say, fold, wordsOf, hay, fits, found, mark, scroller, line, bring, reads, strip, spy, jump, awake, arrows, typing, typed, escapes };
+return { make, button, said, say, fold, wordsOf, hay, fits, found, mark, line, bring, reads, strip, spy, jump, awake, arrows, typing, typed, escapes };
 })();
 const $glossary = (() => {
 // Glossary: a term, its reading and its meaning, in sections: the groups of the app, or the letters from A to Z. A tap on a group or a letter goes there and hides nothing; the search hides what does not fit, marks what does, and says it when nothing does.
@@ -9947,34 +9940,39 @@ const { still } = $frames;
 const PART = 'meter', HOLD = 1000, FALL = 0.9; // ms that a peak stays; how much of the whole it falls in a second
 const SAID = 1000, STILL = 200;                // ms between two notes for a screen reader; ms between two pictures with less motion
 const seen = new Map();
+const NONE = { value: 0 };                     // a level has its words with it
+const louder = (a, b) => b.value >= a.value ? b : a;
 const clamp = v => Math.min(1, Math.max(0, +v || 0));
 let raf = 0;
 
 function draw(part, m) {
-  for (const [name, value] of [['level', m.now], ['peak', m.peak]]) {
+  for (const [name, value] of [['level', m.now.value], ['peak', m.peak]]) {
     const text = value.toFixed(3);
     if (m[`${name}Was`] !== text) { m[`${name}Was`] = text; part.style.setProperty(`--${name}`, +text); }
   }
 }
 function say(part, m, now) {
-  m.said = now;
-  set(part, 'aria-valuenow', Math.round(m.now * 100));
-  if (m.words) set(part, 'aria-valuetext', m.words); else part.removeAttribute('aria-valuetext');
+  const { value, words } = m.top;
+  m.said = now; m.told = value; m.top = NONE;
+  set(part, 'aria-valuenow', Math.round(value * 100));
+  if (words) set(part, 'aria-valuetext', words); else part.removeAttribute('aria-valuetext');
 }
 function frame(now) {
   raf = 0;
   for (const [part, m] of seen) {
-    if (!part.isConnected) { seen.delete(part); continue; }
+    if (!part.isConnected) { m.top = m.last.value ? NONE : m.last; say(part, m, now); seen.delete(part); continue; } // it does not come back with an old level
     const calm = still(part), passed = Math.max(0, now - m.at) / 1000;
-    if (calm && now - m.at < STILL && m.now) continue;
+    if (calm && now - m.at < STILL && m.now.value) continue;
     m.at = now;
     // the highest of all the numbers since the last picture: none is lost
-    m.now = m.high; m.high = m.last;
-    if (m.now >= m.peak) { m.peak = m.now; m.held = now; }
-    else if (now - m.held > HOLD) m.peak = calm ? m.now : Math.max(m.now, m.peak - FALL * passed);
+    m.now = m.high; m.high = m.last; m.top = louder(m.top, m.now);
+    const { value } = m.now;
+    if (value >= m.peak) { m.peak = value; m.held = now; }
+    else if (now - m.held > HOLD) m.peak = calm ? value : Math.max(value, m.peak - FALL * passed);
     draw(part, m);
-    if (now - m.said > SAID || !m.now) say(part, m, now);
-    if (!m.now && !m.high && !m.peak) seen.delete(part);
+    // a note has the highest since the last one, so a pulse between two is not told as silence. The last note is the silence
+    if (now - m.said > SAID) say(part, m, now);
+    if (!value && !m.high.value && !m.peak && !m.told) seen.delete(part);
   }
   if (seen.size) raf = requestAnimationFrame(frame);
 }
@@ -9983,10 +9981,9 @@ function level(part, value, words) {
   if (isControlled(part)) return;
   const v = clamp(value);
   let m = seen.get(part);
-  if (!m) { if (!v) return; seen.set(part, m = { now: 0, last: 0, high: 0, peak: 0, held: 0, at: performance.now(), said: -SAID }); }
-  m.last = v;
-  m.high = Math.max(m.high, v);
-  m.words = words;
+  if (!m) { if (!v) return; seen.set(part, m = { now: NONE, last: NONE, high: NONE, top: NONE, peak: 0, held: 0, at: performance.now(), said: -SAID, told: 0 }); }
+  m.last = { value: v, words };
+  m.high = louder(m.high, m.last);
   raf ||= requestAnimationFrame(frame);
 }
 
@@ -10118,7 +10115,8 @@ const $picture_dictionary = (() => {
 //   fill(part, { groups: [{ id, name }], signs: [{ id, name, group, pictures: ['signs/turn-1.svg', 'signs/turn-2.svg'], looks: 'An arm that goes round', meaning: 'Turn back' }], words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, open: { id, at, of, by }, close: { id }
 const { define, give, isOff, named, noThrow, send, set } = $core;
-const { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } = $finder;
+const { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } = $finder;
+const { scroller } = $place;
 
 const PART = 'picture-dictionary', TYPING = 90, SWIPE = 48; // ms after the last letter; px that a finger goes to the side for the next one
 /** The English words. {n}, {all}, {text}, {name}, {at} and {of} are filled in; left, found and steps have the plural of the language. */
@@ -10293,7 +10291,7 @@ function walk(e, part) {
 }
 /** A small picture comes into view with its name, under the head. */
 function into(part, el) {
-  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(part), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
+  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(list), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
   if (r.top < top + 8) bring(part, el, 8); else if (r.bottom > end - 8) bring(part, el, end - 8 - r.height - top);
 }
 let hold = null, down = null; // the finger on the large picture: { part, id, x, y, dx }; where a press began
@@ -12094,13 +12092,13 @@ const $touch_pad = (() => {
 // src/ui/harmony.tsx:53, harmonyPad.ts (lanes; a finger that is held keeps its height when the chord changes; a finger on a pad that goes away is up).
 //   import './instruments/touch-pad.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
-const { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } = $core;
+const { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } = $core;
 const { drawings, still } = $frames;
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
 const fingers = new Map(), codes = new Set(), lanes = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen
-const KEYS = 'keys';
-let spoken = 0, turns = 0, tapped = false;
+const KEYS = 'keys', ROOTS = Symbol.for('toolkit.lib.roots');
+let spoken = 0, turns = 0, tapped = false, watch = 0;
 
 /** The system asks for less motion, or the app does (data-still). */
 const isStill = still;
@@ -12163,6 +12161,8 @@ function words(part, lane) {
     write(named(part, `${a}-value`), said ?? range.value);
     if (said) set(range, 'aria-valuetext', said); else range.removeAttribute('aria-valuetext');
   }
+  const seen = lanes.get(part);
+  if (seen) seen.said = null; // the next sync() looks again: a reset can put the same values in as it saw last
 }
 // the lane that the keys are in, while they are: the one that Enter would play
 function choose(part) {
@@ -12211,6 +12211,7 @@ function down(id, part, by, to) {
   if (slot < 0 && (taken.length || all(part, '[data-el="finger"]').length)) return false;
   const finger = { part, id, slot: Math.max(0, slot), since: performance.now(), lane: null };
   fingers.set(id, finger);
+  watch ||= requestAnimationFrame(gone);
   if (tell(finger, 'down', by, to)) return true;
   fingers.delete(id);
   return false;
@@ -12228,6 +12229,12 @@ function up(id) {
   if (go && (home || left)) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
   show(part);
   lookOf(part)?.move?.(part, finger, detail, isStill(part));
+}
+/** A pad that is taken out under a finger: the browser says nothing of it before the next move. So it is looked for in each frame, while a finger is down. After stop() of mount() nobody hears the finger: then it is up too. */
+function gone() {
+  watch = 0;
+  for (const [id, { part }] of fingers) if (!globalThis[ROOTS].has(part.getRootNode()) || !part.isConnected) id === KEYS ? letGo() : up(id);
+  if (fingers.size) watch = requestAnimationFrame(gone);
 }
 /** A value of the app itself: it is drawn, and no event is sent. While a hand is on the pad the hand has it. place(part): the app is done. */
 function place(part, x, y) {
@@ -12341,8 +12348,6 @@ define(PART, {
     focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here
     focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; mark(part); if (fingers.get(KEYS)?.part === part) letGo(); },
-    // after the event: only then the ranges have their first values
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
 });
 return { isStill, lanesOf, fingersOf, wear, place };
