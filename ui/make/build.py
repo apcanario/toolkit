@@ -5,7 +5,7 @@
     python3 ui/make/build.py --to <file>      the page in another place
     python3 ui/make/build.py --at <commit>    the parts of this commit. Without it: HEAD. What is not committed does not come, for the lock of a kit names a commit
 
-The parts, their markup and the CSS come through ui/take.py, so a kit has the files that take.py gives. The model is kit.js, the zip is pack.js, the page is page.{html,css,js}. Python 3.11 and Git.
+The parts, their markup and the CSS come through ui/take.py, so a kit has the files that take.py gives. The model is kit.js, the zip is pack.js, the page is app.html, maker.css and maker.js, in page.html as one file and in ui/docs as a page of the documentation. Python 3.11 and Git.
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -25,9 +26,21 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 UI = HERE.parent
 ROOT = UI.parent
-sys.path.insert(0, str(UI))
-sys.path.insert(1, str(UI / "gallery"))
-import take  # noqa: E402
+
+
+def load(path: Path, name: str):
+    """A script by its path: three of them are named build.py. What it puts on the path of Python goes away again."""
+    before = list(sys.path)
+    spec = importlib.util.spec_from_file_location(name, path)
+    made = sys.modules[name] = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(made)
+    finally:
+        sys.path[:] = before
+    return made
+
+
+take = load(UI / "take.py", "kit_take")
 
 STARTER = "ui/concepts/starter"
 WORDS = {  # the demo of the sheet speaks of the switchboard, and a kit has none
@@ -46,27 +59,31 @@ FACES = {  # id -> (word, folder, licence, [(weight in the CSS, file)]): the typ
 
 
 class Drawn:
-    """The files of a commit as a stranger may have them: ui/product/looks.json says what a look has otherwise there (an emblem and names that are not ours to give), and build.py of the product does it.
+    """The files as a stranger may have them: ui/product/looks.json says what a look has otherwise there (an emblem and names that are not ours to give), and build.py of the product does it.
+    From a commit of this repo; or with `folder`, the ui/ of a build that is no clone: then `commit` says which one it is, and `clean` that the product has done its work already.
     take.py asks a look for its tokens.css, and the starter has none: a kit writes its own, so here it is empty."""
-    def __init__(self, at: str):
-        clone = take.Clone(ROOT, at)
-        self.name, self.commit, self.there = clone.name, clone.commit, clone.there | {f"{STARTER}/design/tokens.css"}
+    def __init__(self, at: str = "HEAD", folder: Path | None = None, clean: bool = False):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        with tarfile.open(fileobj=io.BytesIO(take.git(ROOT, "archive", "--format=tar", clone.commit, "ui", "engines", "LICENSE", "design/md"))) as tar:
-            tar.extractall(self.root, filter="data")
-        load(UI / "product/build.py", "kit_product").own_words(self.root)
+        if folder:
+            self.commit = at
+            for name in ("lib", "concepts", "fronts", "product"):
+                shutil.copytree(folder / name, self.root / "ui" / name, ignore=shutil.ignore_patterns("__pycache__"))
+            for name in ("design/md", "engines"):
+                if (folder.parent / name).is_dir():
+                    shutil.copytree(folder.parent / name, self.root / name)
+            shutil.copyfile(folder.parent / "LICENSE", self.root / "LICENSE")
+        else:
+            self.commit = take.git(ROOT, "rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
+            with tarfile.open(fileobj=io.BytesIO(take.git(ROOT, "archive", "--format=tar", self.commit, "ui", "engines", "LICENSE", "design/md"))) as tar:
+                tar.extractall(self.root, filter="data")
+        if not clean:
+            load(UI / "product/build.py", "kit_product").own_words(self.root)
+        self.name = self.commit[:7]
+        self.there = {p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file()} | {f"{STARTER}/design/tokens.css"}
 
     def read(self, name: str) -> bytes:
         return b"" if name == f"{STARTER}/design/tokens.css" else (self.root / name).read_bytes()
-
-
-def load(path: Path, name: str):
-    """A script by its path: three of them are named build.py."""
-    spec = importlib.util.spec_from_file_location(name, path)
-    made = sys.modules[name] = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(made)
-    return made
 
 
 def subject(selector: str) -> tuple[set[str], str]:
@@ -173,8 +190,9 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
             "tokens": tokens(text(f"{home}/design/tokens.css")), "roles": json.loads(text(f"{home}/roles.json")), "plates": plates}
 
 
-def data(at: str = "HEAD", only: list[str] | None = None) -> dict:
-    source = Drawn(at)
+def data(source: Drawn | None = None, repo: str = take.REPO, tag: str | None = None) -> dict:
+    """All that the page knows. repo, tag: what the lock of a kit says, for the folder of a version."""
+    source = source or Drawn()
     text = lambda name: source.read(name).decode("utf-8")
     drawn = lambda folder: {n.split("/")[-1][:-5] for n in source.there if re.fullmatch(rf"{STARTER}/{folder}/[\w-]+\.html", n)}
     known = lambda folder: {n.split("/")[-1][:-5] for n in source.there if re.fullmatch(rf"{take.PATH}/{folder}/[\w-]+\.json", n) and not n.endswith(".guide.json")}
@@ -187,14 +205,14 @@ def data(at: str = "HEAD", only: list[str] | None = None) -> dict:
     where = {p: take.files_of(made[p], source) for p in names}
     lib = {to: text(path) for p in names for to, path in where[p].items()}
     homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/design/tokens\.css", p)}
-    looks = {n: look(n, homes[n], names, made, source) for n in ORDER if n in homes and (not only or n in only)} | {n: look(n, h, names, made, source) for n, h in homes.items() if n not in ORDER and (not only or n in only)}
+    looks = {n: look(n, homes[n], names, made, source) for n in ORDER if n in homes} | {n: look(n, h, names, made, source) for n, h in homes.items() if n not in ORDER}
     guide = lambda p: json.loads(lib.get(f"{p}.guide.json") or lib.get(f"instruments/{p}.guide.json") or "{}")
     faces = {}
     for name, (of, licence, files) in FACES.items():
         folder = f"ui/concepts/{of}/fonts"
         faces[name] = {"licence": [licence, text(f"{folder}/{licence}")], "files": [[weight, file, base64.b64encode(source.read(f"{folder}/{file}")).decode()] for weight, file in files]}
     told = {
-        "repo": take.REPO, "path": take.PATH, "commit": source.commit, "shown": SHOWN, "looks": looks, "faces": faces, "cell": take.CELL, "lib": lib,
+        "repo": repo, **({"tag": tag} if tag else {}), "path": take.PATH, "commit": source.commit, "shown": SHOWN, "looks": looks, "faces": faces, "cell": take.CELL, "lib": lib,
         "parts": {p: {"made": made[p], "files": sorted(where[p]), "played": p in played, "what": guide(p).get("is", "")} for p in names},
         "tilt": (HERE / "tilt.js").read_text("utf-8"),
         "more": sheet((HERE / "more.css").read_text("utf-8"), "div:where([data-cell])"),
@@ -203,26 +221,49 @@ def data(at: str = "HEAD", only: list[str] | None = None) -> dict:
     return told
 
 
-def squeezed(told: dict) -> dict:
-    """The looks packed, each by itself: the page unpacks one when somebody chooses it. Beside the pack is what the list of the looks shows."""
-    def one(look: dict) -> dict:
-        body = zlib.compressobj(9, zlib.DEFLATED, -15)
-        dots = [look["tokens"]["light"][look["roles"][r]] for r in ("ground", "accent", "text")] if look["tokens"]["light"] else ["#ffffff", "#1d57c4", "#242424"]
-        return {"line": look["line"] if look["name"] != "starter" else "Plain on purpose: the one that changes the most.", "dots": dots, "pack": base64.b64encode(body.compress(json.dumps(look, ensure_ascii=False).encode()) + body.flush()).decode()}
-    return told | {"looks": {n: one(l) for n, l in told["looks"].items()}}
+def listed(look: dict) -> dict:
+    """What the list of the looks shows of one, before it is loaded."""
+    dots = [look["tokens"]["light"][look["roles"][r]] for r in ("ground", "accent", "text")] if look["tokens"]["light"] else ["#ffffff", "#1d57c4", "#242424"]
+    return {"line": look["line"] if look["name"] != "starter" else "Plain on purpose: the one that changes the most.", "dots": dots}
+
+
+def packed(look: dict) -> dict:
+    body = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return {"pack": base64.b64encode(body.compress(json.dumps(look, ensure_ascii=False).encode()) + body.flush()).decode()}
+
+
+def text_of(value) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def script(told: dict, board, more: tuple = ()) -> str:
+    """The library, the model and the page as one classic script. `board` is ui/gallery/board_build.py, `more` what the frame of a site brings."""
+    lib = UI / "lib"
+    used = sorted({q for p in SHOWN for q in told["parts"][p]["made"]} | {"field"})
+    code = [lib / "core.js", *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), next(f for f in (UI / "engines/random/random.js", ROOT / "engines/random/random.js") if f.is_file()), *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "maker")), *more]
+    return "'use strict';\n{\n" + board.joined(code) + "\n}"
 
 
 def page(told: dict) -> str:
-    board = load(UI / "gallery/board_build.py", "kit_board")
-    lib = UI / "lib"
-    used = sorted({q for p in SHOWN for q in told["parts"][p]["made"]})
-    code = [lib / "core.js", *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), ROOT / "engines/random/random.js", *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "page"))]
+    """The page as one file, with no request: each look is packed until somebody chooses it."""
     fill = {
-        "SITE": (UI / "docs/site.css").read_text("utf-8"), "STYLE": (HERE / "page.css").read_text("utf-8"), "TILT": told["tilt"],
-        "DATA": json.dumps(squeezed(told), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
-        "SCRIPT": "'use strict';\n{\n" + board.joined(code).replace("</script", "<\\/script") + "\n}",
+        "SITE": (UI / "docs/site.css").read_text("utf-8"), "STYLE": (HERE / "maker.css").read_text("utf-8"), "APP": (HERE / "app.html").read_text("utf-8"), "TILT": told["tilt"],
+        "DATA": text_of(told | {"looks": {n: listed(l) | packed(l) for n, l in told["looks"].items()}}).replace("<", "\\u003c"),
+        "SCRIPT": script(told, load(UI / "gallery/board_build.py", "kit_board")).replace("</script", "<\\/script"),
     }
-    return re.sub(r"/\*(SITE|STYLE|DATA|TILT|SCRIPT)\*/", lambda m: fill[m[1]], (HERE / "page.html").read_text("utf-8"))
+    return re.sub(r"/\*(SITE|STYLE|APP|DATA|TILT|SCRIPT)\*/", lambda m: fill[m[1]], (HERE / "page.html").read_text("utf-8"))
+
+
+def in_site(out: Path, told: dict, board, more: tuple, small) -> str:
+    """The files of the page in the documentation: make/data.js, make/<look>.json, make/maker.css and js/make.js. Gives back what goes between <main> and </main>."""
+    (out / "make").mkdir()
+    write = lambda name, text: (out / name).write_text(text, "utf-8")
+    for name, look in told["looks"].items():
+        write(f"make/{name}.json", text_of(look) + "\n")
+    write("make/data.js", f"window.kitData = {text_of(told | {'looks': {n: listed(l) for n, l in told['looks'].items()}})};\n")
+    write("make/maker.css", small((HERE / "maker.css").read_text("utf-8")) + "\n")
+    write("js/make.js", f"{told['tilt']}\n{script(told, board, more)}\n")
+    return (HERE / "app.html").read_text("utf-8").strip()
 
 
 def main() -> int:
@@ -230,7 +271,7 @@ def main() -> int:
     ap.add_argument("--to", type=Path, default=HERE / "out/make-your-kit.html", metavar="FILE")
     ap.add_argument("--at", default="HEAD", metavar="COMMIT")
     a = ap.parse_args()
-    told = data(a.at)
+    told = data(Drawn(a.at))
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out/data.json").write_text(json.dumps(told, ensure_ascii=False), "utf-8")
     a.to.parent.mkdir(parents=True, exist_ok=True)

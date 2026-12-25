@@ -133,10 +133,16 @@ A wrong name gets the list of that version as its answer.
 
 ```sh
 python3 take.py slider sheet --into lib            # two more, at the version that you have
-python3 take.py --tag ui-v0.2.0 --into lib         # an update: all that you have, at another version
 python3 take.py --drop slider --into lib           # one less
 python3 take.py --check lib                        # is each file the one of the lock? No network
 python3 take.py --into lib                         # all again, at the version that you have
+```
+
+**An update.** Get `take.py` of the new version first: an old one does not know the files that a new version brings. Then all that you have comes at that version:
+
+```sh
+curl -fsSO https://raw.githubusercontent.com/apcanario/toolkit/ui-v0.1.0/ui/take.py
+python3 take.py --tag ui-v0.1.0 --into lib
 ```
 
 - **An update** writes all files or none. Your version control shows which files are other ones. The markup in your page is yours, so no update touches it: when the markup of a part is another one, `take.py` says so. So commit `lib/` before you update, and look with `git diff lib/look/markup` what is new, often one class, and write that into your page. The [changelog](https://github.com/apcanario/toolkit/blob/main/CHANGELOG.md) says what else you must do.

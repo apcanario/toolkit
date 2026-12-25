@@ -4,7 +4,7 @@ import { FACES, FIELDS, LOOKS, carries, fromSeed, newSeed, read, said, seedOf, s
 import { effective, effects } from './effects.js';
 import { cellOf, drawn, faceRules, files, madeOf, pageOf, underCss, values, zip } from './pack.js';
 
-const $ = id => document.getElementById(id), data = JSON.parse($('data').textContent);
+const $ = id => document.getElementById(id), data = window.kitData ?? JSON.parse($('k-data').textContent);
 const make = (tag, props = {}, ...inside) => { const el = Object.assign(document.createElement(tag), props); el.append(...inside); return el; };
 const attrs = (el, all) => { for (const [k, v] of Object.entries(all)) el.setAttribute(k, v); return el; };
 const upper = word => word[0].toUpperCase() + word.slice(1);
@@ -13,6 +13,8 @@ const upper = word => word[0].toUpperCase() + word.slice(1);
 const packed = data.looks, waits = {};
 data.looks = {};
 const open = name => waits[name] ??= (async () => {
+  // in the documentation each look is a file of its own; in the page that is one file it is packed
+  if (!packed[name].pack) { const got = await fetch(`make/${name}.json`); if (!got.ok) throw new Error(got.status); data.looks[name] = await got.json(); return; }
   const bytes = Uint8Array.from(atob(packed[name].pack), c => c.charCodeAt(0));
   data.looks[name] = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
 })();
@@ -52,15 +54,15 @@ function settle() {
   past.push([settled, settledSeed]);
   if (past.length > 200) past.shift();
   [settled, settledSeed] = [now, seed];
-  $('undo').disabled = false;
+  $('k-undo').disabled = false;
   address();
 }
 /** The kit is `next`. A look that is still packed comes first; when somebody asks for another one meanwhile, that one counts. */
 async function become(next, done, from) {
   const turn = ++asked;
   if (!data.looks[next.look]) {
-    $('start').setAttribute('aria-busy', 'true');
-    try { await open(next.look); } catch { delete waits[next.look]; tell('This browser cannot unpack a look. It needs one from 2023 or newer.'); return; } finally { $('start').removeAttribute('aria-busy'); }
+    $('k-start').setAttribute('aria-busy', 'true');
+    try { await open(next.look); } catch { delete waits[next.look]; tell(packed[next.look].pack ? 'This browser cannot unpack a look. It needs one from 2023 or newer.' : 'The look did not come. Is the network there? Then choose it again.'); return; } finally { $('k-start').removeAttribute('aria-busy'); }
     if (turn !== asked) return;
   }
   kit = next; seed = from;
@@ -75,7 +77,7 @@ function undo() {
   asked++;
   [settled, settledSeed] = last;
   kit = read(settled); seed = settledSeed;
-  $('undo').disabled = !past.length;
+  $('k-undo').disabled = !past.length;
   draw(); address();
 }
 const link = () => `${location.href.split('#')[0]}#${write(kit)}`;
@@ -122,28 +124,28 @@ for (const box of document.querySelectorAll('[data-wheel]')) {
 for (const name of Object.keys(LOOKS)) {
   const dots = make('span', { className: 'dots' });
   for (const c of packed[name].dots) dots.append(attrs(make('i'), { style: `background:${c}` }));
-  $('start').append(attrs(make('button', { type: 'button', value: name }, dots, upper(name)), { 'data-el': 'item' }));
+  $('k-start').append(attrs(make('button', { type: 'button', value: name }, dots, upper(name)), { 'data-el': 'item' }));
 }
 // another look keeps the colour and the effects: so one sees the same kit in another drawing
 const KEPT = ['main', 'turn', 'ground', 'depth', 'light', 'height', 'shadow', 'strength', 'tilt', 'thick', 'lean', 'surface', 'blend', 'second', 'angle', 'edge', 'motion'];
-$('start').addEventListener('partchange', e => { e.preventDefault(); become(whole({ look: e.detail.value, ...Object.fromEntries(KEPT.map(f => [f, kit[f]])) }), true, seed); });
-$('again').addEventListener('click', () => become(start(kit.look), true, seed));
+$('k-start').addEventListener('partchange', e => { e.preventDefault(); become(whole({ look: e.detail.value, ...Object.fromEntries(KEPT.map(f => [f, kit[f]])) }), true, seed); });
+$('k-again').addEventListener('click', () => become(start(kit.look), true, seed));
 for (const input of document.querySelectorAll('[data-colour]')) { input.addEventListener('input', () => soon({ [input.dataset.colour]: input.value })); input.addEventListener('change', finish); }
-$('hex').addEventListener('input', e => { if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) soon({ main: e.target.value.trim() }); });
-$('hex').addEventListener('change', () => { const text = $('hex').value.trim(); finish(); $('hex').value = nowMain(); if (!/^#?[0-9a-f]{6}$/i.test(text)) tell('Write the colour as six digits, such as #1d3b2a, or use the picker.'); });
-$('turn').addEventListener('partchange', e => { document.body.dataset.show = e.detail.value; });
-$('undo').addEventListener('click', undo);
+$('k-hex').addEventListener('input', e => { if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) soon({ main: e.target.value.trim() }); });
+$('k-hex').addEventListener('change', () => { const text = $('k-hex').value.trim(); finish(); $('k-hex').value = nowMain(); if (!/^#?[0-9a-f]{6}$/i.test(text)) tell('Write the colour as six digits, such as #1d3b2a, or use the picker.'); });
+$('k-turn').addEventListener('partchange', e => { document.querySelector('.maker').dataset.show = e.detail.value; });
+$('k-undo').addEventListener('click', undo);
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.composedPath()[0].matches?.('input[type="text"], textarea')) { e.preventDefault(); undo(); } });
-$('surprise').addEventListener('click', () => { const word = newSeed(Math.random); become(fromSeed(word), true, word); });
-$('open').addEventListener('submit', e => {
+$('k-surprise').addEventListener('click', () => { const word = newSeed(Math.random); become(fromSeed(word), true, word); });
+$('k-open').addEventListener('submit', e => {
   e.preventDefault();
-  const text = $('text').value.trim(), next = read(text);
+  const text = $('k-text').value.trim(), next = read(text);
   if (!next) return tell('This is no seed and no address of a kit. A seed has five letters or digits, as k7f3q.');
   become(next, true, seedOf(text));
 });
 for (const button of document.querySelectorAll('[data-link]')) button.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(link()); tell('The address is copied. It holds the whole kit.'); $('sum').textContent = 'The address is copied.'; }
-  catch { $('take').close(); document.querySelector('[value="look"]').click(); $('text').value = link(); $('text').focus(); $('text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
+  try { await navigator.clipboard.writeText(link()); tell('The address is copied. It holds the whole kit.'); $('k-sum').textContent = 'The address is copied.'; }
+  catch { $('k-take').close(); document.querySelector('[value="look"]').click(); $('k-text').value = link(); $('k-text').focus(); $('k-text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
 });
 addEventListener('hashchange', () => {
   const next = read(location.hash);
@@ -151,11 +153,12 @@ addEventListener('hashchange', () => {
   else address();                                                         // also when it was none: the address is always that of the kit
 });
 // the link to the controls moves the focus and leaves the address
-document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('desk').focus(); });
+document.querySelector('.skip').setAttribute('href', '#k-desk');
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('k-desk').focus(); });
 
 // ---- one drawing of all ----
 let told = '';
-function tell(text, stay = true) { clearTimeout(timer); $('said').textContent = text; if (stay) timer = setTimeout(() => { $('said').textContent = told; }, 6000); }
+function tell(text, stay = true) { clearTimeout(timer); $('k-said').textContent = text; if (stay) timer = setTimeout(() => { $('k-said').textContent = told; }, 6000); }
 const nowMain = () => kit.main ? `#${kit.main}` : madeNow.four.light.accent;
 let madeNow;
 function draw() {
@@ -173,38 +176,38 @@ function draw() {
   for (const box of document.querySelectorAll('[data-range], [data-pick]')) box.hidden = !carries(kit.look, box.dataset.range ?? box.dataset.pick);
   for (const box of document.querySelectorAll('[data-if]')) box.hidden = !box.dataset.if.split(' ').some(f => !['none', 'flat'].includes(kit[f]));
   document.querySelector('[data-pick="face"] [value="eightbit"]').hidden = kit.look !== 'starter';
-  choose($('start'), kit.look);
-  write_($('line'), packed[kit.look].line);
-  $('main').value = nowMain(); $('second').value = `#${kit.second}`;
-  if (document.activeElement !== $('hex')) $('hex').value = nowMain();
-  $('seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('seed').textContent = `Seed ${seed}`;
+  choose($('k-start'), kit.look);
+  write_($('k-line'), packed[kit.look].line);
+  $('k-main').value = nowMain(); $('k-second').value = `#${kit.second}`;
+  if (document.activeElement !== $('k-hex')) $('k-hex').value = nowMain();
+  $('k-seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('k-seed').textContent = `Seed ${seed}`;
   told = said(kit, made).join(' ');
-  if ($('said').textContent !== told) tell(told, false);
+  if ($('k-said').textContent !== told) tell(told, false);
 }
 function choose(box, value) { for (const item of box.children) item.setAttribute('aria-checked', String(item.value === value)); sync(box); }
 
 // ---- take it ----
-const boxes = () => [...$('take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked).map(b => b.value);
-for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'instruments-list' : 'standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
+const boxes = () => [...$('k-take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked).map(b => b.value);
+for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'k-instruments-list' : 'k-standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
 function count() {
   const list = wanted(), all = madeOf(data, list).filter(p => p in data.parts), more = all.length - list.length;
-  $('zip').disabled = !list.length;
-  $('sum').textContent = list.length ? `${list.length} parts${more ? `, and ${more} that they need` : ''}` : 'Choose a part.';
+  $('k-zip').disabled = !list.length;
+  $('k-sum').textContent = list.length ? `${list.length} parts${more ? `, and ${more} that they need` : ''}` : 'Choose a part.';
 }
-$('take').addEventListener('change', count);
-$('take').addEventListener('click', e => { const which = e.target.closest('.plain[value]')?.getAttribute('value'); if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });
-$('zip').addEventListener('click', () => {
+$('k-take').addEventListener('change', count);
+$('k-take').addEventListener('click', e => { const which = e.target.closest('.plain[value]')?.getAttribute('value'); if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });
+$('k-zip').addEventListener('click', () => {
   const body = zip(files(data, kit, wanted()), 'my-kit'), url = URL.createObjectURL(new Blob([body], { type: 'application/zip' }));
   const a = make('a', { href: url, download: 'my-kit.zip' });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-  $('sum').textContent = `my-kit.zip, ${Math.round(body.length / 1024)} kB. Unpack it and open index.html.`;
+  $('k-sum').textContent = `my-kit.zip, ${Math.round(body.length / 1024)} kB. Unpack it and open index.html.`;
 });
 count();
 
 const first = read(location.hash), begin = first ?? start('starter');
 if (first) seed = settledSeed = seedOf(location.hash);
 settled = write(begin);
-mount(document);
+if (!globalThis[Symbol.for('toolkit.lib.roots')]?.has(document)) mount(document);   // the frame of the documentation did it already
 become(begin, false, seed).then(() => {
   if (location.hash) address();
   if (location.hash.length > 1 && !first) tell('The address had no kit in it. This is the starter.');

@@ -4,6 +4,14 @@ What is new for a person who uses the library, the newest version first. The for
 
 ## [Unreleased]
 
+### Added
+
+- **[Make your kit](docs/make-your-kit.html),** a page of the documentation: take one of the {{looks}} looks, change its colours, corners, lines, spaces and typeface, put effects on it, and download it with the parts that you choose. All of it happens in your browser. With no effect a kit has the rules of the look, one for one.
+
+### Changed
+
+- The page Install says to get `take.py` of the new version first when you update. The one of 0.1.0 does not bring `front.js` of the look `rstr`.
+
 ## [0.2.0] - 2026-12-25
 
 ### Added

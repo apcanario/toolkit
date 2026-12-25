@@ -12,12 +12,11 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
-sys.path.insert(0, str(UI))
-import take  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("make_build", UI / "make/build.py")          # two other scripts are named build.py too
 maker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(maker)
+take = maker.take
 
 
 def node(code: str, *args: str) -> str:
@@ -45,7 +44,7 @@ class Kit(unittest.TestCase):
             console.log(JSON.stringify(some.map(([look, s]) => { const parts = madeOf(data, s), all = files(data, start(look), s); return { css: unmark(drawing(data, data.looks[look], parts), false), names: [...all.keys()], look: Object.fromEntries([...all].filter(([n]) => /^look\\/(markup\\/|[\\w-]+\\.js)/.test(n)).map(([n, b]) => [n, Buffer.from(b).toString()])), imports: Buffer.from(all.get('look/look.css')).toString().match(/^@import .*$/gm), lib: Object.keys(JSON.parse(Buffer.from(all.get('lib/lock.json'))).files) }; })));"""
         (self.tmp / "some.json").write_text(json.dumps(some), "utf-8")
         got = json.loads(node(code, str(self.tmp / "data.json"), str(self.tmp / "some.json")))
-        source = maker.Drawn("HEAD")
+        source = maker.Drawn()
         self.addCleanup(source.tmp.cleanup)
         for (name, parts), ours in zip(some, got):
             with self.subTest(look=name, parts=parts):

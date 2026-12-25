@@ -259,7 +259,7 @@ export function files(data, kit, chosen) {
   const face = data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face];
   if (face) { put(`look/fonts/${face.licence[0]}`, face.licence[1]); for (const [, file, body] of face.files) put(`look/fonts/${file}`, bytesOf(body)); }
   for (const name of sorted(chosen.flatMap(p => data.parts[p].files))) { put(`lib/${name}`, data.lib[name]); hashes[name] = sha256(out.get(`lib/${name}`)); }
-  put('lib/lock.json', `${JSON.stringify({ repo: data.repo, path: data.path, commit: data.commit, files: hashes }, null, 2)}\n`);
+  put('lib/lock.json', `${JSON.stringify({ repo: data.repo, path: data.path, ...data.tag ? { tag: data.tag } : {}, commit: data.commit, files: hashes }, null, 2)}\n`);
   return out;
 }
 

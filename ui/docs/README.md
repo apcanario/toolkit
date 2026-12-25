@@ -30,6 +30,7 @@ A new part needs its contract, with its `group`. With no guide its page says tha
 
 - `build.py`: reads, makes the pages, writes. `blocks.py`: a page as blocks, with one printer for HTML and one for Markdown, so a page and its twin cannot differ.
 - `live.js` (before the board: its data, and where a look comes from), `page.js` (copy, search, the list of needs, the examples), `try.js` (in the page of an example), `site.css` (the frame).
+- **Make your kit** is the page of `ui/make/` in this frame: `kit_page()` writes it, `make/` (one file for each look) and `js/make.js`. Its own checks: `ui/make/README.md`. A pinned copy has it when `ui/make/`, `ui/product/` and `ui/take.py` are in the copy.
 - `check.py`: links, places, twins, `parts.json`, each line of each contract and guide. It reads the sources itself.
 
 ## A page by hand

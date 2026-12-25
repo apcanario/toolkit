@@ -1,6 +1,6 @@
 # ui/make: the page "Make your kit"
 
-A person starts from a real look, changes it, puts effects on it, sees the real parts by day and by night, and takes a zip that works.
+A page of the documentation (`ui/docs/build.py` takes it in), and one file for a private look at it. A person starts from a real look, changes it, puts effects on it, sees the real parts by day and by night, and takes a zip that works.
 
 ```
 python3 ui/make/build.py                                      # ui/make/out/make-your-kit.html: one file, no request, and out/data.json for the tools
@@ -16,6 +16,7 @@ node ui/make/speed.mjs                                        # a finger that dr
 | `kit.js` | what one can choose, what each look can carry (`LOOKS`), the seed, the address, the mixes of a surprise |
 | `colour.js` | the starter: four colours and each pair that is painted. A real look: `repaint()` |
 | `effects.js`, `tilt.js` | the effects as CSS; the one that needs a script |
+| `app.html`, `maker.css`, `maker.js` | the page itself. `page.html` holds it as one file, `ui/docs/build.py` as a page of the documentation |
 | `pack.js` | the CSS and the files of a kit, the zip |
 | `plates.json` | made by `plates.mjs` and `sweep.mjs --drawn`: which class paints a button or a tile, the least contrast of each look, the parts that need more height |
 | `measure.mjs` | contrast from pixels: a word against what is really behind it |

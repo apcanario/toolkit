@@ -127,7 +127,7 @@ test('what the browser paints can be read: at rest, near a hand and pressed', as
 
 test('each stop of the Tab key in the parts has a mark of 2 px', async ({ page }) => {
   await go(page, '#look=starter&main=802e52&corner=12');
-  await page.locator('#stage').focus();
+  await page.locator('#k-stage').focus();
   let seen = 0;
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press('Tab');
@@ -143,7 +143,7 @@ test('the link to the controls and a wrong address leave the kit in the address'
   await go(page, '#main=ff0000&corner=9');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#desk')).toBeFocused();
+  await expect(page.locator('#k-desk')).toBeFocused();
   expect(page.url()).toContain('main=ff0000');
   await page.evaluate(() => { location.hash = 'hello'; });
   await expect.poll(() => page.url()).toContain('corner=9');
@@ -163,9 +163,9 @@ test('a change shows in light and dark at once, Undo takes it back, and the addr
   await go(page);
   const before = await accent(page, 'light');
   await page.getByRole('tab', { name: 'Colour' }).click();
-  await page.locator('#hex').fill('#ffd400');
-  await page.locator('#hex').press('Tab');
-  await expect(page.locator('#said')).toContainText('By day your colour is #');
+  await page.locator('#k-hex').fill('#ffd400');
+  await page.locator('#k-hex').press('Tab');
+  await expect(page.locator('#k-said')).toContainText('By day your colour is #');
   const [light, dark] = [await accent(page, 'light'), await accent(page, 'dark')];
   expect(light).not.toBe(before);
   expect(dark).toBe('#ffd400');
@@ -190,8 +190,8 @@ test('a change shows in light and dark at once, Undo takes it back, and the addr
 test('a surprise has a seed, and the seed gives it again', async ({ page }) => {
   await go(page);
   await page.getByRole('button', { name: 'Surprise me' }).click();
-  await expect(page.locator('#seed')).toBeVisible();
-  const seed = (await page.locator('#seed').textContent())!.replace('Seed ', ''), kit = page.url().split('#')[1];
+  await expect(page.locator('#k-seed')).toBeVisible();
+  const seed = (await page.locator('#k-seed').textContent())!.replace('Seed ', ''), kit = page.url().split('#')[1];
   expect(kit).toBe(write(fromSeed(seed)));
   await page.getByRole('button', { name: 'Undo' }).click();
   await page.getByLabel('Or open a seed').fill(seed);
@@ -199,7 +199,7 @@ test('a surprise has a seed, and the seed gives it again', async ({ page }) => {
   await expect.poll(() => page.url().split('#')[1]).toBe(kit);
   await page.getByLabel('Or open a seed').fill('what is this');
   await page.getByRole('button', { name: 'Open', exact: true }).click();
-  await expect(page.locator('#said')).toContainText('no seed');
+  await expect(page.locator('#k-said')).toContainText('no seed');
 });
 
 for (const [look, mode, more] of [['starter', 'light', 'shadow=hard'], ['esc', 'dark', 'depth=floating&tilt=6'], ['academy', 'light', 'surface=paper&main=1f6feb'], ['rstr', 'dark', 'thick=5&face=saira']]) test(`the zip opens from the disk and its parts work: ${look}, ${mode}`, async ({ page }) => {
@@ -227,6 +227,67 @@ for (const [look, mode, more] of [['starter', 'light', 'shadow=hard'], ['esc', '
   await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' });
   await expect(field).toHaveAttribute('data-hit');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});
+
+test('the download looks as the preview did: each part, pixel by pixel', async ({ page, browser }) => {
+  const eye = await browser.newPage();
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await go(page, '#look=esc&main=c2410c&corner=8&space=125&face=garamond&shadow=soft&surface=gloss&motion=still');
+  await page.evaluate(() => document.fonts.ready);
+  await page.addStyleTag({ content: '#k-stage { background: #888 !important; }' });
+  const pictures: Record<string, string> = {}, at = page.locator('[data-of="dark"] [data-cell]');
+  let wide = 0;
+  const quiet = (p: Page) => p.evaluate(() => { for (const a of document.getAnimations()) a.cancel(); });
+  for (const form of ['button', 'choice', 'card', 'tabs', 'field', 'slider', 'checkbox']) { const cell = at.and(page.locator(`[data-cell="${form}"]`)); await cell.scrollIntoViewIfNeeded(); await quiet(page); wide = (await cell.boundingBox())!.width; pictures[form] = (await cell.screenshot({ animations: 'disabled' })).toString('base64'); }
+  await page.getByRole('button', { name: 'Take it' }).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take the zip' }).click()]);
+  await download.saveAs(join(tmp, 'same.zip'));
+  execFileSync('python3', ['-m', 'zipfile', '-e', join(tmp, 'same.zip'), join(tmp, 'same')]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(pathToFileURL(join(tmp, 'same/my-kit/index.html')).href);
+  await page.addStyleTag({ content: `main { display: block !important; width: ${wide}px; margin: 0 !important; padding: 40px !important; box-sizing: content-box; } section { margin-bottom: 40px; } h2 { height: 20px; }` });
+  await page.evaluate(() => document.fonts.ready);
+  for (const [form, before] of Object.entries(pictures)) {
+    const cell = page.locator(`[data-cell="${form}"]`);
+    await cell.scrollIntoViewIfNeeded(); await quiet(page);
+    const now = (await cell.screenshot({ animations: 'disabled' })).toString('base64');
+    const other = await eye.evaluate(async two => {
+      const [a, b] = await Promise.all(two.map(async d => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); }));
+      if (Math.abs(a.width - b.width) > 1 || Math.abs(a.height - b.height) > 1) return `${a.width} x ${a.height}, not ${b.width} x ${b.height}`;
+      let n = 0;
+      for (let y = 3; y < Math.min(a.height, b.height) - 3; y++) for (let x = 3; x < Math.min(a.width, b.width) - 3; x++) { const i = (y * a.width + x) * 4, j = (y * b.width + x) * 4; if (Math.abs(a.data[i] - b.data[j]) + Math.abs(a.data[i + 1] - b.data[j + 1]) + Math.abs(a.data[i + 2] - b.data[j + 2]) > 60) n++; }
+      return n / a.width / a.height;
+    }, [before, now]);
+    expect(other, form).toBeLessThan(.004);
+  }
+  await eye.close();
+});
+
+test('it is a page of the documentation: in the menu, a look comes when it is chosen, and the download works there', async ({ page }) => {
+  const site = join(tmp, 'site'), types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
+  execFileSync('python3', [join(MAKE, '../docs/build.py'), site]);
+  const asked: string[] = [], server = createServer((q, r) => { const file = q.url!.split('?')[0].slice(8); asked.push(file); try { const body = readFileSync(join(site, file)); r.writeHead(200, { 'content-type': types[extname(file)] ?? 'text/plain' }).end(body); } catch { r.writeHead(404).end(); } });
+  await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
+  const at = `http://127.0.0.1:${(server.address() as { port: number }).port}/folder/`;
+  page.removeAllListeners('request');
+  page.on('request', r => { if (!r.url().startsWith(at) && !/^(data|blob):/.test(r.url())) noise.push(r.url()); });
+  try {
+    await page.goto(`${at}index.html`);
+    await page.getByRole('link', { name: 'Make your kit' }).first().click();
+    await page.waitForSelector('html[data-ready]');
+    expect(asked.filter(f => /^make\/\w+\.json$/.test(f))).toEqual(['make/starter.json']);
+    await page.getByRole('radio', { name: 'Ram' }).click();
+    await expect.poll(() => page.url()).toContain('#look=ram');
+    expect(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])).toEqual([0, 0]);
+    await page.getByRole('button', { name: 'Take it' }).click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take the zip' }).click()]);
+    await download.saveAs(join(tmp, 'docs.zip'));
+    execFileSync('python3', ['-m', 'zipfile', '-e', join(tmp, 'docs.zip'), join(tmp, 'docs')]);
+    execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), '--check', join(tmp, 'docs/my-kit/lib')]);
+    await page.keyboard.press('Escape');
+    await page.getByRole('link', { name: 'armory' }).click();
+    await expect(page).toHaveURL(`${at}index.html`);
+  } finally { server.close(); }
 });
 
 test('a card leans to the pointer, not while a slider is dragged, and not for a person who wants less motion', async ({ page }) => {

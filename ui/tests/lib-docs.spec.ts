@@ -400,7 +400,7 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]
 });
 
 // a test for each page: the site grows with each part, and all pages in one test ran out of its time
-for (const scheme of ['light', 'dark'] as const) for (const path of [...PAGES, 'parts/tabs', 'parts/handpan', 'parts/button']) test(`axe finds nothing, ${scheme}: ${path}`, async ({ page }) => {
+for (const scheme of ['light', 'dark'] as const) for (const path of [...PAGES, 'make-your-kit', 'parts/tabs', 'parts/handpan', 'parts/button']) test(`axe finds nothing, ${scheme}: ${path}`, async ({ page }) => {
   await page.emulateMedia({ colorScheme: scheme });
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
