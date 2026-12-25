@@ -8,6 +8,12 @@
 - Then the slow apps, with `apps.md`: wado-ryu `cases`, groovebox `pages` and `play`, rstr `app`.
 - Not seen: a real app with this gate, a private repo (two cores), Windows, the drift page with real runs of the apps.
 
+**A test of the board that is red by chance, on `main` too (2026-12-25, found in GATE-5):** `ui/tests/board-tiles.spec.ts`, "while the board draws the other looks on a copy, the page does not change".
+- 2 red in about 200 runs on a clean clone of `main` (748f7b59) with the setting of the test, 1 on GitHub. A busy processor is not the cause: 64 runs under load, none red.
+- **The cause:** the page with the copy over it and the page without it are painted differently. Hide the copy, show it and hide it again, and the two pictures differ in all of 40 green runs too: about 12,000 of 1.3 million pixels, up to 176 of them by more than 2 of 255 steps, at most 29. It is the grain of the page's own gradients and some edges. The test is green when Chromium has not painted the page again before its second picture, and red when it has.
+- Tried: another moment to hold the page. At its first to sixth frame request it is red more often; at the eighth, as now, it is rare and not gone. A tolerance would ask for less, so the test is as it was.
+- A row in `ui/`: the copy in `warm()` of `ui/gallery/board.js` must not change how the page is painted. Then the test asks after a repaint, and its green says what its name says.
+
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.
 - After new CSS build `ui/docs/data/browsers.json` again (the head of `ui/docs/browsers.mjs` says how): the units of `ui` only note an old table and stay green, so it was old on the branch of DOCS-FIX.
