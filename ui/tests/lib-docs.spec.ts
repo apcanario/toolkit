@@ -276,6 +276,9 @@ test('a part with no script of its own: the button copies a whole page there too
     await expect.poll(() => page.evaluate(() => (window as any).copied ?? ''), part).toMatch(new RegExp(`^<!doctype html>[^]*data-part="${part}"[^]*</html>`));
   }
 });
+test('the example of the drawer says what is true at each width', async ({ page }) => {
+  for (const width of [390, 900]) { await page.setViewportSize({ width, height: 700 }); await page.goto(`${SITE}try/drawer.manual.html`); await expect(page.locator('main')).not.toContainText('Make the window narrow'); await expect(page.getByRole('button', { name: 'Open contents' })).toBeVisible({ visible: width < 700 }); }
+});
 test('the list of needs gets shorter with the words of a person', async ({ page }) => {
   await page.goto(`${SITE}which.html`);
   const seen = () => page.locator('.needs:visible h3').allTextContents(), all = await seen();
