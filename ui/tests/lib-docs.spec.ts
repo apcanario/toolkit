@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
 
@@ -39,7 +39,9 @@ test.afterEach(() => { expect({ noise, hosts }).toEqual({ noise: [], hosts: [] }
 /** What stands on the page of a part: for each thing that is live, does it have its part, dressed by the look? A strip is a low part, and its tile is low. */
 const live = (page: Page) => page.evaluate(() => [...document.querySelectorAll('#grid:not([hidden]), #played')].flatMap(host => {
   const roots = host.id === 'grid' ? [host.shadowRoot!] : [...host.shadowRoot!.children].map(item => item.firstElementChild!.shadowRoot!);
-  return roots.map(root => { const cell = root.querySelector('[data-cell]')!, part = cell.querySelector('[data-part]'); return { cell: (cell as HTMLElement).dataset.cell, part: !!part, dressed: !!cell.querySelector('[data-el][class]:not([class=""])'), box: cell.getBoundingClientRect().height > (part?.getAttribute('data-part') === 'strip' ? 60 : 100) }; });
+  // the look gave its elements a class, and the page has rules for it
+  const styled = (root: ShadowRoot, cell: Element) => { const css = [...root.adoptedStyleSheets, ...root.styleSheets].flatMap(sheet => [...sheet.cssRules].map(rule => rule.cssText)).join(' '), names = [...cell.querySelectorAll('[data-el][class]')].flatMap(el => [...el.classList]); return names.length > 0 && names.filter(name => css.includes(`.${name}`)).length * 2 > names.length; };
+  return roots.map(root => { const cell = root.querySelector('[data-cell]')!, part = cell.querySelector('[data-part]'); return { cell: (cell as HTMLElement).dataset.cell, part: !!part, dressed: styled(root, cell), box: cell.getBoundingClientRect().height > (part?.getAttribute('data-part') === 'strip' ? 60 : 100) }; });
 }));
 const mounted = (page: Page) => page.evaluate(() => (globalThis as any)[Symbol.for('toolkit.lib.roots')].size);
 const chip = (page: Page, look: string) => page.locator(`#themes [value="${look}"]`);
@@ -87,13 +89,26 @@ test.describe('a phone', () => {
   });
 });
 
+// ---- what a hand does with each part that no board has, and what it sees then
+const PLAYS: Record<string, (tile: Locator, page: Page) => Promise<unknown>> = {
+  contents: async tile => { await tile.getByRole('link', { name: 'The river' }).click(); await expect(tile.getByRole('link', { name: 'The river' })).toHaveAttribute('aria-current', 'true'); await tile.getByRole('link', { name: 'The city' }).click(); await expect(tile.getByRole('link', { name: 'The city' })).toHaveAttribute('aria-current', 'true'); },
+  reader: async tile => { await tile.getByRole('link', { name: 'Next: the river' }).click(); await expect(tile.getByRole('heading', { name: 'The river' })).toBeVisible(); await expect(tile.getByRole('heading', { name: 'The land' })).toBeHidden(); },
+  drawer: async tile => { await tile.getByRole('button', { name: 'Contents' }).click(); const drawer = tile.locator('[data-part="drawer"]'); await expect(drawer).toHaveAttribute('data-open'); await expect(tile.getByRole('link', { name: 'Hills' })).toBeInViewport(); await expect.poll(async () => { const [a, b] = [(await drawer.boundingBox())!, (await tile.boundingBox())!]; return a.x >= b.x - 1 && a.y >= b.y - 1 && a.y + a.height <= b.y + b.height + 1; }, 'it is in the tile').toBe(true); await tile.getByRole('button', { name: 'Close' }).click(); await expect(drawer).not.toHaveAttribute('data-open'); },
+  continue: async tile => { await tile.getByRole('link', { name: /Continue/ }).click(); await expect(tile.getByRole('link', { name: /Begin/ })).toBeFocused(); await tile.getByRole('link', { name: /Begin/ }).click(); await expect(tile.getByRole('link', { name: /Continue/ })).toBeVisible(); },
+  wide: async tile => { const way = tile.locator('[data-part="wide"]'); await way.evaluate(e => { e.scrollLeft = 1e4; }); expect(await way.evaluate(e => e.scrollLeft)).toBeGreaterThan(40); },
+  copy: async tile => { await tile.getByRole('button').click(); await expect(tile.locator('[data-el="said"]')).not.toBeEmpty(); },
+  theme: async (tile, page) => { const on = page.locator('#mode'), was = await on.getAttribute('aria-pressed'); await tile.getByRole('button').click(); await expect(on).not.toHaveAttribute('aria-pressed', was!); expect(await page.locator('html').getAttribute('data-theme')).toBeNull(); },
+  questions: async tile => { await tile.locator('summary').first().click(); await expect(tile.getByText('The third.')).toBeVisible(); },
+  tiles: async tile => { await tile.getByRole('button', { name: 'Tent' }).click(); await expect(tile.getByRole('heading', { name: 'Tent' })).toBeVisible(); await expect(tile.getByRole('heading', { name: 'Stove' })).toBeHidden(); },
+  gallery: async tile => { const large = tile.locator('[data-el="picture"]').first(), was = await large.getAttribute('src'); await tile.locator('[data-part="choice"] button').nth(1).click(); await expect(large).not.toHaveAttribute('src', was!); await large.click(); },
+};
 // ---- each part ---------------------------------------------------------------------------------------------------------------------------
 for (const one of PARTS) {
   const guide = guideOf(one);
   test(`${one.part}: live in each look, by day and by night, and nothing of the page moves`, async ({ page }) => {
     test.slow();
     await page.goto(`${SITE}parts/${one.part}.html`);
-    if (!await page.locator('#live').count()) test.skip(true, 'no board has it yet');
+    if (!await page.locator('#live').count()) { expect(Object.keys(PLAYS)).not.toContain(one.part); test.skip(true, 'no board has it yet'); }
     await page.locator('#live').scrollIntoViewIfNeeded();
     // one form of the part at a time on a phone: each comes by its name
     for (const form of await page.locator('.forms button').all()) {
@@ -112,17 +127,28 @@ for (const one of PARTS) {
     }
     const place = () => page.evaluate(() => { const r = (s: string) => { const b = document.querySelector(s)!.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); }; return [r('#bar'), r('h1'), r('#use-it-when, #the-markup')]; });
     let was: number[][] | undefined;
+    // the words and the pictures are of the app: no look takes one away
+    const app = () => page.evaluate(() => { const cell = document.querySelector('#grid:not([hidden])')?.shadowRoot!.querySelector('[data-cell]'); return cell ? [...cell.querySelectorAll('[data-own]')].map(el => el.localName === 'img' ? 'img' : el.textContent) : []; }), had = await app();
     for (const look of LOOKS) {
       await chip(page, look).click();
       await expect(chip(page, look)).toHaveAttribute('aria-checked', 'true');
       for (let i = 0; i < 2; i++) {
         await page.locator('#mode').click();
         await expect.poll(() => live(page).then(all => all.length > 0 && all.every(c => c.part && c.dressed && c.box)), { message: `${one.part} in ${look}` }).toBe(true);
+        expect(await app(), `${look}: the words and the pictures`).toEqual(had);
         was ??= await place();
         expect(await place(), `${look}: the frame stays where it is`).toEqual(was);
       }
     }
     expect(await mounted(page), 'the library is on it').toBeGreaterThan(1);
+  });
+
+  // ---- the ten that no board has play in their tile
+  if (one.part in PLAYS) test(`${one.part}: the live one plays in its tile, and the page stays`, async ({ page }) => {
+    await page.goto(`${SITE}parts/${one.part}.html`); await page.locator('#grid').scrollIntoViewIfNeeded(); await drawnAfter(page, 300);
+    const from = await page.evaluate(() => [scrollY, location.hash]);
+    await PLAYS[one.part](page.locator('#grid'), page);
+    expect(await page.evaluate(() => [scrollY, location.hash])).toEqual(from);
   });
 
   if (guide) test(`${one.part}: each example runs beside its code, and the button copies it`, async ({ page, context, browserName }) => {
@@ -233,6 +259,39 @@ test('the search finds each part by its name and by each need of its guide', asy
   await expect(page).toHaveURL(/parts\/handpan\.html/);
 });
 
+test('the search knows the names that other kits and people have for a part', async ({ page }) => {
+  await page.goto(SITE); await page.locator('.thumb').getByText('Search').click();
+  const missed: string[] = [];
+  for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'sheet'], ['dialog', 'sheet'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pager'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'search'], ['segmented control', 'choice'], ['knob', 'dial']]) {
+    await page.locator('#query').fill(word); await expect(page.locator('#count')).not.toHaveText('');
+    if (!(await page.locator('#results a').evaluateAll(all => all.slice(0, 3).map(a => a.getAttribute('href')))).some(to => to?.endsWith(`parts/${part}.html`))) missed.push(`${word}: ${part}`);
+  }
+  expect(missed).toEqual([]);
+});
+test('an example that brings something into view itself still moves the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 }); await page.goto(`${SITE}parts/tiles.html`);
+  const frame = page.locator('iframe[src$="tiles.shop.html"]'), tile = frame.contentFrame().locator('[data-el="tile"]').nth(1);
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await tile.waitFor(); await drawnAfter(page, 400);
+  // open and closed again: the frame has its full height from here on
+  const high = () => frame.evaluate(f => f.getBoundingClientRect().height), was = await high();
+  await tile.evaluate((e: HTMLElement) => e.click()); await expect.poll(high).toBeGreaterThan(was); await drawnAfter(page, 600); await tile.evaluate((e: HTMLElement) => e.click()); await drawnAfter(page, 300);
+  // the tile stands at the lower edge of the window
+  await tile.evaluate((e: HTMLElement) => { const at = frameElement!.getBoundingClientRect().top + e.getBoundingClientRect().top; parent.scrollBy({ top: at - parent.innerHeight + 60, behavior: 'instant' }); }); await drawnAfter(page, 100);
+  const from = await page.evaluate(() => scrollY); await tile.evaluate((e: HTMLElement) => e.click());
+  await expect.poll(() => frame.contentFrame().locator('[data-el="panel"]:not([hidden])').evaluate(e => { const at = frameElement!.getBoundingClientRect().top; return at + e.getBoundingClientRect().bottom <= parent.innerHeight + 1; }), 'the panel is in view').toBe(true);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(from);
+});
+test('a part with no script of its own: the button copies a whole page there too', async ({ page }) => {
+  for (const part of ['row', 'questions']) {
+    await page.goto(`${SITE}parts/${part}.html`);
+    await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); });
+    await page.locator('.copy.first').click();
+    await expect.poll(() => page.evaluate(() => (window as any).copied ?? ''), part).toMatch(new RegExp(`^<!doctype html>[^]*data-part="${part}"[^]*</html>`));
+  }
+});
+test('the example of the drawer says what is true at each width', async ({ page }) => {
+  for (const width of [390, 900]) { await page.setViewportSize({ width, height: 700 }); await page.goto(`${SITE}try/drawer.manual.html`); await expect(page.locator('main')).not.toContainText('Make the window narrow'); await expect(page.getByRole('button', { name: 'Open contents' })).toBeVisible({ visible: width < 700 }); }
+});
 test('the list of needs gets shorter with the words of a person', async ({ page }) => {
   await page.goto(`${SITE}which.html`);
   const seen = () => page.locator('.needs:visible h3').allTextContents(), all = await seen();
@@ -333,6 +392,32 @@ for (const scheme of ['light', 'dark'] as const) test(`axe finds nothing, ${sche
   await page.locator('#query').fill('tabs');
   await expect(page.locator('#results a').first()).toBeVisible();
   expect(await axe(page), 'the search').toEqual([]);
+});
+
+// ---- an example is a guest in the page ----
+test('an example keeps what it stores under names of its own, in the page of its part and alone', async ({ page }) => {
+  await page.goto(SITE); await page.evaluate(() => { localStorage.clear(); for (const key of ['theme', 'last', 'text']) localStorage.setItem(key, 'of the site'); });
+  const of = () => page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+  for (const [file, use, seen] of [
+    ['theme.kept', async () => page.locator('#mode').click(), async () => page.locator('html').getAttribute('data-theme')],
+    ['continue.course', async () => page.getByRole('link', { name: '2 The river' }).first().click(), async () => page.locator('[data-el="words"]').textContent()],
+    ['reader.three-steps', async () => page.getByRole('link', { name: 'Next: the river' }).click(), async () => page.locator('[data-el="number"]').first().textContent()],
+  ] as const) {
+    await page.goto(`${SITE}try/${file}.html`); await use(); await expect.poll(async () => Object.keys(await of()).length, file).toBeGreaterThan(3);
+    const now = await seen(), kept = await of();
+    expect([kept.theme, kept.last, kept.text], file).toEqual(['of the site', 'of the site', 'of the site']);
+    await page.goto(`${SITE}try/${file}.html`); await expect.poll(seen, `${file}: it finds its own again`).toBe(now);
+    await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (!['theme', 'last', 'text'].includes(key)) delete localStorage[key]; });
+  }
+});
+for (const [part, file, name] of [['contents', 'contents.on-this-page', 'Draw it'], ['reader', 'reader.three-steps', 'Next: the river'], ['continue', 'continue.course', '2 The river']] as const) test(`a link in the example of ${part} does not move the page round it`, async ({ page }) => {
+  await page.goto(`${SITE}parts/${part}.html`);
+  const frame = page.locator(`iframe[src$="${file}.html"]`), link = frame.contentFrame().getByRole('link', { name, exact: true }).last();
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await link.waitFor(); await drawnAfter(page, 400);
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await drawnAfter(page, 100);
+  await link.evaluate((a: HTMLElement) => { const top = parent as any; top.moved = 0; top.from = top.scrollY; a.click(); const look = () => { top.moved = Math.max(top.moved, Math.abs(top.scrollY - top.from)); requestAnimationFrame(look); }; requestAnimationFrame(look); }); // the last word of each frame before it is drawn
+  await drawnAfter(page, 400);
+  expect(await page.evaluate(() => (window as any).moved), 'px, in any frame that was drawn').toBeLessThanOrEqual(1);
 });
 
 // ---- what it costs ---------------------------------------------------------------------------------------------------------------------------

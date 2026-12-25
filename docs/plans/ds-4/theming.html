@@ -435,7 +435,7 @@ font: 400 var(--normal)/1.4 var(--face); color: var(--text); background: var(--g
 .grid button { display: flex; align-items: center; gap: calc(1.5 * var(--unit)); width: 100%; min-height: 44px; padding: 0 calc(3 * var(--unit)); font-weight: var(--strong); text-align: start; } .grid [data-number] button { flex-direction: row-reverse; }
 .grid button::after { content: &quot;&quot;; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .7; }
 .grid [aria-sort] button::after { width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 1; } .grid [aria-sort=&quot;descending&quot;] button::after { rotate: 180deg; } .grid [aria-sort] button { color: var(--accent); }
-.grid button:active { background: color-mix(in srgb, var(--text) 20%, var(--ground)); } .grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; } @media (hover: hover) { .grid button:hover:not(:active) { background: var(--wash); } }&lt;/style&gt;&lt;div data-grid&gt;&lt;div data-item=&quot;button&quot;&gt;&lt;div data-cell=&quot;button&quot;&gt;
+.grid button:active { background: color-mix(in srgb, var(--text) 20%, var(--ground)); } .grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; } @media (hover: hover) { .grid button:hover:not(:active) { background: var(--wash); } }&lt;/style&gt;&lt;style data-begin&gt;:host, *, *::before, *::after { transition: none !important; }&lt;/style&gt;&lt;div data-grid&gt;&lt;div data-item=&quot;button&quot;&gt;&lt;div data-cell=&quot;button&quot;&gt;
 
 
 &lt;div class=&quot;tile&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;button type=&quot;button&quot; data-part=&quot;button&quot; data-el=&quot;button&quot; class=&quot;key first&quot;&gt;Start&lt;/button&gt;&lt;button type=&quot;button&quot; data-part=&quot;button&quot; data-el=&quot;button&quot; aria-pressed=&quot;true&quot; class=&quot;key on&quot;&gt;Repeat&lt;/button&gt;&lt;button type=&quot;button&quot; data-part=&quot;button&quot; data-el=&quot;button&quot; disabled class=&quot;key&quot;&gt;Later&lt;/button&gt;&lt;button type=&quot;button&quot; data-part=&quot;button&quot; data-el=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Play&quot; class=&quot;key icon on&quot;&gt;&lt;i class=&quot;play&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;slot name=&quot;button&quot;&gt;&lt;/slot&gt;&lt;/div&gt;&lt;div data-item=&quot;choice&quot;&gt;&lt;div data-cell=&quot;choice&quot;&gt;
@@ -692,7 +692,7 @@ font: 400 var(--normal)/1.4 var(--face); color: var(--text); background: var(--g
 .grid button { display: flex; align-items: center; gap: calc(1.5 * var(--unit)); width: 100%; min-height: 44px; padding: 0 calc(3 * var(--unit)); font-weight: var(--strong); text-align: start; } .grid [data-number] button { flex-direction: row-reverse; }
 .grid button::after { content: &quot;&quot;; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .7; }
 .grid [aria-sort] button::after { width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 1; } .grid [aria-sort=&quot;descending&quot;] button::after { rotate: 180deg; } .grid [aria-sort] button { color: var(--accent); }
-.grid button:active { background: color-mix(in srgb, var(--text) 20%, var(--ground)); } .grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; } @media (hover: hover) { .grid button:hover:not(:active) { background: var(--wash); } }&lt;/style&gt;&lt;div data-form&gt;&lt;div data-item=&quot;text-field&quot;&gt;&lt;div data-cell=&quot;text-field&quot;&gt;
+.grid button:active { background: color-mix(in srgb, var(--text) 20%, var(--ground)); } .grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; } @media (hover: hover) { .grid button:hover:not(:active) { background: var(--wash); } }&lt;/style&gt;&lt;style data-begin&gt;:host, *, *::before, *::after { transition: none !important; }&lt;/style&gt;&lt;div data-form&gt;&lt;div data-item=&quot;text-field&quot;&gt;&lt;div data-cell=&quot;text-field&quot;&gt;
 
 &lt;div class=&quot;tile form&quot;&gt;&lt;div data-part=&quot;field&quot; data-el=&quot;field&quot; class=&quot;field&quot;&gt;&lt;label data-el=&quot;label&quot; for=&quot;name&quot;&gt;Name&lt;/label&gt;&lt;input data-el=&quot;input&quot; id=&quot;name&quot; type=&quot;text&quot; value=&quot;Slow water&quot; autocomplete=&quot;off&quot; class=&quot;text&quot;&gt;&lt;/div&gt;&lt;div data-part=&quot;field&quot; data-el=&quot;field&quot; class=&quot;field&quot;&gt;&lt;label data-el=&quot;label&quot; for=&quot;place&quot;&gt;Place&lt;/label&gt;&lt;input data-el=&quot;input&quot; id=&quot;place&quot; type=&quot;text&quot; placeholder=&quot;Town or beach&quot; autocomplete=&quot;off&quot; class=&quot;text&quot;&gt;&lt;/div&gt;&lt;div data-part=&quot;field&quot; data-el=&quot;field&quot; class=&quot;field&quot;&gt;&lt;label data-el=&quot;label&quot; for=&quot;mail&quot;&gt;Email&lt;/label&gt;&lt;input data-el=&quot;input&quot; id=&quot;mail&quot; type=&quot;email&quot; value=&quot;slow water&quot; aria-invalid=&quot;true&quot; autocomplete=&quot;off&quot; class=&quot;text&quot;&gt;&lt;p data-el=&quot;error&quot; class=&quot;wrong&quot;&gt;Write an address with an @.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;slot name=&quot;text-field&quot;&gt;&lt;/slot&gt;&lt;/div&gt;&lt;div data-item=&quot;typed-fields&quot;&gt;&lt;div data-cell=&quot;typed-fields&quot;&gt;
 
@@ -941,14 +941,14 @@ function noThrow(part, what, side = false) {
   const placesAt = el =&gt; places.filter(o =&gt; el.closest(o.what)), isMany = e =&gt; e.touches.length &gt; 1;
   const move = e =&gt; {
     const two = isMany(e);
-    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: it is to the side now, one of two that may not zoom (shut)
+    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: one of two that may not zoom (shut), to the side or not yet up or down
     // One finger alone may tremble by 5 px in a tap. With a second one the first px counts: when that is let through, the browser asks no more
     for (const t of e.changedTouches) {
       const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
       if (!at || Math.hypot(x, y) &lt;= (at.many || two ? 0 : 5)) continue;
       at.far = true;
       const lead = Math.abs(x) - Math.abs(y);
-      if (two) at.pair = at.shut &amp;&amp; (lead &gt; 0 || at.pair &amp;&amp; lead &gt; -5); else if (lead &gt; 0) at.side = true;
+      if (two) at.pair = at.shut &amp;&amp; (lead &gt; 0 || at.pair !== false &amp;&amp; lead &gt; -5); else if (lead &gt; 0) at.side = true;
     }
     if (!e.cancelable || e.defaultPrevented) return;
     const goes = side =&gt; [...e.changedTouches].some(t =&gt; { const at = from.get(t.identifier) ?? { far: true, side: true }; return side ? two ? at.pair : at.side : at.far; });
@@ -6702,7 +6702,7 @@ const near = name =&gt; { if (fronts[name]) load(name).then(() =&gt; warm([name]
 // ---- the cells
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
-const outer = (root, places) =&gt; [root, ...places].flatMap(at =&gt; [...at.children]).filter(el =&gt; !el.dataset.el &amp;&amp; !el.parentElement?.matches(&#x27;select, table&#x27;)); // the options and the rows are the app&#x27;s: no look stamps them
+const outer = (root, places) =&gt; [root, ...places].flatMap(at =&gt; [...at.children]).filter(el =&gt; !el.dataset.el &amp;&amp; !el.parentElement?.matches(&#x27;select, table&#x27;) &amp;&amp; !(&#x27;own&#x27; in el.dataset)); // the options and the rows are the app&#x27;s, and what says so (data-own): no look stamps them
 const cellsOf = root =&gt; [...root.querySelectorAll(&#x27;[data-cell]&#x27;)].map(cell =&gt; {
   const live = {};
   for (const el of cell.querySelectorAll(&#x27;[data-el]&#x27;)) (live[el.dataset.el] ??= []).push(el);
@@ -6889,6 +6889,9 @@ const here = names.filter(name =&gt; fronts[name].sheet);
 Promise.all(here.map(faces)).then(() =&gt; warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
 load(dressed).then(() =&gt; { if (now.theme === dressed &amp;&amp; still.isConnected &amp;&amp; fronts[dressed].own) { scripts.get(grid)?.(); scripts.set(grid, starts(grid, dressed)); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () =&gt; {});
+// the page stands: from here on the look moves (BEGIN in board_build.py). The size is asked for first: with it the browser has worked out the styles that the scripts changed
+function begun() { requestAnimationFrame(() =&gt; requestAnimationFrame(() =&gt; { for (const id of [&#x27;grid&#x27;, &#x27;form&#x27;]) { const root = document.getElementById(id)?.shadowRoot; if (root?.host.getBoundingClientRect()) root.querySelector(&#x27;[data-begin]&#x27;)?.remove(); } })); }
+if (document.readyState === &#x27;complete&#x27;) begun(); else addEventListener(&#x27;load&#x27;, begun, { once: true });
 return { asked, hosts, starts, instruments, load, cellsOf, dress, sheets, worn, draws, invented, wear, settled, atOnce, lock, now, after, address, stay, want };
 })();
 const $board_form = (() =&gt; {
@@ -7432,6 +7435,8 @@ const section = document.getElementById(&#x27;instruments&#x27;), host = documen
 Object.assign(KINDS, book.KINDS);
 const reads = name =&gt; name in book.KINDS;
 const names = Object.keys(instruments.bare).filter(name =&gt; KINDS[name]), root = host?.attachShadow({ mode: &#x27;open&#x27; }), boxes = {};
+// the board stands in a page that scrolls: a swipe that begins on these two is of the page
+for (const name of [&#x27;radar&#x27;, &#x27;bloom&#x27;]) if (instruments.bare[name]) instruments.bare[name] = instruments.bare[name].replace(&#x27;data-part=&#x27;, &#x27;data-swipe=&quot;page&quot; data-part=&#x27;);
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 const draw = (cell, look) =&gt; {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector(&#x27;[data-part]&#x27;), kind = KINDS[name];

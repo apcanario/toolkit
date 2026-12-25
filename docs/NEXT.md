@@ -5,6 +5,10 @@
 - **shomen-sports** takes its parts again: `take.py --into lib`, then `tools/inline-assets.py`. Tried on a copy: `parts-test.py` and `motion-test.py` are green, the page has 156.9 kB of gzip and had 158.6. Drawer, contents and disclosure can come after that; none was tried in its page.
 - **ram, and each app that imports `noThrow` from `core.js` itself:** `take.py strokes`, and the import is from `strokes.js`. Without it the page stops with an error at the load. Which apps do that was not looked at: their repos were not open here.
 - rdr has its own `radar.js` and `bloom.js`: here one import line of each is another one (`ui/test_radar.py`).
+- **The portfolio** takes the board and the documentation again. An app with `contents` takes it again.
+- Pedro looks at `docs/plans/lib-keys/minimal-sheet.jpg`: is half of the tile of sheet and toast too empty in minimal?
+- The parts of a form and the other parts beside the board have no live part in the documentation yet: a line in `SHEETS` (`ui/docs/build.py`) for each, when its styles are in one file of the look.
+- A phone with Safari: do two fingers that go up slowly on a place with `touch-action: pan-y` still scroll the page?
 - Open: `find-all.js`, `finder.js`, `picture-dictionary.js` and `facets.js` call `checkVisibility()` too, so in Safari before 17.4 they stop with an error. `isSeen()` is there for them; finder asks for more than it says.
 - Open: an open drawer with `data-behind` that is taken out of the page leaves that page `inert`. The app calls `shut()` first; the guide says it.
 - Not known: if a touch screen reader (VoiceOver, TalkBack) counts as a finger for "Whole text". Then its focus is lost there as it was in learning.

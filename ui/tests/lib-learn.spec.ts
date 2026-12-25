@@ -169,9 +169,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
 
   test('reader: after a finger or a mouse on the button of the whole, Space scrolls the page and does not open the list again; after a key it opens it', async ({ page }) => {
     await open(page, `${bare('reader')}<p style="height: 3000px">After</p>`, shadow); const list = page.locator('[data-el="menu"]');
-    await page.locator('summary').click(); await page.locator('[data-el="whole"]').click(); await expect(list).not.toHaveAttribute('open'); expect(await at(page)).not.toContain('Step 1');
+    await page.locator('summary').click(); await page.locator('[data-el="whole"]').click(); await expect(list).not.toHaveAttribute('open'); expect(await at(page)).not.toMatch(/^Step \d/);
     await page.keyboard.press('Space'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100); await expect(list).not.toHaveAttribute('open');
-    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page)).toContain('Step 1'); await page.keyboard.press('Space'); await expect(list).toHaveAttribute('open');
+    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page), 'the scroll of before can still run, so any step').toMatch(/^Step \d/); await page.keyboard.press('Space'); await expect(list).toHaveAttribute('open');
   });
 
   test('reader: with data-top the first step begins at the top of the page, also when its heading is under the fold; without it at its heading', async ({ page }) => {
@@ -190,6 +190,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.keyboard.press('Escape'); expect(await inert()).toBe(false); expect(await at(page)).toBe('Contents');
     await press(page, '[data-drawer]'); await page.evaluate(() => { (window as any).answer.no = () => true; }); await page.keyboard.press('Escape'); expect(await inert(), 'the app keeps it open').toBe(true);
     await page.setViewportSize({ width: 1000, height: 700 }); await expect.poll(inert, 'at the side').toBe(false);
+  });
+
+  test('contents: a pane far down in the page has a line of its own; the scroll of the page round it moves no mark', async ({ page }) => {
+    await open(page, `<div style="height: 500px"></div>${bare('contents')}<div style="height: 2000px"></div>`, shadow, '[data-el="pane"] { height: 80px; overflow: auto } h3 { margin: 0 } p { height: 200px; margin: 0 }');
+    const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);
+    await to(230); await expect.poll(now).toEqual([null, 'true', null]);
+    await page.evaluate(() => scrollTo(0, 560)); await drawnAfter(page, 60); expect(await now()).toEqual([null, 'true', null]);
+    await to(0); await expect.poll(now).toEqual(['true', null, null]);
   });
 
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
@@ -216,6 +224,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('#pane').evaluate((e, y) => { e.scrollTop = y; }, y);
     await to(310); await drawnAfter(page, 50); expect(await now(), '290 px from the top, and the line is at 280').toEqual(['true', null]);
     await to(330); await expect.poll(now).toEqual([null, 'true']); await to(0); await expect.poll(now).toEqual(['true', null]);
+    await page.locator('#pane').evaluate(e => { e.style.inset = '300px 0 auto'; e.style.height = '400px'; });
+    await to(430); await drawnAfter(page, 50); expect(await now(), 'in a pane the line is at a part of the pane: 460, and the place at 470').toEqual(['true', null]);
+    await to(450); await expect.poll(now).toEqual([null, 'true']);
   });
 
   test('continue: a place, no place, and a place again', async ({ page }) => {

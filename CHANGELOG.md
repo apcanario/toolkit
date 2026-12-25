@@ -11,6 +11,12 @@ From `docs/plans/learn-2/README.md` of learning and `docs/plans/sport-3/README.m
 - **Drawer, reader and sheet** ask `isSeen()` of `core.js`: in Safari before 17.4, which has no `checkVisibility()`, the first two stopped with an error.
 - **Disclosure:** a second form, with a button at any place, also under its text. No look here draws it: the app writes how the closed text folds.
 
+With LIB-KEYS, second part (`docs/plans/lib-keys/README.md`):
+- **Two fingers on a place with `touch-action: pan-y`:** a stroke to the side takes no tap away when its first px, up to 4, go up, down or slanting (ram found it). It is in `ui/lib/strokes.js`.
+- **`contents`:** a pane that scrolls has a line of its own, under its head. With `data-line` it is a part of the pane.
+- **Documentation:** the ten parts of the shop and of the reading are live in each look; Install names each part; the search knows `toc`, `lightbox`, `burger`, `accordion` and more; an example stores under names of its own and does not move the page round it; "Copy a whole page" works on the pages of parts with no script. Its scripts go out without their comments.
+- **Board:** a swipe that begins on the radar or the bloom scrolls the page, and no panel plays its entrance at the load. The portfolio takes the board and the documentation again.
+
 ## 2026-12-25 — Step TRAIN-8: tests that wait for the picture, LIB-KEYS and TOOLS-1 (no version)
 - **About 160 waits in 35 test files end with a picture and not with a time alone:** `drawnAfter()` in `ui/tests/drawn.ts` waits as long as before, and then for two frames that were drawn. WebKit on GitHub was red by chance where a frame came late. No test asks for less.
 - **`ui/late.config.ts`** makes whole frames late on purpose and so finds such a test: 24 were red with it.

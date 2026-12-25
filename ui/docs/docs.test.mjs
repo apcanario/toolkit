@@ -1,9 +1,10 @@
 // The two tables of the documentation: they say only what the data or a test says, and a table that is wrong is found.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { tokenizer } from 'acorn';
 import { COLUMNS, contracts, faults, HELD, table } from './access.mjs';
 import { missing, words } from './browsers.mjs';
 
@@ -52,4 +53,24 @@ test('browsers: the words of the CSS', () => {
   const got = words('/* @gone */ @media (x) { .a:hover::before { width: round(down, 1px, 2px); --own: mod(1); background: url(a:b) } } :host { text-wrap: pretty }');
   for (const w of ['css.at-rules.media', 'css.selectors.hover', 'css.selectors.before', 'css.properties.width', 'css.types.round', 'css.types.mod', 'css.properties.text-wrap.pretty']) assert.ok(got.has(w), w);
   assert.ok(![...got].some(w => /gone|--own|css\.selectors\.b$/.test(w)));
+});
+
+// ---- the scripts of the site go out without the comments that have lines of their own
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+/** What build.py makes of these texts. */
+const bare = texts => { const done = spawnSync('python3', ['-c', 'import json, sys\nsys.path.insert(0, sys.argv[1])\nfrom build import bare\njson.dump([bare(t) for t in json.load(sys.stdin)], sys.stdout)', HERE], { input: JSON.stringify(texts), encoding: 'utf8', maxBuffer: 1e8 }); assert.equal(done.status, 0, done.stderr); return JSON.parse(done.stdout); };
+/** What a browser reads of a script: no comments. A new line counts between two tokens. */
+const tokens = code => [...tokenizer(code, { ecmaVersion: 'latest', sourceType: 'module', locations: true })].map((t, i, all) => [t.type.label, t.value?.pattern ?? t.value, !!i && all[i - 1].loc.end.line < t.loc.start.line].join(' '));
+test('the scripts without comments are the same scripts: a parser reads each one before and after', () => {
+  const files = ['../lib', '../lib/instruments', '../gallery', '.'].flatMap(folder => readdirSync(new URL(`${folder}/`, import.meta.url)).filter(f => f.endsWith('.js')).map(f => new URL(`${folder}/${f}`, import.meta.url))), texts = files.map(f => readFileSync(f, 'utf8')), less = bare(texts);
+  assert.ok(files.length > 60);
+  files.forEach((file, i) => assert.deepEqual(tokens(less[i]), tokens(texts[i]), file.pathname));
+  assert.ok(less.join('').length < texts.join('').length * 0.95, 'and they are smaller');
+  assert.ok(!less.some(text => /^\s*\/\//m.test(text)));
+});
+test('the scripts without comments, planted: words that only look like a comment are found', () => {
+  const [text] = bare(['const a = `\n// not a comment\n`;\n']);
+  assert.notDeepEqual(tokens(text), tokens('const a = `\n// not a comment\n`;\n'));
+  assert.deepEqual(bare(['a(); // stays\n  // goes\n/** goes\n * too */\n/* stays */ b();\n']), ['a(); // stays\n/* stays */ b();\n']);
+  assert.deepEqual(bare(['/* a */ b();\nc();\nd(); /* e */\nf();\n']), ['/* a */ b();\nc();\nd(); /* e */\nf();\n']);
 });

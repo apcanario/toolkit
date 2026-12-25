@@ -36,6 +36,8 @@ const section = document.getElementById('instruments'), host = document.getEleme
 Object.assign(KINDS, book.KINDS);
 const reads = name => name in book.KINDS;
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
+// the board stands in a page that scrolls: a swipe that begins on these two is of the page
+for (const name of ['radar', 'bloom']) if (instruments.bare[name]) instruments.bare[name] = instruments.bare[name].replace('data-part=', 'data-swipe="page" data-part=');
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];

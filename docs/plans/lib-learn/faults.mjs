@@ -72,6 +72,8 @@ export const FAULTS = [
   { name: 'data-line says nothing', file: 'contents.js', from: 'el.dataset.line ?', to: 'false ?', test: 'data-line' },
   { name: 'the button opens and the text stays dead', file: 'disclosure.js', from: 'body.inert = !isOpen(button);', to: '', test: 'with a button at any place' },
   { name: 'the button of an inner fold is taken for the outer one', file: 'disclosure.js', from: "find(x => x.parentElement.closest('[data-part]') === el)", to: 'at(0)', test: 'with a button at any place' },
+  { name: 'a pane has the line of the page', file: 'contents.js', from: ', box?.top ?? 0)', to: ')', test: 'far down in the page' },
+  { name: 'in a pane data-line has the height of the window', file: 'contents.js', from: '(box?.top ?? 0) + (box?.height ?? innerHeight)', to: 'innerHeight', test: 'data-line' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

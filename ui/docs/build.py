@@ -30,8 +30,14 @@ BY_HAND = {"foundations": "Foundations", "install": "Install", "make-a-look": "M
 # the keys of a contract, and what the page calls them. One that is not here comes with its own name, under Elements
 NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "order": "Order", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
+# what other kits and people call a part, for the search alone: no page shows it
+ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary",
+        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "gallery": "lightbox carousel slideshow", "pager": "pagination stepper", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
+        "sheet": "modal dialog popup bottom sheet", "slider": "range", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "source", "keys", "gestures"}  # shown in another place of the page
+# the parts beside the board that a page shows live, by the file of a look that draws them, and the height of each tile. In the order in which their scripts need each other
+SHEETS = {"reader": {"contents": 210, "reader": 300, "drawer": 360, "continue": 104, "wide": 150, "copy": 176, "theme": 104, "questions": 270}, "extra": {"tiles": 288, "gallery": 404}}
 NOT_WRITTEN = "The guide of this part is in work. What it does is complete below: it comes from its contract."
 
 
@@ -70,7 +76,9 @@ class Part:
         played = {n: kit.parts_of(board.ui, n) for n in board.played}
         self.played = [n for n, of in played.items() if of[0] == name] or [n for n, of in played.items() if name in of]
         self.elsewhere = []  # the examples of its forms that stand on the page of another part (Library)
-        self.on_board = name in board.bare
+        self.sheet, self.high = next(((sheet, parts[name]) for sheet, parts in SHEETS.items() if name in parts), ("look", 0))
+        self.beside = self.sheet != "look"
+        self.in_grid = name in board.bare or self.beside
         self.place = order.index(name) if name in order else len(order)
 
     @property
@@ -162,10 +170,19 @@ class Library:
         # a look that a person can take comes first: the pages are dressed in it, and the board begins with the first one
         self.first = next((k for k in board.looks.values() if k.invented), next(iter(board.looks.values())))
         self.board = replace(board, looks={self.first.name: self.first, **board.looks})
+        line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
+        # what has no data-el there is of the app (a text, a picture): board.js leaves it when the look changes
+        own = lambda html: re.sub(r"<(?!/)(?![^>]* data-el=)([a-z][a-z0-9]*)", r"<\1 data-own", html)
+        self.beside = {n: own(line(self.lib / "parts" / f"{n}.html")) for parts in SHEETS.values() for n in parts if (self.lib / "parts" / f"{n}.html").exists() and all((k.folder / "markup" / f"{n}.html").exists() for k in self.board.looks.values())}
+        for k in self.board.looks.values():
+            k.markup.update({n: line(k.folder / "markup" / f"{n}.html") for n in self.beside})
         order = [*dict.fromkeys(self.kit.parts_of(ui, n)[0] for n in self.board.played), *self.board.bare]
         self.parts = sorted((Part(f.stem, self.lib / g, self.kit, self.board, order) for g in FOLDERS for f in sorted((self.lib / g).glob("*.json")) if not f.name.endswith(".guide.json")),
                             key=lambda p: (list(FOLDERS).index(p.group), p.place, p.name))
         self.by = {p.name: p for p in self.parts}
+        for p in self.parts:
+            if p.beside and p.name not in self.beside:  # a look does not draw it yet
+                p.beside = p.in_grid = False
         engines = next((f for f in (ui / "engines", ui.parent / "engines") if f.is_dir()), None)
         self.engines = [json.loads(f.read_text("utf-8")) for f in sorted(engines.glob("*/*.json")) if f.stem == f.parent.name] if engines else []
         self.changes = changelog(ui)
@@ -283,8 +300,10 @@ EMPTY = """<!doctype html>
 def take_line(lib: Library, part: Part | None = None) -> list:
     """How an app takes a part. The one place of these words: the pages and the skill have them from here."""
     names = taken(lib.lib, part) if part else ["<part>", "<part>"]
+    copied = [" “Copy a whole page”, under the live part, has this page round the example already."] if part and (part.in_grid or part.played) and any(e["good"] for e in part.examples) else []
     if not names:
-        return [P(["This part has no script: it is markup, and a look draws it. It needs one file, ", Link("lib.css", "../try/lib/lib.css"), "."])]
+        return [P(["This part has no script: it is markup, and a look draws it. It needs one file, ", Link("lib.css", "../try/lib/lib.css"), "."]),
+                *([P(["Then put an example into an empty page beside ", Code("lib/"), ".", *copied]), Pre(EMPTY, "index.html", "html")] if copied else [])]
     also = [lib.by[n].word if n in lib.by else pretty(n) for n in names if part and n != part.name]
     out = [P(["In the folder of your app, with Git and Python 3.11. The files come into ", Code("lib/"), " with a lock that names their commit."]
              + ([f" {' and '.join(also)} {'comes' if len(also) == 1 else 'come'} too: the examples have {'it' if len(also) == 1 else 'them'}."] if also else []) + [" Name all parts of your app in one call."]),
@@ -292,7 +311,7 @@ def take_line(lib: Library, part: Part | None = None) -> list:
     if part is None:
         return [*out, P(["Or copy the files by hand from ", Code("try/lib/"), " beside this file. The page of the part names them, under “Take it”."])]
     return [*out, P(["Or copy these files by hand into ", Code("lib/"), ", those of instruments/ into ", Code("lib/instruments/"), ". Then you have no lock."]), List([[Link(Code(f), f"../try/lib/{f}")] for f in files_of(lib.lib, names)], kind="files"),
-            P(["Then put an example into an empty page beside ", Code("lib/"), ", and serve the folder: ", Code("python3 -m http.server"), ". A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already."]), Pre(EMPTY, "index.html", "html")]
+            P(["Then put an example into an empty page beside ", Code("lib/"), ", and serve the folder: ", Code("python3 -m http.server"), ". A browser loads no module from a file that is opened by itself.", *copied]), Pre(EMPTY, "index.html", "html")]
 
 
 def shape(markup: str, name: str) -> tuple:
@@ -324,24 +343,26 @@ def stage(lib: Library, part: Part, first) -> str:
     """The part, live in a look, with the switches of the board. The dressed markup of a standard part is in the page: it is there with no script."""
     kit, board = lib.kit, lib.board
     link = lambda href, more="": f'<link rel="stylesheet" href="{href}"{more}>'
-    look = f'../looks/{first.name}/look.css'
-    one = replace(board, bare={part.name: board.bare[part.name]} if part.on_board else {}, played={n: board.played[n] for n in part.played})
-    grid = re.sub(r'<h2 class="cap".*?</h2>', "", kit.grid(one, first, link("../looks/stage.css") + link(look, f' data-look="{first.name}"'), "div"), flags=re.S)
-    if not part.on_board:
+    look = f'../looks/{first.name}/{part.sheet}.css'
+    one = replace(board, bare={part.name: {**board.bare, **lib.beside}[part.name]} if part.in_grid else {}, played={n: board.played[n] for n in part.played})
+    grid = re.sub(r'<h2 class="cap".*?</h2>', "", kit.grid(one, first, link("../looks/stage.css") + link(look, f' data-look="{first.name}"') + kit.BEGIN, "div"), flags=re.S)
+    if part.beside:
+        grid = grid.replace('<div id="grid"', f'<div id="grid" style="height: {part.high}px"', 1)
+    if not part.in_grid:
         grid = grid.replace('<div id="grid"', '<div id="grid" hidden', 1)
     of = lambda n: f' data-of="{found[1]["markup"]}" data-from="{found[0].name}"' if (found := example_of(lib, part, n)) else ""
     forms = "" if len(part.played) < 2 else (f'<div class="forms" data-part="choice" data-el="choice" aria-label="Form">' + "".join(f'<button type="button" data-el="item" value="{n}"{" aria-checked=true" if not i else ""}{of(n)}>{pretty(n)}</button>' for i, n in enumerate(part.played)) + "</div>")
-    play = "" if part.on_board else re.sub(r'(<h2 id="instruments-name">).*?(</h2>)', r"\1Live\2", kit.instruments(one))
+    play = "" if part.in_grid else re.sub(r'(<h2 id="instruments-name">).*?(</h2>)', r"\1Live\2", kit.instruments(one))
     alone = ' class="alone"' if len(part.played) < 2 and part.name in (*part.played, *one.bare) else ""  # one tile needs no name, but for a part that is seen in another one
-    return (f'<section id="live"{alone} data-page="{part.name}" aria-label="{escape(part.word)}, live">{grid}{play.replace("</header>", f"</header>{forms}", 1)}<p class="note no-script">'
-            f'{"With no script it is a picture: it does not move." if part.on_board else "This part plays with JavaScript only. All words of this page are here without it."}</p>'
+    return (f'<section id="live"{alone} data-page="{part.name}" data-css="{part.sheet}" aria-label="{escape(part.word)}, live">{grid}{play.replace("</header>", f"</header>{forms}", 1)}<p class="note no-script">'
+            f'{"With no script it is a picture: it does not move." if part.in_grid else "This part plays with JavaScript only. All words of this page are here without it."}</p>'
             f'{switch_bar(lib, part)}</section>')
 
 
 def part_page(lib: Library, part: Part, first) -> list:
     g, c, up = part.guide or {}, part.contract, "../"
     keys = c.get("keys", {})
-    shown = part.on_board or part.played
+    shown = part.in_grid or part.played
     out = [Box("title", [H(1, part.word), P(part.state.capitalize(), f"state {slug(part.state)}")]), P(said(part.one) if g else NOT_WRITTEN, "is" if g else "note")]
     if shown:
         out.append(Live(stage(lib, part, first), []))
@@ -499,14 +520,20 @@ def links(value, fix) -> None:
 
 
 def filled(lib: Library, text: str) -> str:
-    """What a page by hand takes from the data: {{engines}}, {{choose}}, {{take}}."""
+    """What a page by hand takes from the data: {{names}}, {{engines}}, {{choose}}, {{take}}."""
     def choose():
         rows = []
         for p in lib.parts:
             no = [[*said(begin(n["say"])), ": ", Strong([*instead(lib, n["instead"], "")])] for n in (p.guide or {}).get("not_when", [])]
             rows.append([P([Strong(tag(p)), ": ", *(said(p.one) if p.guide else ["its guide is in work"])]), *([P("Not when:"), List(no)] if no else [])])
         return [List(rows)]
-    fill = {"engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
+    def names():
+        code = lambda list_: [x for n in list_ for x in (Code(n), ", ")][:-1]
+        of = {g: sorted(p.name for p in lib.of(g)) for g in FOLDERS}
+        still = code(n for n in of["parts"] if not script_of(lib.lib, n))
+        return [P(["Standard parts: ", *code(of["parts"]), ". ", *still[:-2], " and ", still[-1], " have no script."]), P(["Instruments: ", *code(of["instruments"]), "."]),
+                P(["Looks to take: ", *code(sorted(k.name for k in lib.board.looks.values() if k.invented)), "."])]
+    fill = {"names": names, "engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
             "choose": choose, "take": lambda: take_line(lib)}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: markdown(fill[m[1]]()).strip() if m[1] in fill else m[0], text)
 
@@ -598,7 +625,7 @@ def index_of(lib: Library, pages: dict) -> list:
     for p in lib.parts:
         g, c = p.guide or {}, p.contract
         needs = [plain(said(u["say"])) for u in g.get("use_when", [])] + [plain(said(n["say"])) for _, n in lib.sent.get(p.name, [])]
-        out.append({"name": p.word, "to": p.page, "is": p.one, "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", "")], "needs": needs,
+        out.append({"name": p.word, "to": p.page, "is": p.one, "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", ""), ALSO.get(p.name, "")], "needs": needs,
                     # each word of the guide and the contract one time: they count little
                     "words": " ".join(sorted(set(re.findall(r"[^\W\d_]{3,}", json.dumps([g, {k: v for k, v in c.items() if k != "source"}], ensure_ascii=False).lower()))))})
     for path, (title, blocks) in pages.items():
@@ -613,11 +640,16 @@ def index_of(lib: Library, pages: dict) -> list:
 
 # ---- writing -------------------------------------------------------------------------------------------------------------------------------
 
-ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}"
+ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}"  # a drawer is fixed on its page: here that is the tile
+
+
+def bare(js: str) -> str:
+    """A script without the comments that have lines of their own. One behind code stays: to find its end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
+    return re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
 
 
 def scripts(lib: Library, out: Path) -> None:
-    """js/page.js: the library's own parts for the frame. js/part.js: with the board, for a standard part. js/play.js: with the instruments. try.js: in the page of an example."""
+    """js/page.js: the library's own parts for the frame. js/part.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
     (out / "js").mkdir()
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
@@ -626,10 +658,13 @@ def scripts(lib: Library, out: Path) -> None:
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
     own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
     page = "../docs/page.js"
-    (out / "js" / "page.js").write_text(kit.script(board, (page,)) + "\n", "utf-8")
-    (out / "js" / "part.js").write_text(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n", "utf-8")
-    (out / "js" / "play.js").write_text(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n", "utf-8")
-    shutil.copyfile(HERE / "try.js", out / "js" / "try.js")
+    (out / "js" / "page.js").write_text(bare(kit.script(board, (page,)) + "\n"), "utf-8")
+    (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n"), "utf-8")
+    for sheet, parts in SHEETS.items():
+        more = replace(board, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})
+        (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
+    (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n"), "utf-8")
+    (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
     (out / "site.css").write_text(small((HERE / "site.css").read_text("utf-8")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
 
 
@@ -643,14 +678,17 @@ def looks(lib: Library, out: Path) -> None:
     for name in ("grid.css", "board.js", "parts.js", "files.js"):
         (out / "looks" / name).unlink()
     dump = lambda file, value: file.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    css = lambda f: kit.small(kit.for_document(f.read_text("utf-8"))[1]) if f.exists() else ""
     for name, k in board.looks.items():
+        for sheet, parts in SHEETS.items():
+            (out / "looks" / name / f"{sheet}.css").write_text("\n".join([*(css(lib.lib / f"{n}.css") for n in parts), (out / "looks" / name / "look.css").read_text("utf-8"), css(k.folder / f"{sheet}.css")]), "utf-8")
         folder, drawn = out / "looks" / name, kit.drawn_as(k)
         for old in ("look.json", "foundations.json"):
             (folder / old).unlink()
         dump(folder / "index.json", {"markup": {}, "instruments": drawn})
         for p in lib.parts:
-            if p.on_board or p.played:
-                dump(folder / f"{p.name}.json", {"markup": {p.name: k.markup[p.name]} if p.on_board else {}, **({"instruments": {n: drawn[n] for n in p.played if n in drawn}} if p.played else {})})
+            if p.in_grid or p.played:
+                dump(folder / f"{p.name}.json", {"markup": {p.name: k.markup[p.name]} if p.in_grid else {}, **({"instruments": {n: drawn[n] for n in p.played if n in drawn}} if p.played else {})})
 
 
 def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = None) -> dict:
@@ -681,9 +719,9 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
             (out / "try" / e["markup"]).write_text(tried(lib, e, p), "utf-8")
     for path, (title, blocks) in pages.items():
         part = lib.by.get(path[6:-5]) if path.startswith("parts/") else None
-        live = path == "index.html" or part and (part.on_board or part.played)
+        live = path == "index.html" or part and (part.in_grid or part.played)
         head = f'<link rel="stylesheet" href="{"../" * path.count("/")}looks/{first.name}/page.css">\n' if live else ""
-        script = "js/page.js" if not live else "js/part.js" if part and part.on_board else "js/play.js"
+        script = "js/page.js" if not live else f"js/{part.sheet}.js" if part and part.beside else "js/part.js" if part and part.in_grid else "js/play.js"
         (out / path).write_text(frame(lib, path, title if title == TITLE else f"{title} · {TITLE}", blocks, script, head, part.one if part else ""), "utf-8")
         (out / path[:-5]).with_suffix(".md").write_text(f"{markdown(blocks)}\n{lib.stand(True)}\n", "utf-8")
     data = parts_json(lib)

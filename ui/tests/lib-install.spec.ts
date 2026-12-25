@@ -126,7 +126,10 @@ test('install.md, the instrument: a hit is heard and drawn', async ({ page }) =>
   expect(lost).toEqual([]);
 });
 test('install.md: each name on the page is there, and the versions of the browsers are those of the table', () => {
+  // the lists of names come from the data: the page as build.py fills it
+  const PAGE = execFileSync('python3', ['-c', 'import sys\nfrom pathlib import Path\nsys.path.insert(0, sys.argv[1] + "docs")\nimport build\nlib = build.Library(Path(sys.argv[1]))\nprint(build.filled(lib, lib.pages["install"]))', UI], { encoding: 'utf8' });
   const has = (folder: string, end: string) => readdirSync(`${UI}lib/${folder}`).filter(n => n.endsWith(end)).map(n => n.slice(0, -end.length)), names = (line: string) => [...PAGE.match(new RegExp(`^${line}: (.*)$`, 'm'))![1].matchAll(/`([\w-]+)`/g)].map(m => m[1]);
+  expect(names('Standard parts').length).toBeGreaterThan(30);
   expect(names('Standard parts').filter(n => !has('parts', '.json').includes(n))).toEqual([]);
   expect(names('Instruments').filter(n => !has('instruments', '.json').includes(n))).toEqual([]);
   expect(names('Looks to take').sort()).toEqual(LOOKS.filter(l => PAGE.includes(`\`${l}\``)).sort());

@@ -24,6 +24,42 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 - A fresh reviewer read the diff. Repaired after it: frames after `stop()`, an old level of a meter that was taken out, Cmd with Enter on a Mac, the import with no window, a test that was red by chance.
 - Not seen: Safari, Firefox, a Mac, a real phone, a screen reader.
 
+## LIB-PAIR: the first px of two fingers
+
+Found by ram. On a place with `touch-action: pan-y` and no zoom two fingers that went to the side took the next tap, when their very first px was not to the side. Chromium asks the page for that px only: let through, it asks no more.
+- **Repair, `noThrow()` (in `ui/lib/strokes.js` since TRAIN-9):** each finger of the two is held until its way is clear: 5 px more up or down than to the side. When both are clear the browser has them; while one of them trembles or rests in its first px, both are held.
+- **Measured, 20 taps each (`first-px.mjs`):** before, 20 of 20 for a first px to the right or the left, 0 of 20 for the six others. Now 20 of 20 for all eight.
+- **As before:** 13 ways of one or two fingers, with and without `pinch-zoom`: the same zoom, the same scroll, but for some px of chance (`note-tap/ways.mjs`). 2,000 rounds of random touches beside the file from before NOTE-TAP: more is held only for two fingers with no zoom, and one finger is the same (`note-tap/equal.mjs`; it does not count how much more).
+- **Left so:** a stroke of two fingers that goes up or down takes the next tap, as one with no library does. So does one that goes 5 px or more up or down first and to the side after that (a reviewer measured 0 of 4). To hold them would take a scroll with two fingers away from a browser that has one there.
+- **Not seen:** Safari on a phone. The first px of a slow stroke up, under 5 px, are held now; whether Safari still scrolls with two fingers after that is not known.
+- Test: `lib-steps.spec.ts`, "the first px goes in any direction"; planted faults `i6` 40, 41.
+
+## DOCS-FAULTS: what the documentation row found
+
+The list was seen at `82ddcaf7`, in Chromium. Each repair is a commit of its own, with a test that was red before it (`lib-docs`, `lib-learn`, `board`, `board-instruments`, `test_docs.py`, `docs.test.mjs`).
+
+| Point | What was done |
+|---|---|
+| 1. An example writes `theme`, `last`, `text` | `try.js` puts `example: ` before each name; the code that a person copies is the same |
+| 2. Ten parts with no live part | Each has its tile in all looks. `SHEETS` in `ui/docs/build.py` names them, with the height of the tile. The parts of a form and the other parts beside the board are not in it yet |
+| 3. Install does not name the ten | The lists come from the data (`{{names}}`) |
+| 4. "Copy a whole page" where no button is | The words are there only with the button. Found on the way: the button did nothing on `row`, and would have done nothing on `questions` |
+| 5. An example moves the page | The page is back before the next frame is drawn: 218, 274 and 408 px before |
+| 6. minimal, sheet and toast half empty | A look: only the picture, `minimal-sheet.jpg` |
+| 7. The drawer says "Make the window narrow" | It says what is so at each width |
+| 8. The search and the names of other kits | 24 parts have them, for the search alone (`ALSO`). 12 of 20 common names led nowhere before |
+| 9. Radar and bloom on the board | `board_instruments.js` says `data-swipe="page"` for the board and the documentation |
+| 10. An open panel fades in at the load | It was so in nine looks. Until the page stands nothing goes to its place (`BEGIN` in `board_build.py`) |
+| Older: comments in the shipped scripts | Out, but for those behind code. A parser reads each script before and after |
+
+**Found on the way:** `contents` had the line of the window for a pane too, so in a pane that is not at the top of the window the mark never moved.
+
+**After a fresh review:** the page round an example stays only for a link to a place, so an example can still bring its panel into view; the live gallery stops its link too; the last place of the live contents can be reached; the focus goes along in the live `continue`; a page that calls `grid()` with a script of its own moves as before; `bare()` goes no further than the end of its comment. With late frames (`ui/late.config.ts`) `esc` still moved at the load: the host of the grid was not in the stop.
+
+**Not done, and why:** the focus frame of the search in "find all" (minimal, rcl) is a look; 11 of 29 tiles hold the finger (a change of the layout, Pedro decides); the open list of the filter rail over the next tile (a native popover: a tap beside it closes it); "danger" and the picked card answer nothing on the board (left so on purpose in DOCS-FIX); the board in one script (a row of its own).
+
+**The weight of a page before a person scrolls:** a standard part 83.2 kB, before 89.2, limit 89.5. The pages of the ten are heavier, for they have the styles of a second file of the look: reader 102 kB, gallery 96. The test of the limit measures `tabs`.
+
 ## For CHANGELOG.md
 
 ## Step LIB-KEYS: five quiet faults of the library (no version)
@@ -32,12 +68,21 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 - **Touch pad:** "up" comes when the pad leaves the page under a finger, with no further move.
 - **Meter:** a screen reader finds the highest level since the last note, with its words, and not the silence after it.
 - **Glossary and picture dictionary** work in a page that keeps `html` still and scrolls its body. `finder.js` takes `scroller()` from `place.js`.
+- **`contents`:** a pane that scrolls has a line of its own, under its head.
+- **Documentation:** the ten parts of the shop and of the reading are live in each look; Install names each part; the search knows `toc`, `lightbox`, `burger`, `accordion` and more; an example stores under names of its own and does not move the page round it; "Copy a whole page" works on the pages of parts with no script.
+- **Documentation:** its scripts go out without their comments: the page of a standard part weighs 83.2 kB, before 89.2.
+- **Board:** a swipe that begins on the radar or the bloom scrolls the page, and no panel plays its entrance at the load. The portfolio takes the board and the documentation again.
 - Tests for keys that nothing pressed: the pager, the queued switch, the touch pad.
+- **Two fingers on a place with `touch-action: pan-y`:** a stroke to the side takes no tap away when its first px, up to 4, go up, down or slanting. An app takes `core.js` again (ram found it).
 
 ## For docs/NEXT.md
 
 **Five quiet faults of the library (step LIB-KEYS):** `docs/plans/lib-keys/README.md`. No release, no tag.
-- An app that has `edit-list`, `slider`, `checkbox`, `search`, `dial`, `touch-pad`, `meter`, `glossary` or `picture-dictionary` takes them again, with `core.js`.
+- An app that has `edit-list`, `slider`, `checkbox`, `search`, `dial`, `touch-pad`, `meter`, `contents`, `glossary` or `picture-dictionary` takes them again, with `core.js`.
 - Pedro decides the words: the guides of slider, dial and meter say things that the library does itself now.
-- The page of a standard part: 89.12 kB of 89.5.
+- The page of a standard part: 83.2 kB of 89.5.
+- Pedro looks at `docs/plans/lib-keys/minimal-sheet.jpg`: is half of the tile of sheet and toast too empty in minimal?
+- The parts of a form and the other parts beside the board have no live part yet: a line in `SHEETS` (`ui/docs/build.py`) for each, when its styles are in one file of the look.
+- The portfolio takes the board and the documentation again.
+- A phone with Safari: do two fingers that go up slowly on a place of an app with `touch-action: pan-y` still scroll the page? (`noThrow(part, what, true)`, LIB-PAIR)
 - Not seen: Safari, Firefox, a Mac, a real phone, a screen reader. Read the run of `webkit-nightly.yml`.
