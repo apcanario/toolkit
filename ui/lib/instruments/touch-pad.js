@@ -8,7 +8,7 @@
 // src/ui/harmony.tsx:53, harmonyPad.ts (lanes; a finger that is held keeps its height when the chord changes; a finger on a pad that goes away is up).
 //   import './instruments/touch-pad.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
-import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } from '../core.js';
+import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } from '../core.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
@@ -77,6 +77,8 @@ function words(part, lane) {
     write(named(part, `${a}-value`), said ?? range.value);
     if (said) set(range, 'aria-valuetext', said); else range.removeAttribute('aria-valuetext');
   }
+  const seen = lanes.get(part);
+  if (seen) seen.said = null; // the next sync() looks again: a reset can put the same values in as it saw last
 }
 // the lane that the keys are in, while they are: the one that Enter would play
 function choose(part) {
@@ -255,7 +257,5 @@ define(PART, {
     focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here
     focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; mark(part); if (fingers.get(KEYS)?.part === part) letGo(); },
-    // after the event: only then the ranges have their first values
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
 });

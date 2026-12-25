@@ -30,6 +30,7 @@ export const FAULTS = [
   { name: 'a held key is not let go when the window loses the focus', file: 'edit-list.js', from: "addEventListener('blur', () => { key = null; });", to: '', test: 'way up never' },
   { name: 'a key that goes up outside the root is not heard', file: 'edit-list.js', from: "addEventListener('keyup', e => {", to: "document.querySelector('[data-part]').addEventListener('keyup', e => {", test: 'way up never' },
   { name: 'a key that is still held after another window removes a row', file: 'edit-list.js', from: "else key ??= '';", to: '', test: 'way up never' },
+  { name: 'after the way back nobody looks at the values', file: 'core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'", test: 'away and back' },
 ];
 
 const UI = fileURLToPath(new URL('../../../ui/', import.meta.url));

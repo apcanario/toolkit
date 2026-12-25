@@ -43,6 +43,7 @@ export const FAULTS = [
   { name: 'the keys go to the middle of a lane and not to its note', file: JS, from: "if (lane.dataset.at !== undefined) return placeOf(named(part, 'y'), lane.dataset.at);", to: '' },
   { name: 'the lane of the keys has no mark', file: JS, from: "lane.toggleAttribute('data-chosen', lane === on)", to: 'on' },
   { name: 'an axis is not a range', file: PAD, from: '<input data-el="y" type="range"', to: '<input data-el="y" type="number"' },
+  { name: 'after the way back nobody looks at the values', file: 'lib/core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'" },
 ];
 
 const run = n => new Promise(done => {

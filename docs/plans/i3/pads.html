@@ -2519,12 +2519,15 @@ function mount(root = document) {
   const roots = globalThis[KEY] ??= new Set();
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
-  const off = new AbortController();
+  const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble: they are heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal: off.signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
   }
   sync(root);
+  // a reset, and the way back: the browser puts values in after it, and says no input
+  root.addEventListener('reset', ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
+  addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
@@ -2602,7 +2605,7 @@ const $pads = (() => {
 // src/ui/harmony.tsx:53, harmonyPad.ts (lanes; a finger that is held keeps its height when the chord changes; a finger on a pad that goes away is up).
 //   import './instruments/touch-pad.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
-const { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } = $core;
+const { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } = $core;
 const { drawings, still } = $frames;
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
@@ -2671,6 +2674,8 @@ function words(part, lane) {
     write(named(part, `${a}-value`), said ?? range.value);
     if (said) set(range, 'aria-valuetext', said); else range.removeAttribute('aria-valuetext');
   }
+  const seen = lanes.get(part);
+  if (seen) seen.said = null; // the next sync() looks again: a reset can put the same values in as it saw last
 }
 // the lane that the keys are in, while they are: the one that Enter would play
 function choose(part) {
@@ -2849,8 +2854,6 @@ define(PART, {
     focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here
     focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; mark(part); if (fingers.get(KEYS)?.part === part) letGo(); },
-    // after the event: only then the ranges have their first values
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
 });
 return { isStill, lanesOf, fingersOf, wear, place };

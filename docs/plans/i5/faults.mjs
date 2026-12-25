@@ -47,6 +47,7 @@ export const FAULTS = [
   { name: 'the way is not the surface', file: JS, from: "part.dataset.way === 'surface'", to: "part.dataset.way === 'none'" },
   { name: 'data-last: the second finger is not heard', file: JS, from: " && !part.hasAttribute('data-last')", to: '' },
   { name: 'data-last: the first finger goes on too', file: JS, from: 'for (const [id, f] of others) { fingers.delete(id);', to: 'for (const [, f] of others) {' },
+  { name: 'after the way back nobody looks at the values', file: 'lib/core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'" },
 ];
 
 const run = n => new Promise(done => {

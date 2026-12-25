@@ -351,6 +351,17 @@ test('a form that is reset gives the pad its first values; a value that the app 
   expect((await state(page)).part).toEqual([0.3, 0.3]);
   await page.evaluate(() => document.querySelector('form')!.reset());
   await expect.poll(async () => (await state(page)).part).toEqual([0.7, 0.2]);
+  await page.mouse.click(at(0.3, 0.3).x, at(0.3, 0.3).y);
+  await page.evaluate(() => document.querySelector('form')!.reset());
+  await expect.poll(async () => (await state(page)).part, 'a second time').toEqual([0.7, 0.2]);
+});
+
+test('after going away and back the values, the words and the place of the pad agree', async ({ page }) => {
+  await open(page);
+  await page.route('http://pad.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  await page.mouse.click(at(0.3, 0.4).x, at(0.3, 0.4).y);
+  await page.goto('http://pad.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(() => state(page)).toMatchObject({ values: [30, 40], part: [0.3, 0.4] });
 });
 
 // ---- the page of all looks ----

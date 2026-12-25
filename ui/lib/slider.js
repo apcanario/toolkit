@@ -1,7 +1,7 @@
 // Slider: a native range. The library writes --at (0 to 1), the app's words into the output, and aria-valuetext.
 // The output is in the part, or anywhere in the page with for="<the id of the range>", and that id alone.
 // data-ticks="10": partchange with { tick, from, value } at each new step, and data-held while a finger is on the range.
-import { all, define, give, named, partOf, send, set, sync, within, write } from './core.js';
+import { define, give, named, partOf, send, set, sync, within, write } from './core.js';
 
 const last = new WeakMap(), held = new Set(); // range -> the step that its value was in; the sliders with a finger on them
 // the step of the value now: 0 to data-ticks. Only the highest value is in the last one
@@ -46,7 +46,5 @@ define('slider', {
     pointerup: letGo,
     pointercancel: letGo,
     keydown: read,
-    // after the event, and the event has no target then in a shadow root
-    reset({ target }) { setTimeout(() => { for (const el of all(target, '[data-part="slider"]')) sync(el); }); },
   },
 });

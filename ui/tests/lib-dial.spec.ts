@@ -268,6 +268,21 @@ test('one that comes later works; one that goes away under a finger is let go; a
   expect(await told(page)).toEqual([]);
 });
 
+for (const form of [false, true]) test(`after going away and back the value, the words and the thumb agree${form ? ', in a form' : ''}: a dial, a number and a fader`, async ({ page }) => {
+  await open(page, form ? [DIAL, NUMBER, FADER].map(p => `<form>${p}</form>`) : [DIAL, NUMBER, FADER]);
+  await page.route('http://dial.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  const seen = () => page.locator('[data-part="dial"]').evaluateAll(all => all.map(part => { const input = part.querySelector<HTMLInputElement>('[data-el="input"]')!, [min, max] = [+(input.min || 0), +(input.max || 100)], out = part.querySelector('[data-el="value"]'); return { value: +input.value, place: +(min + +(part as HTMLElement).style.getPropertyValue('--at') * (max - min)).toFixed(1), said: parseFloat(input.getAttribute('aria-valuetext') ?? input.value), read: parseFloat(out?.textContent ?? input.value) }; }));
+  const values = [70, 120, 25], want = values.map(v => ({ value: v, place: v, said: v, read: v }));
+  for (const [i, v] of values.entries()) await page.locator('[data-part="dial"]').nth(i).locator('[data-el="input"]').evaluate((input: HTMLInputElement, v) => { input.focus(); input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); input.blur(); }, v);
+  expect(await seen()).toEqual(want);
+  await page.goto('http://dial.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(async () => (await seen()).map(s => s.value), 'the browser puts the values in again').toEqual(values);
+  await expect.poll(seen).toEqual(want);
+  // a key goes on from the value that is there
+  await page.locator('[data-el="input"]').first().focus(); await page.keyboard.press('ArrowUp');
+  expect((await seen())[0]).toEqual({ value: 71, place: 71, said: 71, read: 71 });
+});
+
 test.describe('touch', () => {
   test.use({ hasTouch: true });
   test('two fingers on two controls, each has its own; a second finger on one is not heard', async ({ page }) => {

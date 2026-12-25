@@ -423,3 +423,16 @@ for (const shadow of [false, true]) test(`edit-list ${shadow ? 'in a shadow root
   await page.keyboard.up('Enter'); await page.waitForTimeout(20); await page.keyboard.press('Enter');
   expect(await what(), 'a new press').toEqual(['remove']);
 });
+
+for (const form of [false, true]) test(`slider in the document${form ? ', in a form' : ''}: after going away and back the value, the words and the thumb agree`, async ({ page }) => {
+  const html = `${bare('slider')}<div data-part="slider" data-text="{value} km"><input data-el="input" type="range" aria-label="Way" max="50" value="10"><output data-el="output">x</output></div>`;
+  await open(page, form ? `<form>${html}</form>` : html);
+  await page.route('http://beside.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  const seen = () => page.locator('[data-part="slider"]').evaluateAll(all => all.map(part => { const input = part.querySelector('input')!, [min, max] = [+(input.min || 0), +(input.max || 100)]; return { value: +input.value, place: +(min + +(part as HTMLElement).style.getPropertyValue('--at') * (max - min)).toFixed(3), said: parseFloat(input.getAttribute('aria-valuetext')!), read: parseFloat(part.querySelector('output')!.textContent!) }; }));
+  const all = (...values: number[]) => values.map(v => ({ value: v, place: v, said: v, read: v }));
+  for (const [i, v] of [[0, '35'], [1, '45']] as const) await page.locator('[data-part="slider"] input').nth(i).fill(v);
+  expect(await seen()).toEqual(all(35, 45));
+  await page.goto('http://beside.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(async () => (await seen()).map(s => s.value), 'the browser puts the values in again').toEqual([35, 45]);
+  await expect.poll(seen).toEqual(all(35, 45));
+});
