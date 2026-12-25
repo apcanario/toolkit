@@ -1,0 +1,31 @@
+{
+  "part": "continue",
+  "is": "A link back to the last page that a person read, or a way to begin when there is none.",
+  "use_when": [
+    {"say": "a course has many pages, and a person comes back after days", "seen": "learning kit/shell.js: updateContinue(), the button of each course, at 9daef92"},
+    {"say": "the same button says how to begin the first time", "seen": "learning kit/shell.js: updateContinue(), .hbtn.start, at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "it goes to the next page of a row", "instead": "pager", "why": "next is not where one was"},
+    {"say": "it remembers the place inside one page", "instead": "reader", "why": "the reader has the step; this has the page"},
+    {"say": "the browser's own way back is meant", "instead": "none", "why": "a second button for it goes wrong when a person came from elsewhere"}
+  ],
+  "app_gives": [
+    "what is kept and where: one page for each course is enough",
+    "that the page is still there: ask before you call resume()",
+    "the call, again after each page that a person opens"
+  ],
+  "words": ["the link has the name of the page: \"Continue: 7 The walls\"", "the way to begin has the name of the first page"],
+  "examples": [
+    {"name": "a course with a place", "good": true, "markup": "continue.course.html", "why": "open a unit, reload, and the link goes there"},
+    {"name": "continue with no name", "good": false, "markup": "continue.bad-blind.html", "why": "a person does not know where it goes"}
+  ],
+  "access": ["both are native links, and what is not there is hidden for a screen reader too", "the link says where it goes: the word and the name of the page are read as one"],
+  "limits": [
+    "trial: one app has it",
+    "on another device the page is not known, unless the app keeps it elsewhere",
+    "with no script the way to begin is there and the link is not, if the markup hides it"
+  ],
+  "related": ["reader", "pager"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

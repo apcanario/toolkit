@@ -8,7 +8,8 @@
     { "say": "there is one fact for each thing", "instead": "row", "why": "a list is read faster, and it fits on a phone" },
     { "say": "each thing needs a sentence or a picture", "instead": "card", "why": "a sentence makes a column that nobody can read" },
     { "say": "a person changes the values in it", "instead": "none", "why": "no part is a sheet of cells to write in. A field in a row does it for one value" },
-    { "say": "it is only there to put things beside each other", "instead": "none", "why": "that is a layout: a screen reader counts its rows and columns" }
+    { "say": "it is only there to put things beside each other", "instead": "none", "why": "that is a layout: a screen reader counts its rows and columns" },
+    { "say": "it is a drawing and has no rows and columns", "instead": "wide", "why": "a drawing has no head that must stay in view" }
   ],
   "app_gives": [
     "a native table with a caption, a head for each column, and th scope=\"row\" on the first cell of a row",

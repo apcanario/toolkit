@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-12-25 — Step TRAIN-7: NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E together: what one had to know of the other (no version)
+- **Documentation:** the sentence of each look goes out one time. Each page script had all 15 in its data since DS-3, and no code read them: they stand on the page Foundations. With ten more names in the list of parts the page of a standard part was 89.56 kB, limit 89.5; now it has 88.95 kB. The portfolio takes the documentation again.
+- **The example of `continue` keeps the last page also when a person leaves at once.** The browser says `hashchange` a moment after the tap; who left before that, or came in by a link to a unit, lost the place. The example writes at `pagehide` and when it opens too. An app that copied it takes the new lines; the part itself is as it was.
+- **minimal, the field in Safari:** its page was up to 11 px higher than its tile in the WebKit of Playwright, with the lower field of FIX-E: a letter of 64 px has a line higher than its bar, and WebKit counts the empty part of it. The box of the field clips it now (`.ask`). No pixel is different in Chromium. Who took minimal takes its CSS again.
+- **Two tests wait for the picture and not for a time** (`lib-docs.spec.ts`, the swipe on radar and bloom; `board-form.spec.ts`, esc by day on a dark device). Both were red by chance in Safari, on code that `main` has too. They ask for the same as before.
+- The front check knows the parts of a shop and the reading parts together: 40 parts.
+- The looks and the texts of LIB-SHOP, LIB-LEARN and FIX-E are proposals: Pedro comes back to them.
+
+## 2026-12-24 — Step FIX-E: the right size of the controls (no version)
+- **47 tiles in 11 looks have controls as large as their job** (row E of `docs/plans/ds-0/review.html`; not rstr, scifi and fantasy, which get a new drawing). A row of three is 44 to 57 px high and was up to 143, a number field 45 to 64 px and was 92 to 142, Save is a bar or a box and no longer the whole tile, the marks of the switches and the handles of the sliders are smaller. No target is under 44 px. All numbers: `docs/plans/fix-e/README.md`.
+- **The character of the looks stays; two fresh art directors judged it.** Four looks had lost something serious in the first round and were drawn again: minimal has its large word in the bar, rcl its globe beside the slider, where it has more stars when the value rises, eightbit its windows over the field, esc its bright water in smaller glasses.
+- In the field the value is louder than its label, in each look. The rows of the switches are of one height.
+- **A press does not look like "on"** in the tabs of ram, wado and esc and on Play of wado.
+- Ten lines are out of `ui/front-known.json`: long words in rdr, academy and rlx, right to left in rdr, academy, rlx, grv, rcl and eightbit.
+- An app does not change by itself: it takes a look again when it wants the new sizes.
+
+## 2026-12-25 — Step LIB-LEARN: the reading parts of learning are in the library (no version)
+Eight parts that came out of the course site learning (its `docs/plans/learn-1/lib/`), each with contract, guide, examples and a drawing in 15 looks and the starter, light and dark.
+- **New parts:** `drawer` (the menu of a site: over the page on a phone, a list in the page where there is room), `reader` (a long text in steps, or whole), `contents` (the list that goes along with the scroll), `continue` (back to the last page, or begin), `wide` (a drawing wider than the screen), `copy`, `theme` (dark and light), `questions` (no code: a contract, made of the disclosure).
+- **The layout is of the library:** `drawer.css`, `reader.css`, `wide.css`, `copy.css`, with no colour. A closed drawer is out of the way of the keyboard. With no script and on paper each step of a reader is there, and on paper a wide drawing does not scroll.
+- **Not in learning before:** after a move the focus is on the heading of the new step (when it has `tabindex="-1"`); "Copied" is told by a live region (the element `said`); a wide frame with a name is a stop for the keyboard; the theme button can write another attribute (`data-attribute="data-mode"`, what the looks here read); the drawer comes from the right in a page from right to left. A page without those words behaves as before.
+- **Repaired on the way, and so not as in learning:** a drawer gives the focus to the opener that was used, and the opener of an open one closes it; steps of a pager in the text are not steps of the reader; the copy button takes one copy at a time and says a refusal for 8 s; ids with signs in them (`%20`, accents) are found by the list of the places.
+- `take.py reader` brings contents and button. `take.py --look` brings `reader.css` with one of the parts.
+- **`<look>/reader.css`** has the drawing, beside `components.css`. The front check opens the drawer and the list of a reader as it opens a sheet, looks at the drawer at the side too, and asks three things more: a mark at the side of a wide frame with more, one of the two signs of the theme button, a scrim.
+- Guides that lead to the new parts: sheet, tabs, pager, table, disclosure, button, switch, link. `docs/plans/ds-2/which.md`: eight needs and five pairs more.
+- `ui/docs/`: the tables of access and of browsers know them. The check of the site takes a `pre` with no `code` for text.
+- **For WebKit:** no `:has()` that looks deeper than a child (in a shadow root WebKit does not see such a change; `ui/test_learn.py` asks for it), and no round frame with one coloured side. The front check reads the words "copied" and "refused" in the new size of the button.
+- To play: `docs/plans/lib-learn/reading.html`. All in one picture: `docs/plans/lib-learn/sheet.jpg`.
+
+## 2026-12-25 — Step LIB-SHOP: tiles and gallery, the two parts of a shop (no version)
+- **`tiles`** (`ui/lib/tiles.js`): a few things in a row, and the whole of one opens in one place under all of them. One is open, or none; Escape or a close button closes it, and the focus goes back to its tile. **`gallery`** (`ui/lib/gallery.js`): one large picture and small ones; it is built on the parts `choice` and `sheet` and has no choice and no dialog of its own. Each has its contract, guide and examples. They come from shomen-sports at `ff30b81`, with the behaviour that its page has after its repairs: a panel stays until its place has folded, one Escape closes one thing.
+- **Better than on the site, for a fresh reviewer broke them:** only a motion that runs and ends is a fold (one with `fill: both` froze the page); Escape waits for a popover, for a sheet in a shadow root and for a word that is being written, and a key that is held down closes one thing; a second open tile that the app writes takes the place of the first; a panel whose tile is gone closes; tiles can stand in a panel; the focus is not lost when a panel opens another one. In the gallery the old picture no longer comes back under the new words on a slow line, and a gallery that the app fills again meanwhile keeps its new picture.
+- **Drawn in 15 looks and in the starter**, light and dark: `markup/{tiles,gallery}.html` and one block in `extra.css` of each look. The small pictures are equal squares in one line, also with a long name; four tiles stand two by two (`--tiles`); the large picture is whole. The sheet and the buttons are those of the look: no look that exists changed.
+- To play: `docs/plans/lib-shop/shop.html`. In one picture: `docs/plans/lib-shop/contact.jpg`, the open sheets: `sheets.jpg`. The pictures of the tent, the stove and the lamp are drawn for it.
+- The front check knows both parts (`BESIDE`, `HANDLED`), with two planted faults. `ui/tests/lib-shop.spec.ts`: the behaviour in the document and in a shadow root, squares and targets in each look, axe in each look. 36 planted faults: `docs/plans/lib-shop/faults.mjs`.
+- `ui/guide-known.json`: a guide can name shomen-sports as its source. The guides of disclosure, choice, card, tabs and pager lead to the new parts.
+
+## 2026-12-25 — Step NOTE-TAP: a stroke of two fingers to the side takes no tap away (no version)
+- **`noThrow(part, what, true)` in `ui/lib/core.js`:** where a place has `touch-action: pan-y` and nothing more, two fingers that went to the side took the next tap on any button. The browser gives two fingers nothing there, no zoom and no scroll, and still called it a throw. Now the part holds that way as it does with one finger. Found by ram.
+- Where the place allows `pinch-zoom` (the large view of the picture dictionary) two fingers stay with the browser as before: zoom and scroll are the same, and a stroke of two fingers to the side took no tap there. Two fingers up or down are not held, but for the first px when it goes to the side.
+- `noThrow()` writes its listeners one time and not two, and its comments are shorter: the page of a standard part weighs 89.43 kB, limit 89.5. An app takes `core.js` again.
+
 ## 2026-12-25 — v0.31.0 (Step GATE-5: the check of a pull request has 5 minutes)
 Plan and roll-out: `docs/plans/gate-5/README.md`. **No app has it yet**; v0.30.0 was not rolled out, so this is one roll-out.
 - **The limit is 5 minutes; above it is a fault to repair.** The check stays green and says it loud (`gate-time`), with the slowest step, the command for the backlog item and the guide. Over 4 minutes: near the limit. It stops no run and leaves out no test. Red over 20 minutes of work is as before. Gone: the warning at 10 minutes, which counted the queue at GitHub.
@@ -49,6 +91,7 @@ Backlog item 33 of ram has the list. No name and no argument has changed: `inter
 - **WebKit gives a click for a tap only where an element listens for one,** and the listeners of the library are on the document: a tap on a radar or a bloom in a page that scrolls was lost there. The surface listens itself now, and so does the stage of the sphere.
 - The sphere measures how fast the ball goes by the clock: on a slow machine it seemed too fast, and the names stayed away.
 - `docs/plans/lib-swipe/touch-webkit.mjs`: real touches for a WebKit (WebKitGTK), for the one of Playwright has no door for a stroke.
+
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).

@@ -22,7 +22,8 @@ spec.loader.exec_module(one)
 pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_still, one.UI, one.LIB, one.text, one.lines
 
 LOOKS = ["fronts/esc", "fronts/ram"]
-ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "select", "radio", "checkbox", "search", "link", "danger", "tabs", "pager", "disclosure", "sheet", "toast", "alert", "card", "row", "table", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls"],
+ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "select", "radio", "checkbox", "search", "link", "danger", "tabs", "pager", "disclosure", "sheet", "toast", "alert", "card", "tiles", "gallery", "row", "table", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls",
+                   "drawer", "reader", "contents", "continue", "wide", "copy", "theme", "questions"],
          "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder", "sphere-swap", "picked-card", "filter-rail", "glossary", "picture-dictionary", "film", "language", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "bands", "breath-ring", "scenes"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
@@ -136,7 +137,7 @@ class Page:
         own = look / ("instruments" if folder == "instruments" else "markup")
         line = re.sub(r"\s*\n\s*", "", (own / f"{drawing}.html").read_text("utf-8"))
         names = [self.sheet(s, lambda s=s: (LIB / s).read_text("utf-8")) for s in lib]
-        names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document("".join(f.read_text("utf-8") for n in ("components.css", "extra.css", "plain.css") if (f := look / n).exists()))[1]))
+        names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document("".join(f.read_text("utf-8") for n in ("components.css", "extra.css", "plain.css", "reader.css") if (f := look / n).exists()))[1]))
         held = next((h for h in re.findall(r'<div data-el="([\w-]+)"></div>', line) if (own / f"{h}.html").exists()), None)
         if held:
             names.append(self.sheet(f"{look.name}/{held}", lambda: (own / f"{held}.css").read_text("utf-8")))

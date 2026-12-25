@@ -1,0 +1,37 @@
+{
+  "part": "wide",
+  "is": "A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.",
+  "use_when": [
+    {"say": "a figure loses its words when it is made as small as a phone", "seen": "learning kit/shell.js: vizFrames() and vizEdge(), .viz-scroll, at 9daef92"},
+    {"say": "the start of a drawing is an empty margin, and a person must see the first box at once", "seen": "learning kit/shell.js: vizFrames(), data-x0 and data-xr, at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "it is a table", "instead": "table", "why": "there the head and the names stay in view while the rows go under them; a frame moves all of it away"},
+    {"say": "the picture can be made smaller and is still read", "instead": "none", "why": "max-width: 100% does that, with no part"},
+    {"say": "it holds many equal things that one turns through", "instead": "pager", "why": "a frame does not say how many there are"},
+    {"say": "the text itself is wider than the screen", "instead": "none", "why": "text must break into lines; a frame would hide the fault"}
+  ],
+  "app_gives": [
+    "a name for the frame (aria-label): without it the keyboard cannot scroll it in each browser",
+    "the words of the cue",
+    "where the drawing begins, when it has an empty margin"
+  ],
+  "words": ["the cue says what to do and what one gets: \"Scroll sideways for the whole river\""],
+  "examples": [
+    {"name": "the way of a river", "good": true, "markup": "wide.river.html", "why": "a line stands only at the side with more, and the words go when all is in view"},
+    {"name": "a sentence that does not break", "good": false, "markup": "wide.bad-text.html", "why": "a person must scroll for each line: let the text break"}
+  ],
+  "access": [
+    "the words of the cue are read, for a person who does not see the edge",
+    "with a name it is a stop for the keyboard and a region with that name, only when there is more to see"
+  ],
+  "limits": [
+    "trial: one app has it",
+    "a frame that is taken out of the page and put back begins at its left end again",
+    "a content that grows in a frame of the same size is measured at the next change of size, or when the app calls sync(part)",
+    "where the drawing begins is not counted from right to left",
+    "stop() does not end the listener of a frame that was there"
+  ],
+  "related": ["table", "pager"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

@@ -1,0 +1,41 @@
+{
+  "part": "drawer",
+  "is": "The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.",
+  "use_when": [
+    {"say": "a site has more pages than a top bar can hold, in groups", "seen": "learning kit/shell.js: .drawer, openDrawer() and openGroup(), a menu of 16 courses and 269 units, at 9daef92"},
+    {"say": "the same list stands beside the text on a wide screen", "seen": "learning kit/shell.js: syncWide(), the drawer is a sidebar from 1100 px, at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "a person must answer before they go on", "instead": "sheet", "why": "a sheet holds the focus and the page behind it is dead; a drawer is a way round"},
+    {"say": "settings of the page open for a moment, on each screen", "instead": "sheet", "why": "there is nothing to stand at the side, and a sheet is what the other settings use"},
+    {"say": "there are four pages or less", "instead": "native:nav", "why": "a row of links in the top bar is seen; a menu is not"},
+    {"say": "one block of a page opens and closes", "instead": "disclosure", "why": "a drawer is for the way through a site"}
+  ],
+  "app_gives": [
+    "a name for it",
+    "the links, and aria-current on the one of the page that is shown: the drawer brings it into view when it opens",
+    "shut() before it shows another page without a load; a link with an address of its own closes it alone",
+    "where the groups that a person opened are kept: write aria-expanded before mount(), and listen to partchange",
+    "at the width where it stands at the side: the place for it in the page, and no opener",
+    "for a page with no script: a second way, a page with all links, for nothing opens it then"
+  ],
+  "words": ["the name of a group is a noun, and says what is in it", "the opener says what it opens: \"Open contents\", not \"Menu button\""],
+  "examples": [
+    {"name": "a small manual", "good": true, "markup": "drawer.manual.html", "why": "two groups of links; under 700 px it opens from the side, over that it stands there"},
+    {"name": "a form in a drawer", "good": false, "markup": "drawer.bad-form.html", "why": "a person can go on in the page behind it with half a form: this is a sheet"}
+  ],
+  "access": [
+    "the opener says if the drawer is open, a head says if its group is",
+    "when it opens, the focus is on its close button; when it closes, on the opener again",
+    "a closed drawer is not read and the keyboard does not go through it. Where it stands at the side it is read as a part of the page",
+    "the page behind an open drawer can still be reached by the keyboard: it is no dialog"
+  ],
+  "limits": [
+    "trial: one app has it",
+    "in a shadow root the keyboard closes it only while the focus is in that root, and the page itself keeps what is behind it still",
+    "stop() does not end the listener of the media query", "an open drawer that is taken out of the page leaves its scrim until the next tap: call shut() first",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["sheet", "disclosure", "contents"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

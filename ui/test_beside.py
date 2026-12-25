@@ -10,7 +10,7 @@ UI = Path(__file__).resolve().parent
 PLANS = UI.parent / "docs" / "plans"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
 LOOKS = [UI / "fronts" / n for n in ORDER["looks"]] + [UI / "concepts" / n for n in ORDER["concepts"]]
-MARKUP = ["slider-ticks", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls"]
+MARKUP = ["slider-ticks", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "tiles", "gallery", "hidden-controls"]
 PLAYED = {"bands": "bands", "breath-ring": "breath-ring", "halo": "breath-ring", "scenes": "scenes"}  # the bare markup -> its contract
 
 
@@ -21,6 +21,12 @@ class Beside(unittest.TestCase):
 
     def test_the_page_asks_for_nothing(self):
         page = (PLANS / "lib-em" / "ten.html").read_text("utf-8")
+        self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg|https://github\.com\S*", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
+
+    def test_the_page_of_the_shop_is_current_and_asks_for_nothing(self):
+        done = subprocess.run([sys.executable, str(PLANS / "lib-shop" / "build.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        page = (PLANS / "lib-shop" / "shop.html").read_text("utf-8")
         self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg|https://github\.com\S*", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
 
     def test_each_look_has_each_part(self):

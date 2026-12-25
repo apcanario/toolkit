@@ -14,7 +14,8 @@
     { "say": "it is long, or somebody sends its address to another person", "instead": "link", "why": "a page has an address, and the way back of the browser goes to the place before" },
     { "say": "a small thing goes away, and it can come back", "instead": "toast", "why": "do it, and give a button that takes it back: no question before each tap" },
     { "say": "the controls lie over a picture, and go away while nobody touches them", "instead": "hidden-controls", "why": "a sheet lies over the page for one task, and waits until it is closed" },
-    { "say": "a person reads page after page, and the list behind it must stay in use", "instead": "trail-reader", "why": "the reader holds nobody, and knows the way back" }
+    { "say": "a person reads page after page, and the list behind it must stay in use", "instead": "trail-reader", "why": "the reader holds nobody, and knows the way back" },
+    { "say": "it is the way through a site with many pages", "instead": "drawer", "why": "a person goes on from it and answers nothing; on a wide screen it is a list in the page" }
   ],
   "app_gives": [
     "a native dialog with an id, a heading in it, and one button or more with data-el=\"close\"",

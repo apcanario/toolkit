@@ -40,8 +40,12 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @keyframes travel { to { left: calc(100% - 19px); } }
 .keys { padding: var(--edge); display: grid; grid-template: var(--hit) var(--hit) minmax(0, 1fr) / 1.4fr 1fr; gap: 6px; }
 .keys > .btn { padding: 0 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } .keys > .pri { grid-area: 1 / 1 / 2 / 3; letter-spacing: .08em; }
-.planet { grid-area: 3 / 1 / 4 / 3; place-self: center; display: grid; place-items: center; width: min(70px, 42cqh); aspect-ratio: 1; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background var(--ease) var(--e); }
-.planet > svg { width: 56px; height: 56px; stroke: none; fill: currentColor; }
+.planet, .way-round { grid-area: 3 / 1 / 4 / 3; place-self: center; } .planet { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background var(--ease) var(--e); }
+.planet > svg { width: 40px; height: 40px; stroke: none; fill: currentColor; }
+/* its ring, and the red moon on it, are there only while it plays: the ring goes round the body and never over it, and the moon is in front of the body on the near half */
+.way-round { position: relative; width: 148px; height: 66px; margin: -9px -50px; } .way-round > .globe { width: 100%; height: 100%; } .way-round > .globe, .way-round::after { opacity: 0; transition: opacity var(--slow) var(--e); }
+.way-round::after { content: ""; position: absolute; z-index: 2; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--dot); offset: path("M137.700 9.800A67.800 25.900 -20 0 1 10.300 56.200A67.800 25.900 -20 0 1 137.700 9.800") 13% 0deg; }
+.planet[aria-pressed="true"] + .way-round > .globe, .planet[aria-pressed="true"] + .way-round::after { opacity: 1; } .planet[aria-pressed="true"] + .way-round::after { animation: round 16s -2s linear infinite, behind 16s -2s steps(1) infinite; } @keyframes round { from { offset-distance: 0%; } to { offset-distance: 100%; } } @keyframes behind { 50% { z-index: 0; } } .planet:disabled + .way-round { opacity: .32; }
 .hold, .planet[aria-pressed="true"] .go { visibility: hidden; } .planet[aria-pressed="true"] .hold { visibility: visible; }
 .planet[aria-pressed="true"], .planet:active:not(:disabled) { background: var(--fg); color: var(--bg); } .planet:active:not(:disabled) { transition-duration: var(--touch); } .planet:disabled { opacity: .32; cursor: default; }
 @media (hover: hover) { .planet:hover:not(:disabled, [aria-pressed="true"], :active) { background: var(--soft); } }
@@ -69,18 +73,15 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .turn[aria-checked="true"] .moon { translate: 30px 0; rotate: 180deg; background-position: 0 0; }
 .turn:active:not(:disabled) .moon { outline: 1px solid var(--red); outline-offset: 3px; } @media (hover: hover) { .turn:hover:not(:disabled) { background: var(--soft); } }
 
-/* ---- Slider. The value comes nearer: at the least it is a point far away, at the most a sphere in front. Its middle is the red point, and that is where the finger is ---- */
-.reach { position: absolute; inset: 0; --u: min(40cqh, 96px); --in: calc(var(--edge) + 14px); --x: calc(var(--in) + (100cqw - 2 * var(--in)) * var(--at)); --line-y: calc(var(--u) / 2 + 8px); }
-.reach > .k { position: absolute; left: var(--edge); top: var(--edge); } .n { font: 200 54px/.9 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-.reach > .n { position: absolute; left: calc(var(--edge) - 2px); top: 32px; font-size: min(33cqh, 32cqw); white-space: nowrap; }
-.thread { position: absolute; left: var(--in); right: var(--in); bottom: var(--line-y); height: 1px; background: linear-gradient(90deg, var(--fg) calc(var(--at) * 100%), var(--mut) 0); }
-.thread::before, .thread::after { content: ""; position: absolute; top: -2px; left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--fg); } .thread::after { left: auto; right: -4px; top: -4px; width: 9px; height: 9px; border: 1px solid var(--fg); background: var(--bg); }
-.near { position: absolute; left: var(--x); bottom: var(--line-y); width: var(--u); height: var(--u); translate: -50% 50%; scale: calc(.26 + .74 * var(--at)); border-radius: 50%; } .near::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: var(--bg); } .near .rim { opacity: 1; }
-/* what is far has no points: they would be one grey */
-.near .pts { opacity: clamp(0, (var(--at) - .22) * 8, 1); } .near > .globe { position: relative; width: 100%; height: 100%; }
-.core { position: absolute; left: var(--x); bottom: var(--line-y); width: 14px; height: 14px; translate: -50% 50%; border-radius: 50%; background: var(--red); transition: scale var(--ease) var(--e); }
-.pull { position: absolute; left: var(--edge); right: var(--edge); bottom: 0; width: calc(100% - 2 * var(--edge)); height: calc(var(--u) + 16px); -webkit-appearance: none; appearance: none; background: none; cursor: pointer; } .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: calc(var(--u) + 16px); background: none; } .pull::-moz-range-thumb { width: 28px; height: 100%; border: 0; background: none; }
-.pull:focus-visible { outline-offset: -5px; } .reach:has(.pull:active:not(:disabled)) .core { scale: 1.6; transition-duration: var(--touch); } .reach:has(.pull:disabled) { opacity: .36; } .pull:disabled { cursor: default; }
+/* ---- Slider. The red point is taken along the thread, from the small stop to the large one; while it is held it has its ring. Its size is the same at each value. The sphere at the end of the first line gets its points with the value: a picture, and no handle ---- */
+.reach { position: absolute; inset: var(--edge) var(--edge) 4px; display: grid; grid-template: auto minmax(0, 1fr) var(--hit) / minmax(0, 1fr); --in: 12px; } .reach > :is(.thread, .core, .pull) { grid-area: 3 / 1; align-self: center; }
+.n { font: 200 54px/.9 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .reach > .k { margin-inline-end: 50px; overflow-wrap: anywhere; } .reach > .n { align-self: center; padding-top: 16px; font-size: min(40cqh, 34cqw); white-space: nowrap; }
+.full-of { position: absolute; top: 0; inset-inline-end: 0; width: 42px; height: 42px; } .full-of > .globe { width: 100%; height: 100%; } .full-of .rim { opacity: 1; } .full-of .pts { opacity: clamp(0, var(--at) * 8 - var(--n) + 1, 1); }
+.thread { position: relative; margin-inline: var(--in); height: 1px; background: linear-gradient(90deg, var(--fg) calc(var(--at) * 100%), var(--mut) 0); } .thread:dir(rtl) { background: linear-gradient(-90deg, var(--fg) calc(var(--at) * 100%), var(--mut) 0); }
+.thread::before, .thread::after { content: ""; position: absolute; top: -2px; inset-inline-start: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--fg); } .thread::after { inset-inline: auto -4px; top: -4px; width: 9px; height: 9px; border: 1px solid var(--fg); background: var(--bg); }
+.core { position: relative; width: 24px; height: 24px; margin-inline-start: calc((100% - 24px) * var(--at)); border-radius: 50%; background: var(--red); } .core > .globe { position: absolute; inset: -4px -23px; width: 70px; height: 32px; opacity: 0; transition: opacity var(--ease) var(--e); } .reach:has(.pull:active:not(:disabled)) .core > .globe { opacity: 1; transition-duration: var(--touch); }
+.pull { position: relative; width: 100%; height: var(--hit); -webkit-appearance: none; appearance: none; background: none; cursor: pointer; } .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: var(--hit); background: none; } .pull::-moz-range-thumb { width: 24px; height: 100%; border: 0; background: none; }
+.pull:focus-visible { outline-offset: 0; } .reach:has(.pull:disabled) { opacity: .36; } .pull:disabled { cursor: default; }
 
 /* ---- Tabs. The bar of sections at the foot: the red point beats at the one where one is. Over it, that time as bodies: a day is one, a week is seven with three that are free, a year goes round ---- */
 .sections { display: flex; flex-direction: column-reverse; justify-content: flex-start; } .nav { flex: none; order: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 48px; border-top: var(--hair) solid var(--line); }
@@ -103,7 +104,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .reader > .h { padding: 22px 20px 18px; font-size: clamp(34px, 9vw, 44px); } .reader > .btn { align-self: center; margin: 0 20px 0 0; }
 .reader::after { content: none; } .read { grid-column: 1 / 3; display: grid; justify-items: start; gap: 10px; padding: 22px 20px 26px; border-top: var(--hair) solid var(--line); } .read > p { max-width: 32em; margin-bottom: 16px; font-size: 18px; } .read > .k { text-transform: uppercase; letter-spacing: .12em; }
 .q, .big { width: 100%; border: 0; border-bottom: 1px solid var(--fg); border-radius: 0; background: none; color: var(--fg); font: 200 30px/1.2 var(--sans); letter-spacing: -.02em; caret-color: var(--red); -webkit-appearance: none; appearance: none; transition: border-color var(--ease) var(--e), box-shadow var(--ease) var(--e); } .q { min-height: 52px; margin-bottom: 14px; }
-:is(.q, .big):focus-visible { border-color: var(--red); } .big:focus-visible { outline-offset: 0; } /* the label stands 4 px over it */ :is(.q, .big):disabled { opacity: .36; }
+:is(.q, .big):focus-visible { border-color: var(--red); } .big:focus-visible { outline-offset: 3px; } :is(.q, .big):disabled { opacity: .36; }
 .rise-of { grid-column: 1 / 3; position: relative; overflow: hidden; } .rise-of > .globe { position: absolute; left: 50%; top: 10px; width: min(100% - 20px, 460px); translate: -50% 0; }
 @media (max-width: 899px) { .reader { inset: auto 0 0; width: 100%; height: 92vh; height: 92dvh; border-left: 0; border-top: 1px solid var(--fg); translate: 0 102%; } @starting-style { .reader[open] { translate: 0 102%; } } }
 
@@ -127,10 +128,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .icon:active:not([aria-disabled="true"], :disabled) { background: var(--fg); color: var(--bg); } .icon:focus-visible { outline-offset: -4px; } @media (hover: hover) { .icon:hover:not([aria-disabled="true"], :active, :disabled) { background: var(--soft); } }
 
 /* ---- Field. The line of the search: thin letters on one hairline. What is wrong has the red line and the red point ---- */
-.ask { position: absolute; inset: var(--edge); display: grid; grid-template: auto minmax(0, 1fr) 24px / minmax(0, 1fr); align-items: end; } .ask > label { text-transform: uppercase; letter-spacing: .12em; } .big { align-self: stretch; min-height: 0; height: 100%; font-size: min(62cqh, 74cqw); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .ask > p { white-space: nowrap; }
+.ask { position: absolute; inset: var(--edge); display: grid; grid-template: minmax(0, 1fr) 64px 24px / minmax(0, 1fr); align-items: end; } .ask > label { align-self: start; text-transform: uppercase; letter-spacing: .12em; overflow-wrap: anywhere; } .big { height: 64px; font-size: 56px; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .big[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .big:read-only:not(:disabled) { border-bottom-style: dashed; } .wrong { color: var(--fg); letter-spacing: 0; } .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--red); } .ask:has(.wrong:not([hidden])) > p:not(.wrong) { display: none; }
 /* the thread has a point for each day that one can write */
-.big { background: radial-gradient(circle, var(--fg) 1.300px, transparent 1.800px) 0 100% / calc(100% / 31) 9px repeat-x; padding-bottom: 6px; }
+.big { background: radial-gradient(circle, var(--fg) 1.300px, transparent 1.800px) 0 100% / calc(100% / 31) 9px repeat-x; padding-bottom: 9px; }
 @media (hover: hover) { .big:hover:not(:focus-visible, :disabled) { box-shadow: 0 1px 0 var(--fg); } }
 
 /* ---- Card. The picked point and what is said of it. The sphere comes up behind the words, and thin lines go from the picked point to other points ---- */
@@ -152,11 +153,11 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @container (min-width: 200px) { .keys > .btn { letter-spacing: .08em; } .keys { --edge: 16px; gap: 8px; } .fl { flex-direction: row; } .size { font-size: 16px; } }
 @container (min-width: 270px) {
   .view { grid-template: 1fr auto auto 1fr / 1.25fr 1fr; column-gap: 16px; padding: 14px 20px; } .view > .art { grid-area: 1 / 2 / 5 / 3; padding: 0; } .view > .h { grid-row: 2; font-size: min(9.400cqw, 25cqh, 52px); } .view > .mu { grid-row: 3; font-size: clamp(14px, 5cqw, 16px); }
-  .reach { --u: min(62cqh, 150px); }
   .side { display: block; flex: none; height: 118%; } .told { padding-right: 0; font-size: 17px; }
   .in-view { grid-template: 1fr / 1.1fr 1fr; } .peek { align-self: center; padding: 16px 0 16px 20px; } .peek > .h { font-size: min(10cqw, 25cqh, 52px); margin: 10px 0 8px; } .peek > .mu { font-size: 16px; } .world { margin: 0; } .world > .globe { left: 2%; top: 50%; width: auto; height: 108cqh; translate: 0 -50%; }
-  .big { font-size: min(66cqh, 40cqw); } .line { padding: 0 20px; font-size: 20px; }
+  .line { padding: 0 20px; font-size: 20px; }
 }
+@container (min-width: 440px) { .full-of { width: 112px; height: 112px; } .full-of .pt { stroke-width: 12.500px; } .full-of .pt.far { stroke-width: 8.500px; } .reach > .k { margin-inline-end: 124px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .reader::backdrop { transition: none !important; animation: none !important; } .reader, .status { translate: none !important; } }
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */

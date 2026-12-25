@@ -1,5 +1,61 @@
 # Next
 
+**The seventh train (2026-12-25, step TRAIN-7):** NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E on TRAIN-6; the entries are below. No release, no tag.
+- **Open, Pedro looks at the pictures and the texts of three rows.** They went in as proposals: he said on 25 December 2026 that he comes back to them, and he may change them.
+  - [ ] LIB-SHOP, tiles and gallery: `docs/plans/lib-shop/contact.jpg`, `sheets.jpg`; to play, `shop.html`.
+  - [ ] LIB-LEARN, the eight reading parts: `docs/plans/lib-learn/sheet.jpg`; to play, `reading.html`. Which look is the weakest, and is the mark of the place clear in each?
+  - [ ] FIX-E, the sizes in 11 looks: `docs/plans/fix-e/`, `minimal.jpg` and `rcl.jpg` first, for these two gave up most.
+- **Which app takes what, after the merge:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
+- **The first Safari run (51775193945, a04d86ee) had three red tests in two of six jobs, all one fault:** the field of minimal, repaired in its `components.css`. `lib-shop` and `lib-learn` were green in it. A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch. The size of each tile can be measured before it, in WebKitGTK (`docs/plans/ds-4/webkitgtk.mjs`).
+- The page of a standard part has 88.95 kB of 89.5. Each new part costs about 30 bytes there, for its name is in the list of parts on each page.
+- learning, when it takes `continue`: does its own code write the last page only at `hashchange`? Then who leaves at once loses it. The new lines are in `ui/lib/parts/continue.course.html`.
+- **The second Safari run (51778038567, 906d0066) had two red tests by chance, older than this train.** A tile with `content-visibility` has its size before its first picture, and until then no finger reaches what is in it: a tap at once was lost in 4 of 415 loads in WebKitGTK, on `main` and here; with a wait for the surface under the finger in 0 of 300. And on a busy machine the first frame of the group "Form" came up to 283 ms late, while the test looked after 400 ms. A test that touches or looks waits for the picture.
+- **The change of look at CPU 6x:** green in the job `ui` on GitHub (a04d86ee). On the worker machine "a swap of the 12 parts" was red in 6 of 6 runs, and in 4 of 5 on `main`, with random stalls: do not judge it on such a machine.
+- **Red on one machine, on `main` too:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels", 4 of 4 runs alone on `main` at `748f7b59` and 4 of 4 here, with Chromium 159.0.8154.112. Measured: 4 pixels at a round corner of the buttons of the form differ by 1 of 255. The prints are the same. The test is as it was. LIB-SHOP saw it too.
+
+**The right size of the controls (2026-12-24, step FIX-E):** row E of `docs/plans/ds-0/review.html`; one picture for each look, the numbers and the two reviews: `docs/plans/fix-e/README.md`.
+- **The rows of a switch** are a third of the tile high in portfolio, rdr, academy and rlx, not 48 px: the mark is small, and the row is even. If Pedro wants 48 px, the tile needs something for the rest.
+- An app does not get the new sizes by itself: portfolio, rcl, rdr, grv, ram, esc, wado, rlx and academy keep their own page. The board of the portfolio is taken again.
+- The markup of grv and academy is the source now, not their old scripts (`docs/plans/s7b/grv.py`, `docs/plans/s8/academy.py`); the ones of rlx, rcl and eightbit are in step.
+- In wado a pill whose word is two times as long still runs over the next one (`ui/front-known.json`).
+- **The speed with the sphere in view** is at its limit of 200 ms at CPU 6x: on one quiet cloud machine 224 ms (rdr), and `main` is over it in some runs too. No limit is raised. A row for it: less work with the sphere in view.
+- **The large controls of fantasy, tube and scifi stay as they are:** the three arches of fantasy (52 x 114), the three plates of tube (53 x 106), Save of scifi, which is its whole ring (152 x 152). The list: "The four looks that came with TRAIN-4" in the page of the row.
+- After a change of a look: `python3 template/carry.py`, or the test of `template/` is red.
+- Not seen: a real phone, Safari, a screen reader.
+
+**The reading parts of learning (2026-12-25, step LIB-LEARN):** drawer, reader, contents, continue, wide, copy, theme, questions: `ui/lib/README.md`, "The reading parts". No release, no tag.
+- Picture `docs/plans/lib-learn/sheet.jpg`: eight new parts in 15 looks, light and dark. To play on a phone: `docs/plans/lib-learn/reading.html`.
+- Then learning takes them with the lock: `docs/plans/lib-learn/site.md` has the commands and what was tried on a copy.
+- `status.since` of the eight guides is the commit of the branch in which they came. After a squash it names no commit of `main`: write the new one.
+- A new look needs `reader.css` and eight markups, or none of them. The layout of the parts is in `ui/lib/*.css`; the first lines of each `reader.css` are the same in all looks (the signs, the rows, the place of a word), 16 times.
+- They are not on the switchboard and not live on the documentation site: each has its page there with its guide and examples.
+- `ui/test_docs.py` and `ui/front-check.mjs` take a little longer with eight parts more. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
+- **Not run: the tests in the WebKit of Playwright** (its host is closed on the worker machines). A pull request runs no WebKit since GATE-5: start `WebKit nightly` by hand on the branch before the merge, or read it the morning after.
+- Open, from WebKitGTK 2.52 (`docs/plans/ds-4/webkitgtk.mjs`), rstr by day: `contents` said "front.js moves with prefers-reduced-motion" in two of three runs over all eight parts and in none of three runs alone (perhaps the scroll bar of the pane, which fades; not proven). Older than this row and not touched: words of `row` that nobody sees, and `table` from right to left.
+- `ui/front-check.mjs` over all looks took 13 minutes on 4 cores with these parts.
+- Not seen: a real phone, Safari, Firefox, a screen reader in use.
+
+**Tiles and gallery, the two parts of a shop (2026-12-25, step LIB-SHOP):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-shop/shop.html`. No release, no tag.
+- Pictures: `docs/plans/lib-shop/contact.jpg` (both parts, all looks, day and night) and `sheets.jpg` (all pictures of a thing).
+- To change a drawing: the block "tiles: equal squares" in `extra.css` of the look, then `python3 docs/plans/lib-shop/build.py`, the builds of lib-em, ds-2 and s15, the board, `python3 template/carry.py`, and the front check with `--part tiles,gallery`.
+- After the merge shomen-sports takes them: `python3 <toolkit>/ui/take.py choice sheet tiles gallery --into lib`, then its folder `docs/plans/sport-1/lib/` and `OWN` in `tools/inline-assets.py` can go. `take.py` was tried in an empty folder, not on a copy of the site. What is another there: `data-changing` of the gallery stays until the file is there (before: 0.6 s at most), and Escape says `preventDefault()`.
+- `core.js` does not look at a part again when `aria-expanded` changes: an app that writes the open tile calls `sync(el)`. One word in `STATE` would end it; `core.js` was in the hands of another step.
+- The front check does not open the sheet of a gallery: its squares and targets are held by `ui/tests/lib-shop.spec.ts`, and the contrast in it by axe.
+- They are not on the switchboard, as the other parts beside it.
+- On a phone, three tiles in a row leave about 80 px for a name: a word of more than ten letters breaks in the looks with a wide face.
+- The repairs after the review (15 findings) were tested, and no second reviewer saw them. It named fantasy, rlx and rcl as the weakest looks; they were drawn again.
+- WebKit: the page ran in WebKitGTK 2.52 with real taps and keys, in 15 looks (`docs/plans/lib-shop/webkitgtk.mjs`). The WebKit of Playwright has not seen `lib-shop.spec.ts`: read `board (webkit)` first.
+- **Red by chance, not from this step:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels": run alone in Chromium on one machine, 2 of 3 runs on `main` at `18bdd58` and 1 of 3 here. What was measured later: the entry of TRAIN-7.
+- Not seen: a real phone, Safari, Firefox, a screen reader in use (the names, roles and states are tested).
+
+**Two fingers to the side (2026-12-25, step NOTE-TAP):** `noThrow(..., true)` in `ui/lib/core.js`, on TRAIN-6. No release, no tag.
+- ram, or any app with a place of its own with `touch-action: pan-y`, takes `core.js` again. When people should zoom there, write `pan-y pinch-zoom`: then two fingers are of the browser, and to the side they take no tap.
+- **Left as it is:** two fingers up or down on a place with `pan-y` alone, and a scroll of the page that ends while it moves, take the next tap. The first scrolls nothing in Chromium; if Safari scrolls there is not known, so the library holds at the most its first px, when that goes to the side.
+- **Still open, rare:** one finger on a place with `pinch-zoom` and the other on one without still take a tap. And an app that writes `touch-action: pan-y` on an inline element or a table row, where the browser does not read it, loses the zoom there.
+- `node docs/plans/note-tap/equal.mjs` plays the same random touches to the old and the new file: after a change of `noThrow()` run it again with the commit from before it.
+- `core.js` counts three times in the page of a standard part, so one line in it costs three.
+- Not seen: a real phone, Safari, Firefox.
+
 **The check of a pull request has 5 minutes (`v0.31.0`, 2026-12-25, step GATE-5):** `docs/plans/gate-5/README.md` (the plan, the roll-out, what waits for Pedro), `apps.md` (for the session that repairs an app), `guard/README.md`, "Times".
 - Above 5 minutes the check stays green and names the fault: Pedro's yes to it came by way of the conductor. **Waits for Pedro:** the roll-out, repo by repo.
 - **The toolkit's own check takes 10 to 11 minutes now, 10 is the target:** one part of Chromium has the long tests (646 and 588 s in two runs, the others 280 to 460). Plan, part D.
@@ -27,7 +83,7 @@
 - The portfolio takes the board and the documentation again; an app that has `edit-list` (ram, its item 40), `picked-card`, `trail-reader`, `filter-rail`, `find-all` or `sheet` takes those files again.
 - **Live tiles for 17 parts of the documentation** (select, search, danger, checkbox, radio, link, alert, table, bands, breath ring, scenes, edit list, fit, grouped list, hidden controls, long press, tick row). Large: the first eight stand in the group "Form", and `stage()` of `ui/docs/build.py` knows only the grid and the instruments; they also need `plain.css` of each look in `looks/`, and the test of all looks grows by eight pages. The other nine stand on no board at all: they need a tile first.
 - **A finger at the edge of an instrument's tile** (13 of them): the first stroke stays in the list of the tile, and at its end the page goes on. A free margin for the thumb is a change of the layout in 15 looks, so Pedro decides it.
-- **The page of a standard part is at its limit** (`lib-docs.spec.ts`, "the weight of a page"): 89.46 kB of 89.5 with this step, before it 89.16, and 89.47 since TRAIN-6. The next line in `board.js` or `core.js` makes it red: do the row below first, and do not move the limit.
+- **The page of a standard part is at its limit** (`lib-docs.spec.ts`, "the weight of a page"): 89.46 kB of 89.5 with this step, before it 89.16, and 89.47 since TRAIN-6 (88.95 since TRAIN-7). The next line in `board.js` or `core.js` makes it red: do the row below first, and do not move the limit.
 - **The scripts go out with their comments** (170 kB, 135 without) and in one piece (115 kB with gzip). To take comments out of JavaScript safely needs a real parser, and the build is Python with no Node: a plain search breaks on a text or a pattern with `//` in it. The cut in two belongs to the same row.
 - In a dark tile only the date has the dark signs of the browser. The list of a select and the scroll bars follow the page; by day all follow the tile now.
 - Danger and the picked card answer a tap with nothing on the board: left so, as the list says.
@@ -53,12 +109,13 @@
 - The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
 - In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
 
+
+
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
-- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. It came again on 25 December 2026 and is partly found: see the sixth train, above.
-- Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
+- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
 
@@ -423,7 +480,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 - The tokens come from groovebox `design/tokens.json` (`bdc7257`, step S7c). `front_tokens.py --app grv <clone>` says if the app has moved on.
 - `ui/tests/board-text.spec.ts` measures the room for the words in all looks, with no exception. rlx "Repeat" has 6.7 px to the edge of its button at 360 px, but the white line inside it takes 3 of them.
 - The swap: the heavy looks are rlx, rdr and esc; grv is in the middle. On the slowest CI runners a single swap came near 200 ms before the repair in `board.js`.
-- `docs/plans/s7b/grv.py <clone of groovebox>` writes the markup. Change a drawing there, not in the markup.
+- `docs/plans/s7b/grv.py <clone of groovebox>` wrote the markup. Since FIX-CD and FIX-E the markup in `ui/fronts/grv/` is the source: do not run the script on it (choice, field, sheet and slider are changed).
 - The case of grv in the portfolio has the id `groovebox`, not `grv`.
 - The field of grv has a scale with no needle: a look does not see the value of a field, and a needle on 24 would be wrong after one key.
 
@@ -436,7 +493,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.
 - The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is in the markup (`data-credit`) and in no visible words yet: the page needs one line for it, near the look.
-- `docs/plans/s8/academy.py <clone of learning>` and `docs/plans/s8/rlx.py` write the markup of the two looks. Change a drawing there, not in the markup.
+- `docs/plans/s8/rlx.py` writes the markup of rlx: change a drawing there, not in the markup. `docs/plans/s8/academy.py <clone of learning>` wrote the one of academy; since FIX-CD and FIX-E the markup is the source (button, field and sheet are changed).
 - rlx: the app has no word, so its face (Jersey 10) is a choice of the gallery. The crescent is whole here; in the app it stands half in the sea.
 - A cloud machine measures a swap two to five times slower than a CI runner, also on `main`: read the time from the job.
 

@@ -1,0 +1,26 @@
+{
+  "part": "questions",
+  "is": "Questions that a person answers in their head, and then opens the answer.",
+  "use_when": [
+    {"say": "a unit ends, and a person wants to know what stayed", "seen": "learning kit/mdcourse.py: history_html(), ol.quiz with a details for each answer, at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "the page says right or wrong", "instead": "choice", "why": "a person must choose an answer then, and the app must know the right one"},
+    {"say": "they are questions of visitors with the answers of the site", "instead": "disclosure", "why": "the question itself opens then; here it stays in view and the answer is what one waits for"},
+    {"say": "the answer is written", "instead": "field", "why": "a text needs a field"}
+  ],
+  "app_gives": ["the questions and the answers, in the page: they work with no script"],
+  "words": ["the summary is \"Answer\", or \"Model answer\" when more than one is right", "a question ends with a question mark, or asks for a list"],
+  "examples": [
+    {"name": "two questions", "good": true, "markup": "questions.two.html", "why": "the question stays, the answer waits"},
+    {"name": "an answer in sight", "good": false, "markup": "questions.bad-open.html", "why": "a person reads the answer before they think"}
+  ],
+  "access": ["the number says which question it is, and the native block says if its answer is open"],
+  "limits": [
+    "trial: one app has it",
+    "each \"Answer\" sounds the same in a list of buttons: the question before it says which one",
+    "nothing is counted: an app that counts puts the part disclosure on the answers and listens to it"
+  ],
+  "related": ["disclosure"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

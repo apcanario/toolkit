@@ -1,0 +1,41 @@
+{
+  "part": "reader",
+  "is": "A long text that a person reads one step at a time, or whole, with a bar that says where they are.",
+  "use_when": [
+    {"say": "a text takes fifteen minutes or more, and a person comes back to it", "seen": "learning kit/shell.js: initSteps() and setStep(), one section of a unit at a time, and the place that is kept, at 9daef92"},
+    {"say": "a person wants to search or print all of it too", "seen": "learning kit/shell.js: setWhole(), the button \"Whole unit\", at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "the page is read in one go", "instead": "contents", "why": "a list of the places is enough; steps would cut it for nothing"},
+    {"say": "the parts have no order", "instead": "tabs", "why": "a reader says next and previous"},
+    {"say": "a person fills in a form in steps", "instead": "none", "why": "a form must hold a person back at a mistake, and the library has no part for that"},
+    {"say": "it turns through pictures or records", "instead": "pager", "why": "a pager counts and draws nothing"}
+  ],
+  "app_gives": [
+    "the text cut into steps, with links to the next and the previous one",
+    "the list of the steps (the part contents)",
+    "where the place is kept: listen to partchange, and write data-at before mount()",
+    "for an address with a part in it: reveal() after the page is there",
+    "the words round the number: \"Section 3 of 9\"",
+    "tabindex=\"-1\" on the headings of the steps, or the focus is lost with each step"
+  ],
+  "words": ["a link to the next step has the words of its heading, not only \"Next\"", "the bar says the number and the title of the step"],
+  "examples": [
+    {"name": "three short steps", "good": true, "markup": "reader.three-steps.html", "why": "next, the list, the whole text and the way back to the place after a reload"},
+    {"name": "steps with no list", "good": false, "markup": "reader.bad-blind.html", "why": "a person sees that there is more and cannot see what: give the list of the steps"}
+  ],
+  "access": [
+    "the list says which step is shown",
+    "after a link of a step the focus is on the heading of the new step, when the app wrote tabindex=\"-1\" on it: a screen reader reads on there",
+    "the text is all there for a search only when the whole is shown",
+    "on paper all of it is there"
+  ],
+  "limits": [
+    "trial: one app has it",
+    "with no tabindex on the headings the focus is lost with the link that went away",
+    "one reader on a page scrolls the page; two are not tested",
+    "before the script runs all steps are shown"
+  ],
+  "related": ["contents", "pager", "tabs", "continue"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

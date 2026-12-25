@@ -20,7 +20,7 @@ import take  # noqa: E402
 
 OUT = take.CLONE / take.LIST
 # the library, the looks to take, the engines, the licence, and take.py. The looks of the apps (ui/fronts/) are examples and are not in it
-WANTED = re.compile(r"ui/lib/(?!README).+|ui/concepts/(?!starter/)[^/]+/((?:components|extra|plain)\.css|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)|engines/([^/]+)/\3(-native)?\.js|LICENSE|ui/take\.py")
+WANTED = re.compile(r"ui/lib/(?!README).+|ui/concepts/(?!starter/)[^/]+/((?:components|extra|plain|reader)\.css|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)|engines/([^/]+)/\3(-native)?\.js|LICENSE|ui/take\.py")
 
 
 def list_of(tag: str, source: take.Clone) -> tuple[dict, dict[str, bytes]]:

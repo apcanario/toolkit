@@ -213,6 +213,124 @@
    }
   },
   {
+   "part": "contents",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses Enter: the links are native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "continue",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses Enter: the links are native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "copy",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "copy: all of the text, one time; the button and the live region say it, then the button has its own words again"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "danger",
    "kind": "part",
    "cells": {
@@ -284,6 +402,49 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "drawer",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": [
+      "drawer: opens with the focus on its close button, Escape and the scrim give it back, a link closes it, the app can refuse",
+      "drawer: one group at a time, folded links are gone, unfold() says nothing, an opener that comes later"
+     ]
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
     },
     "person": {
      "state": "none",
@@ -401,6 +562,49 @@
     "wcag": {
      "state": "none",
      "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "gallery",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": [
+      "gallery: a small one brings its file, its words and its link; arrows, Home and End, and one tab stop; what is hidden is passed over; another choice in it is not its own",
+      "gallery: all pictures in the sheet: it has a name, a list of links with their words, the focus goes in and comes back"
+     ]
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": "axe finds no fault in a look, with a panel open, and in the sheet with all pictures"
     },
     "person": {
      "state": "none",
@@ -608,6 +812,46 @@
    }
   },
   {
+   "part": "questions",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "questions: a key opens an answer, the question stays, and an app that counts hears it"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "radio",
    "kind": "part",
    "cells": {
@@ -640,6 +884,45 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "reader",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "its links, its button and its list are native: the contract names no key of its own. After a move the focus is on the heading of the new step"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
     },
     "person": {
      "state": "none",
@@ -964,6 +1247,46 @@
    }
   },
   {
+   "part": "theme",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "theme: it begins at what the system asks for, "
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "tick-row",
    "kind": "part",
    "cells": {
@@ -994,6 +1317,50 @@
     "wcag": {
      "state": "none",
      "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "tiles",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": [
+      "tiles: one is open, or none; a tap, the close button, Enter and Space; the focus goes back to the tile; one event for each change",
+      "tiles: Escape closes one thing: a sheet, a menu of the app or a word first; then the panel, from anywhere; of two parts the one with the focus"
+     ],
+     "say": "not pressed by a test: Tab from tile to tile: they are native buttons"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": "axe finds no fault in a look, with a panel open, and in the sheet with all pictures"
     },
     "person": {
      "state": "none",
@@ -1034,6 +1401,44 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "wide",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "not needed",
+     "say": "nobody taps it"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses the arrows: the browser scrolls. That it is a stop for the keyboard is held by ui/tests/lib-learn.spec.ts"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-learn.spec.ts",
+     "test": "axe finds no fault in any look"
     },
     "person": {
      "state": "none",

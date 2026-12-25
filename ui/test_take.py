@@ -138,13 +138,14 @@ class Take(Clone):
 
     def test_a_part_needs_no_other_part(self):
         for part in LIB.glob("*.js"):
-            self.assertLessEqual(set(re.findall(r"from '(.+?)'", part.read_text("utf-8"))), {"./core.js"}, part.name)
+            if part.stem not in self.MADE:
+                self.assertLessEqual(set(re.findall(r"^import (?:.* from )?'(.+?)'", part.read_text("utf-8"), re.M)), {"./core.js"}, part.name)
         for part in LIB.glob("instruments/*.js"):
             if part.stem not in self.MADE:
                 self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
 
     # the parts that are made of others: each brings all that it imports, and what those import
-    MADE = ("task-cards", "role-rows", "facets", "ladder", "place", "make", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "glossary", "picture-dictionary")
+    MADE = ("task-cards", "role-rows", "facets", "ladder", "place", "make", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "glossary", "picture-dictionary", "reader")
 
     def test_a_part_that_is_made_of_others_comes_with_all_that_it_imports(self):
         self.save({str(f.relative_to(LIB)): f.read_bytes() for f in LIB.glob("**/*") if f.suffix in (".js", ".css")})
@@ -152,6 +153,8 @@ class Take(Clone):
             with self.subTest(part):
                 into = self.into.parent / part
                 files = take.take([part], into, self.clone)["files"]
+                if part == "reader":
+                    self.assertLessEqual({"reader.css", "contents.js", "button.js"}, set(files))
                 if part in ("glossary", "picture-dictionary"):
                     self.assertLessEqual({"instruments/finder.js", "instruments/finder.css"}, set(files))
                 for name in files:

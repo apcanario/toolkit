@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+body { display: grid; grid-template-columns: 160px 1fr; gap: 24px; }
+nav a { display: block; padding: 10px 0 10px 10px; border-left: 3px solid transparent; }
+nav a[aria-current] { border-left-color: currentColor; font-weight: 700; }
+main { height: 20rem; overflow: auto; }
+section { min-height: 20rem; }
+</style>
+
+<nav data-part="contents" data-el="contents" data-follow aria-label="On this page">
+<a data-el="link" href="#take">Take the files</a>
+<a data-el="link" href="#write">Write the markup</a>
+<a data-el="link" href="#draw">Draw it</a>
+</nav>
+<main tabindex="0" aria-label="The text">
+<section><h2 id="take">Take the files</h2><p>One command brings them, with a lock.</p></section>
+<section><h2 id="write">Write the markup</h2><p>A name on the part, a name on each element.</p></section>
+<section><h2 id="draw">Draw it</h2><p>The state is in attributes.</p></section>
+</main>
+
+<script type="module">
+import './lib/contents.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

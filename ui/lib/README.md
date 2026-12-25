@@ -30,7 +30,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. Each part has one, and a new part comes with one. Two that look alike: `docs/plans/ds-2/which.md`.
 
-**The parts beside the switchboard.** They came from esc and ram, and each look draws all of them; the twelve tiles of the board have a fixed layout, so these have a page of their own: `docs/plans/lib-em/ten.html`.
+**The parts beside the switchboard.** They came from esc, ram and shomen-sports, and each look draws all of them; the twelve tiles of the board have a fixed layout, so these have pages of their own: `docs/plans/lib-em/ten.html` and `docs/plans/lib-shop/shop.html`.
 
 | Part | The library does | State is in |
 |---|---|---|
@@ -39,15 +39,38 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | edit-list | renames, moves, removes, adds; the focus stays with the hand; a refused write goes back; `undo()` | the rows |
 | grouped-list | the first `data-show` rows of each group, and the button for the rest | `data-open`, `hidden` |
 | long-press | a hold, or the key for a menu; the click at its end reaches nobody | none |
+| tiles | a few things in a row, and the whole of one opens in the one place under all of them; Escape and a close button, the focus goes back to its tile; a place that folds keeps its panel until the fold has ended | `aria-expanded`, `hidden`, `data-open` |
+| gallery | a small picture brings its file, its words and its link into the large place. The small ones are the part choice, the whole set is the part sheet | `aria-checked`, `data-changing` |
 | fit | words get smaller until they are in their box; `fitAll()` after a change of words or width | `font-size` |
 | hidden-controls | the controls go away and come back at a touch | `data-armed`, `data-hidden` |
 | instruments: bands, breath-ring (and `data-form="halo"`), scenes | a strip of notes for a finger that slides; a ring that follows the clock of the app; one canvas with the slow pictures of the app | `data-hit`, `data-down`; `--at`, `data-phase` |
 
 - The drawing of a look: `<look>/extra.css` with `markup/<part>.html`, and `instruments/{bands,breath-ring,halo,scenes}.*`. An app that takes one copies its rules; `take.py` brings the behaviour alone. A look can leave these parts out. The front check looks at all but scenes, with a tile as wide as a phone.
+- **Tiles and gallery** came from a shop (shomen-sports). To play: `docs/plans/lib-shop/shop.html`. An app that writes `aria-expanded` of a tile itself calls `sync(el)`: `core.js` does not look at that attribute. The pictures are the app's, and a look draws them as equal squares (`object-fit: cover`), the large one whole. An item of the choice that is not shown has `hidden`, or an arrow key chooses it unseen. The words of a picture count in three places: the small one, the large one, the sheet.
 - In the listener of a write, `e.detail.until` is the promise of it: when it fails or gives false, the library goes back.
 - `scenes.js` of a look: `colours`, the names of its tokens, and `scene(g, frame, ink)`. It draws `frame.level`, 0 to 1, and keeps nothing from one frame to the next.
 - In a strip of bands a hit of a hand and a note of the app are two forms (a full line and a broken one), not two strengths of one.
 - The handpan with `data-room="none"`: as large as its box, for an app with a stage of its own.
+
+**The reading parts.** They came from learning, a site with courses, and each look draws all of them in one file, `<look>/reader.css`, with `markup/<part>.html`. To play: `docs/plans/lib-learn/reading.html`.
+
+| Part | The library does | State is in |
+|---|---|---|
+| drawer | opens and closes; stands in the page from a given width (`data-side`); folds its groups; Escape, a tap beside it, the focus back | `data-open`, `aria-hidden`, `aria-expanded` |
+| reader | one step or the whole; the number, the title, the progress; the focus on the heading of the new step; `reveal()` finds the step of a place | `data-at`, `data-whole`, `data-end` |
+| contents | marks the link of the place that is read, by the app or by the scroll | `data-at`, `aria-current` |
+| continue | `resume(part, place or null)`: the link back, or the way to begin | `hidden` |
+| wide | on which side there is more, the words under it only then, a stop for the keyboard | `data-more` |
+| copy | copies, says so to the eye and to the ear; selects the text when the browser refuses | `data-state` |
+| theme | turns the light of the page; begins at what the system asks for | `data-theme`, or what `data-attribute` names |
+| questions | no code: a contract file, made of the part disclosure | native `details` |
+
+- The layout is of the library, one for all looks: `drawer.css`, `reader.css`, `wide.css`, `copy.css`. `take.py reader` brings contents and button too.
+- The library stores nothing: the app keeps the step, the last page and the light, and writes them before `mount()`. How, in a few lines: the first example of each guide.
+- **With a look of this library** the theme button says `data-attribute="data-mode"`: that is what its looks read.
+- The reader hides steps as soon as it has `data-count`, and the library writes that: with no script all of the text is there.
+- A drawer is no sheet: from its width on the same element is a list in the page, and a native `dialog` cannot be both. Its groups are no disclosures: one closes for another, and the app opens one with no event. A wide frame is no table: a table keeps its head and its names in view.
+- A look says a mode with `:host([data-mode="light"])` and never with `:host(:not(…))`: in a page of an app each box round the look would fit that.
 
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
 
@@ -75,7 +98,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 **The step grid** (`instruments/step-grid.js`): rows of native buttons, `aria-pressed` is the state. A tap turns a step when the finger comes down, and the stroke gives the same to each step that it comes to, in any row; arrows, Space, and Shift with an arrow do it with keys. The app listens to `partchange` (`on`, `row`, `step`, `value`, `by`) and gives the clock: `now(part, 3)`. `data-beat` is how many steps are a beat, and `data-text="{row}, step {step}"` what a screen reader hears. A week plan is the same grid: `data-beat="5" data-names="over" data-text="{row} on {step}"` and `data-name="Monday"` on a step. A row that has no room for 44 px a step breaks into two lines, or four. A look draws on the step itself with `::before` and `::after`; `--step-wide` and `--step-high` are its size.
 **The queued switch** (`instruments/queued-switch.js`): one or more switches that wait for the same bar. A tap sends `partchange` with `phase: 'wait'`, a second one `'back'`; the app calls `bar(part)` at its bar line, and all that wait turn (`'turn'`). Only then is the sound another one. `data-words="Off|On|Next bar"` are its words; a look draws in the box `data-lamp`. On, off and waiting must differ with no colour: a test takes the words away and compares the four pictures in grey.
 - Both: `take.py step-grid queued-switch`. To play: `docs/plans/i6/steps.html`.
-- **A stroke that ends while it moves takes the next tap away.** The browser calls it a throw, also with `touch-action: none`, and the next tap on any button of the page only stops the throw: `pointerup` comes and no `click`, up to a second later and more. So each part that a finger draws on calls `noThrow(part, what)` of `core.js` in `strokes(part)` of its `define()`, which runs with `data-controlled` too (`sync` does not). An app calls it for a canvas of its own, or for one more place in a part: a second call adds that place. Where an app puts `touch-action: none` round a part, the whole part counts. An app that draws a part anew while a finger is on it needs nothing more. Where the page still scrolls up and down (`touch-action: pan-y`, the large view of the picture dictionary), `noThrow(part, what, true)` takes the way to the side only.
+- **A stroke that ends while it moves takes the next tap away.** The browser calls it a throw, also with `touch-action: none`, and the next tap on any button of the page only stops the throw: `pointerup` comes and no `click`, up to a second later and more. So each part that a finger draws on calls `noThrow(part, what)` of `core.js` in `strokes(part)` of its `define()`, which runs with `data-controlled` too (`sync` does not). An app calls it for a canvas of its own, or for one more place in a part: a second call adds that place. Where an app puts `touch-action: none` round a part, the whole part counts. An app that draws a part anew while a finger is on it needs nothing more. Where the page still scrolls up and down (`touch-action: pan-y`, the large view of the picture dictionary), `noThrow(part, what, true)` takes the way to the side only, of two fingers too when the place does not allow `pinch-zoom`: there the browser gives them nothing, and still takes the next tap. With `pan-y pinch-zoom` two fingers stay with the browser, and it zooms.
 - **A part in a page that scrolls has one of two forms.** It only needs taps: `data-swipe="page"` (radar, bloom) with `touch-action: manipulation`, and it listens to `click`. The browser has each swipe and says what is a tap, no `noThrow()` is needed, and two fingers make the page larger. A finger that goes 60 px across and then 200 px up scrolls 160 px; with `pan-y` it is 0. It must hold the way across: `pan-y` with `noThrow(part, what, true)`. No third form.
 - The native range has it too, and there the library can do nothing.
 

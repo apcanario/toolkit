@@ -21,6 +21,7 @@ look, out = sys.argv[1], {}
 text = lambda name: at.read(name).decode()
 whole = text(f"ui/concepts/{look}/design/tokens.css") + "".join(take.apart(text(n))[1] for n in (f"ui/concepts/{look}/components.css", f"ui/concepts/{look}/plain.css") if n in at.there)
 extra = take.apart(text(f"ui/concepts/{look}/extra.css"))[1]
+reading = take.apart(text(f"ui/concepts/{look}/reader.css"))[1]
 for name in sorted(at.there):
     kind = re.fullmatch(r"ui/lib/(parts|instruments)/([\\w-]+)\\.html", name)
     if not kind or "." in kind[2] or f"ui/concepts/{look}/{'markup' if kind[1] == 'parts' else 'instruments'}/{kind[2]}.html" not in at.there: continue
@@ -33,7 +34,7 @@ for name in sorted(at.there):
     drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0], shared)) if s in at.there), None) if kind[1] == "instruments" else None
     # a part that holds another one (two spheres) has the CSS of that one too, as ui/gallery/board_build.py gives it
     held = [s for p in parts if p != kind[2] and f'<div data-el="{p}"></div>' in text(f"ui/concepts/{look}/instruments/{kind[2]}.html") and (s := f"ui/concepts/{look}/instruments/{p}.css") in at.there] if kind[1] == "instruments" else []
-    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (extra if "x-g" in one else "") + "".join(take.apart(text(s))[1] for s in [*held, drawn] if s)}
+    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (extra if "x-g" in one else "") + (reading if "r-g" in one else "") + "".join(take.apart(text(s))[1] for s in [*held, drawn] if s)}
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
 

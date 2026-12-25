@@ -77,21 +77,21 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Choice: the pool table. The ball rolls to the pocket that is chosen. Many: bricks, there or gone ---- */
 .table { background: var(--sand); padding: 15px; box-shadow: inset 0 0 0 6px var(--sand-wall), inset 0 0 0 9px var(--wet-sand); }
-.pockets { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-.pocket { position: relative; min-width: 44px; display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 7px; padding: 0; font-size: var(--t15); line-height: 1; background: none; border: 0; }
-.pocket::before { content: ""; width: 30px; height: 3px; margin-top: -6px; }
+.pockets { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; } .pockets > * { grid-row: 1; } .pocket.low { grid-column: 1; } .pocket.mid { grid-column: 2; } .pocket.high { grid-column: 3; }
+.pocket { position: relative; min-width: 44px; display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 3px; padding: 0; font-size: var(--t15); line-height: 1; overflow-wrap: anywhere; background: none; border: 0; }
+.pocket::before { content: ""; width: 30px; height: 3px; margin-top: -3px; }
 .pocket[aria-checked="true"]::before { background: var(--coral); }
 .pocket:active .f-sea2 { fill: var(--foam); } .pocket:disabled { opacity: .45; }
 .pocket:focus-visible { outline-offset: -1px; }
 @media (hover: hover) { .pocket:hover:not([aria-checked="true"]) .f-hole { fill: var(--sea-3); } }
 /* the dots of the aim, from pocket to pocket */
 .aim { position: absolute; height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 9px); opacity: .55; }
-.pockets .aim { left: calc(100% / 6); right: calc(100% / 6); top: calc(50% - 21px); }
+.pockets .aim { position: relative; grid-column: 1 / -1; align-self: start; margin: 15px calc(100% / 6) 0; }
 .pocket .pool { position: relative; }
-.roll { position: absolute; left: 0; top: calc(50% - 33px); width: calc(100% / 3); display: grid; justify-content: center; pointer-events: none; transition: transform var(--time-step) steps(9); transform: translate(1.5px, 0); }
-.pockets:has(.mid[aria-checked="true"]) .roll { transform: translate(calc(100% + 1.5px), 0); } .pockets:has(.high[aria-checked="true"]) .roll { transform: translate(calc(200% + 1.5px), 0); }
+.roll { grid-column: 1; align-self: start; margin-top: 6px; display: grid; justify-content: center; pointer-events: none; transition: transform var(--time-step) steps(9); --way: 100%; transform: translate(1.5px, 0); } .roll:dir(rtl) { --way: -100%; }
+.pockets:has(.mid[aria-checked="true"]) .roll { transform: translate(calc(var(--way) + 1.5px), 0); } .pockets:has(.high[aria-checked="true"]) .roll { transform: translate(calc(2 * var(--way) + 1.5px), 0); }
 .wall { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 -6px; }
-.wall .body { padding: 0 2px 2px; font-size: var(--t15); }
+.wall .body { padding: 0 2px 2px; font-size: var(--t15); white-space: normal; overflow-wrap: anywhere; }
 .wall .body:not([aria-pressed="true"], :active) { color: var(--ink); background: none; box-shadow: none; }
 .wall .body:not([aria-pressed="true"], :active)::before { content: ""; position: absolute; inset: 0; border: 3px dotted var(--sand-wall); }
 @media (hover: hover) { .wall .body:not([aria-pressed="true"], :active, :disabled):hover::before { border-style: solid; } }
@@ -100,19 +100,18 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 /* at 360 px three bricks of 44 px need the cushion too */
 @container (max-width: 135px) { .wall { margin: 0 -12px; } }
 
-/* ---- Switch: a boat on its strip of sea. On, the sail is up and it has crossed ---- */
-.lanes { gap: 0; padding: 6px 12px; background: var(--sky-bottom); }
-.lane { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 0; font-size: var(--t15); text-align: left; background: none; border: 0; }
+/* ---- Switch: a boat on its strip of sea. On, it has crossed, the sail is up, the tide is in and the sky is the evening ---- */
+.lanes { gap: 0; padding-block: 0; background: var(--sky-bottom); }
+.lane { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 3px 0; font-size: var(--t15); line-height: .9; text-align: start; overflow-wrap: anywhere; background: none; border: 0; }
 .lane + .lane { background: repeating-linear-gradient(90deg, var(--sand-wall) 0 3px, transparent 3px 9px) 0 0 / 100% 3px no-repeat; }
-.water { position: relative; flex: none; width: clamp(66px, 34cqw, 105px); height: 39px; margin-right: 3px; background: linear-gradient(var(--sea-1), var(--sea-1)) 0 27px / 100% 3px no-repeat, linear-gradient(90deg, var(--sea-1) 50%, var(--sea-2) 0) 0 30px / 6px 3px repeat-x, linear-gradient(var(--sea-3), var(--sea-3)) 0 33px / 100% 6px no-repeat, var(--sky-top); box-shadow: 0 -3px var(--keel), 0 3px var(--keel), -3px 0 var(--keel), 3px 0 var(--keel); }
-.water .boat { left: 3px; top: 9px; transition: left var(--time-step) steps(9); }
+.water { --tide: 6px; --u: 2px; position: relative; flex: none; width: 42px; height: 24px; margin-inline: 3px; background: linear-gradient(90deg, var(--sea-1) 50%, transparent 0) 0 calc(100% - var(--tide)) / 6px 3px repeat-x, linear-gradient(var(--sea-3), var(--sea-3)) 0 100% / 100% var(--tide) no-repeat, var(--sky-top); box-shadow: 0 -3px var(--keel), 0 3px var(--keel), -3px 0 var(--keel), 3px 0 var(--keel); }
+.water .boat { inset-inline-start: 2px; bottom: calc(var(--tide) - 3px); transition: inset-inline-start var(--time-step) steps(9), bottom var(--time-step) steps(3); }
 .water .sail { transform: scaleY(0); transform-origin: 0 100%; transform-box: fill-box; transition: transform .15s steps(4); }
-.lane[aria-checked="true"] .boat { left: calc(100% - 30px); } .lane[aria-checked="true"] .sail { transform: none; }
-.lane[aria-checked="true"] .water { background-color: var(--sun); --keel: var(--on-body); }
-:host([data-mode="dark"]) .lane .water { --keel: #cdd6ff; } :host([data-mode="dark"]) .lane .boat { --keel: #cdd6ff; } :host([data-mode="dark"]) .lane[aria-checked="true"] .water { background-color: var(--deep); }
-.lane:active:not(:disabled) .boat { top: 12px; } .lane:active:not(:disabled) .water { --sea-1: var(--foam); }
+.lane[aria-checked="true"] .water { --tide: 9px; background-color: var(--coral); } .lane[aria-checked="true"] .boat { inset-inline-start: calc(100% - 20px); } .lane[aria-checked="true"] .sail { transform: none; fill: var(--foam); }
+:host([data-mode="dark"]) .lane .water { box-shadow: 0 -3px #cdd6ff, 0 3px #cdd6ff, -3px 0 #cdd6ff, 3px 0 #cdd6ff; } :host([data-mode="dark"]) .lane .boat { --keel: #cdd6ff; }
+.lane:active:not(:disabled) .boat { translate: 0 2px; } .lane:active:not(:disabled) .water { --sea-1: var(--foam); --sea-3: var(--foam); }
 .lane:disabled { opacity: .5; cursor: default; } .lane:focus-visible { outline: 1px solid transparent; outline-offset: -1px; position: relative; } .lane:focus-visible::before { content: ""; position: absolute; inset: 3px -7px; border: 3px solid var(--ink); } /* beside the word, not through it */
-@media (hover: hover) { .lane:hover:not(:disabled) .water { --sea-2: var(--foam); } }
+@media (hover: hover) { .lane:hover:not(:disabled) .water { --sea-1: var(--foam); } }
 
 /* ---- Slider: Bricks. The thumb is the paddle with its ball; the wall stands as far as the value goes ---- */
 .game-on { --sea: 0px; }
@@ -124,16 +123,16 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .field i:nth-child(2)::before { --sky-top: color-mix(in srgb, #fff7ec 80%, #ffcdc0); } :host([data-mode="dark"]) .field i:nth-child(2)::before { --sky-top: #1c132f; }
 .play .small { padding-top: 9px; } .play .score { margin-bottom: 3px; }
 .play .score { justify-self: start; }
-.hit { position: absolute; bottom: 33px; left: calc(27px + var(--at) * (100% - 54px)); translate: -12px 0; }
+.hit { position: absolute; bottom: 33px; inset-inline-start: calc(15px + var(--at) * (100% - 30px)); translate: -12px 0; } .hit:dir(rtl) { translate: 12px 0; } .field:dir(rtl) { scale: -1 1; }
 .hit .ball { --f: var(--blue); }
 /* the places where it has just been */
 .tail { position: absolute; right: 27px; top: -3px; width: 24px; height: 27px; background: linear-gradient(var(--blue), var(--blue)) 18px 3px / 6px 6px no-repeat, linear-gradient(var(--blue), var(--blue)) 9px 12px / 3px 3px no-repeat, linear-gradient(var(--blue), var(--blue)) 0 21px / 3px 3px no-repeat; opacity: .5; }
 .paddle { -webkit-appearance: none; appearance: none; align-self: end; display: block; width: 100%; height: 44px; margin-bottom: -9px; background: linear-gradient(var(--sea-3), var(--sea-3)) 0 25px / 100% 12px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 19px / 100% 3px no-repeat; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 9px) 0 24px / 100% 3px no-repeat; cursor: pointer; }
 .paddle::-webkit-slider-runnable-track { height: 44px; } .paddle::-moz-range-track { height: 44px; }
-.paddle::-webkit-slider-thumb { -webkit-appearance: none; width: 54px; height: 21px; margin-top: 15px; border: 0; background: linear-gradient(var(--foam), var(--foam)) 50% 6px / 30px 3px no-repeat, linear-gradient(var(--coral), var(--coral)) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, color-mix(in srgb, var(--coral) var(--rim), var(--shade-target)); clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, 48px 0, 48px 3px, 51px 3px, 51px 6px, 54px 6px, 54px 15px, 51px 15px, 51px 18px, 48px 18px, 48px 21px, 6px 21px, 6px 18px, 3px 18px, 3px 15px, 0 15px); }
-.paddle::-moz-range-thumb { width: 54px; height: 21px; border: 0; border-radius: 0; background: linear-gradient(var(--foam), var(--foam)) 50% 6px / 30px 3px no-repeat, linear-gradient(var(--coral), var(--coral)) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, color-mix(in srgb, var(--coral) var(--rim), var(--shade-target)); }
-:host([data-mode="dark"]) .paddle::-webkit-slider-thumb { background: linear-gradient(var(--foam), var(--foam)) 50% 6px / 30px 3px no-repeat, var(--coral); }
-.paddle:active:not(:disabled)::-webkit-slider-thumb { background: linear-gradient(#fff, #fff) 50% 6px / 36px 6px no-repeat, linear-gradient(var(--brick-7), var(--brick-7)) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, var(--ink); }
+.paddle::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 21px; margin-top: 15px; border: 0; background: linear-gradient(var(--foam), var(--foam)) 50% 6px / 12px 3px no-repeat, linear-gradient(var(--coral), var(--coral)) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, color-mix(in srgb, var(--coral) var(--rim), var(--shade-target)); clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, 24px 0, 24px 3px, 27px 3px, 27px 6px, 30px 6px, 30px 15px, 27px 15px, 27px 18px, 24px 18px, 24px 21px, 6px 21px, 6px 18px, 3px 18px, 3px 15px, 0 15px); }
+.paddle::-moz-range-thumb { width: 30px; height: 21px; border: 0; border-radius: 0; background: linear-gradient(var(--foam), var(--foam)) 50% 6px / 12px 3px no-repeat, linear-gradient(var(--coral), var(--coral)) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, color-mix(in srgb, var(--coral) var(--rim), var(--shade-target)); }
+:host([data-mode="dark"]) .paddle::-webkit-slider-thumb { background: linear-gradient(var(--foam), var(--foam)) 50% 6px / 12px 3px no-repeat, var(--coral); }
+.paddle:active:not(:disabled)::-webkit-slider-thumb { background: linear-gradient(#fff, #fff) 50% 6px / 18px 6px no-repeat, linear-gradient(var(--brick-7), var(--brick-7)) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, var(--ink); }
 .paddle:disabled { opacity: .45; cursor: default; } .paddle:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .paddle:hover:not(:disabled, :active) { filter: brightness(1.12); } }
 @container (min-width: 340px) { .play .small { font-size: var(--t15); } .play { grid-template-rows: minmax(30px, 1.1fr) auto auto 44px; } }
@@ -212,19 +211,20 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .rack .body { width: 44px; padding: 0; } .back .tip { scale: -1 1; } .body .tip { width: 12px; } .shut .tip { width: 15px; }
 @container (min-width: 230px) { .line-up > .ball, .shot .ball { height: 36px; } }
 
-/* ---- Field: a number in the sand, over the sea. Write it wrong, and the crab comes ---- */
-.shore { --sea: calc(100cqh + 24px); padding: 12px; } .shore .sky { display: none; } .shore .sea { --glint: transparent; }
-.write { position: relative; flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) / auto 1fr; gap: 9px 12px; align-items: center; }
-.write .tag { font-size: var(--t15); padding-block: 3px 6px; }
-/* WebKit gives a field at least the line height of its face, and the tile would be too high: the ground cuts it */
-.ground { overflow: hidden; position: relative; grid-column: 1 / -1; align-self: stretch; min-height: 60px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.big { width: calc(100% - 6px); height: calc(100% - 6px); min-height: 0; padding: 0 15px 6px; font-size: var(--t6); line-height: .7; color: color-mix(in srgb, var(--ink) 80%, var(--sand)); color: var(--ink); background: linear-gradient(var(--wet-sand), var(--wet-sand)) 50% 100% / 100% 9px no-repeat, linear-gradient(90deg, var(--wet-sand) 50%, transparent 0) 0 calc(100% - 9px) / 6px 3px repeat-x, var(--sand); --edge: var(--ink); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge); }
-.ground .fish { position: absolute; right: 15px; top: 15px; } .ground .crab { position: absolute; right: 15px; bottom: 9px; opacity: 0; transition: opacity .2s steps(2), right .4s steps(6); }
-.ground:has([aria-invalid="true"]) .crab { opacity: 1; right: 30px; } .ground:has([aria-invalid="true"]) .big { --edge: color-mix(in srgb, var(--coral) 78%, var(--on-body)); --wet-sand: color-mix(in srgb, var(--coral) 45%, var(--sand)); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge), inset 0 0 0 3px var(--edge); }
+/* ---- Field: a number in the sand, and the castle that stands on it. Write it wrong, and the crab comes ---- */
+.shore { --sea: calc(100cqh + 24px); padding: 12px; } .shore .sky { display: none; } .shore .sea { --glint: transparent; --q3: var(--sea-2); }
+.write { position: relative; flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); }
+.write > .tag, .castle-of { grid-area: 1 / 1; align-self: end; } .write > .tag { z-index: 1; justify-self: start; margin-bottom: 3px; padding-block: 3px 6px; font-size: var(--t15); }
+.write > .small { padding-top: 6px; }
+/* WebKit gives a field at least the line height of its face: the ground cuts it */
+.ground { overflow: hidden; display: grid; grid-template: 51px / minmax(0, 1fr); }
+.big { width: calc(100% - 6px); height: 45px; min-height: 0; margin: 3px; padding: 0 12px 6px; font-size: var(--t3); line-height: .7; color: var(--ink); background: linear-gradient(var(--wet-sand), var(--wet-sand)) 50% 100% / 100% 6px no-repeat, linear-gradient(90deg, var(--wet-sand) 50%, transparent 0) 0 calc(100% - 6px) / 6px 3px repeat-x, var(--sand); --edge: var(--ink); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge); }
+.castle-of { position: relative; } .castle { display: block; position: absolute; inset-inline-end: 30px; bottom: 0; } .castle-of .crab { position: absolute; inset-inline-end: -9px; bottom: 0; opacity: 0; transition: opacity .2s steps(2), inset-inline-end .4s steps(6); }
+.write:has([aria-invalid="true"]) .crab { opacity: 1; inset-inline-end: 3px; } .write:has([aria-invalid="true"]) .big { --edge: color-mix(in srgb, var(--coral) 78%, var(--on-body)); --wet-sand: color-mix(in srgb, var(--coral) 45%, var(--sand)); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge), inset 0 0 0 3px var(--edge); }
 .small:has(+ .wrong:not([hidden])) { display: none; } .wrong { }
-.wrong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: var(--coral); box-shadow: 0 0 0 3px var(--on-body); }
+.wrong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; background: var(--coral); box-shadow: 0 0 0 3px var(--on-body); }
 .slot:disabled { opacity: .5; } .slot:read-only { background: transparent; } .slot::placeholder { color: var(--ink); opacity: .75; }
-.slot.big:focus-visible { outline-offset: -9px; }
+.slot.big:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .slot:hover:not(:disabled, :read-only) { box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink), inset 0 0 0 3px var(--ink); } }
 
 /* ---- Card: a card of the hub, with its hour on the screen ---- */
@@ -263,29 +263,29 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @media (min-width: 720px) { .toast { margin-left: 24px; } }
 .toast .boat { position: static; margin-top: 6px; } .said { flex: 1; padding-bottom: 6px; font-size: var(--t15); } .toast .body { min-height: 45px; } .toast .shut { width: 44px; padding: 0; }
 
-.castle, .parasol { position: absolute; display: none; }
+.parasol { position: absolute; display: none; }
 @container (max-height: 199px) { .dry { padding-block: 2px 4px; } }
 /* ---- A larger tile: the same dots, larger words ---- */
-@container (min-width: 230px) { .ground .fish { display: none; } .ground .castle { display: block; right: 9px; bottom: 9px; width: 64px; } .ground:has([aria-invalid="true"]) .castle { display: none; } }
+@container (max-width: 144px) { .castle { --u: 2px; } }
 /* a wide screen that is low (1024 px): the sea is low too, and the boats are small */
 @container (min-width: 340px) and (max-height: 185px) { .cabinet .screen:not(.quiet) > * { --sea: 27px; } .screen .say { font-size: var(--t1) !important; margin-top: 3px !important; } .screen .boat { --u: 2px; } .screen .gull { top: 36px !important; } .day-1 .boat { left: 58% !important; } .day-3 .s3 { display: none; } }
 /* and where a table is large, a dot is 4 px */
-@container (min-width: 250px) and (min-height: 230px) { .pocket, .roll { --u: 4px; } .roll { top: calc(50% - 38px); } .line-up > .ball, .shot .ball { height: 48px; } .shot { top: calc(50% - 24px); } .d::before { margin-top: 36px; } .shot-at { --u: 4px; } .shot-at .goal, .splash { left: calc(100% - 54px); } .shot-at .aim { left: 60px; right: 108px; } .spot { left: 34px; } .sink { left: 36px; } }
-@container (min-width: 230px) { .big { font-size: 146.3px; } .dry { font-size: var(--t15); line-height: 1; } }
+@container (min-width: 250px) and (min-height: 230px) { .line-up > .ball, .shot .ball { height: 48px; } .shot { top: calc(50% - 24px); } .d::before { margin-top: 36px; } .shot-at { --u: 4px; } .shot-at .goal, .splash { left: calc(100% - 54px); } .shot-at .aim { left: 60px; right: 108px; } .spot { left: 34px; } .sink { left: 36px; } }
+@container (min-width: 230px) { .dry { font-size: var(--t15); line-height: 1; } }
 @container (min-width: 340px) and (max-height: 239px) { .screen .head { font-size: var(--t2) !important; } .screen .say { margin-top: 6px !important; } .screen:not(.quiet) { padding-top: 9px !important; } .screen .day-1 .boat { left: 46%; } }
 @container (min-width: 340px) { .screen .head, .play .score { font-size: var(--t3); } .screen .say { font-size: var(--t15); margin-top: 9px; } .screen { padding: 15px 18px; } .screen .gull { right: 42%; top: 24px; } .dry { padding-block: 12px; } .day-1 .boat { left: 46%; } .day-3 .boat { left: 42%; } .day-3 .boat ~ .boat { left: 60%; } .day-3 .boat ~ .boat ~ .boat { left: 88%; } .tide .parasol { display: block; right: 60px; bottom: 9px; } .tide .fish { left: auto; right: 156px; } }
-@container (min-width: 440px) { .tide .dry { font-size: var(--t2); max-width: 78%; } .ground .castle { right: 18%; bottom: 9px; width: calc(var(--w) * 6px); } .ground:has([aria-invalid="true"]) .castle { display: block; } }
-@container (min-width: 440px) and (max-height: 230px) { .big { font-size: 146.3px; } }
+@container (min-width: 440px) { .tide .dry { font-size: var(--t2); max-width: 78%; } .castle { --u: 5px; } }
 
+@container (max-width: 144px) { .lane { font-size: var(--t1); } }
 /* ---- A small tile: the words at one pixel for a dot, and the sun is less near ---- */
 @container (max-width: 229px) {
-  .deck .blue, .wall .body, .key, .pocket, .lane, .day-of li { font-size: var(--t1); }
-  .cabinet .sun, .deck .sun { --u: 2px; } .deck .night { --u: 1.5px; bottom: calc(var(--sea) + 3px); } .cabinet .screen:not(.quiet) > * { --sea: 24px; } .screen .noon { --u: 1.5px; top: 5px; right: 6px; } .screen:not(.quiet) > * { --sea: 24px; } .day-2 .night, .hub .night { display: none; } .day-2 .day { transform: translateY(12px); clip-path: inset(0 0 12px); right: 4px; } .write { gap: 9px 6px; } .write .wrong { white-space: nowrap; margin-right: -9px; } .wrong::before { display: none; } .day-3 .s3, .day-3 .s4, .day-3 .s1 { display: none; } .screen .cloud { display: none; } .screen .gull, .hub .gull { display: none; } .cabinet .screen { padding: 9px 8px; } .screen .head, .story .head { font-size: var(--t15); }
+  .deck .blue, .wall .body, .key, .pocket, .day-of li { font-size: var(--t1); }
+  .cabinet .sun, .deck .sun { --u: 2px; } .deck .night { --u: 1.5px; bottom: calc(var(--sea) + 3px); } .cabinet .screen:not(.quiet) > * { --sea: 24px; } .screen .noon { --u: 1.5px; top: 5px; right: 6px; } .screen:not(.quiet) > * { --sea: 24px; } .day-2 .night, .hub .night { display: none; } .day-2 .day { transform: translateY(12px); clip-path: inset(0 0 12px); right: 4px; } :not(.write) > .wrong::before { display: none; } .day-3 .s3, .day-3 .s4, .day-3 .s1 { display: none; } .screen .cloud { display: none; } .screen .gull, .hub .gull { display: none; } .cabinet .screen { padding: 9px 8px; } .screen .head, .story .head { font-size: var(--t15); }
   .keys { gap: 0; margin-inline: -10px; } .key { margin-inline: 2.5px; } .deck .blue { margin-inline: 2px; } .day-1 .boat { --u: 2px; left: 60%; }
   .story { padding: 7px 7px 5px; } .rack .score { font-size: var(--t15); grid-area: 1 / 1 / 2 / 3; }
   .rack { grid-template: auto minmax(0, 1fr) 44px / 1fr 1fr; gap: 6px 3px; } .rack .body { width: calc(100% - 6px); } .line-up > .ball, .shot .ball { height: 24px; } .shot { top: calc(50% - 12px); } .d::before { width: 18px; margin-top: 18px; } .quiet .star { display: none; } .quiet .s1 { display: block; }
-  .roll { top: calc(50% - 28px); } .pockets .aim { top: calc(50% - 16px); } .day-3 .boat { --u: 2px; left: 52%; } .day-3 .boat ~ .boat { left: 80%; } .day-3 .boat ~ .boat ~ .boat { display: none; }
-  .play { grid-template: minmax(30px, 1fr) auto 34px 44px / auto 1fr; } .field, .paddle { grid-column: 1 / -1; } .play .score { justify-self: end; font-size: var(--t15); padding-top: 9px; margin: 0; } .paddle { grid-row: 4; } .hit { bottom: 30px; }
+  .day-3 .boat { --u: 2px; left: 52%; } .day-3 .boat ~ .boat { left: 80%; } .day-3 .boat ~ .boat ~ .boat { display: none; }
+  .play { grid-template: minmax(30px, 1fr) auto 34px 44px / minmax(0, 1fr) auto; } .play .small { overflow-wrap: anywhere; } .field, .paddle { grid-column: 1 / -1; } .play .score { justify-self: end; font-size: var(--t15); padding-top: 9px; margin: 0; } .paddle { grid-row: 4; } .hit { bottom: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .sheet::backdrop { transition: none !important; } .sheet, .toast { transform: none; } .body:active { translate: none !important; } }

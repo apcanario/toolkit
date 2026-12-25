@@ -30,54 +30,51 @@ export const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
-const ENDS = ['touchend', 'touchcancel'];
-/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
- *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
- *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser.
- *  An app can call it too, for a place of its own in the part: a second call adds that place, and the same call again adds nothing. Where the app has touch-action: none round it, the whole part counts. */
+/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls, and the next tap on the page only ends it, with no click.
+ *  So a part that a finger draws on uses that way itself. what: where a stroke begins, the elements with touch-action: none.
+ *  side: only the way to the side counts, for elements with touch-action: pan-y; with pinch-zoom, two fingers stay with the browser.
+ *  A second call, from an app too, adds a place; the same call again adds nothing. Where the app has touch-action: none round the part, all of it counts. */
 export function noThrow(part, what, side = false) {
-  const own = drawnOn.get(part);
-  if (own?.some(o => o.what === what && o.side === side)) return;
-  if (own) { own.push({ what, side }); return; }
-  const places = [{ what, side }];
+  const places = drawnOn.get(part) ?? [], heard = places.length;
+  if (!places.some(o => o.what === what && o.side === side)) places.push({ what, side });
+  if (heard) return;
   drawnOn.set(part, places);
-  const from = new Map(); // finger -> where it came down (one that only trembles still taps), and the places that it came down in
-  const placesAt = el => places.filter(o => el.closest(o.what)), OWN = { passive: false };
+  const from = new Map(); // finger -> where it came down, and in which places
+  const placesAt = el => places.filter(o => el.closest(o.what)), isMany = e => e.touches.length > 1;
   const move = e => {
-    // a finger that went is gone until it lifts, also when it comes back to where it was. far: it went anywhere; side: it went to the side, alone.
-    // One finger alone may tremble by 5 px in a tap. Where there was a second one there is no tap, and the first px counts: when that is let through, the browser asks no more
+    const two = isMany(e);
+    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: it is to the side now, one of two that may not zoom (shut)
+    // One finger alone may tremble by 5 px in a tap. With a second one the first px counts: when that is let through, the browser asks no more
     for (const t of e.changedTouches) {
       const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
-      if (!at || Math.hypot(x, y) <= (at.many || e.touches.length > 1 ? 0 : 5)) continue;
+      if (!at || Math.hypot(x, y) <= (at.many || two ? 0 : 5)) continue;
       at.far = true;
-      if (e.touches.length < 2 && Math.abs(x) > Math.abs(y)) at.side = true;
+      const lead = Math.abs(x) - Math.abs(y);
+      if (two) at.pair = at.shut && (lead > 0 || at.pair && lead > -5); else if (lead > 0) at.side = true;
     }
     if (!e.cancelable || e.defaultPrevented) return;
-    const goes = side => !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || (side ? at.side : at.far); });
+    const goes = side => [...e.changedTouches].some(t => { const at = from.get(t.identifier) ?? { far: true, side: true }; return side ? two ? at.pair : at.side : at.far; });
     if ((from.get(e.changedTouches[0].identifier)?.held ?? placesAt(e.target)).some(o => goes(o.side)) || goes(false) && isStuck(e.target.isConnected ? e.target : part)) e.preventDefault();
   };
-  const second = e => { if (e.touches.length > 1) for (const at of from.values()) at.many = true; }; // anywhere on the page
+  const second = e => { if (isMany(e)) for (const at of from.values()) at.many = true; }; // anywhere on the page
   const leave = e => {
     for (const t of e.changedTouches) from.delete(t.identifier);
     if (!from.size) part.ownerDocument.removeEventListener('touchstart', second, true);
     if (e.target === part || e.targetTouches.length) return;
-    e.target.removeEventListener('touchmove', move, OWN);
-    for (const end of ENDS) e.target.removeEventListener(end, leave);
+    hears(e.target, 'removeEventListener');
   };
+  const hears = (el, how = 'addEventListener') => { el[how]('touchmove', move, { passive: false }); for (const end of ['touchend', 'touchcancel']) el[how](end, leave, { passive: true }); };
   part.addEventListener('touchstart', e => {
-    const { target } = e, held = placesAt(target);
-    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
+    const { target } = e, held = placesAt(target), shut = held.some(o => o.side) && isStuck(target, /^(none|pan[^z]*)$/);
+    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: isMany(e), shut });
     part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger, but the finger still belongs to the element it came down on, now out of the page: so that one listens too
-    if (target === part) return;
-    target.addEventListener('touchmove', move, OWN);
-    for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
+    // an app can draw the part anew under a finger, which still belongs to the old element
+    if (target !== part) hears(target);
   }, { passive: true });
-  part.addEventListener('touchmove', move, OWN);
-  for (const end of ENDS) part.addEventListener(end, leave, { passive: true });
+  hears(part);
 }
-// the browser scrolls nothing from here: this element, or one round it, has touch-action: none
-const isStuck = el => { for (let up = el; up?.nodeType === 1; up = up.parentElement ?? up.getRootNode().host) if (getComputedStyle(up).touchAction === 'none') return true; return false; };
+// this element, or one round it, has touch-action: none (or what `no` says)
+const isStuck = (el, no = /none/) => el?.nodeType === 1 && (no.test(getComputedStyle(el).touchAction) || isStuck(el.parentElement ?? el.getRootNode().host, no));
 /** A tap on a button that is on or off. */
 export function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -85,8 +82,7 @@ export function turn(el, state) {
   if (send(el, { on })) set(el, state, on);
 }
 
-// A listener of the app can draw the part again: then what it drew is the state, and only the focus went with the old element.
-// Gives back true when that is so. find(part): the element that takes the focus.
+// True when a listener of the app drew the part again: then that is the state, and only the focus went with the old element. find(part): the element that takes it.
 export function redrawn(el, item, id, root, focused, find) {
   const now = el.isConnected ? el : id && root.getElementById(id);
   if (now === el && el.contains(item)) return false;
@@ -178,7 +174,7 @@ export function mount(root = document) {
   sync(root);
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
-    // `added` is new with all that is in it. Of `changed`, the parts round a change, only the part itself is looked at: an app may write a word for each step of a drag
+    // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
     // an output outside the part: its words are of the part that has its `for`
@@ -190,7 +186,7 @@ export function mount(root = document) {
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
-    const inAdded = el => { for (let up = el; up; up = up.parentElement) if (added.has(up)) return true; return false; };
+    const inAdded = el => !!el && (added.has(el) || inAdded(el.parentElement));
     for (const el of added) if (el.isConnected && !inAdded(el.parentElement)) sync(el);
     for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });

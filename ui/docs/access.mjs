@@ -30,6 +30,8 @@ const still = { focus: away('it takes no focus'), size: away('nobody taps it'), 
 const group = { wcag: held(T('board-instruments'), 'axe finds no fault in the group, in any look and mode') };
 const AXE_ONLY = partly(T('board-instruments'), 'axe finds no fault in the group, in any look and mode', 'the words by axe, which does not measure words on a gradient or a picture. Marks and lines are not measured');
 const beside = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT('hit size'), motion: FRONT('motion'), wcag: none('axe does not look at the page of these parts') };
+const shop = { ...beside, wcag: held(T('lib-shop'), 'axe finds no fault in a look, with a panel open, and in the sheet with all pictures') }; // the parts of a shop (step LIB-SHOP)
+const learn = { ...beside, wcag: held(T('lib-learn'), 'axe finds no fault in any look') }, DRAWER_KEYS = 'drawer: opens with the focus on its close button, Escape and the scrim give it back, a link closes it, the app can refuse';
 const HANDBOOK_WORDS = partly(T('lib-handbook'), 'each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing', 'the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured');
 const HANDBOOK_SIZE = held(T('lib-handbook'), 'each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns');
 const BOOK_WORDS = partly(T('lib-book'), 'looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field', 'the words are measured in each look; the 3:1 of a mark is not');
@@ -111,12 +113,23 @@ export const HELD = {
   'tick-row': { ...beside, keys: away('a native button: Enter and Space are a tap') },
   'edit-list': { ...beside, keys: { Enter: 'list to edit: rename, move, remove, undo, add; the focus stays with the hand', Tab: ['', 'Tab from field to button'] }, file: 'lib-beside' },
   'grouped-list': { ...beside, keys: { 'Enter, Space': ['grouped list: the rest of one group, with the focus on the first row that comes; rows that come later count', 'Space'] }, file: 'lib-beside' },
+  tiles: { ...shop, keys: { 'Enter, Space': 'tiles: one is open, or none; a tap, the close button, Enter and Space; the focus goes back to the tile; one event for each change', Escape: 'tiles: Escape closes one thing: a sheet, a menu of the app or a word first; then the panel, from anywhere; of two parts the one with the focus', Tab: ['', 'Tab from tile to tile: they are native buttons'] }, file: 'lib-shop' },
+  gallery: { ...shop, keys: { 'arrows, Home, End, Tab': 'gallery: a small one brings its file, its words and its link; arrows, Home and End, and one tab stop; what is hidden is passed over; another choice in it is not its own', Escape: 'gallery: all pictures in the sheet: it has a name, a list of links with their words, the focus goes in and comes back' }, file: 'lib-shop' },
   'long-press': { ...beside, keys: { 'ContextMenu, Shift+F10': 'long press: a hold, a key, and what is no hold; also on a tick row, which does not tick then' }, file: 'lib-beside' },
   fit: { ...beside, keys: away('the contract names no key') },
   'hidden-controls': { ...beside, keys: partly(T('lib-beside'), 'hidden controls: a touch on a free place hides, a touch brings back and does nothing else, the seconds hide, a no is asked again, a key brings back with the focus', 'one key of all is pressed: Enter') },
   bands: { ...beside, keys: { ...Object.fromEntries(['ArrowUp, ArrowRight', 'ArrowDown, ArrowLeft', 'Home, End', 'Enter, Space'].map((k, i) => [k, ['bands: keys, the click of a screen reader, a note of the app, a part that the app draws', ['ArrowRight', 'ArrowLeft', '', 'Space'][i]]])), 'Home, End': 'bands: keys, the click of a screen reader, a note of the app, a part that the app draws', Tab: ['', 'Tab, that it is one stop'] }, file: 'lib-beside' },
   'breath-ring': { ...beside, keys: away('the contract names no key') },
   scenes: { ...still, contrast: none('a picture behind other things: nobody measured the words that lie on it'), motion: none(), wcag: none() },
+
+  // the reading parts (step LIB-LEARN): the front check opens them in each look too
+  drawer: { ...learn, keys: { Escape: DRAWER_KEYS, 'Enter, Space': 'drawer: one group at a time, folded links are gone, unfold() says nothing, an opener that comes later' }, file: 'lib-learn' },
+  reader: { ...learn, keys: away('its links, its button and its list are native: the contract names no key of its own. After a move the focus is on the heading of the new step') },
+  contents: { ...learn, keys: none('no test presses Enter: the links are native') }, continue: { ...learn, keys: none('no test presses Enter: the links are native') },
+  wide: { ...learn, size: away('nobody taps it'), keys: none('no test presses the arrows: the browser scrolls. That it is a stop for the keyboard is held by ui/tests/lib-learn.spec.ts') },
+  copy: { ...learn, keys: { 'Enter, Space': 'copy: all of the text, one time; the button and the live region say it, then the button has its own words again' }, file: 'lib-learn' },
+  theme: { ...learn, keys: { 'Enter, Space': 'theme: it begins at what the system asks for, ' }, file: 'lib-learn' },
+  questions: { ...learn, keys: { 'Enter, Space': 'questions: a key opens an answer, the question stays, and an app that counts hears it' }, file: 'lib-learn' },
 
   'sphere-swap': { ...group, contrast: partly(T('lib-world2'), 'under the small ball, and in the list on and off', 'the words are measured in each look; the points and the lines of the balls are not'), focus: none(), size: held(T('lib-world2'), 'targets have 44 px, and no word is cut'), motion: held(T('lib-sphere-swap'), 'less motion: at once, and then nothing moves'),
     keys: { Tab: SWAP_KEYS, 'Enter, Space': [SWAP_KEYS, 'Space'] }, file: 'lib-sphere-swap' },

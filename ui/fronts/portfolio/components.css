@@ -28,16 +28,18 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .right::before { rotate: 45deg; } .down::before { rotate: 135deg; } .left::before { rotate: -135deg; }
 
 /* ---- Button. The first is the orange band that ends a case ("Deep dive"), the small ones the mono plates of the bar, the last the sign of play ---- */
-.block { flex: 1.5; min-height: var(--hit); display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s3); font-size: min(25cqw, 40cqh); text-align: left; color: var(--on-orange); background: var(--orange); }
+.block { flex: 1; min-height: var(--hit); display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s3); font-size: min(25cqw, 40cqh); text-align: left; color: var(--on-orange); background: var(--orange); }
 .block .to { font-size: .64em; color: inherit; background: none; }
 .pair { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-block: var(--row-rule) solid var(--ink); }
 .plate { min-height: var(--hit); padding: 0 var(--s2); white-space: nowrap; background: var(--ground); }
 .pair > .plate { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
 .plate + .plate { border-left: var(--row-rule) solid var(--ink); }
 .plate:is([aria-pressed="true"], .on) { background: var(--ink); color: var(--ground); }
-.picture { position: relative; flex: 1; min-height: var(--hit); display: grid; background: var(--ground); }
+.picture { position: relative; flex: none; display: grid; width: 64px; height: 52px; border-inline-end: var(--band-rule) solid var(--ink); background: var(--ground); }
+/* the rest of its row is a hatched place, from wall to wall */
+.reel { flex: none; display: flex; background: var(--hatch); }
 .inner { display: grid; place-items: center; }
-.tri, .bars { grid-area: 1 / 1; width: 25px; height: 28px; background: currentColor; }
+.tri, .bars { grid-area: 1 / 1; width: 24px; height: 26px; background: currentColor; }
 .tri { clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .bars { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
 .picture:not([aria-pressed="true"]) .bars, .picture[aria-pressed="true"] .tri { visibility: hidden; }
@@ -55,15 +57,16 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 @media (hover: hover) {
   :is(.block, .legend, .step):hover:not(:disabled, [aria-disabled="true"]) .to { translate: 5px 0; } .step:hover:not([aria-disabled="true"]) .left { translate: -5px 0; } .legend:hover:not(:disabled) .to { translate: 0 4px; }
   :is(.plate, .mark, .tab, .head, .block, .legend, .gate):hover:not(:disabled) { text-decoration: underline var(--row-rule); text-underline-offset: 3px; }
-  button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.25; }
-  .peak:hover:not(:disabled) .land g { scale: 1.06; }
+  button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15; }
+  :is(.map:has(+ .heights > .peak:nth-of-type(1):hover:not(:disabled)) .land:nth-of-type(1), .map:has(+ .heights > .peak:nth-of-type(2):hover:not(:disabled)) .land:nth-of-type(2), .map:has(+ .heights > .peak:nth-of-type(3):hover:not(:disabled)) .land:nth-of-type(3)) g { scale: 1.06; }
   .sq:hover .cross { scale: 1.4; }
   .blank:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); }
 }
 /* the site's focus: an edge that both grounds show */
-:is(.block, .plate, .tab, .peak, .head, .legend, .drop, .mark, .gate, .step, .blank, .picture, .cut):focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+:is(.block, .plate, .tab, .peak, .head, .legend, .drop, .mark, .gate, .step, .blank, .cut):focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+.picture:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 :is(.plate[aria-pressed="true"], .plate.on, .tab[aria-selected="true"]):focus-visible { outline-color: var(--ground); }
-:is(.block, .note .plate:not(.sq), .picture[aria-pressed="true"]):focus-visible { outline-color: var(--on-orange); }
+:is(.block, .note .plate:not(.sq), .peak[aria-checked="true"]):focus-visible { outline-color: var(--on-orange); }
 
 /* a word can be as wide as its place: the frame stands beside it */
 .mark:focus-visible { outline: 1px solid transparent; outline-offset: -1px; position: relative; } .mark:focus-visible::after { content: ""; position: absolute; inset: 2px -4px; border: 2px solid var(--ink); }
@@ -79,15 +82,15 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .land .knock { stroke: var(--ground); stroke-width: 14; opacity: 1; } .land .tag-name { stroke-width: 5; opacity: 1; } .land .tag-count { stroke: var(--orange); stroke-width: 9; opacity: 1; }
 
 /* ---- Choice, drawn for the gallery: low, mid and high are three heights of land. The chosen one has its peak marked, as a project has ---- */
-.map { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); }
-.peak { position: relative; display: grid; align-items: end; padding: 0 0 7px; font: 700 13px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.map { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); } .map .land { position: static; min-height: 0; } .map .land + .land { border-left: var(--row-rule) solid var(--ink); }
+.map :is(.x, .xo) { visibility: hidden; }
+:is(.map:has(+ .heights > .peak:nth-of-type(1)[aria-checked="true"]) .land:nth-of-type(1), .map:has(+ .heights > .peak:nth-of-type(2)[aria-checked="true"]) .land:nth-of-type(2), .map:has(+ .heights > .peak:nth-of-type(3)[aria-checked="true"]) .land:nth-of-type(3)) :is(.x, .xo) { visibility: visible; }
+.heights { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--row-rule) solid var(--ink); }
+.peak { min-height: var(--hit); font: 700 13px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 @container (max-width: 200px) { .peak { letter-spacing: 0; } } /* room for a longer word on the smallest tiles */
 .peak + .peak { border-left: var(--row-rule) solid var(--ink); }
-.peak .land { height: calc(100% - 30px); border-bottom: var(--row-rule) solid var(--ink); }
-.peak :is(.x, .xo) { visibility: hidden; }
-.peak[aria-checked="true"] :is(.x, .xo) { visibility: visible; }
-.peak[aria-checked="true"] { color: var(--on-orange); background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 30px no-repeat; }
-.peak:active:not(:disabled) { color: var(--ground); background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 30px no-repeat; }
+.peak[aria-checked="true"] { color: var(--on-orange); background: var(--orange); }
+.peak:active:not(:disabled) { color: var(--ground); background: var(--ink); }
 .marks { flex: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 0 var(--s2); border-top: var(--band-rule) solid var(--ink); }
 .mark { overflow-wrap: anywhere; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: var(--hit); min-height: 48px; font: 700 12px/1 var(--mono); text-transform: uppercase; }
 .mark::before { content: ""; width: 10px; height: 10px; border: var(--row-rule) solid var(--ink); }
@@ -98,27 +101,26 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 /* ---- Switch, drawn for the gallery: a slot half hatched. The half slides over the hatch, and there it is the mark of a peak ---- */
 .gate { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: var(--hit); padding: 0 var(--s3); font: 700 clamp(13px, 8.4cqw, 18px)/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-align: left; }
 .gate + .gate { border-top: var(--row-rule) solid var(--ink); }
-.slot { flex: none; width: 64px; height: 32px; border: var(--row-rule) solid var(--ink); background: var(--hatch); }
+.slot { flex: none; width: 48px; height: 26px; border: var(--row-rule) solid var(--ink); background: var(--hatch); }
 .half { display: block; width: 50%; height: 100%; background: var(--ground); border-right: var(--row-rule) solid var(--ink); transition: translate var(--press) ease-out; }
-.gate[aria-checked="true"] .half { translate: 100% 0; border-right: 0; border-left: var(--row-rule) solid var(--ink); background: linear-gradient(var(--on-orange), var(--on-orange)) center / 14px 4px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 4px 14px no-repeat, var(--orange); }
+.gate[aria-checked="true"] .half { translate: 100% 0; border-right: 0; border-left: var(--row-rule) solid var(--ink); background: linear-gradient(var(--on-orange), var(--on-orange)) center / 12px 3px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 3px 12px no-repeat, var(--orange); }
 .gate:active:not(:disabled) .slot { outline: 3px solid var(--ink); }
 .gate:disabled { color: var(--quiet); cursor: default; }
 .gate:disabled .slot { opacity: .4; }
 
 /* ---- Slider, drawn for the gallery: a section goes over the land. What it has passed is drawn in full, and the land swells with the value ---- */
-.survey { --p: calc(var(--at) * (100% - 44px) + 22px); position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.survey { --p: calc(var(--at) * (100% - 24px) + 12px); position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .survey .land g { scale: calc(1 + var(--topo-grow) * var(--at)); }
 .veil { position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(var(--p) - 1.5px), var(--orange) 0 calc(var(--p) + 1.5px), color-mix(in srgb, var(--ground) 74%, transparent) 0); }
 .plaque { position: relative; display: grid; gap: 4px; padding: 7px var(--s3) 9px; background: var(--ground); border-right: var(--band-rule) solid var(--ink); border-bottom: var(--band-rule) solid var(--ink); }
 .survey .figure { word-spacing: -.05em; font-size: min(36cqw, 100cqh - 118px, 150px); background: linear-gradient(var(--hi-bg), var(--hi-bg)) 0 100% / 100% .09em no-repeat; }
-.cut { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: auto 0 0; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% var(--row-rule) no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 22px 100% / calc(100% - 44px) 12px no-repeat, linear-gradient(90deg, var(--ink) var(--p), transparent 0) 0 100% / 100% 5px no-repeat, var(--ground); cursor: pointer; }
+.cut { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: auto 0 0; background: linear-gradient(90deg, transparent calc(var(--p) - 1.5px), var(--orange) 0 calc(var(--p) + 1.5px), transparent 0) 0 0 / 100% 8px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 0 / 100% var(--row-rule) no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 12px 100% / calc(100% - 24px) 12px no-repeat, linear-gradient(90deg, var(--ink) var(--p), transparent 0) 0 100% / 100% 5px no-repeat, var(--ground); cursor: pointer; }
 .cut::-webkit-slider-runnable-track { height: 44px; }
-.cut::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border: var(--band-rule) solid var(--x-edge); border-radius: 0; background: linear-gradient(var(--on-orange), var(--on-orange)) center / 18px 4px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 4px 18px no-repeat, var(--orange); }
-.cut::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: var(--band-rule) solid var(--x-edge); border-radius: 0; background: var(--orange); }
-.cut:active:not(:disabled)::-webkit-slider-thumb { background: linear-gradient(var(--ground), var(--ground)) center / 18px 4px no-repeat, linear-gradient(var(--ground), var(--ground)) center / 4px 18px no-repeat, var(--ink); }
-.cut:active:not(:disabled)::-moz-range-thumb { background: var(--ink); }
+.cut::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 32px; margin-top: 6px; border: var(--band-rule) solid var(--x-edge); border-radius: 0; background: linear-gradient(var(--on-orange), var(--on-orange)) center / 10px 3px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 3px 10px no-repeat, var(--orange); }
+.cut::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 32px; border: var(--band-rule) solid var(--x-edge); border-radius: 0; background: linear-gradient(var(--on-orange), var(--on-orange)) center / 10px 3px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 3px 10px no-repeat, var(--orange); }
+.cut:active:not(:disabled)::-webkit-slider-thumb { background: var(--ink); } .cut:active:not(:disabled)::-moz-range-thumb { background: var(--ink); }
 .cut:disabled { cursor: default; opacity: .4; }
-.cut:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ink); outline-offset: -9px; }
+.cut:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* ---- Tabs: the bar over a case. The page that one is on is ink. Under it a date and the chart of the site's Pace: a bar for each thing, an outline for what began before ---- */
 .tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: var(--band-rule) solid var(--ink); }
@@ -188,7 +190,7 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .fold .reading { padding: var(--s2) var(--s3); font-size: clamp(15px, min(9cqw, 11.4cqh), 24px); line-height: 1.22; text-wrap: balance; }
 
 /* ---- Pager: the count of a case, the route of a diagram of the site, and the two ways on at the side ---- */
-.pager { flex: 1; display: grid; grid-template: minmax(0, 1fr) minmax(0, 1.2fr) 56px / 1fr 1fr; }
+.pager { flex: 1; display: grid; grid-template: minmax(0, 1fr) minmax(0, 1.2fr) 51px / 1fr 1fr; }
 .route { grid-area: 1 / 1 / 2 / 3; align-self: center; display: flex; justify-content: space-between; align-items: center; margin: 0 var(--s3); background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; }
 .route i { width: max(8px, 4.4cqw); height: max(8px, 4.4cqw); max-width: 14px; max-height: 14px; border: 2px solid var(--ink); background: var(--ground); }
 .pager[data-at="1"] .route :nth-child(1), .pager[data-at="2"] .route :nth-child(2), .pager[data-at="3"] .route :nth-child(3), .pager[data-at="4"] .route :nth-child(4), .pager[data-at="5"] .route :nth-child(5) { width: 24px; height: 24px; max-width: none; max-height: none; background: linear-gradient(var(--on-orange), var(--on-orange)) center / 12px 3px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 3px 12px no-repeat, var(--orange); border-color: var(--x-edge); }
@@ -202,13 +204,13 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .step[aria-disabled="true"] .to { visibility: hidden; }
 
 /* ---- Field, drawn for the gallery: a line of the record: its label over, its limits under, both in mono, and between them a frame with a number as large as those of the home.
-   A value that is not valid turns the frame orange ---- */
-.record { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+   A value that is not valid turns the frame orange. The box is one line high, and the number fills it ---- */
+.record { flex: 1; min-height: 0; display: grid; grid-template: auto 52px auto / minmax(0, 1fr); align-content: center; }
 .record .label { padding: 6px var(--s3); white-space: nowrap; }
 .quiet { color: var(--quiet); }
 .quiet:has(+ .wrong:not([hidden])) { display: none; }
 .record .wrong { grid-row: 3; background: var(--ink); color: var(--ground); letter-spacing: .02em; }
-.big { grid-row: 2; width: auto; height: 100%; min-height: 0; margin: 0 10px; padding: 0; text-align: center; font-weight: 900; font-stretch: 62.5%; font-size: min(70cqw, 58cqh); letter-spacing: -.03em; line-height: 1; border-width: var(--band-rule); color: var(--hi-fg); text-decoration: underline .07em var(--hi-bg); text-underline-offset: .06em; text-decoration-skip-ink: none; }
+.big { grid-row: 2; width: auto; height: 52px; min-height: 0; margin: 0 10px; padding: 0 var(--s2) 7px; font-weight: 900; font-stretch: 70%; font-size: 38px; letter-spacing: -.03em; line-height: 1; border-width: var(--band-rule); color: var(--hi-fg); text-decoration: underline .1em var(--hi-bg); text-underline-offset: .1em; text-decoration-skip-ink: none; }
 .big[aria-invalid="true"] { text-decoration: none; color: var(--on-orange); background-color: var(--orange); }
 
 /* ---- Card: a large tile of the home: name, arrow, line, fact, and the place of its picture ---- */
@@ -228,12 +230,16 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .entry-row[aria-current="true"] { background: var(--orange); color: var(--on-orange); }
 
 /* ---- Toast, drawn for the gallery: the caption plate of a figure, at the left foot. It comes out of the edge; while it is there the arrow in the tile stands on ink ---- */
-.drop { flex: 1; display: grid; grid-template: minmax(0, 1fr) auto / 1fr; justify-items: start; align-items: end; padding: 0 var(--s3) 2px; font-size: min(36cqw, 38cqh); line-height: 1.02; text-align: left; }
-.drop .to { order: -1; justify-self: end; align-self: start; width: 44px; height: 44px; margin: var(--s3) 0 0; font-size: 44px; transition: translate var(--unroll) cubic-bezier(.2, .8, .2, 1); }
-.drop:hover:not(:disabled) .to { translate: 0 6px; }
+.tile:has(> .drop) { justify-content: flex-end; } .tile:has(> .drop:is(:hover, :active, :focus-visible):not(:disabled)) > .land g { scale: 1.06; }
+.drop { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 56px; padding: 0 var(--s3); font-size: 28px; line-height: 1; text-align: left; background: var(--ground); border-top: var(--band-rule) solid var(--ink); }
+.drop .to { font-size: 24px; transition: translate var(--unroll) cubic-bezier(.2, .8, .2, 1); }
+.drop:hover:not(:disabled) .to { translate: 0 4px; }
 .drop:active:not(:disabled) { background: var(--ink); color: var(--ground); }
+/* when it is saved the land over it swells, as with a value, and the peak gets its mark */
+.tile:has(+ [data-el="toast"] :popover-open) > .land g, [data-el="toast"]:has(:popover-open) ~ .tile > .land g { scale: 1.35 !important; }
+.tile:has(> .drop) :is(.x, .xo) { visibility: hidden; } .tile:has(+ [data-el="toast"] :popover-open) > .land :is(.x, .xo), [data-el="toast"]:has(:popover-open) ~ .tile > .land :is(.x, .xo) { visibility: visible; }
 /* saved: the arrow turns its colours round. The tile is before the toast in the markup, and after it on the board, where the live region stays in its place */
-.tile:has(+ [data-el="toast"] :popover-open) .drop .to, [data-el="toast"]:has(:popover-open) ~ .tile .drop .to { translate: 0 6px; color: var(--ground); background: var(--ink); }
+.tile:has(+ [data-el="toast"] :popover-open) .drop .to, [data-el="toast"]:has(:popover-open) ~ .tile .drop .to { translate: 0 4px; color: var(--ground); background: var(--ink); }
 .note { position: fixed; inset: auto auto var(--foot, 0px) 0; width: 100%; max-width: 100%; margin: 0; padding: 0; align-items: stretch; background: var(--ground); border: 0 solid var(--ink); border-top-width: var(--band-rule); clip-path: inset(0 0 0 0); }
 .note:popover-open { display: flex; transition: clip-path var(--unroll) cubic-bezier(.2, .8, .2, 1); }
 @starting-style { .note:popover-open { clip-path: inset(0 100% 0 0); } }
@@ -260,16 +266,12 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
   .project .value { align-self: end; margin-bottom: var(--s3); font-size: 48px; } .project .value .to { font-size: 40px; }
   .sight { grid-area: 1 / 2 / 4 / 3; border-top: 0; border-left: var(--row-rule) solid var(--ink); }
   .fold .reading { font-size: min(16cqh, 36px); line-height: 1.05; max-width: 15em; letter-spacing: -.01em; }
-  .record { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 2.2fr); }
-  .record .label { padding: var(--s3); font-size: 16px; }
-  .record label.label { font: 900 min(30cqh, 80px)/.9 var(--sans); font-stretch: 70%; letter-spacing: -.02em; }
   .record .wrong { white-space: normal; }
-  .big { grid-area: 1 / 2 / 4 / 3; height: calc(100% - 20px); margin: 10px 10px 10px 0; font-size: min(84cqh, 210px); }
   .name { font-size: min(22cqh, 56px); } .at { font-size: 18px; } .entry-row { gap: var(--s5); padding: 0 var(--s4); }
 }
 @container (min-height: 340px) { .legend { min-height: 60px; font-size: 16px; } }
 @media (max-width: 379px) { .at { letter-spacing: 0; } }
-@media (prefers-reduced-motion: reduce) { .to, .inner, .half, .land g, .sheet[open], .note:popover-open { transition: none !important; } .survey .land g { scale: 1; } .terrain .land g, .peak:hover .land g { scale: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { .to, .inner, .half, .land g, .sheet[open], .note:popover-open { transition: none !important; } .survey .land g { scale: 1; } .terrain .land g, .map .land g { scale: 1 !important; } }
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .form { gap: 12px; padding: 14px var(--pad); }

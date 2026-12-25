@@ -185,6 +185,8 @@ for (const [name, part, file, from, to, want] of [
   ['a slider that is held looks as at rest', 'slider-ticks', 'extra.css', /\.x-slide\[data-held\][^{]*\{[^}]*\}/g, '', ['state / slider-ticks / held']],
   ['a hit that nobody sees', 'bands', 'instruments/bands.css', '.x-band[data-hit]::after { opacity: 1;', '.x-band[data-hit]::after { opacity: 0;', ['state / bands / hit']],
   ['controls that do not go away', 'hidden-controls', 'extra.css', 'opacity: 0; visibility: hidden;', '', ['state / hidden-controls / hidden']],
+  ['a tile that is open looks as at rest', 'tiles', 'extra.css', /\.x-tile\[aria-expanded="true"\](?:::after)? \{[^}]*\}/g, '', ['state / tiles / open']],
+  ['a small picture that is chosen looks as at rest', 'gallery', 'extra.css', '.x-thumb[aria-checked="true"]::after { box-shadow: inset 0 0 0 5px var(--shomen), inset 0 0 0 7px var(--line); }', '', ['state / gallery / chosen']],
   ['the line of a hold grows with less motion', 'long-press', 'extra.css', /@media \(prefers-reduced-motion[^\n]*\n/, '', ['motion / long-press / pressed']],
 ] as const) test(`planted beside the board: ${name}`, async ({ browser }, info) => {
   const dir = join(info.outputDir, 'planted'), path = join(dir, file);
@@ -194,6 +196,24 @@ for (const [name, part, file, from, to, want] of [
   writeFileSync(path, now);
   const found = await check([dir], { parts: [part], jobs: 1, browser, modes: ['light'] });
   expect([...new Set(found.faults.map(short))], found.faults.map(lineFor).join('\n')).toEqual([...want]);
+});
+// the reading parts: what the check asks of them alone, and of what opens over the page
+for (const [name, part, file, from, to, want] of [
+  ['the place where one is looks as the others', 'contents', 'reader.css', /\.r-links a\[aria-current\][^{}]*\{[^}]*\}/g, '', ['state / contents / current']],
+  ['an edge that says nothing at the left', 'wide', 'reader.css', /\.r-wide\[data-more\*="l"\] \{[^}]*\}/, '', ['state / wide / more at the left', 'state / wide / more on both sides']],
+  ['sun and moon at the same time', 'theme', 'reader.css', '.r-sun { display: none; } :host([data-mode="dark"]) .r-sun', ':host([data-mode="dark"]) .r-sun', ['state / theme / light']],
+  ['"copied" is a word alone, and it is not to be read', 'copy', 'reader.css', '.r-put[data-state="copied"] { background: var(--work); color: var(--press); }', '.r-put[data-state="copied"] { background: var(--work); color: var(--stock); }', ['contrast / copy / copied']],
+  ['a drawer with no scrim', 'drawer', 'reader.css', /\.r-scrim \{ background: [^}]*\}/, '', ['state / drawer / backdrop']],
+  ['a drawer that is not there at the side', 'drawer', 'reader.css', '.r-top { border-bottom: var(--rule); }', '.r-top { border-bottom: var(--rule); } .r-drawer:not([data-open]) { visibility: hidden; }', ['state / drawer / side']],
+  ['the bar of the reader has an arrow that is 30 px high', 'reader', 'reader.css', '.r-bar .r-sum { min-height: 58px; }', '.r-bar .r-sum { min-height: 0; height: 30px; }', ['hit size / reader']],
+] as const) test(`planted in the reading parts: ${name}`, async ({ browser }, info) => {
+  const dir = join(info.outputDir, 'planted'), path = join(dir, file);
+  cpSync(RAM, dir, { recursive: true });
+  const was = readFileSync(path, 'utf8'), now = was.replace(from as any, to);
+  expect(now, 'the change finds its place').not.toBe(was);
+  writeFileSync(path, now);
+  const found = await check([dir], { parts: [part], jobs: 1, browser, modes: ['light'] }), names = [...new Set(found.faults.map(short))];
+  for (const one of want) expect(names.some(n => n.startsWith(one)), `${one} in:\n${found.faults.map(lineFor).join('\n')}`).toBe(true);
 });
 test('a look can leave out a part beside the board; one that has it has all its elements', async ({ browser }, info) => {
   expect((await check([TIDY], { parts: ['tick-row', 'bands'], jobs: 1, browser, modes: ['light'] })).faults).toEqual([]);
@@ -278,14 +298,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 30 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 40 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 30]);
+  expect([said.faults, said.parts.length]).toEqual([[], 40]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
