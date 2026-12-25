@@ -95,6 +95,8 @@ function tell(part, { stage, line }, by, item) {
 const SLOP = 15; // px that a mouse may move in a tap: it gets its click after a drag too
 const came = new WeakMap(); // part -> where the finger came down
 const isPage = part => part.dataset.swipe === 'page';
+// WebKit gives a click for a tap only where an element listens for one, and the listeners of the library are on the document: so the surface listens too, and does nothing
+const listens = part => named(part, 'surface')?.addEventListener('click', nothing), nothing = () => {};
 const onSurface = (part, e) => !!part && !e.button && !!named(part, 'surface')?.contains(e.target);
 const isTap = (part, e) => { const from = came.get(part); came.delete(part); return isPage(part) && onSurface(part, e) && !!from && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= SLOP; };
 
@@ -106,7 +108,7 @@ function touch(part, e) {
 }
 define(PART, {
   // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
-  strokes(part) { if (!isPage(part)) noThrow(part, '[data-part="bloom"]:not([data-swipe="page"]) [data-el="surface"]'); },
+  strokes(part) { if (isPage(part)) listens(part); else noThrow(part, '[data-part="bloom"]:not([data-swipe="page"]) [data-el="surface"]'); },
   sync(part) {
     give(part, 'role', 'group');
     if (!picked.has(part)) picked.set(part, chosenOf(part));
@@ -116,7 +118,7 @@ define(PART, {
     pointerdown(e) {
       const part = partOf(e, PART);
       if (!onSurface(part, e)) return;
-      if (isPage(part)) came.set(part, { x: e.clientX, y: e.clientY }); else touch(part, e);
+      if (isPage(part)) { came.set(part, { x: e.clientX, y: e.clientY }); listens(part); } else touch(part, e);
     },
     click(e) { const part = partOf(e, PART); if (part && isTap(part, e)) touch(part, e); },
     keydown(e) {
