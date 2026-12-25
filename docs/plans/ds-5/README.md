@@ -1,6 +1,6 @@
 # DS-5: the library as a thing of its own
 
-Date: 2026-12-25. Built, and not published: no repo, no tag, no release and no package was made. Each of these needs Pedro's word for exactly that.
+Date: 2026-12-25. Built, and not published by this step: no tag, no release and no package was made. The empty repo `apcanario/armory` was made outside this step. Each other one needs Pedro's word for exactly that.
 
 ## How a stranger gets it
 
@@ -18,23 +18,17 @@ This repo stays the source. `python3 ui/product/build.py <folder>` writes a clea
 
 ## The name
 
-One constant: `ui/product/name.json`. It says `manylooks` until Pedro picks. Checked on 25 December 2026: the exact name in the npm registry, and a search of GitHub for repos and accounts.
+**armory**, picked by Pedro on 25 December 2026. One constant: `ui/product/name.json`. It is not the name of the folder `ui/` here, nor a word in a lock of an app.
 
-| Name | npm | GitHub |
-|---|---|---|
-| **manylooks** | free | no repo, no account |
-| guise-ui | free (`guise` is taken) | no repo, no account |
-| fatiota | free | no repo, one account with a similar name |
-| livery-ui | free (`livery` is taken) | one repo with a similar name |
-| tilework | free | 57 repos and an account |
+Taken on npm: `armory`, a wrapper for a game, last changed in 2022. A later package can be `armory-ui`: free on npm, seven repos with a similar name on GitHub. On GitHub 2,890 repos have the word in their name; the largest is armory3d/armory, tools for 3D graphics.
 
-Not checked: trade marks, domains, other registries. The pages of the accounts refused the machine; the search answered.
+Not picked: manylooks, guise-ui, fatiota, livery-ui, tilework. Not checked: trade marks, domains, other registries.
 
 To see the folder with another name: `python3 ui/product/build.py <folder> --name fatiota`.
 
 ## To publish a version (each step is Pedro's)
 
-1. **One time:** make the empty public repo with the name of `name.json`. Copy `github/` of this folder into it as `.github/`: three forms for an issue, and a workflow that makes the release from a tag. They are proposals and nobody ran the workflow.
+1. **One time:** the public repo with the name of `name.json`. Copy `github/` of this folder into it as `.github/`: three forms for an issue, and a workflow that makes the release from a tag. They are proposals and nobody ran the workflow.
 2. In this repo: the number in `ui/product/VERSION`; in `ui/product/CHANGELOG.md` the date in the place of "not published yet", and the lines of "Unreleased" under the new number. Merge.
 3. `python3 ui/product/build.py ../<name>` over a clone of the public repo. `.git` and `.github` stay, all else is written again. `git diff` there shows what goes out.
 4. Commit, tag `ui-v<number>` on that commit, push both. `take.py --tag` works from then on.
