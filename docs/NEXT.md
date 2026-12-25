@@ -1,9 +1,9 @@
 # Next
 
-**The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. No WebKit of Playwright has seen it, and a pull request does not run one now: start `webkit-nightly.yml` by hand on the branch, or read the first night after it.
+**The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. The first run in WebKit (51714190762) was red, and four commits repair it: the end of `docs/plans/lib-swipe/notes.md`. A pull request runs no WebKit now: read the run of `webkit-nightly.yml` on the last commit of the branch.
 
 **A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
-- Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
+- Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` and a listener on the surface are there for that.
 - The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does.
 - The portfolio takes the board and the documentation again. rdr takes `radar.*` and `bloom.*` again, with no change of its own; esc takes `hidden-controls.js`, which has one line more than its own.
 - An app that calls `noThrow()` itself for a controlled part can take that call away; it does no harm.
