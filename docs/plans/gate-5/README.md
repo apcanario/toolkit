@@ -71,29 +71,26 @@ Order: fnt, rdr, ram, then groovebox, wado-ryu, rstr, then the others. In each, 
 - **No app was read for this table.** It is the difference of the toolkit and the times above. `install.py --check` in each repo is the proof, before the write.
 - **The roll-out measures, it does not repair.** wado-ryu `cases` is one part of 355 to 455 s and groovebox `pages` had 291 s on 23 December: with 70 s around them no split of today's parts gets under 5. Each has to be cut in two: `apps.md`.
 
-## D. The toolkit itself: 10 minutes, today 16
-It is no app: 1,437 tests of the library alone, in two browsers. Two patches, one after the other. **Neither is applied: each waits for a yes to its lines.** Seconds of run 51701636665, a slow night; a browser job has 35 s of set-up, a unit job 75, and shards are uneven by a third.
+## D. The toolkit itself: 10 minutes, 16 before, 11 now
+It is no app: 1,437 tests of the library alone, in two browsers. Done in pull request 94 (merged 25 December 2026), after Pedro's yes to both patches.
+- **WebKit at night, not on each change:** `webkit-nightly.yml`, 02:17 UTC on `main`, and by hand. No test is changed or taken out, no new permission. The price: a fault that only Safari has is seen the next morning, and a red night only stands in the list of runs. An issue for each red night would need `issues: write`: not decided.
+- **The longest jobs are cut:** Chromium on four machines, `front`, `design` and `template` each on their own, the times at CPU 6x in `ui`.
 
-**1. `webkit-night.patch`: WebKit at night, not on each change.** The six WebKit jobs leave `ci.yml` (pull request and `main`); `webkit-nightly.yml` runs them at 02:17 UTC on `main`, and by hand. No test is changed or taken out. No new permission. **A red night is only seen in the list of runs**, or in the mail that GitHub may send to the one who wrote the schedule. An issue for each red night would need `issues: write`: a question of its own, not in the patch.
-- A change has 7 jobs in place of 13 and 53 machine minutes less. **The wait stays about 16 minutes**, for Chromium is the longest job; it is shorter only when machines are missing.
-- The price: a fault that only Safari has is seen the next morning, on `main`. On 24 December the first run in WebKit had about 26 red tests, three of them real.
-
-**2. `ci.patch`, on top of it: the longest jobs are cut.**
-
-| Job | Today | After | How |
+| Job, seconds | Before (run 51701636665) | Expected | Measured (run 51707810929) |
 |---|---|---|---|
-| board, Chromium | 921 and 873 s | about 540 s | 1,517 s of tests over 4 machines, not 2: 380, uneven 500, set-up 35 |
-| units, `ui design drift release template` | 870 s | about 410 s | `design` alone (335 + 75), `template` alone (330 + 75), the rest 200 |
-| ui | 698 s | about 450 s | the front check of all looks (416 + 30) in the new job `front`; `ui` keeps the planted faults and gets the 173 s of "CPU 6x" |
+| board, Chromium | 921 and 873 | 540 | **646**, 456, 392, 388 |
+| ui | 698 | 450 | 568 |
+| units, `design` | 870 with four more folders | 410 | 466 |
+| units, `template` | in the same job | 410 | 316 |
+| front check of all looks | in `ui` | 450 | 426 |
 
-After both: about 9 minutes on a slow night, with 12 jobs in place of 13. Expected, not measured.
+**So 11 minutes and not the 9 that were expected:** the tests are shared out by count and not by time, and the fourth part got the long ones. One run, and the kind of its machines is not known. With the wait for machines it was 12 minutes, while another run held machines too. To get under 10: a fifth part for Chromium, or the long tests of `swap-layout` and `lib-world2` cut. Neither is done.
 
-**No test is lost** (`playwright test --list`, in a fresh clone with both patches): Chromium 1,435 before and after, none two times. WebKit 1,435 before, 1,437 at night.
+**No test is lost** (`playwright test --list`): Chromium 1,435 before and after, none two times. WebKit 1,435 before, 1,437 at night.
 
-**Found, and there before this step: two tests run in no job, in no browser.** "300 cards and 8 groups on a phone, CPU 6x" (`lib-facets.spec.ts`) and "500 terms on a phone, CPU 6x" (`lib-glossary.spec.ts`): the shards leave out each name with "CPU 6x", and the run after them reads only `swap.spec.ts`. The night has them for WebKit. In Chromium both were red here (216 ms for the second one, limit 200, on a machine of this session, with no correction for a slow one). So `ci.patch` does not start them: first a row in `ui/` looks at the two, then `swap.spec` in the last command becomes `swap board lib`.
+**Found, and there before this step: two tests ran in no job, in no browser.** "300 cards and 8 groups on a phone, CPU 6x" (`lib-facets.spec.ts`) and "500 terms on a phone, CPU 6x" (`lib-glossary.spec.ts`). The night has them for WebKit. In Chromium both were red on a slow machine (216 ms for the second one, limit 200), so no job starts them there yet: `docs/NEXT.md`.
 
 ## What needs Pedro
 1. Over 5 minutes: green with a fault and a backlog item (recommended), or red?
-2. The lines of `webkit-night.patch` and of `ci.patch`, for `.github/workflows/` of the toolkit. He said yes to WebKit at night as an idea, by way of the conductor; he has not seen the lines.
-3. May a red night open an issue (`issues: write` for one job)?
-4. For the roll-out: a yes for each repo to its row of the table in C, and the label `guard-change`.
+2. May a red night of WebKit open an issue (`issues: write` for one job)?
+3. For the roll-out: a yes for each repo to its row of the table in C, and the label `guard-change`.

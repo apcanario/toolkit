@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-25 — v0.31.0 (Step GATE-5: the check of a pull request has 5 minutes)
-Plan, roll-out and the lines that wait for a yes: `docs/plans/gate-5/README.md`. **No app has it yet**; v0.30.0 was not rolled out, so this is one roll-out.
+Plan and roll-out: `docs/plans/gate-5/README.md`. **No app has it yet**; v0.30.0 was not rolled out, so this is one roll-out.
 - **The limit is 5 minutes; above it is a fault to repair.** The check stays green and says it loud (`gate-time`), with the slowest step, the command for the backlog item and the guide. Over 4 minutes: near the limit. It stops no run and leaves out no test. Red over 20 minutes of work is as before. Gone: the warning at 10 minutes, which counted the queue at GitHub.
 - **A slow machine makes no fault.** Each machine that runs tests does a fixed piece of work before and after them; the seconds of tests and build are corrected by it, by 2 times at most. The set-up is not corrected, for it is mostly download.
 - `gate-seconds` has three more values: `work`, `corrected`, `longest`. The numbers for `[split.seconds]` are corrected too.
@@ -26,7 +26,7 @@ Plan, roll-out and the lines that wait for a yes: `docs/plans/gate-5/README.md`.
 
 ## 2026-12-25 — Step GATE-5: WebKit at night, and the longest jobs of the check are cut (no version)
 - **WebKit runs each night on `main` (02:17 UTC) and by hand, no longer on each change:** `.github/workflows/webkit-nightly.yml`. No test is changed or taken out: 1,437 at night, 1,435 before. The two more, "300 cards and 8 groups" and "500 terms on a phone, CPU 6x", ran in no job. A fault that only Safari has is seen the next morning; a red night stands in the list of runs and nowhere else.
-- **`ci.yml`:** Chromium on four machines, not two; the front check of all looks in a job of its own (`front`); `design` and `template` each on a machine of their own; the times at CPU 6x in the job `ui`. The same 1,435 tests in Chromium, none two times. 12 jobs in place of 13. Expected about 9 minutes, before 16.
+- **`ci.yml`:** Chromium on four machines, not two; the front check of all looks in a job of its own (`front`); `design` and `template` each on a machine of their own; the times at CPU 6x in the job `ui`. The same 1,435 tests in Chromium, none two times. 12 jobs in place of 13. 16 minutes before, 11 in the first run after it.
 
 ## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
 Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.
