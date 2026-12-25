@@ -18,6 +18,8 @@ if (parent !== self) {
     document.addEventListener('toggle', size, true);
     addEventListener('resize', size); // the height that it asked for can be too small by a margin
   });
+  // a link to a place in the example, or a focus, scrolls the page round it too: that one stays
+  document.addEventListener('click', () => { try { const top = parent.scrollY; let frames = 4; const stay = () => { parent.scrollTo({ top, behavior: 'instant' }); if (--frames) requestAnimationFrame(stay); }; requestAnimationFrame(stay); } catch { /* a page of another origin */ } }, true);
   globalThis.navigation?.addEventListener('navigate', e => {
     const to = new URL(e.destination.url);
     if (e.hashChange || !e.cancelable || to.href === location.href) return;

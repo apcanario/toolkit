@@ -351,6 +351,15 @@ test('an example keeps what it stores under names of its own, in the page of its
     await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (!['theme', 'last', 'text'].includes(key)) delete localStorage[key]; });
   }
 });
+for (const [part, file, name] of [['contents', 'contents.on-this-page', 'Draw it'], ['reader', 'reader.three-steps', 'Next: the river'], ['continue', 'continue.course', '2 The river']] as const) test(`a link in the example of ${part} does not move the page round it`, async ({ page }) => {
+  await page.goto(`${SITE}parts/${part}.html`);
+  const frame = page.locator(`iframe[src$="${file}.html"]`), link = frame.contentFrame().getByRole('link', { name, exact: true }).last();
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await link.waitFor(); await drawnAfter(page, 400);
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await drawnAfter(page, 100);
+  await link.evaluate((a: HTMLElement) => { const top = parent as any; top.moved = 0; top.from = top.scrollY; a.click(); const look = () => { top.moved = Math.max(top.moved, Math.abs(top.scrollY - top.from)); requestAnimationFrame(look); }; requestAnimationFrame(look); }); // the last word of each frame before it is drawn
+  await drawnAfter(page, 400);
+  expect(await page.evaluate(() => (window as any).moved), 'px, in any frame that was drawn').toBeLessThanOrEqual(1);
+});
 
 // ---- what it costs ---------------------------------------------------------------------------------------------------------------------------
 test('the weight of a page before a person scrolls', async ({ page }) => {
