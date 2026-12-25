@@ -14,8 +14,10 @@ export const done = (req) => new Promise((resolve, reject) => {
 /** @param {IDBTransaction} tx @returns {Promise<void>} */
 const finished = (tx) => new Promise((resolve, reject) => {
   tx.oncomplete = () => resolve();
-  tx.onabort = tx.onerror = () => reject(tx.error ?? new Error('transaction aborted'));
+  tx.onabort = () => reject(tx.error ?? new Error('transaction aborted')); // not at `error`: the transaction has its reason only when it is over
 });
+
+const WAIT = 2000; // ms between two looks at an open that hears nothing; the second one decides
 
 /** @typedef {{ version: number, stores: Record<string, [IDBValidKey, any][]> }} Copy */
 
@@ -29,10 +31,19 @@ const finished = (tx) => new Promise((resolve, reject) => {
 export function openDb(name, version, upgrade, idb = globalThis.indexedDB) {
   return new Promise((resolve, reject) => {
     const req = idb.open(name, version);
-    req.onupgradeneeded = (e) => upgrade(req.result, e.oldVersion, /** @type {IDBTransaction} */ (req.transaction));
-    req.onsuccess = () => resolve(work(req.result));
-    req.onerror = () => reject(req.error);
-    req.onblocked = () => reject(new Error('database blocked by another tab'));
+    let over = false, waits = 0;
+    /** @type {any} */
+    let watch = null;
+    const calm = () => { clearInterval(watch); watch = null; }, blocked = () => { over = true; calm(); reject(new Error('database blocked by another tab')); };
+    req.onupgradeneeded = (e) => { calm(); upgrade(req.result, e.oldVersion, /** @type {IDBTransaction} */ (req.transaction)); };
+    req.onsuccess = () => { calm(); if (over) req.result.close(); else resolve(work(req.result)); }; // given up: nobody has this connection, and it would block the next version
+    req.onerror = () => { calm(); reject(req.error); };
+    req.onblocked = blocked;
+    // An open that stands behind the blocked upgrade of another tab hears nothing. The version that is stored tells it from a slow phone.
+    if (idb.databases) watch = setInterval(async () => {
+      const there = (await idb.databases().catch(() => [])).find((d) => d.name === name);
+      if (watch && (there?.version ?? version) < version && ++waits > 1) blocked();
+    }, WAIT);
   });
 }
 
@@ -47,7 +58,7 @@ function work(db) {
     } catch (err) {
       try { tx.abort(); } catch { /* it is over already */ }
       await end.catch(() => {});
-      throw err;
+      throw err instanceof DOMException && tx.error ? tx.error : err; // the reason of the browser, not what came of it
     }
     await end;                                                             // the answer comes when it is written, not before
     return out;
