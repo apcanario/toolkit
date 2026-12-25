@@ -1,4 +1,8 @@
-# Release text for `ui-v0.1.0` (a proposal, not approved)
+# Release text for `ui-v0.1.0`, 25 December 2026
+
+The words are a proposal. The text begins under the line.
+
+---
 
 The first version of armory: parts for web pages, each in several looks. Plain JavaScript and CSS, MIT licence.
 

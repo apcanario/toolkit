@@ -143,7 +143,7 @@ def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) ->
     page = install.read_text("utf-8")
     # what is true of the source only: its check in Node knows the locks of the source, and a clone of the public repo has only what is in a version
     page = re.sub(r" With no Python in your tests, \[taken\.mjs\][^\n]*", "", page).replace(" This is the way for a change that is not in a version yet.", "")
-    note = f"> **You have the folder already?** Then you need no tag and no network: `python3 <{words['name']}>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `{words['tag']}`. They work when that version is published."
+    note = f"> **You have the folder already?** Then you need no tag and no network: `python3 <{words['name']}>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `{words['tag']}`."
     install.write_text(re.sub(r"ui-v0\.1\.0", words["tag"], re.sub(r"^> \*\*There is no version yet\.\*\*.*$", lambda _: note, page, flags=re.M)), "utf-8")
     site = module(src / "ui/docs/build.py", "product_docs_build")
     if not hasattr(site, "TITLE"):
