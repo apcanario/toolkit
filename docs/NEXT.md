@@ -10,6 +10,7 @@
 - On a phone, three tiles in a row leave about 80 px for a name: a word of more than ten letters breaks in the looks with a wide face.
 - The repairs after the review (15 findings) were tested, and no second reviewer saw them. It named fantasy, rlx and rcl as the weakest looks; they were drawn again.
 - WebKit: the page ran in WebKitGTK 2.52 with real taps and keys, in 15 looks (`docs/plans/lib-shop/webkitgtk.mjs`). The WebKit of Playwright has not seen `lib-shop.spec.ts`: read `board (webkit)` first.
+- **Red by chance, not from this step:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels": run alone in Chromium on one machine, 2 of 3 runs on `main` at `18bdd58` and 1 of 3 here. The cause is not known.
 - Not seen: a real phone, Safari, Firefox, a screen reader in use (the names, roles and states are tested).
 
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
