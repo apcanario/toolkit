@@ -1,0 +1,22 @@
+name: A fault
+description: Something does not do what its page says
+body:
+  - type: input
+    id: version
+    attributes: { label: Version, description: "The tag or the commit in lib/lock.json", placeholder: ui-v0.1.0 }
+    validations: { required: true }
+  - type: input
+    id: part
+    attributes: { label: Part and look, placeholder: "slider, in minimal" }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and device, placeholder: "Safari 27.2 on an iPhone" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What you did, what came, and what you expected" }
+    validations: { required: true }
+  - type: textarea
+    id: page
+    attributes: { label: "A short page that shows it", render: html }

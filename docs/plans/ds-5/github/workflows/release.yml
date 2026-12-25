@@ -1,0 +1,40 @@
+# A tag ui-v* becomes a release, when VERSION, the changelog and each file that take.py brings agree with it. For the public repo of the library, not for this one.
+name: Release
+
+on:
+  push:
+    tags: ["ui-v*"]
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: The tag, VERSION and each file of the list agree
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          told, tag = json.loads(pathlib.Path("ui/files.json").read_text()), os.environ["GITHUB_REF_NAME"]
+          assert told["tag"] == tag == "ui-v" + pathlib.Path("VERSION").read_text().strip(), "the tag is not the one of the folder"
+          bad = [n for n, h in told["files"].items() if hashlib.sha256(pathlib.Path(n).read_bytes()).hexdigest() != h]
+          assert not bad, bad
+          for page in ("CHANGELOG.md", "docs/changes.md"):
+              assert "not published yet" not in pathlib.Path(page).read_text(encoding="utf-8"), f"{page} still says: not published yet"
+          PY
+
+      - name: The release, with its part of the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(cat VERSION)"
+          awk -v head="## [$version]" 'index($0, head) == 1 { on = 1; next } /^## \[/ { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "$version" --notes-file "$RUNNER_TEMP/notes.md"
