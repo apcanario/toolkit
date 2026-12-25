@@ -1,6 +1,7 @@
 // rstr throws by chance (ui/fronts/rstr/front.js): two loads differ, one seed is one picture, and no word and no control knows of the seed.
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
+import { paintedWhole } from './drawn';
 
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
@@ -25,7 +26,7 @@ test('two loads with no seed differ in eight tiles or more, and no control and n
   expect(new Set(Object.values(one.tiles)).size, 'no two tiles have the same print').toBe(Object.keys(one.tiles).length);
 });
 test('the same seed gives the same pixels, in the board and in the instruments; the address has it, and a reload keeps it', async ({ page, browser }) => {
-  const shots = async (p: Page) => { await p.setViewportSize({ width: 390, height: 4600 }); await expect(p.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await p.waitForTimeout(500); return p.screenshot(); };
+  const shots = async (p: Page) => { await p.setViewportSize({ width: 390, height: 4600 }); await expect(p.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await p.waitForTimeout(500); await paintedWhole(p); return p.screenshot(); };
   await open(page, '&seed=0C4F2A19');
   expect(new URL(page.url()).searchParams.get('seed')).toBe('0C4F-2A19');
   const again = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });

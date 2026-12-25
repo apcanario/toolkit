@@ -84,6 +84,7 @@ test('while the board draws the other looks on a copy, the page does not change'
   await page.addInitScript(() => {
     // the page is held with the copy in it, for two pictures: with it and without it. Not in its first frames, for they are of the page itself
     const w = window as any, append = Element.prototype.append, frame = window.requestAnimationFrame;
+    w.frame = (f: FrameRequestCallback) => frame.call(window, f);
     let n = 0;
     Element.prototype.append = function (...a: any[]) {
       append.apply(this, a);
@@ -97,11 +98,13 @@ test('while the board draws the other looks on a copy, the page does not change'
   await page.goto(`${FILE}?theme=esc`);
   await page.waitForFunction(() => (window as any).held, null, { polling: 50 });
   expect(await page.evaluate(() => (window as any).copy.isConnected), 'the copy is in the page').toBe(true);
-  // the page is at rest with the copy in it: two pictures are the same
-  let over = await page.screenshot();
-  await expect.poll(async () => { const was = over; over = await page.screenshot(); return was.equals(over); }).toBe(true);
+  // each picture is of a page that was painted whole. The frames of the page are held, so its own way to ask for one is used
+  const painted = () => page.evaluate(async () => { const all = document.documentElement.style, next = () => new Promise(done => (window as any).frame(done)); all.display = 'none'; await next(); await next(); all.display = ''; await next(); await next(); });
+  // at rest: two pictures are the same
+  const rest = async () => { await painted(); let shot = await page.screenshot(); await expect.poll(async () => { const was = shot; shot = await page.screenshot(); return was.equals(shot); }).toBe(true); return shot; };
+  const over = await rest();
   await page.evaluate(() => { (window as any).copy.style.display = 'none'; });
-  const without = await page.screenshot();
+  const without = await rest();
   expect(over.equals(without), 'the copy is seen').toBe(true);
 });
 
