@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { each } from '../each.mjs';
 
 const soon = () => new Promise(done => { setImmediate(done); });
-// a browser: `answers` holds the grants back until the test gives them
-const browser = ({ late = false } = {}) => { const log = [], answers = [], heard = []; let n = 0;
-  const make = () => { const id = ++n, l = { released: false, release: async () => { if (!l.released) log.push(`off ${id}`); l.released = true; } }; return l; }, locks = [];
-  return { log, answers, locks, document: { visibilityState: 'visible', addEventListener: (k, fn) => { if (k === 'visibilitychange') heard.push(fn); } }, heard,
+// a browser: `answers` holds the grants back until the test gives them; the lock of a `bare` one has no `released`, and `back` has what was given back
+const browser = ({ late = false, bare = false } = {}) => { const log = [], answers = [], heard = [], back = new Set(); let n = 0;
+  const make = () => { if (bare) { const l = { release: async () => { back.add(l); } }; return l; } const id = ++n, l = { released: false, release: async () => { if (!l.released) log.push(`off ${id}`); l.released = true; } }; return l; }, locks = [];
+  return { log, answers, locks, back, document: { visibilityState: 'visible', addEventListener: (k, fn) => { if (k === 'visibilitychange') heard.push(fn); } }, heard,
     navigator: { wakeLock: { request: kind => { log.push(kind); const l = make(); locks.push(l); return late ? new Promise(done => { answers.push(() => done(l)); }) : Promise.resolve(l); } } } }; };
 const PLUGIN = { name: 'AppScreen', method: 'keepOn' };
 
@@ -34,6 +34,15 @@ each(import.meta.url, ({ test, load, native }) => {
     const b = browser({ late: true }), { awake } = await web(t, b), all = [awake(true), awake(false), awake(true)];
     b.answers.forEach(a => a()); await Promise.all(all); assert.equal(b.locks.filter(l => !l.released).length, 1);
     await awake(false); assert.ok(b.locks.every(l => l.released));
+  });
+  test('a browser whose lock has no `released`: at most one lock at a time is left, and off leaves none', async t => {
+    for (const late of [false, true]) {
+      const b = browser({ late, bare: true }), { awake } = await web(t, b), held = () => b.locks.filter(l => !b.back.has(l)).length;
+      const all = [awake(true), awake(true)]; b.answers.splice(0).forEach(a => a()); assert.deepEqual(await Promise.all(all), [true, true]); assert.equal(held(), 1);
+      const again = awake(true); b.answers.splice(0).forEach(a => a()); assert.equal(await again, true); assert.equal(held(), 1);
+      b.heard[0](); b.answers.splice(0).forEach(a => a()); await soon(); assert.equal(held(), 1);
+      await awake(false); assert.equal(held(), 0);
+    }
   });
   test('no wake lock, a refusal, no document: false, and no throw', async t => {
     for (const navigator of [{}, { wakeLock: { request: async () => { throw new Error('hidden'); } } }, undefined]) {
