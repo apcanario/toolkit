@@ -146,8 +146,8 @@ article { min-width: 0; scroll-margin-top: 66px; }
 [data-part="glossary"] [data-el="order"] { grid-area: order; display: flex; }
 [data-part="glossary"] [data-by] { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0 12px; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
 [data-part="glossary"] [data-term] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px 14px; padding: 9px 0 10px; }
-[data-part="glossary"]:has([data-by="letter"][aria-checked="true"], [data-el="order"][hidden]) [data-to] { justify-content: center; padding: 0; }
-[data-part="glossary"]:has([data-by="letter"][aria-checked="true"], [data-el="order"][hidden]) [data-to] > [data-n] { display: none; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ :where([data-el="strip"]) [data-to] { justify-content: center; padding: 0; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ :where([data-el="strip"]) [data-to] > [data-n] { display: none; }
 @container (min-width: 440px) {
 [data-part="glossary"] [data-term] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 [data-part="glossary"] :is(dt, [data-reading]) { grid-column: 1; }
@@ -155,7 +155,7 @@ article { min-width: 0; scroll-margin-top: 66px; }
 }
 @container (min-width: 680px) {
 [data-part="glossary"] [data-el="order"] > [data-by] { flex: 1; }
-[data-part="glossary"]:has([data-by="letter"][aria-checked="true"], [data-el="order"][hidden]) [data-el="strip"] { flex-flow: row wrap; align-content: start; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ [data-el="strip"] { flex-flow: row wrap; align-content: start; }
 }
 @media print { [data-part="glossary"] [data-term] { break-inside: avoid; } }
 [data-part="picture-dictionary"] [data-el="left"] { grid-column: 1 / -1; min-height: 28px; }
@@ -4404,11 +4404,13 @@ const say = (el, text) => { if (el && el.textContent !== text) el.textContent = 
 // ---- the search ----
 const GAP = /[\s\-\u2010-\u2015'\u2019\u00b7.,;:/()]/u;
 // letters that are no letter with an accent for Unicode, and are one for a person who types; the vowel signs of Arabic go
-const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g;
+const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g, PLAIN = /^[\0-\x7f]*$/;
 /** A text in small letters with no accents, and for each letter of it the place in the text that it comes from. `tight`: with no space and no hyphen, so "maegeri" finds "Mae geri". */
 function fold(text, tight = false) {
   let out = ''; const from = [];
   let at = 0;
+  // most texts have no letter that needs more than this
+  if (PLAIN.test(text)) { for (const letter of String(text)) { if (!tight || !GAP.test(letter)) { out += letter; from.push(at); } at++; } return { out: out.toLowerCase(), from }; }
   for (const letter of String(text)) {
     if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(SIGNS, '').toLowerCase().replace(/[ßøłđıςæœ]/g, x => ALIKE[x])) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
     at += letter.length;
@@ -4628,7 +4630,10 @@ function fill(part, { groups = [], terms, lang, termLang, readingLang, by, text,
     const el = make('div', { term: id }, make('dt', {}, make('span', { word: '' })), t.reading ? make('dd', { reading: '' }) : '', make('dd', { meaning: '' })), dt = el.querySelector('[data-word]'), reading = el.querySelector('[data-reading]');
     if (t.lang ?? termLang) dt.lang = t.lang ?? termLang;
     if (reading && readingLang) reading.lang = readingLang;
-    return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm: el.querySelector('[data-meaning]'), key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
+    // the words are there at once, only the marks can come later
+    const dm = el.querySelector('[data-meaning]');
+    dt.textContent = t.term; dm.textContent = t.meaning ?? ''; if (reading) reading.textContent = t.reading;
+    return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm, key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
   });
   const base = new Intl.Collator(w.lang || undefined, { sensitivity: 'base' });
   for (const r of w.rows) r.letter = letterOf(r.key, w.lang, base);
@@ -4684,11 +4689,12 @@ function list(w) {
   none.hidden = true;
   named(w.part, 'list').replaceChildren(...w.sections.map(s => s.el), none);
 }
-/** The marks of the first terms at once, the others a moment later: a mark has the width of its word, so nothing moves. */
+/** The marks of the first terms at once, the others after the frame that shows the list, some in each frame: before it they would only hold it up. A mark has the width of its word, so nothing moves. */
 function marks(w, rows, own) {
-  clearTimeout(w.rest);
+  w.rest = rows;
   for (const r of rows.splice(0, FIRST)) { mark(r.dt, r.term, own, true); if (r.dr) mark(r.dr, r.reading, own, true); mark(r.dm, r.meaning, own); }
-  if (rows.length) w.rest = setTimeout(() => { if (books.get(w.part) === w) marks(w, rows, own); });
+  // rows are of one search: a newer one has its own, and these stop
+  if (rows.length) requestAnimationFrame(() => setTimeout(() => { if (books.get(w.part) === w && w.rest === rows) marks(w, rows, own); }));
 }
 /** The list in line with a search. */
 function look(w, text) {
