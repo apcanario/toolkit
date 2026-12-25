@@ -6,11 +6,9 @@ const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
 // Chrome before 105, Safari before 15.6 and Firefox before 103 know the dialog and not `:modal`: matches() throws
 const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
-// Safari before 17.4 has no checkVisibility()
-const seen = x => x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : x.getClientRects().length > 0 && getComputedStyle(x).visibility === 'visible';
 // what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
 const stopsIn = sheet => {
-  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && seen(x));
+  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && isSeen(x));
   return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
 };
 const onScrim = e => {

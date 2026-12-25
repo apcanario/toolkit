@@ -2,11 +2,12 @@
 // Why it is not the sheet: a native dialog cannot be a part of the page on a wide screen and a sheet on a small one with one markup.
 // It comes from the menu of github.com/apcanario/learning at 9daef92: kit/shell.js:42 to :73.
 //   import './drawer.js'; import { mount } from './core.js'; mount(document);
-import { all, define, give, isControlled, named, partOf, send, set, within } from './core.js';
+import { all, define, give, isControlled, isSeen, named, partOf, send, set, within } from './core.js';
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
 const used = new WeakMap(); // drawer -> the opener that a person used
+const held = new WeakMap(); // drawer -> what it made inert: another drawer, or the app, can have its own word on it
 const isSide = el => !!el.dataset.side && matchMedia(el.dataset.side).matches;
 const headOf = group => named(group, 'head'), isUnfolded = group => headOf(group)?.getAttribute('aria-expanded') === 'true';
 const of = (root, name, el) => all(root, `[data-${name}="${CSS.escape(el.id)}"]`);
@@ -18,6 +19,10 @@ function draw(el, root, open) {
   for (const scrim of of(root, 'scrim', el)) { scrim.toggleAttribute('data-open', open); scrim.addEventListener('click', listens); }
   for (const opener of of(root, 'drawer', el)) set(opener, 'aria-expanded', open);
   set(el, 'aria-hidden', !open && !isSide(el));
+  const behind = open && !isSide(el) ? root.getElementById(el.dataset.behind ?? '') : null, was = held.get(el);
+  if (was === (behind ?? undefined)) return;
+  if (was) was.inert = false;
+  if (behind) { behind.inert = true; held.set(el, behind); } else held.delete(el);
 }
 function open(el, root) {
   if (!send(el, { open: true, group: null })) return;
@@ -32,7 +37,7 @@ export function shut(el) {
   draw(el, el.getRootNode(), false);
   return true;
 }
-const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && opener.checkVisibility({ visibilityProperty: true }))?.focus(); };
+const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && isSeen(opener))?.focus({ preventScroll: true }); };
 // the other groups that must close when this one opens
 const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
@@ -44,7 +49,7 @@ export function unfold(group) {
 define(PART, {
   sync(el, root = el.getRootNode()) {
     const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
-    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one) && !one.hasAttribute('data-open')) draw(one, root, false); }); }
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one)) draw(one, root, one.hasAttribute('data-open')); }); }
     if (isSide(el) && el.hasAttribute('data-open')) shut(el);
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
@@ -78,7 +83,7 @@ define(PART, {
     },
     keydown(e, root) {
       // a dialog over it takes Escape for itself
-      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) back(el, root);
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) { e.preventDefault(); back(el, root); }
     },
   },
 });
