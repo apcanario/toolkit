@@ -27,3 +27,10 @@ Repairs, for each reader of the site:
 - The contents find ids with signs in them, and follow a text that comes later.
 
 New, and only for a page that writes the word: `tabindex="-1"` on the heading of a step (then the focus goes there), the element `said` in the copy button, a name on a wide drawing (then it is a stop for the keyboard while there is more), `data-attribute` on the theme button.
+
+## What was tried, on a copy of learning at e72eb61
+
+- The commands above, with the files of `b3de97bd`: the site builds, and `kit/library.py` finds each file a plain copy.
+- `npm run parts`: 50 right, 0 wrong.
+- `npm run front`, the new site beside the old one: 4900 pictures and 386 addresses, no picture and no text is different. 29 differences: `index.html` itself (its script), and 28 times one repair. After a tap on "Whole unit" in the list the focus is on the bar that opens the list; before, it was lost on the page. They are meant: they need a line each way (`focus`, `tree`) in `kit/front/known.json`.
+- Not tried: `npm test` of the site, WebKit, a phone.
