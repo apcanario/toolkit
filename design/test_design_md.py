@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "md"))
@@ -17,6 +18,8 @@ import styles  # noqa: E402
 
 ORDER = ["Overview", "Colors", "Typography", "Layout", "Elevation & Depth", "Shapes", "Motion & Micro-interaction", "Voice & Content Strategy", "Components", "Do's and Don'ts"]
 FILES = {f.parent.name: f for f in sorted((HERE / "md").glob("*/DESIGN.md"))}
+LOOKS = {front.name: make.Look(front) for front in make.fronts()}
+TEXTS = {name: look.text() for name, look in LOOKS.items()}
 
 
 def linted(*files) -> tuple[int, dict]:
@@ -28,11 +31,17 @@ def linted(*files) -> tuple[int, dict]:
 
 class Files(unittest.TestCase):
     def test_each_look_has_one_that_says_what_the_look_says_now(self):
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            code = make.main(["--check"])
-        self.assertEqual(code, 0, out.getvalue())
-        self.assertEqual(set(FILES), {f.name for f in make.fronts()})
+        old = [name for name, text in TEXTS.items() if name not in FILES or FILES[name].read_text("utf-8") != text]
+        self.assertEqual(old, [], "run python3 design/md/make.py and commit")
+        self.assertEqual(set(FILES), set(LOOKS))
+
+    def test_check_writes_nothing_and_names_what_is_old(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(make, "HERE", Path(tmp)), mock.patch.object(make, "fronts", lambda: [LOOKS["minimal"].front]):
+            for argv, code in ((["--check"], 1), ([], 0), (["--check"], 0)):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(make.main(argv), code)
+                self.assertEqual("minimal" in out.getvalue(), code == 1 or not argv)
 
     def test_the_linter_of_google_finds_no_error(self):
         code, found = linted(*FILES.values())
@@ -55,7 +64,7 @@ class Files(unittest.TestCase):
     def test_each_reference_names_a_token(self):
         # the linter says nothing of a second name in `colors` that leads nowhere (0.5.0)
         for name, file in FILES.items():
-            look = make.Look(make.UI / ("fronts" if (make.UI / "fronts" / name).exists() else "concepts") / name)
+            look = LOOKS[name]
             there = {f"colors.{mode}.{n}" for mode, own in look.colours.items() for n in own}
             for of, own in (("typography", look.typography()), ("rounded", look.radii), ("spacing", look.spaces)):
                 there |= {f"{of}.{n}" for n in own}
@@ -67,27 +76,45 @@ class Files(unittest.TestCase):
             with self.subTest(look=name):
                 self.assertEqual(re.findall(r"^## (.+)$", file.read_text("utf-8"), re.M), ORDER)
 
-    def test_no_token_is_lost(self):
-        for front in make.fronts():
-            look, text = make.Look(front), FILES[front.name].read_text("utf-8")
-            head, body = text.split("\n---\n", 1)
+    def test_no_token_is_lost_by_day_or_by_night(self):
+        for of, look in LOOKS.items():
+            head, body = FILES[of].read_text("utf-8").split("\n---\n", 1)
             for name in look.names:
-                with self.subTest(look=front.name, token=name):
-                    self.assertTrue(re.search(rf'^ +"?{re.escape(name)}"?:', head, re.M) or f"- `{name}`: " in body)
+                told = next((line for line in body.splitlines() if line.startswith(f"- `{name}`: ")), "")
+                for theme in look.themes:
+                    with self.subTest(look=of, token=name, mode=theme.set):
+                        value = look.value(name, theme)
+                        if name not in look.colours[theme.set] or not told:
+                            self.assertTrue(f"`{value}`" in told or told.startswith(f"- `{name}`: {value}.") or re.search(rf'^ +"?{re.escape(name)}"?:', head, re.M))
+                        if name in look.colours[theme.set]:
+                            part = head.split(f"\n  {theme.set}:\n", 1)[1]
+                            self.assertRegex(part, rf'(?m)^    "?{re.escape(name)}"?: {re.escape(json.dumps(value))}$')
+
+    def test_a_pair_that_nobody_can_read_is_marked(self):
+        self.assertIn("`ink` on `foam`: 8.92:1 (light), 1:1 (dark, too low", TEXTS["rlx"])
+        self.assertIn("`button`: `on-accent` on `accent`, 3.31:1 (dark)", TEXTS["wado"])
 
     def test_a_changed_token_changes_the_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             front = Path(tmp) / "concepts/minimal"
             shutil.copytree(make.UI / "concepts/minimal", front)
-            before = make.Look(front).text()
             tokens = front / "design/tokens.json"
             doc = json.loads(tokens.read_text("utf-8"))
             doc["sets"]["dark"]["primitive"]["hand"]["$value"].update(components=[0, 0, 1], hex="#0000ff")
             tokens.write_text(json.dumps(doc), "utf-8")
             after = make.Look(front).text()
-        self.assertEqual(before, FILES["minimal"].read_text("utf-8"))
         self.assertIn('hand: "#0000ff"', after)
-        self.assertNotIn('hand: "#0000ff"', before)
+        self.assertNotIn('hand: "#0000ff"', TEXTS["minimal"])
+
+    def test_a_look_can_have_a_colour_with_the_name_of_a_role(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            front = Path(tmp) / "concepts/minimal"
+            shutil.copytree(make.UI / "concepts/minimal", front)
+            for file in ("design/tokens.json", "components.css"):
+                (front / file).write_text((front / file).read_text("utf-8").replace('"thin"', '"surface"').replace("--thin", "--surface"), "utf-8")
+            text = make.Look(front).text()
+        self.assertIn('    surface: "#999999"', text)
+        self.assertIn("`paper` is the ground", text)
 
     def test_the_page_for_a_stranger_names_each_look(self):
         page = (HERE / "md/README.md").read_text("utf-8")

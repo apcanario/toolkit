@@ -5,7 +5,6 @@ description: "A generative handpan that plays slow music for a break."
 colors:
   light:
     primary: "{colors.light.accent}"
-    surface: "{colors.light.c2}"
     on-surface: "{colors.light.fg}"
     outline: "{colors.light.line}"
     c1: "#8cc4f2"
@@ -30,7 +29,6 @@ colors:
     slider-track: "rgba(6, 74, 96, 0.2)"
   dark:
     primary: "{colors.dark.accent}"
-    surface: "{colors.dark.c2}"
     on-surface: "{colors.dark.fg}"
     outline: "{colors.dark.line}"
     c1: "#2a7fd0"
@@ -182,13 +180,13 @@ Made by `design/md/make.py` from the files of the look. Do not edit it here: cha
 ## Colors
 
 - **primary** is `accent`, the accent: the one colour that people remember.
-- **surface** is `c2`, the ground: the colour behind everything.
+- `c2` is the ground: the colour behind everything. `surface` is a colour of the look itself here, and no second name of a role.
 - **on-surface** is `fg`, the text: the words.
 - **outline** is `line`, the line: rules and edges.
 
-Each colour has a value by day (`light`) and one by night (`dark`), under the same name. `primary`, `surface`, `on-surface` and `outline` are second names for the four roles.
+Each colour has a value by day (`light`) and one by night (`dark`), under the same name. The roles have a second name here, the one that the format recommends.
 
-Contrast that the look promises:
+Contrast of the pairs that the look names:
 
 - `fg` on `b1`: 10.99:1 (light), 12.61:1 (dark)
 - `fg` on `b2`: 11.52:1 (light), 8.11:1 (dark)
@@ -209,7 +207,7 @@ The font files and their licences are in the folder `fonts` of the look.
 
 ## Layout
 
-A part fills its tile, and the tile gets its size from the page. The look sets no grid of the page.
+A part takes the width of the place that your page gives it. The order of the parts on a page is yours.
 
 Other lengths:
 
@@ -370,6 +368,7 @@ Tokens that this format has no place for:
 - `surface-calm`: `linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .3))` (light), `linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .01))` (dark)
 - `sheet-light`: `linear-gradient(145deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .2))` (light), `linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02))` (dark)
 - `disc`: `radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .85), rgba(255, 255, 255, .3) 58%, rgba(8, 90, 110, .1))` (light), `radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .24), rgba(255, 255, 255, .05) 58%, rgba(3, 40, 55, .16))` (dark)
+- `switch-on`: `#0c7a80` (light), `linear-gradient(90deg, #19b3b0, #35c48e)` (dark)
 - `chip-on-bg`: `linear-gradient(145deg, rgba(6, 74, 96, .17), rgba(255, 255, 255, .4))` (light), `linear-gradient(145deg, rgba(3, 35, 50, .42), rgba(255, 255, 255, .12))` (dark)
 - `chip-on-border`: `1px solid rgba(255, 255, 255, .6)` (light), `1px solid rgba(255, 255, 255, .18)` (dark)
 - `seg-on-bg`: `linear-gradient(145deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .55))` (light), `linear-gradient(145deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .09))` (dark)
@@ -388,7 +387,8 @@ Each part of the look has:
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-Never:
+The look says of itself:
 
 - No backdrop blur.
-- A colour that is not a token.
+
+Don't use a colour that is not a token.

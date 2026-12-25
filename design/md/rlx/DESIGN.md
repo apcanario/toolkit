@@ -129,8 +129,10 @@ typography:
 motion:
   time-step:
     duration: "320ms"
+    timingFunction: "steps(8)"
   time-tide:
     duration: "450ms"
+    timingFunction: "steps(8)"
 components:
   button:
     textColor: "{colors.light.on-body}"
@@ -217,14 +219,14 @@ Made by `design/md/make.py` from the files of the look. Do not edit it here: cha
 - **on-surface** is `ink`, the text: the words.
 - **outline** is `keel`, the line: rules and edges.
 
-Each colour has a value by day (`light`) and one by night (`dark`), under the same name. `primary`, `surface`, `on-surface` and `outline` are second names for the four roles.
+Each colour has a value by day (`light`) and one by night (`dark`), under the same name. The roles have a second name here, the one that the format recommends.
 
-Contrast that the look promises:
+Contrast of the pairs that the look names:
 
 - `ink` on `sky-top`: 8.72:1 (light), 12.95:1 (dark)
 - `ink` on `sky-bottom`: 6.5:1 (light), 9.64:1 (dark)
 - `ink` on `sand`: 7.72:1 (light), 10.47:1 (dark)
-- `ink` on `foam`: 8.92:1 (light), 1:1 (dark)
+- `ink` on `foam`: 8.92:1 (light), 1:1 (dark, too low, do not pair them there)
 - `ink` on `sea-1`: 5.5:1 (light), 7.25:1 (dark)
 - `ink` on `dusk-sky-top`: 5.08:1 (light), 13.72:1 (dark)
 - `on-body` on `coral`: 4.83:1 (light), 6.1:1 (dark)
@@ -238,7 +240,7 @@ The font files and their licences are in the folder `fonts` of the look.
 
 ## Layout
 
-A part fills its tile, and the tile gets its size from the page. The look sets no grid of the page.
+A part takes the width of the place that your page gives it. The order of the parts on a page is yours.
 
 The look has no token for a space.
 
@@ -381,6 +383,4 @@ Each part of the look has:
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-Never:
-
-- A colour that is not a token.
+Don't use a colour that is not a token.

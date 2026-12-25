@@ -85,6 +85,7 @@ motion:
     timingFunction: "ease-out"
   time-swell:
     duration: "900ms"
+    timingFunction: "cubic-bezier(.3, 0, .2, 1)"
 components:
   button:
     textColor: "{colors.dark.on-accent}"
@@ -165,9 +166,9 @@ Made by `design/md/make.py` from the files of the look. Do not edit it here: cha
 - **on-surface** is `fg`, the text: the words.
 - **outline** is `line-2`, the line: rules and edges.
 
-Each colour has a value by day (`light`) and one by night (`dark`), under the same name. `primary`, `surface`, `on-surface` and `outline` are second names for the four roles.
+Each colour has a value by day (`light`) and one by night (`dark`), under the same name. The roles have a second name here, the one that the format recommends.
 
-Contrast that the look promises:
+Contrast of the pairs that the look names:
 
 - `fg` on `bg`: 13.84:1 (light), 16.8:1 (dark)
 - `fg` on `card`: 15.01:1 (light), 15.74:1 (dark)
@@ -192,7 +193,7 @@ The font files and their licences are in the folder `fonts` of the look.
 
 ## Layout
 
-A part fills its tile, and the tile gets its size from the page. The look sets no grid of the page.
+A part takes the width of the place that your page gives it. The order of the parts on a page is yours.
 
 The look has no token for a space.
 
@@ -344,6 +345,4 @@ Each part of the look has:
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-Never:
-
-- A colour that is not a token.
+Don't use a colour that is not a token.

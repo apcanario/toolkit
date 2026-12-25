@@ -161,9 +161,9 @@ Made by `design/md/make.py` from the files of the look. Do not edit it here: cha
 - **on-surface** is `words`, the text: the words.
 - **outline** is `rest`, the line: rules and edges.
 
-Each colour has a value by day (`light`) and one by night (`dark`), under the same name. `primary`, `surface`, `on-surface` and `outline` are second names for the four roles.
+Each colour has a value by day (`light`) and one by night (`dark`), under the same name. The roles have a second name here, the one that the format recommends.
 
-Contrast that the look promises:
+Contrast of the pairs that the look names:
 
 - `hi` on `air`: 17.92:1 (light), 19.14:1 (dark)
 - `hi` on `haze`: 14.99:1 (light), 18.43:1 (dark)
@@ -195,7 +195,7 @@ The font files and their licences are in the folder `fonts` of the look.
 
 ## Layout
 
-A part fills its tile, and the tile gets its size from the page. The look sets no grid of the page.
+A part takes the width of the place that your page gives it. The order of the parts on a page is yours.
 
 ## Elevation & Depth
 
@@ -326,7 +326,8 @@ Each part of the look has:
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-Never:
+The look says of itself:
 
 - Red never touches blue: a dark gap or white is between them.
-- A colour that is not a token.
+
+Don't use a colour that is not a token.

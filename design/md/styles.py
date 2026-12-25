@@ -6,7 +6,7 @@ on that element, it says nothing of that property.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from functools import lru_cache
 from html.parser import HTMLParser
 
@@ -21,7 +21,6 @@ class Node:
     tag: str
     attrs: dict
     up: "Node | None" = None
-    down: list = field(default_factory=list)
 
 
 class _Tree(HTMLParser):
@@ -32,8 +31,6 @@ class _Tree(HTMLParser):
     def handle_starttag(self, tag, attrs):
         node = Node(tag, {k: v or "" for k, v in attrs}, self.at)
         self.all.append(node)
-        if self.at:
-            self.at.down.append(node)
         if tag not in VOID:
             self.at = node
 

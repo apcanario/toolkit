@@ -35,17 +35,21 @@ AS = {"accent": "primary", "ground": "surface", "text": "on-surface", "line": "o
 # Written for these files, one short fact each. No text of a person: say so where they are shown.
 NEW = {
     "made": "Made by `design/md/make.py` from the files of the look. Do not edit it here: change the look, then make it again.",
-    "modes": "Each colour has a value by day (`light`) and one by night (`dark`), under the same name. `primary`, `surface`, `on-surface` and `outline` are second names for the four roles.",
-    "contrast": "Contrast that the look promises:",
+    "modes": "Each colour has a value by day (`light`) and one by night (`dark`), under the same name. The roles have a second name here, the one that the format recommends.",
+    "own_name": "is a colour of the look itself here, and no second name of a role.",
+    "contrast": "Contrast of the pairs that the look names:",
+    "under": "too low, do not pair them there",
+    "large": "Parts whose words have less than 4.5:1 on their ground. Only for large words, from 24 px, or 18.7 px bold:",
     "faces": "The font files and their licences are in the folder `fonts` of the look.",
     "drawn": "Set most often in the parts as",
     "no_sizes": "The look has no token for a size of type. The sizes above are drawn in its parts.",
     "fluid": "Sizes that grow with the window, which the tokens of this format cannot hold:",
-    "layout": "A part fills its tile, and the tile gets its size from the page. The look sets no grid of the page.",
+    "layout": "A part takes the width of the place that your page gives it. The order of the parts on a page is yours.",
     "lengths": "Other lengths:",
     "no_spacing": "The look has no token for a space.",
     "shadows": "Shadows:",
     "no_shadow": "The look has no token for a shadow.",
+    "no_field": "The corners of the look have more than one value, which this format cannot hold. They are under Shapes.",
     "corners": "Corners:",
     "no_corner": "The look has no token for a corner.",
     "curves": "Curves:",
@@ -99,7 +103,6 @@ class Look:
         self.css = {n: looks.bare((front / n).read_text("utf-8")) for n in SHEETS if (front / n).exists()}
         self.all_css = "\n".join(self.css.values())
         self.said = sentences(front)
-        self.placed: set[str] = set()           # the tokens that the YAML has
         self.sort()
 
     def value(self, name: str, theme=None) -> str:
@@ -126,7 +129,7 @@ class Look:
         lengths = {n: v for n in rest if DIMENSION.fullmatch(v := self.value(n))}
         self.faces = [n for n in rest if self.kind(n) == "fontFamily" or self.value(n).startswith('"')]
         self.weights = [n for n in rest if self.kind(n) == "fontWeight"]
-        self.sizes = {n: v for n, v in lengths.items() if SIZE.search(n)}
+        self.sizes = {n: v for n, v in lengths.items() if SIZE.search(n) and not self.read._BOX.search(n)}
         self.fluid = [n for n in rest if SIZE.search(n) and FLUID.fullmatch(self.value(n))]
         corner = self.read._RADIUS
         self.radii = {n: v for n, v in lengths.items() if corner.search(n)}
@@ -137,7 +140,8 @@ class Look:
         self.shadows = [n for n in rest if re.search(r"(^|-)(shadow|glow|lift)($|-)", n) and self.kind(n) in ("string", "shadow") and not self.value(n).endswith("%")]
         self.times = [n for n in rest if self.kind(n) == "duration" or re.match(r"[\d.]+m?s ", self.value(n))]
         self.curves = [n for n in rest if n not in self.times and (BEZIER.fullmatch(self.value(n)) or re.match(r"(steps|linear)\(", self.value(n)))]
-        known = {*painted, *self.faces, *self.weights, *lengths, *self.fluid, *self.corners, *self.shadows, *self.times, *self.curves}
+        always = {n for n in painted if all(n in c for c in self.colours.values())}    # one that is a gradient by night is told in the text too
+        known = {*always, *self.faces, *self.weights, *lengths, *self.fluid, *self.corners, *self.shadows, *self.times, *self.curves}
         self.others = [n for n in self.names if n not in known]
 
     def shown(self, name: str) -> str:
@@ -150,9 +154,7 @@ class Look:
         out = {}
         for t in self.themes:
             own = self.colours[t.set]
-            if taken := set(AS.values()) & set(own):
-                raise SystemExit(f"{self.name}: a token has the name of a role of the format: {', '.join(sorted(taken))}")
-            roles = {there: f"{{colors.{t.set}.{self.roles[ours]}}}" for ours, there in AS.items() if self.roles[ours] in own}
+            roles = {there: f"{{colors.{t.set}.{self.roles[ours]}}}" for ours, there in AS.items() if self.roles[ours] in own and there not in self.names}
             out[t.set] = roles | own
         return out
 
@@ -179,7 +181,7 @@ class Look:
             value = self.value(name)
             time, _, curve = value.partition(" ")
             if not curve:
-                after = Counter(re.findall(rf"var\(--{re.escape(name)}\) (?:var\(--([\w-]+)\)|(?=(ease[\w-]*|linear)\b))", self.all_css)).most_common(1)
+                after = Counter(re.findall(rf"var\(--{re.escape(name)}\) (?:var\(--([\w-]+)\)|((?:cubic-bezier|steps)\([^()]*\)|(?:ease[\w-]*|linear)\b))", self.all_css)).most_common(1)
                 token, word = after[0][0] if after else ("", "")
                 curve = self.value(token) if token in self.curves else word
             ms = float(re.match(r"[\d.]+", time)[0]) * (1 if time.endswith("ms") else 1000)
@@ -217,17 +219,33 @@ class Look:
         """The sentences of the look about this; nothing when it has none."""
         return " ".join(s for s in self.said if re.search(rf"\b(?:{words})", s, re.I))
 
+    def ratio(self, fg: str, bg: str, theme) -> float:
+        (front, thin), (back, clear) = theme.colour(fg), theme.colour(bg)
+        ground = self.read.over(back, clear, theme.ground) if theme.ground else back
+        return int(self.read.ratio(self.read.over(front, thin, ground), ground) * 100) / 100
+
     def contrast(self) -> list[str]:
-        def ratio(pair, theme):
-            fg, bg = theme.colour(pair["fg"]), theme.colour(pair["bg"])
-            ground = self.read.over(bg[0], bg[1], theme.ground) if theme.ground else bg[0]
-            return int(self.read.ratio(self.read.over(fg[0], fg[1], ground), ground) * 100) / 100
-        return [f"`{p['fg']}` on `{p['bg']}`: " + ", ".join(f"{ratio(p, t):g}:1 ({t.set})" for t in self.themes) + (f"; {p['min']:g}:1 is enough" if "min" in p else "") for p in self.pairs]
+        out = []
+        for p in self.pairs:
+            least, said = p.get("min", 4.5), []
+            for t in self.themes:
+                r = self.ratio(p["fg"], p["bg"], t)
+                said.append(f"{r:g}:1 ({t.set}{'' if r >= least else ', ' + NEW['under']})")
+            out.append(f"`{p['fg']}` on `{p['bg']}`: {', '.join(said)}" + (f"; {least:g}:1 is enough" if "min" in p else ""))
+        return out
+
+    def low(self, components: dict) -> list[str]:
+        out = []
+        for name, has in components.items():
+            if {"textColor", "backgroundColor"} <= set(has):
+                fg, bg = (has[k].strip("{}").split(".", 2)[2] for k in ("textColor", "backgroundColor"))
+                out += [f"`{name}`: `{fg}` on `{bg}`, {r:g}:1 ({t.set})" for t in self.themes if t.colour(fg) and t.colour(bg) and (r := self.ratio(fg, bg, t)) < 4.5]
+        return out
 
     def text(self) -> str:
         tokens = {"colors": self.colors(), "typography": self.typography(), "rounded": self.radii, "spacing": self.spaces, "motion": self.motion(), "components": self.components()}
-        gone = {"rounded": NEW["no_corner"] if not self.corners else "", "spacing": NEW["no_spacing"]}
-        omitted = [f"  - section: {k}\n    reason: {json.dumps(gone[k] or NEW['others'])}\n" for k, v in tokens.items() if not v and k in gone]
+        gone = {"rounded": NEW["no_field"] if self.corners else NEW["no_corner"], "spacing": NEW["no_spacing"]}
+        omitted = [f"  - section: {k}\n    reason: {json.dumps(gone[k])}\n" for k, v in tokens.items() if not v and k in gone]
         head = yaml({"version": "alpha", "name": self.name, "description": self.app["line"]})
         head += ("omitted:\n" + "".join(omitted) if omitted else "") + yaml({k: v for k, v in tokens.items() if v})
         where = "concepts" if self.front.parent.name == "concepts" else "fronts"
@@ -235,12 +253,14 @@ class Look:
         blocks = lambda *parts: "\n\n".join(p for p in parts if p)
         fact = lambda title, names: f"{title}\n\n{listed(map(self.shown, names))}" if names else ""
 
-        roles = [f"**{there}** is `{self.roles[ours]}`, the {ours}: {looks.CONTRACT['roles'][ours]}." for ours, there in AS.items()]
+        roles = [f"**{there}** is `{self.roles[ours]}`, the {ours}: {looks.CONTRACT['roles'][ours]}." if there not in self.names else
+                 f"`{self.roles[ours]}` is the {ours}: {looks.CONTRACT['roles'][ours]}. `{there}` {NEW['own_name']}" for ours, there in AS.items()]
         faces, fonts = [], self.fonts()
         for face in self.faces:
             top = Counter(" ".join(filter(None, (w, s + (f"/{h}" if h else "")))) for w, s, h, f in fonts if f == face).most_common(3)
             faces.append(f"`{face}`: {self.value(face)}." + (f" {NEW['drawn']} {', '.join(f'`{t}`' for t, _ in top)}." if top else ""))
-        never = [s for s in self.said if re.search(r"^(?:No|There are no) |, no |\bnever\b|\bhas no ", s)]
+        low = self.low(tokens["components"])
+        rules = [s for s in self.said if re.search(r"^(?:No|There are no) |, no |\bnever\b|\bhas no ", s)]
         why = [f"{w[0].upper()}{w[1:]}." for w in self.app.get("same_on_purpose", {}).values()]
         guides = {g["part"]: g for f in sorted((UI / "lib").glob("*/*.guide.json")) if (g := json.loads(f.read_text("utf-8")))}
         drawn = {kind: [n for n in guides if (self.front / kind / f"{n}.html").exists()] for kind in ("markup", "instruments")}
@@ -248,7 +268,7 @@ class Look:
 
         sections = {
             "Overview": blocks(self.app["line"], " ".join(self.said), f"The look: {folder}" + (f"\nThe app that it comes from: {self.app['live']}" if self.app.get("live") else ""), NEW["made"]),
-            "Colors": blocks(listed(roles), NEW["modes"], f"{NEW['contrast']}\n\n{listed(self.contrast())}" if self.pairs else ""),
+            "Colors": blocks(listed(roles), NEW["modes"], f"{NEW['contrast']}\n\n{listed(self.contrast())}" if self.pairs else "", f"{NEW['large']}\n\n{listed(low)}" if low else ""),
             "Typography": blocks(listed(faces), NEW["no_sizes"] if not self.sizes and not self.fluid else "", fact(NEW["fluid"], self.fluid), fact("Weights:", self.weights), NEW["faces"]),
             "Layout": blocks(NEW["layout"], "" if self.spaces else NEW["no_spacing"], fact(NEW["lengths"], self.lengths)),
             "Elevation & Depth": blocks(self.quotes(r"shadow|depth|relief|raised|sunk|far is|is far|glow"), fact(NEW["shadows"], self.shadows) or NEW["no_shadow"]),
@@ -257,7 +277,7 @@ class Look:
             "Voice & Content Strategy": blocks(NEW["voice"], listed(f"**{p}**: {'; '.join(guides[p]['words'])}." for p in (*looks.PARTS, "alert", "danger", "select") if guides[p].get("words"))),
             "Components": blocks(NEW["parts"], NEW["yaml"], f"### Standard parts\n\nMarkup: {folder}/markup\n\n{said(drawn['markup'])}", f"### Instruments\n\nMarkup: {folder}/instruments\n\n{said(drawn['instruments'])}",
                                  f"### Other tokens\n\n{NEW['others']}\n\n{listed(map(self.shown, self.others))}" if self.others else ""),
-            "Do's and Don'ts": blocks("Each part of the look has:", listed(RULES), "Never:", listed([*never, *why, "A colour that is not a token."])),
+            "Do's and Don'ts": blocks("Each part of the look has:", listed(RULES), f"The look says of itself:\n\n{listed([*rules, *why])}" if rules or why else "", "Don't use a colour that is not a token."),
         }
         return f"---\n{head}---\n\n# {self.name}\n\n" + "\n\n".join(f"## {title}\n\n{text}" for title, text in sections.items()) + "\n"
 
@@ -273,7 +293,9 @@ RULES = common_rules()
 
 def fronts() -> list[Path]:
     board = json.loads((UI / "gallery/board.json").read_text("utf-8"))
-    return [*(UI / "fronts" / n for n in board["looks"]), *(UI / "concepts" / n for n in board["concepts"])]
+    named = [*(UI / "fronts" / n for n in board["looks"]), *(UI / "concepts" / n for n in board["concepts"])]
+    there = sorted(f.parent for kind in ("fronts", "concepts") for f in (UI / kind).glob("*/roles.json") if f.parent.name not in board["starters"])
+    return [*named, *(f for f in there if f not in named)]      # one that the board does not name yet too
 
 
 def main(argv: list[str]) -> int:

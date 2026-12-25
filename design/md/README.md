@@ -19,9 +19,9 @@
 3. Ask for something small: "Draw the settings page. Follow DESIGN.md." Look at it by day and by night.
 4. When you want the values in your code:
    ```
-   npx @google/design.md@0.5.0 export --format css-vars DESIGN.md
+   npx @google/design.md@0.5.0 export --format json-tailwind DESIGN.md
    ```
-   It also gives `css-tailwind`, `json-tailwind` and `dtcg` (tokens as JSON).
+   This one has colours, type, spaces, corners and times. `css-vars` has only colours, spaces and corners; `css-tailwind` and `dtcg` have no times.
 
 After a change of your own: `npx @google/design.md@0.5.0 lint DESIGN.md`. An error is a fault. A warning "defined but never referenced" is not: the look has more colours than its parts take at rest.
 
@@ -43,7 +43,7 @@ python3 design/md/make.py --check    # exit 1 when one is old
 python3 -m unittest discover -s design -p 'test_design_md.py'
 ```
 
-A new look or a new part comes in by itself. The files also change when the guide of a part changes (`ui/lib/*/*.guide.json`), for they quote what it is and its rules for words. `make.py` takes the values from `design/tokens.json`, the pairs from `components.css` (`styles.py` reads it), the sentences from the look, the guides and `design/contract.json`. The few sentences that were written for these files stand in `NEW`, at the top of `make.py`.
+A new look or a new part comes in by itself; write the new look into the table above too, or the test is red. The files also change when the guide of a part changes (`ui/lib/*/*.guide.json`), for they quote what it is and its rules for words. `make.py` takes the values from `design/tokens.json`, the pairs from `components.css` (`styles.py` reads it), the sentences from the look, the guides and `design/contract.json`. The few sentences that were written for these files stand in `NEW`, at the top of `make.py`.
 
 The linter is a development tool, pinned at 0.5.0 (Apache-2.0). Nothing of it goes to a page or into an app that takes a part.
 

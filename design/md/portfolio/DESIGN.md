@@ -54,6 +54,7 @@ motion:
     timingFunction: "ease-out"
   unroll:
     duration: "320ms"
+    timingFunction: "cubic-bezier(.2, .8, .2, 1)"
   swell:
     duration: "900ms"
     timingFunction: "ease-in-out"
@@ -145,9 +146,9 @@ Made by `design/md/make.py` from the files of the look. Do not edit it here: cha
 - **on-surface** is `ink`, the text: the words.
 - **outline** is `ink`, the line: rules and edges.
 
-Each colour has a value by day (`light`) and one by night (`dark`), under the same name. `primary`, `surface`, `on-surface` and `outline` are second names for the four roles.
+Each colour has a value by day (`light`) and one by night (`dark`), under the same name. The roles have a second name here, the one that the format recommends.
 
-Contrast that the look promises:
+Contrast of the pairs that the look names:
 
 - `ink` on `ground`: 15.33:1 (light), 15.2:1 (dark)
 - `quiet` on `ground`: 5.73:1 (light), 6.29:1 (dark)
@@ -171,7 +172,7 @@ The font files and their licences are in the folder `fonts` of the look.
 
 ## Layout
 
-A part fills its tile, and the tile gets its size from the page. The look sets no grid of the page.
+A part takes the width of the place that your page gives it. The order of the parts on a page is yours.
 
 Other lengths:
 
@@ -305,6 +306,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/instr
 
 Tokens that this format has no place for:
 
+- `hi-bg`: `#FF5A1F` (light), `transparent` (dark)
 - `topo-a`: `.5` (light), `.45` (dark)
 - `topo-ai`: `.9` (light), `.85` (dark)
 - `gut`: `max(0px, (100vw - var(--wrap)) / 2)`
@@ -323,7 +325,8 @@ Each part of the look has:
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-Never:
+The look says of itself:
 
 - No radius, no shadow.
-- A colour that is not a token.
+
+Don't use a colour that is not a token.

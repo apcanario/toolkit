@@ -20,9 +20,9 @@
 ## Measured
 
 - `python3 docs/plans/design-md/beside.py`: 617 values under `components`, each beside what Chromium computes for the same element at rest or chosen, in a tile of 180 by 220 px in the first mode of the look. 0 differ. Not compared: the family of the type (the size is), and the second mode, which has the same names.
-- `node design/md/lint.mjs design/md/*/DESIGN.md`: 0 errors. Warnings: "defined but never referenced", for a look has more colours than its parts take at rest; and in wado two of 3.31:1, white on the red by night. Those words are large (20 to 30 px, weight 800), and large words need 3:1.
+- `node design/md/lint.mjs design/md/*/DESIGN.md`: 0 errors. Warnings: "defined but never referenced", for a look has more colours than its parts take at rest; and in wado two of 3.31:1, white on the red by night. Enough for the button of its tile (20 to 30 px, weight 800); not for the same button in the group "Form" in a narrow place, where it has 15 px (`ui/fronts/wado/components.css`). The file says it. The look was not changed.
 - All 15 files go through the four exports of the tool.
-- The tests take 3 to 4 seconds: `design/test_design_md.py`, in the job "units (design)" that was there.
+- The tests take 4 to 5 seconds on a quiet machine with 4 cores: `design/test_design_md.py`, in the job "units (design)" that was there.
 
 ## What the format does not take
 
