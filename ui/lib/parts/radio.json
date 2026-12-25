@@ -1,0 +1,11 @@
+{
+  "part": "radio",
+  "group": "form",
+  "elements": {"set": "a fieldset; it is the part", "label": "the legend: the question", "item": "a label: it holds the box and its words, and all of it can be tapped", "box": "an input of the type radio; all of one set have one name", "words": "the name of the answer"},
+  "states": {"rest": "", "chosen": "input:checked", "hover": "item:hover", "focus": "input:focus-visible", "pressed": "item:active", "disabled": "input:disabled"},
+  "events": {"change": "native"},
+  "keys": {"all of them": "native: one tab stop, the arrows go and choose"},
+  "sets": [],
+  "front_draws": ["chosen and not chosen, so that one sees which is which without colour", "a mark that is not the one of the checkbox: it is round where the look has round things, or it is full where the checkbox has a check", "a mark of 24 to 28 px, and an edge with 3:1", "a focus mark with 3:1 against the ground", "a height of 44 px or more for each item", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["has code for it: the contract is this file"]
+}

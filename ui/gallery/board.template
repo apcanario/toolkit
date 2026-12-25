@@ -9,7 +9,7 @@
 {head}
 </head>
 <body>
-<header><h1>Systems</h1><p>{looks} looks, {parts} parts, {libraries} library</p>{back}</header>
+<header><h1>Systems</h1><p>{looks} looks, {parts} parts, {libraries} library</p>{seed}{back}</header>
 <div id="bar">{bar}</div>
 {grid}
 {form}

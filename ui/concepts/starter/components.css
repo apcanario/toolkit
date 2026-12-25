@@ -109,7 +109,7 @@ i { font-style: normal; pointer-events: none; }
 .text { width: 100%; min-height: 44px; padding: 0 calc(3 * var(--unit)); font-size: 16px; background: var(--ground); border: var(--weight) solid var(--line); border-radius: var(--corner); }
 @media (hover: hover) { .text:hover { background: var(--wash); } }
 .text::placeholder { color: var(--soft); font-style: italic; opacity: 1; }
-.text[aria-invalid="true"] { border-color: var(--text); box-shadow: inset 0 0 0 2px var(--text); } .text:disabled { border-style: dashed; border-color: var(--thin); }
+.text[aria-invalid="true"] { border-color: var(--text); box-shadow: inset 0 0 0 2px var(--text); } .text:disabled { border-style: dashed; border-color: var(--thin); } .text:read-only:not(:disabled, select) { border-style: dotted; border-color: var(--text); }
 .below { display: grid; min-height: 36px; } .below > * { grid-area: 1 / 1; } .hint { color: var(--soft); } .wrong { font-weight: var(--strong); } .hint:has(+ .wrong:not([hidden])) { visibility: hidden; }
 
 /* ---- Card, row ---- */

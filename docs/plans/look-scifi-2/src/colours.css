@@ -1,0 +1,4 @@
+.s-B { background: radial-gradient(120% 420px at 50% 0, #07183a, transparent), linear-gradient(#02050d, #040b1c); } .s-C { background: radial-gradient(120% 420px at 50% 0, #2a060d, transparent), linear-gradient(#0b0204, #15040a); } .s-A { background: radial-gradient(90% 420px at 12% 0, #0a1c3c, transparent), radial-gradient(90% 420px at 92% 0, #2a0810, transparent), linear-gradient(#04050a, #090a12); }
+[data-mode=day] :is(.s-B, .s-A) { background: linear-gradient(#f6f9fd, #dce6f2); } [data-mode=day] .s-C { background: linear-gradient(#fdf7f6, #f3e0e0); }
+#bar { gap: 5px; } #bar :is(a, button) { padding: 0 10px; } .grey .look { filter: grayscale(1); }
+.key { display: grid; gap: 6px; margin: 0 0 14px; } .key div { display: grid; grid-template-columns: 58px 1fr; padding: 8px 12px; background: #131316; border-radius: 8px; font-size: 15px; line-height: 1.4; } .key dt { font-weight: 700; } .key dd { margin: 0; }

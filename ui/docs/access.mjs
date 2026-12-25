@@ -99,6 +99,14 @@ export const HELD = {
   'line-in-place': { ...reading, keys: { Tab: ['', 'Tab, and the arrows that scroll the lines'], 'Enter, Space': [LINE_KEYS, 'Space'] }, file: 'lib-line' },
   'work-steps': { ...reading, keys: { 'Enter, Space': STEP_KEYS, Tab: ['', 'Tab from the button to the fold'] }, file: 'lib-worksteps' },
 
+  // the plain set of a form (step FIX-F): the front check opens them in each look too
+  select: { ...front, keys: away('the list and its keys are of the browser') },
+  checkbox: { ...front, keys: none('no test presses Space: the box is native') },
+  radio: { ...front, keys: { 'all of them': 'radio: one stop of the keyboard, the arrows go and choose, a tap on the words counts' }, file: 'lib-form' },
+  link: { ...front, keys: none('no test presses Enter: the link is native') }, danger: { ...front, keys: away('two native buttons: the contract names no key') },
+  search: { ...front, keys: { Escape: 'search in a sheet: the way out of the keyboard empties the words first, and closes the sheet the second time', Enter: ['', 'Enter: it is native'] }, file: 'lib-form' },
+  alert: { ...front, ...still }, table: { ...front, keys: none('no test presses the arrows in the box, or Enter and Space on a head: all are native') },
+
   // the parts beside the switchboard (step LIB-EM): the front check opens them in each look too, and axe has not seen them
   'tick-row': { ...beside, keys: away('a native button: Enter and Space are a tap') },
   'edit-list': { ...beside, keys: { Enter: 'list to edit: rename, move, remove, undo, add; the focus stays with the hand', Tab: ['', 'Tab from field to button'] }, file: 'lib-beside' },

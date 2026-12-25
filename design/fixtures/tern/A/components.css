@@ -17,7 +17,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .fill { flex: 1; min-height: 0; }
 
 /* ---- Letter flaps. The advance of the face is half an em, so a letter of 1.75 flaps has 1/16 of a flap at each side ---- */
-.letters, .blank { --seam: var(--well); --r: round(calc(var(--c) * 1.85), 2px); position: relative; isolation: isolate;
+.letters, .blank, .play::before, .play::after, .save::before, .save::after, .foot::after, .reel::before, .reel::after { --seam: var(--well); --r: round(calc(var(--c) * 1.85), 2px); position: relative; isolation: isolate;
   --gaps: linear-gradient(90deg, transparent calc(100% - 1px), var(--seam) 0), linear-gradient(transparent calc(100% - 2px), var(--seam) 0), radial-gradient(1.5px 2.5px at 0 calc(50% - 1px), var(--seam) 95%, transparent), radial-gradient(1.5px 2.5px at calc(100% - 1px) calc(50% - 1px), var(--seam) 95%, transparent);
   --cell: linear-gradient(var(--board), var(--board-low) calc(50% - 1px), var(--leaf) 0, var(--leaf-low)); }
 .letters { height: var(--r); font: 700 calc(var(--c) * 1.75)/calc(var(--r) - 2px) var(--font-letters); letter-spacing: calc(var(--c) * .125); padding-left: calc(var(--c) * .0625); text-transform: uppercase; white-space: nowrap; }
@@ -31,6 +31,8 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 /* a field of flaps that say nothing, or a picture: some have turned */
 .blank { --cols: 14; --rows: 1; }
 .blank::before { background-size: calc(100% / var(--cols)) calc(100% / var(--rows)); }
+/* the ground of a board: flaps with nothing on them, where a part leaves room */
+.play::before, .play::after, .save::before, .save::after, .foot::after, .reel::before, .reel::after { content: ""; --cols: 14; --rows: 1; background: var(--gaps), var(--cell); background-size: calc(100% / var(--cols)) calc(100% / var(--rows)); }
 .turned { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .turned .ink { fill: var(--ink); } .turned .lit { fill: var(--enamel); }
 /* words that are printed, not set */
 .plate { padding: 5px 7px 6px; border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low)); font-size: var(--text-body); line-height: 1.15; text-wrap: pretty; }
@@ -69,7 +71,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .deck { display: grid; grid-template: minmax(0, 1.25fr) 44px minmax(0, 1.1fr) / 1fr 1fr; }
 .deck > .main { grid-column: 1 / -1; }
 .main { font-size: min(36.5cqw, 34cqh); padding-bottom: .04em; letter-spacing: 0; }
-.play { grid-column: 1 / -1; display: grid; grid-template-columns: calc(3 * var(--c)) 1fr calc(3 * var(--c)); gap: var(--gap); } .play .blank { --cols: 3; --rows: 3; }
+.play { grid-column: 1 / -1; display: grid; grid-template-columns: calc(3 * var(--c)) 1fr calc(3 * var(--c)); gap: var(--gap); } .play::before, .play::after { --cols: 3; --rows: 3; }
 .play .tri { width: 28px; height: 34px; margin-left: 4px; } .bars { display: none; width: 28px; height: 32px; background: linear-gradient(90deg, currentColor 10px, transparent 0 18px, currentColor 0); }
 .play [aria-pressed="true"] .tri { display: none; } .play [aria-pressed="true"] .bars { display: block; }
 
@@ -140,9 +142,9 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 @container (min-width: 440px) { .under { padding: 16px 20px; font-size: clamp(26px, 19cqh, 46px); } }
 
 /* ---- Pager: a reel. The place before and the place after stand half in the window ---- */
-.reel { display: grid; grid-template: minmax(0, 1fr) auto minmax(0, 1fr) 14px 44px / 1fr 1fr; } .reel > :nth-child(-n + 4) { grid-column: 1 / -1; }
-.reel .letters, .reel .blank { --c: round(down, var(--w) / 6, 1px); --r: round(min(calc(var(--c) * 2.1), 38cqh), 2px); width: calc(6 * var(--c)); justify-self: center; } .reel .letters { font-size: calc(var(--c) * 1.75); }
-.reel .blank::before { background: linear-gradient(var(--d, 0deg), color-mix(in srgb, var(--shade) 55%, transparent), transparent), var(--gaps), var(--cell); background-size: 100% 100%, var(--c) var(--r), var(--c) var(--r), var(--c) var(--r), var(--c) var(--r), var(--c) var(--r); background-position: 0 100%; } .reel .next { --d: 180deg; } .reel .next::before { background-position: 0 0; } .reel .before { --d: 180deg; } .reel .next { --d: 0deg; }
+.reel { display: grid; grid-template: minmax(0, 1fr) auto minmax(0, 1fr) 14px 44px / 1fr 1fr; } .reel > :nth-child(-n + 2), .reel::before, .reel::after { grid-column: 1 / -1; } .reel::before { grid-row: 1; } .reel > .letters { grid-row: 2; } .reel::after { grid-row: 3; } .reel > .places { grid-row: 4; } .reel > .flap { grid-row: 5; }
+.reel .letters, .reel::before, .reel::after { --c: round(down, var(--w) / 6, 1px); --r: round(min(calc(var(--c) * 2.1), 38cqh), 2px); width: calc(6 * var(--c)); justify-self: center; } .reel .letters { font-size: calc(var(--c) * 1.75); }
+.reel::before, .reel::after { background: linear-gradient(var(--d), color-mix(in srgb, var(--shade) 55%, transparent), transparent), var(--gaps), var(--cell); background-size: 100% 100%, var(--c) var(--r), var(--c) var(--r), var(--c) var(--r), var(--c) var(--r), var(--c) var(--r); background-position: 0 100%; } .reel::before { --d: 180deg; } .reel::after { --d: 0deg; background-position: 0 0; }
 .places { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); } .places i { background: linear-gradient(var(--board) calc(50% - 1px), var(--hinge) 0 calc(50% + 1px), var(--leaf) 0); border-radius: 2px; }
 .reel[data-at="1"] .places :nth-child(1), .reel[data-at="2"] .places :nth-child(2), .reel[data-at="3"] .places :nth-child(3), .reel[data-at="4"] .places :nth-child(4), .reel[data-at="5"] .places :nth-child(5) { background: linear-gradient(var(--enamel) calc(50% - 1px), var(--on-enamel) 0 calc(50% + 1px), var(--enamel-low) 0); }
 .reel .flap .tri { width: 18px; height: 20px; }
@@ -161,8 +163,8 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 @container (min-width: 440px) { .write { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.1fr); } .write .word { height: auto; padding: 8px 14px; line-height: 1.1; align-self: stretch; font-size: 26px; } .write label { font-size: min(34cqh, 90px) !important; } .digits { grid-area: 1 / 2 / 3 / 3; --all: calc(var(--n) * var(--c) * .52); } }
 
 /* ---- Card: one sailing ---- */
-.sailing .blank.fill { --rows: 4; } .foot { flex: none; display: flex; } .foot > * { --c: round(down, min(var(--w) / 10, 17cqh), 1px); } .foot .letters { width: calc(6 * var(--c)); flex: none; } .foot .blank { flex: none; width: calc(round(down, var(--w), var(--c)) - 6 * var(--c)); } .foot .blank::before { background-size: var(--c) var(--r); }
-@container (min-width: 440px) { .sailing > .letters, .foot > * { --c: round(down, min(var(--w) / 10, 14cqh), 1px); } }
+.sailing .blank.fill { --rows: 4; } .foot { flex: none; display: flex; } .foot > *, .foot::after { --c: round(down, min(var(--w) / 10, 17cqh), 1px); } .foot .letters { width: calc(6 * var(--c)); flex: none; } .foot::after { flex: none; width: calc(round(down, var(--w), var(--c)) - 6 * var(--c)); } .foot::after { background-size: var(--c) var(--r); }
+@container (min-width: 440px) { .sailing > .letters, .foot > *, .foot::after { --c: round(down, min(var(--w) / 10, 14cqh), 1px); } }
 
 /* ---- Row: three departures. The one of now has turned, the whole line of it ---- */
 .lines { list-style: none; } .lines li { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -174,8 +176,8 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 @container (min-width: 340px) { .plate { font-size: 22px; padding: 7px 12px 9px; } }
 
 /* ---- Toast: one narrow line at the foot of the board ---- */
-.save .fill { --rows: 2; } .save .last { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(46.5cqw, 58cqh); }
-[data-el="toast"]:has(:popover-open) ~ .case .last::before { --cell: linear-gradient(var(--enamel) calc(50% - 1px), var(--enamel-low) 0); }
+.save::before { --rows: 2; flex: 1; min-height: 0; } .save::after { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(46.5cqw, 58cqh); }
+[data-el="toast"]:has(:popover-open) ~ .case .save::after { --cell: linear-gradient(var(--enamel) calc(50% - 1px), var(--enamel-low) 0); }
 .note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 14px); width: min(520px, 100% - 20px); margin: 0 auto; padding: var(--gap); gap: var(--gap); align-items: stretch; border: var(--frame) solid var(--case); border-radius: var(--radius-case); background: var(--well); box-shadow: 0 0 0 1px var(--edge), 0 12px 30px color-mix(in srgb, var(--shade) 40%, transparent); transform-origin: 50% 100%; transform: perspective(500px) rotateX(90deg); transition: transform var(--time-fold) steps(8), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; }
 .note:popover-open { display: flex; transform: none; } @starting-style { .note:popover-open { transform: perspective(500px) rotateX(90deg); } }
 .note .letters { --c: clamp(10px, calc((100vw - 158px) / 15), 22px); --r: 46px; flex: 1; } .note .flap { padding-inline: 8px; }

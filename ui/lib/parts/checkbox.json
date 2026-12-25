@@ -1,0 +1,12 @@
+{
+  "part": "checkbox",
+  "group": "form",
+  "elements": {"set": "a fieldset; it is the part. For one box alone any element", "label": "optional: the legend, for two boxes or more", "item": "a label: it holds the box and its words, and all of it can be tapped", "box": "an input of the type checkbox. One with data-all leads the others", "words": "the name of the box"},
+  "states": {"rest": "", "on": "input:checked", "some of them": "input:indeterminate", "hover": "item:hover", "focus": "input:focus-visible", "pressed": "item:active", "disabled": "input:disabled"},
+  "events": {"change": "native", "partchange": "{on}, after a tap on the leader and before the others turn. preventDefault() leaves them as they are"},
+  "keys": {"Space": "turns it (native)"},
+  "sets": ["checked on the others, after a tap on the leader", "checked and indeterminate on the leader. A box that is off does not count"],
+  "controlled": "the app writes checked and indeterminate",
+  "front_draws": ["on, off and some of them, so that one sees which is which without colour", "a mark of 24 to 28 px, and an edge with 3:1", "a focus mark with 3:1 against the ground", "a height of 44 px or more for each item", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["acts at once on what the box means: a form sends it. For what acts at once: switch", "has code for a set with no leader"]
+}

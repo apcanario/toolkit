@@ -25,7 +25,7 @@ import { mount } from './core.js';
 import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
 import { reading } from './board_reading.js';
-import { after, cellsOf, dress, instruments, lock, now, worn } from './board.js';
+import { after, cellsOf, dress, hosts, instruments, lock, now, starts, worn } from './board.js';
 import * as book from './board_book.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
@@ -87,6 +87,9 @@ if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
   const FULL = new CSSStyleSheet();
   FULL.replaceSync('[data-cell] { height: 100%; }');
+  // the greys of the page end at the tile: it reads none of them, and with a new mode the browser would work out each node of all tiles again, for each inherits them. The sheet of the look comes after this one
+  const OWN = new CSSStyleSheet();
+  OWN.replaceSync(':host { --ground: initial; --plate: initial; --bar: initial; --text: initial; --quiet: initial; --edge: initial; }');
   // three small ones share the place of a large one, when the page says --trio: 1 (page.css): two beside each other, and the number over the whole width. Another page (ui/docs/) has a tile for each
   const SMALL = ['dial', 'fader', 'number-drag'], share = SMALL.every(name => names.includes(name)) && getComputedStyle(host).getPropertyValue('--trio').trim() === '1', trio = document.createElement('div');
   trio.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 174px/repeat(2,minmax(0,1fr));gap:16px 10px;height:470px;min-width:0';
@@ -106,15 +109,17 @@ if (root && names.length) {
   // on the page the three are one music
   turns.begin(Object.values(boxes).flatMap(box => [...box.shadowRoot.querySelectorAll('[data-part="radar"], [data-part="bloom"], [data-part="strip"]')]));
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
+  hosts.push(() => all);
   let near = false, stale = true, struckAt = -Infinity, rest;
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
     one.cell.style.contentVisibility = '';
+    one.box.dataset.mode = now.mode;
     if (one.on !== now.theme) {
       // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
       const at = one.box.shadowRoot, focus = at.activeElement;
-      cut(at, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme;
+      cut(at, [OWN, ...worn(now.theme, one.part), FULL]); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = now.theme;
       if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
     }
     draw(one.cell, now.theme);
@@ -123,7 +128,7 @@ if (root && names.length) {
     if (!near) { stale = true; return; }
     stale = false;
     const drawn = cells.filter(one => worn(now.theme, one.part));
-    for (const box of [host, ...all]) box.dataset.mode = now.mode;
+    host.dataset.mode = now.mode; // a tile gets its mode with its look: one that waits keeps both
     // the hits of the look before end here. The question alone makes the browser work out all styles, in the middle of a change: it is asked only when somebody played
     if (drawn.some(one => one.on !== now.theme) && performance.now() - struckAt < 5000) for (const box of all) for (const a of box.shadowRoot.getAnimations()) a.cancel();
     for (const one of cells) one.box.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
@@ -132,9 +137,9 @@ if (root && names.length) {
     // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
     for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
     clearTimeout(rest);
-    rest = setTimeout(() => { for (const one of cells) one.cell.style.contentVisibility = ''; if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
+    rest = setTimeout(() => { for (const one of cells) { one.cell.style.contentVisibility = ''; one.box.dataset.mode = now.mode; } if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
   };
-  const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } };
+  const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && (one.on !== now.theme || one.box.dataset.mode !== now.mode) && worn(now.theme, one.part)) put(one); } };
   // what stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more
   const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
   let seen, foot;

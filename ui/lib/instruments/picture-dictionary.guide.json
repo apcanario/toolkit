@@ -1,6 +1,6 @@
 {
   "part": "picture-dictionary",
-  "is": "Finds a sign by how it looks: small pictures in groups, a search in what one sees, and a large view with back and next.",
+  "is": "Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.",
   "use_when": [
     {"say": "a person saw a sign and wants to know its name and what it means", "seen": "wado-ryu site/index.html: WkfGesturesView, 64 pictures of the gestures of a referee with their names, at 5b5b03a"},
     {"say": "a person learns a set of signs one after the other", "seen": "docs/plans/i10/cases.md, Picture dictionary: a tap on a picture does nothing, and there is no way from one to the next"},

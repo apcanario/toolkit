@@ -19,7 +19,7 @@ kept = {}
 at.read = (lambda read: lambda name: kept.setdefault(name) or kept.update({name: read(name)}) or kept[name])(at.read)
 look, out = sys.argv[1], {}
 text = lambda name: at.read(name).decode()
-whole = text(f"ui/concepts/{look}/design/tokens.css") + take.apart(text(f"ui/concepts/{look}/components.css"))[1]
+whole = text(f"ui/concepts/{look}/design/tokens.css") + "".join(take.apart(text(n))[1] for n in (f"ui/concepts/{look}/components.css", f"ui/concepts/{look}/plain.css") if n in at.there)
 extra = take.apart(text(f"ui/concepts/{look}/extra.css"))[1]
 for name in sorted(at.there):
     kind = re.fullmatch(r"ui/lib/(parts|instruments)/([\\w-]+)\\.html", name)
@@ -27,7 +27,7 @@ for name in sorted(at.there):
     parts = sorted(set(re.findall(r'data-part="([\\w-]+)"', text(name)))) if kind[1] == "instruments" else [kind[2]]
     got = take.look_of(look, parts, at)
     one = got[f"look/markup/{kind[2]}.html"].decode()
-    layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/instruments/{p}.css" for p in parts)] if n in at.there)
+    layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/{folder}{p}.css" for folder in ("", "instruments/") for p in parts)] if n in at.there)
     contract = f"ui/lib/instruments/{kind[2]}.json"
     shared = json.loads(text(contract)).get("drawn_in", kind[2]) if contract in at.there else kind[2]
     drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0], shared)) if s in at.there), None) if kind[1] == "instruments" else None
@@ -48,12 +48,13 @@ for (const look of LOOKS) for (const mode of ['light', 'dark']) test(`${look}, $
     const wrong = await page.evaluate(async ([one, mode, open]) => {
       const still = '<style>*, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }</style>', mine = '<h2>A heading</h2><button>A button</button><p>Words</p>';
       const styles = (el: Element, pseudo?: string) => { const s = getComputedStyle(el, pseudo); return Object.fromEntries([...s].map(n => [n, s.getPropertyValue(n)])); };
-      document.body.innerHTML = `<style>body { font: 17px serif; color: teal; margin: 0; } main { width: 330px; }</style>${still}<section>${mine}</section>`;
+      document.body.innerHTML = `<style>body { font: 17px serif; color: teal; margin: 0; } main, #host { position: absolute; top: 200px; left: 0; width: 330px; }</style>${still}<section>${mine}</section>`;
       const own = () => [...document.querySelectorAll('body > section, body > section *')].map(e => JSON.stringify(Object.entries(styles(e)).filter(([n]) => !n.startsWith('--')))); // a name that a look registers is on each element
       const before = own();
       document.head.insertAdjacentHTML('beforeend', `<style>${one.layout}</style><style>${one.css}</style>`);
       document.documentElement.dataset.mode = mode;
       document.body.insertAdjacentHTML('beforeend', `<main>${one.html}</main><div id="host" style="width:330px" data-mode="${mode}"></div>`);
+      // the two stand in one place: a popover that nobody has placed yet says where it stands in the page (WebKit)
       const host = document.getElementById('host')!, root = host.attachShadow({ mode: 'open' });
       const high = document.querySelector('main > [data-cell]')!.getBoundingClientRect().height;
       root.innerHTML = `<style>[data-cell] { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px; } [data-cell] > [data-part="toast"] { order: 1; }</style><style>${one.layout}</style><style>${one.gallery}</style>${still}${one.html}`;

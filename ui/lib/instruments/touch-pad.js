@@ -250,7 +250,7 @@ define(PART, {
       const range = e.target, was = whereNow(part), old = part.style.getPropertyValue(`--${axis}`), to = { ...was, [axis]: placeOf(range) };
       if (offPart(part) || !byKeys(part, 'click', to)) { range.value = valueAt(range, +old); return; }
       clearTimeout(spoken);
-      spoken = setTimeout(letGo, SPOKEN);
+      spoken = setTimeout(() => { if (!codes.size) letGo(); }, SPOKEN); // a key that is held has the finger until it goes up
     },
     focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here

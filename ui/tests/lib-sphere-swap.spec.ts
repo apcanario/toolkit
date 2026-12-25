@@ -68,11 +68,13 @@ test('sizes and places go by one curve; the names of the one that goes are gone 
   const log = page.evaluate(() => (window as any).log(2200)) as Promise<{ t: number; two: Ball[] }[]>;
   await run(page, "swap.to(part, 'kitchen')");
   const all = await log;
-  for (const { two: [a, b] } of all) {
+  // how much is shown is written one frame before the ball is drawn there: it fits the ball of this frame or of the next one
+  const fits = (i: number, of: 0 | 1, want: (R: number) => number) => Math.min(...all.slice(i, i + 2).map(l => Math.abs(all[i].two[of].shown - want(l.two[of].R))));
+  for (const [i, { two: [a, b] }] of all.entries()) {
     const way = (R - a.R) / (R - 26), back = (b.R - 26) / (R - 26);
     expect(Math.abs(way - back), 'one curve for both').toBeLessThan(0.03);
-    expect(Math.abs(a.shown - Math.max(0, 1 - way / 0.4))).toBeLessThan(0.08);
-    expect(Math.abs(b.shown - Math.max(0, (back - 0.6) / 0.4))).toBeLessThan(0.08);
+    expect(fits(i, 0, r => Math.max(0, 1 - (R - r) / (R - 26) / 0.4))).toBeLessThan(0.08);
+    expect(fits(i, 1, r => Math.max(0, ((r - 26) / (R - 26) - 0.6) / 0.4))).toBeLessThan(0.08);
     if (back < 0.55) expect(b.names).toBe(0);
     if (way > 0.45) expect(a.names).toBe(0);
     if (way > 0.03 && back < 0.97) expect([a.inert, b.inert], 'nothing in them is touched on the way').toEqual([true, true]);
@@ -95,7 +97,8 @@ for (const [width, height, r] of [[360, 480, 26], [360, 700, 26], [768, 520, 46]
   // the one that is in front changes only where they do not touch
   const change = all.findIndex((l, i) => i > 0 && l.two[0].over !== all[i - 1].two[0].over);
   expect(change).toBeGreaterThan(0);
-  for (const { two: [a, b] } of [all[change - 1], all[change]]) expect(Math.hypot(a.x - b.x, a.y - b.y), 'they stand beside each other').toBeGreaterThan((a.R + b.R) * 0.9);
+  // of the two pictures beside the change the one that is nearer to the middle of the way: with few frames in a second the other one can be far from it
+  const [{ two: [a, b] }] = [all[change - 1], all[change]].sort((l, m) => Math.abs(l.two[0].R - l.two[1].R) - Math.abs(m.two[0].R - m.two[1].R)); expect(Math.hypot(a.x - b.x, a.y - b.y), 'they stand beside each other').toBeGreaterThan((a.R + b.R) * 0.9);
   expect(Math.round(first.R)).toBeGreaterThan(2 * r);
 });
 test('turned back at any moment, many times: no ball jumps, and the end is the right one', async ({ page }) => {

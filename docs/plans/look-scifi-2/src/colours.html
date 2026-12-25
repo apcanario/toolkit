@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rings in red and blue</title>
+<link rel="icon" href="data:,">
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>Pick A, B or C</h1>
+  <nav class="picks" aria-label="The three balances"><a href="#A"><img src="/*PICKA*/" alt="" width="110" height="110"><b>A</b> Two hands</a><a href="#B"><img src="/*PICKB*/" alt="" width="110" height="110"><b>B</b> Blue, live red</a><a href="#C"><img src="/*PICKC*/" alt="" width="110" height="110"><b>C</b> Red machine</a></nav>
+  <p id="mine"><b>I would take A.</b> The colour tells you something: blue is yours, red is the clock's.</p>
+  <p>A warning is yellow in all three, always with a sign and a word. Pull Level above 0 to see it. Grey shows that no state needs its colour.</p>
+</header>
+<nav id="bar" aria-label="View"><a href="#A" aria-label="Balance A">A</a><a href="#B" aria-label="Balance B">B</a><a href="#C" aria-label="Balance C">C</a><button id="mode" aria-pressed="false">Day</button><button id="grey" aria-pressed="false">Grey</button><button id="again">Wake</button></nav>
+<main>
+  <section id="A"><div class="say"><h2><b>A</b> Two hands</h2><p>Best at: one look tells you what you set and what runs by itself.</p><dl class="key"><div><dt>Blue</dt><dd>What you set: values, switches, steps</dd></div><div><dt>Red</dt><dd>What time does: beat, bar, the hand</dd></div></dl></div><div class="look ring s-A"></div></section>
+  <section id="B"><div class="say"><h2><b>B</b> Blue, live red</h2><p>Best at: a calm screen where the one thing that is on burns.</p><dl class="key"><div><dt>Blue</dt><dd>All that rests, and the values</dd></div><div><dt>Red</dt><dd>All that is on, held or playing</dd></div></dl></div><div class="look ring s-B"></div></section>
+  <section id="C"><div class="say"><h2><b>C</b> Red machine</h2><p>Best at: the most dramatic of the three. Nobody will take it for a normal app.</p><dl class="key"><div><dt>Blue</dt><dd>Values and what is on</dd></div><div><dt>Red</dt><dd>The machine itself: rings, scales, lines</dd></div></dl></div><div class="look ring s-C"></div></section>
+</main>
+<footer><p>The build starts now. Your pick changes one set of colours, nothing else.</p></footer>
+<script>/*JS*/
+const SHOWN = ['dial', 'buttons', 'slider', 'switches', 'pan', 'steps'];
+for (const look of ['A', 'B', 'C']) { const host = document.querySelector('.s-' + look); for (const k of SHOWN) tiles.push(new Tile(look, k, host)); }
+document.fonts.load('300 20px "Look Saira"').finally(() => { for (const t of tiles) { t.size(); eye.observe(t.el); } sync(); setMode('night'); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; for (const t of tiles) t.size(); ask(); } });
+const $ = id => document.getElementById(id);
+$('mode').onclick = () => { const d = mode !== 'day'; setMode(d ? 'day' : 'night'); $('mode').setAttribute('aria-pressed', d); };
+$('grey').onclick = () => $('grey').setAttribute('aria-pressed', document.body.classList.toggle('grey'));
+$('again').onclick = () => again();
+calm.onchange = () => { S.motion = !calm.matches; sync(); ask(); };
+</script>
+</body>
+</html>

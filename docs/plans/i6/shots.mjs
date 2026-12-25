@@ -20,7 +20,7 @@ const played = async (width, mode) => {
 const cell = async (page, look, kind = 'beat') => png(await page.locator(`.host[data-look="${look}"][data-kind="${kind}"]`).screenshot());
 const sheet = async (file, cells, columns, quality = 74) => { const page = await (await browser.newContext({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1 })).newPage(); await page.setContent(`<style>body{margin:0;display:inline-grid;grid-template-columns:repeat(${columns},auto);gap:14px;padding:14px;background:#fff;font:14px system-ui;color:#171717}figure{margin:0}img{display:block;margin-top:5px}</style>${cells.map(([text, src, width]) => `<figure>${text}<img src="${src}" style="width:${width}px"></figure>`).join('')}`); await page.waitForTimeout(300); await page.locator('body').screenshot({ path: here(file), type: 'jpeg', quality }); await page.context().close(); };
 const parts = async (look, mode = 'light') => { const page = await open(`${BOARD}?theme=${look}&mode=${mode}`, 390, 1400), shot = png(await page.screenshot({ clip: { x: 0, y: 40, width: 390, height: 620 } })); await page.context().close(); return shot; };
-const LOOKS = ['esc', 'ram', 'wado', 'rdr', 'academy', 'rstr', 'rlx', 'grv', 'portfolio', 'rcl', 'minimal', 'fantasy', 'scifi', 'eightbit'];
+const LOOKS = ['esc', 'ram', 'wado', 'rdr', 'academy', 'rstr', 'rlx', 'grv', 'portfolio', 'rcl', 'minimal', 'fantasy', 'scifi', 'eightbit', 'tube'];
 
 const jobs = {
   async light() { const page = await played(360, 'light'); await sheet('phone-day.jpg', await Promise.all(LOOKS.map(async l => [l, await cell(page, l), 250])), 7, 66); },

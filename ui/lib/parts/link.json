@@ -1,0 +1,12 @@
+{
+  "part": "link",
+  "group": "form",
+  "elements": {"link": "an a with an href; it is the part", "text": "optional: a line of text with a link in it", "group": "optional: what holds them"},
+  "states": {"rest": "", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "visited": ":visited, [data-visited]", "leaves the site": "[rel~=\"external\"]"},
+  "events": {"click": "native"},
+  "keys": {"Enter": "goes there (native)"},
+  "visited": "a browser lets :visited change a colour and no more, and it does not say what it is. An app that knows itself what was read writes data-visited",
+  "sets": [],
+  "front_draws": ["a line under it in a text: colour alone does not say that it is a link", "visited in another colour, with 4.5:1", "a sign beside one that leaves the site", "alone: a height of 44 px or more. In a text it has the height of its line", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
+  "library_never": ["has code for it: the contract is this file", "opens a new window"]
+}

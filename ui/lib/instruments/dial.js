@@ -77,7 +77,9 @@ function cover(part, f, e) {
   part.toggleAttribute('data-right', (left + right) / 2 - BESIDE < edgeOf(part));
   say(part);
 }
+const isPlain = part => part.hasAttribute('data-plain');
 const wayOf = (part, input) => {
+  if (part.dataset.way === 'surface') return named(part, 'surface').getBoundingClientRect().height || WAY;
   const track = part.querySelector('[data-thumb]');
   return +part.dataset.way || (track ? named(part, 'surface').clientHeight - track.offsetHeight : 0) || (isNumber(input) ? NUMBER_WAY : WAY);
 };
@@ -92,6 +94,7 @@ function lift(e, whole = true) {
   part.removeAttribute('data-right');
   if (f.told) done(part);
   if (f.moved || !whole || !part.isConnected || offPart(part)) return;
+  if (isPlain(part)) return; // a tap changes nothing
   // a tap: two of them give the standard value. One on a number types it
   const last = taps.get(part), now = { at: e.timeStamp, x: e.clientX, y: e.clientY };
   if (last && now.at - last.at < TWICE && Math.hypot(now.x - last.x, now.y - last.y) < NEAR) { taps.delete(part); once(part, homeOf(inputOf(part)), 'home'); }
@@ -147,8 +150,11 @@ define(PART, {
   on: {
     pointerdown(e) {
       const part = partOf(e, PART), surface = part && named(part, 'surface');
-      // a second finger on the same one is not heard
-      if (!surface?.contains(e.target) || e.button || offPart(part) || [...fingers.values()].some(f => f.part === part)) return;
+      if (!surface?.contains(e.target) || e.button || offPart(part)) return;
+      // a second finger on the same one is not heard, or takes it (data-last): then the first one is done
+      const others = [...fingers].filter(([, f]) => f.part === part);
+      if (others.length && !part.hasAttribute('data-last')) return;
+      for (const [id, f] of others) { fingers.delete(id); if (f.told) done(part); }
       fingers.set(e.pointerId, { part, x: e.clientX, y: e.clientY, last: e.clientY, raw: null, way: 1, moved: false, told: false, words: placeOfValue(part) });
       if (!isControlled(part)) { set(part, 'data-down', ''); cover(part, fingers.get(e.pointerId), e); }
       // it has the finger until it goes up, also outside it and outside the window
@@ -160,12 +166,13 @@ define(PART, {
       const { part } = f, input = inputOf(part);
       if (!e.buttons || !part.isConnected || offPart(part)) return lift(e, false);
       if (!f.moved) {
-        if (Math.hypot(e.clientX - f.x, e.clientY - f.y) <= SLOP) return;
+        const slop = isPlain(part) ? 0 : SLOP;
+        if (Math.hypot(e.clientX - f.x, e.clientY - f.y) <= slop) return;
         if (isTyping(part)) { if (typed(part)) done(part); input.blur(); }
-        Object.assign(f, { moved: true, raw: placeOf(input), way: wayOf(part, input), last: f.y + Math.max(-SLOP, Math.min(SLOP, e.clientY - f.y)) });
+        Object.assign(f, { moved: true, raw: placeOf(input), way: wayOf(part, input), last: f.y + Math.max(-slop, Math.min(slop, e.clientY - f.y)) });
       }
       // far to the side, or with Shift, the same way counts a fifth. The value goes on from where it is
-      const fine = e.shiftKey || Math.abs(e.clientX - f.x) > ASIDE;
+      const fine = !isPlain(part) && (e.shiftKey || Math.abs(e.clientX - f.x) > ASIDE);
       if (!isControlled(part)) part.toggleAttribute('data-fine', fine);
       f.raw += (f.last - e.clientY) / f.way * (fine ? FINE : 1);
       f.last = e.clientY;

@@ -123,7 +123,7 @@ def markup() -> dict:
     view = lambda name, art: f'<div data-el="panel" class="view"><svg class="art {name}" viewBox="0 0 180 100" aria-hidden="true">{art}</svg><h3 data-el="title" class="h"></h3><p data-el="text" class="mu"></p></div>'
     return {
         "button": '<div class="tile keys"><button data-el="button" class="btn pri"></button><button data-el="button" class="btn rep"></button><button data-el="button" class="btn"></button>'
-                  '<button data-el="button" class="planet"><svg viewBox="-60 -30 120 60" aria-hidden="true"><path class="ring far" d="M-56 0A56 20 0 0 1 56 0"/><circle class="body" r="25"/><path class="go" d="M-6 -10L11 0L-6 10z"/><path class="hold" d="M-7 -9h4.500v18h-4.500zM2.500 -9h4.500v18h-4.500z"/><path class="ring" d="M56 0A56 20 0 0 1 -56 0"/><path class="ring over" d="M16.100 19.200A56 20 0 0 1 -16.100 19.200"/></svg></button></div>',
+                  '<button data-el="button" class="planet"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path class="go" d="M-6 -10L11 0L-6 10z"/><path class="hold" d="M-7 -9h4.500v18h-4.500zM2.500 -9h4.500v18h-4.500z"/></svg></button></div>',
         "choice": f'<div class="tile picks"><div data-el="choice" class="rank">{item("size s1", "<i></i>")}{item("size s2", "<i></i>")}{item("size s3", "<i></i>")}</div><div data-el="choice" class="set">{item("fl", SQ(8))}{item("fl", SQ(2))}{item("fl", SQ(3))}</div></div>',
         "switch": f'<div class="tile turns">{moon * 3}</div>',
         "slider": f'<div class="tile"><div data-el="slider" class="reach"><label data-el="label" class="k"></label><output data-el="output" class="n"></output><i class="thread"></i><i class="near">{sphere("", 40, 3.8)}</i><i class="core"></i><input data-el="input" class="pull"></div></div>',

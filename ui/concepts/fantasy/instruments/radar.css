@@ -1,8 +1,9 @@
-/* fantasy, the radar: a wheel of stone with a groove for each ring. A boss of brass goes in a groove, and the flame behind the stone follows it; when it sounds the flame stands up round it. A mark is a small niche, and in one that is on a flame burns.
-   From the parts of this look: ../components.css, "Button" (the round window and its collar of cuts), "The flame", "Slider" (.knob: what moves is brass), "Choice" (the niches). */
-.wheel-of { position: absolute; left: 50%; top: 50%; width: calc(min(100cqw, 100cqh) * .865); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 34% 26%, var(--stone-lit), var(--stone) 60%); box-shadow: inset 1px 2px 0 var(--shine), inset -1px -2px 1px var(--edge), 0 0 0 1px var(--edge), 2px 5px 10px var(--shade); }
+/* fantasy, the radar: rings that are cut in the sheet, with a scale round them. A plug with a ring of brass goes in each ring; when it sounds, the ring opens on both sides of it, and the lamp is seen as long as the note lasts.
+   A mark is a small round hole: a line when it is off, cut out and lit when it is on.
+   From the parts of this look: ../components.css, "The cut", "Toast" (the round cut); touch-pad.css (the plug). */
+.wheel-of { position: absolute; left: 50%; top: 50%; width: calc(min(100cqw, 100cqh) * .865); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade), 0 1px 0 var(--shine); }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--stone-deep); box-shadow: inset 1px 3px 4px var(--shade), inset 0 0 0 1px var(--edge), 0 0 0 1.5px var(--scribe), 2px 2px 0 var(--shine); }
-.mk[aria-pressed="true"]::before { background: radial-gradient(circle at 50% 58%, var(--heart) 18%, var(--flame) 52%, var(--rim) 88%); box-shadow: 0 0 0 2px var(--brass), 1px 2px 4px 1px var(--shade), inset 0 1px 2px var(--shade); }
-.mk:focus-visible { outline: 3px solid var(--hand); outline-offset: 0; border-radius: 50%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.500px var(--line), inset 1px 2px 2px var(--shade); }
+.mk[aria-pressed="true"]::before { inset: 3px; background: linear-gradient(20deg, var(--lit-high), var(--lit) 90%); box-shadow: inset 0 0 0 2px var(--slot), 0 0 0 1px var(--slot); }
+.mk:focus-visible { outline: 2px solid var(--text); outline-offset: 0; border-radius: 50%; }
 .block[aria-disabled="true"] { opacity: .5; }

@@ -85,11 +85,12 @@ test('an arc grows out of the chosen point in 1.1 s, all of them at the same tim
   expect(await run(page, `(() => { const l = { ...ball.links.find(l => l.line), grown: 0.5 }; let far = 0, n = 0; for (const front of [true, false]) ball.bow({ moveTo() {}, lineTo() { n++; } }, l, front); return n; })()`)).toBeLessThanOrEqual(10);
 });
 test('with less motion an arc and its word are there at once, and then no frame is drawn', async ({ page }) => {
-  await open(page, { still: true });
+  await open(page, { still: true, width: 640, height: 560 }); // a word that has no room is left out, and how wide it is belongs to the machine: a large ball, seen from the side of the point
+  await front(page, 'a');
   await run(page, "sphere.select(part, 'a')");
   await expect.poll(() => run(page, 'ball.links.map(l => l.grown)')).toEqual([1, 1, 1]);
+  await expect.poll(async () => (await plates(page)).length, { timeout: 1000 }).toBeGreaterThan(0);
   await pause(page, 200);
-  expect((await plates(page)).length).toBeGreaterThan(0);
   const before = await run(page, 'frames'); await pause(page, 300);
   expect(await run(page, 'frames')).toBe(before);
 });

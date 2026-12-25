@@ -121,7 +121,7 @@ test('a look draws on the tile again after a change of look and of mode: the pic
 
 test('near but not in view while the looks change fast: a look that draws on a canvas is all there when a person comes to it', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  for (const last of ['scifi', 'rdr', 'portfolio', 'rstr']) {
+  for (const last of ['scifi', 'rdr', 'portfolio', 'rcl']) { // looks that draw on a canvas
     await page.goto(FILE);
     for (const look of [...LOOKS, last]) await theme(page, look).evaluate((el: HTMLElement) => el.click());
     await page.waitForTimeout(100);
@@ -326,6 +326,42 @@ test('the ball and the thread have the garden of the page in each look: the ball
     await expect.poll(async () => (await light()).ink, look).toBeGreaterThan(400);
   }
 });
+test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const look of LOOKS) {
+    await page.goto(`${FILE}?theme=${look}&mode=dark`);
+    await near(page);
+    const thread = page.locator('#played [data-cell="thread"]');
+    await thread.evaluate(e => e.scrollIntoView({ block: 'center' }));
+    await thread.locator('[data-open]').nth(1).click();
+    const day = thread.locator('[data-item]').first(), of = () => day.evaluate(e => { const r = e.getBoundingClientRect(), w = e.querySelector('[data-name]')!.getBoundingClientRect(), s = getComputedStyle(e); return { high: r.height, off: Math.abs(w.y + w.height / 2 - r.y - r.height / 2), contain: s.contain, rows: s.gridTemplateRows.split(' ').length }; });
+    await expect(day, look).toBeAttached();
+    const was = await of();
+    expect(was, look).toMatchObject({ contain: 'none', rows: 1 });
+    expect(was.off, `${look}: the words are in the middle`).toBeLessThan(3);
+    expect(was.high, look).toBeGreaterThanOrEqual(44);
+    await day.evaluate((e: HTMLElement) => e.click());
+    await expect(day, look).toHaveAttribute('aria-current', 'true');
+    expect((await of()).high, `${look}: the chosen one is as high`).toBe(was.high);
+  }
+});
+test('in a large tile the dial is 240 px and the number 144 px high, in each look, and both are in the tile with their words', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const look of LOOKS) {
+    await page.goto(`${FILE}?theme=${look}&mode=dark`);
+    await near(page);
+    // on the board the dial, the fader and the number share one large tile, so each has a small one there: here they get a tile as an app can give it
+    await page.locator('#played [data-cell="dial"], #played [data-cell="number-drag"]').evaluateAll(all => { for (const c of all as HTMLElement[]) Object.assign(c.style, { width: '360px', height: '380px' }); });
+    for (const [part, high] of [['dial', 240], ['number-drag', 144]] as const) {
+      const of = () => page.locator(`#played [data-cell="${part}"]`).evaluate(c => { const t = c.getBoundingClientRect(), of = (n: string) => c.querySelector(`[data-el="${n}"]`)!.getBoundingClientRect(), s = of('surface'), name = of('label'); return { high: Math.round(s.height), foot: t.bottom - s.bottom, head: name.top - t.top, apart: s.top - name.bottom }; });
+      // the tile is there before its look is on it
+      await expect.poll(async () => (await of()).high, `${look} ${part}`).toBe(high);
+      const found = await of();
+      expect(Math.min(found.foot, found.head), `${look} ${part}: in the tile`).toBeGreaterThan(0);
+      expect(found.apart, `${look} ${part}: the name is over it`).toBeGreaterThanOrEqual(-1);
+    }
+  }
+});
 for (const [part, name] of [['sphere', 'Sphere'], ['thread', 'Thread']] as const) test(`the ${part} in all looks: each tile is its look, with its data, at one place, and works alone; one mode for all, and the way back`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=wado&mode=light`);
@@ -439,21 +475,29 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   if (safari) await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${FILE}?theme=esc&mode=dark`);
-  await page.locator('#played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await near(page);
   await expect.poll(() => dress(page)).toBe(dressOf('esc'));
   const cells = page.locator('#played [data-cell]'), waits = () => cells.evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
   // the tiles wait for 300 ms only, and a slow machine needs longer for one frame: the tap and the question are one task of the page, so nothing ends the wait between them
   const wear = (look: string) => cells.evaluateAll((all, look) => {
+    const bar = document.getElementById('bar')!.getBoundingClientRect().top, seen = all.filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < bar; });
     document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
-    const next = all.find(c => (c as HTMLElement).dataset.cell === 'task-cards')!;
-    return { wait: all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell), behind: next.getBoundingClientRect().top >= document.getElementById('bar')!.getBoundingClientRect().top };
+    return { wait: all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell), seen: seen.map(c => (c as HTMLElement).dataset.cell) };
   }, look);
-  // the browser tells the observers of a page in the order in which they were made: when a new one has its answer, the page knows which tiles are in view
-  const told = () => page.locator('#played').evaluate(e => new Promise<void>(done => new IntersectionObserver((_, own) => { own.disconnect(); done(); }).observe(e)));
+  // the browser tells the observers of a page in the order in which they were made: when this one, made after that of the page, knows the tiles that one sees, the page knows them too. A new one for each
+  // question is not enough: WebKit gives it its first answer some frames before it tells the others what a scroll has changed
+  await cells.evaluateAll(all => { const known = (window as any).known = new Set<Element>(), eye = new IntersectionObserver(list => { for (const e of list) known[e.isIntersecting ? 'add' : 'delete'](e.target); }, { rootMargin: '0px 0px -100px' }); for (const c of all) eye.observe((c.getRootNode() as ShadowRoot).host); });
+  const told = () => page.waitForFunction(() => { const { known } = window as any, low = innerHeight - 101; return [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => { if (!d.shadowRoot) return false; const r = d.getBoundingClientRect(); return r.height > 0 && r.bottom > 1 && r.top < low; }).every(d => known.has(d)); });
+  // the thread is the last tile that one sees: the next one, which is as wide, begins 24 px under the edge of the bar, so it is in the window and behind the bar. Over the thread the tiles go away at the top edge
+  const next = await cells.evaluateAll(all => { const i = all.findIndex(c => (c as HTMLElement).dataset.cell === 'thread'), top = all[i].getBoundingClientRect().bottom, under = all.find(c => c.getBoundingClientRect().top >= top)!, bar = document.getElementById('bar')!.getBoundingClientRect().top; scrollBy(0, under.getBoundingClientRect().top - bar - 24); return { name: (under as HTMLElement).dataset.cell, top: under.getBoundingClientRect().top < innerHeight }; });
+  expect(next.top, 'the next tile is in the window, behind the bar').toBe(true);
   await told();
   const first = await wear('ram');
-  expect(first.wait).toEqual(ALL.filter(name => !['sphere', 'thread'].includes(name)));
-  expect(first.behind, 'the next tile is behind the bar').toBe(true);
+  expect(first.seen).toContain('thread');
+  // a tile may be dressed a tenth of the window before it is seen, at the top; behind the bar none is
+  expect(first.wait).toContain(next.name);
+  expect(first.wait.filter(name => first.seen.includes(name)), 'what one sees does not wait').toEqual([]);
+  expect(first.wait.length).toBeGreaterThan(ALL.length - 6);
   await expect.poll(waits).toEqual([]);
   await expect.poll(() => dress(page)).toBe(dressOf('ram'));
   // the tile of the ladder keeps the focus of a person who changes the look with a key
@@ -474,7 +518,7 @@ const DOES: Record<string, { tap: (at: ReturnType<Page['locator']>) => Promise<v
   glossary: { tap: at => at.locator('[data-el="search"]').fill('kick'), says: '[data-el="left"]' }, 'picture-dictionary': { tap: at => at.locator('[data-el="search"]').fill('lamp'), says: '[data-el="left"]' },
   film: { tap: at => at.locator('[data-play]').click(), says: '[data-el="said"]' }, language: { tap: at => at.locator('[data-to="pt"]').click(), says: '[data-el="page"] h2' },
 };
-for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Picture dictionary'], ['film', 'Film'], ['language', 'Language']]) test(`the ${name.toLowerCase()} on the board and in all looks: it has its words, each tile is its look and works alone, nothing is asked for, and the way back`, async ({ page }) => {
+for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Picture dictionary'], ['film', 'Film'], ['language', 'Language']]) test(`the ${name.toLowerCase()} on the board and in all looks: it has its words, each tile is its look and works alone, nothing is asked for, and the way back`, async ({ page, browserName }) => {
   const asked: string[] = [];
   page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) asked.push(r.url()); });
   await page.goto(`${FILE}?theme=wado&mode=light`);
@@ -485,7 +529,7 @@ for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Pi
   const was = await own.locator(says).textContent();
   await tap(own); await expect(own.locator(says)).not.toHaveText(was!);
   const now = await own.locator(says).textContent();
-  await theme(page, 'ram').click(); await expect.poll(() => dress(page)).toBe(dressOf('ram')); await expect(own.locator(says), 'what a person did stays in another look').toHaveText(now!);
+  await theme(page, 'ram').click(); await expect.poll(() => dress(page)).toBe(dressOf('ram')); await expect(own.locator(says), 'what a person did stays in another look').toHaveText(part === 'film' && browserName === 'webkit' ? was! : now!); // Safari has no moveBefore: it loads a frame again that moves, so the film goes back to its still, and says so
   await page.getByRole('button', { name: `${name} in all looks` }).click();
   const tiles = page.locator('#compare-list > li > .one');
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);

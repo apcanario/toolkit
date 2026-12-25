@@ -64,6 +64,13 @@ class Take(Clone):
         self.assertEqual(sorted(self.take("facets")["files"]), sorted(names))
         self.assertEqual(sorted(self.take()["files"]), sorted(names), "the same with the names of the lock")
 
+    def test_a_part_brings_its_layout_and_one_with_no_code_its_contract(self):
+        (self.clone / "ui" / "lib" / "parts").mkdir()
+        self.save({n: (LIB / n).read_bytes() for n in ("select.js", "table.js", "table.css", "parts/link.json")})
+        self.assertEqual(set(self.take("select", "table")["files"]), {"core.js", "select.js", "table.js", "lib.css", "table.css"})
+        self.assertEqual(set(self.take()["files"]), {"core.js", "select.js", "table.js", "lib.css", "table.css"}, "the same again")
+        self.assertEqual(set(self.take("select", "link")["files"]), {"core.js", "select.js", "table.js", "lib.css", "table.css", "link.json"})
+
     def test_the_check_names_a_file_edited_missing_or_not_in_the_lock(self):
         self.take("choice", "sheet")
         (self.into / "sheet.js").write_bytes((self.into / "sheet.js").read_bytes() + b"\n")

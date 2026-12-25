@@ -28,7 +28,7 @@ TITLE, CLAIM = "The library", "Parts that no standard kit has, each in many look
 FOLDERS = {"instruments": "Instruments", "parts": "Standard parts"}  # of ui/lib/, in the order of the site
 BY_HAND = {"foundations": "Foundations", "install": "Install", "make-a-look": "Make a look"}  # pages/<name>.md; one that is missing says so
 # the keys of a contract, and what the page calls them. One that is not here comes with its own name, under Elements
-NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
+NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "order": "Order", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "source", "keys", "gestures"}  # shown in another place of the page
@@ -639,6 +639,8 @@ def looks(lib: Library, out: Path) -> None:
     """looks/<look>/: its files as the board writes them; and for each page the markup of that page alone."""
     kit, board = lib.kit, lib.board
     kit.write_files(board, out / "looks")
+    for sheet in (out / "looks").glob("*/look.css"):      # no page shows the plain set of a form live, and it is a quarter of the CSS of a look
+        sheet.write_text(sheet.read_text("utf-8").split(kit.FORM_FROM)[0].rstrip() + "\n", "utf-8")
     (out / "looks" / "stage.css").write_text(f"{board.lib}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
     for name in ("grid.css", "board.js", "parts.js", "files.js"):
         (out / "looks" / name).unlink()

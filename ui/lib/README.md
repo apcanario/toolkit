@@ -1,6 +1,6 @@
 # ui/lib, ui/fronts, ui/concepts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (a playground system: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twenty parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (a playground system: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
@@ -21,6 +21,11 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | pager | counts, words, an end that keeps the focus | `data-at` |
 | field | ties label, hint and error; shows the error when the person leaves the field | the browser's validity |
 | toast | live region, one at a time, a time that stops on focus | native popover |
+| select | the label, the hint and the error, as the field | the browser's validity |
+| checkbox | the one that leads the others (`data-all`): some of them | native `checked`, `indeterminate` |
+| search | the button that empties it; the number that is found is said | the native value, `hidden` |
+| table | sorts by a head; the box scrolls and has a name (`table.css`: its layout) | `aria-sort` |
+| radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
 **Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. Each part has one, and a new part comes with one. Two that look alike: `docs/plans/ds-2/which.md`.
@@ -45,6 +50,12 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - The handpan with `data-room="none"`: as large as its box, for an app with a stage of its own.
 
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
+
+**The parts of a form** are native elements, and the library has code only for what the browser does not do. `lib/` of an app gets `select.js`, `checkbox.js`, `search.js` and `table.js` with `table.css`; for a radio, a link, a danger or an alert there is no code, so only the contract and the guide come, and with `--look` the drawing and its markup.
+- **What a browser owns stays its own:** the open list of a select, the arrows in a set of radios, what was visited. A select is always read only for the browser (`:read-only`), so a rule for read-only fields hits it too: each look puts it right.
+- **What is in a select or in a table is the app's:** options, rows, heads. In the markup of a look both are one empty place, and the board leaves their insides alone. A look draws a table by its elements (`th`, `td`, `thead button`).
+- **A danger says it with its form, its words and its place, not with red:** in ten looks the red has another job. It has a form that no other control of the look has, the verb and the thing in its words, and stands last and apart. The first lines of `plain.css` say how, for each look: `docs/plans/fix-f/danger.md`.
+- To play: `docs/plans/fix-f/form.html`, one form in each look.
 
 **The instruments.** `ui/lib/instruments/` is the behaviour, `<look>/instruments/<part>.{html,css,js}` the drawing: all looks have the handpan, the touch pad, the harmony pad, the dial, the number, the fader with its meter, the step grid, the queued switch, the data sphere with its arcs, the timeline thread, the swap of two spheres, the picked card, the filter rail, the radar, the bloom, the strip, the task cards, the role rows, the full filter, the ladder, the trail reader, find-all, the cited answer, the line in place and the work steps, and the four parts of a book. On the switchboard they are a group of their own after the parts (`"instruments"` in `ui/gallery/board.json`), with one switch for the sound of the page, off at the start. To play all of them: `docs/plans/i2/handpans.html` and `docs/plans/i4/pads.html` (the `build.py` beside each writes it). `frames.js` has the one loop in which a drawing runs, `loop()` for a part that draws only when it is told to, and says if a person wants less motion.
 - **The places and the gestures belong to the part, and a look never changes them.** The layout is a file of the part, `ui/lib/instruments/handpan.css`, one for all looks: the round pan of esc. A field never moves, grows or shrinks, not at rest and not in a hit. A look decides the material, the colour, the line, the type, the light, what is drawn in a field and round the pan, and how a hit shows. A hit is quiet: at its field, thin, and gone soon.
@@ -123,6 +134,15 @@ Two more forms of `design/gallery.json`:
 
 **A look of your own, also outside this repo:** `ui/docs/pages/make-a-look.md`. It begins with a copy of `ui/concepts/starter/`, a plain look that is on no switch (`"starters"` in `ui/gallery/board.json`). `ui/front-check.mjs <folder> --all` says if it is complete, `ui/front-check-live.py <folder>` shows it live.
 
+**A look that throws by chance.** A look may have a `front.js`, for what CSS cannot draw. rstr is the first: a seed deals its posters.
+- `start(root)` draws and gives back `stop()`. It reads state and never writes it (the front check looks). `draw(piece, seed)` puts a throw into markup that is not in a page yet: the board does that to its templates, so a change of look has nothing to draw. `still(html)` gives the markup with the throw of the fixed seed: `node ui/gallery/front_still.mjs` writes it into `markup/` and `instruments/`, so a page with no script is whole. After a change of `front.js` run it.
+- **The seed.** `data-seed="0C4F-2A19"` on the host of the shadow root, on an element round the part (also `<html>`), or on the part itself: the nearest one counts, and a change of it is drawn at once. With none, `start()` throws one: `const stop = start(document); stop.seed`. The same seed, the same pixels.
+- **On the board** one seed is for all: in the address (`&seed=0C4F-2A19`), in view while such a look is on (`#seed`), with "New seed" and the way back. A test gives the seed in the address; without it each load is another board.
+- **In rstr.** `data-print="<kind>"` on an element with the class `sheet` is a poster in three strips; a word in three voices is `data-print="word"`, and its text comes from the field, the tab or the title of its part, so the plain word is always there too. Each kind has its own numbers, and no two numbers are the same poster. The class `blank` on an ancestor, or the state of the part, shows the sheet before it has ink. What the library writes from data (the task cards, the way of the ladder, the work steps, the picked card) gets its print as CSS properties and not as an svg: the kinds `cards`, `way`, `work` and `picked`. In a `choice` with `data-many` the first three are locks: what is pressed keeps its strip when the seed changes.
+- An app takes the three files `front.js`, `random.js` and `letters.js` beside the CSS (the template does it) and calls `start(document)`. 65 kB of it are the letters, 29 kB packed.
+- `node ui/front-check.mjs ui/fronts/rstr --seed 51` checks another throw.
+- A strip is an `svg` that is as wide as its window, 100 units high: a window higher than half its width needs a wider `svg` (`.shaft` of rstr).
+
 **Add a front end.** Make `ui/fronts/<app>/`, or `ui/concepts/<name>/` for a look that no app has (its `app.toml` has no `live`, `source` or `case`, and `[new]` with two empty lists): `components.css`, `markup/<part>.html`, `design/tokens.json` (as above, or written by hand for a look with no app), `roles.json`, `app.toml`, `fonts/` with the licences. The board finds the folder. Its place in the switches is in `ui/gallery/board.json`; a folder that is not in the list of its group comes last in it. `live`, `source` and `case` can be left out. A look with no token file of an app (rcl) has a script that writes `design/tokens.json` and `tokens.css`: `docs/plans/s15/rcl.py`. Then build again: `records.json` has the sizes of the files, and `ui/test_board.py` fails while it is old.
 - Put the tokens on `:host`, and the other mode on `:host([data-mode="…"])`. Put the text base (font, colour) on the app's own ground class, not on `:host`: the frame resets each cell.
 - The four tiles of the group "Form" have a markup too: `text-field`, `typed-fields`, `fixed-fields`, `form-buttons`. A date has a sign of the browser: the page says `color-scheme: dark` by night, or it is black on black.
@@ -130,6 +150,8 @@ Two more forms of `design/gallery.json`:
 - A note of a toast gets `display` on `:popover-open` only, and stays clear of `--foot`: what the page keeps free at its foot.
 - The board has tiles from 158 by 174 px to 595 by 280 px. A look fills its tile; a control keeps its size. Make the ground of the tile a size container: words take their size from it (`cqw`, `cqh`), and a wide or a high tile can show more. What an app does not have is drawn from its own rules and named in `app.toml`.
 - A class on a place is all that reaches a live element: a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it.
+- **Pictures** (`ui/front-check.md`, "Pictures"): at most three of a look say nothing about a value or a state, those in the open sheet and in the note too. In a control stand a word and a mark of 24 to 52 px (the check holds the 52). A drawing that nobody can touch does not look like a key, a knob or a field to hit. A ground (paper, a grid) is painted on a box of the look or on its `::before`; a picture does not hide there.
+- **Order**: the contract of a part has a line `order`, and the check holds it: low before high, back left of next, the main button first, close last. Where the group stands in the tile is the look's own: tabs can be over the panel or under it.
 - Classes: not `.cap`, which is the caption of the page in the board tests. A size in `cqw` or `cqh` on the container itself is measured on what is outside it: put it on a child.
 - The tile answers an open note with `[data-el="toast"]:has(:popover-open) ~ .tile`. A test asks each look for it.
 - WebKit gives a text field at least the line height of its face: a large number needs a box that cuts it.
@@ -168,11 +190,11 @@ The traps:
 
 ## The page
 
-- **Switches.** Two named groups and one choice: the apps, then the playground systems, after that name (on a phone "Playground"). On a phone three rows hold all of it: ten apps, then the name, four looks and the mode (with nine apps the mode has the tenth place). From 640 px each group is one row, from 1000 px all is one row. The digits 1 to 9 are the first nine.
+- **Switches.** Two named groups and one choice: the apps, then the playground systems, after that name (on a phone "Playground"). On a phone three rows hold all of it: ten apps and the mode in two rows of six, then the name and five looks (with four looks the mode stood at the end of their row). From 640 px each group is one row, from 1000 px all is one row. The digits 1 to 9 are the first nine.
 - **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
 - **Playground systems.** In the view of one part each has the word "playground"; under the grid stands `board_build.PUSHED`. What is drawn for the gallery is in `app.toml` (`new`), for us and the checks: the page does not say it.
 - **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
-- **Form.** Four tiles after the grid: a normal text field (with a word, empty, wrong), password, date and text area, read only and disabled, and the second, quiet, busy and disabled button. No new part: `ui/gallery/board_form.html` is the bare markup of field and button, `board.json` (`"form"`) their order and names, `markup/<tile>.html` of a look the drawing, with the input that the look has in its sheet. It is dressed by the build, so it is there with no script, and by `board_form.js` when it comes near. In a look that draws none of the four the group stays away.
+- **Form.** Twelve tiles after the grid. Four show field and button in their normal size: a text field (with a word, empty, wrong), password, date and text area, read only and disabled, and the second, quiet, busy and disabled button; their bare markup is `ui/gallery/board_form.html`. Eight are the plain set: select, search, danger, checkbox, radio, link, alert and table; their bare markup is that of the part in `ui/lib/parts/`. `board.json` (`"form"`) their order and names, `markup/<tile>.html` of a look the drawing, with the input that the look has in its sheet. It is dressed by the build, so it is there with no script, and by `board_form.js` when it comes near. In a look that draws none of them the group stays away.
 - **The music.** `board_turns.js` is the clock of the radar, the bloom and the strip, and what they show. It goes for 16 s after a hand was there, also when nobody looks, and then nothing moves. A part is drawn in its new size at rest too.
 - **Instruments.** `board_instruments.js` puts them in, so with no script the group is not there, and the page of one look has none. Dial, fader and number share the place of one large tile, when the page says `--trio: 1` on `#played` (`page.css`). Each instrument has a shadow root of its own, so a class of one pad does not change the other. A pad takes four fingers here (`HANDS` in `board_build.py`). Out of sight a change of look writes nothing in it; it is dressed one screen before it is seen. A look with no drawing of any of them: the group stays away in it.
 - **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
@@ -188,6 +210,7 @@ board_build.grid(board, look, links, "div")        # the dressed grid with its c
 board_build.form(board, look, links)               # the group "Form", dressed; `links` as in grid(). "" when board.json has no "form"
 board_build.switches(board, current, href)         # the insides of #bar in two groups, each switch a link that board.js makes a button
 board_build.dots(board, dark)                      # the numbers of the bar (on :root) and the colours of the dots; `dark`: the site's selector of the dark mode
+board_build.seed(board)                            # the seed of the looks that throw, with a new one and the way back; put it where it has a place of 44 px. board.js shows it while such a look is on. "" when no look throws
 board_build.instruments(board)                     # the group of the instruments, or "". With no such element in the page there is none, and nothing else changes
 board_build.data(board)                            # for <script type="application/json" id="fronts">
 board_build.foundations(look)                      # colour, type, space, shape, motion

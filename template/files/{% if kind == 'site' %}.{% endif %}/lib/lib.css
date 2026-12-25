@@ -5,3 +5,5 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 /* no-zoom: iOS zooms the page into a text field under 16 px */
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+/* one-clear: the browser's own sign to empty a search stands beside the button of the part */
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }

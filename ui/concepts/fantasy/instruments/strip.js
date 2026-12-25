@@ -1,5 +1,5 @@
-// fantasy: brass in a slot.
-const TAU = Math.PI * 2, INKS = ['scribe', 'shine', 'shade', 'flame', 'heart', 'rim', 'brass'];
+// fantasy: a rule with its lines, open cuts for the chord, and a plug for each voice.
+const TAU = Math.PI * 2, INKS = ['line', 'shade', 'slot', 'lit', 'brass', 'raised'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -12,22 +12,20 @@ function pen(part, { w, h }) {
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
   return [g, c];
 }
+/** A plug of the paper with a thin ring of old brass, between two dark lines. */
+function plug(g, c, x, y, r) { const disc = (ink, r, dx = 0, dy = 0) => { g.fillStyle = ink; g.beginPath(); g.arc(x + dx, y + dy, r, 0, TAU); g.fill(); }; disc(c.shade, r + 0.5, 1, 1.5); disc(c.slot, r); disc(c.brass, r - 1); disc(c.slot, r - 4); disc(c.raised, r - 5); }
 /** A note of another kind has data-other on its item. */
 const others = part => [...part.querySelectorAll('[data-el="note"]')].map(n => !!n.closest('[data-other]'));
-/** The steps, but for the short ones that touch a note. */
-const clearOf = ({ ticks, notes }, by) => ticks.filter(t => t.on || notes.every(n => Math.abs(n.x - t.x) > by));
 export const look = {
+  // the voices are over the steps, so that no step is hidden
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
-    const other = others(part);
-    for (const { x, on } of clearOf(view, 13)) if (on) { g.fillStyle = c.rim; g.beginPath(); g.roundRect(x - 2.5, 3, 5, 22, 2.5); g.fill(); g.fillStyle = c.heart; g.beginPath(); g.roundRect(x - 1, 5, 2, 18, 1); g.fill(); } else { g.fillStyle = c.scribe; g.fillRect(x - 0.5, 11, 1, 6); }
+    const other = others(part), box = (ink, x, y, w, h) => { g.fillStyle = ink; g.fillRect(x, y, w, h); };
+    for (const { x, on } of view.ticks) if (on) { box(c.slot, x - 3.5, 18, 7, 9.5); box(c.lit, x - 2, 19.5, 4, 6.5); } else box(c.line, Math.round(x) - 0.5, 22, 1, 5);
     for (const { i, x } of view.notes) {
-      const [a, b] = other[i] ? [9, 13.5] : [10, 10], shape = (dx, dy) => { g.beginPath(); g.roundRect(x - a + dx, 14 - b + dy, 2 * a, 2 * b, other[i] ? 4 : a); g.fill(); }, boss = g.createRadialGradient(x - a * 0.4, 14 - b * 0.45, 0, x, 14, b + 1);
-      g.fillStyle = c.shade; shape(1.5, 1.5);
-      boss.addColorStop(0, c.heart); boss.addColorStop(0.45, c.brass); boss.addColorStop(1, `color-mix(in srgb, ${c.brass} 58%, #000)`);
-      g.fillStyle = boss; shape(0, 0);
-      if (other[i]) { g.strokeStyle = c.heart; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x - a + 0.75, 14 - b + 0.75, 2 * a - 1.5, 2 * b - 1.5, 3.5); g.stroke(); } else { g.strokeStyle = c.shade; g.lineWidth = 1; g.beginPath(); g.arc(x, 14, 5, 0, TAU); g.stroke(); }
+      if (!other[i]) { plug(g, c, x, 9.5, 8); continue; }
+      box(c.shade, x - 6, 3, 14, 15); box(c.slot, x - 7, 1.5, 14, 16); box(c.raised, x - 6, 2.5, 12, 14); box(c.brass, x - 1.5, 4.5, 3, 10);
     }
   },
 };

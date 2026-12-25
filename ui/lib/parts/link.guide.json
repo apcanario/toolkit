@@ -1,0 +1,40 @@
+{
+  "part": "link",
+  "is": "Words that take a person to another place: a page, a part of a page, another site.",
+  "use_when": [
+    { "say": "a tap goes to a page with an address of its own", "seen": "WAI-ARIA pattern link" },
+    { "say": "a thing in a list has a page of its own", "seen": "learning kit/build.py: card(), a course whose card is the link to it, at 9daef92f" }
+  ],
+  "not_when": [
+    { "say": "it does something and the address stays", "instead": "button", "why": "a person opens a link in a new window, copies it and sends it: nothing of that works with \"Save\"" },
+    { "say": "it opens more in the place where it is", "instead": "disclosure", "why": "a link goes away from here" },
+    { "say": "it goes between views of one thing in one place", "instead": "tabs", "why": "the views have no address" }
+  ],
+  "app_gives": [
+    "a native a with an href that is right with no script",
+    "rel=\"external\" on one that leaves the site",
+    "data-visited, when the app itself knows what a person has read"
+  ],
+  "words": [
+    "the words say where it goes: \"All recordings\", and not \"here\" or \"more\"",
+    "one that leaves the site has the name of the site in its words: \"Help for all at w3.org\"",
+    "in a text two to five words, and not the whole sentence"
+  ],
+  "examples": [
+    { "name": "in a text, alone, and to another site", "good": true, "markup": "link.places.html", "why": "each says where it goes when it is read alone, and the last one says that it leaves" },
+    { "name": "click here", "good": false, "markup": "link.bad-here.html", "why": "in a list of the links of the page there are two times \"here\"" }
+  ],
+  "access": [
+    "it is heard as a link with its words, and some screen readers say that it was visited",
+    "the sign of a link that leaves the site is drawn, and nobody hears it: so the name of the site is in the words"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "a look can give a visited link another colour and nothing more: browsers do not let a page find out where a person was",
+    "a new window is not opened, and the part does not warn of one",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["button", "row", "card"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

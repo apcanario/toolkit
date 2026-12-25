@@ -30,7 +30,7 @@ test.use({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
 test.beforeEach(({ page }) => {
   noise = []; hosts = [];
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); });
-  page.on('pageerror', e => noise.push(String(e)));
+  page.on('pageerror', e => noise.push(`${new URL(page.url()).pathname.split('/').at(-1)}: ${e}`)); // with the page, for a test goes over all of them
   page.on('request', r => { if (!r.url().startsWith(SITE) && !/^(data|blob|about):/.test(r.url())) hosts.push(r.url()); });
 });
 test.afterEach(() => { expect({ noise, hosts }).toEqual({ noise: [], hosts: [] }); });
@@ -160,9 +160,8 @@ test('a look that a person picks changes the part and not the page, keeps the st
   await expect(page.locator('html')).toHaveAttribute('data-mode', mode!);
 });
 
-test('on the first screen of a phone: the part, its switches, and a copy of the example', async ({ page, context, browserName }) => {
-  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const [width, height, part] of [...PARTS.map(p => [390, 844, p.part] as const), [320, 568, 'tabs'] as const]) {
+const FIRST_SCREEN = async (page: Page, list: (readonly [number, number, string])[]) => {
+  for (const [width, height, part] of list) {
     await page.setViewportSize({ width, height });
     await page.goto(`${SITE}parts/${part}.html`);
     if (!await page.locator('#live').count()) continue;
@@ -170,6 +169,12 @@ test('on the first screen of a phone: the part, its switches, and a copy of the 
     const foot = await page.locator('.thumb').evaluate(e => e.getBoundingClientRect().top);
     for (const what of ['#bar', ...height > 600 && guideOf(PARTS.find(p => p.part === part)!) ? ['.copy.first'] : []]) expect(await page.locator(what).evaluate(e => e.getBoundingClientRect().bottom), `${part}: ${what} is over the foot`).toBeLessThanOrEqual(foot);
   }
+};
+// some parts for each test: all of them in one were near its time, and each new part makes it longer
+for (const n of [0, 1, 2, 3]) test(`on the first screen of a phone: the part, its switches, and a copy of the example, ${n + 1} of 4`, async ({ page }) => { await FIRST_SCREEN(page, PARTS.filter((_, i) => i % 4 === n).map(p => [390, 844, p.part] as const)); });
+test('on a small phone too; the copy is a whole page, all looks at once, and the list of what is here', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await FIRST_SCREEN(page, [[320, 568, 'tabs']]);
   await page.locator('.copy.first').click();
   await expect(page.locator('.copy.first')).toHaveText('Copied');
   if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^<!doctype html>[^]*viewport[^]*<div data-part="tabs"[^]*mount\(document\);[^]*<\/html>$/);
@@ -193,7 +198,7 @@ test('the search finds each part by its name and by each need of its guide', asy
   const missed: string[] = [];
   const top = async (text: string, many: number) => { await query.fill(text); await expect(page.locator('#count')).not.toHaveText(''); return page.locator('#results a').evaluateAll((all, n) => all.slice(0, n).map(a => a.getAttribute('href')!), many); };
   for (const one of PARTS) {
-    if (!(await top(one.part.replace('-', ' '), 1))[0]?.startsWith(`parts/${one.part}.html`)) missed.push(one.part);
+    if (!(await top(one.part.replaceAll('-', ' '), 1))[0]?.startsWith(`parts/${one.part}.html`)) missed.push(one.part);
     for (const { say } of guideOf(one)?.use_when ?? []) if (!(await top(say, 3)).includes(`parts/${one.part}.html`)) missed.push(`${one.part}: ${say}`);
   }
   expect(missed).toEqual([]);
@@ -250,7 +255,7 @@ test('with keys alone: to the text, a part by the search, another look, a view, 
   await expect(page.locator('.skip')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
-  const to = async (what: string) => { for (let i = 0; i < 90; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement!.matches(s), what)) { expect(await page.evaluate(() => { const c = getComputedStyle(document.activeElement!); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), `${what} shows the focus`).toBe(true); return; } } throw new Error(`no key goes to ${what}`); };
+  const to = async (what: string) => { for (let i = 0; i < 40 + 2 * PARTS.length; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement!.matches(s), what)) { expect(await page.evaluate(() => { const c = getComputedStyle(document.activeElement!); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), `${what} shows the focus`).toBe(true); return; } } throw new Error(`no key goes to ${what}`); };
   await to('.thumb [data-opens]');
   await page.keyboard.press('Enter');
   await expect(page.locator('#query')).toBeFocused();

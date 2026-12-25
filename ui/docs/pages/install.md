@@ -123,12 +123,13 @@ Standard parts: `button`, `card`, `choice`, `disclosure`, `field`, `pager`, `row
 
 Instruments: `dial`, `handpan`, `meter`, `queued-switch`, `step-grid`, `touch-pad`.
 
-Looks to take: `eightbit`, `fantasy`, `minimal`, `scifi`.
+Looks to take: `eightbit`, `fantasy`, `minimal`, `scifi`, `tube`.
 
 - `minimal`: black, white and one red, two sizes of type.
 - `eightbit`: drawings on a grid of large pixels.
 - `fantasy`: carved stone, bronze and amber.
 - `scifi`: thin lines and instruments of glass.
+- `tube`: wire in space, drawn by one beam, in amber and burnt sienna.
 
 A wrong name gets the list of that version as its answer.
 
