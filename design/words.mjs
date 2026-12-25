@@ -4,7 +4,7 @@
 // The edge is the box of the control, painted or not: there the pointer, the press and the mark of the focus have their end.
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { openLayer, openParts } from './parts.mjs';
+import { openLayer, openParts, resize } from './parts.mjs';
 
 const { edge: EDGE, from, phone, to, step, also } = JSON.parse(readFileSync(new URL('contract.json', import.meta.url), 'utf8')).words;
 const WIDTHS = [...new Set([...Array.from({ length: phone - from + 1 }, (_, i) => from + i), ...Array.from({ length: Math.ceil((to - phone) / step) }, (_, i) => phone + i * step), ...also, to])].sort((a, b) => a - b);
@@ -54,10 +54,11 @@ function near(need) {
 }
 
 if (!file || !looks.length) { console.error('usage: node design/words.mjs <page.html> <look>...'); process.exit(2); }
-const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
 const found = new Map();
+// Each look has a browser of its own. With three pages in one, Chromium gave one of them no answer to a change of size, or never ended a load: 2 of 42 runs on a full machine, and jobs on GitHub that stood
+// still until they were cut. A change of size has no time limit in Playwright, so it gets one in parts.mjs
 await Promise.all(looks.map(async look => {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined }), page = await browser.newPage({ reducedMotion: 'reduce' });
   const measure = async width => {
     for (const f of await page.evaluate(near, EDGE)) {
       const key = [look, f.part, f.control, f.word, f.side].join('|'), old = found.get(key);
@@ -68,9 +69,9 @@ await Promise.all(looks.map(async look => {
   };
   await openParts(page, file, { look, width: from });
   // a low window makes low tiles on a wide screen
-  for (const width of WIDTHS) for (const height of width < 720 ? [844] : [700, 1000]) { await page.setViewportSize({ width, height }); await measure(width); }
+  for (const width of WIDTHS) for (const height of width < 720 ? [844] : [700, 1000]) { await resize(page, { width, height }); await measure(width); }
   // each tab, item and switch when it is chosen, each summary when it is open, a button that is on
-  await page.setViewportSize({ width: from, height: 844 });
+  await resize(page, { width: from, height: 844 });
   const turns = await page.evaluate(() => {
     const root = document.getElementById('grid').shadowRoot;
     window.turns = [...root.querySelectorAll('[data-cell] :is([data-el="tab"], [data-el="item"], [data-el="switch"], [data-el="summary"], [data-el="step"], [aria-pressed])')].filter(el => !el.disabled);
@@ -79,14 +80,13 @@ await Promise.all(looks.map(async look => {
   // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit: on GitHub it waited until the job was cut
   for (let i = 0; i < turns; i++) {
     await page.evaluate(async n => { window.turns[n].click(); document.getElementById('grid').shadowRoot.activeElement?.blur(); await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }); }, i);
-    for (const width of [from, 360, 390, 1000]) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+    for (const width of [from, 360, 390, 1000]) { await resize(page, { width, height: 844 }); await measure(width); }
   }
   for (const part of ['sheet', 'toast']) {
     await openParts(page, file, { look, width: from });
     await openLayer(page, part);
-    for (const width of SOME) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+    for (const width of SOME) { await resize(page, { width, height: 844 }); await measure(width); }
   }
-  await page.close();
+  await browser.close();
 }));
-await browser.close();
 console.log(JSON.stringify([...found.values()]));

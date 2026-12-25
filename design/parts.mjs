@@ -5,9 +5,15 @@ export const GRID = '#grid';
 /** The height of the window for a picture of the whole grid: a wide board grows with the window up to an end of its own, a phone has a fixed one. */
 export const TALL = 1600;
 
+/** Another size of the window, in 30 s or an error: Playwright waits for the answer of the browser with no limit. */
+export async function resize(page, size) {
+  let late;
+  try { await Promise.race([page.setViewportSize(size), new Promise((_, no) => { late = setTimeout(no, 30_000, new Error(`the browser gave no answer to a window of ${size.width} by ${size.height} px in 30 s`)); })]); } finally { clearTimeout(late); }
+}
+
 /** picture: '' (as a person sees it), 'named' (the parts and their names) or 'parts' (the parts alone). */
 export async function openParts(page, file, { look, mode = 'light', width = 390, height = 844, picture = '' } = {}) {
-  await page.setViewportSize({ width, height });
+  await resize(page, { width, height });
   await page.goto(`${pathToFileURL(file)}?${new URLSearchParams({ ...look && { theme: look }, mode })}`);
   if (picture) await page.evaluate(p => { document.documentElement.dataset.picture = p; }, picture);
   await page.evaluate(async () => {
