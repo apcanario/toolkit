@@ -10,7 +10,7 @@
 - The parts of a form and the other parts beside the board have no live part in the documentation yet: a line in `SHEETS` (`ui/docs/build.py`) for each, when its styles are in one file of the look.
 - A phone with Safari: do two fingers that go up slowly on a place with `touch-action: pan-y` still scroll the page?
 - Open: `find-all.js`, `finder.js`, `picture-dictionary.js` and `facets.js` call `checkVisibility()` too, so in Safari before 17.4 they stop with an error. `isSeen()` is there for them; finder asks for more than it says.
-- Open: a drawer in a shadow root over tiles in the document: the tiles do not see it, and one Escape closes both.
+- Open: a drawer in a shadow root over tiles in the document: with the focus outside the drawer Escape closes the tile, and not the drawer. Read in the code, not tried.
 - Open: an open drawer with `data-behind` that is taken out of the page leaves that page `inert`. The app calls `shut()` first; the guide says it.
 - Not known: if a touch screen reader (VoiceOver, TalkBack) counts as a finger for "Whole text". Then its focus is lost there as it was in learning.
 
