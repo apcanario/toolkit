@@ -387,7 +387,7 @@ test('the meter: the highest number of a frame is drawn, the peak stays a second
   await expect.poll(async () => await meter(page), { timeout: 5000 }).toMatchObject({ level: 0, peak: 0, now: '0' });
   await drawnAfter(page, 80);
   const rest = await page.evaluate(() => (window as any).frames);
-  await drawnAfter(page, 200);
+  await page.waitForTimeout(200); // each frame that is asked for counts here, also one of a wait
   expect(await page.evaluate(() => (window as any).frames), 'at rest').toBe(rest);
 });
 test('the meter: a screen reader finds the level when it looks; it is written one time in a second, and it is no live region', async ({ page }) => {
