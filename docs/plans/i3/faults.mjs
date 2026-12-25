@@ -46,6 +46,8 @@ export const FAULTS = [
   { name: 'after the way back nobody looks at the values', file: 'lib/core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'" },
   { name: 'a pad that is taken out under a finger says nothing', file: JS, from: 'if (!part.isConnected) id === KEYS', to: 'if (false) id === KEYS' },
   { name: 'only the touch itself looks if the pad is there', file: JS, from: 'if (fingers.size) watch = requestAnimationFrame(gone);', to: '' },
+  { name: 'PageDown does nothing', file: JS, from: ' PageDown: [axis, -10],', to: '' },
+  { name: 'the space bar is no finger', file: JS, from: "if (!ways && e.key !== 'Enter' && e.key !== ' ') return;", to: "if (!ways && e.key !== 'Enter') return;" },
 ];
 
 const run = n => new Promise(done => {

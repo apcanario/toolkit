@@ -147,6 +147,28 @@ test('a key that is held has the note until it goes up, also when Control and an
   expect((await state(page)).held).toBe(false);
 });
 
+test('PageDown goes ten steps down on the axis that has the focus, or three lanes; the space bar is a finger as long as it is down', async ({ page }) => {
+  await open(page, read(PAD));
+  const values = async () => (await state(page)).values;
+  await page.locator('[data-el="x"]').focus(); await page.keyboard.press('PageDown');
+  expect(await values()).toEqual([60, 20]);
+  await page.locator('[data-el="y"]').focus(); await page.keyboard.press('PageDown');
+  expect(await values()).toEqual([60, 10]);
+  await page.keyboard.press('PageDown'); await page.keyboard.press('PageDown');
+  expect(await values(), 'and not below the foot').toEqual([60, 0]);
+  await clear(page);
+  await page.keyboard.down('Space'); await page.keyboard.down('Space');
+  expect((await state(page)).held).toBe(true);
+  await page.keyboard.up('Space');
+  expect((await state(page)).held).toBe(false);
+  expect(await lines(page)).toEqual(['down 0: 60 0', 'up 0: 60 0']);
+  expect(await page.evaluate(() => scrollY), 'the page stays').toBe(0);
+  await open(page, read(LANES));
+  await page.locator('[data-el="y"]').focus();
+  for (const key of ['End', 'PageDown']) await page.keyboard.press(key);
+  expect((await told(page)).filter(t => t.phase === 'down').map(t => t.lane)).toEqual(['74', '69']);
+});
+
 test('keys go from lane to lane, and say the name of the lane', async ({ page }) => {
   await open(page, read(LANES));
   await page.locator('[data-el="y"]').focus();

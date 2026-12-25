@@ -42,6 +42,8 @@ export const FAULTS = [
   { name: 'waiting looks as it did before the tap', file: PAGE, in: LOOKS, from: AT, to: AT + '.qs [data-waiting] *,.qs [data-waiting] *::before,.qs [data-waiting] *::after{border-style:solid!important;outline:none!important}.qs [data-waiting]>.qs-key::before,.qs [data-waiting="on"]>.qs-key>.qs-lamp::after{display:none!important}' },
   { name: 'a look has no mark of the focus', file: PAGE, in: LOOKS, from: AT, to: AT + '.sg-step:focus-visible{outline:none!important}' },
   { name: 'the first of a beat has no mark', file: PAGE, in: LOOKS, from: '.sg-step[data-first]::before { box-shadow: inset 0 0 0 1px var(--thin), inset 3px 0 0 var(--ink); }', to: '.sg-step{color:transparent!important}' },
+  { name: 'Tab goes only to the first switch', file: 'lib/instruments/queued-switch.js', from: "give(button, 'role', 'switch');", to: "give(button, 'role', 'switch'); give(button, 'tabindex', item === items[0] ? 0 : -1);" },
+  { name: 'Enter does nothing on a switch', file: 'lib/instruments/queued-switch.js', from: '    click(e) {', to: "    keydown(e) { if (e.key === 'Enter' && partOf(e, PART)) e.preventDefault(); },\n    click(e) {" },
 ];
 
 const run = n => new Promise(done => {

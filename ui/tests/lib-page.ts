@@ -1,10 +1,18 @@
 // A page with the bare markup of one part, or with `html`, and the library mounted on the document or on a shadow root.
+// FAULT=<n> plants one fault of docs/plans/lib-keys/faults.mjs in the files that the page gets: then a test must be red.
 import type { Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
+import { FAULTS } from '../../docs/plans/lib-keys/faults.mjs';
 
 const LIB = new URL('../lib/', import.meta.url);
 export const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast', 'select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table'];
-export const read = (path: string) => readFileSync(new URL(path, LIB), 'utf8');
+const fault = (FAULTS as { name: string; file: string; from: string; to: string }[])[Number(process.env.FAULT) - 1];
+export const read = (path: string) => {
+  const text = readFileSync(new URL(path, LIB), 'utf8');
+  if (fault?.file !== path) return text;
+  if (!text.includes(fault.from)) throw new Error(`the fault "${fault.name}" finds nothing to change in ${path}`);
+  return text.replace(fault.from, () => fault.to);
+};
 const TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css', html: 'text/html' };
 const IMPORTS = PARTS.filter(p => existsSync(new URL(`${p}.js`, LIB))).map(p => `import './${p}.js';`).join(' ');
 
