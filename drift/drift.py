@@ -453,29 +453,18 @@ def spell(seconds):
     return f"{seconds} s" if seconds < 90 else f"{round(seconds / 60)} min"
 
 
-def gate_time(run, jobs):
-    """(seconds that a person waited, seconds of all its machines, machines) of one run of gate.yml; None: no verdict.
-
-    From the start of its first job to the end of the job `gate`. A job that ended before this attempt started belongs to
-    an older attempt, and is not counted."""
-    since = run.get("run_started_at") or ""
-    done = [j for j in jobs if j.get("started_at") and j.get("completed_at") and j.get("conclusion") != "skipped"]
-    done = [j for j in done if seconds_between(since, j["completed_at"]) >= 0] if since else done
-    verdict = next((j for j in done if j["name"] == "gate"), None)
-    if not verdict:
-        return None
-    first = min((j["started_at"] for j in done), key=lambda t: seconds_between(verdict["completed_at"], t))
-    return (seconds_between(first, verdict["completed_at"]),
-            sum(max(0, seconds_between(j["started_at"], j["completed_at"])) for j in done), len(done))
+def ended(run):
+    return run.get("conclusion") in ("success", "failure")
 
 
-def last_runs(repo, flow, api, more=""):
-    got = api(f"repos/{repo}/actions/workflows/{flow}/runs?status=completed{more}&per_page={10 if not more else 30}")["workflow_runs"]
-    return [r for r in got if r.get("conclusion") in ("success", "failure")]
+def last_runs(repo, flow, api, more="", count=10):
+    return api(f"repos/{repo}/actions/workflows/{flow}/runs?status=completed{more}&per_page={count}")["workflow_runs"]
 
 
 def work_time(run, jobs, last="gate"):
-    """Seconds of work of a run with no correction: the plan, the longest machine, the last job. None: no verdict."""
+    """Seconds of work of a run with no correction: the plan, the longest machine, the last job. None: no verdict.
+
+    Between the plan and the last job all jobs are taken as beside each other: the API does not say which waits for which."""
     since = run.get("run_started_at") or ""
     took = {}
     for j in jobs:
@@ -498,28 +487,45 @@ def said_time(notes):
 
 
 def check_time(repo, flow, last, api, limit=FAULT):
-    """The check of a pull request, from the last run of each of the last five pull requests that ran a test. None: no run.
+    """The check of a pull request, from the last run of each of the last five pull requests that ran a test.
+
+    None: no pull request yet, or only docs. NotChecked: there are runs, and none of them says the time; the reason is in it.
 
     {took: the second longest of them, for a small change runs few tests and must not hide a long check, and one slow run
     must not make a fault; middle, most; corrected: all of them have the correction; runs; longest: its step or machine}"""
-    found, seen = [], set()
-    for run in last_runs(repo, flow, api, "&event=pull_request"):
-        # a second attempt mixes the times of two; five pushes of one pull request say the same thing five times
-        if run.get("run_attempt", 1) != 1 or (run.get("head_branch") or run["id"]) in seen:
+    found, seen, not_read, docs = [], set(), [], False
+
+    def skip(why):
+        not_read.extend([why] * (why not in not_read))
+    for run in last_runs(repo, flow, api, "&event=pull_request", 30):
+        if (run.get("head_branch") or run["id"]) in seen:      # five pushes of one pull request say the same thing five times
+            continue
+        if not ended(run):
+            skip("stopped")
+            continue
+        if run.get("run_attempt", 1) != 1:                     # it mixes the times of two
+            skip("a second attempt")
             continue
         jobs = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100")["jobs"]
         plain = work_time(run, jobs, last)
-        if not plain or (run["conclusion"] == "failure" and plain[0] <= limit):      # a red run can have stopped early
+        if not plain:
+            skip(f"without a job `{last}`")
+            continue
+        if run["conclusion"] == "failure" and plain[0] <= limit:                     # it can have stopped early
+            skip("red")
             continue
         verdict = next(j for j in jobs if j["name"] == last)
         said = said_time(api(f"repos/{repo}/check-runs/{verdict['id']}/annotations")) if "id" in verdict else {}
         if said.get("code") == "false":                        # only docs: it says nothing about the tests
+            docs = True
             continue
         fair = said.get("corrected")
         found.append((fair or plain[0], fair is not None, said.get("longest") or plain[1]))
         seen.add(run.get("head_branch") or run["id"])
         if len(found) == LAST:
             break
+    if not found and not_read and not docs:
+        raise NotChecked(f"each of the last runs of {flow} is {' or '.join(not_read)}")
     if not found:
         return None
     found.sort(reverse=True)
@@ -541,6 +547,8 @@ def times(repo, files, api, check=None):
     flow, last, limit = check.get("flow", "gate.yml"), check.get("job", "gate"), check.get("limit", FAULT // 60) * 60
     near = limit * NEAR // FAULT
     try:
+        if check and f".github/workflows/{flow}" not in files:
+            raise NotChecked(f"the config names {flow}, and the repo has no such workflow")
         took = check_time(repo, flow, last, api, limit) if f".github/workflows/{flow}" in files else None
         value = "none yet"
         if took:
@@ -557,7 +565,7 @@ def times(repo, files, api, check=None):
     budget = ((profile_of(files) or {}).get("budget") or {}).get("full_minutes") or 0
     value = "none yet"
     try:
-        runs = last_runs(repo, "full-nightly.yml", api) if ".github/workflows/full-nightly.yml" in files else []
+        runs = [r for r in last_runs(repo, "full-nightly.yml", api) if ended(r)] if ".github/workflows/full-nightly.yml" in files else []
         if runs:
             full = seconds_between(runs[0]["run_started_at"], runs[0]["updated_at"])
             value = spell(full) + (" (failed)" if runs[0]["conclusion"] == "failure" else "")

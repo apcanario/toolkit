@@ -1066,16 +1066,34 @@ class Split(Repo):
 
     def test_the_yardstick(self):
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(guard.slower([]), 1)
-            self.assertEqual(guard.slower([guard.NORMAL * 0.5] * 4), 1)                                  # a quick machine is no reason
-            self.assertEqual(guard.slower([guard.NORMAL * 1.2, guard.NORMAL * 1.8]), 1.5)
-            self.assertEqual(guard.slower([guard.NORMAL * 9]), guard.MOST)
+            n = guard.NORMAL
+            self.assertEqual(guard.slower([], []), 1)
+            self.assertEqual(guard.slower([n * 0.5] * 4, [n * 0.5] * 4), 1)                              # a quick machine is no reason
+            self.assertEqual(guard.slower([n * 1.2, n * 1.8], [n * 1.5] * 2), 1.5)
+            self.assertEqual(guard.slower([n * 9], [n * 9]), guard.MOST)
+            self.assertEqual([guard.slower([n * 1.5], []), guard.slower([], [n * 1.5])], [1.5, 1.5])     # one of them did not end
         with mock.patch.dict(os.environ, {"GUARD_YARD": "1"}):
             self.assertEqual(len(guard.yardstick()), os.cpu_count())
             with mock.patch.object(guard, "YARD", "raise SystemExit(1)"):
                 self.assertEqual(guard.yardstick(), [])
             with mock.patch.object(guard.subprocess, "Popen", side_effect=OSError):
                 self.assertEqual(guard.yardstick(), [])
+
+    def test_a_server_that_the_tests_leave_running_does_not_make_the_machine_slow(self):
+        """The yardstick after the tests reads 1.78 times slower, for the server still works. The one before says what the machine is."""
+        for job, extra in (("verify", ("--ci",)), ("cell", ())):
+            loads = iter([[guard.NORMAL], [guard.NORMAL * 1.78]])
+            env = {"CELL": json.dumps({"n": 1, "steps": ["pages"]}), "START": "0", "GITHUB_OUTPUT": str(self.repo / ".git/out")}
+            self.change("pages\n" if job == "cell" else "x\n")
+            with contextlib.chdir(self.repo), contextlib.redirect_stdout(io.StringIO()), mock.patch.dict(os.environ, env), \
+                    mock.patch.object(guard, "yardstick", lambda: next(loads)):
+                for name in ("GATE_PLAN", "GATE_SPLIT"):
+                    os.environ.pop(name, None)
+                guard.main([job, "--base", "HEAD^1", *extra])
+            self.assertEqual(next(loads, "none left"), "none left")                 # both were asked
+            said = json.loads((self.repo / ".git/guard/seconds.json").read_text()) if job == "verify" else \
+                json.loads((self.repo / ".git/out").read_text().split("=", 1)[1])
+            self.assertEqual(said["slow"], 1, job)
 
     def test_the_numbers_for_the_split_are_corrected(self):
         said = {"c1": json.dumps({"steps": [{"name": "build", "result": "pass", "seconds": 9, "setup": True}, {"name": "unit-1-of-2", "seconds": 200}], "slow": 2}),

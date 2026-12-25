@@ -7,7 +7,7 @@
     ".github/workflows/guard.yml": "870a14afe420f13090ddd52a9d5c4b8dc327e04512b2868d71b24c26125567d0",
     "scripts/guard/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
     "scripts/guard/docs-check.sh": "404931794a0e43c1dfd951973df0570e744c133ab48d8e9b171c8ad434af0f18",
-    "scripts/guard/guard.py": "4ceaa0bc0c8136b41af9d9ee4358e196d44d44c8b8f399dd912f82cef0cd0050",
+    "scripts/guard/guard.py": "40612b9dfa607dd8e947962c12f563f1fb07242fd51627b2c4a756a312db06e4",
     "scripts/guard/run.sh": "9b0987c30bf4e08f8962f9d8a136f1e1c43616099a8c42fdc637b29c6e5d2f65",
     "scripts/guard/tools.sh": "f55b98fb2c43f7a16c972399a5c2f41a43e56be366a9e7e1de7d00603ecb3a43",
     "scripts/guard/verify.sh": "4049f44866f8842acd19182127e60b8c2c7886d480de3db2ce08a6cf49505c6b"

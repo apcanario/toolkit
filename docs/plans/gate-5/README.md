@@ -6,7 +6,7 @@ Measured in the night of 25 December, median of the check `gate`: fnt 2 min, ram
 
 ## A. What the gate measures
 1. **The time that counts:** the plan, plus the longest machine with its set-up, plus the job `gate`. The wait for a free machine is not in it: no app can repair a queue. It is still printed (`seconds`).
-2. **The yardstick:** each machine that runs tests does a fixed piece of work (JSON, sorting, text; one process for each core; no package) before and after them, 3 to 5 seconds together. `slow` is its time / the time on a normal machine, from 1 to 2. A quick machine makes no fault; a broken yardstick cannot excuse more than half.
+2. **The yardstick:** each machine that runs tests does a fixed piece of work (JSON, sorting, text; one process for each core; no package) before and after them, 3 to 5 seconds together. `slow` is the quicker of the two times / the time on a normal machine, from 1 to 2: a server that the tests left running must not hide a fault. A quick machine makes no fault; a broken yardstick cannot excuse more than half.
    - Corrected are the tests and the build only: a set-up is mostly download. Each machine first, then the longest is chosen. The plan, and the job `gate` after a split, are not corrected (about 35 s).
    - "Normal" is one number, `NORMAL` in `guard.py`, from the runners of this pull request (`guard/README.md`, "Times"). A new image needs a new number.
 3. **What it says** (notice `gate-seconds`, now with `work`, `corrected`, `longest`):

@@ -309,6 +309,34 @@ class Times(Case):
         self.assertIsNone(self.row(api=self.api([30] * 5, conclusion="failure"))["check"])
         self.assertEqual(self.row(api=self.api([1300] * 5, conclusion="failure"))["check"]["state"], "FAULT")
 
+    def test_runs_that_say_no_time_are_not_checked_and_the_reason_is_there(self):
+        def without(**extra):
+            base = self.api([100] * 3)
+
+            def api(path):
+                got = base(path)
+                for run in got.get("workflow_runs", []) if isinstance(got, dict) and "gate.yml" in path else []:
+                    run.update(extra)
+                return got
+            return api
+        self.put(".github/workflows/ci.yml", "on: pull_request\n")
+        ci = {"flow": "ci.yml", "job": "chek"}
+        for api, check, why in ((without(run_attempt=2), None, "each of the last runs of gate.yml is a second attempt"),
+                                (without(conclusion="cancelled"), None, "each of the last runs of gate.yml is stopped"),
+                                (without(conclusion="failure"), None, "each of the last runs of gate.yml is red"),
+                                (self.api([100] * 3), ci, "each of the last runs of ci.yml is without a job `chek`"),
+                                (self.api([100] * 3), {"flow": "cl.yml"}, "the config names cl.yml, and the repo has no such workflow")):
+            row = self.row(api=api, check=check)
+            self.assertIn("check time: " + why, row["unknown"])
+            self.assertTrue(row["times"].startswith("check not checked"), row["times"])
+            self.assertIsNone(row["check"])
+        # nothing to read is no fault of the reader: no pull request yet, or only docs
+        docs = "seconds=20 code=false machine_seconds=20 machines=1"
+        for api in (self.api([]), self.api([20, 20], [docs] * 2)):
+            row = self.row(api=api)
+            self.assertTrue(row["times"].startswith("check none yet"), row["times"])
+            self.assertFalse([u for u in row["unknown"] if u.startswith("check time")])
+
     def test_a_repo_with_another_workflow_and_its_own_limit(self):
         self.put(".github/workflows/ci.yml", "on: pull_request\n")
         check = {"flow": "ci.yml", "job": "check", "limit": 10}

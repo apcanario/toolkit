@@ -499,8 +499,11 @@ def yardstick():
     return out
 
 
-def slower(times):
-    """How many times slower than a normal machine. A quick one is 1: it makes no check slow."""
+def slower(before, after):
+    """How many times slower than a normal machine, by the quicker of the two times. A quick one is 1: it makes no check slow.
+
+    After the tests a server that they left can still run, and its load is no slow machine: it must not hide a fault."""
+    times = min((t for t in (before, after) if t), key=lambda t: sum(t) / len(t), default=[])
     got = round(min(MOST, max(1, sum(times) / len(times) / NORMAL)), 2) if times else 1
     if times:
         name = re.search(r"(?m)^model name\s*:\s*(.+)$", read("/proc/cpuinfo"))
@@ -526,9 +529,9 @@ def cell_job(base):
         code = subprocess.run([sys.executable, ".agent/gate.py", "run", "--base", base, "--fresh", "--report", report,
                                *(a for name in steps for a in ("--only", name))], env=clean_env()).returncode
         got = json.loads(read(report) or "{}")
-    speed += yardstick()
+    slow = slower(speed, yardstick())
     began = os.environ.get("START", "")
-    said = {"head": git("rev-parse", "HEAD"), "plan": seen, "steps": got.get("steps", []), "shards": got.get("shards"), "slow": slower(speed),
+    said = {"head": git("rev-parse", "HEAD"), "plan": seen, "steps": got.get("steps", []), "shards": got.get("shards"), "slow": slow,
             "seconds": int(time.time()) - int(began) if began.isdigit() else 0}
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
         fh.write(f"c{number}={one_line(said)}\n")
@@ -950,7 +953,7 @@ def main(argv=None):
     speed = yardstick() if here_too else []
     fails, notes, seconds = verify(base, a.ci, skipped)
     if a.ci:
-        timings(seconds, slower(speed + yardstick() if here_too else []))
+        timings(seconds, slower(speed, yardstick() if here_too else []))
     for line in ["FAIL " + f for f in fails] + ["note: " + n for n in notes]:
         print(line)
     print("verify: " + ("FAIL" if fails else "OK") + (f", not run here: {', '.join(skipped)}" if skipped else "")
