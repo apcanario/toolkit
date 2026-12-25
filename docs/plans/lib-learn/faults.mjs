@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 /** Each: a text in a file of ui/lib/, and what stands there instead. `test`: the tests that can see it. */
 export const FAULTS = [
   { name: 'a closed drawer stays in the way of the keyboard', file: 'drawer.css', from: 'visibility: hidden; translate: -100% 0;', to: 'translate: -100% 0;', test: 'opens with the focus' },
-  { name: 'the focus does not go back to the opener', file: 'drawer.js', from: 'opener.checkVisibility({ visibilityProperty: true }))?.focus();', to: 'opener.checkVisibility({ visibilityProperty: true }));', test: 'opens with the focus' },
+  { name: 'the focus does not go back to the opener', file: 'drawer.js', from: 'isSeen(opener))?.focus({ preventScroll: true });', to: 'isSeen(opener));', test: 'opens with the focus' },
   { name: 'the drawer does not take the focus', file: 'drawer.js', from: "named(el, 'close')?.focus();", to: '', test: 'opens with the focus' },
   { name: 'the opener does not say that it is open', file: 'drawer.js', from: "set(opener, 'aria-expanded', open);", to: '', test: 'opens with the focus' },
   { name: 'a link leaves the drawer open', file: 'drawer.js', from: "e.target.closest('a[href]')) shut(el);", to: 'false) shut(el);', test: 'opens with the focus' },

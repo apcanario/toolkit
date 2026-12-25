@@ -301,6 +301,16 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
 });
 
+for (const order of [['drawer', 'tiles'], ['tiles', 'drawer']]) test(`drawer: over an open tile (${order.join(', then ')}) one Escape closes the drawer alone, and the page stays where it is`, async ({ page }) => {
+  await serve(page, `<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title><style>${read('lib.css')}${read('drawer.css')}</style>${bare('drawer')}${bare('tiles')}<p style="height: 4000px">x</p><script type="module">${order.map(f => `import './${f}.js';`).join(' ')} import { mount } from './core.js'; mount(document); window.root = document; window.ready = true;</script></html>`);
+  await page.goto('http://learn.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+  const open = page.locator('[data-el="tile"][aria-expanded="true"]'); await expect(open).toHaveCount(1);
+  await page.evaluate(() => { scrollTo(0, 1500); document.querySelector<HTMLElement>('[data-drawer]')!.click(); }); await expect(page.locator('aside')).toHaveAttribute('data-open');
+  await page.keyboard.press('Escape'); await expect(page.locator('aside')).not.toHaveAttribute('data-open'); await expect(open, 'the tile is still open').toHaveCount(1);
+  expect(await at(page)).toBe('Contents'); expect(await page.evaluate(() => scrollY)).toBe(1500);
+  await page.keyboard.press('Escape'); await expect(open).toHaveCount(0);
+});
+
 test('with no script all of the text is there, each question too, and the drawer is not in the way', async ({ page }) => {
   await page.setContent(`<!doctype html><html lang="en"><title>x</title><style>${LAYOUT.map(read).join('\n')}</style>${['drawer', 'reader', 'contents', 'continue', 'wide', 'copy', 'questions'].map(bare).join('')}</html>`);
   expect(await seen(page, 'article h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('aside')).not.toBeVisible(); expect(await seen(page, '[data-part="continue"] a')).toEqual(['Continue 7 The walls']);

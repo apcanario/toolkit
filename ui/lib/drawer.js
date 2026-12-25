@@ -32,7 +32,7 @@ export function shut(el) {
   draw(el, el.getRootNode(), false);
   return true;
 }
-const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && isSeen(opener))?.focus(); };
+const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && isSeen(opener))?.focus({ preventScroll: true }); };
 // the other groups that must close when this one opens
 const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
@@ -78,7 +78,7 @@ define(PART, {
     },
     keydown(e, root) {
       // a dialog over it takes Escape for itself
-      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) back(el, root);
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) { e.preventDefault(); back(el, root); }
     },
   },
 });

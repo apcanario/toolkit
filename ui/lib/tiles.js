@@ -57,8 +57,8 @@ define('tiles', {
     },
     // Escape closes from anywhere on the page: the panel can be long, and the focus can be on none of it. First the one that has the focus, the inner one before the outer one
     keydown(e, root) {
-      // one press closes one thing: a sheet over the page, also one in a shadow root, a menu of the browser or of the app (it says preventDefault()), and a word that is being written take the key first
-      if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.isComposing || root.querySelector('dialog:modal') || (MENU && root.querySelector(MENU)) || e.composedPath().some(n => n.matches?.('dialog:modal'))) return;
+      // one press closes one thing: a sheet over the page, also one in a shadow root, an open drawer, a menu of the browser or of the app (it says preventDefault()), and a word that is being written take the key first
+      if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.isComposing || root.querySelector('dialog:modal, [data-part="drawer"][data-open]') || (MENU && root.querySelector(MENU)) || e.composedPath().some(n => n.matches?.('dialog:modal'))) return;
       const parts = all(root, PART).filter(el => own(el, TILE).some(isOpen)), el = parts.findLast(p => p.contains(root.activeElement)) ?? parts[0];
       if (!el) return;
       e.preventDefault();
