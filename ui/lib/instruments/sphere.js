@@ -733,6 +733,7 @@ define(PART, {
     if (heard.has(part)) return;
     heard.add(part);
     stage.addEventListener('wheel', wheel, { passive: false });
+    stage.addEventListener('click', () => {}); // WebKit gives a click for a tap beside the round only where an element itself listens for one
     // small data can stand in the markup
     const data = named(part, 'data');
     if (data && !worlds.has(part)) fill(part, JSON.parse(data.textContent));
