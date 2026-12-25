@@ -8,6 +8,7 @@
 - In the middle of the thread a swipe still scrolls the years, 3,700 px in the diary of the documentation. Only at its two ends the page goes on.
 - Hidden controls: a swipe that begins on a free place scrolls the page and also sends the controls away. For an app of one screen, as esc, that is right; a page that scrolls wants the browser's click there, as radar and bloom have it now.
 - Two tests of the documentation ("the search finds each part", "with keys alone") and "a change of look costs only what one sees" of the switchboard are red on `restructure/TRAIN-3` at 8eddeac too.
+- Tube: its names have no ground, so beside a chosen point about 4 of them have room, and 9 in the other looks. A ground in `ui/concepts/tube/instruments/sphere.css` (`.sp-names > *`) gives them back; Pedro approved the look, so ask him first. The thin lines of the globe still go under the words.
 - The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
 - In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
 

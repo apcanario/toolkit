@@ -44,10 +44,11 @@ export const FAULTS = [
   { name: 'less motion still unfolds and goes round', file: T, from: "part.toggleAttribute('data-calm', still(part));", to: '' },
   { name: 'with less motion the ball waits until it is in view', file: S, from: 'seen = w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))', to: 'seen = w.inView' },
   { name: 'the last year holds the page', file: TC, from: 'overscroll-behavior: auto;', to: 'overscroll-behavior: contain;' },
-  { name: 'a name covers a mark', file: S, from: '&& !covers(i, x, y, wide, tall, more, level); };', to: '; };' },
+  { name: 'a name covers a mark', file: S, from: '&& !covers(i, x, y, wide, tall, more, level) &&', to: '&&' },
   { name: 'a name jumps to its other side', file: S, from: 'const rest = b.still && !held ? 0 : REST;', to: 'const rest = 0;' },
   { name: 'a name that went never comes back', file: S, from: 'if (now - gone < long) return waits = true;', to: 'return waits = true;' },
   { name: 'a name reads as that of another mark', file: S, from: 'Math.max(marks[k + 3], own + clear)', to: 'marks[k + 3]' },
+  { name: 'a line goes through a name with no ground', file: S, from: 'if (!w.open) return false;', to: 'return false;' },
   { name: 'the name of what is chosen blinks on its way', file: S, from: '? w.flight.part < ARRIVED :', to: '? false :' },
 ];
 

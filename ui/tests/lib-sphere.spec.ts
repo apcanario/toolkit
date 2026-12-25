@@ -414,6 +414,25 @@ for (const [what, still] of [['', false], [', with less motion', true]] as const
   await good(page, 3, 'back');
 });
 
+test('a name with no ground under it stands on no line: not on the ring of the ball and not on a link; on a ground of its own it may', async ({ page }) => {
+  await open(page, { width: 390, height: 460, data: GARDEN, still: true });
+  // the lines are those that the ball draws: they are written down in the place of a drawing. One dot in the middle of the line of a name's box is asked in each px of it
+  const under = (id: string | null) => page.evaluate(async id => {
+    const { part, ball, sphere } = window as any; sphere.select(part, id); await new Promise(r => setTimeout(r, 150));
+    const s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), X = s.x + s.width / 2 + ball.cx, Y = s.y + s.height / 2 + ball.cy, dots: number[][] = []; let at = [0, 0];
+    const g = { moveTo(x: number, y: number) { at = [x, y]; }, lineTo(x: number, y: number) { const n = Math.ceil(Math.hypot(x - at[0], y - at[1])); for (let k = 0; k <= n; k++) dots.push([at[0] + (x - at[0]) * k / n, at[1] + (y - at[1]) * k / n]); at = [x, y]; } };
+    for (const l of ball.links) ball.bow(g, l, true);
+    for (let k = 0; k < 1200; k++) dots.push([Math.cos(k / 1200 * 2 * Math.PI) * ball.R, Math.sin(k / 1200 * 2 * Math.PI) * ball.R]);
+    const names = [...part.querySelectorAll('[data-el="names"] > [data-id]:not([data-chosen])')].map((n: any) => ({ text: n.textContent, r: n.getBoundingClientRect() }));
+    return { names: names.length, bad: names.filter(({ r }) => dots.some(([x, y]) => X + x > r.left + 1 && X + x < r.right - 1 && Y + y > r.top + 1 && Y + y < r.bottom - 1)).map(n => n.text) };
+  }, id);
+  let names = 0;
+  for (const id of [null, 'beet', 'plum', 'holly', 'rose', 'garlic']) { const seen = await under(id); expect(seen.bad, `${id}`).toEqual([]); names += seen.names; }
+  expect(names, 'and names are there').toBeGreaterThan(14);
+  await page.addStyleTag({ content: '[data-el="names"] > * { background: #fff }' }); await w(page, 'sphere.wear(part, { frame(p, b) { window.ball = b; } })'); await pause(page, 200);
+  let more = 0; for (const id of [null, 'beet', 'plum', 'holly', 'rose', 'garlic']) more += (await under(id)).names;
+  expect(more, 'with a ground there is more room').toBeGreaterThan(names);
+});
 test('the name of what is chosen goes one time at the most while its point flies to the front, and stands close to it then', async ({ page }) => {
   await open(page, { width: 358, height: 360, data: GARDEN }); await pause(page, 3500);
   await page.evaluate(() => { const { part } = window as any, box = part.querySelector('[data-el="names"]'); (window as any).seen = []; let was = false; const look = () => { requestAnimationFrame(look); const is = !!box.querySelector('[data-chosen]'); if (was && !is && part.dataset.chosen) (window as any).seen.push(part.dataset.chosen); was = is; }; requestAnimationFrame(look); });
@@ -478,7 +497,7 @@ test.describe('all looks', () => {
         }
         stop(); return found;
       }, [dir, mode, read(`${dir}/instruments/sphere.html`)] as const);
-      for (const [n, one] of seen.entries()) { expect(one.bad, `${look} ${n}`).toEqual([]); expect(one.chosen, `${look} ${n}: the name of what is chosen`).toBe(true); expect(one.names, `${look} ${n}: names`).toBeGreaterThanOrEqual(4); }
+      for (const [n, one] of seen.entries()) { expect(one.bad, `${look} ${n}`).toEqual([]); expect(one.chosen, `${look} ${n}: the name of what is chosen`).toBe(true); expect(one.names, `${look} ${n}: names`).toBeGreaterThanOrEqual(look === 'tube' ? 2 : 4) /* its names have no ground, so they keep off the lines too */; }
     }
   });
   test('each look: a tap chooses the same point, its links and names are there, a free place gives it back; the drawing fills the round, and it is another one with one chosen and with a group away', async ({ page }) => {
