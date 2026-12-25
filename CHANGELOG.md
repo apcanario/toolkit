@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Step LOOK-GEN: make your kit (no version)
+- **New page, `python3 ui/make/build.py`:** a person changes colour, ground, contrast, buttons, corner, line, space, typeface and size, sees ten real parts change by day and by night, and takes a zip: parts with their lock, the look, the typeface with its licence, a page that opens from the disk, a page to begin one's own, a DESIGN.md. One file, no request, no account.
+- **No kit that cannot be read:** words have 4.5:1 and controls 3:1 in both modes. When a wish is changed for that, the page says so.
+- **A seed of five letters** gives the same kit each time, and the address holds the whole kit. The same from the command line: `node ui/make/make.mjs`.
+- No part, look, token or picture is different. Not in the public folder yet, and no page links to it.
+
 ## 2026-12-25 — Step DS-5: the library as a thing of its own, named armory (no version)
 - **`python3 ui/product/build.py <folder>`** writes the library as a clean folder for strangers: parts, five looks, starter, engines, documentation, the check of a look, licence and public texts. The same commit gives the same bytes. It stops at a repo that is not public, a session id, a mail address, a key, or a typeface with no licence.
 - **The library has its own version, 0.1.0** (`ui/product/VERSION`), its own changelog and a public backlog. The number of the toolkit is another one. Nothing is published by this step: no tag, no release, no package.

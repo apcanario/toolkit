@@ -1,5 +1,14 @@
 # Next
 
+**Make your kit (2026-12-25, step LOOK-GEN):** `ui/make/`, how it works: `ui/make/README.md`. No release, no tag.
+- To touch: `docs/plans/look-gen/make-your-kit.html`, one file. After a change: `python3 ui/make/build.py --to docs/plans/look-gen/make-your-kit.html`.
+- Open, for Pedro: all words on the page, in the zip's README and in its DESIGN.md are proposals.
+- Open: the page is not in the public folder. `WANTED` of `ui/product/build.py` and a link in `ui/docs` are needed; the lock then names the public repo by itself, for it comes from `take.py`.
+- Open, in `take.py`: with a part of `extra.css` and `dial` in one call, `.box` of the starter breaks the number. The page keeps them apart (`PLAIN` in `build.py`).
+- Open: `ui/test_docs.py` and `ui/test_product.py` both import a module named `build`: in one run the second one stops with an error. It is so without this step.
+- Open: with Eightbit at 320 px "Next" of hidden-controls is cut, and at a large size the focus frame of the table lies on words. Only the front check of three hard kits saw it.
+- Not seen: WebKit, Firefox, a real phone, a download from a page in a frame.
+
 **The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. No tag, no release.
 - Works: the build (3 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).
 - **A new part, look or typeface:** name it in `ui/product/CHANGELOG.md` under "Unreleased", and a typeface in `ui/product/NOTICE.md`, or `ui/test_product.py` or the build is red.

@@ -472,3 +472,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 36 standard parts, 30 instruments, 5 looks to take; 1,906 files, 12.5 MB, built in 3 seconds (`ui/product/build.py` at 8279f4d).
 - **Went wrong:** a fresh helper installed three parts from the README with no question, and found 15 faults all the same. In dark mode the parts were black on a white page. The page let one wait for an event that a slider never sends. VERSIONS said that new markup is no break, and a line above it said that it is one. Then a reviewer who did not build it found that the first build emptied its folder when the disk was full, deleted a note that lay in it, and sent the link to the source to armory. Now it writes only into a new folder or into a clone with nothing open.
 - **Picture:** `docs/plans/ds-5/stranger.jpg`.
+
+### LOOK-GEN: make your kit
+- **Changed:** no part and no look. A page, `ui/make/`, on which a person draws a kit of their own and takes it as a zip.
+- **Decision:** one drawing, that of the starter, with 13 things to choose; a formula moves a colour until each pair of it can be read, and a sentence says so. Lost: the drawings of the other looks as a start, for they are other markup and other tokens; only their colours and typefaces come. The look stands beside the library in the zip, for an update would delete it.
+- **Numbers:** 42 parts to take, 10 live on the page, one file of 0.95 MB. 200 random kits hold 4.5:1, 3:1 and 44 px (`ui/make/make.test.mjs`, `ui/tests/lib-make.spec.ts`). The files of a kit are those of `take.py`, for 16 sets of parts (`ui/test_make.py`).
+- **Went wrong:** the formula was right and the picture was not: the front check found a hard shadow under keys that have no plate, a focus mark of 2.1:1 on a thick line, and a delete button 6 px from the way back. A class name, `.box`, of two sheets made the number collapse when all parts were taken. A fresh helper followed the README and got tabs with no look: it did not name the style sheet. Now the zip has a small page to begin with.
+- **Picture:** `docs/plans/look-gen/page.jpg`.
