@@ -416,3 +416,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** one test was red on GitHub by chance, and it was right: the example of `continue` lost the last page of a person who left before `hashchange`. In Chromium 10 of 80 such runs lost it, after the repair 0 of 200.
 - **Went wrong:** the lower field of minimal did not fit its tile in Safari, up to 11 px, and no check in Chromium could see it: only WebKit counts the empty part of a line of letters.
 - **Picture:** none of its own: `docs/plans/lib-shop/contact.jpg`, `docs/plans/lib-learn/sheet.jpg`, `docs/plans/fix-e/minimal.jpg`.
+
+### LIB-KEYS: five quiet faults
+- **Changed:** `edit-list.js`, `core.js`, `touch-pad.js`, `meter.js`, `finder.js`: a held key, the way back of the browser, a pad that goes away under a finger, the level that a screen reader finds, one `scroller()`.
+- **Decision:** the way back is repaired in `core.js` for each part, not in the slider and the dial alone, for the touch pad had the fault too. The reset of a form went there with it. Lost: a `ResizeObserver` for a pad that goes away, for it says nothing when the pad goes in the task of the touch.
+- **Numbers:** the page of a standard part: 88.96 kB before, 89.12 now, limit 89.5. The reset of a form was written five times and is there one time (`docs/plans/lib-keys/README.md`).
+- **Went wrong:** the two copies of `scroller()` did not agree, and nobody had seen it: in a page that scrolls its body a jump in the glossary moved nothing. A reviewer who did not build it found that the first repair of the touch pad kept its frames going after `stop()`, and that a meter could come back with an old level.
+- **Picture:** none, nothing on the screen is different (`docs/plans/lib-keys/equal.mjs`).
