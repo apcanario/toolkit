@@ -1,30 +1,48 @@
 // The page "Make your kit". The kit is one object (kit.js); each control writes one field of it, and draw() brings all in line: the parts, the controls, the sentence, the address.
 import { mount, sync } from '../lib/core.js';
-import { FACES, FIELDS, STARTER, STARTS, colours, fromSeed, measured, newSeed, read, said, seedOf, start, tokens, whole, write } from './kit.js';
-import { drawing, faceRules, files, formsOf, madeOf, underCss, values, zip } from './pack.js';
+import { FACES, FIELDS, LOOKS, carries, fromSeed, newSeed, read, said, seedOf, start, tokens, whole, write } from './kit.js';
+import { effective, effects } from './effects.js';
+import { cellOf, drawn, faceRules, files, madeOf, pageOf, underCss, values, zip } from './pack.js';
 
 const $ = id => document.getElementById(id), data = JSON.parse($('data').textContent);
 const make = (tag, props = {}, ...inside) => { const el = Object.assign(document.createElement(tag), props); el.append(...inside); return el; };
 const attrs = (el, all) => { for (const [k, v] of Object.entries(all)) el.setAttribute(k, v); return el; };
 const upper = word => word[0].toUpperCase() + word.slice(1);
 
+// ---- the looks: each is packed until somebody asks for it ----
+const packed = data.looks, waits = {};
+data.looks = {};
+const open = name => waits[name] ??= (async () => {
+  const bytes = Uint8Array.from(atob(packed[name].pack), c => c.charCodeAt(0));
+  data.looks[name] = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+})();
+
 // ---- the parts, live: one shadow root for light and one for dark, with the CSS that the kit will have ----
-const parts = madeOf(data, data.shown), hosts = {};
-const cells = data.shown.map(form => data.forms[form].html).join('');
-const still = `${underCss(data, parts)}\n${data.cell}\n${drawing(data, parts)}
-.page { display: grid; } [data-cell] { height: auto; } [data-cell="dial"] { height: 210px; }`;
+const parts = madeOf(data, data.shown), hosts = {}, faced = new Set();
 for (const host of document.querySelectorAll('.host')) {
-  const mode = host.parentElement.dataset.of, root = host.attachShadow({ mode: 'open' }), look = make('style');
-  // the values first: the drawing stands on them, and has the same weight
-  root.append(look, make('style', { textContent: still }), attrs(make('div', { className: 'page', innerHTML: cells }), { 'data-mode': mode }));
-  mount(root);
-  hosts[mode] = { look, page: root.lastChild };
+  const mode = host.parentElement.dataset.of, root = host.attachShadow({ mode: 'open' }), [under, look, still, more] = Array.from({ length: 4 }, () => make('style'));
+  // the values first: the drawing stands on them, and has the same weight. The effects come last
+  root.append(under, look, still, more, attrs(make('div', { className: 'page' }), { 'data-mode': mode }));
+  hosts[mode] = { root, under, look, still, more, page: root.lastChild, stop: null };
 }
-// a face is loaded when it is first used
-document.head.append(make('style', { textContent: Object.keys(data.faces).map(face => faceRules(data, face, (file, body) => `data:font/woff2;base64,${body}`)).join('') }));
+const write_ = (el, css) => { if (el.textContent !== css) el.textContent = css; };
+let shown = '', drawnFor = '';
+function show(made) {
+  const look = data.looks[kit.look], css = values(made), fx = effects(kit, look), forms = data.shown.filter(f => look.forms[f]), key = `${kit.look} ${effective(kit)}`;
+  // a face is loaded when it is first used
+  if (!faced.has(kit.look + kit.face)) { faced.add(kit.look + kit.face); document.head.append(make('style', { textContent: faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`) })); }
+  const drawing = key === drawnFor ? null : drawn(data, look, parts, kit), boxes = `${underCss(data, parts)}\n${cellOf(data, look, kit)}\n.page { display: grid; gap: ${kit.look === 'starter' && !effective(kit) ? 0 : 16}px; padding: ${kit.look === 'starter' && !effective(kit) ? 0 : 16}px; } [data-cell="dial"] { height: 230px; }`;
+  for (const [mode, host] of Object.entries(hosts)) {
+    write_(host.under, boxes); write_(host.look, css); write_(host.more, fx);
+    if (drawing !== null) host.still.textContent = drawing;
+    host.page.style.background = pageOf(made.four[mode], kit);
+    if (shown !== kit.look) { host.stop?.(); host.page.innerHTML = forms.map(f => look.forms[f].html).join(''); host.stop = mount(host.root); }
+  }
+  drawnFor = key; shown = kit.look;
+}
 
 // ---- the kit, and the way back ----
-let kit = start('starter'), seed = '', timer;
+let kit = start('starter'), seed = '', timer, asked = 0;
 const past = [];                                                    // [kit as text, seed] before each change
 let settled = write(kit), settledSeed = '';
 /** A change that is done: one step of Undo. While a finger moves a slider nothing is kept. */
@@ -37,11 +55,24 @@ function settle() {
   $('undo').disabled = false;
   address();
 }
-function change(some, done = true, from = seed) { kit = whole({ ...kit, ...some }); seed = from; draw(); if (done) settle(); }
+/** The kit is `next`. A look that is still packed comes first; when somebody asks for another one meanwhile, that one counts. */
+async function become(next, done, from) {
+  const turn = ++asked;
+  if (!data.looks[next.look]) {
+    $('start').setAttribute('aria-busy', 'true');
+    try { await open(next.look); } catch { delete waits[next.look]; tell('This browser cannot unpack a look. It needs one from 2023 or newer.'); return; } finally { $('start').removeAttribute('aria-busy'); }
+    if (turn !== asked) return;
+  }
+  kit = next; seed = from;
+  draw();
+  if (done) settle();
+}
+const change = (some, done = true, from = seed) => become(whole({ ...kit, ...some }), done, from);
 function undo() {
   settle();                                                          // a slider that a finger still holds
   const last = past.pop();
   if (!last) return;
+  asked++;
   [settled, settledSeed] = last;
   kit = read(settled); seed = settledSeed;
   $('undo').disabled = !past.length;
@@ -51,55 +82,73 @@ const link = () => `${location.href.split('#')[0]}#${write(kit)}`;
 function address() { try { history.replaceState(null, '', `#${write(kit)}`); } catch { /* a page in a frame with no address of its own */ } }
 
 // ---- the controls ----
-const words = { ground: v => v === 0 ? 'neutral' : `${v < 0 ? 'cool' : 'warm'} ${Math.abs(v)}`, contrast: v => v, corner: v => `${v} px`, line: v => `${v} px`, space: v => `${v} px`, size: v => `${v} px` };
+const part = (v, none) => v === 0 ? none : `${v}`;
+const words = { ground: v => v === 0 ? 'as drawn' : `${v < 0 ? 'cool' : 'warm'} ${Math.abs(v)}`, contrast: v => v, corner: v => v === start(kit.look).corner && kit.look !== 'starter' ? 'as drawn' : `${v} px`, line: v => `${v} of 3`, space: v => `${v} %`, size: v => `${v} %`, height: v => v, strength: v => v, tilt: v => part(v, 'none'), lean: v => part(v, 'none'), thick: v => v ? `${v} px` : 'flat', edge: v => part(v, 'none') };
+/** Many moves of a finger are one drawing in a frame. */
+let next = null;
+const soon = some => { if (!next) requestAnimationFrame(() => { const all = next; next = null; change(all, false); }); next = { ...next, ...some }; };
+const finish = () => { if (next) { const all = next; next = {}; change(all, false); } settle(); };
 for (const box of document.querySelectorAll('[data-range]')) {
-  const field = box.dataset.range, id = `f-${field}`, [least, most] = FIELDS[field], ends = box.dataset.ends.split('|');
-  const input = attrs(make('input', { type: 'range', id }), { min: least, max: most, 'data-el': 'input' });
+  const field = box.dataset.range, id = `f-${field}`, [least, most, step] = FIELDS[field], ends = box.dataset.ends.split('|');
+  const input = attrs(make('input', { type: 'range', id }), { min: least, max: most, step, 'data-el': 'input' });
   attrs(box, { 'data-part': 'slider' });
   box.append(attrs(make('label', { className: 'say', htmlFor: id, textContent: box.dataset.name }), { 'data-el': 'label' }), attrs(make('output'), { 'data-el': 'output', for: id }), input, make('div', { className: 'ends' }, ...ends.map(w => make('span', { textContent: w }))));
-  input.addEventListener('input', () => change({ [field]: input.value }, false));
-  input.addEventListener('change', settle);
+  input.addEventListener('input', () => soon({ [field]: input.value }));
+  input.addEventListener('change', finish);
 }
+const PICTURES = ['depth', 'shadow', 'surface'];
 for (const box of document.querySelectorAll('[data-pick]')) {
   const field = box.dataset.pick, own = box.dataset.words?.split('|'), id = `n-${field}`;
   const list = attrs(make('div'), { 'data-part': 'choice', 'aria-labelledby': id });
   FIELDS[field].forEach((value, i) => {
-    const item = attrs(make('button', { type: 'button', value, textContent: field === 'face' ? FACES[value].word : own?.[i] ?? upper(value) }), { 'data-el': 'item' });
-    if (field === 'face') item.style.fontFamily = FACES[value].css;
+    const item = attrs(make('button', { type: 'button', value }), { 'data-el': 'item' });
+    if (PICTURES.includes(field)) item.append(attrs(make('i', { className: 'demo' }), { 'data-is': value }));
+    item.append(field === 'face' ? FACES[value].word : own?.[i] ?? upper(value));
+    if (field === 'face' && FACES[value].css) item.style.fontFamily = FACES[value].css;
     list.append(item);
   });
   box.className = 'ask-one';
   box.append(make('span', { id, textContent: box.dataset.name }), list);
   list.addEventListener('partchange', e => change({ [field]: e.detail.value }));
 }
-for (const name of Object.keys(STARTS)) {
-  const own = start(name), { light } = colours(own), dots = make('span', { className: 'dots' });
-  for (const c of [light.ground, light.accent, light.text]) dots.append(attrs(make('i'), { style: `background:${c}` }));
+const PLACES = ['Over', 'Over, right', 'Right', 'Under, right', 'Under', 'Under, left', 'Left', 'Over, left'], ARROWS = '↑↗→↘↓↙←↖';
+for (const box of document.querySelectorAll('[data-wheel]')) {
+  const field = box.dataset.wheel, id = `n-${field}`, list = attrs(make('div', { className: 'wheel' }), { 'data-part': 'choice', 'aria-labelledby': id });
+  PLACES.forEach((name, i) => list.append(attrs(make('button', { type: 'button', value: String(i), textContent: ARROWS[i] }), { 'data-el': 'item', 'aria-label': name })));
+  box.className = 'ask-one';
+  box.append(make('span', { id, textContent: box.dataset.name }), list);
+  list.addEventListener('partchange', e => change({ [field]: e.detail.value }));
+}
+for (const name of Object.keys(LOOKS)) {
+  const dots = make('span', { className: 'dots' });
+  for (const c of packed[name].dots) dots.append(attrs(make('i'), { style: `background:${c}` }));
   $('start').append(attrs(make('button', { type: 'button', value: name }, dots, upper(name)), { 'data-el': 'item' }));
 }
-$('start').addEventListener('partchange', e => change(start(e.detail.value)));
-$('main').addEventListener('input', e => change({ main: e.target.value }, false));
-$('main').addEventListener('change', settle);
-$('hex').addEventListener('input', e => { if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) change({ main: e.target.value.trim() }, false); });
-$('hex').addEventListener('change', () => { const text = $('hex').value.trim(); settle(); draw(); $('hex').value = `#${kit.main}`; if (!/^#?[0-9a-f]{6}$/i.test(text)) tell('Write the colour as six digits, such as #1d3b2a, or use the picker.'); });
+// another look keeps the colour and the effects: so one sees the same kit in another drawing
+const KEPT = ['main', 'turn', 'ground', 'depth', 'light', 'height', 'shadow', 'strength', 'tilt', 'thick', 'lean', 'surface', 'blend', 'second', 'angle', 'edge', 'motion'];
+$('start').addEventListener('partchange', e => { e.preventDefault(); become(whole({ look: e.detail.value, ...Object.fromEntries(KEPT.map(f => [f, kit[f]])) }), true, seed); });
+$('again').addEventListener('click', () => become(start(kit.look), true, seed));
+for (const input of document.querySelectorAll('[data-colour]')) { input.addEventListener('input', () => soon({ [input.dataset.colour]: input.value })); input.addEventListener('change', finish); }
+$('hex').addEventListener('input', e => { if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) soon({ main: e.target.value.trim() }); });
+$('hex').addEventListener('change', () => { const text = $('hex').value.trim(); finish(); $('hex').value = nowMain(); if (!/^#?[0-9a-f]{6}$/i.test(text)) tell('Write the colour as six digits, such as #1d3b2a, or use the picker.'); });
 $('turn').addEventListener('partchange', e => { document.body.dataset.show = e.detail.value; });
 $('undo').addEventListener('click', undo);
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.composedPath()[0].matches?.('input[type="text"], textarea')) { e.preventDefault(); undo(); } });
-$('surprise').addEventListener('click', () => { const next = newSeed(Math.random); change(fromSeed(next), true, next); });
+$('surprise').addEventListener('click', () => { const word = newSeed(Math.random); become(fromSeed(word), true, word); });
 $('open').addEventListener('submit', e => {
   e.preventDefault();
   const text = $('text').value.trim(), next = read(text);
   if (!next) return tell('This is no seed and no address of a kit. A seed has five letters or digits, as k7f3q.');
-  change(next, true, seedOf(text));
+  become(next, true, seedOf(text));
 });
 for (const button of document.querySelectorAll('[data-link]')) button.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(link()); tell('The address is copied. It holds the whole kit.'); $('sum').textContent = 'The address is copied.'; }
-  catch { $('take').close(); document.querySelector('[value="begin"]').click(); $('text').value = link(); $('text').focus(); $('text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
+  catch { $('take').close(); document.querySelector('[value="look"]').click(); $('text').value = link(); $('text').focus(); $('text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
 });
 addEventListener('hashchange', () => {
   const next = read(location.hash);
-  if (next && write(next) !== write(kit)) change(next, true, seedOf(location.hash));
-  address();                                                         // also when it was none: the address is always that of the kit
+  if (next && write(next) !== write(kit)) become(next, true, seedOf(location.hash));
+  else address();                                                         // also when it was none: the address is always that of the kit
 });
 // the link to the controls moves the focus and leaves the address
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('desk').focus(); });
@@ -107,30 +156,31 @@ document.querySelector('.skip').addEventListener('click', e => { e.preventDefaul
 // ---- one drawing of all ----
 let told = '';
 function tell(text, stay = true) { clearTimeout(timer); $('said').textContent = text; if (stay) timer = setTimeout(() => { $('said').textContent = told; }, 6000); }
+const nowMain = () => kit.main ? `#${kit.main}` : madeNow.four.light.accent;
+let madeNow;
 function draw() {
-  const made = colours(kit), css = values(kit, made), { light } = tokens(kit, made);
-  for (const [mode, { look, page }] of Object.entries(hosts)) {
-    look.textContent = css;
-    page.style.background = made[mode].ground;
-    const least = measured(made[mode]);
-    page.getRootNode().host.previousElementSibling.lastElementChild.textContent = `contrast ${floor(least.words)}:1 or more for words, ${floor(least.controls)}:1 for controls`;
-  }
+  const made = madeNow = tokens(kit, data.looks[kit.look]);
+  show(made);
   for (const box of document.querySelectorAll('[data-range]')) {
-    const field = box.dataset.range, input = box.querySelector('input'), value = field === 'size' ? parseInt(light.normal) : kit[field];
+    const field = box.dataset.range, input = box.querySelector('input'), value = kit[field];
     if (+input.value !== value) input.value = value;
     const text = String(words[field](value)), out = box.querySelector('output');
     if (out.textContent !== text) out.textContent = text;
     sync(box);
   }
-  for (const box of document.querySelectorAll('[data-pick] > [data-part]')) choose(box, kit[box.parentElement.dataset.pick]);
-  choose($('start'), Object.keys(STARTS).find(name => write(start(name)) === write(kit)));
-  $('main').value = `#${kit.main}`;
-  if (document.activeElement !== $('hex')) $('hex').value = `#${kit.main}`;
+  for (const box of document.querySelectorAll('[data-pick] > [data-part], [data-wheel] > [data-part]')) choose(box, String(kit[box.parentElement.dataset.pick ?? box.parentElement.dataset.wheel]));
+  // what this drawing cannot carry is not shown, and what an effect does not use neither
+  for (const box of document.querySelectorAll('[data-range], [data-pick]')) box.hidden = !carries(kit.look, box.dataset.range ?? box.dataset.pick);
+  for (const box of document.querySelectorAll('[data-if]')) box.hidden = !box.dataset.if.split(' ').some(f => !['none', 'flat'].includes(kit[f]));
+  document.querySelector('[data-pick="face"] [value="eightbit"]').hidden = kit.look !== 'starter';
+  choose($('start'), kit.look);
+  write_($('line'), packed[kit.look].line);
+  $('main').value = nowMain(); $('second').value = `#${kit.second}`;
+  if (document.activeElement !== $('hex')) $('hex').value = nowMain();
   $('seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('seed').textContent = `Seed ${seed}`;
-  told = said(kit, made).map(s => s.say).join(' ');
+  told = said(kit, made).join(' ');
   if ($('said').textContent !== told) tell(told, false);
 }
-const floor = v => (Math.floor(v * 10) / 10).toFixed(1);
 function choose(box, value) { for (const item of box.children) item.setAttribute('aria-checked', String(item.value === value)); sync(box); }
 
 // ---- take it ----
@@ -151,9 +201,12 @@ $('zip').addEventListener('click', () => {
 });
 count();
 
-const first = read(location.hash);
-if (first) { kit = first; settled = write(kit); seed = settledSeed = seedOf(location.hash); }
-draw();
-if (location.hash) address();
-if (location.hash && !first) tell('The address had no kit in it. This is the starter.');
+const first = read(location.hash), begin = first ?? start('starter');
+if (first) seed = settledSeed = seedOf(location.hash);
+settled = write(begin);
 mount(document);
+become(begin, false, seed).then(() => {
+  if (location.hash) address();
+  if (location.hash.length > 1 && !first) tell('The address had no kit in it. This is the starter.');
+  document.documentElement.dataset.ready = '';
+});

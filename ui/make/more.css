@@ -1,14 +1,4 @@
-/* What a kit has more than the starter: rules on tokens that the starter does not have, so that one can choose how a button stands and what the knobs are. It comes after the sheets of the starter. */
-/* A plate at rest, and how it stands: --plate, --sit, --held, --sink */
-.key:where(:not(.tab, .quiet, .act))::before { background: var(--plate); box-shadow: var(--sit); }
-.first:where(:not(:active))::before { box-shadow: var(--sit-first); } /* its plate has the colour of a hard shadow */
-@media (hover: hover) { .key:where(:not(.tab, .quiet, .act)):hover::before { background: var(--near); } }
-.key:where(:not(.tab, .quiet, .act, .first, [aria-checked="true"], [aria-pressed="true"])):active::before { background: color-mix(in srgb, var(--text) 20%, var(--ground)); }
-.key:where(:not(.tab, .quiet, .act)):active::before { box-shadow: var(--held); }
-.key:where(:not(.tab, .quiet, .act)):active { translate: var(--sink); }
-.key:is(:disabled, [aria-disabled="true"])::before { background: none; box-shadow: none; }
-.key:is(:disabled, [aria-disabled="true"]):active { translate: none; }
-.card { background: var(--sheet); box-shadow: var(--lift); }
+/* What a kit has more than the starter: rules on tokens that the starter does not have, so that one can choose the first button and what the knobs are. It comes after the sheets of the starter. */
 /* The first button: in the colour of the words, or in the main colour */
 .key { --down: color-mix(in srgb, var(--accent) 78%, var(--text)); }
 .first { --full: var(--lead); --down: var(--lead-down); }
@@ -32,13 +22,10 @@
 .danger { gap: max(12px, 2 * var(--unit)) max(16px, 4 * var(--unit)); }
 .below { min-height: max(36px, 2.8 * var(--small)); }
 .tight > .key { padding-inline: max(6px, 1.25 * var(--unit)); }
-/* A small key with no line round it has no shadow either */
-.edit:not(.more-room) > .key::before { box-shadow: none; }
+/* A small key with no line round it has no shadow */
+.edit:not(.more-room) > .key { --fx-bs: 0 0 transparent; --fx-bi: none; }
 /* A focus mark that is inside: beside the line and not on it, for a thick line has nearly its colour */
 .edit > .text:focus-visible, .stage > button:focus-visible { outline-offset: calc(-3px - var(--weight)); }
 .fitted:focus-visible::before { outline-offset: calc(-3px - var(--weight)); }
-/* A fitted word cuts what goes over its box, so its shadow would be cut */
-.fitted::before { box-shadow: none; }
 /* The line of a busy act goes under two rows of words too */
 .act[aria-busy="true"]::after { bottom: 1px; }
-@media (prefers-reduced-motion: reduce) { .key:where(:not(.tab, .quiet, .act)):active { translate: none; } }

@@ -12,9 +12,14 @@ from __future__ import annotations
 import argparse
 import base64
 import importlib.util
+import io
 import json
 import re
 import sys
+import tarfile
+import tempfile
+import tomllib
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,9 +29,10 @@ sys.path.insert(0, str(UI))
 sys.path.insert(1, str(UI / "gallery"))
 import take  # noqa: E402
 
-HOME = "ui/concepts/starter"
+STARTER = "ui/concepts/starter"
 WORDS = {  # the demo of the sheet speaks of the switchboard, and a kit has none
     "This sheet stays open when the look changes. So do the words and the focus.": "Escape, a tap beside the sheet or Done closes it.", ">Next look<": ">Keep it<"}
+ORDER = ["starter", "minimal", "fantasy", "scifi", "tube", "eightbit"]          # then the looks of the apps, by their name
 PLAIN = "div:where([data-cell]:not([data-played]))"
 SHOWN = ["button", "choice", "card", "slider", "tabs", "switch", "field", "checkbox", "sheet", "dial"]            # live on the page, in this order
 FACES = {  # id -> (word, folder, licence, [(weight in the CSS, file)]): the typefaces that are in the library. The page knows how each is used (kit.js)
@@ -40,15 +46,56 @@ FACES = {  # id -> (word, folder, licence, [(weight in the CSS, file)]): the typ
 
 
 class Drawn:
-    """The source with one file more: take.py asks a look for its tokens.css, and the starter has none. A kit writes its own, so here it is empty."""
-    def __init__(self, source):
-        self.source, self.name, self.commit, self.there = source, source.name, source.commit, source.there | {f"{HOME}/design/tokens.css"}
+    """The files of a commit as a stranger may have them: ui/product/looks.json says what a look has otherwise there (an emblem and names that are not ours to give), and build.py of the product does it.
+    take.py asks a look for its tokens.css, and the starter has none: a kit writes its own, so here it is empty."""
+    def __init__(self, at: str):
+        clone = take.Clone(ROOT, at)
+        self.name, self.commit, self.there = clone.name, clone.commit, clone.there | {f"{STARTER}/design/tokens.css"}
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        with tarfile.open(fileobj=io.BytesIO(take.git(ROOT, "archive", "--format=tar", clone.commit, "ui", "engines", "LICENSE", "design/md"))) as tar:
+            tar.extractall(self.root, filter="data")
+        load(UI / "product/build.py", "kit_product").own_words(self.root)
 
     def read(self, name: str) -> bytes:
-        return b"" if name == f"{HOME}/design/tokens.css" else self.source.read(name)
+        return b"" if name == f"{STARTER}/design/tokens.css" else (self.root / name).read_bytes()
 
 
-def ruled(css: str, cell: str) -> list:
+def load(path: Path, name: str):
+    """A script by its path: three of them are named build.py."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    made = sys.modules[name] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(made)
+    return made
+
+
+def subject(selector: str) -> tuple[set[str], str]:
+    """The classes of the thing that a selector paints, and its pseudo element: `.keys > .act:hover::before` paints ({act}, "::before")."""
+    bare = selector.strip()
+    while bare != (bare := re.sub(r"\([^()]*\)|\[[^\]]*\]", "", bare)):
+        pass
+    last = re.split(r"[\s>+~]+", bare.strip())[-1]
+    pseudo = re.search(r"::[\w-]+", last)
+    return set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", last)), pseudo[0] if pseudo else ""
+
+
+def marked(names: str, body: str, plates: dict) -> str:
+    """The body with a mark in each layer of a plate, where an effect can go in under the words: «bi» a picture on a button, «bs» its shadow, «ti» and «ts» the same of a tile. With no effect the marks go away and the look is as it was drawn."""
+    painted = [subject(one) for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", names)]
+    kind = next((k for k in ("button", "tile") for c, pseudo in painted if c for plate, at, _ in plates[k] if pseudo == at and c <= set(plate)), None)
+    if not kind:
+        return body
+    k, own, nested = kind[0], *(body.partition("{")[::2])
+    def layer(m):
+        lead, name, value = m[1], m[2], m[3]
+        if name == "box-shadow":
+            return f"{lead}{name}:«{k}s:none»" if value.strip() == "none" else m[0] if "important" in value or value.strip() in ("inherit", "initial") else f"{lead}{name}: «{k}s»{value.strip()}"
+        return m[0] if re.fullmatch(r"\s*(none|0|transparent|inherit|0 0|initial)?\s*(!important)?\s*", value) or "important" in value else f"{lead}{name}: «{k}i»{value.strip()}"
+    own = re.sub(r"(^|;\s*|\*/\s*|\s)(background|background-image|box-shadow)\s*:((?:[^;()\"]|\"[^\"]*\"|\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))+)", layer, own)
+    return own + ("{" + nested if "{" in body else "")
+
+
+def ruled(css: str, cell: str, plates: dict) -> list:
     """The CSS as take.begun() writes it, in pieces: [text, the classes that it needs, one list for each selector], or [head, "in", pieces] for a @media. The browser leaves out what a kit does not need."""
     out = []
     for head, body in take.rules(css):
@@ -56,20 +103,22 @@ def ruled(css: str, cell: str) -> list:
         if body is None:
             out.append([head, None])
         elif re.match(r"@(media|container|supports|starting-style|layer)\b", name):
-            out.append([head, "in", ruled(body, cell)])
+            out.append([head, "in", ruled(body, cell, plates)])
         elif name.startswith("@"):
             out.append([f"{head}{{{body}}}", None])
         else:
             bare = name
             while bare != (bare := re.sub(r"\([^()]*\)|\[[^\]]*\]", "", bare)):
                 pass
-            out.append([take.begun(f"{head}{{{body}}}", cell), [sorted(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", one))) for one in bare.split(",")]])
+            text = take.begun(f"{head}{{{body}}}", cell)
+            text = text[:-len(body) - 1] + marked(name, body, plates) + "}" if text.endswith(body + "}") else text
+            out.append([text, [sorted(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", one))) for one in bare.split(",")]])
     return out
 
 
-def sheet(css: str, cell: str) -> dict:
+def sheet(css: str, cell: str, plates: dict | None = None) -> dict:
     pages, rest = take.apart(take.in_page(css))
-    return {"pages": pages, "rules": ruled(rest, cell)}
+    return {"pages": pages, "rules": ruled(rest, cell, plates or {"button": [], "tile": []})}
 
 
 def classes(css: str) -> list[str]:
@@ -82,10 +131,52 @@ def demo(html: str) -> str:
     return html
 
 
-def data(at: str = "HEAD") -> dict:
-    source = Drawn(take.Clone(ROOT, at))
+def tokens(css: str) -> dict:
+    """The values of a look: {light: {name: value}, dark: {...}}. Light is the first block and what the block of light says over it; dark is what differs."""
+    sets = {"": {}, "light": {}, "dark": {}}
+    for mode, body in re.findall(r':host(?:\(\[data-mode="(\w+)"\]\))? \{([^}]*)\}', css):
+        sets[mode] |= dict(re.findall(r"--([\w-]+): ([^;]+);", body))
+    light = sets[""] | sets["light"]
+    return {"light": light, "dark": {n: v for n, v in (sets[""] | sets["dark"]).items() if light.get(n) != v}}
+
+
+def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
+    """One look, as a kit needs it: its markup, its CSS in pieces, its scripts, its files, its values."""
+    text = lambda n: source.read(n).decode("utf-8").replace("\r\n", "\n")
+    plain = {n for n in names if f"{take.PATH}/parts/{n}.json" in source.there}
+    everything = take.look_of(name, sorted({q for p in names for q in made[p]}), source)
+    forms, scripts, own, files = {}, {}, {}, {}
+    plates = json.loads((HERE / "plates.json").read_text("utf-8")).get(name, {"button": [], "tile": [], "round": 0})
+    for path, body in everything.items():
+        if m := re.fullmatch(r"look/markup/([\w-]+)\.html", path):
+            form, played = m[1], f"{take.PATH}/instruments/{m[1]}.html" in source.there
+            parts = list(dict.fromkeys(re.findall(r'data-part="([\w-]+)"', text(f"{take.PATH}/{'instruments' if played else 'parts'}/{form}.html"))))
+            forms[form] = {"html": demo(body.decode()), "played": played, "of": sorted(parts) if played else form if form in plain else parts[0]}
+            if played:
+                sheets = [n for n in (form, parts[0]) if f"{home}/instruments/{n}.css" in source.there]
+                own[form] = sheet(text(f"{home}/instruments/{sheets[0]}.css"), f'div:where([data-cell="{form}"])', plates) if sheets else None
+        elif path.endswith(".js"):
+            scripts[path[5:-3]] = body.decode()
+        elif path != "look/look.css":
+            files[path[5:]] = [1, body.decode()] if path.endswith(".txt") else [0, base64.b64encode(body).decode()]
+    sheets, faces = [], ""
+    for n in ("components", "extra", "plain", "reader"):
+        if f"{home}/{n}.css" not in source.there:
+            continue
+        css = text(f"{home}/{n}.css")
+        # the three sheets beside components.css are for the standard parts: their .box is another one than the .box of a number, so they do not reach an instrument
+        one = sheet(css, "div:where([data-cell])" if n == "components" else PLAIN, plates)
+        faces += one.pop("pages")
+        sheets.append({"classes": classes(css), "always": n == "components", **one})
+    toml = tomllib.loads(text(f"{home}/app.toml"))
+    return {"name": name, "line": toml.get("line", ""), "forms": forms, "scripts": scripts, "own": own, "files": files, "faces": faces, "sheets": sheets,
+            "tokens": tokens(text(f"{home}/design/tokens.css")), "roles": json.loads(text(f"{home}/roles.json")), "plates": plates}
+
+
+def data(at: str = "HEAD", only: list[str] | None = None) -> dict:
+    source = Drawn(at)
     text = lambda name: source.read(name).decode("utf-8")
-    drawn = lambda folder: {n.split("/")[-1][:-5] for n in source.there if re.fullmatch(rf"{HOME}/{folder}/[\w-]+\.html", n)}
+    drawn = lambda folder: {n.split("/")[-1][:-5] for n in source.there if re.fullmatch(rf"{STARTER}/{folder}/[\w-]+\.html", n)}
     known = lambda folder: {n.split("/")[-1][:-5] for n in source.there if re.fullmatch(rf"{take.PATH}/{folder}/[\w-]+\.json", n) and not n.endswith(".guide.json")}
     plain, played = sorted(known("parts") & drawn("markup")), sorted(known("instruments") & (drawn("instruments") | {"meter"}))
     names = [*plain, *played]
@@ -95,51 +186,41 @@ def data(at: str = "HEAD") -> dict:
         made[p] = take.made_of([p, more], source)
     where = {p: take.files_of(made[p], source) for p in names}
     lib = {to: text(path) for p in names for to, path in where[p].items()}
-    everything = take.look_of("starter", sorted({q for p in names for q in made[p]}), source)
-    forms, scripts, own_css = {}, {}, {}
-    for name, body in everything.items():
-        if m := re.fullmatch(r"look/markup/([\w-]+)\.html", name):
-            form, is_played = m[1], f"{take.PATH}/instruments/{m[1]}.html" in source.there
-            own = list(dict.fromkeys(re.findall(r'data-part="([\w-]+)"', text(f"{take.PATH}/{'instruments' if is_played else 'parts'}/{form}.html"))))
-            forms[form] = {"html": demo(body.decode()), "played": is_played, "of": sorted(own) if is_played else form if form in plain else own[0]}
-            if is_played:
-                sheets = [n for n in (form, own[0]) if f"{HOME}/instruments/{n}.css" in source.there]
-                own_css[form] = sheet(text(f"{HOME}/instruments/{sheets[0]}.css"), f'div:where([data-cell="{form}"])') if sheets else None
-        elif m := re.fullmatch(r"look/([\w-]+)\.js", name):
-            scripts[m[1]] = body.decode()
-    if lost := [old for old in WORDS if old not in everything["look/markup/sheet.html"].decode()]:
-        raise SystemExit(f"build.py: the demo of the sheet has no {lost[0]!r} now: look at WORDS")
+    homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/design/tokens\.css", p)}
+    looks = {n: look(n, homes[n], names, made, source) for n in ORDER if n in homes and (not only or n in only)} | {n: look(n, h, names, made, source) for n, h in homes.items() if n not in ORDER and (not only or n in only)}
     guide = lambda p: json.loads(lib.get(f"{p}.guide.json") or lib.get(f"instruments/{p}.guide.json") or "{}")
-    shared = {n: text(f"{HOME}/{n}.css") for n in ("components", "extra", "plain", "reader")}
     faces = {}
-    for name, (look, licence, files) in FACES.items():
-        folder = f"ui/concepts/{look}/fonts"
+    for name, (of, licence, files) in FACES.items():
+        folder = f"ui/concepts/{of}/fonts"
         faces[name] = {"licence": [licence, text(f"{folder}/{licence}")], "files": [[weight, file, base64.b64encode(source.read(f"{folder}/{file}")).decode()] for weight, file in files]}
     return {
-        "repo": take.REPO, "path": take.PATH, "commit": source.commit, "shown": SHOWN,
+        "repo": take.REPO, "path": take.PATH, "commit": source.commit, "shown": SHOWN, "looks": looks, "faces": faces, "cell": take.CELL, "lib": lib,
         "parts": {p: {"made": made[p], "files": sorted(where[p]), "played": p in played, "what": guide(p).get("is", "")} for p in names},
-        "lib": lib, "forms": forms, "scripts": scripts, "own": own_css, "cell": take.CELL, "faces": faces,
-        # the typefaces of the starter are those of the kit here, so the lines that name them stay out
-        # the three sheets beside components.css are for the standard parts: their .box is another one than the .box of a number, so they do not reach an instrument
-        "sheets": [{"classes": classes(css), "always": n == "components", **sheet(css, "div:where([data-cell])" if n == "components" else PLAIN), "pages": ""} for n, css in shared.items()],
+        "tilt": (HERE / "tilt.js").read_text("utf-8"),
         "more": sheet((HERE / "more.css").read_text("utf-8"), "div:where([data-cell])"),
     }
 
 
+def squeezed(told: dict) -> dict:
+    """The looks packed, each by itself: the page unpacks one when somebody chooses it. Beside the pack is what the list of the looks shows."""
+    def one(look: dict) -> dict:
+        body = zlib.compressobj(9, zlib.DEFLATED, -15)
+        dots = [look["tokens"]["light"][look["roles"][r]] for r in ("ground", "accent", "text")] if look["tokens"]["light"] else ["#ffffff", "#1d57c4", "#242424"]
+        return {"line": look["line"] if look["name"] != "starter" else "Plain on purpose: the one that changes the most.", "dots": dots, "pack": base64.b64encode(body.compress(json.dumps(look, ensure_ascii=False).encode()) + body.flush()).decode()}
+    return told | {"looks": {n: one(l) for n, l in told["looks"].items()}}
+
+
 def page(told: dict) -> str:
-    spec = importlib.util.spec_from_file_location("board_build", UI / "gallery/board_build.py")
-    board = importlib.util.module_from_spec(spec)
-    sys.modules["board_build"] = board
-    spec.loader.exec_module(board)
+    board = load(UI / "gallery/board_build.py", "kit_board")
     lib = UI / "lib"
     used = sorted({q for p in SHOWN for q in told["parts"][p]["made"]})
-    code = [lib / "core.js", *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), ROOT / "engines/random/random.js", HERE / "kit.js", HERE / "pack.js", HERE / "page.js"]
+    code = [lib / "core.js", *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), ROOT / "engines/random/random.js", *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "page"))]
     fill = {
-        "SITE": (UI / "docs/site.css").read_text("utf-8"), "STYLE": (HERE / "page.css").read_text("utf-8"),
-        "DATA": json.dumps(told, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+        "SITE": (UI / "docs/site.css").read_text("utf-8"), "STYLE": (HERE / "page.css").read_text("utf-8"), "TILT": told["tilt"],
+        "DATA": json.dumps(squeezed(told), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         "SCRIPT": "'use strict';\n{\n" + board.joined(code).replace("</script", "<\\/script") + "\n}",
     }
-    return re.sub(r"/\*(SITE|STYLE|DATA|SCRIPT)\*/", lambda m: fill[m[1]], (HERE / "page.html").read_text("utf-8"))
+    return re.sub(r"/\*(SITE|STYLE|DATA|TILT|SCRIPT)\*/", lambda m: fill[m[1]], (HERE / "page.html").read_text("utf-8"))
 
 
 def main() -> int:

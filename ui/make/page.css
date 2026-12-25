@@ -16,7 +16,7 @@
 
 /* ---- the controls */
 #desk { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: clamp(300px, 47dvh, 420px); background: var(--ground); border-top: 1px solid var(--edge); outline: 0; }
-#desk > [data-part="tabs"] { padding: 0 calc(var(--side) - 8px); } #desk [data-el="tab"] { flex: 1 1 auto; font-size: 15px; }
+#desk > [data-part="tabs"] { padding: 0 calc(var(--side) - 8px); } #desk [data-el="tab"] { flex: 1 1 auto; padding: 0 6px; font-size: 15px; }
 .panels { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--side); }
 [data-el="panel"] { display: grid; gap: 14px; padding: 14px 0 16px; }
 .ask-one { display: grid; gap: 6px; } .ask-one > :is(label, span:first-child), .say { font-size: 15px; font-weight: 600; }
@@ -28,7 +28,18 @@
 .make [data-part="choice"] > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--plate); font-size: 15px; }
 .make [data-part="choice"] > [aria-checked="true"] { background: var(--text); border-color: var(--text); color: var(--ground); }
 #turn { gap: 0 !important; } #turn > :first-child { border-radius: 3px 0 0 3px; } #turn > :last-child { border-left: 0; border-radius: 0 3px 3px 0; }
-.dots { flex: none; }
+.dots { flex: none; } #start .dots i { width: 7px; height: 14px; }
+#start { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } #start > button { gap: 7px !important; padding: 0 8px !important; } #line { min-height: 2.7em; margin: 0; font-size: 14px; line-height: 1.35; color: var(--quiet); }
+#start[aria-busy="true"] { cursor: progress; }
+/* the light and the second colour: eight places round a ring, each a target of its own */
+.make [data-part="choice"].wheel { display: grid; grid-template: repeat(3, 48px) / repeat(3, 48px); gap: 4px; }
+.wheel > button { justify-content: center; padding: 0 !important; border-radius: 50% !important; font-size: 18px !important; } .wheel::after { content: ""; grid-area: 2 / 2; place-self: center; width: 22px; height: 22px; border-radius: 4px; background: var(--quiet); }
+.wheel > [value="0"] { grid-area: 1 / 2; } .wheel > [value="1"] { grid-area: 1 / 3; } .wheel > [value="2"] { grid-area: 2 / 3; } .wheel > [value="3"] { grid-area: 3 / 3; } .wheel > [value="4"] { grid-area: 3 / 2; } .wheel > [value="5"] { grid-area: 3 / 1; } .wheel > [value="6"] { grid-area: 2 / 1; } .wheel > [value="7"] { grid-area: 1 / 1; }
+/* a small plate that shows what the word does */
+.demo { flex: none; width: 20px; height: 20px; border-radius: 4px; background: #d9d4ca; }
+.demo[data-is="raised"] { box-shadow: inset 1px 1px 1px #fff, inset -1px -1px 1px rgb(0 0 0 / .4), 1px 2px 3px rgb(0 0 0 / .4); } .demo[data-is="pressed"] { box-shadow: inset 2px 2px 4px rgb(0 0 0 / .55), inset -1px -1px 1px #fff; } .demo[data-is="floating"] { translate: -2px -3px; box-shadow: 4px 6px 6px rgb(0 0 0 / .45); }
+.demo[data-is="soft"] { box-shadow: 2px 3px 5px rgb(0 0 0 / .5); } .demo[data-is="long"] { box-shadow: 1px 1px #7c8, 2px 2px #7c8, 3px 3px #7c8, 4px 4px #7c8, 5px 5px #7c8; } .demo[data-is="hard"] { box-shadow: 3px 3px #111, 3px 3px 0 1px #888; } .demo[data-is="coloured"] { box-shadow: 2px 4px 6px #e0457b; } .demo[data-is="glow"] { box-shadow: 0 0 8px 2px #4aa3ff; }
+.demo[data-is="gloss"] { background: linear-gradient(#fff, #ddd8d0 48%, #b9b2a6 50%); } .demo[data-is="glass"] { background: linear-gradient(120deg, #fff, #b5c7d1 35% 55%, #fff 57%, #b5c7d1 75%); } .demo[data-is="metal"] { background: linear-gradient(100deg, #8d8d8d, #eee 25%, #8d8d8d 45%, #f6f6f6 60%, #999); } .demo[data-is="paper"] { background: repeating-conic-gradient(#d9d4ca 0 12%, #cbc4b6 0 25%) 0 0 / 5px 5px; } .demo[data-is="lines"] { background: repeating-linear-gradient(#d9d4ca 0 2px, #a49c8d 2px 3px); }
 /* a range as a line with a knob, 44 px high. Its ends say what they are */
 .make [data-part="slider"] { display: grid; grid-template-columns: 1fr auto; }
 .make [data-part="slider"] output { font-size: 15px; color: var(--quiet); font-variant-numeric: tabular-nums; }
