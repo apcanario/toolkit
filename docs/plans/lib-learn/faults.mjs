@@ -57,6 +57,21 @@ export const FAULTS = [
   { name: 'an answer opens in silence', file: 'parts/questions.html', from: 'data-part="disclosure" ', to: '', test: 'questions: a key' },
   { name: 'who leaves at once loses the last page', file: 'parts/continue.course.html', from: "['hashchange', 'pagehide']", to: "['hashchange']", test: 'the examples of the guides' },
   { name: 'who comes in by a link to a unit is not kept', file: 'parts/continue.course.html', from: 'mount(document);\nkeep();', to: 'mount(document);\nshow();', test: 'the examples of the guides' },
+  { name: 'a clipboard that never answers ends the button', file: 'copy.js', from: 'setTimeout(() => waits.delete(button), HELD)', to: '0', test: 'never answers' },
+  { name: 'the time of an answered try ends the next one', file: 'copy.js', from: 'clearTimeout(late); ', to: '', test: 'never answers' },
+  { name: 'an old Safari stops with an error', file: 'core.js', from: 'el.checkVisibility ? ', to: 'true ? ', test: 'no checkVisibility' },
+  { name: 'after a finger Space opens the list', file: 'reader.js', from: '!hand && lost(el)', to: 'lost(el)', test: 'after a finger or a mouse' },
+  { name: 'after a finger a key has no place either', file: 'reader.js', from: 'keydown() { hand = false; }', to: 'keydown() { }', test: 'after a finger or a mouse' },
+  { name: 'data-top says nothing', file: 'reader.js', from: "if (el.hasAttribute('data-top')) return;", to: '', test: 'with data-top' },
+  { name: 'Escape goes through the drawer to the tile', file: 'drawer.js', from: 'e.preventDefault(); back(el, root);', to: 'back(el, root);', test: 'over an open tile' },
+  { name: 'the tile takes Escape before the drawer', file: 'tiles.js', from: ', [data-part="drawer"][data-open]', to: '', test: 'over an open tile' },
+  { name: 'the page jumps to the opener', file: 'drawer.js', from: 'focus({ preventScroll: true })', to: 'focus()', test: 'over an open tile' },
+  { name: 'the page behind the drawer takes keys', file: 'drawer.js', from: 'behind.inert = true;', to: '', test: 'data-behind' },
+  { name: 'the page stays dead', file: 'drawer.js', from: 'if (was) was.inert = false;', to: '', test: 'data-behind' },
+  { name: 'at the side the page is dead when the app keeps the drawer open', file: 'drawer.js', from: "&& !isControlled(one)) draw(one, root, one.hasAttribute('data-open'))", to: "&& !isControlled(one) && !one.hasAttribute('data-open')) draw(one, root, false)", test: 'data-behind' },
+  { name: 'data-line says nothing', file: 'contents.js', from: 'el.dataset.line ?', to: 'false ?', test: 'data-line' },
+  { name: 'the button opens and the text stays dead', file: 'disclosure.js', from: 'body.inert = !isOpen(button);', to: '', test: 'with a button at any place' },
+  { name: 'the button of an inner fold is taken for the outer one', file: 'disclosure.js', from: "find(x => x.parentElement.closest('[data-part]') === el)", to: 'at(0)', test: 'with a button at any place' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

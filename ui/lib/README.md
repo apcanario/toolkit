@@ -17,7 +17,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | slider | `--at` for the fill, the words, also of an `<output for="id">` elsewhere | the native range |
 | tabs | roles, arrows, shows the panel | `aria-selected`, `hidden` |
 | sheet | opens, names, holds the focus and gives it back | native `dialog` |
-| disclosure | `partchange` before it opens; a close can wait for a fold (`e.detail.until`) | native `details` |
+| disclosure | `partchange` before it opens; a close can wait for a fold (`e.detail.until`); a second form has a button at any place | native `details`; with a button `aria-expanded`, `data-open`, `inert` |
 | pager | counts, words, an end that keeps the focus | `data-at` |
 | field | ties label, hint and error; shows the error when the person leaves the field | the browser's validity |
 | toast | live region, one at a time, a time that stops on focus | native popover |
@@ -69,6 +69,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - The library stores nothing: the app keeps the step, the last page and the light, and writes them before `mount()`. How, in a few lines: the first example of each guide.
 - **With a look of this library** the theme button says `data-attribute="data-mode"`: that is what its looks read.
 - The reader hides steps as soon as it has `data-count`, and the library writes that: with no script all of the text is there.
+- **Attributes for an app that needs them:** `data-behind="<id>"` on a drawer makes the page behind it `inert` while it is open over it; `data-top` on a reader begins the first step at the top of the page; `data-line="40%"` on the contents marks a place when it is near the middle.
 - A drawer is no sheet: from its width on the same element is a list in the page, and a native `dialog` cannot be both. Its groups are no disclosures: one closes for another, and the app opens one with no event. A wide frame is no table: a table keeps its head and its names in view.
 - A look says a mode with `:host([data-mode="light"])` and never with `:host(:not(…))`: in a page of an app each box round the look would fit that.
 
@@ -142,6 +143,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - **A layout of the library names its own properties after the part** (`--step-line`, `--item-high`): `--line`, `--head`, `--side` and `--high` are tokens of some looks, and a value on the part would take them away in that look.
 
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.
+
+**What few parts share is beside `core.js`:** `strokes.js` has `noThrow()`, for a part that a finger draws on; `entry.js` is for field and select. They are no parts and have no contract. `take.py` brings each with the parts that import it, and `take.py strokes` brings it for a canvas of an app.
 
 **Listen.** `el.addEventListener('partchange', e => …)` comes before the change; `preventDefault()` keeps the state as it is. The `detail` of each part is in its contract.
 

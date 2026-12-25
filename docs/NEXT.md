@@ -1,5 +1,14 @@
 # Next
 
+**The ninth train (2026-12-25, step TRAIN-9):** what learning and the shop wrote down for the library; the changelog has the list. No release, no tag.
+- **learning** takes its parts again: `take.py --into kit/lib`, `data-top` on the reader in `initSteps`, and the listener after `parts.mount()` and the `checkVisibility()` of `kit/shell.js` go. Tried on a copy: the parts come, `kit/library.py` bundles them, `npm run parts` 50 of 50. Its `npm run front` was not run.
+- **shomen-sports** takes its parts again: `take.py --into lib`, then `tools/inline-assets.py`. Tried on a copy: `parts-test.py` and `motion-test.py` are green, the page has 156.9 kB of gzip and had 158.6. Drawer, contents and disclosure can come after that; none was tried in its page.
+- **ram, and each app that imports `noThrow` from `core.js` itself:** `take.py strokes`, and the import is from `strokes.js`. Without it the page stops with an error at the load. Which apps do that was not looked at: their repos were not open here.
+- rdr has its own `radar.js` and `bloom.js`: here one import line of each is another one (`ui/test_radar.py`).
+- Open: `find-all.js`, `finder.js`, `picture-dictionary.js` and `facets.js` call `checkVisibility()` too, so in Safari before 17.4 they stop with an error. `isSeen()` is there for them; finder asks for more than it says.
+- Open: an open drawer with `data-behind` that is taken out of the page leaves that page `inert`. The app calls `shut()` first; the guide says it.
+- Not known: if a touch screen reader (VoiceOver, TalkBack) counts as a finger for "Whole text". Then its focus is lost there as it was in learning.
+
 **The eighth train (2026-12-25, step TRAIN-8):** the class of weak waits, LIB-KEYS and TOOLS-1 on `main` with TRAIN-7; the entries are below. No release, no tag.
 - **A test that looks or touches after a change waits with `drawnAfter()`**, not with `waitForTimeout()`. In the middle of a motion, in a stroke and in a hold the time itself is right.
 - After new tests: `cd ui && npx playwright test -c late.config.ts <file> --project chromium`. Red with late frames and right all the same, for they ask for a speed or a time: the ball that turns, runs on and stands, the swap of 1.8 s, how often the meter is written.

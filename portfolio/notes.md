@@ -437,3 +437,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** with whole frames late 24 tests were red. In WebKitGTK a tap on a tile that was not drawn yet was lost in 4 of 415 loads, with the wait in 0 of 300.
 - **Went wrong:** three Safari runs in a row found one such test each, and each looked like chance. The first shim made single callbacks late, which no browser does, and had 45 red. In two places the new wait was wrong itself, for they look in the middle of a motion.
 - **Picture:** none, nothing on the screen is different.
+
+### TRAIN-9: what two apps wrote down when they took the parts
+- **Changed:** `core.js` in three files; `drawer.js`, `reader.js`, `contents.js`, `copy.js`, `tiles.js`, `sheet.js`; a second form of the disclosure, with a button at any place.
+- **Decision:** what few parts use goes out of `core.js`, and an app that calls `noThrow()` itself changes one line. Lost: a line in `core.js` that gives it on, for then each app carries the file again. The drawer makes the page behind it dead only when the app names it (`data-behind`). Lost: always, for the opener can stand in that page and the drawer too.
+- **Numbers:** `core.js` 13.4 kB before, 8.3 after. The page of the shop: 158.6 kB of gzip before, 156.9 after, on a copy.
+- **Went wrong:** the stand-in for `checkVisibility()` from the site called a button in a closed list seen, in a browser of today.
+- **Picture:** none, nothing on the screen is different.
