@@ -126,5 +126,13 @@ class Board(unittest.TestCase):
         self.assertEqual(now["library"]["lines"], sum(len(p.read_text("utf-8").splitlines()) for p in (UI / "lib").glob("*") if p.suffix in (".js", ".css") and p.stem in ("core", "lib", *self.board.bare)))
 
 
+class Begin(unittest.TestCase):
+    def test_a_page_with_a_frame_and_a_script_of_its_own_can_move(self):
+        """Who calls grid() and form() alone has no script that ends the stop of the load."""
+        got = board_build.read()
+        look = next(iter(got.looks.values()))
+        self.assertNotIn("data-begin", board_build.grid(got, look, "") + board_build.form(got, look, ""))
+
+
 if __name__ == "__main__":
     unittest.main()

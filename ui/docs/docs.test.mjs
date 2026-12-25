@@ -72,4 +72,5 @@ test('the scripts without comments, planted: words that only look like a comment
   const [text] = bare(['const a = `\n// not a comment\n`;\n']);
   assert.notDeepEqual(tokens(text), tokens('const a = `\n// not a comment\n`;\n'));
   assert.deepEqual(bare(['a(); // stays\n  // goes\n/** goes\n * too */\n/* stays */ b();\n']), ['a(); // stays\n/* stays */ b();\n']);
+  assert.deepEqual(bare(['/* a */ b();\nc();\nd(); /* e */\nf();\n']), ['/* a */ b();\nc();\nd(); /* e */\nf();\n']);
 });

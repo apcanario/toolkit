@@ -345,7 +345,7 @@ def stage(lib: Library, part: Part, first) -> str:
     link = lambda href, more="": f'<link rel="stylesheet" href="{href}"{more}>'
     look = f'../looks/{first.name}/{part.sheet}.css'
     one = replace(board, bare={part.name: {**board.bare, **lib.beside}[part.name]} if part.in_grid else {}, played={n: board.played[n] for n in part.played})
-    grid = re.sub(r'<h2 class="cap".*?</h2>', "", kit.grid(one, first, link("../looks/stage.css") + link(look, f' data-look="{first.name}"'), "div"), flags=re.S)
+    grid = re.sub(r'<h2 class="cap".*?</h2>', "", kit.grid(one, first, link("../looks/stage.css") + link(look, f' data-look="{first.name}"') + kit.BEGIN, "div"), flags=re.S)
     if part.beside:
         grid = grid.replace('<div id="grid"', f'<div id="grid" style="height: {part.high}px"', 1)
     if not part.in_grid:
@@ -645,7 +645,7 @@ ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:
 
 def bare(js: str) -> str:
     """A script without the comments that have lines of their own. One behind code stays: to find its end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
-    return re.sub(r"^[ \t]*(?://.*|/\*[^\0]*?\*/[ \t]*)\n", "", js, flags=re.M)
+    return re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
 
 
 def scripts(lib: Library, out: Path) -> None:
@@ -662,7 +662,7 @@ def scripts(lib: Library, out: Path) -> None:
     (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
         more = replace(board, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})
-        (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(more, ("board.js", *(("../docs/beside.js",) if sheet == "reader" else ()), page)) + "\n"), "utf-8")
+        (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
     (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n"), "utf-8")
     (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
     (out / "site.css").write_text(small((HERE / "site.css").read_text("utf-8")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")

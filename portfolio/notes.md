@@ -438,6 +438,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the tests of NOTE-TAP began each stroke to the side with a clean first px. A hand does not.
 - **Picture:** none, nothing on the screen is different.
 
+### DOCS-FAULTS: the documentation as a visitor sees it
+- **Changed:** ten parts are live in all looks on their pages; the scripts go out without comments; an example is a guest that stores under its own names and does not move the page; the search knows the names of other kits.
+- **Decision:** the switchboard's own code dresses the ten, and a page gets only the second style file that it needs. Lost: one file with all styles, 5 kB more on each of these pages.
+- **Numbers:** the page of a standard part 83.2 kB, before 89.2, limit 89.5 (`lib-docs.spec.ts`). 12 of 20 common names found no part before, 0 now.
+- **Went wrong:** the first live tiles had no styles in 14 of 15 looks, and the test said they were dressed: one shared class was enough for it. Then a change of look threw the text and the pictures of the app away. A picture showed both.
+- **Picture:** none of its own; each page of the ten, in each look.
+
 ### TRAIN-8: tests that asked before anything was drawn
 - **Changed:** 35 test files wait for a drawn picture after a change; a way to make frames late on purpose; two branches, LIB-KEYS and TOOLS-1; three guides say what the library does itself.
 - **Decision:** the same time as before and two frames on top, in one place. Lost: longer times, which only make the chance smaller, and a tolerance, which asks for less.

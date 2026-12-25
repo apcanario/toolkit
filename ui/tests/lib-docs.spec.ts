@@ -91,16 +91,16 @@ test.describe('a phone', () => {
 
 // ---- what a hand does with each part that no board has, and what it sees then
 const PLAYS: Record<string, (tile: Locator, page: Page) => Promise<unknown>> = {
-  contents: async tile => { await tile.getByRole('link', { name: 'The river' }).click(); await expect(tile.getByRole('link', { name: 'The river' })).toHaveAttribute('aria-current', 'true'); },
+  contents: async tile => { await tile.getByRole('link', { name: 'The river' }).click(); await expect(tile.getByRole('link', { name: 'The river' })).toHaveAttribute('aria-current', 'true'); await tile.getByRole('link', { name: 'The city' }).click(); await expect(tile.getByRole('link', { name: 'The city' })).toHaveAttribute('aria-current', 'true'); },
   reader: async tile => { await tile.getByRole('link', { name: 'Next: the river' }).click(); await expect(tile.getByRole('heading', { name: 'The river' })).toBeVisible(); await expect(tile.getByRole('heading', { name: 'The land' })).toBeHidden(); },
   drawer: async tile => { await tile.getByRole('button', { name: 'Contents' }).click(); const drawer = tile.locator('[data-part="drawer"]'); await expect(drawer).toHaveAttribute('data-open'); await expect(tile.getByRole('link', { name: 'Hills' })).toBeInViewport(); await expect.poll(async () => { const [a, b] = [(await drawer.boundingBox())!, (await tile.boundingBox())!]; return a.x >= b.x - 1 && a.y >= b.y - 1 && a.y + a.height <= b.y + b.height + 1; }, 'it is in the tile').toBe(true); await tile.getByRole('button', { name: 'Close' }).click(); await expect(drawer).not.toHaveAttribute('data-open'); },
-  continue: async tile => { await tile.getByRole('link', { name: /Continue/ }).click(); await expect(tile.getByRole('link', { name: /Begin/ })).toBeVisible(); await tile.getByRole('link', { name: /Begin/ }).click(); await expect(tile.getByRole('link', { name: /Continue/ })).toBeVisible(); },
+  continue: async tile => { await tile.getByRole('link', { name: /Continue/ }).click(); await expect(tile.getByRole('link', { name: /Begin/ })).toBeFocused(); await tile.getByRole('link', { name: /Begin/ }).click(); await expect(tile.getByRole('link', { name: /Continue/ })).toBeVisible(); },
   wide: async tile => { const way = tile.locator('[data-part="wide"]'); await way.evaluate(e => { e.scrollLeft = 1e4; }); expect(await way.evaluate(e => e.scrollLeft)).toBeGreaterThan(40); },
   copy: async tile => { await tile.getByRole('button').click(); await expect(tile.locator('[data-el="said"]')).not.toBeEmpty(); },
   theme: async (tile, page) => { const on = page.locator('#mode'), was = await on.getAttribute('aria-pressed'); await tile.getByRole('button').click(); await expect(on).not.toHaveAttribute('aria-pressed', was!); expect(await page.locator('html').getAttribute('data-theme')).toBeNull(); },
   questions: async tile => { await tile.locator('summary').first().click(); await expect(tile.getByText('The third.')).toBeVisible(); },
   tiles: async tile => { await tile.getByRole('button', { name: 'Tent' }).click(); await expect(tile.getByRole('heading', { name: 'Tent' })).toBeVisible(); await expect(tile.getByRole('heading', { name: 'Stove' })).toBeHidden(); },
-  gallery: async tile => { const large = tile.locator('[data-el="picture"]').first(), was = await large.getAttribute('src'); await tile.locator('[data-part="choice"] button').nth(1).click(); await expect(large).not.toHaveAttribute('src', was!); },
+  gallery: async tile => { const large = tile.locator('[data-el="picture"]').first(), was = await large.getAttribute('src'); await tile.locator('[data-part="choice"] button').nth(1).click(); await expect(large).not.toHaveAttribute('src', was!); await large.click(); },
 };
 // ---- each part ---------------------------------------------------------------------------------------------------------------------------
 for (const one of PARTS) {
@@ -267,6 +267,16 @@ test('the search knows the names that other kits and people have for a part', as
     if (!(await page.locator('#results a').evaluateAll(all => all.slice(0, 3).map(a => a.getAttribute('href')))).some(to => to?.endsWith(`parts/${part}.html`))) missed.push(`${word}: ${part}`);
   }
   expect(missed).toEqual([]);
+});
+test('an example that brings something into view itself still moves the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 }); await page.goto(`${SITE}parts/tiles.html`);
+  const frame = page.locator('iframe[src$="tiles.shop.html"]'), tile = frame.contentFrame().locator('[data-el="tile"]').nth(1);
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await tile.waitFor(); await drawnAfter(page, 400);
+  // the tile stands at the lower edge of the window
+  await tile.evaluate((e: HTMLElement) => { const at = frameElement!.getBoundingClientRect().top + e.getBoundingClientRect().top; parent.scrollBy({ top: at - parent.innerHeight + 60, behavior: 'instant' }); }); await drawnAfter(page, 100);
+  const from = await page.evaluate(() => scrollY); await tile.evaluate((e: HTMLElement) => e.click());
+  await expect.poll(() => frame.contentFrame().locator('[data-el="panel"]:not([hidden])').evaluate(e => { const at = frameElement!.getBoundingClientRect().top; return at + e.getBoundingClientRect().bottom <= parent.innerHeight + 1; }), 'the panel is in view').toBe(true);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(from);
 });
 test('a part with no script of its own: the button copies a whole page there too', async ({ page }) => {
   for (const part of ['row', 'questions']) {
