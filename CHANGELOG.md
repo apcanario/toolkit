@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step FIX-E: the right size of the controls (no version)
+- **47 tiles in 11 looks have controls as large as their job** (row E of `docs/plans/ds-0/review.html`; not rstr, scifi and fantasy, which get a new drawing). A row of three is 44 to 57 px high and was up to 143, a number field 45 to 64 px and was 92 to 142, Save is a bar or a box and no longer the whole tile, the marks of the switches and the handles of the sliders are smaller. No target is under 44 px. All numbers: `docs/plans/fix-e/README.md`.
+- **The character of the looks stays; two fresh art directors judged it.** Four looks had lost something serious in the first round and were drawn again: minimal has its large word in the bar, rcl its globe beside the slider, where it has more stars when the value rises, eightbit its windows over the field, esc its bright water in smaller glasses.
+- In the field the value is louder than its label, in each look. The rows of the switches are of one height.
+- **A press does not look like "on"** in the tabs of ram, wado and esc and on Play of wado.
+- Ten lines are out of `ui/front-known.json`: long words in rdr, academy and rlx, right to left in rdr, academy, rlx, grv, rcl and eightbit.
+- An app does not change by itself: it takes a look again when it wants the new sizes.
+
 ## 2026-12-25 — Step LIB-LEARN: the reading parts of learning are in the library (no version)
 Eight parts that came out of the course site learning (its `docs/plans/learn-1/lib/`), each with contract, guide, examples and a drawing in 15 looks and the starter, light and dark.
 - **New parts:** `drawer` (the menu of a site: over the page on a phone, a list in the page where there is room), `reader` (a long text in steps, or whole), `contents` (the list that goes along with the scroll), `continue` (back to the last page, or begin), `wide` (a drawing wider than the screen), `copy`, `theme` (dark and light), `questions` (no code: a contract, made of the disclosure).
@@ -66,6 +74,7 @@ Backlog item 33 of ram has the list. No name and no argument has changed: `inter
 - **WebKit gives a click for a tap only where an element listens for one,** and the listeners of the library are on the document: a tap on a radar or a bloom in a page that scrolls was lost there. The surface listens itself now, and so does the stage of the sphere.
 - The sphere measures how fast the ball goes by the clock: on a slow machine it seemed too fast, and the names stayed away.
 - `docs/plans/lib-swipe/touch-webkit.mjs`: real touches for a WebKit (WebKitGTK), for the one of Playwright has no door for a stroke.
+
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).

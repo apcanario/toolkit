@@ -29,7 +29,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @keyframes march { to { background-position: 14.142px 0; } }
 .key:is([aria-pressed="true"], [aria-checked="true"]) { background-size: 100% 100%; color: var(--on); --h: var(--on); font-weight: 700; }
 .key:is(:disabled, [aria-disabled="true"]) { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); cursor: default; } .key[aria-disabled="true"] .ic { opacity: .4; }
-.led { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); } :is([aria-pressed="true"], [aria-checked="true"]) > .led { background: var(--on); }
+.led { position: absolute; top: 7px; inset-inline-end: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); } :is([aria-pressed="true"], [aria-checked="true"]) > .led { background: var(--on); }
 @media (hover: hover) {
   :is(.key, .lid, .track):hover:not(:disabled, [aria-disabled="true"], :active) { box-shadow: inset 0 0 0 2px var(--led); } .key:is([aria-pressed="true"], [aria-checked="true"]):hover:not(:active) { box-shadow: inset 0 0 0 2px var(--on); }
   .drop:hover:not(:active, :disabled) { box-shadow: inset 0 0 0 2.5px var(--on); } .tab:hover { color: var(--ink); background: linear-gradient(var(--track), var(--track)) 50% 0 / 32px 3px no-repeat; } .number:hover { box-shadow: inset 0 0 0 1.5px var(--mut); }
@@ -54,11 +54,12 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .deck [aria-pressed="true"] + .win .beats i { animation: beat calc(4 * var(--step)) steps(1) infinite; } @keyframes beat { 25% { background: var(--wline); } }
 .beats :nth-child(2) { animation-delay: calc(-3 * var(--step)) !important; } .beats :nth-child(3) { animation-delay: calc(-2 * var(--step)) !important; } .beats :nth-child(4) { animation-delay: calc(-1 * var(--step)) !important; }
 
-/* ---- Choice. One of many: the sections; the one that plays shows its notes in ink. Many: the keys of an instrument, each with its colour ---- */
-.sections { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.pad { align-items: flex-end; padding: 0 0 8px; font-size: clamp(13px, 8cqw, 21px); font-weight: 600; } .pad .run { inset: 24px 8px 38px; background: none; } .pad .notes { fill: var(--led); } .pad .head { display: none; }
-.pad[aria-checked="true"] .notes { fill: var(--on); } .pad[aria-checked="true"] .head { display: block; width: 2px; background: var(--cap); inset: -6px auto 3px; left: 58%; }
-.three { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+/* ---- Choice. One of many: the sections, and over each pad what it plays, in one window; the one that plays has its colour and the playhead. Many: the keys of an instrument, each with its colour ---- */
+.takes { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: 9px 0; } .takes > i { position: relative; margin: 0 8px; border-top: 3px solid var(--wline); transition: border-color var(--wipe); } .takes .notes { top: 6px; height: calc(100% - 6px); fill: var(--wmut); opacity: .7; transition: fill var(--wipe); } .takes .head { left: 0; opacity: 0; transition: left calc(2 * var(--step)) steps(8); }
+.takes:has(+ .sections > :nth-child(1)[aria-checked="true"]) > :nth-child(1), .takes:has(+ .sections > :nth-child(2)[aria-checked="true"]) > :nth-child(2), .takes:has(+ .sections > :nth-child(3)[aria-checked="true"]) > :nth-child(3) { border-color: var(--c); .notes { fill: var(--c); opacity: 1; } .head { left: 58%; opacity: 1; } }
+.sections { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-bottom: calc(var(--group) - var(--gap)); }
+.pad { align-items: flex-end; min-height: 52px; padding: 0 0 8px; font-size: clamp(13px, 8cqw, 18px); font-weight: 600; }
+.three { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } :is(.pad, .three > .key) { white-space: normal; overflow-wrap: anywhere; line-height: 1; }
 
 /* ---- Switch: an instrument of the Play screen. Its lane is the way of the key: slide it over and the notes play ---- */
 .track { flex: 1; position: relative; display: flex; align-items: center; min-height: var(--hit); padding: 0 6px 0 18px; border-radius: var(--r); background: var(--key); font-size: clamp(14px, 8.4cqw, 18px); font-weight: 600; }
@@ -133,16 +134,17 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .vibes[data-at="1"] :nth-child(1 of .song i), .vibes[data-at="2"] :nth-child(2 of .song i), .vibes[data-at="3"] :nth-child(3 of .song i), .vibes[data-at="4"] :nth-child(4 of .song i), .vibes[data-at="5"] :nth-child(5 of .song i) { border-color: var(--c); .notes { opacity: 1; } }
 .vibes .read { grid-area: 1 / 1 / 2 / 3; align-self: start; position: relative; padding: 9px 12px; font-size: clamp(20px, 12.6cqw, 30px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--wtx); font-variant-numeric: tabular-nums; } .vibes .key .ic { width: 28px; height: 28px; stroke: currentColor; stroke-width: 26; }
 
-/* ---- Field: a key that one writes in, and under it the scale of a tuner, which says what is right. Not valid: the hatched frame, in red ---- */
-.entry { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: var(--gap); }
-.entry .name { grid-area: 1 / 1; position: relative; z-index: 1; justify-self: start; align-self: start; padding: 10px 0 0 14px; pointer-events: none; }
+/* ---- Field: a key that one writes in, and over it a window that says what it wants. Not valid: the hatched frame, in red ---- */
+.entry { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.asks { font-size: 16px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; } .says-what { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9px 12px 10px; }
+/* a bar of sixteen steps: it is filled while one writes, and red when the value is wrong */
+.steps, .steps::after { height: 10px; background: linear-gradient(90deg, var(--s, var(--wline)) 75%, transparent 0) 0 0 / 6.25% 100%; } .steps { position: relative; } .steps::after { --s: var(--c); content: ""; position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path calc(2 * var(--step)) steps(16); } .steps:dir(rtl)::after { clip-path: inset(0 0 0 100%); }
+.says-what:has(+ .number:focus) > .steps::after, .says-what:has(+ .number[aria-invalid="true"]) > .steps::after { clip-path: inset(0); } .says-what:has(+ .number[aria-invalid="true"]) > .steps { --c: var(--red); }
 .number, .write { display: block; width: 100%; color: var(--ink); background: var(--key); border: 1.5px solid var(--mut); border-radius: var(--r); -webkit-appearance: none; appearance: none; caret-color: var(--orange); }
-.number { grid-area: 1 / 1; height: 100%; padding: 16px 12px 0; font: 400 clamp(40px, min(44cqw, 40cqh), 130px)/1 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.number { flex: none; height: 52px; padding: 0 12px; font: 500 34px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .write { min-height: var(--hit); padding: 0 14px; font: 500 16px/1.2 var(--sans); }
-.hint { grid-area: 2 / 1; position: relative; align-self: end; padding: 0 12px 6px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--wmut); white-space: nowrap; } .hint:has(+ .bad:not([hidden])) { display: none; } .bad { color: var(--wtx); font-weight: 600; text-transform: none; } .bad::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--red); }
-/* under the number: the range, in small words */
-.entry > .hint { align-self: center; padding: 0 2px; color: var(--mut); } .entry > .bad { color: var(--ink); }
-.number[aria-invalid="true"] { border: 5px solid transparent; padding: 12.5px 8.5px 0; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
+.hint { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--wmut); } .hint:has(+ .bad:not([hidden])) { display: none; } .bad { color: var(--wtx); font-weight: 600; text-transform: none; } .bad::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border-radius: 50%; background: var(--red); }
+.number[aria-invalid="true"] { border: 5px solid transparent; padding: 0 8.5px; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
 .number:disabled { background: var(--body); color: var(--mut); } .number:read-only { background: var(--track); } .number::placeholder { color: var(--mut); opacity: 1; }
 
 /* ---- Card: a progression of the Chords screen: a key with the bar of its instrument, its words, and what it plays ---- */
@@ -158,8 +160,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .lanes li[aria-current="true"] { background: var(--teal); color: var(--on); font-weight: 700; } .lanes li[aria-current="true"]::after { background: var(--on); } .lanes li[aria-current="true"] span + span { color: var(--on); font-weight: 700; }
 
 /* ---- Toast, drawn for the gallery: record. The ring fills and the level comes up; the note is a readout with its beats ---- */
-.rec > .win { flex: 1.15; } .rec .run { background: none; } .rec .win > .beats { display: none; } .rec .head { left: 0; opacity: 0; transition: left calc(4 * var(--step)) steps(16); } .rec .loud { fill: var(--teal); clip-path: inset(0 100% 0 0); transition: clip-path calc(4 * var(--step)) steps(16); } .rec .dim { fill: var(--coral); }
-.save { flex: 1; gap: 12px; font-size: clamp(20px, 12cqw, 30px); font-weight: 600; letter-spacing: -.02em; } .ring { order: -1; flex: none; width: 1.25em; height: 1.25em; border: 3px solid var(--red); border-radius: 50%; background: linear-gradient(var(--red), var(--red)) 50% / 0 0 no-repeat; }
+.rec > .win { flex: 1; } .rec .run { background: none; } .rec .win > .beats { display: none; } .rec .head { left: 0; opacity: 0; transition: left calc(4 * var(--step)) steps(16); } .rec .loud { fill: var(--teal); clip-path: inset(0 100% 0 0); transition: clip-path calc(4 * var(--step)) steps(16); } .rec .dim { fill: var(--coral); }
+.save { flex: none; min-height: 52px; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; } .ring { order: -1; flex: none; width: 1.25em; height: 1.25em; border: 3px solid var(--red); border-radius: 50%; background: linear-gradient(var(--red), var(--red)) 50% / 0 0 no-repeat; transition: background-size var(--wipe) linear; } .save:is(:active, [aria-busy="true"]):not(:disabled) > .ring { background-size: 100% 100%; }
 :is([data-el="toast"]:has(:popover-open) ~ .rec, .rec:has(+ [data-el="toast"] :popover-open)) { .ring { background: var(--teal); border-color: var(--teal); } .loud { clip-path: inset(0); } .head { left: 100%; opacity: 1; } }
 .note {
   position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: fit-content; min-width: min(380px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 6px; align-items: center; gap: var(--gap); color: var(--wtx); background: var(--win); border: 1.5px solid var(--rim); border-radius: var(--r);
@@ -177,7 +179,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 }
 @container (min-width: 440px) {
   .view { padding: 14px 16px; } .view .run { inset: 12px 14px 12px 42%; } .vday .run { background-size: 12.5% 100%; } .view .vibe { font-size: 34px; } .view .sub { font-size: 17px; } .tab { flex-direction: row; gap: 8px; font-size: 14px; } .tab::before { left: calc(50% - 44px); width: 88px; }
-  .entry .name { font-size: 15px; padding: 10px 0 0 17px; } .number { font-size: min(64cqh, 150px); padding-left: 16px; } .number[aria-invalid="true"] { padding-left: 12.5px; } .says { padding: 14px 52% 14px 18px; font-size: 24px; } .says::after { display: block; inset: 20px 18px 20px 52%; height: auto; }
+  .says { padding: 14px 52% 14px 18px; font-size: 24px; } .says::after { display: block; inset: 20px 18px 20px 52%; height: auto; }
   .slow { grid-template: auto minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); column-gap: 20px; padding: 12px 10px 10px 30px; } .slow::before { width: 8px; inset: 10px auto 10px 10px; } .slow .vibe { padding-top: 6px; font-size: min(26cqh, 46px); } .slow .sub { font-size: 21px; } .slow .win { grid-area: 1 / 2 / 3 / 3; margin: 0; } .slow .run { bottom: 34px; } .slow .read { grid-area: 1 / 2 / 3 / 3; font-size: 18px; margin: 0 8px 7px 0; }
   .lanes li { font-size: 22px; padding: 0 18px; } .lanes li::before { inset: 14px 100px 14px 26%; height: auto; } .lanes li::after { left: calc(26% + var(--t) * (74% - 100px)); inset-block: 14px; width: 11%; height: auto; border-radius: 4px; }
 }
@@ -190,7 +192,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .form { gap: 13px; padding: 16px; }
-.form-line { display: grid; gap: 5px; } .form-line > .bad { grid-area: auto; padding: 0 2px; font-size: 13px; line-height: 16px; color: var(--ink); }
+.form-line { display: grid; gap: 5px; } .form-line > .bad { padding: 0 2px; color: var(--ink); }
 .write { text-transform: none; } .write::placeholder { color: var(--mut); opacity: 1; font-weight: 400; }
 .write:disabled { background: var(--body); color: var(--mut); border-color: var(--track); } .write:read-only:not(:disabled) { background: var(--track); }
 @media (hover: hover) { .write:hover:not(:focus, :disabled) { border-color: var(--ink); } }
