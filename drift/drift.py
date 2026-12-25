@@ -30,7 +30,8 @@ VAULT = "apcanario/personal-assistant-vault"
 ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml", "design/tokens.json", "tools/tokens.mjs", "package.json")
 FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "scripts/release/", "backlog/")
 HEAD = "## How work runs here"
-GATE_WARN, GATE_FAIL = 600, 1200
+NEAR, FAULT = 240, 300              # seconds of the check of a pull request, corrected for a slow machine (guard.py has the same)
+LAST = 5                            # so many checks are read. One over the limit can be chance, two are a fault
 COPIER = "9.19.1"
 PROBES = {"docs": ["docs/x.txt"], "portfolio": ["portfolio/x.txt"], "design": ["design/x.json"],
           ".agent": [".agent/x"], ".agents": [".agents/x"], ".claude": [".claude/x"], "md": ["x.md", "src/x.md"],
@@ -468,45 +469,112 @@ def gate_time(run, jobs):
             sum(max(0, seconds_between(j["started_at"], j["completed_at"])) for j in done), len(done))
 
 
-def last_runs(repo, flow, api):
-    got = api(f"repos/{repo}/actions/workflows/{flow}/runs?status=completed&per_page=10")["workflow_runs"]
+def last_runs(repo, flow, api, more=""):
+    got = api(f"repos/{repo}/actions/workflows/{flow}/runs?status=completed{more}&per_page={10 if not more else 30}")["workflow_runs"]
     return [r for r in got if r.get("conclusion") in ("success", "failure")]
 
 
-def times(repo, files, api):
-    """Return (words for the row, findings, what was not checked)."""
-    words, found, unknown = [], [], []
-    budget = ((profile_of(files) or {}).get("budget") or {}).get("full_minutes") or 0
-    for label, flow in (("gate", "gate.yml"), ("full run", "full-nightly.yml")):
+def work_time(run, jobs, last="gate"):
+    """Seconds of work of a run with no correction: the plan, the longest machine, the last job. None: no verdict."""
+    since = run.get("run_started_at") or ""
+    took = {}
+    for j in jobs:
+        if j.get("started_at") and j.get("completed_at") and j.get("conclusion") != "skipped" \
+                and not (since and seconds_between(since, j["completed_at"]) < 0):
+            took[j["name"]] = max(0, seconds_between(j["started_at"], j["completed_at"]))
+    if last not in took:
+        return None
+    others = {n: s for n, s in took.items() if n not in (last, "gate plan")}
+    name = max(others, key=others.get, default=last)
+    return took.get("gate plan", 0) + others.get(name, 0) + took[last], name
+
+
+def said_time(notes):
+    """The notice `gate-seconds` of guard.py: {seconds, code, work, corrected, longest}. A guard before v0.31.0 writes less."""
+    line = next((n.get("message") or "" for n in notes if n.get("title") == "gate-seconds"), "")
+    head, _, longest = line.partition(" longest=")
+    got = dict(w.split("=", 1) for w in head.split() if "=" in w)
+    return {**{k: int(v) for k, v in got.items() if v.isdigit()}, "code": got.get("code", ""), "longest": longest.strip()}
+
+
+def check_time(repo, flow, last, api, limit=FAULT):
+    """The check of a pull request, from the last run of each of the last five pull requests that ran a test. None: no run.
+
+    {took: the second longest of them, for a small change runs few tests and must not hide a long check, and one slow run
+    must not make a fault; middle, most; corrected: all of them have the correction; runs; longest: its step or machine}"""
+    found, seen = [], set()
+    for run in last_runs(repo, flow, api, "&event=pull_request"):
+        # a second attempt mixes the times of two; five pushes of one pull request say the same thing five times
+        if run.get("run_attempt", 1) != 1 or (run.get("head_branch") or run["id"]) in seen:
+            continue
+        jobs = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100")["jobs"]
+        plain = work_time(run, jobs, last)
+        if not plain or (run["conclusion"] == "failure" and plain[0] <= limit):      # a red run can have stopped early
+            continue
+        verdict = next(j for j in jobs if j["name"] == last)
+        said = said_time(api(f"repos/{repo}/check-runs/{verdict['id']}/annotations")) if "id" in verdict else {}
+        if said.get("code") == "false":                        # only docs: it says nothing about the tests
+            continue
+        fair = said.get("corrected")
+        found.append((fair or plain[0], fair is not None, said.get("longest") or plain[1]))
+        seen.add(run.get("head_branch") or run["id"])
+        if len(found) == LAST:
+            break
+    if not found:
+        return None
+    found.sort(reverse=True)
+    second = found[min(1, len(found) - 1)]
+    return {"took": second[0], "middle": found[(len(found) - 1) // 2][0], "most": found[0][0],
+            "corrected": all(f[1] for f in found), "runs": len(found), "longest": second[2]}
+
+
+def exact(seconds):
+    return f"{seconds // 60} min {seconds % 60:02d} s"
+
+
+def times(repo, files, api, check=None):
+    """Return (words for the row, findings, what was not checked, the time of the check or None).
+
+    `check` of the config: a repo whose check is not gate.yml, as {flow = "ci.yml", job = "check", limit = 10}."""
+    words, found, unknown, took = [], [], [], None
+    check = check or {}
+    flow, last, limit = check.get("flow", "gate.yml"), check.get("job", "gate"), check.get("limit", FAULT // 60) * 60
+    near = limit * NEAR // FAULT
+    try:
+        took = check_time(repo, flow, last, api, limit) if f".github/workflows/{flow}" in files else None
         value = "none yet"
-        try:
-            runs = last_runs(repo, flow, api) if f".github/workflows/{flow}" in files else []
-            if runs and label == "gate":
-                got = gate_time(runs[0], api(f"repos/{repo}/actions/runs/{runs[0]['id']}/jobs?per_page=100")["jobs"])
-                if got:
-                    took, machine, count = got
-                    value = spell(took) + (f" ({round(machine / 60)} machine min on {count})" if count > 1 else "")
-                    if took > GATE_WARN:
-                        found.append(("time", "time:gate", f"last gate took {spell(took)} (limit "
-                                      f"{GATE_WARN // 60}, fails at {GATE_FAIL // 60})", "prune:the gate"))
-            elif runs:
-                took = seconds_between(runs[0]["run_started_at"], runs[0]["updated_at"])
-                value = spell(took) + (" (failed)" if runs[0]["conclusion"] == "failure" else "")
-                if budget and took > budget * 60:
-                    found.append(("time", "time:full", f"last full run took {spell(took)} (budget {budget} min)",
-                                  "prune:the full run"))
-        except NotChecked as e:
-            value = "not checked"
-            unknown.append(f"{label} time: {e}")
-        words.append(f"{label} {value}")
-    return " · ".join(words), found, unknown
+        if took:
+            state = "FAULT" if took["took"] > limit else "near" if took["took"] > near else ""
+            took |= {"limit": limit, "state": state}
+            value = exact(took["took"])
+            if state == "FAULT":
+                found.append(("time", "time:gate", f"the check takes {exact(took['took'])}, the limit is {limit // 60} min: "
+                              f"a fault to repair. Longest: {took['longest']}", "faster:" + took["longest"]))
+    except NotChecked as e:
+        value = "not checked"
+        unknown.append(f"check time: {e}")
+    words.append(f"check {value}")
+    budget = ((profile_of(files) or {}).get("budget") or {}).get("full_minutes") or 0
+    value = "none yet"
+    try:
+        runs = last_runs(repo, "full-nightly.yml", api) if ".github/workflows/full-nightly.yml" in files else []
+        if runs:
+            full = seconds_between(runs[0]["run_started_at"], runs[0]["updated_at"])
+            value = spell(full) + (" (failed)" if runs[0]["conclusion"] == "failure" else "")
+            if budget and full > budget * 60:
+                found.append(("time", "time:full", f"last full run took {spell(full)} (budget {budget} min)", "prune:the full run"))
+    except NotChecked as e:
+        value = "not checked"
+        unknown.append(f"full run time: {e}")
+    words.append(f"full run {value}")
+    return " · ".join(words), found, unknown, took
 
 
 # ---------- one repo ----------
 
 def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
     name, owner = entry["name"], cfg["owner"]
-    row = {"name": name, "found": [], "purpose": [], "unknown": [], "notes": [], "times": "", "skip": entry.get("skip")}
+    row = {"name": name, "found": [], "purpose": [], "unknown": [], "notes": [], "times": "", "check": None, "skip": entry.get("skip")}
     if row["skip"]:                                               # out of scope: nothing is read
         return row
     try:
@@ -554,7 +622,7 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
             found += check()
         except NotChecked as e:
             row["unknown"].append(str(e))
-    row["times"], slow, unknown = times(f"{owner}/{name}", files, api)
+    row["times"], slow, unknown, row["check"] = times(f"{owner}/{name}", files, api, entry.get("check"))
     row["unknown"] += unknown
     purpose, own = entry.get("on_purpose", {}), own_purpose(files)
     for f in found + slow:
@@ -586,6 +654,9 @@ def repairs(row, cfg):
                     "(on a branch, label `guard-change`)")
         elif repair == "skills":
             line = f"`python3 {cfg['skills_name']} sync ../{name}`"
+        elif repair.startswith("faster:"):
+            line = (f'in {name}: `python3 .agent/board.py add "Speed up the gate: {repair[7:]}" --size S --done-when '
+                    f'"the check is under its limit, with the same tests"` (toolkit `docs/plans/gate-5/apps.md`)')
         elif repair.startswith("prune:"):
             line = f'in {name}: `python3 .agent/board.py add "Prune {repair[6:]}" --size S --done-when "under the limit"`'
         else:
@@ -605,6 +676,22 @@ def state(row):
     return 2 if any(n.startswith("not yet adopted") for n in row["notes"]) else 3
 
 
+def clock(rows):
+    """The time of each check, the slowest first: is a repo over its limit?"""
+    timed = sorted((r for r in rows if r["check"]), key=lambda r: (-r["check"]["took"] / r["check"]["limit"], r["name"]))
+    if not timed:
+        return []
+    out = ["", "## The check of a pull request", "",
+           f"Limit {FAULT // 60} min, where a line names no other. The second longest of the last {LAST} pull requests that ran a "
+           "test: one long run can be chance. Without the wait for a free machine."]
+    for r in timed:
+        c = r["check"]
+        more = [f"middle {exact(c['middle'])}", f"most {exact(c['most'])}", f"longest: {c['longest']}"] + [f"limit {c['limit'] // 60} min"] * (c["limit"] != FAULT) \
+            + [f"{c['runs']} runs" if c["runs"] > 1 else "1 run"] * (c["runs"] < LAST) + ["not corrected for a slow machine"] * (not c["corrected"])
+        out.append(f"- **{r['name']}** {exact(c['took'])}" + (f" **{c['state']}**" if c["state"] else "") + f" ({', '.join(more)})")
+    return out
+
+
 def page(rows, cfg, today):
     rows = sorted(rows, key=lambda r: (state(r), min((WORST.index(f[0]) for f in r["found"]), default=99), r["name"]))
     count = [sum(state(r) == i for r in rows) for i in range(5)]
@@ -616,6 +703,7 @@ def page(rows, cfg, today):
     if cfg.get("template_router") not in (None, digest(cfg.get("router_text", "").strip())):
         out += ["", "**The router text of the toolkit's `template/` differs from the standard.** Copy the standard into "
                 "`template/files/AGENTS.md.jinja` and release the toolkit, or each new repo starts behind."]
+    out += clock(rows)
     for i, title in enumerate(("Differs", "Not checked", "Not yet adopted", "Green", "Out of scope")):
         group = [r for r in rows if state(r) == i]
         if not group:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25 — v0.31.0 (Step GATE-5: the check of a pull request has 5 minutes)
+Plan, roll-out and the lines that wait for a yes: `docs/plans/gate-5/README.md`. **No app has it yet**; v0.30.0 was not rolled out, so this is one roll-out.
+- **The limit is 5 minutes; above it is a fault to repair.** The check stays green and says it loud (`gate-time`), with the slowest step, the command for the backlog item and the guide. Over 4 minutes: near the limit. It stops no run and leaves out no test. Red over 20 minutes of work is as before. Gone: the warning at 10 minutes, which counted the queue at GitHub.
+- **A slow machine makes no fault.** Each machine that runs tests does a fixed piece of work before and after them; the seconds of tests and build are corrected by it, by 2 times at most. The set-up is not corrected, for it is mostly download.
+- `gate-seconds` has three more values: `work`, `corrected`, `longest`. The numbers for `[split.seconds]` are corrected too.
+- **`gate.py` splits also when one machine cannot meet the limit:** more than 230 s of tests, and more than 100 s saved. Before, 500 s of tests in two halves stayed on one machine, for a split had to save more than 300 s. A repo with such numbers gets the `gate.yml` with three jobs from `install.py`.
+- **`drift/`:** the time of each check at the top of the page, the slowest first. The second longest of the last five pull requests that ran a test counts. A repo with another workflow says so in the config (`check`), with its own limit.
+- `docs/plans/gate-5/apps.md`: how to get a slow check under 5 minutes with the same tests, and how to prove that no case got lost.
+
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).
 - **The plain set of a form met the checks for right to left and for longer words for the first time: 49 faults in 14 looks**, all repaired. Signs, rows and the names of a table stand by the start and the end of a line. Two causes were in the check: it read the room of a search field from left to right only, and it judged the side of a link that stands in a sentence.

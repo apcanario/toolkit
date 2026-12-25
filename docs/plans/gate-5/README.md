@@ -2,62 +2,69 @@
 
 Pedro, 25 December 2026: "Set the 5 minute limit after the library update". Above the limit is **a fault to repair**. It never stops a run and never leaves out a test.
 
-Measured in the night of 25 December, median of the check `gate`: fnt 2 min, ram 3, rdr 4, groovebox 7 to 8, wado-ryu 7 to 9 (one part, `cases`, 355 to 455 s), rstr 9 to 10. The toolkit 16, its `main` 24. The machines of GitHub were up to 1.9 times slower than on the day before.
+Measured in the night of 25 December, median of the check `gate`: fnt 2 min, ram 3, rdr 4, groovebox 7 to 8, wado-ryu 7 to 9 (one part, `cases`, 355 to 455 s), rstr 9 to 10. The toolkit 16, its `main` 24. The machines of GitHub were up to 1.9 times slower than before.
 
 ## A. What the gate measures
 1. **The time that counts:** the plan, plus the longest machine with its set-up, plus the job `gate`. The wait for a free machine is not in it: no app can repair a queue. It is still printed (`seconds`).
-2. **The yardstick:** each machine that runs tests does a fixed piece of work (JSON, sorting, text; standard library; one process for each core) before and after its steps, about 4 seconds together. `slow` = its time / the time on a normal machine, never under 1 and never over 2. Corrected time = the time of each machine / its own `slow`. Under 1: a quick machine makes no fault. Over 2: a broken yardstick excuses nothing more.
-3. **What it says** (notice `gate-seconds`, now with `work`, `slow`, `corrected`, `longest`):
+2. **The yardstick:** each machine that runs tests does a fixed piece of work (JSON, sorting, text; one process for each core; no package) before and after them, 3 to 5 seconds together. `slow` is its time / the time on a normal machine, from 1 to 2. A quick machine makes no fault; a broken yardstick cannot excuse more than half.
+   - Corrected are the tests and the build only: a set-up is mostly download. Each machine first, then the longest is chosen. The plan, and the job `gate` after a split, are not corrected (about 35 s).
+   - "Normal" is one number, `NORMAL` in `guard.py`, from the runners of this pull request (`guard/README.md`, "Times"). A new image needs a new number.
+3. **What it says** (notice `gate-seconds`, now with `work`, `corrected`, `longest`):
 
-| Corrected | The check says | Its colour |
+| | The check says | Colour |
 |---|---|---|
-| to 4 min | the numbers only | green |
-| over 4 min | warning: near the limit, and the slowest step | green |
-| over 5 min | error note: **fault to repair**, the slowest step, the command for the backlog item, the guide `apps.md` | green |
-| over 20 min of work, not corrected | as today | red, as today |
+| to 4 min, corrected | the numbers | green |
+| over 4 min, corrected | warning: near the limit, the slowest step | green |
+| over 5 min, corrected | error note: **fault to repair**, the slowest step, the command for the backlog item, the guide | green |
+| over 20 min of work, not corrected | as before | red, as before |
+
+The old warning at 10 minutes, which counted the queue too, is gone.
 
 **Recommendation: above 5 opens a backlog item and is not red.**
 - Red would hold the three apps that are above 5 today, and the pull request that repairs them too.
-- Red falls on whoever comes next, not on who made it slow, and the quickest way back to green is to take a test out.
-- One run is one sample. The drift page takes the middle of five, so it decides, not the single run.
+- Red falls on whoever comes next, and the quickest way back to green is to take a test out.
+- One run is one sample. The drift page reads five pull requests and decides.
 
-The item is written by the next session (CI cannot push to `main`). It cannot be forgotten: `drift/` names the repo at each "what is next" until the middle of five runs is under 5. Lost: red from the first day; red when no item is open. To look at again when all apps are under 5.
+The next session writes the item (CI cannot push to `main`), and `drift/` names the repo until it is repaired. Lost: red from the first day. To look at again when all apps are under 5.
 
-4. **The split has to help the limit.** Today a repo goes over more machines only when that takes more than 300 s off. A repo with 500 s of tests in two equal parts saves 250 s, stays on one machine and could never get under 5. New: a split also when one machine cannot meet the limit (more than 230 s of tests: 300 less 70 for set-up and verdict) and it takes more than 100 s off. Cost: on a full day at GitHub a person can wait longer for the machines.
+4. **The split has to help the limit.** Until now a repo goes over more machines only when that takes more than 300 s off. 500 s of tests in two halves save 250 s, so they stayed on one machine and could never get under 5. New: a split also when one machine cannot meet the limit (more than 230 s of tests: 300 less 70 for set-up and verdict) and it takes more than 100 s off. Cost: on a full day at GitHub a person can wait longer for machines. A private repo keeps one machine unless it says `split.on = true`.
 
 ## B. The drift page
-- For each repo the middle of the last five checks that ran tests, corrected, slowest first, with its longest step: `FAULT`, `near`, or the time alone. A guard from before this version writes no correction: the page says "not corrected".
-- Over 5 is a difference, with the repair line `board.py add "Speed up the gate: <step>"`.
-- The toolkit is on the page too: the config names its workflow, its last job and its own limit.
-- The page lies in another repo. The conductor makes it new after the roll-out: `drift.py --config <file> --write`.
+- For each repo the last run of each of the last five pull requests that ran a test, first attempts only. The **second longest** counts: small changes run few tests and must not hide a long check, and one slow run is no fault. The middle and the longest stand beside it, and the step to repair.
+- Over 5 is a difference, with the repair line `board.py add "Speed up the gate: <step>"`. With a guard from before this version the number is raw, and the line says "not corrected".
+- The toolkit is on the page with its own limit: `check = { flow = "ci.yml", job = "check", limit = 10 }` in the config. Its time is the longest job plus `check`, not corrected.
+- The config and the page lie in another repo. The conductor makes the page new after the roll-out: `drift.py --config <file> --write`.
 
 ## C. The roll-out: one, v0.31.0, one repo after the other
-Order: fnt (small, one job), rdr, ram, then groovebox, wado-ryu, rstr, then the others. In each: `copier update`, then `guard/install.py`, then its `[split.seconds]`, one pull request with the label `guard-change`.
+Order: fnt, rdr, ram, then groovebox, wado-ryu, rstr, then the others. In each, one pull request with the label `guard-change`:
+1. `copier update` (only a repo with the template). 2. `[split.seconds]` in `.agent/gate.toml`, from the last line `measured, for [split.seconds]` of its check. 3. `guard/install.py`: it reads the numbers of point 2 and chooses `gate.yml` by them. 4. `guard/install.py --check`, `verify.sh`.
 
 | Repo | `.agent/` | `.github/workflows/` | `scripts/guard/` |
 |---|---|---|---|
 | each one | `gate.py`, `board.py`, `guard.lock` | `gate.yml` | `guard.py` |
-| fnt, ram, rdr | the same | `gate.yml` becomes the file with **one job**, when `[split.seconds]` has no long tests | the same |
-| groovebox, rstr | the same, and new numbers in `gate.toml` | `gate.yml` stays the file with three jobs, with the groups of v0.30.0 | the same |
-| wado-ryu | the same, and its **first** numbers in `gate.toml`, if it has none | three jobs, only when the numbers are there **before** `install.py` runs | the same |
-| each other repo with the guard | as `each one` | one job, unless its numbers say more | the same |
+| fnt, ram, rdr | no more | `gate.yml` becomes the file with **one job**, when no change of the repo pays for a split | no more |
+| groovebox, rstr | new numbers in `gate.toml` | `gate.yml` stays the file with three jobs | no more |
+| wado-ryu | its numbers in `gate.toml`; without them it gets one job | three jobs | no more |
+| each other repo with the guard | no more | one job, unless its numbers say more | no more |
 
-- `guard.yml`, `dependabot.yml`, `docs-check.sh`, `run.sh`, `tools.sh`, `verify.sh` and `.claude/settings.json` do not change since v0.28.1. An older guard changes more: `install.py --check` lists it.
-- **I cannot read the apps from here.** The table comes from the difference of the toolkit and the numbers of the conductor. In each repo `install.py --check` is the proof before the write.
+- **What `copier update` writes beside it:** always `.copier-answers.yml` and a changelog line. By the age of the repo: merges in `.agent/gate.toml`, `.agent/profile.toml`, `AGENTS.md`, `package.json`, `.gitignore`, the workflows of the template and `tools/`. The pull request shows them.
+- Since v0.28.1 these do not change: `guard.yml`, `dependabot.yml`, `docs-check.sh`, `run.sh`, `tools.sh`, `verify.sh`, `.claude/settings.json`. An older guard changes more; `install.py --check` lists it.
+- **No app was read for this table.** It is the difference of the toolkit and the times above. `install.py --check` in each repo is the proof, before the write.
+- **The roll-out measures, it does not repair.** wado-ryu `cases` is one part of 355 to 455 s and groovebox `pages` had 291 s on 23 December: with 70 s around them no split of today's parts gets under 5. Each has to be cut in two: `apps.md`.
 
 ## D. The toolkit itself: 10 minutes, today 16
-It is no app: 1,400 tests in two browsers. Longest jobs of run 51701636665: board chromium 921 and 873 s, units 870 s, ui 698 s, webkit 651 s.
+It is no app: 1,426 tests of the library alone, in two browsers. Run 51701636665, a slow night. A browser job has 35 s of set-up, a unit job 75. Shards are uneven by a third.
 
-| Step | From | To, on the same slow night |
-|---|---|---|
-| Chromium on five machines, not two | 921 s | about 510 s |
-| `design` and `template` each on a machine of their own | 870 s | about 410 s |
-| The front check of all looks on a machine of its own | 698 s | about 450 s |
-| What stays: WebKit, six machines | | 651 s, 430 to 520 s on a normal day |
+| Job | Today | With `ci.patch` | How |
+|---|---|---|---|
+| board, Chromium | 921 and 873 s | about 540 s | 1,517 s of tests over 4 machines, not 2: 380, uneven 500, set-up 35 |
+| units, `ui design drift release template` | 870 s | 410 s | `design` alone (335 + 75), `template` alone (330 + 75), the rest 200 |
+| ui | 698 s | 450 s | the front check of all looks (416 + 30) in the new job `front`; `ui` keeps the planted faults and gets the 173 s of "CPU 6x" |
+| board, WebKit | 651 s | 651 s | not changed. 517 s was the longest the day before |
 
-19 jobs in place of 12, and GitHub gives 20 at a time for all repos, so an app can wait while the toolkit is tested. All of it is in `.github/workflows/ci.yml`: **the exact lines are in `ci.patch`, and nothing of it is done before Pedro's yes.** Next candidate, not now: the browser tests only when `ui/`, `verify/`, `tokens/` or `design/` changed, and all of them on `main`.
+So about 11 minutes on a slow night and 9 on a normal day. No case is lost: `playwright test --list` gives the same 1,426 names over 2 and over 4 shards, none two times. 18 jobs in place of 13; GitHub gives 20 at a time for all repos, so an app can wait while the toolkit is tested. **Nothing of it is done before Pedro's yes to the lines of `ci.patch`.** Next candidate, not now: the browser tests only when a file changed that they can see, and all of them on `main`.
 
 ## What needs Pedro
 1. Over 5 minutes: green with a fault and a backlog item (recommended), or red?
-2. The lines of `ci.patch` in the toolkit.
-3. For the roll-out: a yes to the changes of the table in C, for each repo, and the label `guard-change`.
+2. The lines of `ci.patch` for `.github/workflows/ci.yml` of the toolkit.
+3. For the roll-out: a yes for each repo to its row of the table in C, and the label `guard-change`.

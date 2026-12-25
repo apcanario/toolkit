@@ -242,41 +242,102 @@ class Times(Case):
         self.put(".github/workflows/gate.yml", "on: pull_request\n")
         self.put(".github/workflows/full-nightly.yml", "on: workflow_dispatch\n")
 
-    def api(self, path):
-        if "/jobs" in path:
-            return {"jobs": [{"name": "gate", "started_at": "2026-01-01T00:00:00Z",
-                              "completed_at": "2026-01-01T00:14:00Z"}]}
-        return {"workflow_runs": [{"id": 1, "conclusion": "success", "run_started_at": "2026-01-01T00:00:00Z",
-                                   "updated_at": "2026-01-01T00:12:00Z"}]}
+    def at(self, name, start, end, **more):
+        return {"name": name, "started_at": f"2026-01-01T{start}Z", "completed_at": f"2026-01-01T{end}Z", **more}
+
+    def api(self, seconds, said=None, conclusion="success", night=12, job="gate"):
+        """Runs of so many seconds each, the newest first. `said`: the notice of each, or none."""
+        def answer(path):
+            if "/annotations" in path:
+                at = int(path.split("/check-runs/")[1].split("/")[0])
+                return [{"title": "gate-seconds", "message": said[at]}] if said else []
+            if "/jobs" in path:
+                at = int(path.split("/runs/")[1].split("/")[0])
+                end = f"{seconds[at] // 3600:02d}:{seconds[at] % 3600 // 60:02d}:{seconds[at] % 60:02d}"
+                return {"jobs": [self.at(job, "00:00:00", end, id=at)]}
+            if "full-nightly" in path:
+                return {"workflow_runs": [{"id": 99, "conclusion": "success", "run_started_at": "2026-01-01T00:00:00Z",
+                                           "updated_at": f"2026-01-01T00:{night:02d}:00Z"}]}
+            self.assertIn("event=pull_request", path)
+            return {"workflow_runs": [{"id": i, "conclusion": conclusion, "run_started_at": "2026-01-01T00:00:00Z"} for i in range(len(seconds))]}
+        return answer
 
     def test_over_the_limits(self):
-        row = self.row(api=self.api)
-        self.assertEqual(row["times"], "gate 14 min · full run 12 min")
+        row = self.row(api=self.api([440] * 5))
+        self.assertEqual(row["times"], "check 7 min 20 s · full run 12 min")
         self.assertEqual([f[1] for f in row["found"]], ["time:gate", "time:full"])
-        self.assertIn('board.py add "Prune the gate"', " ".join(drift.repairs(row, self.cfg)))
+        self.assertIn('board.py add "Speed up the gate: gate"', " ".join(drift.repairs(row, self.cfg)))
+        text = drift.page([row], self.cfg, "2026-01-01")
+        self.assertIn("- **demo** 7 min 20 s **FAULT** (middle 7 min 20 s, most 7 min 20 s, longest: gate, not corrected for a slow machine)", text)
 
-    def test_a_split_gate_is_the_time_that_a_person_waits(self):
-        def at(name, start, end, **more):
-            return {"name": name, "started_at": f"2026-01-01T{start}Z", "completed_at": f"2026-01-01T{end}Z", **more}
+    def test_the_limit_is_300_seconds_and_near_is_over_240(self):
+        for secs, state in ((240, ""), (241, "near"), (300, "near"), (301, "FAULT")):
+            row = self.row(api=self.api([secs] * 5))
+            self.assertEqual((row["check"]["state"], "time:gate" in [f[1] for f in row["found"]]), (state, state == "FAULT"), secs)
+
+    def test_one_slow_run_is_no_fault_and_it_is_shown(self):
+        row = self.row(api=self.api([900, 200, 210, 190, 205, 1000]))
+        self.assertEqual([row["check"][k] for k in ("took", "middle", "most", "state")], [210, 205, 900, ""])       # the sixth is not read
+
+    def test_small_changes_do_not_hide_a_long_check(self):
+        row = self.row(api=self.api([60, 480, 70, 65, 470]))
+        self.assertEqual([row["check"][k] for k in ("took", "middle", "state")], [470, 70, "FAULT"])
+
+    def test_one_run_for_each_pull_request_and_no_second_attempt(self):
+        base = self.api([400, 410, 420, 100])
+        more = [{"head_branch": "a"}, {"head_branch": "a"}, {"head_branch": "b", "run_attempt": 2}, {"head_branch": "c"}]
+
+        def api(path):
+            got = base(path)
+            for run, extra in zip(got.get("workflow_runs", []) if isinstance(got, dict) and "gate.yml" in path else [], more):
+                run.update(extra)
+            return got
+        check = self.row(api=api)["check"]
+        self.assertEqual((check["runs"], check["most"], check["took"]), (2, 400, 100))
+
+    def test_the_correction_of_the_guard_counts_and_runs_of_docs_do_not(self):
+        line = "seconds=700 code=true machine_seconds=700 machines=1 work=420 corrected=280 longest=smoke app"
+        docs = "seconds=20 code=false machine_seconds=20 machines=1 work=20 corrected=20 longest=install"
+        row = self.row(api=self.api([20, 20, 20, 420, 420, 420], [docs] * 3 + [line] * 3))
+        self.assertEqual(row["check"], {"took": 280, "middle": 280, "most": 280, "corrected": True, "runs": 3, "longest": "smoke app", "limit": 300, "state": "near"})
+        self.assertIn("(middle 4 min 40 s, most 4 min 40 s, longest: smoke app, 3 runs)", drift.page([row], self.cfg, "2026-01-01"))
+        # an older guard: the notice has no correction, and docs are still left out
+        row = self.row(api=self.api([20, 420], [docs.split(" work=")[0], line.split(" work=")[0]]))
+        self.assertEqual((row["check"]["took"], row["check"]["corrected"], row["check"]["runs"]), (420, False, 1))
+
+    def test_a_red_run_that_stopped_early_does_not_hide_a_slow_check(self):
+        self.assertIsNone(self.row(api=self.api([30] * 5, conclusion="failure"))["check"])
+        self.assertEqual(self.row(api=self.api([1300] * 5, conclusion="failure"))["check"]["state"], "FAULT")
+
+    def test_a_repo_with_another_workflow_and_its_own_limit(self):
+        self.put(".github/workflows/ci.yml", "on: pull_request\n")
+        check = {"flow": "ci.yml", "job": "check", "limit": 10}
+        for secs, state in ((480, ""), (481, "near"), (601, "FAULT")):
+            row = self.row(api=self.api([secs] * 5, job="check"), check=check)
+            self.assertEqual(row["check"]["state"], state, secs)
+        self.assertIn("limit 10 min", drift.page([row], self.cfg, "2026-01-01"))
+
+    def test_work_is_the_plan_the_longest_machine_and_the_verdict(self):
+        at = self.at
         run = {"run_started_at": "2026-01-01T09:59:50Z"}
         jobs = [at("gate plan", "10:00:00", "10:00:20"), at("gate part 1 (unit)", "10:00:25", "10:04:25"),
-                at("gate part 2 (app)", "10:00:25", "10:05:25"), at("gate", "10:05:30", "10:06:10")]
-        self.assertEqual(drift.gate_time(run, jobs), (370, 20 + 240 + 300 + 40, 4))
-        api = lambda p: {"jobs": jobs} if "/jobs" in p else {"workflow_runs": [{**run, "id": 1, "conclusion": "success",     # noqa: E731
-                                                                               "updated_at": "2026-01-01T10:06:10Z"}]}
-        self.assertIn("gate 6 min (10 machine min on 4)", self.row(api=api)["times"])
-        # one machine: the job that did not run costs nothing, and the plan is part of the wait
+                at("gate part 2 (app)", "10:03:25", "10:08:25"), at("gate", "10:09:30", "10:10:10")]
+        self.assertEqual(drift.work_time(run, jobs), (20 + 300 + 40, "gate part 2 (app)"))      # not the waits between them
         one = [jobs[0], at("gate part", "10:00:20", "10:00:20", conclusion="skipped"), at("gate", "10:00:25", "10:02:00")]
-        self.assertEqual(drift.gate_time(run, one), (120, 115, 2))
+        self.assertEqual(drift.work_time(run, one), (115, "gate"))
         # a second attempt: the plan and a machine of the first one, an hour before, do not count
         again = {"run_started_at": "2026-01-01T11:00:00Z"}
-        self.assertEqual(drift.gate_time(again, [*jobs[:2], at("gate part 2 (app)", "11:00:05", "11:05:05"),
-                                                 at("gate", "11:05:10", "11:05:50")]), (345, 340, 2))
-        self.assertIsNone(drift.gate_time(run, jobs[:3]))
+        self.assertEqual(drift.work_time(again, [*jobs[:2], at("gate part 2 (app)", "11:00:05", "11:05:05"),
+                                                 at("gate", "11:05:10", "11:05:50")]), (340, "gate part 2 (app)"))
+        self.assertIsNone(drift.work_time(run, jobs[:3]))
+
+    def test_the_limits_are_those_of_the_guard(self):
+        guard = drift.load_guard(drift.TOOLKIT)
+        self.assertEqual((drift.NEAR, drift.FAULT), (guard.NEAR, guard.FAULT))
 
     def test_no_access_is_not_checked(self):
         row = self.row()
-        self.assertEqual(row["times"], "gate not checked · full run not checked")
+        self.assertEqual(row["times"], "check not checked · full run not checked")
         self.assertEqual(drift.state(row), 1)
 
 

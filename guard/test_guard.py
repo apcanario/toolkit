@@ -17,6 +17,7 @@ import time
 import unittest
 from unittest import mock
 
+os.environ["GUARD_YARD"] = "0"             # the yardstick takes seconds, and these tests run the check many times
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("install", HERE / "install.py")
 install = importlib.util.module_from_spec(spec)
@@ -700,7 +701,7 @@ class Hooks(Repo):
 
 
 class GateTime(Repo):
-    """The job `gate`: a warning over 10 minutes, a failure over 20."""
+    """The job `gate`: a warning over 4 minutes, a fault to repair over 5 that stays green, red over 20."""
 
     def time(self, seconds):
         got = subprocess.run([sys.executable, "scripts/guard/guard.py", "time", "--seconds", str(seconds)],
@@ -712,23 +713,43 @@ class GateTime(Repo):
         folder.mkdir(exist_ok=True)
         (folder / "seconds.json").write_text(json.dumps({"total": total, "steps": steps}))
 
-    def test_under_ten_minutes_says_nothing(self):
-        self.assertEqual(self.time(600), (0, ""))
+    def test_to_four_minutes_says_nothing(self):
+        self.assertEqual(self.time(240), (0, ""))
 
-    def test_over_ten_minutes_warns_and_names_the_slowest_step(self):
-        self.keep(600, {"docs": 1, "gate: smoke:app": 540})
-        code, out = self.time(700)
+    def test_over_four_minutes_is_near_the_limit(self):
+        self.keep(230, {"docs": 1, "gate: smoke:app": 200})
+        for seconds in (241, 300):
+            code, out = self.time(seconds)
+            self.assertEqual(code, 0)
+            self.assertIn(f"::warning title=gate-time::The check takes {seconds // 60} min {seconds % 60:02d} s, near the limit of 5. "
+                          "Slowest step: smoke:app (200 s)", out)
+            self.assertNotIn("FAULT", out)
+
+    def test_over_five_minutes_is_a_fault_to_repair_and_stays_green(self):
+        self.keep(290, {"docs": 1, "gate: smoke:app": 280})
+        code, out = self.time(301)
         self.assertEqual(code, 0)
-        self.assertIn("::warning title=gate-time::gate took 11 min", out)
-        self.assertIn("Slowest step: gate: smoke:app (540 s)", out)
-        self.assertIn("board.py add", out)
+        self.assertIn("::error title=gate-time::FAULT TO REPAIR, it does not stop the merge: the check takes 5 min 01 s, the limit is 5", out)
+        self.assertIn("Slowest step: smoke:app (280 s)", out)
+        self.assertIn('board.py add "Speed up the gate: smoke:app"', out)
+        self.assertIn(guard.GUIDE, out)
+        self.assertTrue((HERE.parent / guard.GUIDE.split()[0]).is_file())
+        self.keep(30, {"gate: smoke:app": 20})
+        self.assertIn("The set-up took longest (290 s), not the tests", self.time(320)[1])
+
+    def test_a_slow_machine_makes_no_fault(self):
+        for fair, says in ((240, ""), (290, "::warning"), (310, "::error")):
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo):
+                self.assertEqual(guard.over_time(500, fair), 0)
+            self.assertTrue(out.getvalue().startswith(says) and bool(says) == bool(out.getvalue()), out.getvalue())
+        self.assertIn("(measured 8 min 20 s, corrected for a slow machine)", out.getvalue())
 
     def test_over_twenty_minutes_fails(self):
         self.keep(100, {"gate": 90})
         code, out = self.time(1300)
         self.assertEqual(code, 1)
         self.assertIn("::error title=gate-time::", out)
-        self.assertIn("Slowest step: install (1200 s)", out)
+        self.assertIn("over 20 it is red. Slowest step: install (1200 s)", out)
 
     def test_ci_verify_keeps_the_parts_of_the_row_gate(self):
         self.put("src/app.txt", "fine again\n")
@@ -1017,18 +1038,57 @@ class Split(Repo):
         env = {"GATE_SPLIT": "true", "GATE_SAID": said, "PLAN_START": "9600", "PLAN_TOOK": "20", "PLAN_ATTEMPT": "1",
                "GITHUB_RUN_ATTEMPT": "1", "OWN": "9960"}
         with mock.patch.dict(os.environ, env):
-            self.assertEqual(guard.waited(now), (400, 360, 20 + 500 + 40, 4))
+            self.assertEqual(guard.waited(now), (400, 360, 360, 20 + 500 + 40, 4))
         with mock.patch.dict(os.environ, {**env, "GITHUB_RUN_ATTEMPT": "2"}):          # an hour later: not the clock of the plan
             self.assertEqual(guard.waited(now)[0], 340)
         with mock.patch.dict(os.environ, {**env, "PLAN_START": "", "PLAN_TOOK": "", "GATE_SPLIT": "", "GATE_SAID": "null"}):
-            self.assertEqual(guard.waited(now), (40, 40, 40, 2))
+            self.assertEqual(guard.waited(now), (40, 40, 40, 40, 2))
         with mock.patch.dict(os.environ, {"OWN": "9960"}):                             # the workflow with one job
-            self.assertEqual(guard.waited(now), (40, 40, 40, 1))
+            self.assertEqual(guard.waited(now), (40, 40, 40, 40, 1))
+
+    def test_each_machine_is_corrected_before_the_longest_is_chosen(self):
+        def machine(seconds, tests, slow):
+            return json.dumps({"steps": [{"name": "x", "seconds": tests}], "seconds": seconds, "slow": slow})
+        env = {"GATE_SPLIT": "true", "PLAN_START": "9600", "PLAN_TOOK": "20", "PLAN_ATTEMPT": "1", "GITHUB_RUN_ATTEMPT": "1", "OWN": "9960",
+               "GATE_SAID": json.dumps({"c1": machine(340, 300, 2), "c2": machine(240, 200, 1)})}
+        with mock.patch.dict(os.environ, env):                 # 40 + 300 / 2 = 190 and 240: the second one is the longest
+            self.assertEqual(guard.waited(10_000)[1:3], (20 + 340 + 40, 20 + 240 + 40))
+        for slow in (9, 0.5, 0, -1, "2", None, True, float("nan")):                # nonsense corrects nothing
+            with mock.patch.dict(os.environ, {**env, "GATE_SAID": json.dumps({"c1": machine(340, 300, slow)})}):
+                self.assertEqual(guard.waited(10_000)[2], 20 + 340 + 40, slow)
+
+    def test_one_job_is_corrected_too_and_its_set_up_is_not(self):
+        folder = self.repo / ".git" / "guard"
+        folder.mkdir(exist_ok=True)
+        (folder / "seconds.json").write_text(json.dumps({"total": 300, "verify": 300, "steps": {}, "slow": 1.5}))
+        with mock.patch.dict(os.environ, {"OWN": "9640"}), contextlib.chdir(self.repo):
+            self.assertEqual(guard.waited(10_000)[1:3], (360, 60 + 200))
+
+    def test_the_yardstick(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(guard.slower([]), 1)
+            self.assertEqual(guard.slower([guard.NORMAL * 0.5] * 4), 1)                                  # a quick machine is no reason
+            self.assertEqual(guard.slower([guard.NORMAL * 1.2, guard.NORMAL * 1.8]), 1.5)
+            self.assertEqual(guard.slower([guard.NORMAL * 9]), guard.MOST)
+        with mock.patch.dict(os.environ, {"GUARD_YARD": "1"}):
+            self.assertEqual(len(guard.yardstick()), os.cpu_count())
+            with mock.patch.object(guard, "YARD", "raise SystemExit(1)"):
+                self.assertEqual(guard.yardstick(), [])
+            with mock.patch.object(guard.subprocess, "Popen", side_effect=OSError):
+                self.assertEqual(guard.yardstick(), [])
+
+    def test_the_numbers_for_the_split_are_corrected(self):
+        said = {"c1": json.dumps({"steps": [{"name": "build", "result": "pass", "seconds": 9, "setup": True}, {"name": "unit-1-of-2", "seconds": 200}], "slow": 2}),
+                "c2": json.dumps({"steps": [{"name": "unit-2-of-2", "seconds": 90}, {"name": "app", "seconds": 60}]})}
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo), \
+                mock.patch.dict(os.environ, {"GATE_SPLIT": "true", "GATE_PLAN": "success", "GATE_SAID": json.dumps(said)}):
+            guard.timings({"total": 5, "gate": 5})
+        self.assertIn('"unit" = 190, "app" = 60', out.getvalue())
 
     def test_one_job_runs_each_step_and_says_when_a_split_would_pay(self):
         self.change()
         env = {k: "" for k in ("GATE_PLAN", "GATE_SPLIT")}
-        for seconds, says in ((100, False), (301, True)):
+        for seconds, says in ((100, False), (101, True)):
             (self.repo / ".gate").mkdir(exist_ok=True)
             (self.repo / ".gate/ledger.json").write_text(json.dumps({"unit": {"seconds": 400}, "pages": {"seconds": seconds}}))
             with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo), mock.patch.dict(os.environ):
@@ -1045,12 +1105,17 @@ class Split(Repo):
         self.assertEqual(code, 1)
         self.assertIn("failed: play", out)
 
-    def test_a_queue_at_github_is_a_warning_and_long_work_is_a_failure(self):
-        for work, code, words in ((300, 0, "warning title=gate-time::gate took 21 min (limit 10). Slowest step: waiting for a free machine (1000 s)"),
-                                  (1250, 1, "error title=gate-time::gate took 20 min (limit 20)")):
+    def test_a_queue_at_github_is_no_fault_and_long_work_is_red(self):
+        with mock.patch.dict(os.environ, {"PLAN_START": "8700", "PLAN_TOOK": "10", "PLAN_ATTEMPT": "1", "GITHUB_RUN_ATTEMPT": "1", "OWN": "9800"}), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo), mock.patch.object(guard.time, "time", lambda: 10_000):
+            self.assertEqual(guard.time_job(), 0)
+        self.assertIn("seconds=1300 ", out.getvalue())
+        self.assertIn(" work=210 corrected=210 longest=install", out.getvalue())
+        self.assertNotIn("gate-time", out.getvalue())
+        for work, code in ((1200, 0), (1201, 1)):              # red also when the machine was slow, as before
             with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo):
-                self.assertEqual(guard.over_time(1300, work), code)
-            self.assertIn(words, out.getvalue())
+                self.assertEqual(guard.over_time(work, 200), code)
+            self.assertEqual("over 20 it is red" in out.getvalue(), bool(code))
 
     def test_the_slowest_step_of_another_machine_is_named(self):
         self.change()
@@ -1063,7 +1128,8 @@ class Split(Repo):
                              env={**os.environ, **self.env, "PLAN_START": str(int(time.time()) - 700), "PLAN_ATTEMPT": "1",
                                   "GITHUB_RUN_ATTEMPT": "1", "CODE": "true", "OWN": str(int(time.time()) - 30)})
         self.assertRegex(got.stdout, r"title=gate-seconds::seconds=70\d code=true machine_seconds=\d+ machines=\d")
-        self.assertIn("Slowest step: gate: play (640 s)", got.stdout)
+        self.assertIn("longest=play\n", got.stdout)
+        self.assertNotIn("near the limit", got.stdout)         # 700 s with the wait, and 30 s of work
 
 
 class SplitFlow(unittest.TestCase):
@@ -1154,7 +1220,10 @@ class Install(Repo):
         self.assertEqual(jobs(), ["gate"])
 
     def test_the_number_of_the_rule_is_the_one_of_the_gate(self):
-        self.assertEqual(guard.SPLIT_PAYS, install.gate.SAVES)
+        for name in ("SAVES", "FITS", "HELPS"):
+            self.assertEqual(getattr(guard, name), getattr(install.gate, name))
+        for total, longest in ((600, 299), (600, 300), (231, 130), (231, 131), (230, 100), (100, 50)):
+            self.assertEqual(guard.pays(total, longest), install.gate.pays(total, longest))
 
     def check(self):
         got = subprocess.run([sys.executable, str(HERE / "install.py"), str(self.repo), "--check"],
