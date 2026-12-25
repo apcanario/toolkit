@@ -36,7 +36,6 @@ What stands between this version and version 1.
 - More than the number of things in the demo: a row with four or five tabs.
 - Right to left: the keys turn, and the check of a look reads from right to left, but the instruments and some looks are not tried by a person who reads so.
 - Letters beyond Latin: the typeface files of the looks have only Latin ones.
-- The ten looks of the maintainer's own apps are in the [source](https://github.com/apcanario/toolkit/tree/main/ui/fronts), as examples. They are not offered to take.
 
 ## For the person who builds
 
