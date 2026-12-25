@@ -24,5 +24,13 @@ The seventh train: four finished branches on `main` at `748f7b59`, each with a m
 **Run here, in Chromium 159.0.8154.112**
 - `swap board lib` without "CPU 6x": 1,605 passed, 30 skipped, 2 red. "Room for the words at 1440 px" ran out of time on a busy machine; alone it passed. "The same seed gives the same pixels" (`board-rstr.spec.ts`) is red here on `main` too, 4 of 4: 4 pixels at a round corner differ by 1 of 255.
 - "CPU 6x": 10 of 11 passed, the searches and the views with an instrument. **"A swap of the 12 parts" is not judged:** red in 6 of 6 runs here, and in 4 of 5 on `main`, for this machine stalls by chance. In three rounds in turn the middle change of look took 94 to 118 ms on `main` and 100 to 117 here, corrected. CI must say it.
-- `kit.spec`: 73 passed.
-- The rest is still running; this text gets its results.
+- `kit.spec` 73, the gallery 14, the tests of the front check 213: passed. Front check: 16 looks, 0 faults, 65 known (`main` 75; ten are gone with FIX-E).
+- Units of `ui`, `design`, `template`, `drift`, `release`, `engines`, `tokens`, `lean`, `board`, `narrative`; `ui/check.mjs`, the gallery, `template/carry.py --check`: green.
+
+**Not verified**
+- A change of look under 200 ms at CPU 6x, as said above: read the job `ui`.
+- The WebKit of Playwright: a pull request does not run it. Read the run of `webkit-nightly.yml` on the last commit, first of all `lib-shop` and `lib-learn`, which it has never seen.
+- The rule pack of `verify/`, and the units of `gate`, `guard`, `media`, `workflows`: not run here, nothing in them is changed. The scripts with planted faults: not run again.
+- A real phone, Safari itself, a screen reader.
+
+What stays open: "The seventh train" and the four entries below it in `docs/NEXT.md`.
