@@ -10,11 +10,13 @@ export const say = (el, text) => { if (el && el.textContent !== text) el.textCon
 // ---- the search ----
 const GAP = /[\s\-\u2010-\u2015'\u2019\u00b7.,;:/()]/u;
 // letters that are no letter with an accent for Unicode, and are one for a person who types; the vowel signs of Arabic go
-const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g;
+const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g, PLAIN = /^[\0-\x7f]*$/;
 /** A text in small letters with no accents, and for each letter of it the place in the text that it comes from. `tight`: with no space and no hyphen, so "maegeri" finds "Mae geri". */
 export function fold(text, tight = false) {
   let out = ''; const from = [];
   let at = 0;
+  // most texts have no letter that needs more than this
+  if (PLAIN.test(text)) { for (const letter of String(text)) { if (!tight || !GAP.test(letter)) { out += letter; from.push(at); } at++; } return { out: out.toLowerCase(), from }; }
   for (const letter of String(text)) {
     if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(SIGNS, '').toLowerCase().replace(/[ßøłđıςæœ]/g, x => ALIKE[x])) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
     at += letter.length;
