@@ -1,18 +1,26 @@
 # Next
 
+**The seventh train (2026-12-25, step TRAIN-7):** NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E on TRAIN-6; the entries are below. No release, no tag.
+- **Open, Pedro looks at the pictures and the texts of three rows.** They went in as proposals: he said on 25 December 2026 that he comes back to them, and he may change them.
+  - [ ] LIB-SHOP, tiles and gallery: `docs/plans/lib-shop/contact.jpg`, `sheets.jpg`; to play, `shop.html`.
+  - [ ] LIB-LEARN, the eight reading parts: `docs/plans/lib-learn/sheet.jpg`; to play, `reading.html`. Which look is the weakest, and is the mark of the place clear in each?
+  - [ ] FIX-E, the sizes in 11 looks: `docs/plans/fix-e/`, `minimal.jpg` and `rcl.jpg` first, for these two gave up most.
+- **Which app takes what, after the merge:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
+- A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all `lib-shop` and `lib-learn`, which the WebKit of Playwright has not seen.
+- The page of a standard part has 88.95 kB of 89.5. Each new part costs about 30 bytes there, for its name is in the list of parts on each page.
+
 **The right size of the controls (2026-12-24, step FIX-E):** row E of `docs/plans/ds-0/review.html`; one picture for each look, the numbers and the two reviews: `docs/plans/fix-e/README.md`.
-- Pedro looks at `minimal.jpg` and `rcl.jpg` first: these two looks gave up most.
 - **The rows of a switch** are a third of the tile high in portfolio, rdr, academy and rlx, not 48 px: the mark is small, and the row is even. If Pedro wants 48 px, the tile needs something for the rest.
 - An app does not get the new sizes by itself: portfolio, rcl, rdr, grv, ram, esc, wado, rlx and academy keep their own page. The board of the portfolio is taken again.
 - The markup of grv and academy is the source now, not their old scripts (`docs/plans/s7b/grv.py`, `docs/plans/s8/academy.py`); the ones of rlx, rcl and eightbit are in step.
 - In wado a pill whose word is two times as long still runs over the next one (`ui/front-known.json`).
 - **The speed with the sphere in view** is at its limit of 200 ms at CPU 6x: on one quiet cloud machine 224 ms (rdr), and `main` is over it in some runs too. No limit is raised. A row for it: less work with the sphere in view.
-- **Pedro decides:** the three arches of fantasy (52 x 114) and the three plates of tube (53 x 106) are as large as the choices that this row made smaller; Save of scifi is its whole ring (152 x 152). They are not changed, for he approved their pictures. The list: "The four looks that came with TRAIN-4" in the page of the row.
+- **The large controls of fantasy, tube and scifi stay as they are:** the three arches of fantasy (52 x 114), the three plates of tube (53 x 106), Save of scifi, which is its whole ring (152 x 152). The list: "The four looks that came with TRAIN-4" in the page of the row.
 - After a change of a look: `python3 template/carry.py`, or the test of `template/` is red.
 - Not seen: a real phone, Safari, a screen reader.
 
 **The reading parts of learning (2026-12-25, step LIB-LEARN):** drawer, reader, contents, continue, wide, copy, theme, questions: `ui/lib/README.md`, "The reading parts". No release, no tag.
-- **Pedro looks at `docs/plans/lib-learn/sheet.jpg` before the row goes into `main`:** eight new parts in 15 looks, light and dark. To play on a phone: `docs/plans/lib-learn/reading.html`. Which look is the weakest, and is the mark of the place clear in each?
+- Picture `docs/plans/lib-learn/sheet.jpg`: eight new parts in 15 looks, light and dark. To play on a phone: `docs/plans/lib-learn/reading.html`.
 - Then learning takes them with the lock: `docs/plans/lib-learn/site.md` has the commands and what was tried on a copy.
 - `status.since` of the eight guides is the commit of the branch in which they came. After a squash it names no commit of `main`: write the new one.
 - A new look needs `reader.css` and eight markups, or none of them. The layout of the parts is in `ui/lib/*.css`; the first lines of each `reader.css` are the same in all looks (the signs, the rows, the place of a word), 16 times.
@@ -24,7 +32,7 @@
 - Not seen: a real phone, Safari, Firefox, a screen reader in use.
 
 **Tiles and gallery, the two parts of a shop (2026-12-25, step LIB-SHOP):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-shop/shop.html`. No release, no tag.
-- **Pedro has not seen the two parts yet:** `docs/plans/lib-shop/contact.jpg` (both parts, all looks, day and night) and `sheets.jpg` (all pictures of a thing). He looks before they go into `main`.
+- Pictures: `docs/plans/lib-shop/contact.jpg` (both parts, all looks, day and night) and `sheets.jpg` (all pictures of a thing).
 - To change a drawing: the block "tiles: equal squares" in `extra.css` of the look, then `python3 docs/plans/lib-shop/build.py`, the builds of lib-em, ds-2 and s15, the board, `python3 template/carry.py`, and the front check with `--part tiles,gallery`.
 - After the merge shomen-sports takes them: `python3 <toolkit>/ui/take.py choice sheet tiles gallery --into lib`, then its folder `docs/plans/sport-1/lib/` and `OWN` in `tools/inline-assets.py` can go. `take.py` was tried in an empty folder, not on a copy of the site. What is another there: `data-changing` of the gallery stays until the file is there (before: 0.6 s at most), and Escape says `preventDefault()`.
 - `core.js` does not look at a part again when `aria-expanded` changes: an app that writes the open tile calls `sync(el)`. One word in `STATE` would end it; `core.js` was in the hands of another step.
@@ -41,7 +49,7 @@
 - **Left as it is:** two fingers up or down on a place with `pan-y` alone, and a scroll of the page that ends while it moves, take the next tap. The first scrolls nothing in Chromium; if Safari scrolls there is not known, so the library holds at the most its first px, when that goes to the side.
 - **Still open, rare:** one finger on a place with `pinch-zoom` and the other on one without still take a tap. And an app that writes `touch-action: pan-y` on an inline element or a table row, where the browser does not read it, loses the zoom there.
 - `node docs/plans/note-tap/equal.mjs` plays the same random touches to the old and the new file: after a change of `noThrow()` run it again with the commit from before it.
-- The page of a standard part has 89.43 kB of 89.5. `core.js` counts three times there, so one line in it costs three.
+- `core.js` counts three times in the page of a standard part, so one line in it costs three.
 - Not seen: a real phone, Safari, Firefox.
 
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
@@ -57,7 +65,7 @@
 - The portfolio takes the board and the documentation again; an app that has `edit-list` (ram, its item 40), `picked-card`, `trail-reader`, `filter-rail`, `find-all` or `sheet` takes those files again.
 - **Live tiles for 17 parts of the documentation** (select, search, danger, checkbox, radio, link, alert, table, bands, breath ring, scenes, edit list, fit, grouped list, hidden controls, long press, tick row). Large: the first eight stand in the group "Form", and `stage()` of `ui/docs/build.py` knows only the grid and the instruments; they also need `plain.css` of each look in `looks/`, and the test of all looks grows by eight pages. The other nine stand on no board at all: they need a tile first.
 - **A finger at the edge of an instrument's tile** (13 of them): the first stroke stays in the list of the tile, and at its end the page goes on. A free margin for the thumb is a change of the layout in 15 looks, so Pedro decides it.
-- **The page of a standard part is at its limit** (`lib-docs.spec.ts`, "the weight of a page"): 89.46 kB of 89.5 with this step, before it 89.16, and 89.47 since TRAIN-6. The next line in `board.js` or `core.js` makes it red: do the row below first, and do not move the limit.
+- **The page of a standard part is at its limit** (`lib-docs.spec.ts`, "the weight of a page"): 89.46 kB of 89.5 with this step, before it 89.16, and 89.47 since TRAIN-6 (88.95 since TRAIN-7). The next line in `board.js` or `core.js` makes it red: do the row below first, and do not move the limit.
 - **The scripts go out with their comments** (170 kB, 135 without) and in one piece (115 kB with gzip). To take comments out of JavaScript safely needs a real parser, and the build is Python with no Node: a plain search breaks on a text or a pattern with `//` in it. The cut in two belongs to the same row.
 - In a dark tile only the date has the dark signs of the browser. The list of a select and the scroll bars follow the page; by day all follow the tile now.
 - Danger and the picked card answer a tap with nothing on the board: left so, as the list says.
