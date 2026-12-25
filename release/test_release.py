@@ -49,6 +49,9 @@ class Repo(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
 
+    def put_bytes(self, name, text):
+        (self.root / name).write_bytes(text.encode("utf-8"))
+
     def read(self, name):
         return (self.root / name).read_text(encoding="utf-8")
 
@@ -281,6 +284,31 @@ class Open(Repo):
             self.assertEqual(json.loads((calls / "body").read_text())["head"], "release/v0.2.0")
             self.assertIn("export the day", json.loads((calls / "body").read_text())["body"])
         self.assertNotIn("v0.3.0", git("ls-remote", "origin"))
+
+    def test_the_line_ends_of_each_file_stay_after_open(self):
+        git, _ = self.origin("cat > /dev/null\necho https://example.invalid/pull/1\n")
+        crlf = lambda name: self.put_bytes(name, self.read(name).replace("\n", "\r\n"))
+        self.put("android/app/build.gradle", GRADLE)
+        for name in ("docs/CHANGELOG.md", "package.json", "android/app/build.gradle"):
+            crlf(name)
+        git("add", "-A"); git("commit", "-qm", "CRLF"); git("push", "-q", "origin", "main")
+        old = (self.root / "docs/CHANGELOG.md").read_bytes()
+        self.run_it("open", "--version", "0.2.0", "--date", "2026-12-22")
+        new = (self.root / "docs/CHANGELOG.md").read_bytes()
+        self.assertEqual(new, old.replace(b"## [Unreleased]\r\n", b"## [Unreleased]\r\n\r\n## [0.2.0] - 2026-12-22\r\n"))
+        for name in ("package.json", "android/app/build.gradle"):
+            data = (self.root / name).read_bytes()
+            self.assertIn(b"0.2.0", data)
+            self.assertEqual(data.count(b"\n"), data.count(b"\r\n"), name)
+        for name in ("docs/NEXT.md", "fastlane/metadata/android/en-US/changelogs/4.txt"):      # LF before, or new
+            self.assertNotIn(b"\r", (self.root / name).read_bytes(), name)
+        self.assertEqual(git("show", "--numstat", "--format=", "HEAD", "--", "docs/CHANGELOG.md").split()[:2], ["2", "0"])
+
+    def test_convert_keeps_the_line_ends(self):
+        self.put_bytes("docs/CHANGELOG.md", "# Changelog\r\n\r\n## 0.1.0\r\n- Old.\r\n")
+        self.run_it("convert")
+        self.assertEqual((self.root / "docs/CHANGELOG.md").read_bytes(),
+                         b"# Changelog\r\n\r\n## [Unreleased]\r\n\r\n## 0.1.0\r\n- Old.\r\n")
 
     def test_a_real_run_makes_one_branch_and_one_pull_request(self):
         git, calls = self.origin('echo "$@" >> "{calls}/args"\ncat >> "{calls}/body"\necho https://example.invalid/pull/1\n')
