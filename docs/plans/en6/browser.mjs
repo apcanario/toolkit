@@ -1,4 +1,4 @@
-// Step EN6 in a real Chromium: what a fake of IndexedDB cannot prove. Three tabs, a slow upgrade, and the reason of the browser.
+// Step EN6 in a real Chromium: what a fake of IndexedDB cannot prove. Three tabs, what is only slow, and the reason of the browser.
 //   node docs/plans/en6/browser.mjs [another storage.js]     exit 1 when something is not as it should be. About 12 seconds: one tab must hear nothing for 4 seconds
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -50,6 +50,20 @@ await Promise.all([
     await two.waitForFunction(async () => { const ask = indexedDB.open('mine'); return new Promise(go => { ask.onsuccess = () => { ask.result.close(); go(false); }; setTimeout(go, 300, true); }); }); // the upgrade runs: a second open waits
     is('a tab behind an upgrade that is only slow (named in the guide)', await open(two, 2), /blocked/);
     is('the slow upgrade itself', await slow, /version 2/);
+  }),
+  scene(async ({ tab, open }) => {
+    const [one, two] = [await tab(), await tab()];
+    await open(one, 1);
+    await one.evaluate(() => {
+      window.s.db.onversionchange = () => window.s.close();
+      window.s.run('rows', 'readwrite', tx => { const rows = tx.objectStore('rows'), till = performance.now() + 6000, on = () => { if (performance.now() < till) rows.get('a').onsuccess = on; }; on(); });
+    });
+    is('the old tab lets go, but only after a write of 6 seconds (named in the guide)', await open(two, 2), /blocked/);
+  }),
+  scene(async ({ tab, open }) => {
+    const [one, two, three] = [await tab(), await tab(), await tab()];
+    await open(one, 1); await open(two, 2);
+    is('old code opens the stored version behind a blocked upgrade (named in the guide)', await open(three, 1), /^waits$/);
   }),
   scene(async ({ tab, open, run }) => {
     const one = await tab();

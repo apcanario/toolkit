@@ -17,7 +17,7 @@ const finished = (tx) => new Promise((resolve, reject) => {
   tx.onabort = () => reject(tx.error ?? new Error('transaction aborted')); // not at `error`: the transaction has its reason only when it is over
 });
 
-const WAIT = 2000; // ms between two looks at an open that hears nothing; the second one decides
+const WAIT = 2000; // ms between two looks at an open that needs an upgrade and hears nothing; the second one decides
 
 /** @typedef {{ version: number, stores: Record<string, [IDBValidKey, any][]> }} Copy */
 
@@ -39,7 +39,8 @@ export function openDb(name, version, upgrade, idb = globalThis.indexedDB) {
     req.onsuccess = () => { calm(); if (over) req.result.close(); else resolve(work(req.result)); }; // given up: nobody has this connection, and it would block the next version
     req.onerror = () => { calm(); reject(req.error); };
     req.onblocked = blocked;
-    // An open that stands behind the blocked upgrade of another tab hears nothing. The version that is stored tells it from a slow phone.
+    // An open that stands behind the blocked upgrade of another tab hears nothing. What the browser says does not tell it from a slow one, so each open that
+    // needs an upgrade must start it in this time. An open of the version that is stored may take as long as it takes.
     if (idb.databases) watch = setInterval(async () => {
       const there = (await idb.databases().catch(() => [])).find((d) => d.name === name);
       if (watch && (there?.version ?? version) < version && ++waits > 1) blocked();

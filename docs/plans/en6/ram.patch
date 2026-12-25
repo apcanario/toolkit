@@ -3,7 +3,7 @@ ram (apcanario/ram, backlog item 33) on the engine storage of step EN6: a proof,
     python3 <toolkit>/ui/take.py --engines storage --into www/engines         from main of the toolkit: storage.js, LICENSE, lock.json
     git apply --index <toolkit>/docs/plans/en6/ram.patch                      the rest: the test reads the lock, one comment, and docs/plans/ram-1/engines/ goes
     npm run check && npm run data && npm run data -- plant                    164 tests; 31 scenes equal, 17 of them with the two codes on one database; 25 faults found
-The engine differs from the copy of ram in one line, for the strict type check of the toolkit: `there?.version ?? version`. Its interface test has one case more than the one of ram.
+The engine differs from the copy of ram in one line of code, for the strict type check of the toolkit: `there?.version ?? version`, and in two comments. Its interface test has one test more than the one of ram, and more cases in the test of the blocked upgrade.
 Not in this patch: docs/PROCESS.md, "The engine (same row)", still names the old source. In .agent/gate.toml the line of docs/plans/ram-1/engines/ starts nothing any more; that file is guarded, so it goes only with Pedro's yes.
 The session writes the changelog, item 33 and the version of ram; they are not in this patch.
 

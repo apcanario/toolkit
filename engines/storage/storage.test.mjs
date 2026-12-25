@@ -94,14 +94,29 @@ each(import.meta.url, ({ test, load }) => {
     const later = await openDb('mine', 3, () => {}, idb);
     assert.deepEqual((await all(later)).stores, START.stores); later.close();
   });
-  test('an open behind the blocked upgrade of another tab fails too; a slow one, and one that runs its own upgrade, do not', async t => {
+  test('an open behind the blocked upgrade of another tab fails too; one of the version that is there, and one that runs its own upgrade, do not', async t => {
     t.mock.timers.enable({ apis: ['setInterval'] });
     const { openDb } = await load(t, {}), look = async (times = 1) => { for (let i = 0; i < times; i++) { t.mock.timers.tick(2000); await new Promise(go => setImmediate(go)); } };
     // a browser that never answers the open; `stored` is the version that it says is on the disk
     const never = stored => { const q = /** @type {any} */ ({}), at = { q, said: '' }; openDb('mine', 3, () => {}, /** @type {any} */ ({ open: () => q, databases: async () => [{ name: 'mine', version: stored }] })).catch(e => { at.said = e.message; }); return at; };
-    const behind = never(2), slow = never(3), own = never(2); own.q.onupgradeneeded({ oldVersion: 2 });
+    const behind = never(2), there = never(3), own = never(2); own.q.onupgradeneeded({ oldVersion: 2 });
     await look(); assert.equal(behind.said, '', 'one look does not decide');
-    await look(4); assert.match(behind.said, /blocked/); assert.equal(slow.said, '', 'the version is there: the phone is only slow'); assert.equal(own.said, '', 'its own upgrade runs');
+    await look(4); assert.match(behind.said, /blocked/); assert.equal(there.said, '', 'the version is there: no upgrade must begin'); assert.equal(own.said, '', 'its own upgrade runs');
+  });
+  test('an open that has its answer looks no more, and a browser that does not say its versions does not stop one', async t => {
+    t.mock.timers.enable({ apis: ['setInterval'] });
+    const { openDb } = await load(t, {}), turn = () => new Promise(go => setImmediate(go));
+    const begin = databases => { const at = { q: /** @type {any} */ ({ result: { close: () => { at.closed = true; } } }), looks: 0, said: '', closed: false }; openDb('mine', 3, () => {}, /** @type {any} */ ({ open: () => at.q, databases: () => { at.looks++; return databases(); } })).then(() => { at.said = 'open'; }, e => { at.said = e.message; }); return at; };
+    const refused = begin(async () => { throw new Error('no list here'); });
+    for (let i = 0; i < 4; i++) { t.mock.timers.tick(2000); await turn(); }
+    assert.equal(refused.looks, 4); assert.equal(refused.said, '', 'no list is no reason to give up');
+    refused.q.onsuccess(); await turn(); t.mock.timers.tick(6000); await turn();
+    assert.equal(refused.said, 'open'); assert.equal(refused.looks, 4, 'it has its answer, so nobody asks again');
+    let tell = _ => {}; const late = begin(() => new Promise(go => { tell = go; }));
+    t.mock.timers.tick(2000); const first = tell; t.mock.timers.tick(2000); const second = tell;
+    late.q.onupgradeneeded({ oldVersion: 2 }); for (const say of [first, second]) say([{ name: 'mine', version: 2 }]);
+    await turn(); assert.equal(late.said, '', 'the upgrade began while the browser looked: the look counts no more');
+    late.q.onsuccess(); await turn(); assert.deepEqual([late.said, late.closed], ['open', false]);
   });
   test('stores of key and value: put over a key, delete one, read all', async t => {
     const { s, done } = await open(t), os = tx => tx.objectStore('meta');

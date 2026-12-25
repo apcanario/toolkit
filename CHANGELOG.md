@@ -3,14 +3,14 @@
 ## 2026-12-25 — Step EN6: the storage engine gets what ram changed in its copy (no version)
 Backlog item 33 of ram has the list. No name and no argument has changed: `interface` stays 1, and no stored data changes its form.
 - **An open that was given up closes its connection** when it comes after all. Before, nobody had that connection, and it blocked the next version.
-- **An open behind the blocked upgrade of another tab fails after 4 seconds.** Before, it waited until the old tab closed, with no message.
+- **An open behind the blocked upgrade of another tab fails after 4 seconds**, when it wants a later version than the stored one. Before, it waited until the old tab closed, with no message. An open of the stored version still waits.
 - **`run` fails with the reason of the browser** (`QuotaExceededError`, `ConstraintError`), not with "transaction aborted" or the `AbortError` that came of it.
 - The interface file says that an app must let go in `db.onversionchange`, or a later version is blocked. The engine does not do it: ram does it in its own store.
 - **When an app takes the new version**, three things are different without a change in the app:
-  - A tab that opens while another tab runs an upgrade of more than 4 seconds gets "database blocked by another tab". Before, it waited and then opened. The browser says the same in both cases, so the engine cannot tell them apart. The tab that runs the upgrade waits for it to the end.
+  - An open that needs an upgrade fails with "database blocked by another tab" when that upgrade has not begun after about 4 seconds, also when nothing is blocked: another tab has a long upgrade, or lets go only after a long write, or the browser is slow. Before, it waited and then opened. The browser says the same in all these cases, so the engine cannot tell them apart. An upgrade that has begun may take as long as it takes.
   - The name and the message of an error from `run` can be another one. An app that reads "transaction aborted" there must look.
   - When the app stops the error of a request with `preventDefault()`, `run` succeeds, for the browser writes the rest. Before, `run` failed, and the rest was written all the same.
-- One new test and three new lines in two old ones; `docs/plans/en6/faults.mjs`: eight planted faults, each found for its reason. `docs/plans/en6/browser.mjs`: tabs, a slow upgrade and the reasons in a real Chromium.
+- Two new tests and three new lines in two old ones; `docs/plans/en6/faults.mjs`: eleven planted faults, each found for its reason. `docs/plans/en6/browser.mjs`: tabs, what is only slow, and the reasons in a real Chromium.
 - The template has the new file (`template/carry.py`). `docs/plans/en6/ram.patch`: how ram takes the engine with the lock.
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
