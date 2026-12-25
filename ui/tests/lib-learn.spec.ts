@@ -232,6 +232,16 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'button'); await end(); await expect(button).toHaveText('Copied'); await page.evaluate(() => { const b = (window as any).one('button'); b.replaceWith(Object.assign(document.createElement('button'), { textContent: 'New' })); (window as any).one('button').dataset.el = 'button'; }); await page.clock.runFor(1700); await expect(button).toHaveText('New');
   });
 
+  test('copy: a clipboard that never answers takes a new tap after eight seconds', async ({ page }) => {
+    await page.addInitScript(() => { const w = window as any; w.copied = []; w.ends = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t: string) => new Promise<void>(ok => { w.copied.push(t); w.ends.push(ok); }) } }); });
+    await page.clock.install(); await open(page, bare('copy'), shadow); const tries = () => page.evaluate(() => (window as any).copied.length), end = (i: number) => page.evaluate(i => (window as any).ends[i](), i);
+    await press(page, 'button'); await page.clock.runFor(7000); await press(page, 'button'); expect(await tries(), 'a question of the browser can be open').toBe(1);
+    await page.clock.runFor(1100); await press(page, 'button'); expect(await tries()).toBe(2);
+    await end(1); await expect(page.locator('button')).toHaveText('Copied'); await page.clock.runFor(1700); await expect(page.locator('button')).toHaveText('Copy prompt');
+    // the time of a try that was answered ends nothing of the next one
+    await press(page, 'button'); await page.clock.runFor(5600); await end(2); await expect(page.locator('button')).toHaveText('Copied'); await page.clock.runFor(1700); await press(page, 'button'); await page.clock.runFor(1500); await press(page, 'button'); expect(await tries()).toBe(4);
+  });
+
   test('copy: when the browser refuses, the text is selected and the button says so for eight seconds', async ({ page }) => {
     await clipboard(page, true); await page.clock.install(); await open(page, bare('copy'), shadow); await press(page, 'button');
     await expect(page.locator('button')).toHaveText('Selected: copy it by hand'); await expect(page.locator('button')).toHaveAttribute('data-state', 'refused');
