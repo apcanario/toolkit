@@ -2,7 +2,8 @@
 
 ## 2026-12-25 — Step TRAIN-6: a note does not take the tap of a finger that is down beside it (no version)
 - **Toast:** a note that slides in under a finger, or under a mouse button, took the end of its tap, so the button under it heard nothing. Now the note lets such a finger through until its click (`pointer-events` on the note, at the most 0.4 s after the finger goes up). A look needs no change. An app takes `toast.js` again. With `data-controlled` the app shows the note itself, and nothing is different.
-- The comments at the head of `toast`, `slider`, `field`, `checkbox`, `table` and `search` are shorter, for the contracts say the same: the page of a standard part weighs 89.4 kB.
+- **Documentation:** no "ResizeObserver loop" in Safari when the style sheet of an example comes late. `ui/docs/try.js` measured inside the callback, and there the measure itself gives the example its height. It was so since DS-3. The portfolio takes the documentation again.
+- The comments at the head of `toast`, `slider`, `field`, `checkbox`, `table` and `search` are shorter, for the contracts say the same: the page of a standard part weighs 89.47 kB.
 
 ## 2026-12-25 — Step DOCS-FIX: faults that the documentation and the showcase found (no version)
 - **Picked card and trail reader:** a finger on them scrolls the page, at once when they have nothing to scroll, else at the end of their own text. `overscroll-behavior: contain` held the page.

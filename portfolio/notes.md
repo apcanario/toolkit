@@ -376,6 +376,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TRAIN-6: a note that took a tap
 - **Changed:** `ui/lib/toast.js`: a finger that is down beside an open note goes through it until its click.
 - **Decision:** the note is left out for that one tap. Lost: a test that waits until the note stands still, for a person does not wait; and a note that takes no finger while it slides, for a finger can go down in the slide and up after it.
-- **Numbers:** in a window 340 px high the tap was lost each time, with a mouse and with a touch; now it is heard. The page of a standard part: 89.39 kB, limit 89.5.
-- **Went wrong:** a test in WebKit was red now and then for days and was taken for chance. Only when its message named the events did it say what happened. How the note came over that button in a high window is still not known.
+- **Numbers:** in a window 340 px high the tap was lost each time, with a mouse and with a touch; now it is heard. The page of a standard part: 89.47 kB, limit 89.5.
+- **Went wrong:** a test in WebKit was red now and then for days and was taken for chance. Only when its message named the events did it say what happened. How the note came over that button in a high window is still not known. A second one, "ResizeObserver loop" in the documentation, was in `main` since the site was made; a sheet that comes late on purpose shows it each time. The first recorder for it measured inside the callback too, and so made the fault that it looked for.
 - **Picture:** none, nothing on the screen is different.
