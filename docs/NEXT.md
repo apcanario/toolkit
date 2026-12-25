@@ -1,5 +1,11 @@
 # Next
 
+**The storage engine has the changes of ram (2026-12-25, step EN6):** `engines/storage/`, from item 33 of the backlog of ram. No release, no tag.
+- ram, after the merge, from `main`: `docs/plans/en6/ram.patch`, its first lines say how. Its old copy must be deleted first: `take.py` does not write over a file with no lock.
+- Open: an open that needs an upgrade gets the message of a blocked one when the upgrade has not begun after about 4 seconds, also when nothing is blocked (a long upgrade or a long write in another tab, a slow phone). How long that takes on an old phone is not measured. When it happens: the app opens again after the message, or the engine gets a longer time (`WAIT`).
+- Open: an open of the stored version behind a blocked upgrade still waits with no message, for example old code out of a cache. ram's own copy does the same.
+- Not seen: a real phone, a phone with no room left, Safari, Firefox.
+
 **The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. The first run in WebKit (51714190762) was red, and four commits repair it: the end of `docs/plans/lib-swipe/notes.md`. A pull request runs no WebKit now: read the run of `webkit-nightly.yml` on the last commit of the branch.
 
 **A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
@@ -244,7 +250,7 @@
 
 **The storage engine (2026-12-24, step EN3):** `engines/storage/`, from ram at `95a79eb`. No release, no tag.
 - The template offers it (`copier.yml`, a line in `src/main.ts.jinja`).
-- ram, after the merge, from `main`: `python3 ui/take.py --engines storage --into <ram>/www/engines`. The module is the same byte for byte; only `lock.json` is new. Its test that compares the copy with `docs/plans/ram-1/engines/` can then go.
+- ram takes it after step EN6, at the top of this file.
 - groovebox and rstr keep their own storage (`docs/plans/2026-12-23-stacks.md`, part 3).
 - Not seen: a real phone, a phone with no room left.
 

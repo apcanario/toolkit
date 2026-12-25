@@ -349,3 +349,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** marks under a name in each picture of the garden at 390 px: 5.4 to 8 before, 0 now, with 8 names in both (1800 pictures, four looks). The old and the new files of radar and bloom without the option: 1403 lines of log, equal (`docs/plans/lib-swipe/equal.mjs`). Taps after a quick stroke in parts that the app draws: 0 of 8 before, 8 of 8 now.
 - **Went wrong:** the first form of the names let the name of what is chosen stand up to 79 px away, and in 29 of 54 choices it was nearer to another mark; a reviewer who did not build it saw that, and that it blinked up to three times on its way. The same reviewer found the days of the thread broken on the documentation, which no test had looked at. A test of the sphere was red by chance for days: it stroked a ball that was never drawn, and the browser went back a page.
 - **Picture:** `docs/plans/lib-swipe/names.jpg`
+
+## 2026-12-25
+
+### EN6: the storage engine learns from the app that it came from
+- **Changed:** `engines/storage/` has the four changes that ram made in its own copy: a connection that nobody has is closed, a third tab gets its message, and an error has the reason of the browser. No change in `ui/`.
+- **Decision:** the code of ram comes in as it is, but for one line that the strict type check refused. Lost: a longer time before the message for a third tab; a person would look at an empty page for that long.
+- **Numbers:** eleven planted faults, each found for its reason (`docs/plans/en6/faults.mjs`). In a real Chromium seven of twelve questions have another answer than on the old file (`docs/plans/en6/browser.mjs`). ram on the new file: 31 scenes of its data equal, 25 planted faults found (`docs/plans/en6/ram.patch`).
+- **Went wrong:** the real browser showed a price that the list of ram did not name: an open that is only slow to begin its upgrade, more than 4 seconds, now gets the message of a blocked one. A fresh reader found two more ways to it than the maker had named. The browser says the same in all cases. It is named in the interface file and not repaired.
+- **Picture:** none: an engine has no look.
