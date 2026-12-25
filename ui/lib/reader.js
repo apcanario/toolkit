@@ -8,6 +8,7 @@ import { all, define, isSeen, named, partOf, send, set, sync, write } from './co
 
 const PART = 'reader', STEP = '[data-el="step"]';
 const drawn = new WeakMap(); // reader -> the place, the whole and the count that it shows: what a link opened after the last step stays open until one of them changes
+let hand = false; // the last press was of a finger or a mouse: Space scrolls the page then, and does not open the list
 // a pager in the text has steps too: those of this reader stand in no other part
 const stepsOf = el => all(el, STEP).filter(step => step.parentElement.closest('[data-part]') === el), isWhole = el => el.hasAttribute('data-whole');
 const stepOf = (el, target) => stepsOf(el).find(step => step.contains(target));
@@ -50,7 +51,7 @@ function turnWhole(el, on) {
   shut(el);
   sync(el);
   // the button can stand in the list that is closed now: then the way into the list has the focus
-  if (lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
+  if (!hand && lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
   if (!on || +el.dataset.at > 1) head(el);
   return true;
 }
@@ -83,6 +84,8 @@ define(PART, {
     if (drawn.get(el) !== now) { drawn.set(el, now); el.toggleAttribute('data-end', whole || at === count); }
   },
   on: {
+    pointerdown() { hand = true; },
+    keydown() { hand = false; },
     click(e, root) {
       // a tap beside the open list closes it
       for (const menu of all(root, `[data-part="${PART}"] [data-el="menu"][open]`)) if (!menu.contains(e.target) && !menu.closest('[hidden]')) menu.open = false;

@@ -167,6 +167,13 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'summary'); await press(page, 'nav a >> nth=2'); expect(await at(page)).toBe('The city');
   });
 
+  test('reader: after a finger or a mouse on the button of the whole, Space scrolls the page and does not open the list again; after a key it opens it', async ({ page }) => {
+    await open(page, `${bare('reader')}<p style="height: 3000px">After</p>`, shadow); const list = page.locator('[data-el="menu"]');
+    await page.locator('summary').click(); await page.locator('[data-el="whole"]').click(); await expect(list).not.toHaveAttribute('open'); expect(await at(page)).not.toContain('Step 1');
+    await page.keyboard.press('Space'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100); await expect(list).not.toHaveAttribute('open');
+    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page)).toContain('Step 1'); await page.keyboard.press('Space'); await expect(list).toHaveAttribute('open');
+  });
+
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
     await open(page, bare('contents'), shadow, '[data-el="pane"] { height: 80px; overflow: auto; position: absolute; top: 0 } h3 { margin: 0 } p { height: 200px; margin: 0 }');
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);

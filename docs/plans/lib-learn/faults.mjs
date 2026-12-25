@@ -46,7 +46,7 @@ export const FAULTS = [
   { name: 'the steps of a pager are steps of the text', file: 'reader.js', from: ".filter(step => step.parentElement.closest('[data-part]') === el)", to: '', test: 'a pager in the text' },
   { name: 'the first step is out of view under what stands over it', file: 'reader.js', from: ': innerHeight)) (named', to: ': 1e9)) (named', test: 'a pager in the text' },
   { name: 'the focus goes to the heading of the step before', file: 'reader.js', from: 'shut(el); follow(el, step); }', to: 'shut(el); follow(el, stepsOf(el)[+el.dataset.at - 1]); }', test: 'in the whole text' },
-  { name: 'the button of the whole loses the focus', file: 'reader.js', from: "if (lost(el)) named(el, 'menu')", to: "if (false) named(el, 'menu')", test: 'in the whole text' },
+  { name: 'the button of the whole loses the focus', file: 'reader.js', from: "if (!hand && lost(el)) named(el, 'menu')", to: "if (false) named(el, 'menu')", test: 'in the whole text' },
   { name: 'a text that comes later is not followed', file: 'contents.js', from: '{ capture: true, passive: true }', to: '{ passive: true }', test: 'comes later' },
   { name: 'a place with an accent is not found', file: 'contents.js', from: '?? root.getElementById(decodeURIComponent(name))', to: '', test: 'comes later' },
   { name: 'the frame stays a stop for the keyboard', file: 'wide.js', from: "else if (!more && stops.delete(el)) el.removeAttribute('tabindex');", to: '', test: 'on which side' },
