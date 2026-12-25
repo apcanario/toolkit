@@ -417,6 +417,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the lower field of minimal did not fit its tile in Safari, up to 11 px, and no check in Chromium could see it: only WebKit counts the empty part of a line of letters.
 - **Picture:** none of its own: `docs/plans/lib-shop/contact.jpg`, `docs/plans/lib-learn/sheet.jpg`, `docs/plans/fix-e/minimal.jpg`.
 
+### GATE-5: five minutes for the check of an app
+- **Changed:** no part of the library. The check of a pull request has a limit of 5 minutes in each app, and the drift page shows the time of each one.
+- **Decision:** above the limit is a fault to repair, and the check stays green. Lost: red, which would hold the repair too, and which one clears fastest by taking a test out. The time is corrected by a fixed piece of work on the same machine. Lost: the time as it is, for GitHub's machines differ by up to 1.9 times, and a correction of the whole time, for a download does not get slower with the processor.
+- **Numbers:** before, in the night of 25 December 2026: fnt 2 minutes, ram 3, rdr 4, groovebox 7 to 8, wado-ryu 7 to 9, rstr 9 to 10 (`docs/plans/gate-5/README.md`). The toolkit's own check: 16 minutes before, 11 after (longest job 921 and 646 seconds, runs 51701636665 and 51707810929); 9 were expected. GitHub gives machines of at least five kinds: the same work in JavaScript took 2.2 seconds on the quickest and 4.6 on the slowest, and the yardstick 0.37 and 0.68 (`docs/plans/gate-5/README.md`).
+- **Went wrong:** the first plan corrected the set-up too, took the middle of five runs, in which three small changes hide a long check, and gave the roll-out in an order that would have put the slowest app on one machine. A fresh reviewer found all three. The old rule for more machines could not meet the new limit: two halves of 250 seconds had to stay on one. A second reader found that a server which the tests leave running made the machine look 1.78 times slower, so a slow check could call itself quick; the quicker of two times counts now.
+- **Picture:** none.
+
 ### LIB-KEYS: five quiet faults
 - **Changed:** `edit-list.js`, `core.js`, `touch-pad.js`, `meter.js`, `finder.js`: a held key, the way back of the browser, a pad that goes away under a finger, the level that a screen reader finds, one `scroller()`.
 - **Decision:** the way back is repaired in `core.js` for each part, not in the slider and the dial alone, for the touch pad had the fault too. The reset of a form went there with it. Lost: a `ResizeObserver` for a pad that goes away, for it says nothing when the pad goes in the task of the touch.

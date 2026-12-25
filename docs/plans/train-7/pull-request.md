@@ -11,6 +11,8 @@ The seventh train: four finished branches on `main` at `748f7b59`, each with a m
 
 **No protected file is changed.** No release, no tag. The records of all branches are kept. LIB-SHOP and LIB-LEARN had both changed the front check, its test, the table of access and the guide page: both changes are in, and the front check knows 40 parts. The built pages, the tables and the template are built again. What LIB-SWIPE has of the sphere, the radar and the bloom was in `main` with the same code.
 
+**`main` with v0.31.0 (GATE-5, `870d1453`) is in.** Only the three record files had a conflict; both texts are kept. No file under `ui/`, `tokens/`, `design/`, `engines/` or `verify/` is another one than at `bfb6fd74`, which the Safari run tested.
+
 **Made here: the weight of a page.** After the merges the page of a standard part had 89.56 kB, limit 89.5: ten more names in the list of parts. Each page script had the sentences of all 15 looks in its data since DS-3, and no code read them; they stand on the page Foundations. They are out (`ui/docs/build.py`): 88.95 kB, `main` 89.47. The limit is as it was.
 
 **Made here: the example of `continue`.** `lib-learn`, "the examples of the guides", was red one time in CI, and the test was right. After a tap the address is new at once, and `hashchange` comes later: who left in between lost the last page (10 of 80 runs), and who came in by a link to a unit was never kept. The example writes at `pagehide` and when it opens too: 0 of 200. Two checks more in the test, two planted faults.
