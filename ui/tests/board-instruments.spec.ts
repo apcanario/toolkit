@@ -842,3 +842,19 @@ test('the cross of find-all takes a tap 40 px from the end of the field, in each
   }
   expect(bad).toEqual([]);
 });
+
+test.describe('a phone', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  for (const part of ['radar', 'bloom']) test(`${part} on the board: a swipe that begins on it scrolls the page, and a tap still acts`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'only Chromium takes real touches from a test');
+    await page.goto(`${FILE}?theme=wado&mode=light`); await see(page, part);
+    const at = () => page.evaluate(part => { const own = [...document.querySelector('#played')!.shadowRoot!.children].map(item => item.firstElementChild?.shadowRoot?.querySelector(`[data-part="${part}"]`)).find(Boolean)!, r = own.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height * 0.93, high: r.height, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
+    await expect.poll(async () => (await at()).high).toBeGreaterThan(100); await drawnAfter(page, 300);
+    const from = await at(), cdp = await page.context().newCDPSession(page), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
+    await send('touchStart', from.y); for (let i = 1; i <= 8; i++) { await send('touchMove', from.y - 20 * i); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');
+    await expect.poll(async () => (await at()).scroll).toBeGreaterThan(from.scroll + 80);
+    expect((await at()).state, 'the swipe did nothing else').toBe(from.state);
+    await drawnAfter(page, 300); const now = await at();
+    await page.touchscreen.tap(now.x, now.y); await expect.poll(async () => (await at()).state).not.toBe(from.state);
+  });
+});
