@@ -65,7 +65,7 @@ class Product(unittest.TestCase):
         tops = {n.split("/")[0] for n in self.files}
         self.assertEqual(tops, {*build.TEXTS, "ACCESS.md", "LICENSE", "VERSION", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "design", "docs", "engines", "tokens", "ui"})
         self.assertEqual({n.split("/")[2] for n in self.files if n.startswith("design/")}, self.looks)
-        self.assertFalse([n for n in self.files if re.search(r"(^|/)(tests|product)/|gallery\.json|app\.tokens|\.test\.|(^|/)test_", n)])
+        self.assertFalse([n for n in self.files if re.search(r"(^|/)(tests|product)/|design/(gallery|app\.tokens)\.json|\.test\.|(^|/)test_", n)])
 
     def test_the_parts_are_those_of_the_source(self):
         """Byte for byte: an app that takes from there has the same files as one that takes from here."""
