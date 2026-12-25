@@ -1,5 +1,23 @@
 # Next
 
+**The eighth train (2026-12-25, step TRAIN-8):** the class of weak waits, LIB-KEYS and TOOLS-1 on `main` with TRAIN-7; the entries are below. No release, no tag.
+- **A test that looks or touches after a change waits with `drawnAfter()`**, not with `waitForTimeout()`. In the middle of a motion, in a stroke and in a hold the time itself is right.
+- After new tests: `cd ui && npx playwright test -c late.config.ts <file> --project chromium`. Red with late frames and right all the same, for they ask for a speed or a time: the ball that turns, runs on and stands, the swap of 1.8 s, how often the meter is written.
+- **Which app takes what, after the merge:** the two entries below.
+
+**Five quiet faults of the library (step LIB-KEYS):** `docs/plans/lib-keys/README.md`. No release, no tag.
+- An app that has `edit-list`, `slider`, `checkbox`, `search`, `dial`, `touch-pad`, `meter`, `glossary` or `picture-dictionary` takes them again, with `core.js`.
+- The guides of slider, dial and meter are corrected in TRAIN-8, facts only.
+- The page of a standard part: 89.12 kB of 89.5.
+- Not seen: Safari, Firefox, a Mac, a real phone, a screen reader. Read the run of `webkit-nightly.yml`.
+
+**Four faults of engines and tools (2026-12-25, step TOOLS-1):** `docs/plans/tools-1/README.md`. No release, no tag.
+- An app that has `wake-lock` takes it again; a repo that has `scripts/release/release.py` takes that again.
+- Open: a state of a capture that never ends is not stopped. Playwright limits a click, not an `evaluate`.
+- Open: a repair of the states file makes the whole capture new, also the states that were good: the tool cannot see which of them the change touches.
+- Open: `ui/front-check.mjs` has the fault of the window size too; it belongs to another branch.
+- Not seen: a real browser whose lock has no `released`, and a browser that gives no answer to a size. Both are acted in the tests.
+
 **The seventh train (2026-12-25, step TRAIN-7):** NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E on TRAIN-6; the entries are below. No release, no tag.
 - **Open, Pedro looks at the pictures and the texts of three rows.** They went in as proposals: he said on 25 December 2026 that he comes back to them, and he may change them.
   - [ ] LIB-SHOP, tiles and gallery: `docs/plans/lib-shop/contact.jpg`, `sheets.jpg`; to play, `shop.html`.
@@ -68,7 +86,8 @@
 - 2 red in about 200 runs on a clean clone of `main` (748f7b59) with the setting of the test, 1 on GitHub. A busy processor is not the cause: 64 runs under load, none red.
 - **The cause:** the page with the copy over it and the page without it are painted differently. Hide the copy, show it and hide it again, and the two pictures differ in all of 40 green runs too: about 12,000 of 1.3 million pixels, up to 176 of them by more than 2 of 255 steps, at most 29. It is the grain of the page's own gradients and some edges. The test is green when Chromium has not painted the page again before its second picture, and red when it has.
 - Tried: another moment to hold the page. At its first to sixth frame request it is red more often; at the eighth, as now, it is rare and not gone. A tolerance would ask for less, so the test is as it was.
-- A row in `ui/`: the copy in `warm()` of `ui/gallery/board.js` must not change how the page is painted. Then the test asks after a repaint, and its green says what its name says.
+- **Measured in TRAIN-8, not repaired:** esc, dark, 1440 px, Chromium 159. The cause above is half of it. (1) After loading, the slider, the pager and the toast have a part that was painted anew, with another grain; the first box that comes over the page, also an empty one of 20 px, makes Chromium paint them whole: 65,642 pixels, at most 29 steps, one time and never again. The test is red when that falls between its two pictures. (2) After it a painted box over the page still changes 10,720 pixels in the pager and the toast for as long as it is there. A plain box with `will-change: transform` changes none; the copy of the board does, with that, with `contain: strict`, with `isolation` and with no `will-change` in it.
+- A row in `ui/`: the page is painted whole before the copy comes, and the copy changes nothing under it. Then measure the change of look at CPU 6x on GitHub.
 
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.

@@ -430,3 +430,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** the page of a standard part: 88.96 kB before, 89.12 now, limit 89.5. The reset of a form was written five times and is there one time (`docs/plans/lib-keys/README.md`).
 - **Went wrong:** the two copies of `scroller()` did not agree, and nobody had seen it: in a page that scrolls its body a jump in the glossary moved nothing. A reviewer who did not build it found that the first repair of the touch pad kept its frames going after `stop()`, and that a meter could come back with an old level.
 - **Picture:** none, nothing on the screen is different (`docs/plans/lib-keys/equal.mjs`).
+
+### TRAIN-8: tests that asked before anything was drawn
+- **Changed:** 35 test files wait for a drawn picture after a change; a way to make frames late on purpose; two branches, LIB-KEYS and TOOLS-1; three guides say what the library does itself.
+- **Decision:** the same time as before and two frames on top, in one place. Lost: longer times, which only make the chance smaller, and a tolerance, which asks for less.
+- **Numbers:** with whole frames late 24 tests were red. In WebKitGTK a tap on a tile that was not drawn yet was lost in 4 of 415 loads, with the wait in 0 of 300.
+- **Went wrong:** three Safari runs in a row found one such test each, and each looked like chance. The first shim made single callbacks late, which no browser does, and had 45 red. In two places the new wait was wrong itself, for they look in the middle of a motion.
+- **Picture:** none, nothing on the screen is different.
