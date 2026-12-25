@@ -1,8 +1,9 @@
 # Changelog
 
 ## 2026-12-25 — Step LOOK-GEN: make your kit (no version)
-- **New page, `python3 ui/make/build.py`:** a person changes colour, ground, contrast, buttons, corner, line, space, typeface and size, sees ten real parts change by day and by night, and takes a zip: parts with their lock, the look, the typeface with its licence, a page that opens from the disk, a page to begin one's own, a DESIGN.md. One file, no request, no account.
-- **No kit that cannot be read:** words have 4.5:1 and controls 3:1 in both modes. When a wish is changed for that, the page says so.
+- **New page, `python3 ui/make/build.py`:** a person starts from the real drawing of any of the 15 looks or from the starter, changes colour, ground, contrast, corner, line, space, size and typeface as far as that drawing can carry it, and takes a zip: parts with their lock, the look, typefaces and drawings of others with their licences, a page that opens from the disk, a page to begin one's own, a DESIGN.md. One file, no request, no account.
+- **Effects for every look:** depth, six shadows, the light, thickness, tilt, perspective, five surfaces, two colours, an edge that glows, how it moves. All in the `look.css` of the kit; only the tilt has a small script.
+- **No kit that cannot be read:** a colour turns its hue and holds its luminance, and an effect goes under the words. Measured in pixels.
 - **A seed of five letters** gives the same kit each time, and the address holds the whole kit. The same from the command line: `node ui/make/make.mjs`.
 - No part, look, token or picture is different. Not in the public folder yet, and no page links to it.
 
