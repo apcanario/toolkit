@@ -6,10 +6,10 @@
   - [ ] LIB-LEARN, the eight reading parts: `docs/plans/lib-learn/sheet.jpg`; to play, `reading.html`. Which look is the weakest, and is the mark of the place clear in each?
   - [ ] FIX-E, the sizes in 11 looks: `docs/plans/fix-e/`, `minimal.jpg` and `rcl.jpg` first, for these two gave up most.
 - **Which app takes what, after the merge:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
-- A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all `lib-shop` and `lib-learn`, which the WebKit of Playwright has not seen.
+- **The first Safari run (51775193945, a04d86ee) had three red tests in two of six jobs, all one fault:** the field of minimal, repaired in its `components.css`. `lib-shop` and `lib-learn` were green in it. A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch. The size of each tile can be measured before it, in WebKitGTK (`docs/plans/ds-4/webkitgtk.mjs`).
 - The page of a standard part has 88.95 kB of 89.5. Each new part costs about 30 bytes there, for its name is in the list of parts on each page.
 - learning, when it takes `continue`: does its own code write the last page only at `hashchange`? Then who leaves at once loses it. The new lines are in `ui/lib/parts/continue.course.html`.
-- **The change of look at CPU 6x could not be judged on the worker machine:** "a swap of the 12 parts" was red in 6 of 6 runs here and in 4 of 5 on `main`, with random stalls; the middle times are the same (94 to 118 ms, and 100 to 117). Read the job `ui` of the pull request.
+- **The change of look at CPU 6x:** green in the job `ui` on GitHub (a04d86ee). On the worker machine "a swap of the 12 parts" was red in 6 of 6 runs, and in 4 of 5 on `main`, with random stalls: do not judge it on such a machine.
 - **Red on one machine, on `main` too:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels", 4 of 4 runs alone on `main` at `748f7b59` and 4 of 4 here, with Chromium 159.0.8154.112. Measured: 4 pixels at a round corner of the buttons of the form differ by 1 of 255. The prints are the same. The test is as it was. LIB-SHOP saw it too.
 
 **The right size of the controls (2026-12-24, step FIX-E):** row E of `docs/plans/ds-0/review.html`; one picture for each look, the numbers and the two reviews: `docs/plans/fix-e/README.md`.

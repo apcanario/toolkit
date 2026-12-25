@@ -48,7 +48,7 @@
    "fonts_kB": 60.1
   },
   "minimal": {
-   "kB": 56.8,
+   "kB": 56.9,
    "fonts_kB": 22.6
   },
   "fantasy": {
@@ -74,8 +74,8 @@
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 131,
-  "worst": 452,
+  "median": 129,
+  "worst": 318,
   "limit": 200
  }
 }

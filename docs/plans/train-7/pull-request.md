@@ -15,6 +15,8 @@ The seventh train: four finished branches on `main` at `748f7b59`, each with a m
 
 **Made here: the example of `continue`.** `lib-learn`, "the examples of the guides", was red one time in CI, and the test was right. After a tap the address is new at once, and `hashchange` comes later: who left in between lost the last page (10 of 80 runs), and who came in by a link to a unit was never kept. The example writes at `pagehide` and when it opens too: 0 of 200. Two checks more in the test, two planted faults.
 
+**After the first Safari run** (51775193945 on `a04d86ee`, three red tests in two of six jobs, one fault): the page of the field in minimal was 2 px higher than its tile at 1440 px and 11 px at 1920. FIX-E made the field lower, a letter of 64 px has a line higher than that, and WebKit counts the empty part. The box of the field clips it now. Measured in WebKitGTK: 13 and 23 px before, 0 now, and all 15 looks fit at 320, 1440 and 1920 px. In Chromium no pixel of minimal is different.
+
 **An app must take:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
 
 **The looks, `main` beside this branch:** 15 looks, 47 tiles, 390 and 1200 px, by day and by night, with reduced motion; `main` was taken two times, so that chance is not counted.
@@ -25,13 +27,12 @@ The seventh train: four finished branches on `main` at `748f7b59`, each with a m
 
 **Run here, in Chromium 159.0.8154.112**
 - `swap board lib` without "CPU 6x": 1,605 passed, 30 skipped, 2 red. "Room for the words at 1440 px" ran out of time on a busy machine; alone it passed. "The same seed gives the same pixels" (`board-rstr.spec.ts`) is red here on `main` too, 4 of 4: 4 pixels at a round corner differ by 1 of 255.
-- "CPU 6x": 10 of 11 passed, the searches and the views with an instrument. **"A swap of the 12 parts" is not judged:** red in 6 of 6 runs here, and in 4 of 5 on `main`, for this machine stalls by chance. In three rounds in turn the middle change of look took 94 to 118 ms on `main` and 100 to 117 here, corrected. CI must say it.
+- "CPU 6x": green in the job `ui` on GitHub. Here 10 of 11 passed. "A swap of the 12 parts" was red in 6 of 6 runs here and in 4 of 5 on `main`, for this machine stalls by chance; the middle times are about equal.
 - `kit.spec` 73, the gallery 14, the tests of the front check 213: passed. Front check: 16 looks, 0 faults, 65 known (`main` 75; ten are gone with FIX-E).
 - Units of `ui`, `design`, `template`, `drift`, `release`, `engines`, `tokens`, `lean`, `board`, `narrative`; `ui/check.mjs`, the gallery, `template/carry.py --check`: green.
 
 **Not verified**
-- A change of look under 200 ms at CPU 6x, as said above: read the job `ui`.
-- The WebKit of Playwright: a pull request does not run it. Read the run of `webkit-nightly.yml` on the last commit, first of all `lib-shop` and `lib-learn`, which it has never seen.
+- The WebKit of Playwright after the two repairs: read the run of `webkit-nightly.yml` on the last commit.
 - The rule pack of `verify/`, and the units of `gate`, `guard`, `media`, `workflows`: not run here, nothing in them is changed. The scripts with planted faults: not run again.
 - A real phone, Safari itself, a screen reader.
 

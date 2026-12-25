@@ -3,6 +3,7 @@
 ## 2026-12-25 — Step TRAIN-7: NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E together: what one had to know of the other (no version)
 - **Documentation:** the sentence of each look goes out one time. Each page script had all 15 in its data since DS-3, and no code read them: they stand on the page Foundations. With ten more names in the list of parts the page of a standard part was 89.56 kB, limit 89.5; now it has 88.95 kB. The portfolio takes the documentation again.
 - **The example of `continue` keeps the last page also when a person leaves at once.** The browser says `hashchange` a moment after the tap; who left before that, or came in by a link to a unit, lost the place. The example writes at `pagehide` and when it opens too. An app that copied it takes the new lines; the part itself is as it was.
+- **minimal, the field in Safari:** its page was up to 11 px higher than its tile in the WebKit of Playwright, with the lower field of FIX-E: a letter of 64 px has a line higher than its bar, and WebKit counts the empty part of it. The box of the field clips it now (`.ask`). No pixel is different in Chromium. Who took minimal takes its CSS again.
 - The front check knows the parts of a shop and the reading parts together: 40 parts.
 - The looks and the texts of LIB-SHOP, LIB-LEARN and FIX-E are proposals: Pedro comes back to them.
 

@@ -134,7 +134,8 @@ h2, h3 { font: inherit; }
 .ask > .wrong { top: 0; right: 0; padding: 10px var(--edge) 9px; background: var(--ink); color: var(--paper); box-shadow: 12px 0 0 var(--ink); }
 
 .wrong { transition: translate var(--move) var(--over); } @starting-style { .wrong { translate: calc(100% + var(--edge)) 0; } }
-.ask { position: absolute; inset: 0; } .ask > :is(label, p) { position: absolute; z-index: 1; top: 10px; pointer-events: none; } .ask > label { left: var(--edge); } .ask > p { right: var(--edge); } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
+/* clip: a letter of 64 px has a line higher than its bar, and WebKit counts the empty part of it as page, so the page could scroll under the hand */
+.ask { position: absolute; inset: 0; overflow: clip; } .ask > :is(label, p) { position: absolute; z-index: 1; top: 10px; pointer-events: none; } .ask > label { left: var(--edge); } .ask > p { right: var(--edge); } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
 
 .entry { position: absolute; left: 0; bottom: 0; width: 100%; height: 54px; padding: 0 var(--edge); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-weight: inherit; outline: 0; -webkit-appearance: none; appearance: none; transition: border-width var(--move) var(--way), padding var(--move) var(--way), font-size var(--move) var(--way); }
 .entry:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; border-bottom-width: var(--bar); }
