@@ -1,6 +1,7 @@
 // The cited answer of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, told } from './reading-page';
+import { drawnAfter } from './drawn';
 
 const marks = (page: Page) => page.locator('[data-el="mark"]'), sheet = (page: Page) => page.locator('dialog');
 let errors: string[] = [];
@@ -37,7 +38,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     for (const name of ['source 2, letter of the painter', 'source 2, letter of the painter', 'source 5, bill of the workshop', 'source 5, bill of the workshop']) { await page.keyboard.press('Tab'); expect(await focused(page)).toBe(name); }
     await run(page, "part.addEventListener('partchange', e => e.preventDefault())");
     await page.keyboard.press('Space');
-    await page.waitForTimeout(50);
+    await drawnAfter(page, 50);
     await expect(sheet(page)).toBeHidden();
     expect(await told(page)).toHaveLength(1);
   });

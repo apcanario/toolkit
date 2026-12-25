@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i1/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -211,17 +212,17 @@ test('a note of the app is drawn and sends nothing; a look hears each hit; less 
 test('the frames of a drawing: they run while a field sounds, the level falls to nothing, and at rest there are none', async ({ page }) => {
   await open(page);
   await page.evaluate(() => { const w = window as any, part = w.root.querySelector('[data-part]'); part.dataset.ring = '0.4'; w.levels = []; w.pan.wear(part, { frame: (_: any, fields: any[]) => w.levels.push(fields[3].level) }); });
-  await page.waitForTimeout(100);
+  await drawnAfter(page, 100);
   expect(await page.evaluate(() => (window as any).levels.length), 'one, when it is put on').toBeLessThanOrEqual(2);
   await page.locator('[value="60"]').click();
   await expect.poll(() => states(page, 'data-hit')).toEqual([]);
-  await page.waitForTimeout(80);
+  await drawnAfter(page, 80);
   const levels: number[] = await page.evaluate(() => (window as any).levels), first = levels.findIndex(v => v > 0), ring = levels.slice(first);
   expect(ring.length).toBeGreaterThan(4);
   expect(Math.max(...ring)).toBeLessThanOrEqual(0.8);
   expect([...ring].sort((a, b) => b - a)).toEqual(ring);
   expect(ring.at(-1)).toBe(0);
-  await page.waitForTimeout(150);
+  await drawnAfter(page, 150);
   expect(await page.evaluate(() => (window as any).levels.length)).toBe(levels.length);
 });
 
@@ -229,7 +230,7 @@ test('a drawing that is not ready gives back false and is asked again, and not f
   await open(page);
   await page.evaluate(() => { const w = window as any, part = w.root.querySelector('[data-part]'); w.asked = 0; w.pan.wear(part, { frame: () => ++w.asked > 5 ? undefined : false }); });
   await expect.poll(() => page.evaluate(() => (window as any).asked)).toBeGreaterThan(5);
-  await page.waitForTimeout(150);
+  await drawnAfter(page, 150);
   const asked = await page.evaluate(() => (window as any).asked);
   expect(asked).toBeLessThan(9);
   await page.evaluate(() => { const w = window as any; w.asked = 0; w.pan.wear(w.root.querySelector('[data-part]'), { frame: () => { w.asked++; return false; } }); });
@@ -283,7 +284,7 @@ test.describe('all looks', () => {
     for (const look of LOOKS) {
       const host = page.locator(`[data-look="${look}"]`);
       await host.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(100);
+      await drawnAfter(page, 100);
       const moved = await host.evaluate(async (h: HTMLElement) => {
         const root = h.shadowRoot!, fields = [...root.querySelectorAll('[data-el="field"]')], all = [...fields, ...root.querySelectorAll('[data-el="note"]')], boxes = () => { const o = h.getBoundingClientRect(); return all.map(e => { const r = e.getBoundingClientRect(); return [r.x - o.x, r.y - o.y, r.width, r.height]; }); }, rest = boxes();
         const send = (i: number, type: string, to = i) => { const r = fields[to].getBoundingClientRect(); fields[i].dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 40 + i, button: 0, buttons: 1, clientX: r.x + r.width * 0.7, clientY: r.y + r.height * 0.7 })); };
@@ -310,7 +311,7 @@ test.describe('all looks', () => {
       await host.scrollIntoViewIfNeeded();
       // a sky that goes to the colours of the hour is no part of a hit
       await expect.poll(() => host.evaluate((h: HTMLElement) => h.shadowRoot!.getAnimations().length + h.getAnimations().length), { timeout: 12_000 }).toBe(0);
-      await page.waitForTimeout(150);
+      await drawnAfter(page, 150);
       const shot = async () => (await host.screenshot({ animations: 'allow', scale: 'css' })).toString('base64'), rest = await shot();
       const touch = (list: number[], type: string) => inLook(page, look).evaluateAll((all, [list, type]) => { for (const i of list as number[]) all[i].dispatchEvent(new PointerEvent(type as string, { bubbles: true, composed: true, pointerId: 60 + i, button: 0, buttons: 1, clientX: 0, clientY: 0 })); }, [list, type] as const);
       /** The share of the tile that is another colour than at rest: all of it, and what is farther from the fields that were struck than half a field. */
@@ -325,7 +326,7 @@ test.describe('all looks', () => {
         }, [rest, now, list] as const);
       };
       const one = await changed([3], 120);
-      await page.waitForTimeout(700); // all of a hit is gone
+      await drawnAfter(page, 700); // all of a hit is gone
       const five = await changed([0, 1, 4, 5, 8], 120);
       if (process.env.SAY) console.log(look, one, five);
       expect(one.off, `${look}: one hit, far from its field`).toBeLessThan(0.01);
@@ -402,7 +403,7 @@ test.describe('all looks', () => {
     await host.scrollIntoViewIfNeeded();
     // a shorter ring than 1.4 s: the test waits for the end of two
     await host.evaluate((h: HTMLElement) => { (h.shadowRoot!.querySelector('[data-part]') as HTMLElement).dataset.ring = '0.6'; });
-    await page.waitForTimeout(100);
+    await drawnAfter(page, 100);
     // what runs, and how much of it goes from place to place
     const runs = () => host.evaluate((h: HTMLElement) => { const all = h.shadowRoot!.getAnimations().filter(a => a.playState === 'running'); return { all: all.length, moves: all.filter(a => new Set((a.effect as KeyframeEffect).getKeyframes().map(k => [k.transform, k.translate, k.left].join())).size > 1).length }; });
     const rest = await pixels(page, look);

@@ -1,6 +1,7 @@
 // Choice, switch, tabs, disclosure, pager, field, toast, and what is true for all parts: in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, PARTS, read, refuse, said } from './lib-page.ts';
+import { drawnAfter } from './drawn';
 
 const states = (page: Page, items: string, attr: string) => page.locator(items).evaluateAll((els, a) => els.map(e => e.getAttribute(a)), attr);
 let errors: string[] = [];
@@ -134,6 +135,17 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await pager.evaluate(e => e.setAttribute('data-at', '1'));
     await expect(out).toHaveText('1 of 5');
     await expect(back).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('pager: the space bar turns a page as Enter does, one time for each press, and the page behind it does not scroll', async ({ page }) => {
+    await open(page, 'pager', shadow);
+    const out = page.getByRole('group', { name: 'Page' }).locator('output'), next = page.getByRole('button', { name: 'Page after' }), back = page.getByRole('button', { name: 'Page before' });
+    await next.focus(); await page.keyboard.press('Space');
+    await expect(out).toHaveText('3 of 5'); await expect(next).toBeFocused();
+    await back.focus(); await page.keyboard.down('Space'); await page.keyboard.down('Space'); await page.keyboard.up('Space');
+    await expect(out).toHaveText('2 of 5'); await expect(back).toBeFocused();
+    expect(await said(page)).toEqual([{ at: 3 }, { at: 2 }]);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
   });
 
   test('pager: with no pages, and with no last page', async ({ page }) => {
@@ -354,9 +366,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     if (part === 'slider') { await page.getByRole('slider').focus(); await page.keyboard.press('ArrowRight'); }
     if (part === 'field') { await page.locator('input').fill('99'); await page.locator('input').blur(); }
     for (const el of await page.locator(':is(button, summary):not([disabled]):visible').all()) await el.click();
-    await page.waitForTimeout(50);
+    await drawnAfter(page, 50);
     const count = await page.evaluate(() => (window as any).count);
-    await page.waitForTimeout(100);
+    await drawnAfter(page, 100);
     // a table that is sorted has its rows in another order: the same ones
     expect(await page.evaluate(rows => { const w = window as any, now = w.nodes(); return { same: now.length === w.before.length && now.every((n: Node, i: number) => rows ? w.before.includes(n) : n === w.before[i]), bad: w.bad, count: w.count }; }, part === 'table')).toEqual({ same: true, bad: [], count });
   });

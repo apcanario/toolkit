@@ -8,13 +8,13 @@
 // src/ui/harmony.tsx:53, harmonyPad.ts (lanes; a finger that is held keeps its height when the chord changes; a finger on a pad that goes away is up).
 //   import './instruments/touch-pad.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
-import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } from '../core.js';
+import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } from '../core.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
 const fingers = new Map(), codes = new Set(), lanes = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen
-const KEYS = 'keys';
-let spoken = 0, turns = 0, tapped = false;
+const KEYS = 'keys', ROOTS = Symbol.for('toolkit.lib.roots');
+let spoken = 0, turns = 0, tapped = false, watch = 0;
 
 /** The system asks for less motion, or the app does (data-still). */
 export const isStill = still;
@@ -77,6 +77,8 @@ function words(part, lane) {
     write(named(part, `${a}-value`), said ?? range.value);
     if (said) set(range, 'aria-valuetext', said); else range.removeAttribute('aria-valuetext');
   }
+  const seen = lanes.get(part);
+  if (seen) seen.said = null; // the next sync() looks again: a reset can put the same values in as it saw last
 }
 // the lane that the keys are in, while they are: the one that Enter would play
 function choose(part) {
@@ -125,6 +127,7 @@ function down(id, part, by, to) {
   if (slot < 0 && (taken.length || all(part, '[data-el="finger"]').length)) return false;
   const finger = { part, id, slot: Math.max(0, slot), since: performance.now(), lane: null };
   fingers.set(id, finger);
+  watch ||= requestAnimationFrame(gone);
   if (tell(finger, 'down', by, to)) return true;
   fingers.delete(id);
   return false;
@@ -142,6 +145,12 @@ function up(id) {
   if (go && (home || left)) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
   show(part);
   lookOf(part)?.move?.(part, finger, detail, isStill(part));
+}
+/** A pad that is taken out under a finger: the browser says nothing of it before the next move. So it is looked for in each frame, while a finger is down. After stop() of mount() nobody hears the finger: then it is up too. */
+function gone() {
+  watch = 0;
+  for (const [id, { part }] of fingers) if (!globalThis[ROOTS].has(part.getRootNode()) || !part.isConnected) id === KEYS ? letGo() : up(id);
+  if (fingers.size) watch = requestAnimationFrame(gone);
 }
 /** A value of the app itself: it is drawn, and no event is sent. While a hand is on the pad the hand has it. place(part): the app is done. */
 export function place(part, x, y) {
@@ -255,7 +264,5 @@ define(PART, {
     focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here
     focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; mark(part); if (fingers.get(KEYS)?.part === part) letGo(); },
-    // after the event: only then the ranges have their first values
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
 });

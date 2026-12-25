@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/lib-shop/faults.mjs';
 import { LOOKS, MODES } from './looks';
+import { drawnAfter } from './drawn';
 
 const LIB = new URL('../lib/', import.meta.url), SHOP = new URL('../../docs/plans/lib-shop/shop.html', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -195,7 +196,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await does(page, ''); const file = (n: number, name: string) => page.evaluate(([n, name]) => { (window as any).each('[data-el="item"]')[n as number].value = `http://shop.test/${name}`; }, [n, name] as const), changes = page.locator('[data-part="gallery"]');
     let send = () => {}; await page.route('http://shop.test/late.svg', async r => { await new Promise<void>(ok => { send = ok; }); await r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="6"/>' }); });
     await file(1, 'late.svg'); const asked = page.waitForRequest('**/late.svg'); await small(page, 'door open').click(); await asked;
-    await page.waitForTimeout(700); await expect(changes, 'the file is on its way: the old picture does not come back under the new words').toHaveAttribute('data-changing', '');
+    await drawnAfter(page, 700); await expect(changes, 'the file is on its way: the old picture does not come back under the new words').toHaveAttribute('data-changing', '');
     send(); await expect(changes).not.toHaveAttribute('data-changing');
     await file(0, 'gone.jpg'); await small(page, 'on a field').click();
     await expect(page.locator('[data-part="gallery"]'), 'a file that does not come: it does not wait for ever').not.toHaveAttribute('data-changing');

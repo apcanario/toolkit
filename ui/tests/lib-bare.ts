@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i8/faults.mjs';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1], TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' };
 const plant = (text: string, path: string) => {
@@ -32,7 +33,8 @@ export async function openBare(page: Page, { html, styles, script, css = '', sha
   await page.waitForFunction(() => (window as any).ready);
 }
 export const run = (page: Page, f: string) => page.evaluate(f) as Promise<any>;
-export const pause = (page: Page, ms: number) => page.waitForTimeout(ms);
+/** A step of a stroke is a time; from 50 ms on it is a wait for the picture. */
+export const pause = (page: Page, ms: number) => ms < 50 ? page.waitForTimeout(ms) : drawnAfter(page, ms);
 /** What has the focus, also in a shadow root: its data-el, id or name. */
 export const focused = (page: Page) => page.evaluate(() => { let at: any = document.activeElement; while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement; return at === document.body ? null : at.dataset.el ?? at.id; });
 /** One finger. In Chromium a real one, through the browser's own input; WebKit gets the events that a finger makes, with the mouse events after them. */
@@ -41,7 +43,7 @@ export async function tap(page: Page, { x, y }: Point) {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    return void await page.waitForTimeout(60); // and Chromium sends the mouse events of a tap itself, as a phone does
+    return void await drawnAfter(page, 60); // and Chromium sends the mouse events of a tap itself, as a phone does
   }
   await page.evaluate(({ x, y }) => {
     const deep = (root: any): any => { const el = root.elementFromPoint(x, y); return el?.shadowRoot && el.shadowRoot !== root ? deep(el.shadowRoot) : el; }, target = deep(document), at = { bubbles: true, composed: true, cancelable: true, clientX: x, clientY: y, button: 0, detail: 1 };
@@ -64,6 +66,6 @@ export const watchNames = (page: Page, part = 'part') => page.evaluate(part => {
   };
   requestAnimationFrame(look);
 }, part);
-export const clean = async (page: Page, words = 1) => { const seen = await run(page, 'seen'); expect([...new Set(seen.over)], 'over each other').toEqual([]); expect([...new Set(seen.out)], 'out of the stage').toEqual([]); expect(seen.frames).toBeGreaterThan(30); expect(seen.words, 'words were there').toBeGreaterThanOrEqual(words); };
+export const clean = async (page: Page, words = 1) => { await expect.poll(() => run(page, `seen.frames > 30 && seen.words >= ${words}`), 'enough frames were looked at, and words were there').toBe(true); const seen = await run(page, 'seen'); expect([...new Set(seen.over)], 'over each other').toEqual([]); expect([...new Set(seen.out)], 'out of the stage').toEqual([]); expect(seen.frames).toBeGreaterThan(30); expect(seen.words, 'words were there').toBeGreaterThanOrEqual(words); };
 /** The errors of a page: a test file asks for them after each test. */
 export const errorsOf = (page: Page) => { const errors: string[] = []; page.on('pageerror', e => errors.push(String(e))); return errors; };

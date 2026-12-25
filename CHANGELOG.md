@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-25 — Step TRAIN-8: tests that wait for the picture, LIB-KEYS and TOOLS-1 (no version)
+- **About 160 waits in 35 test files end with a picture and not with a time alone:** `drawnAfter()` in `ui/tests/drawn.ts` waits as long as before, and then for two frames that were drawn. WebKit on GitHub was red by chance where a frame came late. No test asks for less.
+- **`ui/late.config.ts`** makes whole frames late on purpose and so finds such a test: 24 were red with it.
+- **The guides of slider, dial and meter** say what the library does itself since LIB-KEYS: after the way back of the browser it brings the words and the drawing in line, and a screen reader gets the words of the loudest number of the last second.
+
+## 2026-12-25 — Step LIB-KEYS: five quiet faults of the library (no version)
+- **List to edit:** a held key whose way up never comes (another window, a frame, Cmd on a Mac) no longer stops the next click.
+- **The way back of the browser:** the words, the thumb and the value of a slider, a dial and a touch pad agree. `core.js` does it for each part at `pageshow`, and the reset of a form too, which five parts did themselves. Take `core.js` with them.
+- **Touch pad:** "up" comes when the pad leaves the page under a finger, with no further move.
+- **Meter:** a screen reader finds the highest level since the last note, with its words, and not the silence after it.
+- **Glossary and picture dictionary** work in a page that keeps `html` still and scrolls its body. `finder.js` takes `scroller()` from `place.js`.
+- Tests for keys that nothing pressed: the pager, the queued switch, the touch pad.
+
+## 2026-12-25 — Step TOOLS-1: four faults of engines and tools (no version)
+- **Wake lock:** two times `awake(true)` left one lock too many in a browser whose lock has no `released`, and `awake(false)` gave back only the last one. Now each new lock gives the old one back. Nothing else is different; an app with `wake-lock` takes the file again. The template has it.
+- **Release:** `open` and `convert` keep CRLF, in the changelog and in each other file that they change. Before, a file with CRLF came back with LF, and the pull request showed all its lines as new. A file with both kinds gets the one that it has more of. The template has it.
+- **Pictures of a look:** `design/screens.mjs` waited for ever when the browser gave no answer to a new size of the window. Now it ends after 10 s and names the size: less than the 30 s of a test, or the test ends first and does not say why. `resize()` and `openParts()` of `design/parts.mjs` take that time as an option; 30 s as before for the others.
+- **Capture:** `--diff` reads one line of a pair as text, not whole files, and its report keeps no file in memory. It also says what is new when one file goes on where the other ends.
+- **Capture:** a state that fails is named, the others are taken, and the exit code is 1. The same command again takes only what is not there, also after a run that was stopped. `unfinished.json` in the folder says what the pictures were made of; with another build, states file, `--mut` or browser the run is refused. `--diff` says DIFFERENT for a folder that is not finished.
+- **Capture:** a promise that a state leaves behind fails that state, not the run; an address that cannot be read (`/%`) gets a 400; a build that changes while the capture runs is an error at the end.
+
 ## 2026-12-25 — Step TRAIN-7: NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E together: what one had to know of the other (no version)
 - **Documentation:** the sentence of each look goes out one time. Each page script had all 15 in its data since DS-3, and no code read them: they stand on the page Foundations. With ten more names in the list of parts the page of a standard part was 89.56 kB, limit 89.5; now it has 88.95 kB. The portfolio takes the documentation again.
 - **The example of `continue` keeps the last page also when a person leaves at once.** The browser says `hashchange` a moment after the tap; who left before that, or came in by a link to a unit, lost the place. The example writes at `pagehide` and when it opens too. An app that copied it takes the new lines; the part itself is as it was.

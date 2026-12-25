@@ -2,6 +2,7 @@
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
 import { FORM as TILES, LOOKS, MODES } from './looks';
+import { drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
@@ -76,7 +77,7 @@ test('a change of look keeps what a person typed, the focus and the caret; out o
   const [first, second, third] = LOOKS, own = await dress(page);
   await theme(page, second).click();
   await expect(page.locator('html')).toHaveAttribute('data-mode', /./);
-  await page.waitForTimeout(100);
+  await drawnAfter(page, 100);
   expect(await dress(page), 'far below').toBe(own);
   await page.locator('#forms').evaluate(e => e.scrollIntoView());
   await expect.poll(() => dress(page)).not.toBe(own);
@@ -151,7 +152,7 @@ test('esc by day on a dark device: the group comes in its light and does not fad
   await page.locator('#forms').evaluate(e => e.scrollIntoView());
   await expect(page.locator('#form')).toHaveAttribute('data-mode', 'light');
   // 400 ms, and 24 frames in them or after them: on a busy machine WebKit draws none for a while, and then there is no colour to ask for
-  await page.waitForTimeout(400); await page.waitForFunction(() => (window as any).drawn >= 24);
+  await drawnAfter(page, 400); await page.waitForFunction(() => (window as any).drawn >= 24);
   expect(await page.evaluate(() => (window as any).seen), 'one colour from the first frame').toHaveLength(1);
   // a hand on the switch, with the group in view, still gets the fade of the look
   await page.locator('#mode').evaluate((e: HTMLElement) => e.click());

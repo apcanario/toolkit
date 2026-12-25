@@ -1,6 +1,7 @@
 // The swap: two data spheres in one place (ui/lib/instruments/sphere-swap.js), on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { clean, errorsOf, focused, middleOf, openBare, pause, read, run, tap, watchNames } from './lib-bare';
+import { drawnAfter } from './drawn';
 
 const BARE = read('lib/instruments/sphere-swap.html');
 const WORLD = `const world = (key, n) => ({ points: Array.from({ length: n }, (_, i) => ({ id: key + i, name: key + ' ' + i, group: 'g' + i % 3, named: true })), links: Array.from({ length: n * 2 }, (_, i) => [key + i % n, key + (i * 5 + 3) % n, 1 + i % 4, ['feeds', 'shades'][i % 2]]) });`;
@@ -15,7 +16,7 @@ async function open(page: Page, { width = 360, height = 480, shadow = false, sti
     /** In each frame until it stands: where both are. */
     window.log = ms => new Promise(done => { const all = [], from = performance.now(); const look = () => { const t = performance.now() - from; all.push({ t, two: now() }); if (t < ms) requestAnimationFrame(look); else done(all); }; requestAnimationFrame(look); });` });
   await expect.poll(() => run(page, "balls.every(Boolean) && part.hasAttribute('data-laid')"), 'both are drawn, in their places').toBe(true);
-  await page.waitForTimeout(60);
+  await drawnAfter(page, 60);
 }
 type Ball = { R: number; x: number; y: number; shown: number; names: number; inert: boolean; over: boolean };
 const now = (page: Page) => run(page, 'now()') as Promise<Ball[]>;
@@ -34,7 +35,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(b.x).toBeGreaterThan(100); expect(b.y).toBeGreaterThan(100);
     await expect(page.getByRole('button', { name: 'Go to Kitchen' })).toHaveCount(1);
     const at = await middleOf(page, '[data-el="swap"]');
-    const log = page.evaluate(() => (window as any).log(2300)) as Promise<{ t: number; two: Ball[] }[]>;
+    const log = page.evaluate(() => (window as any).log(3400)) as Promise<{ t: number; two: Ball[] }[]>;
     await pause(page, 60); await tap(page, at);
     const all = await log, start = all.findIndex(l => l.two[0].R < R - 0.05), end = all.findIndex(l => Math.abs(l.two[1].R - R) < 0.05);
     const told = await run(page, 'told');
@@ -211,16 +212,17 @@ test('taken out of the page in the middle of the way, and put back: the way goes
   await open(page);
   const out = (ms: number, more = '') => page.evaluate(`(async () => { const box = part.parentElement; part.remove(); ${more} await new Promise(r => setTimeout(r, ${ms})); box.append(part); })()`);
   await run(page, "swap.to(part, 'kitchen')"); await pause(page, 850); await out(100); await pause(page, 1900);
-  expect((await now(page)).map(b => [Math.round(b.R), b.inert])).toEqual([[26, true], [Math.round(R), false]]);
+  // a late frame makes the way longer: the ball goes on by what was drawn
+  await expect.poll(async () => (await now(page)).map(b => [Math.round(b.R), b.inert])).toEqual([[26, true], [Math.round(R), false]]);
   await out(60, "swap.to(part, 'garden');"); await pause(page, 2200);
-  expect((await now(page)).map(b => [Math.round(b.R), b.inert])).toEqual([[Math.round(R), false], [26, true]]);
-  expect(await run(page, "part.hasAttribute('data-moving')")).toBe(false);
+  await expect.poll(async () => (await now(page)).map(b => [Math.round(b.R), b.inert])).toEqual([[Math.round(R), false], [26, true]]);
+  await expect.poll(() => run(page, "part.hasAttribute('data-moving')")).toBe(false);
 });
 test('another size in the middle of the way: it goes on to the new places', async ({ page }) => {
   await open(page);
   await run(page, "swap.to(part, 'kitchen')"); await pause(page, 700);
   await run(page, "Object.assign(root.querySelector('.box').style, { width: '700px', height: '400px' })"); await pause(page, 1700);
-  expect((await now(page)).map(b => Math.round(b.R))).toEqual([46, Math.round(330 * 0.43)]);
+  await expect.poll(async () => (await now(page)).map(b => Math.round(b.R))).toEqual([46, Math.round(330 * 0.43)]);
 });
 test('the small ball stays in front of the large one when the large one gets new data, or has the mouse on a point', async ({ page }) => {
   await open(page, { attrs: 'data-at="kitchen"', turn: 'data-turn="off" data-arcs' });

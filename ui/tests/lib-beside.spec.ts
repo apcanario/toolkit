@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/lib-em/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -238,14 +239,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('breath ring: --at in steps, a word and an event for each new phase but the first, no frame at rest, a clock that fails, the halo', async ({ page }) => {
     await open(page, `<div style="height:400px;width:600px;container-type:size;position:relative">${bare('breath-ring')}</div>${bare('halo')}`, shadow);
     const seen = () => page.evaluate(() => { const w = window as any, r = w.one('[data-el=ring]'); return { at: r.style.getPropertyValue('--at'), word: w.one('[data-el=word]').textContent, text: w.one('[data-el=text]').textContent, wide: Math.round(r.getBoundingClientRect().width) }; });
-    const set = async (now: any) => { await page.evaluate(now => { const w = window as any; w.now = now; w.asked ??= 0; w.lib.follow(w.one('[data-part=breath-ring]'), w.reader ??= () => { w.asked++; if (w.now === 'fails') throw new Error('x'); return w.now; }); }, now); await page.waitForTimeout(60); };
+    const set = async (now: any) => { await page.evaluate(now => { const w = window as any; w.now = now; w.asked ??= 0; w.lib.follow(w.one('[data-part=breath-ring]'), w.reader ??= () => { w.asked++; if (w.now === 'fails') throw new Error('x'); return w.now; }); }, now); await drawnAfter(page, 60); };
     const asked = () => page.evaluate(() => (window as any).asked);
     await set({ text: 'rest' }); expect(await seen()).toEqual({ at: '0', word: '', text: 'rest', wide: 200 });
-    const idle = await asked(); await page.waitForTimeout(80); expect(await asked(), 'no frame at rest').toBe(idle);
+    const idle = await asked(); await drawnAfter(page, 80); expect(await asked(), 'no frame at rest').toBe(idle);
     await set({ at: 0.33337, key: '0:0', word: 'in', text: 'left 5', run: 1 }); expect(await seen()).toEqual({ at: '0.3334', word: 'in', text: 'left 5', wide: 267 }); expect(await told(page)).toEqual([]);
     await set({ at: 1, key: '0:1', word: 'out', text: 'left 4', run: 1 }); expect(await seen()).toEqual({ at: '1.0000', word: 'out', text: 'left 4', wide: 400 }); expect(await told(page)).toEqual([{ phase: '0:1', word: 'out' }]);
     await set({ at: 0, key: '0:0', word: 'in', text: 'new', run: 2 }); expect(await told(page), 'a new run: its first phase is no change').toEqual([]);
-    await set('fails'); const dead = await asked(); await page.waitForTimeout(60); expect(await asked(), 'a clock that fails stops the ring').toBe(dead);
+    await set('fails'); const dead = await asked(); await drawnAfter(page, 60); expect(await asked(), 'a clock that fails stops the ring').toBe(dead);
     await set({ text: 'rest again' }); expect(await seen()).toEqual({ at: '0', word: '', text: 'rest again', wide: 200 });
     const halo = page.locator('[data-form="halo"]');
     await page.evaluate(() => { const w = window as any; w.lib.phase(w.one('[data-form=halo]'), 'in'); }); await expect(halo).toHaveAttribute('data-phase', 'in');
@@ -289,18 +290,18 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('scenes: what lies under, a drawing that throws is dropped and told one time, the colours fade, cut(), not shown: no frame', async ({ page }) => {
     await open(page, `<div style="width:300px;height:200px">${bare('scenes').replace('<canvas', '<canvas style="width:100%;height:100%"')}</div>`, shadow);
     await page.evaluate(() => { const w = window as any; Object.assign(w, { log: [], pick: 'a', list: [[0, 0, 0]], bad: [] });
-      w.show = w.lib.scenes(w.one('canvas'), { stage: w.lib.stage, fade: 0.2, read: () => ({ name: w.pick, colours: w.list, extra: 7 }), failed: (n: string, e: Error) => w.bad.push(`${n}: ${e.message}`), under: [() => w.log.push('under'), () => { throw new Error('under'); }],
+      w.show = w.lib.scenes(w.one('canvas'), { stage: w.lib.stage, fade: 1, read: () => ({ name: w.pick, colours: w.list, extra: 7 }), failed: (n: string, e: Error) => w.bad.push(`${n}: ${e.message}`), under: [() => w.log.push('under'), () => { throw new Error('under'); }],
         drawings: { a: (g: any, f: any) => w.log.push(`a ${f.w}x${f.h} ${f.extra} ${f.c[0].map(Math.round).join()}`), wrong: () => { w.log.push('wrong'); throw new Error('no'); } } }); });
     const log = () => page.evaluate(() => (window as any).log.splice(0) as string[]), run = (code: string) => page.evaluate(code);
-    await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true'); await page.waitForTimeout(80); expect(await log(), 'not shown').toEqual([]);
+    await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true'); await drawnAfter(page, 80); expect(await log(), 'not shown').toEqual([]);
     await run('show.run(true, false)'); await expect.poll(log, 'one still frame').toEqual(['under', 'a 300x200 7 0,0,0']);
     // the clock of the frames is the browser's: the fade is asked for on the way, and at its end
-    await run('window.reds = []; list = [[200, 100, 0]]; show.run(true)'); await page.waitForTimeout(400); const reds = (await log()).filter(l => l.startsWith('a')).map(l => +l.split(' ')[3].split(',')[0]);
+    await run('window.reds = []; list = [[200, 100, 0]]; show.run(true)'); const reds: number[] = []; await expect.poll(async () => { reds.push(...(await log()).filter(l => l.startsWith('a')).map(l => +l.split(' ')[3].split(',')[0])); return reds.at(-1); }, 'it fades to its end').toBe(200);
     expect(reds.some(r => r > 0 && r < 200), `it fades: ${reds}`).toBe(true); expect(reds.at(-1)).toBe(200);
-    await run("pick = 'wrong'"); await page.waitForTimeout(150); const after = await log(); expect(after.filter(l => l === 'wrong'), 'tried one time').toHaveLength(1); expect(after.filter(l => l === 'under').length).toBeGreaterThan(1);
+    await run("pick = 'wrong'"); await drawnAfter(page, 150); await expect.poll(() => run('log.filter(l => l === "under").length'), 'the frames go on').toBeGreaterThan(1); const after = await log(); expect(after.filter(l => l === 'wrong'), 'tried one time').toHaveLength(1); expect(after.filter(l => l === 'under').length).toBeGreaterThan(1);
     expect(await run('bad')).toEqual(['wrong: no']);
-    await run("pick = 'a'; list = [[10, 20, 30]]; show.cut(); show.run(true, false)"); await page.waitForTimeout(80); expect((await log()).at(-1), 'cut: at once').toBe('a 300x200 7 10,20,30');
-    await run('show.run(false)'); await page.waitForTimeout(40); await log(); await page.waitForTimeout(80); expect(await log()).toEqual([]);
+    await run("pick = 'a'; list = [[10, 20, 30]]; show.cut(); show.run(true, false)"); await drawnAfter(page, 80); expect((await log()).at(-1), 'cut: at once').toBe('a 300x200 7 10,20,30');
+    await run('show.run(false)'); await page.waitForTimeout(40); await log(); await drawnAfter(page, 80); expect(await log()).toEqual([]);
   });
 
   test('handpan with data-room="none": as large as its box, in the middle; without it the places are as before', async ({ page }) => {
@@ -393,4 +394,52 @@ for (const shadow of [false, true]) test(`edit-list${shadow ? ' in a shadow root
   await same.dispatchEvent('pointerdown'); await list.evaluate(part => { const words = (part.querySelector('[data-el="field"]') as HTMLInputElement).value; part.innerHTML = part.innerHTML; (part.querySelector('[data-el="field"]') as HTMLInputElement).value = words; }); await same.dispatchEvent('click', { detail: 1 });
   expect((await told(page)).map(t => t.what)).toEqual(['add']);
   await page.locator('[data-el="remove"]').first().evaluate((e: HTMLElement) => e.click()); expect((await told(page)).map(t => t.what)).toEqual(['remove']);
+});
+
+for (const shadow of [false, true]) test(`edit-list ${shadow ? 'in a shadow root' : 'in the document'}: a held key whose way up never comes here (another window, a frame, a field outside) does not stop the next click; a key that is held still removes one row`, async ({ page }) => {
+  await open(page, bare('edit-list') + '<iframe title="another page" srcdoc="<input>"></iframe>', shadow);
+  await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<input id="outside">'));
+  const field = page.locator('[data-el="field"]'), button = (name: string) => page.locator(`[data-el="${name}"]`), what = async () => (await told(page)).map(t => t.what);
+  const ways: [string, () => Promise<unknown>][] = [
+    ['the window loses the focus', () => page.evaluate(() => { window.dispatchEvent(new FocusEvent('blur')); })],
+    ['a frame takes the focus', () => page.frameLocator('iframe').locator('input').focus()],
+    ['the key goes up in a field of the page outside', async () => { await page.locator('#outside').focus(); await page.keyboard.up('Enter'); await page.waitForTimeout(20); }],
+  ];
+  for (const [how, away] of ways) {
+    await field.fill('Swim'); await field.press('End'); await page.keyboard.down('Enter');
+    expect(await what(), 'Enter adds').toEqual(['add']);
+    await away();
+    await button('remove').first().evaluate((e: HTMLElement) => e.click());
+    expect(await what(), how).toEqual(['remove']);
+    await page.evaluate(() => { const w = window as any; w.lib.undo(w.one('[data-part]')); });
+    await page.keyboard.up('Enter'); await page.waitForTimeout(20);
+  }
+  // a Mac says no way up of a key while Cmd is held: only that of Cmd comes
+  await field.fill('Swim'); await field.evaluate(f => { f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', metaKey: true, bubbles: true, composed: true, cancelable: true })); f.dispatchEvent(new KeyboardEvent('keyup', { key: 'Meta', bubbles: true, composed: true })); });
+  await page.waitForTimeout(20); await what();
+  await button('remove').first().evaluate((e: HTMLElement) => e.click());
+  expect(await what(), 'after Cmd and Enter').toEqual(['remove']);
+  await page.evaluate(() => { const w = window as any; w.lib.undo(w.one('[data-part]')); });
+  // held on the cross: the browser sends it again and again, and the focus is on the next cross. One row goes, also when the window was away in between
+  await button('remove').first().focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.down('Enter');
+  expect(await what(), 'held').toEqual(['remove']);
+  await page.evaluate(() => { window.dispatchEvent(new FocusEvent('blur')); });
+  for (let i = 0; i < 3; i++) await page.keyboard.down('Enter');
+  expect(await what(), 'held, and back from another window').toEqual([]);
+  await page.keyboard.up('Enter'); await page.waitForTimeout(20); await page.keyboard.press('Enter');
+  expect(await what(), 'a new press').toEqual(['remove']);
+});
+
+for (const form of [false, true]) test(`slider in the document${form ? ', in a form' : ''}: after going away and back the value, the words and the thumb agree`, async ({ page }) => {
+  const html = `${bare('slider')}<div data-part="slider" data-text="{value} km"><input data-el="input" type="range" aria-label="Way" max="50" value="10"><output data-el="output">x</output></div>`;
+  await open(page, form ? `<form>${html}</form>` : html);
+  await page.route('http://beside.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  const seen = () => page.locator('[data-part="slider"]').evaluateAll(all => all.map(part => { const input = part.querySelector('input')!, [min, max] = [+(input.min || 0), +(input.max || 100)]; return { value: +input.value, place: +(min + +(part as HTMLElement).style.getPropertyValue('--at') * (max - min)).toFixed(3), said: parseFloat(input.getAttribute('aria-valuetext')!), read: parseFloat(part.querySelector('output')!.textContent!) }; }));
+  const all = (...values: number[]) => values.map(v => ({ value: v, place: v, said: v, read: v }));
+  for (const [i, v] of [[0, '35'], [1, '45']] as const) await page.locator('[data-part="slider"] input').nth(i).fill(v);
+  expect(await seen()).toEqual(all(35, 45));
+  await page.goto('http://beside.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(async () => (await seen()).map(s => s.value), 'the browser puts the values in again').toEqual([35, 45]);
+  await expect.poll(seen).toEqual(all(35, 45));
 });

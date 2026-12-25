@@ -16,6 +16,5 @@ define('search', {
     click(e) { if (e.target.closest?.('[data-el="clear"]')) { const el = partOf(e, 'search'); if (el) empty(el); } },
     // some browsers do it and some do not. With words in it the key is for the search, and a sheet round it stays open
     keydown(e) { const el = e.key === 'Escape' && !e.isComposing && !e.defaultPrevented && partOf(e, 'search'); if (el && e.target === named(el, 'input') && e.target.value) { e.preventDefault(); empty(el); } },
-    reset({ target }) { setTimeout(() => { for (const el of target.querySelectorAll('[data-part="search"]')) if (!isControlled(el)) show(el); }); },
   },
 });

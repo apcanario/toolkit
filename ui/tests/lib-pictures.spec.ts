@@ -1,6 +1,7 @@
 // The picture dictionary of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, SIGNS, told } from './book-page';
+import { drawnAfter } from './drawn';
 
 const PHONE = { width: 390, height: 844 }, BOX = 'height: 460px';
 const search = (page: Page) => page.locator('[data-el="search"]'), left = (page: Page) => page.locator('[data-el="left"]'), sign = (page: Page, id: string) => page.locator(`[data-sign="${id}"]`);
@@ -106,7 +107,7 @@ test('no picture is loaded before it comes near, and the next one is there befor
   page.on('request', r => { if (r.url().includes('/pictures/')) asked.push(r.url().match(/(\w+)\.svg/)![1]); });
   const many = { groups: [{ id: 'g', name: 'All' }], signs: Array.from({ length: 300 }, (_, i) => ({ id: `s${i}`, name: `Sign ${i}`, group: 'g', pictures: [`http://book.test/pictures/${i}.svg`] })) };
   await open(page, 'picture-dictionary', { box: BOX, data: many });
-  await page.waitForTimeout(300);
+  await drawnAfter(page, 300);
   expect(asked.length).toBeLessThan(150);
   await run(page, "lib.show(part, 's200')"); await expect.poll(() => asked.includes('201') && asked.includes('199')).toBe(true);
 });
@@ -140,4 +141,16 @@ test.describe('a throw', () => {
       await expect(name(page), `the tap after swipe ${i}`).toHaveText('Way 2', { timeout: 1500 });
     }
   });
+});
+
+test('in a page that keeps html still and scrolls its body: with the arrows a small picture comes into view, down and up again', async ({ page }) => {
+  await open(page, 'picture-dictionary', { css: 'html { height: 100%; overflow: hidden } body { height: 100%; overflow: auto }' });
+  await page.setViewportSize({ width: 390, height: 420 });
+  const inView = () => page.evaluate(() => { const { root, part } = window as any, r = root.activeElement.getBoundingClientRect(), head = part.querySelector('[data-el="head"]').getBoundingClientRect(); return [r.top >= head.bottom - 1, r.bottom <= innerHeight + 1]; });
+  await page.locator('[data-el="list"] button').first().focus();
+  await page.keyboard.press('End');
+  expect(await inView(), 'the last one').toEqual([true, true]);
+  expect(await page.evaluate(() => document.body.scrollTop)).toBeGreaterThan(100);
+  await page.keyboard.press('Home');
+  expect(await inView(), 'the first one').toEqual([true, true]);
 });

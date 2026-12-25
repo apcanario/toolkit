@@ -1,6 +1,7 @@
 // The ladder of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, STAGES, told } from './tasks-page';
+import { drawnAfter } from './drawn';
 
 const head = (page: Page, id: string) => page.locator(`[data-stage="${id}"] > details > summary`), top = async (page: Page, id: string) => (await head(page, id).boundingBox())!.y;
 const opened = (page: Page) => page.locator('[data-stage] > details[open]').evaluateAll(all => all.map(d => (d.parentElement as HTMLElement).dataset.stage));
@@ -25,7 +26,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
       await head(page, id).scrollIntoViewIfNeeded();
       const was = await top(page, id);
       await head(page, id).click();
-      await page.waitForTimeout(60);
+      await drawnAfter(page, 60);
       expect(await opened(page)).toEqual([id]);
       expect(await top(page, id), id).toBeCloseTo(was, 0);
     }

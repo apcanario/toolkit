@@ -17,7 +17,7 @@
   "app_gives": [
     "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The part listens to no sound",
     "a value that the ear agrees with: decibels put on 0 to 1, and not the sample itself. From -48 dB to 0 dB is a good start",
-    "words that fall slowly, the loudest of the last second: a screen reader gets those of one moment, and between two beats that is silence",
+    "the words of each number, as it is then: a screen reader gets those of the loudest number of the last second, so a beat is not told as silence",
     "a last level(part, 0) when the sound stops, or the column stays up",
     "a name (aria-label), and the words of the value: \"-6 dB\"",
     "a size: alone it has none. Beside a fader the layout gives it one"

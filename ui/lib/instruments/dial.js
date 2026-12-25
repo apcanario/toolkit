@@ -6,7 +6,7 @@
 // and the typing are of the library.
 //   import './instruments/dial.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { value, at, by } = e.detail; … });   a value of the app: input.value = 40; sync(part)
-import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } from '../core.js';
+import { define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } from '../core.js';
 
 const PART = 'dial', ROOTS = Symbol.for('toolkit.lib.roots');
 const WAY = 220, NUMBER_WAY = 400;     // px from one end to the other
@@ -230,7 +230,5 @@ define(PART, {
       if (!isControlled(part) && typed(part)) done(part);
       part.removeAttribute('data-typing');
     },
-    // after the event: only then the input has its first value
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
 });

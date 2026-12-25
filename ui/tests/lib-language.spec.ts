@@ -1,6 +1,7 @@
 // The language switch of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, PAGE, run, told, WORDS } from './book-page';
+import { drawnAfter } from './drawn';
 
 const to = (page: Page, id: string) => page.locator(`[data-to="${id}"]`), BAR = '<div data-part="language" data-el="language"><div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div></div>';
 /** The line that a person reads: the first one that begins under the bar, and where it is. */
@@ -96,7 +97,7 @@ test('words that come later: the page stays whole in the old language until they
   await expect.poll(async () => (await told(page)).at(-1)).toEqual({ phase: 'fail', lang: 'en', from: 'pt-PT', by: 'hand' });
   await expect(title).toHaveText('A loja nova'); await expect(to(page, 'pt-PT')).toBeChecked();
   await to(page, 'en').click(); await to(page, 'ar').click();
-  await run(page, 'gates.ar.yes()'); await expect(scope).toHaveAttribute('lang', 'ar'); await run(page, 'gates.en.yes()'); await page.waitForTimeout(50); await expect(scope).toHaveAttribute('lang', 'ar');
+  await run(page, 'gates.ar.yes()'); await expect(scope).toHaveAttribute('lang', 'ar'); await run(page, 'gates.en.yes()'); await drawnAfter(page, 50); await expect(scope).toHaveAttribute('lang', 'ar');
 });
 test('with keys: one stop, the arrows choose; the app can refuse; a language that is not there is an error', async ({ page }) => {
   await open(page, 'language', { box: 'height: 500px' });

@@ -2,6 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { CAP, NORMAL, fixedWork } from './swap-judge';
 import { focused, GROUPS, ITEMS, open, run, told } from './tasks-page';
+import { drawnAfter } from './drawn';
 
 const WIDE = { width: 1000, height: 800 }, PHONE = { width: 390, height: 844 };
 const item = (page: Page, group: string, value: string) => page.locator(`[data-group="${group}"] [data-el="item"][value="${value}"]`);
@@ -219,10 +220,10 @@ test('what a person writes is never lost: a tap right after a word takes the wor
   await item(page, 'level', 'easy').click();
   expect(await told(page)).toEqual([expect.objectContaining({ state: { level: ['easy'], q: 'beans' }, left: 1, group: 'level' })]);
   await expect(page.locator('input')).toHaveValue('beans');
-  await page.waitForTimeout(200);
+  await drawnAfter(page, 200);
   expect(await told(page), 'the word is not told a second time').toHaveLength(1);
   await open(page, 'facets', { data: { groups: GROUPS, left: 9, all: 9 }, script: "part.addEventListener('partchange', e => setTimeout(() => lib.count(part, { left: 5, all: 9, state: e.detail.state }), 150));" });
-  await page.locator('input').pressSequentially('soup', { delay: 5 }); await page.waitForTimeout(160);
+  await page.locator('input').pressSequentially('soup', { delay: 5 }); await drawnAfter(page, 160);
   await page.locator('input').pressSequentially(' with bread', { delay: 25 });
   await expect(page.locator('input')).toHaveValue('soup with bread');
   await expect.poll(async () => (await told(page)).at(-1).state).toEqual({ q: 'soup with bread' });

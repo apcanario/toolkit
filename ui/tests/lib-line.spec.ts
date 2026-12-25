@@ -1,6 +1,7 @@
 // The line in place of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, told } from './reading-page';
+import { drawnAfter } from './drawn';
 
 const lines = (page: Page) => page.locator('[data-el="line"]'), found = (page: Page) => page.locator('[data-el="line"][aria-current="true"]'), more = (page: Page) => page.locator('[data-el="more"]'), said = (page: Page) => page.locator('[data-el="told"]');
 const top = (page: Page) => found(page).evaluate(l => l.getBoundingClientRect().top);
@@ -25,7 +26,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const was = await top(page);
     await more(page).evaluate(b => (b as HTMLElement).focus({ preventScroll: true }));
     await run(page, "window.seen = new Set(); (function look() { seen.add(Math.round($el('lines').querySelector('[aria-current]').getBoundingClientRect().top)); requestAnimationFrame(look); })()");
-    for (const n of [27, 47]) { await page.keyboard.press('Enter'); await expect(lines(page)).toHaveCount(n); await page.waitForTimeout(60); expect(Math.abs(await top(page) - was)).toBeLessThanOrEqual(1); await expect(said(page)).toHaveText(/^10 more on each side\.\s?$/); }
+    for (const n of [27, 47]) { await page.keyboard.press('Enter'); await expect(lines(page)).toHaveCount(n); await drawnAfter(page, 60); expect(Math.abs(await top(page) - was)).toBeLessThanOrEqual(1); await expect(said(page)).toHaveText(/^10 more on each side\.\s?$/); }
     expect(await run(page, 'Math.max(...seen) - Math.min(...seen)'), 'one height in each frame, to a dot').toBeLessThanOrEqual(1);
     await expect(more(page)).toBeFocused();
     expect(await lines(page).evaluateAll(all => all.map(l => /Line (\d+)/.exec(l.textContent!)![1]).join())).toBe(Array.from({ length: 47 }, (_, i) => i + 7).join());

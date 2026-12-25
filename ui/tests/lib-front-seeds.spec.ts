@@ -1,6 +1,7 @@
 // What front.js of rstr throws (ui/fronts/rstr/front.js) never reaches a word: 200 seeds, the board and the instruments, light and dark. The rest of rstr: board-rstr.spec.ts.
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
+import { drawnAfter } from './drawn';
 
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
@@ -11,11 +12,11 @@ const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`
 for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments, 1 of 6', 'instruments, 2 of 6', 'instruments, 3 of 6', 'instruments, 4 of 6', 'instruments, 5 of 6', 'instruments, 6 of 6'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 6200 });
   await open(page, '&seed=1', mode);
-  if (part !== 'board') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600);
+  if (part !== 'board') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await drawnAfter(page, 600);
     // a tile with no print and no canvas is the same for each seed: without them the others are in one picture, a sixth of them in each test, for 200 pictures of all of them are too slow for one
     // hidden by a rule and not by `display` on the tile: the board writes that itself in each change of look, and a tile that comes back moves all that is under it
     const high = await page.locator('#played').evaluate((p, sixth) => { let n = 0; const gone = new CSSStyleSheet(); gone.replaceSync('[data-gone] { display: none !important; }'); p.shadowRoot!.adoptedStyleSheets = [...p.shadowRoot!.adoptedStyleSheets, gone]; const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas') || n++ % 6 !== sixth) d.parentElement!.toggleAttribute('data-gone', true); return p.getBoundingClientRect().height; }, +part[13] - 1);
-    await page.setViewportSize({ width: 390, height: Math.ceil(high) + 200 }); await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await page.waitForTimeout(600); }
+    await page.setViewportSize({ width: 390, height: Math.ceil(high) + 200 }); await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await drawnAfter(page, 600); }
   await page.locator('#bar').evaluate(e => { e.style.visibility = 'hidden'; });
   const read = () => page.evaluate(where => {
     const hosts = where === 'board' ? [document.getElementById('grid')!] : [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot), out: { name: string; x: number; y: number; w: number; h: number }[] = [];

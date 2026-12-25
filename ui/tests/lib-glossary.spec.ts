@@ -2,6 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, TERMS, told } from './book-page';
 import { CAP, NORMAL, fixedWork } from './swap-judge';
+import { drawnAfter } from './drawn';
 
 const PHONE = { width: 390, height: 844 }, WIDE = { width: 1000, height: 700 }, BOX = 'height: 420px';
 const search = (page: Page) => page.locator('[data-el="search"]'), left = (page: Page) => page.locator('[data-el="left"]');
@@ -131,6 +132,15 @@ test('no groups: the letters are the strip and there is no choice of order; a si
   expect(await page.locator('[data-heading]').allTextContents()).toEqual(['A', 'E', 'Z', '#']);
   for (const [data, say] of [["{ terms: [{ term: 'a' }, { term: 'a' }] }", 'two terms have the id "a"'], ["{ groups: [{ id: 'g', name: 'G' }], terms: [{ term: 'a', group: 'x' }] }", 'is in the group "x"']]) expect(await run(page, `(() => { try { lib.fill(part, ${data}); } catch (e) { return e.message; } })()`)).toContain(say);
 });
+test('in a page that keeps html still and scrolls its body: a tap on a group goes to its name, and the strip follows a scroll by hand', async ({ page }) => {
+  await open(page, 'glossary', { css: 'html { height: 100%; overflow: hidden } body { height: 100%; overflow: auto }' });
+  await to(page, 'joint').click();
+  expect(Math.abs(await under(page, '[data-section="joint"]'))).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => [document.body.scrollTop > 100, document.documentElement.scrollTop])).toEqual([true, 0]);
+  await page.evaluate(() => { document.body.scrollTop = 0; });
+  await expect.poll(() => current(page)).toBe('saw');
+});
+
 test('at 320 px and with long words nothing is wider than the part, each target has 44 px or more; from 680 px the head stands beside the list and stays there', async ({ page }) => {
   const long = 'Donaudampfschifffahrtsgesellschaftskapitänsmütze';
   await page.setViewportSize({ width: 320, height: 640 });
@@ -150,7 +160,7 @@ test('300 terms: each has its words as soon as the data are there, and a term th
   await open(page, 'glossary', { box: BOX });
   const [empty, at] = await run(page, `(() => { lib.fill(part, { terms: Array.from({ length: 300 }, (_, i) => ({ id: i, term: 'Term ' + i, reading: 'Reading ' + i, meaning: 'What it means, in more words than one line of a phone can hold' })) }); const empty = [...part.querySelectorAll('[data-word], [data-reading], [data-meaning]')].filter(e => !e.textContent).length; lib.show(part, 250); return [empty, part.querySelector('[data-term="250"]').getBoundingClientRect().top]; })()`);
   expect(empty).toBe(0);
-  await page.waitForTimeout(400);
+  await drawnAfter(page, 400);
   expect(Math.abs(await page.locator('[data-term="250"]').evaluate(e => e.getBoundingClientRect().top) - at)).toBeLessThanOrEqual(1);
 });
 
@@ -162,7 +172,7 @@ test(`500 terms on a phone, CPU 6x: a search shows its terms in under ${LIMIT} m
   await open(page, 'glossary', { box: 'height: 700px', data: { lang: 'en', groups: Array.from({ length: 8 }, (_, i) => ({ id: `g${i}`, name: `Group ${i}` })), terms } });
   const brake = browserName === 'chromium';
   if (brake) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  const rest = () => page.waitForTimeout(600); // the marks that come later are not in the measure of the runner
+  const rest = () => drawnAfter(page, 600); // the marks that come later are not in the measure of the runner
   await rest();
   const before = brake ? await fixedWork(page) : 0;
   const rounds: number[][] = await page.evaluate(async () => {

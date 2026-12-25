@@ -1,6 +1,7 @@
 // What the first real app asked of the library: a tap on the scrim on iOS, a word outside its slider, work only for what changed, a fold before a close.
 import { expect, test, type Page } from '@playwright/test';
 import { open, refuse, said } from './lib-page.ts';
+import { drawnAfter } from './drawn';
 
 /** The rule of iOS: an element gets a click only when it, or one above it but not the document, listens for clicks, or is a control. */
 const likeIos = (page: Page) => page.addInitScript(() => {
@@ -81,7 +82,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const more = page.locator('details'), tap = () => page.locator('summary').click(), end = (how: string) => page.evaluate(h => (window as any)[h](), how);
     await more.evaluate(el => el.addEventListener('partchange', (e: any) => { if (!e.detail.open) e.detail.until = new Promise((ok, no) => Object.assign(window, { ok, no })); }));
     await tap();
-    await page.waitForTimeout(50);
+    await drawnAfter(page, 50);
     await expect(more).toHaveJSProperty('open', true);
     await end('ok');
     await expect(more).toHaveJSProperty('open', false);
@@ -90,7 +91,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     // open again while it folds: the end of the old fold closes nothing
     await tap(); await tap();
     await end('ok');
-    await page.waitForTimeout(50);
+    await drawnAfter(page, 50);
     await expect(more).toHaveJSProperty('open', true);
     expect((await said(page)).map((d: any) => d.open)).toEqual([false, true, false, true]);
     // a fold that is broken off closes too
@@ -99,7 +100,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(more).toHaveJSProperty('open', false);
     // an app that refuses is still heard
     await tap(); await refuse(page); await tap(); await end('ok');
-    await page.waitForTimeout(50);
+    await drawnAfter(page, 50);
     await expect(more).toHaveJSProperty('open', true);
   });
 });

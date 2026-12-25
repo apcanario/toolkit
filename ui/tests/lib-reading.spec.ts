@@ -2,6 +2,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { PARTS, read } from './reading-page';
+import { drawnAfter } from './drawn';
 
 const PAGE = 'http://library.test/', HALVES = [LOOKS.slice(0, 7), LOOKS.slice(7)];
 const host = (page: Page, look: string, kind: string) => page.locator(`.host[data-look="${look}"][data-kind="${kind}"]`);
@@ -26,7 +27,7 @@ const SCENES: [string, typeof PARTS[number], (at: Locator, page: Page) => Promis
   ['a page', 'trail-reader', async at => { await at.evaluate(h => (h.shadowRoot!.querySelector('[data-el="link"]') as HTMLElement).click()); }],
   ['found', 'find-all', async at => { await at.evaluate(h => (h.shadowRoot!.querySelector('[data-el="row"]') as HTMLElement).click()); }],
   ['filters', 'find-all', async (at, page) => { await at.evaluate(h => { const r = h.shadowRoot!; (r.querySelector('[data-filters] > summary') as HTMLElement).click(); (r.querySelector('[data-el="item"]') as HTMLElement).click(); r.querySelector('[data-el="list"]')!.scrollTop = 0; }); await page.waitForTimeout(20); }],
-  ['nothing', 'find-all', async (at, page) => { await at.locator('[data-el="input"]').fill('zebra iris'); await page.waitForTimeout(200); await at.evaluate(h => { h.shadowRoot!.querySelector('[data-el="list"]')!.scrollTop = 0; }); }],
+  ['nothing', 'find-all', async (at, page) => { await at.locator('[data-el="input"]').fill('zebra iris'); await drawnAfter(page, 200); await at.evaluate(h => { h.shadowRoot!.querySelector('[data-el="list"]')!.scrollTop = 0; }); }],
   ['an answer', 'cited-answer', async () => {}],
   ['the log', 'line-in-place', async () => {}],
   ['what did not load', 'line-in-place', async at => { await at.evaluate(h => { h.shadowRoot!.querySelector('[data-el="trouble"]')!.textContent = 'It did not load. Try again.'; }); }],

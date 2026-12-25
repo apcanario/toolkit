@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i5/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -103,10 +104,10 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const s = await surface(page);
     await page.evaluate(() => { const w = window as any, i = w.root.querySelector('[data-el="input"]'); i.value = '80'; w.sync(i.closest('[data-part]')); });
     expect(await at(page)).toBe(0.8);
-    await page.mouse.click(s.x, s.y); await page.waitForTimeout(420); await page.mouse.click(s.x, s.y); await page.waitForTimeout(420);
+    await page.mouse.click(s.x, s.y); await drawnAfter(page, 420); await page.mouse.click(s.x, s.y); await drawnAfter(page, 420);
     await page.mouse.click(s.x - 30, s.y); await page.mouse.click(s.x + 30, s.y);
     expect(await told(page)).toEqual([]);
-    await page.waitForTimeout(420);
+    await drawnAfter(page, 420);
     await page.mouse.dblclick(s.x, s.y);
     expect(await told(page)).toMatchObject([{ value: 40, by: 'home', same: true }]);
     expect(await ends(page)).toEqual([40]);
@@ -130,14 +131,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
 
 test('a number: a tap types it, Enter takes it, the limits and the steps hold, Escape and no number put it back, and leaving it takes it', async ({ page }) => {
   await open(page, [NUMBER.replace('max="180"', 'max="180" step="0.5"')]);
-  const s = await surface(page), type = async (text: string, key: string) => { await page.mouse.click(s.x, s.y); expect(await has(page, 'data-typing')).toBe(true); if (text) await page.keyboard.type(text); else await page.keyboard.press('Backspace'); if (key === 'blur') await page.evaluate(() => (document.activeElement as HTMLElement).blur()); else await page.keyboard.press(key); await page.waitForTimeout(380); return value(page); };
+  const s = await surface(page), type = async (text: string, key: string) => { await page.mouse.click(s.x, s.y); expect(await has(page, 'data-typing')).toBe(true); if (text) await page.keyboard.type(text); else await page.keyboard.press('Backspace'); if (key === 'blur') await page.evaluate(() => (document.activeElement as HTMLElement).blur()); else await page.keyboard.press(key); await drawnAfter(page, 380); return value(page); };
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('[data-el="input"]')!).pointerEvents), 'a finger on the digits is on the surface').toBe('none');
   await page.mouse.click(s.x, s.y); await page.keyboard.type('12');
   expect(await told(page), 'a half of a number is no change').toEqual([]);
   await page.keyboard.type('4'); await page.keyboard.press('Enter');
   expect(await told(page)).toMatchObject([{ value: 124, by: 'type', was: 124 }]);
   expect([await value(page), await at(page), await ends(page)]).toEqual([124, 0.53333, [124]]);
-  await page.waitForTimeout(380);
+  await drawnAfter(page, 380);
   await clear(page);
   expect([await type('999', 'Enter'), await ends(page)], 'the app hears the number inside the limits').toEqual([180, [180]]);
   expect(await type('12', 'Enter')).toBe(60);
@@ -151,7 +152,7 @@ test('a number: a tap types it, Enter takes it, the limits and the steps hold, E
   expect([await told(page), await ends(page)]).toEqual([[], []]);
   await page.mouse.click(s.x, s.y);
   for (const [key, want] of [['ArrowUp', 91], ['PageUp', 103], ['Shift+ArrowDown', 91], ['ArrowDown', 90.5]] as const) { await page.keyboard.press(key); expect(await value(page), key).toBe(want); }
-  await page.waitForTimeout(380);
+  await drawnAfter(page, 380);
   await page.mouse.dblclick(s.x, s.y);
   expect(await value(page), 'two taps').toBe(96);
 });
@@ -237,7 +238,7 @@ test('names: a slider, a number with its unit, a meter; their words; the change 
 
 test('off, refused, and drawn by the app', async ({ page }) => {
   await open(page, [DIAL]);
-  const s = await surface(page), drag = async () => { await page.mouse.move(s.x, s.y); await page.mouse.down(); await page.mouse.move(s.x, s.y - 40); await page.mouse.up(); await page.waitForTimeout(380); };
+  const s = await surface(page), drag = async () => { await page.mouse.move(s.x, s.y); await page.mouse.down(); await page.mouse.move(s.x, s.y - 40); await page.mouse.up(); await drawnAfter(page, 380); };
   const part = page.locator('[data-part]');
   await part.evaluate(e => e.setAttribute('aria-disabled', 'true'));
   await drag(); await page.locator('[data-el="input"]').focus(); await page.keyboard.press('ArrowUp');
@@ -268,6 +269,21 @@ test('one that comes later works; one that goes away under a finger is let go; a
   expect(await told(page)).toEqual([]);
 });
 
+for (const form of [false, true]) test(`after going away and back the value, the words and the thumb agree${form ? ', in a form' : ''}: a dial, a number and a fader`, async ({ page }) => {
+  await open(page, form ? [DIAL, NUMBER, FADER].map(p => `<form>${p}</form>`) : [DIAL, NUMBER, FADER]);
+  await page.route('http://dial.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  const seen = () => page.locator('[data-part="dial"]').evaluateAll(all => all.map(part => { const input = part.querySelector<HTMLInputElement>('[data-el="input"]')!, [min, max] = [+(input.min || 0), +(input.max || 100)], out = part.querySelector('[data-el="value"]'); return { value: +input.value, place: +(min + +(part as HTMLElement).style.getPropertyValue('--at') * (max - min)).toFixed(1), said: parseFloat(input.getAttribute('aria-valuetext') ?? input.value), read: parseFloat(out?.textContent ?? input.value) }; }));
+  const values = [70, 120, 25], want = values.map(v => ({ value: v, place: v, said: v, read: v }));
+  for (const [i, v] of values.entries()) await page.locator('[data-part="dial"]').nth(i).locator('[data-el="input"]').evaluate((input: HTMLInputElement, v) => { input.focus(); input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); input.blur(); }, v);
+  expect(await seen()).toEqual(want);
+  await page.goto('http://dial.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(async () => (await seen()).map(s => s.value), 'the browser puts the values in again').toEqual(values);
+  await expect.poll(seen).toEqual(want);
+  // a key goes on from the value that is there
+  await page.locator('[data-el="input"]').first().focus(); await page.keyboard.press('ArrowUp');
+  expect((await seen())[0]).toEqual({ value: 71, place: 71, said: 71, read: 71 });
+});
+
 test.describe('touch', () => {
   test.use({ hasTouch: true });
   test('two fingers on two controls, each has its own; a second finger on one is not heard', async ({ page }) => {
@@ -276,7 +292,7 @@ test.describe('touch', () => {
     await f.down(1, a); await f.down(2, b); await f.down(3, { x: a.x + 20, y: a.y });
     for (let i = 1; i <= 5; i++) { await f.move(1, { x: a.x, y: a.y - 11 * i }); await f.move(2, { x: b.x, y: b.y + 8 * i }); await f.move(3, { x: a.x + 20, y: a.y + 12 * i }); }
     await expect.poll(async () => [await value(page), await value(page, 1) < 60]).toEqual([groovebox(40, 55, 0, 100), true]);
-    await page.waitForTimeout(80);
+    await drawnAfter(page, 80);
     expect((await told(page)).filter(t => t.of === 'Tone').every(t => t.value > t.was), 'the second finger goes down, and the dial does not').toBe(true);
     await f.up(1);
     expect([await has(page, 'data-down'), await has(page, 'data-down', 1)]).toEqual([false, true]);
@@ -293,7 +309,7 @@ test.describe('touch', () => {
     await h.down(2, { x: s.x + 20, y: s.y });
     expect(await ends(page), 'the drag of the first is done').toEqual([start + 10]);
     await h.move(1, { x: s.x, y: s.y - 110 });
-    await page.waitForTimeout(100);
+    await drawnAfter(page, 100);
     expect(await value(page), 'the first').toBe(start + 10);
     await h.move(2, { x: s.x + 20, y: s.y - 44 });
     await expect.poll(() => value(page), 'the second').toBe(start + 30);
@@ -361,7 +377,7 @@ test('the meter: the highest number of a frame is drawn, the peak stays a second
   await page.evaluate(() => { const w = window as any, m = document.querySelector('[data-part="meter"]'); w.level(m, 0.2); w.level(m, 0.9); w.level(m, 0.3); });
   await expect.poll(async () => (await meter(page)).peak).toBe(0.9);
   await expect.poll(async () => (await meter(page)).level).toBe(0.3);
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(500); // in the second: no longer
   expect((await meter(page)).peak, 'it is held').toBe(0.9);
   await expect.poll(async () => (await meter(page)).peak, { timeout: 3000 }).toBeLessThan(0.8);
   await expect.poll(async () => (await meter(page)).peak, { timeout: 3000 }).toBe(0.3);
@@ -369,9 +385,9 @@ test('the meter: the highest number of a frame is drawn, the peak stays a second
   await expect.poll(async () => (await meter(page)).level).toBe(1);
   await feed(page, 0);
   await expect.poll(async () => await meter(page), { timeout: 5000 }).toMatchObject({ level: 0, peak: 0, now: '0' });
-  await page.waitForTimeout(80);
+  await drawnAfter(page, 80);
   const rest = await page.evaluate(() => (window as any).frames);
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(200); // each frame that is asked for counts here, also one of a wait
   expect(await page.evaluate(() => (window as any).frames), 'at rest').toBe(rest);
 });
 test('the meter: a screen reader finds the level when it looks; it is written one time in a second, and it is no live region', async ({ page }) => {
@@ -382,11 +398,37 @@ test('the meter: a screen reader finds the level when it looks; it is written on
   expect((await meter(page)).text).toMatch(/^\d+ dB$/);
   expect(await page.locator('[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"]').count()).toBe(0);
 });
+test('the meter: a pulse between two notes is told with its peak and the words of its peak, and silence comes with the note after it', async ({ page }) => {
+  await open(page, [METER]);
+  // the frames are those of the test, 20 ms from one to the next: a busy machine changes nothing
+  await page.evaluate(() => {
+    const w = window as any, wait: FrameRequestCallback[] = []; let now = 0;
+    w.requestAnimationFrame = (f: FrameRequestCallback) => wait.push(f);
+    Object.assign(w, { notes: [], wait, run: (ms: number) => { now ||= performance.now(); for (const end = now + ms; now < end;) { now += 20; for (const f of wait.splice(0)) f(now); const m = w.m, note = [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]; if (note.join() !== w.notes.at(-1)?.slice(0, 2).join()) w.notes.push([...note, now]); } } });
+    w.pulse = (v: number, words: string) => { w.level(w.m, v, words); w.level(w.m, 0, 'silence'); w.run(20); };
+  });
+  const [first, low, asked, back] = await page.evaluate(() => {
+    const w = window as any, m = w.m = document.querySelector('[data-part="meter"]')!, notes = () => w.notes.splice(0), box = m.parentNode!;
+    w.pulse(0.4, '-8 dB'); w.run(300); w.pulse(0.9, '-1 dB'); w.run(100); w.pulse(0.2, '-14 dB'); w.run(5000);
+    const first = notes();
+    // a last pulse so low that its mark is gone before the next note: silence is told all the same
+    w.pulse(0.5, '-6 dB'); w.run(850); w.pulse(0.02, '-34 dB'); w.run(5000);
+    const low = notes(), open = w.wait.length;
+    // one that is taken out before the note of its silence, and comes back
+    w.pulse(0.9, '-1 dB'); w.run(100); m.remove(); w.run(100); box.append(m);
+    return [first, low, open, [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]];
+  }) as [[string, string, number][], [string, string, number][], number, string[]];
+  expect(first.map(n => n.slice(0, 2))).toEqual([['40', '-8 dB'], ['90', '-1 dB'], ['0', 'silence']]);
+  for (const [i, n] of first.slice(1).entries()) expect(n[2] - first[i][2], 'a second from note to note').toBeGreaterThan(1000);
+  expect(low.map(n => n[0])).toEqual(['50', '2', '0']);
+  expect(asked, 'at rest there are no frames').toBe(0);
+  expect(back, 'it does not come back with an old level').toEqual(['0', 'silence']);
+});
 test('the meter: 60 numbers in a second through level() cost no layout', async ({ page, browserName }) => {
   await open(page, [FADER, METER]);
   const cdp = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, layouts = async () => cdp ? (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount')!.value : 0;
   await cdp?.send('Performance.enable');
-  await page.waitForTimeout(100);
+  await drawnAfter(page, 100);
   const before = await layouts();
   const seen = await page.evaluate(() => new Promise<number>(done => { const w = window as any, all = [...document.querySelectorAll('[data-part="meter"]')] as HTMLElement[], seen = new Set<string>(); let n = 0; const run = () => { for (const m of all) w.level(m, Math.abs(Math.sin(n / 5)), `${n} dB`); seen.add(all[1].style.getPropertyValue('--level')); if (n++ < 60) requestAnimationFrame(run); else done(seen.size); }; run(); }));
   expect(seen, 'other pictures').toBeGreaterThan(40);
@@ -477,7 +519,7 @@ test.describe('all looks', () => {
     // what the library writes, --level and --peak, in all looks at once: the library itself is in the test before this one
     await page.getByRole('button', { name: 'Mute' }).click();
     await page.evaluate(() => { const w = window as any; w.columns = [...document.querySelectorAll('.host')].flatMap(h => [...h.shadowRoot!.querySelectorAll('[data-part="meter"]')]) as HTMLElement[]; w.sizes = () => w.columns.flatMap((m: HTMLElement) => [...m.children].map(c => { const s = getComputedStyle(c); return `${s.width} ${s.height}`; })).join(); w.size = w.sizes(); });
-    await page.waitForTimeout(300);
+    await drawnAfter(page, 300);
     const before = await layouts();
     await page.evaluate(() => new Promise<void>(done => { let n = 0; const w = window as any, run = () => { for (const m of w.columns) { m.style.setProperty('--level', String(Math.abs(Math.sin(n / 5)).toFixed(3))); m.style.setProperty('--peak', String((0.5 + 0.5 * Math.abs(Math.sin(n / 9))).toFixed(3))); } if (n++ < 60) requestAnimationFrame(run); else done(); }; run(); }));
     expect(await layouts() - before, 'layouts in 60 frames, three meters in each look').toBe(0);
