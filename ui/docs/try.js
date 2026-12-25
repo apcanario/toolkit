@@ -1,4 +1,4 @@
-// In the page of an example, before it runs, when that page stands in a page of the site: it says how high it is, and where it wants to go. It changes nothing of the example.
+// In the page of an example, when it stands in a page of the site: it says how high it is, and where it wants to go.
 if (parent !== self) {
   const tell = example => parent.postMessage({ example }, '*');
   let high = 0;
@@ -10,7 +10,8 @@ if (parent !== self) {
     if (now > high) tell({ high: high = now });
   };
   addEventListener('DOMContentLoaded', () => {
-    new ResizeObserver(size).observe(document.body);
+    // measured after the callback: with a late sheet the measure itself changes the size in WebKit
+    new ResizeObserver(() => setTimeout(size)).observe(document.body);
     new MutationObserver(size).observe(document.body, { subtree: true, childList: true, attributeFilter: ['open'] });
     document.addEventListener('toggle', size, true);
     addEventListener('resize', size); // the height that it asked for can be too small by a margin

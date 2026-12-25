@@ -140,6 +140,16 @@ for (const one of PARTS) {
   });
 }
 
+test('an example whose style sheet comes late gets its height, and no browser says "ResizeObserver loop"', async ({ page }) => {
+  await page.route('**/try/lib/lib.css', async r => { await new Promise(go => setTimeout(go, 400)); await r.continue(); });
+  await page.goto(`${SITE}parts/link.html`);
+  for (const frame of await page.locator('.example iframe').all()) {
+    await frame.scrollIntoViewIfNeeded();
+    await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
+  }
+  // what the page and its frames said is read after each test
+});
+
 test('an example that leaves its page does not take the reader with it, and says where it went', async ({ page }) => {
   await page.goto(`${SITE}parts/tabs.html`);
   const box = page.locator('.example.bad'), here = page.url();
