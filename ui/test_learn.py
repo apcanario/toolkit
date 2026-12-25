@@ -61,6 +61,16 @@ class Learn(unittest.TestCase):
                 self.assertNotIn(word, code, part)
         self.assertFalse((UI / "lib" / "questions.js").exists(), "a contract with no code, as card and row")
 
+    def test_no_name_that_the_look_has_already(self):
+        """An app can take all of a look: a class of reader.css that another part uses would draw over it. The first drawing had `r`, and ten parts of eightbit have that one."""
+        for look in LOOKS:
+            names, others = set(re.findall(r"\.([a-z][\w-]*)", bare((look / "reader.css").read_text("utf-8")))), set()
+            for file in [*look.rglob("*.css"), *look.rglob("*.html")]:
+                text = file.read_text("utf-8")
+                if file.name != "reader.css" and not (file.suffix == ".html" and file.stem in PARTS):
+                    others |= set(re.findall(r"\.([a-z][\w-]*)", bare(text))) if file.suffix == ".css" else {name for m in re.findall(r'class="([^"]*)"', text) for name in m.split()}
+            self.assertEqual(names & others, set(), look.name)
+
     def test_no_has_that_looks_deep(self):
         """In a shadow root WebKit does not see a change of something deep in :has(): there a group stayed folded. Children only, or the whole page (html:has(...), which is no shadow root)."""
         files = [UI / "lib" / f"{p}.css" for p in ("drawer", "reader", "wide", "copy")] + [look / "reader.css" for look in LOOKS]

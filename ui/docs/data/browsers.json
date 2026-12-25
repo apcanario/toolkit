@@ -44,17 +44,19 @@
    "name": "standard parts",
    "least": {
     "chrome": {
-     "version": "120",
-     "date": "2023-12-05",
+     "version": "114",
+     "date": "2023-05-30",
      "for": [
-      "css.selectors.dir"
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
      ]
     },
     "edge": {
-     "version": "120",
-     "date": "2023-12-07",
+     "version": "114",
+     "date": "2023-06-02",
      "for": [
-      "css.selectors.dir"
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
      ]
     },
     "firefox": {
@@ -80,10 +82,11 @@
      ]
     },
     "chrome_android": {
-     "version": "120",
-     "date": "2023-12-05",
+     "version": "114",
+     "date": "2023-05-30",
      "for": [
-      "css.selectors.dir"
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
      ]
     },
     "firefox_android": {
@@ -95,10 +98,11 @@
      ]
     },
     "samsunginternet_android": {
-     "version": "25.0",
-     "date": "2024-04-24",
+     "version": "23.0",
+     "date": "2023-10-18",
      "for": [
-      "css.selectors.dir"
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
      ]
     }
    },

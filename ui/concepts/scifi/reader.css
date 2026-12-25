@@ -1,6 +1,6 @@
 /* scifi, the reading parts, in the grammar of rings: a thing at rest is two thin arcs, the place where one is is one heavy ring with a core. Blue is what rests and the way that one has read, red is what is on. */
 .r-g { position: relative; display: block; padding: 12px; }
-.r { position: relative; width: 100%; height: 100%; display: grid; align-content: center; justify-items: start; }
+.r-in { position: relative; width: 100%; height: 100%; display: grid; align-content: center; justify-items: start; }
 .r-key, .r-main, .r-sq { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin: 0; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; }
 .r-sq { width: 48px; padding: 0; } .r-ic { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .r-chev { flex: none; width: 14px; height: 14px; background: currentColor; clip-path: polygon(50% 84%, 0 34%, 18% 16%, 50% 48%, 82% 16%, 100% 34%); transition: rotate .2s; }
@@ -16,13 +16,13 @@
 .r-bar .r-sum { min-height: 58px; } .r-where { display: grid; min-width: 0; } .r-now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r-count { white-space: pre-wrap; } .r-sum:hover .r-count, .r-sum:active .r-count, .r-sum:hover .r-count b, .r-sum:active .r-count b { color: inherit; } .r-track { height: 4px; }
 .r-title { margin: 0; } .r-text { margin: 0; } .r-ways { display: flex; flex-wrap: wrap; gap: 10px; } .r-ways > * { flex: 1 1 0; padding-block: 4px !important; } .r-whole { min-height: 44px; }
 /* the list beside the text, and the text that it follows */
-.r-beside { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(104px, 2fr) 3fr; align-items: start; gap: 14px; } .r-pane { height: 100%; overflow: auto; position: relative; } .r:has(> .r-beside) { align-content: stretch; } .r-pane h3, .r-pane p { margin: 0 0 8px; } .r-pane p { margin-bottom: 26px; }
+.r-beside { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(104px, 2fr) 3fr; align-items: start; gap: 14px; } .r-pane { height: 100%; overflow: auto; position: relative; } .r-in:has(> .r-beside) { align-content: stretch; } .r-pane h3, .r-pane p { margin: 0 0 8px; } .r-pane p { margin-bottom: 26px; }
 .r-go { width: 100%; } .r-way { width: 100%; justify-content: flex-start; min-height: 60px; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; } .r-way[hidden] { display: none; } .r-name { font-weight: inherit; }
 /* a frame that scrolls: the line at a side says that there is more there. It has its place always, so nothing moves when it comes */
 .r-frame { width: 100%; display: grid; gap: 8px; } .r-wide { border: 0 solid transparent; border-width: 0 var(--more, 4px); } .r-river { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; } .r-river li { position: relative; width: 112px; } .r-river b { display: block; } .r-cue { margin: 0; }
 .r-copy { width: 100%; display: grid; gap: 10px; justify-items: start; } .r-pre { width: 100%; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; } .r-put { min-width: 176px; }
 .r-qs { width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 12px; } .r-q { counter-increment: q; position: relative; padding-inline-start: 40px; } .r-q::before { content: counter(q); position: absolute; inset-inline-start: 0; top: 0; } .r-q > details > .r-sum { width: max-content; max-width: 100%; }
-.r:has(> .r-sq) { justify-items: center; }
+.r-in:has(> .r-sq) { justify-items: center; }
 /* the sign of the light that a tap brings */
 .r-sun { display: none; } :host([data-mode="dark"]) .r-sun { display: block; } :host([data-mode="dark"]) .r-moon { display: none; }
 /* the drawing */
