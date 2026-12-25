@@ -165,7 +165,7 @@ function design(data, kit, look, made, parts) {
   const says = {
     depth: { flat: '', raised: `A button and a card stand up by ${kit.height} of 10: a light edge and a dark one.`, pressed: `A button and a card lie in the ground, ${kit.height} of 10 deep.`, floating: `A button and a card float over the ground, ${kit.height} of 10 high.` }[kit.depth],
     shadow: { none: '', soft: 'The shadow is soft.', long: 'The shadow is long, in the main colour, and fades.', hard: 'The shadow is hard, in the colour of the words.', coloured: 'The shadow is soft, in the main colour.', glow: 'A thing glows in the main colour.' }[kit.shadow],
-    thick: kit.thick ? `A button is ${kit.thick} px thick, and a press pushes it down.` : '', lean: kit.lean ? 'A card is seen from the side.' : '', tilt: kit.tilt ? 'A card leans to the finger that is on it.' : '',
+    thick: kit.thick ? `A button is ${kit.thick} px thick, and a press pushes it down.` : '', lean: kit.lean ? 'A card is seen from the side; a surface that a finger plays on is not.' : '', tilt: kit.tilt ? 'A card leans to the finger that is on it.' : '',
     surface: kit.surface === 'matt' ? '' : `The surface is ${{ gloss: 'glossy', glass: 'like glass', metal: 'like metal', paper: 'like paper', lines: 'of thin lines, as on an old screen' }[kit.surface]}. It goes the way of the ground and never the way of the ink, so words stay readable.`,
     edge: kit.edge ? 'The edge glows in the main colour.' : '', blend: kit.blend === 'two' ? `Two colours go over it, the main one and #${kit.second}.` : '',
   };

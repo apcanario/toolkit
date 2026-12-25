@@ -55,7 +55,7 @@ export function effects(kit, look) {
     // the light falls on the far edge of a hole
     inner.push(`inset ${px(x * h * .5)} ${px(y * h * .5)} ${px(h)} rgb(0 0 0 / .3)`, `inset ${px(-x * h * .3)} ${px(-y * h * .3)} ${px(h * .5)} rgb(255 255 255 / .35)`);
     down.push(`inset ${px(x * h * .8)} ${px(y * h * .8)} ${px(h * 1.4)} rgb(0 0 0 / .42)`);
-    tileInner.push(`inset ${px(x * h * .9)} ${px(y * h * .9)} ${px(h * 1.8)} rgb(0 0 0 / .24)`, `inset ${px(-x * h * .4)} ${px(-y * h * .4)} ${px(h * .6)} rgb(255 255 255 / .4)`);
+    tileInner.push(`inset ${px(x * h * .9)} ${px(y * h * .9)} ${px(h * 1.8)} rgb(0 0 0 / .15)`, `inset ${px(-x * h * .4)} ${px(-y * h * .4)} ${px(h * .6)} rgb(255 255 255 / .4)`);
   }
   if (kit.depth === 'floating') {
     cast.push(`${px(x * h * 1.1)} ${px(y * h * 1.1 + over)} ${px(h * 2)} rgb(0 0 0 / .26)`, `${px(x * h * .3)} ${px(y * h * .3 + over)} ${px(h * .5)} rgb(0 0 0 / .16)`);
@@ -67,9 +67,10 @@ export function effects(kit, look) {
     none: () => [],
     soft: by => [`${px(x * s * by)} ${px(y * s * by + over)} ${px(s * 2.6 * by)} rgb(0 0 0 / ${(.14 + s * .022).toFixed(2)})`],
     hard: by => [`${px(x * s * .8 * by)} ${px(y * s * .8 * by + over)} 0 ${ink}`],
-    long: by => Array.from({ length: steps }, (_, i) => `${px(x * (i + 1) * 2 * by)} ${px(y * (i + 1) * 2 * by + over)} 0 color-mix(in srgb, ${main} ${Math.round(62 - 34 * i / steps)}%, transparent)`),
+    long: by => Array.from({ length: steps }, (_, i) => `${px(x * (i + 1) * 2 * by)} ${px(y * (i + 1) * 2 * by + over)} 0 color-mix(in srgb, color-mix(in srgb, ${main} 55%, ${ink}) ${Math.round(62 - 34 * i / steps)}%, transparent)`),
     coloured: by => [`${px(x * s * .9 * by)} ${px(y * s * .9 * by + over)} ${px(s * 2.4 * by)} color-mix(in srgb, ${main} ${40 + s * 4}%, transparent)`],
-    glow: by => [`0 0 ${px(s * 1.4 * by)} color-mix(in srgb, ${main} ${50 + s * 4}%, transparent)`, `0 0 ${px(s * 3.6 * by)} color-mix(in srgb, ${main} ${22 + s * 3}%, transparent)`],
+    // light is lighter than the thing that it comes from: a dark colour round a dark button is dirt
+    glow: by => [`0 0 ${px(s * 1.3 * by * by)} color-mix(in srgb, color-mix(in oklab, ${main}, white 45%) ${40 + s * 4}%, transparent)`, `0 0 ${px(s * 3.4 * by * by)} color-mix(in srgb, color-mix(in oklab, ${main}, white 55%) ${24 + s * 3}%, transparent)`],
   }[kit.shadow];
   cast.push(...throws(.7)); tileCast.push(...throws(1.5));
   if (kit.edge) { const ring = by => [`0 0 0 1px ${main}`, `0 0 ${px(2 + kit.edge * by)} color-mix(in srgb, ${main} ${45 + kit.edge * 5}%, transparent)`]; cast.push(...ring(1)); down.push(...ring(1)); tileCast.push(...ring(2)); }
@@ -97,22 +98,26 @@ export function effects(kit, look) {
   // a browser that does not know how to make a colour from another one has no surface, and all the rest
   if (kit.surface !== 'matt' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-cell] { --fx-bi: ${layers(levelled(button, even), two?.(32))}; --fx-ti: ${layers(levelled(page, evenPage), two?.(34))};${two ? ` --fx-bm: ${mode(levelled(button, even))}; --fx-tm: ${mode(levelled(page, evenPage))};` : ''} } }`);
   if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-bm); }\n${all('tile').map(s => `${cell} > ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-tm); }`);
-  // at night the grain is black and the two colours are weaker, so that the ground does not come nearer to the words
-  if (kit.surface === 'paper' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-mode="dark"] [data-cell] { --fx-ti: ${layers(levelled(kit.surface === 'paper' ? `url("data:image/svg+xml,${grain(0)}")` : page, evenPage), two?.(20))}; } }`);
+  // at night the grain is black, and the two colours are weaker and not on a button, so that the ground does not come nearer to the words
+  if (kit.surface === 'paper' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-mode="dark"] [data-cell] {${two ? ` --fx-bi: ${layers(button, '')}; --fx-bm: normal;` : ''} --fx-ti: ${layers(levelled(kit.surface === 'paper' ? `url("data:image/svg+xml,${grain(0)}")` : page, evenPage), two?.(20))}; } }`);
   // a switch is known by its edge, and a glow round it would take that away
   out.push(`[data-cell] [role="switch"] { --fx-bs: ${list(inner)}; }
 [data-cell] button:active { --fx-bs: var(--fx-down); }
+[data-cell] button:focus-visible { --fx-bs: ${list(inner)}; }
 [data-cell] :is(button:disabled, [aria-disabled="true"]) { --fx-bs: ${NO_SHADOW}; --fx-bi: ${NO_LAYER}; }`);
-  // a plate goes down as far as it stands up
-  if (kit.thick || kit.depth === 'floating' || kit.depth === 'raised') out.push(`[data-cell]:not([data-played]) button:active:not(:disabled) { translate: 0 ${px(kit.thick ? kit.thick - 1 : kit.depth === 'floating' ? 2 : 1)}; }`);
-  if (kit.motion !== 'still') out.push(`[data-cell]:not([data-played]) button { transition: translate ${{ own: '90ms', springy: '320ms cubic-bezier(.3, 2.2, .5, 1)', slow: '260ms' }[kit.motion]}, rotate .2s; }`);
+  // a plate goes down as far as it stands up. A button with no plate of its own stays: its word would go over what is drawn beside it
+  const own = plates.button.filter(p => p[0].length).map(([list]) => `.${list.join('.')}`).join(', ') || '.none';
+  if (kit.thick || kit.depth === 'floating' || kit.depth === 'raised') out.push(`[data-cell]:not([data-played]) button:is(${own}):active:not(:disabled) { translate: 0 ${px(kit.thick ? kit.thick - 1 : kit.depth === 'floating' ? 2 : 1)}; }`);
+  if (kit.motion !== 'still') out.push(`[data-cell]:not([data-played]) button { transition: translate ${{ own: '90ms', springy: '320ms cubic-bezier(.3, 2.2, .5, 1)', slow: '260ms' }[kit.motion]}; }`);
   if (kit.lean || kit.tilt) {
     const lean = kit.lean * 1.4;
+    // the dial and the number lean with the others. What a finger plays on stays straight: its places are measured
+    if (kit.lean) out.push(`[data-cell]:is([data-cell="dial"], [data-cell="number-drag"], [data-cell="fader"], [data-cell="queued-switch"]) { transform: perspective(720px) rotateX(${px(lean * .45).replace('px', 'deg')}) rotateY(${px(-lean).replace('px', 'deg')}); }`);
     out.push(`[data-cell]:not([data-played]) { transform: perspective(720px) rotateX(calc(${px(lean * .45).replace('px', 'deg')} + var(--tilt-x, 0) * 1deg)) rotateY(calc(${px(-lean).replace('px', 'deg')} + var(--tilt-y, 0) * 1deg)); }`);
-    if (kit.tilt) out.push(`[data-cell]:not([data-played]) { --tilt: ${kit.tilt}; transition: transform ${kit.motion === 'springy' ? '.5s cubic-bezier(.3, 1.8, .5, 1)' : kit.motion === 'still' ? '0s' : '.18s ease-out'}; }\n[data-cell][data-tilting] { transition: none; }\n[data-cell]:not([data-played]) button { rotate: var(--tilt-bx, 0) var(--tilt-by, 1) 0 calc(var(--tilt-b, 0) * 1deg); }`);
+    if (kit.tilt) out.push(`[data-cell]:not([data-played]) { --tilt: ${kit.tilt}; transition: transform ${kit.motion === 'springy' ? '.5s cubic-bezier(.3, 1.8, .5, 1)' : kit.motion === 'still' ? '0s' : '.18s ease-out'}; }\n[data-cell][data-tilting] { transition: none; }`);
   }
   out.push(roundTiles(tile));
-  out.push('@media (prefers-reduced-motion: reduce) { [data-cell]:not([data-played]) { transform: none; transition: none; } [data-cell]:not([data-played]) button { translate: none !important; rotate: none; transition: none; } }');
+  out.push('@media (prefers-reduced-motion: reduce) { [data-cell][data-cell] { transform: none; transition: none; } [data-cell]:not([data-played]) button { translate: none !important; transition: none; } }');
   return out.join('\n');
 }
 const roundTiles = r => `[data-cell] { border-radius: ${r}px; }\n[data-cell] > :not(dialog, [data-part="toast"]) { border-radius: ${r}px; }`;

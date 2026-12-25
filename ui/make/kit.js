@@ -17,23 +17,24 @@ export const FACES = {
   mono: { word: 'System mono', css: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace' },
 };
 
-/** The looks that one can start from, and what each drawing can carry beside its colours: the tokens of its spaces, its lines and its typeface. What is not here is not shown: the drawing has it in its pictures. */
+/** The looks that one can start from, and what each drawing can carry beside its colours: the tokens of its spaces, its lines and its typeface. What is not here is not shown: the drawing has it in its pictures.
+ * `no`: a field, or a value of one, that was tried on this drawing and is not good on it. */
 export const LOOKS = {
   starter: { corner: 2 },
-  minimal: { corner: 0, face: ['face'], line: ['bar'] },
-  fantasy: { corner: 0, face: ['face'] },
-  scifi: { face: ['face'] },
+  minimal: { corner: 0, face: ['face'], line: ['bar'], no: ['surface:metal'] },
+  fantasy: { face: ['face'] },                                     // its rows are plates too, and the frame of a card is square
+  scifi: { face: ['face'], no: ['shadow:hard', 'shadow:long', 'thick'] },   // its keys are open rings: a hard shadow has nothing to stand behind
   tube: { corner: 0, face: ['face'], line: ['thick'] },
-  eightbit: {},
+  eightbit: { no: ['surface', 'blend', 'lean'] },                  // whole dots: nothing smooth goes over them
   academy: { corner: 0, face: ['sans'] },
-  esc: { corner: 16, face: ['font'], space: ['gap', 'gap-wide'] },
+  esc: { corner: 16, face: ['font'], space: ['gap', 'gap-wide'], no: ['ground'] },
   grv: { corner: 8, face: ['sans'], space: ['gap', 'key-gap', 'area-gap', 'group'] },
   portfolio: { corner: 0, face: ['mono'], line: ['band-rule', 'row-rule'] },
   ram: { corner: 0, face: ['body'], line: ['line-width', 'line-width-strong'], space: ['space-gap', 'space-snug', 'space-inner'] },
   rcl: { corner: 0, face: ['sans'], line: ['hair'] },
   rdr: { corner: 0, face: ['mono'] },
-  rlx: {},
-  rstr: { corner: 10, face: ['sans'], line: ['edge-width'], space: ['gap'] },
+  rlx: { no: ['surface', 'blend', 'lean'] },
+  rstr: { corner: 10, face: ['sans'], line: ['edge-width'], space: ['gap'], no: ['main', 'turn'] },   // black and white with the posters: no part has the main colour
   wado: { corner: 14, face: ['sans'] },
 };
 const MORE = { starter: ['lead', 'knob', 'title', 'line', 'space', 'face'] };
@@ -56,7 +57,7 @@ const BASE = { main: '', turn: 'all', ground: 0, contrast: 0, lead: 'words', cor
 export const start = name => ({ look: name, ...BASE, corner: LOOKS[name].corner ?? 0, ...name === 'starter' ? { contrast: 6 } : {} });
 export const STARTER = start('starter');
 /** The fields that this look can carry. */
-export const carries = (look, field) => field in LOOKS[look] || (MORE[look] ?? []).includes(field) || !['lead', 'knob', 'title', 'corner', 'line', 'space', 'face'].includes(field) && !(field === 'size' && ['eightbit', 'rlx'].includes(look));
+export const carries = (look, field, value) => !LOOKS[look].no?.some(n => n === field || n === `${field}:${value}`) && (field in LOOKS[look] || (MORE[look] ?? []).includes(field) || !['lead', 'knob', 'title', 'corner', 'line', 'space', 'face'].includes(field) && !(field === 'size' && ['eightbit', 'rlx'].includes(look)));
 
 const clamp = (v, [least, most]) => Math.min(most, Math.max(least, v));
 const HEX = /^[0-9a-f]{6}$/;
@@ -64,7 +65,7 @@ const HEX = /^[0-9a-f]{6}$/;
 export function whole(some = {}) {
   const look = Object.hasOwn(LOOKS, some.look ?? '') ? some.look : 'starter', kit = start(look);
   for (const [name, kind] of Object.entries(FIELDS)) {
-    if (name === 'look' || !carries(look, name)) continue;
+    if (name === 'look' || !carries(look, name, some[name])) continue;
     const v = some[name];
     if (v == null) continue;
     if (kind === 'colour') { const hex = String(v).replace(/^#/, '').toLowerCase(); if (HEX.test(hex)) kit[name] = hex; }
@@ -96,8 +97,8 @@ export const MIXES = [
   {}, {},
   { depth: 'raised', height: 4 }, { depth: 'raised', shadow: 'soft', surface: 'gloss', height: 5 }, { depth: 'pressed', height: 4 },
   { depth: 'floating', height: 6 }, { depth: 'floating', shadow: 'coloured', strength: 6, tilt: 5 },
-  { shadow: 'hard', strength: 5 }, { shadow: 'hard', strength: 3, thick: 4 }, { shadow: 'long', strength: 5 }, { shadow: 'soft', strength: 6, tilt: 6 },
-  { shadow: 'glow', strength: 6, edge: 4 }, { thick: 5, motion: 'springy' }, { thick: 6, surface: 'gloss', motion: 'springy' },
+  { shadow: 'hard', strength: 5 }, { shadow: 'hard', strength: 3 }, { shadow: 'long', strength: 5 }, { shadow: 'soft', strength: 6, tilt: 6 },
+  { shadow: 'glow', strength: 6, edge: 4 }, { thick: 3, motion: 'springy' }, { thick: 4, surface: 'gloss', motion: 'springy' },
   { surface: 'metal', depth: 'raised', height: 3 }, { surface: 'glass', depth: 'floating', height: 5 }, { surface: 'paper', shadow: 'soft', strength: 3 }, { surface: 'lines', edge: 5 },
   { blend: 'two' }, { blend: 'two', depth: 'floating', height: 4 }, { lean: 5, shadow: 'long', strength: 4 }, { tilt: 8, motion: 'springy' },
 ];
@@ -154,7 +155,8 @@ export function said(kit, made) {
       if (other(light) && other(dark)) out.push(`So that one can read it, your colour is ${light.accent} by day and ${dark.accent} by night.`);
       else if (other(light)) out.push(`By day your colour is ${light.accent}, so that one can read it.`);
       else if (other(dark)) out.push(`By night your colour is ${dark.accent}, so that one can read it.`);
-    } else out.push(`Your colour is as light as this look needs it: ${light.accent} by day, ${dark.accent} by night.`);
+    } else if (kit.look === 'minimal') out.push(`This look shows the main colour only under a hand: ${light.accent} by day, ${dark.accent} by night.`);
+    else out.push(`Your colour is as light as this look needs it: ${light.accent} by day, ${dark.accent} by night.`);
   }
   const only = FACES[kit.face].only;
   if (only) out.push(`${FACES[kit.face].word} is drawn for ${only} px, so its words are ${only} px.`);

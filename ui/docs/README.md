@@ -3,7 +3,7 @@
 One page for each part, a way in from a need to a part, the foundations, and the same for agents. Made from what is there. It is not published.
 
 ```
-python3 ui/docs/build.py [FOLDER]                 # ui/docs/out/site, in half a second. Python 3.11, no Node
+python3 ui/docs/build.py [FOLDER]                 # ui/docs/out/site, in some seconds. Python 3.11, no Node
 python3 ui/docs/check.py [FOLDER]                 # is each page whole, and do all forms say the same
 python3 -m http.server -d ui/docs/out/site        # look at it: a browser loads no module from a file
 python3 -m unittest discover -s ui -p test_docs.py; cd ui && npx playwright test lib-docs

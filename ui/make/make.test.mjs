@@ -45,6 +45,11 @@ test('a real look: another main colour turns the hue and holds the luminance, so
   }
   assert.deepEqual(tokens(start('minimal'), LOOK).light, LOOK.tokens.light);
 });
+test('a real look: a colour inside a line, a shadow or a gradient turns too', () => {
+  const look = { ...LOOK, tokens: { light: { ...LOOK.tokens.light, ring: '2px solid #c02020', glow: '0 0 4px rgba(192, 32, 32, .5), 0 1px #141414' }, dark: LOOK.tokens.dark } }, { light } = tokens(whole({ look: 'minimal', main: '1f6feb' }), look);
+  assert.equal(light.ring, `2px solid ${light.hand}`);
+  assert.match(light.glow, /^0 0 4px rgb\(\d+ \d+ \d+ \/ 0\.5\), 0 1px #141414$/);
+});
 test('a real look: a tint of the ground and more contrast never make a ratio less than the least one allows', () => {
   for (const ground of [-10, 10]) for (const contrast of [0, 5, 10]) for (const blend of ['none', 'two']) for (const mode of ['light', 'dark']) {
     const made = tokens(whole({ look: 'minimal', ground, contrast, blend }), LOOK), of = set => ({ ...set.light, ...mode === 'dark' ? set.dark : {} }), now = of(made), was = of(LOOK.tokens);
@@ -69,7 +74,10 @@ test('the address holds the whole kit, and a wrong one gives no wrong value', ()
   assert.equal(whole({ look: 'ram', face: 'eightbit' }).face, 'own');
   assert.deepEqual(whole(), STARTER);
   assert.ok(FIELDS.face.every(f => f in FACES));
-  for (const look of FIELDS.look) assert.ok(carries(look, 'depth') && carries(look, 'main'));
+  for (const look of FIELDS.look) assert.ok(carries(look, 'depth') && carries(look, 'main') === (look !== 'rstr'));
+  // what is not good on a drawing does not come by an address either
+  assert.equal(write(read('look=rstr&main=ff0000')), 'look=rstr');
+  assert.equal(write(read('look=scifi&shadow=hard&thick=5&depth=raised')), 'look=scifi&depth=raised');
 });
 
 test('the hash is SHA-256, and the zip has the same bytes each time', () => {

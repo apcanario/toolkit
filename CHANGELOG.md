@@ -5,7 +5,9 @@
 - **Effects for every look:** depth, six shadows, the light, thickness, tilt, perspective, five surfaces, two colours, an edge that glows, how it moves. All in the `look.css` of the kit; only the tilt has a small script.
 - **No kit that cannot be read:** a colour turns its hue and holds its luminance, and an effect goes under the words. Measured in pixels.
 - **A seed of five letters** gives the same kit each time, and the address holds the whole kit. The same from the command line: `node ui/make/make.mjs`.
-- No part, look, token or picture is different. Not in the public folder yet, and no page links to it.
+- **It is a page of the documentation,** and `ui/product/build.py` takes it into armory with the rest; `docs/.nojekyll` too. `faults()` of `ui/docs/check.py` takes `taken={repo, tag}` for the documentation of a version.
+- **Install** says: for an update get `take.py` of the new version first.
+- No part, look, token or picture is different.
 
 ## 2026-12-25 — Step DS-GROUPS: the parts by what a person does with them (no version)
 From two groups by folder, "Instruments" and "Standard parts", to eight by purpose. Why these: `docs/plans/ds-groups/README.md`. No look of a part is different, and the behaviour of one: the sphere swap gives its balls their places one frame after a new size, for WebKit called it an error of the page ("ResizeObserver loop").

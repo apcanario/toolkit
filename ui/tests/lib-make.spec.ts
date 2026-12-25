@@ -50,12 +50,14 @@ for (const width of [360, 1280]) test(`each control is 44 px or more, at ${width
 });
 
 test('200 random kits on all looks: what one presses in the parts stays as large as it is drawn, and 44 px', async ({ page }) => {
+  // WebKit takes 100 new addresses in ten seconds and no more: the kits come through the field, and the address stays
+  await page.addInitScript(() => { history.replaceState = () => {}; });
   await go(page);
   let n = 7;
   const kits = Array.from({ length: 200 }, () => fromSeed(newSeed(() => (n = n * 16807 % 2147483647) / 2147483647))).map(kit => ({ ...kit, tilt: 0, lean: 0 })); // a card that leans is measured straight
   const bad = await page.evaluate(async list => {
     const root = document.querySelector('[data-of="light"] .host')!.shadowRoot!, out: string[] = [];
-    const show = async (kit: string) => { if (location.hash.slice(1) !== kit) { location.hash = kit; for (let i = 0; i < 400 && !(root.querySelector('.page')!.childElementCount && document.documentElement.dataset.kit === kit); i++) await new Promise(r => setTimeout(r, 2)); } };
+    const show = async (kit: string) => { if (document.documentElement.dataset.kit !== kit) { document.querySelector<HTMLInputElement>('#k-text')!.value = kit; document.querySelector<HTMLFormElement>('#k-open')!.requestSubmit(); for (let i = 0; i < 400 && !(root.querySelector('.page')!.childElementCount && document.documentElement.dataset.kit === kit); i++) await new Promise(r => setTimeout(r, 2)); } };
     const sizes = () => [...root.querySelectorAll<HTMLElement>('button, input:not([type="checkbox"], [type="number"])')].map(el => { const r = el.getBoundingClientRect(); return [Math.min(r.width, 44), Math.min(r.height, 44)]; });
     const drawn: Record<string, number[][]> = {};
     for (const kit of list) {
@@ -286,7 +288,7 @@ test('it is a page of the documentation: in the menu, a look comes when it is ch
     execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), '--check', join(tmp, 'docs/my-kit/lib')]);
     await page.keyboard.press('Escape');
     await page.getByRole('link', { name: 'armory' }).click();
-    await expect(page).toHaveURL(`${at}index.html`);
+    await expect(page).toHaveURL(/\/index\.html(\?|$)/);
   } finally { server.close(); }
 });
 
@@ -305,10 +307,45 @@ test('a card leans to the pointer, not while a slider is dragged, and not for a 
   await page.mouse.up();
   await page.mouse.move(2, 2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   await page.mouse.move(box.x + box.width - 30, box.y + 30);
   await page.mouse.move(box.x + box.width - 20, box.y + 40);
   expect(+await leans()).toBe(0);
   await expect.poll(() => card.evaluate(el => getComputedStyle(el).transform)).toBe('none');
+});
+
+test('while a look is on its way: a change goes to it, Undo stops it, and the zip waits for it', async ({ page }) => {
+  await page.addInitScript(() => { const old = Blob.prototype.stream; Object.assign(window, { wait: 0 }); Blob.prototype.stream = function () { const { readable, writable } = new TransformStream(); setTimeout(() => old.call(this).pipeTo(writable), (window as any).wait); return readable; }; });
+  await go(page);
+  await page.evaluate(() => { (window as any).wait = 700; });
+  await page.getByRole('radio', { name: 'Esc' }).click();
+  await tab(page, 'Shape');
+  await page.getByRole('slider', { name: 'Size' }).focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => page.url()).toContain('#look=esc&size=125');
+  await tab(page, 'Look');
+  await page.getByRole('radio', { name: 'Ram' }).click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await page.waitForTimeout(900);
+  expect(page.url()).toContain('look=esc');
+  await page.getByRole('radio', { name: 'Tube' }).click();
+  await page.getByRole('button', { name: 'Take it' }).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take the zip' }).click()]);
+  expect(readFileSync(await download.path(), 'latin1')).toContain('My kit: look=tube');
+});
+
+test('with each effect the focus mark stands on the ground, and a button does not turn from the pointer', async ({ page }) => {
+  for (const kit of ['look=ram&shadow=hard&strength=10&thick=8', 'look=esc&edge=10&shadow=glow&strength=10', 'look=grv&depth=floating&height=10&tilt=10']) {
+    await go(page, '#look=starter');
+    await page.evaluate(k => { location.hash = k; }, kit);
+    await expect(page.locator('html')).toHaveAttribute('data-kit', kit);
+    const key = page.locator('[data-of="light"] [data-cell="choice"] button').last();
+    await page.keyboard.press('Tab');
+    await key.focus();
+    const shadows = (await key.evaluate(el => getComputedStyle(el).getPropertyValue('--fx-bs'))).split(/,(?![^(]*\))/).map(one => one.trim());
+    expect(shadows.filter(one => !one.startsWith('inset') && one !== '0 0 transparent'), kit).toEqual([]);
+    expect(await key.evaluate(el => getComputedStyle(el).rotate)).toBe('none');
+  }
 });
 
 test('another look keeps the colour and the effects, and what a drawing cannot carry is not shown', async ({ page }) => {

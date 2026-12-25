@@ -44,7 +44,7 @@ function show(made) {
 }
 
 // ---- the kit, and the way back ----
-let kit = start('starter'), seed = '', timer, asked = 0;
+let kit = start('starter'), seed = '', timer, asked = 0, coming = null, ready = Promise.resolve();   // coming: the kit whose look is still on its way
 const past = [];                                                    // [kit as text, seed] before each change
 let settled = write(kit), settledSeed = '';
 /** A change that is done: one step of Undo. While a finger moves a slider nothing is kept. */
@@ -58,20 +58,25 @@ function settle() {
   address();
 }
 /** The kit is `next`. A look that is still packed comes first; when somebody asks for another one meanwhile, that one counts. */
-async function become(next, done, from) {
+const become = (next, done, from) => ready = turnTo(next, done, from);
+async function turnTo(next, done, from) {
   const turn = ++asked;
+  coming = null;
   if (!data.looks[next.look]) {
+    coming = next;
     $('k-start').setAttribute('aria-busy', 'true');
     try { await open(next.look); } catch { delete waits[next.look]; tell(packed[next.look].pack ? 'This browser cannot unpack a look. It needs one from 2023 or newer.' : 'The look did not come. Is the network there? Then choose it again.'); return; } finally { $('k-start').removeAttribute('aria-busy'); }
     if (turn !== asked) return;
+    coming = null;
   }
   kit = next; seed = from;
   draw();
   if (done) settle();
 }
-const change = (some, done = true, from = seed) => become(whole({ ...kit, ...some }), done, from);
+const change = (some, done = true, from = seed) => become(whole({ ...coming ?? kit, ...some }), done || !!coming, from);
 function undo() {
-  settle();                                                          // a slider that a finger still holds
+  if (coming) { asked++; coming = null; draw(); return; }             // the look that is on its way does not come
+  finish();                                                          // a slider that a finger still holds, and a move that waits for its frame
   const last = past.pop();
   if (!last) return;
   asked++;
@@ -174,8 +179,9 @@ function draw() {
   for (const box of document.querySelectorAll('[data-pick] > [data-part], [data-wheel] > [data-part]')) choose(box, String(kit[box.parentElement.dataset.pick ?? box.parentElement.dataset.wheel]));
   // what this drawing cannot carry is not shown, and what an effect does not use neither
   for (const box of document.querySelectorAll('[data-range], [data-pick]')) box.hidden = !carries(kit.look, box.dataset.range ?? box.dataset.pick);
+  for (const item of document.querySelectorAll('[data-pick] button')) item.hidden = !carries(kit.look, item.closest('[data-pick]').dataset.pick, item.value) || item.value === 'eightbit' && kit.look !== 'starter';
+  $('k-main').closest('.ask-one').hidden = !carries(kit.look, 'main');
   for (const box of document.querySelectorAll('[data-if]')) box.hidden = !box.dataset.if.split(' ').some(f => !['none', 'flat'].includes(kit[f]));
-  document.querySelector('[data-pick="face"] [value="eightbit"]').hidden = kit.look !== 'starter';
   choose($('k-start'), kit.look);
   write_($('k-line'), packed[kit.look].line);
   $('k-main').value = nowMain(); $('k-second').value = `#${kit.second}`;
@@ -196,7 +202,8 @@ function count() {
 }
 $('k-take').addEventListener('change', count);
 $('k-take').addEventListener('click', e => { const which = e.target.closest('.plain[value]')?.getAttribute('value'); if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });
-$('k-zip').addEventListener('click', () => {
+$('k-zip').addEventListener('click', async () => {
+  await ready;                                                       // the look that somebody chose, and not the one before
   const body = zip(files(data, kit, wanted()), 'my-kit'), url = URL.createObjectURL(new Blob([body], { type: 'application/zip' }));
   const a = make('a', { href: url, download: 'my-kit.zip' });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);

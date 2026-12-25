@@ -1,9 +1,9 @@
 # Next
 
 **Make your kit (2026-12-25, step LOOK-GEN):** `ui/make/`, how it works: `ui/make/README.md`. No release, no tag.
-- To touch: `docs/plans/look-gen/make-your-kit.html`, one file. After a change: `python3 ui/make/build.py --to docs/plans/look-gen/make-your-kit.html`.
+- It is a page of the documentation (`ui/docs/build.py`) and goes with it into armory. To touch without a server: `docs/plans/look-gen/make-your-kit.html`, one file. After a change: `python3 ui/make/build.py --to docs/plans/look-gen/make-your-kit.html`.
 - Open, for Pedro: all words on the page, in the zip's README and in its DESIGN.md are proposals.
-- Open: the page is not in the public folder. `WANTED` of `ui/product/build.py` and a link in `ui/docs` are needed; the lock then names the public repo by itself, for it comes from `take.py`.
+- What a drawing cannot carry, or is not good on it: `LOOKS` in `ui/make/kit.js` (`no`). There is no control for it.
 - Open, in `take.py`: with a part of `extra.css` and `dial` in one call, `.box` of the starter breaks the number. The page keeps them apart (`PLAIN` in `build.py`).
 - Open: a kit has the 42 parts that the starter draws. The other instruments of the looks (sphere, thread, cards and more) need data of an app to show anything.
 - Not seen: WebKit, Firefox, a real phone, a download from a page in a frame.

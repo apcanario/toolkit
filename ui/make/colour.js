@@ -115,7 +115,7 @@ export function repaint(kit, look) {
       }
       const stretch = high > low ? (up - to) / (high - low) : 1;
       const accent = oklchOf(role('accent')), wish = kit.main ? oklch(kit.main) : accent, turn = turnOf(accent[2], wish[2]), grow = accent[1] > .02 ? clamp(wish[1] / accent[1], 0, 1.8) : 1;
-      for (const [name, rgb] of Object.entries(old)) {
+      const paint = (rgb, name) => {
         let [, c, h] = oklchOf(rgb);
         const near = accent[1] < .03 ? name === look.roles.accent : c > .03 && Math.abs(turnOf(accent[2], h)) < 22;
         if (kit.main && c > .025 && (near || kit.turn === 'all')) { h += turn; c *= near ? grow : clamp(grow, .55, 1.25); }
@@ -125,7 +125,12 @@ export function repaint(kit, look) {
           [c, h] = [Math.hypot(x, y), Math.atan2(y, x) * 180 / Math.PI];
         }
         const Y = Math.exp(clamp(to + stretch * (height(lumOf(rgb)) - low), BLACK, WHITE)) - .05;
-        const made = print(withLuminance(Y, c, (h + 360) % 360), rgb[3]);
+        return print(withLuminance(Y, c, (h + 360) % 360), rgb[3]);
+      };
+      for (const [name, value] of Object.entries(from)) {
+        // a colour, or a line, a shadow or a gradient with colours in it
+        const made = value.replace(/#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi, one => { const rgb = parse(one); return rgb ? paint(rgb, name) : one; });
+        if (made === value && mode === 'dark' && !(name in dark) && sets.light[name] === made) continue;
         if (mode === 'light') sets.light[name] = made; else if (made !== sets.light[name]) sets.dark[name] = made; else delete sets.dark[name];
       }
     }

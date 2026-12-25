@@ -22,6 +22,8 @@
 .danger { gap: max(12px, 2 * var(--unit)) max(16px, 4 * var(--unit)); }
 .below { min-height: max(36px, 2.8 * var(--small)); }
 .tight > .key { padding-inline: max(6px, 1.25 * var(--unit)); }
+/* A tab is a word over a line, and no plate */
+.tab { --fx-bs: 0 0 transparent; --fx-bi: linear-gradient(transparent, transparent); }
 /* A small key with no line round it has no shadow */
 .edit:not(.more-room) > .key { --fx-bs: 0 0 transparent; --fx-bi: none; }
 /* A focus mark that is inside: beside the line and not on it, for a thick line has nearly its colour */
