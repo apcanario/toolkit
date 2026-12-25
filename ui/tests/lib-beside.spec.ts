@@ -394,3 +394,32 @@ for (const shadow of [false, true]) test(`edit-list${shadow ? ' in a shadow root
   expect((await told(page)).map(t => t.what)).toEqual(['add']);
   await page.locator('[data-el="remove"]').first().evaluate((e: HTMLElement) => e.click()); expect((await told(page)).map(t => t.what)).toEqual(['remove']);
 });
+
+for (const shadow of [false, true]) test(`edit-list ${shadow ? 'in a shadow root' : 'in the document'}: a held key whose way up never comes here (another window, a frame, a field outside) does not stop the next click; a key that is held still removes one row`, async ({ page }) => {
+  await open(page, bare('edit-list') + '<iframe title="another page" srcdoc="<input>"></iframe>', shadow);
+  await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<input id="outside">'));
+  const field = page.locator('[data-el="field"]'), button = (name: string) => page.locator(`[data-el="${name}"]`), what = async () => (await told(page)).map(t => t.what);
+  const ways: [string, () => Promise<unknown>][] = [
+    ['the window loses the focus', () => page.evaluate(() => { window.dispatchEvent(new FocusEvent('blur')); })],
+    ['a frame takes the focus', () => page.frameLocator('iframe').locator('input').focus()],
+    ['the key goes up in a field of the page outside', async () => { await page.locator('#outside').focus(); await page.keyboard.up('Enter'); await page.waitForTimeout(20); }],
+  ];
+  for (const [how, away] of ways) {
+    await field.fill('Swim'); await field.press('End'); await page.keyboard.down('Enter');
+    expect(await what(), 'Enter adds').toEqual(['add']);
+    await away();
+    await button('remove').first().evaluate((e: HTMLElement) => e.click());
+    expect(await what(), how).toEqual(['remove']);
+    await page.evaluate(() => { const w = window as any; w.lib.undo(w.one('[data-part]')); });
+    await page.keyboard.up('Enter'); await page.waitForTimeout(20);
+  }
+  // held on the cross: the browser sends it again and again, and the focus is on the next cross. One row goes, also when the window was away in between
+  await button('remove').first().focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.down('Enter');
+  expect(await what(), 'held').toEqual(['remove']);
+  await page.evaluate(() => { window.dispatchEvent(new FocusEvent('blur')); });
+  for (let i = 0; i < 3; i++) await page.keyboard.down('Enter');
+  expect(await what(), 'held, and back from another window').toEqual([]);
+  await page.keyboard.up('Enter'); await page.waitForTimeout(20); await page.keyboard.press('Enter');
+  expect(await what(), 'a new press').toEqual(['remove']);
+});

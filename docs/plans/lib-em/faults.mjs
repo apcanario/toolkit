@@ -27,6 +27,9 @@ export const FAULTS = [
   { name: 'a scene that throws is tried again in each frame', file: 'instruments/scenes.js', from: 'failed.add(f.name); ', to: '', test: 'scenes' },
   { name: 'data-room="none" does nothing', file: 'instruments/handpan.css', from: '[data-room="none"] > *', to: '[data-room="nothing"] > *', test: 'handpan' },  { name: 'the touch that brings the controls back presses one', file: 'hidden-controls.js', from: 'e.preventDefault(); noClick(root);', to: 'e.preventDefault();', test: 'hidden controls' },
   { name: 'the controls go away under a finger', file: 'hidden-controls.js', from: '[...fingers.values()].includes(part) || ', to: '', test: 'hidden controls' },
+  { name: 'a held key is not let go when the window loses the focus', file: 'edit-list.js', from: "addEventListener('blur', () => { key = null; });", to: '', test: 'way up never' },
+  { name: 'a key that goes up outside the root is not heard', file: 'edit-list.js', from: "addEventListener('keyup', e => {", to: "document.querySelector('[data-part]').addEventListener('keyup', e => {", test: 'way up never' },
+  { name: 'a key that is still held after another window removes a row', file: 'edit-list.js', from: "else key ??= '';", to: '', test: 'way up never' },
 ];
 
 const UI = fileURLToPath(new URL('../../../ui/', import.meta.url));
