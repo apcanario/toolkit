@@ -10,6 +10,9 @@
 - **The test "a throw, sphere" was red by chance, on `main` too:** a ball with no look has a grip with no size, so the stroke went to the page, and the browser took it for the way back. It touches the ball now.
 - **rstr, fantasy, rings and tube draw all 20 new parts**, and rstr, fantasy and rings are out of `ui/front-known.json`: also from right to left, with longer words, a handpan that is off and a finger on a step. 92 known faults stay, in 11 other looks (123 in TRAIN-3).
 - **The front check** reads the sheet that parts share (`drawn_in`) also with `--all`, takes no `<style>` of the markup for a word, and sets the value of a dial where the part reads it.
+- **A change of look that turns day to night costs half in WebKit** (with the radar in view esc 179 to 89 ms, rstr 200 to 118; WebKitGTK, one machine): the greys of the page end at the tile of an instrument, and a tile out of view gets its mode with its look. Before, each of 29 tiles worked out all its nodes for greys that it does not use.
+- Picture dictionary: the large view asks the large picture for its form when the small one is not loaded yet.
+- wado by night has a light line in what is on, in the four parts of a book. The starter draws the twelve tiles of "Form".
 - `ui/docs/`: the table of access has a line for each of the 20 new parts, the table of browsers is built again.
 
 ## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)

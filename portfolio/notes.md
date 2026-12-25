@@ -324,6 +324,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** when parts and checks were made beside each other, the check wins and the parts are repaired. Lost: a list of known faults for the new parts.
 - **Numbers:** 49 faults of right to left and of longer words in the plain set, in 14 looks, all repaired (`CHANGELOG.md`, the fourth train). Known faults of the front check: 123 in TRAIN-3, 92 now (`ui/front-known.json`).
 - **Went wrong:** a test was red by chance for a day and was called "known". It never touched the ball: the page went back in the history of the browser, and with it the test. The picture dictionary lost the tap after a swipe in 3 of 3 runs, and 75 planted faults of its own row had not shown it.
+- **Went wrong, on GitHub:** WebKit had seen two of the rows for the first time, and the first run had about 26 red tests. Most were a test that knew one browser or one font. Three were real: a large picture with the wrong layout, a language that one saw by its colour only, and a change from day to night that worked out 29 tiles of which one sees two. The last one looked like a slow machine, and it was that too: the same look took 116 ms on one runner and 234 on another. To take parts of the page away and measure again found it in one step.
 - **Picture:** `docs/plans/train-4/fantasy.jpg`, `docs/plans/train-4/rstr.jpg`
 
 ### FIX-F: what a stranger looks for first

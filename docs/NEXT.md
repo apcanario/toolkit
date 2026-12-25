@@ -10,7 +10,8 @@
 - Not seen: a real phone, Safari, a screen reader.
 
 **The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
-- **The jobs of WebKit are near their limit of 20 minutes:** 1400 tests in four shards. More parts: a fifth shard in `.github/workflows/ci.yml`, with Pedro's yes.
+- WebKit has six jobs now (Pedro's yes, 24 December 2026): 1,400 tests in four took up to 19 of 20 minutes.
+- **The speed test of WebKit has no correction for a slow machine** (`by` is 1 in `ui/tests/swap.spec.ts`): the runners of GitHub differ by 1.9 times. When it is red, read "fixed work" first: 31 ms is a quick one, 58 a slow one.
 - `design/directions.py` stood still for 27 minutes in one run on GitHub and took 3 in the next one. The cause is not known.
 - groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
 - **The new parts of rstr and fantasy** (`docs/plans/train-4/`): Pedro saw the pictures on 24 December 2026 and said yes; no reviewer has seen them. Later: the filter rail of fantasy shows only a closed button in an empty frame. Weak by eye: the arcs of the sphere of rstr are dense at its edge, and its plates are faint by night.
