@@ -17,8 +17,8 @@ OWN = ("rcl", "rlx")  # no public repo with a drawing of its own to name: the pa
 # radar.js and bloom.js have one line more than rdr: noThrow() (step FIX-AB), or a quick stroke takes the next tap away
 # and all four have data-swipe="page" (step LIB-SWIPE). Without it they do what they did: docs/plans/lib-swipe/equal.mjs plays the same input to the files from before it and to these
 RDR = {
-    "radar.js": "76002a40e187045d5073b4f5376d28c5f4cba97f340f62c8998445ee901f1358", "radar.css": "1a1ea22bde96df3ca57a51e8ddc93c77e66fe67d1721f2fd65378d7d36006764",
-    "bloom.js": "5cca2eb263d315624f23069158492cd4c418a7c19914f69b9e261c1e0a1dc927", "bloom.css": "a1ff3b0fb769483abdf89e916a2fb9f89520d854d31365ada6a5eaa10b1b4127",
+    "radar.js": "ac952c4d8809e6a5b6a192ef53bfd6328af3e9f989502447bfc04799fe18b0a0", "radar.css": "1a1ea22bde96df3ca57a51e8ddc93c77e66fe67d1721f2fd65378d7d36006764",
+    "bloom.js": "dd3193791ff26347391ee07831f454d7ce810a21803f6575be38f602bdca0487", "bloom.css": "a1ff3b0fb769483abdf89e916a2fb9f89520d854d31365ada6a5eaa10b1b4127",
     "strip.js": "11610fd994710df804b5fdcff16922d451292064139a1415edc4fb8556c34d76", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
 }
 

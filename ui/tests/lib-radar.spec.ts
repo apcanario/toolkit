@@ -240,6 +240,12 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
     await page.touchscreen.tap(middle.x, middle.y); await page.waitForTimeout(80);
     expect([await marks(page), await told(page), await focused(page)]).toEqual(['x-x-----', [], null]);
   });
+  test('the surface itself listens for a click, also when the option comes later: WebKit gives none for a tap where only the document does', async ({ page }) => {
+    await page.addInitScript(() => { const add = Element.prototype.addEventListener; (window as any).listen = new Set(); Element.prototype.addEventListener = function (this: Element, type: string, ...more: any[]) { if (type === 'click') (window as any).listen.add(this); return (add as any).call(this, type, ...more); }; });
+    const has = () => page.evaluate(() => ['radar', 'bloom'].map(p => (window as any).listen.has((window as any).part(p).querySelector('[data-el="surface"]'))));
+    await open(page, { shadow, swipe: true }); expect(await has()).toEqual([true, true]);
+    await page.unrouteAll(); await open(page, { shadow }); expect(await has(), 'without the option nothing is new').toEqual([false, false]);
+  });
   test('a mouse: a click counts, a drag does nothing; the keys are as they were', async ({ page }) => {
     await open(page, { shadow, swipe: true });
     const p = await spot(page, 'radar', 0.44, 0.25);

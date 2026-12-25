@@ -63,12 +63,14 @@ function markAt(part, e) {
 const SLOP = 15; // px that a mouse may move in a tap: it gets its click after a drag too
 const came = new WeakMap(); // part -> where the finger came down
 const isPage = part => part.dataset.swipe === 'page';
+// WebKit gives a click for a tap only where an element listens for one, and the listeners of the library are on the document: so the surface listens too, and does nothing
+const listens = part => named(part, 'surface')?.addEventListener('click', nothing), nothing = () => {};
 const onSurface = (part, e) => !!part && !e.button && !!named(part, 'surface')?.contains(e.target);
 const isTap = (part, e) => { const from = came.get(part); came.delete(part); return isPage(part) && onSurface(part, e) && !!from && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= SLOP; };
 
 define(PART, {
   // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
-  strokes(part) { if (!isPage(part)) noThrow(part, '[data-part="radar"]:not([data-swipe="page"]) [data-el="surface"]'); },
+  strokes(part) { if (isPage(part)) listens(part); else noThrow(part, '[data-part="radar"]:not([data-swipe="page"]) [data-el="surface"]'); },
   sync(part) {
     const marks = marksOf(part);
     give(part, 'role', 'group');
@@ -79,7 +81,7 @@ define(PART, {
     pointerdown(e) {
       const part = partOf(e, PART);
       if (!onSurface(part, e)) return;
-      if (isPage(part)) came.set(part, { x: e.clientX, y: e.clientY }); else turn(part, markAt(part, e), 'hand');
+      if (isPage(part)) { came.set(part, { x: e.clientX, y: e.clientY }); listens(part); } else turn(part, markAt(part, e), 'hand');
     },
     // keys, a screen reader and a script: a finger never clicks a mark, for the surface has it (radar.css)
     click(e) { const part = partOf(e, PART); if (part) { if (isTap(part, e)) turn(part, markAt(part, e), 'hand'); else turn(part, e.target.closest(MARK), 'click'); } },
