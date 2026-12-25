@@ -1,5 +1,15 @@
 # Next
 
+**What the documentation and the showcase found (2026-12-25, step DOCS-FIX):** `docs/plans/docs-fix/notes.md`, point by point; pictures `390.jpg` and `1280.jpg` there, old beside new. No version, no tag.
+- The portfolio takes the board and the documentation again; an app that has `picked-card`, `trail-reader`, `filter-rail`, `find-all` or `sheet` takes those files again.
+- **Live tiles for 17 parts of the documentation** (select, search, danger, checkbox, radio, link, alert, table, bands, breath ring, scenes, edit list, fit, grouped list, hidden controls, long press, tick row). Large: the first eight stand in the group "Form", and `stage()` of `ui/docs/build.py` knows only the grid and the instruments; they also need `plain.css` of each look in `looks/`, and the test of all looks grows by eight pages. The other nine stand on no board at all: they need a tile first.
+- **A finger at the edge of an instrument's tile** (13 of them): the first stroke stays in the list of the tile, and at its end the page goes on. A free margin for the thumb is a change of the layout in 15 looks, so Pedro decides it.
+- **The scripts go out with their comments** (170 kB, 135 without) and in one piece (115 kB with gzip). To take comments out of JavaScript safely needs a real parser, and the build is Python with no Node: a plain search breaks on a text or a pattern with `//` in it. The cut in two belongs to the same row.
+- In a dark tile only the date has the dark signs of the browser. The list of a select and the scroll bars follow the page; by day all follow the tile now.
+- Danger and the picked card answer a tap with nothing on the board: left so, as the list says.
+- The places `seen` of the handbook in the guides still name the old files. Each names its commit, so it is true there. The new places were not checked: this session read no other repository.
+- Not seen: a real phone, Safari, Firefox, a screen reader. The old browsers for `sheet` are only acted: a test takes `:modal` and `checkVisibility` away.
+
 **A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
 - Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
 - The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25 — Step DOCS-FIX: faults that the documentation and the showcase found (no version)
+- **Picked card and trail reader:** a finger on them scrolls the page, at once when they have nothing to scroll, else at the end of their own text. `overscroll-behavior: contain` held the page.
+- **Filter rail:** the open list closes when its rail has left the window or the box that scrolls round it. Before, it stayed and covered the page.
+- **Find all:** the cross that empties the field has the form, the place and the ink of the look, and a target of 44 px, in all looks; `--find-cross` gives it another ink. In high contrast it is still seen.
+- **Sheet:** no error in a browser that knows the dialog and not `:modal` or `checkVisibility()`. The contract says that the opener gets `aria-haspopup` also with `data-controlled`.
+- **Looks:** scifi, the number of the slider keeps off its name in a low tile (it is up to 20 px smaller there). minimal, rcl, portfolio: the frame of the focus stands outside a search field, and not through the lens and the words.
+- **Switchboard:** esc by day on a dark device comes in its light and does not fade to it for two seconds; the sign of a date is dark by day; Search counts what it finds; the card says "1 thing near it".
+- **Documentation:** Install names all 26 parts and 30 instruments, says fantasy and scifi as they are drawn now, and that a tap is heard by `partchange` or `onClick`, never by both. The guides of disclosure and choice say what to take in React, and when a filter needs `data-many`.
+
 ## 2026-12-24 — Step LIB-SWIPE: a swipe scrolls the page, and each name on the sphere can be read (no version)
 - **Radar and bloom: `data-swipe="page"`, for a page that scrolls.** A swipe that begins on the part scrolls the page, and a tap acts when the finger goes up. The browser says what is a tap, so two fingers, and the finger that stops a page that still runs, do nothing. **Without it nothing changes:** `docs/plans/lib-swipe/equal.mjs` plays the same real input to the files from before and to these, and the logs are equal (180 steps, 165 events). The live parts and the examples of the documentation use it. rdr takes the two files again and needs no change of its own.
 - **The thread** gives a swipe on to the page at its first and its last year. It did so in Chromium before; now a test and a planted fault hold it.
