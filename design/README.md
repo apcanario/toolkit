@@ -153,6 +153,8 @@ src/app.css     the app's own rules: the order and the space of a screen, with t
 
 **Change the look later:** change the files in `front/`, then `python3 <toolkit>/design/check.py build` (it writes the two made files), then new pictures (below).
 
+**A look of the library as one file for an agent**, with all its values: `md/README.md`. Those files are made by a program; the `DESIGN.md` of a product is written by people.
+
 ## 4. Checks in the product
 `devDependencies`: `toolkit` (tag), `@playwright/test` 1.66.1, `stylelint` 18.2.0, `stylelint-declaration-strict-value` 1.13.0.
 

@@ -1,5 +1,14 @@
 # Next
 
+**Each look as a DESIGN.md (2026-12-25, step DESIGN-MD):** `design/md/`; how it was made and measured: `docs/plans/design-md/README.md`. No release, no tag.
+- **After a change of a token, of the first comment of a `components.css`, of a guide or of `design/contract.json`:** `python3 design/md/make.py`, and commit what it writes.
+- Open, for Pedro: the short sentences in `NEW` at the top of `design/md/make.py` are placeholders and not his texts.
+- Open: no link leads to the files yet, not from the documentation and not from the board. A stranger finds them only in the repo.
+- Open: Voice & Content Strategy is the same in all 15, for it comes from the guides. No look has a voice of its own written down.
+- Open: tooltip and chips, which the format names among its usual parts, are no parts of the library. A later row.
+- The format is alpha. Before a new version of the linter: `node design/md/lint.mjs design/md/*/DESIGN.md`, and read `npx design.md spec` again.
+- Not tried: an agent that builds a page from one of the files.
+
 **The ninth train (2026-12-25, step TRAIN-9):** what learning and the shop wrote down for the library; the changelog has the list. No release, no tag.
 - **learning** takes its parts again: `take.py --into kit/lib`, `data-top` on the reader in `initSteps`, and the listener after `parts.mount()` and the `checkVisibility()` of `kit/shell.js` go. Tried on a copy: the parts come, `kit/library.py` bundles them, `npm run parts` 50 of 50. Its `npm run front` was not run.
 - **shomen-sports** takes its parts again: `take.py --into lib`, then `tools/inline-assets.py`. Tried on a copy: `parts-test.py` and `motion-test.py` are green, the page has 156.9 kB of gzip and had 158.6. Drawer, contents and disclosure can come after that; none was tried in its page.
