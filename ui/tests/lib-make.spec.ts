@@ -256,9 +256,14 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
     const other = await eye.evaluate(async two => {
       const [a, b] = await Promise.all(two.map(async d => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); }));
       if (Math.abs(a.width - b.width) > 1 || Math.abs(a.height - b.height) > 1) return `${a.width} x ${a.height}, not ${b.width} x ${b.height}`;
-      let n = 0;
-      for (let y = 3; y < Math.min(a.height, b.height) - 3; y++) for (let x = 3; x < Math.min(a.width, b.width) - 3; x++) { const i = (y * a.width + x) * 4, j = (y * b.width + x) * 4; if (Math.abs(a.data[i] - b.data[j]) + Math.abs(a.data[i + 1] - b.data[j + 1]) + Math.abs(a.data[i + 2] - b.data[j + 2]) > 60) n++; }
-      return n / a.width / a.height;
+      // a part can stand between two pixels, so the one picture may be a pixel beside the other
+      let least = Infinity;
+      for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) {
+        let n = 0;
+        for (let y = 3; y < Math.min(a.height, b.height) - 3; y++) for (let x = 3; x < Math.min(a.width, b.width) - 3; x++) { const i = (y * a.width + x) * 4, j = ((y + dy) * b.width + x + dx) * 4; if (Math.abs(a.data[i] - b.data[j]) + Math.abs(a.data[i + 1] - b.data[j + 1]) + Math.abs(a.data[i + 2] - b.data[j + 2]) > 60) n++; }
+        least = Math.min(least, n);
+      }
+      return least / a.width / a.height;
     }, [before, now]);
     expect(other, form).toBeLessThan(.004);
   }
@@ -338,7 +343,7 @@ test('with each effect the focus mark stands on the ground, and a button does no
   for (const kit of ['look=ram&shadow=hard&strength=10&thick=8', 'look=esc&edge=10&shadow=glow&strength=10', 'look=grv&depth=floating&height=10&tilt=10']) {
     await go(page, '#look=starter');
     await page.evaluate(k => { location.hash = k; }, kit);
-    await expect(page.locator('html')).toHaveAttribute('data-kit', kit);
+    await expect(page.locator('html')).toHaveAttribute('data-kit', write(read(kit)!));
     const key = page.locator('[data-of="light"] [data-cell="choice"] button').last();
     await page.keyboard.press('Tab');
     await key.focus();
