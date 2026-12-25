@@ -15,6 +15,13 @@
 - wado by night has a light line in what is on, in the four parts of a book. The starter draws the twelve tiles of "Form".
 - `ui/docs/`: the table of access has a line for each of the 20 new parts, the table of browsers is built again.
 
+## 2026-12-25 — Step CPU-6X: the search of the glossary is quick in Safari (no version)
+- **500 terms, WebKitGTK, no brake, one machine: the slowest search takes 93 to 168 ms, before 915 to 1,817** (the slowest of each round of nine, six rounds). A rule in `glossary.css` had `:has(… [hidden])` on the whole part, so WebKit looked through the list again for each term that a search hides or shows. The `:has()` stands on the order alone now, with the same weight, so a look needs no change.
+- **In Chromium the gain is small:** at CPU 6x the nine searches take 1 to 29 % less on a quiet machine, the slowest about 220 ms as before; most of it is the layout of 500 rows. The marks of the terms after the first 60 come after the frame that shows the list, and a text with plain letters is folded with no Unicode work (`finder.js`, so the picture dictionary too).
+- **All terms have their words as soon as the data are there.** Before, those after the first 60 stood empty for some frames, and a term that the app showed went down as they came (144 px at 500 terms).
+- `facets.js`: one number format for each filling, not one for each choice at each tap.
+- **The two tests "CPU 6x" measure the part and less of the machine:** the middle of three rounds, and in Chromium the correction of the swap test (`swap-judge.ts`), 1.5 times at the most. The limits are the same, 200 and 400 ms, and the middle of the first round, with a cold page, has 400. In WebKit there is no brake and no correction, and the line in the log says so.
+
 ## 2026-12-25 — Step GATE-5: WebKit at night, and the longest jobs of the check are cut (no version)
 - **WebKit runs each night on `main` (02:17 UTC) and by hand, no longer on each change:** `.github/workflows/webkit-nightly.yml`. No test is changed or taken out: 1,437 at night, 1,435 before. The two more, "300 cards and 8 groups" and "500 terms on a phone, CPU 6x", ran in no job. A fault that only Safari has is seen the next morning; a red night stands in the list of runs and nowhere else.
 - **`ci.yml`:** Chromium on four machines, not two; the front check of all looks in a job of its own (`front`); `design` and `template` each on a machine of their own; the times at CPU 6x in the job `ui`. The same 1,435 tests in Chromium, none two times. 12 jobs in place of 13. Expected about 9 minutes, before 16.
