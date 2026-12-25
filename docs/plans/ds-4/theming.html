@@ -1619,7 +1619,7 @@ const { drawings, still } = $frames;
 const PART = &#x27;touch-pad&#x27;, AXES = [&#x27;x&#x27;, &#x27;y&#x27;], SPOKEN = 400; // ms that a change of a screen reader holds the pad
 const fingers = new Map(), codes = new Set(), lanes = new WeakMap(); // pointerId, or KEYS -&gt; finger; keys that are down; part -&gt; its lanes as last seen
 const KEYS = &#x27;keys&#x27;;
-let spoken = 0, turns = 0, tapped = false;
+let spoken = 0, turns = 0, tapped = false, watch = 0;
 
 /** The system asks for less motion, or the app does (data-still). */
 const isStill = still;
@@ -1732,6 +1732,7 @@ function down(id, part, by, to) {
   if (slot &lt; 0 &amp;&amp; (taken.length || all(part, &#x27;[data-el=&quot;finger&quot;]&#x27;).length)) return false;
   const finger = { part, id, slot: Math.max(0, slot), since: performance.now(), lane: null };
   fingers.set(id, finger);
+  watch ||= requestAnimationFrame(gone);
   if (tell(finger, &#x27;down&#x27;, by, to)) return true;
   fingers.delete(id);
   return false;
@@ -1749,6 +1750,12 @@ function up(id) {
   if (go &amp;&amp; (home || left)) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
   show(part);
   lookOf(part)?.move?.(part, finger, detail, isStill(part));
+}
+/** A pad that is taken out under a finger: the browser says nothing of it before the next move. So it is looked for in each frame, while a finger is down. */
+function gone() {
+  watch = 0;
+  for (const [id, { part }] of fingers) if (!part.isConnected) id === KEYS ? letGo() : up(id);
+  if (fingers.size) watch = requestAnimationFrame(gone);
 }
 /** A value of the app itself: it is drawn, and no event is sent. While a hand is on the pad the hand has it. place(part): the app is done. */
 function place(part, x, y) {

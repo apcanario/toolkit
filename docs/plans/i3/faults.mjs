@@ -44,6 +44,8 @@ export const FAULTS = [
   { name: 'the lane of the keys has no mark', file: JS, from: "lane.toggleAttribute('data-chosen', lane === on)", to: 'on' },
   { name: 'an axis is not a range', file: PAD, from: '<input data-el="y" type="range"', to: '<input data-el="y" type="number"' },
   { name: 'after the way back nobody looks at the values', file: 'lib/core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'" },
+  { name: 'a pad that is taken out under a finger says nothing', file: JS, from: 'if (!part.isConnected) id === KEYS', to: 'if (false) id === KEYS' },
+  { name: 'only the touch itself looks if the pad is there', file: JS, from: 'if (fingers.size) watch = requestAnimationFrame(gone);', to: '' },
 ];
 
 const run = n => new Promise(done => {
