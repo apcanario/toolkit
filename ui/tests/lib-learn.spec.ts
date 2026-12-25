@@ -311,6 +311,17 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'summary', 'Space'); await expect(answer).toBeHidden(); expect(await page.locator('li').count()).toBe(2);
   });
 
+  test('disclosure with a button at any place: the button says open, the closed text takes no key, the app can refuse; a fold in it is its own', async ({ page }) => {
+    await open(page, `<div data-part="disclosure" id="more"><div data-el="body">The rest of the text. <a href="#x">A link</a><div data-part="disclosure" id="inner"><button type="button" data-el="head" aria-expanded="true">Inner</button><p data-el="body">Deep</p></div></div><button type="button" data-el="head">Read more</button></div>`, shadow);
+    const button = page.locator('#more > button'), body = page.locator('#more > div'), inner = page.locator('#inner'), inert = (s = '#more > div') => page.locator(s).evaluate(e => (e as HTMLElement).inert);
+    await expect(button).toHaveAttribute('aria-expanded', 'false'); expect(await inert()).toBe(true); expect(await inert('#inner p')).toBe(false); await expect(inner).toHaveAttribute('data-open'); expect(await body.getAttribute('id')).toBe(await button.getAttribute('aria-controls'));
+    await press(page, '#more > button'); await expect(button).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('#more')).toHaveAttribute('data-open'); expect(await inert()).toBe(false); expect(await told(page)).toEqual([{ open: true }]); expect(await at(page)).toBe('Read more');
+    await press(page, '#inner button', 'Space'); await expect(inner).not.toHaveAttribute('data-open'); expect(await inert('#inner p')).toBe(true); await expect(button).toHaveAttribute('aria-expanded', 'true'); await told(page);
+    await page.evaluate(() => { (window as any).answer.no = () => true; }); await press(page, '#more > button'); await expect(button).toHaveAttribute('aria-expanded', 'true'); expect(await told(page)).toEqual([{ open: false }]);
+    await page.evaluate(() => { const w = window as any, part = w.one('#more'); w.answer.no = null; part.lastElementChild.setAttribute('aria-expanded', 'false'); w.lib.sync(part); }); expect(await inert(), 'the app wrote it').toBe(true);
+    await page.evaluate(() => { const w = window as any; w.one('#more').dataset.controlled = ''; w.told.length = 0; }); await press(page, '#more > button'); expect(await told(page)).toEqual([{ open: true }]); await expect(button).toHaveAttribute('aria-expanded', 'false'); expect(await inert()).toBe(true);
+  });
+
   test('a part that the app draws (data-controlled): the library sends what a person asks for and writes nothing', async ({ page }) => {
     await clipboard(page); await open(page, ['drawer', 'copy', 'theme'].map(bare).join('').replace(/data-part="(drawer|copy|theme)"/g, 'data-part="$1" data-controlled'), shadow);
     const all = () => page.evaluate(() => (window as any).root.querySelector('aside').outerHTML + (window as any).root.querySelector('[data-part="copy"]').outerHTML), was = await all();
