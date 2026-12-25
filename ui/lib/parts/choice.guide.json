@@ -13,6 +13,7 @@
     { "say": "the values are steps of one amount, from less to more, and there are more than five", "instead": "slider", "why": "a person drags to a place and does not read ten words" },
     { "say": "the things come in the order of time, in rows of the same steps", "instead": "step-grid", "why": "there one stroke draws over many, and a mark shows what plays now" },
     { "say": "it is on or off, and it waits for the next bar of the music", "instead": "queued-switch", "why": "a choice counts at once" },
+    { "say": "the items are small pictures, and the chosen one shows large", "instead": "gallery", "why": "it is this choice with the large place, its words and its link" },
     { "say": "a tap opens the thing or starts it", "instead": "card", "why": "nothing stays chosen then: it is a link or a button on a card" },
     { "say": "a person picks a place on a plan or in a picture: a seat, a point of a map", "instead": "none", "why": "the items stand in a row and have no place of their own" },
     { "say": "one of some named values waits for the next bar of the music", "instead": "none", "why": "the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there" },

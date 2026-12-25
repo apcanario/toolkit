@@ -15,6 +15,7 @@
     { "say": "it opens a menu of commands that closes after a tap", "instead": "none", "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone" },
     { "say": "what opens has steps, a length and a level, and there are many of them", "instead": "task-cards", "why": "a card says how long and how hard while it is closed" },
     { "say": "a list is long, and the first lines are always in sight", "instead": "grouped-list", "why": "a closed disclosure shows nothing of the list" },
+    { "say": "some things stand side by side, and what opens needs the whole width under all of them", "instead": "tiles", "why": "a disclosure opens under its own heading, and pushes its neighbours out of their row" },
     { "say": "all controls go away so that a person sees what is under them", "instead": "hidden-controls", "why": "here the button stays, and one block opens at it" },
     { "say": "it is what a machine did for an answer, and it says what it does now", "instead": "work-steps", "why": "the line of now stands where the fold comes after it, and nothing moves" }
   ],
