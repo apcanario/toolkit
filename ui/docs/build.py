@@ -616,6 +616,11 @@ def index_of(lib: Library, pages: dict) -> list:
 ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}"
 
 
+def bare(js: str) -> str:
+    """A script without the comments that have lines of their own. One behind code stays: to find its end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
+    return re.sub(r"^[ \t]*(?://.*|/\*[^\0]*?\*/[ \t]*)\n", "", js, flags=re.M)
+
+
 def scripts(lib: Library, out: Path) -> None:
     """js/page.js: the library's own parts for the frame. js/part.js: with the board, for a standard part. js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
@@ -626,10 +631,10 @@ def scripts(lib: Library, out: Path) -> None:
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
     own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
     page = "../docs/page.js"
-    (out / "js" / "page.js").write_text(kit.script(board, (page,)) + "\n", "utf-8")
-    (out / "js" / "part.js").write_text(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n", "utf-8")
-    (out / "js" / "play.js").write_text(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n", "utf-8")
-    shutil.copyfile(HERE / "try.js", out / "js" / "try.js")
+    (out / "js" / "page.js").write_text(bare(kit.script(board, (page,)) + "\n"), "utf-8")
+    (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n"), "utf-8")
+    (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n"), "utf-8")
+    (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
     (out / "site.css").write_text(small((HERE / "site.css").read_text("utf-8")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
 
 
