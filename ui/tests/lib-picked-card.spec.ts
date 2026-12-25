@@ -202,3 +202,19 @@ test('beside a data sphere: a mouse that closes the card leaves the ball as it w
   await page.keyboard.press('ArrowDown');
   expect(await run(page, "ball.hasAttribute('data-focus')")).toBe(true);
 });
+
+test('a finger that begins on the card scrolls the page; a card with more than its room scrolls first, and at its end the page goes on', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium takes the events of a finger from a test');
+  for (const [height, own] of [[340, false], [150, true]] as const) {
+    await open(page, { height });
+    await page.setViewportSize({ width: 400, height: 500 });
+    await run(page, "document.body.style.paddingBottom = '2000px'");
+    await page.locator('#rose').click();
+    expect(await q(page, 'card').evaluate(e => e.scrollHeight > e.clientHeight), `${height} px`).toBe(own);
+    const cdp = await page.context().newCDPSession(page), at = await middleOf(page, '[data-el="card"]'), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: at.x, y }] });
+    const swipe = async () => { await send('touchStart', at.y); for (let i = 1; i <= 8; i++) { await send('touchMove', at.y - 16 * i); await page.waitForTimeout(16); } await send('touchEnd'); };
+    if (own) { await swipe(); await expect.poll(() => q(page, 'card').evaluate(e => e.scrollTop), 'first the card').toBeGreaterThan(0); expect(await run(page, 'scrollY')).toBe(0); await q(page, 'card').evaluate(e => { e.scrollTop = e.scrollHeight; }); await page.waitForTimeout(300); }
+    await swipe();
+    await expect.poll(() => run(page, 'scrollY'), `${height} px: the page`).toBeGreaterThan(60);
+  }
+});
