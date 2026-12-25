@@ -465,3 +465,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 15 files, no error in Google's linter. 617 values of the parts are the same as what Chromium computes (`docs/plans/design-md/beside.py`).
 - **Went wrong:** the first reader of the CSS had 11 values wrong of 640: it passed over the rules that hold only at some sizes, so it gave rlx the type of a large tile. The browser showed it. Now it says nothing where the size decides. And the linter says nothing of a second name of a colour that leads nowhere, so a test of our own looks at that. A fresh reviewer found that two values of the night were lost, that a list under "Never" said the opposite of the look, and that rlx has a pair of 1:1 by night which the file called a promise.
 - **Picture:** none, nothing on the screen is different.
+
+### DS-5: a name and a version of its own
+- **Changed:** no part and no look. A command builds the library as a folder for strangers, with a version, a changelog, a backlog and seven other texts; `take.py` reads an unpacked folder.
+- **Decision:** this repo stays the source, and a public repo is filled from it. Lost: tags on this repo, for a stranger would get all the other tools; and an npm package, for it hides the files. The folder has the paths of the source, so each part is the same byte for byte. Lost: shorter paths. Pedro picked the name armory.
+- **Numbers:** 36 standard parts, 30 instruments, 5 looks to take; 1,906 files, 12.5 MB, built in 3 seconds (`ui/product/build.py` at 8279f4d).
+- **Went wrong:** a fresh helper installed three parts from the README with no question, and found 15 faults all the same. In dark mode the parts were black on a white page. The page let one wait for an event that a slider never sends. VERSIONS said that new markup is no break, and a line above it said that it is one.
+- **Picture:** `docs/plans/ds-5/stranger.jpg`.
