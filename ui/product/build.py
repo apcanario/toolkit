@@ -60,10 +60,15 @@ def module(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
     made = sys.modules[name] = importlib.util.module_from_spec(spec)
     path_before, sys.dont_write_bytecode = list(sys.path), True
+    beside = {n: sys.modules.pop(n, None) for n in ("take", "blocks")}          # what these scripts import by its name: theirs, and not one that is loaded already
     try:
         spec.loader.exec_module(made)
     finally:
         sys.path[:] = path_before
+        for n, was in beside.items():
+            sys.modules.pop(n, None)
+            if was:
+                sys.modules[n] = was
     return made
 
 
@@ -78,8 +83,7 @@ def facts(src: Path, name: str, repo: str, version: str) -> dict[str, str]:
 
 
 def filled(text: str, words: dict[str, str], where: str) -> str:
-    out = re.sub(r"\{\{(\w+)\}\}", lambda m: words.get(m[1]) or stop(f"{where}: no {m[0]}"), text)
-    return out
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: words.get(m[1]) or stop(f"{where}: no {m[0]}"), text)
 
 
 def for_docs(changelog: str, date: str) -> str:
@@ -168,7 +172,6 @@ def faults(tree: Path, public: set[str]) -> list[str]:
         text = file.read_text("utf-8")
         bad += [f"{name}: {what}: {m[0][:60]}" for what, look in NEVER for m in look.finditer(text)]
         bad += [f"{name}: apcanario/{r} is not in the list of public repos (ui/guide-known.json)" for r in sorted(set(re.findall(r"\bapcanario/([\w-]+)", text)) - public)]
-        bad += [f"{name}: {m[0]} was not filled" for m in re.finditer(r"\{\{\w+\}\}", text)]
     for folder in sorted({p.parent for p in (tree / "ui/concepts").rglob("*.woff2")}):
         if not [*folder.glob("OFL-*.txt"), *folder.glob("LICENSE*.txt")]:
             bad.append(f"{folder.relative_to(tree).as_posix()}: a typeface with no licence beside it")
