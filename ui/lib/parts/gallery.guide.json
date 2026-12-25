@@ -1,0 +1,24 @@
+{
+  "part": "gallery",
+  "is": "Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.",
+  "use_when": [
+    {"say": "a product has three to six pictures, and a person looks at them in any order beside its text", "seen": "shomen-sports index.html: #prod-kit, .product__gallery, one large picture with its .thumbs, at 0722cd5"},
+    {"say": "there are more pictures than fit beside the text, and a person wants to see all of them side by side", "seen": "shomen-sports index.html: #galeria, a sheet with all pictures of a product as equal squares, at ff30b81"}
+  ],
+  "not_when": [
+    {"say": "the pictures come in an order, as the pages of a story", "instead": "pager", "why": "small pictures say that any order is right"},
+    {"say": "all pictures are of the same weight and there is room for them", "instead": "none", "why": "a grid of pictures needs no script; the person needs only a link on each"},
+    {"say": "the choice sets a colour or a size of the thing", "instead": "choice", "why": "that is a value; let the listener change the picture"},
+    {"say": "a person must see a small detail", "instead": "none", "why": "the part does not zoom; give the link to the whole file"}
+  ],
+  "app_gives": ["for each small picture the file of the large one, its words, and the link to the whole file when there is one", "hidden on each item that is not shown, for example after the first six, and a sheet that has all of them", "how the old picture goes: a rule for the change, and a promise with the same time", "a place with a fixed shape (aspect-ratio), or the page jumps with each picture", "the sheet with all pictures: its markup, or the fill of one sheet that serves several galleries, before it opens"],
+  "words": ["the words of a picture say what is on it, and not that it is a picture", "a name for the group: the thing on the pictures", "the button that opens the sheet says how many there are: \"All 5 pictures\""],
+  "examples": [
+    {"name": "five pictures of a tent", "good": true, "markup": "gallery.tent.html", "why": "the old picture fades first, each small one has its words, and the sheet has the one that does not fit"},
+    {"name": "small pictures with no words", "good": false, "markup": "gallery.bad-no-words.html", "why": "a button with a picture and no words has no name, and the large picture loses its words with it"}
+  ],
+  "access": ["the small pictures are one group with one stop, and the chosen one is said", "the large picture gets the words of the small one, but nothing reads them out by itself", "for less motion the app gives no promise, and the new picture is there at once", "the small pictures are cut to squares: the words, and not the cut, say what is on them", "in the sheet all pictures are a list of links, and each has its words"],
+  "limits": ["with no script the first picture stays", "on a slow line the place is empty until the file is there, when the look fades the old picture out", "the large picture can have no srcset: a small phone gets the same file as a desk", "a file that does not come leaves its words and the sign of the browser, and the part tells nobody", "no person has tested it with a screen reader"],
+  "related": ["choice", "sheet", "pager"],
+  "status": {"state": "trial", "since": "ead3d27", "reviewed": null}
+}

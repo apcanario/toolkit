@@ -43,7 +43,7 @@ const PLAIN = { select: 150, checkbox: 236, radio: 192, link: 236, danger: 206, 
 const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'form-buttons': 128 };
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
-const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220 };
+const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220 };
 const BESIDE_TILES = [[320, 288], [360, 328], [390, 358], [1000, 360], [1920, 595]], WIDTH = 342;
 // a layout of a part, with markup of its own; and what is an instrument: its drawing is in <look>/instruments/, with a style sheet of its own
 const FORMS = { 'slider-ticks': 'slider', halo: 'breath-ring' }, PLAYED = ['bands', 'breath-ring', 'halo'];
@@ -58,6 +58,7 @@ const HANDLED = {
   slider: 'rest focus dragging disabled minimum maximum|held', 'slider-ticks': 'rest focus held disabled minimum maximum|dragging', tabs: 'rest hover focus pressed chosen disabled|panel off', disclosure: 'closed open hover focus pressed',
   pager: 'rest hover focus pressed|at an end', field: 'rest hover focus empty disabled|not valid|read only', row: 'rest current|when it holds an a or a button',
   'tick-row': 'done hover focus pressed disabled|to do', 'edit-list': 'rest first last focus pressed disabled', 'grouped-list': 'focus pressed|short|closed|open|row out of view', 'long-press': 'rest focus pressed disabled',
+  tiles: 'open hover focus pressed disabled|closed', gallery: 'rest hover focus pressed chosen disabled|changing',
   fit: '|fits|smaller|cut', 'hidden-controls': 'hidden|off|shown', bands: 'rest hit down focus off', 'breath-ring': 'rest runs focus pressed|halo: phase', halo: 'rest phase|runs|focus|pressed|halo: phase',
   card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop', toast: 'closed open opening closing',
   select: 'rest hover focus disabled|nothing chosen|not valid|nothing chosen, not valid', checkbox: 'rest on hover focus pressed disabled|some of them', radio: 'rest chosen hover focus pressed disabled',

@@ -1,0 +1,27 @@
+{
+  "part": "gallery",
+  "source": "https://github.com/apcanario/shomen-sports at ff30b81: docs/plans/sport-1/lib/gallery.js, and index.html:634 (.product__gallery) and :929 (#galeria, the whole set). The small pictures are the part choice, the whole set is the part sheet: the gallery has no choice and no dialog of its own",
+  "elements": {
+    "gallery": "any element; it is the part",
+    "picture": "an img with src and alt, and no srcset: the large place",
+    "full": "optional: a link round the picture or beside it, to the whole file",
+    "choice": "the part choice with its items, one of many, named by aria-label or aria-labelledby",
+    "item": "a button of the choice; its `value` is the file of the large picture, its data-alt (or the alt of the img in it) the words, its data-full the link",
+    "more": "optional: a button with data-opens=\"<id>\" of the sheet with all pictures",
+    "sheet": "optional: the part sheet, anywhere in the same root; one sheet can serve many galleries when the app fills it before it opens",
+    "heading": "optional: of the sheet, and its name",
+    "close": "optional: of the sheet",
+    "body": "optional: of the sheet; it scrolls",
+    "all": "optional: a ul in the sheet",
+    "shot": "optional: a li of it, one for each picture, also for those that are hidden in the choice",
+    "whole": "optional: a link round the img of a shot, to the whole file"
+  },
+  "states": { "rest": "", "changing": "gallery[data-changing]: from the choice to the moment that the new picture is there, or that its file is known not to come. On a slow line that takes long: a front end can draw that it waits", "hover": "item:hover", "focus": "item:focus-visible", "pressed": "item:active", "chosen": "item[aria-checked=\"true\"]", "disabled": "item:disabled" },
+  "events": { "partchange": "{ value, item, until } of the gallery itself (look at e.target: the one of its choice goes through it too), before the change. preventDefault() keeps the large picture; to keep the choice too, the app does the same on the event of the choice. A listener that wants the old picture to go first sets e.detail.until to a promise: the new file is asked for when it ends, also when it fails. Of two fast taps the second one counts. When the app has filled the gallery with other pictures before that, the old choice does nothing" },
+  "calls": { "show(el, item)": "brings the picture of an item, also of one that is chosen already" },
+  "keys": { "arrows, Home, End, Tab": "those of the choice: an arrow key chooses, so it changes the large picture too, and it passes over an item that is hidden", "Escape": "closes the sheet, as in the part sheet" },
+  "sets": ["src and alt of the picture", "href of the link", "data-changing"],
+  "controlled": "the app writes src, alt and href; the library sends partchange",
+  "front_draws": ["the small pictures as equal squares, also in the sheet, whatever the files are; the large one whole", "the picture while it changes: with no rule the old one stays until the new one is there", "the chosen item, in more than its colour", "a focus mark with 3:1 against the ground, also on the links", "a hit area of 44 by 44 px or more", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["loads a picture before a person asks for it", "makes the small pictures, or fills the sheet", "goes on by itself", "swipes or zooms", "hides an item: an item that is out of sight must have `hidden`, or an arrow key chooses it unseen"]
+}

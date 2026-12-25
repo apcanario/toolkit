@@ -51,6 +51,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | ticks off what is done | tick-row |
 | looks for the newest lines of some groups | grouped-list |
 | keeps a list of names: writes, moves, takes out | edit-list |
+| sees a few things of a shop in one look, and opens one of them under the row | tiles |
+| looks at several pictures of one thing, one of them large | gallery |
 | wants a second, rarer action on a thing that a tap already uses | long-press |
 | reads a name that another person wrote, in a place of a fixed width | fit |
 | sets a level and feels how far it went | slider:ticks |
@@ -108,6 +110,11 @@ Ask the question. The first answer is the part at the left.
 | bloom, strip | Must one see where the values go next? | bloom | strip: only now counts |
 | tick-row, switch | Is it a thing to do, and over then? | tick-row: "Send the letter" | switch: a setting that works from now on |
 | edit-list, tick-row | Does a person change the names or the order? | edit-list | tick-row: one tap says that it is done |
+| tiles, disclosure | Does the panel stand under all of them, and not under its own button? | tiles | disclosure: it opens under its own heading |
+| tiles, tabs | Can all of them be closed? | tiles | tabs: one panel always shows |
+| tiles, card | Does a tap open the whole of it in this page? | tiles | card: it leads to a page, or starts something |
+| gallery, choice | Does the chosen one show large? | gallery | choice: a value, and no place for a picture |
+| gallery, pager | Do the pictures come in any order? | gallery | pager: one after the other |
 | grouped-list, disclosure | Are the first lines always in sight? | grouped-list | disclosure: closed, it shows nothing of the list |
 | hidden-controls, sheet | Do the controls go away while nobody touches them? | hidden-controls: a touch anywhere brings them back | sheet: it waits until it is closed |
 | bands, handpan | Does the finger slide over the notes? | bands: wide fields, low at the foot | handpan: single hits, in the places of the real one |

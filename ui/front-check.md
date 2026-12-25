@@ -20,7 +20,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 
 | | a look of this repo | a folder from outside | any folder with `--all` |
 |---|---|---|---|
-| the 12 parts of the board and the 10 beside it, the files, `alike` with the looks beside it | yes | yes | yes |
+| the 12 parts of the board and the 12 beside it, the files, `alike` with the looks beside it | yes | yes | yes |
 | `right to left`, `long words`, `licence`, `token`, `dropped` | yes | no: `design/` calls it so | yes |
 | the instruments | no: `tests/lib-*.spec.ts` hold them | no | yes |
 | the looks of this repo beside it, `tint` | they are beside it | no | yes |
@@ -73,7 +73,7 @@ An instrument that a look does not draw is a note and no fault.
 
 **WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). What it found first, in WebKitGTK 2.52: a rule like `.box:has(.error:not([hidden])) .hint` does not follow the change there, so the hint and the error lie on each other. `.box:has(> .error:not([hidden])) .hint` and `.hint:has(+ .error:not([hidden]))` do. With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
 
-**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here.
+**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list, tiles, gallery and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here. The sheet of the gallery is that of the look, and `sheet` judges it; the squares in it are measured in `tests/lib-shop.spec.ts`.
 
 **The parts of a form** (select, checkbox, radio, link, danger, search, alert, table) stand in a tile over the whole width of a phone, and are drawn in `components.css` or in `plain.css` beside it. What the rules above ask of them more:
 - `state`: on, off and some of them are three pictures in grey. The four signs of an alert have four forms. The act of a danger has another edge, corner or shadow than the way back. A link in a text has a line under it, one that leaves the site has a sign, and there is a rule for `:visited`: a browser does not say if it is drawn, so the check looks at `[data-visited]`.

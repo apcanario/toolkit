@@ -1,0 +1,23 @@
+{
+  "part": "tiles",
+  "source": "https://github.com/apcanario/shomen-sports at ff30b81: docs/plans/sport-1/lib/tiles.js, and index.html:570 (#produtos: four tiles, one place for four products). Of the library: only a motion that runs and ends is a fold; one press of Escape closes one thing; a panel whose tile is gone closes; the focus stays when a panel opens another one",
+  "elements": {
+    "tiles": "any element round the tiles; it is the part",
+    "tile": "a button, 2 or more, with aria-controls=\"<id of its panel>\"; its value is `value`, or that id. A picture in it has alt=\"\": the name says it",
+    "name": "optional: the words of the tile",
+    "place": "optional: the one element round all panels. A front end folds it",
+    "panel": "any element with that id, in the same root, one for each tile, in the part, with data-el=\"panel\". The markup hides all but the open one. It can hold parts of its own, also tiles",
+    "title": "optional: the heading of a panel, and its name with aria-labelledby",
+    "text": "optional: what is in the panel; the app writes it",
+    "close": "optional: a button in a panel, after its words"
+  },
+  "states": { "closed": "tile[aria-expanded=\"false\"], panel[hidden]", "open": "tile[aria-expanded=\"true\"], place[data-open]", "hover": "tile:hover", "focus": "tile:focus-visible", "pressed": "tile:active", "disabled": "tile:disabled" },
+  "events": { "partchange": "{ value, open, item, by } of the part itself (look at e.target: that of a part in a panel goes through it too), before the change; by is \"tile\", \"close\" or \"key\". One event when a tile takes the place of another: { open: true } for the new one. preventDefault() leaves the state to the app. What an app does with the open panel (scroll to it, write the address) it does in queueMicrotask() in its listener: then the panel is there" },
+  "keys": { "Enter, Space": "open and close (native)", "Escape": "closes the open panel, from anywhere on the page, when no modal dialog is open; of two parts the one that has the focus. A sheet, an open popover and a menu of the app come first: the menu calls preventDefault() in a listener on itself, or in one that was there before mount(). A key that is held down closes one thing", "Tab": "each tile" },
+  "sets": ["aria-expanded on the tiles", "hidden on the panels", "inert on a panel while its place folds shut", "data-open on the place", "the focus on the tile when its panel closes, and on the new tile when the panel that goes had it"],
+  "calls": { "sync(el)": "of core.js: an app that writes aria-expanded itself, for a link to one panel, writes it before mount() or calls sync(el) after it. When one is open already, the new one takes its place" },
+  "controlled": "the app writes aria-expanded, hidden and data-open; the library sends partchange and moves the focus",
+  "front_draws": ["each state above in each mode; the open tile differs in more than its colour", "the pictures of the tiles as equal squares in one line, whatever the files and the length of the names are", "three tiles in a row; --tiles on the part is another number (the looks of this library: 2 when there are four)", "the place: with no fold a panel is there at once", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "browser": { "fold": "a front end can fold the place with a transition of its own. When the last panel closes it stays in the place until that has ended, with inert, and is hidden then. With no transition, and when another panel takes its place, it is hidden at once. An animation that is over, that stands or that never ends is no fold" },
+  "library_never": ["scrolls to the panel", "changes the address", "animates", "gives the arrow keys a meaning: each tile is a stop, as in a list of links"]
+}

@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.row [data-el="tile"] { display: flex; flex-direction: column; gap: 6px; padding: 6px; font: inherit; }
+.row [data-el="tile"] img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } /* equal squares, whatever the files are */
+.row [aria-expanded="true"] { outline: 3px solid; }
+.place { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; }
+.place[data-open] { grid-template-rows: 1fr; }
+.place > * { min-height: 0; overflow: hidden; }
+.place [data-el="close"] { min-height: 44px; min-width: 44px; }
+@media (prefers-reduced-motion: reduce) { .place { transition: none; } }
+</style>
+
+<div data-part="tiles" data-el="tiles" class="row">
+<button type="button" data-el="tile" value="tent" aria-controls="shop-tent" aria-expanded="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" alt="" width="800" height="800"><span data-el="name">Tent</span></button>
+<button type="button" data-el="tile" value="stove" aria-controls="shop-stove" aria-expanded="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23dfe3e0' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%235b6770' d='M1.5 5.4h3v1h-3z'/%3E%3Cpath fill='%23a9b4b8' d='M2 3h2v2.2H2z'/%3E%3Cpath fill='%23c2641d' d='M3 5.3l.4-.5h-.8z'/%3E%3Cpath fill='%235b6770' d='M1.8 2.7h2.4v0.3h-2.4z'/%3E%3C/svg%3E" alt="" width="800" height="800"><span data-el="name">Stove</span></button>
+<button type="button" data-el="tile" value="lamp" aria-controls="shop-lamp" aria-expanded="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 6 6'%3E%3Cpath fill='%232d3a52' d='M0 0h6v6h-6z'/%3E%3Ccircle cx='3' cy='3.1' r='1.7' fill='%234a5570'/%3E%3Cpath fill='%23f0b75e' d='M2.2 2.2h1.6v2H2.2z'/%3E%3Cpath fill='%23e2dccf' d='M2 1.8h2v0.4h-2z'/%3E%3Cpath fill='%23e2dccf' d='M2 4.2h2v0.5h-2z'/%3E%3C/svg%3E" alt="" width="800" height="800"><span data-el="name">Lamp</span></button>
+<div data-el="place" class="place">
+<article data-el="panel" id="shop-tent" aria-labelledby="shop-tent-title" hidden><h3 data-el="title" id="shop-tent-title">Tent</h3><p data-el="text">For two, 1.4 kg. It stands in five minutes.</p><button type="button" data-part="button" data-el="close">Close</button></article>
+<article data-el="panel" id="shop-stove" aria-labelledby="shop-stove-title" hidden><h3 data-el="title" id="shop-stove-title">Stove</h3><p data-el="text">Boils a litre in four minutes.</p><button type="button" data-part="button" data-el="close">Close</button></article>
+<article data-el="panel" id="shop-lamp" aria-labelledby="shop-lamp-title" hidden><h3 data-el="title" id="shop-lamp-title">Lamp</h3><p data-el="text">Forty hours of light, and a hook.</p><button type="button" data-part="button" data-el="close">Close</button></article>
+</div>
+</div>
+
+<script type="module">
+import './lib/tiles.js';
+import { mount } from './lib/core.js';
+
+// on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelector('[data-part="tiles"]').addEventListener('partchange', e => {
+  if (e.target !== e.currentTarget) return; // a part in a panel tells its own change
+  const { open, item } = e.detail;
+  if (open) queueMicrotask(() => document.getElementById(item.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
+});
+mount(document);
+</script>

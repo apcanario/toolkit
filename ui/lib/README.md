@@ -30,7 +30,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. Each part has one, and a new part comes with one. Two that look alike: `docs/plans/ds-2/which.md`.
 
-**The parts beside the switchboard.** They came from esc and ram, and each look draws all of them; the twelve tiles of the board have a fixed layout, so these have a page of their own: `docs/plans/lib-em/ten.html`.
+**The parts beside the switchboard.** They came from esc, ram and shomen-sports, and each look draws all of them; the twelve tiles of the board have a fixed layout, so these have pages of their own: `docs/plans/lib-em/ten.html` and `docs/plans/lib-shop/shop.html`.
 
 | Part | The library does | State is in |
 |---|---|---|
@@ -39,11 +39,14 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | edit-list | renames, moves, removes, adds; the focus stays with the hand; a refused write goes back; `undo()` | the rows |
 | grouped-list | the first `data-show` rows of each group, and the button for the rest | `data-open`, `hidden` |
 | long-press | a hold, or the key for a menu; the click at its end reaches nobody | none |
+| tiles | a few things in a row, and the whole of one opens in the one place under all of them; Escape and a close button, the focus goes back to its tile; a place that folds keeps its panel until the fold has ended | `aria-expanded`, `hidden`, `data-open` |
+| gallery | a small picture brings its file, its words and its link into the large place. The small ones are the part choice, the whole set is the part sheet | `aria-checked`, `data-changing` |
 | fit | words get smaller until they are in their box; `fitAll()` after a change of words or width | `font-size` |
 | hidden-controls | the controls go away and come back at a touch | `data-armed`, `data-hidden` |
 | instruments: bands, breath-ring (and `data-form="halo"`), scenes | a strip of notes for a finger that slides; a ring that follows the clock of the app; one canvas with the slow pictures of the app | `data-hit`, `data-down`; `--at`, `data-phase` |
 
 - The drawing of a look: `<look>/extra.css` with `markup/<part>.html`, and `instruments/{bands,breath-ring,halo,scenes}.*`. An app that takes one copies its rules; `take.py` brings the behaviour alone. A look can leave these parts out. The front check looks at all but scenes, with a tile as wide as a phone.
+- **Tiles and gallery** came from a shop (shomen-sports). To play: `docs/plans/lib-shop/shop.html`. An app that writes `aria-expanded` of a tile itself calls `sync(el)`: `core.js` does not look at that attribute. The pictures are the app's, and a look draws them as equal squares (`object-fit: cover`), the large one whole. An item of the choice that is not shown has `hidden`, or an arrow key chooses it unseen. The words of a picture count in three places: the small one, the large one, the sheet.
 - In the listener of a write, `e.detail.until` is the promise of it: when it fails or gives false, the library goes back.
 - `scenes.js` of a look: `colours`, the names of its tokens, and `scene(g, frame, ink)`. It draws `frame.level`, 0 to 1, and keeps nothing from one frame to the next.
 - In a strip of bands a hit of a hand and a note of the app are two forms (a full line and a broken one), not two strengths of one.

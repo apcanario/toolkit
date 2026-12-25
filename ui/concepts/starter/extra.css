@@ -20,6 +20,24 @@
 .hold:active { background-size: 100% 2px; transition: background-size .5s linear; } .hold[data-hold="700"]:active { transition-duration: .7s; }
 .hold[aria-pressed="true"] { font-weight: var(--strong); }
 
+/* ---- Tiles: equal squares in one row, and one place under all of them that folds. The sign in the corner is a cross, and a line when the panel is open ---- */
+.goods { --tiles: 3; display: grid; grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); gap: calc(2 * var(--unit)); }
+.goods:has(> .good:nth-of-type(4):nth-last-of-type(1)) { --tiles: 2; } .good { position: relative; display: flex; flex-direction: column; padding: var(--unit); text-align: start; border: var(--weight) solid var(--line); border-radius: var(--corner); }
+.good > img, .small-one > img, .whole-one > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.called { display: block; padding: var(--unit) 0 0; overflow-wrap: anywhere; hyphens: auto; }
+.good::after { content: ""; position: absolute; inset-block-start: var(--unit); inset-inline-end: var(--unit); width: 24px; height: 24px; background: linear-gradient(currentColor, currentColor) 50% / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 12px no-repeat, var(--ground); }
+.good[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 -4px var(--accent); font-weight: var(--strong); } .good[aria-expanded="true"]::after { color: var(--ground); background: linear-gradient(currentColor, currentColor) 50% / 12px 2px no-repeat, var(--accent); }
+@media (hover: hover) { .good:hover { background-color: var(--wash); } } .good:active { background-color: color-mix(in srgb, var(--text) 20%, var(--ground)); } .good:disabled { border-color: var(--thin); } .good:disabled > img, .small-one:disabled > img { opacity: .4; }
+.good:focus-visible, .small-one:focus-visible, .whole-one:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.place { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s; } .place[data-open] { grid-template-rows: 1fr; } .piece { min-height: 0; overflow: hidden; }
+.inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 calc(2 * var(--unit)); padding: var(--unit); } .inner > h3 { overflow-wrap: anywhere; } .inner > p { grid-column: 1; } .inner > .key { grid-area: 1 / 2 / span 2; }
+
+/* ---- Gallery: one large picture, whole, and equal squares. The sheet with all of them is that of the sheet ---- */
+.views { display: grid; justify-items: start; gap: calc(2 * var(--unit)); } .whole-one { display: block; width: 100%; max-width: 400px; } .whole-one > .large { aspect-ratio: 4 / 3; object-fit: contain; transition: opacity .2s; } .views[data-changing] .large { opacity: 0; }
+.small-ones { display: flex; flex-wrap: wrap; gap: var(--unit); } .small-one { width: 56px; padding: 0 0 8px; } .small-one[aria-checked="true"] { box-shadow: inset 0 -5px var(--accent); }
+@media (hover: hover) { .small-one:hover:not([aria-checked="true"]) { box-shadow: inset 0 -2px var(--line); } } .small-one:active { background-color: color-mix(in srgb, var(--text) 40%, var(--ground)); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: calc(2 * var(--unit)); margin: 0; padding: 4px; list-style: none; }
+
 /* ---- Fitted words: the size here is the largest one; the library makes it smaller, and at the smallest the words are cut ---- */
 .pair { display: grid; grid-template-columns: 3fr 2fr; gap: calc(2 * var(--unit)); align-content: center; }
 .fitted { display: block; min-width: 0; padding: 0 calc(2 * var(--unit)); font-size: 24px; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fitted::before { inset: 0; } .fitted:focus-visible::before { outline-offset: -3px; }
