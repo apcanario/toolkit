@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Step TRAIN-7: NOTE-TAP, LIB-SHOP, LIB-LEARN and FIX-E together: what one had to know of the other (no version)
+- **Documentation:** the sentence of each look goes out one time. Each page script had all 15 in its data since DS-3, and no code read them: they stand on the page Foundations. With ten more names in the list of parts the page of a standard part was 89.56 kB, limit 89.5; now it has 88.95 kB. The portfolio takes the documentation again.
+- The front check knows the parts of a shop and the reading parts together: 40 parts.
+- The looks and the texts of LIB-SHOP, LIB-LEARN and FIX-E are proposals: Pedro comes back to them.
+
 ## 2026-12-24 — Step FIX-E: the right size of the controls (no version)
 - **47 tiles in 11 looks have controls as large as their job** (row E of `docs/plans/ds-0/review.html`; not rstr, scifi and fantasy, which get a new drawing). A row of three is 44 to 57 px high and was up to 143, a number field 45 to 64 px and was 92 to 142, Save is a bar or a box and no longer the whole tile, the marks of the switches and the handles of the sliders are smaller. No target is under 44 px. All numbers: `docs/plans/fix-e/README.md`.
 - **The character of the looks stays; two fresh art directors judged it.** Four looks had lost something serious in the first round and were drawn again: minimal has its large word in the bar, rcl its globe beside the slider, where it has more stars when the value rises, eightbit its windows over the field, esc its bright water in smaller glasses.

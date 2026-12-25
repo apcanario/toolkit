@@ -8,6 +8,7 @@
 - **Which app takes what, after the merge:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all `lib-shop` and `lib-learn`, which the WebKit of Playwright has not seen.
 - The page of a standard part has 88.95 kB of 89.5. Each new part costs about 30 bytes there, for its name is in the list of parts on each page.
+- **Red on one machine, on `main` too:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels", 4 of 4 runs alone on `main` at `748f7b59` and 4 of 4 here, with Chromium 159.0.8154.112. Measured: 4 pixels at a round corner of the buttons of the form differ by 1 of 255. The prints are the same. The test is as it was. LIB-SHOP saw it too.
 
 **The right size of the controls (2026-12-24, step FIX-E):** row E of `docs/plans/ds-0/review.html`; one picture for each look, the numbers and the two reviews: `docs/plans/fix-e/README.md`.
 - **The rows of a switch** are a third of the tile high in portfolio, rdr, academy and rlx, not 48 px: the mark is small, and the row is even. If Pedro wants 48 px, the tile needs something for the rest.
@@ -41,7 +42,7 @@
 - On a phone, three tiles in a row leave about 80 px for a name: a word of more than ten letters breaks in the looks with a wide face.
 - The repairs after the review (15 findings) were tested, and no second reviewer saw them. It named fantasy, rlx and rcl as the weakest looks; they were drawn again.
 - WebKit: the page ran in WebKitGTK 2.52 with real taps and keys, in 15 looks (`docs/plans/lib-shop/webkitgtk.mjs`). The WebKit of Playwright has not seen `lib-shop.spec.ts`: read `board (webkit)` first.
-- **Red by chance, not from this step:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels": run alone in Chromium on one machine, 2 of 3 runs on `main` at `18bdd58` and 1 of 3 here. The cause is not known.
+- **Red by chance, not from this step:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels": run alone in Chromium on one machine, 2 of 3 runs on `main` at `18bdd58` and 1 of 3 here. What was measured later: the entry of TRAIN-7.
 - Not seen: a real phone, Safari, Firefox, a screen reader in use (the names, roles and states are tested).
 
 **Two fingers to the side (2026-12-25, step NOTE-TAP):** `noThrow(..., true)` in `ui/lib/core.js`, on TRAIN-6. No release, no tag.

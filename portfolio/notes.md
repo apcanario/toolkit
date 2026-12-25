@@ -407,3 +407,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a row of three is 44 to 57 px high and was up to 143; a number field 45 to 64 px and was 92 to 142; no target is under 44 px (`docs/plans/fix-e/README.md`). Ten known faults with long words and with right to left went away on the way.
 - **Went wrong:** the first round had 0 faults in the front check, and four looks had lost what made them: minimal its large word, rcl its globe, eightbit its people, esc its water. A check cannot see that; a fresh art director did. A second one found the field of rcl still empty. And after both the browser tests found what neither of them could see: a line drawn as a part of a button was wider than the button in two looks, the crab of rlx waited 6 px out of its tile, Send in the group "Form" of wado was too high, and in esc the text caret stood in a round corner and left a strip of another colour.
 - **Picture:** `docs/plans/fix-e/minimal.jpg`, and one for each other look beside it
+
+### TRAIN-7: ten names more on each page
+- **Changed:** four branches in one: two fingers in `core.js`, the parts of a shop, the reading parts, the right sizes. Made here: `ui/docs/build.py` writes the sentence of each look one time and no more in each page script.
+- **Decision:** the limit of a page stays, and what nobody reads goes. Lost: shorter comments in `core.js` once more, for that gives a few bytes and each app would have to take the file again.
+- **Numbers:** the page of a standard part: 89.47 kB on `main`, 89.56 after the merges, 88.95 now, limit 89.5 (`lib-docs.spec.ts`).
+- **Went wrong:** the 15 sentences were in each page script since the site was made, and two steps before this one cut comments to stay under the limit.
+- **Picture:** none of its own: `docs/plans/lib-shop/contact.jpg`, `docs/plans/lib-learn/sheet.jpg`, `docs/plans/fix-e/minimal.jpg`.
