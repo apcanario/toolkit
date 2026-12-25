@@ -166,7 +166,8 @@ test('gone picture, what one sees', async ({ page }) => {
   await expect(page.getByRole('img', { name: 'An arm' })).toHaveCount(1);
 });
 test('search pending when sign opened; close focus', async ({ page }) => {
-  await open(page, P, { box: BOX }); await page.focus('[data-el="search"]'); await page.keyboard.type('water'); await page.click('[data-sign="way0"]'); await page.waitForTimeout(200);
+  await open(page, P, { box: BOX }); await page.focus('[data-el="search"]'); // the last letter and the tap in one task: on a slow machine the search was over before the tap, and had hidden the sign
+  await page.keyboard.type('w'); await run(page, `(() => { const s = part.querySelector('[data-el="search"]'); s.value = 'water'; s.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true })); part.querySelector('[data-sign="way0"]').click(); })()`); await expect(page.locator('[data-el="large"]')).toBeVisible(); await page.waitForTimeout(200);
   await page.keyboard.press('Escape'); await page.waitForTimeout(100); expect(await focused(page)).not.toBe('');
 });
 
