@@ -1,4 +1,5 @@
 """The folder for a stranger (ui/product/build.py): the same bytes each time, whole, nothing in it that must not go out, and take.py works in it with no network and no git."""
+import hashlib
 import json
 import os
 import re
@@ -57,10 +58,9 @@ class Product(unittest.TestCase):
 
     def test_the_parts_are_those_of_the_source(self):
         """Byte for byte: an app that takes from there has the same files as one that takes from here."""
-        for name in (n for n in self.files if n.startswith(("ui/lib/", "ui/concepts/", "engines/"))):
-            self.assertEqual(self.files[name], build.git("show", f"HEAD:{name}") if name.endswith("core.js") else self.files[name], name)
-        here = set(build.git("ls-tree", "-r", "--name-only", "HEAD", "ui/lib", "ui/concepts").decode().split("\n")) - {"", "ui/lib/README.md"}
-        self.assertEqual({n for n in self.files if n.startswith(("ui/lib/", "ui/concepts/"))}, here)
+        rows = (line.split(maxsplit=3) for line in build.git("ls-tree", "-r", "HEAD", "ui/lib", "ui/concepts").decode().splitlines())
+        here = {name: blob for _, _, blob, name in rows if name != "ui/lib/README.md"}
+        self.assertEqual({n: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() for n, b in self.files.items() if n.startswith(("ui/lib/", "ui/concepts/"))}, here)
 
     def test_the_words(self):
         for name in build.TEXTS:

@@ -1,0 +1,10 @@
+name: A case that no part has
+description: Say what a person does, not which control you want
+body:
+  - type: textarea
+    id: case
+    attributes: { label: What does a person do, and on which page? }
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes: { label: How do you do it today, and what is wrong with that? }
