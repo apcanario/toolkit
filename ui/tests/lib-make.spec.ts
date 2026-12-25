@@ -57,6 +57,76 @@ test('200 random kits: what one presses in the parts stays 44 px, and nothing go
   expect(bad.slice(0, 5)).toEqual([]);
 });
 
+/** The colours that the browser paints, of each word and each edge that one must find: the ones under 4.5:1 or 3:1. It knows nothing of kit.js, so a formula and a style sheet that differ are found. */
+const weak = (page: Page, only = '*') => page.evaluate(which => {
+  const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  const paint = (layers: string[]) => { ink.clearRect(0, 0, 1, 1); for (const c of layers) { ink.fillStyle = c; ink.fillRect(0, 0, 1, 1); } return [...ink.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a: number[], b: number[]) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const out: string[] = [];
+  for (const host of document.querySelectorAll('.host')) for (const el of host.shadowRoot!.querySelectorAll<HTMLElement>(which)) {
+    if (!el.checkVisibility() || el.closest(':disabled, [aria-disabled="true"], label:has(:disabled)')) continue;
+    const behind = (from: Element | null) => { const all: string[] = []; for (let at = from; at; at = at.parentElement) { const plate = getComputedStyle(at, '::before'); all.unshift(getComputedStyle(at).backgroundColor, ...at.matches('.key') && plate.position === 'absolute' ? [plate.backgroundColor] : []); } return all; };
+    const words = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()), say = `${host.parentElement!.dataset.of} ${el.tagName}.${el.className} "${el.textContent!.trim().slice(0, 20)}"`;
+    if (words) { const r = ratio(paint([...behind(el), getComputedStyle(el).color]), paint(behind(el))); if (r < 4.45) out.push(`${say} word ${r.toFixed(2)}`); }
+    const edge = el.matches('.key:not(.tab, [aria-checked="true"], [aria-pressed="true"], .first)') ? getComputedStyle(el, '::before') : el.matches('.text, .rail, .mark') ? getComputedStyle(el) : null;
+    if (edge) { const r = ratio(paint([...behind(el.parentElement), edge.borderTopColor]), paint(behind(el.parentElement))); if (r < 2.95) out.push(`${say} edge ${r.toFixed(2)}`); }
+  }
+  return out;
+}, only);
+
+const HARD = ['main=1d57c4', 'main=ec08d2&contrast=0&press=soft&lead=main', 'main=ffd400&ground=10&contrast=0&press=block&line=3', 'main=ffffff&ground=-10&press=raised&lead=main', 'main=000000&contrast=10&press=soft', 'main=777777&ground=5&contrast=0&lead=main'];
+test('what the browser paints can be read: at rest, near a hand and pressed', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  for (const kit of HARD) {
+    await page.goto('about:blank');
+    await page.goto(`${PAGE}#${kit}&motion=none`);
+    expect(await weak(page), kit).toEqual([]);
+    for (const mode of ['light', 'dark']) for (const name of ['Start', 'Repeat', 'Low', 'Mid', 'Rain']) {
+      await page.locator(`[data-of="${mode}"]`).getByText(name, { exact: true }).hover();
+      expect(await weak(page, '.key'), `${kit}: a hand is near ${name}`).toEqual([]);
+      await page.mouse.down();
+      expect(await weak(page, '.key'), `${kit}: ${name} is pressed`).toEqual([]);
+      await page.mouse.move(700, 5);
+      await page.mouse.up();
+    }
+  }
+});
+
+test('each stop of the Tab key in the parts has a mark of 2 px', async ({ page }) => {
+  await page.goto(`${PAGE}#k7f3q`);
+  await page.locator('#stage').focus();
+  let seen = 0;
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab');
+    const at = await page.evaluate(() => { const host = document.activeElement!, el = host.shadowRoot?.activeElement; if (!el) return null; const mark = [el, ...el.closest('[data-part="dial"]')?.querySelectorAll('i') ?? []].flatMap(e => [getComputedStyle(e), getComputedStyle(e, '::before')]).some(s => s.outlineStyle === 'solid' && parseFloat(s.outlineWidth) >= 2); return { mark, name: el.outerHTML.slice(0, 80) }; });
+    if (!at) continue;
+    seen++;
+    expect(at.mark, at.name).toBe(true);
+  }
+  expect(seen).toBeGreaterThan(9);
+});
+
+test('the link to the controls and a wrong address leave the kit in the address', async ({ page }) => {
+  await page.goto(`${PAGE}#main=ff0000&corner=9`);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#desk')).toBeFocused();
+  expect(page.url()).toContain('main=ff0000');
+  await page.evaluate(() => { location.hash = 'hello'; });
+  await expect.poll(() => page.url()).toContain('corner=9');
+});
+
+test('Undo while a finger holds a slider takes one step', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('tab', { name: 'Shape' }).click();
+  await page.getByRole('radio', { name: 'Block' }).click();
+  await page.getByRole('slider', { name: 'Corner' }).evaluate((el: HTMLInputElement) => { el.value = '20'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.keyboard.press('Control+z');
+  await expect(page.getByRole('slider', { name: 'Corner' })).toHaveValue('2');
+  await expect(page.getByRole('radio', { name: 'Block' })).toBeChecked();
+});
+
 test('a change shows in light and dark at once, Undo takes it back, and the address holds it', async ({ page }) => {
   await page.goto(PAGE);
   const before = await accent(page, 'light');

@@ -10,7 +10,12 @@
 .key:is(:disabled, [aria-disabled="true"]):active { translate: none; }
 .card { background: var(--sheet); box-shadow: var(--lift); }
 /* The first button: in the colour of the words, or in the main colour */
-.first { --full: var(--lead); }
+.key { --down: color-mix(in srgb, var(--accent) 78%, var(--text)); }
+.first { --full: var(--lead); --down: var(--lead-down); }
+/* Pressed: what is full goes to the words and not to the line, so its word can still be read. A sorted head has its accent back when the finger is up, and the box of a tick is as strong as the words */
+:is(.first, .pick[aria-checked="true"], .pick[aria-pressed="true"]):active::before { background: var(--down); }
+.grid [aria-sort] button:active { color: var(--text); }
+.tick:active .box { border-color: var(--text); }
 /* A large corner stops where a thing would say something else: a square that is round is a radio */
 .mark[type="checkbox"] { border-radius: min(var(--corner), 6px); }
 .head, .turn, .range { border-radius: min(var(--corner), 8px); }
@@ -36,3 +41,4 @@
 .fitted::before { box-shadow: none; }
 /* The line of a busy act goes under two rows of words too */
 .act[aria-busy="true"]::after { bottom: 1px; }
+@media (prefers-reduced-motion: reduce) { .key:where(:not(.tab, .quiet, .act)):active { translate: none; } }

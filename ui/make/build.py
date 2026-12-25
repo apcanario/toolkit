@@ -90,6 +90,9 @@ def data(at: str = "HEAD") -> dict:
     plain, played = sorted(known("parts") & drawn("markup")), sorted(known("instruments") & (drawn("instruments") | {"meter"}))
     names = [*plain, *played]
     made = {p: take.made_of([p], source) for p in names}
+    # a part that is drawn only with another one (the meter stands beside a fader) brings that one, or a kit of it alone would show nothing
+    for p, more in {"meter": "dial"}.items():
+        made[p] = take.made_of([p, more], source)
     where = {p: take.files_of(made[p], source) for p in names}
     lib = {to: text(path) for p in names for to, path in where[p].items()}
     everything = take.look_of("starter", sorted({q for p in names for q in made[p]}), source)

@@ -38,7 +38,7 @@ class Kit(unittest.TestCase):
 
     def test_the_drawing_and_the_files_are_those_of_take(self):
         r, names = random.Random(4), sorted(self.told["parts"])
-        some = [names, ["tabs"], ["dial", "meter"], ["handpan", "sheet"], *(r.sample(names, r.randint(1, 8)) for _ in range(12))]
+        some = [names, ["tabs"], ["meter"], ["handpan", "sheet"], *(r.sample(names, r.randint(1, 8)) for _ in range(12))]
         code = """import { readFileSync } from 'node:fs'; import { drawing, files, formsOf, madeOf } from './make/pack.js'; import { start } from './make/kit.js';
             const [data, some] = process.argv.slice(1).map(f => JSON.parse(readFileSync(f, 'utf8'))); data.more.rules = [];
             console.log(JSON.stringify(some.map(s => { const parts = madeOf(data, s), all = files(data, start('starter'), s); return { css: drawing(data, parts), look: Object.fromEntries([...all].filter(([n]) => /^look\\/(markup\\/|[\\w-]+\\.js)/.test(n)).map(([n, b]) => [n, Buffer.from(b).toString()])), imports: Buffer.from(all.get('look/look.css')).toString().match(/^@import .*$/gm), lib: Object.keys(JSON.parse(Buffer.from(all.get('lib/lock.json'))).files) }; })));"""
@@ -47,7 +47,7 @@ class Kit(unittest.TestCase):
         source = maker.Drawn(take.Clone(UI.parent, "HEAD"))
         for parts, ours in zip(some, got):
             with self.subTest(parts=parts):
-                parts = take.made_of(parts, source)
+                parts = take.made_of([*parts, *(['dial'] if 'meter' in parts else [])], source)
                 look = take.look_of("starter", parts, source)
                 css = look.pop("look/look.css").decode()
                 self.assertEqual(ours["imports"], [n.replace('"../', '"../lib/') for n in re.findall(r"^@import .*$", css, re.M)])

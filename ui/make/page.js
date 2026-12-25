@@ -1,6 +1,6 @@
 // The page "Make your kit". The kit is one object (kit.js); each control writes one field of it, and draw() brings all in line: the parts, the controls, the sentence, the address.
 import { mount, sync } from '../lib/core.js';
-import { FACES, FIELDS, STARTER, STARTS, colours, fromSeed, measured, newSeed, read, said, start, tokens, whole, write } from './kit.js';
+import { FACES, FIELDS, STARTER, STARTS, colours, fromSeed, measured, newSeed, read, said, seedOf, start, tokens, whole, write } from './kit.js';
 import { drawing, faceRules, files, formsOf, madeOf, underCss, values, zip } from './pack.js';
 
 const $ = id => document.getElementById(id), data = JSON.parse($('data').textContent);
@@ -37,8 +37,9 @@ function settle() {
   $('undo').disabled = false;
   address();
 }
-function change(some, done = true, from = '') { kit = whole({ ...kit, ...some }); seed = from; draw(); if (done) settle(); }
+function change(some, done = true, from = seed) { kit = whole({ ...kit, ...some }); seed = from; draw(); if (done) settle(); }
 function undo() {
+  settle();                                                          // a slider that a finger still holds
   const last = past.pop();
   if (!last) return;
   [settled, settledSeed] = last;
@@ -89,13 +90,19 @@ $('open').addEventListener('submit', e => {
   e.preventDefault();
   const text = $('text').value.trim(), next = read(text);
   if (!next) return tell('This is no seed and no address of a kit. A seed has five letters or digits, as k7f3q.');
-  change(next, true, write(next) === write(read(text.toLowerCase()) ?? next) && text.length === 5 ? text.toLowerCase() : '');
+  change(next, true, seedOf(text));
 });
 for (const button of document.querySelectorAll('[data-link]')) button.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(link()); tell('The address is copied. It holds the whole kit.'); $('sum').textContent = 'The address is copied.'; }
   catch { $('take').close(); document.querySelector('[value="begin"]').click(); $('text').value = link(); $('text').focus(); $('text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
 });
-addEventListener('hashchange', () => { const next = read(location.hash); if (next && write(next) !== write(kit)) change(next); });
+addEventListener('hashchange', () => {
+  const next = read(location.hash);
+  if (next && write(next) !== write(kit)) change(next, true, seedOf(location.hash));
+  address();                                                         // also when it was none: the address is always that of the kit
+});
+// the link to the controls moves the focus and leaves the address
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('desk').focus(); });
 
 // ---- one drawing of all ----
 let told = '';
@@ -119,7 +126,7 @@ function draw() {
   choose($('start'), Object.keys(STARTS).find(name => write(start(name)) === write(kit)));
   $('main').value = `#${kit.main}`;
   if (document.activeElement !== $('hex')) $('hex').value = `#${kit.main}`;
-  $('seed').hidden = !seed; $('seed').textContent = `Seed ${seed}`;
+  $('seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('seed').textContent = `Seed ${seed}`;
   told = said(kit, made).map(s => s.say).join(' ');
   if ($('said').textContent !== told) tell(told, false);
 }
@@ -145,6 +152,8 @@ $('zip').addEventListener('click', () => {
 count();
 
 const first = read(location.hash);
-if (first) { kit = first; settled = write(kit); }
+if (first) { kit = first; settled = write(kit); seed = settledSeed = seedOf(location.hash); }
 draw();
+if (location.hash) address();
+if (location.hash && !first) tell('The address had no kit in it. This is the starter.');
 mount(document);

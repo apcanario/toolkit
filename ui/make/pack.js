@@ -185,7 +185,7 @@ One drawing, that of the starter of the library, with the values above. The valu
 
 ## Colors
 
-- **primary** is \`accent\`: what is chosen${kit.lead === 'main' ? ', and the first button' : ', and nothing else'}.
+- **primary** is \`accent\`: what is chosen, how far a slider or a dial is, a link${kit.lead === 'main' ? ', and the first button' : ''}. No decoration.
 - **surface** is \`ground\`: the paper, and the words on a full button.
 - **on-surface** is \`text\`: the words. The soft words are 74 % of it on the ground.
 - **outline** is \`line\`: the edge of what one can use.
@@ -198,7 +198,7 @@ ${FACES[kit.face].word}, in three sizes: ${light.small}, ${light.normal}, ${ligh
 
 ## Layout
 
-All spaces are 1, 2, 3 or 4 times ${light.unit}. What one presses is 44 by 44 px or more, also when it looks smaller.
+The unit of space is ${light.unit}: most spaces are 1 to 4 of it. What one presses is 44 by 44 px or more, also when it looks smaller.
 
 ## Elevation & Depth
 
@@ -219,7 +219,7 @@ ${parts.map(p => `- **${p}**: ${data.parts[p].what}`).join('\n')}
 - Use the four colours by their role. Do not add a fifth.
 - Do not say a state with colour alone.
 - Do not take the focus mark away: 2 px in the colour of the words.
-- With \`prefers-reduced-motion\` nothing moves.
+- With \`prefers-reduced-motion\` nothing moves from its place.
 `;
 }
 

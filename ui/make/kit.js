@@ -50,12 +50,13 @@ export const start = name => whole({ ...STARTER, ...STARTS[name] });
 // ---- the address, and the seed ----
 export const write = kit => Object.keys(FIELDS).map(name => `${name}=${kit[name]}`).join('&');
 /** A kit from its text (an address, what stands after its #, or a seed). null: it is none of them. */
+const bare = text => String(text).trim().replace(/^[^#]*#/, '');
+/** The seed that a text is, or ''. */
+export const seedOf = text => { const seed = (new URLSearchParams(bare(text)).get('seed') ?? bare(text)).toLowerCase(); return SEED.test(seed) ? seed : ''; };
 export function read(text) {
-  const own = String(text).trim().replace(/^[^#]*#/, '');
-  const pairs = Object.fromEntries(new URLSearchParams(own));
+  const pairs = Object.fromEntries(new URLSearchParams(bare(text))), seed = seedOf(text);
   if (Object.keys(pairs).some(name => name in FIELDS)) return whole(pairs);
-  const seed = (pairs.seed ?? own).toLowerCase();
-  return SEED.test(seed) ? fromSeed(seed) : null;
+  return seed ? fromSeed(seed) : null;
 }
 const LETTERS = '23456789abcdefghjkmnpqrstuvwxyz', SEED = /^[2-9a-hjkmnp-z]{5}$/; // no 0, 1, i, l, o: a person writes it down
 /** Five letters. `random` gives a number from 0 up to 1, as Math.random. */
@@ -109,8 +110,9 @@ export function pairs({ ground, text, accent, line }) {
     ['words', text, ground, 4.5, 'text'], ['words under a hand', text, mix(text, 20, ground), 4.5, 'text'],
     ['soft words', soft, ground, 4.5, 'text'], ['soft words on a wash', soft, wash, 4.5, 'text'],
     ['controls', line, ground, 3, 'line'], ['controls on a wash', line, wash, 3, 'line'], ['controls near a hand', line, near, 3, 'line'],
-    ['words on the first button', ground, mix(text, 86, line), 4.5, 'text'],
+    ['words on the first button', ground, mix(text, 86, line), 4.5, 'text'], ['words on the first button, pressed', ground, mix(text, 70, line), 4.5, 'text'],
     ['words on the main colour', ground, accent, 4.5, 'accent'], ['words on the main colour, near a hand', ground, mix(accent, 86, line), 4.5, 'accent'],
+    ['words on the main colour, pressed', ground, mix(accent, 78, text), 4.5, 'accent'],
     ['a link on a wash', accent, wash, 4.5, 'accent'],
     ['words on a tint of the main colour', text, mix(accent, 24, ground), 4.5, 'text'],
   ];
@@ -125,7 +127,7 @@ export function colours(kit) {
     const four = { ground: colour(dark ? [.209 + .012 * far, .028 * far, hue] : [1 - .045 * far, .03 * far, hue]) };
     // from its place away from the ground, step by step, until it is as strong as the wish and each pair of it holds
     const go = (name, [l, c, h], enough) => { for (; ; l += away * .004) { four[name] = colour([clamp(l, [0, 1]), c, h]); if ((dark ? l >= 1 : l <= 0) || enough(four[name]) && holds(four, name)) return; } };
-    const strength = 8 + 1.25 * kit.contrast;                      // of the words: 8:1 to 20.5:1, or all that there is
+    const strength = 11.9 + .34 * kit.contrast + .052 * kit.contrast ** 2; // of the words: 11.9:1 to 20.5:1, or all that there is. Under 11.9 the soft words, 74 % of them, have no 4.5:1
     four.accent = four.line = four.ground;
     go('text', [dark ? .5 : .6, .03 * far, hue], hex => ratio(hex, four.ground) >= strength);
     // a strong tint of the main colour can ask the words for more, and stronger words ask the others again
@@ -174,7 +176,7 @@ export function tokens(kit, made = colours(kit)) {
     light: {
       ...made.light, face: FACES[kit.face].css, strong: '600', small: `${only ?? Math.max(12, Math.round(size * .87))}px`, normal: `${size}px`, large: `${large}px`,
       unit: `${kit.space}px`, corner: `${corner}px`, weight: `${kit.line}px`, knob: kit.knob === 'round' ? '10px' : `${corner}px`,
-      quick: { none: '0ms', quick: '120ms', slow: '280ms' }[kit.motion], ...stand, lead: `var(--${kit.lead === 'main' ? 'accent' : 'text'})`,
+      quick: { none: '0ms', quick: '120ms', slow: '280ms' }[kit.motion], ...stand, lead: `var(--${kit.lead === 'main' ? 'accent' : 'text'})`, 'lead-down': kit.lead === 'main' ? 'color-mix(in srgb, var(--accent) 78%, var(--text))' : 'color-mix(in srgb, var(--text) 70%, var(--line))',
     },
     dark: { ...made.dark },
   };
