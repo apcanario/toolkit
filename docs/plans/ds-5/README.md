@@ -46,7 +46,7 @@ Before step 1, look at `node ui/breaking.mjs --since <commit of the last version
 | Looked for | Found | Done |
 |---|---|---|
 | repos that are not public | none. Ten repos are named, and all answer without a login | the build stops at a name that is not in `ui/guide-known.json` |
-| life, health, employer, other projects | none in the folder. One hit for "health": a line of a guide that says what a breath ring is not | |
+| life, health, employer, other projects | none in the folder. One hit for "health": the guide of the breath ring says "no health claim in a word" | |
 | ids of sessions, addresses of mail, keys, paths of a machine | none | the build stops at each |
 | names of people | Pedro Canário, in the licence, Install and Support. In one guide a founder of karate, as an example of two spellings | |
 | typefaces | four open ones (EB Garamond, Inter Tight, Saira, Inter: OFL 1.1, no reserved name in the texts of the licences) and our own Eightbit and Beam (MIT) | `NOTICE.md` lists them; the build stops at a face with no licence beside it |

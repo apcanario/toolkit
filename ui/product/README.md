@@ -103,6 +103,7 @@ Open `http://localhost:8001`. Each part has a page: it is live in each look, and
 | know more about how to install: Vite, TypeScript, React, Preact, an update, a check | [Install](docs/install.md) |
 | draw a look of your own | [Make a look](docs/make-a-look.md). It begins with `ui/concepts/starter/` |
 | give the library to a coding agent | [SKILL.md](docs/SKILL.md), [llms.txt](docs/llms.txt) |
+| give an agent the colours, sizes and rules of one look | `design/md/<look>/DESIGN.md`: copy it to the first folder of your project |
 
 ## What is in this folder
 

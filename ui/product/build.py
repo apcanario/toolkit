@@ -124,7 +124,7 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str, ver
 def export(at: str, into: Path) -> tuple[str, str]:
     """The files of the commit. Gives back its id and its day."""
     commit = git("rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
-    with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", commit, "ui", "engines", "tokens", "LICENSE", "package.json", "package-lock.json"))) as tar:
+    with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", commit, "ui", "engines", "tokens", "design/md", "LICENSE", "package.json", "package-lock.json"))) as tar:
         tar.extractall(into, filter="data")
     return commit, git("show", "-s", "--format=%cs", commit).decode().strip()
 
@@ -209,6 +209,11 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
             if WANTED.fullmatch(rel := file.relative_to(src).as_posix()):
                 (tree / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(file, tree / rel)
+        # a look as one file for an agent: only of the looks that are here
+        for look in sorted(p.name for p in (tree / "ui/concepts").iterdir()):
+            if (one := src / "design/md" / look / "DESIGN.md").is_file():
+                (tree / "design/md" / look).mkdir(parents=True)
+                shutil.copyfile(one, tree / "design/md" / look / "DESIGN.md")
         for text in TEXTS:
             (tree / text).write_text(filled((own / text).read_text("utf-8"), words, text), "utf-8")
         for file, text in {"VERSION": f"{version}\n", ".gitignore": "node_modules/\n__pycache__/\n*-check.html\n*-check-part.html\n*-live.html\n", ".gitattributes": "* -text\n", **package(src, version)}.items():
@@ -223,7 +228,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         docs(src, tree / "docs", words, commit, date)
         there = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
         places = there | {"/".join(n.split("/")[:i]) for n in there for i in range(1, n.count("/") + 1)}
-        for file in sorted((tree / "docs").rglob("*")):
+        for file in sorted([*(tree / "docs").rglob("*"), *(tree / "design").rglob("*.md")]):
             if file.is_file() and file.suffix in TEXT and "try/lib" not in file.as_posix():
                 file.write_text(readdressed(file.read_text("utf-8"), file.relative_to(tree).as_posix(), places, name, repo, version), "utf-8")
 

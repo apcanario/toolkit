@@ -17,6 +17,7 @@ The first version with a number.
 - **`take.py`** copies the parts that you name, with a look for them, from this folder, from a clone or from a tag. It writes a lock with a sha256 for each file, and `--check` says which file was changed.
 - **{{engines}} engines,** modules with no drawing: {{enginenames}}.
 - **The documentation:** a page for each part, live in each look, with a way from a need to a part, and the same as Markdown, JSON and `SKILL.md` for a coding agent.
+- **Each look as one `DESIGN.md`,** the open format for agents: its colours, sizes and times, and how to use them.
 - **A check for a look of your own,** with a recipe: `ui/front-check.mjs` finds words with too little contrast, a state that looks like another one, a target that is too small, and more, and it makes a page with a picture of each fault.
 
 ### Known limits
