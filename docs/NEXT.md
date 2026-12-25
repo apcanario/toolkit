@@ -1,5 +1,14 @@
 # Next
 
+**The groups of the parts (2026-12-25, step DS-GROUPS):** `docs/plans/ds-groups/README.md`. No release, no tag.
+- **The portfolio** takes the board and the documentation again. Its page calls `grid()`, `form()` and `instruments()`: with `groups()` in their place it has the sections. The old calls still work and show the old order.
+- IBM Carbon was not read: the network of the session refused `www.carbondesignsystem.com`. One line of the table waits for it.
+- Pedro looks at `before-after.jpg`: are the names of the groups the right ones, and may the first screen of the board have fewer parts?
+- An app that takes a part again gets a contract with `group`. An app that reads `"group": "form"` reads `"tile"` now; none is known.
+- 19 of the 66 parts are not on the board; as before, the documentation has them.
+- Not seen: Safari and Firefox. Read the run of `webkit-nightly.yml` on the branch.
+- Older than this step: "an example that brings something into view itself" (`lib-docs.spec.ts`) was red in 1 of 3 runs on the commit before it.
+
 **The ninth train (2026-12-25, step TRAIN-9):** what learning and the shop wrote down for the library; the changelog has the list. No release, no tag.
 - **learning** takes its parts again: `take.py --into kit/lib`, `data-top` on the reader in `initSteps`, and the listener after `parts.mount()` and the `checkVisibility()` of `kit/shell.js` go. Tried on a copy: the parts come, `kit/library.py` bundles them, `npm run parts` 50 of 50. Its `npm run front` was not run.
 - **shomen-sports** takes its parts again: `take.py --into lib`, then `tools/inline-assets.py`. Tried on a copy: `parts-test.py` and `motion-test.py` are green, the page has 156.9 kB of gzip and had 158.6. Drawer, contents and disclosure can come after that; none was tried in its page.

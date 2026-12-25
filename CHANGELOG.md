@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25 — Step DS-GROUPS: the parts by what a person does with them (no version)
+From two groups by folder, "Instruments" and "Standard parts", to eight by purpose. Why these: `docs/plans/ds-groups/README.md`. No look and no behaviour of a part is different.
+- **Eight groups:** Actions, Inputs and selection, Navigation, Layout and overlays, Lists and data, Feedback and status, Reading and media, Music. The dial with its fader and its number stands beside the slider, the meter with the status, and Music has only what one plays.
+- **The group is a field of the contract** (`"group"`), and `ui/lib/groups.json` has the names and the order. No file moved. `ui/test_groups.py` holds that each part has exactly one group that is known. The old `"group": "form"` of eight contracts said which tile the front check takes: it is `"tile": "form"` now.
+- **Documentation:** the menu, the first page, "Which part?", the search, the twins, `llms.txt`, `SKILL.md`, the list of Install and `parts.json` (`groups`) have the groups, and the alphabet in each. The name of a group stays at the head of the menu while its parts go by; the first page has a way to each group, and a part says its group over its name.
+- **Board:** a section for each group, in the same order, in one shadow root: `board_build.groups()`. A line of links over it goes to each group, and the switch of the sound stands at the inputs and at the music. The head counts all parts that are there: 47, and not the 20 native ones. `grid()`, `form()` and `instruments()` stay for a page that has them. The portfolio takes the board and the documentation again.
+- **The search** finds the ladder by "stepper", "wizard" and "steps of a process", and the glossary by "terms". Of two answers that are equal the one that says the word in more places comes first.
+- **The first screen of the board** no longer has the twelve parts of before: it has the first group and the beginning of the second. Three tiles are 12 to 14 px higher, for in four looks a little of what is in them was cut.
+
 ## 2026-12-25 — Step TRAIN-9: what learning and the shop asked of the library (no version)
 From `docs/plans/learn-2/README.md` of learning and `docs/plans/sport-3/README.md` of shomen-sports. No look is different.
 - **`core.js` has only what each app uses.** `noThrow()` is in `ui/lib/strokes.js` and what field and select share in `ui/lib/entry.js`; `core.js` has 8.3 kB and had 13.4. `ui/take.py` brings them with the parts that import them, also into a folder that was taken before.

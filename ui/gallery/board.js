@@ -21,7 +21,7 @@ import { mount } from './core.js';
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
 const { lib, frame, fronts, played } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
 const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes'), items = bar.getElementsByClassName('switch');
-const names = Object.keys(fronts);
+const names = Object.keys(fronts), whole = !!grid.querySelector('[data-board]'); // whole: all parts by their groups in this one root (groups() of board_build.py), those of a form too
 /** What the address asked for, before the board writes its own. */
 export const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
@@ -141,6 +141,7 @@ export function dress(one, name) {
   for (const old of stamped) old.remove();
 }
 /** `form`: with the sheet of the plain set (the group "Form"). */
+export const plain = part => whole && !!grid.querySelector(`[data-board-plain] > [data-cell="${part}"]`);
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
@@ -154,7 +155,7 @@ export function wear(root, cells, name, form) {
   root.adoptedStyleSheets = [...sheets(name, form), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   scripts.get(root)?.();
-  for (const one of cells) dress(one, name);
+  for (const one of cells) { const has = draws(name, one.part); if (whole && root === grid) one.cell.parentElement.style.display = has ? '' : 'none'; if (has) dress(one, name); }
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
@@ -186,7 +187,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
   fresh = false;
   host.dataset.mode = page.dataset.mode = mode;
-  if (swap) wear(grid, cells, theme);
+  if (swap) wear(grid, cells, theme, whole);
   Object.assign(now, { theme, mode });
   for (const item of items) item.setAttribute('aria-checked', item.value === theme);
   // the place of the plate, in the group that has the look
@@ -202,7 +203,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
     if (turn !== mine) return;
     // the colour is read first: after a change of the sheets the same read makes the browser work out all styles at once, 10 to 40 ms on a slow phone
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
-    settled(grid, theme);
+    settled(grid, theme, whole);
   }));
   // what is under the grid costs as much as half a swap, so it waits until no other swap comes
   clearTimeout(rest);
@@ -287,13 +288,13 @@ async function warm(list) {
   away.inert = true;
   away.ariaHidden = 'true';
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
-  root.append(grid.querySelector('[data-grid]').cloneNode(true));
+  root.append(grid.querySelector('[data-board], [data-grid]').cloneNode(true));
   const copies = cellsOf(root);
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);
-    root.adoptedStyleSheets = [...sheets(name), CUT];
-    for (const one of copies) dress(one, name);
+    root.adoptedStyleSheets = [...sheets(name, whole), CUT];
+    for (const one of copies) if (draws(name, one.part)) dress(one, name);
     await drawn();
     await drawn();
   }

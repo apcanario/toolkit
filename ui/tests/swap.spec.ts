@@ -83,11 +83,11 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   // the runner is measured at the top of the page: a ball that turns draws in each frame, and its cost would count as a slow runner
   const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
-  const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('#played [data-part="sphere"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().top > innerHeight)), 'no ball in view').toBe(true); return fixedWork(page); };
+  const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('.played [data-part="sphere"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().top > innerHeight)), 'no ball in view').toBe(true); return fixedWork(page); };
   await page.waitForTimeout(1500); // the looks are drawn one time out of sight
   await slow(6); const before = await runner(); await slow(1);
-  if (seen === 'instrument') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/lagoon/); }
-  else { await page.locator(`#played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`#played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
+  if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
+  else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`.played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
   await slow(6);
   const times = await page.evaluate(async names => {
     // the canvas of a look is drawn in the frame after the tap: two frames
@@ -127,13 +127,13 @@ test('the copy that is drawn out of sight goes away, and nobody reaches it', asy
   expect(await page.evaluate(() => { const [el, mode] = (window as any).copy; return [el.inert, el.ariaHidden, mode]; })).toEqual([true, 'true', 'closed']);
 });
 
-test('the swap changes three sheets together', async ({ page }) => {
+test('the swap changes its sheets together', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   const look = () => page.locator('#grid').evaluate(host => [host.shadowRoot!.adoptedStyleSheets.length, getComputedStyle(host.shadowRoot!.querySelector('[data-el="button"]')!).borderRadius]);
-  // the fourth sheet is the cut: it is there until the first frame of the new look is on the screen
-  await expect.poll(look).toEqual([3, '99px']);
+  // the library, the frame, the look and its plain set. One more is the cut: it is there until the first frame of the new look is on the screen
+  await expect.poll(look).toEqual([4, '99px']);
   await theme(page, 'ram').click();
-  await expect.poll(look).toEqual([3, '0px']);
+  await expect.poll(look).toEqual([4, '0px']);
 });
 
 test('value, a pressed button and the focus stay, on the same nodes', async ({ page }) => {
@@ -203,11 +203,11 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('switch', { name: 'Motion' })).toBeChecked();
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
-      expect(await page.locator('#grid details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true]);
+      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true]);
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day' })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day' })).toHaveAttribute('aria-invalid', 'true');
-      await expect(page.locator('#grid [data-el="note"]')).toBeVisible();
+      await expect(page.locator('#grid [data-cell="toast"] [data-el="note"]')).toBeVisible();
       await expect(page.locator('#saved')).toContainText('Saved to Friday');
     }
     expect(await page.locator('#grid').evaluate(host => { const is = new Set(host.shadowRoot!.querySelectorAll('[data-el]')), was = (window as any).was; return was.length === is.size && was.every((e: Element) => is.has(e)); })).toBe(true);
@@ -297,7 +297,7 @@ test('what is drawn for the gallery is known to us (app.toml), and no word on th
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     // not innerText: WebKit gives none for a caption that is not near the screen
-    expect(await page.locator('.cap').evaluateAll(all => all.map(e => [...e.childNodes].filter(n => n.nodeName !== 'NOSCRIPT').map(n => n.textContent).join('').trim())), `${look} ${mode}`).toEqual(names);
+    expect(await page.locator('.cap').evaluateAll(all => all.map(e => [...e.childNodes].filter(n => n.nodeName !== 'NOSCRIPT').map(n => n.textContent).join('').trim()).sort()), `${look} ${mode}`).toEqual(names.sort());
   }
 });
 
@@ -309,7 +309,7 @@ test('the tile of the toast answers when its note opens, in each look', async ({
     const paint = () => page.locator('[data-cell="toast"]').evaluate(cell => [...cell.querySelectorAll('*:not([data-el="toast"], [data-el="toast"] *, [data-el="opener"])')].map(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p || null); return [s.fill, s.stroke, s.backgroundColor, s.borderColor, s.opacity, s.transform, s.translate, s.rotate, s.scale, s.left].join(); }).join()).join());
     const rest = await paint();
     await page.locator('[data-toasts]').evaluate((el: HTMLElement) => el.click());
-    await expect(page.locator('#grid [data-el="note"]')).toBeVisible();
+    await expect(page.locator('#grid [data-cell="toast"] [data-el="note"]')).toBeVisible();
     await expect.poll(paint, { message: look }).not.toBe(rest);
   }
 });
@@ -318,7 +318,7 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=light`);
-    for (const el of await page.locator('#grid :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled])').all()) await el.click();
+    for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled])').all()) await el.click();
     await page.locator('[data-opens="sheet"]').click();
     const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
     expect(moving, look).toEqual([]);

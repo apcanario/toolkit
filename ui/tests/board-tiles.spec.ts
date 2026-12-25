@@ -52,7 +52,7 @@ for (const mode of ['dark', 'light'] as const) for (const [width, height] of [[3
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width, height });
   await page.goto(`${FILE}?theme=fantasy&mode=${mode}`);
-  const pan = page.locator('#played [data-cell="handpan"]');
+  const pan = page.locator('.played [data-cell="handpan"]');
   await pan.evaluate(e => e.scrollIntoView({ block: 'center' }));
   await expect(pan.locator('.adder')).toBeAttached();
   await page.evaluate(() => { document.getElementById('bar')!.style.visibility = 'hidden'; return document.fonts.ready; });
@@ -114,7 +114,7 @@ test('the ring of the focus is whole round the name of a tile and round a name i
     await page.setViewportSize({ width, height });
     await page.goto(`${FILE}?theme=esc`);
     await page.keyboard.press('Tab');
-    for (const [where, off] of [['#grid .name', -1], ['#played .name', -1], ['#themes .switch', 3]] as const) {
+    for (const [where, off] of [['#grid > .cap .name', -1], ['#grid .played .name', -1], ['#themes .switch', 3]] as const) {
       const name = page.locator(where).first(), word = () => name.evaluate(n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().x; });
       await name.scrollIntoViewIfNeeded();
       const was = await word();

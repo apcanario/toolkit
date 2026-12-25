@@ -6,7 +6,7 @@ import { extname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { APPS, CONCEPTS, COUNT, LOOKS, PARTS } from './looks';
+import { APPS, CONCEPTS, COUNT, LOOKS, PARTS, SHOWN } from './looks';
 import { drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
@@ -106,7 +106,7 @@ test('two named groups and one choice; what no app has is called a playground sy
   await expect(choice.getByRole('group')).toHaveCount(2);
   for (const [name, looks] of [['Apps', APPS], ['Playground systems', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
   await expect(choice.locator('[tabindex="0"]')).toHaveCount(1);
-  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${COUNT} parts, 1 library`);
+  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${SHOWN} parts, 1 library`);
   const line = page.getByText('A playground system: the same library, pushed further.', { exact: true });
   for (const look of LOOKS) {
     await theme(page, look).click();
@@ -132,6 +132,8 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`no c
     await drawnAfter(page, 150);
     // the faces of the first look come in after its first frame: words move a little in their tile, one time, and no tile does
     expect(await page.evaluate(() => { const was = (window as any).moved; (window as any).moved = 0; return was; })).toBeLessThan(.01);
+    // a look can move the sign of its busy button for ever, and the browser counts that as a shift: here the button is at rest
+    await page.locator('#grid [data-el][aria-busy="true"]').evaluate(e => e.removeAttribute('aria-busy'));
     const before = await cellsOf(page);
     for (const look of [...LOOKS.slice(1), first]) {
       await theme(page, look).evaluate((el: HTMLElement) => el.click());
@@ -306,7 +308,7 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
   const known = new Set((JSON.stringify(RECORDS).match(/\d+(\.\d+)?/g) ?? []).map(Number));
   await page.goto(FILE);
   expect(RECORDS.looks).toBe(LOOKS.length);
-  expect(RECORDS.parts).toBe(COUNT);
+  expect([RECORDS.parts, RECORDS.shown]).toEqual([COUNT, SHOWN]);
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);

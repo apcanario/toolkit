@@ -19,13 +19,14 @@ const read = ({ look: board, room, more, view }: { look: string; room: number; m
   // a rule between two rows (a background 1 to 3 px high, not repeated) is no ground: such a row has no side edge
   const rule = (s: CSSStyleDeclaration) => /^\S+ [123]px$/.test(s.backgroundSize) && s.backgroundRepeat.includes('no-repeat');
   const drawn = (e: Element) => [null, '::before'].some(p => { const s = getComputedStyle(e, p); return (!p || s.content !== 'none' && s.position === 'absolute' && s.opacity !== '0') && (!clear(s.backgroundColor) || !p && s.backgroundImage !== 'none' && !rule(s) || parseFloat(s.borderLeftWidth) > 0 && !clear(s.borderLeftColor) || s.boxShadow !== 'none'); });
+  // a table scrolls in its own box: what is out of it is one stroke away (board-form.spec.ts)
   const texts = (root: ShadowRoot) => {
     const out: { node: Text; el: Element; cell: Element; control: Element | null; lines: DOMRect[] }[] = [];
     for (const cell of root.querySelectorAll('[data-cell]')) {
       const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
       for (let node; (node = walk.nextNode() as Text | null);) {
         const el = node.parentElement!;
-        if (!node.data.trim() || el.closest('dialog, [popover], style') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+        if (!node.data.trim() || el.closest('dialog, [popover], style, table') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
         const range = document.createRange(), at = node.data.search(/\S/);
         range.setStart(node, at); range.setEnd(node, node.data.trimEnd().length);
         out.push({ node, el, cell, control: el.closest('button, summary'), lines: [...range.getClientRects()].filter(r => r.width > 0) });

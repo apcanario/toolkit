@@ -1,15 +1,19 @@
 // The board at each width: what a hand and an eye get. `python3 ui/gallery/board_build.py --one-file` first.
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
-import { LOOKS, MODES } from './looks';
+import { readFileSync } from 'node:fs';
+import { FORM, LOOKS, MODES, PARTS as OLD } from './looks';
 import { drawnAfter } from './drawn';
 
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
-const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast'];
-// [width, height, tiles in the first row, is the whole board on the first screen]
-const SIZES: [number, number, number, boolean][] = [[320, 664, 1, false], [360, 780, 2, false], [390, 844, 2, false], [768, 1024, 3, false], [1024, 768, 4, true], [1280, 800, 4, true], [1440, 900, 4, true], [1920, 1080, 5, true]];
+// the tiles that the page has from the build, as they stand: the groups of lib/groups.json, and in each the parts from A to Z, with the tiles of one part beside each other
+const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')), GROUPS: Record<string, string> = json('lib/groups.json'), OF: Record<string, string> = { 'text-field': 'field', 'typed-fields': 'field', 'fixed-fields': 'field', 'form-buttons': 'button' };
+const partOf = (tile: string) => OF[tile] ?? tile, groupOf = (tile: string) => json(`lib/parts/${partOf(tile)}.json`).group;
+const TILES = [...OLD, ...Object.keys(FORM)], IN = Object.fromEntries(Object.keys(GROUPS).map(g => [g, TILES.filter(t => groupOf(t) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0)])), PARTS = Object.values(IN).flat();
+// [width, height, tiles in the first row, in a full row]
+const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 2], [390, 844, 1, 2], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 3, 4], [1440, 900, 3, 4], [1920, 1080, 3, 6]];
 
 // the looks in two halves; each begins with the first look, which all the others are held against
 const HALVES = [LOOKS.slice(0, Math.ceil(LOOKS.length / 2)), [LOOKS[0], ...LOOKS.slice(Math.ceil(LOOKS.length / 2))]];
@@ -18,20 +22,18 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(n => Math.round(n * 10) / 10); };
   return {
     page: document.documentElement.scrollWidth,
-    // the end of the board, with the edge that the page has on each side (step S9: the foundations of the look come after it)
-    end: Math.round(host.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(document.body).paddingBottom)),
     cells: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c)])),
     // the front end's ground fills its tile
     grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c.querySelector(':scope > :not(dialog, [data-part="toast"])')!)])),
-    over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
+    over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => !c.closest('[data-cell="table"]')).filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
     // a flex column makes a control smaller than its look says, and no engine calls that an overflow
     squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility()).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
-    small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility()).map(e => { const r = e.getBoundingClientRect(); return { name: e.textContent || e.ariaLabel || e.id, size: Math.min(r.width, r.height) }; }).filter(x => x.size < 44),
+    small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility()).map(e => { const r = (e.closest('label') ?? e).getBoundingClientRect(); /* the words of a checkbox are its place to tap too */ return { name: e.textContent || e.ariaLabel || e.id, size: Math.min(r.width, r.height) }; }).filter(x => x.size < 44),
     bar: [...document.querySelectorAll('#bar button')].map(e => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, Math.min(r.width, r.height)]; }),
   };
 });
 
-for (const [width, height, first, whole] of SIZES) for (const [half, looks] of HALVES.entries()) test(`${width} x ${height}: no horizontal scroll, 12 full tiles in order, targets of 44 px, the same place in each look and mode, half ${half + 1} of the looks`, async ({ page }) => {
+for (const [width, height, first, full] of SIZES) for (const [half, looks] of HALVES.entries()) test(`${width} x ${height}: no horizontal scroll, full tiles in order, targets of 44 px, the same place in each look and mode, half ${half + 1} of the looks`, async ({ page }) => {
   await page.setViewportSize({ width, height });
   let cells: unknown;
   for (const look of looks) for (const mode of MODES) {
@@ -46,30 +48,52 @@ for (const [width, height, first, whole] of SIZES) for (const [half, looks] of H
     expect(m.small, `${at}: a small target`).toEqual([]);
     expect(m.cells, `${at}: a tile that moved`).toEqual(cells ??= m.cells);
     for (const [top, bottom, size] of m.bar) { expect(top).toBeGreaterThanOrEqual(0); expect(bottom).toBeLessThanOrEqual(height); expect(size).toBeGreaterThanOrEqual(44); }
-    if (whole) expect(m.end, `${at}: the whole board is on the first screen`).toBe(height);
-    // it goes on under the first screen, and a tile that is cut shows it; at 768 px all but the last captions are there
-    else if (width === 768) expect(m.end).toBeLessThan(height + 24);
-    else expect(Object.values(m.cells).some(([, y, , h]) => y < height && y + h > height - 77), at).toBe(true);
+    // it goes on under the first screen, and a tile that is cut shows it
+    expect(Object.values(m.cells).some(([, y, , h]) => y < height && y + h > height - 77), at).toBe(true);
     const rows = Object.values(m.cells), top = rows.filter(r => r[1] === rows[0][1]);
     expect(top.length, 'tiles in the first row').toBe(first);
+    expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(full);
     expect(rows.every(([x, , w]) => x >= 0 && x + w <= width)).toBe(true);
   }
 });
 
-test('390 px: six live parts and the switches are on the first screen', async ({ page }) => {
+test('the board has the groups of lib/groups.json in their order, each part of it in the group of its contract, and the switch of the sound where parts sound', async ({ page }) => {
+  await page.goto(FILE);
+  const seen = await page.evaluate(() => [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-board-group]')].map(section => {
+    const g = section.dataset.boardGroup!, head = document.getElementById(`group-${g}`)!, played = document.querySelector(`.played[slot="played-${g}"]`);
+    return { group: g, name: head.querySelector('h2')!.textContent!, y: head.getBoundingClientRect().top, sound: !!head.querySelector('.sound'), tiles: [...section.querySelectorAll<HTMLElement>('[data-cell]')].map(c => c.dataset.cell!),
+      played: [...played?.shadowRoot!.querySelectorAll('div') ?? []].flatMap(d => { const c = d.shadowRoot?.querySelector<HTMLElement>('[data-cell]'); return c ? [[c.dataset.cell!, c.querySelector<HTMLElement>('[data-part]')!.dataset.part!]] : []; }) };
+  }));
+  expect(seen.map(s => [s.group, s.name])).toEqual(Object.entries(GROUPS));
+  expect(seen.map(s => s.y)).toEqual(seen.map(s => s.y).sort((a, b) => a - b));
+  expect(seen.map(s => s.tiles)).toEqual(Object.values(IN));
+  for (const s of seen) { const parts = s.played.map(p => p[1]); expect(parts, `${s.group}: from A to Z`).toEqual([...parts].sort()); for (const [name, part] of s.played) expect(json(`lib/instruments/${part}.json`).group, name).toBe(s.group); }
+  expect(seen.flatMap(s => s.played).length).toBe(json('gallery/board.json').instruments.length);
+  expect(seen.filter(s => s.sound).map(s => s.group)).toEqual(['inputs', 'music']);
+  // the way to each of them
+  expect(await page.locator('#jumps a').allTextContents()).toEqual(Object.values(GROUPS));
+  await page.locator('#jumps a').last().click();
+  await expect(page.locator('#group-music')).toBeInViewport();
+  await expect(page).toHaveURL(/#group-music$/);
+  // one sound: each switch says what is on
+  await page.locator('#group-music .sound').click();
+  await expect(page.locator('#group-inputs .sound')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('390 px: the first group is on the first screen with the switches, and it goes on', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(FILE);
   const { cells, bar } = await measure(page), foot = Math.min(...bar.map(b => b[0]));
-  expect(PARTS.filter(p => cells[p][1] + cells[p][3] <= foot)).toEqual(PARTS.slice(0, 6));
+  expect(PARTS.filter(p => cells[p][1] < foot)).toEqual(IN.actions);
+  expect(cells.button[1] + cells.button[3]).toBeLessThanOrEqual(foot);
 });
 
-test('a wide screen: the slider is wide and low, the sheet is tall, a control does not grow with its tile', async ({ page }) => {
+test('a wide screen: the tiles have one width, and a control does not grow with its tile', async ({ page }) => {
   for (const [width, height] of [[1280, 800], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     await page.goto(FILE);
     const { cells } = await measure(page);
-    expect(cells.slider[2]).toBeGreaterThan(cells.slider[3] * 2);
-    expect(cells.sheet[3]).toBeGreaterThan(cells.sheet[2] * 1.5);
+    expect(new Set(Object.values(cells).map(c => Math.round(c[2]))).size).toBe(1);
     for (const look of LOOKS) {
       await page.goto(`${FILE}?theme=${look}`);
       // the item of a checkbox or a radio is a label: the whole line is its place to tap, and the front check measures its mark
@@ -85,10 +109,10 @@ test('every control shows the focus, and the controls of the page show a hover',
     await page.goto(`${FILE}?theme=${look}`);
     for (const inside of ['', 'toast', 'dialog']) {
       if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens="sheet"]').click();
-      const at = page.locator(inside === 'dialog' ? 'dialog[open] :is(button, input)' : inside ? '#grid [data-el="note"] button' : '#grid [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
+      const at = page.locator(inside === 'dialog' ? 'dialog[open] :is(button, input)' : inside ? '#grid [data-cell="toast"] [data-el="note"] button' : '#grid [data-item]:not([data-board-plain]) > [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
       await drawnAfter(page, 400);
       // a note or a sheet can open by growing: its controls have their size when it is at rest, and a busy browser begins late
-      if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-el="note"]' : 'dialog[open]').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
+      if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-cell="toast"] [data-el="note"]' : 'dialog[open]').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
       await page.keyboard.press('Shift'); // the last input is the keyboard, so focus() shows the mark
       expect(await at.count()).toBeGreaterThan(1);
       for (const el of await at.all()) {
@@ -100,7 +124,7 @@ test('every control shows the focus, and the controls of the page show a hover',
     }
   }
   await page.goto(`${FILE}?theme=esc`);
-  const range = page.locator('#grid').getByRole('slider'), rest = await range.screenshot();
+  const range = page.locator('#grid #level'), rest = await range.screenshot();
   await range.focus();
   await page.keyboard.press('End');
   await range.evaluate((e: HTMLInputElement) => { e.value = '70'; e.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -118,8 +142,8 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
   for (const mode of MODES) for (const open of [false, true]) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     // the instrument gets its look when a person comes near: axe reads it when it is dressed and at rest, not in the middle of that
-    await page.locator('#instruments').evaluate(e => e.scrollIntoView());
-    await expect.poll(() => page.locator('#played [data-cell]').evaluateAll(all => [all.every(c => !!c.firstElementChild!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
+    await page.locator('#group-music').evaluate(e => e.scrollIntoView());
+    await expect.poll(() => page.locator('.played [data-cell]').evaluateAll(all => [all.every(c => !!c.firstElementChild!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
     await page.evaluate(() => scrollTo(0, 0));
     if (open) {
       await page.getByRole('textbox', { name: 'Day' }).fill('99');
@@ -128,6 +152,8 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
       // axe reads the colours of a sheet that is all there: a fade begins late in a browser that is busy, so a fixed time is not enough
       await expect.poll(() => page.locator('dialog[open]').evaluate(e => [getComputedStyle(e).opacity, e.getAnimations({ subtree: true }).length].join()), { message: `${look} ${mode}: the sheet is open and at rest` }).toBe('1,0');
       await drawnAfter(page, 400);
+      // the note lies over the foot of the window: the group with the error begins under the bar, and no name of a tile is under the note
+      await page.locator('#group-inputs').evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
     }
     await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });
     const found = await page.evaluate(async () => (await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));

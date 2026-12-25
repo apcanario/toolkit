@@ -31,48 +31,52 @@ const ear = (page: Page) => page.addInitScript(() => {
 });
 const tones = (page: Page) => page.evaluate(() => Math.round((window as any).tones));
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
-const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
+const near = (page: Page) => page.locator('#group-music').evaluate(e => e.scrollIntoView({ block: 'start' }));
 /** The tile of an instrument is in the middle of the window. What is in a tile out of view has no layout yet (content-visibility), so its cell is 18 to 25 px high there, and in WebKit scrollIntoViewIfNeeded of that cell does not bring the tile. The size of the tile itself is always true. */
 const see = async (page: Page, part: string) => {
-  await page.locator(`#played [data-cell="${part}"]`).evaluate(cell => (cell.getRootNode() as ShadowRoot).host.parentElement!.scrollIntoView({ block: 'center' }));
-  await expect.poll(() => page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
+  await page.locator(`.played [data-cell="${part}"]`).evaluate(cell => (cell.getRootNode() as ShadowRoot).host.parentElement!.scrollIntoView({ block: 'center' }));
+  await expect.poll(() => page.locator(`.played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
 };
-const fields = (page: Page) => page.locator('#played [data-el="field"]');
+const fields = (page: Page) => page.locator('.played [data-cell="handpan"] [data-el="field"]');
 const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
-const dress = (page: Page) => page.locator('#played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
+const dress = (page: Page) => page.locator('.played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
-const dressOf = (look: string) => ALL.map(name => classIn(look, name)).join(' | ');
-const surface = (page: Page, pad: string) => page.locator(`#played [data-cell="${pad}"] [data-el="surface"]`);
+/** As they stand on the board: in the group of their part, and there by its name (board_build.py, standing()). */
+const lib = (file: string) => readFileSync(new URL(`../lib/${file}`, import.meta.url), 'utf8'), partOf = (name: string) => lib(`instruments/${name}.html`).match(/data-part="([\w-]+)"/)![1], groupOf = (name: string) => JSON.parse(lib(`instruments/${partOf(name)}.json`)).group as string;
+const STAND = Object.keys(JSON.parse(lib('groups.json'))).flatMap(g => ALL.filter(name => groupOf(name) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0));
+const dressOf = (look: string) => STAND.map(name => classIn(look, name)).join(' | ');
+const surface = (page: Page, pad: string) => page.locator(`.played [data-cell="${pad}"] [data-el="surface"]`);
 /** Dots of ink on each canvas of the instruments that draw also out of view; a radar, a bloom, a strip and the ball draw when they come into it, and have tests of their own. */
-const inkOn = (page: Page, where = '#played [data-cell]:not([data-cell="sphere"], [data-cell="sphere-swap"], [data-cell="radar"], [data-cell="bloom"], [data-cell="strip"]) canvas') => page.locator(where).evaluateAll(all => all.map(c => { const copy = new OffscreenCanvas((c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).getContext('2d')!; copy.drawImage(c as HTMLCanvasElement, 0, 0); return copy.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }));
+const inkOn = (page: Page, where = '.played [data-cell]:not([data-cell="sphere"], [data-cell="sphere-swap"], [data-cell="radar"], [data-cell="bloom"], [data-cell="strip"]) canvas') => page.locator(where).evaluateAll(all => all.map(c => { const copy = new OffscreenCanvas((c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).getContext('2d')!; copy.drawImage(c as HTMLCanvasElement, 0, 0); return copy.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }));
 
-for (const width of [390, 1440]) test(`a group after the standard parts; each look and mode dresses each tile, they play, and nothing moves, at ${width} px`, async ({ page }) => {
+for (const width of [390, 1440]) test(`each look and mode dresses each tile, they play, and nothing moves, at ${width} px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
   await page.goto(FILE);
-  const place = () => page.evaluate(() => { const box = (id: string) => { const r = document.getElementById(id)!.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }; return { grid: box('grid'), section: box('instruments'), played: box('played'), under: box('under').slice(0, 3), wide: document.documentElement.scrollWidth }; });
+  const place = () => page.evaluate(() => { const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }; return { grid: box(document.getElementById('grid')!), names: [...document.querySelectorAll('.group')].map(box), played: [...document.querySelectorAll('.played')].map(box), under: box(document.getElementById('under')!).slice(0, 3), wide: document.documentElement.scrollWidth }; });
   const first = await place();
-  expect(first.section[1]).toBeGreaterThanOrEqual(first.grid[1] + first.grid[3]);
-  expect(first.under[1]).toBeGreaterThanOrEqual(first.section[1] + first.section[3]);
-  await expect(page.getByRole('heading', { name: 'Instruments' })).toHaveCount(1);
+  expect(first.under[1]).toBeGreaterThanOrEqual(first.grid[1] + first.grid[3]);
+  expect(first.names.length).toBeGreaterThan(first.played.length);
+  await expect(page.getByRole('heading', { name: 'Music', exact: true })).toHaveCount(1);
   await near(page);
-  await page.evaluate(() => { (window as any).live = () => [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')].filter(e => !e.parentElement!.closest('[data-el="results"], [data-el="groups"], [data-el="key"], [data-el="cards"], [data-el="beside"], [data-el="body"], [data-el="list"], [data-el="text"], [data-el="page"], [data-el="lines"], [data-el="steps"], [data-el="answer"]')) : []); (window as any).nodes = (window as any).live(); });
+  await page.evaluate(() => { (window as any).live = () => [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')].filter(e => !e.parentElement!.closest('[data-el="results"], [data-el="groups"], [data-el="key"], [data-el="cards"], [data-el="beside"], [data-el="body"], [data-el="list"], [data-el="text"], [data-el="page"], [data-el="lines"], [data-el="steps"], [data-el="answer"]')) : []); (window as any).nodes = (window as any).live(); });
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect.poll(() => dress(page), look).toBe(dressOf(look));
     for (const mode of ['dark', 'light']) {
       if ((await page.locator('#mode').getAttribute('aria-pressed') === 'true') !== (mode === 'dark')) await page.locator('#mode').click();
-      await expect(page.locator('#played')).toHaveAttribute('data-mode', mode);
+      await expect(page.locator('.played').last()).toHaveAttribute('data-mode', mode);
     }
     // what is out of view waits for a moment, and the browser leaves it out: a place in it has no size until then
-    await expect(page.locator('#played [data-cell][style*="hidden"]')).toHaveCount(0);
-    const seen = await page.locator('#played [data-cell="handpan"]').evaluate(cell => { const root = cell.getRootNode() as ShadowRoot, box = root.querySelector('[data-cell]')!.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map(f => { const r = f.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; return { name: f.textContent, inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, finger: [[0, 0], [23, 0], [-23, 0], [0, 23], [0, -23]].every(([a, b]) => root.elementFromPoint(x + a, y + b)?.closest('[data-el="field"]') === f) }; }); });
+    await expect(page.locator('.played [data-cell][style*="hidden"]')).toHaveCount(0);
+    await see(page, 'handpan');
+    const seen = await page.locator('.played [data-cell="handpan"]').evaluate(cell => { const root = cell.getRootNode() as ShadowRoot, box = root.querySelector('[data-cell]')!.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map(f => { const r = f.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; return { name: f.textContent, inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, finger: [[0, 0], [23, 0], [-23, 0], [0, 23], [0, -23]].every(([a, b]) => root.elementFromPoint(x + a, y + b)?.closest('[data-el="field"]') === f) }; }); });
     expect(seen, look).toEqual(NAMES.map(name => ({ name, inside: true, finger: true })));
     await fields(page).nth(4).click();
     await expect(fields(page).nth(4), look).toHaveAttribute('data-hit', 'hand');
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
-    const own = () => page.locator('#played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
+    const own = () => page.locator('.played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
     await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook, the four of a book and the five for reading`).toEqual([29, 1, 16]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
@@ -107,7 +111,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
 test('a look draws on the tile again after a change of look and of mode: the picture is not the old one, and it is not empty', async ({ page }) => {
   await page.goto(`${FILE}?theme=rdr&mode=dark`);
   await near(page);
-  const inks = () => page.locator('#played [data-cell="handpan"] canvas').evaluate((c: HTMLCanvasElement) => { const copy = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let light = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; light += d[i] + d[i + 1] + d[i + 2]; } return { n, light: n && light / n / 3 }; });
+  const inks = () => page.locator('.played [data-cell="handpan"] canvas').evaluate((c: HTMLCanvasElement) => { const copy = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let light = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; light += d[i] + d[i + 1] + d[i + 2]; } return { n, light: n && light / n / 3 }; });
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
   const dark = await inks();
   await page.locator('#mode').click();
@@ -115,7 +119,7 @@ test('a look draws on the tile again after a change of look and of mode: the pic
   await expect.poll(async () => (await inks()).light).toBeGreaterThan(dark.light + 100);
   await expect.poll(async () => (await inkOn(page)).filter(n => n > 50).length, 'the handpan and the harmony pad; the touch pad draws only a finger').toBe(2);
   await theme(page, 'esc').click();
-  await expect(page.locator('#played canvas:not([data-el="ball"])'), 'the radar, the bloom and the strip, which each look draws on a canvas').toHaveCount(3);
+  await expect(page.locator('.played canvas:not([data-el="ball"])'), 'the radar, the bloom and the strip, which each look draws on a canvas').toHaveCount(3);
   await theme(page, 'portfolio').click();
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
 });
@@ -130,26 +134,26 @@ test('near but not in view while the looks change fast: a look that draws on a c
     await expect.poll(() => dress(page), last).toBe(dressOf(last));
     // the touch pads of rdr and of the portfolio draw on their canvas only under a finger
     await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([true, true]);
-    for (const part of ['radar', 'bloom', 'strip', 'sphere-swap']) { await see(page, part); await expect.poll(async () => (await inkOn(page, `#played [data-cell="${part}"] canvas`))[0], { message: `${last}: the ${part} is empty` }).toBeGreaterThan(300); }
+    for (const part of ['radar', 'bloom', 'strip', 'sphere-swap']) { await see(page, part); await expect.poll(async () => (await inkOn(page, `.played [data-cell="${part}"] canvas`))[0], { message: `${last}: the ${part} is empty` }).toBeGreaterThan(300); }
   }
 });
 
 test('out of sight the instrument costs a change of look nothing; it is in the look of the page when a person comes to it', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   await drawnAfter(page, 300);
-  await page.locator('#played').evaluate(host => { (window as any).writes = 0; for (const at of [host.shadowRoot!, ...[...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ?? [])]) new MutationObserver(l => { (window as any).writes += l.length; }).observe(at, { subtree: true, childList: true, attributes: true }); });
+  await page.locator('.played').evaluateAll(all => { (window as any).writes = 0; for (const host of all) for (const at of [host.shadowRoot!, ...[...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ?? [])]) new MutationObserver(l => { (window as any).writes += l.length; }).observe(at, { subtree: true, childList: true, attributes: true }); });
   for (const look of ['ram', 'scifi', 'rlx']) { await theme(page, look).click(); await expect(theme(page, look)).toBeChecked(); }
   expect(await page.evaluate(() => (window as any).writes)).toBe(0);
   await near(page);
   await expect.poll(() => dress(page)).toBe(dressOf('rlx'));
 });
 
-test('sound: off until a person turns it on, one switch for the page, also in the view of all looks', async ({ page }) => {
+test('sound: off until a person turns it on, one sound for the page with a switch in each group that sounds, and one in the view of all looks', async ({ page }) => {
   await ear(page);
   await page.goto(`${FILE}?theme=ram`);
   await near(page);
-  const button = page.getByRole('button', { name: 'Sound', exact: true });
-  await expect(button).toHaveCount(1);
+  const buttons = page.getByRole('button', { name: 'Sound', exact: true }), button = buttons.last();
+  await expect(buttons).toHaveCount(2);
   await expect(button).toHaveAttribute('aria-pressed', 'false');
   await fields(page).nth(1).click();
   await fields(page).nth(1).press('Enter');
@@ -170,7 +174,7 @@ test('sound: off until a person turns it on, one switch for the page, also in th
   expect(await tones(page), 'off again').toBe(2);
   // the pads have the same switch: a voice for each finger, as long as it is down
   await page.keyboard.press('Escape');
-  const press = async (pad: string) => { await surface(page, pad).scrollIntoViewIfNeeded(); const r = (await surface(page, pad).boundingBox())!; await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 9, r.y + r.height / 2); await page.mouse.up(); };
+  const press = async (pad: string) => { await see(page, pad); const r = (await surface(page, pad).boundingBox())!; await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 9, r.y + r.height / 2); await page.mouse.up(); };
   const starts = () => page.evaluate(() => Math.round((window as any).tones * 6));
   const before = await starts();
   for (const pad of PADS) await press(pad);
@@ -182,7 +186,7 @@ test('sound: off until a person turns it on, one switch for the page, also in th
   expect(await starts(), 'one note').toBe(before + 10);
   await press('dial');
   expect(await starts(), 'a dial that goes to the side says nothing').toBe(before + 10)
-  await surface(page, 'dial').scrollIntoViewIfNeeded();
+  await see(page, 'dial');
   const r = (await surface(page, 'dial').boundingBox())!;
   await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2 - 30); await page.mouse.up();
   expect(await starts(), 'a dial that turns: one tone').toBe(before + 16);
@@ -195,7 +199,7 @@ test('the handpan in all looks: each tile is its look and plays, one mode for al
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await expect(page.locator('#compare-list > li > .one [data-part="handpan"]')).toHaveCount(LOOKS.length);
   expect(new URL(page.url()).searchParams.get('part')).toBe('handpan');
-  await expect(page.locator('#played')).toBeHidden();
+  await expect(page.locator('.played').last()).toBeHidden();
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), part = root.querySelector('[data-part]')!; return { dress: part.className, names: [...root.querySelectorAll('[data-el="field"]')].map(f => f.textContent), inside: [...root.querySelectorAll('[data-el="field"]')].every(f => { const r = f.getBoundingClientRect(); return Math.min(r.width, r.height) >= 48 && r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1; }) }; }));
   expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, 'handpan'), names: NAMES, inside: true })));
   await page.locator('#compare-list [data-el="field"]').nth(9 * 3 + 5).click();
@@ -210,14 +214,14 @@ test('the handpan in all looks: each tile is its look and plays, one mode for al
   await page.goto(`${FILE}?part=handpan`);
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.getByRole('button', { name: 'All parts', exact: true }).click();
-  await expect(page.locator('#played')).toBeInViewport();
+  await expect(page.locator('.played').last()).toBeInViewport();
 });
 
 for (const width of [390, 1440]) test(`dial, fader and number share the place of a large tile at ${width} px: two beside each other, the number under them`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
   await page.goto(FILE);
   await near(page);
-  const at = await page.evaluate(() => Object.fromEntries([...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot).map(d => { const r = d.getBoundingClientRect(); return [d.shadowRoot!.querySelector<HTMLElement>('[data-cell]')!.dataset.cell, { x: r.x, right: r.right, y: r.y, low: r.bottom, wide: r.width }]; })));
+  const at = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).filter(d => d.shadowRoot).map(d => { const r = d.getBoundingClientRect(); return [d.shadowRoot!.querySelector<HTMLElement>('[data-cell]')!.dataset.cell, { x: r.x, right: r.right, y: r.y, low: r.bottom, wide: r.width }]; })));
   const { dial, fader, 'number-drag': number, 'step-grid': large } = at;
   expect([dial.y, dial.wide]).toEqual([fader.y, fader.wide]);
   expect(fader.x).toBeGreaterThan(dial.right);
@@ -233,8 +237,8 @@ for (const width of [390, 1440]) test(`from an address with a part, the way back
     await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await page.keyboard.press('Escape');
-    await expect(page.locator('#played')).toBeVisible();
-    const seen = await page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(), bar = document.getElementById('bar')!.getBoundingClientRect(), low = bar.top > 100; return { top: r.top >= (low ? 0 : bar.bottom - 1), foot: r.bottom <= (low ? bar.top : innerHeight) + 1 }; });
+    await expect(page.locator('.played').last()).toBeVisible();
+    const seen = await page.locator(`.played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(), bar = document.getElementById('bar')!.getBoundingClientRect(), low = bar.top > 100; return { top: r.top >= (low ? 0 : bar.bottom - 1), foot: r.bottom <= (low ? bar.top : innerHeight) + 1 }; });
     expect(seen, part).toEqual({ top: true, foot: true });
   }
 });
@@ -305,7 +309,7 @@ test('the ball and the thread have the garden of the page in each look: the ball
   await near(page);
   // Playwright's own scroll leaves a tile where it is that WebKit has left out of the page: it stood 2,500 px under the screen
   const to = (tile: typeof ball) => tile.evaluate(e => e.scrollIntoView({ block: 'center' }));
-  const ball = page.locator('#played [data-cell="sphere"]'), thread = page.locator('#played [data-cell="thread"]'), light = () => ball.locator('canvas').evaluate((c: HTMLCanvasElement) => { if (!c.width) return { ink: 0, light: 0 }; const copy = new OffscreenCanvas(c.width, c.height).getContext('2d')!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let ink = 0, sum = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { ink++; sum += d[i] + d[i + 1] + d[i + 2]; } return { ink, light: ink && sum / ink / 3 }; });
+  const ball = page.locator('.played [data-cell="sphere"]'), thread = page.locator('.played [data-cell="thread"]'), light = () => ball.locator('canvas').evaluate((c: HTMLCanvasElement) => { if (!c.width) return { ink: 0, light: 0 }; const copy = new OffscreenCanvas(c.width, c.height).getContext('2d')!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let ink = 0, sum = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { ink++; sum += d[i] + d[i + 1] + d[i + 2]; } return { ink, light: ink && sum / ink / 3 }; });
   await to(ball);
   await expect.poll(() => ball.evaluate(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'the tile is in view').toBe(true);
   // when it is red it says how far it came: dressed by the page, filled, measured, drawn
@@ -332,10 +336,10 @@ test('a day of the thread is one row of 44 px and its words are in the middle of
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=dark`);
     await near(page);
-    const thread = page.locator('#played [data-cell="thread"]');
+    const thread = page.locator('.played [data-cell="thread"]');
     await thread.evaluate(e => e.scrollIntoView({ block: 'center' }));
     await thread.locator('[data-open]').nth(1).click();
-    const day = thread.locator('[data-item]').first(), of = () => day.evaluate(e => { const r = e.getBoundingClientRect(), w = e.querySelector('[data-name]')!.getBoundingClientRect(), s = getComputedStyle(e); return { high: r.height, off: Math.abs(w.y + w.height / 2 - r.y - r.height / 2), contain: s.contain, rows: s.gridTemplateRows.split(' ').length }; });
+    const day = thread.locator('[data-item]').first(), of = () => day.evaluate(e => { const r = e.getBoundingClientRect(), w = e.querySelector('[data-board-name]')!.getBoundingClientRect(), s = getComputedStyle(e); return { high: r.height, off: Math.abs(w.y + w.height / 2 - r.y - r.height / 2), contain: s.contain, rows: s.gridTemplateRows.split(' ').length }; });
     await expect(day, look).toBeAttached();
     const was = await of();
     expect(was, look).toMatchObject({ contain: 'none', rows: 1 });
@@ -352,9 +356,9 @@ test('in a large tile the dial is 240 px and the number 144 px high, in each loo
     await page.goto(`${FILE}?theme=${look}&mode=dark`);
     await near(page);
     // on the board the dial, the fader and the number share one large tile, so each has a small one there: here they get a tile as an app can give it
-    await page.locator('#played [data-cell="dial"], #played [data-cell="number-drag"]').evaluateAll(all => { for (const c of all as HTMLElement[]) Object.assign(c.style, { width: '360px', height: '380px' }); });
+    await page.locator('.played [data-cell="dial"], .played [data-cell="number-drag"]').evaluateAll(all => { for (const c of all as HTMLElement[]) Object.assign(c.style, { width: '360px', height: '380px' }); });
     for (const [part, high] of [['dial', 240], ['number-drag', 144]] as const) {
-      const of = () => page.locator(`#played [data-cell="${part}"]`).evaluate(c => { const t = c.getBoundingClientRect(), of = (n: string) => c.querySelector(`[data-el="${n}"]`)!.getBoundingClientRect(), s = of('surface'), name = of('label'); return { high: Math.round(s.height), foot: t.bottom - s.bottom, head: name.top - t.top, apart: s.top - name.bottom }; });
+      const of = () => page.locator(`.played [data-cell="${part}"]`).evaluate(c => { const t = c.getBoundingClientRect(), of = (n: string) => c.querySelector(`[data-el="${n}"]`)!.getBoundingClientRect(), s = of('surface'), name = of('label'); return { high: Math.round(s.height), foot: t.bottom - s.bottom, head: name.top - t.top, apart: s.top - name.bottom }; });
       // the tile is there before its look is on it
       await expect.poll(async () => (await of()).high, `${look} ${part}`).toBe(high);
       const found = await of();
@@ -386,7 +390,7 @@ test('the parts of the handbook: a card, a stage and a choice stay in a change o
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  const cell = (name: string) => page.locator(`#played [data-cell="${name}"]`), facets = cell('facets');
+  const cell = (name: string) => page.locator(`.played [data-cell="${name}"]`), facets = cell('facets');
   await cell('task-cards').locator('[data-card="soup"] > details > summary').click();
   await cell('ladder').locator('[data-stage="wheel"] > details > summary').click();
   await facets.locator('[data-el="opener"]').click();
@@ -429,7 +433,7 @@ test('the parts for reading: the page that is read, the words, the lines and the
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
   // Playwright's own scroll leaves a tile where it is that WebKit has left out of the page
-  const cell = (name: string) => page.locator(`#played [data-cell="${name}"]`), to = (name: string) => cell(name).evaluate(e => e.scrollIntoView({ block: 'center' }));
+  const cell = (name: string) => page.locator(`.played [data-cell="${name}"]`), to = (name: string) => cell(name).evaluate(e => e.scrollIntoView({ block: 'center' }));
   await expect(cell('trail-reader').locator('aside')).toHaveAttribute('data-at', 'bread');
   expect(await page.evaluate(() => { let at: any = document.activeElement; while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement; return at?.tagName; }), 'a page that is open from the start takes no focus').toBe('BODY');
   await to('trail-reader'); await cell('trail-reader').locator('[data-el="link"]').first().click();
@@ -478,7 +482,7 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await near(page);
   await expect.poll(() => dress(page)).toBe(dressOf('esc'));
-  const cells = page.locator('#played [data-cell]'), waits = () => cells.evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
+  const cells = page.locator('.played [data-cell]'), waits = () => cells.evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
   // the tiles wait for 300 ms only, and a slow machine needs longer for one frame: the tap and the question are one task of the page, so nothing ends the wait between them
   const wear = (look: string) => cells.evaluateAll((all, look) => {
     const bar = document.getElementById('bar')!.getBoundingClientRect().top, seen = all.filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < bar; });
@@ -488,13 +492,13 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   // the browser tells the observers of a page in the order in which they were made: when this one, made after that of the page, knows the tiles that one sees, the page knows them too. A new one for each
   // question is not enough: WebKit gives it its first answer some frames before it tells the others what a scroll has changed
   await cells.evaluateAll(all => { const known = (window as any).known = new Set<Element>(), eye = new IntersectionObserver(list => { for (const e of list) known[e.isIntersecting ? 'add' : 'delete'](e.target); }, { rootMargin: '0px 0px -100px' }); for (const c of all) eye.observe((c.getRootNode() as ShadowRoot).host); });
-  const told = () => page.waitForFunction(() => { const { known } = window as any, low = innerHeight - 101; return [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => { if (!d.shadowRoot) return false; const r = d.getBoundingClientRect(); return r.height > 0 && r.bottom > 1 && r.top < low; }).every(d => known.has(d)); });
-  // the thread is the last tile that one sees: the next one, which is as wide, begins 24 px under the edge of the bar, so it is in the window and behind the bar. Over the thread the tiles go away at the top edge
-  const next = await cells.evaluateAll(all => { const i = all.findIndex(c => (c as HTMLElement).dataset.cell === 'thread'), top = all[i].getBoundingClientRect().bottom, under = all.find(c => c.getBoundingClientRect().top >= top)!, bar = document.getElementById('bar')!.getBoundingClientRect().top; scrollBy(0, under.getBoundingClientRect().top - bar - 24); return { name: (under as HTMLElement).dataset.cell, top: under.getBoundingClientRect().top < innerHeight }; });
+  const told = () => page.waitForFunction(() => { const { known } = window as any, low = innerHeight - 101; return [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).filter(d => { if (!d.shadowRoot) return false; const r = d.getBoundingClientRect(); return r.height > 0 && r.bottom > 1 && r.top < low; }).every(d => known.has(d)); });
+  // the cards of tasks are the last tile that one sees: the next one, which is as wide, begins 24 px under the edge of the bar, so it is in the window and behind the bar. Over it the tiles go away at the top edge
+  const next = await cells.evaluateAll(all => { const i = all.findIndex(c => (c as HTMLElement).dataset.cell === 'task-cards'), top = all[i].getBoundingClientRect().bottom, under = all.find(c => c.getBoundingClientRect().top >= top)!, bar = document.getElementById('bar')!.getBoundingClientRect().top; scrollBy(0, under.getBoundingClientRect().top - bar - 24); return { name: (under as HTMLElement).dataset.cell, top: under.getBoundingClientRect().top < innerHeight }; });
   expect(next.top, 'the next tile is in the window, behind the bar').toBe(true);
   await told();
   const first = await wear('ram');
-  expect(first.seen).toContain('thread');
+  expect(first.seen).toContain('task-cards');
   // a tile may be dressed a tenth of the window before it is seen, at the top; behind the bar none is
   expect(first.wait).toContain(next.name);
   expect(first.wait.filter(name => first.seen.includes(name)), 'what one sees does not wait').toEqual([]);
@@ -502,13 +506,13 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   await expect.poll(waits).toEqual([]);
   await expect.poll(() => dress(page)).toBe(dressOf('ram'));
   // the tile of the ladder keeps the focus of a person who changes the look with a key
-  await page.locator('#played [data-cell="ladder"] summary').first().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
+  await page.locator('.played [data-cell="ladder"] summary').first().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
   await told();
   const second = (await wear('rcl')).wait;
   expect(second).not.toContain('ladder');
   expect(second, 'the others wait').toContain('dial');
   await expect.poll(waits).toEqual([]);
-  expect(await page.locator('#played [data-cell="ladder"]').evaluate(e => (e.getRootNode() as ShadowRoot).activeElement?.tagName)).toBe('SUMMARY');
+  expect(await page.locator('.played [data-cell="ladder"]').evaluate(e => (e.getRootNode() as ShadowRoot).activeElement?.tagName)).toBe('SUMMARY');
   // in one moment a change of look, and a tile that waits in all looks
   await page.evaluate(() => { document.querySelector<HTMLElement>('#themes [value="wado"]')!.click(); [...document.querySelectorAll<HTMLElement>('button')].find(b => /^Dial in all looks/.test(b.getAttribute('aria-label') ?? b.textContent!))!.click(); });
   await expect(page.locator('#compare-list > li > .one [data-part="dial"]')).toHaveCount(LOOKS.length);
@@ -524,7 +528,7 @@ for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Pi
   page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) asked.push(r.url()); });
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  const own = page.locator(`#played [data-cell="${part}"]`), { tap, says } = DOES[part];
+  const own = page.locator(`.played [data-cell="${part}"]`), { tap, says } = DOES[part];
   await own.scrollIntoViewIfNeeded();
   await expect(own.locator(says)).toHaveText(/.{6}/);
   const was = await own.locator(says).textContent();
@@ -556,12 +560,12 @@ test('the clock of the page: it stands until a hand is on the grid or on a switc
   await ear(page);
   await page.goto(`${FILE}?theme=grv`);
   await near(page);
-  const grid = page.locator('#played [data-cell="step-grid"]'), queue = page.locator('#played [data-cell="queued-switch"]'), now = () => grid.evaluate(g => [...g.querySelector('[data-el="row"]')!.querySelectorAll('[data-el="step"]')].findIndex(s => s.hasAttribute('data-now')));
+  const grid = page.locator('.played [data-cell="step-grid"]'), queue = page.locator('.played [data-cell="queued-switch"]'), now = () => grid.evaluate(g => [...g.querySelector('[data-el="row"]')!.querySelectorAll('[data-el="step"]')].findIndex(s => s.hasAttribute('data-now')));
   await grid.scrollIntoViewIfNeeded();
   const rest = await now();
   await drawnAfter(page, 600);
   expect(await now(), 'at rest').toBe(rest);
-  await page.getByRole('button', { name: 'Sound', exact: true }).evaluate((b: HTMLElement) => b.click());
+  await page.locator('#group-music .sound').evaluate((b: HTMLElement) => b.click());
   await grid.locator('[data-el="step"]').nth(1).click();
   await expect.poll(now).not.toBe(rest);
   expect(await queue.locator('[data-waiting]').count(), 'what waited in another tile still waits').toBe(2);
@@ -598,7 +602,7 @@ for (const [part, name] of [['radar', 'Radar'], ['bloom', 'Bloom'], ['strip', 'S
 
 test('a change of the mode in esc, which holds its colours back for 0.7 s: at rest the canvas has them too when they are there', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc&mode=dark`);
-  const c = page.locator('#played [data-cell="bloom"] canvas');
+  const c = page.locator('.played [data-cell="bloom"] canvas');
   await see(page, 'bloom');
   /** The light of the line that was played, 12 px before the playhead: white by night, a dark green by day. */
   const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60 && d[i + 1] > 90) dark++; } return [dark > 6, white > 6]; });
@@ -612,7 +616,7 @@ test('the music of the radar, the bloom and the strip: they stand until a hand c
   await ear(page);
   await page.goto(`${FILE}?theme=ram`);
   await near(page);
-  const radar = page.locator('#played [data-cell="radar"]'), picture = (part: string) => page.locator(`#played [data-cell="${part}"] canvas`).evaluate((c: HTMLCanvasElement) => c.toDataURL()), turn = async (x: number, y: number) => { const r = (await radar.boundingBox())!; await page.mouse.click(r.x + r.width * x, r.y + r.height * y); };
+  const radar = page.locator('.played [data-cell="radar"]'), picture = (part: string) => page.locator(`.played [data-cell="${part}"] canvas`).evaluate((c: HTMLCanvasElement) => c.toDataURL()), turn = async (x: number, y: number) => { const r = (await radar.boundingBox())!; await page.mouse.click(r.x + r.width * x, r.y + r.height * y); };
   await see(page, 'radar');
   await drawnAfter(page, 1100);
   const rest = await picture('radar'), strip = await picture('strip');
@@ -622,7 +626,7 @@ test('the music of the radar, the bloom and the strip: they stand until a hand c
   await expect(radar.locator('[data-el="mark"]').nth(2)).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => picture('radar'), { message: 'it goes' }).not.toBe(rest);
   expect(await tones(page), 'silent').toBe(0);
-  await page.getByRole('button', { name: 'Sound', exact: true }).evaluate((b: HTMLElement) => b.click());
+  await page.locator('#group-music .sound').evaluate((b: HTMLElement) => b.click());
   await turn(0.05, 0.5);
   await expect.poll(() => tones(page), { message: 'the mark, and then a dot that passes one', timeout: 9000 }).toBeGreaterThan(2);
   await page.evaluate(() => scrollTo(0, 0)); await drawnAfter(page, 200);
@@ -643,18 +647,20 @@ test('files: the instrument of a look comes with its look and its script, one ti
   expect(asked.filter(p => p.endsWith('/scifi/instruments.js'))).toHaveLength(1);
   expect(asked.filter(p => p.endsWith('/rlx/instruments.js'))).toHaveLength(0);
   await page.goto(`${SITE}ram/`);
-  await expect(page.locator('#instruments')).toHaveCount(0);
+  await expect(page.locator('.played, .group[data-board-play], .sound')).toHaveCount(0);
 });
 
 test('a look that does not draw the instrument: the group stays away in it, and comes back', async ({ page }) => {
   await page.route('**/ram/look.json', async r => { const look = JSON.parse(readFileSync(new URL('site/ram/look.json', OUT), 'utf8')); delete look.instruments; await r.fulfill({ json: look }); });
   await page.goto(`${SITE}?theme=esc`);
   await near(page);
-  await expect(page.locator('#instruments')).toBeVisible();
+  await expect(page.locator('#group-music')).toBeVisible();
   await theme(page, 'ram').click();
-  await expect(page.locator('#instruments')).toBeHidden();
+  await expect(page.locator('.played:visible, .group[data-board-play]:visible')).toHaveCount(0);
+  // a group that has tiles too keeps its name
+  await expect(page.locator('#group-inputs')).toBeVisible();
   await theme(page, 'wado').click();
-  await expect(page.locator('#instruments')).toBeVisible();
+  await expect(page.locator('#group-music')).toBeVisible();
   await expect.poll(() => dress(page)).toBe(dressOf('wado'));
 });
 
@@ -667,7 +673,7 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
     await expect.poll(() => dress(page)).toBe(dressOf(look));
     await fields(page).nth(2).evaluate((f: HTMLElement) => f.click());
     for (const pad of PADS) await surface(page, pad).evaluate(s => { const r = s.getBoundingClientRect(); for (const [type, x] of [['pointerdown', 0.3], ['pointermove', 0.7]] as const) s.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 71, button: 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height / 2 })); });
-    expect(await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot?.getAnimations() ?? []).filter(a => new Set((a.effect as KeyframeEffect).getKeyframes().map(k => [k.transform, k.translate, k.left].join())).size > 1).length), look).toBe(0);
+    expect(await page.locator('.played').evaluateAll(all => all.flatMap(host => [...host.shadowRoot!.querySelectorAll('div')]).flatMap(d => d.shadowRoot?.getAnimations() ?? []).filter(a => new Set((a.effect as KeyframeEffect).getKeyframes().map(k => [k.transform, k.translate, k.left].join())).size > 1).length), look).toBe(0);
   }
 });
 
@@ -709,9 +715,12 @@ for (const [part, name] of [['sphere-swap', 'Sphere swap'], ['picked-card', 'Pic
 const words = async (page: Page) => {
   // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
   const HIGH = 440 * ALL.length;
+  // the tiles of the build are not asked here (front-check.mjs does it), and without them the picture is as high as the browser can make it
+  await page.evaluate(() => { const gone = new CSSStyleSheet(), root = document.getElementById('grid')!.shadowRoot!; gone.replaceSync('[data-board-tiles], [data-board-name] { display: none !important; }'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, gone]; });
   await page.setViewportSize({ width: page.viewportSize()!.width, height: HIGH });
+  await page.evaluate(() => scrollTo(0, 0));
   await drawnAfter(page, 1200); // each is dressed, and esc has its colours
-  const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
+  const list = await page.locator('.played').evaluateAll(all => all.flatMap(host => [...host.shadowRoot!.querySelectorAll('div')]).flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
     if (e.dataset.el === 'said') return []; // for a screen reader: nobody sees it
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
     const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e); const r = range.getBoundingClientRect(), size = parseFloat(s.fontSize);
@@ -721,7 +730,7 @@ const words = async (page: Page) => {
     return r.width < 2 || s.clipPath === 'inset(50%)' || e.closest('[data-cell="strip"]') || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
   }));
   expect(list.filter(w => w.y < 0 || w.y + w.h > HIGH), 'all of them are in the picture').toEqual([]);
-  await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
+  await page.locator('.played').evaluateAll(all => { for (const host of all) for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
   await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page
   const shot = (await page.screenshot({ scale: 'css' })).toString('base64');
   return page.evaluate(async ([shot, list]) => {
@@ -763,7 +772,7 @@ test('in one look all instruments have a tile with the same corners', async ({ p
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect.poll(() => dress(page)).toBe(dressOf(look));
-    const corners = () => page.locator('#played [data-cell] > :first-child').evaluateAll(all => [...new Set(all.map(p => getComputedStyle(p).borderRadius))]);
+    const corners = () => page.locator('.played [data-cell] > :first-child').evaluateAll(all => [...new Set(all.map(p => getComputedStyle(p).borderRadius))]);
     await expect.poll(async () => (await corners()).length, `${look}: ${await corners()}`).toBe(1);
   }
 });
@@ -772,8 +781,8 @@ test('esc has its colours in the first frame in which an instrument is seen, aft
   await page.emulateMedia({ colorScheme: 'dark' });
   // the colour of a word and the shadow of a field, from the frame in which the tile has its look and for a second
   const watch = (where: string, start: string) => page.evaluate(async ([where, start]) => {
-    const find = () => where === 'board' ? [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].map(d => d.shadowRoot?.querySelector('.lagoon')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('.lagoon');
-    if (start === 'scroll') document.getElementById('played')!.scrollIntoView(); else if (start) (document.querySelector(start) as HTMLElement).click();
+    const find = () => where === 'board' ? [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).map(d => d.shadowRoot?.querySelector('.lagoon')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('.lagoon');
+    if (start === 'scroll') document.getElementById('group-music')!.scrollIntoView(); else if (start) (document.querySelector(start) as HTMLElement).click();
     const seen = new Set<string>(), from = performance.now();
     while (performance.now() - from < 1300) { await new Promise(requestAnimationFrame); const field = find()?.querySelector('[data-el="field"]:not([data-centre])'); if (field) { const s = getComputedStyle(field); seen.add(`${s.color} ${s.boxShadow}`); } }
     return [...seen];
@@ -800,7 +809,7 @@ test('axe finds no fault in the group, in any look and mode', async ({ page }) =
     await expect.poll(() => dress(page)).toBe(dressOf(look));
     for (let i = 0; i < 2; i++) {
       await page.locator('#mode').click();
-      const found = await page.evaluate(async () => (await (window as any).axe.run('#instruments', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => `${n.target.flat().join(' ')} ${n.failureSummary}`).join(' | ')}`));
+      const found = await page.evaluate(async () => (await (window as any).axe.run({ include: [['#grid']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => `${n.target.flat().join(' ')} ${n.failureSummary}`).join(' | ')}`));
       expect(found, `${look} ${await page.locator('#mode').getAttribute('aria-pressed')}`).toEqual([]);
     }
   }
@@ -811,10 +820,10 @@ test('the frame of the focus on a search stands clear of its lens and its words,
   const bad: string[] = [];
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}`); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
-    for (const [host, part] of [['form', 'search'], ['played', 'glossary'], ['played', 'picture-dictionary'], ['played', 'find-all']]) {
-      const input = page.locator(`#${host} [data-part="${part}"] input[type="search"]`).first();
+    for (const [host, part] of [['#grid [data-board-plain]', 'search'], ['.played', 'glossary'], ['.played', 'picture-dictionary'], ['.played', 'find-all']]) {
+      const input = page.locator(`${host} [data-part="${part}"] input[type="search"]`).first();
       await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-      if (host === 'played') await expect(page.locator(`#played [data-cell="${part}"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, part));
+      if (host === '.played') await expect(page.locator(`.played [data-cell="${part}"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, part));
       await page.keyboard.press('Shift'); // the next focus is that of a key
       await input.focus();
       const m = await input.evaluate((e: HTMLInputElement) => {
@@ -830,11 +839,11 @@ test('the frame of the focus on a search stands clear of its lens and its words,
 
 test('the cross of find-all takes a tap 40 px from the end of the field, in each look', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'the browser has its own place for it elsewhere');
-  const input = page.locator('#played [data-part="find-all"] input'), bad: string[] = [];
+  const input = page.locator('.played [data-part="find-all"] input'), bad: string[] = [];
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}`); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
     await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-    await expect(page.locator(`#played [data-cell="find-all"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, 'find-all'));
+    await expect(page.locator(`.played [data-cell="find-all"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, 'find-all'));
     await input.fill('ma');
     const b = (await input.boundingBox())!;
     await page.mouse.click(b.x + b.width - 40, b.y + b.height / 2);
@@ -848,7 +857,7 @@ test.describe('a phone', () => {
   for (const part of ['radar', 'bloom']) test(`${part} on the board: a swipe that begins on it scrolls the page, and a tap still acts`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'only Chromium takes real touches from a test');
     await page.goto(`${FILE}?theme=wado&mode=light`); await see(page, part);
-    const at = () => page.evaluate(part => { const own = [...document.querySelector('#played')!.shadowRoot!.children].map(item => item.firstElementChild?.shadowRoot?.querySelector(`[data-part="${part}"]`)).find(Boolean)!, r = own.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height * 0.93, high: r.height, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
+    const at = () => page.evaluate(part => { const own = [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.children]).map(item => item.firstElementChild?.shadowRoot?.querySelector(`[data-part="${part}"]`)).find(Boolean)!, r = own.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height * 0.93, high: r.height, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
     await expect.poll(async () => (await at()).high).toBeGreaterThan(100); await drawnAfter(page, 300);
     const from = await at(), cdp = await page.context().newCDPSession(page), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
     await send('touchStart', from.y); for (let i = 1; i <= 8; i++) { await send('touchMove', from.y - 20 * i); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');
