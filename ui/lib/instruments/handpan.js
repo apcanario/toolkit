@@ -76,8 +76,8 @@ function lift(e) {
 function letGo(code) { const field = keys.get(code); keys.delete(code); if (field && !isDown(field)) press(field.closest('[data-part]'), field, false); }
 
 define('handpan', {
+  strokes(part) { noThrow(part, '[data-el="field"], [data-pan]'); },
   sync(part) {
-    noThrow(part, '[data-el="field"], [data-pan]');
     const fields = fieldsOf(part), ring = fields.filter(f => !f.hasAttribute('data-centre'));
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

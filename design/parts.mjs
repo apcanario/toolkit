@@ -5,13 +5,19 @@ export const GRID = '#grid';
 /** The height of the window for a picture of the whole grid: a wide board grows with the window up to an end of its own, a phone has a fixed one. */
 export const TALL = 1600;
 
+/** Another size of the window, in 30 s or an error: Playwright waits for the answer of the browser with no limit. */
+export async function resize(page, size) {
+  let late;
+  try { await Promise.race([page.setViewportSize(size), new Promise((_, no) => { late = setTimeout(no, 30_000, new Error(`the browser gave no answer to a window of ${size.width} by ${size.height} px in 30 s`)); })]); } finally { clearTimeout(late); }
+}
+
 /** picture: '' (as a person sees it), 'named' (the parts and their names) or 'parts' (the parts alone). */
 export async function openParts(page, file, { look, mode = 'light', width = 390, height = 844, picture = '' } = {}) {
-  await page.setViewportSize({ width, height });
+  await resize(page, { width, height });
   await page.goto(`${pathToFileURL(file)}?${new URLSearchParams({ ...look && { theme: look }, mode })}`);
   if (picture) await page.evaluate(p => { document.documentElement.dataset.picture = p; }, picture);
   await page.evaluate(async () => {
-    // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit
+    // two frames, or a quarter of a second: evaluate() has no time limit
     const two = () => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }), root = document.getElementById('grid').shadowRoot;
     // a tile out of sight has no layout, and what is measured here is all of them
     const all = new CSSStyleSheet();

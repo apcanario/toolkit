@@ -133,8 +133,8 @@ function wheel(e) {
 }
 
 define(PART, {
+  strokes(part) { noThrow(part, '[data-el="surface"]'); },
   sync(part) {
-    noThrow(part, '[data-el="surface"]');
     const input = inputOf(part), surface = named(part, 'surface'), label = named(part, 'label'), out = named(part, 'value');
     if (!input || !surface) return;
     if (label && !input.hasAttribute('aria-label') && !input.labels?.length) give(input, 'aria-labelledby', [label, named(part, 'unit')].filter(Boolean).map(el => idOf(el, part.getRootNode())).join(' '));

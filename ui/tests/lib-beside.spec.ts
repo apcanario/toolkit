@@ -207,6 +207,34 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await tap(free); await page.waitForTimeout(400); await away(false);
   });
 
+  test('hidden controls: the touch that brings them back presses nothing, the next one does, and a key and a screen reader are heard at once', async ({ page }) => {
+    await open(page, bare('hidden-controls').replace(' data-after="5"', ''), shadow);
+    await page.evaluate(() => { const w = window as any; w.pressed = 0; w.one('button').addEventListener('click', () => { w.pressed++; }); w.hide = () => w.one('[data-part]').setAttribute('data-hidden', ''); });
+    const part = page.locator('[data-part]'), touch = await finger(page), button = await middle(page, 'button'), pressed = () => page.evaluate(() => (window as any).pressed);
+    // WebKit gets the events of a finger from the test, and the click after them too
+    const real = page.context().browser()!.browserType().name() === 'chromium', tap = async () => { await touch('Start', [button]); await touch('End', []); if (!real) await page.evaluate(() => (window as any).one('button').dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, cancelable: true, detail: 1 }))); await page.waitForTimeout(60); };
+    await tap(); expect(await pressed(), 'they are shown: a touch presses').toBe(1);
+    await page.evaluate(() => (window as any).hide()); await tap();
+    await expect(part).not.toHaveAttribute('data-hidden'); expect(await pressed(), 'it brings them back and presses nothing').toBe(1);
+    await tap(); expect(await pressed(), 'the next one presses').toBe(2);
+    await page.evaluate(() => (window as any).hide()); await tap(); expect(await pressed()).toBe(2);
+    await page.locator('button').focus(); await page.keyboard.press('Enter'); expect(await pressed(), 'a key at once after it').toBe(3);
+    await page.evaluate(() => (window as any).one('button').click()); expect(await pressed(), 'a screen reader').toBe(4);
+  });
+  test('hidden controls: nothing goes away under a finger that is down; the seconds begin when it leaves', async ({ page }) => {
+    await open(page, bare('hidden-controls').replace('data-after="5"', 'data-after="0.4"'), shadow);
+    const part = page.locator('[data-part]'), touch = await finger(page), button = await middle(page, 'button'), keep = await middle(page, '[data-keep]');
+    for (const [where, p] of [['a control', button], ['a place that is played', keep]] as const) {
+      await touch('Start', [p]); await told(page); await page.waitForTimeout(1000);
+      await expect(part, where).not.toHaveAttribute('data-hidden'); expect((await told(page)).filter(t => t.by === 'time'), `${where}: the app is not even asked`).toEqual([]);
+      await touch('End', []); await page.waitForTimeout(150); await expect(part, `${where}: not at once`).not.toHaveAttribute('data-hidden');
+      await expect(part, `${where}: the seconds after it left`).toHaveAttribute('data-hidden', '');
+      await page.evaluate(() => (window as any).one('[data-part]').removeAttribute('data-hidden'));
+    }
+    // the other button of a mouse opens a menu, and its end never comes: it holds nothing
+    await page.mouse.move(keep.x, keep.y); await page.mouse.down({ button: 'right' }); await expect(part).toHaveAttribute('data-hidden', ''); await page.mouse.up({ button: 'right' });
+  });
+
   test('breath ring: --at in steps, a word and an event for each new phase but the first, no frame at rest, a clock that fails, the halo', async ({ page }) => {
     await open(page, `<div style="height:400px;width:600px;container-type:size;position:relative">${bare('breath-ring')}</div>${bare('halo')}`, shadow);
     const seen = () => page.evaluate(() => { const w = window as any, r = w.one('[data-el=ring]'); return { at: r.style.getPropertyValue('--at'), word: w.one('[data-el=word]').textContent, text: w.one('[data-el=text]').textContent, wide: Math.round(r.getBoundingClientRect().width) }; });

@@ -389,6 +389,8 @@ test.describe('a throw', () => {
     });
     await page.goto('http://throw.test/page.html');
     await page.waitForFunction(() => (window as any).ready);
+    // a ball has its round place for a finger when it is drawn. Without a look it had none: the stroke was on the page, and there one to the right is the way back of the browser, by chance
+    await expect.poll(() => page.locator(spot).first().evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), 'the stroke begins on the part').toBe(true);
     const f = await hand(page), from = await page.locator(spot).first().evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
     // a ball with no look has a grip with no size: then the stroke went to the page, and now and then the browser took it for "back"
     await expect.poll(() => page.evaluate(([x, y, spot]) => !!document.elementFromPoint(x as number, y as number)?.closest(spot as string), [from.x, from.y, spot]), 'the stroke begins on the part').toBe(true);
@@ -398,5 +400,72 @@ test.describe('a throw', () => {
       await expect.poll(() => page.evaluate(() => (window as any).ups), 'the finger was on the button').toBe(i);
       await expect.poll(() => page.evaluate(() => (window as any).clicks), { message: `tap ${i}`, timeout: 1500 }).toBe(i);
     }
+  });
+});
+// The same with the time of the finger in the events, 12 ms from one to the next: then the old code loses each tap. For each part that a finger draws on: as it is, drawn by the app (data-controlled: the library
+// brings no state in line there, and noThrow() came with it before), and the shell of a handpan in an app that has touch-action: none on the whole pan.
+test.describe('a throw, with the time of the finger', () => {
+  test.use({ hasTouch: true });
+  const PLACES = { 'step-grid': '[data-el="step"]', 'touch-pad': '[data-el="surface"]', dial: '[data-el="surface"]', handpan: '[data-el="field"]', radar: '[data-el="surface"]', bloom: '[data-el="surface"]', sphere: '[data-el="grip"]', bands: '[data-el="field"]' };
+  const CASES = [...Object.entries(PLACES).flatMap(([part, spot]) => [[part, spot, '', part], [`${part}, drawn by the app`, spot, 'data-controlled', part]]), ['the shell of a handpan', '[data-part]', 'style="touch-action: none"', 'handpan'], ['the shell of a handpan, drawn by the app', '[data-part]', 'data-controlled style="touch-action: none"', 'handpan']];
+  // an app that draws the part anew while the finger is on its way: the finger still belongs to the element that left the page
+  CASES.push(...['step-grid', 'bands', 'handpan', 'dial', 'radar'].map(part => [`${part}, drawn anew under the finger`, PLACES[part as keyof typeof PLACES], 'data-controlled data-anew', part]));
+  // a stroke that goes out and ends near its start, on a straight way and in a circle
+  CASES.push(...['step-grid', 'touch-pad', 'handpan', 'sphere', 'bands'].flatMap(part => [['back', 'out and back'], ['circle', 'in a circle']].map(([way, words]) => [`${part}, ${words}`, PLACES[part as keyof typeof PLACES], `data-way="${way}"`, part])));
+  for (const [name, spot, attrs, part] of CASES) test(`${name}: eight taps after eight throws are eight clicks`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    const css = ['instruments.css', `${part}.css`].map(f => read(`lib/instruments/${f}`)).join('');
+    await page.route('http://throw.test/**', r => {
+      const file = new URL(r.request().url()).pathname.slice(1);
+      return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>throw</title><style>${css} body { margin: 0; height: 3000px } #box { position: absolute; top: 0; left: 0; width: 360px; height: 480px } #tap { position: absolute; z-index: 9; top: 600px; left: 20px; width: 300px; height: 60px }</style><div id="box">${read(`lib/instruments/${part}.html`).replace('data-part=', `${attrs} data-part=`)}</div><button id="tap">Play</button>
+        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; const part = document.querySelector('[data-part]'); mount(document); own.fill?.(part, { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); own.wear?.(part, { frame() {} });
+        window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; if (part.hasAttribute('data-anew')) { const html = part.innerHTML; part.addEventListener('pointerdown', () => requestAnimationFrame(() => { part.innerHTML = html; window.anew = true; })); } setTimeout(() => { window.ready = true; }, 200);</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
+    });
+    await page.goto('http://throw.test/page.html');
+    await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page);
+    // a place of the part: the middle of the element, or for the shell the first place that is of the part itself
+    const from = await page.locator(spot).first().evaluate((e, shell) => { const r = e.getBoundingClientRect(); if (shell) for (let y = r.top + 4; y < r.bottom; y += 6) for (let x = 8; x < 180; x += 6) if (document.elementFromPoint(x, y) === e) return { x, y }; return { x: Math.min(170, r.x + r.width / 2), y: r.y + r.height / 2 }; }, spot === '[data-part]');
+    let time = Date.now() / 1000;
+    const send = (type: string, x?: number, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: x === undefined ? [] : [{ x, y: y! }] });
+    for (let i = 1; i <= 8; i++) {
+      await send('touchStart', from.x, from.y); if (attrs.includes('data-anew')) { await page.waitForFunction(() => (window as any).anew); await page.evaluate(() => { (window as any).anew = false; }); } for (const [dx, dy] of attrs.includes('back') ? [[40, 0], [20, 0], [4, 0], [-3, 0]] : attrs.includes('circle') ? Array.from({ length: 12 }, (_, k) => [20 - 20 * Math.cos((k + 1) * Math.PI / 6), 20 * Math.sin((k + 1) * Math.PI / 6)]) : [[50, -5], [100, -10], [150, -15]]) await send('touchMove', from.x + dx, from.y + dy); await send('touchEnd');
+      await send('touchStart', 150, 630); await send('touchEnd');
+      await page.waitForTimeout(60);
+    }
+    expect(await page.evaluate(() => (window as any).clicks)).toBe(8);
+  });
+  // with two fingers down Chromium sends the page each px, and when the first ones are let through it asks no more
+  for (const how of ['two fingers that begin slowly', 'one finger that rests while another one taps beside the part, and then goes slowly', 'one finger that trembles: it is a tap']) for (const side of [false, true]) test(`${how}${side ? ', in the form for a way to the side' : ''}`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    test.skip(side && how.startsWith('two'), 'there two fingers are of the browser');
+    await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>slow</title><style>body { margin: 0; height: 3000px } #box { display: block; width: 360px; height: 300px; touch-action: ${side ? 'pan-y' : 'none'} } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><button id="box">Draw</button><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', ${side}); window.clicks = window.own = 0; document.getElementById('tap').onclick = () => clicks++; document.getElementById('box').onclick = () => own++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
+    await page.goto('http://throw.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
+    type P = { id: number; x: number; y: number }; const send = (type: string, ...touchPoints: P[]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.008, touchPoints });
+    const one = (x = 60): P => ({ id: 0, x, y: 80 }), two = (x = 60): P => ({ id: 1, x, y: 200 }), beside: P = { id: 1, x: 60, y: 420 };
+    for (let i = 1; i <= 6; i++) {
+      await send('touchStart', one());
+      if (how.includes('trembles')) { for (const dx of [1, 3, 4, 2]) await send('touchMove', one(60 + dx)); await send('touchEnd'); await expect.poll(() => page.evaluate(() => (window as any).own)).toBe(i); continue; }
+      if (how.startsWith('two')) await send('touchStart', one(), two()); else { await send('touchStart', one(), beside); await send('touchEnd', one()); }
+      for (const dx of [1, 4, 9, 20, 40, 70, 110]) await send('touchMove', one(60 + dx), ...how.startsWith('two') ? [two(60 + dx)] : []);
+      await send('touchEnd'); await send('touchStart', { id: 0, x: 150, y: 530 }); await send('touchEnd'); await page.waitForTimeout(80);
+      expect(await page.evaluate(() => (window as any).clicks), `tap ${i}`).toBe(i);
+    }
+  });
+  test('the form for a way to the side: across, and across and back, take no tap away; up and down still scroll', async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>side</title><style>body { margin: 0; height: 3000px } #box { height: 400px; touch-action: pan-y } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><div id="box"></div><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', true); window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
+    await page.goto('http://throw.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
+    const send = (type: string, ...at: [number, number][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: at.map(([x, y], id) => ({ id, x, y })) });
+    let taps = 0;
+    for (const way of [[50, 100, 150], [40, 20, 4, -3]]) for (let i = 0; i < 4; i++) {
+      await send('touchStart', [100, 200]); for (const dx of way) await send('touchMove', [100 + dx, 200]); await send('touchEnd');
+      await send('touchStart', [150, 530]); await send('touchEnd'); await page.waitForTimeout(60);
+      expect(await page.evaluate(() => (window as any).clicks), `${way}`).toBe(++taps);
+    }
+    await send('touchStart', [100, 350]); for (let k = 1; k <= 10; k++) { await send('touchMove', [100, 350 - 20 * k]); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
   });
 });

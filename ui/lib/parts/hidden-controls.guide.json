@@ -61,12 +61,12 @@
   "access": [
     "the mode is a choice of the person, never the state at the start",
     "a person with a keyboard gets out as one with a finger: a key brings the controls back, and the focus is where it was",
+    "nothing goes away under a finger that is down, and the touch that brings the controls back presses none of them",
     "while the controls are away they take no touch and no focus: the look must do that with visibility, not with opacity alone",
     "a person who wants less motion gets a fade and no move"
   ],
   "limits": [
-    "esc alone has it: the entry rule of a standard part asks for two apps",
-    "a finger that stays on a control for longer than the seconds: the controls go under it"
+    "esc alone has it: the entry rule of a standard part asks for two apps"
   ],
   "related": [
     "disclosure",

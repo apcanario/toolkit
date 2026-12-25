@@ -46,6 +46,10 @@ export const FAULTS = [
   { name: 'the time of a hand stands out of view', file: PAGE, in: WHOLE, from: 'm.left -= passed;', to: 'm.left -= by;' },
   { name: 'the ground keeps the dots of the old screen', file: 'fronts/ram/instruments/radar.js', in: 'very small', from: 'key += ` ${g.canvas.width} ${g.canvas.height}`;', to: '' },
   { name: 'a very small ring stops the drawing', file: 'fronts/esc/instruments/radar.js', in: 'very small', from: 'Math.max(0, r - 2.5)', to: 'r - 2.5' },
+  { name: 'in a page that scrolls a mark still turns when the finger comes down', file: RADAR, in: BARE, from: "if (isPage(part)) came.set(part, { x: e.clientX, y: e.clientY }); else turn(", to: 'turn(' },
+  { name: 'in a page that scrolls the radar holds the finger', file: RADAR, in: BARE, from: ':not([data-swipe="page"]) [data-el="surface"]', to: ' [data-el="surface"]' },
+  { name: 'in a page that scrolls a swipe on a bloom is still its own', file: `${LIB}/bloom.css`, in: BARE, from: 'touch-action: manipulation;', to: 'touch-action: none;' },
+  { name: 'in a page that scrolls the drag of a mouse picks a stage', file: RADAR, in: BARE, from: '<= SLOP', to: '< Infinity' },
 ];
 
 const run = n => new Promise(done => {

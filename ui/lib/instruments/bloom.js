@@ -2,6 +2,7 @@
 // Two native ranges hold what is picked, the stage and the line, so keys and a screen reader have it; the lines are drawn from plain data.
 // The part sends partchange in the task of the input. The library has no sound, no colour, no clock and no loop of frames: an app with a clock has a frame already, and says draw(part) in it.
 // How it plays comes from github.com/apcanario/rdr at db0bd61, main.js:156 (the tap) and screen.js:37-78 (six stages across, the playhead in the middle, a line within 14 px).
+// data-swipe="page" on the part, where it stands in a page that scrolls: a swipe that begins on it scrolls the page, and a tap counts when the finger goes up. Without it each touch is the part's, when the finger comes down.
 //   import { wear, feed, draw, choose } from './instruments/bloom.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { stage, line } = e.detail; … });   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 //   choose(part, 2, -1): the app itself picks the third stage, and no line
@@ -90,21 +91,36 @@ function tell(part, { stage, line }, by, item) {
   else if (!isControlled(part)) show(part); // a range that a screen reader moved goes back
 }
 
+// ---- in a page that scrolls: the browser says what is a tap, with a click. It sends none for a swipe, for two fingers and for the finger that stops a page that still runs ----
+const SLOP = 15; // px that a mouse may move in a tap: it gets its click after a drag too
+const came = new WeakMap(); // part -> where the finger came down
+const isPage = part => part.dataset.swipe === 'page';
+// WebKit gives a click for a tap only where an element listens for one, and the listeners of the library are on the document: so the surface listens too, and does nothing
+const listens = part => named(part, 'surface')?.addEventListener('click', nothing), nothing = () => {};
+const onSurface = (part, e) => !!part && !e.button && !!named(part, 'surface')?.contains(e.target);
+const isTap = (part, e) => { const from = came.get(part); came.delete(part); return isPage(part) && onSurface(part, e) && !!from && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= SLOP; };
+
 const axisOf = (e, part) => part && AXES.find(a => e.target === named(part, a));
+function touch(part, e) {
+  if (!asks.has(part)) return;
+  const surface = named(part, 'surface'), r = surface.getBoundingClientRect();
+  tell(part, hit(part, e.clientX - r.left, e.clientY - r.top), 'hand', surface);
+}
 define(PART, {
+  // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
+  strokes(part) { if (isPage(part)) listens(part); else noThrow(part, '[data-part="bloom"]:not([data-swipe="page"]) [data-el="surface"]'); },
   sync(part) {
-    noThrow(part, '[data-el="surface"]');
     give(part, 'role', 'group');
     if (!picked.has(part)) picked.set(part, chosenOf(part));
     show(part);
   },
   on: {
     pointerdown(e) {
-      const part = partOf(e, PART), surface = part && named(part, 'surface');
-      if (!surface?.contains(e.target) || e.button || !asks.has(part)) return;
-      const r = surface.getBoundingClientRect();
-      tell(part, hit(part, e.clientX - r.left, e.clientY - r.top), 'hand', surface);
+      const part = partOf(e, PART);
+      if (!onSurface(part, e)) return;
+      if (isPage(part)) { came.set(part, { x: e.clientX, y: e.clientY }); listens(part); } else touch(part, e);
     },
+    click(e) { const part = partOf(e, PART); if (part && isTap(part, e)) touch(part, e); },
     keydown(e) {
       const part = partOf(e, PART), axis = axisOf(e, part);
       if (!axis || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isOff(part)) return;

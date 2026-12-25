@@ -5,10 +5,10 @@
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
-const drawnOn = new WeakSet();
+const drawnOn = new WeakMap(); // part -> where a stroke begins on it: [{ what, side }]
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow(); this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
 export function define(name, part) { PARTS.set(name, part); }
 
 export const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -30,20 +30,54 @@ export const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+const ENDS = ['touchend', 'touchcancel'];
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
  *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
- *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser. */
+ *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser.
+ *  An app can call it too, for a place of its own in the part: a second call adds that place, and the same call again adds nothing. Where the app has touch-action: none round it, the whole part counts. */
 export function noThrow(part, what, side = false) {
-  if (drawnOn.has(part)) return;
-  drawnOn.add(part);
-  const from = new Map(); // finger -> where it came down: one that only trembles still taps
-  part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
-  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
-  part.addEventListener('touchmove', e => {
-    const goes = !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
-    if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
-  }, { passive: false });
+  const own = drawnOn.get(part);
+  if (own?.some(o => o.what === what && o.side === side)) return;
+  if (own) { own.push({ what, side }); return; }
+  const places = [{ what, side }];
+  drawnOn.set(part, places);
+  const from = new Map(); // finger -> where it came down (one that only trembles still taps), and the places that it came down in
+  const placesAt = el => places.filter(o => el.closest(o.what)), OWN = { passive: false };
+  const move = e => {
+    // a finger that went is gone until it lifts, also when it comes back to where it was. far: it went anywhere; side: it went to the side, alone.
+    // One finger alone may tremble by 5 px in a tap. Where there was a second one there is no tap, and the first px counts: when that is let through, the browser asks no more
+    for (const t of e.changedTouches) {
+      const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
+      if (!at || Math.hypot(x, y) <= (at.many || e.touches.length > 1 ? 0 : 5)) continue;
+      at.far = true;
+      if (e.touches.length < 2 && Math.abs(x) > Math.abs(y)) at.side = true;
+    }
+    if (!e.cancelable || e.defaultPrevented) return;
+    const goes = side => !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || (side ? at.side : at.far); });
+    if ((from.get(e.changedTouches[0].identifier)?.held ?? placesAt(e.target)).some(o => goes(o.side)) || goes(false) && isStuck(e.target.isConnected ? e.target : part)) e.preventDefault();
+  };
+  const second = e => { if (e.touches.length > 1) for (const at of from.values()) at.many = true; }; // anywhere on the page
+  const leave = e => {
+    for (const t of e.changedTouches) from.delete(t.identifier);
+    if (!from.size) part.ownerDocument.removeEventListener('touchstart', second, true);
+    if (e.target === part || e.targetTouches.length) return;
+    e.target.removeEventListener('touchmove', move, OWN);
+    for (const end of ENDS) e.target.removeEventListener(end, leave);
+  };
+  part.addEventListener('touchstart', e => {
+    const { target } = e, held = placesAt(target);
+    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
+    part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
+    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    if (target === part) return;
+    target.addEventListener('touchmove', move, OWN);
+    for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
+  }, { passive: true });
+  part.addEventListener('touchmove', move, OWN);
+  for (const end of ENDS) part.addEventListener(end, leave, { passive: true });
 }
+// the browser scrolls nothing from here: this element, or one round it, has touch-action: none
+const isStuck = el => { for (let up = el; up?.nodeType === 1; up = up.parentElement ?? up.getRootNode().host) if (getComputedStyle(up).touchAction === 'none') return true; return false; };
 /** A tap on a button that is on or off. */
 export function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -123,7 +157,7 @@ export const entry = name => ({
   },
 });
 
-const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
+const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 export function sync(el) {
   const root = el.getRootNode();
