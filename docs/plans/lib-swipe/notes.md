@@ -39,6 +39,7 @@ A change of look at CPU 6x with the sphere, the thread and the radar in view, in
 ## The handpan
 It plays when the finger comes down, so it holds a finger on its fields and between them. No change: with the form for a page it would sound late and could not be slid over. A page leaves a margin beside it.
 
-## Red, and not from here
-Red on `restructure/TRAIN-3` at 8eddeac too, with the same words: `lib-docs` "the search finds each part by its name and by each need of its guide" (line-in-place) and "with keys alone"; `board-instruments` "a change of look costs only what one sees", both forms.
-"A throw, sphere" was red by chance on `main`: the test stroked a ball that was never drawn, and the browser went back a page. Repaired in the test, 24 of 24.
+## After the merge of the fourth train
+- 15 looks have a sphere (the starter has none): in each of them, light and dark, no mark under a name and no jump, 7.8 to 8 names at rest. Pictures were looked at for tube, rstr and fantasy.
+- What Pedro saw: a line through "Beet" and the ring through "Plum" in tube, "Holly" over a mark in rstr and fantasy. Tube gives its names no ground, so the library keeps such a name off the ring and the links. Beside a chosen point about 4 names have room there, and 9 in most of the other looks. The thin lines of the globe still go under the words.
+- The four tests that were red at 8eddeac are green now: `main` had repaired them.

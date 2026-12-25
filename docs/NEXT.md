@@ -1,5 +1,7 @@
 # Next
 
+**The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. Read `board (webkit)` of its run first: no WebKit of Playwright saw it before.
+
 **A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
 - Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
 - The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does.
@@ -7,7 +9,6 @@
 - An app that calls `noThrow()` itself for a controlled part can take that call away; it does no harm.
 - In the middle of the thread a swipe still scrolls the years, 3,700 px in the diary of the documentation. Only at its two ends the page goes on.
 - Hidden controls: a swipe that begins on a free place scrolls the page and also sends the controls away. For an app of one screen, as esc, that is right; a page that scrolls wants the browser's click there, as radar and bloom have it now.
-- Two tests of the documentation ("the search finds each part", "with keys alone") and "a change of look costs only what one sees" of the switchboard are red on `restructure/TRAIN-3` at 8eddeac too.
 - Tube: its names have no ground, so beside a chosen point about 4 of them have room, and 9 in the other looks. A ground in `ui/concepts/tube/instruments/sphere.css` (`.sp-names > *`) gives them back; Pedro approved the look, so ask him first. The thin lines of the globe still go under the words.
 - The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
 - In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
