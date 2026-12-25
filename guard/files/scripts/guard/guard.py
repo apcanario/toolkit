@@ -476,7 +476,7 @@ for _ in range(12):
     seen = {w: len(w) for w in " ".join(x["name"] for x in back).split("a")}
 print(time.perf_counter() - t)
 """
-NORMAL = 0.45       # seconds of YARD on a normal machine of GitHub (guard/README.md, "Times"). A change of YARD needs a new number
+NORMAL = 0.59       # seconds of YARD on a normal machine of GitHub (guard/README.md, "Times"). A change of YARD needs a new number
 MOST = 2            # a machine is never called slower than this: a broken yardstick must not hide a slow check
 
 

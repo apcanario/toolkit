@@ -29,6 +29,24 @@ The next session writes the item (CI cannot push to `main`), and `drift/` names 
 
 4. **The split has to help the limit.** Until now a repo goes over more machines only when that takes more than 300 s off. 500 s of tests in two halves save 250 s, so they stayed on one machine and could never get under 5. New: a split also when one machine cannot meet the limit (more than 230 s of tests: 300 less 70 for set-up and verdict) and it takes more than 100 s off. Cost: on a full day at GitHub a person can wait longer for machines. A private repo keeps one machine unless it says `split.on = true`.
 
+### The yardstick, measured
+On 25 December 2026, runs 51705482265 and the next one of `gate-selftest.yml`, `ubuntu-26.04`, 4 cores, Python 3.14.4. Beside it a fixed work in JavaScript (JSON, sorting, text in Node, on each core), for the tests of the apps are JavaScript. That work is not in the repo any more: commit 6792d5c9.
+
+| Processor | Yardstick, s | JavaScript, s | JavaScript / yardstick |
+|---|---|---|---|
+| Intel Xeon 6973P-C | 0.368 | 2.18 | 5.9 |
+| not known | 0.445 | | |
+| AMD EPYC 9V74 | 0.552 | 3.30 | 6.0 |
+| AMD EPYC 7763 | 0.571 | 3.51 | 6.1 |
+| AMD EPYC 7763 | 0.603 | | |
+| Intel Xeon 8573C | 0.607 | 3.37 | 5.6 |
+| Intel Xeon 8573C | 0.621 | 3.35 | 5.4 |
+| Intel Xeon 8370C | 0.683 | 4.57 | 6.7 |
+
+- The middle, 0.59, is `NORMAL`. The slowest machine is 1.16 times slower than that, and 1.9 times slower than the quickest: "a slow night" is first of all another kind of machine.
+- The yardstick follows JavaScript within 12%. So a corrected time can be wrong by as much: a check at 4 min 30 s on one machine can read 5 min on another. That is one more reason for "second longest of five" and against red.
+- Not measured: a real browser beside it, a machine with two cores.
+
 ## B. The drift page
 - For each repo the last run of each of the last five pull requests that ran a test, first attempts only. The **second longest** counts: small changes run few tests and must not hide a long check, and one slow run is no fault. The middle and the longest stand beside it, and the step to repair.
 - Over 5 is a difference, with the repair line `board.py add "Speed up the gate: <step>"`. With a guard from before this version the number is raw, and the line says "not corrected".

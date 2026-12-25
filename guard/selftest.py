@@ -51,13 +51,6 @@ PART = """import os, sys, time
 name, scenario = (sys.argv[1:] or [os.environ.get("PART")])[0], open("src/scenario").read().strip()
 print("part", name, "in", scenario, flush=True)
 time.sleep(0 if name == "build" else 300 if (name, scenario) == ("play", "slow") else 20)
-if name != "build":
-    import subprocess
-    JS = "let o=[];for(let i=0;i<3e4;i++)o.push({id:i,n:(i*7919%16777216).toString(16),a:[i/3,i/7,i/9]});const t=performance.now();let s=0;for(let k=0;k<60;k++){const b=JSON.parse(JSON.stringify(o));b.sort((x,y)=>x.n<y.n?-1:1);s+=b.map(x=>x.n).join(' ').replace(/a./g,'').length}console.log((performance.now()-t)/1000)"
-    for _ in range(2):
-        ps = [subprocess.Popen(["node", "-e", JS], stdout=subprocess.PIPE, text=True) for _ in range(os.cpu_count())]
-        v = [float(p.communicate()[0]) for p in ps]
-        print("guard: node work", round(sum(v) / len(v), 3), "cores", len(v), "python", sys.version.split()[0], [l for l in open("/proc/cpuinfo") if l.startswith("model name")][0].strip(), flush=True)
 sys.exit(name == "play" and (scenario == "fail" or scenario == "again" and os.environ["GITHUB_RUN_ATTEMPT"] == "1"))
 """
 UNITS = """import sys
