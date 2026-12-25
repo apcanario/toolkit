@@ -21,7 +21,7 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 - Silence is told by the meter up to a second after it began; before it was written at once.
 - An app that takes `slider`, `checkbox`, `search`, `dial` or `touch-pad` again must take `core.js` with it, as `take.py` does: the reset of a form is there now.
 - Two guides still tell the app to call `sync(part)` in `pageshow` (`slider.guide.json`, `dial.guide.json`). It does no harm, and is no longer needed. The one of the meter says that a screen reader gets the words of one moment: it gets the loudest of the last second now. The texts are not changed here.
-- `edit-list.js` and `touch-pad.js` were read by a fresh reviewer, with all of the diff. Repaired after it: frames after `stop()`, an old level of a meter that was taken out, Cmd with Enter on a Mac, the import with no window, a test that was red by chance.
+- A fresh reviewer read the diff. Repaired after it: frames after `stop()`, an old level of a meter that was taken out, Cmd with Enter on a Mac, the import with no window, a test that was red by chance.
 - Not seen: Safari, Firefox, a Mac, a real phone, a screen reader.
 
 ## For CHANGELOG.md

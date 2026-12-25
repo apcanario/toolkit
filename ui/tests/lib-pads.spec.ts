@@ -314,21 +314,21 @@ for (const how of ['the pad', 'a box round it', 'the host of its shadow root'] a
       await page.evaluate(how => { const w = window as any, part = w.root.querySelector('[data-part]'); Object.assign(w, { last: [], part, leave: () => (how === 'the pad' ? part : how === 'a box round it' ? part.parentNode : w.root.host).remove() }); part.addEventListener('partchange', (e: any) => w.last.push(`${e.detail.phase} ${e.detail.finger} ${e.detail.by}`)); }, how);
       return hand(page);
     };
-    // two frames, and what they leave to do
-    const last = () => page.evaluate(() => new Promise<string[]>(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => done((window as any).last.splice(0))))))), rest = () => page.evaluate(() => { const { pads, part } = window as any; return [pads.fingersOf(part).length, part.hasAttribute('data-down')]; });
+    const last = () => page.evaluate(() => [...(window as any).last] as string[]), rest = () => page.evaluate(() => { const { pads, part } = window as any; return [pads.fingersOf(part).length, part.hasAttribute('data-down')]; });
     const touch = await fresh();
     await page.locator('[data-el="x"]').focus(); await page.keyboard.down('Enter');
     await touch.down(1, at(0.3, 0.4)); await touch.down(2, at(0.7, 0.4));
     expect(await last()).toEqual(['down 0 key', 'down 1 hand', 'down 2 hand']);
-    await page.evaluate(() => (window as any).leave());
-    expect((await last()).sort(), 'the fingers are still on the glass').toEqual(['up 0 key', 'up 1 hand', 'up 2 hand']);
+    await page.evaluate(async () => { const w = window as any; for (let n = 0; n < 3; n++) await new Promise(requestAnimationFrame); w.last.length = 0; w.leave(); }); // not in the frame after the touch: later
+    await expect.poll(async () => (await last()).sort(), 'the fingers are still on the glass').toEqual(['up 0 key', 'up 1 hand', 'up 2 hand']);
     expect(await rest()).toEqual([0, false]);
     await touch.up(1); await touch.up(2); await page.keyboard.up('Enter');
-    expect(await last(), 'one time').toEqual([]);
+    await page.waitForTimeout(80);
+    expect((await last()).length, 'one time').toBe(3);
     const next = await fresh();
     await page.evaluate(() => { const w = window as any; w.part.addEventListener('partchange', () => w.leave(), { once: true }); });
     await next.down(1, at(0.3, 0.4));
-    expect(await last(), 'the touch itself takes the pad away').toEqual(['down 0 hand', 'up 0 hand']);
+    await expect.poll(last, 'the touch itself takes the pad away').toEqual(['down 0 hand', 'up 0 hand']);
     expect(await rest()).toEqual([0, false]);
   });
 });

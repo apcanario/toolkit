@@ -399,27 +399,29 @@ test('the meter: a screen reader finds the level when it looks; it is written on
 });
 test('the meter: a pulse between two notes is told with its peak and the words of its peak, and silence comes with the note after it', async ({ page }) => {
   await open(page, [METER]);
+  // the frames are those of the test, 20 ms from one to the next: a busy machine changes nothing
   await page.evaluate(() => {
-    const w = window as any, m = document.querySelector('[data-part="meter"]')!; w.notes = [];
-    new MutationObserver(() => { w.notes.push({ now: m.getAttribute('aria-valuenow'), text: m.getAttribute('aria-valuetext'), at: performance.now() }); }).observe(m, { attributes: true, attributeFilter: ['aria-valuenow', 'aria-valuetext'] });
-    w.pulse = (v: number, words: string) => { w.level(m, v, words); requestAnimationFrame(() => requestAnimationFrame(() => w.level(m, 0, 'silence'))); };
+    const w = window as any, wait: FrameRequestCallback[] = []; let now = 0;
+    w.requestAnimationFrame = (f: FrameRequestCallback) => wait.push(f);
+    Object.assign(w, { notes: [], wait, run: (ms: number) => { now ||= performance.now(); for (const end = now + ms; now < end;) { now += 20; for (const f of wait.splice(0)) f(now); const m = w.m, note = [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]; if (note.join() !== w.notes.at(-1)?.slice(0, 2).join()) w.notes.push([...note, now]); } } });
+    w.pulse = (v: number, words: string) => { w.level(w.m, v, words); w.run(20); w.level(w.m, 0, 'silence'); };
   });
-  const pulse = (v: number, words: string) => page.evaluate(([v, words]) => (window as any).pulse(v, words), [v, words] as const), notes = () => page.evaluate(() => (window as any).notes as { now: string; text: string; at: number }[]);
-  await pulse(0.4, '-8 dB'); await page.waitForTimeout(300);
-  await pulse(0.9, '-1 dB'); await page.waitForTimeout(100);
-  await pulse(0.2, '-14 dB');
-  await expect.poll(async () => (await notes()).at(-1), { timeout: 5000 }).toMatchObject({ now: '0' });
-  const all = await notes();
-  expect(all.map(n => [n.now, n.text])).toEqual([['40', '-8 dB'], ['90', '-1 dB'], ['0', 'silence']]);
-  for (const [i, n] of all.slice(1).entries()) expect(n.at - all[i].at, 'a second from note to note').toBeGreaterThan(950);
-  // a last pulse so low that its mark is gone before the next note: silence is told all the same
-  await page.evaluate(() => { (window as any).notes.length = 0; });
-  await page.evaluate(() => { const w = window as any; w.pulse(0.5, '-6 dB'); setTimeout(() => w.pulse(0.02, '-34 dB'), 800); });
-  await expect.poll(async () => (await notes()).map(n => n.now), { timeout: 5000 }).toEqual(['50', '2', '0']);
-  // one that is taken out before the note of its silence, and comes back
-  await page.evaluate(() => { const w = window as any, m = document.querySelector('[data-part="meter"]')!, box = m.parentNode!; w.level(m, 0.9, '-1 dB'); setTimeout(() => { w.level(m, 0, 'silence'); m.remove(); setTimeout(() => { box.append(m); w.back = true; }, 100); }, 100); });
-  await page.waitForFunction(() => (window as any).back);
-  expect(await meter(page), 'it does not come back with an old level').toMatchObject({ now: '0', text: 'silence' });
+  const [first, low, asked, back] = await page.evaluate(() => {
+    const w = window as any, m = w.m = document.querySelector('[data-part="meter"]')!, notes = () => w.notes.splice(0), box = m.parentNode!;
+    w.pulse(0.4, '-8 dB'); w.run(300); w.pulse(0.9, '-1 dB'); w.run(100); w.pulse(0.2, '-14 dB'); w.run(5000);
+    const first = notes();
+    // a last pulse so low that its mark is gone before the next note: silence is told all the same
+    w.pulse(0.5, '-6 dB'); w.run(850); w.pulse(0.02, '-34 dB'); w.run(5000);
+    const low = notes(), open = w.wait.length;
+    // one that is taken out before the note of its silence, and comes back
+    w.pulse(0.9, '-1 dB'); w.run(100); m.remove(); w.run(100); box.append(m);
+    return [first, low, open, [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]];
+  }) as [[string, string, number][], [string, string, number][], number, string[]];
+  expect(first.map(n => n.slice(0, 2))).toEqual([['40', '-8 dB'], ['90', '-1 dB'], ['0', 'silence']]);
+  for (const [i, n] of first.slice(1).entries()) expect(n[2] - first[i][2], 'a second from note to note').toBeGreaterThan(1000);
+  expect(low.map(n => n[0])).toEqual(['50', '2', '0']);
+  expect(asked, 'at rest there are no frames').toBe(0);
+  expect(back, 'it does not come back with an old level').toEqual(['0', 'silence']);
 });
 test('the meter: 60 numbers in a second through level() cost no layout', async ({ page, browserName }) => {
   await open(page, [FADER, METER]);
