@@ -8,6 +8,8 @@
 - They are not on the switchboard and not live on the documentation site: each has its page there with its guide and examples.
 - `ui/test_docs.py` and `ui/front-check.mjs` take a little longer with eight parts more. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
 - **Not run: the tests in the WebKit of Playwright** (its host is closed on the worker machines). A pull request runs no WebKit since GATE-5: start `WebKit nightly` by hand on the branch before the merge, or read it the morning after.
+- Open, from WebKitGTK 2.52 (`docs/plans/ds-4/webkitgtk.mjs`), rstr by day: `contents` said "front.js moves with prefers-reduced-motion" in two of three runs over all eight parts and in none of three runs alone (perhaps the scroll bar of the pane, which fades; not proven). Older than this row and not touched: words of `row` that nobody sees, and `table` from right to left.
+- `ui/front-check.mjs` over all looks took 13 minutes on 4 cores with these parts.
 - Not seen: a real phone, Safari, Firefox, a screen reader in use.
 
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
