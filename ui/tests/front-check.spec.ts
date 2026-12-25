@@ -185,6 +185,8 @@ for (const [name, part, file, from, to, want] of [
   ['a slider that is held looks as at rest', 'slider-ticks', 'extra.css', /\.x-slide\[data-held\][^{]*\{[^}]*\}/g, '', ['state / slider-ticks / held']],
   ['a hit that nobody sees', 'bands', 'instruments/bands.css', '.x-band[data-hit]::after { opacity: 1;', '.x-band[data-hit]::after { opacity: 0;', ['state / bands / hit']],
   ['controls that do not go away', 'hidden-controls', 'extra.css', 'opacity: 0; visibility: hidden;', '', ['state / hidden-controls / hidden']],
+  ['a tile that is open looks as at rest', 'tiles', 'extra.css', /\.x-tile\[aria-expanded="true"\](?:::after)? \{[^}]*\}/g, '', ['state / tiles / open']],
+  ['a small picture that is chosen looks as at rest', 'gallery', 'extra.css', '.x-thumb[aria-checked="true"]::after { box-shadow: inset 0 0 0 5px var(--shomen), inset 0 0 0 7px var(--line); }', '', ['state / gallery / chosen']],
   ['the line of a hold grows with less motion', 'long-press', 'extra.css', /@media \(prefers-reduced-motion[^\n]*\n/, '', ['motion / long-press / pressed']],
 ] as const) test(`planted beside the board: ${name}`, async ({ browser }, info) => {
   const dir = join(info.outputDir, 'planted'), path = join(dir, file);

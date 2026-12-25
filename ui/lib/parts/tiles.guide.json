@@ -10,6 +10,7 @@
     {"say": "one panel must always show", "instead": "tabs", "why": "here a second tap closes it, and then nothing is open"},
     {"say": "it sets a value", "instead": "choice", "why": "an open panel is no value, and a value that a second tap takes away surprises"},
     {"say": "a person must finish something before the page goes on", "instead": "sheet", "why": "the page stays in reach here, and the focus is not held"},
+    {"say": "a tap leads to a page of its own, or starts something", "instead": "card", "why": "nothing opens here then, and a card can be a link"},
     {"say": "there are many things, or people send a link to one of them", "instead": "native:a", "why": "a page for each has an address, a title and a way back; here the app must build that"}
   ],
   "app_gives": ["for each tile the id of its panel (aria-controls), and hidden on each panel that is closed at the start", "a name in each panel: a heading, and aria-labelledby when the panel is an article or a section", "the way to the panel: when the tiles are more than one screen high the panel opens out of sight, so the app scrolls to it", "what a link to one panel does: the library never reads or writes the address", "a menu of the app that lies over the tiles closes first: its listener keeps the key for itself"],
@@ -21,5 +22,5 @@
   "access": ["a tile says if its panel is open", "the focus stays on the tile when its panel opens: the panel is found by reading on", "a panel that closes gives the focus back to its tile, so nobody starts again at the top of the page"],
   "limits": ["with no script no panel opens: an app that must work then puts links in the place of the buttons", "nothing says to a screen reader that the panel came after the last tile, and not after this one", "no person has tested it with a screen reader"],
   "related": ["disclosure", "tabs", "sheet", "card"],
-  "status": {"state": "trial", "since": "0000000", "reviewed": null}
+  "status": {"state": "trial", "since": "ead3d27", "reviewed": null}
 }

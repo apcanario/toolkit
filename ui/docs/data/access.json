@@ -409,6 +409,49 @@
    }
   },
   {
+   "part": "gallery",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": [
+      "gallery: a small one brings its file, its words and its link; arrows, Home and End, and one tab stop; what is hidden is passed over; another choice in it is not its own",
+      "gallery: all pictures in the sheet: it has a name, a list of links with their words, the focus goes in and comes back"
+     ]
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": "axe finds no fault in a look, with a panel open, and in the sheet with all pictures"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "grouped-list",
    "kind": "part",
    "cells": {
@@ -994,6 +1037,50 @@
     "wcag": {
      "state": "none",
      "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "tiles",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": [
+      "tiles: one is open, or none; a tap, the close button, Enter and Space; the focus goes back to the tile; one event for each change",
+      "tiles: Escape closes one thing: a sheet, a menu of the app or a word first; then the panel, from anywhere; of two parts the one with the focus"
+     ],
+     "say": "not pressed by a test: Tab from tile to tile: they are native buttons"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/lib-shop.spec.ts",
+     "test": "axe finds no fault in a look, with a panel open, and in the sheet with all pictures"
     },
     "person": {
      "state": "none",

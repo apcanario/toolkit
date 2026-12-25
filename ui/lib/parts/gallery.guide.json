@@ -20,5 +20,5 @@
   "access": ["the small pictures are one group with one stop, and the chosen one is said", "the large picture gets the words of the small one, but nothing reads them out by itself", "for less motion the app gives no promise, and the new picture is there at once", "the small pictures are cut to squares: the words, and not the cut, say what is on them", "in the sheet all pictures are a list of links, and each has its words"],
   "limits": ["with no script the first picture stays", "the large picture can have no srcset: a small phone gets the same file as a desk", "a file that does not come leaves an empty place after 0.6 s, and says nothing", "no person has tested it with a screen reader"],
   "related": ["choice", "sheet", "pager"],
-  "status": {"state": "trial", "since": "0000000", "reviewed": null}
+  "status": {"state": "trial", "since": "ead3d27", "reviewed": null}
 }

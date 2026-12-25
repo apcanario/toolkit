@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tiles and gallery</title>
+<style>
+{{css}}
+html:has(body[data-sheet]) { overflow: hidden; }
+{{faces}}
+</style>
+</head>
+<body>
+<header>
+<h1>Tiles and gallery</h1>
+<div class="tools"><label>Look <select id="look">{{looks}}</select></label><label>Part <select id="part">{{parts}}</select></label><button id="dark" type="button" aria-pressed="false">Dark</button></div>
+</header>
+<main id="list"><p>This page needs JavaScript.</p></main>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>
