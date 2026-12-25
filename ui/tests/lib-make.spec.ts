@@ -235,7 +235,7 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
   const eye = await browser.newPage();
   await page.setViewportSize({ width: 1280, height: 1000 });
   await go(page, '#look=esc&main=c2410c&corner=8&space=125&face=garamond&shadow=soft&surface=gloss&motion=still');
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   await page.addStyleTag({ content: '#k-stage { background: #888 !important; }' });
   const pictures: Record<string, string> = {}, at = page.locator('[data-of="dark"] [data-cell]');
   let wide = 0;
@@ -248,7 +248,7 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(pathToFileURL(join(tmp, 'same/my-kit/index.html')).href);
   await page.addStyleTag({ content: `main { display: block !important; width: ${wide}px; margin: 0 !important; padding: 40px !important; box-sizing: content-box; } section { margin-bottom: 40px; } h2 { height: 20px; }` });
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   for (const [form, before] of Object.entries(pictures)) {
     const cell = page.locator(`[data-cell="${form}"]`);
     await cell.scrollIntoViewIfNeeded(); await quiet(page);
@@ -257,15 +257,15 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
       const [a, b] = await Promise.all(two.map(async d => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); }));
       if (Math.abs(a.width - b.width) > 1 || Math.abs(a.height - b.height) > 1) return `${a.width} x ${a.height}, not ${b.width} x ${b.height}`;
       // a part can stand between two pixels, so the one picture may be a pixel beside the other
-      let least = Infinity;
+      let least = Infinity, where = '';
       for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) {
-        let n = 0;
-        for (let y = 3; y < Math.min(a.height, b.height) - 3; y++) for (let x = 3; x < Math.min(a.width, b.width) - 3; x++) { const i = (y * a.width + x) * 4, j = ((y + dy) * b.width + x + dx) * 4; if (Math.abs(a.data[i] - b.data[j]) + Math.abs(a.data[i + 1] - b.data[j + 1]) + Math.abs(a.data[i + 2] - b.data[j + 2]) > 60) n++; }
-        least = Math.min(least, n);
+        let n = 0, box = [1e9, 1e9, 0, 0], one = '';
+        for (let y = 3; y < Math.min(a.height, b.height) - 3; y++) for (let x = 3; x < Math.min(a.width, b.width) - 3; x++) { const i = (y * a.width + x) * 4, j = ((y + dy) * b.width + x + dx) * 4; if (Math.abs(a.data[i] - b.data[j]) + Math.abs(a.data[i + 1] - b.data[j + 1]) + Math.abs(a.data[i + 2] - b.data[j + 2]) > 60) { n++; box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; if (n === 200) one = `at ${x},${y}: ${[...a.data.slice(i, i + 3)]}, now ${[...b.data.slice(j, j + 3)]}`; } }
+        if (n < least) { least = n; where = `${n} pixels of ${a.width} x ${a.height}, from ${box[0]},${box[1]} to ${box[2]},${box[3]}; ${one}`; }
       }
-      return least / a.width / a.height;
+      return least / a.width / a.height < .004 ? 'the same' : where;
     }, [before, now]);
-    expect(other, form).toBeLessThan(.004);
+    expect(other, form).toBe('the same');
   }
   await eye.close();
 });
