@@ -46,6 +46,8 @@ export const states = {
 
 Each state is taken at 375×812 and 1280×800 (`export const widths` changes that): computed styles with pseudo-elements, canvas pixels, a full-page PNG. Time stands still until `run(ms)`; `Math.random` is seeded. `--mut ':root{--bg:#000001 !important}'` is the control: it must give DIFFERENT. The output folder must be empty. `VERIFY_CHROMIUM` names another browser.
 
+**A state that fails** is named (`FAILED 375-playing: …`), the others are taken, and the exit code is 1. The same command again takes only what is not there, also after a run that was stopped. Until all is taken, `unfinished.json` stands in the folder: `--diff` then says DIFFERENT, and a run from another build, states file, `--mut` or browser is refused. A build that changes while the capture runs is an error at the end. A promise that a state leaves behind, such as a `waitForEvent` that nobody awaits, fails that state. After a repair of the states file, empty the folder. It does not see a change in a file that the states file imports, and a state that never ends is not stopped.
+
 **It does not see:**
 - inside an SVG that is a file (`img`, background, `object`): only the picture has it; text in an inline SVG is compared as styles, not measured;
 - animations that run: a finite one is taken at its end, an endless one is cancelled; CSS time is not moved by `run`;
