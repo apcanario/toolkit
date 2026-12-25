@@ -21,6 +21,8 @@ function head(el) {
   let pane = step.parentElement;
   while (pane && pane !== document.body && !/auto|scroll/.test(getComputedStyle(pane).overflowY)) pane = pane.parentElement;
   (pane && pane !== document.body ? pane : window).scrollTo(0, 0);
+  // what stands over the first step is the head of this text: its top is the place
+  if (el.hasAttribute('data-top')) return;
   // something stands over the reader, and its first step is not there yet
   const top = (named(step, 'head') ?? step).getBoundingClientRect().top;
   if (top > (pane && pane !== document.body ? pane.getBoundingClientRect().bottom : innerHeight)) (named(step, 'head') ?? step).scrollIntoView();

@@ -174,6 +174,13 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page)).toContain('Step 1'); await page.keyboard.press('Space'); await expect(list).toHaveAttribute('open');
   });
 
+  test('reader: with data-top the first step begins at the top of the page, also when its heading is under the fold; without it at its heading', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 }); await open(page, `${bare('reader').replace('<section', '<p style="height: 900px; margin: 0">The title of the text</p><section')}<p style="height: 2000px">After</p>`, shadow);
+    const back = async () => { await press(page, 'section[data-on] a'); await expect(page.locator('article')).toHaveAttribute('data-at', '2'); expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300); await press(page, 'section[data-on] a'); await expect(page.locator('article')).toHaveAttribute('data-at', '1'); await drawnAfter(page, 50); return page.evaluate(() => scrollY); };
+    expect(await back(), 'at its heading').toBeGreaterThan(300);
+    await page.evaluate(() => (window as any).one('article').setAttribute('data-top', '')); expect(await back()).toBe(0);
+  });
+
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
     await open(page, bare('contents'), shadow, '[data-el="pane"] { height: 80px; overflow: auto; position: absolute; top: 0 } h3 { margin: 0 } p { height: 200px; margin: 0 }');
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);
