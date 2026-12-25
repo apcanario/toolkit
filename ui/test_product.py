@@ -114,6 +114,7 @@ class Product(unittest.TestCase):
         """The emblem and the written name of a style of karate stand in no file, the pages of the documentation too; the licence of the icons is whole."""
         emblem = re.search(r'class="dove"[^>]* d="([^"]{60})', build.git("show", "HEAD:ui/fronts/wado/markup/sheet.html").decode())[1].encode()
         for name, body in self.files.items():
+            body = re.sub(rb"[A-Za-z0-9+/]{400,}={0,2}", b"", body)          # a typeface as base64 (docs/make/) has each four letters somewhere
             for sign in (emblem, b"548C", "\u548c\u9053\u6d41".encode(), b"Wado-Ryu handbook", b"second brain"):
                 self.assertNotIn(sign, body, name)
         self.assertIn(b"TERMS AND CONDITIONS", self.files["ui/fronts/grv/LICENSE-icons.txt"])

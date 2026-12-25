@@ -11,7 +11,7 @@
 /* ---- the parts */
 #k-stage { display: grid; align-content: start; padding: 0 0 16px; overflow-y: auto; overscroll-behavior: contain; background: var(--mat); outline-offset: -2px; }
 #k-turn { position: sticky; z-index: 2; top: 0; justify-self: end; margin: 8px var(--side) -52px 0; display: flex; }
-.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 10px; min-height: 60px; margin: 0; padding: 0 150px 0 var(--side); font-size: 13px; line-height: 1.3; color: var(--quiet); } @media (max-width: 899px) { .cap { position: sticky; z-index: 1; top: 0; background: var(--mat); } } .cap strong { color: var(--text); font-size: 15px; font-weight: 600; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 10px; min-height: 60px; margin: 0; padding: 0 150px 0 var(--side); font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0; } @media (max-width: 899px) { .cap { position: sticky; z-index: 1; top: 0; background: var(--mat); } }
 .maker[data-show="light"] [data-of="dark"], .maker[data-show="dark"] [data-of="light"] { display: none; }
 .host { display: block; }
 
