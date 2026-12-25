@@ -194,6 +194,37 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await said(page)).toEqual([{ open: true, text: 'Saved to Friday' }, { open: false, why: 'time' }]);
   });
 
+  test('toast: a note that comes in under a finger does not take the end of its tap, and hears the next one', async ({ page, browserName }) => {
+    await open(page, 'toast', shadow, { html: `<button data-toasts="saved" data-text="Saved">Save</button> <button id="other" style="margin: 80px 0 0 80px">Other</button>${read('parts/toast.html').replace(/<button[^>]*data-toasts[^>]*>.*?<\/button>/s, '')}` });
+    const note = page.locator('[data-el="note"]'), box = (await page.locator('#other').boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.evaluate(() => { const w = window as any; w.taps = []; w.root.addEventListener('click', (e: Event) => w.taps.push((e.composedPath()[0] as Element).id || (e.composedPath()[0] as Element).getAttribute('data-el')), true); });
+    const over = (on: boolean) => note.evaluate((e, [on, x, y]) => { Object.assign(e.style, { margin: 0, inset: 'auto', left: `${on ? +x - 60 : 0}px`, top: `${on ? +y - 30 : 500}px`, width: '300px', height: '60px' }); }, [on, x, y] as const);
+    const cdp = browserName === 'chromium' ? await page.context().newCDPSession(page) : null; // only Chromium has a door for a real touch
+    const ways = [{ down: () => page.mouse.down(), up: () => page.mouse.up() }, ...cdp ? [{ down: () => cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }), up: () => cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) }] : []];
+    for (const { down, up } of ways) {
+      await over(false);
+      await page.getByRole('button', { name: 'Save' }).click();
+      await expect(note).toBeVisible();
+      await page.mouse.move(x, y);
+      await page.evaluate(() => { (window as any).taps.length = 0; });
+      await down();
+      await over(true);
+      await up();
+      await expect.poll(() => page.evaluate(() => (window as any).taps)).toEqual(['other']);
+      await page.locator('[data-el="close"]').click(); // the note is there for the next tap
+      await expect(note).toBeHidden();
+    }
+    // a finger that goes down and gives no click: the note is not left out for good
+    await over(false);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    expect(await note.evaluate(e => getComputedStyle(e).pointerEvents)).toBe('none');
+    await page.mouse.move(2, 2);
+    await page.mouse.up();
+    await expect(note).toHaveCSS('pointer-events', 'auto');
+  });
+
   test('toast: the time stops while the focus or the pointer is in it, and begins again', async ({ page }) => {
     await page.clock.install();
     await open(page, 'toast', shadow);

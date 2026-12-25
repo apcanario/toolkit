@@ -10,7 +10,7 @@
 [data-part="trail-reader"] > [data-el="top"] { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; min-height: 52px; padding: 4px 8px; box-sizing: border-box; }
 [data-part="trail-reader"] :is([data-el="back"], [data-el="close"]) { box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; touch-action: manipulation; } [data-part="trail-reader"] [data-el="back"][aria-disabled="true"] { cursor: default; }
 [data-part="trail-reader"] [data-el="kind"] { min-width: 0; text-align: center; }
-[data-part="trail-reader"] > [data-el="body"] { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 6px 20px 28px; }
+[data-part="trail-reader"] > [data-el="body"] { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden auto; overscroll-behavior: auto; padding: 6px 20px 28px; }
 [data-part="trail-reader"] > [data-el="body"] > :first-child { margin-top: 0; }
 /* a finger needs more than the line of a link: the space over and under it is of the link too, and moves no line */
 [data-part="trail-reader"] a[data-el="link"] { padding-block: 11px; touch-action: manipulation; }

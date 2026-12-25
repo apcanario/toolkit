@@ -122,7 +122,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **Listen.** `el.addEventListener('partchange', e => …)` comes before the change; `preventDefault()` keeps the state as it is. The `detail` of each part is in its contract.
 
-**An app that draws the state itself** (Preact, React) puts `data-controlled` on the part. The library then writes nothing in it, no role and no `tabindex` either: it sends `partchange` and moves the focus. `controlled` in the contract says what the app writes.
+**An app that draws the state itself** (Preact, React) puts `data-controlled` on the part. The library then writes nothing in it, no role and no `tabindex` either: it sends `partchange` and moves the focus. (What it still writes: `aria-haspopup` on the opener of a `sheet`, `data-held` on a slider with ticks while a finger is on it, the size of the letters in `fit`, and what an instrument draws from the data of its `fill()`.) `controlled` in the contract says what the app writes.
 
 **What the library hears.** It looks again at the parts round a change, and at all that is in markup that is new. A word that the app writes in a sheet costs a look at the sheet, not at each part in it.
 

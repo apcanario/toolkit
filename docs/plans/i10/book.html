@@ -146,8 +146,8 @@ article { min-width: 0; scroll-margin-top: 66px; }
 [data-part="glossary"] [data-el="order"] { grid-area: order; display: flex; }
 [data-part="glossary"] [data-by] { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0 12px; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
 [data-part="glossary"] [data-term] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px 14px; padding: 9px 0 10px; }
-[data-part="glossary"]:has([data-by="letter"][aria-checked="true"], [data-el="order"][hidden]) [data-to] { justify-content: center; padding: 0; }
-[data-part="glossary"]:has([data-by="letter"][aria-checked="true"], [data-el="order"][hidden]) [data-to] > [data-n] { display: none; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ :where([data-el="strip"]) [data-to] { justify-content: center; padding: 0; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ :where([data-el="strip"]) [data-to] > [data-n] { display: none; }
 @container (min-width: 440px) {
 [data-part="glossary"] [data-term] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 [data-part="glossary"] :is(dt, [data-reading]) { grid-column: 1; }
@@ -155,7 +155,7 @@ article { min-width: 0; scroll-margin-top: 66px; }
 }
 @container (min-width: 680px) {
 [data-part="glossary"] [data-el="order"] > [data-by] { flex: 1; }
-[data-part="glossary"]:has([data-by="letter"][aria-checked="true"], [data-el="order"][hidden]) [data-el="strip"] { flex-flow: row wrap; align-content: start; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ [data-el="strip"] { flex-flow: row wrap; align-content: start; }
 }
 @media print { [data-part="glossary"] [data-term] { break-inside: avoid; } }
 [data-part="picture-dictionary"] [data-el="left"] { grid-column: 1 / -1; min-height: 28px; }
@@ -3029,6 +3029,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.25;
 .bk :is([data-heading], [data-el="about"] > [data-name], h2, [data-el="beside"] > [data-el="name"]) { word-spacing: .14em; }
 .bk [data-el="page"] h2 { padding: 6px 0 8px; font: 900 32px/33px var(--sans); text-transform: uppercase; letter-spacing: -.015em; } .bk [data-el="page"] h3 { margin-top: 14px; padding: 8px 0 2px; border-top: var(--row-rule) solid var(--ink); font: 800 17px/22px var(--sans); } .bk [data-el="page"] p { font-size: 17px; line-height: 25px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .bk :is(button, a):active { background-color: var(--ink); color: var(--ground); } .bk :is([data-play], [data-sign]):active { background: none; color: inherit; } .bk [data-play]:active > :is([data-sign], [data-word]) { background: #161614; color: var(--orange); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; } .bk [data-by][aria-checked="true"]:focus-visible { outline-color: var(--orange); } .bk :is([data-all], [data-el="after"], [data-to][aria-current="true"], [data-to][aria-checked="true"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on-orange); } .bk [data-play]:focus-visible { outline: 5px solid #161614; outline-offset: -5px; box-shadow: inset 0 0 0 9px #EFECE3; }
+.bk [data-el="search"]:focus-visible { outline-offset: 2px; }
 .bk [data-heading]:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }</style>
 <style media="not all" data-of="rcl">:host {
@@ -3225,6 +3226,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .bk [data-el="beside"] > [data-el="name"] { font: 300 25px/30px var(--sans); } .bk [data-el="said"] { font-size: 14.5px; line-height: 21px; color: var(--soft-ink); } .bk [data-page] { color: inherit; font-weight: 400; text-underline-offset: 5px; } .bk [data-stop] { border: 1px solid var(--fg); font: 400 13px/1 var(--mono); } .bk [data-steps] > li::marker { font: 400 13px/1 var(--mono); }
 .bk [data-el="choices"] > * + * { margin-inline-start: -1px; } .bk [data-el="choices"] > [data-to] { gap: 8px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: 300 31px/36px var(--sans); } .bk [data-el="page"] h3 { margin-top: 14px; padding: 8px 0 2px; border-top: 1px solid var(--line); font: 400 16px/22px var(--sans); } .bk [data-el="page"] p { font-size: 16.5px; line-height: 25px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; font-weight: 400; text-underline-offset: 5px; }
 .bk :is(button, a):active { opacity: .6; } .bk [data-play]:active { opacity: 1; } .bk [data-play]:active > :is([data-sign], [data-word]) { background: var(--red); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--red); outline-offset: -4px; } .bk [data-play]:focus-visible { outline: 4px solid #101014; box-shadow: inset 0 0 0 7px #efeee9; }
+.bk [data-el="search"]:focus-visible { outline-offset: 2px; }
 .bk [data-heading]:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }</style>
 <style media="not all" data-of="minimal">:host {
@@ -3395,6 +3397,7 @@ h2, h3 { font: inherit; }
 .bk [data-el="beside"] > [data-el="name"] { font: 500 28px/31px var(--face); letter-spacing: -.04em; } .bk [data-el="said"] { font-size: 15px; } .bk [data-page] { color: inherit; text-underline-offset: 4px; } .bk [data-stop] { box-shadow: inset 0 0 0 1px var(--ink); font: 500 15.5px/1 var(--face); }
 .bk [data-el="choices"] > * + * { margin-inline-start: -1px; } .bk [data-el="page"] h2 { padding: 4px 0 8px; font: 500 38px/39px var(--face); letter-spacing: -.05em; } .bk [data-el="page"] h3 { margin-top: 14px; padding: 8px 0 2px; border-top: 1px solid var(--ink); font: 500 16px/22px var(--face); } .bk [data-el="page"] p { font-size: 17px; line-height: 24px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; text-underline-offset: 4px; }
 .bk :is(button, a):active { background-color: var(--hand); color: var(--on-hand); } .bk :is([data-play], [data-sign]):active { background: none; } .bk [data-play]:active > :is([data-sign], [data-word]) { background: var(--hand); } .bk [data-sign]:active > [data-name] { background: var(--hand); color: var(--on-hand); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; } .bk :is([data-all], [data-el="after"], [data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--paper); } .bk [data-play]:focus-visible { outline: 5px solid #0a0a0a; outline-offset: -5px; box-shadow: inset 0 0 0 9px #ffffff; }
+.bk [data-el="search"]:focus-visible { outline-offset: 2px; }
 .bk [data-heading]:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }</style>
 <style media="not all" data-of="fantasy">:host {
@@ -3692,7 +3695,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .bench .what { font-size: clamp(12px, 7.8cqw, 15px); max-width: calc(100% - 2 * var(--brink)); overflow-wrap: anywhere; position: absolute; inset-inline-start: var(--brink); top: 14px; }
 .rule, .run { inset-inline-start: var(--o); top: var(--y); width: var(--w); height: calc(var(--w) * .2); } .fill { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); } .bench:dir(rtl) .fill { clip-path: inset(0 0 0 calc(100% - var(--x))); }
 .rule .mark { stroke-width: 1.4; }
-.figure { position: absolute; inset-inline-start: var(--brink); bottom: calc(100% - var(--l) + 1px); font-size: clamp(38px, 26cqh, 64px); line-height: 1.05; font-weight: 250; letter-spacing: -.02em; white-space: nowrap; }
+.figure { position: absolute; inset-inline-start: var(--brink); bottom: calc(100% - var(--l) + 1px); font-size: clamp(38px, min(26cqh, (var(--l) - 34px) / 1.05), 64px); line-height: 1.05; font-weight: 250; letter-spacing: -.02em; white-space: nowrap; }
 .level { position: absolute; inset-inline-start: var(--brink); top: var(--l); width: max(0px, var(--x) - 26px); height: 1px; background: var(--soft); }
 .drop { position: absolute; inset-inline-start: calc(var(--x) - 12px); top: var(--l); width: 12px; height: calc(var(--y) + var(--sag) - var(--l) - 18px); background: linear-gradient(to top right, transparent calc(50% - .8px), var(--rest) calc(50% - .4px) calc(50% + .4px), transparent calc(50% + .8px)) 0 0 / 12px 12px no-repeat, linear-gradient(var(--rest), var(--rest)) 100% 12px / 1px 100% no-repeat; } .bench:dir(rtl) .drop { scale: -1 1; }
 .grip { width: 38px; height: 38px; inset-inline-start: calc(var(--x) - 19px); top: calc(var(--y) + var(--sag) - 19px); transition: rotate var(--fold) var(--seat), scale var(--near) var(--seat); } .rim { stroke: var(--hi); stroke-width: 2.4; }
@@ -4257,7 +4260,7 @@ function noThrow(part, what, side = false) {
     const { target } = e, held = placesAt(target);
     for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
     part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    // an app can draw the part anew under a finger, but the finger still belongs to the element it came down on, now out of the page: so that one listens too
     if (target === part) return;
     target.addEventListener('touchmove', move, OWN);
     for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
@@ -4401,11 +4404,13 @@ const say = (el, text) => { if (el && el.textContent !== text) el.textContent = 
 // ---- the search ----
 const GAP = /[\s\-\u2010-\u2015'\u2019\u00b7.,;:/()]/u;
 // letters that are no letter with an accent for Unicode, and are one for a person who types; the vowel signs of Arabic go
-const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g;
+const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g, PLAIN = /^[\0-\x7f]*$/;
 /** A text in small letters with no accents, and for each letter of it the place in the text that it comes from. `tight`: with no space and no hyphen, so "maegeri" finds "Mae geri". */
 function fold(text, tight = false) {
   let out = ''; const from = [];
   let at = 0;
+  // most texts have no letter that needs more than this
+  if (PLAIN.test(text)) { for (const letter of String(text)) { if (!tight || !GAP.test(letter)) { out += letter; from.push(at); } at++; } return { out: out.toLowerCase(), from }; }
   for (const letter of String(text)) {
     if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(SIGNS, '').toLowerCase().replace(/[ßøłđıςæœ]/g, x => ALIKE[x])) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
     at += letter.length;
@@ -4625,7 +4630,10 @@ function fill(part, { groups = [], terms, lang, termLang, readingLang, by, text,
     const el = make('div', { term: id }, make('dt', {}, make('span', { word: '' })), t.reading ? make('dd', { reading: '' }) : '', make('dd', { meaning: '' })), dt = el.querySelector('[data-word]'), reading = el.querySelector('[data-reading]');
     if (t.lang ?? termLang) dt.lang = t.lang ?? termLang;
     if (reading && readingLang) reading.lang = readingLang;
-    return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm: el.querySelector('[data-meaning]'), key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
+    // the words are there at once, only the marks can come later
+    const dm = el.querySelector('[data-meaning]');
+    dt.textContent = t.term; dm.textContent = t.meaning ?? ''; if (reading) reading.textContent = t.reading;
+    return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm, key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
   });
   const base = new Intl.Collator(w.lang || undefined, { sensitivity: 'base' });
   for (const r of w.rows) r.letter = letterOf(r.key, w.lang, base);
@@ -4681,11 +4689,12 @@ function list(w) {
   none.hidden = true;
   named(w.part, 'list').replaceChildren(...w.sections.map(s => s.el), none);
 }
-/** The marks of the first terms at once, the others a moment later: a mark has the width of its word, so nothing moves. */
+/** The marks of the first terms at once, the others after the frame that shows the list, some in each frame: before it they would only hold it up. A mark has the width of its word, so nothing moves. */
 function marks(w, rows, own) {
-  clearTimeout(w.rest);
+  w.rest = rows;
   for (const r of rows.splice(0, FIRST)) { mark(r.dt, r.term, own, true); if (r.dr) mark(r.dr, r.reading, own, true); mark(r.dm, r.meaning, own); }
-  if (rows.length) w.rest = setTimeout(() => { if (books.get(w.part) === w) marks(w, rows, own); });
+  // rows are of one search: a newer one has its own, and these stop
+  if (rows.length) requestAnimationFrame(() => setTimeout(() => { if (books.get(w.part) === w && w.rest === rows) marks(w, rows, own); }));
 }
 /** The list in line with a search. */
 function look(w, text) {

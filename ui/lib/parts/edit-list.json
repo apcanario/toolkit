@@ -9,5 +9,5 @@
   "sets": ["aria-disabled on up of the first row and down of the last: they keep the focus", "the order of the rows, and takes a removed one out", "the value of the field of a new row: empty, when the app has the words"],
   "controlled": "the app draws the rows and aria-disabled; the library sends partchange, and empties the field of a new row",
   "front_draws": ["the row at rest", "a button at its end, which keeps the focus", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
-  "library_never": ["makes a row: the app draws the one that was added, after `add`", "keeps the list", "asks before it removes", "shows the way back: the app has its own message, and calls undo()", "moves a row with a drag"]
+  "library_never": ["makes a row: the app draws the one that was added, after `add`", "keeps the list", "asks before it removes", "shows the way back: the app has its own message, and calls undo()", "moves a row with a drag", "takes a press for another control than the one on which it began, also when the app draws the list again under the finger"]
 }

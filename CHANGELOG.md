@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-25 — Step TRAIN-6: a note does not take the tap of a finger that is down beside it (no version)
+- **Toast:** a note that slides in under a finger, or under a mouse button, took the end of its tap, so the button under it heard nothing. Now the note lets such a finger through until its click (`pointer-events` on the note, at the most 0.4 s after the finger goes up). A look needs no change. An app takes `toast.js` again. With `data-controlled` the app shows the note itself, and nothing is different.
+- **Documentation:** no "ResizeObserver loop" in Safari when the style sheet of an example comes late. `ui/docs/try.js` measured inside the callback, and there the measure itself gives the example its height. It was so since DS-3. The portfolio takes the documentation again.
+- The comments at the head of `toast`, `slider`, `field`, `checkbox`, `table` and `search` are shorter, for the contracts say the same: the page of a standard part weighs 89.47 kB.
+
+## 2026-12-25 — Step DOCS-FIX: faults that the documentation and the showcase found (no version)
+- **Picked card and trail reader:** a finger on them scrolls the page, at once when they have nothing to scroll, else at the end of their own text. `overscroll-behavior: contain` held the page.
+- **Filter rail:** the open list closes when its rail has left the window or the box that scrolls round it. Before, it stayed and covered the page.
+- **Edit list:** a press counts for the control on which it began, or for none. When an app drew the list again while a finger was down on Add, the tap landed on the cross of a row and removed it (found by ram). The same with a mouse, and with a held key when the focus moves on.
+- **Find all:** the cross that empties the field has the form, the place and the ink of the look, and a target of 44 px, in all looks; `--find-cross` gives it another ink. In high contrast it is still seen.
+- **Sheet:** no error in a browser that knows the dialog and not `:modal` or `checkVisibility()`. The contract says that the opener gets `aria-haspopup` also with `data-controlled`.
+- **Looks:** scifi, the number of the slider keeps off its name in a low tile (it is up to 20 px smaller there). minimal, rcl, portfolio: the frame of the focus stands outside a search field, and not through the lens and the words.
+- **Switchboard:** esc by day on a dark device comes in its light and does not fade to it for two seconds; the sign of a date is dark by day; Search counts what it finds; the card says "1 thing near it".
+- **Documentation:** Install names all 26 parts and 30 instruments, says fantasy and scifi as they are drawn now, and that a tap is heard by `partchange` or `onClick`, never by both. The guides of disclosure and choice say what to take in React, and when a filter needs `data-many`.
+- The table of browsers is built again with the same data (8.1.14), for the new CSS had words that it did not know. No least version changes. `ui/docs/browsers.mjs` knows `targetTouches` now, which came with LIB-SWIPE and stopped the build.
+
+## 2026-12-25 — Step EN6: the storage engine gets what ram changed in its copy (no version)
+Backlog item 33 of ram has the list. No name and no argument has changed: `interface` stays 1, and no stored data changes its form.
+- **An open that was given up closes its connection** when it comes after all. Before, nobody had that connection, and it blocked the next version.
+- **An open behind the blocked upgrade of another tab fails after 4 seconds**, when it wants a later version than the stored one. Before, it waited until the old tab closed, with no message. An open of the stored version still waits.
+- **`run` fails with the reason of the browser** (`QuotaExceededError`, `ConstraintError`), not with "transaction aborted" or the `AbortError` that came of it.
+- The interface file says that an app must let go in `db.onversionchange`, or a later version is blocked. The engine does not do it: ram does it in its own store.
+- **When an app takes the new version**, three things are different without a change in the app:
+  - An open that needs an upgrade fails with "database blocked by another tab" when that upgrade has not begun after about 4 seconds, also when nothing is blocked: another tab has a long upgrade, or lets go only after a long write, or the browser is slow. Before, it waited and then opened. The browser says the same in all these cases, so the engine cannot tell them apart. An upgrade that has begun may take as long as it takes.
+  - The name and the message of an error from `run` can be another one. An app that reads "transaction aborted" there must look.
+  - When the app stops the error of a request with `preventDefault()`, `run` succeeds, for the browser writes the rest. Before, `run` failed, and the rest was written all the same.
+- Two new tests and three new lines in two old ones; `docs/plans/en6/faults.mjs`: eleven planted faults, each found for its reason. `docs/plans/en6/browser.mjs`: tabs, what is only slow, and the reasons in a real Chromium.
+- The template has the new file (`template/carry.py`). `docs/plans/en6/ram.patch`: how ram takes the engine with the lock.
+
 ## 2026-12-24 — Step LIB-SWIPE: a swipe scrolls the page, and each name on the sphere can be read (no version)
 - **Radar and bloom: `data-swipe="page"`, for a page that scrolls.** A swipe that begins on the part scrolls the page, and a tap acts when the finger goes up. The browser says what is a tap, so two fingers, and the finger that stops a page that still runs, do nothing. **Without it nothing changes:** `docs/plans/lib-swipe/equal.mjs` plays the same real input to the files from before and to these, and the logs are equal (180 steps, 165 events). The live parts and the examples of the documentation use it. rdr takes the two files again and needs no change of its own.
 - **The thread** gives a swipe on to the page at its first and its last year. It did so in Chromium before; now a test and a planted fault hold it.
@@ -26,6 +55,13 @@
 - Picture dictionary: the large view asks the large picture for its form when the small one is not loaded yet.
 - wado by night has a light line in what is on, in the four parts of a book. The starter draws the twelve tiles of "Form".
 - `ui/docs/`: the table of access has a line for each of the 20 new parts, the table of browsers is built again.
+
+## 2026-12-25 — Step CPU-6X: the search of the glossary is quick in Safari (no version)
+- **500 terms, WebKitGTK, no brake, one machine: the slowest search takes 93 to 168 ms, before 915 to 1,817** (the slowest of each round of nine, six rounds). A rule in `glossary.css` had `:has(… [hidden])` on the whole part, so WebKit looked through the list again for each term that a search hides or shows. The `:has()` stands on the order alone now, with the same weight, so a look needs no change.
+- **In Chromium the gain is small:** at CPU 6x the nine searches take 1 to 29 % less on a quiet machine, the slowest about 220 ms as before; most of it is the layout of 500 rows. The marks of the terms after the first 60 come after the frame that shows the list, and a text with plain letters is folded with no Unicode work (`finder.js`, so the picture dictionary too).
+- **All terms have their words as soon as the data are there.** Before, those after the first 60 stood empty for some frames, and a term that the app showed went down as they came (144 px at 500 terms).
+- `facets.js`: one number format for each filling, not one for each choice at each tap.
+- **The two tests "CPU 6x" measure the part and less of the machine:** the middle of three rounds, and in Chromium the correction of the swap test (`swap-judge.ts`), 1.5 times at the most. The limits are the same, 200 and 400 ms, and the middle of the first round, with a cold page, has 400. In WebKit there is no brake and no correction, and the line in the log says so.
 
 ## 2026-12-25 — Step GATE-5: WebKit at night, and the longest jobs of the check are cut (no version)
 - **WebKit runs each night on `main` (02:17 UTC) and by hand, no longer on each change:** `.github/workflows/webkit-nightly.yml`. No test is changed or taken out: 1,437 at night, 1,435 before. The two more, "300 cards and 8 groups" and "500 terms on a phone, CPU 6x", ran in no job. A fault that only Safari has is seen the next morning; a red night stands in the list of runs and nowhere else.

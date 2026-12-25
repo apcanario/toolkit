@@ -5,7 +5,7 @@
   "states": { "closed": ":not([open])", "open": ":modal", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete" },
   "events": { "cancel": "native: Escape and a tap on the scrim; the app can refuse", "close": "native" },
   "sets": ["aria-labelledby", "aria-haspopup on the opener", "closedby"],
-  "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside",
+  "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside. It still writes one thing outside the sheet: aria-haspopup on the opener",
   "front_draws": ["the open sheet and its ::backdrop", "the close control", "a focus mark with 3:1 against the ground", "a body that scrolls at 390 by 600 px"],
   "browser": {
     "focus": "showModal() moves the focus: to the element with `autofocus`, or the first that can take it, or the dialog itself. A tap in the sheet that hits no control gives the focus to the dialog: a front end that wants no ring round it says so",

@@ -804,3 +804,40 @@ test('axe finds no fault in the group, in any look and mode', async ({ page }) =
     }
   }
 });
+
+test('the frame of the focus on a search stands clear of its lens and its words, in each look', async ({ page }) => {
+  test.slow();
+  const bad: string[] = [];
+  for (const look of LOOKS) {
+    await page.goto(`${FILE}?theme=${look}`); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
+    for (const [host, part] of [['form', 'search'], ['played', 'glossary'], ['played', 'picture-dictionary'], ['played', 'find-all']]) {
+      const input = page.locator(`#${host} [data-part="${part}"] input[type="search"]`).first();
+      await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
+      if (host === 'played') await expect(page.locator(`#played [data-cell="${part}"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, part));
+      await page.keyboard.press('Shift'); // the next focus is that of a key
+      await input.focus();
+      const m = await input.evaluate((e: HTMLInputElement) => {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect(), lens = e.parentElement!.querySelector('[data-lens], .p-lens')?.getBoundingClientRect();
+        const words = parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft);
+        return { first: Math.min(words, lens?.width ? lens.left - r.left : Infinity), frame: s.outlineStyle === 'none' || s.outlineColor === 'rgba(0, 0, 0, 0)' ? -Infinity : -parseFloat(s.outlineOffset) };
+      });
+      if (m.first - m.frame < 2) bad.push(`${look}, ${part}: the frame ends at ${m.frame} px, and the first thing is at ${m.first} px`);
+    }
+  }
+  expect(bad).toEqual([]);
+});
+
+test('the cross of find-all takes a tap 40 px from the end of the field, in each look', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'the browser has its own place for it elsewhere');
+  const input = page.locator('#played [data-part="find-all"] input'), bad: string[] = [];
+  for (const look of LOOKS) {
+    await page.goto(`${FILE}?theme=${look}`); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
+    await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
+    await expect(page.locator(`#played [data-cell="find-all"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, 'find-all'));
+    await input.fill('ma');
+    const b = (await input.boundingBox())!;
+    await page.mouse.click(b.x + b.width - 40, b.y + b.height / 2);
+    if (await input.inputValue()) bad.push(look);
+  }
+  expect(bad).toEqual([]);
+});

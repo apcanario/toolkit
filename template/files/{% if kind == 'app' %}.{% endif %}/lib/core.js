@@ -68,7 +68,7 @@ export function noThrow(part, what, side = false) {
     const { target } = e, held = placesAt(target);
     for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
     part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    // an app can draw the part anew under a finger, but the finger still belongs to the element it came down on, now out of the page: so that one listens too
     if (target === part) return;
     target.addEventListener('touchmove', move, OWN);
     for (const end of ENDS) target.addEventListener(end, leave, { passive: true });

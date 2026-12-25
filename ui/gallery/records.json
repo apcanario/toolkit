@@ -3,8 +3,8 @@
  "parts": 20,
  "libraries": 1,
  "library": {
-  "lines": 496,
-  "kB": 31.6
+  "lines": 505,
+  "kB": 32.1
  },
  "fronts": {
   "esc": {
@@ -44,7 +44,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 62.9,
+   "kB": 63.0,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -56,7 +56,7 @@
    "fonts_kB": 25.3
   },
   "scifi": {
-   "kB": 88.3,
+   "kB": 88.4,
    "fonts_kB": 32.4
   },
   "eightbit": {
@@ -69,13 +69,13 @@
   }
  },
  "swap": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "cpu": 6,
   "width": 390,
-  "runs": 98,
-  "looks": 14,
-  "median": 157,
-  "worst": 309,
+  "runs": 105,
+  "looks": 15,
+  "median": 129,
+  "worst": 318,
   "limit": 200
  }
 }

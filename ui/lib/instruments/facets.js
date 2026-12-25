@@ -77,7 +77,7 @@ export function fill(part, { groups: given, items, state: first, words = {}, cou
   const groups = given.map(g => ({ ...g, id: String(g.id), choices: g.choices?.map(c => ({ ...c, id: String(c.id) })) }));
   const was = worlds.get(part), w = { part, groups, words: { ...WORDS, ...words }, items: items?.map(item => ({ id: item.id, has: groups.map(g => [...new Set(listOf(item.in?.[g.id]).map(String))]), text: plain([item.text ?? '', item.name ?? ''].join(' ')) })), wide: was?.wide ?? false, late: 0, given: !!first };
   clearTimeout(was?.late);
-  w.rule = new Intl.PluralRules(w.words.lang);
+  w.rule = new Intl.PluralRules(w.words.lang); w.number = new Intl.NumberFormat(w.words.lang);
   w.state = clean(groups, first ?? was?.state);
   Object.assign(w, w.items ? counted(w, w.state) : { counts: counts ?? {}, left, all });
   worlds.set(part, w);
@@ -97,7 +97,7 @@ export function fill(part, { groups: given, items, state: first, words = {}, cou
   })), ([group, value]) => { const own = boxOf(w, group); return own?.querySelector('input') ?? [...own?.querySelectorAll('[data-el="item"]') ?? []].find(b => b.value === value) ?? own?.querySelector('summary'); });
   paint(w, true);
 }
-const plural = (w, forms, n, by = {}) => said(forms[n ? w.rule.select(n) : 'zero'] ?? forms.other, { n: new Intl.NumberFormat(w.words.lang).format(n), ...by });
+const plural = (w, forms, n, by = {}) => said(forms[n ? w.rule.select(n) : 'zero'] ?? forms.other, { n: w.number.format(n), ...by });
 const nameOf = (w, g, id) => g.choices.find(c => String(c.id) === id).name;
 const boxOf = (w, id) => named(w.part, 'groups').querySelector(`[data-group="${CSS.escape(id)}"]`);
 const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
@@ -114,7 +114,7 @@ function paint(w, field = false) {
       const n = w.counts[g.id]?.[b.value], chosen = b.value ? own.includes(b.value) : !own.length, none = n === 0 && !chosen && !!b.value, name = b.firstElementChild.textContent;
       set(b, g.one ? 'aria-checked' : 'aria-pressed', chosen);
       if (none) set(b, 'aria-disabled', true); else if (b.hasAttribute('aria-disabled')) b.removeAttribute('aria-disabled');
-      say(b.lastElementChild, n === undefined ? '' : new Intl.NumberFormat(words.lang).format(n));
+      say(b.lastElementChild, n === undefined ? '' : w.number.format(n));
       set(b, 'aria-label', n === undefined ? name : said(none ? words.empty : words.item, { name, n }));
     }
   }
@@ -122,7 +122,7 @@ function paint(w, field = false) {
   const { left } = w, waits = left === undefined, line = named(part, 'left'), close = named(part, 'close'), opener = named(part, 'opener'), clear = named(part, 'clear');
   part.toggleAttribute('data-none', left === 0);
   if (waits) set(line, 'aria-busy', true); else line.removeAttribute('aria-busy');
-  say(line, waits ? words.count : w.all === 0 ? words.blank : left ? plural(w, words.left, left, { all: new Intl.NumberFormat(words.lang).format(w.all ?? left) }) : words.none);
+  say(line, waits ? words.count : w.all === 0 ? words.blank : left ? plural(w, words.left, left, { all: w.number.format(w.all ?? left) }) : words.none);
   if (close) say(close, waits ? words.count : plural(w, words.see, left));
   // while the sheet is open a screen reader hears nothing of what is outside it
   say(named(part, 'told'), line.textContent);

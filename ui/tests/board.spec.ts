@@ -489,13 +489,19 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
   await page.keyboard.press('Escape');
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.goto(`${FILE}?part=toast`);
-  // The next tap comes when the note of the one before is there, as from a person. With three taps in one go the last one did nothing now and then
-  // (three runs of WebKit on GitHub). Why is not known: about 1,900 runs there to find it did not show it. If it happens again, the message says which tap, and which events came
-  await page.evaluate(() => { const came: string[] = (window as any).came = []; for (const type of ['pointerdown', 'pointerup', 'click']) addEventListener(type, e => came.push(`${type} on ${(e.composedPath()[0] as Element).getAttribute?.('data-el')}`), true); });
+  // In WebKit on GitHub the third tap did nothing now and then: down on the button, up on a note that was on its way (run 51729444048). The note lets such a finger through now (toast.js, and its
+  // test in lib-parts.spec.ts). How a note comes over this button in a window of 720 px is not known: if it is red again, the message says where all were
+  await page.evaluate(() => {
+    const came: string[] = (window as any).came = [], at = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(' '); };
+    for (const type of ['pointerdown', 'pointerup', 'click']) addEventListener(type, e => {
+      const { clientX, clientY } = e as MouseEvent, notes = [...document.querySelectorAll('.one')].flatMap((one, i) => { const note = one.shadowRoot!.querySelector('[data-el="note"]')!; return getComputedStyle(note).display === 'none' ? [] : [`note ${i + 1} ${at(note)}`]; });
+      came.push(`${type} on ${(e.composedPath()[0] as Element).getAttribute?.('data-el')} at ${clientX} ${clientY}, scrolled ${scrollY}, ${notes.join(', ') || 'no note'}`);
+    }, true);
+  });
   const open = () => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length));
   for (const i of [0, 1, 2]) {
     await page.locator('#compare-list [data-toasts]').nth(i).click();
-    await expect.poll(open, `the note of look ${i + 1} is open, and no other`).toEqual(LOOKS.map((_, n) => +(n === i))).catch(async e => { throw new Error(`${e.message}\nwhat came: ${(await page.evaluate(() => (window as any).came)).join(', ')}`); });
+    await expect.poll(open, `the note of look ${i + 1} is open, and no other`).toEqual(LOOKS.map((_, n) => +(n === i))).catch(async e => { throw new Error(`${e.message}\nwhat came:\n${(await page.evaluate(() => (window as any).came)).join('\n')}`); });
   }
 });
 
@@ -518,4 +524,20 @@ test('axe finds no fault in the view of a part, on the page of a look, and with 
   }
   await page.goto(`${SITE}${second}/`);
   expect(await axe(page), 'the page of a look').toEqual([]);
+});
+
+test('files: a look that was asked for in its other mode is there in it from the first frame, with no fade', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => { const seen: string[] = (window as any).seen = []; const look = () => { const h = document.getElementById('grid'); if (h?.dataset.mode === 'light') { const c = getComputedStyle(h).getPropertyValue('--b1'); if (seen.at(-1) !== c) seen.push(c); } requestAnimationFrame(look); }; look(); });
+  await page.goto(`${SITE}?theme=esc&mode=light`);
+  await expect(page.locator('#grid')).toHaveAttribute('data-mode', 'light');
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => (window as any).seen)).toHaveLength(1);
+});
+
+test('the card of a point with one near thing says "1 thing", in the garden and in the kitchen', async () => {
+  const { beds, kitchen, cardOf } = await import('../gallery/board_data.js' as string);
+  const lines = [beds(), kitchen()].flatMap(world => world.points.map((p: { id: string }) => cardOf(world, p.id).line as string));
+  expect(lines.filter(l => / 1 thing near/.test(l)).length).toBeGreaterThan(0);
+  expect(lines.filter(l => / 1 things| [^1]\d* thing /.test(l))).toEqual([]);
 });

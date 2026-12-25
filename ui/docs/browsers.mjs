@@ -52,7 +52,7 @@ export const SCRIPTS = [
   ['modules', 'javascript.statements.import', /^import /m], ['??=', 'javascript.operators.nullish_coalescing_assignment', /\?\?=/], ['at()', 'javascript.builtins.Array.at', /\.at\(/],
   ['pointer events', 'api.Element.setPointerCapture', /setPointerCapture/], ['getCoalescedEvents()', 'api.PointerEvent.getCoalescedEvents', /getCoalescedEvents/],
   ['CloseWatcher', 'api.CloseWatcher', /CloseWatcher/], ['its end', 'api.CloseWatcher.destroy', /watch\??\.destroy\(/],
-  ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['touch events', 'api.TouchEvent.changedTouches', /changedTouches/], ['the fingers that are down', 'api.TouchEvent.touches', /\.touches\b/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
+  ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['touch events', 'api.TouchEvent.changedTouches', /changedTouches/], ['the fingers that are down', 'api.TouchEvent.touches', /\.touches\b/], ['the fingers on the part', 'api.TouchEvent.targetTouches', /targetTouches/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
 ];
 
 // names of the library that a browser has for another thing

@@ -1,5 +1,4 @@
-// Checkbox: native inputs in native labels. The library adds the one that leads the others (data-all): it is on when all are on, and `indeterminate`,
-// which has no attribute, when some are. A tap on it turns each one that is not off. A set with no leader needs no code.
+// Checkbox: native inputs in native labels. The library adds the one that leads the others (data-all). A set with no leader needs no code.
 import { all, define, isControlled, partOf, send } from './core.js';
 
 const LEADER = '[data-el="box"][data-all]';

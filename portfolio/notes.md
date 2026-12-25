@@ -349,3 +349,33 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** marks under a name in each picture of the garden at 390 px: 5.4 to 8 before, 0 now, with 8 names in both (1800 pictures, four looks). The old and the new files of radar and bloom without the option: 1403 lines of log, equal (`docs/plans/lib-swipe/equal.mjs`). Taps after a quick stroke in parts that the app draws: 0 of 8 before, 8 of 8 now.
 - **Went wrong:** the first form of the names let the name of what is chosen stand up to 79 px away, and in 29 of 54 choices it was nearer to another mark; a reviewer who did not build it saw that, and that it blinked up to three times on its way. The same reviewer found the days of the thread broken on the documentation, which no test had looked at. A test of the sphere was red by chance for days: it stroked a ball that was never drawn, and the browser went back a page.
 - **Picture:** `docs/plans/lib-swipe/names.jpg`
+
+## 2026-12-25
+
+### EN6: the storage engine learns from the app that it came from
+- **Changed:** `engines/storage/` has the four changes that ram made in its own copy: a connection that nobody has is closed, a third tab gets its message, and an error has the reason of the browser. No change in `ui/`.
+- **Decision:** the code of ram comes in as it is, but for one line that the strict type check refused. Lost: a longer time before the message for a third tab; a person would look at an empty page for that long.
+- **Numbers:** eleven planted faults, each found for its reason (`docs/plans/en6/faults.mjs`). In a real Chromium seven of twelve questions have another answer than on the old file (`docs/plans/en6/browser.mjs`). ram on the new file: 31 scenes of its data equal, 25 planted faults found (`docs/plans/en6/ram.patch`).
+- **Went wrong:** the real browser showed a price that the list of ram did not name: an open that is only slow to begin its upgrade, more than 4 seconds, now gets the message of a blocked one. A fresh reader found two more ways to it than the maker had named. The browser says the same in all cases. It is named in the interface file and not repaired.
+- **Picture:** none: an engine has no look.
+
+### CPU-6X: a search in 500 terms, in Safari
+- **Changed:** one rule of the glossary for the strip of letters, when the marks come, how a plain text is folded, one number format in the full filter; the two speed tests of these parts.
+- **Decision:** the cause goes, the limit stays. Lost: `content-visibility` on the sections, which would spare layout too, but then the browser guesses the height of what nobody saw yet, and a jump to a group must land on its name.
+- **Numbers:** the first night of WebKit on GitHub had 443 ms with no brake on the processor (limit 400). In WebKitGTK the turn from hidden to shown took 940 of about 1,000 ms, and 1 ms with the rule away. Slowest search of a round: 915 to 1,817 ms before, 93 to 168 after. Chromium at CPU 6x: about 220 ms before and after, the others 6 to 29 % less. Old and new give the same 60,000 folded texts and the same place and style of 4,404 elements.
+- **Went wrong:** the test had looked like noise, for it was red on slow machines and green on others. The same search with the same code took 529, 241 and 237 ms in Chromium within minutes, so there the time was half the machine; in WebKit it was the part. A first version of the test was red when the machine was too slow to judge, also with good times: now the correction only has a most. A first number for Chromium, half the time, was noise too, and a quiet machine took it back. A fresh reviewer found that the terms after the first 60 had no words at all until their marks came, and that the first version of this change made that longer: the words are there at once now.
+- **Picture:** none, nothing on the screen is different.
+
+### DOCS-FIX: faults that only a second site finds
+- **Changed:** 12 repairs in parts, looks and the board, and the words of Install and three guides. The list came from the workers who put the library into the portfolio and into a handbook.
+- **Decision:** the card lets the page go on when it has nothing to scroll. Lost: to hold the page only when the card has more than its room, for that needs a script. The list of the filter rail closes when its rail is gone, and the browser says when that is (`IntersectionObserver`). Lost: a comparison with the window, which does not see a box that scrolls.
+- **Numbers:** 18 new tests; 16 are red on f5986194. The one for the row of the filter rail guards a repair of LIB-SWIPE and is red with the rule from before it; the one for high contrast guards the new cross. esc by day faded for 2.2 s on a dark device, now 0. The first form of the test for the frames found 1 of 9 places, for the tiles still had an earlier look; now it opens a page for each look and finds all 9.
+- **Went wrong:** the first cross was not there in high contrast, was 14 px to tap in rstr and tube, and the first repair of the sheet left `checkVisibility()`, which the same old browsers do not know. A reviewer who did not build it found all three.
+- **Picture:** `docs/plans/docs-fix/1280.jpg`, `docs/plans/docs-fix/390.jpg`
+
+### TRAIN-6: a note that took a tap
+- **Changed:** `ui/lib/toast.js`: a finger that is down beside an open note goes through it until its click.
+- **Decision:** the note is left out for that one tap. Lost: a test that waits until the note stands still, for a person does not wait; and a note that takes no finger while it slides, for a finger can go down in the slide and up after it.
+- **Numbers:** in a window 340 px high the tap was lost each time, with a mouse and with a touch; now it is heard. The page of a standard part: 89.47 kB, limit 89.5.
+- **Went wrong:** a test in WebKit was red now and then for days and was taken for chance. Only when its message named the events did it say what happened. How the note came over that button in a high window is still not known. A second one, "ResizeObserver loop" in the documentation, was in `main` since the site was made; a sheet that comes late on purpose shows it each time. The first recorder for it measured inside the callback too, and so made the fault that it looked for.
+- **Picture:** none, nothing on the screen is different.

@@ -36,7 +36,10 @@ export function fill(part, { groups = [], terms, lang, termLang, readingLang, by
     const el = make('div', { term: id }, make('dt', {}, make('span', { word: '' })), t.reading ? make('dd', { reading: '' }) : '', make('dd', { meaning: '' })), dt = el.querySelector('[data-word]'), reading = el.querySelector('[data-reading]');
     if (t.lang ?? termLang) dt.lang = t.lang ?? termLang;
     if (reading && readingLang) reading.lang = readingLang;
-    return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm: el.querySelector('[data-meaning]'), key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
+    // the words are there at once, only the marks can come later
+    const dm = el.querySelector('[data-meaning]');
+    dt.textContent = t.term; dm.textContent = t.meaning ?? ''; if (reading) reading.textContent = t.reading;
+    return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm, key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
   });
   const base = new Intl.Collator(w.lang || undefined, { sensitivity: 'base' });
   for (const r of w.rows) r.letter = letterOf(r.key, w.lang, base);
@@ -92,11 +95,12 @@ function list(w) {
   none.hidden = true;
   named(w.part, 'list').replaceChildren(...w.sections.map(s => s.el), none);
 }
-/** The marks of the first terms at once, the others a moment later: a mark has the width of its word, so nothing moves. */
+/** The marks of the first terms at once, the others after the frame that shows the list, some in each frame: before it they would only hold it up. A mark has the width of its word, so nothing moves. */
 function marks(w, rows, own) {
-  clearTimeout(w.rest);
+  w.rest = rows;
   for (const r of rows.splice(0, FIRST)) { mark(r.dt, r.term, own, true); if (r.dr) mark(r.dr, r.reading, own, true); mark(r.dm, r.meaning, own); }
-  if (rows.length) w.rest = setTimeout(() => { if (books.get(w.part) === w) marks(w, rows, own); });
+  // rows are of one search: a newer one has its own, and these stop
+  if (rows.length) requestAnimationFrame(() => setTimeout(() => { if (books.get(w.part) === w && w.rest === rows) marks(w, rows, own); }));
 }
 /** The list in line with a search. */
 function look(w, text) {

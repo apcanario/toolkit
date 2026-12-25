@@ -87,6 +87,13 @@ export function commit(part) { for (const row of rowsOf(part)) { const name = na
 /** Tells the library that the app wrote `text` in the name of a row itself. */
 export const wrote = (row, text) => { const name = named(row, 'name'); if (name) { name.value = text; saved.set(name, text); } };
 
+// A press counts for the control on which it began, or for none. When the app draws the list again under a finger, or a held key goes on in the next row, the browser gives the click to what is there then.
+const BUTTON = '[data-el="up"], [data-el="down"], [data-el="remove"], [data-el="add"]';
+let hand = null, key = null; // what the last press began on: null when nobody pressed, as with a click from code or from a screen reader
+let lifted = -Infinity; // ms: when a finger went up. Some browsers send the press of a mouse right after it, where the finger was: that is no new press
+/** A control by what it is and by its row, so the same one that was drawn anew is the same. */
+const controlOf = target => { const button = target.closest?.(BUTTON); return button ? `${button.dataset.el} ${rowOf(button)?.dataset.value ?? ''}` : ''; };
+
 define(PART, {
   sync(part) {
     for (const row of rowsOf(part)) { const name = named(row, 'name'); if (name && !saved.has(name)) saved.set(name, name.value); }
@@ -94,15 +101,20 @@ define(PART, {
   },
   on: {
     change(e) { const part = partOf(e, PART); if (part && e.target.matches(NAME)) rename(part, e.target); },
+    pointerdown(e) { if (e.pointerType === 'mouse' && e.timeStamp - lifted < 50) return; hand = controlOf(e.target); key = null; },
+    pointerup(e) { if (e.pointerType === 'touch') lifted = e.timeStamp; },
+    keyup(e) { if (e.key === 'Enter' || e.key === ' ') setTimeout(() => { key = null; }); }, // the click of the space bar comes after this
     keydown(e) {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) key = controlOf(e.target);
       const part = partOf(e, PART);
       if (!part || e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
       if (e.target.matches('[data-el="field"]')) { e.preventDefault(); add(part); }
       else if (e.target.matches(NAME)) rename(part, e.target);
     },
     click(e) {
-      const part = partOf(e, PART), button = part && e.target.closest('[data-el="up"], [data-el="down"], [data-el="remove"], [data-el="add"]');
-      if (!button || isOff(button)) return;
+      const part = partOf(e, PART), button = part && e.target.closest(BUTTON), began = e.detail ? hand : key;
+      if (e.detail) hand = null;
+      if (!button || isOff(button) || began !== null && began !== controlOf(button)) return;
       const { el } = button.dataset;
       if (el === 'add') add(part); else if (el === 'remove') remove(part, rowOf(button), 'tap'); else move(part, rowOf(button), el === 'up' ? -1 : 1);
     },

@@ -22,6 +22,7 @@
     "a native details with a summary as its first child, and one element for the body",
     "open, on one that is open at the start",
     "the same name on all of a group, when one closes the other",
+    "in an app that draws its own state (React, Preact): a native details with open and onToggle, or a button with aria-expanded, and no data-part. With data-controlled a tap opens nothing until the listener of partchange sets open",
     "when the body must load: do it in the listener of partchange, which comes before it opens",
     "when the look folds the body with a script: e.detail.until, a promise that ends with the motion"
   ],
