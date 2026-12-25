@@ -1,4 +1,6 @@
-// In the page of an example, when it stands in a page of the site: it says how high it is, and where it wants to go.
+// In the page of an example. What it stores has a name of its own: the site round it can have a key "theme" too.
+for (const way of ['getItem', 'setItem', 'removeItem']) { const own = Storage.prototype[way]; Storage.prototype[way] = function (key, ...more) { return own.call(this, `example: ${key}`, ...more); }; }
+// When it stands in a page of the site: it says how high it is, and where it wants to go.
 if (parent !== self) {
   const tell = example => parent.postMessage({ example }, '*');
   let high = 0;

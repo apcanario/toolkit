@@ -335,6 +335,23 @@ for (const scheme of ['light', 'dark'] as const) test(`axe finds nothing, ${sche
   expect(await axe(page), 'the search').toEqual([]);
 });
 
+// ---- an example is a guest in the page ----
+test('an example keeps what it stores under names of its own, in the page of its part and alone', async ({ page }) => {
+  await page.goto(SITE); await page.evaluate(() => { localStorage.clear(); for (const key of ['theme', 'last', 'text']) localStorage.setItem(key, 'of the site'); });
+  const of = () => page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+  for (const [file, use, seen] of [
+    ['theme.kept', async () => page.locator('#mode').click(), async () => page.locator('html').getAttribute('data-theme')],
+    ['continue.course', async () => page.getByRole('link', { name: '2 The river' }).first().click(), async () => page.locator('[data-el="words"]').textContent()],
+    ['reader.three-steps', async () => page.getByRole('link', { name: 'Next: the river' }).click(), async () => page.locator('[data-el="number"]').first().textContent()],
+  ] as const) {
+    await page.goto(`${SITE}try/${file}.html`); await use(); await expect.poll(async () => Object.keys(await of()).length, file).toBeGreaterThan(3);
+    const now = await seen(), kept = await of();
+    expect([kept.theme, kept.last, kept.text], file).toEqual(['of the site', 'of the site', 'of the site']);
+    await page.goto(`${SITE}try/${file}.html`); await expect.poll(seen, `${file}: it finds its own again`).toBe(now);
+    await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (!['theme', 'last', 'text'].includes(key)) delete localStorage[key]; });
+  }
+});
+
 // ---- what it costs ---------------------------------------------------------------------------------------------------------------------------
 test('the weight of a page before a person scrolls', async ({ page }) => {
   const kB = async (path: string) => {
