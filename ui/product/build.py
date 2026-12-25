@@ -43,7 +43,7 @@ ALL_LOOKS = (
 )
 TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".txt", ""}
 # what must be in no file that goes out: (what it is, how it looks)
-NEVER = (("an address of a mail", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
+NEVER = (("an address of a mail", re.compile(r"(?<=[\w+-])@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
          ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|npm_\w{30,}|xox[a-z]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+|\b[A-Z]:\\+Users\\+\w+")), ("a repo that is not public", re.compile(r"personal-assistant-vault")))
 
 
