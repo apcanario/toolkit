@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/lib-learn/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -172,9 +173,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await open(page, `<div id="bar" style="position: fixed; inset: 0 0 auto; height: 60px"></div><nav data-part="contents" data-follow data-under="bar" data-current="location"><a data-el="link" href="#one">One</a><a data-el="link" href="#caf%C3%A9">Two</a></nav><div id="pane" style="position: absolute; top: 0; height: 200px; overflow: auto"></div>`, shadow);
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('#pane').evaluate((e, y) => { e.scrollTop = y; }, y);
     await page.evaluate(() => { (window as any).one('#pane').innerHTML = '<h3 id="one" style="margin: 0; height: 300px">One</h3><h3 id="café" style="margin: 0; height: 600px">Two</h3>'; });
-    await to(190); await page.waitForTimeout(50); expect(await now(), '110 px from the top: under the bar and 40 px more').toEqual(['location', null]);
+    await to(190); await drawnAfter(page, 50); expect(await now(), '110 px from the top: under the bar and 40 px more').toEqual(['location', null]);
     await to(210); await expect.poll(now).toEqual([null, 'location']);
-    await page.evaluate(() => { (window as any).one('nav').dataset.controlled = ''; }); await to(0); await page.waitForTimeout(50); expect(await now()).toEqual([null, 'location']);
+    await page.evaluate(() => { (window as any).one('nav').dataset.controlled = ''; }); await to(0); await drawnAfter(page, 50); expect(await now()).toEqual([null, 'location']);
   });
 
   test('continue: a place, no place, and a place again', async ({ page }) => {
@@ -201,7 +202,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await open(page, `<div style="width: 300px">${bare('wide')}</div>`, shadow, 'ol { width: 700px }'); await expect(page.locator('[data-el="cue"]')).toBeVisible();
     await page.emulateMedia({ media: 'print' }); await expect(page.locator('[data-el="cue"]')).toBeHidden(); await expect(page.locator('[data-part="wide"]')).toHaveCSS('overflow-x', 'visible');
     await page.unrouteAll(); await open(page, `<div style="width: 300px">${bare('wide').replace('data-part="wide"', 'data-part="wide" data-controlled')}</div>`, shadow, 'ol { width: 700px }');
-    await page.waitForTimeout(50); expect(await page.locator('[data-part="wide"]').evaluate(e => e.getAttributeNames().filter(n => /more|begin|tabindex/.test(n)))).toEqual([]);
+    await drawnAfter(page, 50); expect(await page.locator('[data-part="wide"]').evaluate(e => e.getAttributeNames().filter(n => /more|begin|tabindex/.test(n)))).toEqual([]);
   });
 
   test('wide: it opens past the empty margin of the drawing, and far enough', async ({ page }) => {

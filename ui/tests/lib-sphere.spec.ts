@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i7/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -36,7 +37,7 @@ async function open(page: Page, { shadow = false, attrs = '', width = 360, heigh
 }
 type Point = { x: number; y: number };
 const w = (page: Page, f: string) => page.evaluate(f) as Promise<any>;
-const told = (page: Page) => w(page, 'told'), pause = (page: Page, ms: number) => page.waitForTimeout(ms);
+const told = (page: Page) => w(page, 'told'), pause = (page: Page, ms: number) => ms < 50 ? page.waitForTimeout(ms) : drawnAfter(page, ms);
 /** Where a point is on the screen, and how far in front. */
 const at = (page: Page, id: string) => page.evaluate(id => { const { part, ball, DATA } = window as any, i = DATA.points.findIndex((p: any) => p.id === id), r = part.querySelector('[data-el="stage"]').getBoundingClientRect(); return { x: r.x + r.width / 2 + ball.x[i], y: r.y + r.height / 2 + ball.y[i], z: ball.z[i], r: ball.r[i], alpha: ball.alpha[i] }; }, id);
 const front = async (page: Page, id: string) => { await page.evaluate(id => (window as any).sphere.focus((window as any).part, id), id); await expect.poll(async () => (await at(page, id)).z, { timeout: 6000 }).toBeGreaterThan(0.99); };
@@ -394,6 +395,7 @@ const watchNames = (page: Page) => page.evaluate(() => {
   requestAnimationFrame(look);
 });
 const good = async (page: Page, least: number, what: string) => {
+  await expect.poll(() => w(page, 'seen.frames'), what).toBeGreaterThan(20);
   const seen = await w(page, 'seen');
   expect({ covers: [...new Set(seen.covers)], other: [...new Set(seen.other)], jumps: seen.jumps }, what).toEqual({ covers: [], other: [], jumps: [] });
   expect(seen.frames, what).toBeGreaterThan(20); expect(seen.names / seen.frames, `${what}: names in a frame`).toBeGreaterThan(least);
@@ -542,7 +544,7 @@ test.describe('all looks', () => {
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: mode });
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(PAGE);
-    await page.waitForTimeout(1000); // esc changes its colours in one step after 0.7 s
+    await drawnAfter(page, 1000); // esc changes its colours in one step after 0.7 s
     for (const look of LOOKS) {
       const h = host(page, look);
       await h.scrollIntoViewIfNeeded(); await pause(page, 150);

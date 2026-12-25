@@ -7,6 +7,7 @@ import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 test.describe.configure({ timeout: 90_000 });
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
@@ -124,7 +125,7 @@ test('near but not in view while the looks change fast: a look that draws on a c
   for (const last of ['scifi', 'rdr', 'portfolio', 'rcl']) { // looks that draw on a canvas
     await page.goto(FILE);
     for (const look of [...LOOKS, last]) await theme(page, look).evaluate((el: HTMLElement) => el.click());
-    await page.waitForTimeout(100);
+    await drawnAfter(page, 100);
     await near(page);
     await expect.poll(() => dress(page), last).toBe(dressOf(last));
     // the touch pads of rdr and of the portfolio draw on their canvas only under a finger
@@ -135,7 +136,7 @@ test('near but not in view while the looks change fast: a look that draws on a c
 
 test('out of sight the instrument costs a change of look nothing; it is in the look of the page when a person comes to it', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
-  await page.waitForTimeout(300);
+  await drawnAfter(page, 300);
   await page.locator('#played').evaluate(host => { (window as any).writes = 0; for (const at of [host.shadowRoot!, ...[...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ?? [])]) new MutationObserver(l => { (window as any).writes += l.length; }).observe(at, { subtree: true, childList: true, attributes: true }); });
   for (const look of ['ram', 'scifi', 'rlx']) { await theme(page, look).click(); await expect(theme(page, look)).toBeChecked(); }
   expect(await page.evaluate(() => (window as any).writes)).toBe(0);
@@ -558,7 +559,7 @@ test('the clock of the page: it stands until a hand is on the grid or on a switc
   const grid = page.locator('#played [data-cell="step-grid"]'), queue = page.locator('#played [data-cell="queued-switch"]'), now = () => grid.evaluate(g => [...g.querySelector('[data-el="row"]')!.querySelectorAll('[data-el="step"]')].findIndex(s => s.hasAttribute('data-now')));
   await grid.scrollIntoViewIfNeeded();
   const rest = await now();
-  await page.waitForTimeout(600);
+  await drawnAfter(page, 600);
   expect(await now(), 'at rest').toBe(rest);
   await page.getByRole('button', { name: 'Sound', exact: true }).evaluate((b: HTMLElement) => b.click());
   await grid.locator('[data-el="step"]').nth(1).click();
@@ -602,7 +603,7 @@ test('a change of the mode in esc, which holds its colours back for 0.7 s: at re
   /** The light of the line that was played, 12 px before the playhead: white by night, a dark green by day. */
   const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60 && d[i + 1] > 90) dark++; } return [dark > 6, white > 6]; });
   await expect.poll(light, 'night').toEqual([false, true]);
-  await page.waitForTimeout(1000);
+  await drawnAfter(page, 1000);
   await page.locator('#mode').click();
   await expect.poll(light, 'day').toEqual([true, false]);
 });
@@ -613,9 +614,9 @@ test('the music of the radar, the bloom and the strip: they stand until a hand c
   await near(page);
   const radar = page.locator('#played [data-cell="radar"]'), picture = (part: string) => page.locator(`#played [data-cell="${part}"] canvas`).evaluate((c: HTMLCanvasElement) => c.toDataURL()), turn = async (x: number, y: number) => { const r = (await radar.boundingBox())!; await page.mouse.click(r.x + r.width * x, r.y + r.height * y); };
   await see(page, 'radar');
-  await page.waitForTimeout(1100);
+  await drawnAfter(page, 1100);
   const rest = await picture('radar'), strip = await picture('strip');
-  await page.waitForTimeout(400);
+  await drawnAfter(page, 400);
   expect(await picture('radar'), 'at rest').toBe(rest);
   await turn(0.95, 0.5);
   await expect(radar.locator('[data-el="mark"]').nth(2)).toHaveAttribute('aria-pressed', 'true');
@@ -624,8 +625,8 @@ test('the music of the radar, the bloom and the strip: they stand until a hand c
   await page.getByRole('button', { name: 'Sound', exact: true }).evaluate((b: HTMLElement) => b.click());
   await turn(0.05, 0.5);
   await expect.poll(() => tones(page), { message: 'the mark, and then a dot that passes one', timeout: 9000 }).toBeGreaterThan(2);
-  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200);
-  const away = await picture('radar'); await page.waitForTimeout(300);
+  await page.evaluate(() => scrollTo(0, 0)); await drawnAfter(page, 200);
+  const away = await picture('radar'); await drawnAfter(page, 300);
   expect(await picture('radar'), 'out of view').toBe(away);
   await see(page, 'strip');
   await expect.poll(() => picture('strip'), { message: 'one music' }).not.toBe(strip);
@@ -709,7 +710,7 @@ const words = async (page: Page) => {
   // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
   const HIGH = 440 * ALL.length;
   await page.setViewportSize({ width: page.viewportSize()!.width, height: HIGH });
-  await page.waitForTimeout(1200); // each is dressed, and esc has its colours
+  await drawnAfter(page, 1200); // each is dressed, and esc has its colours
   const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
     if (e.dataset.el === 'said') return []; // for a screen reader: nobody sees it
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
@@ -740,7 +741,7 @@ for (const mode of ['light', 'dark']) test(`${mode}: the small names of eightbit
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     await near(page);
     await expect.poll(() => dress(page)).toBe(dressOf(look));
-    await page.waitForTimeout(400);
+    await drawnAfter(page, 400);
     const all = await words(page);
     expect(all.length).toBeGreaterThan(30);
     expect.soft(all.filter(w => !w.large && w.contrast < (w.size < 12 ? 6 : 5)).map(w => `${look} ${w.name}: ${w.contrast.toFixed(2)}`)).toEqual([]);
@@ -752,7 +753,7 @@ for (const mode of ['light', 'dark']) test(`${mode}: esc, each word on its glass
   await page.goto(`${FILE}?theme=esc&mode=${mode}`);
   await near(page);
   await expect.poll(() => dress(page)).toBe(dressOf('esc'));
-  await page.waitForTimeout(1200); // its colours change in one step after 0.7 s
+  await drawnAfter(page, 1200); // its colours change in one step after 0.7 s
   expect((await words(page)).filter(w => w.contrast < 4.5).map(w => `${w.name}: ${w.contrast.toFixed(2)}`)).toEqual([]);
 });
 
@@ -778,12 +779,12 @@ test('esc has its colours in the first frame in which an instrument is seen, aft
     return [...seen];
   }, [where, start]);
   await page.goto(`${FILE}?theme=esc`);
-  await page.waitForTimeout(400);
+  await drawnAfter(page, 400);
   const first = await watch('board', 'scroll');
   expect(first, 'it comes into view').toHaveLength(1);
   expect(first[0]).toContain('rgb(255, 255, 255)');
   await theme(page, 'ram').click();
-  await page.waitForTimeout(500);
+  await drawnAfter(page, 500);
   expect(await watch('board', '#themes [value="esc"]'), 'from another look').toEqual(first);
   await page.goto(`${FILE}?part=handpan&theme=ram&mode=dark`);
   expect(await watch('list', ''), 'in the view of all looks').toEqual(first);

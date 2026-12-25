@@ -1,6 +1,7 @@
 // Choice, switch, tabs, disclosure, pager, field, toast, and what is true for all parts: in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, PARTS, read, refuse, said } from './lib-page.ts';
+import { drawnAfter } from './drawn';
 
 const states = (page: Page, items: string, attr: string) => page.locator(items).evaluateAll((els, a) => els.map(e => e.getAttribute(a)), attr);
 let errors: string[] = [];
@@ -354,9 +355,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     if (part === 'slider') { await page.getByRole('slider').focus(); await page.keyboard.press('ArrowRight'); }
     if (part === 'field') { await page.locator('input').fill('99'); await page.locator('input').blur(); }
     for (const el of await page.locator(':is(button, summary):not([disabled]):visible').all()) await el.click();
-    await page.waitForTimeout(50);
+    await drawnAfter(page, 50);
     const count = await page.evaluate(() => (window as any).count);
-    await page.waitForTimeout(100);
+    await drawnAfter(page, 100);
     // a table that is sorted has its rows in another order: the same ones
     expect(await page.evaluate(rows => { const w = window as any, now = w.nodes(); return { same: now.length === w.before.length && now.every((n: Node, i: number) => rows ? w.before.includes(n) : n === w.before[i]), bad: w.bad, count: w.count }; }, part === 'table')).toEqual({ same: true, bad: [], count });
   });

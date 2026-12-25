@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/lib-em/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -238,14 +239,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('breath ring: --at in steps, a word and an event for each new phase but the first, no frame at rest, a clock that fails, the halo', async ({ page }) => {
     await open(page, `<div style="height:400px;width:600px;container-type:size;position:relative">${bare('breath-ring')}</div>${bare('halo')}`, shadow);
     const seen = () => page.evaluate(() => { const w = window as any, r = w.one('[data-el=ring]'); return { at: r.style.getPropertyValue('--at'), word: w.one('[data-el=word]').textContent, text: w.one('[data-el=text]').textContent, wide: Math.round(r.getBoundingClientRect().width) }; });
-    const set = async (now: any) => { await page.evaluate(now => { const w = window as any; w.now = now; w.asked ??= 0; w.lib.follow(w.one('[data-part=breath-ring]'), w.reader ??= () => { w.asked++; if (w.now === 'fails') throw new Error('x'); return w.now; }); }, now); await page.waitForTimeout(60); };
+    const set = async (now: any) => { await page.evaluate(now => { const w = window as any; w.now = now; w.asked ??= 0; w.lib.follow(w.one('[data-part=breath-ring]'), w.reader ??= () => { w.asked++; if (w.now === 'fails') throw new Error('x'); return w.now; }); }, now); await drawnAfter(page, 60); };
     const asked = () => page.evaluate(() => (window as any).asked);
     await set({ text: 'rest' }); expect(await seen()).toEqual({ at: '0', word: '', text: 'rest', wide: 200 });
-    const idle = await asked(); await page.waitForTimeout(80); expect(await asked(), 'no frame at rest').toBe(idle);
+    const idle = await asked(); await drawnAfter(page, 80); expect(await asked(), 'no frame at rest').toBe(idle);
     await set({ at: 0.33337, key: '0:0', word: 'in', text: 'left 5', run: 1 }); expect(await seen()).toEqual({ at: '0.3334', word: 'in', text: 'left 5', wide: 267 }); expect(await told(page)).toEqual([]);
     await set({ at: 1, key: '0:1', word: 'out', text: 'left 4', run: 1 }); expect(await seen()).toEqual({ at: '1.0000', word: 'out', text: 'left 4', wide: 400 }); expect(await told(page)).toEqual([{ phase: '0:1', word: 'out' }]);
     await set({ at: 0, key: '0:0', word: 'in', text: 'new', run: 2 }); expect(await told(page), 'a new run: its first phase is no change').toEqual([]);
-    await set('fails'); const dead = await asked(); await page.waitForTimeout(60); expect(await asked(), 'a clock that fails stops the ring').toBe(dead);
+    await set('fails'); const dead = await asked(); await drawnAfter(page, 60); expect(await asked(), 'a clock that fails stops the ring').toBe(dead);
     await set({ text: 'rest again' }); expect(await seen()).toEqual({ at: '0', word: '', text: 'rest again', wide: 200 });
     const halo = page.locator('[data-form="halo"]');
     await page.evaluate(() => { const w = window as any; w.lib.phase(w.one('[data-form=halo]'), 'in'); }); await expect(halo).toHaveAttribute('data-phase', 'in');
@@ -289,18 +290,18 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('scenes: what lies under, a drawing that throws is dropped and told one time, the colours fade, cut(), not shown: no frame', async ({ page }) => {
     await open(page, `<div style="width:300px;height:200px">${bare('scenes').replace('<canvas', '<canvas style="width:100%;height:100%"')}</div>`, shadow);
     await page.evaluate(() => { const w = window as any; Object.assign(w, { log: [], pick: 'a', list: [[0, 0, 0]], bad: [] });
-      w.show = w.lib.scenes(w.one('canvas'), { stage: w.lib.stage, fade: 0.2, read: () => ({ name: w.pick, colours: w.list, extra: 7 }), failed: (n: string, e: Error) => w.bad.push(`${n}: ${e.message}`), under: [() => w.log.push('under'), () => { throw new Error('under'); }],
+      w.show = w.lib.scenes(w.one('canvas'), { stage: w.lib.stage, fade: 1, read: () => ({ name: w.pick, colours: w.list, extra: 7 }), failed: (n: string, e: Error) => w.bad.push(`${n}: ${e.message}`), under: [() => w.log.push('under'), () => { throw new Error('under'); }],
         drawings: { a: (g: any, f: any) => w.log.push(`a ${f.w}x${f.h} ${f.extra} ${f.c[0].map(Math.round).join()}`), wrong: () => { w.log.push('wrong'); throw new Error('no'); } } }); });
     const log = () => page.evaluate(() => (window as any).log.splice(0) as string[]), run = (code: string) => page.evaluate(code);
-    await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true'); await page.waitForTimeout(80); expect(await log(), 'not shown').toEqual([]);
+    await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true'); await drawnAfter(page, 80); expect(await log(), 'not shown').toEqual([]);
     await run('show.run(true, false)'); await expect.poll(log, 'one still frame').toEqual(['under', 'a 300x200 7 0,0,0']);
     // the clock of the frames is the browser's: the fade is asked for on the way, and at its end
-    await run('window.reds = []; list = [[200, 100, 0]]; show.run(true)'); await page.waitForTimeout(400); const reds = (await log()).filter(l => l.startsWith('a')).map(l => +l.split(' ')[3].split(',')[0]);
+    await run('window.reds = []; list = [[200, 100, 0]]; show.run(true)'); const reds: number[] = []; await expect.poll(async () => { reds.push(...(await log()).filter(l => l.startsWith('a')).map(l => +l.split(' ')[3].split(',')[0])); return reds.at(-1); }, 'it fades to its end').toBe(200);
     expect(reds.some(r => r > 0 && r < 200), `it fades: ${reds}`).toBe(true); expect(reds.at(-1)).toBe(200);
-    await run("pick = 'wrong'"); await page.waitForTimeout(150); const after = await log(); expect(after.filter(l => l === 'wrong'), 'tried one time').toHaveLength(1); expect(after.filter(l => l === 'under').length).toBeGreaterThan(1);
+    await run("pick = 'wrong'"); await drawnAfter(page, 150); await expect.poll(() => run('log.filter(l => l === "under").length'), 'the frames go on').toBeGreaterThan(1); const after = await log(); expect(after.filter(l => l === 'wrong'), 'tried one time').toHaveLength(1); expect(after.filter(l => l === 'under').length).toBeGreaterThan(1);
     expect(await run('bad')).toEqual(['wrong: no']);
-    await run("pick = 'a'; list = [[10, 20, 30]]; show.cut(); show.run(true, false)"); await page.waitForTimeout(80); expect((await log()).at(-1), 'cut: at once').toBe('a 300x200 7 10,20,30');
-    await run('show.run(false)'); await page.waitForTimeout(40); await log(); await page.waitForTimeout(80); expect(await log()).toEqual([]);
+    await run("pick = 'a'; list = [[10, 20, 30]]; show.cut(); show.run(true, false)"); await drawnAfter(page, 80); expect((await log()).at(-1), 'cut: at once').toBe('a 300x200 7 10,20,30');
+    await run('show.run(false)'); await page.waitForTimeout(40); await log(); await drawnAfter(page, 80); expect(await log()).toEqual([]);
   });
 
   test('handpan with data-room="none": as large as its box, in the middle; without it the places are as before', async ({ page }) => {

@@ -1,6 +1,7 @@
 // The picked card (ui/lib/instruments/picked-card.js), on the bare markup, in the document and in a shadow root; then beside a data sphere, tied by the events of the two.
 import { expect, test, type Page } from '@playwright/test';
 import { errorsOf, focused, middleOf, openBare, pause, read, run, tap } from './lib-bare';
+import { drawnAfter } from './drawn';
 
 const BARE = read('lib/instruments/picked-card.html');
 const ROSE = `const ROSE = { id: 'rose', kind: 'Flowers', role: 2, name: 'Rose', line: 'Planted in May.', near: Array.from({ length: 8 }, (_, i) => ({ id: 'n' + i, name: 'Near ' + i, role: i % 5 + 1 })), actions: ['Keep', 'Note', 'Move', 'More'].map(name => ({ id: name.toLowerCase(), name })) }, OAK = { id: 'oak', kind: 'Trees', role: 1, name: 'Oak', near: [{ id: 'rose', name: 'Rose' }], actions: [] };`;
@@ -213,7 +214,7 @@ test('a finger that begins on the card scrolls the page; a card with more than i
     expect(await q(page, 'card').evaluate(e => e.scrollHeight > e.clientHeight), `${height} px`).toBe(own);
     const cdp = await page.context().newCDPSession(page), at = await middleOf(page, '[data-el="card"]'), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: at.x, y }] });
     const swipe = async () => { await send('touchStart', at.y); for (let i = 1; i <= 8; i++) { await send('touchMove', at.y - 16 * i); await page.waitForTimeout(16); } await send('touchEnd'); };
-    if (own) { await swipe(); await expect.poll(() => q(page, 'card').evaluate(e => e.scrollTop), 'first the card').toBeGreaterThan(0); expect(await run(page, 'scrollY')).toBe(0); await q(page, 'card').evaluate(e => { e.scrollTop = e.scrollHeight; }); await page.waitForTimeout(300); }
+    if (own) { await swipe(); await expect.poll(() => q(page, 'card').evaluate(e => e.scrollTop), 'first the card').toBeGreaterThan(0); expect(await run(page, 'scrollY')).toBe(0); await q(page, 'card').evaluate(e => { e.scrollTop = e.scrollHeight; }); await drawnAfter(page, 300); }
     await swipe();
     await expect.poll(() => run(page, 'scrollY'), `${height} px: the page`).toBeGreaterThan(60);
   }

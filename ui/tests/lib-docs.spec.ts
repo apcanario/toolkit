@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.md': 'text/markdown', '.txt': 'text/plain' };
@@ -52,7 +53,7 @@ test.describe('a phone', () => {
   test.use({ hasTouch: true });
   test('thread: the day of an open year has its sign, its date and its name in one line, each beside the other', async ({ page }) => {
     await page.goto(`${SITE}parts/thread.html`);
-    const year = page.locator('#played [data-year="2025"]'); await year.locator('[data-open]').click(); await expect(year.locator('[data-item]').nth(4)).toBeAttached(); await page.waitForTimeout(1500);
+    const year = page.locator('#played [data-year="2025"]'); await year.locator('[data-open]').click(); await expect(year.locator('[data-item]').nth(4)).toBeAttached(); await drawnAfter(page, 1500);
     const rows = await year.locator('[data-item]').evaluateAll(all => all.map(row => { const r = row.getBoundingClientRect(), mid = (e: Element) => { const b = e.getBoundingClientRect(); return b.y + b.height / 2 - r.y - r.height / 2; }, [sign, day, name] = [...row.children], d = day.getBoundingClientRect(), n = name.getBoundingClientRect(); return { off: Math.max(...[sign, name].map(e => Math.abs(mid(e)))), apart: n.x - d.right, high: r.height }; }));
     expect(rows.length).toBeGreaterThan(4);
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); expect(row.high).toBeGreaterThanOrEqual(44); }
@@ -76,7 +77,7 @@ test.describe('a phone', () => {
       await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 20 * i); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');
       await expect.poll(async () => (await at()).scroll).toBeGreaterThan(from.scroll + 100);
       expect((await at()).state, 'the swipe did nothing else').toBe(from.state);
-      await page.waitForTimeout(300);
+      await drawnAfter(page, 300);
     }
     // a tile has its size before its first picture (content-visibility), and until then no finger reaches what is in it: a person sees nothing there to tap
     const now = await at(), to = { x: now.x, y: now.y + now.high * 0.93 };

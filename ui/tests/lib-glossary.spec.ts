@@ -2,6 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, TERMS, told } from './book-page';
 import { CAP, NORMAL, fixedWork } from './swap-judge';
+import { drawnAfter } from './drawn';
 
 const PHONE = { width: 390, height: 844 }, WIDE = { width: 1000, height: 700 }, BOX = 'height: 420px';
 const search = (page: Page) => page.locator('[data-el="search"]'), left = (page: Page) => page.locator('[data-el="left"]');
@@ -150,7 +151,7 @@ test('300 terms: each has its words as soon as the data are there, and a term th
   await open(page, 'glossary', { box: BOX });
   const [empty, at] = await run(page, `(() => { lib.fill(part, { terms: Array.from({ length: 300 }, (_, i) => ({ id: i, term: 'Term ' + i, reading: 'Reading ' + i, meaning: 'What it means, in more words than one line of a phone can hold' })) }); const empty = [...part.querySelectorAll('[data-word], [data-reading], [data-meaning]')].filter(e => !e.textContent).length; lib.show(part, 250); return [empty, part.querySelector('[data-term="250"]').getBoundingClientRect().top]; })()`);
   expect(empty).toBe(0);
-  await page.waitForTimeout(400);
+  await drawnAfter(page, 400);
   expect(Math.abs(await page.locator('[data-term="250"]').evaluate(e => e.getBoundingClientRect().top) - at)).toBeLessThanOrEqual(1);
 });
 
@@ -162,7 +163,7 @@ test(`500 terms on a phone, CPU 6x: a search shows its terms in under ${LIMIT} m
   await open(page, 'glossary', { box: 'height: 700px', data: { lang: 'en', groups: Array.from({ length: 8 }, (_, i) => ({ id: `g${i}`, name: `Group ${i}` })), terms } });
   const brake = browserName === 'chromium';
   if (brake) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  const rest = () => page.waitForTimeout(600); // the marks that come later are not in the measure of the runner
+  const rest = () => drawnAfter(page, 600); // the marks that come later are not in the measure of the runner
   await rest();
   const before = brake ? await fixedWork(page) : 0;
   const rounds: number[][] = await page.evaluate(async () => {

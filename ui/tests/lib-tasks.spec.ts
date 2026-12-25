@@ -1,6 +1,7 @@
 // The task cards and the role rows of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, SCALE, TASKS, told } from './tasks-page';
+import { drawnAfter } from './drawn';
 
 const head = (page: Page, id: string) => page.locator(`[data-card="${id}"] > details > summary`), fold = (page: Page, id: string) => page.locator(`[data-card="${id}"] > details`);
 const top = async (page: Page, id: string) => (await head(page, id).boundingBox())!.y;
@@ -48,7 +49,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await head(page, 'bread').evaluate(e => scrollBy(0, e.getBoundingClientRect().top - 40));
     const was = await top(page, 'bread');
     await head(page, 'bread').click();
-    await page.waitForTimeout(120);
+    await drawnAfter(page, 120);
     expect(Math.abs(await top(page, 'bread') - was), 'closed, with the page shorter').toBeLessThanOrEqual(0.51);
     expect(await run(page, "parseFloat(part.style.getPropertyValue('--place-room'))")).toBeGreaterThan(50);
     await page.evaluate(() => scrollTo(0, 0));
@@ -64,7 +65,7 @@ test('in a box of its own that scrolls, the card stays too, and the page does no
   await head(page, 'bread').evaluate((s, l) => { (l as Element).scrollTop += s.getBoundingClientRect().top - 130; }, await list.elementHandle());
   const was = await top(page, 'bread'), y = await page.evaluate(() => scrollY);
   await head(page, 'bread').click();
-  await page.waitForTimeout(120);
+  await drawnAfter(page, 120);
   expect(await top(page, 'bread')).toBeCloseTo(was, 0);
   expect(await page.evaluate(() => scrollY)).toBe(y);
 });
@@ -79,7 +80,7 @@ test('an address opens one card, at the start and when it changes: it is at the 
   await expect.poll(() => opened(page)).toEqual(['oil', 'bread']);
   expect(await top(page, 'oil')).toBeCloseTo(12, 0);
   for (const other of ['#task-nothing', '#other-soup', '#task-%']) await page.evaluate(h => { location.hash = h; }, other);
-  await page.waitForTimeout(60);
+  await drawnAfter(page, 60);
   expect(await opened(page)).toEqual(['oil', 'bread']);
   expect(await told(page), 'the app sent for it, so it is not told').toEqual([]);
 });
@@ -204,13 +205,13 @@ test('two changes in one moment leave nothing behind on the page; a page whose b
   await page.setViewportSize({ width: 390, height: 500 });
   await open(page, 'task-cards', { css: 'html { height: 100%; overflow: hidden; } body { height: 100%; overflow: auto; }' });
   await run(page, "lib.open(part, 'soup'); lib.open(part, 'bread')");
-  await page.waitForTimeout(100);
+  await drawnAfter(page, 100);
   expect(await page.evaluate(() => [document.documentElement.style.overflowAnchor, document.body.style.overflowAnchor])).toEqual(['', '']);
   await head(page, 'bread').evaluate(s => { document.body.scrollTop += s.getBoundingClientRect().top - 40; });
   const was = await top(page, 'bread'); // 40, or up to a pixel more where a browser scrolls by whole pixels
   expect(Math.abs(was - 40)).toBeLessThan(1);
   await head(page, 'bread').click();
-  await page.waitForTimeout(100);
+  await drawnAfter(page, 100);
   expect(Math.abs(await top(page, 'bread') - was)).toBeLessThanOrEqual(0.51);
 });
 test('role rows with no roles, in markup that comes later, do not stop the page', async ({ page }) => {
@@ -232,7 +233,7 @@ for (const boxed of [false, true]) test(`the head of a long open card stays at t
   expect(await top(page, 'bread')).toBeCloseTo(0, 0);
   await expect(fold(page, 'bread').locator('[data-step]').first()).not.toBeInViewport();
   await head(page, 'bread').click();
-  await page.waitForTimeout(80);
+  await drawnAfter(page, 80);
   expect(await opened(page)).toEqual([]);
   expect(await top(page, 'bread')).toBeCloseTo(0, 0);
 });

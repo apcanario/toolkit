@@ -1,6 +1,7 @@
 // The film of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root. The other host is a route of the test: each request to it is counted.
 import { expect, test, type Page } from '@playwright/test';
 import { FILM, focused, open, read, run, told } from './book-page';
+import { drawnAfter } from './drawn';
 
 const play = (page: Page) => page.locator('[data-play]').first(), stop = (page: Page) => page.locator('[data-stop]').first(), said = (page: Page) => page.locator('[data-el="said"]').first(), film = (page: Page) => page.locator('[data-film]');
 const frame = async (page: Page) => (await page.locator('[data-el="frame"]').first().boundingBox())!;
@@ -20,7 +21,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(page.locator('[data-still]')).toBeVisible(); await expect(said(page)).toHaveText('Plays from Films. Nothing loads from there before you tap.');
     await expect(page.getByRole('group', { name: 'How to tie it' })).toHaveCount(1); await expect(page.getByRole('button', { name: 'Play the film: How to tie it, 2:14' })).toHaveCount(1);
     await expect(page.getByRole('link', { name: 'Open it at Films' })).toHaveAttribute('href', 'http://films.test/42');
-    await play(page).hover(); await play(page).focus(); await page.waitForTimeout(150);
+    await play(page).hover(); await play(page).focus(); await drawnAfter(page, 150);
     expect(asked).toEqual([]); expect(await page.evaluate(() => document.querySelectorAll('link[rel="preconnect"], link[rel="dns-prefetch"]').length)).toBe(0);
     const was = await frame(page), text = await page.locator('[data-el="text"]').boundingBox();
     expect(Math.abs(was.width / was.height - 16 / 9)).toBeLessThan(0.02);

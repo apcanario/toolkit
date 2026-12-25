@@ -1,6 +1,7 @@
 // The trail reader of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, told } from './reading-page';
+import { drawnAfter } from './drawn';
 
 const BOX = 'height: 600px', LIST = '<p><button id="first" type="button">first</button><button id="second" type="button">second</button></p>';
 const reader = (page: Page) => page.locator('[data-part="trail-reader"]'), body = (page: Page) => page.locator('[data-el="body"]'), link = (page: Page, i = 0) => page.locator('a[data-el="link"]').nth(i);
@@ -114,7 +115,7 @@ test('a page that comes late: the one before stays until then and the part says 
   await run(page, "lib.open(part, 'b')"); await run(page, "lib.open(part, 'c')");
   await expect(page.locator('h2')).toHaveText('a');
   await run(page, 'doors.c.ok()'); await run(page, 'doors.b.ok()');
-  await page.waitForTimeout(50);
+  await drawnAfter(page, 50);
   await expect(page.locator('h2')).toHaveText('c'); await expect(reader(page)).toHaveAttribute('aria-label', 'c');
   await run(page, "lib.open(part, 'd')");
   await page.locator('#second').focus();
@@ -203,12 +204,12 @@ test('a finger on the text: the text scrolls, and at its end the page goes on', 
   await open(page, 'trail-reader', { box: BOX, before: LIST });
   await start(page);
   await page.evaluate(() => { document.body.style.paddingBottom = '2000px'; });
-  await page.waitForTimeout(400); // it comes in
+  await drawnAfter(page, 400); // it comes in
   const cdp = await page.context().newCDPSession(page), r = (await body(page).boundingBox())!, x = r.x + r.width / 2, y = Math.min(r.y + r.height - 20, 560), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x, y }] });
   const swipe = async () => { await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 16 * i); await page.waitForTimeout(16); } await send('touchEnd'); };
   await swipe();
   await expect.poll(() => top(page)).toBeGreaterThan(60); expect(await page.evaluate(() => scrollY)).toBe(0);
-  await body(page).evaluate(b => { b.scrollTop = b.scrollHeight; }); await page.waitForTimeout(400);
+  await body(page).evaluate(b => { b.scrollTop = b.scrollHeight; }); await drawnAfter(page, 400);
   await swipe();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(60);
 });

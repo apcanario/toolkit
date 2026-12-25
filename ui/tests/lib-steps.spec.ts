@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i6/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -303,7 +304,7 @@ test.describe('all looks', () => {
       for (const look of LOOKS) {
         const host = page.locator(cell(look));
         const spots = await host.evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.boxes = () => [...h.shadowRoot!.querySelectorAll('[data-el="step"], [data-el="switch"]')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => v.toFixed(2)).join(); }).join(' '); w.before = w.boxes(); return [...h.shadowRoot!.querySelectorAll('[data-el="step"]')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); });
-        await page.waitForTimeout(60);
+        await drawnAfter(page, 60);
         // the same start in each look: it is one song
         await host.evaluate((h: HTMLElement) => { h.shadowRoot!.querySelectorAll('[data-el="step"]').forEach((s, i) => s.setAttribute('aria-pressed', String([0, 4, 7, 10, 14, 16, 17, 19, 20, 21, 23].includes(i)))); });
         const top = await page.evaluate(() => scrollY);
@@ -334,7 +335,7 @@ test.describe('all looks', () => {
     for (const look of LOOKS) {
       const host = page.locator(cell(look));
       await host.evaluate((h: HTMLElement) => h.scrollIntoView({ block: 'center' }));
-      await page.waitForTimeout(50);
+      await drawnAfter(page, 50);
       const shot = async () => (await host.screenshot({ scale: 'css' })).toString('base64'), put = (i: number | string, attribute: string, on: boolean) => host.evaluate((h: HTMLElement, [i, attribute, on]) => { const s = typeof i === 'number' ? h.shadowRoot!.querySelectorAll('[data-el="step"]')[i] : h.shadowRoot!.querySelector(i as string)!; if (attribute.includes('=')) { const [n, v] = attribute.split('='); s.setAttribute(n, v); } else s.toggleAttribute(attribute, on); }, [i, attribute, on] as const);
       const one = async (i: number) => (await host.locator('[data-el="step"]').nth(i).screenshot({ scale: 'css' })).toString('base64');
       const rest = await shot();
@@ -431,7 +432,7 @@ test.describe('a throw, with the time of the finger', () => {
     for (let i = 1; i <= 8; i++) {
       await send('touchStart', from.x, from.y); if (attrs.includes('data-anew')) { await page.waitForFunction(() => (window as any).anew); await page.evaluate(() => { (window as any).anew = false; }); } for (const [dx, dy] of attrs.includes('back') ? [[40, 0], [20, 0], [4, 0], [-3, 0]] : attrs.includes('circle') ? Array.from({ length: 12 }, (_, k) => [20 - 20 * Math.cos((k + 1) * Math.PI / 6), 20 * Math.sin((k + 1) * Math.PI / 6)]) : [[50, -5], [100, -10], [150, -15]]) await send('touchMove', from.x + dx, from.y + dy); await send('touchEnd');
       await send('touchStart', 150, 630); await send('touchEnd');
-      await page.waitForTimeout(60);
+      await drawnAfter(page, 60);
     }
     expect(await page.evaluate(() => (window as any).clicks)).toBe(8);
   });
@@ -448,7 +449,7 @@ test.describe('a throw, with the time of the finger', () => {
       if (how.includes('trembles')) { for (const dx of [1, 3, 4, 2]) await send('touchMove', one(60 + dx)); await send('touchEnd'); await expect.poll(() => page.evaluate(() => (window as any).own)).toBe(i); continue; }
       if (how.startsWith('two')) await send('touchStart', one(), two()); else { await send('touchStart', one(), beside); await send('touchEnd', one()); }
       for (const dx of [1, 4, 9, 20, 40, 70, 110]) await send('touchMove', one(60 + dx), ...how.startsWith('two') ? [two(60 + dx)] : []);
-      await send('touchEnd'); await send('touchStart', { id: 0, x: 150, y: 530 }); await send('touchEnd'); await page.waitForTimeout(80);
+      await send('touchEnd'); await send('touchStart', { id: 0, x: 150, y: 530 }); await send('touchEnd'); await drawnAfter(page, 80);
       expect(await page.evaluate(() => (window as any).clicks), `tap ${i}`).toBe(i);
     }
   });
@@ -463,10 +464,10 @@ test.describe('a throw, with the time of the finger', () => {
     const open = async (search = '') => { await page.goto(`http://throw.test/page.html${search}`); await page.waitForFunction(() => (window as any).ready); };
     await open();
     for (const [i, way] of [(k: number) => [[60 + 120 * k, 120], [60 + 120 * k, 240]], (k: number) => [[200 - 120 * k, 120], [200 - 90 * k, 240]], (k: number) => [[60 + 60 * Math.sin(Math.PI * k), 120], [60 + 60 * Math.sin(Math.PI * k), 240]]].entries()) {
-      await stroke(way); await send('touchStart', [150, 600]); await send('touchEnd'); await page.waitForTimeout(80);
+      await stroke(way); await send('touchStart', [150, 600]); await send('touchEnd'); await drawnAfter(page, 80);
       expect(await page.evaluate(() => (window as any).clicks), `tap ${i + 1}`).toBe(i + 1);
     }
-    const seen = async (way: (k: number) => number[][]) => { const all: any[] = []; for (const search of ['?bare', '']) { await open(search); await stroke(way); await page.waitForTimeout(500); all.push(await page.evaluate(() => ({ scale: visualViewport!.scale, scrolled: scrollY > 50, held: (window as any).held }))); } return all; };
+    const seen = async (way: (k: number) => number[][]) => { const all: any[] = []; for (const search of ['?bare', '']) { await open(search); await stroke(way); await drawnAfter(page, 500); all.push(await page.evaluate(() => ({ scale: visualViewport!.scale, scrolled: scrollY > 50, held: (window as any).held }))); } return all; };
     const [bare, ours] = await seen(k => [[180, 170 - 90 * k], [180, 190 + 90 * k]]);
     expect(ours, 'a pinch').toEqual(bare); expect(bare.scale > 1.5).toBe(own.includes('zoom'));
     const across = await seen(k => [[170 - 100 * k, 180], [190 + 100 * k, 180]]);
@@ -487,7 +488,7 @@ test.describe('a throw, with the time of the finger', () => {
     let taps = 0;
     for (const way of [[50, 100, 150], [40, 20, 4, -3]]) for (let i = 0; i < 4; i++) {
       await send('touchStart', [100, 200]); for (const dx of way) await send('touchMove', [100 + dx, 200]); await send('touchEnd');
-      await send('touchStart', [150, 530]); await send('touchEnd'); await page.waitForTimeout(60);
+      await send('touchStart', [150, 530]); await send('touchEnd'); await drawnAfter(page, 60);
       expect(await page.evaluate(() => (window as any).clicks), `${way}`).toBe(++taps);
     }
     await send('touchStart', [100, 350]); for (let k = 1; k <= 10; k++) { await send('touchMove', [100, 350 - 20 * k]); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');

@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i3/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -141,7 +142,7 @@ test('a key that is held has the note until it goes up, also when Control and an
   expect((await state(page)).held).toBe(true);
   // the pad leaves Control and an arrow to the browser: the range moves and says input, with no key of the pad
   await page.locator('[data-el="x"]').evaluate((r: HTMLInputElement) => { r.value = String(+r.value + 5); r.dispatchEvent(new Event('input', { bubbles: true, composed: true })); });
-  await page.waitForTimeout(600);
+  await drawnAfter(page, 600);
   expect((await state(page)).held, 'after the 400 ms that a change of a screen reader holds the pad').toBe(true);
   await page.keyboard.up('Enter');
   expect((await state(page)).held).toBe(false);
@@ -321,17 +322,15 @@ test('the drawing of a look: it hears each move and less motion; its frames run 
   await open(page);
   await page.evaluate(() => { const w = window as any; Object.assign(w, { moves: [], frames: 0, more: 0 }); w.pads.wear(w.root.querySelector('[data-part]'), { move: (_: any, f: any, d: any, still: boolean) => w.moves.push([d.phase, f.slot, still]), frame: () => { w.frames++; return w.more-- > 0; } }); });
   const frames = () => page.evaluate(() => (window as any).frames as number);
-  await page.waitForTimeout(80);
+  await drawnAfter(page, 80);
   expect(await frames(), 'one, when it is put on').toBeLessThanOrEqual(2);
   await page.mouse.move(at(0.5, 0.5).x, at(0.5, 0.5).y); await page.mouse.down();
-  await page.waitForTimeout(150);
-  const held = await frames();
-  expect(held, 'a finger that is still').toBeGreaterThan(4);
+  await expect.poll(frames, 'a finger that is still').toBeGreaterThan(4);
   await page.evaluate(() => { (window as any).more = 5; });
   await page.mouse.up();
-  await page.waitForTimeout(250);
+  await drawnAfter(page, 250);
   const rest = await frames();
-  await page.waitForTimeout(150);
+  await drawnAfter(page, 150);
   expect(await frames(), 'at rest').toBe(rest);
   // a browser gives the setting to the page with its next frame, not at once
   const system = (on: boolean) => page.waitForFunction(on => matchMedia('(prefers-reduced-motion: reduce)').matches === on && new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))), on);
@@ -469,12 +468,12 @@ test.describe('all looks', () => {
       const rest = await pixels(page, cell), r = (await surface.boundingBox())!;
       const send = (type: string, x: number, y: number) => surface.dispatchEvent(type, { pointerId: 7, pointerType: 'touch', button: type === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height * y });
       await send('pointerdown', 0.3, 0.3);
-      if (still) await page.waitForTimeout(60);
+      if (still) await drawnAfter(page, 60);
       const down = await pixels(page, cell);
       expect(await apart(page, rest, down), `${cell} a finger`).toBeGreaterThan(60);
-      if (still) { await page.waitForTimeout(100); expect(await apart(page, down, await pixels(page, cell)), `${cell} held, less motion: nothing goes by itself`).toBe(0); }
+      if (still) { await drawnAfter(page, 100); expect(await apart(page, down, await pixels(page, cell)), `${cell} held, less motion: nothing goes by itself`).toBe(0); }
       await send('pointermove', 0.7, 0.75);
-      await page.waitForTimeout(60);
+      await drawnAfter(page, 60);
       expect(await apart(page, down, await pixels(page, cell)), `${cell} a move`).toBeGreaterThan(60);
       await send('pointerup', 0.7, 0.75);
       expect(await rests(), `${cell} comes to rest`).toBe(true);

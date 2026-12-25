@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { APPS, CONCEPTS, COUNT, LOOKS, PARTS } from './looks';
+import { drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const RECORDS = JSON.parse(readFileSync(new URL('../gallery/records.json', import.meta.url), 'utf8'));
@@ -128,7 +129,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`no c
   for (const address of [FILE, SITE]) {
     await page.goto(address);
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(150);
+    await drawnAfter(page, 150);
     // the faces of the first look come in after its first frame: words move a little in their tile, one time, and no tile does
     expect(await page.evaluate(() => { const was = (window as any).moved; (window as any).moved = 0; return was; })).toBeLessThan(.01);
     const before = await cellsOf(page);
@@ -213,7 +214,7 @@ test('reduced motion: the plate does not slide, and nothing moves when the view 
 test('files: the page asks for the first look only; the next one comes when a pointer is near, with its faces', async ({ page }) => {
   await page.goto(SITE);
   await expect(theme(page, first)).toBeChecked();
-  await page.waitForTimeout(300);
+  await drawnAfter(page, 300);
   expect(LOOKS.slice(1).filter(k => requests(k).length)).toEqual([]);
   await theme(page, second).hover();
   await expect.poll(() => requests(second).sort()).toEqual(expect.arrayContaining(['look.css', 'look.json', 'page.css']));
@@ -263,7 +264,7 @@ test('files: the last look that a person asks for wins', async ({ page }) => {
   await theme(page, third).click();
   await expect(theme(page, third)).toBeChecked();
   free();
-  await page.waitForTimeout(400);
+  await drawnAfter(page, 400);
   await expect(theme(page, third)).toBeChecked();
   await expect(page.locator('#bar [aria-busy]')).toHaveCount(0); // the group "Form" has a busy button of its own
 });
@@ -433,7 +434,7 @@ test('one part in all looks: the way back goes to the same place, by each way an
     if (way === 'back') await page.goBack(); else if (way === 'All parts') await page.locator('#compare-close').click(); else await page.keyboard.press('Escape');
     await expect(page.locator('#grid')).toBeVisible();
     await expect(name).toBeFocused();
-    await page.waitForTimeout(100);
+    await drawnAfter(page, 100);
     await expect(name, way).toBeInViewport({ ratio: 1 });
     expect((await name.boundingBox())!.y, `${way}: not under the bar`).toBeLessThan(844 - 160);
     if (way !== 'reload') expect(Math.abs(await page.evaluate(() => scrollY) - from), way).toBeLessThan(3);
@@ -531,7 +532,7 @@ test('files: a look that was asked for in its other mode is there in it from the
   await page.addInitScript(() => { const seen: string[] = (window as any).seen = []; const look = () => { const h = document.getElementById('grid'); if (h?.dataset.mode === 'light') { const c = getComputedStyle(h).getPropertyValue('--b1'); if (seen.at(-1) !== c) seen.push(c); } requestAnimationFrame(look); }; look(); });
   await page.goto(`${SITE}?theme=esc&mode=light`);
   await expect(page.locator('#grid')).toHaveAttribute('data-mode', 'light');
-  await page.waitForTimeout(400);
+  await drawnAfter(page, 400);
   expect(await page.evaluate(() => (window as any).seen)).toHaveLength(1);
 });
 

@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/lib-r/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), PAGE = '../docs/plans/lib-r/parts.html', fault = FAULTS[Number(process.env.FAULT) - 1], PARTS = ['radar', 'bloom', 'strip'] as const;
 type Part = typeof PARTS[number];
@@ -196,7 +197,7 @@ test.describe('touch', () => {
     const points = await Promise.all([1, 2, 3, 5, 6].map(i => spot(page, 'radar', 0.44, i / 8))), hand = await touch(page, points);
     await expect.poll(() => marks(page)).toBe('xxxx-xx-');
     await hand.move(points.map(p => ({ x: p.x + 12, y: p.y - 50 }))); await hand.up();
-    await page.waitForTimeout(80);
+    await drawnAfter(page, 80);
     expect([await marks(page), (await told(page)).map(t => t.index), await page.evaluate(() => scrollY)]).toEqual(['xxxx-xx-', [1, 2, 3, 5, 6], 0]);
     expect(await page.evaluate(() => ['radar', 'bloom', 'strip'].map(n => { const p = (window as any).part(n); return getComputedStyle(p.querySelector('[data-el="surface"]') ?? p).touchAction; }))).toEqual(['none', 'none', 'auto']);
   });
@@ -228,7 +229,7 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
     await open(page, { shadow, swipe: true });
     const mark = await spot(page, 'radar', 0.44, 0.25), line = await spot(page, 'bloom', 0.5, 0.416), middle = await spot(page, 'radar', 0.2, 0.1);
     if (isChromium(page)) {
-      const hand = await touch(page, [mark]); await page.waitForTimeout(60);
+      const hand = await touch(page, [mark]); await drawnAfter(page, 60);
       expect([await marks(page), await told(page)], 'the finger is down').toEqual(['x-------', []]);
       await hand.up();
     } else await page.touchscreen.tap(mark.x, mark.y);
@@ -237,7 +238,7 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
     await page.touchscreen.tap(line.x, line.y);
     await expect.poll(() => picked(page)).toEqual({ stage: 2, line: 2 });
     expect(await told(page)).toMatchObject([{ stage: 2, line: 2, by: 'hand', same: true }]);
-    await page.touchscreen.tap(middle.x, middle.y); await page.waitForTimeout(80);
+    await page.touchscreen.tap(middle.x, middle.y); await drawnAfter(page, 80);
     expect([await marks(page), await told(page), await focused(page)]).toEqual(['x-x-----', [], null]);
   });
   test('the surface itself listens for a click, also when the option comes later: WebKit gives none for a tap where only the document does', async ({ page }) => {
@@ -280,7 +281,7 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
     await stroke(page, two, 0, -170);
     await expect.poll(() => top(page)).toBeGreaterThan(40);
     expect([await marks(page), await told(page)]).toEqual(['x-------', []]);
-    await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 0));
+    await drawnAfter(page, 400); await page.evaluate(() => scrollTo(0, 0));
     const p = await spot(page, 'radar', 0.44, 0.25); await page.touchscreen.tap(p.x, p.y);
     await expect.poll(() => marks(page), 'one finger is heard after that').toBe('x-x-----');
   });
@@ -289,11 +290,11 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
     await open(page, { shadow, swipe: true });
     const p = await spot(page, 'radar', 0.44, 0.5);
     await stroke(page, [p], 0, -180, 0);
-    const q = await spot(page, 'radar', 0.44, 0.5), stop = await touch(page, [q]); await stop.up(); await page.waitForTimeout(100);
+    const q = await spot(page, 'radar', 0.44, 0.5), stop = await touch(page, [q]); await stop.up(); await drawnAfter(page, 100);
     expect([await marks(page), await told(page)], 'it only stops the page').toEqual(['x-------', []]);
-    await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(100);
+    await drawnAfter(page, 400); await page.evaluate(() => scrollTo(0, 0)); await drawnAfter(page, 100);
     const side = await spot(page, 'radar', 0.44, 0.75);
-    await stroke(page, [side], 190, 0, 0); await page.waitForTimeout(250);
+    await stroke(page, [side], 190, 0, 0); await drawnAfter(page, 250);
     const tap = await touch(page, [await spot(page, 'radar', 0.44, 0.25)]); await tap.up();
     await expect.poll(() => marks(page)).toBe('x-x-----');
   });
@@ -329,22 +330,23 @@ test('loop(): one picture at the start, one for each go(), more as long as the d
   await open(page);
   const count = (ms = 250) => page.evaluate(async ms => { const w = window as any, a = w.n; await new Promise(r => setTimeout(r, ms)); return w.n - a; }, ms);
   await page.evaluate(() => { const w = window as any; w.n = 0; w.more = false; w.one = w.loop(w.part('radar'), () => { w.n++; return w.more; }); });
-  await page.waitForTimeout(150);
+  await drawnAfter(page, 150);
   expect(await page.evaluate(() => (window as any).n)).toBeGreaterThan(0);
   expect(await count(), 'at rest').toBe(0);
   await page.evaluate(() => { const w = window as any; w.one.go(); w.one.go(); w.one.go(); });
   await expect.poll(() => page.evaluate(() => (window as any).n)).toBeGreaterThan(1);
   await page.evaluate(() => { const w = window as any; w.more = true; w.one.go(); });
-  expect(await count(), 'it runs').toBeGreaterThan(4);
-  await page.evaluate(() => scrollTo(0, 2000)); await page.waitForTimeout(150);
+  const runs = async (what: string) => { const from = await page.evaluate(() => (window as any).n); await expect.poll(() => page.evaluate(from => (window as any).n - from, from), what).toBeGreaterThan(4); };
+  await runs('it runs');
+  await page.evaluate(() => scrollTo(0, 2000)); await drawnAfter(page, 150);
   expect(await count(), 'out of view it sleeps').toBe(0);
-  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(150);
-  expect(await count(), 'back in view').toBeGreaterThan(4);
-  await page.evaluate(() => { (window as any).more = false; }); await page.waitForTimeout(80);
+  await page.evaluate(() => scrollTo(0, 0)); await drawnAfter(page, 150);
+  await runs('back in view');
+  await page.evaluate(() => { (window as any).more = false; }); await drawnAfter(page, 80);
   expect(await count()).toBe(0);
   await page.evaluate(() => { const w = window as any; w.m = w.n; w.part('radar').parentElement.style.width = '300px'; });
   await expect.poll(() => page.evaluate(() => (window as any).n - (window as any).m), { message: 'a new size' }).toBe(1);
-  await page.evaluate(() => { const w = window as any; w.more = true; w.one.go(); w.one.stop(); w.one.go(); }); await page.waitForTimeout(60);
+  await page.evaluate(() => { const w = window as any; w.more = true; w.one.go(); w.one.stop(); w.one.go(); }); await drawnAfter(page, 60);
   expect(await count(), 'stopped').toBe(0);
 });
 
@@ -530,7 +532,7 @@ test('the page: silent and at rest until a hand comes; a mark is turned in all l
   await page.setViewportSize({ width: 390, height: 844 });
   await songs(page);
   const draws = async (ms = 400) => { await page.evaluate(() => { (window as any).draws = {}; (window as any).asked = 0; }); await page.waitForTimeout(ms); return page.evaluate(() => (window as any).draws as Record<string, number>); };
-  await page.waitForTimeout(1200); // it is drawn again when a look that holds its colours back has them
+  await drawnAfter(page, 1200); // it is drawn again when a look that holds its colours back has them
   expect(await draws(), 'at rest').toEqual({});
   const box = (await page.locator(cell('esc', 'radar')).boundingBox())!;
   await page.mouse.click(box.x + box.width * 0.95, box.y + box.height / 2);
@@ -543,7 +545,7 @@ test('the page: silent and at rest until a hand comes; a mark is turned in all l
   for (const [x, y] of [[0.5, 0.95], [0.05, 0.5]]) await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
   await expect.poll(() => page.evaluate(() => (window as any).tones), { message: 'a dot that passes a mark', timeout: 9000 }).toBeGreaterThan(18);
   await page.click('#play'); await page.click('#play');
-  await page.waitForTimeout(1800);
+  await drawnAfter(page, 1800);
   expect(await draws(), 'it stands').toEqual({});
   expect(await page.evaluate(() => (window as any).asked), 'and no frame is asked for').toBe(0);
   // a phone that is turned, at rest: each part in view is drawn in its new size

@@ -2,6 +2,7 @@
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, MODES } from './looks';
+import { drawnAfter } from './drawn';
 
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
 test.describe.configure({ timeout: 90_000 });
@@ -85,7 +86,7 @@ test('every control shows the focus, and the controls of the page show a hover',
     for (const inside of ['', 'toast', 'dialog']) {
       if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens="sheet"]').click();
       const at = page.locator(inside === 'dialog' ? 'dialog[open] :is(button, input)' : inside ? '#grid [data-el="note"] button' : '#grid [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
-      await page.waitForTimeout(400);
+      await drawnAfter(page, 400);
       // a note or a sheet can open by growing: its controls have their size when it is at rest, and a busy browser begins late
       if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-el="note"]' : 'dialog[open]').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
       await page.keyboard.press('Shift'); // the last input is the keyboard, so focus() shows the mark
@@ -126,7 +127,7 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
       await page.locator('[data-opens="sheet"]').click();
       // axe reads the colours of a sheet that is all there: a fade begins late in a browser that is busy, so a fixed time is not enough
       await expect.poll(() => page.locator('dialog[open]').evaluate(e => [getComputedStyle(e).opacity, e.getAnimations({ subtree: true }).length].join()), { message: `${look} ${mode}: the sheet is open and at rest` }).toBe('1,0');
-      await page.waitForTimeout(400);
+      await drawnAfter(page, 400);
     }
     await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });
     const found = await page.evaluate(async () => (await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));

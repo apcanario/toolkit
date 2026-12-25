@@ -1,9 +1,10 @@
 // Find-all of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, told } from './reading-page';
+import { drawnAfter } from './drawn';
 
 const field = (page: Page) => page.locator('[data-el="input"]'), rows = (page: Page) => page.locator('[data-el="row"]'), heads = (page: Page) => page.locator('[data-el="group"] > summary').evaluateAll(all => all.map(h => h.textContent)), line = (page: Page) => page.locator('[data-el="say"]'), said = (page: Page) => page.locator('[data-el="count"]');
-const type = async (page: Page, text: string) => { await field(page).fill(text); await page.waitForTimeout(170); };
+const type = async (page: Page, text: string) => { await field(page).fill(text); await drawnAfter(page, 170); };
 let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e))); });
 test.afterEach(() => { expect(errors).toEqual([]); });
@@ -62,7 +63,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await row.scrollIntoViewIfNeeded(); const was = (await row.boundingBox())!.y;
     await row.click();
     expect((await told(page)).at(-1)).toMatchObject({ phase: 'open', id: 'x22', by: 'hand' });
-    await run(page, "part.parentElement.style.display = 'none'"); await page.waitForTimeout(50);
+    await run(page, "part.parentElement.style.display = 'none'"); await drawnAfter(page, 50);
     await run(page, "part.parentElement.style.display = ''; lib.back(part)");
     expect((await row.boundingBox())!.y).toBeCloseTo(was, 0); await expect(row).toBeFocused();
     await type(page, 'iris'); await run(page, 'lib.back(part)'); await expect(field(page), 'the row is not there now').toBeFocused();
@@ -104,10 +105,10 @@ test('nothing found: the line says what to do, and when one word alone finds som
 });
 test('a screen reader hears the counts one time, half a second after the last letter, in a region that is always there', async ({ page }) => {
   await open(page, 'find-all', { script: "window.heard = []; new MutationObserver(() => heard.push($('count').textContent)).observe($('count'), { childList: true, characterData: true, subtree: true });" });
-  await expect(said(page)).toHaveAttribute('role', 'status'); await page.waitForTimeout(700); await run(page, 'heard.length = 0');
-  for (const text of ['i', 'ir', 'iri', 'iris']) { await field(page).fill(text); await page.waitForTimeout(200); }
+  await expect(said(page)).toHaveAttribute('role', 'status'); await drawnAfter(page, 700); await run(page, 'heard.length = 0');
+  for (const text of ['i', 'ir', 'iri', 'iris']) { await field(page).fill(text); await drawnAfter(page, 200); }
   await expect(rows(page)).toHaveCount(4); expect(await run(page, 'heard')).toEqual([]);
-  await expect(said(page)).toHaveText('2 plants, 1 Letters, 1 Days'); await page.waitForTimeout(300);
+  await expect(said(page)).toHaveText('2 plants, 1 Letters, 1 Days'); await drawnAfter(page, 300);
   expect(await run(page, 'heard')).toHaveLength(1);
   await type(page, 'zebra'); await expect(said(page)).toHaveText('Nothing here. Fewer words, or no filter, find more.');
 });
@@ -138,7 +139,7 @@ test('the app can keep the list, show other words itself, and refuse a row; a di
   await run(page, "window.keep = e => e.preventDefault(); part.addEventListener('partchange', keep)");
   await type(page, 'rose'); await expect(rows(page)).toHaveCount(0);
   await run(page, "lib.seek(part, 'iris')"); await rows(page).first().click(); expect(await rows(page).first().getAttribute('aria-current')).toBeNull();
-  await run(page, "part.removeEventListener('partchange', keep)"); await field(page).fill(''); await field(page).focus(); await page.waitForTimeout(170);
+  await run(page, "part.removeEventListener('partchange', keep)"); await field(page).fill(''); await field(page).focus(); await drawnAfter(page, 170);
   await page.keyboard.press('Escape'); await expect(page.locator('#d')).toBeHidden();
 });
 test('a word that a phone writes as not finished is looked for too, and keys of such a keyboard are not ours', async ({ page, browserName }) => {
@@ -179,9 +180,9 @@ test('a group that is folded takes no place of the others, and has its rows when
   await type(page, 'x');
   await page.locator('[data-group="a"] > summary').click(); expect(await each(page)).toEqual([0, 27, 3]);
   await expect(page.locator('[data-el="more"]')).toHaveText('13 more');
-  await page.waitForTimeout(600); const was = await said(page).textContent();
+  await drawnAfter(page, 600); const was = await said(page).textContent();
   await page.locator('[data-group="a"] > summary').click(); expect(await each(page)).toEqual([22, 5, 3]);
-  await page.waitForTimeout(600); expect(await said(page).textContent()).toBe(was);
+  await drawnAfter(page, 600); expect(await said(page).textContent()).toBe(was);
   await rows(page).nth(3).click(); await page.locator('[data-group="a"] > summary').click(); await run(page, 'lib.back(part)');
   expect(await focused(page), 'the way back opens the group').toContain('a 3');
 });
@@ -215,7 +216,7 @@ test('new data while a row has the focus: it keeps it, also when a row over it w
 test('while the data loads a screen reader hears it one time, and then what was found', async ({ page }) => {
   await open(page, 'find-all', { empty: true, script: "window.heard = []; new MutationObserver(() => { const t = $('count').textContent; if (t) heard.push(t); }).observe($('count'), { childList: true, characterData: true, subtree: true });" });
   await run(page, 'lib.fill(part, { ...DATA, ready: 0.2 })'); await field(page).fill('iris');
-  for (const n of [0.3, 0.5, 0.8]) { await page.waitForTimeout(600); await run(page, `lib.ready(part, ${n})`); }
+  for (const n of [0.3, 0.5, 0.8]) { await drawnAfter(page, 600); await run(page, `lib.ready(part, ${n})`); }
   await run(page, 'lib.ready(part, 1)'); await expect(said(page)).toHaveText('2 plants, 1 Letters, 1 Days');
   expect(await run(page, 'heard')).toHaveLength(2);
 });

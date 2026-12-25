@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i7/faults.mjs';
 import { LOOKS } from './looks';
+import { drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -31,7 +32,7 @@ async function open(page: Page, { shadow = false, attrs = '', data = DATA, more 
   await page.goto('http://thread.test/page.html');
   await page.waitForFunction(() => (window as any).ready);
 }
-const w = (page: Page, f: string) => page.evaluate(f) as Promise<any>, told = (page: Page) => w(page, 'told'), pause = (page: Page, ms: number) => page.waitForTimeout(ms);
+const w = (page: Page, f: string) => page.evaluate(f) as Promise<any>, told = (page: Page) => w(page, 'told'), pause = (page: Page, ms: number) => ms < 50 ? page.waitForTimeout(ms) : drawnAfter(page, ms);
 const rows = (page: Page) => page.evaluate(() => [...(window as any).part.querySelectorAll('[data-el="years"] > li')].map((r: any) => r.dataset.year ?? r.textContent.trim()));
 const year = (page: Page, y: number) => page.locator(`[data-year="${y}"] [data-open]`), focused = (page: Page) => page.evaluate(() => { const at = (window as any).root.activeElement; return at?.dataset?.item ?? at?.closest?.('[data-year]')?.dataset.year ?? at?.dataset?.el ?? null; });
 const days = (page: Page) => page.evaluate(() => [...(window as any).part.querySelectorAll('[data-item]')].map((b: any) => b.getAttribute('aria-label')));
@@ -137,7 +138,7 @@ test('with motion: the year unfolds in 1.2 s, its days come in one after the oth
   await year(page, 2019).click();
   const high = () => page.locator('[data-year="2019"] [data-fold]').evaluate((f: any) => f.offsetHeight), delays = await page.locator('[data-item]').evaluateAll(all => all.map(b => getComputedStyle(b).animationDelay));
   expect(delays).toEqual(['0s', '0.028s', '0.056s', '0.084s']);
-  await pause(page, 150); const early = await high(); await pause(page, 1400);
+  await page.waitForTimeout(150); const early = await high(); /* on the way: no longer */ await pause(page, 1400);
   expect(early).toBeLessThan(await high() * 0.8);
   await year(page, 2015).evaluate((b: any) => b.scrollIntoView());
   await expect.poll(() => seen(2015)).toBe(true);
