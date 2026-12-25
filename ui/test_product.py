@@ -1,5 +1,6 @@
 """The folder for a stranger (ui/product/build.py): the same bytes each time, whole, nothing in it that must not go out, and take.py works in it with no network and no git."""
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -11,8 +12,10 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
-sys.path.insert(0, str(UI / "product"))
-import build  # noqa: E402
+# by its path: ui/docs has a build.py too, and all tests of ui/ run in one process
+spec = importlib.util.spec_from_file_location("product_build", UI / "product/build.py")
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
 
 # the build and its texts are those of the commit, so what is asked here is too: a change counts when it is committed
 NAME, VERSION = json.loads(build.git("show", "HEAD:ui/product/name.json"))["name"], build.git("show", "HEAD:ui/product/VERSION").decode().strip()
