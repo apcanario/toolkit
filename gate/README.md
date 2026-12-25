@@ -65,7 +65,7 @@ shards = 3
 shard = "--shard={n}/{of}"                 # goes at the end of unit.full
 list = "npx vitest list --filesOnly"       # prints each test file on its own line; with `shard` those of one shard
 ```
-- **The rule** is one number, `SAVES` in `gate.py`: split when it takes more than 300 measured seconds off the tests (all steps one after the other, less the longest machine).
+- **The rule** is `pays()` in `gate.py`. A split must take more than 300 measured seconds off the tests (all steps one after the other, less the longest machine). Or, for the limit of 5 minutes (`guard/README.md`, "Times"): there are more than 230 seconds of tests, which one machine cannot do in time (300 less 70 for the set-up and the verdict), and the split takes more than 100 off.
 - **Why 300.** With a split a person waits for a machine three times, one after the other: the plan, the slowest of the parts, the verdict. Measured in fnt on 24 December 2026: waits of 10, 262 and 37 seconds, and 28 seconds of work in the plan and the verdict: 337 seconds. One job has one of these waits (10) and the 25 seconds of the verdict too, so the split costs about 300. On a free day the waits are short and a split costs about 60 seconds: then the rule gives away 4 minutes at most, and only to a repo with more than 5 minutes of tests.
 - **What a machine costs:** 33 to 40 seconds before its first test (checkout, packages, browser). fnt had 12 seconds of tests on four machines: 157 seconds of work.
 - **Only measured seconds count.** Before, a step with no number counted as 60, so four steps of 12 seconds together were a split. A repo with long tests and no numbers stays on one machine: its check prints the numbers (`measured, for [split.seconds]`), and says so when a split would pay (`gate-split`).
@@ -74,6 +74,6 @@ list = "npx vitest list --filesOnly"       # prints each test file on its own li
 - So with shards `unit.related` and `unit.full` must be the same runner, and each test that `unit.map` names must be in the list; else the config or the shard is red.
 - A step must not need a file that an earlier step wrote: it can be on another machine. The build is made on each. Else `split.on = false`.
 - A part with a space in its name, or called `unit` or `typecheck`: no split.
-- The job `gate` prints the new numbers (`measured, for [split.seconds]`). Old numbers make the shares uneven, never a step less.
+- The job `gate` prints the new numbers (`measured, for [split.seconds]`), corrected for a slow machine. Old numbers make the shares uneven, never a step less.
 
 Measured on rstr in step B1 (2026-12-21): see `adopt/rstr-measure.md`.

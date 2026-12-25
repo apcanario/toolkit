@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25 — v0.31.0 (Step GATE-5: the check of a pull request has 5 minutes)
+Plan and roll-out: `docs/plans/gate-5/README.md`. **No app has it yet**; v0.30.0 was not rolled out, so this is one roll-out.
+- **The limit is 5 minutes; above it is a fault to repair.** The check stays green and says it loud (`gate-time`), with the slowest step, the command for the backlog item and the guide. Over 4 minutes: near the limit. It stops no run and leaves out no test. Red over 20 minutes of work is as before. Gone: the warning at 10 minutes, which counted the queue at GitHub.
+- **A slow machine makes no fault.** Each machine that runs tests does a fixed piece of work before and after them; the seconds of tests and build are corrected by it, by 2 times at most. The set-up is not corrected, for it is mostly download.
+- `gate-seconds` has three more values: `work`, `corrected`, `longest`. The numbers for `[split.seconds]` are corrected too.
+- **`gate.py` splits also when one machine cannot meet the limit:** more than 230 s of tests, and more than 100 s saved. Before, 500 s of tests in two halves stayed on one machine, for a split had to save more than 300 s. A repo with such numbers gets the `gate.yml` with three jobs from `install.py`.
+- **`drift/`:** the time of each check at the top of the page, the slowest first. The second longest of the last five pull requests that ran a test counts. A repo with another workflow says so in the config (`check`), with its own limit.
+- `docs/plans/gate-5/apps.md`: how to get a slow check under 5 minutes with the same tests, and how to prove that no case got lost.
+
 ## 2026-12-25 — Step TRAIN-6: a note does not take the tap of a finger that is down beside it (no version)
 - **Toast:** a note that slides in under a finger, or under a mouse button, took the end of its tap, so the button under it heard nothing. Now the note lets such a finger through until its click (`pointer-events` on the note, at the most 0.4 s after the finger goes up). A look needs no change. An app takes `toast.js` again. With `data-controlled` the app shows the note itself, and nothing is different.
 - **Documentation:** no "ResizeObserver loop" in Safari when the style sheet of an example comes late. `ui/docs/try.js` measured inside the callback, and there the measure itself gives the example its height. It was so since DS-3. The portfolio takes the documentation again.
@@ -65,7 +74,7 @@ Backlog item 33 of ram has the list. No name and no argument has changed: `inter
 
 ## 2026-12-25 — Step GATE-5: WebKit at night, and the longest jobs of the check are cut (no version)
 - **WebKit runs each night on `main` (02:17 UTC) and by hand, no longer on each change:** `.github/workflows/webkit-nightly.yml`. No test is changed or taken out: 1,437 at night, 1,435 before. The two more, "300 cards and 8 groups" and "500 terms on a phone, CPU 6x", ran in no job. A fault that only Safari has is seen the next morning; a red night stands in the list of runs and nowhere else.
-- **`ci.yml`:** Chromium on four machines, not two; the front check of all looks in a job of its own (`front`); `design` and `template` each on a machine of their own; the times at CPU 6x in the job `ui`. The same 1,435 tests in Chromium, none two times. 12 jobs in place of 13. Expected about 9 minutes, before 16.
+- **`ci.yml`:** Chromium on four machines, not two; the front check of all looks in a job of its own (`front`); `design` and `template` each on a machine of their own; the times at CPU 6x in the job `ui`. The same 1,435 tests in Chromium, none two times. 12 jobs in place of 13. 16 minutes before, 11 in the first run after it.
 
 ## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
 Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.

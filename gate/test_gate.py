@@ -470,15 +470,18 @@ class SplitTest(unittest.TestCase):
         self.assertEqual([c["n"] for c in got["cells"]], list(range(1, len(got["cells"]) + 1)))
 
     def test_a_short_change_and_a_docs_change_stay_on_one_machine(self):
-        self.assertFalse(self.split(["src/logo.ts"])["split"])               # 395 s, and 100 s at best: saves 295 s
-        self.assertTrue(self.split(["src/logo.ts"], SPLIT.replace("unit = 300", "unit = 330"))["split"])
+        self.assertFalse(self.split(["src/logo.ts"], SPLIT.replace("unit = 300", "unit = 130"))["split"])      # 225 s: one machine meets the limit
+        self.assertTrue(self.split(["src/logo.ts"])["split"])                # 395 s, and 100 s at best
         self.assertEqual(self.split(["README.md"])["cells"], [])
         self.assertFalse(self.split(["README.md"])["split"])
 
-    def test_the_rule_is_one_number(self):
-        for app, want in ((gate.SAVES, False), (gate.SAVES + 1, True)):
-            text = CONFIG.replace("[seed]", f"[split.seconds]\nunit = 1000\ntypecheck = 0\napp = {app}\n[seed]")
-            self.assertIs(self.split(["src/app/App.tsx"], text)["split"], want, app)
+    def test_the_rule_that_a_split_must_pay(self):
+        """It saves more than 300 s, or one machine cannot meet the limit of 5 minutes and it saves more than 100 s."""
+        for unit, app, want in ((1000, 100, False), (1000, 101, True), (130, 100, False), (129, 101, False), (130, 101, True), (250, 250, True)):
+            text = CONFIG.replace("[seed]", f"[split.seconds]\nunit = {unit}\ntypecheck = 0\napp = {app}\n[seed]")
+            self.assertIs(self.split(["src/app/App.tsx"], text)["split"], want, (unit, app))
+        self.assertTrue(gate.pays(gate.FITS, gate.FITS - gate.SAVES - 1))    # the first half of the rule, alone
+        self.assertFalse(gate.pays(gate.FITS, gate.FITS - gate.SAVES))
 
     def test_public_is_on_private_is_off_and_the_repo_can_say_otherwise(self):
         self.assertFalse(self.split(["package.json"], public=False)["split"])
