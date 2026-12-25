@@ -715,10 +715,15 @@ for (const [part, name] of [['sphere-swap', 'Sphere swap'], ['picked-card', 'Pic
 const words = async (page: Page) => {
   // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
   const HIGH = 440 * ALL.length;
-  // the tiles of the build are not asked here (front-check.mjs does it), and without them the picture is as high as the browser can make it
+  await expect.poll(() => page.evaluate(() => document.getElementById('grid')!.shadowRoot!.adoptedStyleSheets.length)).toBe(4); // the cut of the change is gone, and with it no sheet of ours goes
+  // all of them get their size one time, in a window that holds the tiles of the build too: sizes that change twice at once make WebKit say "ResizeObserver loop"
+  const wide = page.viewportSize()!.width;
+  await page.setViewportSize({ width: wide, height: HIGH + 9000 });
+  await drawnAfter(page, 1200);
+  // then the tiles of the build go: they are not asked here (front-check.mjs does it), and without them the picture is as high as a browser can make it
   await page.evaluate(() => { const gone = new CSSStyleSheet(), root = document.getElementById('grid')!.shadowRoot!; gone.replaceSync('[data-board-tiles], [data-board-name] { display: none !important; }'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, gone]; scrollTo(0, 0); });
-  await drawnAfter(page, 300); // one change of the layout after the other: WebKit says "ResizeObserver loop" when all of it comes in one frame
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: HIGH });
+  await drawnAfter(page, 300);
+  await page.setViewportSize({ width: wide, height: HIGH });
   await drawnAfter(page, 1200); // each is dressed, and esc has its colours
   const list = await page.locator('.played').evaluateAll(all => all.flatMap(host => [...host.shadowRoot!.querySelectorAll('div')]).flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
     if (e.dataset.el === 'said') return []; // for a screen reader: nobody sees it

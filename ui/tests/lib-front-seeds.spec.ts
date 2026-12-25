@@ -12,6 +12,8 @@ const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`
 for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments, 1 of 6', 'instruments, 2 of 6', 'instruments, 3 of 6', 'instruments, 4 of 6', 'instruments, 5 of 6', 'instruments, 6 of 6'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 6200 });
   await open(page, '&seed=1', mode);
+  // the board has put its sheets for the last time: before that one of ours would go with the cut (settled() of board.js)
+  await expect.poll(() => page.evaluate(() => { const root = document.getElementById('grid')!.shadowRoot!; return !root.querySelector('[data-look]') && root.adoptedStyleSheets.length; })).toBe(4); await drawnAfter(page, 300);
   if (part === 'board') { await page.evaluate(() => { const gone = new CSSStyleSheet(), root = document.getElementById('grid')!.shadowRoot!; gone.replaceSync('[data-board-plain], ::slotted(.played) { display: none !important; }'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, gone]; }); await page.setViewportSize({ width: 390, height: Math.ceil(await page.locator('#grid').evaluate(e => e.getBoundingClientRect().bottom + scrollY)) + 200 }); await drawnAfter(page, 600); }
   if (part !== 'board') { await page.locator('.played').first().evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await drawnAfter(page, 600);
     // a tile with no print and no canvas is the same for each seed: without them the others are in one picture, a sixth of them in each test, for 200 pictures of all of them are too slow for one
