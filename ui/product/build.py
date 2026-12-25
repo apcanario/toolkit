@@ -29,8 +29,8 @@ TEXTS = ("README.md", "CHANGELOG.md", "BACKLOG.md", "VERSIONS.md", "CONTRIBUTING
 STAYS = (".git", ".github")                      # of the public repo: not written here
 # what a stranger needs. Tests, the looks of the apps, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
-    |ui/(take\.py|lib/(?!README).+|concepts/.+|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|gallery/(board[\w-]*\.(js|json|py|html|template)|frame\.css|front_tokens\.py))
-    |engines/([^/]+)/\5(-native)?\.(js|json)
+    |ui/(take\.py|lib/(?!README).+|concepts/.+|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|gallery/(board[\w-]*\.(js|json|py|html|template)|(frame|page)\.css|front_tokens\.py))
+    |engines/(?P<engine>[^/]+)/(?P=engine)(-native)?\.(js|json)
     |tokens/(build\.mjs|check\.mjs|(showcase|contrast|extract)\.py)""", re.X)
 TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".txt", ""}
 # what must be in no file that goes out: (what it is, how it looks)
@@ -98,7 +98,7 @@ def for_docs(changelog: str, date: str) -> str:
     return "# Changelog\n\n" + "\n".join(out)
 
 
-def readdressed(text: str, file: str, there: set[str], name: str, repo: str) -> str:
+def readdressed(text: str, file: str, there: set[str], name: str, repo: str, version: str) -> str:
     """The addresses of the source become those of this folder, when the file is in it. In a page they are relative, so they work with no network; in data they are whole. A commit and a file that stays in the source keep their address."""
     up = "../" * file.count("/")
     folders = {"/".join(n.split("/")[:i]) for n in there for i in range(1, n.count("/") + 1)}
@@ -111,6 +111,7 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str) -> 
     text = re.sub(rf"https://github\.com/{SOURCE}/(blob|tree)/(main|[0-9a-f]{{7,40}})/([\w./-]*[\w/-])", link, text)
     text = text.replace(f"https://raw.githubusercontent.com/{SOURCE}/", f"https://raw.githubusercontent.com/{repo}/")
     text = re.sub(rf"https://github\.com/{SOURCE}(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
+    text = text.replace("Version 0, in work.", f"Version {version}.")
     # the looks of the apps are not in this folder
     text = re.sub(r"(<|&lt;)toolkit(>|&gt;)/ui/fronts/", f"https://github.com/{SOURCE}/tree/main/ui/fronts/", text)
     text = re.sub(r"(<|&lt;)toolkit(>|&gt;)", rf"\1{name}\2", text)
@@ -222,7 +223,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         there = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
         for file in sorted((tree / "docs").rglob("*")):
             if file.is_file() and file.suffix in TEXT and "try/lib" not in file.as_posix():
-                file.write_text(readdressed(file.read_text("utf-8"), file.relative_to(tree).as_posix(), there, name, repo), "utf-8")
+                file.write_text(readdressed(file.read_text("utf-8"), file.relative_to(tree).as_posix(), there, name, repo, version), "utf-8")
 
         # the list for take.py, in the form of ui/files.py, over the files as they are here
         files = module(src / "ui/files.py", "product_files")
