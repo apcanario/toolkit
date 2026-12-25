@@ -404,7 +404,7 @@ test('the meter: a pulse between two notes is told with its peak and the words o
     const w = window as any, wait: FrameRequestCallback[] = []; let now = 0;
     w.requestAnimationFrame = (f: FrameRequestCallback) => wait.push(f);
     Object.assign(w, { notes: [], wait, run: (ms: number) => { now ||= performance.now(); for (const end = now + ms; now < end;) { now += 20; for (const f of wait.splice(0)) f(now); const m = w.m, note = [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]; if (note.join() !== w.notes.at(-1)?.slice(0, 2).join()) w.notes.push([...note, now]); } } });
-    w.pulse = (v: number, words: string) => { w.level(w.m, v, words); w.run(20); w.level(w.m, 0, 'silence'); };
+    w.pulse = (v: number, words: string) => { w.level(w.m, v, words); w.level(w.m, 0, 'silence'); w.run(20); };
   });
   const [first, low, asked, back] = await page.evaluate(() => {
     const w = window as any, m = w.m = document.querySelector('[data-part="meter"]')!, notes = () => w.notes.splice(0), box = m.parentNode!;
