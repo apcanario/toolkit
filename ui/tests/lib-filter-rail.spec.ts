@@ -185,3 +185,11 @@ test('the page scrolls while the list is open: it goes with its rail, and is clo
     expect(await run(page, 'scrollY'), 'the page stays where the person took it').toBe(off);
   }
 });
+test('a rail that scrolls away in a box, and not in the window, takes its list with it', async ({ page }) => {
+  await open(page);
+  await run(page, `(() => { const box = part.parentElement, side = document.createElement('div'); side.id = 'side'; side.style.cssText = 'height: 200px; overflow: auto; margin-top: 200px'; box.before(side); side.append(box); box.style.marginBottom = '900px'; })()`);
+  await rail(page).click(); await expect(list(page)).toBeVisible();
+  await page.locator('#side').evaluate(e => { e.scrollTop = 20; }); await pause(page, 60); await expect(list(page)).toBeVisible();
+  await page.locator('#side').evaluate(e => { e.scrollTop = 150; });
+  await expect(list(page)).toBeHidden();
+});

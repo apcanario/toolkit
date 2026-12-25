@@ -103,6 +103,7 @@ test('sheet: a browser that knows the dialog and not `:modal` gets no error from
   const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
   await page.addInitScript(() => {
     const supports = CSS.supports.bind(CSS), matches = Element.prototype.matches;
+    delete (Element.prototype as any).checkVisibility; // it came with `:modal`, or later
     CSS.supports = ((...a: [string, string]) => a[0].includes(':modal') ? false : supports(...a)) as typeof CSS.supports;
     Element.prototype.matches = function (s: string) { if (s.includes(':modal')) throw new DOMException(`'${s}' is not a valid selector.`, 'SyntaxError'); return matches.call(this, s); };
   });

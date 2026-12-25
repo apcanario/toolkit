@@ -231,3 +231,11 @@ test('the cross that empties the field is 44 px wide and has the ink of the word
   await page.mouse.click(box.x + box.width - 41, box.y + box.height / 2);
   await expect(field(page)).toHaveValue('');
 });
+test('with the colours of the system (high contrast) the cross is still seen', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium has them here');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await open(page, 'find-all');
+  await field(page).fill('iris');
+  const shot = async () => { const b = (await field(page).boundingBox())!; return (await page.screenshot({ clip: { x: b.x + b.width - 50, y: b.y + 8, width: 44, height: b.height - 16 } })).toString('base64'); };
+  const full = await shot(); await field(page).fill(''); expect(await shot()).not.toBe(full);
+});

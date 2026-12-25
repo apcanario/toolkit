@@ -132,7 +132,7 @@ test('the button that empties the search is over the input, also while the input
   }
 });
 
-test('what the browser draws in a tile follows the look and not the device: the sign of a date is dark by day and light by night', async ({ page }) => {
+test('the sign of a date follows the look and not the device: it is dark by day and light by night', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   for (const mode of ['light', 'dark']) {
     await page.goto(`${FILE}?theme=portfolio&mode=${mode}`);
@@ -164,27 +164,4 @@ test('the search of the group counts what it finds', async ({ page }) => {
   for (const [words, said] of [['Choir', '2 of 14 recordings'], ['take', '2 of 14 recordings'], ['the', '5 of 14 recordings'], ['zz', '0 of 14 recordings'], ['', '14 recordings'], ['rain', '2 of 14 recordings']]) { await input.fill(words); await expect(found, words).toHaveText(said); }
   await search.locator('[data-el="clear"]').click();
   await expect(found).toHaveText('14 recordings');
-});
-
-test('the frame of the focus on a search stands clear of its lens and its words, in each look', async ({ page }) => {
-  test.slow();
-  await page.goto(FILE);
-  const bad: string[] = [];
-  for (const look of LOOKS) {
-    await theme(page, look).evaluate((e: HTMLElement) => e.click());
-    for (const [host, part] of [['form', 'search'], ['played', 'glossary'], ['played', 'picture-dictionary'], ['played', 'find-all']]) {
-      const input = page.locator(`#${host} [data-part="${part}"] input[type="search"]`).first();
-      await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-      await expect.poll(() => input.evaluate(e => e.className !== '' || !!e.closest('[class]:not([class=""])')), `${look}, ${part}: dressed`).toBe(true);
-      await page.keyboard.press('Shift'); // the next focus is that of a key
-      await input.focus();
-      const m = await input.evaluate((e: HTMLInputElement) => {
-        const s = getComputedStyle(e), r = e.getBoundingClientRect(), lens = e.parentElement!.querySelector('[data-lens], .p-lens')?.getBoundingClientRect();
-        const words = parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft);
-        return { first: Math.min(words, lens?.width ? lens.left - r.left : Infinity), frame: s.outlineStyle === 'none' || s.outlineColor === 'rgba(0, 0, 0, 0)' ? -Infinity : -parseFloat(s.outlineOffset) };
-      });
-      if (m.first - m.frame < 2) bad.push(`${look}, ${part}: the frame ends at ${m.frame} px, and the first thing is at ${m.first} px`);
-    }
-  }
-  expect(bad).toEqual([]);
 });

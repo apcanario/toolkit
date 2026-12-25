@@ -14,7 +14,10 @@ const ROSE = "{ id: 'rose', kind: 'Flowers', name: 'Rose', line: 'Planted in May
 /** A page with one part in a box, 340 px wide, from 25, 200. */
 const page = (part, high, more) => `<!doctype html><meta name="viewport" content="width=device-width"><style>${read(`instruments/${part}.css`)} body { margin: 0; height: 4000px } #box { width: 340px; height: ${high}px; margin: 200px 25px }</style><div id="box">${read(`instruments/${part}.html`)}</div>
   <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; const part = window.part = document.querySelector('[data-part]'); mount(document); ${more} window.ready = true;</script>`;
-const PAGES = { card: page('picked-card', 340, `own.show(part, ${ROSE});`), low: page('picked-card', 150, `own.show(part, ${ROSE});`) };
+const PAGES = { card: page('picked-card', 340, `own.show(part, ${ROSE});`), low: page('picked-card', 150, `own.show(part, ${ROSE});`),
+  rail: page('filter-rail', 60, "own.fill(part, { sections: [{ id: 'g', name: 'Beds', items: [{ id: 'a', name: 'Trees', count: 3 }, { id: 'b', name: 'Herbs', count: 4 }] }] });"),
+  sheet: `<!doctype html><meta name="viewport" content="width=device-width"><style>${read('lib.css')}</style>${read('parts/sheet.html')}<script type="module">window.wrong = []; addEventListener('error', e => wrong.push(e.message)); await import('./lib/sheet.js'); const { mount } = await import('./lib/core.js'); mount(document); window.ready = true;</script>` };
+PAGES.reader = page('trail-reader', 400, "own.open(part, 'one');").replace('mount(document); own', "own.fill(part, { draw(id, box) { box.innerHTML = '<h1>One</h1><p style=\"height: 700px\">Text</p>'; return { name: 'One', kind: 'Page' }; } }); mount(document); own");
 const server = createServer((q, r) => { const f = q.url.slice(1); try { const html = f.endsWith('.html'), body = html ? PAGES[f.slice(0, -5)] : read(f.replace(/^lib\//, '')); r.writeHead(200, { 'content-type': `${html ? 'text/html' : 'text/javascript'}; charset=utf-8` }); r.end(body); } catch { r.writeHead(404); r.end(); } });
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const { http_proxy, https_proxy, HTTP_PROXY, HTTPS_PROXY, all_proxy, ALL_PROXY, ...env } = process.env;
@@ -31,5 +34,15 @@ const is = (what, good, seen) => { if (!good) bad++; console.log(`${good ? 'good
 await open('card'); stroke([195, 480], -200); let s = await now(); is('picked card with room: the page scrolls', s.page > 60 && s.more <= 0, s);
 await open('low'); stroke([195, 300], -40); s = await now(); is('picked card with no room: the card scrolls first', s.card > 0 && s.more > 0, s);
 await ask('scrollTo(0, 0); part.querySelector("[data-el=card]").scrollTop = 1e6; return 1'); wait(400); stroke([195, 300], -200); s = await now(); is('at its end the page goes on', s.page > 60, s);
+await open('reader'); wait(500); const read_ = () => ask('return JSON.stringify({ page: Math.round(scrollY), text: Math.round(part.querySelector("[data-el=body]").scrollTop) })');
+stroke([195, 520], -100); s = await read_(); is('trail reader: the text scrolls first', s.text > 40 && s.page === 0, s);
+await ask('part.querySelector("[data-el=body]").scrollTop = 1e6; return 1'); wait(400); stroke([195, 520], -200); s = await read_(); is('at its end the page goes on', s.page > 60, s);
+await open('rail'); const list = () => ask('return JSON.stringify({ page: Math.round(scrollY), open: part.querySelector("[data-el=list]").matches(":popover-open") })');
+await ask('part.querySelector("[data-el=rail]").click(); return 1'); wait(200); s = await list(); is('filter rail: the list opens', s.open, s);
+await ask('scrollTo(0, 100); return 1'); wait(300); s = await list(); is('it stays while its rail is in the window', s.open, s);
+await ask('scrollTo(0, 600); return 1'); wait(300); s = await list(); is('it goes with its rail', !s.open && s.page === 600, s);
+await open('sheet'); await ask('document.querySelector("[data-opens]").click(); return 1'); wait(300);
+const sheet = () => ask('return JSON.stringify({ open: document.querySelector("dialog").open, wrong })');
+s = await sheet(); is('sheet: it opens', s.open && !s.wrong.length, s); say('D 0 4 4'); wait(40); say('U 0 4 4'); wait(500); s = await sheet(); is('a tap beside it closes it', !s.open && !s.wrong.length, s);
 view.stdin.end(); server.close(); rmSync(folder, { recursive: true, force: true });
 process.exit(bad ? 1 : 0);
