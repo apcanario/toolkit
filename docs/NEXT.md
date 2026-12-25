@@ -1,5 +1,9 @@
 # Next
 
+**The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
+- A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.
+- After new CSS build `ui/docs/data/browsers.json` again (the head of `ui/docs/browsers.mjs` says how): the units of `ui` only note an old table and stay green, so it was old on the branch of DOCS-FIX.
+
 **What the documentation and the showcase found (2026-12-25, step DOCS-FIX):** `docs/plans/docs-fix/notes.md`, point by point; pictures `390.jpg` and `1280.jpg` there, old beside new. No version, no tag.
 - The portfolio takes the board and the documentation again; an app that has `edit-list` (ram, its item 40), `picked-card`, `trail-reader`, `filter-rail`, `find-all` or `sheet` takes those files again.
 - **Live tiles for 17 parts of the documentation** (select, search, danger, checkbox, radio, link, alert, table, bands, breath ring, scenes, edit list, fit, grouped list, hidden controls, long press, tick row). Large: the first eight stand in the group "Form", and `stage()` of `ui/docs/build.py` knows only the grid and the instruments; they also need `plain.css` of each look in `looks/`, and the test of all looks grows by eight pages. The other nine stand on no board at all: they need a tile first.

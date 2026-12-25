@@ -9,6 +9,7 @@
 - **Looks:** scifi, the number of the slider keeps off its name in a low tile (it is up to 20 px smaller there). minimal, rcl, portfolio: the frame of the focus stands outside a search field, and not through the lens and the words.
 - **Switchboard:** esc by day on a dark device comes in its light and does not fade to it for two seconds; the sign of a date is dark by day; Search counts what it finds; the card says "1 thing near it".
 - **Documentation:** Install names all 26 parts and 30 instruments, says fantasy and scifi as they are drawn now, and that a tap is heard by `partchange` or `onClick`, never by both. The guides of disclosure and choice say what to take in React, and when a filter needs `data-many`.
+- The table of browsers is built again with the same data (8.1.14), for the new CSS had words that it did not know. No least version changes. `ui/docs/browsers.mjs` knows `targetTouches` now, which came with LIB-SWIPE and stopped the build.
 
 ## 2026-12-25 — Step EN6: the storage engine gets what ram changed in its copy (no version)
 Backlog item 33 of ram has the list. No name and no argument has changed: `interface` stays 1, and no stored data changes its form.
