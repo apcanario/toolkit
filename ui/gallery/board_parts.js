@@ -24,3 +24,6 @@ const form = document.getElementById('form')?.shadowRoot;
 if (form) mount(form);
 // a look that draws with a script: the throw of the markup stays, so each visit is the same page
 Object.values(globalThis.switchboardFronts ?? {})[0]?.start(grid);
+// the page stands: from here on the look moves (BEGIN in board_build.py)
+function begun() { requestAnimationFrame(() => requestAnimationFrame(() => { for (const id of ['grid', 'form']) document.getElementById(id)?.shadowRoot?.querySelector('[data-begin]')?.remove(); })); }
+if (document.readyState === 'complete') begun(); else addEventListener('load', begun, { once: true });

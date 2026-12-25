@@ -485,7 +485,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .p-grid [aria-sort] button { text-decoration: underline 1px; text-underline-offset: 6px; }
 .p-grid button:active { background: var(--soft); } .p-grid button:focus-visible { outline: 2px solid var(--red); outline-offset: -5px; }
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
-@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }</style><div data-grid><div data-item="button"><div data-cell="button">
+@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }</style><style data-begin>*, *::before, *::after { transition: none !important; }</style><div data-grid><div data-item="button"><div data-cell="button">
 
 
 <div class="tile keys"><button type="button" data-part="button" data-el="button" class="btn pri">Start</button><button type="button" data-part="button" data-el="button" aria-pressed="true" class="btn rep">Repeat</button><button type="button" data-part="button" data-el="button" disabled class="btn">Later</button><button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play" class="planet"><svg viewbox="-20 -20 40 40" aria-hidden="true"><path class="go" d="M-6 -10L11 0L-6 10z"></path><path class="hold" d="M-7 -9h4.500v18h-4.500zM2.500 -9h4.500v18h-4.500z"></path></svg></button><i class="way-round"><svg class="globe" viewbox="-120 -120 240 240" preserveaspectratio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-20)"><path class="ring far" d="M-110 0A110 42 0 0 1 110 0"></path><path class="ring" d="M110 0A110 42 0 0 1 -110 0"></path></g></svg></i></div></div><slot name="button"></slot></div><div data-item="choice"><div data-cell="choice">
@@ -6770,6 +6770,9 @@ const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
 load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { scripts.get(grid)?.(); scripts.set(grid, starts(grid, dressed)); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
+// the page stands: from here on the look moves (BEGIN in board_build.py)
+function begun() { requestAnimationFrame(() => requestAnimationFrame(() => { for (const id of ['grid', 'form']) document.getElementById(id)?.shadowRoot?.querySelector('[data-begin]')?.remove(); })); }
+if (document.readyState === 'complete') begun(); else addEventListener('load', begun, { once: true });
 return { asked, hosts, starts, instruments, load, cellsOf, dress, sheets, worn, draws, invented, wear, settled, atOnce, lock, now, after, address, stay, want };
 })();
 const $board_form = (() => {
@@ -7313,6 +7316,8 @@ const section = document.getElementById('instruments'), host = document.getEleme
 Object.assign(KINDS, book.KINDS);
 const reads = name => name in book.KINDS;
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
+// the board stands in a page that scrolls: a swipe that begins on these two is of the page
+for (const name of ['radar', 'bloom']) if (instruments.bare[name]) instruments.bare[name] = instruments.bare[name].replace('data-part=', 'data-swipe="page" data-part=');
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];

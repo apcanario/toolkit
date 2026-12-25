@@ -234,11 +234,15 @@ def captions(board: Board) -> str:
     return out
 
 
+# a panel that is open from the start would play its entrance at the load (@starting-style): until the scripts have run and the page is there, nothing goes to its place. With no script it is a picture
+BEGIN = "<style data-begin>*, *::before, *::after { transition: none !important; }</style>"
+
+
 def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     """The grid dressed in one look, as a declarative shadow root: complete with no script. `styles`: the elements that hold or link
     the CSS; the one with the look has data-look="<name>"."""
     cells = "".join(f'<div data-item="{p}"><div data-cell="{p}">{board_still.dress(bare, look.markup[p])}</div><slot name="{p}"></slot></div>' for p, bare in board.bare.items())
-    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
+    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}{BEGIN}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
 
 
 def form(board: Board, look: Look, styles: str) -> str:
@@ -250,7 +254,7 @@ def form(board: Board, look: Look, styles: str) -> str:
     cells = "".join(f'<div data-item="{n}"><div data-cell="{n}">{board_still.dress(f["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n, f in board.form.items())
     names = "".join(f'<h3 class="cap" slot="{n}">{escape(f["word"])}</h3>' for n, f in board.form.items())
     return (f'<section id="forms" aria-labelledby="forms-name"{away}><header><h2 id="forms-name">Form</h2></header><div id="form" data-mode="{look.mode}">'
-            f'<template shadowrootmode="open">{styles}<div data-form>{cells}</div></template>{names}</div></section>')
+            f'<template shadowrootmode="open">{styles}{BEGIN}<div data-form>{cells}</div></template>{names}</div></section>')
 
 
 def instruments(board: Board) -> str:
