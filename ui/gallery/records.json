@@ -3,8 +3,8 @@
  "parts": 20,
  "libraries": 1,
  "library": {
-  "lines": 496,
-  "kB": 31.6
+  "lines": 500,
+  "kB": 31.9
  },
  "fronts": {
   "esc": {
@@ -44,7 +44,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 62.9,
+   "kB": 63.0,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -56,7 +56,7 @@
    "fonts_kB": 25.3
   },
   "scifi": {
-   "kB": 88.3,
+   "kB": 88.4,
    "fonts_kB": 32.4
   },
   "eightbit": {

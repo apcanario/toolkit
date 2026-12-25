@@ -46,7 +46,7 @@
   ],
   "limits": [
     "it sends nothing with a form",
-    "with one of many a person cannot take the choice back to none: write an item for it, such as \"All\" or \"None\"",
+    "with one of many a person cannot take the choice back to none: write an item for it, such as \"All\" or \"None\". A row of filters where a second tap lets go needs data-many",
     "the items stand in one row or break into rows as the look says: nothing scrolls",
     "before the script runs the items are plain buttons with no state that one hears",
     "the looks are not tested from right to left",

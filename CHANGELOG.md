@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25 — Step DOCS-FIX: faults that the documentation and the showcase found (no version)
+- **Picked card and trail reader:** a finger on them scrolls the page, at once when they have nothing to scroll, else at the end of their own text. `overscroll-behavior: contain` held the page.
+- **Filter rail:** the open list closes when its rail has left the window or the box that scrolls round it. Before, it stayed and covered the page.
+- **Edit list:** a press counts for the control on which it began, or for none. When an app drew the list again while a finger was down on Add, the tap landed on the cross of a row and removed it (found by ram). The same with a mouse, and with a held key when the focus moves on.
+- **Find all:** the cross that empties the field has the form, the place and the ink of the look, and a target of 44 px, in all looks; `--find-cross` gives it another ink. In high contrast it is still seen.
+- **Sheet:** no error in a browser that knows the dialog and not `:modal` or `checkVisibility()`. The contract says that the opener gets `aria-haspopup` also with `data-controlled`.
+- **Looks:** scifi, the number of the slider keeps off its name in a low tile (it is up to 20 px smaller there). minimal, rcl, portfolio: the frame of the focus stands outside a search field, and not through the lens and the words.
+- **Switchboard:** esc by day on a dark device comes in its light and does not fade to it for two seconds; the sign of a date is dark by day; Search counts what it finds; the card says "1 thing near it".
+- **Documentation:** Install names all 26 parts and 30 instruments, says fantasy and scifi as they are drawn now, and that a tap is heard by `partchange` or `onClick`, never by both. The guides of disclosure and choice say what to take in React, and when a filter needs `data-many`.
+
 ## 2026-12-25 — Step EN6: the storage engine gets what ram changed in its copy (no version)
 Backlog item 33 of ram has the list. No name and no argument has changed: `interface` stays 1, and no stored data changes its form.
 - **An open that was given up closes its connection** when it comes after all. Before, nobody had that connection, and it blocked the next version.

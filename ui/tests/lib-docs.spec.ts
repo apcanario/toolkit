@@ -57,6 +57,13 @@ test.describe('a phone', () => {
     expect(rows.length).toBeGreaterThan(4);
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); expect(row.high).toBeGreaterThanOrEqual(44); }
   });
+  test('filter rail: in the open list the sign, the word and the number of a row stand in one line, each beside the other', async ({ page }) => {
+    await page.goto(`${SITE}parts/filter-rail.html`);
+    const part = page.locator('#played [data-part="filter-rail"]'); await part.locator('[data-el="rail"]').click(); await expect(part.locator('[data-el="list"]')).toBeVisible();
+    const rows = await part.locator('[data-items="many"] > [data-item]').evaluateAll(all => all.map(row => { const [sign, word, number] = [...row.children].map(e => e.getBoundingClientRect()), mid = (b: DOMRect) => b.y + b.height / 2; return { off: Math.max(Math.abs(mid(sign) - mid(word)), Math.abs(mid(number) - mid(word))), apart: Math.min(word.left - sign.right, number.left - word.right) }; }));
+    expect(rows.length).toBeGreaterThan(5);
+    for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); }
+  });
   for (const part of ['radar', 'bloom']) test(`${part}: a swipe that begins on the live part scrolls the page, and a tap still acts`, async ({ page }) => {
     await page.goto(`${SITE}parts/${part}.html`);
     const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);

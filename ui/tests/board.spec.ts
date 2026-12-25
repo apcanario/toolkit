@@ -519,3 +519,19 @@ test('axe finds no fault in the view of a part, on the page of a look, and with 
   await page.goto(`${SITE}${second}/`);
   expect(await axe(page), 'the page of a look').toEqual([]);
 });
+
+test('files: a look that was asked for in its other mode is there in it from the first frame, with no fade', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => { const seen: string[] = (window as any).seen = []; const look = () => { const h = document.getElementById('grid'); if (h?.dataset.mode === 'light') { const c = getComputedStyle(h).getPropertyValue('--b1'); if (seen.at(-1) !== c) seen.push(c); } requestAnimationFrame(look); }; look(); });
+  await page.goto(`${SITE}?theme=esc&mode=light`);
+  await expect(page.locator('#grid')).toHaveAttribute('data-mode', 'light');
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => (window as any).seen)).toHaveLength(1);
+});
+
+test('the card of a point with one near thing says "1 thing", in the garden and in the kitchen', async () => {
+  const { beds, kitchen, cardOf } = await import('../gallery/board_data.js' as string);
+  const lines = [beds(), kitchen()].flatMap(world => world.points.map((p: { id: string }) => cardOf(world, p.id).line as string));
+  expect(lines.filter(l => / 1 thing near/.test(l)).length).toBeGreaterThan(0);
+  expect(lines.filter(l => / 1 things| [^1]\d* thing /.test(l))).toEqual([]);
+});

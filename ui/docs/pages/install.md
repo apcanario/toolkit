@@ -119,16 +119,16 @@ A part sends `partchange` before it changes. Read `e.detail`, not the element: t
 
 ## Which parts there are
 
-Standard parts: `button`, `card`, `choice`, `disclosure`, `field`, `pager`, `row`, `sheet`, `slider`, `switch`, `tabs`, `toast`. A `card` and a `row` have no script.
+Standard parts: `button`, `card`, `choice`, `disclosure`, `edit-list`, `field`, `fit`, `grouped-list`, `hidden-controls`, `long-press`, `pager`, `row`, `sheet`, `slider`, `switch`, `tabs`, `tick-row`, `toast`. For a form: `alert`, `checkbox`, `danger`, `link`, `radio`, `search`, `select`, `table`. `card`, `row`, `alert`, `danger`, `link` and `radio` have no script.
 
-Instruments: `dial`, `handpan`, `meter`, `queued-switch`, `step-grid`, `touch-pad`.
+Instruments: `bands`, `bloom`, `breath-ring`, `cited-answer`, `dial`, `facets`, `film`, `filter-rail`, `find-all`, `glossary`, `handpan`, `ladder`, `language`, `line-in-place`, `meter`, `picked-card`, `picture-dictionary`, `queued-switch`, `radar`, `role-rows`, `scenes`, `sphere`, `sphere-swap`, `step-grid`, `strip`, `task-cards`, `thread`, `touch-pad`, `trail-reader`, `work-steps`.
 
 Looks to take: `eightbit`, `fantasy`, `minimal`, `scifi`, `tube`.
 
 - `minimal`: black, white and one red, two sizes of type.
 - `eightbit`: drawings on a grid of large pixels.
-- `fantasy`: carved stone, bronze and amber.
-- `scifi`: thin lines and instruments of glass.
+- `fantasy`: thick paper with pressed and cut forms, ink and thin brass, lit from behind.
+- `scifi`: thin rings round one centre, blue at rest and red when on.
 - `tube`: wire in space, drawn by one beam, in amber and burnt sienna.
 
 A wrong name gets the list of that version as its answer.
@@ -235,6 +235,8 @@ export function Plan() {
 - **React** is the same, with `react` in the place of `preact/hooks`, and `createRoot` of `react-dom/client`.
 - **Another part.** In its contract `controlled` names what your app must write, and `sets` has the roles, for example `radiogroup` and `radio` for a `choice`.
 - **From the markup to JSX.** `class` is `className`, `for` is `htmlFor`, `tabindex` is `tabIndex`, and a `style` is an object: `style={{ '--a': '40deg' }}`. In a drawing Preact takes `stroke-width` as it stands, and React wants `strokeWidth`.
+- **One way to hear a tap, never two.** Listen for `partchange` and give the same button no `onClick`: a tap sends both, and the second one takes back what the first one did.
+- **`disclosure`** is a native `details`, and with `data-controlled` a tap opens nothing until your listener of `partchange` sets `open`. When you do not need to refuse a tap, take the bare `details` with `open` and `onToggle`, or a button with `aria-expanded`, and no `data-part`.
 - **To refuse a change**, do not set the state. After an arrow key the focus is then on the item that was refused, and the next arrow goes on from there.
 - **A listener that reads other state** needs it in the list at the end of `useEffect`, or it reads the first one for ever.
 - **`slider`, `field` and `sheet`** need no `data-controlled`: they are native. Give the range `value` and `onInput`. Leave the `dialog` to the library, open it with `data-opens`, and listen for `close`.
