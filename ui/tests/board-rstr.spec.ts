@@ -11,10 +11,10 @@ const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`
 const now = (page: Page) => page.locator('#seed output').textContent();
 /** What each tile shows, and the box of each control and each word. */
 const board = (page: Page) => page.locator('#grid').evaluate(host => {
-  // each tile is laid out, also those that are far from the screen
+  // each tile is laid out, also those that are far from the screen. The plain set is asked in board-form.spec.ts
   for (const e of host.shadowRoot!.querySelectorAll<HTMLElement>('[data-item]')) e.style.contentVisibility = 'visible';
   const root = host.shadowRoot!, art = (e: Element) => [...e.querySelectorAll('[data-print]')].map(p => p.innerHTML).join('');
-  return { tiles: Object.fromEntries([...root.querySelectorAll<HTMLElement>(':not([data-board-plain]) > [data-cell]')].map(c => [c.dataset.cell, art(c)])), boxes: [...root.querySelectorAll('[data-el]')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }).join(';') };
+  return { tiles: Object.fromEntries([...root.querySelectorAll<HTMLElement>(':not([data-board-plain]) > [data-cell]')].map(c => [c.dataset.cell, art(c)])), boxes: [...root.querySelectorAll(':not([data-board-plain]) > [data-cell] [data-el]')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }).join(';') };
 });
 const other = (a: Record<string, string>, b: Record<string, string>) => Object.keys(a).filter(k => a[k] !== b[k]).length;
 

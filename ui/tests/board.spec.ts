@@ -427,7 +427,9 @@ test('one part in all looks: the way back goes to the same place, by each way an
     await page.goto(FILE);
     const name = page.getByRole('button', { name: 'Row in all looks' });
     await page.evaluate(() => scrollTo(0, 520));
-    await name.scrollIntoViewIfNeeded();
+    // the tile is far down now, and WebKit does not bring it with scrollIntoViewIfNeeded(): then the tap would scroll, after the place was asked for
+    await name.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await drawnAfter(page, 100);
     const from = await page.evaluate(() => scrollY);
     expect(from).toBeGreaterThan(200);
     await compare(page, 'row');

@@ -95,7 +95,6 @@ if (view) {
     // after a reload the place is not known any more: then it is the tile
     if (from === null) (tileOf(part) ?? formTile(part) ?? host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
     captions[part].querySelector('button').focus({ preventScroll: true });
-    try { history.scrollRestoration = 'auto'; } catch { /* a frame with no history */ }
     stay();
   }
   // the way back of the phone closes the view, so it has a place in the history
@@ -106,8 +105,7 @@ if (view) {
     if (!name) return;
     // the entry comes first: the browser keeps the place in the page for the way back
     const top = scrollY;
-    // the way back is ours: Safari puts the page at its place before the board is as long as it was, and that is another place
-    try { history.scrollRestoration = 'manual'; history.pushState({ compare: true }, ''); own = true; } catch { own = false; }
+    try { history.pushState({ compare: true }, ''); own = true; } catch { own = false; }
     from = top;
     open(name.value);
     stay();
