@@ -11,12 +11,11 @@ Read on 2026-12-25, each at its own address:
 | [Atlassian](https://atlassian.design/components) | Forms and inputs; Images and icons; Labels; Layout and structure; Loading; Messaging; Navigation; Overlays and layering; Status indicators; Text and data display; Primitives; Libraries |
 | [Ant Design](https://ant.design/components/overview/) | General; Layout; Navigation; Data Entry; Data Display; Feedback; Other |
 | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/components) | Content; Layout and organization; Menus and actions; Navigation and search; Presentation; Selection and input; Status; System experiences |
-| [Adobe Spectrum](https://spectrum.adobe.com/), [Fluent 2](https://fluent2.microsoft.design/components/web/react), [GOV.UK](https://design-system.service.gov.uk/components/) | None: one list from A to Z. GOV.UK groups its [patterns](https://design-system.service.gov.uk/patterns/) by the need |
-| IBM Carbon | Not read: `carbondesignsystem.com` sends to `www.carbondesignsystem.com`, which the network of the session refuses. This page says nothing about it |
+| [IBM Carbon](https://www.carbondesignsystem.com/building-blocks/core/components/overview/components), [Adobe Spectrum](https://spectrum.adobe.com/), [Fluent 2](https://fluent2.microsoft.design/components/web/react), [GOV.UK](https://design-system.service.gov.uk/components/) | None: one list from A to Z, at the left in Carbon and Spectrum. Carbon has [patterns](https://www.carbondesignsystem.com/building-blocks/core/patterns/overview) beside its components; GOV.UK groups its [patterns](https://design-system.service.gov.uk/patterns/) by the need |
 
 **Our groups, 66 parts:** Actions 4, Inputs and selection 15, Navigation 7, Layout and overlays 8, Lists and data 11, Feedback and status 6, Reading and media 8, Music 7. Inside a group: the alphabet, in each place.
 
-**What the sources changed in the first draft:** Ladder went from lists to feedback (it is a progress tracker), Task cards from reading to lists, "Containers" became "Layout" (four systems say so, none says containers), "Learning" became "Media". **Where the systems do not agree** (search, tabs, link, sheet, card, drawer) the table names both sides, the one that we follow first.
+**What the sources changed in the first draft:** Ladder went from lists to feedback (it is a progress tracker), Task cards from reading to lists, "Containers" became "Layout" (four systems say so, none says containers), "Learning" became "Media". Carbon came last and changed nothing: it has no groups to agree with. **Where the systems do not agree** (search, tabs, link, sheet, card, drawer) the table names both sides, the one that we follow first.
 
 In the last column: the same kind of part, and its group there. The pairing is a judgement. Empty: none of them has a near kind, and the purpose decides.
 

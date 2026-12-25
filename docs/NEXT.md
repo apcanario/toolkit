@@ -2,12 +2,30 @@
 
 **The groups of the parts (2026-12-25, step DS-GROUPS):** `docs/plans/ds-groups/README.md`. No release, no tag.
 - **The portfolio** takes the board and the documentation again. Its page calls `grid()`, `form()` and `instruments()`: with `groups()` in their place it has the sections. The old calls still work and show the old order.
-- IBM Carbon was not read: the network of the session refused `www.carbondesignsystem.com`. One line of the table waits for it.
+- Faults that a stranger found and that stay open: “Copy a whole page” copies the first example with no look (`ui/product/BACKLOG.md`).
 - Pedro looks at `before-after.jpg`: are the names of the groups the right ones, and may the first screen of the board have fewer parts?
 - An app that takes a part again gets a contract with `group`. An app that reads `"group": "form"` reads `"tile"` now; none is known.
 - 19 of the 66 parts are not on the board; as before, the documentation has them.
 - Not seen: Safari and Firefox. Read the run of `webkit-nightly.yml` on the branch.
 - Older than this step: "an example that brings something into view itself" (`lib-docs.spec.ts`) was red in 1 of 3 runs on the commit before it.
+
+**The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. No tag, no release.
+- Works: the build (3 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).
+- **A new part, look or typeface:** name it in `ui/product/CHANGELOG.md` under "Unreleased", and a typeface in `ui/product/NOTICE.md`, or `ui/test_product.py` or the build is red.
+- **A new page or address in `ui/docs`:** the build changes addresses of this repo into those of armory (`readdressed()`), and the test finds one that goes nowhere.
+- Open, for Pedro: all texts in `ui/product/` are proposals. The first tag, `ui-v0.1.0` in the repo armory, needs his word. So do the issue forms and the release workflow (`docs/plans/ds-5/github/`).
+- Open: `ui/lib/core.js` says "toolkit parts" in an error that a stranger can see.
+- Open: the files of Eightbit and Beam carry `fsType 4`, which says less than their licence.
+- Not seen: `take.py --tag` against GitHub, the release workflow, Windows, Firefox, WebKit, a real phone.
+
+**Each look as a DESIGN.md (2026-12-25, step DESIGN-MD):** `design/md/`; how it was made and measured: `docs/plans/design-md/README.md`. No release, no tag.
+- **After a change of a token, of the first comment of a `components.css`, of a guide or of `design/contract.json`:** `python3 design/md/make.py`, and commit what it writes.
+- Open, for Pedro: the short sentences in `NEW` at the top of `design/md/make.py` are placeholders and not his texts.
+- Open: no link leads to the files yet, not from the documentation and not from the board. A stranger finds them only in the repo.
+- Open: Voice & Content Strategy is the same in all 15, for it comes from the guides. No look has a voice of its own written down.
+- Open: tooltip and chips, which the format names among its usual parts, are no parts of the library. A later row.
+- The format is alpha. Before a new version of the linter: `node design/md/lint.mjs design/md/*/DESIGN.md`, and read `npx design.md spec` again.
+- Not tried: an agent that builds a page from one of the files.
 
 **The ninth train (2026-12-25, step TRAIN-9):** what learning and the shop wrote down for the library; the changelog has the list. No release, no tag.
 - **learning** takes its parts again: `take.py --into kit/lib`, `data-top` on the reader in `initSteps`, and the listener after `parts.mount()` and the `checkVisibility()` of `kit/shell.js` go. Tried on a copy: the parts come, `kit/library.py` bundles them, `npm run parts` 50 of 50. Its `npm run front` was not run.

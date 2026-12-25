@@ -8,6 +8,9 @@ With no clone: this one file, a tag, and Python 3.9 or newer.
     python3 take.py --tag ui-v0.2.0 --into lib                                an update: what the lock names, at another tag
     python3 take.py --check lib                                               exit 1, and the name of each file that is not the one of the lock
 
+With the folder of a version, unpacked: the same words with no --tag, and no network. The files are those of the folder, each compared with ui/files.json.
+    python3 <folder>/ui/take.py tabs slider --look minimal --into <app>/lib
+
 With a clone of the toolkit: the same words with no --tag. The files are those of a commit (HEAD of the clone, or --at), not of the folder.
     python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib
     python3 <toolkit>/ui/take.py handpan --into <app>/lib                     an instrument too: it comes in lib/instruments/, with its layout, instruments.css and the parts that it is made of
@@ -71,7 +74,7 @@ def check(into: Path) -> list[str]:
     return bad + [f"{name}: not in the lock" for name in found if name not in {*lock["files"], "lock.json"}]
 
 
-# ---- Where the files come from: a clone, or a tag over HTTPS. Both have `commit`, `there` (the names of all files) and `read(name)`.
+# ---- Where the files come from: a clone, the folder of a version, or a tag over HTTPS. Each has `commit`, `there` (the names of all files) and `read(name)`.
 
 def git(clone: Path, *args: str) -> bytes:
     got = subprocess.run(["git", "-C", str(clone), *args], capture_output=True)
@@ -89,6 +92,26 @@ class Clone:
 
     def read(self, name: str) -> bytes:
         return git(self.folder, "show", f"{self.commit}:{name}")
+
+
+class Folder:
+    """A version that was unpacked: no git, no network. A file that is not the one of its list does not go on into an app."""
+    def __init__(self, folder: Path):
+        try:
+            told = json.loads((folder / LIST).read_text("utf-8"))
+            self.folder, self.files, self.commit, self.tag = folder, told["files"], told["commit"], told["tag"]
+            whole = told["form"] == 1 and isinstance(self.files, dict) and re.fullmatch(TAG, self.tag) and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(SAFE.fullmatch(n) for n in self.files)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            whole = False
+        if not whole:
+            stop(f"{folder / LIST} is not a list of files. Nothing was written")
+        self.name, self.there = self.tag, set(self.files)
+
+    def read(self, name: str) -> bytes:
+        file = self.folder / name
+        if not file.is_file() or sha(body := file.read_bytes()) != self.files[name]:
+            stop(f"{file} is {'not the file of' if file.is_file() else 'missing in'} {self.tag}. Nothing was written. Unpack the version again")
+        return body
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -422,6 +445,11 @@ def dress(bare: str, markup: str) -> str:
 
 # ---- Take.
 
+def unpacked(folder: Path) -> bool:
+    """The folder of a version, and not a clone: it has the list and no git."""
+    return (folder / LIST).is_file() and (folder / "ui" / "front-check.mjs").is_file() and not (folder / ".git").exists()
+
+
 def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST) -> dict:
     lock = locked(into)
     old = lock["files"]
@@ -434,7 +462,8 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         stop(f"{into} has files of {path}: this file did not write that lock")
     if path == ENGINES and look:
         stop("an engine has no look")
-    source = Tag(tag, base) if tag else Clone(clone, at)
+    source = Tag(tag, base) if tag else Folder(clone) if unpacked(clone) else Clone(clone, at)
+    tag = source.tag
     # one more comes beside those of the lock, all at one commit; with no name: those of the lock. A file that they need since then comes too (instruments/frames.js)
     if path == ENGINES:
         held = {Path(n).stem for n in old if n.endswith(".js") and not n.endswith("-native.js")}
@@ -484,10 +513,12 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.into:
         clone = (CLONE / "ui" / "front-check.mjs").is_file() and (CLONE / ".git").exists()
-        tag = args.tag or (None if clone or args.at else locked(args.into).get("tag"))
+        tag = args.tag or (None if clone or args.at or unpacked(CLONE) else locked(args.into).get("tag"))
         if args.tag and args.at:
             stop("--tag is for a copy with no clone, --at for a clone: say one of them")
-        if not tag and not clone:
+        if args.at and unpacked(CLONE):
+            stop("--at is for a clone, and this folder is one version")
+        if not tag and not clone and not unpacked(CLONE):
             stop("say the version: --tag ui-v0.1.0")
         before = locked(args.into)["files"]
         lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)

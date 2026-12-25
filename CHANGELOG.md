@@ -7,7 +7,20 @@ From two groups by folder, "Instruments" and "Standard parts", to eight by purpo
 - **Documentation:** the menu, the first page, "Which part?", the search, the twins, `llms.txt`, `SKILL.md`, the list of Install and `parts.json` (`groups`) have the groups, and the alphabet in each. The name of a group stays at the head of the menu while its parts go by; the first page has a way to each group, and a part says its group over its name.
 - **Board:** a section for each group, in the same order, in one shadow root: `board_build.groups()`. A line of links over it goes to each group, and the switch of the sound stands at the inputs and at the music. The head counts all parts that are there: 47, and not the 20 native ones. `grid()`, `form()` and `instruments()` stay for a page that has them. The portfolio takes the board and the documentation again.
 - **The search** finds the ladder by "stepper", "wizard" and "steps of a process", and the glossary by "terms". Of two answers that are equal the one that says the word in more places comes first.
+- **The documentation has the name of the library, armory,** in the title and at the head of each page; a link to the `DESIGN.md` of each look; and what a stranger found: what the library does not have was not true, “Take it” says `--look`, "volume" finds the slider, and a copy with the looks to take alone shows no empty group "Apps".
 - **The first screen of the board** no longer has the twelve parts of before: it has the first group and the beginning of the second. Three tiles are 12 to 14 px higher, for in four looks a little of what is in them was cut.
+
+## 2026-12-25 — Step DS-5: the library as a thing of its own, named armory (no version)
+- **`python3 ui/product/build.py <folder>`** writes the library as a clean folder for strangers: parts, five looks, starter, engines, documentation, the check of a look, licence and public texts. The same commit gives the same bytes. It stops at a repo that is not public, a session id, a mail address, a key, or a typeface with no licence.
+- **The library has its own version, 0.1.0** (`ui/product/VERSION`), its own changelog and a public backlog. The number of the toolkit is another one. Nothing is published by this step: no tag, no release, no package.
+- **`ui/take.py` takes from an unpacked folder too,** with no network and no git. The old ways and the old locks are as they were. An app of ours goes on taking from here, not from armory: the guard knows only locks of this repo.
+- How a version is published, and what was looked for before: `docs/plans/ds-5/README.md`.
+
+## 2026-12-25 — Step DESIGN-MD: each look as one file for an agent (no version)
+- **`design/md/<look>/DESIGN.md`** for the 15 looks, in the open format of Google for a design system (github.com/google-labs-code/design.md, version alpha). A program makes them from the tokens, the CSS, the look's own words and the guides of the parts: `python3 design/md/make.py`. No look is different.
+- **How to use one with an agent:** `design/md/README.md`.
+- **A change of a token, of a look's first comment or of a guide** needs `make.py` after it, or `design/test_design_md.py` is red and says so.
+- **New development tool:** `@google/design.md` 0.5.0 (Apache-2.0), pinned. An app that takes a part gets nothing of it.
 
 ## 2026-12-25 — Step TRAIN-9: what learning and the shop asked of the library (no version)
 From `docs/plans/learn-2/README.md` of learning and `docs/plans/sport-3/README.md` of shomen-sports. No look is different.

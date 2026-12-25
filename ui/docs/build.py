@@ -24,16 +24,16 @@ sys.path.insert(0, str(HERE))
 from blocks import Box, Code, Fold, H, Link, List, Live, P, Pre, Quiet, Strong, Table, Terms, Views, begin, html, markdown, plain, read, said, slug, words  # noqa: E402
 
 REPO = "https://github.com/apcanario/toolkit"
-TITLE, CLAIM = "The library", "Parts that no standard kit has, each in many looks."
+TITLE, CLAIM = "armory", "Parts that no standard kit has, each in many looks."
 FOLDERS = ("instruments", "parts")  # of ui/lib/. Where a part stands is its `group`, a field of its contract; ui/lib/groups.json has the groups, their names and their order
 BY_HAND = {"foundations": "Foundations", "install": "Install", "make-a-look": "Make a look"}  # pages/<name>.md; one that is missing says so
 # the keys of a contract, and what the page calls them. One that is not here comes with its own name, under Elements
 NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "order": "Order", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
 # what other kits and people call a part, for the search alone: no page shows it
-ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary",
+ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary volume",
         "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "pager": "pagination stepper", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
-        "sheet": "modal dialog popup bottom sheet", "slider": "range", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "wide": "horizontal scroll"}
+        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "group", "tile", "source", "keys", "gestures"}  # shown in another place of the page
 # the parts beside the board that a page shows live, by the file of a look that draws them, and the height of each tile. In the order in which their scripts need each other
@@ -306,7 +306,7 @@ def take_line(lib: Library, part: Part | None = None) -> list:
                 *([P(["Then put an example into an empty page beside ", Code("lib/"), ".", *copied]), Pre(EMPTY, "index.html", "html")] if copied else [])]
     also = [lib.by[n].word if n in lib.by else pretty(n) for n in names if part and n != part.name]
     out = [P(["In the folder of your app, with Git and Python 3.11. The files come into ", Code("lib/"), " with a lock that names their commit."]
-             + ([f" {' and '.join(also)} {'comes' if len(also) == 1 else 'come'} too: the examples have {'it' if len(also) == 1 else 'them'}."] if also else []) + [" Name all parts of your app in one call."]),
+             + ([f" {' and '.join(also)} {'comes' if len(also) == 1 else 'come'} too: the examples have {'it' if len(also) == 1 else 'them'}."] if also else []) + [" Name all parts of your app in one call. With ", Code("--look minimal"), ", or another look to take, its drawing comes too, into ", Code("lib/look/"), "."]),
            Pre(f"git clone {REPO} ../toolkit\npython3 ../toolkit/ui/take.py {' '.join(names)} --into lib", "Take it", "sh")]
     if part is None:
         return [*out, P(["Or copy the files by hand from ", Code("try/lib/"), " beside this file. The page of the part names them, under “Take it”."])]
@@ -447,11 +447,11 @@ def home(lib: Library, first) -> list:
     live = f'<section id="live" class="row" data-page="index" aria-label="Some parts, in a look">{grid}{row}{switch_bar(lib)}</section>'
     ways = [[P([Link("Which part do I need?", "which.html")], "name"), P("Say what the person does, and get the part.")], [P([Link("Install", "install.html")], "name"), P("Take a part into your app.")],
             [P([Link("Make a look", "make-a-look.html")], "name"), P("Draw all parts your way.")], [P([Link("Foundations", "foundations.html")], "name"), P("How the library, a look and an app fit together.")]]
-    looks = len(board.looks)
+    looks, described = len(board.looks), lib.ui.parent / "design" / "md"  # a pinned copy does not have them: there each look has its link
     return [H(1, TITLE), P(CLAIM, "is"), Live(live, []), P(f"Version 0: {len(lib.parts)} parts in {len(lib.groups)} groups, {looks} looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader.", "about"),
             Box("lists", listed(lib), "div", ' id="parts"'), H(2, "Begin"), List(ways, kind="ways"),
-            H(2, "Looks"), P("A playground look is drawn for the library, and yours to take. The look of an app is an example."),
-            List([[P([k.word, " ", Quiet("playground" if k.invented else "an app")], "name"), P(k.app.get("line", ""))] for k in sorted(board.looks.values(), key=lambda k: not k.invented)], kind="parts looks-list"),
+            H(2, "Looks"), P("A playground look is drawn for the library, and yours to take. The look of an app is an example. DESIGN.md says a look in one file, for an agent."),
+            List([[P([k.word, " ", Quiet("playground" if k.invented else "an app")], "name"), P([k.app.get("line", ""), *([" ", Link("DESIGN.md", f"{REPO}/blob/main/design/md/{k.name}/DESIGN.md")] if not described.is_dir() or (described / k.name / "DESIGN.md").exists() else [])])] for k in sorted(board.looks.values(), key=lambda k: not k.invented)], kind="parts looks-list"),
             H(2, "For agents"), List([[Link("llms.txt", "llms.txt"), ": the list of all pages"], [Link("parts.json", "parts.json"), ": each contract and guide"], [Link("SKILL.md", "SKILL.md"), ": how to choose, take, draw and check"], ["Each page as Markdown: the same address with ", Code(".md")]])]
 
 

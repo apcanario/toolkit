@@ -356,7 +356,8 @@ def switches(board: Board, current: str = "", href=None) -> str:
             return f'<a class="switch" href="{href(k.name)}" data-value="{k.name}"{" aria-current=" + chr(34) + "page" + chr(34) if k.name == current else ""}>{inner}</a>'
         return f'<button class="switch" type="button" data-el="item" value="{k.name}">{inner}</button>'
     each = [(k.invented, one(i, k)) for i, k in enumerate(board.looks.values(), 1)]
-    groups = f'<div class="looks" role="group" aria-label="Apps">{"".join(s for invented, s in each if not invented)}</div>'
+    apps = "".join(s for invented, s in each if not invented)
+    groups = f'<div class="looks" role="group" aria-label="Apps">{apps}</div>' if apps else ""  # a copy can have the looks to take alone
     if any(k.invented for k in board.looks.values()):
         groups += f'<div class="looks" role="group" aria-label="{PLAYGROUND} systems"><span id="playground">{PLAYGROUND}<span> systems</span></span>{"".join(s for invented, s in each if invented)}</div>'
     return (f'<div id="themes"{"" if href else " data-part=" + chr(34) + "choice" + chr(34)} aria-label="Look">{groups}</div>'

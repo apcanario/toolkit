@@ -112,6 +112,12 @@ class Site(unittest.TestCase):
             self.assertEqual("“Copy a whole page”" in text, 'class="copy first"' in text, page.name)
             self.assertLessEqual('class="copy first"' in text, "&lt;!-- the example --&gt;" in text, f"{page.name}: the button has the empty page that it copies")
 
+    def test_the_name_is_that_of_the_product(self):
+        self.assertEqual(build.TITLE, json.loads((UI / "product" / "name.json").read_text("utf-8"))["name"])
+        for page in self.out.glob("**/*.html"):
+            if "try" not in page.parts:
+                self.assertIn(f'<a class="home" href="{"../" if page.parent.name == "parts" else ""}index.html">{build.TITLE}</a>', page.read_text("utf-8"), page.name)
+
     def test_install_names_each_part_and_each_look_to_take(self):
         text = (self.out / "install.md").read_text("utf-8").split("## Which parts there are")[1].split("\n## ")[0]
         named = set(re.findall(r"`([\w-]+)`", text))

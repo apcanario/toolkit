@@ -1,0 +1,15 @@
+name: I tested a part
+description: With a screen reader, on a real phone or in Firefox. "It worked" is useful too
+body:
+  - type: input
+    id: part
+    attributes: { label: Part and look, placeholder: "tabs, in minimal" }
+    validations: { required: true }
+  - type: input
+    id: with
+    attributes: { label: Tested with, description: "The device, the browser and the screen reader, each with its version", placeholder: "NVDA 2026.3, Firefox 149, Windows 11" }
+    validations: { required: true }
+  - type: textarea
+    id: found
+    attributes: { label: "What worked, and what did not" }
+    validations: { required: true }

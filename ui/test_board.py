@@ -68,6 +68,8 @@ class Board(unittest.TestCase):
         few = board_build.Board(self.board.ui, {n: k for n, k in self.board.looks.items() if not k.invented}, self.board.bare, "", "")
         self.assertNotIn(board_build.PLAYGROUND, board_build.switches(few))
         self.assertIn("--m:0;", board_build.dots(few))
+        own = replace(self.board, looks={n: k for n, k in self.board.looks.items() if k.invented})
+        self.assertNotIn('aria-label="Apps"', board_build.switches(own), "no group with nothing in it")
 
     def test_the_group_form_stays_away_in_a_look_that_does_not_draw_it(self):
         for name, look in self.board.looks.items():
