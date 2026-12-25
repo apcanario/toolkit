@@ -1,5 +1,6 @@
 {
   "part": "theme",
+  "group": "inputs",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:343 to :345 (themeB, effTheme). Of the library: another attribute than data-theme",
   "elements": {"theme": "a button; it is the part", "sun, moon": "optional: a sign for each mode, of which the look shows one: that of the mode that a tap brings"},
   "takes": {"data-for": "optional: the id of the element that has the mode; else the page (html)", "data-attribute": "optional: the attribute that has the mode, else data-theme. The looks of this library read data-mode, and know no system: so with this word the mode of the system is written at mount(), when the page has none"},

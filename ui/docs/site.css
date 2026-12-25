@@ -52,6 +52,9 @@ summary small { white-space: nowrap; }
 .note { padding: 12px 16px; border-left: 3px solid var(--text); background: var(--plate); }
 .name { margin: 0; font-size: 18px; font-weight: 650; }
 .name small { margin-left: 8px; font-weight: 400; }
+/* the groups: over the title the one of the part, and over a list of all parts a way to each of them */
+.in { margin: 0 0 2px; font-size: 15px; } .in a { display: inline-block; padding: 10px 0; } @media (max-width: 999px) { .in { position: absolute; top: env(safe-area-inset-top); right: var(--side); margin: 2px 0 0; } } /* beside the name of the library: the first screen of a phone holds the part, its switches and the copy */
+.jumps { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0 16px; max-width: none; margin: 0 0 20px; } .jumps a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; line-height: 1.25; text-decoration: none; border-top: 1px solid var(--edge); }
 dl { margin: 0 0 16px; } dd { max-width: 80ch; }
 dl > div { padding: 10px 0; border-top: 1px solid var(--edge); }
 dt { font-weight: 600; }
@@ -164,17 +167,18 @@ pre:focus-visible { outline-offset: -2px; }
 [data-part="field"] label { font-weight: 600; }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; width: 28px; height: 28px; background: linear-gradient(currentColor, currentColor) 50% / 2px 18px no-repeat, linear-gradient(currentColor, currentColor) 50% / 18px 2px no-repeat; rotate: 45deg; cursor: pointer; }
 input[type="search"] { width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--plate); color: inherit; font: inherit; font-size: 17px; -webkit-appearance: none; appearance: none; }
-.ask { position: sticky; z-index: 1; top: 0; padding: 12px 0 4px; background: var(--ground); } .ask p { margin: 0; font-size: 14px; color: var(--quiet); }
+.ask { position: sticky; z-index: 1; top: 0; padding: 12px 0 4px; background: var(--ground); } .ask + .results + .jumps, .ask + .jumps { margin-top: 20px; } .ask p { margin: 0; font-size: 14px; color: var(--quiet); }
 #find { width: 100%; max-width: 680px; height: 100dvh; max-height: none; margin: 0 auto; padding: 0 var(--side) var(--side); border: 0; background: var(--ground); color: inherit; overflow-y: auto; }
 #find::backdrop { background: rgb(0 0 0 / .5); }
 #find header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 0 4px; background: var(--ground); } #find h2 { margin: 0; }
 #find [data-el="close"] { min-height: 48px; padding: 0 0 0 20px; border: 0; background: none; font-weight: 600; }
 .results { margin: 0; padding: 0; list-style: none; } .results li { position: relative; padding: 12px 0; border-top: 1px solid var(--edge); } .results p { margin: 0; font-size: 15px; } .results .need { color: var(--quiet); }
+.results small { margin-left: 8px; } .results .of { padding: 20px 0 6px; border: 0; font-weight: 650; }
 .results a { font-weight: 650; font-size: 18px; } .results a::after { content: ""; position: absolute; inset: 0; } #count { min-height: 24px; margin: 8px 0; font-size: 14px; color: var(--quiet); }
 .needs { padding: 16px 0 8px; border-top: 1px solid var(--edge); } .needs h3 { margin-top: 0; scroll-margin-top: 120px; } .needs > p { margin-bottom: 8px; }
 
 /* on a phone the list of parts is names, to go through with a thumb: what each is for is on "Which part do I need?" */
-@media (max-width: 699px) { .listed .parts > li { padding: 0; } .listed .parts > li > p:not(.name) { display: none; } .listed .name { display: flex; align-items: center; justify-content: space-between; min-height: 48px; } .listed .name a { text-decoration: none; } }
+@media (max-width: 699px) { .listed .parts > li { padding: 0; } .listed .parts > li > p:not(.name) { display: none; } .listed .name { display: flex; align-items: center; justify-content: space-between; min-height: 48px; } .listed .name a { text-decoration: none; } .listed h2 { position: sticky; z-index: 1; top: 0; margin: 28px 0 0; padding: 12px 0 8px; background: var(--ground); font-size: 20px; } }
 /* one form at a time: its tile is as wide as the place, and the names over it move them */
 @media (max-width: 999px) { #live:not(.row) .forms + #played { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: 336px; overflow-x: hidden; margin-bottom: -26px; } #live:not(.row) .forms + #played .played-cap { display: none; } }
 @media (max-width: 999px) { .first .top { visibility: hidden; height: 8px; padding: 0; overflow: hidden; } }
@@ -195,9 +199,10 @@ input[type="search"] { width: 100%; min-height: 52px; padding: 0 14px; border: 1
   @media (hover: hover) { :is(.top nav, .side) a:hover { text-decoration: underline; } }
   .page { display: grid; grid-template-columns: 216px minmax(0, 1fr); max-width: 1360px; margin: 0 auto; }
   .side ul ul { margin: 4px 0 10px; padding-left: 12px; border-left: 1px solid var(--edge); font-size: 14px; } .side ul ul a { padding: 3px 0; font-weight: 400; }
-  .side { display: block; position: sticky; top: 62px; align-self: start; max-height: calc(100vh - 62px); overflow-y: auto; padding: 24px 8px 40px var(--side); font-size: 15px; }
-  .side h2 { margin: 0 0 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--quiet); } .side ul { margin: 0 0 24px; padding: 0; list-style: none; }
-  .side a { display: block; padding: 5px 0; text-decoration: none; } .side [aria-current] { font-weight: 650; }
+  .side { display: block; position: sticky; top: 62px; align-self: start; max-height: calc(100vh - 62px); overflow-y: auto; padding: 0 8px 40px var(--side); font-size: 15px; }
+  /* the name of a group stays at the head of the list while its parts go by */
+  .side h2 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 16px 0 5px; background: var(--ground); font-size: 14px; line-height: 1.3; font-weight: 650; letter-spacing: 0; } .side ul { margin: 0 0 14px; padding: 0; list-style: none; }
+  .side a { display: block; padding: 4px 0; text-decoration: none; } .side [aria-current] { font-weight: 650; }
   main { padding: 32px var(--side) 64px; }
   #live { margin: 0; padding: 24px 24px 12px; } h2 { font-size: 30px; } .is { font-size: 21px; }
   .row #played { margin: 0; padding: 0; scrollbar-width: thin; }

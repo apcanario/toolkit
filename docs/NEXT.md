@@ -11,6 +11,15 @@
 **The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. No tag, no release.
 - Works: the build (3 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).
 
+**The groups of the parts (2026-12-25, step DS-GROUPS):** `docs/plans/ds-groups/README.md`. No release, no tag.
+- **The portfolio** takes the board and the documentation again. Its page calls `grid()`, `form()` and `instruments()`: with `groups()` in their place it has the sections. The old calls still work and show the old order.
+- Faults that a stranger found and that stay open: “Copy a whole page” copies the first example with no look (`ui/product/BACKLOG.md`).
+- Pedro looks at `before-after.jpg`: are the names of the groups the right ones, and may the first screen of the board have fewer parts?
+- An app that takes a part again gets a contract with `group`. An app that reads `"group": "form"` reads `"tile"` now; none is known.
+- 19 of the 66 parts are not on the board; as before, the documentation has them.
+- Not seen: a real Safari, and Firefox. In WebKit the board can say "ResizeObserver loop" in the console when many played parts get their size at once: a test found it three times at 360 px, and which part says it is not known.
+- Older than this step: "an example that brings something into view itself" (`lib-docs.spec.ts`) was red in 1 of 3 runs on the commit before it.
+
 **The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. `ui-v0.1.0` is out, 0.2.0 with all 15 looks has its date and text (`docs/plans/ds-5/release-0.2.0.md`); its tag comes after the merge.
 - **After a change of wado, rcl or grv:** the build of armory stops when a place that `ui/product/looks.json` names is another one.
 - Works: the build (4 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).

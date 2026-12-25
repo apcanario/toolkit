@@ -1,5 +1,6 @@
 {
   "part": "fit",
+  "group": "layout",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/fit.js",
   "elements": { "words": "any element with words in one line, with data-part=\"fit\", or with data-fit when it is another part already. The number in data-fit is the smallest size in px; with none it is 12" },
   "states": { "fits": "", "smaller": "font-size in the style of the element", "cut": "at the smallest size, with text-overflow of the front end" },

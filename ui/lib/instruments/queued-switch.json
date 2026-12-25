@@ -1,5 +1,6 @@
 {
   "part": "queued-switch",
+  "group": "inputs",
   "source": "https://github.com/apcanario/groovebox at 762b969: src/ui/components.tsx:398 (Toggle: on, off, and \"Next bar\" while it waits), src/ui/desk.ts:58 (padLabel: a screen reader hears the state and that it waits). Of the library: some switches that share one bar, the live words",
   "elements": { "queued-switch": "any element; it is the part. aria-label: its name. data-words: \"Off|On|Next bar\", the three words", "channel": "one switch with its words; data-value, for the app. data-waiting=\"on\" or \"off\" in the markup: it waits from the start", "switch": "a native button. aria-checked is what is on now", "words": "holds label and state, beside the button: a button cannot hold a live region", "label": "the name", "state": "the word of the state" },
   "layout": "queued-switch.css, the same in each look: the whole row is the target, 56 px high or more. A look draws in the switch and in its box data-lamp, 56 by 32 px",

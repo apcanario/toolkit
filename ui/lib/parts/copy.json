@@ -1,5 +1,6 @@
 {
   "part": "copy",
+  "group": "actions",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:347 to :353. Of the library: the live region",
   "elements": {"copy": "any element round the two; it is the part", "text": "what is copied: its text, or the value of a field", "button": "a button with words, a sign beside them if you like", "said": "optional: an empty element with role=\"status\". A screen reader hears from it what the button says"},
   "takes": {"data-words": "optional: \"Copied|Selected: copy it by hand\", what the button says after it did, and when the browser refuses"},

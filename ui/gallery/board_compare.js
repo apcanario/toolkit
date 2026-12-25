@@ -1,7 +1,7 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { after, asked, cellsOf, draws, dress, hosts, invented, load, lock, now, sheets, starts, stay, want, worn } from './board.js';
+import { after, asked, cellsOf, draws, dress, hosts, invented, load, lock, now, plain, sheets, starts, stay, want, worn } from './board.js';
 import { formOf, formTile } from './board_form.js';
 import { cellOf, cut, draw, isPlayed, listen, tileOf } from './board_instruments.js';
 
@@ -12,7 +12,7 @@ if (view) {
   // a tile is one cell: no tracks. In a copy the sheet has no next look
   const ONE = new CSSStyleSheet();
   ONE.replaceSync('[data-cell] { height: 100%; } button[data-el="next"] { display: none !important; }');
-  const captions = Object.fromEntries([...document.querySelectorAll('#grid > .cap, #form > .cap, #played > .played-cap')].map(cap => [cap.slot, cap]));
+  const captions = Object.fromEntries([...document.querySelectorAll('#grid > .cap, #form > .cap, :is(#played, .played) > .played-cap')].map(cap => [cap.slot, cap]));
   const words = Object.create(null); // an address can ask for any name
   hosts.push(() => tiles.map(t => t.box));
   let tiles = [], from = null, own = !!history.state?.compare;
@@ -40,7 +40,7 @@ if (view) {
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       copy.dataset.copy = '';
       root.append(copy);
-      cut(root, [...played ? worn(look, part) : sheets(look, !!formOf(part)), ONE]);
+      cut(root, [...played ? worn(look, part) : sheets(look, !!formOf(part) || plain(part)), ONE]);
       box.dataset.seed = now.seed;
       dress(cellsOf(root)[0], look);
       const parts = mount(root), drawn = starts(root, look);

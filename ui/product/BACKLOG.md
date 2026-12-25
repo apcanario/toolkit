@@ -41,6 +41,7 @@ What stands between this version and version 1.
 
 - Types for TypeScript, made from the contracts.
 - An example of each part in React and Preact, and not of tabs alone.
+- "Copy a whole page" in the documentation copies the first example, with no look. It should bring the look that is on the screen.
 - A package on npm. Version 0 has none on purpose: you see the files that you take, and a lock knows them. If many people ask for it, it can come beside `take.py`.
 
 ## Not planned

@@ -1,5 +1,6 @@
 {
   "part": "button",
+  "group": "actions",
   "elements": { "button": "one button or a; it is the part. A variant (main, quiet, icon) is the front end's own class: the library does not read it" },
   "states": { "rest": "", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]", "busy": "[aria-busy=\"true\"]", "on": "[aria-pressed=\"true\"]" },
   "order": {"button": "as one reads: the main button first, above the others or at their left. The place of the group is the look's own"},

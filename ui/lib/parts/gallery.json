@@ -1,5 +1,6 @@
 {
   "part": "gallery",
+  "group": "reading",
   "source": "https://github.com/apcanario/shomen-sports at ff30b81: docs/plans/sport-1/lib/gallery.js, and index.html:634 (.product__gallery) and :929 (#galeria, the whole set). The small pictures are the part choice, the whole set is the part sheet: the gallery has no choice and no dialog of its own",
   "elements": {
     "gallery": "any element; it is the part",

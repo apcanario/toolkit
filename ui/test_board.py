@@ -68,6 +68,8 @@ class Board(unittest.TestCase):
         few = board_build.Board(self.board.ui, {n: k for n, k in self.board.looks.items() if not k.invented}, self.board.bare, "", "")
         self.assertNotIn(board_build.PLAYGROUND, board_build.switches(few))
         self.assertIn("--m:0;", board_build.dots(few))
+        own = replace(self.board, looks={n: k for n, k in self.board.looks.items() if k.invented})
+        self.assertNotIn('aria-label="Apps"', board_build.switches(own), "no group with nothing in it")
 
     def test_the_group_form_stays_away_in_a_look_that_does_not_draw_it(self):
         for name, look in self.board.looks.items():
@@ -79,6 +81,39 @@ class Board(unittest.TestCase):
         plain = replace(ram, markup={p: m for p, m in ram.markup.items() if p not in self.board.form})
         self.assertIn('aria-labelledby="forms-name" hidden>', board_build.form(replace(self.board, looks={"esc": esc, "ram": plain}), plain, ""))
         self.assertEqual(board_build.form(replace(self.board, looks={"ram": plain}), plain, ""), "")
+
+    def test_each_part_of_the_board_stands_one_time_in_the_group_of_its_contract(self):
+        groups = json.loads((UI / "lib" / "groups.json").read_text("utf-8"))
+        all_ = board_build.standing(self.board)
+        self.assertEqual([(g, name) for g, name, _, _ in all_], list(groups.items()))
+        self.assertEqual(sorted(n for _, _, tiles, _ in all_ for n in tiles), sorted([*self.board.bare, *self.board.form]))
+        self.assertEqual(sorted(n for *_, played in all_ for n in played), sorted(self.board.played))
+        at = {n: g for g, _, tiles, played in all_ for n in (*tiles, *played)}
+        for name, want in {"dial": "inputs", "fader": "inputs", "number-drag": "inputs", "slider": "inputs", "text-field": "inputs", "form-buttons": "actions", "harmony-pad": "music", "handpan": "music", "toast": "feedback"}.items():
+            self.assertEqual(at[name], want, name)
+        esc = self.board.looks["esc"]
+        page, still = board_build.groups(self.board, esc, ""), board_build.groups(self.board, esc, "", play=False)
+        self.assertEqual(page.count('class="sound"'), 2, "the inputs and the music sound")
+        for gone in ('class="sound"', 'class="played"', 'id="group-music"'):
+            self.assertNotIn(gone, still, "a page with no script for them")
+        self.assertIn('id="group-inputs"', still)
+
+    def test_no_part_and_no_look_has_a_name_that_the_frame_styles_for_itself(self):
+        """frame.css is in the root of each instrument too: a rule for [data-name] once moved seven of them."""
+        shared = {"data-cell", "data-item", "data-grid", "data-form", "data-part", "data-mode"}
+        own = set(board_build.re.findall(r"\[(data-[\w-]+)", board_build.small((UI / "gallery" / "frame.css").read_text("utf-8")))) - shared
+        self.assertTrue(own)
+        self.assertEqual({n for n in own if not n.startswith("data-board")}, set())
+        for folder in ("lib", "fronts", "concepts"):
+            for f in (UI / folder).rglob("*"):
+                if f.suffix in (".html", ".js", ".css", ".json"):
+                    self.assertNotIn("data-board", f.read_text("utf-8"), f)
+
+    def test_a_tile_that_a_look_does_not_draw_stays_away(self):
+        esc = self.board.looks["esc"]
+        few = replace(esc, markup={p: m for p, m in esc.markup.items() if p != "table"})
+        self.assertIn('<div data-item="table" data-board-plain style="display:none">', board_build.groups(self.board, few, ""))
+        self.assertNotIn("display:none", board_build.groups(self.board, esc, "").split("<div data-board>")[1].split("data-cell")[0])
 
     def test_the_files_of_a_site(self):
         out = self.top / "site"

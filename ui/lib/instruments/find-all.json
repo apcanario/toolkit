@@ -1,5 +1,6 @@
 {
   "part": "find-all",
+  "group": "inputs",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: arrows from row to row, what one word alone finds, the counts for a screen reader after a rest, the same row after the way back, quotes of a phone",
   "drawn_in": "reading",
   "elements": { "find-all": "any element with an aria-label; it is the part", "input": "the field, input type=search", "count": "role=status, always there: the counts, for a screen reader alone", "list": "what scrolls under the field", "filters": "optional, empty: the fold with the filters", "say": "empty: what can be typed, how far the data is, what did not load, nothing", "groups": "empty: the library writes the groups in it", "more": "the button for more rows", "trouble": "empty: more rows did not come", "group": "optional: a group, a details that the library writes", "name": "optional: its head, with the count", "row": "optional: a row, a button that the library writes; its value is the id", "item": "optional: one choice of a filter, written by the library" },

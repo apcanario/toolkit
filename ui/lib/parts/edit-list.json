@@ -1,5 +1,6 @@
 {
   "part": "edit-list",
+  "group": "lists",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:963 (labelList: rename in place, up, down, remove with an undo, add with Enter). Of the library: the rows stay, the focus stays with the hand, a refused write goes back",
   "elements": { "edit-list": "any element, named by aria-label; it is the part", "row": "any element, 0 or more, with data-value: its id for the app. The rows are neighbours in one parent", "name": "a native text field in the row, with a name of its own", "up": "optional: a button", "down": "optional: a button", "remove": "optional: a button", "new": "optional: holds field and add", "field": "optional: a native text field for the words of a new row", "add": "optional: a button" },
   "states": { "rest": "", "first": "up[aria-disabled=\"true\"]", "last": "down[aria-disabled=\"true\"]", "focus": ":focus-visible on a field or a button", "pressed": ":active", "disabled": ":disabled" },

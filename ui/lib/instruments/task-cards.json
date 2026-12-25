@@ -1,5 +1,6 @@
 {
   "part": "task-cards",
+  "group": "lists",
   "source": "wado-ryu site/index.html, SKDrillCard and ExpandableCard at 5b5b03a: the closed card with its length and its tags, the open one with who does what. New here: a key opens it, many are open, what the finger is on does not move, the address of a card, the print, the steps with who and how long, the warnings before them",
   "drawn_in": "tasks",
   "elements": { "task-cards": "any element with an aria-label; it is the part. data-address: the first word of the address of a card; the head of the card has it as its id, and its scroll-margin-top says how far from the top it stops. data-scroll: the part stands in a box with a height, and the cards scroll in it. data-heading=\"3\": the name of a card is a heading of that level", "cards": "empty: the library writes the cards in it", "data": "optional: script type=application/json with what fill() takes" },

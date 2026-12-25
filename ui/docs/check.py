@@ -154,13 +154,17 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
     data = json.loads(text.get("parts.json", "{}") or "{}")
     listed = {p["part"]: p for p in data.get("parts", [])}
     search = json.loads(text.get("search.json", "[]"))
+    groups = json.loads((ui / "lib" / "groups.json").read_text("utf-8"))
+    under = lambda t, part, name: any(re.search(rf"^- (?:\*\*)?\[[^\]]+\]\(parts/{part}\.md\)", piece, flags=re.M) for piece in re.split(r"^#+ ", t, flags=re.M) if piece.split("\n", 1)[0] == name)
+    if [(g["group"], g["name"]) for g in data.get("groups", [])] != list(groups.items()):
+        say("parts.json", "has other groups than groups.json")
     for part, (folder, contract, guide) in parts.items():
         page, twin = f"parts/{part}.html", f"parts/{part}.md"
         if page not in ours or twin not in text:
             say(page, "is not there")
             continue
         for name, words in ((page, flat(" ".join(ours[page].words))), (twin, flat(re.sub(r"\]\([^)]*\)", "]", text[twin]).replace("\\", "")))):
-            for value, of in ((contract, "contract"), (guide, "guide")):
+            for value, of in (({k: v for k, v in contract.items() if k not in ("group", "tile")}, "contract"), (guide, "guide")):
                 for line in lines_of(value) if value else []:
                     if flat(line) not in words:
                         say(name, f'the line of the {of} is not there: "{line}"')
@@ -169,7 +173,14 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
         for file in ("index.html", "which.html", "index.md", "which.md", "llms.txt", "SKILL.md"):
             if f"parts/{part}.{'html' if file.endswith('.html') else 'md'}" not in text.get(file, ""):
                 say(file, f"does not name {part}")
-        if not any(e["to"] == page for e in search):
+        for file in ("index.md", "llms.txt", "SKILL.md"):  # in its group, and in no other one
+            if (at := [n for n in groups.values() if under(text.get(file, ""), part, n)]) != [groups.get(contract.get("group"))]:
+                say(file, f"has {part} in {', '.join(at) or 'no group'}")
+        for name in ours:
+            menu = re.search(r'<nav class="side".*?</nav>', text[name], flags=re.S)
+            if [h for h, piece in re.findall(r"<h2>(.*?)</h2><ul>(.*?)(?=<h2>|</nav>)", menu[0] if menu else "", flags=re.S) if f'parts/{part}.html"' in piece] != [groups.get(contract.get("group"))]:
+                say(name, f"its menu has {part} in another group")
+        if not any(e["to"] == page and e["group"] == groups.get(contract.get("group")) for e in search if "group" in e):
             say("search.json", f"does not find {part}")
         if listed.get(part) != json.loads(text.get(f"parts/{part}.json", "null")):
             say(f"parts/{part}.json", "is not what parts.json says of it")

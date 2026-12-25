@@ -112,6 +112,12 @@ class Site(unittest.TestCase):
             self.assertEqual("“Copy a whole page”" in text, 'class="copy first"' in text, page.name)
             self.assertLessEqual('class="copy first"' in text, "&lt;!-- the example --&gt;" in text, f"{page.name}: the button has the empty page that it copies")
 
+    def test_the_name_is_that_of_the_product(self):
+        self.assertEqual(build.TITLE, json.loads((UI / "product" / "name.json").read_text("utf-8"))["name"])
+        for page in self.out.glob("**/*.html"):
+            if "try" not in page.parts:
+                self.assertIn(f'<a class="home" href="{"../" if page.parent.name == "parts" else ""}index.html">{build.TITLE}</a>', page.read_text("utf-8"), page.name)
+
     def test_install_names_each_part_and_each_look_to_take(self):
         text = (self.out / "install.md").read_text("utf-8").split("## Which parts there are")[1].split("\n## ")[0]
         named = set(re.findall(r"`([\w-]+)`", text))
@@ -186,6 +192,10 @@ class Site(unittest.TestCase):
             ("a part is not in llms.txt", text("llms.txt", "parts/handpan.md", "parts/tabs.md"), "does not name handpan"),
             ("a part is not in the skill", lambda at: (at / "SKILL.md").write_text((at / "SKILL.md").read_text("utf-8").replace("parts/handpan.md", "parts/tabs.md"), "utf-8"), "does not name handpan"),
             ("a part that the search does not find", text("search.json", "parts/handpan.html", "parts/tabs.html"), "does not find handpan"),
+            ("a part in another group of the first page", text("index.md", "## Music", "## Musik"), "index.md: has handpan in no group"),
+            ("a part in another group of the menu", text("parts/tabs.html", "<h2>Music</h2>", "<h2>Musik</h2>"), "its menu has handpan in another group"),
+            ("the search has a part in another group", text("search.json", '"group":"Music"', '"group":"Navigation"'), "search.json: does not find"),
+            ("the data have other groups", text("parts.json", '"name": "Music"', '"name": "Musik"'), "has other groups"),
             ("a menu with no part", text("parts/tabs.html", 'parts/handpan.html"', 'parts/tabs.html"'), "its list of parts has no handpan"),
             ("the code of an example is another one", text("parts/tabs.html", "Three days are free.&lt;", "Two days are free.&lt;"), "is another one"),
             ("the example that runs is another one", text("try/tabs.views.html", "Three days are free", "Two days are free"), "byte for byte"),

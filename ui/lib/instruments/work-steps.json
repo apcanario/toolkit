@@ -1,5 +1,6 @@
 {
   "part": "work-steps",
+  "group": "feedback",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: a screen reader hears a step in five seconds at most and then the answer, a step that failed has a word, a line of 44 px in which nothing moves",
   "drawn_in": "reading",
   "elements": { "work-steps": "any element with an aria-label; it is the part", "fold": "a details, the part disclosure, hidden at the start", "head": "its summary; the library writes the count in it", "steps": "empty: the library writes the steps in it", "now": "the step of now, for the eye; hidden at the start", "stop": "optional: the button that stops the work, hidden at the start", "told": "role=status: what a screen reader hears of the steps", "answer": "optional: the answer of the app, under the line", "data": "optional: script type=application/json with what fill() takes" },

@@ -1,5 +1,6 @@
 {
   "part": "tick-row",
+  "group": "lists",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:188 (ticker), :201 (an item), :210 (a chip). Of the library: the way back when a write is refused",
   "elements": { "tick-row": "a native button; it is the part, and the whole row is the target", "label": "the words", "box": "optional, aria-hidden: where the look draws the tick" },
   "states": { "to do": "[aria-pressed=\"false\"]", "done": "[aria-pressed=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]" },

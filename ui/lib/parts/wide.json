@@ -1,5 +1,6 @@
 {
   "part": "wide",
+  "group": "layout",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:75 to :106 (vizFrames, vizEdge). Of the library: the stop for the keyboard",
   "elements": {"wide": "any element; it is the part. Give it a name (aria-label): then it is a stop for the keyboard when there is more", "cue": "optional: the element right after it, with words that say that it scrolls", "drawing": "optional: what is wider, when it has an empty margin"},
   "takes": {"data-from": "optional: where the drawing begins, a share of the width of the element drawing, 0 to 1. The frame opens there", "data-to": "optional: what must be in view when it opens, a share too"},

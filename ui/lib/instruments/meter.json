@@ -1,5 +1,6 @@
 {
   "part": "meter",
+  "group": "feedback",
   "source": "https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and :578, src/ui/motion.ts. The held peak that falls is of the library",
   "elements": { "meter": "any element with an aria-label; it is the part. data-still: less motion", "level": "the whole column: one sees what is under the level", "peak": "a line at the highest level of the last second" },
   "layout": "meter.css: both are cut or moved, never sized. The size of the part is of the app, or of dial.css beside a fader",

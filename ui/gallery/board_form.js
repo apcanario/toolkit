@@ -36,8 +36,11 @@ if (root) {
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting; show(); }, { rootMargin: '60% 0px' }).observe(host);
   new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; if (seen) show('came'); }).observe(host);
   mount(root);
+}
+// the tiles of a form can stand in the one root of all parts too (groups() of board_build.py)
+for (const at of [root, document.getElementById('grid').shadowRoot]) {
   // the search finds something: the words of a person are looked for in these, and the line says how many there are
-  const search = root.querySelector('[data-part="search"]');
+  const search = at?.querySelector('[data-part="search"]');
   search?.addEventListener('input', e => {
     const words = e.target.value.trim().toLowerCase(), many = TAPES.filter(tape => tape.toLowerCase().includes(words)).length;
     search.querySelector('[data-el="found"]').textContent = words ? `${many} of ${TAPES.length} recordings` : `${TAPES.length} recordings`;

@@ -1,5 +1,6 @@
 {
   "part": "handpan",
+  "group": "music",
   "source": "https://github.com/apcanario/esc at 93614ef, engine/main.js: buildPan(), flash(), and the listeners that set `down`",
   "elements": { "handpan": "any element with an aria-label; it is the part", "field": "button, one for each note, low to high. value: what the app hears. data-centre: the one in the middle. data-turn: its own way round from the foot, in turns, when the app does not want the order of the instrument. aria-keyshortcuts: a key that hits it while the focus is in the part", "tuning": "optional: the name of the scale", "note, octave": "the words of a field: they are its name" },
   "layout": "handpan.css, the same in each look. data-room=\"none\" on the part: no room round the pan, it is as large as its box and in the middle of it; without that there are 52 px over and under it, for the name of the scale, and 20 px at the sides. The places, the sizes and the order of the fields belong to the part. A field never moves, grows or shrinks. A look draws beside the fields: data-pan on a child gives it the box of the pan, under them; data-pan=\"over\" over them, with no touch",

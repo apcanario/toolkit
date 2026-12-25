@@ -1,5 +1,6 @@
 {
   "part": "contents",
+  "group": "navigation",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:121 (barState), :145 (inView) and :147",
   "elements": {"contents": "any element round the links, best a nav or an ol with a name; it is the part", "link": "an a with href=\"#<id of the place>\", in the order of the page, 2 or more", "pane": "optional: what scrolls, when it is not the page: any element round the places"},
   "order": {"link": "as one reads: the order of the places"},

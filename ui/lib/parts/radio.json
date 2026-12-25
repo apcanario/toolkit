@@ -1,6 +1,7 @@
 {
   "part": "radio",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {"set": "a fieldset; it is the part", "label": "the legend: the question", "item": "a label: it holds the box and its words, and all of it can be tapped", "box": "an input of the type radio; all of one set have one name", "words": "the name of the answer"},
   "states": {"rest": "", "chosen": "input:checked", "hover": "item:hover", "focus": "input:focus-visible", "pressed": "item:active", "disabled": "input:disabled"},
   "events": {"change": "native"},

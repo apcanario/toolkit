@@ -1,5 +1,6 @@
 {
   "part": "disclosure",
+  "group": "layout",
   "elements": {"disclosure": "a native details; it is the part. The same `name` on some of them: one is open at a time", "summary": "its first child", "body": "what it shows"},
   "takes": {"a button with data-el=\"head\"": "optional, for a button at any place, under the text too. Then the part is an element that is no details and has no summary: a button with data-el=\"head\" and the body, side by side in any order. aria-expanded=\"true\" when it begins open. Open is [data-open] on the part; the closed body has inert. The app changes its words in the listener; when it writes aria-expanded itself it calls sync(part)"},
   "states": {"closed": ":not([open])", "open": "[open]", "hover": "summary:hover", "focus": "summary:focus-visible", "pressed": "summary:active"},

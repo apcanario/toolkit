@@ -11,10 +11,9 @@
 <body>
 <header><h1>Systems</h1><p>{looks} looks, {parts} parts, {libraries} library</p>{seed}{back}</header>
 <div id="bar">{bar}</div>
-{grid}
-{form}
-{instruments}
-<section id="compare" aria-labelledby="compare-name" hidden><header><h2 id="compare-name" tabindex="-1"></h2><button id="compare-close" type="button">All parts</button></header><ul id="compare-list"></ul></section>
+{jumps}
+{groups}
+<section id="compare" aria-labelledby="compare-name" hidden><header><h2 id="compare-name" tabindex="-1"></h2>{sound}<button id="compare-close" type="button">All parts</button></header><ul id="compare-list"></ul></section>
 <div id="under">{under}</div>
 {script}
 </body>

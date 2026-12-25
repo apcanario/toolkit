@@ -1,5 +1,6 @@
 {
   "part": "breath-ring",
+  "group": "feedback",
   "also": "halo: the same part with data-form=\"halo\". halo.html is its bare markup",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: guide() (the ring, the word, the time left, the vibration of a phase) and breathe() (the halo); style.css:93-109 and :46-48. The maths of the breath are engine/breath.js there, and stay in the app",
   "elements": { "breath-ring": "any element in a box that is a size container; it is the part. data-form=\"halo\": the small form, the part is the ring and has no element in it", "ring": "optional, for the small form has none: there the part itself is the ring. Else each breath ring has it. A button with a name, when a tap on it does something: the click is native and the app's", "word": "optional: the word of the phase. It is a live region", "text": "optional: a line of the app, as its name and the time left" },

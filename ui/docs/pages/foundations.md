@@ -41,7 +41,7 @@ The keyboard stops one time at a group, and moves in it from there. The mark of 
 
 ## What the library does not have
 
-It has no table, no menu, no list that filters while you type, no date picker, and no words in any language. When you need these, take Carbon, Primer or React Aria. The standard parts are here so that an instrument has a page to live in.
+It has no menu with levels, no tree, no date picker of its own, no table for thousands of rows, and no words in any language. When you need these, take Carbon, Primer or React Aria. The parts that each kit has are here so that the others have a page to live in.
 
 ## Engines
 

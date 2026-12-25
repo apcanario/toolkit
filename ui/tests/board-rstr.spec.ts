@@ -11,8 +11,10 @@ const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`
 const now = (page: Page) => page.locator('#seed output').textContent();
 /** What each tile shows, and the box of each control and each word. */
 const board = (page: Page) => page.locator('#grid').evaluate(host => {
+  // each tile is laid out, also those that are far from the screen. The plain set is asked in board-form.spec.ts
+  for (const e of host.shadowRoot!.querySelectorAll<HTMLElement>('[data-item]')) e.style.contentVisibility = 'visible';
   const root = host.shadowRoot!, art = (e: Element) => [...e.querySelectorAll('[data-print]')].map(p => p.innerHTML).join('');
-  return { tiles: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, art(c)])), boxes: [...root.querySelectorAll('[data-el]')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }).join(';') };
+  return { tiles: Object.fromEntries([...root.querySelectorAll<HTMLElement>(':not([data-board-plain]) > [data-cell]')].map(c => [c.dataset.cell, art(c)])), boxes: [...root.querySelectorAll(':not([data-board-plain]) > [data-cell] [data-el]')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }).join(';') };
 });
 const other = (a: Record<string, string>, b: Record<string, string>) => Object.keys(a).filter(k => a[k] !== b[k]).length;
 
@@ -26,7 +28,7 @@ test('two loads with no seed differ in eight tiles or more, and no control and n
   expect(new Set(Object.values(one.tiles)).size, 'no two tiles have the same print').toBe(Object.keys(one.tiles).length);
 });
 test('the same seed gives the same pixels, in the board and in the instruments; the address has it, and a reload keeps it', async ({ page, browser }) => {
-  const shots = async (p: Page) => { await p.setViewportSize({ width: 390, height: 4600 }); await expect(p.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await p.waitForTimeout(500); await paintedWhole(p); return p.screenshot(); };
+  const shots = async (p: Page) => { await p.setViewportSize({ width: 390, height: 4600 }); await expect(p.locator('.played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await p.waitForTimeout(500); await paintedWhole(p); return p.screenshot(); };
   await open(page, '&seed=0C4F2A19');
   expect(new URL(page.url()).searchParams.get('seed')).toBe('0C4F-2A19');
   const again = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
@@ -74,22 +76,22 @@ test('a print follows its part: what is typed, a page, the level, a turn of the 
   await moves('field', () => page.getByRole('textbox', { name: 'Day' }).fill('7'));
   await moves('pager', () => page.getByRole('button', { name: 'Page after' }).click());
   await moves('choice', () => page.getByRole('radio', { name: 'High' }).click());
-  await page.locator('#instruments').evaluate(e => e.scrollIntoView());
-  await expect(page.locator('#played [data-cell="dial"] .v-ring')).toHaveCount(1);
-  await moves('dial', () => page.locator('#played [data-cell="dial"] input').press('End'), '#played');
-  await moves('number-drag', () => page.locator('#played [data-cell="number-drag"] input').press('ArrowUp'), '#played');
+  await page.locator('.played [data-cell="dial"]').evaluate(cell => (cell.getRootNode() as ShadowRoot).host.parentElement!.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('.played [data-cell="dial"] .v-ring')).toHaveCount(1);
+  await moves('dial', () => page.locator('.played [data-cell="dial"] input').press('End'), '.played');
+  await moves('number-drag', () => page.locator('.played [data-cell="number-drag"] input').press('ArrowUp'), '.played');
 });
 // Over 200 seeds no pixel changes in the box of a word: lib-front-seeds.spec.ts
 test('after New seed in another place, the instruments and the view of one part have the seed that the bar says', async ({ page }) => {
   await open(page, '&seed=0C4F-2A19');
-  await page.locator('#instruments').scrollIntoViewIfNeeded();
-  await expect(page.locator('#played [data-print="pad"]')).toHaveCount(1);
+  await page.locator('#group-music').scrollIntoViewIfNeeded();
+  await expect(page.locator('.played [data-print="pad"]')).toHaveCount(1);
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator('#seed [value="new"]').click();
   for (const look of ['ram', 'rstr']) await page.locator(`#themes [value="${look}"]`).click();
-  await page.locator('#instruments').scrollIntoViewIfNeeded();
+  await page.locator('#group-music').scrollIntoViewIfNeeded();
   const seed = String(await now(page)).slice(1), seeds = (at: string) => page.locator(at).evaluateAll(all => [...new Set(all.filter(e => e.shadowRoot).map(e => (e as HTMLElement).dataset.seed))]);
-  await expect.poll(() => seeds('#played [data-seed]')).toEqual([seed]);
+  await expect.poll(() => seeds('.played [data-seed]')).toEqual([seed]);
   await page.getByRole('button', { name: 'Button in all looks', exact: true }).click();
   await expect(page.locator('#compare-list .one').first()).toBeVisible();
   expect(await seeds('#compare-list [data-seed]')).toEqual([seed]);
