@@ -28,7 +28,7 @@ async function count(name, first, way) {
   }
   const { clicks, held, moves, scale } = await page.evaluate(() => ({ clicks, held, moves, scale: visualViewport.scale }));
   await context.close();
-  if (clicks < TAPS) lost++;
+  if (clicks < TAPS && name.endsWith('side')) lost++; // up and down belong to the browser
   return `${name.padEnd(36)} taps heard ${clicks} of ${TAPS}, moves held ${held} of ${moves}, scale ${scale.toFixed(2)}, scrolled ${Math.round(moved)} px`;
 }
 const jobs = Object.entries(WAYS).flatMap(([on, way]) => Object.entries(FIRST).map(([name, first]) => [`${name}, ${on}`, first, way])), said = [];

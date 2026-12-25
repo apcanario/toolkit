@@ -27,10 +27,10 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 ## LIB-PAIR: the first px of two fingers
 
 Found by ram. On a place with `touch-action: pan-y` and no zoom two fingers that went to the side took the next tap, when their very first px was not to the side. Chromium asks the page for that px only: let through, it asks no more.
-- **Repair, `noThrow()` in `ui/lib/core.js`:** the two are held until their way is clear. At 5 px more up or down than to the side the browser has them.
+- **Repair, `noThrow()` in `ui/lib/core.js`:** each finger of the two is held until its way is clear: 5 px more up or down than to the side. When both are clear the browser has them; while one of them trembles or rests in its first px, both are held.
 - **Measured, 20 taps each (`first-px.mjs`):** before, 20 of 20 for a first px to the right or the left, 0 of 20 for the six others. Now 20 of 20 for all eight.
-- **As before:** 13 ways of one or two fingers, with and without `pinch-zoom`: the same zoom, the same scroll, but for some px of chance (`note-tap/ways.mjs`). 2,000 rounds of random touches: the new file holds more only for two fingers with no zoom, and one finger is the same (`note-tap/equal.mjs`).
-- **Left so:** a stroke of two fingers that goes up or down takes the next tap, as one with no library does. To hold it would take a scroll with two fingers away from a browser that has one there.
+- **As before:** 13 ways of one or two fingers, with and without `pinch-zoom`: the same zoom, the same scroll, but for some px of chance (`note-tap/ways.mjs`). 2,000 rounds of random touches beside the file from before NOTE-TAP: more is held only for two fingers with no zoom, and one finger is the same (`note-tap/equal.mjs`; it does not count how much more).
+- **Left so:** a stroke of two fingers that goes up or down takes the next tap, as one with no library does. So does one that goes 5 px or more up or down first and to the side after that (a reviewer measured 0 of 4). To hold them would take a scroll with two fingers away from a browser that has one there.
 - **Not seen:** Safari on a phone. The first px of a slow stroke up, under 5 px, are held now; whether Safari still scrolls with two fingers after that is not known.
 - Test: `lib-steps.spec.ts`, "the first px goes in any direction"; planted faults `i6` 40, 41.
 
@@ -43,7 +43,7 @@ Found by ram. On a place with `touch-action: pan-y` and no zoom two fingers that
 - **Meter:** a screen reader finds the highest level since the last note, with its words, and not the silence after it.
 - **Glossary and picture dictionary** work in a page that keeps `html` still and scrolls its body. `finder.js` takes `scroller()` from `place.js`.
 - Tests for keys that nothing pressed: the pager, the queued switch, the touch pad.
-- **Two fingers on a place with `touch-action: pan-y`:** a stroke to the side takes no tap away, wherever its first px goes. An app takes `core.js` again (ram found it).
+- **Two fingers on a place with `touch-action: pan-y`:** a stroke to the side takes no tap away when its first px, up to 4, go up, down or slanting. An app takes `core.js` again (ram found it).
 
 ## For docs/NEXT.md
 
