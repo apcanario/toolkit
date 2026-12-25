@@ -151,7 +151,7 @@ const write = (el, text) => {
   if (node && node.data !== text) node.data = text;
 };
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls, and the next tap on the page only ends it, with no click.
- *  So a part that a finger draws on uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
+ *  So a part that a finger draws on uses that way itself. what: where a stroke begins, the elements with touch-action: none.
  *  side: only the way to the side counts, for elements with touch-action: pan-y; with pinch-zoom, two fingers stay with the browser.
  *  A second call, from an app too, adds a place; the same call again adds nothing. Where the app has touch-action: none round the part, all of it counts. */
 function noThrow(part, what, side = false) {
@@ -202,8 +202,7 @@ function turn(el, state) {
   if (send(el, { on })) set(el, state, on);
 }
 
-// A listener of the app can draw the part again: then what it drew is the state, and only the focus went with the old element.
-// Gives back true when that is so. find(part): the element that takes the focus.
+// True when a listener of the app drew the part again: then that is the state, and only the focus went with the old element. find(part): the element that takes it.
 function redrawn(el, item, id, root, focused, find) {
   const now = el.isConnected ? el : id && root.getElementById(id);
   if (now === el && el.contains(item)) return false;
@@ -295,7 +294,7 @@ function mount(root = document) {
   sync(root);
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
-    // `added` is new with all that is in it. Of `changed`, the parts round a change, only the part itself is looked at: an app may write a word for each step of a drag
+    // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
     // an output outside the part: its words are of the part that has its `for`
