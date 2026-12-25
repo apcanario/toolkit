@@ -17,9 +17,9 @@ function mark(el) {
     if (i + 1 === +el.dataset.at) set(link, 'aria-current', el.dataset.current ?? 'true'); else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
   });
 }
-/** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under what covers the head of the page: data-under, or the bar that the list is in. */
+/** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under what covers the head of the page: data-under, or the bar that the list is in. With data-line it is at that part of the height. */
 function read(el, root) {
-  const over = root.getElementById(el.dataset.under ?? '') ?? el.closest('[data-el="bar"]'), line = Math.max(0, over?.getBoundingClientRect().bottom ?? 0) + SLACK;
+  const over = root.getElementById(el.dataset.under ?? '') ?? el.closest('[data-el="bar"]'), line = el.dataset.line ? innerHeight * parseFloat(el.dataset.line) / 100 : Math.max(0, over?.getBoundingClientRect().bottom ?? 0) + SLACK;
   let at = 0;
   linksOf(el).forEach((link, i) => {
     const place = placeOf(link, root);

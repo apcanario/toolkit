@@ -211,6 +211,13 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.evaluate(() => { (window as any).one('nav').dataset.controlled = ''; }); await to(0); await drawnAfter(page, 50); expect(await now()).toEqual([null, 'location']);
   });
 
+  test('contents: data-line puts the line at a part of the height, for a mark that goes along when a place is near the middle', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 700 }); await open(page, `<nav data-part="contents" data-follow data-line="40%"><a data-el="link" href="#one">One</a><a data-el="link" href="#two">Two</a></nav><div id="pane" style="position: fixed; inset: 0; overflow: auto"><h3 id="one" style="margin: 0; height: 600px">One</h3><h3 id="two" style="margin: 0; height: 1500px">Two</h3></div>`, shadow);
+    const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('#pane').evaluate((e, y) => { e.scrollTop = y; }, y);
+    await to(310); await drawnAfter(page, 50); expect(await now(), '290 px from the top, and the line is at 280').toEqual(['true', null]);
+    await to(330); await expect.poll(now).toEqual([null, 'true']); await to(0); await expect.poll(now).toEqual(['true', null]);
+  });
+
   test('continue: a place, no place, and a place again', async ({ page }) => {
     await open(page, bare('continue'), shadow);
     const go = (place: any) => page.evaluate(p => { const w = window as any; w.lib.resume(w.one('[data-part]'), p); }, place), links = () => page.locator('a:visible').evaluateAll(l => l.map(a => `${a.textContent!.trim()} ${a.getAttribute('href')}`));
