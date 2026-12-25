@@ -1,0 +1,11 @@
+{
+  "part": "danger",
+  "group": "form",
+  "elements": {"danger": "any element; it is the part", "text": "optional: what goes away, and if it can come back. Without it the button stands alone", "keep": "optional: a button, the way back. It comes first", "act": "a button with a verb and the thing: \"Delete 3 recordings\""},
+  "order": {"keep, act": "as one reads: the way back first, the act last"},
+  "states": {"rest": "", "of keep and act": "hover, focus, pressed, disabled and busy as button"},
+  "events": {"click": "native, on each of the two"},
+  "sets": [],
+  "front_draws": ["the act in a form that no other control of the look has, so that one knows it with no colour", "the act last and apart from keep: 12 px or more", "the act not as the main button of the look", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["has code for it: the two are the part button", "asks again: a sheet does that"]
+}

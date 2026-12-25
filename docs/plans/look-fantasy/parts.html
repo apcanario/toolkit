@@ -1,0 +1,69 @@
+<!-- The parts, one markup for the three directions. An <i> is a place for the drawing of a look. -->
+<div class="t t-buttons" role="group" aria-label="Buttons">
+  <button class="b main" aria-pressed="false"><i class="pl"></i><span>Start</span></button>
+  <button class="b second"><i class="pl"></i><span>Later</span></button>
+</div>
+<div class="t t-input">
+  <label for="title-@">Title</label>
+  <div class="in"><i class="pl"></i><input id="title-@" type="text" value="Slow water" maxlength="14" autocomplete="off" spellcheck="false"></div>
+  <p class="hint">Name of the card</p>
+</div>
+<div class="t t-switch" role="group" aria-label="Switches">
+  <button class="sw" role="switch" aria-checked="true"><span>Sound</span><i class="lamp"><i class="spill"></i><i class="off"></i><i class="on"></i><i class="rim"></i><i class="lid"></i></i></button>
+  <button class="sw" role="switch" aria-checked="false"><span>Motion</span><i class="lamp"><i class="spill"></i><i class="off"></i><i class="on"></i><i class="rim"></i><i class="lid"></i></i></button>
+</div>
+<div class="t t-slider" style="--at:.7">
+  <label for="back-@">Background</label><output for="back-@">70 %</output>
+  <div class="sl"><input id="back-@" type="range" min="0" max="100" value="70" data-text="{} %"><i class="spill"></i><i class="off"></i><i class="on"></i><i class="rim"></i><i class="grip"></i></div>
+</div>
+<div class="t t-tabs wide">
+  <div class="tabs" role="tablist" aria-label="Plan">
+    <button role="tab" id="tab1-@" aria-controls="panel-@" aria-selected="true"><i class="spill"></i><i class="pl"></i><i class="on"></i><i class="rim"></i><span>Day</span></button>
+    <button role="tab" id="tab2-@" aria-controls="panel-@" aria-selected="false" tabindex="-1"><i class="spill"></i><i class="pl"></i><i class="on"></i><i class="rim"></i><span>Week</span></button>
+    <button role="tab" id="tab3-@" aria-controls="panel-@" aria-selected="false" tabindex="-1"><i class="spill"></i><i class="pl"></i><i class="on"></i><i class="rim"></i><span>Year</span></button>
+  </div>
+  <div class="panel" role="tabpanel" id="panel-@" aria-labelledby="tab1-@"><b>Thursday 24</b><p>Stretch, write, run.</p></div>
+</div>
+<div class="t t-card"><i class="spill"></i><i class="pl"></i><h4>Slow water</h4><p>Rain and a handpan, for a long evening.</p><small>40 min</small><i class="foot"></i><i class="foot on"></i></div>
+<div class="t t-dial" style="--at:.4">
+  <label for="tone-@">Tone</label><output for="tone-@">40 %</output>
+  <div class="dial" data-turn><input id="tone-@" type="range" min="0" max="100" value="40" data-text="{} %"><i class="spill"></i><i class="off"></i><i class="on"></i><i class="rim"></i><i class="knob"></i><i class="hand"></i></div>
+</div>
+<div class="t t-pan wide">
+  <p class="name">D Kurd</p>
+  <div class="pan"><i class="disc"></i>@FIELDS@<i class="snake"></i></div>
+</div>
+<div class="t t-states wide" role="group" aria-label="States of a button">
+  <button class="b second is-down" tabindex="-1"><i class="pl"></i><span>Pressed</span></button>
+  <button class="b second is-focus" tabindex="-1"><i class="pl"></i><span>Focus</span></button>
+  <button class="b second" disabled><i class="pl"></i><span>Not now</span></button>
+</div>
+<h3 class="wide">The same with no figure</h3>
+<div class="t t-number" style="--at:.4">
+  <label for="tempo-@">Tempo</label>
+  <div class="num" data-drag><input id="tempo-@" type="range" min="40" max="200" value="105"><i class="pl"></i><i class="grip"></i><output for="tempo-@">105</output><span class="unit">bpm</span></div>
+  <div class="sets"><button class="b set" data-set="70"><i class="pl"></i><span>70</span></button><button class="b set" data-set="100"><i class="pl"></i><span>100</span></button><button class="b set" data-set="105"><i class="pl"></i><span>105</span></button></div>
+</div>
+<div class="t t-queue" role="group" aria-label="Voices">
+  @QUEUE@
+</div>
+<ol class="t t-rows">
+  <li><i class="dot"></i><span>Stretch</span><time>07:30</time></li>
+  <li aria-current="time"><i class="spill"></i><i class="pl"></i><i class="on"></i><i class="rim"></i><i class="dot"></i><span>Write</span><time>09:00</time></li>
+  <li><i class="dot"></i><span>Long run</span><time>18:30</time></li>
+</ol>
+<div class="t t-pad" style="--x:.7;--y:.35">
+  <div class="pad" tabindex="0" role="group" aria-label="Touch pad, tone and edge: the arrow keys move it"><i class="off"></i><i class="on"></i><i class="rim"></i><i class="grip"></i></div>
+  <p class="axes"><span>Tone <output class="vx">70</output></span><span>Edge <output class="vy">65</output></span></p>
+</div>
+<h3 class="wide">What must stay</h3>
+<div class="t t-pager" data-at="3" style="--p:.5">
+  <div class="moon"><i class="spill"></i><i class="off"></i><i class="on"></i><i class="lid"></i><i class="rim"></i></div>
+  <div class="steps"><button class="b back" aria-label="Back"><i class="pl"></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span></button><output>3 of 5</output><button class="b next" aria-label="Next"><i class="pl"></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button></div>
+</div>
+<div class="t t-arches" role="radiogroup" aria-label="Water">
+  <i class="off"></i><i class="rim"></i>
+  <label><input type="radio" name="water-@" value="1"><i class="spill"></i><i class="on"></i><i class="fig"></i><span>Low</span></label>
+  <label><input type="radio" name="water-@" value="2" checked><i class="spill"></i><i class="on"></i><i class="fig"></i><span>Mid</span></label>
+  <label><input type="radio" name="water-@" value="3"><i class="spill"></i><i class="on"></i><i class="fig"></i><span>High</span></label>
+</div>

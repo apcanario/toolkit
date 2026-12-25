@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<form data-part="search" data-el="search" role="search">
+<span data-el="label"></span>
+<input data-el="input" type="search" placeholder="Search" autocomplete="off">
+<button type="button" data-el="clear">&times;</button>
+</form>
+
+<script type="module">
+import './lib/search.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

@@ -1,0 +1,4 @@
+/* rlx, the two balls: the small one is another ball of the same table, far off, with its name on a dark plate.
+   From the parts of this look: ../components.css, "Pager" (the balls and their drop), "Choice" (the table). */
+.swp-to { padding: 0 6px; background: var(--on-body); color: var(--band); font: 400 var(--t1)/20px var(--font); }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

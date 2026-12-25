@@ -1,0 +1,158 @@
+/* A small tube with one beam. All is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. Each tile has one point far away, and each line into the depth goes to it.
+   The beam is brightest where it stands still, so a line that counts has bright ends, and its light fades beside it. There are no dots and no raster: a beam draws lines, not pixels.
+   By day it is the same tube in a bright room: the same forms, the same near and far, and what is chosen is filled in the same way. The ground is pale ochre, the beam is burnt sienna, darkest where it stands still, and its light is brighter than the ground, as by night.
+   The signal colour is for what is on now, or wrong. The drawings and the tokens: docs/plans/look-tube/draw.py; the letters: letters.py beside it. */
+@font-face { font-family: "tube/Beam"; font-weight: 500; font-display: swap; src: url(fonts/beam-500.woff2) format("woff2"); }
+@font-face { font-family: "tube/Beam"; font-weight: 300; font-display: swap; src: url(fonts/beam-300.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i { display: block; font-style: normal; pointer-events: none; }
+button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; }
+h2, h3 { font: inherit; }
+/* the glass, with no frame: its light is in the middle and falls off to a round edge */
+.tube { container-type: size; position: relative; overflow: hidden; border-radius: 20px / 16px; background: radial-gradient(90% 84% at 50% 46%, var(--haze), transparent), var(--glass); box-shadow: inset 0 0 26px var(--edge), inset 0 0 0 1.500px var(--rim); }
+.tube, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); font-variant-numeric: tabular-nums; }
+.title, .figure, .place, .entry { font-weight: 300; }
+
+/* ---- the beam ---- */
+svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
+.near { stroke: var(--beam); stroke-width: var(--thick); } .halo { stroke: var(--glow); stroke-width: 8; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
+.cut { position: absolute; inset: 0; overflow: hidden; }
+/* a plate. Far, it is small, with one thin line; chosen, it stands near: large, lit, with a thick line and a thick foot. What one can take is as large as the near one, always */
+.face { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
+.face::before { content: ""; position: absolute; z-index: -1; inset: var(--in, 4px); background: var(--back); box-shadow: inset 0 0 0 1px var(--far); transition: inset var(--near) var(--seat), box-shadow var(--near); }
+:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face::before { inset: 0; background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 -6px 0 var(--beam), 0 0 13px var(--glow); }
+@media (hover: hover) { .face:hover:not(:disabled)::before { box-shadow: inset 0 0 0 2px var(--beam); } :is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face:hover::before { box-shadow: inset 0 0 0 3px var(--beam), inset 0 -7px 0 var(--beam); } }
+.face:active:not(:disabled)::before { inset: 7px; background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.250px var(--signal); }
+:is(button, summary):disabled, [aria-disabled="true"] { color: var(--faint); cursor: default; } .face:disabled::before { background: none; box-shadow: none; border: 1px dashed var(--far); }
+:is(button, summary):focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; z-index: 2; }
+[aria-busy="true"] { cursor: progress; } .face[aria-busy="true"]::before { background: repeating-linear-gradient(90deg, var(--lit) 0 3px, transparent 3px 9px), var(--back); }
+/* the place of a control in its tile, in hundredths */
+.at { position: absolute; inset-inline-start: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); }
+
+/* ---- Button ---- */
+.start { --x: 8; --y: 8; --w: 84; --h: 28; } .repeat { --x: 8; --y: 42; --w: 40.5; --h: 26; } .later { --x: 51.5; --y: 42; --w: 40.5; --h: 26; }
+.start { background: var(--main); color: var(--on-main); font-size: clamp(22px, 13cqmin, 34px); font-weight: 500; box-shadow: 0 0 16px var(--glow); transition: scale var(--near) var(--seat), box-shadow var(--near); }
+.keys > .face { font-size: clamp(12.5px, 7.600cqw, 17px); }
+@media (hover: hover) { .start:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--hot), 0 0 20px var(--glow); } } .start:active:not(:disabled) { scale: .92; background: var(--hot); } .start:disabled { background: none; box-shadow: none; border: 1px dashed var(--far); color: var(--faint); } .start[aria-busy="true"] { background: repeating-linear-gradient(90deg, transparent 0 3px, var(--back) 3px 6px) 50% 100% / 100% 6px no-repeat, var(--main); }
+.play { position: absolute; left: 50%; bottom: 2.500cqh; width: max(44px, 34cqh); height: max(44px, 27cqh); translate: -50% 0; }
+.play .rest { opacity: 0; } .play[aria-pressed="true"] .rest { opacity: 1; } .play[aria-pressed="true"] .go { opacity: 0; } .play .tip { stroke-width: 3; } .play svg { transition: scale var(--near) var(--seat); }
+@media (hover: hover) { .play:hover:not(:disabled) .near { stroke: var(--hot); } } .play:active:not(:disabled) svg { scale: .78; } .play:active:not(:disabled) .fill { opacity: .4; } .play:disabled path { stroke: var(--far); } .play:disabled .fill { opacity: 0; } .play[aria-busy="true"] .fill { opacity: 0; } .play[aria-busy="true"] .near { stroke-dasharray: 3 7; }
+
+/* ---- Choice ---- */
+.picks { font-size: clamp(12.5px, 7.600cqw, 18px); } .picks > [data-el="choice"] { position: static; } .picks .face { --in: 3px; }
+.low { --x: 3.5; --y: 7; --w: 30.5; --h: 53; } .mid { --x: 34.75; --y: 7; --w: 30.5; --h: 53; } .high { --x: 66; --y: 7; --w: 30.5; --h: 53; } .rain { --x: 3.5; --y: 66; --w: 30.5; --h: 27; } .wind { --x: 34.75; --y: 66; --w: 30.5; --h: 27; } .sea { --x: 66; --y: 66; --w: 30.5; --h: 27; }
+@container (max-width: 166px) { .picks .face { letter-spacing: -.035em; } }
+button.mid { opacity: 1; } .tall { align-items: flex-end; padding-bottom: 14px; } .floors { inset: 10% 14% 38%; width: 72%; height: 52%; } .floors .halo, .floors .tip { display: none; } .floors .near { stroke-width: 1.750; } .floors .off { stroke: var(--far); }
+
+/* ---- Switch: a gate. Shut, its two leaves meet; open, they stand at the sides and one sees the light ---- */
+.arms { display: grid; grid-template-rows: repeat(3, minmax(44px, 1fr)); padding: 5px 0; }
+.arm { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: clamp(14px, 7cqw, 19px); }
+.gate { position: relative; inset: auto; order: 2; flex: none; width: min(72px, 30cqh); height: auto; aspect-ratio: 72 / 44; }
+.gate .slat { stroke: var(--beam); stroke-width: 1.250; } .gate .cover { fill: var(--back); stroke: none; } .leaf-a, .leaf-b { transition: transform var(--fold) var(--glide); } .leaf-a { transform-origin: 3px 0; } .leaf-b { transform-origin: 69px 0; } .gate .core { opacity: 0; transition: opacity var(--fold); } .gate .way { opacity: 0; } .gate .frame { stroke-width: 1.500; } .gate .halo, .gate .tip { opacity: 0; }
+[aria-checked="true"] > .gate :is(.leaf-a, .leaf-b) { transform: scaleX(.16); } [aria-checked="true"] > .gate .cover { fill: var(--beam); } [aria-checked="true"] > .gate :is(.core, .way, .halo, .tip) { opacity: 1; } [aria-checked="true"] > .gate .frame.near { stroke-width: 2.250; }
+@media (hover: hover) { .arm:hover:not(:disabled) .frame.near { stroke: var(--hot); } } .arm:active:not(:disabled) { background: linear-gradient(90deg, transparent, var(--lit)); } .arm:active:not(:disabled) .gate { scale: .88; } .arm:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.arm:disabled .gate { opacity: .45; } .arm:disabled .frame.near { stroke-dasharray: 3 5; }
+
+/* ---- Slider: a fence that comes nearer ---- */
+.gauge { position: absolute; inset: 0; } .what { position: absolute; left: 14px; top: 11px; }
+.figure { position: absolute; left: 14px; top: 27px; font-size: clamp(32px, 24cqh, 56px); line-height: 1.150; white-space: nowrap; }
+.track { position: absolute; left: 18px; right: 18px; bottom: 30px; top: 46%; } .so-far { position: absolute; inset: -8px 0; clip-path: inset(0 calc(100% - var(--at) * 100%) 0 0); } .so-far > svg { inset: 8px 0; height: calc(100% - 16px); }
+.fence .off { stroke: var(--far); } .fence .post { stroke: var(--beam); stroke-width: 2.500; stroke-linecap: butt; }
+.hand { position: absolute; left: calc(18px + (100% - 36px) * var(--at)); bottom: 20px; width: 0; top: calc(100% - 38px - (54cqh - 30px) * (.14 + .8 * var(--at) * sqrt(var(--at)))); box-shadow: 0 0 0 1.250px var(--hot); }
+.hand::before, .hand::after { content: ""; position: absolute; left: -8px; border: 8px solid transparent; } .hand::before { top: -9px; border-top: 11px solid var(--hot); border-bottom: 0; } .hand::after { bottom: -9px; border-bottom: 11px solid var(--hot); border-top: 0; }
+.pull { position: absolute; left: 6px; bottom: 2px; width: calc(100% - 12px); height: calc(54cqh - 6px); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; } .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 48px; background: none; } .pull::-moz-range-thumb { width: 24px; height: 48px; border: 0; background: none; }
+.pull:focus-visible { outline: 2px solid var(--hot); outline-offset: 0; border-radius: 10px; } .gauge:has(.pull:active) .hand { box-shadow: 0 0 0 2.250px var(--signal); } .gauge:has(.pull:active) .hand::before { border-top-color: var(--signal); scale: 1.300; } .gauge:has(.pull:active) .hand::after { border-bottom-color: var(--signal); scale: 1.300; }
+/* the parts take it from the gauge: WebKit does not paint them again for a rule that names them */
+.gauge:has(.pull:disabled) { color: var(--faint); --dim: .35; } .so-far, .hand { opacity: var(--dim, 1); }
+.track:dir(rtl) { scale: -1 1; } .hand:dir(rtl) { left: auto; right: calc(18px + (100% - 36px) * var(--at)); } :is(.what, .figure):dir(rtl) { left: auto; right: 14px; }
+
+/* ---- Tabs: the chosen one throws its light on a floor of time ---- */
+.times { --bar: 46px; } .view { position: absolute; inset: 11px 14px calc(var(--bar) + 16px); } .view > .title { font-size: clamp(22px, 14cqmin, 38px); line-height: 1.150; white-space: nowrap; }
+.view > .plan { inset: auto 0 0; height: min(52%, 100cqh - 142px); } .view > p { overflow-wrap: anywhere; } .view { transition: opacity var(--fold); } @starting-style { .view { opacity: 0; } }
+@container (max-height: 176px) { .view > .plan { display: none; } }
+.bar { position: absolute; left: 8px; right: 8px; bottom: 9px; height: var(--bar); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; font-size: clamp(12.500px, 7.600cqw, 17px); } .throw { display: none; }
+@container (min-width: 420px) { .view > .plan { inset: 0 0 auto 42%; height: 100%; width: 58%; } }
+
+/* ---- Sheet and toast ---- */
+/* the button is as large as what looks like one: the words at the foot of the shaft, and the plate of the toast. The drawing stands free behind it */
+.opener { position: absolute; }
+.store > .opener { z-index: 1; inset: auto 0 0; width: 100%; min-height: 46px; padding: 0 14px 13px; display: flex; align-items: flex-end; justify-content: center; font-size: var(--t-l); } .store > .opener:focus-visible { outline-offset: -5px; border-radius: 18px; }
+.shaft { --high: min(100cqh - 60px, 116cqw); --wide: min(76cqw, 72cqh); inset: auto; left: calc(50% - var(--wide) / 2); width: var(--wide); height: var(--high); top: calc((100cqh - 46px - var(--high)) / 2 + 5px); } .store .leaf { transform-origin: 50px 46px; transition: transform var(--fold) var(--glide); } .shaft .core { fill: var(--back); } .shaft .off { stroke: var(--far); }
+@media (hover: hover) { .store > .opener:hover:not(:disabled) ~ .shaft .leaf { transform: scale(1.500); } } .store > .opener:active:not(:disabled) ~ .shaft .leaf { transform: scale(2.300); } .store > .opener:active:not(:disabled) ~ .shaft .thin { stroke-width: 2.250; }
+.store > .opener { text-decoration-color: var(--beam); text-decoration-thickness: 2px; text-underline-offset: 5px; } @media (hover: hover) { .store > .opener:hover:not(:disabled) { text-decoration-line: underline; } } .store > .opener:active:not(:disabled) { text-decoration-line: underline; text-decoration-thickness: 3.500px; } .store > .opener[aria-busy="true"] { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 4px; }
+.opener[aria-busy="true"] ~ svg :is(.near, .thin) { stroke-dasharray: 3 7; } .opener:disabled > *, .opener:disabled ~ svg { opacity: .4; }
+.panel { position: fixed; inset: auto 14px max(18px, env(safe-area-inset-bottom)); margin: 0 auto; width: auto; max-width: 540px; max-height: calc(100% - 44px); border: 0; border-radius: 0; padding: 20px 20px 18px; background: radial-gradient(90% 84% at 50% 46%, var(--haze), transparent), var(--glass); color: var(--words); box-shadow: 0 0 0 2.250px var(--beam), 0 0 26px var(--glow); overflow: visible; }
+.panel { flex-direction: column; gap: 4px; } .panel[open] { display: flex; } .panel > .title { font-size: 34px; line-height: 1.150; } .panel > .text { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; padding: 6px 4px; margin: 0 -4px; font-size: 16px; } .text > label { margin-top: 8px; }
+.write { width: 100%; height: 48px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--beam); border-radius: 0; background: var(--lit); color: inherit; font: inherit; font-size: 18px; outline: 0; -webkit-appearance: none; appearance: none; } .write:focus-within { outline: 2px solid var(--hot); outline-offset: 1px; }
+.key { --in: 0px; min-height: 48px; padding: 0 14px; font-size: 16px; } .done::before { content: none; } .done.key { margin-top: 8px; background: var(--main); color: var(--on-main); font-size: var(--t-l); flex: none; } @media (hover: hover) { .done.key:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--back), 0 0 0 4px var(--beam); } } .done.key:active:not(:disabled) { background: var(--hot); } .done.key:disabled { background: none; color: var(--faint); } .done.key[aria-busy="true"] { background: repeating-linear-gradient(90deg, transparent 0 3px, var(--back) 3px 6px) 50% 100% / 100% 8px no-repeat, var(--main); }
+/* it was far away in the middle, and comes near; the page behind it is the shaft that it came through */
+.panel { scale: .34; opacity: 0; transform-origin: 50% 0; transition: scale var(--fold) var(--glide), opacity var(--near), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open] { scale: 1; opacity: 1; }
+.panel::backdrop { background: linear-gradient(to top right, transparent calc(50% - .8px), var(--far) 0 calc(50% + .8px), transparent 0), linear-gradient(to top left, transparent calc(50% - .8px), var(--far) 0 calc(50% + .8px), transparent 0), var(--shade); opacity: 0; transition: opacity var(--fold), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open]::backdrop { opacity: 1; }
+@starting-style { .panel[open] { scale: .34; opacity: 0; } .panel[open]::backdrop { opacity: 0; } }
+
+/* ---- Disclosure ---- */
+.folds { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 14px; } .fold { flex: 0 0 auto; }
+.head { position: relative; margin-inline: -9px; padding-inline: 9px; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: clamp(16px, 8cqw, 21px); list-style: none; } .head::-webkit-details-marker { display: none; }
+.mark-of { position: relative; inset: auto; flex: none; width: 48px; height: 38px; } .mark-of .wide { opacity: 0; } .fold[open] .wide { opacity: 1; } .fold[open] .shut { opacity: 0; }
+@media (hover: hover) { .head:hover .near { stroke: var(--hot); } } .head:active { background: linear-gradient(90deg, transparent, var(--lit)); } .head:active > .mark-of { scale: .86; } .head:focus-visible { outline-offset: -1px; }
+.told { position: relative; margin-top: -2px; padding: 10px 10px 10px 12px; line-height: 1.300; text-wrap: pretty; overflow: hidden; box-shadow: inset 0 2px 0 var(--beam), inset 2px 0 0 var(--far); transition: clip-path var(--fold) var(--glide); clip-path: inset(0); min-height: calc(100cqh - 124px); } @starting-style { .fold[open] > .told { clip-path: inset(0 0 100%); } } @container (max-width: 160px) { .told { padding-block: 7px; } }
+
+/* ---- Pager: five cards. The one that is read stands in front; those before it go away to the left, those after it to the right ---- */
+.pages { position: absolute; inset: 0; } .drawer { position: absolute; inset: 0; } .drawer:dir(rtl) { scale: -1 1; }
+i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * var(--go)); position: absolute; z-index: calc(9 - var(--deep-by)); left: 33cqw; top: 14px; width: 34cqw; height: calc(100cqh - 84px); background: var(--back); box-shadow: inset 0 0 0 1.250px var(--far); transform: translateX(calc(var(--go) * 9.500cqw)) scale(calc(1 - var(--deep-by) * .1)); transition: transform var(--turn) var(--glide); }
+.pages[data-at="2"] { --now: 2; } .pages[data-at="3"] { --now: 3; } .pages[data-at="4"] { --now: 4; } .pages[data-at="5"] { --now: 5; }
+.pages[data-at="1"] [style="--n:1"], .pages[data-at="2"] [style="--n:2"], .pages[data-at="3"] [style="--n:3"], .pages[data-at="4"] [style="--n:4"], .pages[data-at="5"] [style="--n:5"] { background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 -6px 0 var(--beam), 0 0 14px var(--glow); }
+.place { position: absolute; left: 48px; right: 48px; bottom: 11px; text-align: center; font-size: clamp(23px, 13cqh, 30px); line-height: 40px; pointer-events: none; white-space: nowrap; }
+.step { position: absolute; left: 5px; bottom: 7px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; } .step.next { left: auto; right: 5px; } .step:focus-visible { outline-offset: -7px; }
+.arrow { width: 15px; height: 15px; border: solid var(--words); border-width: 0 0 2.500px 2.500px; rotate: 45deg; translate: 3px 0; transition: translate var(--near) var(--seat); } .next > .arrow { rotate: 225deg; translate: -3px 0; } .step[aria-disabled="true"] > .arrow { border-color: var(--far); border-style: dashed; }
+@media (hover: hover) { .step:hover:not([aria-disabled="true"]) { background: var(--lit); } } .step:active:not([aria-disabled="true"]) { background: var(--lit); } .step:active:not([aria-disabled="true"]) > .arrow { translate: -2px 0; border-color: var(--signal); } .step.next:active:not([aria-disabled="true"]) > .arrow { translate: 2px 0; }
+
+/* ---- Field: one line, and what one writes stands on it ---- */
+.ask { position: absolute; inset: 0; } .hint, .wrong { position: absolute; left: 14px; right: 14px; bottom: 12px; text-align: center; } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
+.entry { position: absolute; left: 12%; width: 76%; bottom: 46px; height: max(56px, 46cqh); border: 0; border-radius: 0; background: none; color: var(--words); font-family: inherit; font-size: clamp(48px, 36cqh, 84px); text-align: center; outline: 0; -webkit-appearance: none; appearance: none; caret-color: var(--signal); }
+.brim { position: absolute; left: 12%; right: 12%; bottom: 45px; height: 2px; background: var(--beam); box-shadow: 0 0 9px var(--glow); } .brim::before { content: ""; position: absolute; inset: -1px 0; background: var(--hot); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--turn) var(--glide); }
+.entry:focus ~ .brim::before { transform: scaleX(1); } .entry:focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; } @media (hover: hover) { .entry:hover:not(:disabled) ~ .brim { height: 4px; bottom: 44px; } }
+.broken { opacity: 0; left: 12%; width: 76%; top: auto; bottom: 39px; height: 14px; } .bad { stroke: var(--signal); stroke-width: 2.500; } .bad.halo { stroke: none; }
+.entry[aria-invalid="true"] { color: var(--signal); } .ask:has([aria-invalid="true"]) > .broken { opacity: 1; } .ask:has([aria-invalid="true"]) > .brim { visibility: hidden; } .wrong { color: var(--signal); }
+.entry::placeholder { color: var(--faint); opacity: 1; } .entry:disabled { color: var(--faint); } .ask:has(.entry:disabled) > .brim { opacity: .4; } .ask:has(.entry:read-only:not(:disabled)) > .brim { height: 6px; background: linear-gradient(var(--beam) 1.500px, transparent 0 4.500px, var(--beam) 0); box-shadow: none; }
+
+/* ---- Card ---- */
+.story { position: absolute; inset: 0; padding: 11px 14px; } .story > .title { font-size: clamp(25px, 15cqw, 36px); line-height: 1.150; } .story > p { max-width: 26em; text-wrap: pretty; }
+.swell { inset: auto 0 0; height: 52%; } .swell .off { stroke-width: .8; }
+.time-of { margin-top: 2px; color: var(--faint); }
+
+/* ---- Row: the one that is on now stands near ---- */
+.lines { position: absolute; inset: 8px 10px; display: flex; flex-direction: column; gap: 4px; list-style: none; }
+.line { position: relative; isolation: isolate; flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px 0 18px; white-space: nowrap; font-size: 13px; } .line::before { content: ""; position: absolute; z-index: -1; inset: 1px 8px; box-shadow: inset 0 0 0 1px var(--deep); }
+.line[aria-current="true"] { flex-grow: 1.350; padding: 0 10px 0 16px; font-size: clamp(16px, 9cqw, 24px); } .line[aria-current="true"]::before { inset: 0; background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 7px 0 0 var(--signal), 0 0 14px var(--glow); }
+
+/* ---- Toast: a plate, and far away at the foot the note that it calls ---- */
+.caster > .opener { z-index: 1; left: 13%; top: 20%; width: 74%; height: 36%; isolation: isolate; display: grid; place-items: center; font-size: clamp(24px, 15cqmin, 38px); font-weight: 300; }
+.plate { position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 -6px 0 var(--beam), 0 0 14px var(--glow); transition: scale var(--near) var(--seat); }
+.caster > .space { z-index: 0; } .caster .core { fill: var(--back); } .caster .leaf { transition: transform var(--fold) var(--glide), opacity var(--near); }
+@media (hover: hover) { .opener:hover:not(:disabled) .plate { box-shadow: inset 0 0 0 3px var(--hot), inset 0 -7px 0 var(--hot); } } .opener:active:not(:disabled) .plate { scale: .86; } .opener:active:not(:disabled) { color: var(--hot); } .opener[aria-busy="true"] .plate { background: repeating-linear-gradient(90deg, var(--beam) 0 3px, transparent 3px 9px) 50% 78% / 60% 5px no-repeat, linear-gradient(var(--lit), var(--lit)), var(--back); }
+[data-el="toast"]:has(:popover-open) ~ .tube .leaf { transform: translateY(14px); opacity: 0; } [data-el="toast"]:has(:popover-open) ~ .tube .plate { background: var(--back); }
+.note { position: fixed; inset: auto 14px calc(var(--foot, 0px) + 14px); margin: 0 auto; width: auto; max-width: 440px; min-height: 60px; border: 0; padding: 0 5px 0 0; align-items: center; background: linear-gradient(var(--lit), var(--lit)), var(--back); font-size: 16px; box-shadow: 0 0 0 2.250px var(--beam), 0 0 22px var(--glow); overflow: visible; }
+.note:popover-open { display: flex; opacity: 1; translate: 0 0; scale: 1; } .note { opacity: 0; translate: 0 26px; scale: .7; transition: translate var(--fold) var(--glide), scale var(--fold) var(--glide), opacity var(--near), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } @starting-style { .note:popover-open { opacity: 0; translate: 0 26px; scale: .7; } }
+@media (min-width: 720px) { .note { inset: auto auto calc(var(--foot, 0px) + 24px) 24px; width: 420px; } }
+.note > span { flex: 1; padding: 0 16px; } .undo, .shut-it { min-width: 48px; height: 48px; padding: 0 12px; } .undo { text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: var(--beam); text-underline-offset: 5px; } :is(.undo, .shut-it):active { background: var(--lit); } @media (hover: hover) { :is(.undo, .shut-it):hover { background: var(--lit); } } :is(.undo, .shut-it):focus-visible { outline-offset: -3px; } .shut-it[aria-busy="true"] > .cross { opacity: .7; scale: .7; } .undo[aria-busy="true"] { text-decoration-style: dotted; }
+.cross { width: 17px; height: 17px; margin: auto; rotate: 45deg; background: linear-gradient(currentColor, currentColor) 50% / 100% 2.250px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2.250px 100% no-repeat; }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 13px; padding: 14px 16px; font-size: 15px; } .form-line { display: grid; gap: 5px; } .form .write { font-size: 17px; } .form .form-area { height: 96px; padding-block: 11px; line-height: 1.400; resize: none; }
+.write::placeholder { color: var(--faint); opacity: 1; } .write:focus { background: linear-gradient(var(--lit), var(--lit)), var(--back); } @media (hover: hover) { .write:hover:not(:focus, :disabled) { border-bottom-width: 4px; } }
+.write[aria-invalid="true"] { padding: 0 10px; border: 3px solid var(--signal); } .form-wrong { color: var(--signal); } .write:read-only:not(:disabled) { background: none; border-bottom: 6px double var(--beam); } .write:disabled { color: var(--faint); background: none; border-bottom: 1px dashed var(--far); -webkit-text-fill-color: currentColor; opacity: 1; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-main { min-height: 48px; padding: 0 10px; font-size: 17px; }
+.form-quiet { text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: var(--beam); text-underline-offset: 5px; } .form-quiet:active { background: var(--lit); } @media (hover: hover) { .form-quiet:hover { background: var(--lit); } } .form-quiet[aria-busy="true"] { text-decoration-style: dotted; text-decoration-thickness: 4px; }
+
+/* ---- Long words, and right to left ---- */
+.at, .face, .opener, .title, .hint, .wrong, .text, .story > p, .told { overflow-wrap: anywhere; } .at, .face { line-height: 1.100; text-align: center; }
+.what, .view > .title { overflow: hidden; text-overflow: ellipsis; } .name { white-space: normal; overflow-wrap: anywhere; line-height: 1.100; } .what { max-width: calc(100% - 28px); white-space: nowrap; } .name { min-width: 0; padding-block: 2px; } .hour { flex: none; }
+.step:dir(rtl) { left: auto; right: 5px; } .step.next:dir(rtl) { right: auto; left: 5px; } .arrow:dir(rtl) { rotate: 225deg; translate: -3px 0; } .next > .arrow:dir(rtl) { rotate: 45deg; translate: 3px 0; }
+.plan:dir(rtl), .floors:dir(rtl) { scale: -1 1; } .line[aria-current="true"]:dir(rtl)::before { box-shadow: inset 0 0 0 2.250px var(--beam), inset -7px 0 0 var(--signal), 0 0 14px var(--glow); } .line[aria-current="true"]:dir(rtl) { padding: 0 16px 0 10px; } .told:dir(rtl) { box-shadow: inset 0 2px 0 var(--beam), inset -2px 0 0 var(--far); } .brim:dir(rtl)::before { transform-origin: 100% 50%; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .panel, .note { scale: 1; translate: 0 0; } .panel, .note, .panel::backdrop { transition: opacity var(--near), display var(--near) allow-discrete, overlay var(--near) allow-discrete !important; } }

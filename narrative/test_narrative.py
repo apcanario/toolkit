@@ -288,15 +288,16 @@ class FactGateTests(unittest.TestCase):
         self.assertIn(":1: number not found: 53 hours", failures[0])
 
     def test_invented_date_quote_url_fail(self) -> None:
+        # a day that is gone: the ledger is made today, so today is no invented date
         bad = self._write_text(
             "invented.md",
-            "Shipped on 2026-12-25.\n"
+            "Shipped on 2001-02-03.\n"
             'He said "This quote never happened."\n'
             "See https://example.org/unknown/.\n",
         )
         failures, _ = factgate.check_texts(self.ledger_path, [bad], self.allow_path)
         self.assertEqual(len(failures), 3)
-        self.assertIn(":1: date not found: 2026-12-25", failures[0])
+        self.assertIn(":1: date not found: 2001-02-03", failures[0])
         self.assertIn(':2: quote not found: "This quote never happened."', failures[1])
         self.assertIn(":3: url not found: https://example.org/unknown/", failures[2])
 

@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="select" data-el="select">
+<label data-el="label" for="sound">Sound</label>
+<select data-el="input" id="sound" required>
+<option value="">Choose a sound</option>
+<option>Bell</option>
+<option>Drum</option>
+<option>Handpan</option>
+<option>Rain</option>
+<option>Sea</option>
+<option>Wind</option>
+</select>
+<p data-el="hint">It plays when the time is over.</p>
+<p data-el="error" hidden>Choose one of the sounds.</p>
+</div>
+
+<script type="module">
+import './lib/select.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

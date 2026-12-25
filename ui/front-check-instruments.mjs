@@ -28,6 +28,8 @@ const STATES = {
 const ownedBy = names => new Set(names.flatMap(n => [...[...noComments(read(join(LIB, `${n}.css`)) ?? '').matchAll(/(--[\w-]+)\s*:/g)], ...[...(read(join(LIB, `${n}.js`)) ?? '').matchAll(/setProperty\(\s*['"`](--[\w-]+)/g)]].map(m => m[1])));
 const classes = html => new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)));
 const partOf = html => html.match(/data-part="([\w-]+)"/)[1], bareOf = name => readFileSync(join(LIB, `${name}.html`), 'utf8');
+/** Parts that stand together in an app have one sheet in a look (tasks, book, reading): the contract names it. */
+const sheetOf = name => JSON.parse(read(join(LIB, `${name}.json`)) ?? '{}').drawn_in ?? name;
 
 /** front.played: what the look draws of each instrument. */
 export function readInstruments(front, names, notes) {
@@ -35,19 +37,19 @@ export function readInstruments(front, names, notes) {
   front.played = {};
   for (const part of names) {
     const say = (rule, reason) => front.faults.push({ look: front.look, part, rule, reason }), bare = bareOf(part), one = partOf(bare);
-    const file = [part, one].map(n => join(dir, `${n}.css`)).find(existsSync), html = read(join(dir, `${part}.html`)), css = file && readFileSync(file, 'utf8'), js = read(join(dir, `${part}.js`));
+    const file = [part, one, sheetOf(part)].map(n => join(dir, `${n}.css`)).find(existsSync), html = read(join(dir, `${part}.html`)), css = file && readFileSync(file, 'utf8'), js = read(join(dir, `${part}.js`));
     // one file of CSS can be of three layouts: it says nothing about which of them the look draws
     if (html === null && !existsSync(join(dir, `${part}.css`))) { away.push(part); continue; }
     if (html === null || !css) { say('missing', `instruments/${part}.${html === null ? 'html' : 'css'} is not there`); continue; }
     const markup = html.replace(/<!--[\s\S]*?-->/g, '').replace(/\s*\n\s*/g, ''), own = places(markup), short = file.slice(front.folder.length + 1), text = noComments(css);
     const gone = [...Object.keys(places(bare)).filter(n => !own[n]).map(n => `data-el="${n}"`), ...['data-lamp', 'data-thumb'].filter(b => bare.includes(b) && !markup.includes(b))];
     if (gone.length) { say('missing', `instruments/${part}.html has no place for ${gone.join(', ')}`); continue; }
-    const words = markup.replace(/<[^>]*>/g, '').trim();
+    const words = markup.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]*>/g, '').trim();
     if (words) say('markup words', `instruments/${part}.html has words of its own: "${words.slice(0, 40)}"`);
     if (/<script|\son\w+=/i.test(markup)) say('state write', `instruments/${part}.html has a script`);
     if (js !== null && !/export const look\b/.test(js)) { say('script', `instruments/${part}.js does not export look`); continue; }
     if (js) for (const [pattern, what] of WRITES) for (const m of noWords(js).matchAll(pattern)) say('state write', `instruments/${part}.js:${lineOf(noWords(js), m.index)} "${m[0].trim()}": ${what}; a look reads the state and never writes it`);
-    if (part === one || names.find(n => partOf(bareOf(n)) === one) === part) {
+    if (sheetOf(part) !== part ? names.find(n => sheetOf(n) === sheetOf(part)) === part : part === one || names.find(n => partOf(bareOf(n)) === one) === part) {
       // black and white are a shade and a light, also when one sees through them
       const plain = text.replace(/(?:-webkit-)?mask[\w-]*\s*:[^;}]*/g, s => ' '.repeat(s.length));
       for (const m of plain.matchAll(/(?<=:[^;{}]*)(?:#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\([^)]*\))/gi)) if (!/^(?:#(?:000|fff)[0-9a-f]?|#(?:0{6}|f{6})(?:[0-9a-f]{2})?|rgba?\(\s*(?:0[\s,]+0[\s,]+0|255[\s,]+255[\s,]+255)\b.*)$/i.test(m[0])) say('colour', `${short}:${lineOf(text, m.index)} ${m[0]} is no token of the look: it stays the same in the other mode`);

@@ -7,7 +7,8 @@
     { "say": "an action that each person knows by its picture, in a row that has no room for its word", "seen": "esc index.html: #go, a round button with the name \"Play or pause\" and no word in it, at 070c8f4" }
   ],
   "not_when": [
-    { "say": "a tap goes to another page or another address", "instead": "native:a", "why": "a link can be opened in a new window, copied and sent; a button cannot" },
+    { "say": "a tap goes to another page or another address", "instead": "link", "why": "a link can be opened in a new window, copied and sent; a button cannot" },
+    { "say": "what it does cannot be taken back", "instead": "danger", "why": "it has another form and another place than the button that one taps each day" },
     { "say": "it is a setting that has a name and is on or off", "instead": "switch", "why": "a switch shows both states and says \"on\" or \"off\"; a pressed button looks like a tool in the hand" },
     { "say": "one of some buttons stays chosen", "instead": "choice", "why": "a person must hear how many there are and which one it is" },
     { "say": "a tap changes the panel under it", "instead": "tabs", "why": "the panel then has the name of its tab, and the keyboard stops one time at the row" },

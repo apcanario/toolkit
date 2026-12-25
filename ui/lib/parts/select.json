@@ -1,0 +1,14 @@
+{
+  "part": "select",
+  "group": "form",
+  "elements": {"select": "any element; it is the part", "input": "a native select, with its options in it", "label": "a label", "hint": "optional: words that are always there", "error": "optional: the app's words, hidden while the value is valid"},
+  "order": {"label, input": "as one reads: the name is over the input or at its left"},
+  "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "nothing chosen": "input:has(option[value=\"\"]:checked)", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled"},
+  "events": {"change": "native", "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app"},
+  "keys": {"all of them": "native: the browser opens the list, and goes to the letters that one types"},
+  "rule": "required, with a first option that has an empty value: then the browser knows that nothing is chosen. Or the app's own with setCustomValidity()",
+  "sets": ["for on the label, id where one is missing", "aria-describedby from the hint and the error that show", "aria-invalid, only with an error element", "role alert on the error", "hidden on the error"],
+  "controlled": "the app writes all of these",
+  "front_draws": ["label, value, hint and error, and a sign that a list opens", "the closed control only: the open list is the browser's", "not valid in more than its colour", "place for the error, so that nothing moves", "a focus mark with 3:1 against the ground", "a height of 44 px or more", "text at 4.5:1; 16 px or more in the input (lib.css holds it)"],
+  "library_never": ["draws a list of its own", "changes the value"]
+}

@@ -111,7 +111,7 @@ def faces(folder: Path, css: str) -> str:
 def module(path: Path, name: str) -> str:
     """A module as a function of its own in one classic script."""
     code = path.read_text("utf-8")
-    code = re.sub(r"^import (\{[^}]*\}) from '[./]+([\w-]+)\.js';", r"const \1 = $\2;", code, flags=re.M)
+    code = re.sub(r"^import (\{[^}]*\}) from '[./]+([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2]};", code, flags=re.M)
     names = re.findall(r"^export (?:const|let|function) (\w+)", code, flags=re.M)
     code = re.sub(r"^export ", "", code, flags=re.M)
     return f"const ${name} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();"
@@ -135,7 +135,7 @@ def page() -> str:
             cells.append(f'<figure id="{name}"><figcaption>{WORDS.get(name, name)}</figcaption><div class="host" data-look="{name}"><template shadowrootmode="open"><style>:host{{all:initial;display:block;height:100%}}\n{lib}\n{styles}</style>{markup}</template></div></figure>')
         body.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')
     looks = ", ".join(f"{n}: ${n}.look" for _, folders in LOOKS for n in (f.split("/")[1] for f in folders))
-    script.append(f"const LOOKS = {{ {looks} }};\n" + (HERE / "page.js").read_text("utf-8"))
+    script.append(f"const LOOKS = {{ {looks} }};\n" + (HERE / "page.js").read_text("utf-8") + board.page_fronts(UI))
     fill = {"css": (HERE / "page.css").read_text("utf-8").strip(), "faces": "\n".join(head), "body": "\n".join(body), "script": "'use strict';\n{\n" + "\n".join(script) + "\n}"}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], (HERE / "page.template").read_text("utf-8"))
 

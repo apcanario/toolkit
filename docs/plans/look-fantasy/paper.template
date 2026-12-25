@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three grave versions of cut paper</title>
+<link rel="icon" href="data:,">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick A, B or C</h1>
+  <p>You took cut paper, but less cartoonish. Three versions, grave and old. Nothing is built before you pick.</p>
+  <nav class="picks four" aria-label="The three versions, and the one before">
+    <a href="#da"><img src="@@SHOTA@@" alt="" width="173" height="224"><b>A</b> Ink and bone</a>
+    <a href="#db"><img src="@@SHOTB@@" alt="" width="173" height="224"><b>B</b> Boards and vellum</a>
+    <a href="#dc"><img src="@@SHOTC@@" alt="" width="173" height="224"><b>C</b> Bark and moss</a>
+    <span class="before"><img src="@@SHOT3@@" alt="" width="173" height="224">Before</span>
+  </nav>
+  <p class="mine"><b>I would take @@PICK@@</p>
+  <p>All parts work. Press, turn, slide and type.</p>
+</header>
+<div id="bar" role="toolbar" aria-label="View">
+  <a href="#da" aria-label="Version A">A</a><a href="#db" aria-label="Version B">B</a><a href="#dc" aria-label="Version C">C</a>
+  <button id="mode" aria-pressed="false">Day</button><button id="grey" aria-pressed="false">Grey</button><button id="nopic" aria-pressed="false">No figures</button>
+</div>
+<main>
+@@DIRECTIONS@@
+<section class="card">
+  <h2>Side by side</h2>
+  <div class="wrap" tabindex="0" role="region" aria-label="Table"><table>
+    <thead><tr><td></td><th scope="col">A Ink</th><th scope="col">B Boards</th><th scope="col">C Bark</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">On</th><td>a slit in the sheet</td><td>the lamp behind the skin</td><td>the light at the foot of the steps</td></tr>
+      <tr><th scope="row">Pressed</th><td>it goes in</td><td>it gets dark and lies flat</td><td>it lies flat, no shadow</td></tr>
+      <tr><th scope="row">Focus</th><td colspan="3">one exact line round it</td></tr>
+      <tr><th scope="row">Letters</th><td>EB Garamond</td><td>Ibarra Real Nova</td><td>Libre Caslon</td></tr>
+      <tr><th scope="row">Cost of all parts</th><td>small to medium</td><td>medium</td><td>medium</td></tr>
+    </tbody></table></div>
+</section>
+</main>
+<footer><p>@@FOOT@@</p></footer>
+<script>
+@@JS@@
+const root = document.documentElement, flip = (id, name) => { const b = document.getElementById(id); b.addEventListener('click', () => b.setAttribute('aria-pressed', root.classList.toggle(name))); };
+flip('mode', 'day'); flip('grey', 'grey'); flip('nopic', 'nopic');
+</script>
+</body>
+</html>

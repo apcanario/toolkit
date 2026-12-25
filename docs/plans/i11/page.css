@@ -1,0 +1,4 @@
+/* the five parts beside each other, each as high as a part of a phone */
+.host { height: 470px; }
+@media (min-width: 1100px) { .row { grid-template-columns: repeat(auto-fit, minmax(300px, 420px)); } }
+.wide .host { height: 470px; }

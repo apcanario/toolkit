@@ -1,0 +1,13 @@
+{
+  "part": "search",
+  "group": "form",
+  "elements": {"search": "a form with the role search, or a search element; it is the part", "input": "an input of the type search", "label": "a label", "clear": "a button with a name of its own: it empties the input", "found": "optional: how many there are, in words"},
+  "order": {"label, input": "as one reads: the name is over the input or at its left"},
+  "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "disabled": "input:disabled", "with nothing to clear": "clear[hidden]"},
+  "events": {"input": "native, also when the button empties it", "submit": "native", "partchange": "{value: ''}, before it is emptied. preventDefault() leaves the words"},
+  "keys": {"Escape": "empties it when there are words. With no words the key is not taken", "Enter": "sends the form (native)"},
+  "sets": ["hidden on the button", "role status on found"],
+  "controlled": "the app writes hidden on the button, and empties the input",
+  "front_draws": ["label, words, the button and its sign", "the words end before the button begins", "a sign for the button with 3:1", "a focus mark with 3:1 against the ground", "44 by 44 px or more for the input and for the button", "text at 4.5:1; 16 px or more in the input (lib.css holds it)"],
+  "library_never": ["searches", "shows a list under the input", "writes how many there are"]
+}

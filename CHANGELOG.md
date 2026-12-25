@@ -1,5 +1,77 @@
 # Changelog
 
+## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
+- **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).
+- **The plain set of a form met the checks for right to left and for longer words for the first time: 49 faults in 14 looks**, all repaired. Signs, rows and the names of a table stand by the start and the end of a line. Two causes were in the check: it read the room of a search field from left to right only, and it judged the side of a link that stands in a sentence.
+- **After a quick swipe over the large picture of the picture dictionary the next tap was lost.** `noThrow(part, what, true)` in `core.js` is new: only the way to the side counts, so the page still scrolls up and down. The picked card and the filter rail do not call it: nobody draws on them.
+- `dial`: `data-plain` (the first px counts, no fine drag, a tap changes nothing), `data-last` (a second finger takes it), `data-way="surface"`. From groovebox, so that its dial, tempo and fader can come from here. Nothing changes without these words.
+- `touch-pad`: a key that is held keeps its note when Control and an arrow move the range meanwhile. From rdr.
+- **A look can have a script** (`front.js`, rstr): the front check gives it a fixed seed (`--seed`), the group "Form" and each instrument get the seed of the board, and a new app from the template starts it.
+- **The test "a throw, sphere" was red by chance, on `main` too:** a ball with no look has a grip with no size, so the stroke went to the page, and the browser took it for the way back. It touches the ball now.
+- **rstr, fantasy, rings and tube draw all 20 new parts**, and rstr, fantasy and rings are out of `ui/front-known.json`: also from right to left, with longer words, a handpan that is off and a finger on a step. 92 known faults stay, in 11 other looks (123 in TRAIN-3).
+- **The front check** reads the sheet that parts share (`drawn_in`) also with `--all`, takes no `<style>` of the markup for a word, and sets the value of a dial where the part reads it.
+- **A change of look that turns day to night costs half in WebKit** (with the radar in view esc 179 to 89 ms, rstr 200 to 118; WebKitGTK, one machine): the greys of the page end at the tile of an instrument, and a tile out of view gets its mode with its look. Before, each of 29 tiles worked out all its nodes for greys that it does not use.
+- Picture dictionary: the large view asks the large picture for its form when the small one is not loaded yet.
+- wado by night has a light line in what is on, in the four parts of a book. The starter draws the twelve tiles of "Form".
+- `ui/docs/`: the table of access has a line for each of the 20 new parts, the table of browsers is built again.
+
+## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
+Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.
+- **Eight parts on native elements**, each with its contract, guide, examples and a drawing in 14 looks, light and dark: `select`, `checkbox` (one that leads the others: "some of them"), `radio`, `link` (in a text, alone, visited, one that leaves the site), `danger`, `search` (a button that empties it), `alert` (information, success, warning, fault), `table` (a head and names that stay, numbers at the right, sorted by a head; at 360 px it scrolls to the side in its own box).
+- **Code only where the browser has none:** `select.js`, `checkbox.js`, `search.js`, `table.js`, and `table.css` for the layout. radio, link, danger and alert have no code. What a field does with its label, hint and error is in `core.js` now, for the select does the same; `field.js` behaves as before.
+- **`<look>/plain.css`** has the drawing, beside `components.css`. The board, the front check, the template and the page of the guides read both.
+- **Danger with no red:** in ten looks the red has another job. Form, words and place, for each look: `docs/plans/fix-f/danger.md`.
+- `ui/front-check.mjs`: the states of the eight parts, and new rules: the size of a mark, on / off / some in grey, four signs with four forms, the form and the place of a danger, a line under a link, a head and names with a ground, a whole focus mark round a table, no sign on the words of an input. 23 planted faults.
+- `ui/take.py`: a part brings its layout (`table.css`), and a look its `plain.css`. A part with no code comes as contract, guide and drawing.
+- A direction of a new look (`design/`) needs none of the eight; a look that has one has all.
+- 16 lines of other guides lead to the new parts and no longer to a native element. `docs/plans/ds-2/which.md`: 11 more pairs.
+- **On the switchboard** the eight stand in the group "Form" of step FIX-AB, after its four tiles: twelve tiles, and the select and the search have the label, the error and the ground of the normal field of the look.
+- The two rules of FIX-AB found six faults in the new parts (a frame through the word beside a link, a neighbour that moved); repaired. The rule itself: the space between a word and a link is no word, and a word that the edge of a scrolled box cuts is not judged. New state: a select with nothing chosen that is not valid. The first look that failed on it by eye was eightbit.
+- The sheet of the eight is a quarter of the CSS of a look, and it cost a change of look about a tenth of its time. `board.js` gives it to the group "Form" only, so the grid costs what it did. A look has one `look.css` as before, with a mark (`/*form*/`) in it.
+- A script that filled in the form in five looks, light and dark, found one fault that no picture showed: in eightbit the input lay over the button that empties it while one typed. Repaired in all looks, with a test.
+- To play: `docs/plans/fix-f/form.html`, one form in each look.
+
+## 2026-12-24 — Step LOOK-rstr: the look rstr is new, "Three strips" (no version)
+- `ui/fronts/rstr/`: all 12 parts, the four tiles of the form and all 13 instruments, light and dark. A poster is cut in three, each strip is of another poster, and chance deals them. On is a sheet with ink, off is its outline. The slider is the one halftone. The old dots, icons and canvas drawings are gone.
+- **`front.js`, the first look with a script of its own**: `start(root)` draws by `data-seed`, `draw(piece, seed)` for markup that waits, `still(html)` for a page with no script (`node ui/gallery/front_still.mjs`). How a part takes a seed in an app: `ui/lib/README.md`, "A look that throws by chance".
+- **The board has one seed**: in the address (`&seed=0C4F-2A19`) and in view while such a look is on, with "New seed" and the way back. `board_build.seed(board)` gives the control.
+- A closed lock (Rain, Wind, Sea) keeps its strip through a new seed. It is not in the address: a page that loads has the strips of its own seed.
+- `node ui/front-check.mjs ui/fronts/rstr --seed 51`: the front check with another throw. `ui/rstr.test.mjs`: 500 seeds with no page. `ui/tests/board-rstr.spec.ts`: seed, locks, words, and that no pixel in the box of a word changes in 200 seeds.
+- Radar, bloom, strip, sphere and thread are drawn again too. What is on a canvas takes its colours from a hidden print beside it (`data-print="radar"` and so on), so it follows the seed.
+- `ui/gallery/frame.css`: the rule for a tile of the board (`[data-item]`) no longer reaches the days of a thread. In each look their words stood too high.
+- `template/tasks.py`: an app with such a look gets its scripts, and `src/main.ts` starts it.
+
+## 2026-12-24 — Step LOOK-rstr: three directions for the look rstr, to pick one (no version)
+- `docs/plans/look-rstr/page.html`: one file, no request, by touch. 1 Three strips, 2 The slot, 3 The wall: the same parts in each (two buttons, field, switch, slider, tabs, card, dial, number, queued switch), light and dark, from a seed. Pedro picks; nothing in `ui/` is changed.
+- A seed deals the whole board: the same seed gives the same pixels, no poster comes two times, and what a person keeps stays. `check.mjs` beside it holds the page to the lists of the review (step DS-0).
+- The letters of the posters are outlines from six free fonts (`glyphs.py`). One font is new, only in that folder: Unbounded, OFL.
+
+## 2026-12-24 — Step LOOK-SCIFI-2: the look `scifi` is rings (no version)
+**An app that took `scifi` gets another look with the next `take.py`: other tokens, other classes, another font.** The id, the parts, their words and their places are the same.
+- `ui/concepts/scifi/`: all 12 parts and all instruments are drawn again, after Pedro's pick (three directions in `docs/plans/look-scifi-2/page.html`, three balances of red and blue in `colours.html`). A thing at rest is two thin arcs that stand apart; a thing that is on is one heavy ring with a core. Blue is what rests and each value, red is what is on, held or playing, white is the pointer. A warning is yellow, with a sign and its word. By night red that is on has a little light round it (the token `halo`); by day there is none, and there is no blur filter.
+- The group "Form" in rings: an input is four corners and a line, a wrong one has a yellow striped line with a sign and its words, one that is only read is dotted. The input of the sheet is the same.
+- The ten parts beside the switchboard (`extra.css`, bands, breath, scenes) and the four of the handbook (`instruments/tasks.css`) are drawn in rings too. The nine known faults of the old look are out of `ui/front-known.json`: from right to left, the contrast of the handpan, the licence of the font.
+- The parts of FIX-F, I8, I10 and I11 in rings: `plain.css` (select, checkbox, radio, link, danger, search, alert, table), `book.css`, `reading.css`, the swap of two spheres, the picked card, the filter rail, and the arcs and states of the sphere. The danger button has an edge cut in teeth, in the warning yellow with its sign, for red says "on" here. All in one picture: `docs/plans/look-scifi-2/new-parts.jpg`.
+- `docs/plans/look-scifi-2/rings.py` writes the tokens and the drawn rings of the markup. `rings.py A` or `C` gives the other two balances: only the tokens change. The old generator `docs/plans/s16/scifi.py` is gone.
+- Saira, one variable file of 32 kB with its licence, in place of two files of Encode Sans.
+- Right to left: the scale of the slider, the choice, the tabs, the pager and the card turn round. In forced colours an app gets the look in the colours of the person; on the board a cell keeps its own.
+- `docs/plans/look-scifi-2/all.mjs` makes one picture of all parts, night beside day: `all.jpg`.
+- One planted fault (`docs/plans/i2/faults.mjs` 1) fits the new markup.
+
+## 2026-12-24 — Step LOOK-TUBE: the 15th look, a tube with one beam (no version)
+- `ui/concepts/tube/`: all 12 parts, the group "Form", all 17 instruments of the switchboard and the ten drawings beside it (`extra.css`, bands, breath ring, scenes), by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is the same machine in a bright room: a ground of pale ochre, lines of burnt sienna and dark brown, the same forms and the same fills.
+- The letters are drawn for it, one line of one width with round ends: `docs/plans/look-tube/letters.py`, 283 letters, two weights, 28 kB. `draw.py` beside it writes the tokens, the markup and the drawings of the parts, `make.sh` builds all that follows, `shots.mjs` makes the pictures.
+- The bar of the switchboard holds five playground looks on a phone, still in three rows: the mode switch stands beside the apps now (`dots()` in `ui/gallery/board_build.py`, `page.css`).
+- `ui/docs/pages/install.md` and `ui/docs/data/browsers.json` know the look. It asks for Chrome 120, Firefox 125 and Safari 17.
+- The parts of the fourth train in this look: the plain set (`plain.css`, eight markups), `instruments/book.css`, `instruments/reading.css`, the sphere swap, the picked card, the filter rail and the arcs of the sphere. Picture: `docs/plans/look-tube/new-parts.jpg`. Seen in WebKitGTK for the first time: the slider that is off, the focus of the date field and of the pager, and a narrow disclosure are repaired. The token `side` is gone, nothing used it.
+
+## 2026-12-24 — Step FIX-CD: the rule for pictures, and one order for each part (no version)
+- **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`). `picture`: at most three pictures of a look say nothing about a value or a state, none is in a control, none looks like a control. The check takes each drawing away and looks what is gone, then gives the part each value and state and looks if the drawing answers. `order`: low before high, back left of next, the main button first, close last, a slider rises to the right.
+- **The contracts have a line `order`**: button, choice, tabs, pager, slider, field, toast. An app draws the same parts as before; one whose own look has another order hears it from the check.
+- **Eight looks are drawn again where they broke a rule.** Order: the choice of minimal lies, and Low stands low and High stands high; the pager of portfolio has back left of next; Start is the first button in rcl. What looked like a control and was none: the holes round Save in esc are small dots now, and its swatches and its two drawn sliders in the sheet tile are gone, as is the raised disc behind the number of its pager; ram has no plus; grv has no knob over the slider (the hits that the value lets through stand there) and no drawn sliders in its sheet tile; the ring beside Save in rcl has dots. Pictures in a button, gone: the steps in Play of rdr, the hatching round Play and the large arrow in Save of portfolio, the orbit round Play in rcl. Save of rdr is a button of normal size, and its rings and its wave stand behind it. Pictures over three, gone: the strip of rdr in its sheet and its note and the held voices in its wide sheet tile, the clip in the open sheet of grv and the ruler in its field, the shelf in the wide sheet tile of academy. The notes beside Play in grv have their colour while it plays.
+- **rstr, fantasy and scifi were not repaired here:** they got a new drawing instead, in the entry at the top, with none of these faults.
+- `design/`: a direction must keep both rules. The example looks A and B were changed for it. In A the empty flaps are the ground of the board now and no drawings, and its pictures are the same, byte for byte.
+
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
 - **The states of finding 10 of the review (`docs/plans/ds-0/review.html`), repaired:** the letter B of portfolio is seen on a press by day; a wrong value in eightbit has the light out, it does not look "on"; the focus no longer cuts the words in the slider of fantasy and of minimal and in the field of rcl; a pressed one does not look chosen in fantasy (choice, tabs) and rdr (tabs, and the lower row of the choice). Start in minimal moves no other button.
 - **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`): a focus frame that cuts through a word, and a press that moves another target. The first one found six more frames that the review does not have: the switch of academy, rdr, rlx and wado, the choice of portfolio, the pager of scifi. All are repaired. It found two in the example looks of `design/fixtures/tern/` too.
@@ -42,6 +114,14 @@
 - `ui/front-check.mjs` looks at them too, as at the others; a look can leave them out. The design tools ask a new product for the twelve parts of the switchboard only, as before.
 - What esc and ram do to take them, tried on copies of both: `docs/plans/lib-em/apps.md`.
 
+## 2026-12-24 — Step I11: the trail reader, find-all, the cited answer, the line in place and the work steps (no version)
+- `ui/lib/instruments/trail-reader.js`, `find-all.js`, `cited-answer.js`, `line-in-place.js` and `work-steps.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 15 of `docs/plans/2026-12-23-components.md`.
+- `ui/lib/instruments/make.js`: the small functions that the parts with data share. They were in `role-rows.js`; `facets` and `ladder` do not bring the role rows any more.
+- `ui/lib/instruments/place.js` moves a scroll to the nearest dot of the screen: a line that is held was off by almost one before, and is now off by half of one.
+- On the switchboard: five more instruments, with invented data (`ui/gallery/board_reading.js`). A site that copies the board needs `board_reading.js` with the other files of the board.
+- The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the five. pager, sheet, field, disclosure and facets name the new parts.
+- `docs/plans/i11/library.html`: the page for the phone. `docs/plans/i11/faults.mjs`: planted faults, each found (`faults.txt`).
+
 ## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
 - `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 12 of `docs/plans/2026-12-23-components.md`.
 - `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.
@@ -68,6 +148,34 @@
 - **`pixelStage`, a fault:** the strips above and under the picture were stretched over the whole width of the canvas, so they stood beside the picture where pixels are left at its sides (at 393 by 873 with a ratio of 3: 3,198 wrong pixels of the screen, now 0). They go from `x` over `w * k`, and each corner has the pixel in it. Found in the game Pool of rlx, its item 29. No call has changed, `interface` stays 1.
 - `docs/plans/en5/page.mjs`: both in a real Chromium, by hand.
 - The template offers `file-out`. Its tests take 512 sets of engines.
+
+## 2026-12-24 — Step I8: arcs on the sphere, the swap, the picked card and the filter rail (no version)
+- `sphere`: `data-arcs` makes each link with a word an arc over the ball, quiet until its point is chosen or pointed at; a named point can have a `state` that is a form (a ring, a dashed ring, a hole); `scale: 'log'` for sizes that are amounts. Without them a sphere is drawn as before. New for a look: `ball.quiet`, `ball.form`, `ball.hush`, `ball.small`, `whole`.
+- `ui/lib/instruments/sphere-swap.js`, `picked-card.js` and `filter-rail.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 13 of `docs/plans/2026-12-23-components.md`. The cases that the guides name: `docs/plans/i8/cases.md`.
+- On the switchboard: three more tiles. A site that copies the board needs `board_build.py`, `board_data.js`, `board_instruments.js`, `board.js` and `board.json` together: a part that holds another one takes its drawing.
+- `docs/plans/i8/world2.html`: the page for the phone, the four parts tied in 30 lines of an app. `docs/plans/i8/faults.mjs`: 101 planted faults, each found. `docs/plans/i8/speed.mjs`: the frames on a phone profile.
+- `sphere` for an app that has it already: `fill()` can be called while an event is heard, and a flight goes on after it; two links between the same two points are one, with both words, so a point can have less links than before; the seventh group has the first colour again; the chosen point keeps the sign of its group in portfolio and minimal; the ball of rstr is another print for other groups; in a change of look a ball that is more than half out of view comes one frame later; after a mouse the focus brings no mark; after a finger the app can give the focus to something else, and the mouse events of the browser do not take it back.
+- The switchboard has 16 instruments: sphere, picked card, thread, filter rail and sphere swap stand last, a light one beside each heavy one.
+- `take.py --look` knows a part that holds another one: its markup and its CSS come with it. The least browsers of the instruments go up, for the filter rail is a native popover: Firefox 125 and Safari 17 (`ui/docs/data/browsers.json`).
+- The guides of the three are in `docs/plans/ds-2/which.md` and on the page of all guides. Its builder can show a part that holds another part.
+
+## 2026-12-24 — Step LOOK-fantasy, the build: `fantasy` is ink and bone (no version)
+**An app that took `fantasy` gets another look with the next `take.py`: other tokens, other classes, other fonts.** The parts, their words and their places are the same.
+- `ui/concepts/fantasy/`: all 12 parts and 13 instruments are drawn again, after Pedro's pick ("Fantasy option A"). One heavy sheet of paper and a press. Each form has one line with pigment in it, ink by day and bone by night. What is on is a cut of 5 px with light in it, what is off is a line of 1 px. The alabaster, its carvings and the font Marcellus are gone; EB Garamond came, with its licence.
+- The night: the edge of each control holds 3:1 and more with the relief taken away. `docs/plans/look-fantasy/edges.mjs` measures it: 4.71 or more by night and 3.24 by day, all round 17 kinds of controls; a field of the handpan, half under the serpent, 3.2 in the middle.
+- `docs/plans/look-fantasy/ink.py` writes the tokens and what a hand cannot draw: the fibres, the moon, the serpent and its line. The old generators are gone: `docs/plans/i2/forms.py`, `docs/plans/s16/fantasy.py`, `docs/plans/s16/fantasy_forms.py`.
+- The serpent does not bite its tail any more: that is the mark of others. Its tail goes in under its body, its head lies free.
+- **In the library, for all looks:** in a tile of 320 x 340 px or more the dial is 240 px (it was 192) and the number is 144 px high (it was 96): `ui/lib/instruments/dial.css`. The fader keeps its 56 px: four looks are drawn for that width.
+- **Repaired in the library, all looks:** a day of the thread took the rule of the board for its own tiles, for both are `data-item`. It had two rows, its words stood at the top, and what a look draws outside it was cut (`ui/lib/instruments/thread.css`).
+- Three new tests, each red with its fault planted: a day of the thread is one row of 44 px and a choice moves nothing, in each look; the dial and the number in a large tile, in each look; the serpent lies over no word of a field.
+- Tests: the one of the slider in `board-tiles.spec.ts` and four planted faults (`i2` 9 and 14, `i4` 3 and 20) fit the new drawing, and each fault is found.
+
+## 2026-12-24 — Step LOOK-fantasy: three directions for the look `fantasy` (no version)
+- `docs/plans/look-fantasy/page.html`: one file, no request, for a phone. Three directions drawn in HTML and CSS: 1 worn iron, 2 leaded glass, 3 cut paper. Each has the eight parts, a handpan with one serpent of eight loops, number, queued switch, rows, touch pad, the moon and the arches, by day and by night, and all parts work by touch. Pedro picks one. Nothing in `ui/` is changed.
+- The surfaces are worked out by scripts from height fields (`light.py`, `forged.py`, `window.py`, `paper.py`), 82 pictures in `img/`. `build.py` makes the page, `build.py --check` says if it is old.
+- `check.mjs` measures the page: sizes of the controls, the contrast of each word on the pixels behind it, three surfaces in grey, each part by touch, no request, 360 to 1280 px.
+- Fonts from files, all with the Open Font License: Grenze, Amarante, Alegreya.
+- **Second round:** Pedro took 3, cut paper, "but less cartoonish". `docs/plans/look-fantasy/paper.html` has three grave versions of it: A ink and bone (blind embossing, a slit of light), B boards and vellum (narrow windows, a lamp behind the skin), C bark and moss (windows cut in steps). `grave.py` draws the surfaces, 97 pictures; `check.mjs paper` and `shots.mjs <folder> paper` are for this page. Fonts, same licence: EB Garamond, Ibarra Real Nova, Libre Caslon Text.
 
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
@@ -111,6 +219,15 @@
 - The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`. Both are in `docs/plans/ds-2/which.md` and on the page of all guides.
 - On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
 - `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
+
+## 2026-12-24 — Step I10: glossary, picture dictionary, film in its place, language switch (no version)
+- Four parts from the handbook of karate, `ui/lib/instruments/{glossary,picture-dictionary,film,language}.js`, with layout, contract, bare markup, guide and examples, drawn in all 14 looks, light and dark: one file for each look, `<look>/instruments/book.css`. How to use them: `ui/lib/README.md`, "The parts of a book". What is decided: the last part of `docs/plans/2026-12-23-components.md`.
+- `finder.js` and `finder.css`: what the glossary and the picture dictionary share. `ui/take.py` brings the parts that a part imports (the change is the one of the branch of I9).
+- On the switchboard: four more tiles. A site that copies the board needs `board_book.js`, `board_build.py`, `board_instruments.js` and `board.json` together. A drawing can have an `@font-face` of its own in `book.css`.
+- `docs/plans/i10/book.html`: the page for the phone. `docs/plans/i10/cases.md`: what the handbook does today, measured. `docs/plans/i10/faults.mjs`: 75 planted faults, each found by a test.
+- `docs/plans/ds-2/`: four needs and one pair more in `which.md`, and four hands in `prove.mjs`. The hand of the meter waits for the peak: before, it read it one time and too early, and failed 3 times of 8.
+- `ui/gallery/board.js`: tiles with the same CSS share one style sheet.
+- What an app does to take a part from this library in place of its own: `docs/NEXT.md`, "The handbook takes the four parts of a book".
 
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.

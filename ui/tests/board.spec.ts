@@ -6,7 +6,7 @@ import { extname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { APPS, CONCEPTS, LOOKS, PARTS } from './looks';
+import { APPS, CONCEPTS, COUNT, LOOKS, PARTS } from './looks';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const RECORDS = JSON.parse(readFileSync(new URL('../gallery/records.json', import.meta.url), 'utf8'));
@@ -105,7 +105,7 @@ test('two named groups and one choice; what no app has is called a playground sy
   await expect(choice.getByRole('group')).toHaveCount(2);
   for (const [name, looks] of [['Apps', APPS], ['Playground systems', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
   await expect(choice.locator('[tabindex="0"]')).toHaveCount(1);
-  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${PARTS.length} parts, 1 library`);
+  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${COUNT} parts, 1 library`);
   const line = page.getByText('A playground system: the same library, pushed further.', { exact: true });
   for (const look of LOOKS) {
     await theme(page, look).click();
@@ -190,7 +190,7 @@ test('the build dresses the grid as the browser does', async ({ browser, page })
     return [...host.shadowRoot!.querySelectorAll('[data-cell]')].map(say);
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
-  await page.goto(FILE);
+  await page.goto(`${FILE}?seed=0C4F-2A19`); // the throw of a look that draws by chance: the one that the build writes
   for (const look of LOOKS) {
     await still.goto(`${SITE}${look}/`);
     await theme(page, look).click();
@@ -305,7 +305,7 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
   const known = new Set((JSON.stringify(RECORDS).match(/\d+(\.\d+)?/g) ?? []).map(Number));
   await page.goto(FILE);
   expect(RECORDS.looks).toBe(LOOKS.length);
-  expect(RECORDS.parts).toBe(PARTS.length);
+  expect(RECORDS.parts).toBe(COUNT);
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);
@@ -313,7 +313,8 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
     await page.locator('#under').evaluate(e => e.scrollIntoView());
     await page.locator('.records').scrollIntoViewIfNeeded();
     await expect.poll(() => page.locator('.records').innerText()).toContain('kB');
-    const said = `${await page.locator('body > header').innerText()} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
+    // a seed is a name, not a number
+    const said = `${(await page.locator('body > header').innerText()).replace(/#[0-9A-F]{4}-[0-9A-F]{4}/, '')} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
     expect(numbers.length).toBeGreaterThan(6);
     expect(numbers.filter(n => !known.has(Number(n))), said).toEqual([]);
     expect(said).toContain(`${RECORDS.fronts[look].kB.toFixed(1)} kB`);
@@ -340,7 +341,7 @@ for (const width of [320, 390, 768, 1440, 1920]) test(`under the grid at ${width
 
 // ---- one part in all looks ----------------------------------------------------------------------------------------------------------------------
 const compare = async (page: Page, part: string) => {
-  await page.getByRole('button', { name: `${part[0].toUpperCase()}${part.slice(1)} in all looks` }).click();
+  await page.getByRole('button', { name: `${part[0].toUpperCase()}${part.slice(1)} in all looks`, exact: true }).click();
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
 };
 
@@ -380,7 +381,7 @@ test('one part in all looks: the tiles are live, one mode for all, and the board
   await page.goto(`${FILE}?theme=${second}&mode=light`);
   await page.locator('#level').fill('30');
   await compare(page, 'slider');
-  expect(query(page)).toEqual({ theme: second, mode: 'light', part: 'slider' });
+  expect(query(page)).toEqual({ theme: second, mode: 'light', part: 'slider', seed: expect.stringMatching(/^[0-9A-F]{4}-[0-9A-F]{4}$/) }); // rstr is in this view, and it draws by a seed
   await expect(page.getByRole('heading', { name: 'Slider', exact: true })).toBeFocused();
   await expect(page.locator('#grid')).toBeHidden();
   const ranges = page.locator('#compare-list input');
@@ -488,9 +489,14 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
   await page.keyboard.press('Escape');
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.goto(`${FILE}?part=toast`);
-  for (const i of [0, 1, 2]) await page.locator('#compare-list [data-toasts]').nth(i).click();
-  // WebKit gives the tap to the page a moment after click() is done
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length))).toEqual(LOOKS.map((_, i) => +(i === 2)));
+  // The next tap comes when the note of the one before is there, as from a person. With three taps in one go the last one did nothing now and then
+  // (three runs of WebKit on GitHub). Why is not known: about 1,900 runs there to find it did not show it. If it happens again, the message says which tap, and which events came
+  await page.evaluate(() => { const came: string[] = (window as any).came = []; for (const type of ['pointerdown', 'pointerup', 'click']) addEventListener(type, e => came.push(`${type} on ${(e.composedPath()[0] as Element).getAttribute?.('data-el')}`), true); });
+  const open = () => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length));
+  for (const i of [0, 1, 2]) {
+    await page.locator('#compare-list [data-toasts]').nth(i).click();
+    await expect.poll(open, `the note of look ${i + 1} is open, and no other`).toEqual(LOOKS.map((_, n) => +(n === i))).catch(async e => { throw new Error(`${e.message}\nwhat came: ${(await page.evaluate(() => (window as any).came)).join(', ')}`); });
+  }
 });
 
 test('files: the view of a part brings each look, and says so when one does not come', async ({ page }) => {

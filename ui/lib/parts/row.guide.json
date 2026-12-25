@@ -8,7 +8,7 @@
   ],
   "not_when": [
     { "say": "there are a few things, and each needs a sentence", "instead": "card", "why": "a row has place for a name and one fact" },
-    { "say": "there are two facts or more for each, and a person compares them", "instead": "native:table", "why": "a table says which number is what, and a screen reader reads the head of the column" },
+    { "say": "there are two facts or more for each, and a person compares them", "instead": "table", "why": "a table says which number is what, and a screen reader reads the head of the column" },
     { "say": "a line opens and shows more under it", "instead": "disclosure", "why": "a row has no body and does not say that it is open" },
     { "say": "a person drags the lines into another order", "instead": "edit-list", "why": "no part moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard" },
     { "say": "one of the lines is chosen, as a setting", "instead": "choice", "why": "aria-current says where a person is, and not what they picked" },

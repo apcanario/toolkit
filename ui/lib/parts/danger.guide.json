@@ -1,0 +1,40 @@
+{
+  "part": "danger",
+  "is": "The button for what cannot be taken back, with what goes away and the way back beside it.",
+  "use_when": [
+    { "say": "a tap deletes a thing for good, and all that is in it", "seen": "ram www/js/app.js: confirmDelete(), which asks one time before a category goes, at 95a79eb" }
+  ],
+  "not_when": [
+    { "say": "a person can take it back", "instead": "toast", "why": "let it go away at one tap and offer \"Undo\": that is faster, and nobody taps yes without reading" },
+    { "say": "it is the usual end of a task", "instead": "button", "why": "a form that means danger each day means nothing after a week" },
+    { "say": "the person stands in the middle of other work, and must answer now", "instead": "sheet", "why": "the page waits then; put this part into the sheet" }
+  ],
+  "app_gives": [
+    "what goes away, in numbers or names",
+    "the work itself, on click",
+    "the focus after it: the thing that had it is gone",
+    "where it stands: at the end, and never in the place where the main button was a moment ago"
+  ],
+  "words": [
+    "the button says the verb and the thing, with their number, and not \"OK\" or \"Yes\"",
+    "the way back says what stays: \"Keep them\", and not \"Cancel\"",
+    "the line over them says if it can come back"
+  ],
+  "examples": [
+    { "name": "three recordings", "good": true, "markup": "danger.recordings.html", "why": "the words of both buttons can be read alone, and the two are far from each other" },
+    { "name": "yes and no", "good": false, "markup": "danger.bad-yes.html", "why": "who reads only the buttons does not know what goes away" }
+  ],
+  "access": [
+    "the words carry it: a form and a colour are not heard",
+    "both are buttons, in the order: the way back, then the act"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "it does not ask a second time, and does not hold a tap back",
+    "in a row of a list write the button alone, with the name of the thing in it",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["button", "sheet", "toast"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

@@ -1,0 +1,4 @@
+/* minimal, the two balls: large is the one that counts, and the other one is small. Its name is small too.
+   From the parts of this look: ../components.css, the first comment (two sizes and a jump between them). */
+.swp-to { font: 500 14px/20px var(--face); color: var(--ink); background: var(--paper); padding: 0 3px; }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

@@ -1,0 +1,23 @@
+{
+  "part": "picked-card",
+  "is": "What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.",
+  "use_when": [
+    { "say": "a person chose one of many things, and the rest must stay in view", "seen": "docs/plans/i8/cases.md, card 1: what is chosen, beside the whole" },
+    { "say": "a person goes from a thing to a near one, and on from there", "seen": "docs/plans/i8/cases.md, card 2: from a thing to the next" }
+  ],
+  "not_when": [
+    { "say": "the thing has more than a line: a text, a picture, a form", "instead": "sheet", "why": "the card is as high as its few words; a sheet has room, and a page behind it" },
+    { "say": "nobody chose it: it is one of many cards in a grid", "instead": "card", "why": "this one takes the focus and has a way back" },
+    { "say": "it says that something happened", "instead": "toast", "why": "the card stays until a person closes it" }
+  ],
+  "app_gives": ["the thing as plain data", "a listener that shows the next thing for a tag", "a listener that lets go of the choice when the card closes", "one voice: where the ball or the list says the choice itself, aria-live=\"off\" on its words", "a call that closes it from the history of the page, where the browser has no signal for the way back"],
+  "words": ["the kind is one noun, a group and not a sentence", "the line has up to 60 letters", "a tag is the name of a thing, up to 16 letters", "an action is one verb"],
+  "examples": [
+    { "name": "a list of plants", "good": true, "markup": "picked-card.plants.html", "why": "the list and the card know each other by events alone; a tag goes on, and the way back ends at the plant in the list" },
+    { "name": "a card that asks", "good": false, "markup": "picked-card.bad-question.html", "why": "it asks if a thing may be deleted, and one can go on without an answer: a question that must be answered is a sheet" }
+  ],
+  "access": ["a new thing is heard one time: by the focus on the card, or by the live region, never by both", "the way back gives the focus to the thing that was chosen", "the page does not move when the card comes: the app must have it in view", "not tested: a person who uses it with a screen reader"],
+  "limits": ["six near things and three actions; the app says which are the most important ones", "in a browser with no CloseWatcher (before Chrome 126, Firefox 149, Safari 27.3) the way back of the phone does not close it by itself", "a card with two rows of tags needs 300 px"],
+  "related": ["card", "sheet", "sphere", "row"],
+  "status": { "state": "trial", "since": "0b616dc", "reviewed": null }
+}

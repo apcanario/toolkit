@@ -1,0 +1,24 @@
+{
+  "part": "trail-reader",
+  "is": "One place to read a page, go on by its links and come back, beside a list or a map that stays.",
+  "use_when": [
+    { "say": "things point to each other, and a person walks from one to the next beside a list or a map", "seen": "docs/plans/i11/cases.md, trail reader 1: a page beside a list, and on from a word in it" },
+    { "say": "a person comes back to a page and must find the place where they were", "seen": "docs/plans/i11/cases.md, trail reader 2: three pages far, and back to the place" }
+  ],
+  "not_when": [
+    { "say": "the pages come in an order", "instead": "pager", "why": "a link leads anywhere; nobody sees that there are five pages and that this is the second" },
+    { "say": "a person must be done with it before the page goes on", "instead": "sheet", "why": "the reader holds nobody: what is behind it goes on working" },
+    { "say": "each page has an address of its own, that one can send", "instead": "native:a", "why": "the way back of the browser does all of this, and the reader writes no address" },
+    { "say": "a person looks at the links more than at the pages", "instead": "sphere", "why": "the reader shows one page and not what is round it" }
+  ],
+  "app_gives": ["the page for a name: at once, or later", "the list or the map that stays, and a box with a height round both", "what opened it, for the focus after it closes", "the way back of a phone: ask the reader first, and close it when it has no page to go back to", "a name and a kind for each page, or a heading in it"],
+  "words": ["the kind is one word over the page: Dough, Tools", "the name of a page is that of the thing, as it stands in the list", "a link has the words of the text, and not \"here\""],
+  "examples": [
+    { "name": "three pages of a cookbook", "good": true, "markup": "trail-reader.cookbook.html", "why": "the pages are templates in the markup, so another one needs no script; it works when it is copied" },
+    { "name": "three steps of a repair", "good": false, "markup": "trail-reader.bad-steps.html", "why": "the steps have an order, and nobody sees how many there are" }
+  ],
+  "access": ["the focus goes to the heading of a new page, and after the way back to the link that led away", "the button for the way back keeps the focus, also when there is no page before; then the name of the page is said", "it is a region with the name of the page, and holds nobody in it", "not tested: a person who uses it with a screen reader"],
+  "limits": ["the way has 50 pages and is gone when the reader closes, or the page is loaded again", "a page is drawn again on the way back: what a person typed in it is gone", "pictures that load late move the place a little", "it needs a box with a height; under 600 px of it the reader takes three quarters"],
+  "related": ["pager", "sheet", "sphere", "find-all"],
+  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+}

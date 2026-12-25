@@ -8,10 +8,10 @@
   "not_when": [
     { "say": "it is one group of things with no order in time", "instead": "choice", "why": "a grid of one row says that the third one comes after the second" },
     { "say": "it must sound when the hand comes, and nothing stays", "instead": "handpan", "why": "a step stays on, and it sounds when the clock comes there" },
-    { "say": "one wrong step does harm, as in a plan of medicines", "instead": "native:input[type=checkbox]", "why": "one stroke turns many steps, and nothing asks" },
+    { "say": "one wrong step does harm, as in a plan of medicines", "instead": "checkbox", "why": "one stroke turns many steps, and nothing asks" },
     { "say": "a step has more than on and off: soft, loud, long", "instead": "none", "why": "a step knows two states" },
     { "say": "an instrument is on or off as a whole, from the next bar on", "instead": "queued-switch", "why": "one switch for it, and not eight steps" },
-    { "say": "a cell holds words or a number", "instead": "native:table", "why": "a step has place for one short sign" },
+    { "say": "a cell holds words or a number", "instead": "table", "why": "a step has place for one short sign" },
     { "say": "things turn at their own speeds, and one set of places counts for all of them", "instead": "radar", "why": "in a grid all rows go at one speed" }
   ],
   "app_gives": [

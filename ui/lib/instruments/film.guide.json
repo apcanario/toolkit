@@ -1,0 +1,25 @@
+{
+  "part": "film",
+  "is": "A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.",
+  "use_when": [
+    {"say": "a text explains a movement, and a film of another host shows it", "seen": "wado-ryu site/index.html: KataDetailView, a frame of YouTube under the text of a kata, at 5b5b03a"},
+    {"say": "a person reads with no network, or with little of it, and the text must stay where it is", "seen": "docs/plans/i10/cases.md, Film: with no network the frame is an empty box, and no word says why"},
+    {"say": "nobody should be counted by another firm for reading a page", "seen": "docs/plans/i10/cases.md, Film: the frame is asked for when a person scrolls near it, with no tap"}
+  ],
+  "not_when": [
+    {"say": "a film of the page itself is the page, and there is no text to it", "instead": "native:video", "why": "the browser has the picture, the buttons and the words already"},
+    {"say": "it is only heard", "instead": "native:audio", "why": "a place of 16 by 9 for a sound is an empty box"},
+    {"say": "a movement of some seconds with no sound says it all", "instead": "none", "why": "such a picture should move by itself and stop for a person who wants less motion. The library does not have it"},
+    {"say": "some films stand side by side to be chosen", "instead": "card", "why": "a wall of stills with a button on each asks for a choice, and a card opens the page of one"}
+  ],
+  "app_gives": ["the address of the player; at YouTube the one of youtube-nocookie.com", "a still as a file beside the page, with the rights for it", "the page of the film, for a person who wants it there or whose browser blocks the player", "the text: what to look for, and the steps", "the words in the language of the page", "a place with a width; with a height too the text scrolls in it"],
+  "words": ["the line says where the film comes from and that nothing loads before the tap; it does not ask to agree to something", "the name says what one sees: The paper boat, and not Video 1"],
+  "examples": [
+    {"name": "a knot, and the steps to it", "good": true, "markup": "film.knot.html", "why": "the text is enough alone, and the film shows the movement. The player of the example is in the page, so it works when it is copied and with no network"},
+    {"name": "a film that has to say it all", "good": false, "markup": "film.bad-alone.html", "why": "with no text a person with no network, or with no sound, has nothing"}
+  ],
+  "access": ["the button says the name and the length", "the focus goes into the film, and back to the button after Stop", "that the film is on its way, plays, or does not come is said", "the text is there with and without the film", "words under the film for one who does not hear are of the film: the library cannot add them", "not tested: a person who uses it with a screen reader"],
+  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "a player that is refused, or shows a fault in its own frame, cannot be told from one that plays: so the words say what to do when nothing shows, and the link is always there", "after the tap the other host knows that the film is seen", "before the script runs there is no film and no link: write the address in the text when that counts"],
+  "related": ["card", "disclosure", "picture-dictionary"],
+  "status": {"state": "trial", "since": "0e99c2b", "reviewed": null}
+}

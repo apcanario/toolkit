@@ -12,11 +12,13 @@ export const look = {
     line(ink, 1.2, 1, () => g.arc(0, 0, R * 1.03, 0, TAU));
     const ring = 1 - 0.72 * b.dim; // with one chosen the ring steps back: the links are the lines now
     line(back, 1, ring, () => b.line(g, RING, false));
+    line(back, 1, 0.16 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(back, 1, 0.7, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dust(g, { size: 1.3, sides: 'both', colour: (q, front) => front ? ink : back, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 3.2) : Math.max(a, 0.24) });
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 3.2); g.fillStyle = back; g.fill(); } });
+    line(ink, 1, 0.3 * b.hush, () => b.quiet(g, true));
     if (b.links.length) line(ink, 1.7, 0.85, () => { for (const l of b.links) b.bow(g, l, true); });
-    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r) => { const s = r * 1.3 + 0.4; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 1.3); g.fillStyle = b.hue(group); g.fill(); } });
+    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.3 + 0.4), paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 1.3); g.fillStyle = b.hue(group); g.fill(); } });
     line(ink, 1, ring, () => b.line(g, RING, true));
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];

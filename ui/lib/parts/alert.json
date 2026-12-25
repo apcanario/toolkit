@@ -1,0 +1,11 @@
+{
+  "part": "alert",
+  "group": "form",
+  "elements": {"alert": "any element; it is the part, with data-kind", "title": "what happened, in two to four words: it says the kind with no colour and no sign", "text": "optional: what a person can do now", "group": "optional: what holds them"},
+  "states": {"information": "[data-kind=\"info\"]", "success": "[data-kind=\"success\"]", "warning": "[data-kind=\"warning\"]", "fault": "[data-kind=\"fault\"]"},
+  "events": {},
+  "roles": "one that is in the page from the start has none. For one that comes later the app has an element with role=\"status\" (or role=\"alert\" for a fault that stops the person) in the page first, and puts the alert into it: then it is heard",
+  "sets": [],
+  "front_draws": ["a sign for each kind with a form of its own, so that one knows it with no colour", "text at 4.5:1, the sign at 3:1"],
+  "library_never": ["has code for it: the contract is this file", "takes it away after a time: toast does that"]
+}

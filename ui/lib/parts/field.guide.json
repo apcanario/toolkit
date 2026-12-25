@@ -9,12 +9,15 @@
   ],
   "not_when": [
     { "say": "all good answers are known, and there are up to about seven", "instead": "choice", "why": "to pick is faster than to type, and nobody can write it wrong" },
-    { "say": "all good answers are known, there are many, and one list with all of them is enough", "instead": "native:select", "why": "the browser shows the list, and goes to the letters that one types" },
+    { "say": "all good answers are known, there are many, and one list with all of them is enough", "instead": "select", "why": "the browser shows the list, and goes to the letters that one types" },
     { "say": "a person picks one of many from a list that gets shorter under the input", "instead": "none", "why": "the library has the input and not the list to pick from: no combobox. A field alone can make a list on the page shorter" },
+    { "say": "it is about more than one value, or about the whole form", "instead": "alert", "why": "an error at one input says that this one is wrong" },
+    { "say": "the words look for something and are not kept", "instead": "search", "why": "it has a button that empties it, and says how much was found" },
     { "say": "it is a date", "instead": "native:input[type=date]", "why": "the browser has the calendar and the order of day and month of the person" },
     { "say": "a number is found by ear or by eye, and not known before", "instead": "dial:number", "why": "a drag tries many values in one move" },
     { "say": "more or less of something, with no exact number", "instead": "slider", "why": "nobody knows that a sound is at 43" },
-    { "say": "there are some names in a list, and each can be written, moved and taken out", "instead": "edit-list", "why": "one field knows no row, no order and no way back for a row that went" }
+    { "say": "there are some names in a list, and each can be written, moved and taken out", "instead": "edit-list", "why": "one field knows no row, no order and no way back for a row that went" },
+    { "say": "the words look through things of more than one kind", "instead": "find-all", "why": "what fits stands under it in groups, each with its count" }
   ],
   "app_gives": [
     "a label: always, and always in sight",

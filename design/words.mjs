@@ -76,8 +76,9 @@ await Promise.all(looks.map(async look => {
     window.turns = [...root.querySelectorAll('[data-cell] :is([data-el="tab"], [data-el="item"], [data-el="switch"], [data-el="summary"], [data-el="step"], [aria-pressed])')].filter(el => !el.disabled);
     return window.turns.length;
   });
+  // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit: on GitHub it waited until the job was cut
   for (let i = 0; i < turns; i++) {
-    await page.evaluate(async n => { window.turns[n].click(); document.getElementById('grid').shadowRoot.activeElement?.blur(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, i);
+    await page.evaluate(async n => { window.turns[n].click(); document.getElementById('grid').shadowRoot.activeElement?.blur(); await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }); }, i);
     for (const width of [from, 360, 390, 1000]) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
   }
   for (const part of ['sheet', 'toast']) {

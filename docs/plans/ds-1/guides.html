@@ -60,6 +60,7 @@ pre { max-height: 420px; margin-bottom: 14px; padding: 12px; overflow: auto; bac
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :host {
 --c1: #2a7fd0; 
 --c2: #19b3b0;
@@ -273,7 +274,7 @@ background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(-
 .pan { aspect-ratio: 1; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); overflow: visible; }
 .pan circle { fill: var(--slider-track); stroke: var(--line); stroke-opacity: .7; }
 .pan .dome { fill: color-mix(in srgb, var(--fg) 16%, transparent); stroke: var(--line); }
-.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 .seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 400px; padding: 4px; border-radius: var(--radius-pill); }
 .seg button { position: relative; min-height: 44px; border-radius: var(--radius-pill); font-size: var(--text-m); font-weight: var(--control-weight); }
 .seg button:active { scale: var(--press-scale); }
@@ -297,19 +298,10 @@ background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(-
 .page > .seg { align-self: flex-start; width: calc(62cqw - 48px); }
 }
 .peek { padding: 0; justify-content: flex-end; gap: 0; }
-.peek .pan { display: none; position: absolute; left: 50%; top: -12px; width: min(86cqw, 60cqh); translate: -50% 0; }
 .scrim { position: absolute; inset: 0; background: var(--scrim); }
 .glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
-.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; width: 100%; max-width: 240px; padding: 0 6px; }
-.swatches i { height: 28px; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); }
-.swatches i:first-child { outline: 2px solid var(--fg); outline-offset: 2px; }
-.swatches i:nth-child(2) { background: linear-gradient(135deg, #6a2c91, #e8457a, #ff9a4a, #ffd27a); }
-.swatches i:nth-child(3) { background: linear-gradient(135deg, #2f6fe0, #27c4c9, #f07fb0, #ff9e80); }
-.swatches i:nth-child(4) { background: linear-gradient(135deg, #1f9c8f, #5ad17a, #8a5fd6); }
-.mini { display: none; position: relative; width: 100%; height: var(--slider-track-size); border-radius: var(--slider-track-radius); --p: 72%; background: linear-gradient(90deg, var(--slider-fill) var(--p), var(--slider-track) var(--p)); box-shadow: var(--slider-track-shadow); }
-.mini + .mini { --p: 34%; }
-.mini::after { content: ""; position: absolute; left: calc(var(--p) - 15px); top: -9px; width: 30px; height: 30px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
-@container (min-height: 340px) { .peek .pan { display: block; } .mini { display: block; } .swatches i { height: 40px; } .glass { padding-top: 24px; } }
+@container (min-height: 340px) { .glass { min-height: 40%; } }
+.grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
 position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
 border: var(--border) solid var(--line); border-bottom: 0; border-radius: var(--sheet-radius); box-shadow: var(--shadow);
@@ -344,7 +336,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .breath, .breath i { position: absolute; left: 50%; top: 0; width: var(--size); aspect-ratio: 1; border-radius: 50%; }
 .breath { translate: -50% 0; } .breath i { left: 0; }
 .breath i:first-child { border: var(--border) solid var(--line-sunk); }
-.breath i:last-child { border: 2px solid var(--ring); background: var(--disc); box-shadow: var(--disc-shadow); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
+.breath i:last-child { border: 2px solid var(--ring); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
 .pager output { position: absolute; inset: 0 0 42px; display: grid; place-items: center; font: italic 400 clamp(25px, 15cqh, 38px)/1 var(--font-display); white-space: nowrap; pointer-events: none; }
 .lights { display: flex; justify-content: center; align-items: center; gap: 4px; height: 46px; }
 .lights i { width: 5px; height: 5px; border-radius: 50%; background: var(--slider-track); box-shadow: 0 0 0 1px var(--line-sunk); transition: background-color var(--time-release) ease; }
@@ -371,7 +363,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .stage { position: relative; flex: none; display: grid; place-items: center; width: min(100cqw - 24px, 100cqh - 20px, 270px); aspect-ratio: 1; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
 .stage circle { transition: fill var(--time-release) ease; }
-[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 .ding { width: 46%; min-width: 66px; aspect-ratio: 1; border-radius: 50%; font: italic 400 clamp(24px, 13cqh, 32px)/1 var(--font-display); }
 .toast {
 position: fixed; inset: auto 0 calc(var(--foot, 0px) + 16px); width: fit-content; min-width: min(340px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 10px 10px 22px; align-items: center; gap: 8px;
@@ -418,7 +410,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 @media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }</style>
 
 
-<div class="page pool-b"><div data-el="panel" id="plan-day" class="view"><svg class="pan" viewbox="0 0 200 200" aria-hidden="true"><circle class="on" cx="127" cy="35" r="17"></circle><circle cx="165" cy="73" r="17"></circle><circle cx="165" cy="127" r="17"></circle><circle class="on" cx="127" cy="165" r="17"></circle><circle cx="73" cy="165" r="17"></circle><circle cx="35" cy="127" r="17"></circle><circle class="on" cx="35" cy="73" r="17"></circle><circle cx="73" cy="35" r="17"></circle><circle class="dome" cx="100" cy="100" r="29"></circle></svg><h3 data-el="title" class="title">Thu 24 Dec</h3><p data-el="text" class="sub">Stretch, write, run.</p></div><div data-el="panel" id="plan-week" hidden class="view"><svg class="pan" viewbox="0 0 200 200" aria-hidden="true"><circle class="on" cx="130" cy="37" r="17"></circle><circle class="on" cx="168" cy="84" r="17"></circle><circle class="on" cx="155" cy="144" r="17"></circle><circle cx="100" cy="170" r="17"></circle><circle cx="45" cy="144" r="17"></circle><circle class="on" cx="32" cy="84" r="17"></circle><circle cx="70" cy="37" r="17"></circle><circle class="dome" cx="100" cy="100" r="29"></circle></svg><h3 data-el="title" class="title">Week 52</h3><p data-el="text" class="sub">Three days are free.</p></div><div data-el="panel" id="plan-year" hidden class="view"><svg class="pan" viewbox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="27" r="13"></circle><circle cx="154" cy="46" r="13"></circle><circle cx="173" cy="80" r="13"></circle><circle class="on" cx="173" cy="120" r="13"></circle><circle cx="154" cy="154" r="13"></circle><circle cx="120" cy="173" r="13"></circle><circle cx="80" cy="173" r="13"></circle><circle class="on" cx="46" cy="154" r="13"></circle><circle cx="27" cy="120" r="13"></circle><circle class="on" cx="27" cy="80" r="13"></circle><circle cx="46" cy="46" r="13"></circle><circle cx="80" cy="27" r="13"></circle><circle class="dome" cx="100" cy="100" r="29"></circle></svg><h3 data-el="title" class="title">2027</h3><p data-el="text" class="sub">Two trips and one race.</p></div><div data-part="tabs" data-el="tabs" aria-label="Plan" class="seg sink">
+<div class="page pool-b"><div data-el="panel" id="plan-day" class="view"><svg class="pan" viewbox="0 0 200 200" aria-hidden="true"><circle class="on" cx="127" cy="35" r="6"></circle><circle cx="165" cy="73" r="6"></circle><circle cx="165" cy="127" r="6"></circle><circle class="on" cx="127" cy="165" r="6"></circle><circle cx="73" cy="165" r="6"></circle><circle cx="35" cy="127" r="6"></circle><circle class="on" cx="35" cy="73" r="6"></circle><circle cx="73" cy="35" r="6"></circle><circle class="dome" cx="100" cy="100" r="29"></circle></svg><h3 data-el="title" class="title">Thu 24 Dec</h3><p data-el="text" class="sub">Stretch, write, run.</p></div><div data-el="panel" id="plan-week" hidden class="view"><svg class="pan" viewbox="0 0 200 200" aria-hidden="true"><circle class="on" cx="130" cy="37" r="6"></circle><circle class="on" cx="168" cy="84" r="6"></circle><circle class="on" cx="155" cy="144" r="6"></circle><circle cx="100" cy="170" r="6"></circle><circle cx="45" cy="144" r="6"></circle><circle class="on" cx="32" cy="84" r="6"></circle><circle cx="70" cy="37" r="6"></circle><circle class="dome" cx="100" cy="100" r="29"></circle></svg><h3 data-el="title" class="title">Week 52</h3><p data-el="text" class="sub">Three days are free.</p></div><div data-el="panel" id="plan-year" hidden class="view"><svg class="pan" viewbox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="27" r="6"></circle><circle cx="154" cy="46" r="6"></circle><circle cx="173" cy="80" r="6"></circle><circle class="on" cx="173" cy="120" r="6"></circle><circle cx="154" cy="154" r="6"></circle><circle cx="120" cy="173" r="6"></circle><circle cx="80" cy="173" r="6"></circle><circle class="on" cx="46" cy="154" r="6"></circle><circle cx="27" cy="120" r="6"></circle><circle class="on" cx="27" cy="80" r="6"></circle><circle cx="46" cy="46" r="6"></circle><circle cx="80" cy="27" r="6"></circle><circle class="dome" cx="100" cy="100" r="29"></circle></svg><h3 data-el="title" class="title">2027</h3><p data-el="text" class="sub">Two trips and one race.</p></div><div data-part="tabs" data-el="tabs" aria-label="Plan" class="seg sink">
 
 
 
@@ -426,6 +418,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :host {
 --cream: #F1E9DA;
 --ink: #0b0b0b;
@@ -546,7 +539,7 @@ color: var(--text); background: var(--ground); border: var(--rule);
 .bar:focus-visible::-moz-range-thumb { outline: var(--line-width) solid var(--press); outline-offset: -8px; }
 .board { display: grid; gap: var(--line-width); background: var(--line); }
 .board i { background: var(--c, var(--ground)); }
-.board .open { outline: var(--line-width) dashed var(--line); outline-offset: -8px; background: linear-gradient(var(--line), var(--line)) center / 14px 3px no-repeat, linear-gradient(var(--line), var(--line)) center / 3px 14px no-repeat, var(--ground); }
+.board .open { background: var(--ground); }
 .day { grid-template: 1fr 1fr / 1fr 1fr; }
 .week { grid-auto-flow: column; grid-auto-columns: 1fr; }
 .year { grid-template-columns: repeat(6, 1fr); }
@@ -561,7 +554,6 @@ color: var(--text); background: var(--ground); border: var(--rule);
 .sub { margin-top: var(--space-line); font-size: var(--text-small); line-height: 1.25; }
 .view .board { border-top: var(--rule); }
 .view .day { grid-template: 1fr / repeat(4, 1fr); }
-.view .day .open { outline-offset: -5px; }
 @container (min-width: 340px) {
 .view { grid-template: 1fr / 1.15fr 1fr; }
 .when { align-self: center; }
@@ -569,7 +561,6 @@ color: var(--text); background: var(--ground); border: var(--rule);
 .sub { font-size: var(--text-item); margin-top: var(--space-snug); }
 .view .board { border-top: 0; border-left: var(--rule); }
 .view .day { grid-template: 1fr 1fr / 1fr 1fr; }
-.view .day .open { outline-offset: -8px; }
 }
 .tile > .board { flex: 1; min-height: 0; }
 .head { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-snug); width: 100%; min-height: 40cqh; padding: var(--space-edge) var(--space-edge) .3em; font: 400 min(17cqw, var(--text-date))/.95 var(--head); text-align: left; text-transform: uppercase; background: var(--ground); border: 0; border-top: var(--rule); }
@@ -672,7 +663,7 @@ background: var(--ground);
 
 
 
-<button type="button" data-el="tab" value="day" aria-controls="plan-day" aria-selected="true" class="tab">Day</button><button type="button" data-el="tab" value="week" aria-controls="plan-week" class="tab">Week</button><button type="button" data-el="tab" value="year" aria-controls="plan-year" class="tab">Year</button></div></div></template></div></figure></div><div class="guide"><div><h3>Use it when</h3><ul><li>groups of settings change one thing, and that thing stays in sight while a person goes from group to group<cite><a href="https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx">rstr src/app/App.tsx</a>: ADV_TABS, and the tablist under the panel and the poster</cite></li><li>one panel shows the settings of one voice at a time<cite><a href="https://github.com/apcanario/rdr/blob/db0bd61/index.html">rdr index.html</a>: #tabsL, five tabs with one #panel</cite></li><li>a small app has two or three main views of equal weight, with no address of their own<cite><a href="https://github.com/apcanario/ram/blob/88dd6d4/www/index.html">ram www/index.html</a>: the tablist &quot;ram&quot; and its three tabpanels</cite></li></ul><h3>Not when</h3><ul><li>each view is a page with its own address<p class="then">Then <b>native a</b>: the library never changes the address; a row of links in a nav does.</p></li><li>it sets a value and shows no panel<p class="then">Then <b>choice</b>: one of many with no panel is a radio group.</p></li><li>the views are steps that come in an order<p class="then">Then <b>pager</b>: tabs say that any order is right.</p></li><li>one block opens and closes<p class="then">Then <b>disclosure</b>: tabs always show one panel.</p></li><li>the names do not fit in one row at 320 px<p class="then">Then <b>native select</b>: the part has no way to scroll or fold a row, so words are cut.</p></li></ul></div><div><h3>Your app gives</h3><ul><li>a name for the group (aria-label)</li><li>for each tab the id of its panel (aria-controls); tabs can share one panel</li><li>which tab is chosen at the start (aria-selected), and hidden on each panel that is not its own</li><li>what is in a panel: the library never loads it. An app that fills it late does so in its listener of partchange</li></ul><h3>Words</h3><ul><li>one or two words for a tab, a noun and no verb</li><li>no number in the name: write the count in the panel</li></ul><h3>Access</h3><ul><li>the keyboard stops one time at the group, and a move to a tab shows its panel at once</li><li>the panel has the name of its tab</li><li>an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus</li></ul><h3>Limits</h3><ul><li>before the script runs the tabs are buttons with no role</li><li>the looks are not tested from right to left</li><li>no person has tested it with a screen reader</li></ul><p class="status">Stable, since 361cd11. Tested by a person with a screen reader: not yet. Related: choice, pager, disclosure.</p></div></div><h3>Examples</h3><details><summary>Good: three views</summary><p>equal views of one plan, short names.</p><pre tabindex="0" aria-label="tabs.views.html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/lib.css&quot;&gt;
+<button type="button" data-el="tab" value="day" aria-controls="plan-day" aria-selected="true" class="tab">Day</button><button type="button" data-el="tab" value="week" aria-controls="plan-week" class="tab">Week</button><button type="button" data-el="tab" value="year" aria-controls="plan-year" class="tab">Year</button></div></div></template></div></figure></div><div class="guide"><div><h3>Use it when</h3><ul><li>groups of settings change one thing, and that thing stays in sight while a person goes from group to group<cite><a href="https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx">rstr src/app/App.tsx</a>: ADV_TABS, and the tablist under the panel and the poster</cite></li><li>one panel shows the settings of one voice at a time<cite><a href="https://github.com/apcanario/rdr/blob/db0bd61/index.html">rdr index.html</a>: #tabsL, five tabs with one #panel</cite></li><li>a small app has two or three main views of equal weight, with no address of their own<cite><a href="https://github.com/apcanario/ram/blob/88dd6d4/www/index.html">ram www/index.html</a>: the tablist &quot;ram&quot; and its three tabpanels</cite></li></ul><h3>Not when</h3><ul><li>each view is a page with its own address<p class="then">Then <b>link</b>: the library never changes the address; a row of links in a nav does.</p></li><li>it sets a value and shows no panel<p class="then">Then <b>choice</b>: one of many with no panel is a radio group.</p></li><li>the views are steps that come in an order<p class="then">Then <b>pager</b>: tabs say that any order is right.</p></li><li>one block opens and closes<p class="then">Then <b>disclosure</b>: tabs always show one panel.</p></li><li>the names do not fit in one row at 320 px<p class="then">Then <b>select</b>: the part has no way to scroll or fold a row, so words are cut.</p></li></ul></div><div><h3>Your app gives</h3><ul><li>a name for the group (aria-label)</li><li>for each tab the id of its panel (aria-controls); tabs can share one panel</li><li>which tab is chosen at the start (aria-selected), and hidden on each panel that is not its own</li><li>what is in a panel: the library never loads it. An app that fills it late does so in its listener of partchange</li></ul><h3>Words</h3><ul><li>one or two words for a tab, a noun and no verb</li><li>no number in the name: write the count in the panel</li></ul><h3>Access</h3><ul><li>the keyboard stops one time at the group, and a move to a tab shows its panel at once</li><li>the panel has the name of its tab</li><li>an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus</li></ul><h3>Limits</h3><ul><li>before the script runs the tabs are buttons with no role</li><li>the looks are not tested from right to left</li><li>no person has tested it with a screen reader</li></ul><p class="status">Stable, since 361cd11. Tested by a person with a screen reader: not yet. Related: choice, pager, disclosure.</p></div></div><h3>Examples</h3><details><summary>Good: three views</summary><p>equal views of one plan, short names.</p><pre tabindex="0" aria-label="tabs.views.html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/lib.css&quot;&gt;
 
 &lt;div data-part=&quot;tabs&quot; data-el=&quot;tabs&quot; aria-label=&quot;Plan&quot;&gt;
 &lt;button type=&quot;button&quot; data-el=&quot;tab&quot; value=&quot;day&quot; aria-controls=&quot;plan-day&quot; aria-selected=&quot;true&quot;&gt;Day&lt;/button&gt;
@@ -707,6 +698,7 @@ mount(document);
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
 :where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
@@ -934,7 +926,7 @@ background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(-
 .pan { aspect-ratio: 1; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); overflow: visible; }
 .pan circle { fill: var(--slider-track); stroke: var(--line); stroke-opacity: .7; }
 .pan .dome { fill: color-mix(in srgb, var(--fg) 16%, transparent); stroke: var(--line); }
-.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 .seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 400px; padding: 4px; border-radius: var(--radius-pill); }
 .seg button { position: relative; min-height: 44px; border-radius: var(--radius-pill); font-size: var(--text-m); font-weight: var(--control-weight); }
 .seg button:active { scale: var(--press-scale); }
@@ -958,19 +950,10 @@ background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(-
 .page > .seg { align-self: flex-start; width: calc(62cqw - 48px); }
 }
 .peek { padding: 0; justify-content: flex-end; gap: 0; }
-.peek .pan { display: none; position: absolute; left: 50%; top: -12px; width: min(86cqw, 60cqh); translate: -50% 0; }
 .scrim { position: absolute; inset: 0; background: var(--scrim); }
 .glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
-.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; width: 100%; max-width: 240px; padding: 0 6px; }
-.swatches i { height: 28px; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); }
-.swatches i:first-child { outline: 2px solid var(--fg); outline-offset: 2px; }
-.swatches i:nth-child(2) { background: linear-gradient(135deg, #6a2c91, #e8457a, #ff9a4a, #ffd27a); }
-.swatches i:nth-child(3) { background: linear-gradient(135deg, #2f6fe0, #27c4c9, #f07fb0, #ff9e80); }
-.swatches i:nth-child(4) { background: linear-gradient(135deg, #1f9c8f, #5ad17a, #8a5fd6); }
-.mini { display: none; position: relative; width: 100%; height: var(--slider-track-size); border-radius: var(--slider-track-radius); --p: 72%; background: linear-gradient(90deg, var(--slider-fill) var(--p), var(--slider-track) var(--p)); box-shadow: var(--slider-track-shadow); }
-.mini + .mini { --p: 34%; }
-.mini::after { content: ""; position: absolute; left: calc(var(--p) - 15px); top: -9px; width: 30px; height: 30px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
-@container (min-height: 340px) { .peek .pan { display: block; } .mini { display: block; } .swatches i { height: 40px; } .glass { padding-top: 24px; } }
+@container (min-height: 340px) { .glass { min-height: 40%; } }
+.grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
 position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
 border: var(--border) solid var(--line); border-bottom: 0; border-radius: var(--sheet-radius); box-shadow: var(--shadow);
@@ -1005,7 +988,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .breath, .breath i { position: absolute; left: 50%; top: 0; width: var(--size); aspect-ratio: 1; border-radius: 50%; }
 .breath { translate: -50% 0; } .breath i { left: 0; }
 .breath i:first-child { border: var(--border) solid var(--line-sunk); }
-.breath i:last-child { border: 2px solid var(--ring); background: var(--disc); box-shadow: var(--disc-shadow); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
+.breath i:last-child { border: 2px solid var(--ring); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
 .pager output { position: absolute; inset: 0 0 42px; display: grid; place-items: center; font: italic 400 clamp(25px, 15cqh, 38px)/1 var(--font-display); white-space: nowrap; pointer-events: none; }
 .lights { display: flex; justify-content: center; align-items: center; gap: 4px; height: 46px; }
 .lights i { width: 5px; height: 5px; border-radius: 50%; background: var(--slider-track); box-shadow: 0 0 0 1px var(--line-sunk); transition: background-color var(--time-release) ease; }
@@ -1032,7 +1015,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .stage { position: relative; flex: none; display: grid; place-items: center; width: min(100cqw - 24px, 100cqh - 20px, 270px); aspect-ratio: 1; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
 .stage circle { transition: fill var(--time-release) ease; }
-[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 .ding { width: 46%; min-width: 66px; aspect-ratio: 1; border-radius: 50%; font: italic 400 clamp(24px, 13cqh, 32px)/1 var(--font-display); }
 .toast {
 position: fixed; inset: auto 0 calc(var(--foot, 0px) + 16px); width: fit-content; min-width: min(340px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 10px 10px 22px; align-items: center; gap: 8px;
@@ -1101,6 +1084,7 @@ background: radial-gradient(110cqw 48cqh at 88% 6%, color-mix(in srgb, var(--c1)
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
 :where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
@@ -1235,7 +1219,7 @@ color: var(--text); background: var(--ground); border: var(--rule);
 .bar:focus-visible::-moz-range-thumb { outline: var(--line-width) solid var(--press); outline-offset: -8px; }
 .board { display: grid; gap: var(--line-width); background: var(--line); }
 .board i { background: var(--c, var(--ground)); }
-.board .open { outline: var(--line-width) dashed var(--line); outline-offset: -8px; background: linear-gradient(var(--line), var(--line)) center / 14px 3px no-repeat, linear-gradient(var(--line), var(--line)) center / 3px 14px no-repeat, var(--ground); }
+.board .open { background: var(--ground); }
 .day { grid-template: 1fr 1fr / 1fr 1fr; }
 .week { grid-auto-flow: column; grid-auto-columns: 1fr; }
 .year { grid-template-columns: repeat(6, 1fr); }
@@ -1250,7 +1234,6 @@ color: var(--text); background: var(--ground); border: var(--rule);
 .sub { margin-top: var(--space-line); font-size: var(--text-small); line-height: 1.25; }
 .view .board { border-top: var(--rule); }
 .view .day { grid-template: 1fr / repeat(4, 1fr); }
-.view .day .open { outline-offset: -5px; }
 @container (min-width: 340px) {
 .view { grid-template: 1fr / 1.15fr 1fr; }
 .when { align-self: center; }
@@ -1258,7 +1241,6 @@ color: var(--text); background: var(--ground); border: var(--rule);
 .sub { font-size: var(--text-item); margin-top: var(--space-snug); }
 .view .board { border-top: 0; border-left: var(--rule); }
 .view .day { grid-template: 1fr 1fr / 1fr 1fr; }
-.view .day .open { outline-offset: -8px; }
 }
 .tile > .board { flex: 1; min-height: 0; }
 .head { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-snug); width: 100%; min-height: 40cqh; padding: var(--space-edge) var(--space-edge) .3em; font: 400 min(17cqw, var(--text-date))/.95 var(--head); text-align: left; text-transform: uppercase; background: var(--ground); border: 0; border-top: var(--rule); }
@@ -1474,15 +1456,16 @@ const write = (el, text) => {
   if (node && node.data !== text) node.data = text;
 };
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
- *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
-function noThrow(part, what) {
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
+ *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser. */
+function noThrow(part, what, side = false) {
   if (drawnOn.has(part)) return;
   drawnOn.add(part);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
   for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
-    const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
+    const goes = !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
     if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
   }, { passive: false });
 }
@@ -1534,6 +1517,37 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// One input with a label, a hint and an error: field and select
+const judge = (el, late) => {
+  const input = el && named(el, 'input'), error = el && named(el, 'error');
+  if (!input || !error) return;
+  const valid = input.validity.valid;
+  // a person who still types is not told of an error; one that is there goes when it is repaired
+  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
+};
+
+/** `name`: the data-part. */
+const entry = name => ({
+  sync(el, root) {
+    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
+    if (!input) return;
+    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
+    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
+    if (error) give(error, 'role', 'alert');
+    // words that the app tied to the input itself stay
+    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
+    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
+    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
+    if (error) set(input, 'aria-invalid', wrong);
+  },
+  on: {
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+  },
+});
+
 const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
@@ -1574,7 +1588,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
 })();
 const $tabs = (() => {
 // Tabs: native buttons in a tab list; aria-controls names the panel of each. An arrow key selects. Tabs can share one panel, and a panel can come later.

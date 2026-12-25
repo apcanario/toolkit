@@ -1,6 +1,6 @@
 // front-check.mjs --all: a look from outside this repo. The starter passes; then one planted fault per rule, each with a picture and a repair in words, and no other fault beside it.
 // `cd ui && npx playwright test front-check-outside`. WebKit: lib-outside.spec.ts, for the job that has that browser.
-import { expect, test } from '@playwright/test';
+import { expect, test, type Browser } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { check, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
 
-const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('../concepts/fantasy/fonts', import.meta.url));
+const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('front-check/reserved', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
 const css = (from: string | RegExp | null, to: string): Change => ['components.css', from, to];
 const drawn = (name: string, from: string | RegExp | null, to: string): Change => [`instruments/${name}`, from, to];
@@ -116,34 +116,43 @@ for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async
   expect(faults.map(lineFor)).toEqual([]);
 });
 
+const OF_FORM = ['select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table', 'text-field', 'typed-fields', 'fixed-fields', 'form-buttons'];
+/** The instruments have their own rules, and a look can be without the parts of a form too: without both a run over all parts is short. */
+const slim = (dir: string) => { for (const f of ['instruments', 'plain.css', ...OF_FORM.map(n => `markup/${n}.html`)]) rmSync(join(dir, f), { recursive: true }); return dir; };
 const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
-test('a tint is named a tint, in words, against the looks of this repo; one that says so is no fault', async ({ browser }, info) => {
+// one run of the check in each test: two or three of them came near the limit on a slow machine
+const autumn = (dir: string) => slim(copy(dir, TINT, 'autumn')), beside = (folder: string, browser: Browser) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] });
+test('a tint is named a tint, in words, against the looks of this repo', async ({ browser }, info) => {
   test.setTimeout(120_000);
-  const dir = copy(info.outputDir, TINT, 'autumn');
+  const dir = autumn(info.outputDir);
   rmSync(join(dir, 'fonts'), { recursive: true });
-  const run = (folder: string) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] });
-  // the instruments have their own rules: without them the run is short
-  rmSync(join(dir, 'instruments'), { recursive: true });
-  const found = await run(dir), lines = found.faults.map(lineFor).join('\n');
+  const found = await beside(dir, browser), lines = found.faults.map(lineFor).join('\n');
   expect(found.faults.map(short), lines).toEqual(['tint']);
   expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[789] of 19 parts/);
   expect(found.notes.join()).toMatch(/does not draw handpan/);
+});
+test('a tint that says so is no fault', async ({ browser }, info) => {
+  test.setTimeout(120_000);
+  const dir = autumn(info.outputDir);
+  rmSync(join(dir, 'fonts'), { recursive: true });
   writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
-  const said = await run(dir);
+  const said = await beside(dir, browser);
   expect(said.faults.map(lineFor)).toEqual([]);
   expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[789] of 19 parts/);
 });
 
-test('an empty look is no look, two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
+const SAYS: Change = ['app.toml', /^/, 'tint_of = "starter"\n'], alone = (folders: string[], browser: Browser, more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
+test('an empty look is no look, and a folder that is not there is told', async ({ browser }, info) => {
   test.setTimeout(120_000);
-  const look = (name: string, changes: Change[]) => { const dir = copy(info.outputDir, changes, name); rmSync(join(dir, 'instruments'), { recursive: true }); return dir; }, says: Change = ['app.toml', /^/, 'tint_of = "starter"\n'];
-  const empty = copy(info.outputDir, [css(/[\s\S]+/, '\n')], 'empty'), run = (folders: string[], more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
-  expect((await run([empty])).faults.map(lineFor).join()).toMatch(/components\.css is empty/);
-  rmSync(empty, { recursive: true });
-  const two = [look('autumn', [says]), look('winter', [says, ['design/tokens.json', '"value": 13,', '"value": 12,']])];
-  expect((await run(two)).faults.map(lineFor)).toEqual([]);
-  expect((await run([two[0]], { parts: ['card'] })).faults.map(lineFor)).toEqual([]);
-  await expect(run([two[0], STARTER.replace(/starter$/, 'nothing')])).rejects.toThrow(/no such folder/);
+  const empty = copy(info.outputDir, [css(/[\s\S]+/, '\n')], 'empty');
+  expect((await alone([empty], browser)).faults.map(lineFor).join()).toMatch(/components\.css is empty/);
+  await expect(alone([empty, STARTER.replace(/starter$/, 'nothing')], browser)).rejects.toThrow(/no such folder/);
+});
+test('two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
+  test.setTimeout(120_000);
+  const two = [slim(copy(info.outputDir, [SAYS], 'autumn')), slim(copy(info.outputDir, [SAYS, ['design/tokens.json', '"value": 13,', '"value": 12,']], 'winter'))];
+  expect((await alone(two, browser)).faults.map(lineFor)).toEqual([]);
+  expect((await alone([two[0]], browser, { parts: ['card'] })).faults.map(lineFor)).toEqual([]);
 });
 
 test('through a link to the toolkit the command does the same, and a wrong number of workers is told', async ({}, info) => {
@@ -154,12 +163,16 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
   expect((await run('--jobs', '0')).code).toBe(2);
 });
 
-test('the starter: each part and each instrument that the board has, with no fault', async ({}, info) => {
-  test.setTimeout(120_000);
+test('the starter has a drawing for each standard part', () => {
   // a standard part that came later has its drawing here too, also when it is not on the board: a new look begins from this folder
   const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
   expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual([]);
-  const { faults, notes } = await check([STARTER], { all: true, webkit: false });
+});
+// three tests, for all of it in one was near its time
+const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));
+for (const [what, parts] of [['part', DRAWN.filter(p => !OF_FORM.includes(p))], ['part of a form', OF_FORM], ['instrument that the board has', PLAYED]] as const) test(`the starter: each ${what}, with no fault`, async () => {
+  test.setTimeout(120_000);
+  const { faults, notes } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
   expect(faults.map(lineFor)).toEqual([]);
   // a part that came after the starter is told, and is no fault
   expect(notes.filter(n => !/does not draw/.test(n))).toEqual([]);

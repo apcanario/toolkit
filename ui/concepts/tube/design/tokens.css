@@ -1,0 +1,52 @@
+:host {
+  --glass: #f0d188;
+  --haze: #f4da97;
+  --back: #f6dfa0;
+  --plate: #fbecb8;
+  --words: #33170a;
+  --faint: #5f3717;
+  --beam: #7d3510;
+  --hot: #2c1206;
+  --far: rgba(125, 53, 16, 0.6);
+  --deep: rgba(125, 53, 16, 0.34);
+  --lit: rgba(186, 84, 20, 0.27);
+  --glow: rgba(255, 252, 226, 0.55);
+  --signal: #a81408;
+  --alert: rgba(168, 20, 8, 0.16);
+  --main: #8c3d12;
+  --on-main: #fff2cf;
+  --edge: rgba(240, 209, 136, 0);
+  --rim: #e3bd68;
+  --shade: rgba(222, 186, 106, 0.9);
+  --thick: 2.7px;
+  --face: "tube/Beam", "Segoe UI", sans-serif;
+  --t-m: 14px;
+  --t-l: 18px;
+  --near: 0.14s;
+  --turn: 0.5s;
+  --fold: 0.3s;
+  --glide: cubic-bezier(.2, .7, .2, 1);
+  --seat: cubic-bezier(.2, 1.2, .4, 1);
+}
+:host([data-mode="dark"]) {
+  --glass: #0a0603;
+  --haze: #241206;
+  --back: #120a04;
+  --plate: #160b04;
+  --words: #ffe3a8;
+  --faint: #e0a654;
+  --beam: #ffb52e;
+  --hot: #fff3d0;
+  --far: rgba(230, 146, 52, 0.56);
+  --deep: rgba(214, 120, 44, 0.32);
+  --lit: rgba(204, 96, 28, 0.32);
+  --glow: rgba(255, 150, 30, 0.36);
+  --signal: #ff7350;
+  --alert: rgba(255, 115, 80, 0.2);
+  --main: #ffb52e;
+  --on-main: #1a0d00;
+  --edge: rgba(0, 0, 0, 0.72);
+  --rim: #24140a;
+  --shade: rgba(6, 3, 1, 0.84);
+  --thick: 2px;
+}

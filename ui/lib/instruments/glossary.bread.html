@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/finder.css">
+<link rel="stylesheet" href="./lib/instruments/glossary.css">
+<style>
+/* a look draws all of it. With no look these lines do: an edge for what one taps, black for what is on, dashes for what is off */
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; --finder-ground: white; }
+[data-finder] [data-el="search"], [data-finder] :is([data-to], [data-by], [data-all]) { border: 1px solid; font: inherit; }
+[data-finder] :is([aria-current="true"], [aria-checked="true"]) { background: black; color: white; }
+[data-finder] [data-to][aria-disabled="true"] { border-style: dashed; color: #595959; }
+[data-finder] mark { background: #ffe28a; }
+dt { font-weight: 600; } [data-reading] { font-style: italic; } [data-term] { border-top: 1px solid #aaa; }
+</style>
+
+<div data-part="glossary" data-finder data-el="glossary" aria-label="The words of bread">
+<div data-el="box">
+<div data-el="head">
+<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
+<p data-el="left" role="status"></p>
+<div data-el="order"></div>
+<div data-el="strip"></div>
+</div>
+<div data-el="list"></div>
+</div>
+</div>
+
+<script type="module">
+import { fill } from './lib/instruments/glossary.js';
+import { mount } from './lib/core.js';
+
+const part = document.querySelector('[data-part="glossary"]');
+fill(part, {
+  lang: 'en', termLang: 'fr',
+  groups: [{ id: 'dough', name: 'Dough' }, { id: 'hand', name: 'By hand' }, { id: 'oven', name: 'Oven' }],
+  terms: [
+    { term: 'Autolyse', reading: 'oh-toh-leez', meaning: 'Flour and water rest before the salt comes', group: 'dough' },
+    { term: 'Levain', reading: 'luh-van', meaning: 'Flour and water that ferment and raise the bread', group: 'dough', also: ['sourdough', 'starter'] },
+    { term: 'Poolish', reading: 'poo-leesh', meaning: 'A wet dough with little yeast, made the evening before', group: 'dough' },
+    { term: 'Pâte', reading: 'paht', meaning: 'Dough', group: 'dough' },
+    { term: 'Pétrir', reading: 'pay-treer', meaning: 'Work the dough until it is smooth', group: 'hand' },
+    { term: 'Boule', reading: 'bool', meaning: 'A round loaf', group: 'hand' },
+    { term: 'Bâtard', reading: 'bah-tar', meaning: 'A loaf between a round one and a long one', group: 'hand' },
+    { term: 'Couche', reading: 'koosh', meaning: 'A cloth with folds that holds the loaves apart', group: 'hand' },
+    { term: 'Grigne', reading: 'green-yuh', meaning: 'The cut that opens in the oven', group: 'oven' },
+    { term: 'Croûte', reading: 'kroot', meaning: 'Crust', group: 'oven' },
+    { term: 'Mie', reading: 'mee', meaning: 'What is inside the crust', group: 'oven' },
+    { term: 'Buée', reading: 'boo-ay', meaning: 'Steam in the first minutes', group: 'oven' },
+  ],
+});
+mount(document);
+</script>

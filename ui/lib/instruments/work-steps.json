@@ -1,0 +1,17 @@
+{
+  "part": "work-steps",
+  "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: a screen reader hears a step in five seconds at most and then the answer, a step that failed has a word, a line of 44 px in which nothing moves",
+  "drawn_in": "reading",
+  "elements": { "work-steps": "any element with an aria-label; it is the part", "fold": "a details, the part disclosure, hidden at the start", "head": "its summary; the library writes the count in it", "steps": "empty: the library writes the steps in it", "now": "the step of now, for the eye; hidden at the start", "stop": "optional: the button that stops the work, hidden at the start", "told": "role=status: what a screen reader hears of the steps", "answer": "optional: the answer of the app, under the line", "data": "optional: script type=application/json with what fill() takes" },
+  "data": { "steps": "[\"looks for: river maps\", { text, failed: true or \"why\" }]: of a talk that is loaded again", "stopped": "true: a person stopped it", "words": "steps, failed, begins, stopped, bad, lang. WORDS has the English ones" },
+  "layout": "work-steps.css, the same in each look: a line of 44 px, and the answer under it. The step of now and the fold stand in the same place",
+  "states": { "at work": "data-is=\"work\"; aria-busy=\"true\" on answer", "done": "data-is=\"done\"", "a step failed": "data-is=\"failed\", data-failed on the step", "stopped by a person": "data-is=\"stopped\"", "open": "details[open]" },
+  "events": { "partchange": "{ phase: \"stop\", by }: before a tap on stop does it; preventDefault() lets the work go on. The fold sends the event of the disclosure, { open }: look at e.target" },
+  "calls": { "step(part, words)": "the step of now; the first one begins the work, and one after done() begins new work: so none may come late", "failed(part, why)": "the step of now failed; the work goes on", "done(part)": "the answer is there; the steps fold away", "stopped(part)": "the app stopped the work for a person", "start(part)": "new work; needed only after a stop, for a late step does not begin it again", "fill(part, data)": "steps that were done before, and the words" },
+  "gestures": { "tap": "on the line: the steps, and away again" },
+  "keys": { "Enter, Space": "open and close (native)", "Tab": "to stop while it works, then to the fold" },
+  "sets": ["data-is on the part", "hidden on fold, now and stop", "all that is in head, steps, now and told", "aria-busy on answer, and aria-live=\"polite\" while it works and three seconds more"],
+  "controlled": "no: the calls are the state",
+  "front_draws": ["a mark that moves while it works, and stands with less motion", "the line of now", "the count with the mark that turns", "the steps with their numbers", "the word of a step that failed", "the button that stops", "a focus mark with 3:1", "words with 4.5:1"],
+  "library_never": ["knows how long it takes: that is a bar", "says each step aloud", "opens the steps itself"]
+}

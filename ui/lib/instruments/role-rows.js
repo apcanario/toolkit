@@ -4,44 +4,12 @@
 //   fill(part, { roles: [{ id, name, does, at: 3 }], scale: [{ name: 'Light', about: 'You can talk and sing.' }, …], words });
 import { all, define, give, named, send } from '../core.js';
 import '../disclosure.js';
+import { dataOf, folds, keepFocus, make, said } from './make.js';
 import { hold, printed, unfold } from './place.js';
 
 const PART = 'role-rows', LEAST = 2, MOST = 7; // steps of a scale: more cannot be told apart at a glance
 /** The English words. {at}, {of} and {name} are filled in. */
 export const WORDS = { step: '{at} of {of}, {name}', key: 'What the marks mean' };
-
-// ---- what the parts of this family share ----
-export const make = (tag, data = {}, ...inside) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(data)) if (v !== undefined && v !== false) el.dataset[k] = v === true ? '' : v; el.append(...inside.filter(x => x !== undefined && x !== null && x !== '')); return el; };
-export const said = (text, by) => text.replace(/\{(\w+)\}/g, (_, k) => by[k] ?? '').trim();
-/** A link of the data. An address that runs a script is no address: then it is only text. */
-export function link(text, href, data = {}) {
-  let to = null;
-  try { to = new URL(href, document.baseURI); } catch { /* no address */ }
-  const el = make('a', data, text);
-  if (to && (/^(https?|mailto|tel):$/.test(to.protocol) || to.protocol === location.protocol)) el.href = href;
-  return el;
-}
-/** The data that stands in the markup of a part, and not in that of a part in it. */
-export const dataOf = part => { const el = all(part, '[data-el="data"]').find(d => d.closest('[data-part]') === part); return el && JSON.parse(el.textContent); };
-/** draw() writes the elements of a part again: what had the focus is found again by find(key), and has it after. */
-export function keepFocus(part, keyOf, draw, find) {
-  const root = part.getRootNode(), at = root.activeElement, key = at && part.contains(at) ? keyOf(at) : null;
-  draw();
-  if (key !== null && key !== undefined && !at.isConnected) find(key)?.focus({ preventScroll: true });
-}
-/** What folds in a part: the library's own disclosure asks, and the part answers with its own event. fold(el, on, by) does it. The app hears one kind of event. */
-const heard = new WeakSet();
-export function folds(part, which, fold) {
-  if (heard.has(part)) return;
-  heard.add(part);
-  let hand = false;
-  part.addEventListener('click', e => { hand = e.detail > 0; }, true);
-  part.addEventListener('partchange', e => {
-    if (e.target === part || !e.target.matches(which)) return;
-    e.stopPropagation(); e.preventDefault(); // the native turn would come before the place is measured
-    fold(e.target, e.detail.open, hand ? 'hand' : 'key');
-  }, true);
-}
 
 /** Is it a step of this scale? If not, it throws. */
 export function check(scale, at) {

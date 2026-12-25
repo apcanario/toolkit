@@ -11,13 +11,15 @@ export async function openParts(page, file, { look, mode = 'light', width = 390,
   await page.goto(`${pathToFileURL(file)}?${new URLSearchParams({ ...look && { theme: look }, mode })}`);
   if (picture) await page.evaluate(p => { document.documentElement.dataset.picture = p; }, picture);
   await page.evaluate(async () => {
-    const two = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), root = document.getElementById('grid').shadowRoot;
+    // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit
+    const two = () => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }), root = document.getElementById('grid').shadowRoot;
     // a tile out of sight has no layout, and what is measured here is all of them
     const all = new CSSStyleSheet();
     all.replaceSync('[data-item] { content-visibility: visible !important; }');
     // the board draws each other look one time on a hidden copy: it is gone when all is quiet
     await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
-    for (let quiet = 0; quiet < 3;) { await two(); quiet = document.querySelector('body > div[aria-hidden="true"]') ? 0 : quiet + 1; }
+    const until = performance.now() + 60_000;
+    for (let quiet = 0; quiet < 3;) { if (performance.now() > until) throw new Error('the board still draws its other looks after a minute'); await two(); quiet = document.querySelector('body > div[aria-hidden="true"]') ? 0 : quiet + 1; }
     root.adoptedStyleSheets = [...root.adoptedStyleSheets, all];
     await two();
   });
@@ -29,7 +31,7 @@ export async function openLayer(page, part) {
     const root = document.getElementById('grid').shadowRoot, layer = root.querySelector(name === 'sheet' ? 'dialog' : '[popover]');
     root.querySelector(name === 'sheet' ? '[data-opens]' : '[data-toasts]').click();
     root.activeElement?.blur();
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await Promise.allSettled(layer.getAnimations({ subtree: true }).filter(a => a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished));
+    await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); });
+    await Promise.race([new Promise(r => setTimeout(r, 5000)), Promise.allSettled(layer.getAnimations({ subtree: true }).filter(a => a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished))]);
   }, part);
 }

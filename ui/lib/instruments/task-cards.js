@@ -7,7 +7,8 @@ import { define, give, named, send } from '../core.js';
 import '../disclosure.js';
 import { address, bring, hold, printed, unfold } from './place.js';
 import * as rows from './role-rows.js';
-import { build, check, dataOf, folds, keepFocus, link, make, mark } from './role-rows.js';
+import { dataOf, folds, keepFocus, link, make } from './make.js';
+import { build, check, mark } from './role-rows.js';
 
 const PART = 'task-cards', CARD = '[data-card] > details';
 /** The English words. */

@@ -8,27 +8,42 @@ import * as grid from './instruments/step-grid.js';
 import * as queue from './instruments/queued-switch.js';
 import * as sphere from './instruments/sphere.js';
 import * as thread from './instruments/thread.js';
+import * as swap from './instruments/sphere-swap.js';
+import * as card from './instruments/picked-card.js';
+import * as rail from './instruments/filter-rail.js';
 import * as turns from './board_turns.js';
 import * as cards from './instruments/task-cards.js';
 import * as roles from './instruments/role-rows.js';
 import * as facets from './instruments/facets.js';
 import * as ladder from './instruments/ladder.js';
+import * as trail from './instruments/trail-reader.js';
+import * as finds from './instruments/find-all.js';
+import * as cited from './instruments/cited-answer.js';
+import * as lines from './instruments/line-in-place.js';
+import * as steps from './instruments/work-steps.js';
 import { mount } from './core.js';
-import { diary, garden } from './board_data.js';
+import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
-import { after, cellsOf, dress, instruments, lock, now, worn } from './board.js';
+import { reading } from './board_reading.js';
+import { after, cellsOf, dress, hosts, instruments, lock, now, starts, worn } from './board.js';
+import * as book from './board_book.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
 const LOW = { strip: 100 }; // px: a part that is low has a low tile, as wide as the page
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder }, DATA = new Map([[sphere, garden], [thread, diary], [cards, week], [roles, piano], [facets, finder], [ladder, pottery]]), filled = new WeakSet();
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder, 'trail-reader': trail, 'find-all': finds, 'cited-answer': cited, 'line-in-place': lines, 'work-steps': steps }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })], [cards, week], [roles, piano], [facets, finder], [ladder, pottery], ...[trail, finds, cited, lines, steps].map(kind => [kind, null])]), filled = new WeakSet();
+// the parts of a book show data and make no sound: the page gives each its words one time
+Object.assign(KINDS, book.KINDS);
+const reads = name => name in book.KINDS;
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];
+  if (reads(name)) { if (!filled.has(part)) { filled.add(part); book.show(part); } return; }
   // a part that shows data gets the garden of the page, one time. Beside each other, in the view of all looks, the balls turn only under a hand
-  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) part.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; kind.fill(part, DATA.get(kind)()); }
-  if (own) kind.wear(part, own);
+  const inner = kind === swap ? [...part.querySelectorAll('[data-part="sphere"]')] : null;
+  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of inner ?? [part]) ball.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; const data = reading[name] ? null : DATA.get(kind)(); if (reading[name]) reading[name](part); else if (inner) inner.forEach((ball, i) => sphere.fill(ball, data[i])); else kind.fill(part, data); }
+  if (own) for (const one of inner ?? [part]) (inner ? sphere : kind).wear(one, own);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
 const AT_ONCE = new CSSStyleSheet();
@@ -58,8 +73,10 @@ function tick() {
   if (!going.size) { clearInterval(clock); clock = 0; }
 }
 function go(root) { going.set(root, STEPS * BARS); clock ||= setInterval(tick, STEP); }
-/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. A step and a switch let its clock go; a radar and a bloom have a music of their own (board_turns.js), and nobody can touch a strip, so a tap on its tile lets it go. A ball and a thread make no sound. */
-export const listen = at => { const id = ++roots; for (const cell of at.querySelectorAll('[data-cell="strip"]')) cell.addEventListener('pointerdown', () => turns.go(cell.querySelector('[data-part]'))); at.addEventListener('partchange', e => { if (DATA.has(KINDS[e.target.closest('[data-cell]').dataset.cell])) return; if (KINDS[e.target.closest('[data-cell]').dataset.cell] === turns) turns.touched(e.target, e.detail); else if ([grid, queue].includes(KINDS[e.target.closest('[data-cell]').dataset.cell])) { if (e.detail.phase !== 'turn') go(at); } else if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
+/** The card alone on its tile: a near thing is the next one, and a card that a person closed is there again a moment later. */
+function deal(part, { phase, id }) { if (phase === 'go') card.show(part, cardOf(beds(), id)); else if (phase === 'back') setTimeout(() => { if (part.isConnected && card.shown(part) === null) card.fill(part, cardOf(beds(), FIRST)); }, 1500); }
+/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. A step and a switch let its clock go; a radar and a bloom have a music of their own (board_turns.js), and nobody can touch a strip, so a tap on its tile lets it go. What shows data makes no sound. */
+export const listen = at => { const id = ++roots; for (const cell of at.querySelectorAll('[data-cell="strip"]')) cell.addEventListener('pointerdown', () => turns.go(cell.querySelector('[data-part]'))); at.addEventListener('partchange', e => { if (e.target.dataset.part === 'picked-card') return deal(e.target, e.detail); if (reads(e.target.closest('[data-cell]').dataset.cell) || DATA.has(KINDS[e.target.closest('[data-cell]').dataset.cell])) return; if (KINDS[e.target.closest('[data-cell]').dataset.cell] === turns) turns.touched(e.target, e.detail); else if ([grid, queue].includes(KINDS[e.target.closest('[data-cell]').dataset.cell])) { if (e.detail.phase !== 'turn') go(at); } else if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
 /** The cell of an instrument, for a copy. */
 export const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 export const isPlayed = name => names.includes(name);
@@ -70,6 +87,9 @@ if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
   const FULL = new CSSStyleSheet();
   FULL.replaceSync('[data-cell] { height: 100%; }');
+  // the greys of the page end at the tile: it reads none of them, and with a new mode the browser would work out each node of all tiles again, for each inherits them. The sheet of the look comes after this one
+  const OWN = new CSSStyleSheet();
+  OWN.replaceSync(':host { --ground: initial; --plate: initial; --bar: initial; --text: initial; --quiet: initial; --edge: initial; }');
   // three small ones share the place of a large one, when the page says --trio: 1 (page.css): two beside each other, and the number over the whole width. Another page (ui/docs/) has a tile for each
   const SMALL = ['dial', 'fader', 'number-drag'], share = SMALL.every(name => names.includes(name)) && getComputedStyle(host).getPropertyValue('--trio').trim() === '1', trio = document.createElement('div');
   trio.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 174px/repeat(2,minmax(0,1fr));gap:16px 10px;height:470px;min-width:0';
@@ -89,15 +109,17 @@ if (root && names.length) {
   // on the page the three are one music
   turns.begin(Object.values(boxes).flatMap(box => [...box.shadowRoot.querySelectorAll('[data-part="radar"], [data-part="bloom"], [data-part="strip"]')]));
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
+  hosts.push(() => all);
   let near = false, stale = true, struckAt = -Infinity, rest;
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
     one.cell.style.contentVisibility = '';
+    one.box.dataset.mode = now.mode;
     if (one.on !== now.theme) {
       // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
       const at = one.box.shadowRoot, focus = at.activeElement;
-      cut(at, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme;
+      cut(at, [OWN, ...worn(now.theme, one.part), FULL]); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = now.theme;
       if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
     }
     draw(one.cell, now.theme);
@@ -106,7 +128,7 @@ if (root && names.length) {
     if (!near) { stale = true; return; }
     stale = false;
     const drawn = cells.filter(one => worn(now.theme, one.part));
-    for (const box of [host, ...all]) box.dataset.mode = now.mode;
+    host.dataset.mode = now.mode; // a tile gets its mode with its look: one that waits keeps both
     // the hits of the look before end here. The question alone makes the browser work out all styles, in the middle of a change: it is asked only when somebody played
     if (drawn.some(one => one.on !== now.theme) && performance.now() - struckAt < 5000) for (const box of all) for (const a of box.shadowRoot.getAnimations()) a.cancel();
     for (const one of cells) one.box.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
@@ -115,9 +137,9 @@ if (root && names.length) {
     // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
     for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
     clearTimeout(rest);
-    rest = setTimeout(() => { for (const one of cells) one.cell.style.contentVisibility = ''; if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
+    rest = setTimeout(() => { for (const one of cells) { one.cell.style.contentVisibility = ''; one.box.dataset.mode = now.mode; } if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
   };
-  const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } };
+  const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && (one.on !== now.theme || one.box.dataset.mode !== now.mode) && worn(now.theme, one.part)) put(one); } };
   // what stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more
   const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
   let seen, foot;

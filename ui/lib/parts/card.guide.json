@@ -10,8 +10,9 @@
     { "say": "there are many, and a person looks for one by its name or its number", "instead": "row", "why": "in lines the names stand under each other, and the eye goes down; cards make it jump" },
     { "say": "one of them stays chosen", "instead": "choice", "why": "a card has no state that says which of them it is. The items of a choice can hold a picture" },
     { "say": "more of it opens in the same place", "instead": "disclosure", "why": "a card has no part that is folded" },
-    { "say": "the numbers of some things are compared", "instead": "native:table", "why": "in cards no two numbers stand in one column" },
-    { "say": "it only holds a part of the page together, such as a form", "instead": "none", "why": "a heading and some space do that: a frame round each group makes all of them equally loud" }
+    { "say": "the numbers of some things are compared", "instead": "table", "why": "in cards no two numbers stand in one column" },
+    { "say": "it only holds a part of the page together, such as a form", "instead": "none", "why": "a heading and some space do that: a frame round each group makes all of them equally loud" },
+    { "say": "it says what a person chose in a list, on a map or on a ball, and changes with the choice", "instead": "picked-card", "why": "that one takes the focus, goes on to near things, and has a way back" }
   ],
   "app_gives": [
     "a heading of the right level for the page (h2 to h4)",

@@ -1,5 +1,5 @@
 // The looks of the board, from their folders, in the order of the board: a new folder is in the tests with no change here.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const ORDER = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')) as { looks: string[]; concepts: string[]; starters: string[]; parts: string[]; form: Record<string, string> };
 const folder = (name: string) => new URL(`../${name}/`, import.meta.url);
@@ -8,6 +8,8 @@ export const MODES = ['light', 'dark'];
 export const PARTS = ORDER.parts;
 /** The tiles of the group "Form", each with its words. */
 export const FORM = ORDER.form;
+/** How many parts the board has: those of the grid, and the tiles of "Form" that have a contract. */
+export const COUNT = PARTS.length + Object.keys(FORM).filter(n => existsSync(new URL(`../lib/parts/${n}.json`, import.meta.url))).length;
 /** The looks of real apps, the playground systems, and all of them as the switches have them. */
 export const APPS = inside('fronts', ORDER.looks), CONCEPTS = inside('concepts', ORDER.concepts);
 export const LOOKS = [...APPS, ...CONCEPTS];
