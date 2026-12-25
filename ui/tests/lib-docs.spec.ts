@@ -272,6 +272,9 @@ test('an example that brings something into view itself still moves the page', a
   await page.setViewportSize({ width: 390, height: 500 }); await page.goto(`${SITE}parts/tiles.html`);
   const frame = page.locator('iframe[src$="tiles.shop.html"]'), tile = frame.contentFrame().locator('[data-el="tile"]').nth(1);
   await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await tile.waitFor(); await drawnAfter(page, 400);
+  // open and closed again: the frame has its full height from here on
+  const high = () => frame.evaluate(f => f.getBoundingClientRect().height), was = await high();
+  await tile.evaluate((e: HTMLElement) => e.click()); await expect.poll(high).toBeGreaterThan(was); await drawnAfter(page, 600); await tile.evaluate((e: HTMLElement) => e.click()); await drawnAfter(page, 300);
   // the tile stands at the lower edge of the window
   await tile.evaluate((e: HTMLElement) => { const at = frameElement!.getBoundingClientRect().top + e.getBoundingClientRect().top; parent.scrollBy({ top: at - parent.innerHeight + 60, behavior: 'instant' }); }); await drawnAfter(page, 100);
   const from = await page.evaluate(() => scrollY); await tile.evaluate((e: HTMLElement) => e.click());
