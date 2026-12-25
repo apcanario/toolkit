@@ -401,7 +401,9 @@ const good = async (page: Page, least: number, what: string) => {
 };
 for (const [what, still] of [['', false], [', with less motion', true]] as const) test(`a name covers no mark, stands nearer to its own than to another one, and never jumps: turning, in a hand, chosen, and back${what}`, async ({ page }) => {
   await open(page, { width: 390, height: 460, data: GARDEN, still });
-  await pause(page, still ? 100 : 3500);
+  // a ground under the names, as the looks have it: one without it has less room (the test after this one)
+  await page.addStyleTag({ content: '[data-el="names"] > * { background: #fff }' }); await w(page, 'sphere.wear(part, { frame(p, b) { window.ball = b; } })');
+  await expect.poll(() => w(page, `part.querySelectorAll('[data-el="names"] > *').length`), { message: 'the names come', timeout: 15_000 }).toBeGreaterThanOrEqual(6);
   await watchNames(page); await pause(page, still ? 500 : 5000);
   await good(page, 6, 'at rest');
   const m = await middle(page), h = await hand(page);
@@ -418,7 +420,9 @@ test('a name with no ground under it stands on no line: not on the ring of the b
   await open(page, { width: 390, height: 460, data: GARDEN, still: true });
   // the lines are those that the ball draws: they are written down in the place of a drawing. One dot in the middle of the line of a name's box is asked in each px of it
   const under = (id: string | null) => page.evaluate(async id => {
-    const { part, ball, sphere } = window as any; sphere.select(part, id); await new Promise(r => setTimeout(r, 150));
+    const { part, sphere, DATA } = window as any, chosen = id === null ? -1 : DATA.points.findIndex((p: any) => p.id === id); sphere.select(part, id);
+    for (let k = 0, still = 0; k < 200 && still < 4; k++) { await new Promise(r => requestAnimationFrame(() => setTimeout(r, 20))); still = (window as any).ball.chosen === chosen && part.querySelector('[data-el="names"] > [data-id]') ? still + 1 : 0; }
+    const { ball } = window as any;
     const s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), X = s.x + s.width / 2 + ball.cx, Y = s.y + s.height / 2 + ball.cy, dots: number[][] = []; let at = [0, 0];
     const g = { moveTo(x: number, y: number) { at = [x, y]; }, lineTo(x: number, y: number) { const n = Math.ceil(Math.hypot(x - at[0], y - at[1])); for (let k = 0; k <= n; k++) dots.push([at[0] + (x - at[0]) * k / n, at[1] + (y - at[1]) * k / n]); at = [x, y]; } };
     for (const l of ball.links) ball.bow(g, l, true);
@@ -474,7 +478,7 @@ test.describe('all looks', () => {
   // the letters and the plate of a look decide how large a name is, so the places are asked in each look, with the ball beside it
   for (const mode of ['light', 'dark'] as const) test(`${mode}: in each look at 390 px a name covers no mark and no other name, at rest and with one chosen`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width: 390, height: 500 });
+    await page.setViewportSize({ width: 390, height: 500 }); test.slow();
     await page.route('http://look.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1); return path === 'page.html' ? r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>look</title><body style="margin:0">' }) : r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) }); });
     await page.goto('http://look.test/page.html');
     for (const look of LOOKS) {
@@ -487,7 +491,10 @@ test.describe('all looks', () => {
         const part: any = root.querySelector('[data-part]'), data = garden(), stop = mount(root), found: any[] = []; let ball: any;
         sphere.fill(part, data); sphere.wear(part, { ...look, frame(p: any, b: any, ...more: any[]) { ball = b; return look.frame(p, b, ...more); } });
         for (const id of [null, 'rose', 'garlic']) {
-          sphere.select(part, id); await new Promise(r => setTimeout(r, 120));
+          sphere.select(part, id);
+          // until the names are there and stand: the first picture of a cold browser comes late. When none come, the count below says so
+          const tags = () => [...part.querySelectorAll('[data-el="names"] > [data-id]')].map((n: any) => n.dataset.id + n.style.transform).join(); let was = '', same = 0;
+          for (const from = performance.now(); same < 5 && performance.now() - from < 5000;) { await new Promise(r => requestAnimationFrame(() => setTimeout(r, 25))); const now = tags(); same = now && now === was && (ball?.chosen ?? -1) === (id === null ? -1 : data.points.findIndex((p: any) => p.id === id)) ? same + 1 : 0; was = now; }
           const s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), bad: string[] = [], all = [...part.querySelectorAll('[data-el="names"] > [data-id]')].map((n: any) => ({ text: n.textContent, i: data.points.findIndex((p: any) => p.name === n.textContent), r: n.getBoundingClientRect() }));
           for (const [k, { text, i, r }] of all.entries()) {
             for (const o of all.slice(k + 1)) if (r.left < o.r.right && o.r.left < r.right && r.top < o.r.bottom && o.r.top < r.bottom) bad.push(`${text} and ${o.text}`);
