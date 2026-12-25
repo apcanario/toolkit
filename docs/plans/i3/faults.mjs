@@ -43,6 +43,12 @@ export const FAULTS = [
   { name: 'the keys go to the middle of a lane and not to its note', file: JS, from: "if (lane.dataset.at !== undefined) return placeOf(named(part, 'y'), lane.dataset.at);", to: '' },
   { name: 'the lane of the keys has no mark', file: JS, from: "lane.toggleAttribute('data-chosen', lane === on)", to: 'on' },
   { name: 'an axis is not a range', file: PAD, from: '<input data-el="y" type="range"', to: '<input data-el="y" type="number"' },
+  { name: 'after the way back nobody looks at the values', file: 'lib/core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'" },
+  { name: 'a pad that is taken out under a finger says nothing', file: JS, from: '|| !part.isConnected) id === KEYS', to: '&& part.isConnected) id === KEYS' },
+  { name: 'only the touch itself looks if the pad is there', file: JS, from: 'if (fingers.size) watch = requestAnimationFrame(gone);', to: '' },
+  { name: 'PageDown does nothing', file: JS, from: ' PageDown: [axis, -10],', to: '' },
+  { name: 'the space bar is no finger', file: JS, from: "if (!ways && e.key !== 'Enter' && e.key !== ' ') return;", to: "if (!ways && e.key !== 'Enter') return;" },
+  { name: 'after stop() the frames of a finger go on', file: JS, from: '!globalThis[ROOTS].has(part.getRootNode()) || ', to: '' },
 ];
 
 const run = n => new Promise(done => {

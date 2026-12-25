@@ -1591,12 +1591,15 @@ function mount(root = document) {
   const roots = globalThis[KEY] ??= new Set();
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
-  const off = new AbortController();
+  const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble: they are heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal: off.signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
   }
   sync(root);
+  // a reset, and the way back: the browser puts values in after it, and says no input
+  root.addEventListener('reset', ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
+  addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag

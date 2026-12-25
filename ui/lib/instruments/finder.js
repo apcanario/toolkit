@@ -1,6 +1,7 @@
 // What the glossary and the picture dictionary share: a list in sections, a search that knows no accents and no hyphens, a mark on what fits, and a strip with the name of each section, to jump there.
 // It has no colour and no word. The parts that use it: glossary, picture-dictionary.
 import { give, isOff, named, rove, set } from '../core.js';
+import { isPage, scroller, topOf, up } from './place.js';
 
 export const make = (tag, data = {}, ...inside) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(data)) if (v !== undefined && v !== null && v !== false) el.dataset[k] = v === true ? '' : v; el.append(...inside.filter(x => x || x === 0)); return el; };
 export const button = (data, ...inside) => { const b = make('button', data, ...inside); b.type = 'button'; return b; };
@@ -51,18 +52,11 @@ export function mark(el, text, words, name) {
 }
 
 // ---- what scrolls ----
-const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
-const page = () => document.scrollingElement, isPage = el => el === document.body || el === document.documentElement;
-export function scroller(el) {
-  for (let at = el; at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
-  return page();
-}
-const topOf = el => el.getBoundingClientRect().top;
 /** What scrolls the list: the list itself, in a place that has a height, also when all of it can be seen there; else a box round the part, or the page. */
 function boxOf(part) {
   const list = named(part, 'list'), last = [...list.children].findLast(x => !x.hidden);
   if (/auto|scroll/.test(getComputedStyle(list).overflowY) && list.clientHeight && (list.scrollHeight > list.clientHeight + 1 || last && list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom > parseFloat(getComputedStyle(list).paddingBottom) + 1)) return list;
-  return scroller(up(list));
+  return scroller(list);
 }
 /** The line on the screen from which a person reads the list: under the head, when the head stands over the list. */
 export function line(part) {
@@ -78,7 +72,7 @@ export function bring(part, el, gap = 0) { const box = boxOf(part), by = topOf(e
 export function reads(part, all) {
   const from = line(part), first = named(part, 'list').querySelector('[data-section]:not([hidden])');
   if (!first || topOf(first) >= from - 1) return null;
-  const box = boxOf(part), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
+  const box = boxOf(part), end = isPage(box) ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
   const one = seen.find(r => r.top >= from - 4) ?? seen[0];
   return one ? { id: one.id, gap: one.top - from } : null;
 }

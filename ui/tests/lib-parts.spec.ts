@@ -137,6 +137,17 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(back).toHaveAttribute('aria-disabled', 'true');
   });
 
+  test('pager: the space bar turns a page as Enter does, one time for each press, and the page behind it does not scroll', async ({ page }) => {
+    await open(page, 'pager', shadow);
+    const out = page.getByRole('group', { name: 'Page' }).locator('output'), next = page.getByRole('button', { name: 'Page after' }), back = page.getByRole('button', { name: 'Page before' });
+    await next.focus(); await page.keyboard.press('Space');
+    await expect(out).toHaveText('3 of 5'); await expect(next).toBeFocused();
+    await back.focus(); await page.keyboard.down('Space'); await page.keyboard.down('Space'); await page.keyboard.up('Space');
+    await expect(out).toHaveText('2 of 5'); await expect(back).toBeFocused();
+    expect(await said(page)).toEqual([{ at: 3 }, { at: 2 }]);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+
   test('pager: with no pages, and with no last page', async ({ page }) => {
     const pager = (attrs: string) => `<div data-part="pager" ${attrs}><button data-step="-1">p</button><output data-el="output">words</output><button data-step="1">n</button></div>`;
     await open(page, 'pager', shadow, { html: pager('data-count="0" data-text="{at} of {count}"') + pager('data-text="{at} of {count}"') + pager('data-at="4" data-text="day {at}"') });

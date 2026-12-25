@@ -19,6 +19,5 @@ define('checkbox', {
       if (e.target.matches(LEADER) && send(el, { on })) for (const box of others(el)) box.checked = on;
       if (!isControlled(el)) follow(el);
     },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, '[data-part="checkbox"]')) if (!isControlled(el)) follow(el); }); },
   },
 });

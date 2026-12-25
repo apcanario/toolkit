@@ -85,6 +85,8 @@ export const FAULTS = [
   { name: 'a word is markup', file: L, from: 'if (el.textContent !== text) el.textContent = text;', to: 'el.innerHTML = text;' },
   { name: 'an address goes in as a word', file: L, from: "if (!/^(aria-label", to: "if (false && !/^(aria-label" },
   { name: 'the languages have no voice of their own', file: L, from: 'b.lang = l.id;', to: ';' },
+  { name: 'a page that scrolls its body is not seen', file: at('place.js'), from: "getComputedStyle(root).overflowY === 'visible'", to: 'true', spec: 'lib-glossary.spec' },
+  { name: 'the same, for the small pictures', file: at('place.js'), from: "getComputedStyle(root).overflowY === 'visible'", to: 'true', spec: 'lib-pictures.spec' },
 ];
 
 /** The test file of a fault: its own word for it, or by its file. A fault of the search and the strip is looked for in both parts that have them. */

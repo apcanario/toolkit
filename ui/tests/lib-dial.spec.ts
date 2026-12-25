@@ -269,6 +269,21 @@ test('one that comes later works; one that goes away under a finger is let go; a
   expect(await told(page)).toEqual([]);
 });
 
+for (const form of [false, true]) test(`after going away and back the value, the words and the thumb agree${form ? ', in a form' : ''}: a dial, a number and a fader`, async ({ page }) => {
+  await open(page, form ? [DIAL, NUMBER, FADER].map(p => `<form>${p}</form>`) : [DIAL, NUMBER, FADER]);
+  await page.route('http://dial.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  const seen = () => page.locator('[data-part="dial"]').evaluateAll(all => all.map(part => { const input = part.querySelector<HTMLInputElement>('[data-el="input"]')!, [min, max] = [+(input.min || 0), +(input.max || 100)], out = part.querySelector('[data-el="value"]'); return { value: +input.value, place: +(min + +(part as HTMLElement).style.getPropertyValue('--at') * (max - min)).toFixed(1), said: parseFloat(input.getAttribute('aria-valuetext') ?? input.value), read: parseFloat(out?.textContent ?? input.value) }; }));
+  const values = [70, 120, 25], want = values.map(v => ({ value: v, place: v, said: v, read: v }));
+  for (const [i, v] of values.entries()) await page.locator('[data-part="dial"]').nth(i).locator('[data-el="input"]').evaluate((input: HTMLInputElement, v) => { input.focus(); input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); input.blur(); }, v);
+  expect(await seen()).toEqual(want);
+  await page.goto('http://dial.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(async () => (await seen()).map(s => s.value), 'the browser puts the values in again').toEqual(values);
+  await expect.poll(seen).toEqual(want);
+  // a key goes on from the value that is there
+  await page.locator('[data-el="input"]').first().focus(); await page.keyboard.press('ArrowUp');
+  expect((await seen())[0]).toEqual({ value: 71, place: 71, said: 71, read: 71 });
+});
+
 test.describe('touch', () => {
   test.use({ hasTouch: true });
   test('two fingers on two controls, each has its own; a second finger on one is not heard', async ({ page }) => {
@@ -382,6 +397,32 @@ test('the meter: a screen reader finds the level when it looks; it is written on
   expect(await page.evaluate(() => (window as any).written)).toBeLessThanOrEqual(8);
   expect((await meter(page)).text).toMatch(/^\d+ dB$/);
   expect(await page.locator('[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"]').count()).toBe(0);
+});
+test('the meter: a pulse between two notes is told with its peak and the words of its peak, and silence comes with the note after it', async ({ page }) => {
+  await open(page, [METER]);
+  // the frames are those of the test, 20 ms from one to the next: a busy machine changes nothing
+  await page.evaluate(() => {
+    const w = window as any, wait: FrameRequestCallback[] = []; let now = 0;
+    w.requestAnimationFrame = (f: FrameRequestCallback) => wait.push(f);
+    Object.assign(w, { notes: [], wait, run: (ms: number) => { now ||= performance.now(); for (const end = now + ms; now < end;) { now += 20; for (const f of wait.splice(0)) f(now); const m = w.m, note = [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]; if (note.join() !== w.notes.at(-1)?.slice(0, 2).join()) w.notes.push([...note, now]); } } });
+    w.pulse = (v: number, words: string) => { w.level(w.m, v, words); w.level(w.m, 0, 'silence'); w.run(20); };
+  });
+  const [first, low, asked, back] = await page.evaluate(() => {
+    const w = window as any, m = w.m = document.querySelector('[data-part="meter"]')!, notes = () => w.notes.splice(0), box = m.parentNode!;
+    w.pulse(0.4, '-8 dB'); w.run(300); w.pulse(0.9, '-1 dB'); w.run(100); w.pulse(0.2, '-14 dB'); w.run(5000);
+    const first = notes();
+    // a last pulse so low that its mark is gone before the next note: silence is told all the same
+    w.pulse(0.5, '-6 dB'); w.run(850); w.pulse(0.02, '-34 dB'); w.run(5000);
+    const low = notes(), open = w.wait.length;
+    // one that is taken out before the note of its silence, and comes back
+    w.pulse(0.9, '-1 dB'); w.run(100); m.remove(); w.run(100); box.append(m);
+    return [first, low, open, [m.getAttribute('aria-valuenow'), m.getAttribute('aria-valuetext')]];
+  }) as [[string, string, number][], [string, string, number][], number, string[]];
+  expect(first.map(n => n.slice(0, 2))).toEqual([['40', '-8 dB'], ['90', '-1 dB'], ['0', 'silence']]);
+  for (const [i, n] of first.slice(1).entries()) expect(n[2] - first[i][2], 'a second from note to note').toBeGreaterThan(1000);
+  expect(low.map(n => n[0])).toEqual(['50', '2', '0']);
+  expect(asked, 'at rest there are no frames').toBe(0);
+  expect(back, 'it does not come back with an old level').toEqual(['0', 'silence']);
 });
 test('the meter: 60 numbers in a second through level() cost no layout', async ({ page, browserName }) => {
   await open(page, [FADER, METER]);

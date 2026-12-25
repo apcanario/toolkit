@@ -166,6 +166,21 @@ test('names: a row, a step and its state; a name of the app stays, and a new nam
   await expect(page.getByRole('status').nth(1)).toHaveText('BassNext bar');
   await expect(page.getByRole('status').nth(1)).toHaveAttribute('aria-atomic', 'true');
 });
+test('the queued switch with keys: Tab goes from switch to switch as they stand, and Enter makes one wait and takes it back', async ({ page, browserName }) => {
+  await open(page, [SWITCH.replace(/ data-waiting="\w+"/g, '')]);
+  const names = ['Drums', 'Bass', 'Keys', 'Voice'], on = () => page.evaluate(() => { const at = document.activeElement!; return at.getAttribute('role') === 'switch' ? at.closest('[data-el="channel"]')!.querySelector('[data-el="label"]')!.textContent : ''; });
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab', seen: unknown[] = []; // Safari goes to buttons with Alt
+  for (const _ of names) { await page.keyboard.press(tab); seen.push(await on()); }
+  expect(seen).toEqual(names);
+  await page.keyboard.press(`Shift+${tab}`);
+  expect(await on()).toBe('Keys');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-el="channel"]').nth(2)).toHaveAttribute('data-waiting', 'on');
+  expect(await on(), 'the focus stays').toBe('Keys');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-waiting]')).toHaveCount(0);
+  expect((await told(page)).map(t => [t.value, t.phase, t.on].join(' '))).toEqual(['Keys wait true', 'Keys back false']);
+});
 test('a click with no touch before it, as a screen reader sends it, turns a step and a switch', async ({ page }) => {
   await open(page, [GRID, SWITCH]);
   await page.getByRole('button', { name: 'Kick, step 3' }).evaluate((b: HTMLElement) => b.click());

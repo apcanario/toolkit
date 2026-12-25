@@ -28,7 +28,7 @@ async function open(page: Page, html = read(PAD), shadow = false) {
       const host = document.getElementById('host'), root = host.shadowRoot ?? document; Object.assign(window, { pads, root, box: host.shadowRoot ?? host, told: [], times: [], own: [] });
       let task = null; for (const type of ['pointerdown', 'pointermove', 'pointerup', 'keydown', 'keyup']) addEventListener(type, e => { task = e; e.heard = performance.now(); const c = new MessageChannel(); c.port1.onmessage = () => { if (task === e) task = null; }; c.port2.postMessage(0); }, true);
       root.addEventListener('partchange', e => { const { item, ...rest } = e.detail; told.push({ ...rest, same: !!task }); if (task) { const now = performance.now(); times.push(now - task.timeStamp); own.push(now - task.heard); } });
-      mount(root); window.ready = true;</script></html>` });
+      window.stop = mount(root); window.ready = true;</script></html>` });
   });
   await page.goto('http://pad.test/page.html');
   await page.waitForFunction(() => (window as any).ready);
@@ -146,6 +146,28 @@ test('a key that is held has the note until it goes up, also when Control and an
   expect((await state(page)).held, 'after the 400 ms that a change of a screen reader holds the pad').toBe(true);
   await page.keyboard.up('Enter');
   expect((await state(page)).held).toBe(false);
+});
+
+test('PageDown goes ten steps down on the axis that has the focus, or three lanes; the space bar is a finger as long as it is down', async ({ page }) => {
+  await open(page, read(PAD));
+  const values = async () => (await state(page)).values;
+  await page.locator('[data-el="x"]').focus(); await page.keyboard.press('PageDown');
+  expect(await values()).toEqual([60, 20]);
+  await page.locator('[data-el="y"]').focus(); await page.keyboard.press('PageDown');
+  expect(await values()).toEqual([60, 10]);
+  await page.keyboard.press('PageDown'); await page.keyboard.press('PageDown');
+  expect(await values(), 'and not below the foot').toEqual([60, 0]);
+  await clear(page);
+  await page.keyboard.down('Space'); await page.keyboard.down('Space');
+  expect((await state(page)).held).toBe(true);
+  await page.keyboard.up('Space');
+  expect((await state(page)).held).toBe(false);
+  expect(await lines(page)).toEqual(['down 0: 60 0', 'up 0: 60 0']);
+  expect(await page.evaluate(() => scrollY), 'the page stays').toBe(0);
+  await open(page, read(LANES));
+  await page.locator('[data-el="y"]').focus();
+  for (const key of ['End', 'PageDown']) await page.keyboard.press(key);
+  expect((await told(page)).filter(t => t.phase === 'down').map(t => t.lane)).toEqual(['74', '69']);
 });
 
 test('keys go from lane to lane, and say the name of the lane', async ({ page }) => {
@@ -285,6 +307,45 @@ test('a pad that comes later plays; one that goes away under a finger says that 
   expect(await page.evaluate(() => (window as any).last)).toEqual(['up']);
 });
 
+for (const how of ['the pad', 'a box round it', 'the host of its shadow root'] as const) test.describe(`${how} leaves the page under a finger`, () => {
+  test.use({ hasTouch: true });
+  test('"up" comes with no further move, one time, for each finger and for a key that is held; also when it goes in the task of the touch', async ({ page }) => {
+    const fresh = async () => {
+      await open(page, `<div id="round">${several(3)}</div>`, how === 'the host of its shadow root');
+      await page.evaluate(how => { const w = window as any, part = w.root.querySelector('[data-part]'); Object.assign(w, { last: [], part, leave: () => (how === 'the pad' ? part : how === 'a box round it' ? part.parentNode : w.root.host).remove() }); part.addEventListener('partchange', (e: any) => w.last.push(`${e.detail.phase} ${e.detail.finger} ${e.detail.by}`)); }, how);
+      return hand(page);
+    };
+    const last = () => page.evaluate(() => [...(window as any).last] as string[]), rest = () => page.evaluate(() => { const { pads, part } = window as any; return [pads.fingersOf(part).length, part.hasAttribute('data-down')]; });
+    const touch = await fresh();
+    await page.locator('[data-el="x"]').focus(); await page.keyboard.down('Enter');
+    await touch.down(1, at(0.3, 0.4)); await touch.down(2, at(0.7, 0.4));
+    expect(await last()).toEqual(['down 0 key', 'down 1 hand', 'down 2 hand']);
+    await page.evaluate(async () => { const w = window as any; for (let n = 0; n < 3; n++) await new Promise(requestAnimationFrame); w.last.length = 0; w.leave(); }); // not in the frame after the touch: later
+    await expect.poll(async () => (await last()).sort(), 'the fingers are still on the glass').toEqual(['up 0 key', 'up 1 hand', 'up 2 hand']);
+    expect(await rest()).toEqual([0, false]);
+    await touch.up(1); await touch.up(2); await page.keyboard.up('Enter');
+    await page.waitForTimeout(80);
+    expect((await last()).length, 'one time').toBe(3);
+    const next = await fresh();
+    await page.evaluate(() => { const w = window as any; w.part.addEventListener('partchange', () => w.leave(), { once: true }); });
+    await next.down(1, at(0.3, 0.4));
+    await expect.poll(last, 'the touch itself takes the pad away').toEqual(['down 0 hand', 'up 0 hand']);
+    expect(await rest()).toEqual([0, false]);
+  });
+});
+
+test('stop() of mount under a finger: the finger is up, and no frame runs after it', async ({ page }) => {
+  await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window), w = window as any; w.frames = 0; w.requestAnimationFrame = (f: FrameRequestCallback) => { w.frames++; return raf(f); }; });
+  await open(page);
+  await page.mouse.move(at(0.3, 0.4).x, at(0.3, 0.4).y); await page.mouse.down();
+  await page.evaluate(() => (window as any).stop());
+  await expect.poll(() => lines(page)).toEqual(['down 0: 30 40', 'up 0: 30 40']);
+  await page.mouse.up(); await page.waitForTimeout(80);
+  const frames = () => page.evaluate(() => (window as any).frames), rest = await frames();
+  await page.waitForTimeout(150);
+  expect(await frames()).toBe(rest);
+});
+
 test('off, refused, and drawn by the app', async ({ page }) => {
   await open(page);
   const tap = async (x: number, y: number) => { await page.mouse.move(at(x, y).x, at(x, y).y); await page.mouse.down(); };
@@ -350,6 +411,17 @@ test('a form that is reset gives the pad its first values; a value that the app 
   expect((await state(page)).part).toEqual([0.3, 0.3]);
   await page.evaluate(() => document.querySelector('form')!.reset());
   await expect.poll(async () => (await state(page)).part).toEqual([0.7, 0.2]);
+  await page.mouse.click(at(0.3, 0.3).x, at(0.3, 0.3).y);
+  await page.evaluate(() => document.querySelector('form')!.reset());
+  await expect.poll(async () => (await state(page)).part, 'a second time').toEqual([0.7, 0.2]);
+});
+
+test('after going away and back the values, the words and the place of the pad agree', async ({ page }) => {
+  await open(page);
+  await page.route('http://pad.test/other.html', r => r.fulfill({ contentType: 'text/html', body: '<title>other</title>' })); // the last route is asked first
+  await page.mouse.click(at(0.3, 0.4).x, at(0.3, 0.4).y);
+  await page.goto('http://pad.test/other.html'); await page.goBack(); await page.waitForFunction(() => (window as any).ready);
+  await expect.poll(() => state(page)).toMatchObject({ values: [30, 40], part: [0.3, 0.4] });
 });
 
 // ---- the page of all looks ----

@@ -93,6 +93,9 @@ let hand = null, key = null; // what the last press began on: null when nobody p
 let lifted = -Infinity; // ms: when a finger went up. Some browsers send the press of a mouse right after it, where the finger was: that is no new press
 /** A control by what it is and by its row, so the same one that was drawn anew is the same. */
 const controlOf = target => { const button = target.closest?.(BUTTON); return button ? `${button.dataset.el} ${rowOf(button)?.dataset.value ?? ''}` : ''; };
+// A key can go up outside the root of the part, or in another window, which says nothing here: so the window is heard, and its loss of the focus ends the press too.
+globalThis.addEventListener?.('keyup', e => { if (['Enter', ' ', 'Meta'].includes(e.key)) setTimeout(() => { key = null; }); }, true); // the click of the space bar comes after this. A Mac says only the way up of Cmd, not that of a key with it
+globalThis.addEventListener?.('blur', () => { key = null; });
 
 define(PART, {
   sync(part) {
@@ -103,9 +106,8 @@ define(PART, {
     change(e) { const part = partOf(e, PART); if (part && e.target.matches(NAME)) rename(part, e.target); },
     pointerdown(e) { if (e.pointerType === 'mouse' && e.timeStamp - lifted < 50) return; hand = controlOf(e.target); key = null; },
     pointerup(e) { if (e.pointerType === 'touch') lifted = e.timeStamp; },
-    keyup(e) { if (e.key === 'Enter' || e.key === ' ') setTimeout(() => { key = null; }); }, // the click of the space bar comes after this
     keydown(e) {
-      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) key = controlOf(e.target);
+      if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) key = controlOf(e.target); else key ??= ''; } // held since before the window had the focus: it began on nothing here
       const part = partOf(e, PART);
       if (!part || e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
       if (e.target.matches('[data-el="field"]')) { e.preventDefault(); add(part); }

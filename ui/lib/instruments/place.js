@@ -1,7 +1,7 @@
 // The place under a finger. Something opens or closes, and what the finger is on stays where it is: hold(). An address that names a thing opens it: address(). A page that is printed shows all that folds: printed().
-// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder.
-const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
-const isPage = box => box === document.scrollingElement;
+// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder; and what scrolls round a list, for finder.js.
+export const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
+export const isPage = box => box === document.scrollingElement;
 /** What scrolls round an element, also outside its shadow root; the page when nothing else does. */
 export function scroller(el) {
   const root = document.documentElement;
@@ -12,7 +12,7 @@ export function scroller(el) {
   }
   return document.scrollingElement;
 }
-const topOf = el => el.getBoundingClientRect().top;
+export const topOf = el => el.getBoundingClientRect().top;
 // a browser cuts a scroll place to a dot of the screen, and would be off by almost one: the nearest dot is off by half of one
 const whole = px => Math.round(px * devicePixelRatio) / devicePixelRatio;
 
