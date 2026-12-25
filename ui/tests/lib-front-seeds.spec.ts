@@ -24,6 +24,8 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
   // the six together have more than 25 too; a sixth with the ball and the lines of light has two
   expect(words.length).toBeGreaterThan(part === 'board' ? 25 : 1);
   expect(words.filter(w => w.y < 0 || w.y + w.h > page.viewportSize()!.height), 'all are in the picture').toEqual([]);
+  // each tile is dressed when it comes into view, in its own time: the first picture is one that stands still
+  let was = Buffer.alloc(0); await expect.poll(async () => { const now = await page.screenshot(), same = now.equals(was); was = now; return same; }, { intervals: [400], timeout: 15_000 }).toBe(true);
   let first: string | null = null; const found = new Set<string>();
   for (let i = 1; i <= 200; i++) {
     // only what is in the picture gets the seed: the others would be drawn 200 times for nobody
