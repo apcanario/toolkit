@@ -4,12 +4,17 @@ What is new for a person who uses the library, the newest version first. The for
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
 ### Added
 
 - **[Make your kit](docs/make-your-kit.html),** a page of the documentation: take one of the {{looks}} looks, change its colours, corners, lines, spaces and typeface, put effects on it, and download it with the parts that you choose. All of it happens in your browser. With no effect a kit has the rules of the look, one for one.
 
 ### Changed
 
+- **The parts are in eight groups by what a person does with them,** in the documentation and in each contract: Actions, Inputs and selection, Navigation, Layout and overlays, Lists and data, Feedback and status, Reading and media, Music. No file moved, and no name of a part changed. The field `group` of a contract has a new value; if a program of yours reads `"group": "form"`, read `"tile": "form"` now.
+- The board of all parts in all looks (`ui/gallery/`) has the same eight groups.
+- `sphere-swap` gives its balls their places one frame after a new size. In the same call, Safari could report an error of the page.
 - The page Install says to get `take.py` of the new version first when you update. The one of 0.1.0 does not bring `front.js` of the look `rstr`.
 
 ## [0.2.0] - 2026-12-25
