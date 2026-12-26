@@ -17,6 +17,7 @@ What stands between this version and version 1.
 - When a drawer stands in a shadow root over open tiles, and the focus is outside the drawer, Escape closes the tile and not the drawer. This was read in the code and not tried.
 - An open drawer with `data-behind` that is taken out of the page leaves the page behind it dead. Call its `shut()` first.
 - In Safari before 26.2 the line under a word is not drawn in most looks. This is what the data of MDN says. It was not tried.
+- Safari's engine says "ResizeObserver loop completed with undelivered notifications" now and then, when the page shows the sphere in all looks at once. The cause is not known, and nothing wrong was seen on the screen.
 - A change of look with the sphere, the radar or the thread in view takes about 0.2 seconds on a slow phone. It should be less.
 - The typeface files of `eightbit` and `tube` carry a mark that says "for viewing and printing only". The mark is wrong: their licence is MIT. It comes from the tool that wrote the files.
 
