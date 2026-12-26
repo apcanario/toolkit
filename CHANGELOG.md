@@ -7,6 +7,7 @@
 - **A seed of five letters** gives the same kit each time, and the address holds the whole kit. The same from the command line: `node ui/make/make.mjs`.
 - **It is a page of the documentation,** and `ui/product/build.py` takes it into armory with the rest; `docs/.nojekyll` too. `faults()` of `ui/docs/check.py` takes `taken={repo, tag}` for the documentation of a version.
 - **Install** says: for an update get `take.py` of the new version first.
+- **The switchboard changes its look sooner again:** a tile far out of view waits until it comes near or until no other change comes, 300 ms, as the group "Form" did before the step DS-GROUPS. A test holds it.
 - No part, look, token or picture is different.
 
 ## 2026-12-25 — Step DS-GROUPS: the parts by what a person does with them (no version)

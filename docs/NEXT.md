@@ -6,7 +6,8 @@
 - What a drawing cannot carry, or is not good on it: `LOOKS` in `ui/make/kit.js` (`no`). There is no control for it.
 - Open, in `take.py`: with a part of `extra.css` and `dial` in one call, `.box` of the starter breaks the number. The page keeps them apart (`PLAIN` in `build.py`).
 - Open: a kit has the 42 parts that the starter draws. The other instruments of the looks (sphere, thread, cards and more) need data of an app to show anything.
-- Not seen: WebKit, Firefox, a real phone, a download from a page in a frame.
+- The switchboard: a far tile waits 300 ms for its look (`late` in `ui/gallery/board.js`). A test that reads a far tile calls `allDressed()` of `ui/tests/drawn.ts` first.
+- Not seen: Firefox, a real phone, a screen reader, a download from a page in a frame.
 
 **The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. No tag, no release.
 - Works: the build (3 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).

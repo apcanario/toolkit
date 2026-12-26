@@ -104,26 +104,28 @@ test('a wide screen: the tiles have one width, and a control does not grow with 
   }
 });
 
-test('every control shows the focus, and the controls of the page show a hover', async ({ page }) => {
+for (const look of LOOKS) test(`${look}: every control shows the focus`, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}`);
-    for (const inside of ['', 'toast', 'dialog']) {
-      if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens="sheet"]').click();
-      const at = page.locator(inside === 'dialog' ? 'dialog[open] :is(button, input)' : inside ? '#grid [data-cell="toast"] [data-el="note"] button' : '#grid [data-item]:not([data-board-plain]) > [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
-      await drawnAfter(page, 400);
-      // a note or a sheet can open by growing: its controls have their size when it is at rest, and a busy browser begins late
-      if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-cell="toast"] [data-el="note"]' : 'dialog[open]').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
-      await page.keyboard.press('Shift'); // the last input is the keyboard, so focus() shows the mark
-      expect(await at.count()).toBeGreaterThan(1);
-      for (const el of await at.all()) {
-        const said = await el.evaluate((e: HTMLInputElement) => { e.focus(); const r = e.getBoundingClientRect(), s = getComputedStyle(e); return { off: e.disabled, own: s.outlineStyle, w: r.width, h: r.height, name: e.id || e.textContent || e.ariaLabel }; });
-        expect(Math.min(said.w, said.h), `${look} ${said.name}`).toBeGreaterThanOrEqual(44);
-        // the esc slider has its mark on the thumb, which the browser does not tell: the shot below holds it
-        if (!said.off && !(look === 'esc' && said.name === 'level')) expect(said.own, `${look} ${said.name}`).toBe('solid');
-      }
+  await page.goto(`${FILE}?theme=${look}`);
+  for (const inside of ['', 'toast', 'dialog']) {
+    if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens="sheet"]').click();
+    const at = page.locator(inside === 'dialog' ? 'dialog[open] :is(button, input)' : inside ? '#grid [data-cell="toast"] [data-el="note"] button' : '#grid [data-item]:not([data-board-plain]) > [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
+    await drawnAfter(page, 400);
+    // a note or a sheet can open by growing: its controls have their size when it is at rest, and a busy browser begins late
+    if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-cell="toast"] [data-el="note"]' : 'dialog[open]').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
+    await page.keyboard.press('Shift'); // the last input is the keyboard, so focus() shows the mark
+    expect(await at.count()).toBeGreaterThan(1);
+    for (const el of await at.all()) {
+      const said = await el.evaluate((e: HTMLInputElement) => { e.focus(); const r = e.getBoundingClientRect(), s = getComputedStyle(e); return { off: e.disabled, own: s.outlineStyle, w: r.width, h: r.height, name: e.id || e.textContent || e.ariaLabel }; });
+      expect(Math.min(said.w, said.h), `${look} ${said.name}`).toBeGreaterThanOrEqual(44);
+      // the esc slider has its mark on the thumb, which the browser does not tell: the shot below holds it
+      if (!said.off && !(look === 'esc' && said.name === 'level')) expect(said.own, `${look} ${said.name}`).toBe('solid');
     }
   }
+});
+
+test('the esc slider shows the focus on its thumb, and the controls of the page show a hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${FILE}?theme=esc`);
   const range = page.locator('#grid #level'), rest = await range.screenshot();
   await range.focus();

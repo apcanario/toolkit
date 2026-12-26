@@ -149,13 +149,37 @@ export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...she
 export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;
 const scripts = new WeakMap(); // root -> what stops the script of the look in it
+// The board with all parts in one root: a change of look dresses the tiles that a person sees. The others cost as much again, so they wait until no other change comes, or until they
+// come near; till then the browser leaves out what is in them (as in board_instruments.js). Not a tile with the focus, or with something open: it is dressed at once
+const far = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
+function overtake(list) {
+  if (!list.length) return;
+  atOnce(grid);
+  for (const one of list) { late.delete(one); dress(one, now.theme); one.cell.style.contentVisibility = ''; }
+  scripts.get(grid)?.();
+  scripts.set(grid, starts(grid, now.theme));
+}
+if (whole) {
+  // a tile that the look of now does not draw has no box: it is not far, for the next look can put it in view
+  const seen = new IntersectionObserver(list => {
+    for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) far.delete(target); else far.add(target);
+    overtake([...late].filter(one => !far.has(one.cell.parentElement)));
+  }, { rootMargin: '10% 0px' });
+  for (const { cell } of cells) seen.observe(cell.parentElement);
+}
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name, form) {
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
   root.adoptedStyleSheets = [...sheets(name, form), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   scripts.get(root)?.();
-  for (const one of cells) { const has = draws(name, one.part); if (whole && root === grid) one.cell.parentElement.style.display = has ? '' : 'none'; if (has) dress(one, name); }
+  const all = whole && root === grid;
+  if (all) late.clear();
+  for (const one of cells) {
+    const { cell, part } = one, has = draws(name, part), wait = all && has && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
+    if (all) { cell.parentElement.style.display = has ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : ''; }
+    if (wait) late.add(one); else if (has) dress(one, name);
+  }
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
@@ -208,6 +232,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   // what is under the grid costs as much as half a swap, so it waits until no other swap comes
   clearTimeout(rest);
   rest = setTimeout(() => {
+    overtake([...late]);
     const under = document.getElementById('under');
     if (under && front.under && below !== theme) { under.innerHTML = front.under; below = theme; }
   }, PAUSE);
