@@ -178,7 +178,8 @@ def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) ->
     if not hasattr(site, "TITLE"):
         stop("ui/docs/build.py has no TITLE: the pages would have another name than the library")
     site.TITLE = words["name"]
-    site.write_site(src / "ui", out, found=True, commit=commit)
+    site.write_site(src / "ui", out, found=True, commit=commit, taken={"repo": words["repo"], "tag": words["tag"]})
+    (out / ".nojekyll").write_text("", "utf-8")          # GitHub Pages gives the files as they are, and does not run Jekyll over them
 
 
 def access(data: dict) -> str:
@@ -283,7 +284,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         there = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
         places = there | {"/".join(n.split("/")[:i]) for n in there for i in range(1, n.count("/") + 1)}
         for file in sorted([*(tree / "docs").rglob("*"), *(tree / "design").rglob("*.md")]):
-            if file.is_file() and file.suffix in TEXT and "try/lib" not in file.as_posix():
+            if file.is_file() and file.suffix in TEXT and "try/lib" not in file.as_posix() and "docs/make/" not in file.as_posix():         # the files of a kit are those of the library, byte for byte
                 file.write_text(readdressed(file.read_text("utf-8"), file.relative_to(tree).as_posix(), places, name, repo, version), "utf-8")
 
         # the list for take.py, in the form of ui/files.py, over the files as they are here

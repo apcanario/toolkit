@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { APPS, CONCEPTS, COUNT, LOOKS, PARTS, SHOWN } from './looks';
-import { drawnAfter } from './drawn';
+import { allDressed, drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const RECORDS = JSON.parse(readFileSync(new URL('../gallery/records.json', import.meta.url), 'utf8'));
@@ -197,6 +197,7 @@ test('the build dresses the grid as the browser does', async ({ browser, page })
   for (const look of LOOKS) {
     await still.goto(`${SITE}${look}/`);
     await theme(page, look).click();
+    await allDressed(page);
     expect(await dress(still), look).toEqual(await dress(page));
   }
   await plain.close();

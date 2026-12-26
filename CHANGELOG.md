@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25 — Step LOOK-GEN: make your kit (no version)
+- **New page, `python3 ui/make/build.py`:** a person starts from the real drawing of any of the 15 looks or from the starter, changes colour, ground, contrast, corner, line, space, size and typeface as far as that drawing can carry it, and takes a zip: parts with their lock, the look, typefaces and drawings of others with their licences, a page that opens from the disk, a page to begin one's own, a DESIGN.md. One file, no request, no account.
+- **Effects for every look:** depth, six shadows, the light, thickness, tilt, perspective, five surfaces, two colours, an edge that glows, how it moves. All in the `look.css` of the kit; only the tilt has a small script.
+- **No kit that cannot be read:** a colour turns its hue and holds its luminance, and an effect goes under the words. Measured in pixels.
+- **A seed of five letters** gives the same kit each time, and the address holds the whole kit. The same from the command line: `node ui/make/make.mjs`.
+- **It is a page of the documentation,** and `ui/product/build.py` takes it into armory with the rest; `docs/.nojekyll` too. `faults()` of `ui/docs/check.py` takes `taken={repo, tag}` for the documentation of a version.
+- **Install** says: for an update get `take.py` of the new version first.
+- **The switchboard changes its look sooner again:** a tile far out of view waits until it comes near or until no other change comes, 300 ms, as the group "Form" did before the step DS-GROUPS. A test holds it.
+- No part, look, token or picture is different.
+
 ## 2026-12-25 — Step DS-GROUPS: the parts by what a person does with them (no version)
 From two groups by folder, "Instruments" and "Standard parts", to eight by purpose. Why these: `docs/plans/ds-groups/README.md`. No look of a part is different, and the behaviour of one: the sphere swap gives its balls their places one frame after a new size, for WebKit called it an error of the page ("ResizeObserver loop").
 - **Eight groups:** Actions, Inputs and selection, Navigation, Layout and overlays, Lists and data, Feedback and status, Reading and media, Music. The dial with its fader and its number stands beside the slider, the meter with the status, and Music has only what one plays.

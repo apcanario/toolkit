@@ -2,7 +2,7 @@
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
 import { FORM as TILES, LOOKS, MODES } from './looks';
-import { drawnAfter } from './drawn';
+import { allDressed, drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
@@ -23,6 +23,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
     await theme(page, look).evaluate((e: HTMLElement) => e.click());
     if (await page.locator('html').getAttribute('data-mode') !== mode) await page.locator('#mode').evaluate((e: HTMLElement) => e.click());
     await expect(page.locator('#grid')).toHaveAttribute('data-mode', mode);
+    await allDressed(page);
     const m = await page.locator('#grid').evaluate(host => {
       const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }, bad: string[] = [];
       for (const cell of root.querySelectorAll('[data-board-plain] > [data-cell]')) {
@@ -68,6 +69,30 @@ test('the states are native, and a screen reader hears them', async ({ page }) =
   await expect(error).toBeHidden();
   await mail.blur();
   await expect(error).toBeVisible();
+});
+
+test('out of view a tile waits: a change of look dresses it when it comes near, or when no other change comes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(FILE);
+  await drawnAfter(page, 100);
+  const own = await dress(page);
+  // the change, what the far tile is directly after it, and what it is when it comes near before the pause is over
+  const swap = (look: string, near: boolean) => page.evaluate(async ([look, near]) => {
+    const grid = document.getElementById('grid')!.shadowRoot!, tile = grid.querySelector('[data-item="text-field"]')!, say = () => [tile.querySelector('[data-el="input"]')!.className, tile.querySelector<HTMLElement>('[data-cell]')!.style.contentVisibility];
+    document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
+    const first = say(), from = performance.now();
+    if (near) tile.scrollIntoView();
+    while (say()[1] && performance.now() - from < 5000) await new Promise(requestAnimationFrame);
+    return { first, then: say(), seen: near || tile.getBoundingClientRect().top > innerHeight };
+  }, [look, near] as const);
+  const rest = await swap(LOOKS[1], false);
+  expect(rest.seen, 'it is out of view').toBe(true);
+  expect(rest.first, 'far below: it waits, and nobody sees the look before').toEqual([own, 'hidden']);
+  expect(rest.then[0], 'no other change came').not.toBe(own);
+  expect(rest.then[1]).toBe('');
+  const came = await swap(LOOKS[0], true);
+  expect(came.first).toEqual([rest.then[0], 'hidden']);
+  expect(came.then, 'it came near').toEqual([own, '']);
 });
 
 test('a change of look keeps what a person typed, the focus and the caret; a field that nobody sees is dressed too', async ({ page }) => {

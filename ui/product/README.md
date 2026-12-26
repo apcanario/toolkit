@@ -122,6 +122,7 @@ Open `http://localhost:8001`. Each part has a page: it is live in each look, and
 |---|---|
 | find the right part for a need | [Which part do I need?](docs/which.md) |
 | know more about how to install: Vite, TypeScript, React, Preact, an update, a check | [Install](docs/install.md) |
+| change a look and download it | `docs/make-your-kit.html`: colours, corners, typeface, effects, and a zip that works |
 | draw a look of your own | [Make a look](docs/make-a-look.md). It begins with `ui/concepts/starter/` |
 | give the library to a coding agent | [SKILL.md](docs/SKILL.md), [llms.txt](docs/llms.txt) |
 | give an agent the colours, sizes and rules of one look | `design/md/`, one `DESIGN.md` for each look: copy it to the first folder of your project |

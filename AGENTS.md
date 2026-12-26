@@ -20,6 +20,7 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `tokens/` — Design Tokens 2025.10 schema, extractor and builder (step G1)
 - `ui/` — component kit: components, token contract, token files, gallery (step G6)
 - `ui/product/` — the library as a folder for strangers: its name, version, changelog, backlog and public texts, and the command that builds the folder (step DS-5)
+- `ui/make/` — the page "Make your kit": a person changes the look of the parts and takes a zip that works (step LOOK-GEN)
 - `engines/` — small modules with no look that apps take by copy: the rules, the check, the engines (step EN)
 - `design/` — three drawn directions of a look, the lock of one, and the drift checks (steps P9, S11); `design/md/`: each look as a DESIGN.md, made by `make.py`
 - `lean/` — lean code report and budgets (step H1)

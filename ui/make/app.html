@@ -1,0 +1,71 @@
+<div class="maker" data-show="light">
+<header id="k-head"><h1>Make your kit</h1><p id="k-seed" hidden></p><button type="button" id="k-undo" data-part="button" disabled>Undo</button></header>
+
+<section id="k-stage" aria-label="The parts in your look" tabindex="-1">
+<div id="k-turn" data-part="choice" aria-label="Show"><button type="button" data-el="item" value="light" aria-checked="true">Light</button><button type="button" data-el="item" value="dark">Dark</button></div>
+<section data-of="light" aria-label="Light"><h2 class="cap">Light</h2><div class="host"></div></section>
+<section data-of="dark" aria-label="Dark"><h2 class="cap">Dark</h2><div class="host"></div></section>
+</section>
+
+<section id="k-desk" aria-label="Change the look" tabindex="-1">
+<div data-part="tabs" data-el="tabs" aria-label="What to change">
+<button type="button" data-el="tab" value="look" aria-controls="p-look" aria-selected="true">Look</button>
+<button type="button" data-el="tab" value="colour" aria-controls="p-colour">Colour</button>
+<button type="button" data-el="tab" value="shape" aria-controls="p-shape">Shape</button>
+<button type="button" data-el="tab" value="effects" aria-controls="p-effects">Effects</button>
+</div>
+<div class="panels">
+<div data-el="panel" id="p-look">
+<div class="ask-one"><span id="n-start">Start from</span><div data-part="choice" id="k-start" aria-labelledby="n-start"></div><p id="k-line"></p></div>
+<div class="with"><button type="button" class="plain" id="k-again">Back to the look as drawn</button><button type="button" class="plain" data-link>Copy the address of this kit</button></div>
+<form id="k-open" class="ask-one"><label for="k-text">Or open a seed or the address of a kit</label><div class="with"><input id="k-text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="k7f3q"><button type="submit" class="plain">Open</button></div></form>
+</div>
+<div data-el="panel" id="p-colour" hidden>
+<div class="ask-one"><label for="k-main">Main colour</label><div class="with"><input id="k-main" data-colour="main" type="color"><input id="k-hex" type="text" aria-label="Main colour as a number" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+<div data-pick="turn" data-name="The other colours" data-words="Turn with it|Stay"></div>
+<div data-pick="lead" data-name="First button" data-words="As the words|Main colour"></div>
+<div data-range="ground" data-name="Ground" data-ends="Cool|Warm"></div>
+<div data-range="contrast" data-name="Contrast" data-ends="As drawn|Strong"></div>
+</div>
+<div data-el="panel" id="p-shape" hidden>
+<div data-range="corner" data-name="Corner" data-ends="Square|Round"></div>
+<div data-pick="knob" data-name="Switches and knobs" data-words="Round|As the corner"></div>
+<div data-range="line" data-name="Line" data-ends="Thin|Thick"></div>
+<div data-range="space" data-name="Space" data-ends="Close|Wide"></div>
+<div data-range="size" data-name="Size" data-ends="As drawn|Larger"></div>
+<div data-pick="title" data-name="Titles"></div>
+<div data-pick="face" data-name="Typeface"></div>
+</div>
+<div data-el="panel" id="p-effects" hidden>
+<div data-pick="depth" data-name="Depth"></div>
+<div data-range="height" data-name="How high" data-ends="A little|A lot" data-if="depth"></div>
+<div data-pick="shadow" data-name="Shadow"></div>
+<div data-range="strength" data-name="How strong" data-ends="Weak|Strong" data-if="shadow"></div>
+<div data-wheel="light" data-name="The light comes from" data-if="depth shadow"></div>
+<div data-range="thick" data-name="Thickness" data-ends="Flat|Thick"></div>
+<div data-range="tilt" data-name="Tilt under a finger" data-ends="None|A lot"></div>
+<div data-range="lean" data-name="Perspective" data-ends="Straight|Steep"></div>
+<div data-pick="surface" data-name="Surface" data-words="Matt|Gloss|Glass|Metal|Paper|Scan lines"></div>
+<div data-pick="blend" data-name="Two colours" data-words="No|Yes"></div>
+<div class="ask-one" data-if="blend"><label for="k-second">Second colour</label><div class="with"><input id="k-second" data-colour="second" type="color"></div></div>
+<div data-wheel="angle" data-name="The second colour is at" data-if="blend"></div>
+<div data-range="edge" data-name="Edge that glows" data-ends="None|Bright"></div>
+<div data-pick="motion" data-name="How it moves" data-words="As drawn|Still|Springy|Slow"></div>
+</div>
+</div>
+<p id="k-said" role="status"></p>
+<div class="acts"><button type="button" class="plain" id="k-surprise">Surprise me</button><button type="button" class="full" data-opens="k-take" data-part="button">Take it</button></div>
+</section>
+
+<dialog id="k-take" data-part="sheet" data-el="sheet">
+<header><h2 data-el="heading">Take it</h2><button type="button" data-part="button" data-el="close">Close</button></header>
+<div data-el="body">
+<p>One zip: the parts, your look, the typeface with its licence, a page that opens, and a DESIGN.md. No account, and nothing leaves this page.</p>
+<p class="with"><button type="button" class="plain" value="shown">Those on the page</button><button type="button" class="plain" value="all">All</button><button type="button" class="plain" value="none">None</button></p>
+<p><button type="button" class="plain" data-link>Copy the address, to send this kit</button></p>
+<fieldset id="k-standard"><legend>Standard parts</legend></fieldset>
+<fieldset id="k-instruments-list"><legend>Instruments</legend></fieldset>
+</div>
+<footer class="acts"><p id="k-sum" role="status"></p><button type="button" class="full" id="k-zip">Take the zip</button></footer>
+</dialog>
+</div>

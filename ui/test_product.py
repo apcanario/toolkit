@@ -114,9 +114,21 @@ class Product(unittest.TestCase):
         """The emblem and the written name of a style of karate stand in no file, the pages of the documentation too; the licence of the icons is whole."""
         emblem = re.search(r'class="dove"[^>]* d="([^"]{60})', build.git("show", "HEAD:ui/fronts/wado/markup/sheet.html").decode())[1].encode()
         for name, body in self.files.items():
+            body = re.sub(rb"[A-Za-z0-9+/]{400,}={0,2}", b"", body)          # a typeface as base64 (docs/make/) has each four letters somewhere
             for sign in (emblem, b"548C", "\u548c\u9053\u6d41".encode(), b"Wado-Ryu handbook", b"second brain"):
                 self.assertNotIn(sign, body, name)
         self.assertIn(b"TERMS AND CONDITIONS", self.files["ui/fronts/grv/LICENSE-icons.txt"])
+
+    def test_the_check_of_the_documentation_passes_over_it(self):
+        """The site that hosts docs/ asks ui/docs/check.py before it goes out: with the version, no fault; without it, the check says that the version is another one."""
+        spec = importlib.util.spec_from_file_location("docs_check", UI / "docs/check.py")
+        check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(check)
+        with tempfile.TemporaryDirectory() as tmp:
+            build.export("HEAD", Path(tmp))
+            self.assertEqual(check.faults(self.tree / "docs", Path(tmp) / "ui", found=True, taken={"repo": f"apcanario/{NAME}", "tag": f"ui-v{VERSION}"}), [])
+            self.assertTrue(check.faults(self.tree / "docs", Path(tmp) / "ui", found=True))
+        self.assertIn(f"Version {VERSION}: ".encode(), self.files["docs/index.html"])
 
     def test_each_look_can_be_taken(self):
         self.assertEqual(len(self.looks), 15)

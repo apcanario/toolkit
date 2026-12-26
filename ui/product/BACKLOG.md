@@ -48,5 +48,4 @@ What stands between this version and version 1.
 
 - A date picker: the native `<input type="date">` is the better one.
 - A table for thousands of rows, a menu with levels, a tree. Other kits have good ones.
-- A builder that makes a look from some colours. A new tint is five values in one file: [Make a look](docs/make-a-look.md).
 - Sound. A part says what a person played, and your page makes the sound.

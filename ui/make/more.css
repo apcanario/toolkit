@@ -1,0 +1,33 @@
+/* What a kit has more than the starter: rules on tokens that the starter does not have, so that one can choose the first button and what the knobs are. It comes after the sheets of the starter. */
+/* The first button: in the colour of the words, or in the main colour */
+.key { --down: color-mix(in srgb, var(--accent) 78%, var(--text)); }
+.first { --full: var(--lead); --down: var(--lead-down); }
+/* Pressed: what is full goes to the words and not to the line, so its word can still be read. A sorted head has its accent back when the finger is up, and the box of a tick is as strong as the words */
+:is(.first, .pick[aria-checked="true"], .pick[aria-pressed="true"]):active::before { background: var(--down); }
+.grid [aria-sort] button:active { color: var(--text); }
+.tick:active .box { border-color: var(--text); }
+/* A large corner stops where a thing would say something else: a square that is round is a radio */
+.mark[type="checkbox"] { border-radius: min(var(--corner), 6px); }
+.head, .turn, .range { border-radius: min(var(--corner), 8px); }
+.link { border-radius: min(var(--corner), 2px); }
+.area, .alert { border-radius: min(var(--corner), 14px); }
+.text:not(.find, .area) { padding-inline-start: max(3 * var(--unit), .7 * var(--corner)); }
+.card { padding-inline: max(3 * var(--unit), .8 * var(--corner)); }
+/* The rail of a switch keeps its measure when the line is thick, and the knobs are round or have the corner */
+.rail { padding: calc(4px - var(--weight)); border-radius: min(10px, var(--knob)); }
+.rail::before { border-radius: min(6px, .7 * var(--knob)); }
+.range::-webkit-slider-thumb { border-radius: min(10px, var(--knob)); }
+.range::-moz-range-thumb { border-radius: min(10px, var(--knob)); }
+/* What a close space or a large type must not take away: the way back stands apart from the act, the error has its two lines, a word has its place in a joined row */
+.danger { gap: max(12px, 2 * var(--unit)) max(16px, 4 * var(--unit)); }
+.below { min-height: max(36px, 2.8 * var(--small)); }
+.tight > .key { padding-inline: max(6px, 1.25 * var(--unit)); }
+/* A tab is a word over a line, and no plate */
+.tab { --fx-bs: 0 0 transparent; --fx-bi: linear-gradient(transparent, transparent); }
+/* A small key with no line round it has no shadow */
+.edit:not(.more-room) > .key { --fx-bs: 0 0 transparent; --fx-bi: none; }
+/* A focus mark that is inside: beside the line and not on it, for a thick line has nearly its colour */
+.edit > .text:focus-visible, .stage > button:focus-visible { outline-offset: calc(-3px - var(--weight)); }
+.fitted:focus-visible::before { outline-offset: calc(-3px - var(--weight)); }
+/* The line of a busy act goes under two rows of words too */
+.act[aria-busy="true"]::after { bottom: 1px; }
