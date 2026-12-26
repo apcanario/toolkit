@@ -898,7 +898,7 @@ function mount(root = document) {
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
-  root.addEventListener(&#x27;reset&#x27;, ({ target }) =&gt; setTimeout(() =&gt; { if (target.isConnected) sync(target); }), { signal });
+  root.addEventListener(&#x27;reset&#x27;, /** @param {any} e */ ({ target }) =&gt; setTimeout(() =&gt; { if (target.isConnected) sync(target); }), { signal });
   addEventListener(&#x27;pageshow&#x27;, () =&gt; sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records =&gt; {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — The library passes the loose type check of an app (no version)
+- `ui/lib/core.js`: the handler of `reset` says its type. The line failed `gate/adopt/tsconfig.check.json` in esc and rdr, so they could not take the library. A comment only: the code does the same.
+
 ## 2026-12-25 — Step LOOK-GEN: make your kit (no version)
 - **New page, `python3 ui/make/build.py`:** a person starts from the real drawing of any of the 15 looks or from the starter, changes colour, ground, contrast, corner, line, space, size and typeface as far as that drawing can carry it, and takes a zip: parts with their lock, the look, typefaces and drawings of others with their licences, a page that opens from the disk, a page to begin one's own, a DESIGN.md. One file, no request, no account.
 - **Effects for every look:** depth, six shadows, the light, thickness, tilt, perspective, five surfaces, two colours, an edge that glows, how it moves. All in the `look.css` of the kit; only the tilt has a small script.
