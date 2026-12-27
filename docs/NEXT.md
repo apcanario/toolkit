@@ -1,5 +1,14 @@
 # Next
 
+**Many tabs, and the pages of a list (2026-12-27, step AR-18.6):** the parts `many-tabs` and `pagination`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.6. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-6.jpg` (the others stand beside it), and the merge.
+- **The table of a later slice** takes `pagination` under it as it is: `partchange` has `{at}` and `{at, size}`, and the app writes `data-count` and the words in the output.
+- **The next version of the plan:** line 9 of `docs/plans/ar-17/plan.md` still says that the tabs which do not fit are in `tabs`. It was not changed.
+- Open, older than this step: in `toolbar` the button "More" with its menu open loses its words while the mouse is on it (rcl, `.d-tool:hover` wins over `.d-more[aria-expanded="true"]`). In `many-tabs` it is repaired.
+- Open: an arrow shows a panel at once. An app whose panels load slowly loads each one on the way.
+- Open: the words of the browser for a wrong page number have its own look.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Letters of rcl that one can read (2026-12-27, step AR-20):** no text under 14 px, none lighter than 400 under 18 px. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
 - **A new part of rcl** takes `--t-mono`, `--t-text`, `--t-row` or `--t-read`, with `--w-text`, and no size of its own. The text of `card` and `tabs`, a hint and some titles still say 14 to 17 px themselves: `ui/tests/board-rcl.spec.ts` is red under 14 px.

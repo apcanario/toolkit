@@ -5,7 +5,7 @@
 :where([data-part="many-tabs"]) :where([data-el="more"]) { flex: none; }
 :where([data-part="many-tabs"][data-row]) :where([data-part="tabs"]) { flex-wrap: nowrap; }
 /* one chosen tab that is wider than all of the row is cut with three dots. Nothing else is */
-:where([data-part="many-tabs"][data-row]) :where([data-el="tab"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where([data-part="many-tabs"][data-row]) :where([data-el="tab"]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-part="many-tabs"] [data-el="more"][data-away] { display: none !important; }
 /* not seen, and there: an arrow goes to it, and a screen reader counts it */
 [data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); pointer-events: none; }

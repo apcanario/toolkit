@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.6: many tabs, and the pages of a list (no version)
+AR-18.6 · 2026-12-27 · 21:37 to READY
+- **`many-tabs`:** a frame round the part `tabs`. What has no room is in a menu at the end of the row; the chosen tab, and the one with the focus, always stand in the row. An arrow goes to each tab, and a screen reader counts all of them. `tabs` did not change.
+- **`pagination`:** one on, one back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. 1 page, 7, 400, and a list whose end nobody knows. Always seven places, or five on a phone, so nothing moves from page to page.
+- **Other than the plan of AR-17:** it wanted the menu in `tabs`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.6.
+- **The front check** knows both parts, and looks at them in a wide place too. No limit changed. In the search of the documentation the word "pagination" now leads to `pagination` and no longer to `pager`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tabs-pages.html`. No version, no tag.
+
 ## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
 AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min
 - **The type of the look rcl is larger and stronger,** at its source, the tokens: `--t-mono` 12.5 to 14 px, `--t-text` 15 to 16 px, `--t-row` 16 to 17 px. New are `--w-text` (400), the weight of all letters under 18 px, which were 300, and `--t-read` (16 px), for running text, which does not get smaller in the dense size.

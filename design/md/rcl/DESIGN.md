@@ -282,9 +282,11 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
+- **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **progress**: How far a longer job is, and what became of it.
 - **questions**: Questions that a person answers in their head, and then opens the answer.

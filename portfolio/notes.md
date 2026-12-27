@@ -534,6 +534,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** two planted faults were missed at first, and those tests were made stronger. The tests found four things before anybody saw them: from right to left in a shadow root the menu lay at the wrong side, a button that came later stayed away, a rule of an app brought the close button back, and the first step was cut with the last. A fresh reviewer found what they had not: with the resets of a real look the current page went to nothing beside a long name, a long first step pushed the page out, and the focus was lost in two places, when the menu closes in a shadow root and when it becomes a rail. The repair of the first one then cut the current page at widths between those of the tests, with nothing folded; the reviewer's second look found that, and a test goes through all widths now.
 - **Picture:** `docs/plans/ar-18/phone-5.jpg`, `docs/plans/ar-18/side-menu.jpg`
 
+### AR-18.6: many tabs, and the pages of a list
+- **Changed:** `many-tabs`, tabs that are more than the row has room for, with the rest in a menu; and `pagination`, the pages of a long list, also when nobody knows how many there are. Drawn in rcl alone.
+- **Decision:** the chosen tab comes into the row and the order stays. Lost: a row that scrolls, for nobody sees what is left. The two steps stand side by side before the numbers. Lost: one at each end, where the step "on" moves under the finger.
+- **Numbers:** 22 tests of the behaviour, 49 planted faults in the library (`docs/plans/ar-18/faults-6.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** five planted faults were missed at first. One of them took the chosen tab out of the row, which is the promise of the part: the test had compared the row with itself. The pictures showed what no check did: the words of the open button were gone while the mouse was on it, and the first sign did not stand on the margin of the page.
+- **Picture:** `docs/plans/ar-18/phone-6.jpg`, `docs/plans/ar-18/pages-6.jpg`
+
 ### AR-18.8: progress bar, and waiting
 - **Changed:** `progress`, how far a longer job is, with a known or an unknown amount; and `waiting`, a sign and a line of words when nobody knows how long. A screen reader hears the start and the end, and not each step. Drawn in rcl alone.
 - **Decision:** flat squares and no ring that turns; the one red square says where the work is. Lost: the ring that most systems have. A wait of less than a second shows nothing, and its end is said all the same. A full bar is not the end: the app says it.

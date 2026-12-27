@@ -12,7 +12,7 @@
     { "say": "it sets a value and shows no panel", "instead": "choice", "why": "one of many with no panel is a radio group" },
     { "say": "the views are steps that come in an order", "instead": "pager", "why": "tabs say that any order is right" },
     { "say": "one block opens and closes", "instead": "disclosure", "why": "tabs always show one panel" },
-    { "say": "the names do not fit in one row at 320 px", "instead": "select", "why": "the part has no way to scroll or fold a row, so words are cut" },
+    { "say": "the names do not fit in one row at 320 px", "instead": "many-tabs", "why": "this part has no way to scroll or fold a row, so words are cut; that one puts the rest into a menu" },
     { "say": "the names are headings of one long page", "instead": "contents", "why": "all of the text stays there, and the list goes along with the scroll" }
   ],
   "app_gives": [
@@ -32,6 +32,6 @@
     "an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus"
   ],
   "limits": ["before the script runs the tabs are buttons with no role", "the looks are not tested from right to left", "no person has tested it with a screen reader"],
-  "related": ["choice", "pager", "disclosure"],
+  "related": ["choice", "pager", "disclosure", "many-tabs"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
 }

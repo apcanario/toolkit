@@ -44,18 +44,19 @@ test('by key: one stop, an arrow goes to all ten and round, and the one with the
 test('at each width from 200 to 1440 px: one line, nothing is cut, no tab is lost, and no room is left for one more', async ({ page }) => {
   await open(page, ten(), { css: CSS }); const long = await page.locator('[data-el="tab"]').evaluateAll(all => all.map(e => e.getBoundingClientRect().width));
   for (const chosen of ['Facts', 'Agreements']) {
-    await wide(page, 1440); await page.getByRole('tab', { name: chosen }).click(); const counts = new Set<number>();
+    await wide(page, 1440); await page.getByRole('tab', { name: chosen }).click(); await page.locator('#before').focus(); const counts = new Set<number>();
     for (let px = 1440; px >= 200; px -= 31) {
-      await wide(page, px); const is = await now(page); expect(is, `${px} px`).toEqual(whole(is.row as string[], chosen)); counts.add(is.row.length); if (is.row.length > TEN.length - 1) continue;
+      await wide(page, px); const is = await now(page); expect(is, `${px} px`).toEqual(whole(is.row as string[], chosen)); expect(is.row, `${px} px`).toContain(chosen); counts.add(is.row.length); if (is.row.length > TEN.length - 1) continue;
       const next = TEN.findIndex(n => !is.row.includes(n)), left = await page.evaluate(() => (window as any).one('#many').getBoundingClientRect().right - 5 - (window as any).one('#more').getBoundingClientRect().right); expect(left, `${px} px: ${TEN[next]} has room`).toBeLessThan(long[next] + 3);
     }
     expect(counts.size).toBeGreaterThan(5);
   }
 });
 test('a name that is wider than the row is cut, and pushes nothing out; a tab with no item stays; a new name is heard', async ({ page }) => {
-  const LONG = 'All that was ever sold to the bakery at the old mill'; await open(page, ten([LONG, ...TEN.slice(1)]), { css: CSS }); await wide(page, 320); expect(await now(page)).toMatchObject({ row: [LONG, 'More'], bad: [`cut ${LONG}`] });
+  const LONG = 'All that was ever sold to the bakery at the old mill'; await open(page, ten([LONG, ...TEN.slice(1)]), { css: `${CSS} #host { display: grid } #many [data-el="tab"] { min-width: auto }` }); await wide(page, 320); expect(await now(page)).toMatchObject({ row: [LONG, 'More'], bad: [`cut ${LONG}`] });
   await wide(page, 1440); await open(page, ten(TEN, '', ['Letters']), { css: CSS }); await wide(page, 420); let is = await now(page); expect(is.row).toContain('Letters'); expect([...is.row.slice(0, -1), ...is.menu].sort()).toEqual([...TEN].sort()); expect(is.bad).toEqual([]);
   await wide(page, 1440); await open(page, ten(), { css: CSS }); await wide(page, 960); expect((await now(page)).menu).toEqual([]); await page.evaluate(() => { (window as any).one('[value="People"]').textContent = 'People to write to, and those who pay the invoices'; }); await drawnAfter(page, 50); is = await now(page); expect(is.menu.length).toBeGreaterThan(0); expect(is.bad).toEqual([]);
+  await wide(page, 1440); expect((await now(page)).menu).toEqual([]); await page.addStyleTag({ content: '#many [data-el="tab"] { letter-spacing: 9px }' }); await drawnAfter(page, 50); is = await now(page); expect(is.menu.length, 'other letters').toBeGreaterThan(0); expect(is.bad).toEqual([]);
 });
 test('the app says no: the tab stays as it was, and an arrow still shows who has the focus; a tab that is off or gone is so in the menu', async ({ page }) => {
   await open(page, ten(), { css: CSS }); await wide(page, 700); await page.evaluate(() => { (window as any).no = (d: any) => d.value === 'History' && d.item.dataset.el === 'tab'; });
@@ -69,6 +70,7 @@ test('the focus is not lost when there is room again, and an open menu closes wh
 });
 test('data-controlled: the library puts nothing away; the bare markup; with no script all tabs are there', async ({ page, browser }) => {
   await open(page, ten(TEN, ' data-controlled'), { css: CSS }); await wide(page, 500); expect(await page.locator('#many [data-el="tab"][data-away], #many[data-row]').count()).toBe(0);
+  await wide(page, 1440); await open(page, ten(), { css: CSS }); await page.locator('#many').evaluate(e => e.setAttribute('data-controlled', '')); await wide(page, 500); expect(await page.locator('#many [data-el="tab"][data-away]').count(), 'said later').toBe(0);
   await wide(page, 1440); await open(page, bare('many-tabs')); await page.getByRole('tab', { name: 'Orders' }).click(); await expect(page.getByRole('tabpanel', { name: 'Orders' })).toHaveText('One order each Monday.');
   const quiet = await (await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 600 } })).newPage(); await open(quiet, ten(), { script: false, css: CSS }); for (const name of TEN) await expect(quiet.locator(`[data-el="tab"][value="${name}"]`)).toBeInViewport({ ratio: 1 }); await expect(quiet.locator('#more')).toBeHidden(); await quiet.context().close();
 });
