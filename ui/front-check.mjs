@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
-import { at, change, changed, crossed, decode, drawnAt, edge, light, mark, share, turned } from './front-check-pixels.mjs';
+import { at, change, changed, greyed, crossed, decode, drawnAt, edge, light, mark, share, turned } from './front-check-pixels.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -608,12 +608,12 @@ async function ends(tab, part, clip, say, contrast, first) {
     if (changed(now, work, whole(clip)) < DRAWN) say('state', 'the paint is the same as at work', { state: is, element: part });
     if (part === 'progress' || is === 'failed') { if (!words.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state: is, element }); } else if (words.some(w => w.rect.w > 2 && w.rect.h > 2)) say('state', 'words are seen, and what was waited for is there', { state: is, element });
     await contrast(words, clip, is);
-    if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: is, element: f.name, box: f.box });
+    if (first && (part === 'progress' || is === 'failed')) for (const f of await tab.do('fits')) say('fit', f.reason, { state: is, element: f.name, box: f.box }); // a line of 1 px is heard and not seen
   }
   // with no words and no colour: the bars alone, each stopped at the same place
   if (part === 'progress') for (const [is, other] of [['work', 'failed'], ['work', 'unknown'], ['failed', 'unknown']]) {
     const bars = []; for (const one of [is, other]) { const box = await tab.do('barOf', one); bars.push(await tab.shot(box)); }
-    if (changed(...bars, { x: 0, y: 0, w: bars[0].width, h: bars[0].height }) < DRAWN) say('state', `the bar looks as the one that is ${is === 'work' ? 'at work' : is}`, { state: other === 'unknown' ? 'no known end' : other, element: 'bar' });
+    if (greyed(...bars) < DRAWN) say('state', `the bar looks as the one that is ${is === 'work' ? 'at work' : is}`, { state: other === 'unknown' ? 'no known end' : other, element: 'bar' });
   }
   await tab.do('end', 'work');
 }

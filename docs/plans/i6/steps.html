@@ -5603,7 +5603,7 @@ const $core = (() => {
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
-const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled'];
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */

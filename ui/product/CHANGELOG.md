@@ -13,6 +13,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`form`,** many fields in groups, in one column or two. A wrong form is not sent: a list at the top says what is missing or wrong, has the focus, and each line leads to its field. `rcl` draws it; the other looks do not yet.
 - **`combobox`,** search and pick: letters make a list of some hundred answers shorter, one is picked, and its value goes out with the form. Your app can find the answers itself, also slowly. `rcl` draws it; the other looks do not yet.
 - **`tag`,** a short word about a thing, with a cross when a person can take it away. The focus goes on to the next one. `rcl` draws it; the other looks do not yet.
+- **`progress`,** how far a longer job is, with the native bar. A screen reader hears the start and the end, and no step between. `rcl` draws it; the other looks do not yet.
+- **`waiting`,** a sign and a line of words while your app works and nobody knows how long. It shows after a second, and its end is always said. `rcl` draws it; the other looks do not yet.
 - **A dense size, for a mouse:** `data-size="dense"` on the page or on a box, and the controls in it are lower. With no such word nothing changes. `rcl` draws it; the other looks show the size for a finger.
 - **`lib/undrawn.json`** says which look does not draw which part yet. The board, the documentation and the check of a look name it too, and `take.py --look` says it when you take such a part.
 

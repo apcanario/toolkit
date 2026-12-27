@@ -22,5 +22,5 @@ export function say(el, after = 0, shown = _ => {}) {
   if (w.told || line() && !line().hidden) return is ? show() : shown(false);
   shown(false);
   const wait = Math.max(fresh ? NEW : 0, is === 'work' ? after : 0);
-  if (!wait) show(); else if (!w.timer) w.timer = setTimeout(() => { w.timer = 0; if (el.isConnected && isOf(el) === is) show(); }, wait);
+  if (!wait) show(); else if (!w.timer) w.timer = setTimeout(() => { w.timer = 0; if (el.isConnected) show(); }, wait);
 }

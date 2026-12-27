@@ -1,0 +1,46 @@
+{
+  "part": "waiting",
+  "is": "The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.",
+  "use_when": [
+    { "say": "a list comes from a server, and the rest of the page can be used meanwhile", "seen": "docs/plans/ar-17/README.md, the line \"Wait with no known end\": whole page, one area, in a row or in a button" },
+    { "say": "the app looks something up beside a field or in a row", "seen": "docs/plans/ar-17/README.md, the line \"Wait with no known end\": the rest of the page still works when only one area loads" }
+  ],
+  "not_when": [
+    { "say": "it is known how much there is, or will be soon", "instead": "progress", "why": "a bar says how much is left" },
+    { "say": "the wait belongs to one button, and is short", "instead": "button", "why": "the button can say that it is busy, and then nothing new comes into the page" },
+    { "say": "an answer is made in steps that have words", "instead": "work-steps", "why": "it tells the step of now, and keeps the list for later" },
+    { "say": "something is done, and the person did not wait for it", "instead": "toast", "why": "a note comes over the page and goes; here the words stand where the thing comes" }
+  ],
+  "app_gives": [
+    "the words for the wait, for its good end and for its bad end",
+    "a place for it in the page before the wait begins, beside what loads and not in it",
+    "that the wait begins, and that it is over: also after a fault, or the sign stays for ever",
+    "the thing itself in the page first, and then the word that it is there",
+    "a button to try again: it stands beside the part, and is there all the time"
+  ],
+  "words": [
+    "the wait says what comes: \"The invoices are on their way\", and not \"Loading\"",
+    "the good end says what there is: \"12 invoices are there\"",
+    "the bad end says what one can do: \"The invoices did not come. Load them again\""
+  ],
+  "examples": [
+    { "name": "a list that comes from a server", "good": true, "markup": "waiting.invoices.html", "why": "the button keeps the focus, the wait is said after a second, and at the end one hears how many there are" },
+    { "name": "the words in the box that loads", "good": false, "markup": "waiting.bad-inside.html", "why": "a screen reader keeps still about a box that is busy, and the list then takes the place of the words: nobody hears the start or the end" }
+  ],
+  "access": [
+    "a wait of less than a second is not said at its start, and its end always is",
+    "the good end is heard and not seen: the thing itself is there to see. A bad end is both",
+    "what loads says that it is busy, so a screen reader does not read half of it",
+    "the focus stays where it is, and nothing is locked",
+    "with less motion the sign stands still, and the words say the rest"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "it never gives up by itself: the app ends each wait",
+    "a wait that begins and ends in one task of the script is not seen by the part, so it is not said",
+    "nothing says after a long time that it still waits",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["progress", "work-steps", "button", "toast"],
+  "status": { "state": "trial", "since": "d51db8a0", "reviewed": null }
+}

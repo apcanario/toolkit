@@ -267,6 +267,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **menu**: A few actions for one thing, behind one button.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
+- **progress**: How far a longer job is, and what became of it.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
@@ -285,6 +286,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
 - **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
+- **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 
 ### Instruments
