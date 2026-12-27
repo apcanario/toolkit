@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.8: progress bar, and waiting (no version)
+AR-18.8 · 2026-12-27 · 17:53 to READY UTC · MIN min
+- **`progress`:** how far a longer job is, on the native element, with a known or an unknown amount, done and stopped. The app writes one word, `data-is`, and how far it is. A screen reader hears the start and the end, and no step between.
+- **`waiting`:** a sign and a line of words while nobody knows how long it takes, in one line or in the place of what comes. It shows after a second; a shorter wait shows nothing, and its end is said all the same. What loads has `aria-busy`.
+- **`ui/lib/said.js`** is what the two share: one live region with a line for each state. **`core.js`** looks at `data-is` too.
+- **The front check** looks at both ends of the two parts, and that the bar at work, with no known end and stopped are three pictures with no colour. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/waiting.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.3: tag, and search and pick (no version)
 AR-18.3 · 2026-12-27 · 15:46 to 16:29 UTC · 43 min
 - **`combobox`, search and pick:** letters make a list of up to about 500 answers shorter, one is picked by key or mouse, and its value goes out with the form. Words that are no answer are an error, and stay. With `data-asks` the app finds the answers: it is asked when a person rests, the list says that it looks, and an old question is aborted.

@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -152,5 +152,50 @@ What the table of AR-17 has from Material 3 (the key Delete) and Atlassian (the 
 cd ui && npx playwright test lib-tag lib-combobox         # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-3.mjs                        # 53 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.8: progress bar, and waiting
+
+To press: `waiting.html`, one file (`build-8.py`). An invented app: 12 files, a report, an address, a list. "Let it fail" gives a bad end, and the line at the foot says what a screen reader hears. The address picks: `waiting.html?size=dense&mode=dark&dir=rtl&slow=3`.
+
+| | |
+|---|---|
+| The main things of both parts on one picture for a phone, light and dark, each whole. `pictures-8.mjs` stops when something is cut, or does not show what its title says | `phone-8.jpg` |
+| Each state of both parts | `waiting-390.jpg` for a finger, `waiting-dense.jpg` |
+| The same page with no drawing, and with it | `before-after-8.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), progressbar | The native element has this role. With no known amount there is no value. A bar needs a name. What loads has `aria-busy` until it is there |
+| The same, status and `aria-busy` | A status is polite and is read whole. A screen reader may keep still about what is in a busy box: so the words stand beside what loads and not in it |
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | The end of a wait must be told, also when what one sees is only that the words are gone; a line that nobody sees is enough. It warns of an app that talks too much |
+
+What the table of AR-17 has from Atlassian (a second before it shows) and Carbon (the end is told, the small one is polite) was taken from there and not read again.
+
+## Decided
+
+- **The start and the end are said, and no step.** The page of the W3C has an example where the steps are said now and then. Lost, for the row asks for this, and a person who wants to know goes to the bar and hears "3 of 12".
+- **The app says that it is done.** Lost: a full bar is the end, for after the last file there can be more to do.
+- **One word for the state, `data-is`,** as `work-steps` has it. The library shows the line of that word.
+- **The words are seen as they are heard.** Only the good end of a wait is heard alone: the thing itself is there to see.
+- **A wait of less than a second shows nothing, and its end is said.** A person who does not see the page has pressed something, and must hear that it worked.
+- **A polite line for a bad end too.** What stops a person is an `alert` of the app.
+- **No ring that turns.** rcl has squares, and the red goes from one to the next. For less motion it stands still, and is still told from a bar that is a quarter full.
+
+## Left out, with its reason
+
+- A button to try again in the part: it would go when the work begins, and take the focus with it. The app's button stays beside the part.
+- Grey forms while data comes: another line of the plan.
+- A cover over the whole page: the rest can be used meanwhile.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-waiting                  # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-8.mjs                        # 21 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
