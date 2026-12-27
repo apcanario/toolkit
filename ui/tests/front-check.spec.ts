@@ -251,7 +251,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a button under the list that is too small', ['multiselect'], [['desk.css', null, '.d-act { min-height: 30px; }']], ['hit size / multiselect / open']],
   ['no sign that there is nothing to take away', ['multiselect'], [['desk.css', '.d-act[aria-disabled="true"] {', '.d-act[aria-none] {']], ['state / multiselect / off']],
   ['a weak number in the field', ['multiselect'], [['desk.css', null, '.d-count { color: #777; }']], ['contrast / multiselect / as it opens']],
-  ['no sign which page is the current one, in the row and in the box', ['top-bar'], [['desk.css', null, '.d-tab.d-tab[aria-current] { background: none; } .d-tab.d-tab[aria-current]::after { content: none; }']], ['state / top-bar / current']],
+  ['no sign which page is the current one, in the row and in the box', ['top-bar'], [['desk.css', null, '.d-tab.d-tab[aria-current]:not(:active) { background: none; } .d-tab.d-tab[aria-current]::after { content: none; }']], ['state / top-bar / current']],
   ['the current page has no words while it is pressed', ['top-bar'], [['desk.css', null, '.d-tab.d-tab[aria-current] { background: var(--soft); }']], ['contrast / top-bar / current, pressed']],
   ['a page in the row that is too small', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { min-height: 30px; }']], ['contrast / top-bar / current', 'contrast / top-bar / current, hover', 'contrast / top-bar / current, pressed', 'hit size / top-bar / all fits']],
   ['weak words in the row alone', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { color: #aaa; }']], ['contrast / top-bar / all fits', 'contrast / top-bar / dense', 'contrast / top-bar / dense, all fits', 'contrast / top-bar / rest']],
