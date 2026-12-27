@@ -1,20 +1,20 @@
 {
   "about": "What a look of this repo does not draw yet: a part (\"menu\"), a state of a part (\"tabs.more\"), or a state of all parts (\"*.dense\"). This is the one place that says it: the front check, the tests, the board, the documentation and take.py read it here. A line that is drawn goes out, and no part that was drawn comes in (ui/test_undrawn.py). A look that is not here draws all.",
   "looks": {
-    "esc": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "ram": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "wado": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "rdr": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "academy": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "rstr": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "rlx": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "grv": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "portfolio": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "minimal": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "fantasy": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "scifi": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "eightbit": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "tube": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"],
-    "starter": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "side-nav", "tag", "toolbar", "tooltip", "top-bar"]
+    "esc": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "ram": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "wado": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "rdr": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "academy": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "rstr": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "rlx": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "grv": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "portfolio": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "minimal": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "fantasy": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "scifi": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "eightbit": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "tube": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"],
+    "starter": ["*.dense", "breadcrumbs", "combobox", "form", "menu", "multiselect", "popover", "progress", "side-nav", "tag", "toolbar", "tooltip", "top-bar", "waiting"]
   }
 }

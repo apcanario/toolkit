@@ -1,0 +1,27 @@
+{
+  "part": "progress",
+  "group": "feedback",
+  "source": "The line \"Progress bar\" of docs/plans/ar-17/README.md, the roles progressbar and status of WAI-ARIA 1.2, and WCAG 2.2, 4.1.3. No app has it yet",
+  "elements": {
+    "progress": "any element; it is the part, with data-is",
+    "label": "what it is about: a label, or any other element",
+    "value": "optional: how far it is, in the app's words: \"3 of 12\". It stands outside `said`",
+    "bar": "a native progress with max and value. With no value nobody knows yet how much there is",
+    "said": "what holds the three lines below: a screen reader hears when one of them comes. In the page before the job begins",
+    "start": "words for the start: \"Sending 12 files\". They stay the same until the end",
+    "done": "words for a good end, with hidden in the markup",
+    "failed": "words for a bad end and what is so now, with hidden in the markup"
+  },
+  "takes": { "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun, and no line shows. To begin again: the bar back to its first value, then \"work\"; one with no known end goes back by itself. The element stays the same for the whole job: one that is drawn anew at each step says the start each time" },
+  "states": {
+    "not begun": "with no data-is", "at work": "[data-is=\"work\"]", "no known end": "[data-is=\"work\"] with bar:indeterminate", "done": "[data-is=\"done\"]", "failed": "[data-is=\"failed\"]: the bar stays where it stopped",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": { "label, value": "left to right" },
+  "events": {},
+  "rule": "a screen reader hears the start and the end, and no step between. A person who goes to the bar reads how far it is. A line that is in the page from the start is not said",
+  "sets": ["role status on said", "hidden on start, done and failed", "for on the label, or aria-labelledby on the bar", "aria-valuetext on the bar: the words of value", "value on the bar when it is done: full, also when nobody knew how much there is"],
+  "controlled": "the app shows the line of what is so now, fills the bar at the end, and writes the roles and the names",
+  "front_draws": ["the bar, from the side where one begins to read, and its track", "no known end told from each known value, also when it stands still", "done and failed told from work with no colour", "text at 4.5:1, the bar at 3:1", "no motion with prefers-reduced-motion"],
+  "library_never": ["says a step", "writes a word", "knows that a job is done because the bar is full: the app says it", "takes the part away at the end"]
+}

@@ -32,14 +32,14 @@ def row(name: str) -> str:
 
 def link(name: str, inner: str, more: str = "") -> str:
     current = ' aria-current="true"' if name == HERE_IS else ""
-    return f'<li data-el="entry"><a data-el="link" class="d-way{more}" href="#{name.lower().replace(" ", "-")}"{current}>{inner}</a></li>'
+    return f'<li data-el="entry"><a data-el="link" class="d-go{more}" href="#{name.lower().replace(" ", "-")}"{current}>{inner}</a></li>'
 
 
 def entry(one) -> str:
     if isinstance(one, str):
         return link(one, row(one))
     name, under = one
-    return (f'<li data-el="group"><button type="button" data-el="head" class="d-way d-lid" aria-expanded="{str(HERE_IS in under).lower()}">{row(name)}</button>'
+    return (f'<li data-el="group"><button type="button" data-el="head" class="d-go d-lid" aria-expanded="{str(HERE_IS in under).lower()}">{row(name)}</button>'
             f'<div data-el="body" class="d-under" id="of-{name.lower()}"><p data-el="title" class="d-lede">{name}</p><ul data-el="list">{"".join(link(n, n, " d-sub") for n in under)}</ul></div></li>')
 
 
@@ -54,7 +54,7 @@ BODY = f"""
 <div data-el="end" class="d-end"><button type="button" data-el="tool" class="d-tab" popovertarget="account">Account</button></div></header>
 <div data-part="menu" data-el="menu" class="d-box d-menu" id="account" popover><button type="button" data-el="item" class="d-item" value="settings">Settings</button><button type="button" data-el="item" class="d-item" value="out">Sign out</button></div>
 <div class="frame">
-<nav data-part="side-nav" data-el="side-nav" class="d-side" id="menu" aria-label="Main" data-side="(min-width: 700px)"><button type="button" data-el="rail" class="d-way d-thin" aria-expanded="true">{row("Menu")}</button><button type="button" data-el="close" class="d-way d-shut">Close</button>
+<nav data-part="side-nav" data-el="side-nav" class="d-side" id="menu" aria-label="Main" data-side="(min-width: 700px)"><button type="button" data-el="rail" class="d-go d-thin" aria-expanded="true">{row("Menu")}</button><button type="button" data-el="close" class="d-go d-shut">Close</button>
 <ul data-el="list" class="d-list-in">{"".join(entry(one) for one in MENU)}</ul></nav>
 <main class="page" id="content">
 <div class="over">{CRUMBS}<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger" aria-checked="true">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div></div>
