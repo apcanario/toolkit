@@ -3,16 +3,25 @@
 import { define, named, set } from './core.js';
 import { hideIt, isOf, say } from './said.js';
 
-const LATE = 1000, busy = new WeakMap(); // ms: a shorter wait shows nothing
+const LATE = 1000, busy = new WeakMap(), owners = new WeakMap(); // ms: a shorter wait shows nothing. busy: the region of a part; owners: the parts that wait for a region
 
 /** What loads is busy from the first moment: a screen reader waits with what changes in it. */
 function region(el, root) {
   const now = isOf(el) === 'work' && el.dataset.region ? root.getElementById(el.dataset.region) : null, was = busy.get(el);
-  if (was && was !== now) { was.removeAttribute('aria-busy'); busy.delete(el); }
-  if (now) { set(now, 'aria-busy', true); busy.set(el, now); }
+  if (was && was !== now) leave(el, was);
+  if (now) { set(now, 'aria-busy', true); busy.set(el, now); owners.set(now, (owners.get(now) ?? new Set()).add(el)); }
+}
+/** The last part that waited for a region lets it go. */
+function leave(el, was) {
+  const parts = owners.get(was);
+  busy.delete(el);
+  parts.delete(el);
+  if (!parts.size) was.removeAttribute('aria-busy');
 }
 
 define('waiting', {
+  // a framework took it out, or drew it again
+  gone(el) { if (busy.has(el)) leave(el, busy.get(el)); },
   sync(el, root) {
     region(el, root);
     say(el, +(el.dataset.after ?? LATE), on => hideIt(named(el, 'sign'), !on));

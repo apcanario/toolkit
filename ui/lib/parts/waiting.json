@@ -11,7 +11,7 @@
     "failed": "words for a bad end and what one can do, with hidden in the markup. They are seen too"
   },
   "takes": {
-    "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun",
+    "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun: a page that comes with all of it there writes none. The element stays the same for the whole wait: one that is drawn anew begins its second anew, and says its words again",
     "data-region": "optional: the id of what loads. It has aria-busy=\"true\" for the time of the wait",
     "data-after": "optional: ms until the sign and the words of the start come. 1000; 0: at once, for a wait that is always long",
     "data-area": "optional: it stands in the place of what comes, for a part of the page or for the whole page. With none it is one line, beside a button or in a row"

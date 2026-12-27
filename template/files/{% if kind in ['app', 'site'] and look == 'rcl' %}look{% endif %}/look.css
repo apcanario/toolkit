@@ -87,6 +87,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .rep::before, .tab::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); scale: 0; margin-right: -14px; transition: scale 900ms var(--e), margin 900ms var(--e); } .rep[aria-pressed="true"]::before { scale: 1; margin-right: 0; } .rep[aria-pressed="false"], .rep:not([aria-pressed]) { border-color: var(--line); }
 .btn[aria-busy="true"] { position: relative; cursor: progress; } .btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--dot); animation: travel 2.4s var(--e) infinite alternate; }
 @keyframes travel { to { left: calc(100% - 19px); } }
+@keyframes d-march { to { background-position: calc(100% + 4px) 0, 0 0; } } @keyframes d-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } }
 .keys { padding: var(--edge); display: grid; grid-template: var(--hit) var(--hit) minmax(0, 1fr) / 1.4fr 1fr; gap: 6px; }
 .keys > .btn { padding: 0 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } .keys > .pri { grid-area: 1 / 1 / 2 / 3; letter-spacing: .08em; }
 .planet, .way-round { grid-area: 3 / 1 / 4 / 3; place-self: center; } .planet { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background var(--ease) var(--e); }
@@ -432,7 +433,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-skip { display: flex; align-items: center; min-height: var(--bar); padding: 0 16px; background: var(--bg); color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); white-space: nowrap; } .d-skip:focus { outline: 2px solid var(--red); outline-offset: -5px; }
 
 /* ---- Progress and waiting: flat squares and no ring that turns. A known way is one full bar on a hairline, with the red at its head: so far it is. With no known end the way is cut into squares, and the red goes from one to the next;
-   waiting has three of them. It stands still for a person who asked for that, and it is told from a full bar all the same ---- */
+   waiting has three of them. It stands still for a person who asked for that, and it is told from a full bar all the same. The moves are in components.css, as each part of the look has them ---- */
 .d-ways { gap: 20px; } .d-tell { margin: 0; color: var(--fg); font: 300 var(--t-text)/1.35 var(--sans); overflow-wrap: anywhere; }
 .d-way { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 16px; color: var(--fg); } .d-what { font: 400 var(--t-row)/1.25 var(--sans); overflow-wrap: anywhere; } .d-far { font: 400 var(--t-mono)/1.25 var(--mono); }
 .d-way > .d-tell { grid-column: 1 / -1; }
@@ -451,8 +452,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-bad:not([hidden]) { display: flex; align-items: baseline; gap: 9px; } .d-bad::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
 .d-way[data-is="failed"] > .d-fill::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 0 6px); } .d-way[data-is="failed"] > .d-fill::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 0 6px); }
 .d-way[data-is="done"] > .d-tell::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 9px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }
-@keyframes d-march { to { background-position: calc(100% + 4px) 0, 0 0; } } .d-way[data-is="work"] > .d-fill:indeterminate { animation: d-march 3.6s steps(12, jump-none) infinite; } .d-way[data-is="work"] > .d-fill:indeterminate:dir(rtl) { animation-direction: reverse; }
-@keyframes d-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } }
+/* high contrast of the system: a bar and a sign that are only grounds would go away */
+@media (forced-colors: active) { .d-fill, .d-beat, .d-bad::before, .d-way > .d-tell::before { forced-color-adjust: none; --fg: CanvasText; --mut: GrayText; --dot: Highlight; --red: Highlight; } .d-fill, .d-beat { color: CanvasText; } }
+.d-way[data-is="work"] > .d-fill:indeterminate { animation: d-march 3.6s steps(12, jump-none) infinite; } .d-way[data-is="work"] > .d-fill:indeterminate:dir(rtl) { animation-direction: reverse; }
 
 :root[data-size="dense"] .d-note { padding: 10px 12px; gap: 5px; } :root[data-size="dense"] .d-name { font-size: 16px; } :root[data-size="dense"] .d-item { padding-block: 2px; } :root[data-size="dense"] .d-tip { padding: 4px 8px; }
 :root[data-size="dense"] .d-tool { padding: 0 8px; } :root[data-size="dense"] .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :root[data-size="dense"] .d-rule { height: 16px; margin: 0 3px; } :root[data-size="dense"] .d-bar { padding: 2px 0; }

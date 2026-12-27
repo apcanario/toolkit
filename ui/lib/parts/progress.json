@@ -12,7 +12,7 @@
     "done": "words for a good end, with hidden in the markup",
     "failed": "words for a bad end and what is so now, with hidden in the markup"
   },
-  "takes": { "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun, and no line shows. To begin again: value back to 0, then \"work\"" },
+  "takes": { "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun, and no line shows. To begin again: the bar back to its first value, then \"work\"; one with no known end goes back by itself. The element stays the same for the whole job: one that is drawn anew at each step says the start each time" },
   "states": {
     "not begun": "with no data-is", "at work": "[data-is=\"work\"]", "no known end": "[data-is=\"work\"] with bar:indeterminate", "done": "[data-is=\"done\"]", "failed": "[data-is=\"failed\"]: the bar stays where it stopped",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"

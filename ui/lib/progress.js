@@ -3,7 +3,7 @@
 import { define, give, idOf, named, set } from './core.js';
 import { isOf, say } from './said.js';
 
-const full = new WeakSet();
+const full = new WeakSet(), unknown = new WeakSet(), told = new WeakSet(); // filled at the end; with no value before that; its words are of the library
 
 define('progress', {
   sync(el, root) {
@@ -11,9 +11,13 @@ define('progress', {
     if (bar) {
       if (label?.localName === 'label') give(label, 'for', idOf(bar, root)); else if (label && !bar.ariaLabel) give(bar, 'aria-labelledby', idOf(label, root));
       // a person who goes to the bar hears "3 of 12" and not "25 %"
-      if (value) set(bar, 'aria-valuetext', value); else bar.removeAttribute('aria-valuetext');
+      if (value) { set(bar, 'aria-valuetext', value); told.add(bar); } else if (told.delete(bar)) bar.removeAttribute('aria-valuetext');
       // done is a full bar, also when nobody knew how long it takes. One time: after it an app writes 0 to begin again
-      if (isOf(el) !== 'done') full.delete(el); else if (!full.has(el)) { full.add(el); if (bar.position !== 1) bar.value = bar.max; }
+      if (isOf(el) === 'done') { if (!full.has(el)) { full.add(el); if (bar.position < 0) unknown.add(el); if (bar.position !== 1) bar.value = bar.max; } } else {
+        full.delete(el);
+        // a second run of a job with no known end; a value that the app wrote stays
+        if (isOf(el) === 'work' && unknown.delete(el) && bar.position === 1) bar.removeAttribute('value');
+      }
     }
     say(el);
   },

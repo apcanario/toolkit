@@ -4,6 +4,7 @@
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-8.jpg` (the others stand beside it), and the merge.
 - **A later slice that loads something** (a table, a list) takes `waiting` with `data-area` and `data-region`, and has no words of its own for it. The part stands beside what loads and not in it.
 - **The words for "nothing here, and what to do",** the third part of slice 2 of the plan, are not built: they were not in this row.
+- **Forced colours:** the bar and the sign are drawn in the colours of the system. Open, older than this step: no other part of rcl was looked at in them.
 - Open: nothing says after a long time that it still waits.
 - Open: a wait that begins and ends in one task of the script is not seen, so it is not said.
 - Not seen: a real Safari, Firefox (its bar has rules of its own in the look, and no test), a real phone, a screen reader. WebKit runs the new tests in the nightly run.

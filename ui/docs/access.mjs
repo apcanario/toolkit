@@ -51,11 +51,11 @@ const POPOVER_KEYS = 'popover: the button opens it and says so, it has a name, t
 // the parts of step AR-18.2: judged as those are, and their behaviour in files of their own
 const fits = (file, test) => ({ ...hanging, wcag: partly(T(file), test, 'on the bare part, with no look') }), BAR_KEYS = 'one stop of the Tab key; the arrows go round, Home and End; a tool that is off is found; back in it is the tool of the last time', REST_KEYS = 'what does not fit goes into the menu, is used there by key alone, and comes back when there is room', SENT_KEYS = 'a wrong form sent by key: it is not sent, the focus is on the list of errors, each line leads to its field, and the repaired form goes out';
 // the parts of step AR-18.3
-// the parts of step AR-18.8: nobody taps them
-const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 const TAG_KEYS = 'a tag goes by key; the focus is on the next one, then on the one before, and at the end on the set; one with words only is no stop', PICK_KEYS = '500 answers: letters make the list shorter, one is picked by key alone, and its value goes out with the form', LIST_KEYS = 'its roles and names; all answers are there again when it is opened, with the picked one in view';
 // the parts of step AR-18.4
 const MANY_KEYS = '500 answers: some are picked by key alone, the list stays open, and all values go out with the form', TICK_KEYS = 'its roles and names: the number is read with the field, the names stand beside it, and the first picked one is in view', ACT_KEYS = 'the buttons: all that one sees, and none; by key, in the way of the Tab key, and the list stays open', TOP_KEYS = 'by key: a box opens, Escape closes it and gives the focus back; a search has the focus when it opens; a link closes the box', SKIP_KEYS = 'the first stop is the link to the content: the focus goes there, and not under the bar';
+// the parts of step AR-18.8: nobody taps them
+const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
 export const HELD = {
   button: { ...front, keys: held(T('lib'), 'button: aria-pressed turns by a tap, Enter and Space; the app can keep the state', 'native: the contract names no key') },

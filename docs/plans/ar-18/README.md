@@ -246,6 +246,6 @@ What the table of AR-17 has from Atlassian (a second before it shows) and Carbon
 ```
 cd ui && npx playwright test lib-waiting                  # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
-node docs/plans/ar-18/faults-8.mjs                        # 21 planted faults of the library, each is found
+node docs/plans/ar-18/faults-8.mjs                        # 26 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

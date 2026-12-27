@@ -37,6 +37,7 @@
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "it never gives up by itself: the app ends each wait",
+    "a framework that makes the element anew during a wait begins it anew: it must keep it, and change its state",
     "a wait that begins and ends in one task of the script is not seen by the part, so it is not said",
     "nothing says after a long time that it still waits",
     "no person has tested it with a screen reader"

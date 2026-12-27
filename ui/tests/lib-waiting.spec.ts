@@ -37,7 +37,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await is(page, 'work'); await expect(list).toHaveAttribute('aria-busy', 'true'); await page.clock.runFor(900); await expect(sign).toBeHidden(); await expect(line(page, 'start')).toBeHidden();
     // what an app writes in the time of the wait does not begin it anew
     await page.evaluate(() => (window as any).one('#part [data-el="start"]').append(' now')); await page.clock.runFor(150);
-    expect(await sign.isVisible()).toBe(true); expect(await line(page, 'start').isVisible()).toBe(true); // now, and not a second later expect(await heard(page)).toEqual(['List begins now']);
+    expect(await sign.isVisible()).toBe(true); expect(await line(page, 'start').isVisible()).toBe(true); // both now, and not a second later
+    expect(await heard(page)).toEqual(['List begins now']);
     await is(page, 'done'); await expect(sign).toBeHidden(); await expect(list).not.toHaveAttribute('aria-busy'); expect(await heard(page)).toEqual(['List begins now', 'List is there']);
     expect(await line(page, 'done').evaluate(e => [e.getBoundingClientRect().width, e.getBoundingClientRect().height, getComputedStyle(e).clipPath])).toEqual([1, 1, 'inset(50%)']);
   });
@@ -63,7 +64,8 @@ test('progress with no known end: done is a full bar; failed stays where it is',
 test('a part that comes with its work under way: its region is there first, and then its words come', async ({ page }) => {
   await open(page, '<main id="main"></main>', { app: EAR });
   await page.evaluate(html => { (window as any).one('#main').innerHTML = html; }, BAR.replace('id="part"', 'id="part" data-is="work"'));
-  expect(await page.evaluate(() => (window as any).one('[data-el="start"]').hidden)).toBe(true); await expect(line(page, 'start')).toBeVisible(); expect(await heard(page)).toEqual(['Job begins']);
+  // a count that the app writes at once does not bring the words before their time
+  await step(page, 1); expect(await page.evaluate(() => (window as any).one('[data-el="start"]').hidden)).toBe(true); await expect(line(page, 'start')).toBeVisible(); expect(await heard(page)).toEqual(['Job begins']);
 });
 test('words that are in the page from the start stay as they are and are not said', async ({ page }) => {
   for (const part of ['progress', 'waiting']) {
@@ -79,6 +81,19 @@ test('what was busy is let go: another region, a wait that is taken back; a busy
   await page.evaluate(() => { const w = window as any; w.one('#part').dataset.region = 'b'; w.sync(w.one('#part')); }); expect(await busy()).toBe('bc');
   await is(page, ''); await expect.poll(busy).toBe('c');
 });
+test('a part that a framework takes out or draws again lets go of what loaded; two parts of one region wait for each other', async ({ page }) => {
+  await open(page, `<div id="box">${WAIT(' data-region="a"')}</div>${WAIT(' data-region="a"').replace('id="part"', 'id="other"')}<div id="a"></div>`, { app: EAR }); await page.waitForTimeout(150);
+  const busy = () => page.evaluate(() => document.getElementById('a')!.ariaBusy === 'true');
+  await is(page, 'work'); await is(page, 'work', '#other'); await expect.poll(busy).toBe(true);
+  await is(page, 'done'); await page.waitForTimeout(50); expect(await busy()).toBe(true); await is(page, 'done', '#other'); await expect.poll(busy).toBe(false);
+  await is(page, 'work'); await expect.poll(busy).toBe(true); await page.evaluate(html => { document.getElementById('box')!.innerHTML = html; }, WAIT(' data-region="a" data-is="done"')); await expect.poll(busy).toBe(false); await expect.poll(async () => (await heard(page)).at(-1)).toBe('List is there');
+  await is(page, 'work'); await expect.poll(busy).toBe(true); await page.evaluate(() => document.getElementById('part')!.remove()); await expect.poll(busy).toBe(false);
+});
+test('progress with no known end: a second run has no known end again; a value of the app stays, and so do its own words for the value', async ({ page }) => {
+  await open(page, BAR.replace(' value="0"', '').replace('<span data-el="value">0 of 12</span>', '').replace('data-el="bar"', 'data-el="bar" aria-valuetext="half"')); const bar = page.locator('progress'), at = () => bar.evaluate((e: HTMLProgressElement) => e.position);
+  for (let i = 0; i < 2; i++) { await is(page, 'work'); await expect.poll(at).toBe(-1); await is(page, 'done'); await expect.poll(at).toBe(1); }
+  await bar.evaluate((e: HTMLProgressElement) => { e.value = 6; }); await is(page, 'work'); await expect(line(page, 'start')).toBeVisible(); expect(await at()).toBe(.5); await expect(bar).toHaveAttribute('aria-valuetext', 'half');
+});
 test('a wait that is over before its words are due stays silent, and the focus stays on the button', async ({ page }) => {
   await open(page, `<button type="button" id="go">Load</button>${WAIT()}`, { app: `${EAR} one('#go').onclick = () => { one('#part').dataset.is = 'work'; };` }); await page.waitForTimeout(150); await page.clock.install();
   await page.locator('#go').focus(); await page.keyboard.press('Enter'); await page.clock.runFor(500); await is(page, ''); await page.clock.runFor(3000); expect(await heard(page)).toEqual([]); await expect(page.locator('#go')).toBeFocused();
@@ -86,6 +101,8 @@ test('a wait that is over before its words are due stays silent, and the focus s
 test('data-controlled: the app draws it', async ({ page }) => {
   await open(page, BAR.replace('data-part', 'data-controlled data-part') + WAIT(' data-controlled data-region="r"').replaceAll('id="part"', 'id="other"') + '<div id="r"></div>');
   await is(page, 'done'); await is(page, 'work', '#other'); await page.waitForTimeout(1200);
+  // the app takes over in the second before the words
+  await page.evaluate(html => { document.getElementById('r')!.innerHTML = html; }, WAIT().replace('id="part"', 'id="late"')); await page.waitForTimeout(150); await page.evaluate(() => { const e = document.getElementById('late')!; e.dataset.is = 'work'; setTimeout(() => { e.dataset.controlled = ''; e.querySelector('[role]')!.removeAttribute('role'); }, 50); }); await page.waitForTimeout(1200);
   expect(await page.evaluate(() => [...document.querySelectorAll('[data-el="said"] > :not([hidden]), [data-el="sign"]:not([hidden]), [aria-busy], [role="status"]')].length)).toBe(0); expect(await page.locator('progress').evaluate((e: HTMLProgressElement) => e.value)).toBe(0);
 });
 test('axe finds nothing, in each state of both parts', async ({ page }) => {
