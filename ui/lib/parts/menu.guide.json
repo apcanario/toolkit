@@ -7,6 +7,7 @@
     { "say": "a button in a row of a table opens what one can do with that row", "seen": "WAI-ARIA pattern menu-button" }
   ],
   "not_when": [
+    { "say": "a person takes them again and again, and there is a row for them", "instead": "toolbar", "why": "a tool in the row is one click; only what does not fit stands in its menu" },
     { "say": "there is room for the two or three buttons", "instead": "button", "why": "what is behind a menu is not seen, and costs one more tap" },
     { "say": "the box holds words, a field or a form", "instead": "popover", "why": "in a menu there are items alone: the arrows go from one to the next, and a field could not be typed in" },
     { "say": "a person picks a value that goes out with a form", "instead": "select", "why": "a menu does something; a select has a value, a label and an error" },
@@ -45,6 +46,6 @@
     "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
     "no person has tested it with a screen reader"
   ],
-  "related": ["popover", "button", "long-press"],
+  "related": ["popover", "button", "toolbar", "long-press"],
   "status": { "state": "trial", "since": "b8bdc7be", "reviewed": null }
 }

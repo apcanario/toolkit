@@ -33,8 +33,8 @@ NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", 
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
 # what other kits and people call a part, for the search alone: no page shows it
 ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary volume",
-        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "menu": "dropdown context menu actions kebab", "pager": "pagination stepper", "popover": "popup flyout dropdown panel hovercard", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
-        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "tooltip": "hint hover bubble title", "wide": "horizontal scroll"}
+        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "form": "long form fieldset validation error summary two columns required", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "menu": "dropdown context menu actions kebab", "pager": "pagination stepper", "popover": "popup flyout dropdown panel hovercard", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
+        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "toolbar": "action bar command bar button group overflow", "tooltip": "hint hover bubble title", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "group", "tile", "source", "keys", "gestures"}  # shown in another place of the page
 # the parts beside the board that a page shows live, by the file of a look that draws them, and the height of each tile. In the order in which their scripts need each other
@@ -674,7 +674,9 @@ def scripts(lib: Library, out: Path) -> None:
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
     own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
     page = "../docs/page.js"
-    (out / "js" / "page.js").write_text(bare(kit.script(board, (page,)) + "\n"), "utf-8")
+    # a page of words uses no part of a desktop app: they are in the scripts of the pages that show parts
+    words_alone = replace(board, form={n: f for n, f in board.form.items() if not f["desk"]})
+    (out / "js" / "page.js").write_text(bare(kit.script(words_alone, (page,)) + "\n"), "utf-8")
     (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
         more = replace(board, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})

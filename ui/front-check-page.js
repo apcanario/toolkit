@@ -147,7 +147,7 @@ const TAKES = {
   'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
   tiles: { tile: [...PRESS, 'open', 'disabled'] }, gallery: { item: [...PRESS, 'chosen', 'disabled'], full: ['focus'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
-  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
+  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, toolbar: { tool: [...BUTTON, 'off'], more: [...PRESS, 'menu open'] }, form: { errors: ['focus'], to: [...PRESS, 'repaired'], input: ['hover', 'focus'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
   bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
   select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
   link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
@@ -176,7 +176,7 @@ const APPLY = {
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
   folded: el => put(el, 'aria-expanded', false), copied: el => told(el, 'copied', 'Copied'), refused: el => told(el, 'refused', 'Selected: copy it by hand'),
-  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (part === 'menu') put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (['menu', 'toolbar'].includes(part)) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
@@ -202,6 +202,8 @@ const clear = el => {
   if (el.closest('[data-part]')) put(el.closest('[data-part]'), 'data-held', null);
   if (el.dataset.el === 'ring') el.style.removeProperty('--at');
   if (part === 'menu' && el.dataset.el === 'item') { put(el, 'aria-disabled', null); if (has(el, 'popovertarget')) put(el, 'aria-expanded', false); }
+  if (part === 'toolbar') { put(el, 'aria-disabled', null); if (el.dataset.el === 'more') put(el, 'aria-expanded', false); }
+  if (part === 'form' && el.dataset.el === 'to') put(el.parentElement, 'data-mended', null);
   if (el.dataset.el === 'tile') put(el, 'aria-expanded', false);
   if (el.dataset.el === 'summary' && part !== 'reader') { for (const d of all('details')) d.open = false; }
   if (el.dataset.el === 'item' || el.dataset.el === 'tab' || el.dataset.el === 'switch' || has(el, 'aria-pressed')) turn(el, false);
@@ -221,7 +223,7 @@ function find() {
     if (part === 'menu' && own) states = states.filter(s => s !== 'on' || has(el, 'aria-checked')).filter(s => s !== 'level below open' || has(el, 'popovertarget'));
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
-    if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
+    if (!own || ['button', 'toolbar'].includes(part)) states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
     const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
     if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
@@ -403,7 +405,7 @@ function order(names, way, flat) {
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
 const HANGS = ['menu', 'popover', 'tooltip'], openerOf = top => all('[data-el="opener"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
-/** Two frames: a box that hangs has its place again. */
+/** Two frames: a box that hangs has its place again, and a toolbar has put away what does not fit. */
 const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
 /** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
 function sides() {
@@ -430,12 +432,12 @@ async function around(on) {
   before = { sides: sides(), fits: new Set(fit().map(f => f.reason.replace(/\d+/g, '#'))) };
   host.dir = 'rtl';
   dispatchEvent(new Event('resize')); // a box that hangs on a button looks where that is now
-  await new Promise(done => setTimeout(done));
+  await (part === 'toolbar' ? settled() : new Promise(done => setTimeout(done)));
   const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
 /** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
-const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"]') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"]') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
 /** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
 function dropped(css) {
   const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
@@ -459,11 +461,11 @@ const kept = new Map();
 /** Fitted words that are at their smallest size are cut with three dots: the contract of `fit` calls that a state (cut). Only the longer words may come to it. */
 const atFloor = f => part === 'fit' && kept.size > 0 && all('[data-el="words"]').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && parseFloat(getComputedStyle(el).fontSize) <= (+el.dataset.fit || 12) && getComputedStyle(el).textOverflow === 'ellipsis');
 /** Each word 40 % longer, as other languages have it; a number stays. */
-function longer(on) {
-  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); refit(root); return []; }
+async function longer(on) {
+  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); refit(root); if (part === 'toolbar') await settled(); return []; }
   const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/\p{L}{2}/u.test(n.data)) { kept.set(n, n.data); n.data = n.data.replace(/\p{L}{2,}/gu, w => w + (w + w).slice(1, 1 + Math.ceil(w.length * .4)).toLowerCase()); }
-  refit(root);
+  refit(root); if (part === 'toolbar') await settled();
   return over() === cell ? fits(cell, cell).filter(f => !atFloor(f)) : fits(over(), over());
 }
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
@@ -490,7 +492,7 @@ const check = window.check = {
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
   bareStyles: () => { root.adoptedStyleSheets = [LOOK[0], LOOK[1]]; const s = styles(); dressed(); return s; },
-  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); if (HANGS.includes(part)) dispatchEvent(new Event('resize')); }, // the tile moves the button, and no window does
+  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); if (HANGS.includes(part)) dispatchEvent(new Event('resize')); return part === 'toolbar' ? settled() : null; }, // the tile moves the button, and no window does
   fits: () => fits(cell, cell),
   cell: () => box(cell),
   hiddenShown: () => all('[hidden], [popover]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
@@ -501,7 +503,8 @@ const check = window.check = {
     // the box gets its place before the next picture
     if (HANGS.includes(part)) await settled();
   },
-  dense: async on => { put(host, 'data-size', on ? 'dense' : null); refit(root); if (HANGS.includes(part)) await settled(); }, heights: () => [...over().querySelectorAll(CONTROL)].filter(el => el.getClientRects().length && seen(el)).map(el => placeOf(el).h),
+  dense: async on => { put(host, 'data-size', on ? 'dense' : null); refit(root); if (HANGS.includes(part) || part === 'toolbar') await settled(); }, heights: () => [...over().querySelectorAll(CONTROL)].filter(el => el.getClientRects().length && seen(el)).map(el => placeOf(el).h),
+  sent: async () => { all('[data-el="send"]')[0].click(); root.activeElement?.blur(); await new Promise(done => setTimeout(done)); },
   layer: () => { const el = layerOf(); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
   layerFits: () => { const el = layerOf(); return fits(el, el); },
   marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),

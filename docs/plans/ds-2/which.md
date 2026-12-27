@@ -12,6 +12,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | picks one of some actions behind one button | menu |
 | opens a small box beside its button, and goes on with the page | popover |
 | wants to know what a picture on a button means | tooltip |
+| takes one of some tools again and again | toolbar |
 | turns one thing on or off, and it acts at once | switch |
 | turns one thing on or off, and it acts at the next bar | queued-switch |
 | picks one of a few named values, or some of them | choice |
@@ -40,6 +41,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | does one task over the page, then comes back | sheet |
 | hears that something is done, and can take it back | toast |
 | types words | field |
+| fills in many fields, in groups, and sends them together | form |
 | looks for words in a list or a site | search |
 | reads that it worked, or that it failed, and it stays there | alert |
 | sees one thing, with a title and some words | card |
@@ -147,6 +149,9 @@ Ask the question. The first answer is the part at the left.
 | reader, pager | Is it one text, with a list of its steps? | reader | pager: it counts, and knows no text |
 | questions, disclosure | Must the question stay in view? | questions | disclosure: the line that one taps opens |
 | menu, popover | Are there items alone, and no field and no text? | menu | popover: anything can stand in it |
+| menu, toolbar | Does a person take them again and again, and is there a row for them? | toolbar: what does not fit is in its menu | menu: one button for all |
+| toolbar, button | Are there three or more, side by side? | toolbar: one stop of the keyboard | button |
+| form, field | Do many values go out together? | form: groups, and a list of what is wrong | field: one value |
 | menu, select | Does a tap do something, and no value stays? | menu | select: the value goes out with the form |
 | menu, sheet | Is there a mouse, and are the words short? | menu | sheet: on a phone, and when an action needs a line |
 | popover, sheet | Can the page be used meanwhile? | popover | sheet: a person must answer |

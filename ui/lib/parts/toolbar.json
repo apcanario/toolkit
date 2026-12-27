@@ -1,0 +1,35 @@
+{
+  "part": "toolbar",
+  "group": "actions",
+  "source": "The line \"Toolbar\" of docs/plans/ar-17/README.md, and the pattern toolbar of WAI-ARIA. No app has it yet",
+  "elements": {
+    "toolbar": "any element; it is the part, with a name (aria-label or aria-labelledby)",
+    "tool": "a native button (or an a) with a value. aria-pressed: it stays on, and is the part button too. aria-disabled=\"true\" or disabled: it is off. popovertarget: it opens a menu",
+    "line": "optional: a native hr between two groups, in the row and in the menu. One that stands between nothing goes",
+    "more": "optional: the button of the menu for the rest, after the tools: popovertarget=\"<id>\", and data-away in the markup. With none each tool stays in the row",
+    "menu": "optional: the part menu, in the toolbar, with an item for each tool that may leave the row",
+    "item": "optional: an item of that menu. The same value as its tool: it is there when the tool is not. With no tool of its value it is always there"
+  },
+  "layout": "toolbar.css: one row, as wide as the page lets it be; no size comes from the tools. Before the script runs: as many rows as it needs",
+  "states": {
+    "rest": "", "hover": "tool:hover", "focus": "tool:focus-visible", "pressed": "tool:active", "disabled": "tool:disabled", "off": "tool[aria-disabled=\"true\"]", "on": "tool[aria-pressed=\"true\"]", "busy": "tool[aria-busy=\"true\"]", "menu open": "[aria-expanded=\"true\"] on its button",
+    "all fits": "more[data-away]", "not all fits": "more:not([data-away]); a tool that is in the menu has data-away", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "tool, more": "left to right, on one line" },
+  "events": {
+    "click": "native, at the tool: also when a person chose its item in the menu, so the app listens to the tools alone",
+    "partchange": "of the part button ({on}, a tool that stays on) and of the part menu ({value, on, item}); the toolbar has none of its own"
+  },
+  "keys": {
+    "Tab": "into the row and out of it: one stop, the tool that had the focus last, or the first that is not off",
+    "ArrowRight, ArrowLeft": "the next tool, the one before, and round; from right to left the other way round",
+    "Home, End": "the first tool, the last one",
+    "Enter, Space": "native: does what the tool says",
+    "ArrowDown, ArrowUp": "on a button with a menu: opens it, as the part menu says; on another tool nothing"
+  },
+  "rule": "the last tools go first. A tool with no item in the menu never goes, and one that opens a menu goes only when its item has a level below. When the tool with the focus goes, the focus goes to the button of the menu; when that button goes, to the last tool. An open menu closes when its items change. A tool with aria-disabled takes the focus, so a person can find it; one with disabled does not",
+  "sets": ["role toolbar", "tabindex on the tools", "aria-orientation on an hr in the row", "data-away on what is not in the row, data-row on the toolbar", "hidden on the items and the lines of the menu", "aria-disabled and aria-checked on an item, from its tool"],
+  "controlled": "the app writes all of these, and so it decides what is in the menu. The library moves the focus, and clicks the tool of an item that is chosen",
+  "front_draws": ["the room between the tools, and the line between two groups", "each state above in each mode; on and off differ in more than their colour, and a press moves no other tool", "that the button for the rest opens something", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no wrap, no width and no shrinking of a tool: these are the library's", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node, or moves one", "writes a word", "takes away a tool that is not in the menu"]
+}

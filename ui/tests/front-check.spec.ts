@@ -232,6 +232,13 @@ const desk = async (browser: any, dir: string, changes: Change[], parts: string[
 };
 const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a page for a finger and a dense one', ['button', 'menu', 'popover', 'tooltip', 'table'], [], []],
+  ['a toolbar and a long form for a finger, and dense', ['toolbar', 'form'], [], []],
+  ['a tool that is too small', ['toolbar'], [['desk.css', null, '.d-tool { min-height: 30px; }']], ['hit size / toolbar', 'state / toolbar / dense']],
+  ['no sign that a tool is on', ['toolbar'], [['desk.css', '.d-tool[aria-pressed="true"] { background: var(--soft); } .d-tool[aria-pressed="true"]::after {', '.d-tool[aria-none]::after {']], ['state / toolbar / on']],
+  ['a press on a tool that moves the next one', ['toolbar'], [['desk.css', null, '.d-tool:active { padding: 0 16px; }']], ['press / toolbar / on, pressed', 'press / toolbar / pressed']],
+  ['a line in the list of errors that is too small', ['form'], [['desk.css', null, '.d-to { min-height: 30px; }']], ['hit size / form / sent wrong']],
+  ['no sign that a line is repaired', ['form'], [['desk.css', '[data-mended] > .d-to {', '[data-none] > .d-to {']], ['state / form / repaired']],
+  ['weak words in the list of errors', ['form'], [['desk.css', null, '.d-stop { color: #aaa; }']], ['contrast / form / rest', 'contrast / form / sent wrong']],
   ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
   ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
   ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
@@ -339,14 +346,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 43 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 45 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 43]);
+  expect([said.faults, said.parts.length]).toEqual([[], 45]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

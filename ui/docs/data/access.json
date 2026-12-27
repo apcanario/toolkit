@@ -570,6 +570,51 @@
    }
   },
   {
+   "part": "form",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-long-form.spec.ts",
+     "test": "a wrong form sent by key: it is not sent, the focus is on the list of errors, each line leads to its field, and the repaired form goes out"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-long-form.spec.ts",
+     "test": "axe finds nothing, empty and sent wrong",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "gallery",
    "kind": "part",
    "cells": {
@@ -1495,6 +1540,55 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "toolbar",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-toolbar.spec.ts",
+     "test": [
+      "one stop of the Tab key; the arrows go round, Home and End; a tool that is off is found; back in it is the tool of the last time",
+      "what does not fit goes into the menu, is used there by key alone, and comes back when there is room"
+     ],
+     "say": "not pressed by a test: Space; ArrowUp"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-toolbar.spec.ts",
+     "test": "axe finds nothing, with the menu closed and open",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",

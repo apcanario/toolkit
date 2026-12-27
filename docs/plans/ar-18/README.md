@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -32,7 +32,6 @@ To press: `desk.html`, one file. An invented list of invoices, for a finger and 
 ## Left out, with its reason
 
 - An item that is one of some (a radio in a menu), a key written beside an item, a beak on the box: no case asks for them yet.
-- The toolbar: another slice.
 
 ## For Pedro: "Not planned" in `ui/product/BACKLOG.md`
 
@@ -57,5 +56,54 @@ And under "Parts":
 cd ui && npx playwright test lib-hang                 # what the parts do
 cd ui && npx playwright test front-check -g desk      # planted faults of a look: dense, the boxes, the list
 node docs/plans/ar-18/faults.mjs                      # 45 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.2: toolbar and long form
+
+To press: `tools-form.html`, one file (`build-2.py`). An invented invoice, for a finger and dense, light and dark. The address picks: `tools-form.html?size=dense&mode=dark&dir=rtl`.
+
+| | |
+|---|---|
+| The main things of both parts on one picture for a phone, light and dark, each whole. `pictures-2.mjs` stops when something is cut | `phone-2.jpg` |
+| The toolbar: all fits, and not all fits with the menu open | `toolbar-390.jpg`, `toolbar-1280.jpg` |
+| The long form: empty, and sent wrong with the list of errors | `form-390.jpg`, `form-1280.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) and [its example](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar/) | One stop of the Tab key; left and right go from tool to tool, and round; Home and End. So Carbon is right for the web, and the Tab through each tool of Material 3 is not taken. Back in the row it is the tool of the last time, else the first that is not off. The role, a name, three tools or more. Up and down stay free: they open a menu in the row. No field in it |
+| [Keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/), "Focusability of disabled controls" | A tool with `aria-disabled` takes the focus, as an item of the menu does; one with `disabled` does not. The app chooses |
+| [Forms, notifications](https://www.w3.org/WAI/tutorials/forms/notifications/) | A list at the top, before the fields, with a heading of its own; each line names its field, says how to repair it, and is a link to it |
+| [G139](https://www.w3.org/WAI/WCAG22/Techniques/general/G139) | A script stops the form and puts the focus on what says that there are errors |
+| [Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) | An alert must not move the focus. The tutorial gives the list the role alert, for a page where the focus stays. Here the focus goes to it, so it is a group with a name and no alert: it is heard one time |
+| [Forms, grouping](https://www.w3.org/WAI/tutorials/forms/grouping/), [instructions](https://www.w3.org/WAI/tutorials/forms/instructions/), [H90](https://www.w3.org/WAI/WCAG22/Techniques/html/H90) | `fieldset` and `legend`. Words in the label say what must be filled in or need not; a sign needs its meaning before the first use; help is tied to the field with `aria-describedby` |
+| [WCAG 2.2, 2.4.3](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) | The order of the focus keeps the meaning: in two columns the Tab key goes from left to right and then down, as one reads |
+
+## Decided
+
+- **Each tool stands two times in the markup, in the row and in the menu, with one value.** The library shows one of the two. Lost: to move the node, for an app that draws its page itself loses it then, and a picture has no words in a menu.
+- **An item of the menu clicks its tool.** The app listens to the tools and to nothing else.
+- **The last tools go first.** A tool with no item in the menu never goes.
+- **The width comes from the page** (`contain: inline-size`), so a row never pushes the page out, and it sees that there is no room.
+- **Focus on the box of the errors, and not on the first wrong field.** React Spectrum does the second. In a long form the first shows how much is wrong. With no line for a wrong field the focus goes to that field.
+- **Two columns with no container query.** With one a form in a box that is as wide as its content had 0 px. A grid that counts its own columns does the same and has a width.
+- **A wrong form sends no `submit` to the app,** as in a browser with no script. For this `core.js` hears `submit` on the way down; no other part listens to it.
+- **The list keeps its length while a person types.** A line whose field is right now is struck out.
+- **No parts of its own at a field:** `field` and `select` stay as they are, and `form` ties them together.
+
+## Left out, with its reason
+
+- An upright toolbar, a set of radios or a field in it: no case asks for them.
+- An error beside a set of radios or boxes: those two parts have none, and no old state changes in this slice.
+- A form in steps.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-toolbar lib-long-form    # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-2.mjs                        # 46 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

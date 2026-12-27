@@ -1,0 +1,39 @@
+{
+  "part": "form",
+  "group": "inputs",
+  "source": "The line \"Form: groups, columns, list of errors\" of docs/plans/ar-17/README.md, the forms tutorial of the W3C and the techniques G139 and H90 of WCAG 2.2. No app has it yet",
+  "elements": {
+    "form": "a native form; it is the part",
+    "errors": "optional: the box for what is missing or wrong, at the top, with hidden in the markup",
+    "heading": "its name: the app's words",
+    "list": "optional: a ul in it",
+    "line": "one for each field with a rule, with hidden in the markup",
+    "to": "a link in the line, href=\"#<id>\": to the field, or to what holds a set of boxes. Its words are the app's: the name of the field, and what to write",
+    "note": "optional: the words that say how a field that must be filled in, or one that need not, is marked",
+    "group": "optional: a native fieldset",
+    "name": "its legend",
+    "fields": "optional: what holds the fields of a group. data-columns=\"2\": two columns where there is room",
+    "mark": "optional: words in the label of a field, for the smaller group: \"(optional)\", or \"(required)\"",
+    "send": "the button that sends it. With formnovalidate it sends the form as it is"
+  },
+  "takes": { "data-columns": "optional, on fields: \"2\". One column until there is room for two, each 17 times as wide as the letters are high", "data-wide": "optional, on a field: over both columns" },
+  "calls": ["look(form): look at all answers now, show the list and bring the focus to it, in code: after a server said no, and the app wrote setCustomValidity() at the field. True: each one is right"],
+  "layout": "form.css: one column or two, and the order of the page is the order of the eye",
+  "states": {
+    "rest": "errors[hidden]", "sent wrong": "errors:not([hidden])", "repaired": "line[data-mended]: its field is right now, and the line stays until the form is sent again", "hover": "to:hover", "focus": "to:focus-visible, errors:focus-visible", "pressed": "to:active",
+    "one column": "", "two columns": "fields[data-columns=\"2\"], with room", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "submit": "native, and only when each answer is right: a wrong form sends none, as in a browser with no script",
+    "partchange": "{valid, wrong}, each time a person sends the form, before the list shows or goes. wrong: the fields, in the order of the page. preventDefault() leaves the list to the app; a wrong form stays here all the same"
+  },
+  "keys": {
+    "Enter": "native: in a field it sends the form. On a line of the list: the focus goes to its field",
+    "Tab": "native: from field to field as one reads; from the box of the errors to its first line"
+  },
+  "rule": "the browser's own (required, pattern, type), or the app's with setCustomValidity(). After a wrong form is sent the focus is on the box of the errors; with no line for what is wrong it is on the first wrong field. The list does not get shorter while a person types",
+  "sets": ["novalidate on the form: the list says it, and not the bubble of the browser", "role group, tabindex -1 and aria-labelledby on the box of the errors", "hidden on the box and on its lines", "data-mended on a line"],
+  "controlled": "the app writes all of these. The library stops a wrong form, sends partchange, and brings the focus to the box or to a field",
+  "front_draws": ["the room between the fields, the groups and the columns", "the name of a group, so that one sees where it begins", "the box of the errors, in more than its colour", "a line that is repaired, in more than its colour", "a hit area of 44 px for a line, 24 px or more when dense", "a focus mark with 3:1 against the ground, on the box and on a line", "text at 4.5:1"],
+  "library_never": ["makes a node", "writes a word", "sends the form, or stores what a person wrote", "tells of an error while the person still types"]
+}

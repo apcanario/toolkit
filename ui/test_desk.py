@@ -1,4 +1,4 @@
-"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts. What a look does not draw yet: test_undrawn.py."""
+"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts, lib-toolbar.spec.ts, lib-long-form.spec.ts. What a look does not draw yet: test_undrawn.py."""
 import json
 import re
 import subprocess
@@ -16,10 +16,11 @@ code = lambda name: re.sub(r"^\s*//.*$|\s//.*$|/\*\*.*?\*/", "", (UI / "lib" / n
 
 class Desk(unittest.TestCase):
     def test_the_page_is_current_and_asks_for_nothing(self):
-        done = subprocess.run([sys.executable, str(PLAN / "build.py"), "--check"], capture_output=True, text=True)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        page = (PLAN / "desk.html").read_text("utf-8")
-        self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
+        for build, name in (("build.py", "desk.html"), ("build-2.py", "tools-form.html")):
+            done = subprocess.run([sys.executable, str(PLAN / build), "--check"], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            page = (PLAN / name).read_text("utf-8")
+            self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
 
     def test_a_drawing_has_the_colours_of_its_look_and_no_name_that_the_look_has_already(self):
         self.assertTrue(DRAWN)
@@ -34,8 +35,8 @@ class Desk(unittest.TestCase):
             self.assertEqual({n for n in own & others if n != "btn"}, set(), "the buttons in a box are those of the look; another name would draw over a part")
 
     def test_the_place_is_of_the_library_and_not_of_the_look(self):
-        css = bare((UI / "lib" / "hang.css").read_text("utf-8"))
-        self.assertNotRegex(css, r"(?:^|[\s;{])(?:color|background[\w-]*|border[\w-]*|box-shadow|font[\w-]*|transition|animation)\s*:")
+        for name in ("hang.css", "toolbar.css", "form.css"):
+            self.assertNotRegex(bare((UI / "lib" / name).read_text("utf-8")), r"(?:^|[\s;{])(?:color|background[\w-]*|border[\w-]*|box-shadow|font[\w-]*|transition|animation)\s*:")
         for look in DRAWN:
             for rule in re.findall(r"\.d-(?:box|menu|note|tip)\b[^{}]*\{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))):
                 self.assertNotRegex(rule, r"(?:^|[\s;])(?:position|inset|left|top|right|bottom|max-height|overflow|margin)\s*:", look)

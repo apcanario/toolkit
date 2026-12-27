@@ -48,6 +48,8 @@ const SWAP_KEYS = 'keys: Tab goes from the ball to its groups and the button, ne
 const some = rule => partly('ui/front-check.mjs', rule, 'only in the looks that draw it: ui/lib/undrawn.json has the others');
 const hanging = { contrast: some('contrast'), focus: some('focus'), size: some('hit size'), motion: some('motion'), wcag: partly(T('lib-hang'), 'axe finds nothing, with each box open', 'on the bare part, with no look') };
 const POPOVER_KEYS = 'popover: the button opens it and says so, it has a name, the page stays in use', TIP_KEYS = 'tooltip: after a rest of the mouse, at once with the focus', MENU_KEYS = 'menu: opens from the button with the focus on an item, the arrows go round, a letter finds one, Escape gives the focus back; roles and names', LEVEL = 'menu: one level below, by key and by mouse, and no more';
+// the parts of step AR-18.2: judged as those are, and their behaviour in files of their own
+const fits = (file, test) => ({ ...hanging, wcag: partly(T(file), test, 'on the bare part, with no look') }), BAR_KEYS = 'one stop of the Tab key; the arrows go round, Home and End; a tool that is off is found; back in it is the tool of the last time', REST_KEYS = 'what does not fit goes into the menu, is used there by key alone, and comes back when there is room', SENT_KEYS = 'a wrong form sent by key: it is not sent, the focus is on the list of errors, each line leads to its field, and the repaired form goes out';
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
 export const HELD = {
   button: { ...front, keys: held(T('lib'), 'button: aria-pressed turns by a tap, Enter and Space; the app can keep the state', 'native: the contract names no key') },
@@ -63,6 +65,8 @@ export const HELD = {
   popover: { ...hanging, keys: { 'Enter, Space': [POPOVER_KEYS, 'Space'], Tab: POPOVER_KEYS, Escape: POPOVER_KEYS }, file: 'lib-hang' },
   tooltip: { ...hanging, ...still, keys: { Tab: TIP_KEYS, Escape: TIP_KEYS }, file: 'lib-hang' },
   menu: { ...hanging, keys: { ...Object.fromEntries(['Enter, Space', 'ArrowDown, ArrowUp', 'Home, End', 'a letter', 'Escape', 'Tab'].map(k => [k, MENU_KEYS])), 'ArrowRight, ArrowLeft': LEVEL }, file: 'lib-hang' },
+  toolbar: { ...fits('lib-toolbar', 'axe finds nothing, with the menu closed and open'), keys: { ...Object.fromEntries(['Tab', 'ArrowRight, ArrowLeft', 'Home, End'].map(k => [k, BAR_KEYS])), 'Enter, Space': [REST_KEYS, 'Space'], 'ArrowDown, ArrowUp': [REST_KEYS, 'ArrowUp'] }, file: 'lib-toolbar' },
+  form: { ...fits('lib-long-form', 'axe finds nothing, empty and sent wrong'), keys: { Enter: SENT_KEYS, Tab: SENT_KEYS }, file: 'lib-long-form' },
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 
   handpan: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-handpan', 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'), size: held(T('lib-handpan'), 'each field is in its look, has 48 px for a finger, and is the one under the hand'), motion: held(T('lib-handpan'), 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'),

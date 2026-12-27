@@ -2,7 +2,7 @@
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
 import { DESK, FORM as TILES, LOOKS, MODES } from './looks';
-import { allDressed, drawnAfter } from './drawn';
+import { allDressed, drawn, drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
@@ -34,6 +34,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.closest('table')) continue;
           // what is in a closed box has no place, and so has a part that waits for its drawing in this look
           if (e.closest('[popover]:not(:popover-open)') || cell.hasAttribute('data-board-waits')) continue;
+          // a tool with no room in the row is in the menu
+          if (e.hasAttribute('data-away')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
           if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) bad.push(`${(e as HTMLInputElement).id || e.textContent}: out of its tile`);
         }
@@ -153,6 +155,8 @@ test('the button that empties the search is over the input, also while the input
     const search = page.locator('#grid [data-board-plain] [data-part="search"]'), input = search.locator('[data-el="input"]');
     await input.fill('rain');
     await expect(input).toBeFocused();
+    // the click waits for two frames, and in WebKit with no graphics card one alone came after 4 s: the 3 s are for a button that something covers
+    await drawn(page);
     await search.locator('[data-el="clear"]').click({ timeout: 3000 });
     await expect(input, look).toHaveValue('');
   }
@@ -198,7 +202,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-menu', 'undrawn-popover', 'undrawn-tooltip']);
+  expect((await seen()).sort()).toEqual(['undrawn-form', 'undrawn-menu', 'undrawn-popover', 'undrawn-toolbar', 'undrawn-tooltip']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
