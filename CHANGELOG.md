@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.2: toolbar and long form (no version)
-AR-18.2 · 2026-12-27 · 13:21 to 14:37 UTC · 1 h 16 min
+AR-18.2 · 2026-12-27 · 13:21 to 14:55 UTC · 94 min
 - **`toolbar`:** tools in one row with one stop of the Tab key, the arrows, Home and End. What does not fit goes into the part `menu` at its end and comes back when there is room; the focus stays in the row.
 - **`form`:** fields in groups, one column or two, words for what need not be filled in. A wrong form is not sent: the focus goes to a list of errors at the top, and each line leads to its field. `look(form)` does it in code, after a server said no.
 - **`ui/lib/core.js`** hears `submit` on the way down, before the app. No part before this one listened to it.
