@@ -1,5 +1,9 @@
 # Next
 
+**What a desktop B2B app needs (2026-12-27, step AR-17):** `docs/plans/ar-17/`: `README.md` (the table), `plan.md` (the slices of the next row), `short-list.md` (for Pedro). Documents only.
+- Waits for Pedro: which parts go out, one look first or all 15, and the public "not planned" in `ui/product/BACKLOG.md`, which a desktop app needs.
+- Before the first line of code: read the W3C patterns at `www.w3.org`. The network refused it here, and what the table marks "(from memory)" hangs on it.
+
 **Make your kit (2026-12-25, step LOOK-GEN):** `ui/make/`, how it works: `ui/make/README.md`. No release, no tag.
 - It is a page of the documentation (`ui/docs/build.py`) and goes with it into armory. To touch without a server: `docs/plans/look-gen/make-your-kit.html`, one file. After a change: `python3 ui/make/build.py --to docs/plans/look-gen/make-your-kit.html`.
 - Open, for Pedro: all words on the page, in the zip's README and in its DESIGN.md are proposals.
