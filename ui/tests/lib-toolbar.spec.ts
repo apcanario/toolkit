@@ -59,6 +59,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.getByRole('button', { name: 'Print' }).focus(); await wide(page, 200); expect(await at(page)).toBe('More');
     await wide(page, 600); expect(await at(page), 'the button of the menu is gone').toBe('Print');
     await wide(page, 200); await page.keyboard.press('Enter'); await expect(page.getByRole('menu')).toBeVisible(); await wide(page, 600); await expect(page.getByRole('menu')).toHaveCount(0); expect(await at(page)).toBe('Print');
+    // the menu is still there with fewer items in it: it closes all the same
+    await wide(page, 200); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await expect(page.getByRole('menu')).toBeVisible(); await wide(page, 260); await expect(page.getByRole('menu')).toHaveCount(0); expect(await at(page)).toBe('More');
     await page.locator('#after').focus(); await wide(page, 200); expect(await at(page), 'a focus that is elsewhere stays there').toBe('After');
   });
 });
@@ -74,6 +76,7 @@ test('a tool with no item stays in the row; an item with no tool is always in th
   await open(page, box(html));
   expect((await parts(page)).row).toEqual(['Save', 'Sort', 'Print', 'Find', 'More']); expect((await parts(page)).menu, 'no line at the top').toEqual(['Set up']);
   await wide(page, 130); expect(await parts(page)).toEqual({ row: ['Save', 'More'], menu: ['Sort', 'Print', 'Find', '|', 'Set up'], out: [] });
+  await wide(page, 50); expect((await parts(page)).row, 'also where it does not fit').toEqual(['Save', 'More']); await wide(page, 130);
   await page.getByRole('button', { name: 'More' }).focus(); await press(page, 'Enter', 'Sort'); await press(page, 'ArrowRight', 'Name'); await told(page); await page.keyboard.press('Enter');
   expect((await told(page)).at(-1)).toEqual({ of: 's2', value: 'name', on: true });
   // in the row the arrow down opens the menu of the tool, and the arrows in it are of the menu
@@ -95,7 +98,7 @@ test('data-controlled: the app draws what is where, and the library writes nothi
 test('with no script each tool is there, in as many rows as they need', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await open(page, box(undefined, 150), { script: false });
   for (const name of ['New', 'Grid', 'Undo', 'Print']) await expect(page.getByRole('button', { name })).toBeInViewport(); await expect(page.getByRole('button', { name: 'More' })).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); await page.context().close();
+  expect(await page.locator('[data-el="tool"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().right <= 151)), 'none stands out of its box').toBe(true); await page.context().close();
 });
 test('axe finds nothing, with the menu closed and open', async ({ page }) => {
   await open(page, `<main><h1>Page</h1>${box(undefined, 230)}</main>`);

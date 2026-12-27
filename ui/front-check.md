@@ -86,6 +86,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **What opens beside its button** (menu, popover, tooltip) is drawn in `desk.css`, and is looked at closed and open. The menu has the states off, on (a tick) and "level below open". The place is the library's: `tests/lib-hang.spec.ts` holds it, in the middle, at each edge, in a box that scrolls and over a dialog.
 
+**The toolbar and the long form** are drawn in `desk.css` too. The toolbar is looked at in tiles of 288 to 595 px, so with a menu for the rest and without; its places are read after the library has put away what does not fit. The form is looked at as it opens, and a second time after an empty one is sent, in a higher tile: the list of errors, a line that is repaired, the errors at the fields, dense, from right to left and with longer words.
+
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
 
 **Not drawn yet.** `lib/undrawn.json` says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.

@@ -284,7 +284,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-box:popover-open { opacity: 1; } @starting-style { .d-box:popover-open { opacity: 0; } }
 .d-menu { padding: 4px; min-width: 176px; } .d-menu:popover-open { display: grid; }
 .d-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--hit); padding: 4px 12px; text-align: start; overflow-wrap: anywhere; }
-.d-menu:has(> [aria-checked]) > .d-item { padding-inline-start: 36px; } .d-item[aria-checked] { position: relative; }
+.d-menu:has(> [aria-checked]:not([hidden])) > .d-item { padding-inline-start: 36px; } .d-item[aria-checked] { position: relative; }
 .d-item[aria-checked="true"]::before { content: ""; position: absolute; inset-inline-start: 12px; top: calc(50% - 7px); width: 14px; height: 14px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }
 .d-item[popovertarget]::after { content: ""; flex: none; width: 6px; height: 10px; margin-inline-start: auto; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } .d-item[popovertarget]:dir(rtl)::after { rotate: 180deg; }
 .d-item[aria-expanded="true"] { background: var(--soft); } .d-item:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
@@ -295,7 +295,33 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-note { width: min(280px, var(--hang-wide, 100vw)); padding: 16px; } .d-note:popover-open { display: grid; justify-items: start; gap: 8px; } .d-note > .btn { margin-top: 6px; }
 .d-name { font: 300 21px/1.15 var(--sans); letter-spacing: -.01em; }
 .d-tip { max-width: min(260px, var(--hang-wide, 100vw)); padding: 6px 10px; border: 0; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/1.35 var(--mono); }
+.d-strip { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 12px; }
+.d-bar { gap: 2px; padding: 4px 0; border-block: var(--hair) solid var(--line); }
+.d-tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--hit); min-height: var(--hit); padding: 0 12px; color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); white-space: nowrap; }
+.d-tool[aria-pressed="true"] { background: var(--soft); } .d-tool[aria-pressed="true"]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+.d-more::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+@media (hover: hover) { .d-tool:hover:not(:disabled, [aria-disabled="true"], :active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-tool:active:not(:disabled, [aria-disabled="true"]), .d-more[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
+.d-tool:is(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; } .d-tool[aria-busy="true"] { cursor: progress; outline: var(--hair) dashed; outline-offset: -4px; }
+.d-tool:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-rule { width: 0; height: 24px; margin: 0 5px; border: 0; border-inline-start: var(--hair) solid var(--line); }
+.d-page { overflow: auto; } .d-page > .d-form { padding: 16px; }
+.d-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); } .d-form p { margin: 0; }
+.d-group { margin: 0; padding: 10px 0 0; border: 0; border-top: var(--hair) solid var(--line); } .d-head { padding: 0; padding-inline-end: 12px; font: 400 17px/1.3 var(--sans); }
+.d-fields { gap: 12px 24px; } .d-field { display: grid; grid-template-rows: auto auto minmax(20px, auto); align-content: start; } .d-field > label { text-transform: uppercase; letter-spacing: .12em; overflow-wrap: anywhere; }
+.d-mark { text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.d-in { min-height: var(--hit); margin: 0; font-size: 18px; font-weight: 300; letter-spacing: 0; } .d-in:focus-visible { outline-offset: 1px; }
+.d-hold > .d-in { width: 100%; padding-inline: 0 40px; -webkit-appearance: none; appearance: none; } .d-field > .d-hold > .d-in:not(:disabled) { border-bottom-style: solid; }
+:is(.d-foot, .d-hint) { grid-area: 3 / 1; padding-top: 5px; } .d-hint:has(+ .d-foot:not([hidden])) { display: none; }
+.d-send { justify-self: start; }
+.d-errors { padding: 12px 16px; border: var(--hair) solid var(--fg); } .d-errors:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.d-stop { display: flex; align-items: baseline; gap: 9px; margin: 0; font: 400 17px/1.3 var(--sans); } .d-stop::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.d-list { margin: 4px 0 0; padding: 0; list-style: none; } .d-to { display: flex; align-items: center; min-height: var(--hit); margin-inline: -8px; padding-inline: 8px; color: inherit; text-decoration: underline var(--hair); text-underline-offset: 4px; overflow-wrap: anywhere; }
+@media (hover: hover) { .d-to:hover:not(:active) { text-decoration-thickness: 2px; } } .d-to:active { background: var(--soft); text-decoration-thickness: 3px; } .d-to:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+[data-mended] > .d-to { color: color-mix(in srgb, var(--fg) 66%, var(--bg)); text-decoration: line-through; }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 16px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
+:host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
+:host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) :is(.d-head, .d-stop) { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) :is(.d-foot, .d-hint) { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .page { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } header { justify-content: space-between; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
@@ -421,8 +447,8 @@ function mount(root = document) {
   roots.add(root);
   const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
-    // these do not bubble: they are heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'beforetoggle', 'toggle'].includes(type) });
+    // these do not bubble, or must be heard before the app hears them (submit): on the way down
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle'].includes(type) });
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input

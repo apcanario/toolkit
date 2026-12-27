@@ -257,6 +257,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
@@ -280,6 +281,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
 - **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
+- **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 

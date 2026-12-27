@@ -8,7 +8,7 @@ import { drawn } from './drawn';
 const APP = `window.sent = []; root.addEventListener('submit', e => { e.preventDefault(); sent.push(Object.fromEntries(new FormData(e.target))); });`;
 const sent = (page: Page) => page.evaluate(() => (window as any).sent.splice(0) as any[]);
 const lines = (page: Page) => page.locator('[data-el="line"]:visible').allInnerTexts();
-const LIST = 'the list of errors', FIRM = 'Name: write the name of the firm', MAIL = 'Email: write it as ana@example.com';
+const LIST = 'the list of errors', FIRM = 'Name: write the name of the firm', MAIL = 'Email: write the whole address, with its @';
 const faults = async (page: Page) => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join()}`);
 
 let errors: string[] = [];
@@ -23,14 +23,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(list).toHaveCount(0);
     await page.locator('#before').focus(); await press(page, 'Tab', 'firm'); await page.keyboard.press('Enter');
     expect(await at(page)).toBe(LIST); await expect(list).toBeVisible(); expect(await lines(page)).toEqual([FIRM, MAIL]); expect(await sent(page)).toEqual([]); expect(await told(page)).toContainEqual({ of: 'form', valid: false, wrong: ['firm', 'mail'] });
-    for (const [id, words] of [['firm', 'Write the name'], ['mail', 'Write it as ana@example.com']]) { await expect(page.locator(`#${id}`)).toHaveAttribute('aria-invalid', 'true'); await expect(page.locator(`#${id}`)).toHaveAccessibleDescription(words); }
+    for (const [id, words] of [['firm', 'Write the name'], ['mail', 'Write the whole address, with its @']]) { await expect(page.locator(`#${id}`)).toHaveAttribute('aria-invalid', 'true'); await expect(page.locator(`#${id}`)).toHaveAccessibleDescription(words); }
     // the second line: its field
     await press(page, 'Tab', FIRM); await press(page, 'Tab', MAIL); await press(page, 'Enter', 'mail'); expect(page.url(), 'the address stays').not.toContain('#');
-    await page.keyboard.type('ana@example.com'); await expect(page.locator('[data-el="line"]').nth(1)).toHaveAttribute('data-mended', ''); expect(await lines(page), 'the list stays while a person types').toEqual([FIRM, MAIL]);
+    await page.keyboard.type('desk@example.com'); await expect(page.locator('[data-el="line"]').nth(1)).toHaveAttribute('data-mended', ''); expect(await lines(page), 'the list stays while a person types').toEqual([FIRM, MAIL]);
     // sent again: one line is left
     await page.keyboard.press('Enter'); expect(await at(page)).toBe(LIST); expect(await lines(page)).toEqual([FIRM]); expect(await sent(page)).toEqual([]);
     await press(page, 'Tab', FIRM); await press(page, 'Enter', 'firm'); await page.keyboard.type('Harbour School'); await press(page, 'Tab', 'ref'); await press(page, 'Tab', 'mail'); await press(page, 'Tab', 'Save'); await page.keyboard.press('Space');
-    expect(await sent(page)).toEqual([{ firm: 'Harbour School', ref: '', mail: 'ana@example.com' }]); await expect(list).toHaveCount(0); expect((await told(page)).at(-1)).toEqual({ of: 'form', valid: true, wrong: [] });
+    expect(await sent(page)).toEqual([{ firm: 'Harbour School', ref: '', mail: 'desk@example.com' }]); await expect(list).toHaveCount(0); expect((await told(page)).at(-1)).toEqual({ of: 'form', valid: true, wrong: [] });
   });
   test('which fields must be filled in: said by the browser, the words at the others, and the line at the top; groups with a name', async ({ page }) => {
     await open(page, bare('form'), { shadow });

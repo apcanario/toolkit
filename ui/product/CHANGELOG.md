@@ -9,6 +9,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`menu`,** a few actions behind one button: the arrows, a first letter, an item that is off, one with a tick, a line between groups, and one level below. `rcl` draws it; the other looks do not yet.
 - **`popover`,** a small box that hangs on its button while the page stays in use. It finds its place: under, over or beside the button, and never outside the window. `rcl` draws it; the other looks do not yet.
 - **`tooltip`,** a few words about a control, for the mouse and for the keyboard. `rcl` draws it; the other looks do not yet.
+- **`toolbar`,** tools in one row, with one stop of the Tab key. What does not fit goes into a menu at its end, and comes back when there is room. `rcl` draws it; the other looks do not yet.
+- **`form`,** many fields in groups, in one column or two. A wrong form is not sent: a list at the top says what is missing or wrong, has the focus, and each line leads to its field. `rcl` draws it; the other looks do not yet.
 - **A dense size, for a mouse:** `data-size="dense"` on the page or on a box, and the controls in it are lower. With no such word nothing changes. `rcl` draws it; the other looks show the size for a finger.
 - **`lib/undrawn.json`** says which look does not draw which part yet. The board, the documentation and the check of a look name it too, and `take.py --look` says it when you take such a part.
 

@@ -325,7 +325,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root[data-size="dense"] .p-clear { width: 28px; height: 28px; margin-inline-end: 0; } :root[data-size="dense"] .p-cross { width: 10px; height: 10px; } :root[data-size="dense"] .p-clear:focus-visible { outline-offset: -3px; }
 :root[data-size="dense"] .p-alone { min-height: 28px; } :root[data-size="dense"] .p-danger > button { min-height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-act { border-width: 2px; }
 :root[data-size="dense"] .p-grid caption { padding: 8px 10px 5px; font-size: 14px; } :root[data-size="dense"] .p-grid :is(th, td) { height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-grid thead th { padding: 0; } :root[data-size="dense"] .p-grid button { min-height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-grid button:focus-visible { outline-offset: -3px; }
-/* The parts of a desktop app in rcl: what opens beside its button. A box on the ground of the page with one full hairline, as the status line has: near is in front, and there is no shadow.
+/* The parts of a desktop app in rcl. First what opens beside its button. A box on the ground of the page with one full hairline, as the status line has: near is in front, and there is no shadow.
    In a menu the item of now has the soft ground, and a press fills it. The tick is that of the checkbox: the red point says which one of many, and a menu asks yes or no. The words of a tooltip stand on the full tone, so nobody takes them for a box to press. */
 .d-tile { display: grid; place-content: center; grid-auto-flow: column; gap: 12px; }
 .d-sign { border: 1px solid var(--line); } .d-pic { width: 16px; height: 16px; fill: none; stroke: currentColor; }
@@ -337,7 +337,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-menu { padding: 4px; min-width: 176px; } .d-menu:popover-open { display: grid; }
 .d-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--hit); padding: 4px 12px; text-align: start; overflow-wrap: anywhere; }
 /* with a tick in it all words of the menu stand in one line, clear of the tick */
-.d-menu:has(> [aria-checked]) > .d-item { padding-inline-start: 36px; } .d-item[aria-checked] { position: relative; }
+.d-menu:has(> [aria-checked]:not([hidden])) > .d-item { padding-inline-start: 36px; } .d-item[aria-checked] { position: relative; }
 .d-item[aria-checked="true"]::before { content: ""; position: absolute; inset-inline-start: 12px; top: calc(50% - 7px); width: 14px; height: 14px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }
 .d-item[popovertarget]::after { content: ""; flex: none; width: 6px; height: 10px; margin-inline-start: auto; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } .d-item[popovertarget]:dir(rtl)::after { rotate: 180deg; }
 .d-item[aria-expanded="true"] { background: var(--soft); } .d-item:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
@@ -354,7 +354,39 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 /* ---- Tooltip ---- */
 .d-tip { max-width: min(260px, var(--hang-wide, 100vw)); padding: 6px 10px; border: 0; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/1.35 var(--mono); }
 
+/* ---- Toolbar: words between two hairlines, with no line round each. One that is on has the red point under it, on the soft ground; the point takes no place, so a press moves nothing ---- */
+.d-strip { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 12px; }
+.d-bar { gap: 2px; padding: 4px 0; border-block: var(--hair) solid var(--line); }
+.d-tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--hit); min-height: var(--hit); padding: 0 12px; color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); white-space: nowrap; }
+.d-tool[aria-pressed="true"] { background: var(--soft); } .d-tool[aria-pressed="true"]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+.d-more::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+@media (hover: hover) { .d-tool:hover:not(:disabled, [aria-disabled="true"], :active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-tool:active:not(:disabled, [aria-disabled="true"]), .d-more[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
+.d-tool:is(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; } .d-tool[aria-busy="true"] { cursor: progress; outline: var(--hair) dashed; outline-offset: -4px; }
+.d-tool:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-rule { width: 0; height: 24px; margin: 0 5px; border: 0; border-inline-start: var(--hair) solid var(--line); }
+
+/* ---- Long form: the name of a group stands on its hairline. Under each field one line is free for its hint or its error, so nothing moves. The list of errors has a full line all round and the red point ---- */
+.d-page { overflow: auto; } .d-page > .d-form { padding: 16px; }
+.d-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); } .d-form p { margin: 0; }
+.d-group { margin: 0; padding: 10px 0 0; border: 0; border-top: var(--hair) solid var(--line); } .d-head { padding: 0; padding-inline-end: 12px; font: 400 17px/1.3 var(--sans); }
+.d-fields { gap: 12px 24px; } .d-field { display: grid; grid-template-rows: auto auto minmax(20px, auto); align-content: start; } .d-field > label { text-transform: uppercase; letter-spacing: .12em; overflow-wrap: anywhere; }
+.d-mark { text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.d-in { min-height: var(--hit); margin: 0; font-size: 18px; font-weight: 300; letter-spacing: 0; } .d-in:focus-visible { outline-offset: 1px; }
+/* a select in it, with the sign of the look: for the browser it is always read only, and it is not drawn so */
+.d-hold > .d-in { width: 100%; padding-inline: 0 40px; -webkit-appearance: none; appearance: none; } .d-field > .d-hold > .d-in:not(:disabled) { border-bottom-style: solid; }
+:is(.d-foot, .d-hint) { grid-area: 3 / 1; padding-top: 5px; } .d-hint:has(+ .d-foot:not([hidden])) { display: none; }
+.d-send { justify-self: start; }
+.d-errors { padding: 12px 16px; border: var(--hair) solid var(--fg); } .d-errors:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.d-stop { display: flex; align-items: baseline; gap: 9px; margin: 0; font: 400 17px/1.3 var(--sans); } .d-stop::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.d-list { margin: 4px 0 0; padding: 0; list-style: none; } .d-to { display: flex; align-items: center; min-height: var(--hit); margin-inline: -8px; padding-inline: 8px; color: inherit; text-decoration: underline var(--hair); text-underline-offset: 4px; overflow-wrap: anywhere; }
+@media (hover: hover) { .d-to:hover:not(:active) { text-decoration-thickness: 2px; } } .d-to:active { background: var(--soft); text-decoration-thickness: 3px; } .d-to:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+/* a line whose field is right now: struck out, and in its place */
+[data-mended] > .d-to { color: color-mix(in srgb, var(--fg) 66%, var(--bg)); text-decoration: line-through; }
+
 :root[data-size="dense"] .d-note { padding: 10px 12px; gap: 5px; } :root[data-size="dense"] .d-name { font-size: 16px; } :root[data-size="dense"] .d-item { padding-block: 2px; } :root[data-size="dense"] .d-tip { padding: 4px 8px; }
+:root[data-size="dense"] .d-tool { padding: 0 8px; } :root[data-size="dense"] .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :root[data-size="dense"] .d-rule { height: 16px; margin: 0 3px; } :root[data-size="dense"] .d-bar { padding: 2px 0; }
+:root[data-size="dense"] .d-form { gap: 10px; } :root[data-size="dense"] .d-page > .d-form { padding: 12px; } :root[data-size="dense"] .d-group { padding-top: 6px; } :root[data-size="dense"] :is(.d-head, .d-stop) { font-size: 14px; } :root[data-size="dense"] .d-fields { gap: 8px 20px; } :root[data-size="dense"] .d-form .d-field .d-in { min-height: var(--hit); font-size: 14px; } :root[data-size="dense"] :is(.d-foot, .d-hint) { padding-top: 2px; } :root[data-size="dense"] .d-errors { padding: 8px 12px; } :root[data-size="dense"] .d-list { margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 
 /* The page itself, from roles.json. */
