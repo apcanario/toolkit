@@ -17,7 +17,7 @@ export const FAULTS = [
   { name: "a group in the rail says that it is open", file: "side-nav.js", from: "if (rail) set(head, 'aria-expanded', isOpen(body)); else", to: "", test: "right at 1440" },
   { name: "the box of a group opens under its head", file: "side-nav.js", from: "give(body, 'data-side', 'beside'); ", to: "", test: "right at 1440" },
   { name: "the picture has no name", file: "side-nav.js", from: "set(row, 'aria-labelledby', idOf(words, el.getRootNode()));", to: "", test: "right at 1440" },
-  { name: "the menu opens and the focus is not in it", file: "side-nav.js", from: "startOf(el)?.focus();\n    },", to: "0;\n    },", test: "right at 1440" },
+  { name: "the menu opens and the focus is not in it", file: "side-nav.js", from: "if (e.newState === 'open' && on && !el.contains(at)) startOf(el)?.focus();", to: "if (false) ;", test: "right at 1440" },
   { name: "the opener does not say that it is open", file: "side-nav.js", from: "if (!isControlled(el)) for (const button of openersOf(el, root)) set(button, 'aria-expanded', open);", to: "", test: "right at 1440" },
   { name: "the title of the box is seen in full too", file: "side-nav.css", from: "[data-part=\"side-nav\"] [data-el=\"body\"]:not([popover]) > [data-el=\"title\"] { display: none !important; }", to: "", test: "right at 1440" },
   { name: "the words stay in the rail", file: "side-nav.js", from: "  names(el, rail);\n", to: "", test: "in the rail the words" },
