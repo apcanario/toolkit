@@ -57,7 +57,9 @@ typography:
     fontSize: "16px"
     fontWeight: 400
   t-read:
+    fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "16px"
+    fontWeight: 400
   t-row:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "17px"

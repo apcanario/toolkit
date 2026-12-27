@@ -1,10 +1,10 @@
 # Changelog
 
 ## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
-AR-20 · 2026-12-27 · 19:24 to TIME
+AR-20 · 2026-12-27 · 19:24 to 20:06 UTC · 42 min
 - **The type of the look rcl is larger and stronger,** at its source, the tokens: `--t-mono` 12.5 to 14 px, `--t-text` 15 to 16 px, `--t-row` 16 to 17 px. New are `--w-text` (400), the weight of all letters under 18 px, which were 300, and `--t-read` (16 px), for running text, which does not get smaller in the dense size.
 - **Dense:** text 13 to 14 px, rows of a list 14 to 15 px, the small words 12.5 to 14 px. A row still has 28 px.
-- **About 60 sizes that stood in the CSS** of the parts take a token now. Letters of 18 px and more keep their thin weight.
+- **About 50 sizes that stood in the CSS** of the parts take a token now. Letters of 18 px and more keep their thin weight.
 - **Room:** in tiles under 200 px the tabs and the rows stand closer; two fields in a tile of 230 px, the folded pages in a window of 340 px, the line in the breath ring and the dense table too. No limit of a check changed.
 - **Tests:** `ui/tests/board-rcl.spec.ts` reads each text of each part, light and dark, for a finger and dense, at 390 and 1440 px; `ui/test_rcl.py` reads the files.
 - **`design/md/styles.py`** takes the size of a `font:` that has its weight from a token too, and not the weight. The other `DESIGN.md` files stay as they were.

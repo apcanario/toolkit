@@ -41,6 +41,11 @@ class Rcl(unittest.TestCase):
                 seen += 1
             for weight, size in re.findall(r"font: ([23]00) [^;}/]*?(?<![\w.])(\d+(?:\.\d+)?)px", css):
                 self.assertGreaterEqual(float(size), 18, f"{file.name}: {weight}")
+            for rule in re.findall(r"\{([^{}]*)\}", css):  # the two apart: a thin weight says its size beside it
+                thin, size = re.search(r"font-weight: ([23]00)", rule), re.search(r"font-size: [^;]*?(?<![\w.])(\d+(?:\.\d+)?)px", rule)
+                if thin and "src:" not in rule:
+                    self.assertTrue(size or "font-size: calc(var(--pan) * .15)" in rule, f"{file.name}: {rule}")  # the middle of the handpan is always large
+                    self.assertGreaterEqual(float(size[1]) if size else 18, 18, f"{file.name}: {rule}")
         self.assertGreater(seen, 100)
 
     def test_the_two_tones_have_no_shading(self):
