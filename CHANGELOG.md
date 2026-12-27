@@ -11,6 +11,13 @@ AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min
 - **`design/md/styles.py`** takes the size of a `font:` that has its weight from a token too, and not the weight. The other `DESIGN.md` files stay as they were.
 - **The picture:** `docs/plans/ar-20/phone.jpg` and `wide.jpg`. No version, no tag.
 
+## 2026-12-27 — TK-28: a test of the menu at the side was red now and then (no version)
+TK-28 · 2026-12-27 · 21:25 to 22:20 UTC · 55 min
+- **The cause:** the box of a group is open at once, and gets its place in the frame after it, before the browser draws. The test asked between the two when that frame was late, and found the box where the browser puts it with no place: 1024 where 1000 is the limit. It could be red from left to right too (0 where 24 is the limit).
+- **A person does not see it:** in Chromium, with a mouse and with a key, the first picture had the box in its place, 160 times of 160, half of them on a CPU six times slower. So no part changed, and no limit.
+- **A second cause in the same test,** found on GitHub: over the page the menu is seen at once, and the focus goes into it when the browser tells of it (`toggle`), a task of its own. On a CPU six times slower that was one or two pictures later in 21 of 50 openings. The end is always right, so the test waits for that event, here and in the test of Escape.
+- **The test** waits for that frame. A new one reads the first picture that the browser draws, by mouse and by key, in both directions. Two planted faults, a place that comes late and one that comes one picture late, are found (`docs/plans/ar-18/faults-5.mjs`, 62 and 63).
+
 ## 2026-12-27 — AR-18.5: the menu at the side, and breadcrumbs (no version)
 AR-18.5 · 2026-12-27 · 18:07 to 19:07 UTC · 60 min
 - **`side-nav`, the main menu at the side:** in full, folded to a rail of pictures, or over the page where the window is narrow; one element in all three. In the rail a group opens as a box beside it, and the words of a row are its tooltip. A closed group says that it holds the current page. The app hears the change and keeps the rail.

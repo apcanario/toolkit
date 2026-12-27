@@ -4,10 +4,17 @@
 - **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
 - **A new part of rcl** takes `--t-mono`, `--t-text`, `--t-row` or `--t-read`, with `--w-text`, and no size of its own. The text of `card` and `tabs`, a hint and some titles still say 14 to 17 px themselves: `ui/tests/board-rcl.spec.ts` is red under 14 px.
 - **An app that took rcl by copy** keeps the old letters until it takes the files again, and its own rules may need room.
-- **Backlog, older than this step: `ui/tests/lib-side-nav.spec.ts:34` is red now and then,** on `main` too (31e746f2, job "board 4/4"). It measures the box of a group as soon as it is seen, and `hang.js` gives it its place one frame later. To do: the test waits for `data-hangs` on the box before it measures.
 - Open: the grey of the quiet words (`--mut`) is as before, 4.58:1 by day. Only size and weight were asked for.
 - Open: the older pictures of rcl (`docs/plans/ar-18/`, `docs/plans/s15/`) show the letters of before.
 - Not seen: a real Safari, Firefox, a real phone.
+
+**The test of the menu at the side that was red now and then (2026-12-27, step TK-28):** repaired in `ui/tests/lib-side-nav.spec.ts`; no part changed. No version.
+- **For each test that reads where a box stands:** a native popover is open before `hang.js` has given it its place, so `toBeVisible()` is not enough. `await drawn(page)` first.
+- **For each test that asks where the focus is after a popover opens:** the event `toggle` comes in a later task, also after a frame or two. Wait for the event, as `opens()` does in that file.
+- **Red with `ui/late.config.ts`, and right all the same:** "in the rail the first picture of the box of a group". That config holds back the frame of the script and not the picture.
+- Backlog: an app that opens such a box in a frame of its own (`requestAnimationFrame(() => head.click())`) has one first picture with the box at the edge of the window, for the place comes a frame later. Seen in Chromium. The place would have to be found in the same frame (`ui/lib/hang.js`, `beforetoggle`).
+- Backlog: `ui/tests/lib-hang.spec.ts:257`, "a menu from a button in a box, that does not stand in that box", is red with `ui/late.config.ts`, 4 times of 4: one Escape closes both boxes. The cause was not looked for: the test, or a person who is faster than the frame.
+- Not seen: WebKit. The nightly run is the first to ask there for the first picture; red there means that the part, and not the test, wants a look.
 
 **The menu at the side, and breadcrumbs (2026-12-27, step AR-18.5):** the parts `side-nav` and `breadcrumbs`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-5.jpg` (the others stand beside it), and the merge.
