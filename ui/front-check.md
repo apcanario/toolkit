@@ -36,7 +36,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `press` | a press moves another target, changes its size by more than 1 px, hides it or shows it. Its own button may move | the boxes of all other controls of the tile, before and while it is held, also on the chosen one |
 | `picture` | more than three pictures of a look say nothing; a picture is in a control; a drawing looks like a control and is none | below, "Pictures" |
 | `order` | High stands left of Low, back is right of next, a button stands over the main one, a slider rises to the left | the middles of the controls at five widths (a sheet and a note at two), against the line `order` of the contract; for a slider two taps |
-| `hit size` | a control under 44 by 44 px | its box, or a larger place to tap that a pseudo element or a label gives |
+| `hit size` | a control under 44 by 44 px; inside `data-size="dense"` under 24 by 24 px | its box, or a larger place to tap that a pseudo element or a label gives |
+| `undrawn` | a line of `lib/undrawn.json` names what the look draws, or what no contract has | the markup, the CSS, the states |
 | `mode` | light and dark are the same picture | pixels of the tile, and of the open sheet or note |
 | `motion` | with reduced motion something moves: all but opacity, colours and shadows | the transitions and animations that the browser starts in each state |
 | `fit` | words are cut or lie on each other, a control leaves its tile, a long sheet does not scroll, a note covers `--foot`, the field moves when its error shows | boxes at screens of 320, 360, 390, 1000 and 1920 px, in the tiles of the board |
@@ -73,7 +74,7 @@ An instrument that a look does not draw is a note and no fault.
 
 **WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). What it found first, in WebKitGTK 2.52: a rule like `.box:has(.error:not([hidden])) .hint` does not follow the change there, so the hint and the error lie on each other. `.box:has(> .error:not([hidden])) .hint` and `.hint:has(+ .error:not([hidden]))` do. With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
 
-**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list, tiles, gallery and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here. The sheet of the gallery is that of the look, and `sheet` judges it; the squares in it are measured in `tests/lib-shop.spec.ts`.
+**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list, tiles, gallery and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look from outside can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here. The sheet of the gallery is that of the look, and `sheet` judges it; the squares in it are measured in `tests/lib-shop.spec.ts`.
 
 **The reading parts** (drawer, reader, contents, continue, wide, copy, theme, questions) are beside the board too, and are drawn in `reader.css`. The drawer and the open list of a reader are looked at closed and open, as a sheet is, and the drawer also where it stands in the page. What the rules ask of them more, all under `state`: a wide frame has a mark at the side with more, and none at the other; the theme button shows one of its two signs; the drawer has a scrim. It does not see: that the page behind the open drawer stays, and that a bar covers the text under it.
 
@@ -82,6 +83,12 @@ An instrument that a look does not draw is a note and no fault.
 - `fit`: the act of a danger stands 12 px or more after the way back. In a table the head and the first column stay when the box scrolls, no row shows through them, and numbers stand at the right.
 - `hit size`: the words of a checkbox count as its place, and a link in a text has the height of its line.
 - It does not see the open list of a select: that is the browser's.
+
+**What opens beside its button** (menu, popover, tooltip) is drawn in `desk.css`, and is looked at closed and open. The menu has the states off, on (a tick) and "level below open". The place is the library's: `tests/lib-hang.spec.ts` holds it, in the middle, at each edge, in a box that scrolls and over a dialog.
+
+**The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
+
+**Not drawn yet.** `lib/undrawn.json` says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.
 
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 

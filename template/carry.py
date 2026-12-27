@@ -73,7 +73,7 @@ def release_files():
 
 def libraries():
     lib = ROOT / "ui" / "lib"
-    parts = ["core.js", *sorted(p.name for p in lib.glob("*.js") if p.name != "core.js"), "lib.css"]
+    parts = ["core.js", *sorted(p.name for p in lib.glob("*.js") if p.name != "core.js"), "hang.css", "lib.css"]
     out = {}
     for folder, names in ((APP, parts), (SITE, ["core.js", "disclosure.js", "lib.css"])):
         got = {n: body(lib / n) for n in names}

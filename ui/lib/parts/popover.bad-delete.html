@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" popovertarget="unsaved">Leave the page</button>
+<div data-part="popover" data-el="popover" id="unsaved" popover>
+<h3 data-el="heading">Your invoice is not saved</h3>
+<button type="button">Save it</button>
+<button type="button">Throw it away</button>
+</div>
+
+<script type="module">
+import './lib/popover.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

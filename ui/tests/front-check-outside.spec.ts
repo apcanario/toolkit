@@ -166,7 +166,9 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
 test('the starter has a drawing for each standard part', () => {
   // a standard part that came later has its drawing here too, also when it is not on the board: a new look begins from this folder
   const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
-  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual([]);
+  // or it waits for it, and the one list says so. ui/test_undrawn.py holds that the list only gets shorter
+  const waits = JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.starter as string[];
+  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual(waits.filter(n => !n.includes('.')).map(n => `${n}.html`));
 });
 // four tests, for all of it in one was near its time, and the standard parts in one were too: 1.7 of 2 minutes on GitHub
 const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));

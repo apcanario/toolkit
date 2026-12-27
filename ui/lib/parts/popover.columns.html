@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" popovertarget="columns">Columns</button>
+<p>Shown: <output>date, customer</output></p>
+<div data-part="popover" data-el="popover" id="columns" popover>
+<h3 data-el="heading">Columns</h3>
+<label><input type="checkbox" value="date" checked> Date</label>
+<label><input type="checkbox" value="customer" checked> Customer</label>
+<label><input type="checkbox" value="amount"> Amount</label>
+</div>
+
+<script type="module">
+import './lib/popover.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const box = document.getElementById('columns');
+box.addEventListener('change', () => {
+  document.querySelector('output').textContent = [...box.querySelectorAll(':checked')].map(c => c.value).join(', ') || 'none';
+});
+</script>

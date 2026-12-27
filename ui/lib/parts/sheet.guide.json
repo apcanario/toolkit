@@ -15,7 +15,9 @@
     { "say": "a small thing goes away, and it can come back", "instead": "toast", "why": "do it, and give a button that takes it back: no question before each tap" },
     { "say": "the controls lie over a picture, and go away while nobody touches them", "instead": "hidden-controls", "why": "a sheet lies over the page for one task, and waits until it is closed" },
     { "say": "a person reads page after page, and the list behind it must stay in use", "instead": "trail-reader", "why": "the reader holds nobody, and knows the way back" },
-    { "say": "it is the way through a site with many pages", "instead": "drawer", "why": "a person goes on from it and answers nothing; on a wide screen it is a list in the page" }
+    { "say": "it is the way through a site with many pages", "instead": "drawer", "why": "a person goes on from it and answers nothing; on a wide screen it is a list in the page" },
+    { "say": "a small box beside its button is enough, and the page stays in use", "instead": "popover", "why": "a click beside it closes it, and nothing of the page waits" },
+    { "say": "it is a short list of what one can do with one thing, on a screen with a mouse", "instead": "menu", "why": "the menu opens at its button and goes away with the choice; on a phone the sheet has more room" }
   ],
   "app_gives": [
     "a native dialog with an id, a heading in it, and one button or more with data-el=\"close\"",

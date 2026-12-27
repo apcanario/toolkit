@@ -36,7 +36,10 @@ if (view) {
       root.replaceChildren();
       const played = isPlayed(part), copy = (played ? cellOf(part) : formOf(part) ?? host.shadowRoot.querySelector(`[data-cell="${part}"]`)).cloneNode(true);
       copy.style.contentVisibility = ''; // a tile that waits for its look is left out by the browser (board_instruments.js): its copy is seen
-      if (played ? !worn(look, part) : !draws(look, part)) return one.item.remove();
+      if (played ? !worn(look, part) : !draws(look, part)) {
+        if (!host.shadowRoot.querySelector(`[data-item="${part}"] > [data-board-undrawn]`)) return one.item.remove();
+        box.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Not drawn yet.' })); root.append(document.createElement('slot')); return;
+      }
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       copy.dataset.copy = '';
       root.append(copy);

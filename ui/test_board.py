@@ -74,6 +74,9 @@ class Board(unittest.TestCase):
     def test_the_group_form_stays_away_in_a_look_that_does_not_draw_it(self):
         for name, look in self.board.looks.items():
             for tile, form in self.board.form.items():
+                if form["desk"] and tile not in look.markup:  # a part of a desktop app that waits for its drawing
+                    self.assertIn(tile, self.board.undrawn[name], name)
+                    continue
                 names = lambda text: sorted(board_build.re.findall(r'data-el="(\w+)"', text))
                 self.assertEqual(names(board_still.dress(form["bare"], look.markup[tile])), names(form["bare"]), f"{name} {tile}")
         esc, ram = self.board.looks["esc"], self.board.looks["ram"]
@@ -114,6 +117,18 @@ class Board(unittest.TestCase):
         few = replace(esc, markup={p: m for p, m in esc.markup.items() if p != "table"})
         self.assertIn('<div data-item="table" data-board-plain style="display:none">', board_build.groups(self.board, few, ""))
         self.assertNotIn("display:none", board_build.groups(self.board, esc, "").split("<div data-board>")[1].split("data-cell")[0])
+
+    def test_a_part_that_waits_for_its_drawing_keeps_its_tile_and_says_so(self):
+        esc, rcl = self.board.looks["esc"], self.board.looks["rcl"]
+        for look, off in ((esc, True), (rcl, False)):
+            page = board_build.groups(self.board, look, "")
+            for n in ("menu", "popover", "tooltip"):
+                hidden = ' style="display:none"'
+                self.assertIn(f'<div data-item="{n}" data-board-plain><div data-board-undrawn{"" if off else hidden}><slot name="undrawn-{n}"></slot></div><div data-cell="{n}"{" data-board-waits" if off else ""}>', page)
+                self.assertIn(f'<p class="undrawn" slot="undrawn-{n}">Not drawn yet in this look.</p>', page)
+        self.assertIn("Not drawn yet</dt><dd>the dense size, menu, popover, tooltip", board_build.under(self.board, esc))
+        self.assertNotIn("Not drawn yet", board_build.under(self.board, rcl))
+        self.assertNotIn('data-cell="menu"', board_build.form(self.board, rcl, ""), "a page with the old calls shows the old order")
 
     def test_the_files_of_a_site(self):
         out = self.top / "site"

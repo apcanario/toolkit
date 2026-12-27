@@ -9,7 +9,8 @@
     { "say": "each answer needs some words before one can pick it", "instead": "radio", "why": "an option has one short line, and it is out of sight until one opens the list" },
     { "say": "a person knows the value and writes it faster than they find it", "instead": "field", "why": "a year of birth is four keys, and a list of a hundred lines" },
     { "say": "a person picks some of them, not one", "instead": "checkbox", "why": "a list where one picks many needs a key that is held, and nobody finds it" },
-    { "say": "a person looks for one of hundreds by its letters", "instead": "none", "why": "no combobox: this list goes to the first letters and does not get shorter" }
+    { "say": "a person looks for one of hundreds by its letters", "instead": "none", "why": "no combobox: this list goes to the first letters and does not get shorter" },
+    { "say": "a tap does something, and no value stays", "instead": "menu", "why": "a select keeps what one chose and sends it with the form" }
   ],
   "app_gives": [
     "a native select with its options, and a label that is always in sight",

@@ -223,6 +223,47 @@ test('a look can leave out a part beside the board; one that has it has all its 
   expect((await check([dir], { parts: ['tick-row'], jobs: 1, browser, modes: ['light'] })).faults.map(short)).toEqual(['missing / tick-row']);
 });
 
+// the dense size, the boxes of a desktop app, and the list of what a look does not draw yet: on a copy of rcl, which draws them. `undrawn` makes the copy a look of this repo
+const RCL = fileURLToPath(new URL('../fronts/rcl', import.meta.url)), DENSE = ':host([data-size="dense"]) ';
+const desk = async (browser: any, dir: string, changes: Change[], parts: string[], undrawn?: string[]) => {
+  cpSync(RCL, dir, { recursive: true });
+  for (const [file, from, to] of changes) { const path = join(dir, file), was = readFileSync(path, 'utf8'), now = from === null ? `${was}\n${to}\n` : was.replace(from, to); expect(now, file).not.toBe(was); writeFileSync(path, now); }
+  return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn })).faults;
+};
+const DESK: [string, string[], Change[], string[], string[]?][] = [
+  ['a page for a finger and a dense one', ['button', 'menu', 'popover', 'tooltip', 'table'], [], []],
+  ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
+  ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
+  ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
+  ['a target under 24 px, dense', ['button'], [css(null, `${DENSE}.keys > .btn.rep { min-height: 20px; height: 20px; }`)], ['hit size / button / dense']],
+  ['a target under 24 px, dense, in a tile of the board that is no part', ['form-buttons'], [css(null, `${DENSE}.form-keys > .btn { min-height: 20px; height: 20px; }`)], ['hit size / form-buttons / dense']],
+  ['a dense size that is as high as the other', ['button'], [css(null, `${DENSE}{ --hit: 44px; } ${DENSE}.planet { width: 48px; height: 48px; }`)], ['state / button / dense']],
+  ['a mark of the focus that cuts the words, dense only', ['menu'], [['desk.css', null, `${DENSE}.d-item:focus-visible { outline-offset: -11px; }`]], ['focus / menu / dense, open, focus']],
+  ['an item of a menu that is too small', ['menu'], [['desk.css', null, '.d-item { min-height: 30px; }']], ['hit size / menu / open', 'state / menu / dense, open']],
+  ['no tick', ['menu'], [['desk.css', '.d-item[aria-checked="true"]::before {', '.d-item[aria-none]::before {']], ['state / menu / on']],
+  ['no sign that an item is off', ['menu'], [['desk.css', '.d-item[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg));', '.d-item[aria-disabled="true"] {']], ['state / menu / off']],
+  ['words that keep their box while they are closed', ['tooltip'], [['desk.css', null, '.d-tip:not(:popover-open) { display: block; }']], ['state / tooltip / hidden']],
+  ['weak words in a tooltip', ['tooltip'], [['desk.css', null, '.d-tip { color: #777; }']], ['contrast / tooltip / open']],
+  ['a box that slides with less motion', ['popover'], [['desk.css', '@media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }', '.d-box { scale: .998; transition: scale .5s !important; } .d-box:popover-open { scale: 1; } @starting-style { .d-box:popover-open { scale: .998; } }']], ['motion / popover / open']],
+  ['the list says it, and it is drawn', ['menu'], [], ['undrawn / menu'], ['menu']],
+  ['the list says that the dense size is not drawn, and it is', ['button'], [], ['undrawn'], ['*.dense']],
+  ['the list says it of a state, and it is drawn', ['menu'], [], ['undrawn / menu / on'], ['menu.on']],
+  ['a state that waits is no fault', ['menu'], [['desk.css', '.d-item[aria-checked="true"]::before {', '.d-item[aria-none]::before {']], [], ['menu.on']],
+  ['a name in the list that no part has', ['button'], [], ['undrawn'], ['megamenu']],
+];
+for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, async ({ browser }, info) => {
+  const found = await desk(browser, join(info.outputDir, 'rcl'), changes, parts, undrawn && [...undrawn]);
+  expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual(want.sort());
+});
+test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
+  const dir = join(info.outputDir, 'rcl');
+  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'markup/menu.html')); rmSync(join(dir, 'markup/tick-row.html'));
+  const look = (undrawn?: string[]) => check([dir], { parts: ['menu', 'tick-row'], jobs: 1, browser, modes: ['light'], undrawn });
+  expect((await look([])).faults.map(short)).toEqual(['missing / menu', 'missing / tick-row']);
+  const said = await look(['menu', 'tick-row']); expect([said.faults, said.notes]).toEqual([[], ['rcl does not draw yet: menu; tick-row']]);
+  expect((await look()).faults, 'a look from outside').toEqual([]);
+});
+
 const FINE: [string, string, Change[]][] = [
   ['the group "Form" in all four tiles', FORMED, tiles()],
   ['three pictures that say nothing', 'card,row,sheet,toast', FOUR.slice(0, 4)],
@@ -298,14 +339,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 40 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 43 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 40]);
+  expect([said.faults, said.parts.length]).toEqual([[], 43]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

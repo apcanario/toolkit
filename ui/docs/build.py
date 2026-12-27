@@ -33,8 +33,8 @@ NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", 
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
 # what other kits and people call a part, for the search alone: no page shows it
 ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary volume",
-        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "pager": "pagination stepper", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
-        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "wide": "horizontal scroll"}
+        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "menu": "dropdown context menu actions kebab", "pager": "pagination stepper", "popover": "popup flyout dropdown panel hovercard", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
+        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "tooltip": "hint hover bubble title", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "group", "tile", "source", "keys", "gestures"}  # shown in another place of the page
 # the parts beside the board that a page shows live, by the file of a look that draws them, and the height of each tile. In the order in which their scripts need each other
@@ -402,7 +402,9 @@ def part_page(lib: Library, part: Part, first) -> list:
     out += [H(2, "What it is made of", "contract"), contract(part, calls_of(lib.lib, part))]
     if g:
         s, first_time = g["status"], next((e for e in reversed(lib.changes) if named_in(e, part)), None)
-        out.append(Box("two", [Box("", lines("Limits", g["limits"])), Box("", [H(2, "Status"), Terms([("State", s["state"]), ("Since", [Link(Code(s["since"]), f"{REPO}/commit/{s['since']}"), *([f", {first_time['date']}"] if first_time else [])]), ("Tested by a person with a screen reader", s["reviewed"] or "Not yet")]
+        waits = [k.word for n, k in lib.board.looks.items() if part.name in lib.board.undrawn.get(n, [])]
+        drawn = [("Drawn in", ", ".join(k.word for n, k in lib.board.looks.items() if part.name not in lib.board.undrawn.get(n, []))), ("Not drawn yet in", ", ".join(waits))] if waits else []
+        out.append(Box("two", [Box("", lines("Limits", g["limits"])), Box("", [H(2, "Status"), Terms([("State", s["state"]), *drawn, ("Since", [Link(Code(s["since"]), f"{REPO}/commit/{s['since']}"), *([f", {first_time['date']}"] if first_time else [])]), ("Tested by a person with a screen reader", s["reviewed"] or "Not yet")]
                    + ([("Beside it", [x for r in g["related"] for x in (*instead(lib, r, up), ", ")][:-1])] if g["related"] else []))])]))
     if news := [e for e in lib.changes if named_in(e, part)]:
         out.append(Fold("In the changelog", [List([[*said(e["title"]), " ", Quiet(e["date"])] for e in news])]))

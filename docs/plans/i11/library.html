@@ -3170,6 +3170,15 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .form .form-area { height: 92px; padding: 10px 0; line-height: 1.3; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet { text-decoration: underline var(--hair); text-underline-offset: 6px; } .form-quiet:not(:active, :hover) { border-color: transparent; }
+:host([data-size="dense"]) { --hit: 28px; --t-text: 13px; --t-row: 14px; --t-head: 21px; --edge: 10px; }
+:host([data-size="dense"]) .btn { padding-inline: 10px; } :host([data-size="dense"]) .form-keys > .btn { min-height: var(--hit); }
+:host([data-size="dense"]) .planet { width: 30px; height: 30px; } :host([data-size="dense"]) .planet > svg { width: 24px; height: 24px; }
+:host([data-size="dense"]) .picks { grid-template-rows: minmax(0, 1fr) 30px; } :host([data-size="dense"]) .fl { flex-direction: row; gap: 5px; }
+:host([data-size="dense"]) .turns { justify-content: center; } :host([data-size="dense"]) .turn { flex: none; min-height: var(--hit); font-size: var(--t-text); } :host([data-size="dense"]) .way { scale: .8; transform-origin: 100%; } :host([data-size="dense"]) .way:dir(rtl) { transform-origin: 0; }
+:host([data-size="dense"]) .nav { height: 30px; } :host([data-size="dense"]) .tab { font-size: 12.5px; }
+:host([data-size="dense"]) .head { min-height: var(--hit); font-size: 12.5px; } :host([data-size="dense"]) .fold:not([open]) { flex: none; } :host([data-size="dense"]) .open-of { height: calc(100cqh - 57px); } :host([data-size="dense"]) .disc { width: 12px; height: 12px; }
+:host([data-size="dense"]) .ask { grid-template-rows: minmax(0, 1fr) 34px 20px; } :host([data-size="dense"]) .big { height: 34px; font-size: 24px; letter-spacing: -.02em; }
+:host([data-size="dense"]) .form { gap: 8px; padding: 12px; } :host([data-size="dense"]) .form-line { gap: 2px; } :host([data-size="dense"]) .form .q { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) .form .form-area { height: 60px; padding: 4px 0; } :host([data-size="dense"]) .q:not(.form .q) { min-height: 32px; font-size: 18px; }
 :where(.rd) :where(button) { appearance: none; margin: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
 .rd { font: 300 16px/1.55 var(--sans); color: var(--fg); }
 .rd [data-el="back"] > i { width: 16px; height: 16px; background: currentColor; clip-path: polygon(70% 0, 84% 14%, 48% 50%, 84% 86%, 70% 100%, 20% 50%); } .rd [data-el="back"][aria-disabled="true"] > i { clip-path: polygon(64% 0, 70% 6%, 28% 50%, 70% 94%, 64% 100%, 16% 50%); opacity: .7; } .rd [data-el="close"] > i { width: 14px; height: 14px; background: currentColor; clip-path: polygon(7% 0, 50% 43%, 93% 0, 100% 7%, 57% 50%, 100% 93%, 93% 100%, 50% 57%, 7% 100%, 0 93%, 43% 50%, 0 7%); } .rd i[data-turn] { width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; } .rd details[open] > summary > i[data-turn] { background-size: 100% 1.5px, 1.5px 0; }
@@ -4249,7 +4258,7 @@ function mount(root = document) {
   const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble: they are heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'beforetoggle', 'toggle'].includes(type) });
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input

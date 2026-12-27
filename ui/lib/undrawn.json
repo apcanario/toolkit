@@ -1,0 +1,20 @@
+{
+  "about": "What a look of this repo does not draw yet: a part (\"menu\"), a state of a part (\"tabs.more\"), or a state of all parts (\"*.dense\"). This is the one place that says it: the front check, the tests, the board, the documentation and take.py read it here. A line that is drawn goes out, and no part that was drawn comes in (ui/test_undrawn.py). A look that is not here draws all.",
+  "looks": {
+    "esc": ["*.dense", "menu", "popover", "tooltip"],
+    "ram": ["*.dense", "menu", "popover", "tooltip"],
+    "wado": ["*.dense", "menu", "popover", "tooltip"],
+    "rdr": ["*.dense", "menu", "popover", "tooltip"],
+    "academy": ["*.dense", "menu", "popover", "tooltip"],
+    "rstr": ["*.dense", "menu", "popover", "tooltip"],
+    "rlx": ["*.dense", "menu", "popover", "tooltip"],
+    "grv": ["*.dense", "menu", "popover", "tooltip"],
+    "portfolio": ["*.dense", "menu", "popover", "tooltip"],
+    "minimal": ["*.dense", "menu", "popover", "tooltip"],
+    "fantasy": ["*.dense", "menu", "popover", "tooltip"],
+    "scifi": ["*.dense", "menu", "popover", "tooltip"],
+    "eightbit": ["*.dense", "menu", "popover", "tooltip"],
+    "tube": ["*.dense", "menu", "popover", "tooltip"],
+    "starter": ["*.dense", "menu", "popover", "tooltip"]
+  }
+}

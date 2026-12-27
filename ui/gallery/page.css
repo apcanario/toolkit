@@ -23,6 +23,7 @@ h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 header p, .cap span, .cap b { color: var(--quiet); }
 #grid { padding-bottom: 6px; }
 .cap, .played-cap { all: initial; display: flex; justify-content: space-between; gap: 6px; height: 24px; font: 400 11px/16px var(--page-font); color: var(--text); white-space: nowrap; }
+.undrawn { margin: 0; padding: 0 12px; text-align: center; font: 400 13px/1.4 var(--page-font); color: var(--quiet); }
 .cap :is(span, b) { overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
 /* the name of a part shows it in all looks, the name of a look shows all its parts. The place to tap goes from the tile to the next one, and four small tiles are the sign */
 .name { position: relative; flex: none; height: 16px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

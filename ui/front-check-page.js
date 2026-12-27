@@ -56,7 +56,7 @@ cell.append(stamp.content);
 for (const place of places) {
   const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
   el.className = place.className;
-  if (!el.matches('dialog, [popover], [data-part="toast"]')) place.parentNode.insertBefore(el, place);
+  if (!el.matches('dialog, [popover], [data-part="toast"]') || el.matches('[popover] [popover]')) place.parentNode.insertBefore(el, place);
   el.append(...place.childNodes);
   place.remove();
 }
@@ -147,7 +147,7 @@ const TAKES = {
   'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
   tiles: { tile: [...PRESS, 'open', 'disabled'] }, gallery: { item: [...PRESS, 'chosen', 'disabled'], full: ['focus'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
-  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
+  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
   bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
   select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
   link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
@@ -176,7 +176,7 @@ const APPLY = {
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
   folded: el => put(el, 'aria-expanded', false), copied: el => told(el, 'copied', 'Copied'), refused: el => told(el, 'refused', 'Selected: copy it by hand'),
-  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { el.disabled = true; }, runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (part === 'menu') put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
@@ -201,6 +201,7 @@ const clear = el => {
   for (const name of ['data-hidden', 'data-hit', 'data-down', 'data-phase']) put(el, name, null);
   if (el.closest('[data-part]')) put(el.closest('[data-part]'), 'data-held', null);
   if (el.dataset.el === 'ring') el.style.removeProperty('--at');
+  if (part === 'menu' && el.dataset.el === 'item') { put(el, 'aria-disabled', null); if (has(el, 'popovertarget')) put(el, 'aria-expanded', false); }
   if (el.dataset.el === 'tile') put(el, 'aria-expanded', false);
   if (el.dataset.el === 'summary' && part !== 'reader') { for (const d of all('details')) d.open = false; }
   if (el.dataset.el === 'item' || el.dataset.el === 'tab' || el.dataset.el === 'switch' || has(el, 'aria-pressed')) turn(el, false);
@@ -217,10 +218,11 @@ function find() {
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length || LISTS && !seen(el)) continue; // a closed drawer and a closed list have a place, and nobody sees them
     if (LISTS && !el.closest('[data-part="contents"], [data-part="drawer"]')) states = states.filter(s => s !== 'current');
+    if (part === 'menu' && own) states = states.filter(s => s !== 'on' || has(el, 'aria-checked')).filter(s => s !== 'level below open' || has(el, 'popovertarget'));
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
-    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
+    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
     if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
   }
@@ -294,18 +296,21 @@ function fits(limit, where) {
   }
   return out;
 }
-/** A control that is smaller than 44 px can have a larger place to tap, drawn by a pseudo element or a label. */
+/** The least size of a target: 44 px for a finger; in the dense size 24, for a mouse (WCAG 2.2, 2.5.8). */
+const leastOf = () => host.dataset.size === 'dense' ? 24 : 44; // the check sets it, and no markup of a look
+/** What a control has as its place: the words of a checkbox are its place too. */
+const placeOf = el => { const label = el.closest('label'); return box(label?.control === el ? label : el); };
+/** A control that is smaller than its least size can have a larger place to tap, drawn by a pseudo element or a label. */
 function hits() {
   const out = [];
   for (const el of over().querySelectorAll(CONTROL)) {
     // a link in a text has the height of its line
     if (!el.getClientRects().length || !seen(el) || (el.localName === 'a' && getComputedStyle(el).display === 'inline')) continue;
     el.scrollIntoView({ block: 'nearest' });
-    // the words of a checkbox are its place too
-    const label = el.closest('label'), r = box(label?.control === el ? label : el), half = 21.5, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    const least = leastOf(el), r = placeOf(el), half = least / 2 - .5, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
     const own = (x, y) => { const at = root.elementFromPoint(x, y); return !!at && (el.contains(at) || at.closest('label')?.control === el); };
-    const w = r.w >= 43.5 || (own(cx - half, cy) && own(cx + half, cy)), h = r.h >= 43.5 || (own(cx, cy - half) && own(cx, cy + half));
-    if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not 44 by 44`, box: box(el) });
+    const w = r.w >= least - .5 || (own(cx - half, cy) && own(cx + half, cy)), h = r.h >= least - .5 || (own(cx, cy - half) && own(cx, cy + half));
+    if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not ${least} by ${least}`, box: box(el) });
   }
   for (const el of all('[data-part="table"]')) el.scrollTo(0, 0);
   return out;
@@ -397,11 +402,16 @@ function order(names, way, flat) {
 }
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
+const HANGS = ['menu', 'popover', 'tooltip'], openerOf = top => all('[data-el="opener"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
+/** Two frames: a box that hangs has its place again. */
+const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
 /** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
 function sides() {
   const top = over(), at = [];
   const from = top === cell ? box(cell) : box(top), say = (name, r, frame = from) => at.push({ name, off: r.x + r.w / 2 - frame.x - frame.w / 2, box: r });
-  if (top !== cell && part !== 'reader') say(nameOf(top), box(top), { x: 0, w: innerWidth }); // the list of a reader stands in its bar, over the whole width
+  // a box that hangs begins where its button begins, wherever that is in the window
+  if (HANGS.includes(part) && top !== cell) say(nameOf(top), box(top), box(openerOf(top)));
+  else if (top !== cell && part !== 'reader') say(nameOf(top), box(top), { x: 0, w: innerWidth }); // the list of a reader stands in its bar, over the whole width
   // the digits of a native date stand where the browser puts them in the language of the person.
   // one box for the first line of each text: in the other direction a full stop gets a box of its own
   const lines = new Map(), inline = el => getComputedStyle(el).display === 'inline' && !!el.textContent.trim(), inText = el => [...el.children].some(inline) || inline(el) && [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim()); // a sentence with a link in it: each stands where the sentence puts it
@@ -419,6 +429,7 @@ async function around(on) {
   if (!on) { host.removeAttribute('dir'); await new Promise(done => setTimeout(done)); return null; }
   before = { sides: sides(), fits: new Set(fit().map(f => f.reason.replace(/\d+/g, '#'))) };
   host.dir = 'rtl';
+  dispatchEvent(new Event('resize')); // a box that hangs on a button looks where that is now
   await new Promise(done => setTimeout(done));
   const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
@@ -458,7 +469,7 @@ function longer(on) {
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
 const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
 
-const layerOf = () => cell.querySelector({ sheet: 'dialog', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]' }[part]);
+const layerOf = () => cell.querySelector({ sheet: 'dialog', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]' }[part] ?? `[data-part="${part}"]`);
 const check = window.check = {
   signs: () => ['sun', 'moon'].map(n => { const el = cell.querySelector(`[data-el="${n}"]`); return !!el.getClientRects().length && seen(el); }), more: sides => { const el = cell.querySelector('[data-el="wide"]'); put(el, 'data-more', sides); },
   order, drawings, touches,
@@ -479,12 +490,18 @@ const check = window.check = {
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
   bareStyles: () => { root.adoptedStyleSheets = [LOOK[0], LOOK[1]]; const s = styles(); dressed(); return s; },
-  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); },
+  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); if (HANGS.includes(part)) dispatchEvent(new Event('resize')); }, // the tile moves the button, and no window does
   fits: () => fits(cell, cell),
   cell: () => box(cell),
-  hiddenShown: () => all(`[hidden], ${part === 'toast' ? '[data-el="note"]:not(:popover-open), ' : ''}dialog:not([open])`).filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
+  hiddenShown: () => all('[hidden], [popover]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
   // the opened thing of a sheet or a toast
-  open: () => { all('[data-opens], [data-toasts], [data-drawer], [data-el="menu"] > summary')[0].click(); root.activeElement?.blur(); },
+  open: async () => {
+    if (part === 'tooltip') library.tooltip.show(layerOf(), all('[data-el="opener"]')[0]); else all('[data-opens], [data-toasts], [data-drawer], [data-el="menu"] > summary, [popovertarget]:not([popover] *)')[0].click();
+    root.activeElement?.blur();
+    // the box gets its place before the next picture
+    if (HANGS.includes(part)) await settled();
+  },
+  dense: async on => { put(host, 'data-size', on ? 'dense' : null); refit(root); if (HANGS.includes(part)) await settled(); }, heights: () => [...over().querySelectorAll(CONTROL)].filter(el => el.getClientRects().length && seen(el)).map(el => placeOf(el).h),
   layer: () => { const el = layerOf(); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
   layerFits: () => { const el = layerOf(); return fits(el, el); },
   marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),

@@ -87,3 +87,11 @@
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
 /* on a small phone longer words of another language still have their place */
 @container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }
+
+/* ---- Dense, for a mouse: the plain set ---- */
+:host([data-size="dense"]) .p-ground > :is(.plain, .p-table) { font-size: 13px; } :host([data-size="dense"]) .p-ground > .plain { gap: 8px; padding: 12px; } :host([data-size="dense"]) .p-hint { font-size: 12.5px; }
+:host([data-size="dense"]) .p-row { min-height: 28px; gap: 8px; } :host([data-size="dense"]) .p-row:has([data-all]) ~ .p-row { margin-inline-start: 26px; } :host([data-size="dense"]) .p-mark { width: 18px; height: 18px; } :host([data-size="dense"]) .p-mark::before { width: 12px; height: 12px; } :host([data-size="dense"]) .p-mark[type="checkbox"]:indeterminate::before { clip-path: inset(5px 1px); } :host([data-size="dense"]) .p-mark[type="radio"]::before { width: 8px; height: 8px; }
+:host([data-size="dense"]) .p-in { padding-inline-end: 30px; } :host([data-size="dense"]) .p-open { width: 10px; height: 10px; margin-inline-end: 9px; } :host([data-size="dense"]) .p-lens { width: 13px; height: 13px; } :host([data-size="dense"]) .p-find { padding-inline-start: 21px !important; } :host([data-size="dense"]) .p-hold > .p-find:focus-visible { outline-offset: 1px; }
+:host([data-size="dense"]) .p-clear { width: 28px; height: 28px; margin-inline-end: 0; } :host([data-size="dense"]) .p-cross { width: 10px; height: 10px; } :host([data-size="dense"]) .p-clear:focus-visible { outline-offset: -3px; }
+:host([data-size="dense"]) .p-alone { min-height: 28px; } :host([data-size="dense"]) .p-danger > button { min-height: 28px; padding: 0 10px; } :host([data-size="dense"]) .p-act { border-width: 2px; }
+:host([data-size="dense"]) .p-grid caption { padding: 8px 10px 5px; font-size: 14px; } :host([data-size="dense"]) .p-grid :is(th, td) { height: 28px; padding: 0 10px; } :host([data-size="dense"]) .p-grid thead th { padding: 0; } :host([data-size="dense"]) .p-grid button { min-height: 28px; padding: 0 10px; } :host([data-size="dense"]) .p-grid button:focus-visible { outline-offset: -3px; }

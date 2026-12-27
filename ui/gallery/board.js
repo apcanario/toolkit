@@ -16,6 +16,9 @@ import './select.js';
 import './checkbox.js';
 import './search.js';
 import './table.js';
+import './popover.js';
+import './tooltip.js';
+import './menu.js';
 import { mount } from './core.js';
 
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
@@ -134,7 +137,7 @@ export function dress(one, name) {
     const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
     el.className = place.className;
     // what is in the top layer is not moved, only its children are: a move that is not atomic would close it
-    if (!el.matches('dialog, [popover], [data-part="toast"]')) move(place.parentNode, el, place);
+    if (!el.matches('dialog, [popover], [data-part="toast"]') || el.matches('[popover] [popover]:not(:popover-open)')) move(place.parentNode, el, place);
     el.append(...place.childNodes);
     place.remove();
   }
@@ -177,7 +180,12 @@ export function wear(root, cells, name, form) {
   if (all) late.clear();
   for (const one of cells) {
     const { cell, part } = one, has = draws(name, part), wait = all && has && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
-    if (all) { cell.parentElement.style.display = has ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : ''; }
+    if (all) {
+      // a part that waits for its drawing in this look (ui/lib/undrawn.json) keeps its tile and says so; what a look leaves out for good stays away
+      const note = cell.parentElement.querySelector('[data-board-undrawn]');
+      cell.parentElement.style.display = has || note ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : '';
+      if (note) { cell.toggleAttribute('data-board-waits', !has); note.style.display = has ? 'none' : ''; }
+    }
     if (wait) late.add(one); else if (has) dress(one, name);
   }
   scripts.set(root, starts(root, name));

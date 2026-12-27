@@ -64,3 +64,6 @@
 /* a finger is on the slider: the marks grow */
 .x-slide[data-held] .x-ticks { height: 14px; }
 @media (prefers-reduced-motion: reduce) { .x-g *, .x-g *::before, .x-g *::after { transition-property: opacity, visibility, background-color, color !important; } .x-hold:active { transition: none !important; } }
+
+/* Dense, for a mouse: the slider with ticks */
+:host([data-size="dense"]) .x-slide { grid-template-rows: auto 28px; } :host([data-size="dense"]) :is(.x-way, .x-range) { height: 28px; } :host([data-size="dense"]) .x-range::-webkit-slider-runnable-track { height: 28px; }

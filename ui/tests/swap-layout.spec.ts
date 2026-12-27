@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { FORM, LOOKS, MODES, PARTS as OLD } from './looks';
+import { DESK, FORM, LOOKS, MODES, PARTS as OLD } from './looks';
 import { drawnAfter } from './drawn';
 
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
@@ -11,20 +11,22 @@ const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 // the tiles that the page has from the build, as they stand: the groups of lib/groups.json, and in each the parts from A to Z, with the tiles of one part beside each other
 const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')), GROUPS: Record<string, string> = json('lib/groups.json'), OF: Record<string, string> = { 'text-field': 'field', 'typed-fields': 'field', 'fixed-fields': 'field', 'form-buttons': 'button' };
 const partOf = (tile: string) => OF[tile] ?? tile, groupOf = (tile: string) => json(`lib/parts/${partOf(tile)}.json`).group;
-const TILES = [...OLD, ...Object.keys(FORM)], IN = Object.fromEntries(Object.keys(GROUPS).map(g => [g, TILES.filter(t => groupOf(t) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0)])), PARTS = Object.values(IN).flat();
+const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.fromEntries(Object.keys(GROUPS).map(g => [g, TILES.filter(t => groupOf(t) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0)])), PARTS = Object.values(IN).flat();
 // [width, height, tiles in the first row, in a full row]
-const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 2], [390, 844, 1, 2], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 3, 4], [1440, 900, 3, 4], [1920, 1080, 3, 6]];
+const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 2], [390, 844, 1, 2], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 4, 6]];
 
 // the looks in two halves; each begins with the first look, which all the others are held against
 const HALVES = [LOOKS.slice(0, Math.ceil(LOOKS.length / 2)), [LOOKS[0], ...LOOKS.slice(Math.ceil(LOOKS.length / 2))]];
 
 const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(n => Math.round(n * 10) / 10); };
+  // a part that waits for its drawing in this look: what says so fills the tile
+  const says = (c: HTMLElement) => c.hasAttribute('data-board-waits') ? c.parentElement!.querySelector<HTMLElement>('[data-board-undrawn]') : null;
   return {
     page: document.documentElement.scrollWidth,
     cells: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c)])),
     // the front end's ground fills its tile
-    grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c.querySelector(':scope > :not(dialog, [data-part="toast"])')!)])),
+    grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(says(c) ?? c.querySelector(':scope > :not(dialog, [popover], [data-part="toast"])')!)])),
     over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => !c.closest('[data-cell="table"]')).filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
     // a flex column makes a control smaller than its look says, and no engine calls that an overflow
     squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility()).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
@@ -85,7 +87,8 @@ test('390 px: the first group is on the first screen with the switches, and it g
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(FILE);
   const { cells, bar } = await measure(page), foot = Math.min(...bar.map(b => b[0]));
-  expect(PARTS.filter(p => cells[p][1] < foot)).toEqual(IN.actions);
+  // the group grows with the parts of a desktop app: its first three are there, and the page goes on
+  expect(PARTS.filter(p => cells[p][1] < foot)).toEqual(IN.actions.slice(0, 3));
   expect(cells.button[1] + cells.button[3]).toBeLessThanOrEqual(foot);
 });
 

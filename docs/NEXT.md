@@ -1,12 +1,23 @@
 # Next
 
+**The base of the parts of a desktop app (2026-12-27, step AR-18.1):** dense size, "not drawn yet", `popover`, `tooltip`, `menu`. How it works, what was read and what is open: `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone.jpg` (rcl; the others stand beside it), the merge, and the new words for "Not planned" in that README.
+- **A later slice that opens a box** (combobox, date, split button) takes `hang.js` and has nothing of its own to place: `listens(name)` for its events, `show(box, at)` for a box that code opens.
+- **A new part of a slice:** its tile in `"desk"` of `ui/gallery/board.json` (a test of the board that asks for `[data-el="item"]` names the tile too: a menu has items), its drawing in `desk.css`, its height in `BESIDE` of `ui/front-check.mjs`, and a line in `BEGAN` of `ui/test_undrawn.py` with the looks that lack it.
+- **A menu on the right button** is not built. `openMenu(menu, point)` is tested at a point in each corner.
+- Open, not proved: the last two repairs after the review (a list in a box keeps its scroll; a hand on a text field shows no tooltip) have tests and planted faults, and no second look by the reviewer. What an open box costs in each frame (it reads one rectangle) was not measured.
+- Open: with the CSS property `zoom` on a page a box stands beside its place. A second box from a button in the first one, that does not stand in it, was tried in a new Chromium only.
+- Open: the starter does not draw `bands`, `breath-ring` and `halo`, and never did. The front check names it now in a note.
+- **Backlog, older than this row: in WebKit the picked card can move the page.** A `focus()` with no `preventScroll` makes WebKit scroll a little later to what then has the focus. When `card.show()` comes before that, the page goes to the card, though the card asks for no scroll. Measured in WebKitGTK 2.52.6 with `docs/plans/ar-18/late-scroll.mjs`, `button.focus(); show()` in one task: the page moved 20 of 20 times on `main` (e99ced46) and 20 of 20 here, in the document and in a shadow root; with `preventScroll` on the button, with 300 ms between, or with a resize before: 0 of 20. It made `lib-picked-card.spec.ts:36` red one time in the WebKit of GitHub (run 52099474224, 300 px and not 0). To do: the test waits for a frame after its `focus()`, and a decision if the card puts the scroll back for an app that does both at once.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs `lib-hang` in the nightly run: 52 of 52 green on this branch (run 52099474224 on 606065d2, which was red for the picked card and for the test of the facets that is repaired now).
+
 **The nightly template (2026-12-27, step GR-17):** the job `parts` of `workflows/full-nightly.yml` checks out the whole history. No release, no tag.
 - Open: each repo with a copy takes it again or gives its reason in `[on_purpose]` `nightly`; until then `drift.py` names it. Run in the repo `python3 <clone of the toolkit, main>/template/tasks.py nightly`: the one in `node_modules` writes the template of the pinned version, which can be the old one.
 - Not proved here: a real nightly run with the line. The first one will be in groovebox, when it has the new copy.
 
 **What a desktop B2B app needs (2026-12-27, step AR-17):** `docs/plans/ar-17/`: `README.md` (the table), `plan.md` (the slices of the next row), `short-list.md` (for Pedro). Documents only.
-- Waits for Pedro: which parts go out, one look first or all 15, and the public "not planned" in `ui/product/BACKLOG.md`, which a desktop app needs.
-- Before the first line of code: read the W3C patterns at `www.w3.org`. The network refused it here, and what the table marks "(from memory)" hangs on it.
+- Decided on 27 December: all 84 parts, rcl first, and the parts of this plan may come in with no app. They stay `trial`.
+- What the table marks "(from memory)" is read at `www.w3.org` before the code that needs it. Done for menu, tooltip and the least size of a target (AR-18.1).
 
 **Make your kit (2026-12-25, step LOOK-GEN):** `ui/make/`, how it works: `ui/make/README.md`. No release, no tag.
 - It is a page of the documentation (`ui/docs/build.py`) and goes with it into armory. To touch without a server: `docs/plans/look-gen/make-your-kit.html`, one file. After a change: `python3 ui/make/build.py --to docs/plans/look-gen/make-your-kit.html`.

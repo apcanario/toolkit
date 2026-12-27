@@ -33,6 +33,7 @@ OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
 SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
+DESK = "desk.css"  # the parts of a desktop app: a look can be without one, and then ui/lib/undrawn.json says so
 FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
@@ -77,6 +78,7 @@ class Board:
     records: dict = field(default_factory=dict)
     played: dict = field(default_factory=dict)  # instrument -> the markup of the library
     played_css: str = ""
+    undrawn: dict = field(default_factory=dict)  # look -> what it does not draw yet (ui/lib/undrawn.json)
     form: dict = field(default_factory=dict)    # tile of the group "Form" -> { bare, word, part }: the library's fields and buttons as an app has them, and the parts of a form (part: it has a contract)
 
 
@@ -166,14 +168,18 @@ def read_front(front: Path) -> str:
     return f"(() => {{\n{joined([*files, path])}\nreturn $front;\n}})()"
 
 
-def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = ()) -> Look:
+def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = (), desk: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = map(list, zip(*(for_document(f.read_text("utf-8")) for n in SHEETS if (f := front / n).exists())))
+    if (more := front / DESK).exists() and desk:  # beside the parts of a form: a root that shows none of them does not get it
+        own_faces, own = for_document(more.read_text("utf-8"))
+        faces.append(own_faces)
+        css[1:] = ["\n".join([*css[1:], own])]
     if (book := front / "instruments" / f"{BOOK}.css").exists() and any(played):  # a drawing can need a face of its own; it is of the document, as the others
         faces.append(for_document(book.read_text("utf-8"))[0])
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
-    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles]}
+    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles, *(n for n in desk if (front / "markup" / f"{n}.html").exists())]}
     return Look(front.name, app["name"], front, app, f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
 
 
@@ -186,7 +192,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         if twice := set(folders) & set(looks):
             raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
         for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
-            looks[n] = read_look(folders[n], order["parts"], check, order.get("instruments", []), order.get("form", {}))
+            looks[n] = read_look(folders[n], order["parts"], check, order.get("instruments", []), order.get("form", {}), order.get("desk", {}))
     registered = re.findall(r"@property (--[\w-]+)", "".join(k.faces for k in looks.values()))
     if twice := {n for n in registered if registered.count(n) > 1}:
         raise SystemExit(f"@property is for the whole page: two front ends register {', '.join(sorted(twice))}")
@@ -196,12 +202,17 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         low, high, at = map(int, m.groups())
         frame += f':where([data-part="slider"]){{--at:{(at - low) / (high - low):g}}}'
     board = Board(ui, looks, bare, small((ui / "lib" / "lib.css").read_text("utf-8")), frame)
-    if words := order.get("form"):
+    if (waiting := ui / "lib" / "undrawn.json").exists():
+        board.undrawn = json.loads(waiting.read_text("utf-8"))["looks"]
+        for n, k in looks.items():
+            if silent := [p for p in order.get("desk", {}) if p not in k.markup and k.folder.parents[1] == ui and n in [*order["looks"], *order["concepts"]] and p not in board.undrawn.get(n, [])]:
+                print(f"{n} does not draw {', '.join(silent)}, and ui/lib/undrawn.json does not say so", file=sys.stderr)
+    if words := order.get("form", {}) | order.get("desk", {}):
         tiles = dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', (ui / "gallery" / "board_form.html").read_text("utf-8"), re.S))
         # a tile with no template there is a part of the library, with a contract
         own = {n: ui / "lib" / "parts" / f"{n}.html" for n in words if n not in tiles}
-        board.form = {n: {"bare": tiles.get(n) or own[n].read_text("utf-8").strip(), "word": word, "part": n in own} for n, word in words.items()}
-        board.lib = small("\n".join([board.lib, *(f.read_text("utf-8") for n in own if (f := ui / "lib" / f"{n}.css").exists())]))
+        board.form = {n: {"bare": tiles.get(n) or own[n].read_text("utf-8").strip(), "word": word, "part": n in own, "desk": n in order.get("desk", {})} for n, word in words.items()}
+        board.lib = small("\n".join([board.lib, *(f.read_text("utf-8") for n in [*own, *(["hang"] if order.get("desk") else [])] if (f := ui / "lib" / f"{n}.css").exists())]))
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
         board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")).replace(FINGER, FINGER * HANDS) for n in names}
@@ -219,7 +230,7 @@ def records(board: Board) -> dict:
     return {
         "looks": len(board.looks), "shown": len({*board.bare, *(p for n in board.played for p in parts_of(board.ui, n)), *(n for n, f in board.form.items() if f["part"])}), "parts": len(board.bare) + sum(f["part"] for f in board.form.values()), "libraries": 1,
         "library": {"lines": sum(len(p.read_text("utf-8").splitlines()) for p in lib), "kB": size(lib)},
-        "fronts": {n: {"kB": size([*(f for n in SHEETS if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
+        "fronts": {n: {"kB": size([*(f for n in (*SHEETS, DESK) if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
                        "fonts_kB": size((k.folder / "fonts").glob("*.woff2"))} for n, k in board.looks.items() if (k.folder / "design" / "tokens.css").exists()},
         **({"swap": swap} if swap else {}),
     }
@@ -250,11 +261,12 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
 def form(board: Board, look: Look, styles: str) -> str:
     """The group "Form", after the parts: a normal field in each state, the other buttons, and the parts of a form. Complete with no script, as the grid. `styles` as in grid().
     With no look that draws it there is no group; in one that does not it is hidden."""
-    if not any(set(board.form) & set(k.markup) for k in board.looks.values()):
+    tiles = {n: f for n, f in board.form.items() if not f["desk"]}  # the parts of a desktop app stand in groups() alone
+    if not any(set(tiles) & set(k.markup) for k in board.looks.values()):
         return ""
-    away = "" if set(board.form) <= set(look.markup) else " hidden"
-    cells = "".join(f'<div data-item="{n}"><div data-cell="{n}">{board_still.dress(f["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n, f in board.form.items())
-    names = "".join(f'<h3 class="cap" slot="{n}">{escape(f["word"])}</h3>' for n, f in board.form.items())
+    away = "" if set(tiles) <= set(look.markup) else " hidden"
+    cells = "".join(f'<div data-item="{n}"><div data-cell="{n}">{board_still.dress(f["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n, f in tiles.items())
+    names = "".join(f'<h3 class="cap" slot="{n}">{escape(f["word"])}</h3>' for n, f in tiles.items())
     return (f'<section id="forms" aria-labelledby="forms-name"{away}><header><h2 id="forms-name">Form</h2></header><div id="form" data-mode="{look.mode}">'
             f'<template shadowrootmode="open">{styles}<div data-form>{cells}</div></template>{names}</div></section>')
 
@@ -273,7 +285,7 @@ def standing(board: Board) -> list:
     names = json.loads((board.ui / "lib" / "groups.json").read_text("utf-8"))
     first = lambda html: re.search(r'data-part="([\w-]+)"', html)[1]
     group = lambda part: next(json.loads(f.read_text("utf-8"))["group"] for d in ("parts", "instruments") if (f := board.ui / "lib" / d / f"{part}.json").exists())
-    of = {n: n if n in board.bare else first(board.form[n]["bare"]) for n in (*board.bare, *board.form)} | {n: parts_of(board.ui, n)[0] for n in board.played}
+    of = {n: n if n in board.bare or board.form[n]["part"] else first(board.form[n]["bare"]) for n in (*board.bare, *board.form)} | {n: parts_of(board.ui, n)[0] for n in board.played}
     at = {n: group(part) for n, part in of.items()}
     some = lambda g, all_: sorted((n for n in all_ if at[n] == g), key=lambda n: of[n])  # sorted() keeps the order of equals
     return [(g, name, tiles, played) for g, name in names.items() if (tiles := some(g, [*board.bare, *board.form])) or some(g, board.played) for played in [some(g, board.played)]]
@@ -305,13 +317,17 @@ def groups(board: Board, look: Look, styles: str, tag: str = "main", play: bool 
             else:
                 wide |= {run[-1]} if len(run) % 2 else set()
                 run = []
-        cells = "".join(f'<div data-item="{n}"{" data-board-plain" if n in board.form else " data-board-wide" if n in wide else ""}{"" if n in look.markup else " style=" + chr(34) + "display:none" + chr(34)}><div data-cell="{n}">'
+        # the tile of a part that some look does not draw yet stays, and says so: the words stand in the page, as the names do
+        hide, waits = ' style="display:none"', lambda n: n in board.form and board.form[n]["desk"]
+        note = lambda n: f'<div data-board-undrawn{hide if n in look.markup else ""}><slot name="undrawn-{n}"></slot></div>' if waits(n) else ""
+        cells = "".join(f'<div data-item="{n}"{" data-board-plain" if n in board.form else " data-board-wide" if n in wide else ""}{"" if n in look.markup or waits(n) else " style=" + chr(34) + "display:none" + chr(34)}>{note(n)}<div data-cell="{n}"{" data-board-waits" if waits(n) and n not in look.markup else ""}>'
                         f'{board_still.dress(board.bare[n] if n in board.bare else board.form[n]["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n in tiles)
         out += f'<section data-board-group="{g}"{"" if tiles else " data-board-play"} ><div data-board-name><slot name="name-{g}"></slot></div>{f"<div data-board-tiles>{cells}</div>" if tiles else ""}{f"""<slot name="played-{g}"></slot>""" if played else ""}</section>'
         loud = any(SOUNDS & set(parts_of(board.ui, n)[:1]) for n in played)
         names += f'<div class="group" id="group-{g}" slot="name-{g}"{"" if tiles else " data-board-play"}><h2>{escape(name)}</h2>{sound() if loud else ""}</div>'
         for n in tiles:
             word = board.form[n]["word"] if n in board.form else n.capitalize()
+            names += f'<p class="undrawn" slot="undrawn-{n}">Not drawn yet in this look.</p>' if waits(n) else ""
             names += f'<h3 class="cap" slot="{n}">{escape(word)}' + (f"<noscript><b>{NEEDS}</b></noscript>" if n in ("sheet", "toast") else "") + "</h3>"
         if played:
             names += f'<div class="played" slot="played-{g}">' + "".join(f'<h3 class="played-cap" slot="{n}">{n.replace("-", " ").capitalize()}</h3>' for n in played) + "</div>"
@@ -385,9 +401,9 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
 
 
 def joined(paths: list) -> str:
-    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js): no part, so no list names it."""
+    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js, hang.js): no part, so no list names it."""
     out, texts = [], {p: p.read_text("utf-8") for p in paths}
-    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in texts.values())]
+    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry", "hang") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in texts.values())]
     for path in [q for p in paths for q in ([p, *shared] if p.name == "core.js" else [p])]:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
@@ -423,6 +439,8 @@ def under(board: Board, look: Look) -> str:
     """What the toolkit's own page has under the grid: the foundations of the look, and the records."""
     r = board.records
     rows = [("Library", f"{r['parts']} native parts, {r['library']['lines']} lines, {r['library']['kB']} kB")]
+    if names := board.undrawn.get(look.name):
+        rows.append(("Not drawn yet", ", ".join(f"the {n[2:]} size" if n == "*.dense" else n for n in names)))
     if own := r["fronts"].get(look.name):
         rows.append((look.word, f"{own['kB']} kB of styles and markup, {own['fonts_kB']} kB of fonts"))
     if swap := r.get("swap"):

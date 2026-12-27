@@ -4,7 +4,7 @@
   "tile": "form",
   "elements": {"search": "a form with the role search, or a search element; it is the part", "input": "an input of the type search", "label": "a label", "clear": "a button with a name of its own: it empties the input", "found": "optional: how many there are, in words"},
   "order": {"label, input": "as one reads: the name is over the input or at its left"},
-  "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "disabled": "input:disabled", "with nothing to clear": "clear[hidden]"},
+  "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "disabled": "input:disabled", "with nothing to clear": "clear[hidden]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {"input": "native, also when the button empties it", "submit": "native", "partchange": "{value: ''}, before it is emptied. preventDefault() leaves the words"},
   "keys": {"Escape": "empties it when there are words. With no words the key is not taken", "Enter": "sends the form (native)"},
   "sets": ["hidden on the button", "role status on found"],

@@ -1,0 +1,20 @@
+{
+  "part": "tooltip",
+  "group": "layout",
+  "source": "The line \"Tooltip\" of docs/plans/ar-17/README.md, the pattern tooltip of WAI-ARIA and WCAG 1.4.13. No app has it yet",
+  "elements": {
+    "tooltip": "an element with an id and popover=\"manual\"; it is the part, and holds words alone: no link, no button, no field",
+    "opener": "the control that names it: aria-labelledby=\"<id>\" when the words are its name (a button with a picture only), aria-describedby=\"<id>\" when they say more about it"
+  },
+  "takes": { "data-side": "optional: \"over\" or \"beside\". With none it is under the control" },
+  "calls": ["show(el, at): show the words at a control, in code", "close(): take away the words that are there"],
+  "layout": "hang.css: the box is fixed, and never outside the window",
+  "states": { "closed": ":not(:popover-open)", "open": ":popover-open", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
+  "events": { "partchange": "{open}, before the words come and before they go. preventDefault() stops the first one" },
+  "keys": { "Tab": "to the control: the words come at once; away from it: they go", "Escape": "takes the words away, and nothing that is under them; the focus stays where it is" },
+  "rule": "the mouse rests half a second on the control, then the words come; for the next control at once. They stay while the mouse is on the control or on the words, and while the control has the focus of the keyboard. A press on the control takes them away. One at a time",
+  "sets": ["role tooltip", "left, top, --hang-wide and --hang-high on the box", "data-hangs: the side that it took"],
+  "controlled": "the app writes the role. The library still opens, places and closes the words",
+  "front_draws": ["the box: a ground, an edge that tells it from the page, a padding and a greatest width", "no place and no greatest height: these are the library's", "`display` on :popover-open only, or the words always show", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["gives it the focus", "shows it to a finger, which has no hover: what a person needs stands on the page", "writes the words"]
+}
