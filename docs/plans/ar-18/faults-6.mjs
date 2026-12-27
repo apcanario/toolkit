@@ -46,7 +46,7 @@ export const FAULTS = [
   { name: "the focus stays at the place and not at the number", file: "pagination.js", from: "if (held !== null)", to: "if (false)", test: "a press on a number" },
   { name: "a wrong number goes to the app", file: "pagination.js", from: "if (!field.reportValidity()) return;", to: "", test: "a press on a number" },
   { name: "the field has no last page", file: "pagination.js", from: "if (count < Infinity) set(field, 'max', count); else", to: "", test: "a press on a number" },
-  { name: "the field keeps its number", file: "pagination.js", from: "|| turn(el, +field.value, from, root)) field.value = '';", to: "|| turn(el, +field.value, from, root)) ;", test: "a press on a number" },
+  { name: "the field keeps its number", file: "pagination.js", from: "place(el).at) field.value = '';", to: "place(el).at) ;", test: "a press on a number" },
   { name: "the open page is asked for again", file: "pagination.js", from: "if (to !== at) turn", to: "turn", test: "a press on a number" },
   { name: "with other rows it stays at the number of the page", file: "pagination.js", from: "Math.floor(first / rows) + 1", to: "place(el).at", test: "other rows" },
   { name: "the app says no and the select stays", file: "pagination.js", from: "size.value = was;", to: ";", test: "other rows" },

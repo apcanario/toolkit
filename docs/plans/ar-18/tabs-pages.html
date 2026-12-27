@@ -1091,7 +1091,7 @@ function jump(el, from, root) {
   // the browser says what is wrong, in the language of the person
   if (!field.reportValidity()) return;
   if (!field.value) return field.focus();
-  if (+field.value === place(el).at || turn(el, +field.value, from, root)) field.value = '';
+  if (+field.value === place(el).at) field.value = ''; else turn(el, +field.value, from, root);
 }
 
 const seen = new WeakSet(), waits = new Set();

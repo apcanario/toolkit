@@ -38,6 +38,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-el="value"][hidden]')) continue;
           // a tool with no room in the row is in the menu
           if (e.hasAttribute('data-away')) continue;
+          // a place of the numbers that a narrow row, or a short list, does not need
+          if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
           // the button that closes the menu is there when it lies over the page
           if (e.matches('[data-part="side-nav"]:not([popover]) [data-el="close"]')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);

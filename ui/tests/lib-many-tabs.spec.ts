@@ -66,7 +66,7 @@ test('the app says no: the tab stays as it was, and an arrow still shows who has
 });
 test('the app draws the tabs again, or all of the part, in its listener: nothing breaks, and the focus is at the new tab', async ({ page }) => {
   for (const what of ['#many', '#row']) {
-    await wide(page, 1440); await open(page, ten(), { css: CSS, app: `root.addEventListener('partchange', e => { if (e.target.id !== 'row') return; const old = one('${what}'), html = old.outerHTML.replace(/ aria-selected="[a-z]+"/g, '').replace('value="' + e.detail.value + '"', '$& aria-selected="true"'); e.preventDefault(); old.outerHTML = html; });` });
+    await wide(page, 1440); await open(page, ten(), { css: CSS, app: `root.addEventListener('partchange', e => { if (e.target.id !== 'row') return; const old = one('${what}'), html = old.outerHTML.replace(/ aria-selected="[a-z]+"/g, '').replace('value="' + e.detail.value + '"', '$& aria-selected="true"'); old.outerHTML = html; });` });
     await page.getByRole('tab', { name: 'People' }).click(); await drawn(page); expect((await now(page)).on, what).toBe('People'); await wide(page, 700); await page.locator('#more').click(); await page.getByRole('menuitem', { name: 'History' }).click(); await drawn(page); expect((await now(page)).on).toBe('History'); expect((await now(page)).row).toContain('History'); expect(await at(page), what).toBe('History');
   }
 });
