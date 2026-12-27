@@ -12,13 +12,13 @@
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
-:where([data-part="many-tabs"]) { display: flex; align-items: center; contain: inline-size; }
-:where([data-part="many-tabs"]) :where([data-part="tabs"]) { position: relative; display: flex; flex-wrap: wrap; min-width: 0; }
+:where([data-part="many-tabs"]) { position: relative; display: flex; align-items: center; contain: inline-size; }
+:where([data-part="many-tabs"]) :where([data-part="tabs"]) { display: flex; flex-wrap: wrap; min-width: 0; }
 :where([data-part="many-tabs"]) :where([data-el="more"]) { flex: none; }
 :where([data-part="many-tabs"][data-row]) :where([data-part="tabs"]) { flex-wrap: nowrap; }
 :where([data-part="many-tabs"][data-row]) :where([data-el="tab"]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-part="many-tabs"] [data-el="more"][data-away] { display: none !important; }
-[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; opacity: 0 !important; clip-path: inset(50%); pointer-events: none; }
+[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset-block: 0 auto !important; inset-inline: 0 auto !important; max-width: 100%; opacity: 0 !important; clip-path: inset(50%); pointer-events: none; }
 [data-part="many-tabs"][data-asks] :is([data-part="tabs"], [data-el="tab"]) { flex: none !important; }
 :where([data-part="pagination"]) { display: flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="pagination"]) :where([data-el="pages"]) { display: flex; flex: none; align-items: center; }
