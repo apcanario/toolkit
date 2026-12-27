@@ -286,7 +286,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no mark of the focus on the filled button', ['dialog'], [['desk.css', null, '.d-ends.d-ends > .d-full:focus-visible { outline: none; }']], ['focus / dialog / dense, open, focus', 'focus / dialog / focus']],
   ['no sign for which row the panel is open', ['side-panel'], [['desk.css', null, '.d-row.d-row[aria-expanded="true"]:not(:active) { background: none; } .d-row.d-row[aria-expanded="true"]::after { content: none; }']], ['state / side-panel / open']],
   ['a row that is too small', ['side-panel'], [['desk.css', null, '.d-row.d-row { min-height: 30px; }']], ['hit size / side-panel']],
-  ['weak words beside the page alone', ['side-panel'], [['desk.css', null, '.d-beside:not(:modal) .d-said { color: #999; }']], ['contrast / side-panel / beside the page']],
+  ['weak words beside the page alone', ['side-panel'], [['desk.css', null, '.d-beside:not(:modal) .d-said { color: #999; }']], ['contrast / side-panel / beside the page', 'contrast / side-panel / dense, beside the page']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
