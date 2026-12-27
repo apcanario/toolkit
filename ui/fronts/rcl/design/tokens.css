@@ -17,9 +17,10 @@
   --a9: #8a7a55;
   --sans: "rcl/Archivo", system-ui, sans-serif;
   --mono: "rcl/Space Mono", ui-monospace, monospace;
-  --t-mono: 12.5px;
-  --t-text: 15px;
-  --t-row: 16px;
+  --t-mono: 14px;
+  --t-text: 16px;
+  --t-read: 16px;
+  --t-row: 17px;
   --t-head: 26px;
   --edge: 12px;
   --hair: 1px;
@@ -28,6 +29,7 @@
   --ease: 600ms;
   --slow: 1200ms;
   --e: cubic-bezier(.22, .61, .36, 1);
+  --w-text: 400;
 }
 :host([data-mode="dark"]) {
   --bg: #0c0c11;

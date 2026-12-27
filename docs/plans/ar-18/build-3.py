@@ -46,7 +46,7 @@ BODY = f"""
 <div class="ends"><button data-part="button" class="btn pri">Save</button><button data-part="button" class="btn" type="reset">Empty the form</button></div></form></section>
 <p role="status" id="said" class="k"></p>
 """
-OWN = """.page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+OWN = """.page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 #pick, .lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 420px; } .ends { display: flex; flex-wrap: wrap; gap: 8px; } #said { overflow-wrap: anywhere; }
 @media (max-width: 600px) { .page { padding: 16px; } }"""

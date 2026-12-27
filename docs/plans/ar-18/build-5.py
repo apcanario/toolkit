@@ -66,10 +66,10 @@ BODY = f"""
 OWN = """.root { min-height: 100vh; background: var(--bg); color: var(--fg); --side-nav-top: 57px; } :host([data-size="dense"]) .root { --side-nav-top: 37px; }
 .frame { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 @media (max-width: 699.98px) { .frame { grid-template-columns: minmax(0, 1fr); } }
-.page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; font: 300 var(--t-row)/1.4 var(--sans); } .page:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+.page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; font: var(--w-text) var(--t-row)/1.4 var(--sans); } .page:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
 .over { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 24px; } .over > .d-path { margin-inline-start: -8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 .bars { width: 20px; height: 14px; background: linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; }
-.lines { max-width: 640px; border-collapse: collapse; } .lines caption { padding-bottom: 8px; text-align: start; } .lines :is(th, td) { padding: 10px 0; border-top: var(--hair) solid var(--line); text-align: end; font-weight: 300; } .lines thead th { border-top-color: var(--fg); font-weight: 400; } .lines :is(th, td):first-child { text-align: start; } #said { margin: 0; }
+.lines { max-width: 640px; border-collapse: collapse; } .lines caption { padding-bottom: 8px; text-align: start; } .lines :is(th, td) { padding: 10px 0; border-top: var(--hair) solid var(--line); text-align: end; font-weight: var(--w-text); } .lines thead th { border-top-color: var(--fg); font-weight: 400; } .lines :is(th, td):first-child { text-align: start; } #said { margin: 0; }
 @media (max-width: 899.98px) { .over { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 600px) { .page { padding: 16px; } }"""
 
 
