@@ -236,6 +236,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
   ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
   ['a target under 24 px, dense', ['button'], [css(null, `${DENSE}.keys > .btn.rep { min-height: 20px; height: 20px; }`)], ['hit size / button / dense']],
+  ['a target under 24 px, dense, in a tile of the board that is no part', ['form-buttons'], [css(null, `${DENSE}.form-keys > .btn { min-height: 20px; height: 20px; }`)], ['hit size / form-buttons / dense']],
   ['a dense size that is as high as the other', ['button'], [css(null, `${DENSE}{ --hit: 44px; } ${DENSE}.planet { width: 48px; height: 48px; }`)], ['state / button / dense']],
   ['a mark of the focus that cuts the words, dense only', ['menu'], [['desk.css', null, `${DENSE}.d-item:focus-visible { outline-offset: -11px; }`]], ['focus / menu / dense, open, focus']],
   ['an item of a menu that is too small', ['menu'], [['desk.css', null, '.d-item { min-height: 30px; }']], ['hit size / menu / open', 'state / menu / dense, open']],

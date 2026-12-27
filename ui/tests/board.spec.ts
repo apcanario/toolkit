@@ -480,7 +480,7 @@ test('one part in all looks: Escape takes the note away first, then the view', a
 test('forced colours: the chosen look has a mark, and the looks keep their colours', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.goto(`${FILE}?theme=${second}`);
-  const paint = () => page.locator('#grid [data-el="item"][aria-checked="true"]').evaluate(e => getComputedStyle(e).backgroundColor + getComputedStyle(e).color), before = await paint();
+  const paint = () => page.locator('#grid [data-cell="choice"] [data-el="item"][aria-checked="true"]').evaluate(e => getComputedStyle(e).backgroundColor + getComputedStyle(e).color), before = await paint();
   await page.emulateMedia({ forcedColors: 'active' });
   expect(await paint()).toBe(before);
   await expect(theme(page, second)).toHaveCSS('outline-style', 'solid');

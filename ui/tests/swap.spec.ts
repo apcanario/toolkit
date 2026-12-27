@@ -1,7 +1,7 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { FORM, LOOKS, MODES, PARTS, drawnNew } from './looks';
+import { DESK, FORM, LOOKS, MODES, PARTS, drawnNew } from './looks';
 import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, type Again } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
@@ -294,7 +294,7 @@ test('the switches: one tab stop, arrow keys, then the mode, the ways to the gro
 
 test('what is drawn for the gallery is known to us (app.toml), and no word on the page says it', async ({ page }) => {
   expect(drawnNew('esc')).toEqual({ modes: ['light'], parts: ['switch', 'pager', 'field', 'row', 'toast'] });
-  const names = [...PARTS.map(p => p[0].toUpperCase() + p.slice(1)), ...Object.values(FORM)];
+  const names = [...PARTS.map(p => p[0].toUpperCase() + p.slice(1)), ...Object.values(FORM), ...Object.values(DESK)];
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     // not innerText: WebKit gives none for a caption that is not near the screen
@@ -319,7 +319,8 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=light`);
-    for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled])').all()) await el.click();
+    // what is in a closed box (the items of a menu) cannot be clicked; the motion of a box is judged by ui/front-check.mjs
+    for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled], [popover] *)').all()) await el.click();
     await page.locator('[data-opens="sheet"]').click();
     const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
     expect(moving, look).toEqual([]);
