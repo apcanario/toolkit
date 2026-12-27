@@ -9,6 +9,11 @@ AR-18.1 · 2026-12-27 · 09:27 to @@READY@@
 - **The look:** rcl alone, `desk.css` and three files of markup. To press: `docs/plans/ar-18/desk.html`.
 - No version, no tag, and nothing in the public "Not planned". The proposed words: `docs/plans/ar-18/README.md`.
 
+## 2026-12-27 — GR-17: the nightly template gives the parts the history (no version)
+GR-17 · 2026-12-27 · 09:20 to 09:30 UTC · 10 min
+- **`workflows/full-nightly.yml`:** the checkout of the repo in the job `parts` has `fetch-depth: 0`. With the shallow one, a proof that builds an older version of the app (`git archive <commit>`) stopped at `fatal: not a tree object`. The jobs `plan` and `unit` stay shallow.
+- **A repo with a copy:** `drift.py` calls it "not the toolkit's" until the repo takes the new one (`template/tasks.py nightly` of a toolkit with this line, not of an older pin) or gives its reason in `[on_purpose]` `nightly`.
+
 ## 2026-12-27 — AR-17: what other design systems have and this library lacks (no version)
 AR-17 · 2026-12-27 · 06:05 to 06:20 UTC · 15 min
 - **Documents only,** in `docs/plans/ar-17/`: a table of 101 things from Carbon, Material 3, Fluent 2, Atlassian, Ant Design and React Spectrum beside our 66 parts, each claim with its page; the 13 slices for the next row; a short list for Pedro.

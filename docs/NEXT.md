@@ -7,6 +7,10 @@
 - **A menu on the right button** is not built. `openMenu(menu, point)` is tested at a point in each corner.
 - Not seen: Safari, Firefox, a real phone, a screen reader. WebKit runs `lib-hang` in the nightly run.
 
+**The nightly template (2026-12-27, step GR-17):** the job `parts` of `workflows/full-nightly.yml` checks out the whole history. No release, no tag.
+- Open: each repo with a copy takes it again or gives its reason in `[on_purpose]` `nightly`; until then `drift.py` names it. Run in the repo `python3 <clone of the toolkit, main>/template/tasks.py nightly`: the one in `node_modules` writes the template of the pinned version, which can be the old one.
+- Not proved here: a real nightly run with the line. The first one will be in groovebox, when it has the new copy.
+
 **What a desktop B2B app needs (2026-12-27, step AR-17):** `docs/plans/ar-17/`: `README.md` (the table), `plan.md` (the slices of the next row), `short-list.md` (for Pedro). Documents only.
 - Decided on 27 December: all 84 parts, rcl first, and the parts of this plan may come in with no app. They stay `trial`.
 - What the table marks "(from memory)" is read at `www.w3.org` before the code that needs it. Done for menu, tooltip and the least size of a target (AR-18.1).
