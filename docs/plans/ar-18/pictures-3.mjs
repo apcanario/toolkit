@@ -13,7 +13,7 @@ const DO = {
   slow: async page => { await page.locator('#goods').pressSequentially('paper'); await page.locator('[data-asks] [data-el="wait"]').waitFor(); },
   none: async page => { await page.locator('#customer').pressSequentially('zebra'); await page.locator('#pick [data-el="none"]').first().waitFor(); },
   wrong: async page => { await page.locator('#customer').pressSequentially('zebra'); await page.keyboard.press('Tab'); await page.locator('#pick .wrong').first().waitFor(); },
-  sent: async page => { for (const [id, text] of [['customer', 'mill bakery'], ['goods', 'ink, blue']]) { await page.locator(`#${id}`).pressSequentially(text); await page.locator('[data-el="option"]:visible').first().waitFor(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); } await page.keyboard.press('Enter'); const said = await page.locator('#said').textContent(); must(said === 'Sent: customer=c32&goods=ink-blue', `it says "${said}"`); },
+  sent: async page => { for (const [id, text] of [['customer', 'mill bakery'], ['goods', 'ink, blue']]) { await page.locator(`#${id}`).pressSequentially(text); await page.waitForTimeout(400); await page.locator('[data-el="list"]:not([aria-busy]) [data-el="option"]:visible').first().waitFor(); /* the answer to the last letter */ await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); } await page.keyboard.press('Enter'); const said = await page.locator('#said').textContent(); must(said === 'Sent: customer=c32&goods=ink-blue', `it says "${said}"`); },
 };
 async function piece(what, wide, size, mode) {
   const page = await browser.newPage({ viewport: { width: wide, height: 900 }, deviceScaleFactor: 2 });
