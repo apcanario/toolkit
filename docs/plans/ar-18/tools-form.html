@@ -16,10 +16,9 @@
 :where([data-part="toolbar"][data-row]) { flex-wrap: nowrap; }
 :where([data-part="toolbar"] > *) { flex: none; }
 [data-part="toolbar"] [data-away] { display: none !important; }
-:where([data-part="form"]) { container-type: inline-size; }
 :where([data-part="form"]) :where(fieldset) { min-width: 0; }
 :where([data-part="form"]) :where([data-el="fields"]) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@container (min-width: 36em) { :where([data-part="form"]) :where([data-el="fields"][data-columns="2"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:where([data-part="form"]) :where([data-el="fields"][data-columns="2"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17em, 40%)), 1fr)); }
 :where([data-part="form"]) :where([data-wide]) { grid-column: 1 / -1; }
 :host {
 --bg: #efeee9;
@@ -895,10 +894,11 @@ function same(el, menu = menuOf(el)) {
 /** Which tools are in the row. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   const menu = menuOf(el), more = named(el, 'more');
-  if (!menu || isControlled(el) || !el.getClientRects().length) return;
+  if (isControlled(el)) return;
+  if (!menu || !el.getClientRects().length) return stop(el);
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), row = inRow(el, `${STOP}, ${LINE}`), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
-  const there = one => !one.hidden && !isAway(one), off = (one, on) => { if (one.hidden !== on) one.hidden = on; }, tidy = () => lines(row.filter(one => !one.matches(MORE)), there, put);
+  const there = one => !isAway(one) && one.getClientRects().length > 0, off = (one, on) => { if (one.hidden !== on) one.hidden = on; }, tidy = () => lines(row.filter(one => !one.matches(MORE)), there, put);
   // an item with no tool in the row is always in the menu, so its button is always there
   const always = inMenu(menu, ITEM).some(item => ![...pair.values()].includes(item) && !item.hidden);
   for (const tool of tools) put(tool, false);
@@ -909,7 +909,7 @@ function fit(el) {
   const whole = !always && !isOver(el);
   more.style.position = position;
   put(more, whole);
-  if (!whole) for (const tool of tools.filter(one => pair.has(one) && !one.hidden).reverse()) { if (!isOver(el)) break; put(tool, true); tidy(); }
+  if (!whole) for (const tool of tools.filter(one => pair.has(one) && there(one)).reverse()) { if (!isOver(el)) break; put(tool, true); tidy(); }
   const changed = tools.some((tool, i) => isAway(tool) !== was[i]);
   // what is in an open menu changes under the hand: it closes
   if (changed && isOpen(menu)) hide(menu);
@@ -920,10 +920,11 @@ function fit(el) {
   const now = root.activeElement;
   if (held && (!now || !el.contains(now) || now.closest(`[${AWAY}]`) || now.closest('[popover]:not(:popover-open)'))) (isAway(more) ? free(el).filter(one => one !== more).at(-1) : more)?.focus({ preventScroll: true });
 }
-const free = el => inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled);
-/** One stop of the Tab key: the tool that had the focus last, or the first that is not off. */
+/** What a key can reach. The app may hide a tool with `hidden` or with a style; in a row that nobody sees now nothing is said of the styles. */
+const free = el => { const shown = el.getClientRects().length > 0; return inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled && (!shown || one.getClientRects().length > 0)); };
+/** One stop of the Tab key: the tool that had the focus last, or the first that is not off. A tool in the menu, which its item clicks, is none. */
 function stop(el, on) {
-  const list = free(el), to = on ?? list.find(one => one.getAttribute('tabindex') === '0') ?? list.find(one => !isOff(one)) ?? list[0];
+  const list = free(el), to = list.includes(on) ? on : list.find(one => one.getAttribute('tabindex') === '0') ?? list.find(one => !isOff(one)) ?? list[0];
   for (const one of inRow(el, STOP)) set(one, 'tabindex', one === to ? 0 : -1);
 }
 
@@ -970,7 +971,7 @@ define(PART, {
       const tool = [...pairs(el, e.target)].find(([, one]) => one === item)?.[0];
       if (!tool) return;
       e.preventDefault();
-      tool.click();
+      if (!isOff(tool)) tool.click();
       if (!isControlled(el)) same(el, e.target);
     },
   },
@@ -983,7 +984,7 @@ const $form = (() => {
 // Read on 2026-12-27: https://www.w3.org/WAI/tutorials/forms/notifications/ and G139 of WCAG 2.2. The rule: parts/form.json.
 const { all, define, give, idOf, isControlled, named, send, set } = $core;
 
-const PART = 'form', FORM = `[data-part="${PART}"]`, CAN = 'input, select, textarea, button, [tabindex], a[href]';
+const PART = 'form', FORM = `[data-part="${PART}"]`, CAN = 'input:not([type="hidden"]), select, textarea, button, [tabindex], a[href]';
 const isRight = input => !input.willValidate || input.validity.valid;
 /** What is wrong, in the order of the page. A set of radios is one answer. */
 const wrongOf = form => { const names = new Set(); return [...form.elements].filter(one => !isRight(one) && (one.type !== 'radio' || !names.has(one.name) && names.add(one.name))); };
@@ -993,9 +994,9 @@ const goalOf = line => { const id = line.querySelector('a[href^="#"]')?.getAttri
 const answers = (line, form) => { const goal = goalOf(line); return goal ? [...form.elements].filter(one => one === goal || goal.contains(one) || one.type === 'radio' && goal.type === 'radio' && one.name === goal.name) : []; };
 const hide = (one, off) => { if (one.hidden !== off) one.hidden = off; };
 
-/** The focus to a field, with its name and its error in view and not the field alone. */
+/** The focus to a field, or to the first wrong one of a set, with its name and its error in view and not the field alone. */
 function go(goal, form) {
-  const input = goal.matches(CAN) ? goal : all(goal, CAN).find(one => !one.disabled), part = goal.closest('[data-part]');
+  const many = all(goal, CAN).filter(one => !one.disabled), input = goal.matches(CAN) ? goal : many.find(one => one.validity && !isRight(one)) ?? many[0], part = goal.closest('[data-part]');
   if (!input) return;
   input.focus({ preventScroll: true });
   (part && part !== form && form.contains(part) ? part : goal).scrollIntoView({ block: 'nearest' });
@@ -1005,6 +1006,11 @@ function look(form) {
   const wrong = wrongOf(form), box = named(form, 'errors');
   // each field hears that it is wrong, and shows its own error
   for (const one of wrong) one.checkValidity();
+  // and one whose rule the app took away in code is right again
+  for (const one of form.elements) if (isRight(one)) {
+    const part = one.closest('[data-part="field"], [data-part="select"]'), error = part && named(part, 'error');
+    if (error && !error.hidden && send(part, { valid: true })) error.hidden = true;
+  }
   if (send(form, { valid: !wrong.length, wrong })) {
     const lines = linesOf(form);
     for (const line of lines) { line.removeAttribute('data-mended'); hide(line, !answers(line, form).some(one => wrong.includes(one))); }
@@ -1018,8 +1024,8 @@ function look(form) {
 }
 /** A line whose field is right now is told apart, and stays: a list that gets shorter while a person types would move what they type in. */
 const mend = ({ target }) => {
-  const form = target.closest?.(FORM);
-  if (form && !isControlled(form)) for (const line of linesOf(form)) if (!line.hidden) line.toggleAttribute('data-mended', answers(line, form).every(isRight));
+  const form = target.form ?? target.closest?.(FORM); // a field can stand outside its form
+  if (form?.matches(FORM) && !isControlled(form)) for (const line of linesOf(form)) if (!line.hidden) line.toggleAttribute('data-mended', answers(line, form).every(isRight));
 };
 
 define(PART, {
@@ -1044,7 +1050,7 @@ define(PART, {
       e.preventDefault();
       go(goal, link.closest(FORM));
     },
-    reset({ target }) { if (target.matches(FORM)) setTimeout(() => { if (!isControlled(target)) for (const one of [named(target, 'errors'), ...linesOf(target)]) if (one) { hide(one, true); one.removeAttribute('data-mended'); } }); },
+    reset(e) { const { target } = e; if (target.matches(FORM)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(target)) for (const one of [named(target, 'errors'), ...linesOf(target)]) if (one) { hide(one, true); one.removeAttribute('data-mended'); } }); },
   },
 });
 return { look };

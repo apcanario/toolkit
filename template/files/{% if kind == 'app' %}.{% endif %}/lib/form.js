@@ -3,7 +3,7 @@
 // Read on 2026-12-27: https://www.w3.org/WAI/tutorials/forms/notifications/ and G139 of WCAG 2.2. The rule: parts/form.json.
 import { all, define, give, idOf, isControlled, named, send, set } from './core.js';
 
-const PART = 'form', FORM = `[data-part="${PART}"]`, CAN = 'input, select, textarea, button, [tabindex], a[href]';
+const PART = 'form', FORM = `[data-part="${PART}"]`, CAN = 'input:not([type="hidden"]), select, textarea, button, [tabindex], a[href]';
 const isRight = input => !input.willValidate || input.validity.valid;
 /** What is wrong, in the order of the page. A set of radios is one answer. */
 const wrongOf = form => { const names = new Set(); return [...form.elements].filter(one => !isRight(one) && (one.type !== 'radio' || !names.has(one.name) && names.add(one.name))); };
@@ -13,9 +13,9 @@ const goalOf = line => { const id = line.querySelector('a[href^="#"]')?.getAttri
 const answers = (line, form) => { const goal = goalOf(line); return goal ? [...form.elements].filter(one => one === goal || goal.contains(one) || one.type === 'radio' && goal.type === 'radio' && one.name === goal.name) : []; };
 const hide = (one, off) => { if (one.hidden !== off) one.hidden = off; };
 
-/** The focus to a field, with its name and its error in view and not the field alone. */
+/** The focus to a field, or to the first wrong one of a set, with its name and its error in view and not the field alone. */
 function go(goal, form) {
-  const input = goal.matches(CAN) ? goal : all(goal, CAN).find(one => !one.disabled), part = goal.closest('[data-part]');
+  const many = all(goal, CAN).filter(one => !one.disabled), input = goal.matches(CAN) ? goal : many.find(one => one.validity && !isRight(one)) ?? many[0], part = goal.closest('[data-part]');
   if (!input) return;
   input.focus({ preventScroll: true });
   (part && part !== form && form.contains(part) ? part : goal).scrollIntoView({ block: 'nearest' });
@@ -25,6 +25,11 @@ export function look(form) {
   const wrong = wrongOf(form), box = named(form, 'errors');
   // each field hears that it is wrong, and shows its own error
   for (const one of wrong) one.checkValidity();
+  // and one whose rule the app took away in code is right again
+  for (const one of form.elements) if (isRight(one)) {
+    const part = one.closest('[data-part="field"], [data-part="select"]'), error = part && named(part, 'error');
+    if (error && !error.hidden && send(part, { valid: true })) error.hidden = true;
+  }
   if (send(form, { valid: !wrong.length, wrong })) {
     const lines = linesOf(form);
     for (const line of lines) { line.removeAttribute('data-mended'); hide(line, !answers(line, form).some(one => wrong.includes(one))); }
@@ -38,8 +43,8 @@ export function look(form) {
 }
 /** A line whose field is right now is told apart, and stays: a list that gets shorter while a person types would move what they type in. */
 const mend = ({ target }) => {
-  const form = target.closest?.(FORM);
-  if (form && !isControlled(form)) for (const line of linesOf(form)) if (!line.hidden) line.toggleAttribute('data-mended', answers(line, form).every(isRight));
+  const form = target.form ?? target.closest?.(FORM); // a field can stand outside its form
+  if (form?.matches(FORM) && !isControlled(form)) for (const line of linesOf(form)) if (!line.hidden) line.toggleAttribute('data-mended', answers(line, form).every(isRight));
 };
 
 define(PART, {
@@ -64,6 +69,6 @@ define(PART, {
       e.preventDefault();
       go(goal, link.closest(FORM));
     },
-    reset({ target }) { if (target.matches(FORM)) setTimeout(() => { if (!isControlled(target)) for (const one of [named(target, 'errors'), ...linesOf(target)]) if (one) { hide(one, true); one.removeAttribute('data-mended'); } }); },
+    reset(e) { const { target } = e; if (target.matches(FORM)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(target)) for (const one of [named(target, 'errors'), ...linesOf(target)]) if (one) { hide(one, true); one.removeAttribute('data-mended'); } }); },
   },
 });

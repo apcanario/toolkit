@@ -46,10 +46,11 @@ function same(el, menu = menuOf(el)) {
 /** Which tools are in the row. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   const menu = menuOf(el), more = named(el, 'more');
-  if (!menu || isControlled(el) || !el.getClientRects().length) return;
+  if (isControlled(el)) return;
+  if (!menu || !el.getClientRects().length) return stop(el);
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), row = inRow(el, `${STOP}, ${LINE}`), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
-  const there = one => !one.hidden && !isAway(one), off = (one, on) => { if (one.hidden !== on) one.hidden = on; }, tidy = () => lines(row.filter(one => !one.matches(MORE)), there, put);
+  const there = one => !isAway(one) && one.getClientRects().length > 0, off = (one, on) => { if (one.hidden !== on) one.hidden = on; }, tidy = () => lines(row.filter(one => !one.matches(MORE)), there, put);
   // an item with no tool in the row is always in the menu, so its button is always there
   const always = inMenu(menu, ITEM).some(item => ![...pair.values()].includes(item) && !item.hidden);
   for (const tool of tools) put(tool, false);
@@ -60,7 +61,7 @@ function fit(el) {
   const whole = !always && !isOver(el);
   more.style.position = position;
   put(more, whole);
-  if (!whole) for (const tool of tools.filter(one => pair.has(one) && !one.hidden).reverse()) { if (!isOver(el)) break; put(tool, true); tidy(); }
+  if (!whole) for (const tool of tools.filter(one => pair.has(one) && there(one)).reverse()) { if (!isOver(el)) break; put(tool, true); tidy(); }
   const changed = tools.some((tool, i) => isAway(tool) !== was[i]);
   // what is in an open menu changes under the hand: it closes
   if (changed && isOpen(menu)) hide(menu);
@@ -71,10 +72,11 @@ function fit(el) {
   const now = root.activeElement;
   if (held && (!now || !el.contains(now) || now.closest(`[${AWAY}]`) || now.closest('[popover]:not(:popover-open)'))) (isAway(more) ? free(el).filter(one => one !== more).at(-1) : more)?.focus({ preventScroll: true });
 }
-const free = el => inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled);
-/** One stop of the Tab key: the tool that had the focus last, or the first that is not off. */
+/** What a key can reach. The app may hide a tool with `hidden` or with a style; in a row that nobody sees now nothing is said of the styles. */
+const free = el => { const shown = el.getClientRects().length > 0; return inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled && (!shown || one.getClientRects().length > 0)); };
+/** One stop of the Tab key: the tool that had the focus last, or the first that is not off. A tool in the menu, which its item clicks, is none. */
 function stop(el, on) {
-  const list = free(el), to = on ?? list.find(one => one.getAttribute('tabindex') === '0') ?? list.find(one => !isOff(one)) ?? list[0];
+  const list = free(el), to = list.includes(on) ? on : list.find(one => one.getAttribute('tabindex') === '0') ?? list.find(one => !isOff(one)) ?? list[0];
   for (const one of inRow(el, STOP)) set(one, 'tabindex', one === to ? 0 : -1);
 }
 
@@ -121,7 +123,7 @@ define(PART, {
       const tool = [...pairs(el, e.target)].find(([, one]) => one === item)?.[0];
       if (!tool) return;
       e.preventDefault();
-      tool.click();
+      if (!isOff(tool)) tool.click();
       if (!isControlled(el)) same(el, e.target);
     },
   },

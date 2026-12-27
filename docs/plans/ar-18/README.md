@@ -88,6 +88,7 @@ To press: `tools-form.html`, one file (`build-2.py`). An invented invoice, for a
 - **The last tools go first.** A tool with no item in the menu never goes.
 - **The width comes from the page** (`contain: inline-size`), so a row never pushes the page out, and it sees that there is no room.
 - **Focus on the box of the errors, and not on the first wrong field.** React Spectrum does the second. In a long form the first shows how much is wrong. With no line for a wrong field the focus goes to that field.
+- **Two columns with no container query.** With one a form in a box that is as wide as its content had 0 px. A grid that counts its own columns does the same and has a width.
 - **A wrong form sends no `submit` to the app,** as in a browser with no script. For this `core.js` hears `submit` on the way down; no other part listens to it.
 - **The list keeps its length while a person types.** A line whose field is right now is struck out.
 - **No parts of its own at a field:** `field` and `select` stay as they are, and `form` ties them together.
@@ -103,6 +104,6 @@ To press: `tools-form.html`, one file (`build-2.py`). An invented invoice, for a
 ```
 cd ui && npx playwright test lib-toolbar lib-long-form    # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
-node docs/plans/ar-18/faults-2.mjs                        # 39 planted faults of the library, each is found
+node docs/plans/ar-18/faults-2.mjs                        # 46 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

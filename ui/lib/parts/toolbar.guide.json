@@ -17,7 +17,7 @@
     "a name for the row, when the page has more than one: \"Tools for the plan\"",
     "each tool that may leave the row a second time, as an item of the menu, with the same value: the library shows one of the two",
     "a listener for click at the tools, or one at the row. An item of the menu clicks its tool, so nothing is heard twice",
-    "a width that comes from the page: a row in a box that is as wide as what is in it has no width",
+    "a width that comes from the page: a row in a box that is as wide as what is in it, as a small dialog, has no width",
     "a tooltip, or an aria-label, for a tool with a picture only; its item in the menu has words"
   ],
   "words": [

@@ -16,7 +16,7 @@
     "mark": "optional: words in the label of a field, for the smaller group: \"(optional)\", or \"(required)\"",
     "send": "the button that sends it. With formnovalidate it sends the form as it is"
   },
-  "takes": { "data-columns": "optional, on fields: \"2\". One column until the form is 36 times as wide as its letters are high", "data-wide": "optional, on a field: over both columns" },
+  "takes": { "data-columns": "optional, on fields: \"2\". One column until there is room for two, each 17 times as wide as the letters are high", "data-wide": "optional, on a field: over both columns" },
   "calls": ["look(form): look at all answers now, show the list and bring the focus to it, in code: after a server said no, and the app wrote setCustomValidity() at the field. True: each one is right"],
   "layout": "form.css: one column or two, and the order of the page is the order of the eye",
   "states": {

@@ -29,6 +29,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.evaluate(() => { (window as any).hits = []; (window as any).one('#w').addEventListener('click', (e: any) => { if (e.target.dataset.el === 'tool') (window as any).hits.push(e.target.value); }); });
     await page.locator('#before').focus(); await press(page, 'Tab', 'New'); await press(page, 'End', 'More'); await press(page, 'ArrowDown', 'Undo'); await press(page, 'End', 'Print'); await page.keyboard.press('Enter');
     expect(await page.evaluate(() => (window as any).hits)).toEqual(['print']); expect(await at(page), 'the focus goes back to the button of the menu').toBe('More');
+    await press(page, 'Tab', 'After'); await press(page, 'Shift+Tab', 'More'); await press(page, 'Shift+Tab', 'Before');
     await wide(page, 600); expect(await parts(page), 'there is room again').toEqual({ row: ALL, menu: [], out: [] });
     for (const [px, row] of [[260, ['New', 'Grid', '|', 'Undo', 'More']], [120, ['New', 'More']], [90, ['More']], [40, ['More']], [600, ALL]] as [number, string[]][]) { await wide(page, px); const now = await parts(page); expect(now.row, `${px} px`).toEqual(row); expect(new Set([...now.row, ...now.menu].filter(w => w !== '|' && w !== 'More')).size, 'no tool is lost').toBe(5); }
   });
@@ -81,6 +82,20 @@ test('a tool with no item stays in the row; an item with no tool is always in th
   expect((await told(page)).at(-1)).toEqual({ of: 's2', value: 'name', on: true });
   // in the row the arrow down opens the menu of the tool, and the arrows in it are of the menu
   await wide(page, 600); await page.getByRole('button', { name: 'Sort' }).focus(); await press(page, 'ArrowDown', 'Name'); await press(page, 'End', 'Name'); await page.keyboard.press('Escape'); await press(page, 'ArrowRight', 'Print');
+});
+test('a tool that the app hides with a style is not there: not for the keys, and not in the menu', async ({ page }) => {
+  await open(page, box(), { css: '.off { display: none }' });
+  const off = (...names: string[]) => page.evaluate(names => { for (const e of (window as any).root.querySelectorAll('[data-el="tool"]')) e.classList.toggle('off', names.includes(e.value)); }, names);
+  await off('new', 'undo'); await drawnAfter(page, 60); await page.locator('#before').focus(); await press(page, 'Tab', 'Grid'); await press(page, 'ArrowRight', 'Redo');
+  await off('new', 'undo', 'print'); await wide(page, 130); expect(await parts(page)).toEqual({ row: ['Grid', 'More'], menu: ['Redo'], out: [] });
+});
+test('a tool that goes off while the menu is open is not clicked', async ({ page }) => {
+  await open(page, box(undefined, 230)); await page.evaluate(() => { (window as any).hits = 0; (window as any).one('[data-el="tool"][value="print"]').addEventListener('click', () => { (window as any).hits++; }); });
+  await page.getByRole('button', { name: 'More' }).click(); await page.evaluate(() => (window as any).one('[data-el="tool"][value="print"]').setAttribute('aria-disabled', 'true')); await page.getByRole('menuitem', { name: 'Print' }).click(); expect(await page.evaluate(() => (window as any).hits)).toBe(0);
+});
+test('a row with no menu, and one that was hidden at first, have their stop', async ({ page }) => {
+  await open(page, box('<div data-part="toolbar" aria-label="Tools" hidden><button data-el="tool">One</button><button data-el="tool">Two</button></div>'));
+  await page.evaluate(() => { (window as any).one('[data-part="toolbar"]').hidden = false; }); await drawnAfter(page, 30); await page.locator('#before').focus(); await press(page, 'Tab', 'One'); await press(page, 'ArrowRight', 'Two'); await press(page, 'Tab', 'After');
 });
 test('longer words, a wider letter and a tool that comes later are seen; the page is not pushed out', async ({ page }) => {
   await open(page, box(undefined, 400), { css: '[data-part="toolbar"] { gap: 6px }' });

@@ -71,6 +71,21 @@ test('the server says no: the app writes its rule and calls look(); the app can 
   await page.evaluate(() => { const box = (window as any).one('[data-el="errors"]'); box.hidden = true; (window as any).no = (d: any) => d.wrong; }); await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.locator('[data-el="errors"]')).not.toBeVisible(); expect(await at(page)).toBe('firm'); expect(await sent(page)).toEqual([]);
 });
+test('look() in code takes away the error of a field that is right now', async ({ page }) => {
+  await open(page, bare('form'), { app: APP }); await page.locator('#mail').fill('mill@example.com'); await page.locator('#firm').fill('North Mill');
+  const look = (rule: string) => page.evaluate(rule => { (window as any).root.getElementById('firm').setCustomValidity(rule); return (window as any).lib.form.look((window as any).one('form')); }, rule);
+  expect(await look('taken')).toBe(false); await expect(page.locator('#firm')).toHaveAttribute('aria-invalid', 'true'); expect(await look('')).toBe(true); await expect(page.locator('#firm')).toHaveAttribute('aria-invalid', 'false'); await expect(page.getByText('Write the name', { exact: true })).not.toBeVisible();
+});
+test('a field outside the form, a set where one is wrong, and a hidden value in a set; a reset that the app refuses', async ({ page }) => {
+  await open(page, `<form data-part="form" id="f" aria-label="Day"><div data-el="errors" hidden><h3 data-el="heading">Not sent</h3><ul><li data-el="line" hidden><a href="#day">Day: write the year</a></li><li data-el="line" hidden><a href="#terms">Terms: say yes</a></li><li data-el="line" hidden><a href="#far">Name: write it</a></li></ul></div>
+    <fieldset id="day"><legend>Day</legend><input id="d" aria-label="Day" value="1"><input id="y" aria-label="Year" required></fieldset><fieldset id="terms"><legend>Terms</legend><input type="hidden" name="t" value="0"><label><input type="checkbox" id="t" name="t" required>Yes</label></fieldset><button>Save</button><button type="reset">Empty</button></form><input id="far" form="f" aria-label="Name" required>`, { app: APP });
+  await page.getByRole('button', { name: 'Save' }).press('Enter'); await page.getByRole('link', { name: /Day/ }).press('Enter'); expect(await at(page)).toBe('y'); await page.getByRole('link', { name: /Terms/ }).press('Enter'); expect(await at(page)).toBe('t');
+  await page.getByRole('link', { name: /Name/ }).press('Enter'); expect(await at(page)).toBe('far'); await page.keyboard.type('x'); await expect(page.locator('[data-el="line"]').last()).toHaveAttribute('data-mended', '');
+  await page.evaluate(() => (window as any).one('form').addEventListener('reset', (e: Event) => e.preventDefault())); await page.getByRole('button', { name: 'Empty' }).click(); await drawn(page); expect(await lines(page)).toHaveLength(3);
+});
+test('in a dialog that is as wide as what is in it the form has its width', async ({ page }) => {
+  await open(page, `<dialog open>${bare('form')}</dialog>`); expect(await page.locator('form').evaluate(e => e.getBoundingClientRect().width)).toBeGreaterThan(150);
+});
 test('the line brings the name of the field into view and not the field alone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 300 }); await open(page, bare('form'), { css: '[data-el="field"] { padding: 40px 0 } input { display: block }' });
   await page.locator('#mail').fill('x'); await page.keyboard.press('Enter'); await page.locator('a[href="#mail"]').focus(); await page.keyboard.press('Enter'); expect(await at(page)).toBe('mail');
