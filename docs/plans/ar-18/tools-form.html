@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="tooltip"], [data-part="menu"] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="tooltip"], [data-part="menu"], [data-part="combobox"] [data-el="box"] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="toolbar"]) { display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
 :where([data-part="toolbar"][data-row]) { flex-wrap: nowrap; }
 :where([data-part="toolbar"] > *) { flex: none; }
@@ -319,9 +319,28 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-list { margin: 4px 0 0; padding: 0; list-style: none; } .d-to { display: flex; align-items: center; min-height: var(--hit); margin-inline: -8px; padding-inline: 8px; color: inherit; text-decoration: underline var(--hair); text-underline-offset: 4px; overflow-wrap: anywhere; }
 @media (hover: hover) { .d-to:hover:not(:active) { text-decoration-thickness: 2px; } } .d-to:active { background: var(--soft); text-decoration-thickness: 3px; } .d-to:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 [data-mended] > .d-to { color: color-mix(in srgb, var(--fg) 66%, var(--bg)); text-decoration: line-through; }
+.d-tile:has(> .d-tags) { grid-auto-flow: row; padding: 12px; }
+.d-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; margin: 0; padding: 0; list-style: none; } .d-tags:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.d-tag { display: inline-flex; align-items: center; min-height: 32px; max-width: 100%; border: var(--hair) solid var(--line); background: var(--soft); color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); } .d-word { min-width: 0; padding: 4px 12px; overflow-wrap: anywhere; } .d-word:has(+ .d-cut) { padding-inline-end: 0; }
+.d-cut { flex: none; display: grid; place-items: center; width: var(--hit); height: var(--hit); margin-block: calc((32px - var(--hit)) / 2 - var(--hair)); padding: 8px; background-clip: content-box; color: var(--fg); }
+.d-cut::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+@media (hover: hover) { .d-cut:hover:not(:disabled, [aria-disabled="true"], :active) { background-color: var(--back, var(--line)); } } .d-cut:active:not(:disabled, [aria-disabled="true"]) { background-color: var(--fg); color: var(--bg); }
+.d-cut:focus-visible { outline: 2px solid var(--red); outline-offset: -8px; } .d-cut:is(:disabled, [aria-disabled="true"]) { cursor: default; color: color-mix(in srgb, var(--fg) 38%, var(--bg)); }
+.d-seek { display: grid; align-content: center; padding: 16px; }
+.d-type { text-overflow: ellipsis; } .d-field:has(> .d-hold > .d-type) > label { padding-bottom: 5px; } 
+.d-open { justify-self: end; display: grid; place-items: center; width: var(--hit); height: var(--hit); color: var(--fg); } .d-open::before { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); } .d-open[aria-expanded="true"]::before { rotate: 180deg; }
+.d-open:active:not(:disabled) { background: var(--fg); color: var(--bg); } @media (hover: hover) { .d-open:hover:not(:disabled, :active) { background: var(--soft); } } .d-hold:has(> :disabled) > .d-open { opacity: .36; cursor: default; }
+.d-picks { padding: 4px; --pick-high: 330px; } 
+.d-one { position: relative; display: flex; align-items: center; min-height: var(--hit); padding: 4px 12px; padding-inline-end: 32px; overflow-wrap: anywhere; }
+.d-one[aria-selected="true"] { font-weight: 400; } .d-one[aria-selected="true"]::after { content: ""; position: absolute; inset-inline-end: 12px; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+@media (hover: hover) { .d-one:hover:not([aria-disabled="true"], :active) { background: var(--soft); } } .d-one[data-now] { background: var(--soft); outline: 2px solid var(--red); outline-offset: -2px; } .d-one:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
+.d-one[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-told { margin: 0; padding: 11px 12px; }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 16px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
+:host([data-size="dense"]) .d-tags { gap: 6px; } :host([data-size="dense"]) .d-tag { min-height: 24px; font-size: 14px; } :host([data-size="dense"]) .d-word { padding: 2px 8px; } :host([data-size="dense"]) .d-word:has(+ .d-cut) { padding-inline-end: 0; } :host([data-size="dense"]) .d-cut { margin-block: calc((24px - var(--hit)) / 2 - var(--hair)); padding: 4px; } :host([data-size="dense"]) .d-cut::before { width: 10px; height: 10px; } :host([data-size="dense"]) .d-cut:focus-visible { outline-offset: -4px; }
+:host([data-size="dense"]) .d-seek { padding: 12px; } :host([data-size="dense"]) .d-field .d-type { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) .d-picks { --pick-high: 266px; } :host([data-size="dense"]) .d-one { padding-block: 2px; } :host([data-size="dense"]) .d-told { padding: 5px 12px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
@@ -351,7 +370,7 @@ const $core = (() => {
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
-const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
@@ -557,6 +576,7 @@ function place(box, at, anew = true) {
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
+  put('--hang-at', `${r.width}px`); // for a box that is as wide as what it hangs on
   const restore = anew || !own.has(box) ? measure(box, put) : null, [w, h] = own.get(box), [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
   const beside = box.dataset.side === 'beside' ? fits[ahead] >= w ? ahead : fits[back] >= w ? back : null : null;
   // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
@@ -1008,7 +1028,7 @@ function look(form) {
   for (const one of wrong) one.checkValidity();
   // and one whose rule the app took away in code is right again
   for (const one of form.elements) if (isRight(one)) {
-    const part = one.closest('[data-part="field"], [data-part="select"]'), error = part && named(part, 'error');
+    const part = one.closest('[data-part="field"], [data-part="select"], [data-part="combobox"]'), error = part && named(part, 'error');
     if (error && !error.hidden && send(part, { valid: true })) error.hidden = true;
   }
   if (send(form, { valid: !wrong.length, wrong })) {

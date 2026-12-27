@@ -21,6 +21,8 @@ import './tooltip.js';
 import './menu.js';
 import './toolbar.js';
 import './form.js';
+import './combobox.js';
+import './tag.js';
 import { mount } from './core.js';
 
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay

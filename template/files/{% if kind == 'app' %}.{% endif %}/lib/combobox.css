@@ -1,0 +1,6 @@
+/* The layout of the list of a combobox, one for all looks: as wide as its field, and it is the list that scrolls, so the words under it stay in view. The place is of hang.css.
+   No colour, no gap: a look gives them, and the greatest height of the list with --pick-high. */
+[data-part="combobox"] [data-el="box"] { box-sizing: border-box; width: var(--hang-at, auto); }
+[data-part="combobox"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
+:where([data-part="combobox"]) :where([data-el="list"]) { min-height: 0; max-height: var(--pick-high, 20em); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
+:where([data-part="combobox"]) :where([data-el="option"]) { cursor: pointer; }

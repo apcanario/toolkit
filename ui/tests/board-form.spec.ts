@@ -202,7 +202,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-form', 'undrawn-menu', 'undrawn-popover', 'undrawn-toolbar', 'undrawn-tooltip']);
+  expect((await seen()).sort()).toEqual(['undrawn-combobox', 'undrawn-form', 'undrawn-menu', 'undrawn-popover', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);

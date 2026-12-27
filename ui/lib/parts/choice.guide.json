@@ -53,6 +53,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["switch", "tabs", "slider", "step-grid"],
+  "related": ["tag", "switch", "tabs", "slider", "step-grid"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
 }

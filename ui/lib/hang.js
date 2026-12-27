@@ -87,8 +87,6 @@ export function hang(box, at, close = () => hide(box)) {
   hung.set(box, stop);
   enter(box, close);
   addEventListener('resize', () => again(), { signal: off.signal });
-  // however it closes, nothing looks after it any more
-  box.addEventListener('beforetoggle', e => { if (e.target === box && e.newState === 'closed') stop(); }, { signal: off.signal });
   sizes.observe(box);
   place(box, at);
   look();

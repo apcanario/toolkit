@@ -32,9 +32,9 @@ BY_HAND = {"foundations": "Foundations", "install": "Install", "make-a-look": "M
 NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "order": "Order", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
 # what other kits and people call a part, for the search alone: no page shows it
-ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary volume",
-        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "form": "long form fieldset validation error summary two columns required", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "menu": "dropdown context menu actions kebab", "pager": "pagination stepper", "popover": "popup flyout dropdown panel hovercard", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
-        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "toolbar": "action bar command bar button group overflow", "tooltip": "hint hover bubble title", "wide": "horizontal scroll"}
+ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "combobox": "autocomplete typeahead searchable select dropdown with search lookup suggestions", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary volume",
+        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "form": "long form fieldset validation error summary two columns required", "glossary": "terms definitions vocabulary description list", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "menu": "dropdown context menu actions kebab", "pager": "pagination stepper", "popover": "popup flyout dropdown panel hovercard", "questions": "faq quiz", "search": "searchbox", "select": "dropdown listbox",
+        "sheet": "modal dialog popup bottom sheet", "slider": "range volume", "switch": "toggle", "table": "data grid", "tag": "chip label pill badge token removable filter", "theme": "dark mode light mode", "toast": "snackbar notification", "toolbar": "action bar command bar button group overflow", "tooltip": "hint hover bubble title", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "group", "tile", "source", "keys", "gestures"}  # shown in another place of the page
 # the parts beside the board that a page shows live, by the file of a look that draws them, and the height of each tile. In the order in which their scripts need each other
@@ -674,14 +674,14 @@ def scripts(lib: Library, out: Path) -> None:
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
     own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
     page = "../docs/page.js"
-    # a page of words uses no part of a desktop app: they are in the scripts of the pages that show parts
+    # no page shows a part of a desktop app live yet: its examples have pages of their own (try/), with their own files. So no script of the site has them
     words_alone = replace(board, form={n: f for n, f in board.form.items() if not f["desk"]})
     (out / "js" / "page.js").write_text(bare(kit.script(words_alone, (page,)) + "\n"), "utf-8")
-    (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n"), "utf-8")
+    (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(words_alone, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
-        more = replace(board, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})
+        more = replace(words_alone, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})
         (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
-    (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n"), "utf-8")
+    (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(words_alone, (*own, page)) + "\n"), "utf-8")
     (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
     (out / "site.css").write_text(small((HERE / "site.css").read_text("utf-8")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
 
