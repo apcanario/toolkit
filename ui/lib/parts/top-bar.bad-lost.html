@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/top-bar.css">
+
+<header data-part="top-bar" data-el="top-bar">
+<a data-el="skip" href="#">Skip</a>
+<a data-el="name" href="#today">Tern</a>
+<nav data-el="fold" id="pages">
+<a data-el="link" href="#today">Today</a>
+<a data-el="link" href="#invoices" style="color: red">Invoices</a>
+<a data-el="link" href="#people">People</a>
+<a data-el="link" href="#reports">Reports</a>
+</nav>
+</header>
+<main><h1>Invoices</h1></main>
+
+<script type="module">
+import './lib/top-bar.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

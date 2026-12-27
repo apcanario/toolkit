@@ -1,0 +1,51 @@
+{
+  "part": "top-bar",
+  "is": "The head of an app: its name, its main pages, a search and some tools, in one row that stays.",
+  "use_when": [
+    { "say": "an app has two to seven main pages, and a person goes from one to the other all day", "seen": "docs/plans/ar-17/README.md, the line \"Bar at the top of the app\": bar that stays at the top of the app with the product name, search, shared tools and the account" },
+    { "say": "a search, a help and the account are asked for on each page", "seen": "WAI-ARIA pattern landmarks" }
+  ],
+  "not_when": [
+    { "say": "there are more than about seven pages, or groups of them", "instead": "drawer", "why": "a list at the side has room for groups; a row does not" },
+    { "say": "the entries change what one sees of one thing", "instead": "tabs", "why": "a page has an address of its own, and a tab has none" },
+    { "say": "the row has tools for the thing that is open", "instead": "toolbar", "why": "those go when the page goes; what stands here is the same on each page" },
+    { "say": "the links lead to the headings of one page", "instead": "contents", "why": "it follows the reading, and this bar does not" },
+    { "say": "it is a page to read, with a name and two links", "instead": "native:nav", "why": "nothing has to fold, so nothing needs a script" }
+  ],
+  "app_gives": [
+    "a header that is a child of the body, or of what holds the whole page",
+    "an id on the content of the page, for the link that goes there",
+    "aria-current=\"page\" on the link of the page that is open, and on no other",
+    "an id on what may fold, and a button for it: with no button it stays in the row and can stand out of the page",
+    "one form for the search, and what is found: the bar finds nothing",
+    "the height of the bar as --top-bar-high on html, when the look draws it higher or lower than 4.5em"
+  ],
+  "words": [
+    "one word for a page, a noun: \"Invoices\"",
+    "the button of the pages says what it opens, and then the current page: \"Pages: Invoices\"",
+    "the link to the content says where it goes: \"To the content\"",
+    "a tool with a picture has a name of one or two words: \"Search\", \"Help\""
+  ],
+  "examples": [
+    { "name": "the head of an app for invoices", "good": true, "markup": "top-bar.app.html", "why": "make the window narrow: the search folds first, then the pages, and the button says which page one is on" },
+    { "name": "pages with no way back in", "good": false, "markup": "top-bar.bad-lost.html", "why": "the pages have no button, so on a phone the last ones stand out of the page; none says that it is the current one, and no link goes to the content" }
+  ],
+  "access": [
+    "a screen reader finds it as the banner of the page, and the pages as a region with a name",
+    "the first stop of the keyboard is a link to the content, and the focus goes there with it",
+    "the current page is said in the row, and at the button when the pages are folded",
+    "each link is in the page one time, so nobody hears it twice",
+    "what has the focus on the page does not stand under the bar"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one level of pages: no page opens a list of more pages",
+    "the name and the tools at the end never fold: with a long name and five tools a phone has no room",
+    "the last thing that can fold goes first; the app says by the order what stays longer",
+    "a page in a shadow root writes the rule for the focus under the bar itself (top-bar.css)",
+    "before the script runs the bar takes as many rows as it needs, and nothing is folded",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["drawer", "menu", "tooltip", "search"],
+  "status": { "state": "trial", "since": "0000000", "reviewed": null }
+}

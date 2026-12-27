@@ -9,7 +9,7 @@
     { "say": "it acts at once, with no form to send", "instead": "switch", "why": "a person who ticks a box looks for the button that saves it" },
     { "say": "only one of them can be on", "instead": "radio", "why": "two boxes that turn each other off do what nobody expects of a box" },
     { "say": "a few short values stand beside each other, and each acts at once", "instead": "choice", "why": "a box and its words need a line of their own" },
-    { "say": "there are more than about ten", "instead": "none", "why": "no part has a list where one looks for many and picks them. Put them in groups first" }
+    { "say": "there are more than about ten", "instead": "multiselect", "why": "there some letters find each one, and the number stands at the field" }
   ],
   "app_gives": [
     "a native input in a label, with its words: a tap on the words counts too",
@@ -40,6 +40,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["radio", "switch", "choice"],
+  "related": ["radio", "switch", "choice", "multiselect"],
   "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
 }

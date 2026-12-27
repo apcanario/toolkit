@@ -14,7 +14,7 @@ export const read = path => existsSync(path) ? readFileSync(path, 'utf8') : null
 export const places = html => { const count = {}; for (const m of html.matchAll(/data-el="([^"]+)"/g)) count[m[1]] = (count[m[1]] ?? 0) + 1; return count; };
 
 /** high: what of the page is in view; more than the screen for a part that is higher than it. */
-export const grow = (r, by, high = SCREEN.height) => { const x = Math.max(0, Math.floor(r.x - by)), y = Math.max(0, Math.floor(r.y - by)); return { x, y, width: Math.min(SCREEN.width, Math.ceil(r.x + r.w + by)) - x, height: Math.min(high, Math.ceil(r.y + r.h + by)) - y }; };
+export const grow = (r, by, high = SCREEN.height, wide = SCREEN.width) => { const x = Math.max(0, Math.floor(r.x - by)), y = Math.max(0, Math.floor(r.y - by)); return { x, y, width: Math.min(wide, Math.ceil(r.x + r.w + by)) - x, height: Math.min(high, Math.ceil(r.y + r.h + by)) - y }; };
 export const inClip = (r, clip) => ({ x: r.x - clip.x, y: r.y - clip.y, w: r.w, h: r.h });
 export const whole = clip => ({ x: 0, y: 0, w: clip.width, h: clip.height });
 export const said = n => n.toFixed(n < 10 ? 1 : 0);

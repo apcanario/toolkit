@@ -65,7 +65,8 @@ dressed();
 mount(root);
 
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
-const seen = el => el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) && getComputedStyle(el).visibility !== 'hidden'; // two names for one question: WebKit knows the older one
+// the link to the content is a point in the bar until it has the focus: nobody sees it, and top-bar.css hides it, not the look
+const UNSEEN = '[data-el="skip"]:not(:focus)', seen = el => !el.closest(UNSEEN) && el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) && getComputedStyle(el).visibility !== 'hidden'; // two names for one question: WebKit knows the older one
 const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.getAttribute('class') ? '.' + el.getAttribute('class').trim().split(/\s+/).join('.') : ''); };
 const CONTROL = 'button, a[href], input, select, textarea, summary, [role="option"]';
 const all = selector => [...cell.querySelectorAll(selector)];
@@ -100,11 +101,14 @@ const firstLine = (el, text, room, s) => { if (el.localName !== 'textarea') retu
 const SCROLLS = ['table', 'wide', 'contents', 'reader'];
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
+  // the link to the content lies over the start of the bar while it has the focus: what is under it is covered
+  const skip = part === 'top-bar' && from.querySelector('[data-el="skip"]:focus'), lid = skip && box(skip), under = r => lid && r.x < lid.x + lid.w && r.x + r.w > lid.x && r.y < lid.y + lid.h && r.y + r.h > lid.y;
   const out = [], walk = document.createTreeWalker(from, NodeFilter.SHOW_TEXT);
   const add = (el, rects, text, s = getComputedStyle(el)) => {
     const size = parseFloat(s.fontSize);
     const clip = cutters(el).filter(e => !el.matches('input') || e !== el).filter(e => getComputedStyle(e).overflowX !== 'visible' || getComputedStyle(e).overflowY !== 'visible').map(box);
     for (const r of rects) {
+      if (lid && el !== skip && under(r)) continue;
       let [l, t, right, b] = [r.x, r.y, r.x + r.w, r.y + r.h];
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
@@ -139,6 +143,7 @@ function words(from = cell) {
 const plain = ({ el, ...rest }) => rest;
 
 // ---- the states -----------------------------------------------------------------------------------------------------------------
+const PICKS = ['combobox', 'multiselect'].includes(part); // a field with a list to pick from
 const PRESS = ['hover', 'focus', 'pressed'], BUTTON = [...PRESS, 'disabled', 'busy', 'on'], PLAIN_BUTTON = 'a button with no name';
 const TAKES = {
   button: { button: BUTTON }, choice: { item: [...PRESS, 'chosen', 'disabled'] }, switch: { switch: [...PRESS, 'on', 'disabled'] },
@@ -149,7 +154,7 @@ const TAKES = {
   'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
   tiles: { tile: [...PRESS, 'open', 'disabled'] }, gallery: { item: [...PRESS, 'chosen', 'disabled'], full: ['focus'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
-  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, toolbar: { tool: [...BUTTON, 'off'], more: [...PRESS, 'menu open'] }, form: { errors: ['focus'], to: [...PRESS, 'repaired'], input: ['hover', 'focus'] }, tag: { remove: [...PRESS, 'disabled'] }, combobox: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
+  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, toolbar: { tool: [...BUTTON, 'off'], more: [...PRESS, 'menu open'] }, form: { errors: ['focus'], to: [...PRESS, 'repaired'], input: ['hover', 'focus'] }, tag: { remove: [...PRESS, 'disabled'] }, combobox: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'] }, multiselect: { input: ['hover', 'focus', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'], all: [...PRESS, 'off'], clear: [...PRESS, 'off'] }, 'top-bar': { skip: ['focus'], name: PRESS, open: [...PRESS, 'open'], link: [...PRESS, 'current'], tool: PRESS, input: ['hover', 'focus'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
   bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
   select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
   link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
@@ -171,22 +176,22 @@ const APPLY = {
   rest() {}, hover() {}, pressed() {}, dragging() {},
   focus: el => el.focus(),
   disabled: el => { el.disabled = true; }, busy: el => put(el, 'aria-busy', true), 'at an end': el => put(el, 'aria-disabled', true),
-  on: el => turn(el, true), chosen: el => { if (part === 'combobox') picks(el.dataset.value); else turn(el, true); }, marked: el => put(el, 'data-now', ''), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { if (el.dataset.el === 'tile') put(el, 'aria-expanded', true); else el.parentElement.open = true; },
+  on: el => turn(el, true), chosen: el => { if (PICKS) picks(el.dataset.value); else turn(el, true); }, marked: el => put(el, 'data-now', ''), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { if (el.dataset.el === 'tile' || part === 'top-bar') put(el, 'aria-expanded', true); else el.parentElement.open = true; },
   'nothing chosen': el => { el.value = ''; }, 'nothing chosen, not valid': el => { el.value = ''; put(el, 'aria-invalid', true); }, visited: el => put(el, 'data-visited', ''), 'some of them': el => { el.checked = false; el.indeterminate = true; },
   'sorted up': el => put(el.closest('th'), 'aria-sort', 'ascending'), 'sorted down': el => put(el.closest('th'), 'aria-sort', 'descending'),
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
   folded: el => put(el, 'aria-expanded', false), copied: el => told(el, 'copied', 'Copied'), refused: el => told(el, 'refused', 'Selected: copy it by hand'),
-  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (['menu', 'toolbar', 'combobox'].includes(part)) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (['menu', 'toolbar'].includes(part) || PICKS) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
 // the button of the copy part: its state and its words
 const own = new Map(), told = (el, state, words) => { own.set(el, own.get(el) ?? el.lastChild.data); put(el, 'data-state', state); const text = [...el.childNodes].find(n => n.nodeType === 3); if (text) text.data = words ?? own.get(el); };
 /** The answer that is picked, by its value: the library says the rest. */
-const picks = value => { const el = cell.querySelector('[data-part="combobox"]'); el.querySelector('[data-el="value"]').value = value; sync(el); };
-const errorOf = el => el.closest('[data-part="field"], [data-part="combobox"]')?.querySelector('[data-el="error"]');
+const picks = value => { const el = cell.querySelector(`[data-part="${part}"]`); el.querySelector('[data-el="value"]').value = value; sync(el); };
+const errorOf = el => el.closest('[data-part="field"], [data-part="combobox"], [data-part="multiselect"]')?.querySelector('[data-el="error"]');
 const LISTS = ['drawer', 'reader'].includes(part), FORM = /-(?:field|fields)$/.test(part), was = new Map(); // in the group "Form" a field is shown in its state, and goes back to it
 const clear = el => {
   if (root.activeElement) root.activeElement.blur();
@@ -208,6 +213,9 @@ const clear = el => {
   if (part === 'menu' && el.dataset.el === 'item') { put(el, 'aria-disabled', null); if (has(el, 'popovertarget')) put(el, 'aria-expanded', false); }
   if (part === 'toolbar') { put(el, 'aria-disabled', null); if (el.dataset.el === 'more') put(el, 'aria-expanded', false); }
   if (el.dataset.el === 'option') { put(el, 'data-now', null); if (!OFF.has(el)) put(el, 'aria-disabled', null); picks(cell.querySelector('[data-el="value"]').defaultValue); }
+  if (PICKS && ['all', 'clear'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
+  if (part === 'top-bar' && el.dataset.el === 'open') put(el, 'aria-expanded', false);
+  if (part === 'top-bar' && el.dataset.el === 'link') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
   if (part === 'form' && el.dataset.el === 'to') put(el.parentElement, 'data-mended', null);
   if (el.dataset.el === 'tile') put(el, 'aria-expanded', false);
   if (el.dataset.el === 'summary' && part !== 'reader') { for (const d of all('details')) d.open = false; }
@@ -240,7 +248,7 @@ function find() {
 }
 const about = el => {
   const text = words(el).filter(w => !el.matches('input') || w.el === el);
-  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a'), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate)), entry: el.matches('input:not([type="range"]), textarea, select') };
+  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate)), entry: el.matches('input:not([type="range"]), textarea, select') };
 };
 
 /** What the browser moves now, but for what only fades or takes a colour. */
@@ -410,8 +418,8 @@ function order(names, way, flat) {
 }
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
-const HANGS = ['menu', 'popover', 'tooltip', 'combobox'], openerOf = top => part === 'combobox' ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
-/** Two frames: a box that hangs has its place again, and a toolbar has put away what does not fit. */
+const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar'], FITS = ['toolbar', 'top-bar'].includes(part), openerOf = top => PICKS ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
+/** Two frames: a box that hangs has its place again, and a row has put away what does not fit. */
 const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
 /** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
 function sides() {
@@ -438,12 +446,12 @@ async function around(on) {
   before = { sides: sides(), fits: new Set(fit().map(f => f.reason.replace(/\d+/g, '#'))) };
   host.dir = 'rtl';
   dispatchEvent(new Event('resize')); // a box that hangs on a button looks where that is now
-  await (part === 'toolbar' ? settled() : new Promise(done => setTimeout(done)));
+  await (FITS ? settled() : new Promise(done => setTimeout(done)));
   const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
 /** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
-const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"]') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"]') && !el.matches(UNSEEN) && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
 /** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
 function dropped(css) {
   const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
@@ -464,20 +472,22 @@ function face() {
   return { asked: own, found: own.find(there) ?? null };
 }
 const kept = new Map();
+/** The name of the current page at the button of the pages is cut with three dots when all of the bar is folded and there is still no room. Only the longer words may come to it. */
+const atLast = f => part === 'top-bar' && kept.size > 0 && all('[data-el="now"]').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && getComputedStyle(el).textOverflow === 'ellipsis');
 /** Fitted words that are at their smallest size are cut with three dots: the contract of `fit` calls that a state (cut). Only the longer words may come to it. */
 const atFloor = f => part === 'fit' && kept.size > 0 && all('[data-el="words"]').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && parseFloat(getComputedStyle(el).fontSize) <= (+el.dataset.fit || 12) && getComputedStyle(el).textOverflow === 'ellipsis');
 /** Each word 40 % longer, as other languages have it; a number stays. */
 async function longer(on) {
-  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); refit(root); if (part === 'toolbar') await settled(); return []; }
+  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); refit(root); if (FITS) await settled(); return []; }
   const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/\p{L}{2}/u.test(n.data)) { kept.set(n, n.data); n.data = n.data.replace(/\p{L}{2,}/gu, w => w + (w + w).slice(1, 1 + Math.ceil(w.length * .4)).toLowerCase()); }
-  refit(root); if (part === 'toolbar') await settled();
-  return over() === cell ? fits(cell, cell).filter(f => !atFloor(f)) : fits(over(), over());
+  refit(root); if (FITS) await settled();
+  return over() === cell ? fits(cell, cell).filter(f => !atFloor(f) && !atLast(f)) : fits(over(), over());
 }
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
 const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
 
-const layerOf = () => cell.querySelector({ sheet: 'dialog', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]', combobox: '[data-el="box"]' }[part] ?? `[data-part="${part}"]`);
+const layerOf = () => cell.querySelector({ sheet: 'dialog', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]', combobox: '[data-el="box"]', multiselect: '[data-el="box"]', 'top-bar': '[data-el="fold"]' }[part] ?? `[data-part="${part}"]`);
 const check = window.check = {
   signs: () => ['sun', 'moon'].map(n => { const el = cell.querySelector(`[data-el="${n}"]`); return !!el.getClientRects().length && seen(el); }), more: sides => { const el = cell.querySelector('[data-el="wide"]'); put(el, 'data-more', sides); },
   order, drawings, touches,
@@ -498,23 +508,24 @@ const check = window.check = {
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
   bareStyles: () => { root.adoptedStyleSheets = [LOOK[0], LOOK[1]]; const s = styles(); dressed(); return s; },
-  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); if (HANGS.includes(part)) dispatchEvent(new Event('resize')); return part === 'toolbar' ? settled() : null; }, // the tile moves the button, and no window does
+  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); if (HANGS.includes(part)) dispatchEvent(new Event('resize')); return FITS ? settled() : null; }, // the tile moves the button, and no window does
   fits: () => fits(cell, cell),
   cell: () => box(cell),
   hiddenShown: () => all('[hidden], [popover]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
   // the opened thing of a sheet or a toast
   open: async () => {
     // its list closes when the focus goes, and a picture wants no mark of the focus: the library does not hear of it here
-    if (part === 'combobox') cell.addEventListener('focusout', e => e.stopPropagation());
-    if (part === 'tooltip') library.tooltip.show(layerOf(), all('[data-el="opener"]')[0]); else all('[data-opens], [data-part="combobox"] [data-el="open"], [data-toasts], [data-drawer], [data-el="menu"] > summary, [popovertarget]:not([popover] *)')[0].click();
+    if (PICKS) cell.addEventListener('focusout', e => e.stopPropagation());
+    if (part === 'tooltip') library.tooltip.show(layerOf(), all('[data-el="opener"]')[0]); else all('[data-opens], [data-el="open"]:not([data-away]), [data-toasts], [data-drawer], [data-el="menu"] > summary, [popovertarget]:not([popover] *)')[0].click();
     root.activeElement?.blur();
     // the box gets its place before the next picture
     if (HANGS.includes(part)) await settled();
   },
-  dense: async on => { put(host, 'data-size', on ? 'dense' : null); refit(root); if (HANGS.includes(part) || part === 'toolbar') await settled(); }, heights: () => [...over().querySelectorAll(CONTROL)].filter(el => el.getClientRects().length && seen(el)).map(el => placeOf(el).h),
+  dense: async on => { put(host, 'data-size', on ? 'dense' : null); refit(root); if (HANGS.includes(part) || FITS) await settled(); }, heights: () => [...over().querySelectorAll(CONTROL)].filter(el => el.getClientRects().length && seen(el)).map(el => placeOf(el).h),
   sent: async () => { all('[data-el="send"]')[0].click(); root.activeElement?.blur(); await new Promise(done => setTimeout(done)); },
   // the two lines of a list to pick from: on their way, and none found
-  line: name => cell.querySelector(`[data-el="${name}"]`).textContent.trim(), wait: async on => { put(cell.querySelector('[data-el="list"]'), 'aria-busy', on ? true : null); await settled(); }, none: async on => { value(cell.querySelector('[data-el="input"]'), on ? 'zz' : 'Porto'); await settled(); },
+  line: name => cell.querySelector(`[data-el="${name}"]`).textContent.trim(), wait: async on => { put(cell.querySelector('[data-el="list"]'), 'aria-busy', on ? true : null); await settled(); }, none: async on => { const input = cell.querySelector('[data-el="input"]'); value(input, on ? 'zz' : input.defaultValue); await settled(); },
+  folded: () => !!cell.querySelector('[data-el="fold"][popover]'),
   layer: () => { const el = layerOf(); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
   layerFits: () => { const el = layerOf(); return fits(el, el); },
   marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),
