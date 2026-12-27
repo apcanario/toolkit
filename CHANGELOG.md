@@ -1,12 +1,13 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.1: the base of the parts of a desktop app (no version)
-AR-18.1 · 2026-12-27 · 09:27 to 11:15 UTC · 1 h 48 min, in two sessions
+AR-18.1 · 2026-12-27 · 09:27 to 11:34 UTC · 2 h 7 min, in two sessions
 - **Three new parts:** `menu`, `popover`, `tooltip`, each with contract, guide, examples and tests. Native `popover`; `ui/lib/hang.js` is the one piece of code that finds the place, for these and for each later box. The keys come from the pages of the W3C, read on this day.
 - **The dense size:** `data-size="dense"`, a new optional state of 22 parts. `hit size` of the front check asks 24 by 24 px there (WCAG 2.2, 2.5.8), and 44 by 44 px everywhere else, as before.
 - **"Not drawn yet" in one place,** `ui/lib/undrawn.json`: the front check, `ui/test_undrawn.py`, the board, the documentation and `take.py` read it. It begins with these three parts and the dense size in the 14 other looks and the starter, and only gets shorter.
 - **A check got stronger:** a look of this repo that lacks a part beside the board was passed over in silence. Now it is a fault, or a line of the list. The dense size is measured in the four tiles of the board that hold a field or a button too.
 - **The look:** rcl alone, `desk.css` and three files of markup. To press: `docs/plans/ar-18/desk.html`.
+- **A test that lost a race:** `ui/tests/lib-facets.spec.ts`, "what a person writes is never lost", holds the clock of the page between the word and the tap; on a slow machine the tap came after the 120 ms of the part. It now also finds a wait that is shorter than 100 ms.
 - No version, no tag, and nothing in the public "Not planned". The proposed words: `docs/plans/ar-18/README.md`.
 
 ## 2026-12-27 — GR-17: the nightly template gives the parts the history (no version)

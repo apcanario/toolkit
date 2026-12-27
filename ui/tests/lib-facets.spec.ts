@@ -215,11 +215,16 @@ test('the change from sheet to side comes in the frame after the size is told, s
 
 test('what a person writes is never lost: a tap right after a word takes the word with it in one event, and a late count of the app writes nothing in the field', async ({ page }) => {
   await page.setViewportSize(WIDE);
+  await page.clock.install();
   await open(page, 'facets');
+  // the part waits 120 ms for the next letter, and on a slow machine the tap came later than that: so the clock of the page stands still, and goes on by 100 ms
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1000);
   await page.locator('input').pressSequentially('beans', { delay: 5 });
+  await page.clock.runFor(100);
   await item(page, 'level', 'easy').click();
   expect(await told(page)).toEqual([expect.objectContaining({ state: { level: ['easy'], q: 'beans' }, left: 1, group: 'level' })]);
   await expect(page.locator('input')).toHaveValue('beans');
+  await page.clock.resume();
   await drawnAfter(page, 200);
   expect(await told(page), 'the word is not told a second time').toHaveLength(1);
   await open(page, 'facets', { data: { groups: GROUPS, left: 9, all: 9 }, script: "part.addEventListener('partchange', e => setTimeout(() => lib.count(part, { left: 5, all: 9, state: e.detail.state }), 150));" });
