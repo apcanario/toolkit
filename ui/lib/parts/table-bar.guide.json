@@ -64,8 +64,8 @@
   "access": [
     "how many rows there are is heard after each change, with all of its words",
     "the search is a place that a screen reader can go to, and the bar is a group with a name",
-    "after the last filter is gone the focus is on the number of rows, and the Tab key goes on from there",
-    "all tools are one stop of the Tab key"
+    "after the last filter is gone the focus is on the number of rows, and a person goes on from there",
+    "all tools are one stop"
   ],
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
@@ -86,7 +86,7 @@
   ],
   "status": {
     "state": "trial",
-    "since": "SINCE",
+    "since": "13ff370b",
     "reviewed": null
   }
 }

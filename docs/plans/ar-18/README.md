@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -401,5 +401,52 @@ What the table of AR-17 has from Atlassian (a second before it shows) and Carbon
 cd ui && npx playwright test lib-waiting                  # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-8.mjs                        # 26 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.11: a bar over a table, and the facts of a record
+
+To press: `table-facts.html`, one file (`build-11.py`). 240 invented invoices: the search and the filters work, and "Open" in the menu of a row shows its facts. The address picks: `table-facts.html?size=dense&mode=dark&dir=rtl&on=late&q=mill&open=1230&names=side`.
+
+| | |
+|---|---|
+| The bar, the table and one invoice at 390 px, the filters, nothing is like this, and the page at 1440 px, light and dark. `pictures-11.mjs` stops when something is cut, or does not show what its title says | `phone-11.jpg` |
+| 1440 and 1024 px | `desktop-11.jpg`, dense `dense-11.jpg` |
+| The same page with the parts that were there before, `search` and `row` | `before-after-11.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page | What it decided |
+|---|---|
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | How many rows are left is a status: heard, with no focus |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | One stop for the tools. A text field takes the arrows for itself, so the search stands beside the toolbar and not in it |
+| [Search landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html) | The search is a form with the role search, as the part `search` has it |
+| [H40 of WCAG](https://www.w3.org/WAI/WCAG22/Techniques/html/H40) | `dl`, `dt` and `dd` for a name with its value |
+| [Carbon, data table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/usage) | The bar is as dense as its table; five tools at most, the rest in a menu; the actions for ticked rows come at the top of the table |
+
+The page of HTML itself was not open from here, so a `div` round each `dt` and `dd` was tried and not read: axe finds nothing, and Chromium tells the pairs.
+
+## Decided
+
+- **The bar ties parts together that were there:** `search`, `toolbar`, `tag`. It adds the number of rows, one press for all filters, and the focus.
+- **Two lines, and the second is always there:** with no filter it says how many rows there are. So on a desktop the first filter moves nothing.
+- **"Take all away" shows from two filters on.** For one its own cross is enough.
+- **What goes gives the focus to the number of rows.** Lost: the search, which opens the keyboard of a phone.
+- **`instead` is a place and not a part.** The search and the tools keep their room under it, so nothing moves. AR-18.10 builds what stands there.
+- **The search has no words over it,** as in `top-bar`: the lens, words in the field, and a name for a screen reader.
+- **`record-facts` has no code, and asks its own room and not the window:** so it is right in a panel too. Lost: an app that says how many columns.
+- **What is not there says so in words.** A dash is not heard.
+
+## Left out, with its reason
+
+- Rows that one ticks and the actions for them: AR-18.10. A "+3" for many filters: no case asks for it yet.
+- Facts to change in their place: another line of the plan.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-table-bar               # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-11.mjs                      # 35 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

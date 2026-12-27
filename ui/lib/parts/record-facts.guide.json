@@ -60,7 +60,7 @@
   ],
   "access": [
     "a screen reader hears a name and its value together, and how many facts there are",
-    "nothing in it is a stop of the Tab key, but its action and a link in a value",
+    "a person who goes by key stops at its action and at a link in a value, and at nothing else",
     "the order that is heard is the order that is seen"
   ],
   "limits": [
@@ -80,7 +80,7 @@
   ],
   "status": {
     "state": "trial",
-    "since": "SINCE",
+    "since": "13ff370b",
     "reviewed": null
   }
 }

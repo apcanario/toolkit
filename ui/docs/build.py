@@ -113,15 +113,15 @@ def script_of(lib: Path, name: str) -> str:
 def taken(lib: Path, part) -> list:
     """The names for ui/take.py: the part, and the parts that its examples have beside it, those too that show a form of it on another page."""
     also = [m for e in [*part.examples, *part.elsewhere] for m in re.findall(r"^import\b[^'\n]*'\./lib/(?:instruments/)?([\w-]+)\.js'", e["code"], flags=re.M)]
-    return [n for n in dict.fromkeys([part.name, *also]) if n != "core" and script_of(lib, n)]
+    return [n for n in dict.fromkeys([part.name, *also]) if n != "core" and (script_of(lib, n) or (lib / f"{n}.css").exists())]  # a part with no script can have a layout
 
 
 def files_of(lib: Path, names: list) -> list:
     """The scripts and the styles that ui/take.py brings for these names: a test holds the two equal. take.py adds the contract, the guide and the licence."""
-    js = imported(lib, [script_of(lib, n) for n in names])
+    js = imported(lib, [s for n in names if (s := script_of(lib, n))] or (["core.js"] if names else []))
     if any(f.startswith("instruments/") for f in js):  # it brings this one with each instrument
         js += [f for f in ("instruments/frames.js",) if f not in js and (lib / f).exists()]
-    css = ["lib.css"] + (["instruments/instruments.css"] if any(f.startswith("instruments/") for f in js) else []) + sorted(f[:-3] + ".css" for f in js if (lib / f"{f[:-3]}.css").exists())
+    css = ["lib.css"] + (["instruments/instruments.css"] if any(f.startswith("instruments/") for f in js) else []) + sorted({f"{n}.css" for n in [*(f[:-3] for f in js), *names] if (lib / f"{n}.css").exists()})
     return sorted(js, key=lambda f: (f != "core.js", f)) + css
 
 

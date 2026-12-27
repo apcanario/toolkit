@@ -1,5 +1,13 @@
 # Next
 
+**A bar over a table, and the facts of a record (2026-12-27, step AR-18.11):** the parts `table-bar` and `record-facts`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.11. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-11.jpg` and `desktop-11.jpg`, and the merge, after AR-18.6, 18.9, 18.7 and 18.10.
+- **AR-18.10 (tick rows, act on many)** puts its bar into `instead` of `table-bar`: with `hidden` in the markup, and no higher than the search and the tools. Taking `hidden` away is all that it does; the focus is moved only when it stood in what goes.
+- **The example page of the last slice** can begin from `docs/plans/ar-18/table-facts.html`. The facts there stand under the table; in the panel of AR-18.7 they have as many columns as the panel has room for.
+- Backlog: many filters on a phone take many lines. A "+3" that opens the rest is not made.
+- Backlog, older than this step: `python3 docs/plans/ds-2/build.py` stops, because it asks the look esc for a part that it does not draw yet.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
 - **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.

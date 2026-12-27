@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
+AR-18.11 · 2026-12-27 · 23:29 to TIME
+- **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.
+- **The place for the ticked rows** (AR-18.10) is in the bar, `instead`, and empty: what the app puts there stands over the search and the tools, and the table does not move.
+- **`record-facts`:** names with their values, in as many columns as have room, four at most, or with the names at the side. It has no code, only a layout.
+- **The documentation** can say how an app takes a part that has a layout and no code.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/table-facts.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
 AR-18.9 · 2026-12-27 · 22:23 to 23:24 UTC · 61 min
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.

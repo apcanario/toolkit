@@ -70,6 +70,7 @@ typography:
     fontSize: "26px"
 spacing:
   edge: "12px"
+  hit: "44px"
 motion:
   touch:
     duration: "120ms"
@@ -83,7 +84,7 @@ components:
   button:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   card-meta:
     textColor: "{colors.light.mut}"
@@ -106,7 +107,7 @@ components:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
   pager-step:
-    height: "44px"
+    height: "{spacing.hit}"
   pager-output:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
@@ -114,14 +115,14 @@ components:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
   sheet-opener:
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   sheet:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
     typography: "{typography.t-text}"
   sheet-close:
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   sheet-label:
     textColor: "{colors.light.mut}"
@@ -131,7 +132,7 @@ components:
   sheet-next:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   slider-label:
     textColor: "{colors.light.mut}"
@@ -147,7 +148,7 @@ components:
   toast-opener:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   toast-note:
     backgroundColor: "{colors.light.bg}"
@@ -156,10 +157,10 @@ components:
   toast-text:
     typography: "{typography.t-mono}"
   toast-action:
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   toast-close:
-    height: "44px"
+    height: "{spacing.hit}"
 ---
 
 # rcl
@@ -207,7 +208,6 @@ A part takes the width of the place that your page gives it. The order of the pa
 Other lengths:
 
 - `hair`: `1px`
-- `hit`: `44px`
 
 ## Elevation & Depth
 
@@ -294,6 +294,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
+- **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
 - **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
 - **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
 - **select**: One of many known answers, from a list that the browser opens.
@@ -301,6 +302,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **switch**: One setting with a name that is on or off, and that acts at once.
+- **table-bar**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.

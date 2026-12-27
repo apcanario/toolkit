@@ -555,6 +555,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the review found that the focus was lost when a row was drawn again under its open menu, or moved by the app. Before that: the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
 - **Picture:** `docs/plans/ar-18/phone-9.jpg`, `docs/plans/ar-18/table-9.jpg`
 
+### AR-18.11: a bar over a table, and the facts of a record
+- **Changed:** `table-bar`, the search, the tools, the number of rows and the filters that are on in one bar; and `record-facts`, one record as names with values. Drawn in rcl alone.
+- **Decision:** the filters that are on stand as words under the search. Lost: a number on the button "Filters", which takes less room and does not say which. The actions for ticked rows get the place of the search and the tools. Lost: a line of their own, which moves the table under the hand.
+- **Numbers:** 12 tests of the behaviour (`ui/tests/lib-table-bar.spec.ts`), 35 planted faults in the library (`docs/plans/ar-18/faults-11.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** a test found that the bar took the number of the ticked rows for its own. The documentation could not say how to take a part that has a layout and no code: this is the first one.
+- **Picture:** `docs/plans/ar-18/phone-11.jpg`, `docs/plans/ar-18/desktop-11.jpg`
+
 ### AR-20: letters of rcl that one can read
 - **Changed:** the type of the look rcl, in size and weight. The frame, the colours and the drawings stay.
 - **Decision:** at the source, the tokens, with one weight for all letters under 18 px. Lost: larger letters part by part. In the dense size running text keeps 16 px and only the controls get smaller.
