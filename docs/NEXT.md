@@ -2,6 +2,7 @@
 
 **The test of the menu at the side that was red now and then (2026-12-27, step TK-28):** repaired in `ui/tests/lib-side-nav.spec.ts`; no part changed. No version.
 - **For each test that reads where a box stands:** a native popover is open before `hang.js` has given it its place, so `toBeVisible()` is not enough. `await drawn(page)` first.
+- **For each test that asks where the focus is after a popover opens:** the event `toggle` comes in a later task, also after a frame or two. Wait for the event, as `opens()` does in that file.
 - **Red with `ui/late.config.ts`, and right all the same:** "in the rail the first picture of the box of a group". That config holds back the frame of the script and not the picture.
 - Backlog: an app that opens such a box in a frame of its own (`requestAnimationFrame(() => head.click())`) has one first picture with the box at the edge of the window, for the place comes a frame later. Seen in Chromium. The place would have to be found in the same frame (`ui/lib/hang.js`, `beforetoggle`).
 - Backlog: `ui/tests/lib-hang.spec.ts:257`, "a menu from a button in a box, that does not stand in that box", is red with `ui/late.config.ts`, 4 times of 4: one Escape closes both boxes. The cause was not looked for: the test, or a person who is faster than the frame.

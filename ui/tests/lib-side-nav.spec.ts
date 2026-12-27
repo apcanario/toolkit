@@ -17,6 +17,12 @@ const at = (page: Page) => page.evaluate(() => { const e = (window as any).root.
 const box = (page: Page, s: string) => page.locator(s).evaluate(e => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width }; });
 const marked = (page: Page) => page.locator('#menu [aria-current]').evaluateAll(all => all.map(e => `${e.id || e.textContent}: ${e.getAttribute('aria-current')}`));
 
+/** Opens the menu over the page, and waits until the browser has told of it: the menu is seen at once, and the event `toggle`, with which the focus goes into it, is a later task, on a slow machine by a frame or two. */
+const opens = async (page: Page) => {
+  await page.evaluate(() => { const w = window as any; w.opened = new Promise<void>(done => w.one('#menu').addEventListener('toggle', (e: ToggleEvent) => { if (e.newState === 'open') setTimeout(done); })); });
+  await page.locator('#o').click(); await page.evaluate(() => (window as any).opened);
+};
+
 let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); });
 test.afterEach(() => { expect(errors).toEqual([]); });
@@ -34,7 +40,7 @@ for (const shadow of [false, true]) for (const dir of ['', 'rtl']) test.describe
     // the box is open at once and has its place in the frame after it, before the browser draws: ask after that frame
     await drawn(page); const head = await box(page, '#h-Customers'), out = await box(page, '#b-Customers'); if (dir) expect(out.right).toBeLessThanOrEqual(head.left); else expect(out.left).toBeGreaterThanOrEqual(head.right); expect(out.left).toBeGreaterThanOrEqual(0); expect(out.right).toBeLessThanOrEqual(1024); await page.keyboard.press('Escape'); await expect(page.locator('#b-Customers')).toBeHidden();
     // over the page: in full again, whatever it was
-    await wide(page, 390); await expect(page.locator('#menu')).toBeHidden(); await expect(page.locator('#o')).toBeVisible(); expect((await box(page, '#page')).width).toBe(390); await told(page); await page.locator('#o').click(); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'true'); expect(await told(page)).toEqual([{ of: 'menu', open: true }]);
+    await wide(page, 390); await expect(page.locator('#menu')).toBeHidden(); await expect(page.locator('#o')).toBeVisible(); expect((await box(page, '#page')).width).toBe(390); await told(page); await opens(page); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'true'); expect(await told(page)).toEqual([{ of: 'menu', open: true }]);
     const over = await box(page, '#menu'); expect(side(over, 390)).toBe(0); expect(over.top).toBe(0); expect(over.bottom).toBe(600); expect(over.right - over.left).toBeLessThanOrEqual(336); await expect(page.locator('#r')).toBeHidden(); await expect(page.locator('#x')).toBeVisible(); await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible(); await expect(page.getByRole('link', { name: 'Groups' }), 'open before, open again').toBeVisible(); expect(await marked(page)).toEqual(['Groups: page']); expect(await at(page), 'the focus is on the page where one is').toBe('Groups');
     await wide(page, 1024); expect((await box(page, '#menu')).width, 'a rail again').toBeLessThan(90);
   });
@@ -69,7 +75,7 @@ test('the state is kept: the app writes the rail before the start or later, hear
   await wide(page, 390); await page.locator('#o').click(); await expect(page.locator('#menu')).toBeHidden(); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'false');
 });
 for (const shadow of [false, true]) test(`over the page: Escape, the button, a click beside it, a link and a focus that goes on close it, and the focus goes back${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
-  await open(page, NAV, { shadow, css: CSS }); await wide(page, 390); const menu = page.locator('#menu'), go = async () => { await page.locator('#o').click(); await expect(menu).toBeVisible(); await drawn(page); };
+  await open(page, NAV, { shadow, css: CSS }); await wide(page, 390); const menu = page.locator('#menu'), go = async () => { await opens(page); await expect(menu).toBeVisible(); await drawn(page); };
   await go(); expect(await at(page), 'the group is closed, so its head').toBe('h-Customers'); await page.keyboard.press('Escape'); await expect(menu).toBeHidden(); await expect.poll(() => at(page)).toBe('o'); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'false');
   await go(); await page.locator('#x').click(); await expect(menu).toBeHidden(); expect(await at(page)).toBe('o'); await go(); await page.mouse.click(380, 300); await expect(menu).toBeHidden(); await expect.poll(() => at(page)).toBe('o');
   await go(); await page.locator('#h-Customers').click(); await expect(menu, 'a group folds in it').toBeVisible(); await page.getByRole('link', { name: 'All' }).click(); await expect(menu).toBeHidden(); expect(page.url()).toContain('#All');
