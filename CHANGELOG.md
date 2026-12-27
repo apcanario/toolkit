@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — AR-17: what other design systems have and this library lacks (no version)
+AR-17 · 2026-12-27 · 06:05 to 06:20 UTC · 15 min
+- **Documents only,** in `docs/plans/ar-17/`: a table of 101 things from Carbon, Material 3, Fluent 2, Atlassian, Ant Design and React Spectrum beside our 66 parts, each claim with its page; the 13 slices for the next row; a short list for Pedro.
+- **What it found:** 17 are there, 34 are there but not enough, 50 are missing. For a desktop B2B app 25 are a must, 37 should come, 13 later, 9 are proposed to go out.
+- **Proposed, not decided:** one look first (rcl, with the starter), and the public "not planned" for date picker, huge table, menu with levels and tree goes away.
+
 ## 2026-12-26 — The library passes the loose type check of an app (no version)
 - `ui/lib/core.js`: the handler of `reset` says its type. The line failed `gate/adopt/tsconfig.check.json` in esc and rdr, so they could not take the library. A comment only: the code does the same.
 
