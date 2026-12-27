@@ -4402,9 +4402,9 @@ function begin(el, opener) {
 /** The focus goes back: to the opener that a person used, or the button of the closed menu that it stands in, or another opener; when none can take it, into the dialog that is on top now, or into a panel that is open beside the page. What cannot be reached takes no focus, so the first one that has it is right. */
 function back(el, root) {
   const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
-  const opener = openerOf(el, root), menu = opener?.closest('[popover]'), others = selector => all(root, selector).filter(other => other !== el);
+  const opener = openerOf(el, root), menu = opener?.closest('[popover]');
   if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
-  others(`dialog${MODAL}`).some(under => takes(stopsIn(under)[0])) || others('dialog[open]').some(panel => takes(named(panel, 'heading')) || takes(stopsIn(panel)[0]));
+  all(root, 'dialog[open]').filter(other => other !== el).some(other => takes(named(other, 'heading')) || takes(stopsIn(other)[0]));
 }
 
 /** The app may have drawn it again in its listener: then it is the new one with this id. */

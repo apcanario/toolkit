@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 /** Each: a text in a file of ui/lib/, and what stands there instead. `test`: words of the test that can see it; `of`: its file, when it is not lib-dialog. */
 export const FAULTS = [
   { name: "the browser alone gives the focus back", file: "sheet.js", from: "back(el, root);\n      },", to: "0;\n      },", test: "the opener went away" },
-  { name: "with no opener the focus is lost, and not in the box under it", file: "sheet.js", from: "some(under => takes(stopsIn(under)[0])) ||", to: "some(() => false) ||", test: "the opener went away" },
+  { name: "with no opener the focus is lost, and not in the box under it", file: "sheet.js", from: "takes(stopsIn(other)[0])", to: "false", test: "the opener went away" },
   { name: "an opener that is drawn again is not found", file: "sheet.js", from: "return was && !was.isConnected ? was.id && root.getElementById(was.id) || null : was ?? null;", to: "return was ?? null;", test: "the opener went away" },
   { name: "Tab goes out of the box on top", file: "sheet.js", from: "(e.shiftKey ? stops.at(-1) : stops[0])?.focus();", to: "0;", test: "the one on top holds" },
   { name: "the app is not asked before it opens", file: "sheet.js", from: "else if (may(el, tells ?", to: "else if (true || may(el, tells ?", test: "the app says no" },
@@ -68,7 +68,7 @@ export const FAULTS = [
   { name: "what the app wrote on the body is taken away", file: "dialog.js", from: "for (const name of stops.get(body)) body", to: "for (const name of ['tabindex', 'role']) body", test: "the body stops to scroll" },
   { name: "the focus is lost with the stop", file: "dialog.js", from: "if (held) first(el)?.focus();", to: "", test: "the body stops to scroll" },
   { name: "an opener in a menu is lost with the menu", file: "sheet.js", from: "...menu?.id ?", to: "...false ?", test: "the opener is in a menu" },
-  { name: "the panel is not found when its button is gone", file: "sheet.js", from: "others('dialog[open]').some(", to: "[].some(", test: "the opener is in a menu" },
+  { name: "the panel is not found when its button is gone", file: "sheet.js", from: "takes(named(other, 'heading')) ||", to: "", test: "the opener is in a menu" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
