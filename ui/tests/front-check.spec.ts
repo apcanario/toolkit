@@ -257,6 +257,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['weak words in the row alone', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { color: #aaa; }']], ['contrast / top-bar / all fits', 'contrast / top-bar / dense', 'contrast / top-bar / dense, all fits', 'contrast / top-bar / rest']],
   ['a bar with no room for its pages', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { padding: 0 90px; }']], ['fit / top-bar / all fits']],
   ['the link to the content has no mark of the focus and weak words', ['top-bar'], [['desk.css', '.d-skip:focus { outline: 2px solid var(--red); outline-offset: -5px; }', '.d-skip:focus { outline: none; color: #bbb; }']], ['contrast / top-bar / focus']],
+  ['a menu at the side and the way back up for a finger, and dense', ['side-nav', 'breadcrumbs'], [], []],
+  ['no sign which page is the current one in the menu', ['side-nav'], [['desk.css', null, '.d-go.d-go.d-go[aria-current]:not(:active) { background: none; padding-inline-end: var(--pad); } .d-go.d-go.d-go[aria-current]::before { content: none; }']], ['state / side-nav / current']],
+  ['a row of the menu that is too small', ['side-nav'], [['desk.css', null, '.d-go { min-height: 30px; }']], ['hit size / side-nav', 'hit size / side-nav / open', 'hit size / side-nav / over the page', 'hit size / side-nav / rail', 'state / side-nav / dense', 'state / side-nav / dense, open', 'state / side-nav / dense, over the page', 'state / side-nav / dense, rail']],
+  ['a rail that is too narrow for a finger', ['side-nav'], [['desk.css', null, '.d-side.d-side[data-rail]:not([popover]) { width: 34px; }']], ['hit size / side-nav / rail']],
+  ['weak pictures', ['side-nav'], [['desk.css', null, '.d-side[data-rail] .d-draw { opacity: .3; }']], ['contrast / side-nav / rest']],
+  ['no sign that a group is open', ['side-nav'], [['desk.css', null, '.d-side .d-lid::after { content: none; } .d-side .d-lid[aria-expanded="true"]:not(:active) { background: none !important; color: inherit !important; }']], ['state / side-nav / group open']],
+  ['nothing behind the menu over the page', ['side-nav'], [['desk.css', '.d-side::backdrop { background: color-mix(in srgb, var(--bg) 72%, transparent); }', '']], ['state / side-nav / over the page']],
+  ['steps with no room for all in a wide page', ['breadcrumbs'], [['desk.css', null, '.d-mid:not([popover]) .d-up { padding: 0 150px; }']], ['fit / breadcrumbs / all fits']],
+  ['a step that is too small', ['breadcrumbs'], [['desk.css', null, '.d-up { line-height: 30px; }']], ['hit size / breadcrumbs', 'hit size / breadcrumbs / all fits', 'hit size / breadcrumbs / open', 'state / breadcrumbs / dense, all fits', 'state / breadcrumbs / dense, open']],
+  ['weak words at the page where one is', ['breadcrumbs'], [['desk.css', null, '.d-now { color: #999; }']], ['contrast / breadcrumbs / as it opens']],
+  ['no mark of the focus on the button of the steps', ['breadcrumbs'], [['desk.css', null, '.d-gap.d-gap:focus-visible { outline: none; }']], ['focus / breadcrumbs / focus']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -371,14 +382,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 51 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 53 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 51]);
+  expect([said.faults, said.parts.length]).toEqual([[], 53]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

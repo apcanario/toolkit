@@ -6,7 +6,7 @@
     { "say": "a search, a help and the account are asked for on each page", "seen": "WAI-ARIA pattern landmarks" }
   ],
   "not_when": [
-    { "say": "there are more than about seven pages, or groups of them", "instead": "drawer", "why": "a list at the side has room for groups; a row does not" },
+    { "say": "there are more than about seven pages, or groups of them", "instead": "side-nav", "why": "a list at the side has room for groups; a row does not" },
     { "say": "the entries change what one sees of one thing", "instead": "tabs", "why": "a page has an address of its own, and a tab has none" },
     { "say": "the row has tools for the thing that is open", "instead": "toolbar", "why": "those go when the page goes; what stands here is the same on each page" },
     { "say": "the links lead to the headings of one page", "instead": "contents", "why": "it follows the reading, and this bar does not" },
@@ -46,6 +46,6 @@
     "before the script runs the bar takes as many rows as it needs, and nothing is folded",
     "no person has tested it with a screen reader"
   ],
-  "related": ["drawer", "menu", "tooltip", "search"],
+  "related": ["side-nav", "breadcrumbs", "drawer", "menu", "tooltip", "search"],
   "status": { "state": "trial", "since": "be17e397", "reviewed": null }
 }

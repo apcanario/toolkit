@@ -38,6 +38,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-el="value"][hidden]')) continue;
           // a tool with no room in the row is in the menu
           if (e.hasAttribute('data-away')) continue;
+          // the button that closes the menu is there when it lies over the page
+          if (e.matches('[data-part="side-nav"]:not([popover]) [data-el="close"]')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
           if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) bad.push(`${(e as HTMLInputElement).id || e.textContent}: out of its tile`);
         }
@@ -204,7 +206,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-combobox', 'undrawn-form', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-popover', 'undrawn-progress', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting']);
+  expect((await seen()).sort()).toEqual(['undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-form', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-popover', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);

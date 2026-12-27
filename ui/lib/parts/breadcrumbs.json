@@ -1,0 +1,42 @@
+{
+  "part": "breadcrumbs",
+  "group": "navigation",
+  "source": "The line \"Breadcrumbs\" of docs/plans/ar-17/README.md, and the pattern breadcrumb of WAI-ARIA. No app has it yet",
+  "elements": {
+    "breadcrumbs": "a native nav with a name (aria-label=\"Breadcrumb\"). It is the part",
+    "path": "an ol in it: the steps from the top of the app down to this page",
+    "step": "an li, 2 or more, each with one link, or with the open button and the fold",
+    "link": "a link to a page over this one, 1 or more",
+    "here": "optional: the page that is open, last, with aria-current=\"page\": a span, or a link. It can be left out when the heading of the page says it right under the line",
+    "open": "optional: a native button with popovertarget=\"<id>\" of the fold, and data-away in the markup. It has a name with the number: \"2 steps between\". It is there when the middle is folded",
+    "fold": "optional: an ol with an id beside the open button: the steps between the first one and the last two. With no button it stays in the line"
+  },
+  "layout": "breadcrumbs.css: one line, as wide as the page lets it be. Before the script runs: as many lines as it needs",
+  "states": {
+    "rest": "",
+    "hover": "link:hover, open:hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "current": "[data-el=\"here\"]",
+    "all fits": "no fold[popover]; open has data-away",
+    "folded": "fold[popover]; open has no data-away",
+    "open": "fold:popover-open; aria-expanded=\"true\" at its button",
+    "cut": "[data-cut]: folded and still no room. The last step ends with three dots and keeps 4em, then the one over it is cut; the first one has 40% of the line at most",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open}, at the fold, before its box opens and before it closes. preventDefault() stops the opening",
+    "click": "native, at each link"
+  },
+  "keys": {
+    "Tab": "native: each link and the button, and into the open box",
+    "Enter": "native: follows a link; on the button as Space",
+    "Space": "native, on the button: opens and closes the box",
+    "Escape": "closes the box, and the focus goes back to its button"
+  },
+  "rule": "the middle folds in one go, so the first step and the last two stay. The fold is one element in both places, so each link stands in the page one time. When what has the focus is folded, the focus goes to the button, and back when there is room. An open box closes when the line gets another width, and when a person takes a link in it, also when the app takes the click (preventDefault)",
+  "sets": ["data-row on the part, and data-cut when the words have no room", "data-asks on it, for the moment in which it measures", "popover on the fold when it has no room", "data-away and aria-expanded on the button", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on the open box"],
+  "controlled": "the app writes all of these, and so it decides what is folded. The library finds the place of an open box, hears Escape and gives the focus back",
+  "front_draws": ["a sign between two steps, which is not read: a shape, or content with an empty alternative", "the last step, that it is no link and the place where one is", "the box of the fold: fold[popover]; a ground, an edge, a padding, and no place", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no wrap in the line", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node, or moves one", "reads the address of the page", "folds what has no button"]
+}

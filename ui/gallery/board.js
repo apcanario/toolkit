@@ -24,6 +24,8 @@ import './form.js';
 import './combobox.js';
 import './multiselect.js';
 import './top-bar.js';
+import './side-nav.js';
+import './breadcrumbs.js';
 import './tag.js';
 import './progress.js';
 import './waiting.js';

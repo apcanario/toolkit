@@ -45,6 +45,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
 | goes between the main pages of an app, and finds the search and the account on each | top-bar |
+| goes between many main pages of an app, in groups, and wants their width back at times | side-nav |
+| sees where a record stands in an app, and goes back up | breadcrumbs |
 | takes away one of some short words, or reads them | tag |
 | sees how far a longer job is | progress |
 | waits, and nobody knows how long | waiting |
@@ -161,6 +163,9 @@ Ask the question. The first answer is the part at the left.
 | multiselect, combobox | Can more than one be right? | multiselect: a tick each, and the list stays open | combobox: the list closes, and its words stand in the field |
 | multiselect, checkbox | Are there more than about ten? | multiselect | checkbox: all of them are in sight |
 | top-bar, drawer | Are there seven pages or less, and no groups? | top-bar: seen at once, and folded when there is no room | drawer: a list at the side, with groups that fold |
+| side-nav, top-bar | Are there more than seven main pages, or groups of them? | side-nav | top-bar: a row takes no width from the page |
+| side-nav, drawer | Has each main page a picture that people know? | side-nav: it folds to them | drawer: a site or a course, with words alone |
+| breadcrumbs, ladder | Do the steps stand one in the other? | breadcrumbs: the way up | ladder: one is done after the other |
 | top-bar, toolbar | Is it the same on each page? | top-bar: pages, search, account | toolbar: the tools for the thing that is open |
 | combobox, search | Does a picked value stay and go out with a form? | combobox | search: the words look for something on the page |
 | tag, choice | Is it gone after a tap? | tag: it was a word about the thing | choice: all of them stay, on or off |

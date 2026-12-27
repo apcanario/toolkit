@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.5: the menu at the side, and breadcrumbs (no version)
+AR-18.5 · 2026-12-27 · 18:07 to 19:07 UTC · 60 min
+- **`side-nav`, the main menu at the side:** in full, folded to a rail of pictures, or over the page where the window is narrow; one element in all three. In the rail a group opens as a box beside it, and the words of a row are its tooltip. A closed group says that it holds the current page. The app hears the change and keeps the rail.
+- **`breadcrumbs`, the way back up:** one line that never becomes two. With no room the steps in the middle fold into one button; then the last step is cut first.
+- **Other than the plan of AR-17:** it wanted the rail as a third state of `drawer`. It is a part of its own; the reasons are in `docs/plans/ar-18/README.md`.
+- **The front check** knows both parts, and looks at the menu four times: in full, as a rail, with the box of a group, over the page. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/side-crumbs.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.8: progress bar, and waiting (no version)
 AR-18.8 · 2026-12-27 · 17:53 to 18:37 UTC · 44 min
 - **`progress`:** how far a longer job is, on the native element, with a known or an unknown amount, done and stopped. The app writes one word, `data-is`, and how far it is. A screen reader hears the start and the end, and no step between.

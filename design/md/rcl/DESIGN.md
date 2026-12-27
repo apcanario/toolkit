@@ -244,6 +244,7 @@ The tokens under `components` are only what the CSS of a part takes from a token
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
+- **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
@@ -276,6 +277,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
 - **select**: One of many known answers, from a list that the browser opens.
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
+- **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table**: Facts about some things in columns, so that a person can compare them.

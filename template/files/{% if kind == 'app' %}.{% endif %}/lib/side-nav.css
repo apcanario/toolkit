@@ -1,0 +1,15 @@
+/* The layout of the main menu at the side, one for all looks: it stands in its place in the page and stays there while the page scrolls, or it lies over the page at the side where a line begins (then it is a popover).
+   No colour, no width of the menu or of its rail: a look gives them. --side-nav-top: what stands over it, as the bar at the top. :where() has no weight, so one class of a look wins. */
+:where([data-part="side-nav"]) { box-sizing: border-box; overflow: auto; overscroll-behavior: contain; }
+:where([data-part="side-nav"]:not([popover])) { position: sticky; top: var(--side-nav-top, 0px); align-self: start; height: calc(100vh - var(--side-nav-top, 0px)); height: calc(100dvh - var(--side-nav-top, 0px)); }
+:where([data-part="side-nav"]) :where(ul) { margin: 0; padding: 0; list-style: none; }
+/* over the page. With its weight: the browser puts a popover in the middle */
+[data-part="side-nav"][popover] { position: fixed; inset-block: 0; inset-inline: 0 auto; margin: 0; width: min(86%, 360px); height: auto; max-height: none; }
+[data-part="side-nav"][popover]:not(:popover-open), [data-el="opener"][data-away] { display: none !important; }
+/* the button of the rail is for the place at the side, and the one that closes is for the place over the page */
+[data-part="side-nav"][popover] [data-el="rail"], [data-part="side-nav"]:not([popover]) [data-el="close"] { display: none !important; }
+/* a head can stand in a heading: only siblings and children, for WebKit in a shadow root sees no change that a :has() finds deeper */
+[data-part="side-nav"] :is([data-el="head"][aria-expanded="false"], :has(> [data-el="head"][aria-expanded="false"])) ~ [data-el="body"]:not([popover]), [data-part="side-nav"] [data-el="body"][popover]:not(:popover-open) { display: none !important; }
+/* in full the head says the name of the group; its box in the rail says it itself */
+[data-part="side-nav"] [data-el="body"]:not([popover]) > [data-el="title"] { display: none !important; }
+[data-part="side-nav"][data-rail]:not([popover]) [data-el="words"]:not([data-el="body"] *, :popover-open) { display: none !important; }

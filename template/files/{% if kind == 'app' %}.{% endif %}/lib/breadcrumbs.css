@@ -1,0 +1,17 @@
+/* The layout of the way back up, one for all looks: one line, as wide as the page lets it be, and it never pushes the page out. Before the script runs it has as many lines as it needs.
+   No colour, no gap, no sign between two steps: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="breadcrumbs"]) { contain: inline-size; }
+:where([data-part="breadcrumbs"]) :where([data-el="path"], [data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+:where([data-part="breadcrumbs"]) :where([data-el="step"]) { display: flex; align-items: center; min-width: 0; }
+:where([data-part="breadcrumbs"]) :where([data-el="fold"][popover]) { list-style: none; }
+:where([data-part="breadcrumbs"][data-row]) :where([data-el="path"], [data-el="fold"]:not([popover])) { flex-wrap: nowrap; }
+/* folded and still no room: the last step is cut with three dots, and the one over it after that. With their weight: a look that takes all least widths away would let the current page go to nothing */
+[data-part="breadcrumbs"][data-row] [data-el="path"] > * { flex: 0 1 auto; }
+[data-part="breadcrumbs"][data-row] [data-el="path"] > :is(:first-child, :has(> [data-el="open"]:not([data-away]))) { flex-shrink: 0; }
+[data-part="breadcrumbs"][data-row] [data-el="path"] > :last-child:not(:first-child) { flex-shrink: 1000; min-width: 4em; }
+[data-part="breadcrumbs"][data-cut] [data-el="path"] > :first-child:not(:last-child) { max-width: 40%; }
+:where([data-part="breadcrumbs"][data-row] [data-el="path"] [data-el="step"]) > :is([data-el="link"], [data-el="here"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where([data-part="breadcrumbs"][data-row] [data-el="open"]) { flex: none; }
+/* while the library asks how much room the whole words need. Named three times: it must win over each rule above, or a step is cut and nothing folds */
+[data-part="breadcrumbs"][data-asks][data-asks][data-asks] [data-el="path"] :is([data-el="step"], [data-el="link"], [data-el="here"], [data-el="fold"]) { flex: none; min-width: max-content; }
+[data-part="breadcrumbs"] [data-away], [data-part="breadcrumbs"] [data-el="fold"][popover]:not(:popover-open) { display: none !important; }

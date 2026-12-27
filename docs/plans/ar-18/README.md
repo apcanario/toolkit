@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -194,7 +194,7 @@ To press: `many-bar.html`, one file (`build-4.py`). An invented invoice program:
 
 - A greatest number to pick: the app refuses in `partchange`. "Only the picked ones" as a view of the list, and the picked ones first: no case asks for them yet.
 - A page in the bar that opens more pages; the way to another product; a key for the search: no case asks for them.
-- The main menu at the side is the next line of slice 8 of the plan.
+- The main menu at the side: AR-18.5, under this.
 
 ## Checks
 
@@ -202,6 +202,48 @@ To press: `many-bar.html`, one file (`build-4.py`). An invented invoice program:
 cd ui && npx playwright test lib-multiselect lib-top-bar  # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-4.mjs                        # 74 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.5: the menu at the side, and breadcrumbs
+
+To press: `side-crumbs.html`, one file (`build-5.py`). An invented invoice program: in full from 1200 px, a rail from 700 px, over the page under that; what a person chose is kept. The address picks: `side-crumbs.html?size=dense&mode=dark&dir=rtl&rail=1`.
+
+| | |
+|---|---|
+| The menu at 1440, 1024 and 390 px on one picture for a phone, light and dark. `pictures-5.mjs` stops when something is cut, or does not show what its title says | `phone-5.jpg` |
+| In full, the rail with a group open, the words of a row, a phone | `side-menu.jpg` |
+| Breadcrumbs, whole and folded | `crumbs.jpg` |
+| Both, dense | `side-dense.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Disclosure navigation menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) | A nav with a name, nested lists, buttons with `aria-expanded`, `aria-current="page"`. No role menu. Escape closes a box and the focus goes to its button; a focus that leaves closes it. The arrows are optional, and are left out: Tab reaches all |
+| [Breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) | A nav with a name, `aria-current="page"` at the last step. No keys of its own |
+
+## Decided
+
+- **`side-nav` is a part of its own.** Line 8 of the plan of AR-17 has it as `drawer` with a third state. Lost, for three reasons: a site that has a drawer and no rail would load the code of the boxes and of the tooltip; the contract of the drawer has a scrim, an opener of its own and a close button that a native popover does not need, so nearly each line would say "or"; and a look that does not draw the rail could not say so in a tile of the board. The drawer did not change.
+- **One element in three places,** as in the bar at the top: each link stands in the page one time.
+- **The words of a row are its tooltip in the rail.** Lost: a tooltip beside each link, for then each word would stand in the page two times.
+- **A group in the rail opens beside it.** Lost: a press that unfolds the whole menu, for a person who chose the rail would lose it with each group.
+- **A closed group with the current page in it has `aria-current="true"` at its head.** So a screen reader hears it too, and not the eye alone.
+- **The app keeps the rail and says at which width it begins.** The library stores nothing.
+- **The steps fold in one go, and stand in one list in both places.** Lost: a menu with the same links a second time.
+- **The first step and the last two stay** (Carbon). With still no room the last one is cut first, for the heading says it whole.
+
+## Left out, with its reason
+
+- A width that a person drags, a group in a group, a number at a row: no case asks for them yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-side-nav lib-breadcrumbs  # what the parts do
+cd ui && npx playwright test front-check -g desk           # planted faults of a look
+node docs/plans/ar-18/faults-5.mjs                         # 61 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

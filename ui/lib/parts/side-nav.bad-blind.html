@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/side-nav.css">
+<style>#menu { height: auto; }</style>
+
+<nav data-part="side-nav" data-el="side-nav" id="menu" data-rail>
+<ul data-el="list">
+<li data-el="entry"><a data-el="link" href="#today"><span data-el="words">Today</span></a></li>
+<li data-el="entry"><a data-el="link" href="#invoices" style="color: red"><span data-el="words">Invoices</span></a></li>
+<li data-el="group"><button type="button" data-el="head"><span data-el="words">Reports</span></button>
+<div data-el="body" id="of-reports"><ul data-el="list"><li data-el="entry"><a data-el="link" href="#month">By month</a></li></ul></div></li>
+</ul>
+</nav>
+<main><h1>Invoices</h1></main>
+
+<script type="module">
+import './lib/side-nav.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

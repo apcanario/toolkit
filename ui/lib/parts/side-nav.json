@@ -1,0 +1,52 @@
+{
+  "part": "side-nav",
+  "group": "navigation",
+  "source": "The line \"Main menu at the side\" of docs/plans/ar-17/README.md, and the W3C example \"Disclosure navigation menu\". No app has it yet",
+  "elements": {
+    "side-nav": "a native nav with an id and a name of its own (aria-label). It is the part",
+    "opener": "optional: a native button with popovertarget=\"<id>\" and data-away in the markup, anywhere in the page, as in a top-bar before the name. It is there when the window is narrow. 1 or more",
+    "rail": "optional: a native button that folds the menu to its pictures and back, with aria-expanded=\"true\" for in full. Its words stay the same",
+    "close": "optional: a native button. It is there when the menu lies over the page",
+    "group": "optional: a block that folds, best an li: its head and its body. No group in a group",
+    "head": "a native button in the group, aria-expanded=\"true\" when the group begins open. It may stand in a heading",
+    "body": "what the group shows: a div with an id and a list of links. A sibling of the head, or of its heading",
+    "title": "optional: a p in the body, first, with the name of the group. It is seen in the box of the rail alone",
+    "list": "best a ul: one for the menu, and one in each body",
+    "entry": "an li with one link",
+    "link": "a link. aria-current=\"page\" on the one that is open: the app writes it",
+    "sign": "optional: a picture in a link, a head or a button, with aria-hidden=\"true\". A row that has none is empty in the rail",
+    "words": "a span with the words of that link, head or button. Not needed in a body"
+  },
+  "takes": {
+    "data-side": "optional: a media query, \"(min-width: 700px)\". Where it is true the menu stands at the side; else it lies over the page, and the opener opens it. With none it always stands at the side",
+    "data-rail": "optional: the menu begins as a rail. The app writes it before mount(), or later, from what it kept or from the width of the window"
+  },
+  "layout": "side-nav.css: at the side it stays in its place while the page scrolls, as high as the window under --side-nav-top; over the page it is min(86%, 360px) wide. The app gives it a column of its own (grid-template-columns: auto minmax(0, 1fr)). A look gives the two widths",
+  "states": {
+    "rest": "",
+    "hover": "link:hover, head:hover, rail:hover, close:hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "current": "link[aria-current], but for aria-current=\"false\"; head[aria-current=\"true\"]: the current page is in this closed group",
+    "in full": "no popover and no data-rail on the part",
+    "rail": "[data-rail]:not([popover]): pictures alone, and the words of a row are its tooltip (words[popover])",
+    "over the page": "the part has popover; :popover-open when it is open",
+    "group open": "head[aria-expanded=\"true\"]. In the rail the body is a box beside it (body[popover]:popover-open)",
+    "group closed": "head[aria-expanded=\"false\"]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{rail}, at the part, before it becomes a rail or is in full again: keep it here. {open}, at the body of a group, or at the part over the page, before it opens or closes. preventDefault() stops it, but for the closing of a box. The tooltips of the rail send one too, at their words",
+    "click": "native, at each link"
+  },
+  "keys": {
+    "Tab": "native: each button and each link, and into the open box of a group",
+    "Enter, Space": "native, on a button: folds the menu, opens and closes a group. Enter follows a link",
+    "Escape": "closes the box of a group, the words of a row, or the menu over the page. The focus goes back to its button"
+  },
+  "rule": "a closed group with the current page in it has the mark at its head, and in the rail always. A group that was open before the rail is open after it. Over the page the menu is always in full, and the focus goes to the current page when it opens; it closes with a link, also when the app takes the click (preventDefault), and when the focus goes on to the page. When the width changes the place, the focus stays with the menu or its opener",
+  "sets": ["data-rail on the part, by its button", "popover on the part, where data-side is not true", "data-away and aria-expanded on the openers", "aria-expanded on the rail button and the heads", "aria-current=\"true\" on the head of a group", "in the rail: popover, data-side and an id on the bodies, popovertarget on the heads; data-part=\"tooltip\", role, popover, data-side and an id on the words, aria-labelledby on their rows", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on an open box"],
+  "controlled": "the app writes all of these, but for the place of an open box. The library sends partchange, hears Escape, closes what lies over the page after a link, and gives the focus back",
+  "front_draws": ["the menu: a ground that nothing shines through, an edge to the page, its width in full and as a rail", "what is behind it over the page: ::backdrop", "a row of a height that is the same in full and in the rail, with its picture in the same place", "the current page, in more than its colour, in full and in the rail, and at the head of a closed group", "an open and a closed group, with no words", "the box of a group: body[popover], and the words of a row as a tooltip: words[popover]; a ground, an edge, a padding, and no place", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1, a picture at 3:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["says which page is the current one", "makes a node, or moves one", "keeps the rail or the open groups from one visit to the next", "gives a role menu: that asks for other keys"]
+}
