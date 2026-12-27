@@ -9,7 +9,7 @@
     { "say": "each answer needs some words before one can pick it", "instead": "radio", "why": "an option has one short line, and it is out of sight until one opens the list" },
     { "say": "a person knows the value and writes it faster than they find it", "instead": "field", "why": "a year of birth is four keys, and a list of a hundred lines" },
     { "say": "a person picks some of them, not one", "instead": "checkbox", "why": "a list where one picks many needs a key that is held, and nobody finds it" },
-    { "say": "a person looks for one of hundreds by its letters", "instead": "none", "why": "no combobox: this list goes to the first letters and does not get shorter" },
+    { "say": "a person looks for one of hundreds by its letters", "instead": "combobox", "why": "this list goes to the first letters and does not get shorter; that one does" },
     { "say": "a tap does something, and no value stays", "instead": "menu", "why": "a select keeps what one chose and sends it with the form" }
   ],
   "app_gives": [
@@ -40,6 +40,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "radio", "field"],
+  "related": ["choice", "radio", "field", "combobox"],
   "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
 }

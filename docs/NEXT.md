@@ -1,10 +1,20 @@
 # Next
 
+**Tag, and search and pick (2026-12-27, step AR-18.3):** the parts `tag` and `combobox`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-3.jpg` (the others stand beside it), and the merge.
+- **The next slice, pick many from a list,** can take the list, the filter and the mark of `combobox.js`; its value is more than one. Tags in the field are not built.
+- **A part that asks a slow app** can do it as `combobox` does: `{text, signal}` in `partchange`, and `aria-busy` on the list, which the app takes away.
+- **A test with a real screen reader** is asked for by the plan for this part, more than for any other. Nobody has done one.
+- Open: how many answers are left is not said by the library: it writes no word, and a number alone says nothing.
+- Open: on a phone the keyboard can lie over the lower end of the list. No real phone was tried.
+- Open, older than this step: the first plan (`docs/plans/2026-12-22-ui-library.md`, part 1) says that a combobox is taken from Zag and not written. The plan of AR-17 decided otherwise; the old line was not changed.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Toolbar and long form (2026-12-27, step AR-18.2):** the parts `toolbar` and `form`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-2.jpg` (the others stand beside it), and the merge.
 - **A later slice that needs a bar** (over a table, for the rows that are selected) takes `toolbar`: each tool two times, with one value. A search field stands beside the row and not in it.
 - **A part whose drawing is higher in one of its states** (the form with its list of errors) has that height in `OPEN_HIGH` of `ui/front-check.mjs`, and a step of its own in `look()`.
-- **The scripts of the documentation:** the page of words has no part of a desktop app in its script now (22 kB, limit 30). The page of a standard part stands at 89 kB, limit 90: the next slice needs a script for the desktop parts alone.
+- **The scripts of the documentation:** the page of words has no part of a desktop app in its script now (22 kB, limit 30). Since AR-18.3 no script of the site has one.
 - Open: a set of radios or boxes has no error beside it, only its line in the list.
 - Open: a line that is repaired is struck out for the eye; a screen reader hears it as before until the form is sent again.
 - Open: for the time of one frame after a change of width a tool can stand out of the row.

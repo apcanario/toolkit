@@ -25,7 +25,6 @@ What stands between this version and version 1.
 
 - `choice` and `switch` with a value that goes out with a form.
 - `slider` with two thumbs, for a range from this to that.
-- `search` with a list under it to pick from.
 - `pager` with a way to go far at once.
 - `sheet` over another sheet: it is not tested.
 - `meter` that lies flat, and with a mark for "too loud".

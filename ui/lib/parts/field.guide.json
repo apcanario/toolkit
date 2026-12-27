@@ -10,7 +10,7 @@
   "not_when": [
     { "say": "all good answers are known, and there are up to about seven", "instead": "choice", "why": "to pick is faster than to type, and nobody can write it wrong" },
     { "say": "all good answers are known, there are many, and one list with all of them is enough", "instead": "select", "why": "the browser shows the list, and goes to the letters that one types" },
-    { "say": "a person picks one of many from a list that gets shorter under the input", "instead": "none", "why": "the library has the input and not the list to pick from: no combobox. A field alone can make a list on the page shorter" },
+    { "say": "a person picks one of many from a list that gets shorter under the input", "instead": "combobox", "why": "it has the list, its keys, and the value that goes out. A field alone can make a list on the page shorter" },
     { "say": "there are many of them that go out together, and a wrong one can be out of view", "instead": "form", "why": "it puts the fields in groups, and has a list of what is wrong with a way to each field" },
     { "say": "it is about the whole form and about no single value", "instead": "alert", "why": "an error at one input says that this one is wrong" },
     { "say": "the words look for something and are not kept", "instead": "search", "why": "it has a button that empties it, and says how much was found" },
@@ -47,7 +47,7 @@
   "limits": [
     "none of the nine public apps has a rule in a field yet (required, pattern, setCustomValidity): the error is tried in tests only",
     "one input with one label: groups of fields and the errors of a whole form are the part form",
-    "no search with a list under it, no mask, no button that shows a password",
+    "no list under it: that is the combobox; no mask, no button that shows a password",
     "text of 16 px or more, or iOS zooms into the page: lib.css holds it",
     "before the script runs the hint is not tied to the input",
     "the looks are not tested from right to left",

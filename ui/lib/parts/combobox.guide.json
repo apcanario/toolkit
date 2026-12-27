@@ -1,0 +1,53 @@
+{
+  "part": "combobox",
+  "is": "One of many known answers, found by typing some letters of it.",
+  "use_when": [
+    { "say": "a form asks for one of hundreds: a customer, a product, a town", "seen": "docs/plans/ar-17/README.md, the line \"Combobox: type and pick one\": lets a person type to filter a list and pick one thing from it" },
+    { "say": "the answers are on a server and come late", "seen": "docs/plans/ar-17/README.md, the line \"Combobox: type and pick one\": loading, no match" }
+  ],
+  "not_when": [
+    { "say": "there are up to about seven answers", "instead": "choice", "why": "all of them are in sight, and one tap is enough" },
+    { "say": "there are up to about thirty, and a person knows their order", "instead": "select", "why": "the browser has the list, and on a phone its own wheel" },
+    { "say": "any words are right, and a list would only help", "instead": "field", "why": "words that are no answer are an error here" },
+    { "say": "it finds pages or rows, and no value stays", "instead": "find-all", "why": "a hit there opens its place" },
+    { "say": "letters make a list on the page shorter", "instead": "search", "why": "the list stays there, and nothing is picked" },
+    { "say": "a person picks some of them", "instead": "none", "why": "one value goes out. No part picks many from a long list yet; up to about ten are checkboxes" }
+  ],
+  "app_gives": [
+    "the answers in the markup, up to about 500, each with a value; or a listener that finds them",
+    "with a server: write the answers and take aria-busy away, also when it failed; say then in the line for none found that it failed, and give the signal to fetch()",
+    "a name for the hidden input: that value goes out, and never the words",
+    "a value at the start with its words in the field, or with its answer in the list: else it is taken away, for nobody would see it",
+    "words for four things: nothing found, still looking, choose one from the list, and the name of the button that opens it",
+    "an answer that a person can tell from all others: \"Mill Bakery, Porto\" when there are two"
+  ],
+  "words": [
+    "the label is a noun: \"Customer\"",
+    "the error says what to do: \"Choose a customer from the list\"",
+    "nothing found says of what: \"No customer has these letters\"",
+    "an answer begins with what differs, and not with the same word each time"
+  ],
+  "examples": [
+    { "name": "a town for a delivery", "good": true, "markup": "combobox.town.html", "why": "the answers are in the page, the error says what to do, and the value that is sent is seen under it" },
+    { "name": "a customer from a slow server", "good": true, "markup": "combobox.server.html", "why": "the list says that it looks, and an old answer writes nothing" },
+    { "name": "two answers with the same words", "good": false, "markup": "combobox.bad-same.html", "why": "nobody knows which of the two is which, and typed in full they are no answer" }
+  ],
+  "access": [
+    "the label is its name; one hears that a list belongs to it, and if it is open",
+    "the focus stays in the field, and the answer that the keys are on is read with its place in the list",
+    "a screen reader hears when it looks and when nothing is found",
+    "the hint and the error are read with the field",
+    "the button that opens the list is no stop of the keyboard: the keys of the field do the same"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "up to about 500 answers in the page were tried; for more let the app find them",
+    "one line of words for an answer: no picture, no groups, no words of its own that become a new answer",
+    "the number of answers that are left is not said by the library",
+    "before the script runs, or with none, it is a field that sends no value",
+    "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
+    "no person has tested it with a screen reader, and this part needs it most"
+  ],
+  "related": ["select", "field", "search", "form"],
+  "status": { "state": "trial", "since": "10cf5060", "reviewed": null }
+}

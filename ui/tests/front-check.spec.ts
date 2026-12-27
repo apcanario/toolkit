@@ -239,6 +239,13 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a line in the list of errors that is too small', ['form'], [['desk.css', null, '.d-to { min-height: 30px; }']], ['hit size / form / sent wrong']],
   ['no sign that a line is repaired', ['form'], [['desk.css', '[data-mended] > .d-to {', '[data-none] > .d-to {']], ['state / form / repaired']],
   ['weak words in the list of errors', ['form'], [['desk.css', null, '.d-stop { color: #aaa; }']], ['contrast / form / rest', 'contrast / form / sent wrong']],
+  ['a tag and a field to pick in for a finger, and dense', ['tag', 'combobox'], [], []],
+  ['a cross that is too small', ['tag'], [['desk.css', null, '.d-cut { width: 30px; height: 30px; }']], ['hit size / tag', 'state / tag / dense']],
+  ['an answer that is too small', ['combobox'], [['desk.css', null, '.d-one { min-height: 30px; }']], ['hit size / combobox / open', 'state / combobox / dense, open']],
+  ['no sign where the arrows are', ['combobox'], [['desk.css', '.d-one[data-now] {', '.d-one[data-none] {']], ['state / combobox / marked']],
+  ['no sign which answer is picked', ['combobox'], [['desk.css', '.d-one[aria-selected="true"] { font-weight: 400; } .d-one[aria-selected="true"]::after {', '.d-one[aria-none]::after {']], ['state / combobox / chosen']],
+  ['weak words for none found', ['combobox'], [['desk.css', null, '.d-told { color: #999; }']], ['contrast / combobox / none found', 'contrast / combobox / waits']],
+  ['the line for none found is not drawn', ['combobox'], [['desk.css', null, '.d-told[data-el="none"] { display: none; }']], ['state / combobox / none found']],
   ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
   ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
   ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
@@ -346,14 +353,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 45 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 47 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 45]);
+  expect([said.faults, said.parts.length]).toEqual([[], 47]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

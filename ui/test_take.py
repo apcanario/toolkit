@@ -139,7 +139,7 @@ class Take(Clone):
     def test_a_part_needs_no_other_part(self):
         for part in LIB.glob("*.js"):
             if part.stem not in self.MADE:
-                self.assertLessEqual(set(re.findall(r"^import (?:.* from )?'(.+?)'", part.read_text("utf-8"), re.M)), {"./core.js", *(["./entry.js"] if part.stem in ("field", "select") else []), *(["./hang.js"] if part.stem in ("popover", "tooltip", "menu", "toolbar") else []), *(["./menu.js"] if part.stem == "toolbar" else [])}, part.name)
+                self.assertLessEqual(set(re.findall(r"^import (?:.* from )?'(.+?)'", part.read_text("utf-8"), re.M)), {"./core.js", *(["./entry.js"] if part.stem in ("field", "select", "combobox") else []), *(["./hang.js"] if part.stem in ("popover", "tooltip", "menu", "toolbar", "combobox") else []), *(["./menu.js"] if part.stem == "toolbar" else [])}, part.name)
         for part in LIB.glob("instruments/*.js"):
             if part.stem not in self.MADE:
                 self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js", *(["../strokes.js"] if "noThrow(part" in part.read_text("utf-8") else [])}, part.name)  # the loop is no part: it comes with each instrument

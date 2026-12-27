@@ -48,6 +48,7 @@ function place(box, at, anew = true) {
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
+  put('--hang-at', `${r.width}px`); // for a box that is as wide as what it hangs on
   const restore = anew || !own.has(box) ? measure(box, put) : null, [w, h] = own.get(box), [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
   const beside = box.dataset.side === 'beside' ? fits[ahead] >= w ? ahead : fits[back] >= w ? back : null : null;
   // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
@@ -86,6 +87,8 @@ export function hang(box, at, close = () => hide(box)) {
   hung.set(box, stop);
   enter(box, close);
   addEventListener('resize', () => again(), { signal: off.signal });
+  // however it closes, the hold ends with it: when it opens again in the same frame it gets a new one, and Escape is for it
+  box.addEventListener('beforetoggle', e => { if (e.target === box && e.newState === 'closed') stop(); }, { signal: off.signal });
   sizes.observe(box);
   place(box, at);
   look();

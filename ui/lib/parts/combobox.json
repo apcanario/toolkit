@@ -1,0 +1,53 @@
+{
+  "part": "combobox",
+  "group": "inputs",
+  "source": "The line \"Combobox: type and pick one\" of docs/plans/ar-17/README.md, and the patterns combobox and listbox of WAI-ARIA. No app has it yet",
+  "elements": {
+    "combobox": "any element; it is the part, with an input, its list, and the value that goes out",
+    "input": "a native text input with an id, and with no name: its words are for the eye. required: something must be picked",
+    "label": "a label",
+    "open": "optional: a native button with a name (aria-label) that shows the list, for a mouse and a finger",
+    "value": "an input with a name and with hidden: the value of what is picked, and this goes out with the form. A text input and not type=\"hidden\", for a reset brings back its first value. With autocomplete=\"off\", or the browser fills it in on the way back. A value at the start comes with its words, or with its answer in the list: with neither it is taken away",
+    "hint": "optional: words that are always there",
+    "error": "optional: the app's words, hidden while the value is valid: that one must be picked from the list",
+    "box": "a native popover, with popover=\"manual\": the list and the words under it",
+    "list": "a ul in it",
+    "option": "optional: one answer, 0 to about 500, with data-value, which is not empty; with none its value is its words. aria-disabled=\"true\": it is there and cannot be picked",
+    "said": "what holds the two lines below: a screen reader hears when one of them comes",
+    "wait": "optional, needed with data-asks: words for the time until the answers are there, with hidden in the markup",
+    "none": "words for a list with no answer, with hidden in the markup"
+  },
+  "takes": {
+    "data-asks": "optional: the app finds the answers, as on a server. With none all of them are in the markup and the library makes the list shorter",
+    "data-side": "optional, on the box: \"over\". With none it is under its field, and over it when there is more room"
+  },
+  "calls": ["open(el): open the list in code. False: the field is off", "sync(el) of core.js, after the app wrote the value in code: the words of the field follow, when that answer is in the list. When it is not, write its words too: a value with no words is taken away"],
+  "layout": "combobox.css and hang.css: the box is as wide as the field, and the list in it scrolls. --pick-high: the greatest height of the list",
+  "states": {
+    "closed": "input[aria-expanded=\"false\"]", "open": "input[aria-expanded=\"true\"]", "rest": "", "hover": "input:hover, option:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled",
+    "marked": "option[data-now]: the arrows are on it", "chosen": "option[aria-selected=\"true\"]", "off": "option[aria-disabled=\"true\"]", "pressed": "option:active, open:active",
+    "waits": "list[aria-busy=\"true\"], and wait shows", "none found": "none:not([hidden]), and the list is hidden", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "label, input": "as one reads: the name is over the input or at its left" },
+  "events": {
+    "partchange": "{value, words, option}, before one is picked, and with an empty value and option null when a person writes other words. {text, signal}, with data-asks: the app is asked, when the list opens and 200 ms after the last letter. {valid}, before the error shows or goes. preventDefault() leaves it to the app",
+    "change": "native, at the input: after a pick too, when the value is there. For whole words that were typed and not picked it comes two times, the second time with the value",
+    "input": "native, for each letter"
+  },
+  "keys": {
+    "letters": "the list opens and gets shorter: each word that is typed must be in the answer, with no regard to capitals and accents",
+    "ArrowDown, ArrowUp": "open the list; the next answer, the one before, and round. First the one that is picked, else the first or the last",
+    "Alt+ArrowDown, Alt+ArrowUp": "open the list and mark none; close it",
+    "Enter": "picks the marked one and closes the list, and the form is not sent. With none marked: picks the one whose whole words are typed, and closes; while answers are on their way the list stays. With a closed list: native, it sends the form",
+    "Escape": "closes the list; the words stay",
+    "Tab": "picks the marked one, and goes on",
+    "ArrowLeft, ArrowRight, Home, End": "native, in the words; no answer is marked then"
+  },
+  "rule": "nothing is picked by itself but one answer whose whole words were typed, when the person leaves the field. Words that are no answer stay, and are not valid. An answer of an app that comes late counts for the person who has left the field already; until it comes no error is told, but for a form that is sent meanwhile: it is stopped",
+  "browser": "sends the value with the form, and stops a form where it is missing or wrong",
+  "answers": "with data-asks the library writes aria-busy=\"true\" on the list and sends {text, signal}. The app writes the options for text, and takes aria-busy away, also when it found none and when it failed; then it writes into none that it failed. A newer question aborts the signal of the older one: give it to fetch(), and an old answer writes nothing",
+  "sets": ["role combobox, aria-autocomplete, aria-controls, aria-expanded and aria-activedescendant on the input; autocomplete=\"off\" on both inputs", "role listbox and its name, role option, aria-selected", "data-now on the marked answer", "hidden on the options, on the list, on wait and on none", "aria-busy=\"true\" on the list", "the words of the input and the value, after a pick", "setCustomValidity() for words that are no answer: with the words of the error. A rule of the app stays", "tabindex -1, aria-controls and aria-expanded on the button", "role status on said", "disabled on the value, from the input", "all that the part field sets on its label, hint and error", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on the box"],
+  "controlled": "the app writes the roles, the options and their hidden, aria-selected, aria-busy, both values, the rule and the error. The library opens and closes the list, says so in aria-expanded, moves the mark, and sends partchange",
+  "front_draws": ["the field in each of its states, and a sign that a list opens", "the box: a ground, an edge that tells it from the page, a padding; no place, no width and no display", "an answer that is marked, one that is chosen and one that is both, each in more than its colour; and one that is off", "the two lines under the list", "place for the error, so that nothing moves", "a hit area of 44 px for an answer and for the button, 24 px or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1; 16 px or more in the input (lib.css holds it)", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node", "writes a word of its own", "asks a server", "picks what a person did not name", "takes away what a person typed"]
+}

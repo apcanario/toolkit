@@ -30,6 +30,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | menu | roles, arrows, a letter, a tick, one level below; the place | native popover, `aria-checked` |
 | toolbar | one stop of the Tab key, the arrows; what does not fit goes into the menu and comes back (`toolbar.css`: its layout) | `data-away`, `aria-pressed` |
 | form | stops a wrong form, shows the list of errors and brings the focus to it; a line leads to its field (`form.css`: one column or two) | the browser's validity, `hidden` |
+| tag | a cross takes it away; the focus goes to the next one; the cross has the name of its tag | the tags that are there |
+| combobox | the list gets shorter while one types, the keys, the mark, one answer is picked and its value goes out; asks an app that is slow (`combobox.css`: its layout) | an input with the value, `aria-selected`, `data-now`, `aria-busy` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
@@ -152,6 +154,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 **A box beside its button** (`hang.js`, from AR-18.1; to play: `docs/plans/ar-18/desk.html`). `hang(box, at)` holds an open popover at a button, or at anything with `getBoundingClientRect()`: a point of the mouse is `{ getBoundingClientRect: () => new DOMRect(x, y, 0, 0) }`, and `openMenu(menu, point)` is the way for a menu on the right button, which is not built. Under, over or beside, never outside the window; it goes along with a scroll in any box, and closes when the button is out of view. The open boxes stand in one list, and Escape closes the last one alone. A later part that opens a box takes `listens(name)` for its events and has nothing of its own to place.
 - **A toolbar and its menu** hold each tool two times, with one value: a tool in the row, and an item in the menu. One of the two is shown. No node is moved, so an app that draws its page itself keeps what it drew. The items click their tools: the app listens to the tools.
 - **A long form** has its lines of errors in the markup, hidden. `look(form)` shows them in code, after a server said no.
+- **Search and pick** (`combobox`) has its value in an input of its own with `hidden`, which goes out with the form, and its words in another one with no name. With `data-asks` the app finds the answers: it gets the text and a `signal`, writes the options, and takes `aria-busy` away.
 - **Two sizes.** `data-size="dense"` on the page or on a box. A look draws it; the state `dense` in a contract says that the part has it.
 - **What a look does not draw yet** stands in `undrawn.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
 
