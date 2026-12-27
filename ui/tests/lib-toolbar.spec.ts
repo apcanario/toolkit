@@ -87,7 +87,7 @@ test('a tool that the app hides with a style is not there: not for the keys, and
   await open(page, box(), { css: '.off { display: none }' });
   const off = (...names: string[]) => page.evaluate(names => { for (const e of (window as any).root.querySelectorAll('[data-el="tool"]')) e.classList.toggle('off', names.includes(e.value)); }, names);
   await off('new', 'undo'); await drawnAfter(page, 60); await page.locator('#before').focus(); await press(page, 'Tab', 'Grid'); await press(page, 'ArrowRight', 'Redo');
-  await off('new', 'undo', 'print'); await wide(page, 130); expect(await parts(page)).toEqual({ row: ['Grid', 'More'], menu: ['Redo'], out: [] });
+  await off('new', 'undo', 'print'); await wide(page, 121); expect(await parts(page)).toEqual({ row: ['Grid', 'More'], menu: ['Redo'], out: [] });
 });
 test('a tool that goes off while the menu is open is not clicked', async ({ page }) => {
   await open(page, box(undefined, 230)); await page.evaluate(() => { (window as any).hits = 0; (window as any).one('[data-el="tool"][value="print"]').addEventListener('click', () => { (window as any).hits++; }); });
