@@ -13,6 +13,8 @@ const table = (rows: string, { more = '', columns = 6, menu = true } = {}) => `<
 <div data-el="foot"><div data-part="waiting" data-el="waiting" data-after="0"><span data-el="sign" aria-hidden="true" hidden>…</span><p data-el="said"><span data-el="start" hidden>On their way</span><span data-el="done" hidden>There</span><span data-el="failed" hidden>Did not come</span></p></div><button type="button" data-el="again" hidden>Load again</button><button type="button" data-el="whole">Whole words</button></div>
 ${menu ? '<div data-part="menu" data-el="menu" id="menu" popover><button type="button" data-el="item" value="open">Open</button><button type="button" data-el="item" value="void">Void</button></div>' : ''}</div><button type="button" id="after">After</button>`;
 const CSS = 'th, td { padding: 6px 10px; background: Canvas; } [data-act] button { width: 28px; min-width: 28px; height: 28px }';
+/** A menu that a look fades out: the focus is on its item for that time. */
+const FADE = '[data-part="menu"] { opacity: 0; transition: opacity .24s, display .24s allow-discrete, overlay .24s allow-discrete } [data-part="menu"]:popover-open { opacity: 1 }';
 const is = async (page: Page, state: string, rows?: string) => { await page.evaluate(([state, rows]) => { const one = (window as any).one; if (rows !== undefined) one('#rows').innerHTML = rows; if (state) one('#work').dataset.is = state; else one('#work').removeAttribute('data-is'); }, [state, rows]); await drawn(page); };
 /** What a person sees of the five things. */
 const sees = (page: Page) => page.evaluate(() => Object.fromEntries(Object.entries({ table: '#box', none: '#none', start: '[data-el="start"]', failed: '[data-el="failed"]', again: '[data-el="again"]', whole: '[data-el="whole"]' }).filter(([, s]) => (window as any).one(s).getClientRects().length).map(([name]) => [name, true])));
@@ -82,6 +84,11 @@ test('the focus stays with the row that the app draws again, moves, hides or tur
   await run('act(4).disabled = true;'); expect(await has(page), 'turned off').toBe('Actions for 1'); await run("act(1).closest('tr').hidden = true;"); expect(await has(page), 'hidden').toBe('Actions for 2');
   // the app has given the focus to another place in the same moment: it stays there
   await run("act(2).closest('tr').remove(); document.getElementById('after').focus();"); expect(await has(page)).toBe('after');
+});
+test('the menu of a row fades out while its row goes, is hidden or turned off, or all go: the focus is at what comes', async ({ page }) => {
+  for (const [what, f, want] of [['goes', "act.closest('tr').remove()", 'Actions for 3'], ['hidden', "act.closest('tr').hidden = true", 'Actions for 3'], ['off', 'act.disabled = true', 'Actions for 3'], ['all go', "one('#rows').replaceChildren()", 'none']]) {
+    await open(page, table(lines(4)), { css: CSS + FADE }); await page.locator('[value="2"]').click(); await drawnAfter(page, 300); await page.evaluate(`{ const one = window.one, act = one('[value="2"]'); ${f}; }`); await drawnAfter(page, 400); expect(await has(page), what).toBe(want);
+  }
 });
 test('in a shadow root: a row goes, and the app gives the focus to a place outside: it stays there', async ({ page }) => {
   await open(page, table(lines(3)), { css: CSS, shadow: true }); await page.locator('[value="2"]').focus(); await page.evaluate(() => { const out = document.createElement('button'); out.id = 'out'; document.body.append(out); (window as any).one('[value="2"]').closest('tr').remove(); out.focus(); }); await drawnAfter(page, 60); expect(await page.evaluate(() => document.activeElement!.id)).toBe('out');

@@ -40,6 +40,7 @@ export const FAULTS = [
   { name: "the new button does not say that it is open", file: "work-table.js", from: "set(now, 'aria-expanded', true);", to: "", test: "focus stays" },
   { name: "a button that is off keeps the focus", file: "work-table.js", from: "|| held && at.matches(ACT) && !acts.includes(at)", to: "", test: "focus stays" },
   { name: "the focus in the menu is not of the rows", file: "work-table.js", from: "(act || menuOf(el)?.contains(e.target))", to: "act", test: "focus stays" },
+  { name: "a menu that fades out keeps the focus", file: "work-table.js", from: "menu?.contains(at) && !isOpen(menu)", to: "menu?.contains(at) && !isSeen(at)", test: "fades out" },
   { name: "it takes the focus from the page round it", file: "work-table.js", from: "&& (root.nodeType === 9 || !out || out === document.body)", to: "", test: "in a shadow root: a row" },
   { name: "long words stay cut", file: "work-table.js", from: "if (send(el, { whole: on })) set(whole, 'aria-pressed', on);", to: ";", test: "long words" },
   { name: "the app says no and they are shown", file: "work-table.js", from: "if (send(el, { whole: on })) set", to: "send(el, { whole: on }); set", test: "long words" },

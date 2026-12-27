@@ -3260,10 +3260,10 @@ function show(el, root) {
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== &#x27;failed&#x27;); hideIt(whole, bare);
   if (whole) { give(whole, &#x27;aria-pressed&#x27;, false); put(el, &#x27;data-whole&#x27;, whole.getAttribute(&#x27;aria-pressed&#x27;) === &#x27;true&#x27;); }
   if (wait) { give(wait, &#x27;data-region&#x27;, idOf(named(el, &#x27;grid&#x27;), root)); if (is) set(wait, &#x27;data-is&#x27;, is); else wait.removeAttribute(&#x27;data-is&#x27;); }
-  const acts = rove(el), { stop } = worldOf(el);
+  const acts = rove(el), menu = menuOf(el), { stop } = worldOf(el);
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
-  const lost = mine &amp;&amp; (nowhere(root) || held &amp;&amp; at.matches(ACT) &amp;&amp; !acts.includes(at) || held &amp;&amp; !!menuOf(el)?.contains(at) &amp;&amp; !isSeen(at));
+  const lost = mine &amp;&amp; (nowhere(root) || held &amp;&amp; at.matches(ACT) &amp;&amp; !acts.includes(at) || held &amp;&amp; !!menu?.contains(at) &amp;&amp; !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
   if (!lost &amp;&amp; !(held &amp;&amp; !isSeen(at))) return;
   if (lost &amp;&amp; stop) return stop.focus();
   if (empty &amp;&amp; none) { give(none, &#x27;tabindex&#x27;, -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
