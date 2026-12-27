@@ -318,17 +318,18 @@ What the table of AR-17 has from Carbon, Atlassian and Ant Design was taken from
 
 ## Measured
 
-500 rows of 20 columns, 10,966 elements, in the look rcl, with the picture after it; the middle of 5 runs, in ms, in Chromium on 4 cores (`measure-9.mjs`).
+500 rows of 20 columns, 10,966 elements, in the look rcl, with the picture after it; the middle of 5 runs, in ms, in Chromium on 4 cores (`measure-9.mjs`). The least and the most of three measurements: the computer is a shared one, and is not equally fast each time.
 
 | | As it is | 4 times slower |
 |---|---|---|
-| The rows come | 221 | 999 |
-| Sort by a number, by words | 180, 198 | 854, 777 |
-| Whole words | 103 | 501 |
-| The menu of a row opens | 22 | 66 |
-| The arrow to the next row | 21 | 39 |
-| A row goes | 37 | 158 |
-| Between two pictures while it scrolls | 17 | 57 |
+| The rows come | 221 to 351 | 999 to 1,678 |
+| Sort by a number | 180 to 316 | 854 to 1,614 |
+| Sort by words | 198 to 288 | 777 to 1,184 |
+| Whole words | 103 to 180 | 454 to 501 |
+| The menu of a row opens | 22 to 31 | 66 to 139 |
+| The arrow to the next row | 21 to 31 | 39 to 40 |
+| A row goes | 37 to 92 | 158 to 234 |
+| Between two pictures while it scrolls | 17 to 49 | 57 to 82 |
 
 With 1,000 rows each takes about two times as long. The library needs about 20 ms of a sort, and the browser the rest, for the layout of the cells. The old part `table` needs 118 where this one needs 147 (without the picture). **The limit in the contract is 500 rows of 20 columns,** and a test holds the sort under 2 seconds, also on a busy computer.
 

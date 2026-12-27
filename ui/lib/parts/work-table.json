@@ -5,7 +5,7 @@
   "limit": {
     "rows": 500,
     "columns": 20,
-    "why": "The library draws each row that it gets. 500 rows of 20 columns are 10,000 cells: a sort takes about 0.2 s on a computer, and about 1 s on one that is 4 times slower; 1,000 rows take two times as long (docs/plans/ar-18/measure-9.mjs). With more: pages, by `pagination`, and the app sorts"
+    "why": "The library draws each row that it gets. 500 rows of 20 columns are 10,000 cells: a sort takes 0.2 to 0.3 s on a computer, and 0.8 to 1.6 s on one that is 4 times slower; 1,000 rows take two times as long (docs/plans/ar-18/measure-9.mjs). With more: pages, by `pagination`, and the app sorts"
   },
   "elements": {
     "work-table": "any element; it is the part, with data-is",
