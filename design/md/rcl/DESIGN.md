@@ -63,7 +63,6 @@ typography:
     fontSize: "26px"
 spacing:
   edge: "12px"
-  hit: "44px"
 motion:
   touch:
     duration: "120ms"
@@ -77,7 +76,7 @@ components:
   button:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   card-meta:
     textColor: "{colors.light.mut}"
@@ -98,21 +97,21 @@ components:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
   pager-step:
-    height: "{spacing.hit}"
+    height: "44px"
   pager-output:
     textColor: "{colors.light.fg}"
   row-meta:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
   sheet-opener:
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   sheet:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
     typography: "{typography.t-text}"
   sheet-close:
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   sheet-label:
     textColor: "{colors.light.mut}"
@@ -122,7 +121,7 @@ components:
   sheet-next:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   slider-label:
     textColor: "{colors.light.mut}"
@@ -136,17 +135,17 @@ components:
   toast-opener:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   toast-note:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
     typography: "{typography.t-text}"
   toast-action:
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   toast-close:
-    height: "{spacing.hit}"
+    height: "44px"
 ---
 
 # rcl
@@ -190,6 +189,7 @@ A part takes the width of the place that your page gives it. The order of the pa
 Other lengths:
 
 - `hair`: `1px`
+- `hit`: `44px`
 
 ## Elevation & Depth
 

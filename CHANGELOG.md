@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.3: tag, and search and pick (no version)
-AR-18.3 · 2026-12-27 · 15:46 to 16:13 UTC · 27 min
+AR-18.3 · 2026-12-27 · 15:46 to 16:29 UTC · 43 min
 - **`combobox`, search and pick:** letters make a list of up to about 500 answers shorter, one is picked by key or mouse, and its value goes out with the form. Words that are no answer are an error, and stay. With `data-asks` the app finds the answers: it is asked when a person rests, the list says that it looks, and an old question is aborted.
 - **`tag`:** a short word about a thing, with a cross when a person can take it away. The focus goes to the next cross, and at the end to the set.
 - **`ui/lib/core.js`** looks at `aria-busy` too. **`hang.js`** tells a box how wide its button is (`--hang-at`). **`form.js`** knows the new field.

@@ -240,7 +240,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no sign that a line is repaired', ['form'], [['desk.css', '[data-mended] > .d-to {', '[data-none] > .d-to {']], ['state / form / repaired']],
   ['weak words in the list of errors', ['form'], [['desk.css', null, '.d-stop { color: #aaa; }']], ['contrast / form / rest', 'contrast / form / sent wrong']],
   ['a tag and a field to pick in for a finger, and dense', ['tag', 'combobox'], [], []],
-  ['a cross that is too small', ['tag'], [['desk.css', null, '.d-cut { width: 30px; height: 30px; margin-block: 0; }']], ['hit size / tag', 'state / tag / dense']],
+  ['a cross that is too small', ['tag'], [['desk.css', null, '.d-cut { width: 30px; height: 30px; }']], ['hit size / tag', 'state / tag / dense']],
   ['an answer that is too small', ['combobox'], [['desk.css', null, '.d-one { min-height: 30px; }']], ['hit size / combobox / open', 'state / combobox / dense, open']],
   ['no sign where the arrows are', ['combobox'], [['desk.css', '.d-one[data-now] {', '.d-one[data-none] {']], ['state / combobox / marked']],
   ['no sign which answer is picked', ['combobox'], [['desk.css', '.d-one[aria-selected="true"] { font-weight: 400; } .d-one[aria-selected="true"]::after {', '.d-one[aria-none]::after {']], ['state / combobox / chosen']],
