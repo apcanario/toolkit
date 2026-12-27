@@ -3,7 +3,7 @@
 ## 2026-12-27 — TK-28: a test of the menu at the side was red now and then (no version)
 TK-28 · 2026-12-27 · 21:25 to @@ UTC · @@ min
 - **The cause:** the box of a group is open at once, and gets its place in the frame after it, before the browser draws. The test asked between the two when that frame was late, and found the box where the browser puts it with no place: 1024 where 1000 is the limit. It could be red from left to right too (0 where 24 is the limit).
-- **A person does not see it:** with a mouse and with a key the first picture had the box in its place, 160 times of 160, half of them on a CPU six times slower. So no part changed, and no limit.
+- **A person does not see it:** in Chromium, with a mouse and with a key, the first picture had the box in its place, 160 times of 160, half of them on a CPU six times slower. So no part changed, and no limit.
 - **The test** waits for that frame. A new one reads the first picture that the browser draws, by mouse and by key, in both directions. Two planted faults, a place that comes late and one that comes one picture late, are found (`docs/plans/ar-18/faults-5.mjs`, 62 and 63).
 
 ## 2026-12-27 — AR-18.5: the menu at the side, and breadcrumbs (no version)

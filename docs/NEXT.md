@@ -5,7 +5,7 @@
 - **Red with `ui/late.config.ts`, and right all the same:** "in the rail the first picture of the box of a group". That config holds back the frame of the script and not the picture.
 - Backlog: an app that opens such a box in a frame of its own (`requestAnimationFrame(() => head.click())`) has one first picture with the box at the edge of the window, for the place comes a frame later. Seen in Chromium. The place would have to be found in the same frame (`ui/lib/hang.js`, `beforetoggle`).
 - Backlog: `ui/tests/lib-hang.spec.ts:257`, "a menu from a button in a box, that does not stand in that box", is red with `ui/late.config.ts`, 4 times of 4: one Escape closes both boxes. The cause was not looked for: the test, or a person who is faster than the frame.
-- Backlog: `docs/plans/ar-18/faults-5.mjs` says "found" when no browser has started; `faults-8.mjs` asks for that.
+- Not seen: WebKit. The nightly run is the first to ask there for the first picture; red there means that the part, and not the test, wants a look.
 
 **The menu at the side, and breadcrumbs (2026-12-27, step AR-18.5):** the parts `side-nav` and `breadcrumbs`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-5.jpg` (the others stand beside it), and the merge.

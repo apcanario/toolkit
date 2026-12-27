@@ -543,6 +543,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 
 ### TK-28: a test of the menu at the side that was red now and then
 - **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
-- **Decision:** the part stays as it is, for a person never sees the box at the wrong place. Lost: a wait for the attribute `data-hangs`, for a place that comes too late for the eye would then be green.
-- **Numbers:** with late frames (`ui/late.config.ts`) the old test was red 23 times of 120, the new one 0 of 120. The first picture was right 160 times of 160, by mouse and by key. Two more planted faults, each found (`docs/plans/ar-18/faults-5.mjs`).
-- **Went wrong:** the first proof of the planted faults counted for nothing: no browser had started, and the script said "found". It was run again.
+- **Decision:** the part stays as it is, for in Chromium the first picture that a person sees has the box in its place. WebKit was not looked at. Lost: a wait for the attribute `data-hangs`, for a place that comes too late for the eye would then be green.
+- **Numbers:** with late frames (`ui/late.config.ts`) the old test was red 23 times of 120, the new one 0 of 120. The first picture was right 160 times of 160, by mouse and by key, half of them with the CPU six times slower: a probe that is not kept. The test "in the rail the first picture" asks the same. Two more planted faults, each found (`docs/plans/ar-18/faults-5.mjs`).
+- **Went wrong:** the first proof of the planted faults counted for nothing: no browser had started, and the script said "found". It asks for that now, and was run again.
