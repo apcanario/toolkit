@@ -3,7 +3,7 @@
 ## 2026-12-27 — AR-18.1: the base of the parts of a desktop app (no version)
 AR-18.1 · 2026-12-27 · 09:27 to @@READY@@
 - **Three new parts:** `menu`, `popover`, `tooltip`, each with contract, guide, examples and tests. Native `popover`; `ui/lib/hang.js` is the one piece of code that finds the place, for these and for each later box. The keys come from the pages of the W3C, read on this day.
-- **The dense size:** `data-size="dense"`, a new optional state of 17 parts. `hit size` of the front check asks 24 by 24 px there (WCAG 2.2, 2.5.8), and 44 by 44 px everywhere else, as before.
+- **The dense size:** `data-size="dense"`, a new optional state of 22 parts. `hit size` of the front check asks 24 by 24 px there (WCAG 2.2, 2.5.8), and 44 by 44 px everywhere else, as before.
 - **"Not drawn yet" in one place,** `ui/lib/undrawn.json`: the front check, `ui/test_undrawn.py`, the board, the documentation and `take.py` read it. It begins with these three parts and the dense size in the 14 other looks and the starter, and only gets shorter.
 - **A check got stronger:** a look of this repo that lacks a part beside the board was passed over in silence. Now it is a fault, or a line of the list.
 - **The look:** rcl alone, `desk.css` and three files of markup. To press: `docs/plans/ar-18/desk.html`.

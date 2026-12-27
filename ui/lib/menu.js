@@ -28,11 +28,12 @@ define(PART, {
     const button = openersOf(el, root)[0];
     give(el, 'role', 'menu');
     if (parentOf(el)) give(el, 'data-side', 'beside');
-    if (button && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', idOf(button, root));
+    // a button that has its name from other words (a tooltip): the menu has it from the same, for nobody follows two steps
+    if (button && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', button.getAttribute('aria-labelledby') ?? idOf(button, root));
     for (const item of itemsOf(el)) { give(item, 'role', item.hasAttribute('aria-checked') ? 'menuitemcheckbox' : 'menuitem'); set(item, 'tabindex', -1); }
   },
   opens(el, root) {
-    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); give(button, 'aria-expanded', isOpen(menu)); } }
+    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu)); } }
   },
   on: {
     ...shared,
@@ -51,6 +52,8 @@ define(PART, {
       if (!menu) { if (below && !isOff(button) && !e.shiftKey && (key === 'ArrowDown' || key === 'ArrowUp')) { e.preventDefault(); openMenu(below, button, key === 'ArrowUp'); } return; }
       const list = itemsOf(menu), item = e.target.closest(ITEM), at = list.indexOf(item), n = list.length, [ahead, back] = rtl(menu) ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
       clearTimeout(rest);
+      // a key that is held opened the menu: it chooses nothing in it
+      if (e.repeat && (key === 'Enter' || key === ' ')) return e.preventDefault();
       // the focus goes on from the button, as if the menu had not been there
       if (key === 'Tab') return hide(topOf(menu));
       let to;

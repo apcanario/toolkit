@@ -891,8 +891,11 @@ function inView(at) {
   const { clientWidth, clientHeight } = document.documentElement;
   cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
   if (at.nodeType !== 1) return right &gt;= left &amp;&amp; bottom &gt;= top; // a point
-  for (let el = at, on = true; on &amp;&amp; el; el = above(el)) {
+  for (let el = at, on = true, out = false; on &amp;&amp; el; el = above(el)) {
     const s = getComputedStyle(el);
+    // an element that is placed by one farther up is not cut by what stands between them
+    if (out &amp;&amp; s.position === &#x27;static&#x27; &amp;&amp; s.transform === &#x27;none&#x27; &amp;&amp; s.translate === &#x27;none&#x27; &amp;&amp; s.scale === &#x27;none&#x27; &amp;&amp; s.rotate === &#x27;none&#x27; &amp;&amp; s.filter === &#x27;none&#x27; &amp;&amp; !/paint|layout|strict|content/.test(s.contain)) continue;
+    out = s.position === &#x27;absolute&#x27;;
     if (el !== at &amp;&amp; el !== document.body &amp;&amp; el !== document.documentElement &amp;&amp; (s.overflowX !== &#x27;visible&#x27; || s.overflowY !== &#x27;visible&#x27;)) cut(el.getBoundingClientRect());
     on = s.position !== &#x27;fixed&#x27;; // what is over the page is fixed too
   }
@@ -904,9 +907,9 @@ function place(box, at) {
   const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === &#x27;rtl&#x27;;
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) =&gt; { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); }, scrolled = box.scrollTop;
-  // its own size first, with no limit but the window
+  // its own size first, with no limit but the window. A value and not none at all: a box in a box would take the limit of the one round it
   put(&#x27;--hang-wide&#x27;, `${Math.max(0, wide - 2 * EDGE)}px`);
-  box.style.removeProperty(&#x27;--hang-high&#x27;);
+  put(&#x27;--hang-high&#x27;, &#x27;none&#x27;);
   const w = box.offsetWidth, h = box.offsetHeight, [ahead, back] = rtl ? [&#x27;left&#x27;, &#x27;right&#x27;] : [&#x27;right&#x27;, &#x27;left&#x27;];
   const beside = box.dataset.side === &#x27;beside&#x27; ? fits[ahead] &gt;= w ? ahead : fits[back] &gt;= w ? back : null : null;
   // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
@@ -920,24 +923,33 @@ function place(box, at) {
   set(box, &#x27;data-hangs&#x27;, side);
 }
 
-/** Hold an open box at its button, or at a point: it goes along when something scrolls or gets another size, and closes when nobody sees the button any more. close: how it closes. */
+/** What the buttons of a box say: is it open? */
+const tell = (box, root, on) =&gt; { if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, &#x27;aria-expanded&#x27;, on); };
+/** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 function hang(box, at, close = () =&gt; hide(box)) {
   hung.get(box)?.();
-  const off = new AbortController(), how = { capture: true, passive: true, signal: off.signal };
-  let asked = 0;
-  const stop = () =&gt; { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); hung.delete(box); leave(box); };
-  const again = () =&gt; { if (!box.isConnected || !isOpen(box)) stop(); else if (!inView(at)) close(); else place(box, at); };
+  const off = new AbortController();
+  const isEl = at.nodeType === 1, home = (isEl ? at : box).getRootNode();
+  let asked = 0, looked = 0, last = &#x27;&#x27;;
+  const stop = () =&gt; { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); cancelAnimationFrame(looked); hung.delete(box); leave(box); };
+  const again = () =&gt; {
+    // the app took it out of the page, and the browser said nothing
+    if (!box.isConnected) { tell(box, home, false); return stop(); }
+    if (!isOpen(box)) return stop();
+    // the app drew the button again: the box is of the new one
+    if (isEl &amp;&amp; !at.isConnected) { const now = openersOf(box, home)[0]; if (now) { used.set(box, at = now); tell(box, home, true); } }
+    if (inView(at)) place(box, at); else close();
+  };
+  // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
+  const look = () =&gt; { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() =&gt; { cancelAnimationFrame(asked); asked = requestAnimationFrame(again); });
   hung.set(box, stop);
   enter(box, close);
-  const scrolled = e =&gt; { if (!(e.target.nodeType === 1 &amp;&amp; box.contains(e.target))) again(); };
-  // a scroll does not leave its shadow root: each root on the way up hears its own
-  for (let root = (at.nodeType === 1 ? at : box).getRootNode(); root; root = root.host?.getRootNode()) root.addEventListener(&#x27;scroll&#x27;, scrolled, how);
-  addEventListener(&#x27;resize&#x27;, again, how);
+  addEventListener(&#x27;resize&#x27;, again, { signal: off.signal });
   sizes.observe(box);
-  if (at.nodeType === 1) sizes.observe(at);
   place(box, at);
+  look();
   return stop;
 }
 const leave = box =&gt; { const i = open.findIndex(one =&gt; one.box === box); if (i &gt;= 0) open.splice(i, 1); if (!open.length) document.removeEventListener(&#x27;keydown&#x27;, escape, true); };
@@ -956,7 +968,8 @@ function escape(e) {
 /** Open a box at a button, or at what is given. False: the app said no. */
 function show(box, at) {
   if (at) used.set(box, at);
-  if (!isOpen(box)) box.showPopover();
+  // from which button: then the browser knows that a box which a button in another box opens is of that one, and leaves both open
+  if (!isOpen(box)) box.showPopover(at?.nodeType === 1 ? { source: at } : {});
   if (!isOpen(box)) return false;
   if (!hung.has(box)) hold(box, box.getRootNode());
   return true;
@@ -975,6 +988,8 @@ function back(box) {
   if ((!at || at === document.body || box.contains(at)) &amp;&amp; (root.nodeType !== 9 || !document.activeElement || document.activeElement === document.body || box.contains(document.activeElement))) opener?.focus?.({ preventScroll: true });
 }
 
+/** Is it in the box, or in another one that a button in it has opened? */
+const holds = (box, el) =&gt; box.contains(el) || open.some(one =&gt; one.box !== box &amp;&amp; one.box.contains(el) &amp;&amp; used.get(one.box)?.nodeType === 1 &amp;&amp; box.contains(used.get(one.box)));
 /** The listeners of a part that is such a box. refuses(box): it may not open. */
 const listens = (name, refuses = () =&gt; false) =&gt; ({
   // the button that a person used: the box hangs on that one
@@ -985,7 +1000,7 @@ const listens = (name, refuses = () =&gt; false) =&gt; ({
     if (on &amp;&amp; refuses(box)) return e.preventDefault();
     const go = send(box, { open: on });
     if (on &amp;&amp; !go &amp;&amp; !isControlled(box)) return e.preventDefault();
-    if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, &#x27;aria-expanded&#x27;, on);
+    tell(box, root, on);
     // the browser opens it after this: Escape is for it at once, and before the next picture it has its place
     if (on) enter(box, () =&gt; hide(box));
     if (on) requestAnimationFrame(() =&gt; { if (box.isConnected &amp;&amp; isOpen(box) &amp;&amp; !hung.has(box)) hold(box, root); });
@@ -996,7 +1011,7 @@ const listens = (name, refuses = () =&gt; false) =&gt; ({
   focusout(e, root) {
     const to = e.relatedTarget;
     if (!to) return;
-    for (let box = e.target.closest?.(`[data-part=&quot;${name}&quot;]`); box; box = box.parentElement?.closest(`[data-part=&quot;${name}&quot;]`)) if (isOpen(box) &amp;&amp; !box.contains(to) &amp;&amp; !openersOf(box, root).includes(to)) box.hidePopover();
+    for (let box = e.target.closest?.(`[data-part=&quot;${name}&quot;]`); box; box = box.parentElement?.closest(`[data-part=&quot;${name}&quot;]`)) if (isOpen(box) &amp;&amp; !holds(box, to) &amp;&amp; !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
 return { openersOf, boxOf, isOpen, hang, show, hide, listens };
@@ -1465,11 +1480,12 @@ define(PART, {
     const button = openersOf(el, root)[0];
     give(el, &#x27;role&#x27;, &#x27;menu&#x27;);
     if (parentOf(el)) give(el, &#x27;data-side&#x27;, &#x27;beside&#x27;);
-    if (button &amp;&amp; !el.hasAttribute(&#x27;aria-label&#x27;)) give(el, &#x27;aria-labelledby&#x27;, idOf(button, root));
+    // a button that has its name from other words (a tooltip): the menu has it from the same, for nobody follows two steps
+    if (button &amp;&amp; !el.hasAttribute(&#x27;aria-label&#x27;)) give(el, &#x27;aria-labelledby&#x27;, button.getAttribute(&#x27;aria-labelledby&#x27;) ?? idOf(button, root));
     for (const item of itemsOf(el)) { give(item, &#x27;role&#x27;, item.hasAttribute(&#x27;aria-checked&#x27;) ? &#x27;menuitemcheckbox&#x27; : &#x27;menuitem&#x27;); set(item, &#x27;tabindex&#x27;, -1); }
   },
   opens(el, root) {
-    for (const button of within(el, &#x27;[popovertarget]&#x27;)) { const menu = boxOf(button, PART, root); if (menu &amp;&amp; !isControlled(menu)) { give(button, &#x27;aria-haspopup&#x27;, &#x27;menu&#x27;); give(button, &#x27;aria-expanded&#x27;, isOpen(menu)); } }
+    for (const button of within(el, &#x27;[popovertarget]&#x27;)) { const menu = boxOf(button, PART, root); if (menu &amp;&amp; !isControlled(menu)) { give(button, &#x27;aria-haspopup&#x27;, &#x27;menu&#x27;); set(button, &#x27;aria-expanded&#x27;, isOpen(menu)); } }
   },
   on: {
     ...shared,
@@ -1488,6 +1504,8 @@ define(PART, {
       if (!menu) { if (below &amp;&amp; !isOff(button) &amp;&amp; !e.shiftKey &amp;&amp; (key === &#x27;ArrowDown&#x27; || key === &#x27;ArrowUp&#x27;)) { e.preventDefault(); openMenu(below, button, key === &#x27;ArrowUp&#x27;); } return; }
       const list = itemsOf(menu), item = e.target.closest(ITEM), at = list.indexOf(item), n = list.length, [ahead, back] = rtl(menu) ? [&#x27;ArrowLeft&#x27;, &#x27;ArrowRight&#x27;] : [&#x27;ArrowRight&#x27;, &#x27;ArrowLeft&#x27;];
       clearTimeout(rest);
+      // a key that is held opened the menu: it chooses nothing in it
+      if (e.repeat &amp;&amp; (key === &#x27;Enter&#x27; || key === &#x27; &#x27;)) return e.preventDefault();
       // the focus goes on from the button, as if the menu had not been there
       if (key === &#x27;Tab&#x27;) return hide(topOf(menu));
       let to;
@@ -1534,7 +1552,7 @@ define(&#x27;popover&#x27;, {
     give(el, &#x27;role&#x27;, &#x27;dialog&#x27;);
   },
   opens(el, root) {
-    for (const button of within(el, &#x27;[popovertarget]&#x27;)) { const box = boxOf(button, &#x27;popover&#x27;, root); if (box &amp;&amp; !isControlled(box)) { give(button, &#x27;aria-haspopup&#x27;, &#x27;dialog&#x27;); give(button, &#x27;aria-expanded&#x27;, isOpen(box)); } }
+    for (const button of within(el, &#x27;[popovertarget]&#x27;)) { const box = boxOf(button, &#x27;popover&#x27;, root); if (box &amp;&amp; !isControlled(box)) { give(button, &#x27;aria-haspopup&#x27;, &#x27;dialog&#x27;); set(button, &#x27;aria-expanded&#x27;, isOpen(box)); } }
   },
   on: listens(&#x27;popover&#x27;),
 });
@@ -1561,7 +1579,7 @@ function show(el, at) {
   clearTimeout(next); clearTimeout(end);
   if (now?.el === el &amp;&amp; now.at === at) return;
   close();
-  if (!at.isConnected || !send(el, { open: true }) &amp;&amp; !isControlled(el)) return;
+  if (!at.isConnected || !el.isConnected || !send(el, { open: true }) &amp;&amp; !isControlled(el)) return;
   el.showPopover();
   now = { el, at };
   now.stop = hang(el, at, close);
@@ -1599,7 +1617,8 @@ define(&#x27;tooltip&#x27;, {
       // the focus is on the control: the words are for the keyboard now
       if ((same(one) || inWords(e)) &amp;&amp; !(now.at === root.activeElement &amp;&amp; now.at.matches(&#x27;:focus-visible&#x27;))) { clearTimeout(end); end = setTimeout(close, LEAVE); }
     },
-    focusin(e, root) { const one = of(e, root); if (one &amp;&amp; one.at === e.target &amp;&amp; one.at.matches(&#x27;:focus-visible&#x27;)) show(one.el, one.at); },
+    // a task later: the focus can come back from a box that the browser is still closing, and then no other one may open
+    focusin(e, root) { const one = of(e, root); if (one &amp;&amp; one.at === e.target &amp;&amp; one.at.matches(&#x27;:focus-visible&#x27;)) { clearTimeout(next); next = setTimeout(() =&gt; { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
     focusout(e) { if (now?.at === e.target) close(); },
     // the control does its work: the words are out of the way, until a person comes again
     pointerdown(e, root) { const one = of(e, root); clearTimeout(next); if (one) { pressed = one.at; if (same(one)) close(); } },

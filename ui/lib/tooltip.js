@@ -18,7 +18,7 @@ export function show(el, at) {
   clearTimeout(next); clearTimeout(end);
   if (now?.el === el && now.at === at) return;
   close();
-  if (!at.isConnected || !send(el, { open: true }) && !isControlled(el)) return;
+  if (!at.isConnected || !el.isConnected || !send(el, { open: true }) && !isControlled(el)) return;
   el.showPopover();
   now = { el, at };
   now.stop = hang(el, at, close);
@@ -56,7 +56,8 @@ define('tooltip', {
       // the focus is on the control: the words are for the keyboard now
       if ((same(one) || inWords(e)) && !(now.at === root.activeElement && now.at.matches(':focus-visible'))) { clearTimeout(end); end = setTimeout(close, LEAVE); }
     },
-    focusin(e, root) { const one = of(e, root); if (one && one.at === e.target && one.at.matches(':focus-visible')) show(one.el, one.at); },
+    // a task later: the focus can come back from a box that the browser is still closing, and then no other one may open
+    focusin(e, root) { const one = of(e, root); if (one && one.at === e.target && one.at.matches(':focus-visible')) { clearTimeout(next); next = setTimeout(() => { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
     focusout(e) { if (now?.at === e.target) close(); },
     // the control does its work: the words are out of the way, until a person comes again
     pointerdown(e, root) { const one = of(e, root); clearTimeout(next); if (one) { pressed = one.at; if (same(one)) close(); } },

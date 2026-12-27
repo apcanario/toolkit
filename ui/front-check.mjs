@@ -64,15 +64,15 @@ const HANDLED = {
   slider: 'rest focus dragging disabled minimum maximum dense|held', 'slider-ticks': 'rest focus held disabled minimum maximum dense|dragging', tabs: 'rest hover focus pressed chosen disabled dense|panel off', disclosure: 'closed open hover focus pressed dense',
   pager: 'rest hover focus pressed dense|at an end', field: 'rest hover focus empty disabled dense|not valid|read only', row: 'rest current|when it holds an a or a button',
   'tick-row': 'done hover focus pressed disabled|to do', 'edit-list': 'rest first last focus pressed disabled', 'grouped-list': 'focus pressed|short|closed|open|row out of view', 'long-press': 'rest focus pressed disabled',
-  tiles: 'open hover focus pressed disabled|closed', gallery: 'rest hover focus pressed chosen disabled|changing',
+  tiles: 'dense open hover focus pressed disabled|closed', gallery: 'dense rest hover focus pressed chosen disabled|changing',
   fit: '|fits|smaller|cut', 'hidden-controls': 'hidden|off|shown', bands: 'rest hit down focus off', 'breath-ring': 'rest runs focus pressed|halo: phase', halo: 'rest phase|runs|focus|pressed|halo: phase',
-  card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop', toast: 'closed open opening closing',
+  card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop dense', toast: 'closed open opening closing dense',
   select: 'rest hover focus disabled dense|nothing chosen|not valid|nothing chosen, not valid', checkbox: 'rest on hover focus pressed disabled dense|some of them', radio: 'rest chosen hover focus pressed disabled dense',
   link: 'rest hover focus pressed visited dense|leaves the site', danger: 'rest dense|of keep and act', search: 'rest hover focus empty disabled dense|with nothing to clear', alert: 'information success warning fault',
   table: 'rest hover focus pressed dense|sorted up|sorted down|focus of the box',
   drawer: 'closed open hover focus pressed folded|side|unfolded|current', reader: 'hover focus pressed on|one step|whole|at the end|list open', contents: 'rest current hover focus pressed', continue: 'hover focus pressed|a place|no place yet',
   wide: 'focus|more at the right|more at the left|more on both sides|all in view', copy: 'rest hover focus pressed copied refused', theme: 'dark light hover focus pressed', questions: 'hover focus pressed|to be answered|answered',
-  menu: 'closed open opening closing rest hover focus pressed off on dense|level below open', popover: 'closed open opening closing dense', tooltip: 'closed open opening closing',
+  menu: 'closed open opening closing rest hover focus pressed off on dense|level below open', popover: 'closed open opening closing dense', tooltip: 'closed open opening closing dense',
   'text-field': 'rest hover focus empty disabled|not valid|read only', 'typed-fields': 'rest hover focus', 'fixed-fields': 'rest focus', 'form-buttons': 'rest hover focus pressed disabled busy',
 };
 /** The first words of each line of `order` in a contract: how the check reads it. */
@@ -148,7 +148,7 @@ function roles(folder, say) {
 /** list: what this look does not draw yet; null: a look from outside, which nobody asks. */
 function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[basename(folder)] ?? [] : null) {
   const look = basename(folder), faults = [], say = (rule, reason, more = {}) => faults.push({ look, rule, reason, ...more });
-  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set(), undrawn = new Set(list ?? []), sheets = [['components.css', css], ...['extra.css', 'plain.css', 'reader.css', 'desk.css'].map(f => [f, noComments(read(join(folder, f)) ?? '')])];
+  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set(), undrawn = new Set(list ?? []), lacks = [], sheets = [['components.css', css], ...['extra.css', 'plain.css', 'reader.css', 'desk.css'].map(f => [f, noComments(read(join(folder, f)) ?? '')])];
   for (const file of ['components.css', 'design/tokens.json', 'roles.json', 'app.toml']) if (!existsSync(join(folder, file))) say('missing', `${file} is not there`);
   if (raw !== null && !css.trim()) say('missing', 'components.css is empty: nothing is drawn');
   if (full) roles(folder, say);
@@ -157,7 +157,8 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
     const where = PLAYED.includes(part) ? 'instruments' : 'markup', html = read(join(folder, where, `${part}.html`)), bare = places(bareOf(part));
     if (html !== null && undrawn.has(part)) say('undrawn', `it is drawn: take "${part}" out of the list of ${look} in ui/lib/undrawn.json`, { part });
     // a look from outside can leave out a part beside the board. One of this repo draws it, or the list says that it does not yet
-    if (html === null && (undrawn.has(part) || part in BESIDE && !list)) { broken.add(part); continue; }
+    if (html === null && list && PLAYED.includes(part) && !undrawn.has(part)) lacks.push(part); // an instrument is no fault: it is named
+    if (html === null && (undrawn.has(part) || part in BESIDE && (!list || PLAYED.includes(part)))) { broken.add(part); continue; }
     // a look that is not on the board, or a direction of a new one, can be without the group; one that has a tile of it has all
     if (html === null && part in GROUP && !Object.keys(GROUP).some(p => existsSync(join(folder, 'markup', `${p}.html`)))) { broken.add(part); continue; }
     const sheet = `instruments/${partOf(part)}.css`;
@@ -171,6 +172,7 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
     }
     const words = markup[part].replace(/<[^>]*>/g, '').trim();
     if (words) say('markup words', `${where}/${part}.html has words of its own: "${words.slice(0, 40)}"`, { part });
+    if (/\sdata-size=/.test(markup[part])) say('hit size', `${where}/${part}.html writes data-size: the app or the person chooses the size, and not the look`, { part });
     if (/<script|\son\w+=/i.test(markup[part])) say('state write', `${where}/${part}.html has a script`, { part });
   }
 
@@ -197,7 +199,7 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
   }
   const dense = sheets.some(([, text]) => DENSE.test(text ?? ''));
   if (dense && undrawn.has('*.dense')) say('undrawn', `it is drawn: take "*.dense" out of the list of ${look} in ui/lib/undrawn.json`);
-  return { look, folder, css, sheets: Object.fromEntries(sheets), markup, broken, faults, script: !!script, full, undrawn, dense: dense || !!list && !undrawn.has('*.dense') };
+  return { look, folder, css, sheets: Object.fromEntries(sheets), markup, broken, faults, script: !!script, full, undrawn, lacks, dense: dense || !!list && !undrawn.has('*.dense') };
 }
 
 /** The tokens as CSS, and what app.toml says is the same on purpose. */
@@ -433,10 +435,12 @@ async function look(tab, job) {
   };
   /** The dense size: the same controls, lower, each still a place of 24 by 24 px for a mouse, the words in their places and the mark of the focus in none of them. */
   const tight = async where => {
-    if (!front.dense || !statesOf(part).includes('dense') || front.undrawn.has(`${part}.dense`)) return;
+    if (!front.dense || front.undrawn.has(`${part}.dense`)) return;
     const state = `dense${where}`, was = await tab.do('heights');
     await tab.do('dense', true);
     const now = await tab.do('heights');
+    // a rule of the look can reach a part that has no such state, and then nobody would measure it
+    if (!statesOf(part).includes('dense')) { if (now.some((h, i) => h < was[i] - 1)) say('state', 'a control is lower here, and the contract of the part has no state dense', { state }); return tab.do('dense', false); }
     if (was.length && !now.some((h, i) => h < was[i] - 1)) say('state', 'no control is lower than the one for a finger', { state });
     await contrast(await tab.do('words'), area, state);
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
@@ -818,6 +822,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   // a state that is on the list and has no fault is drawn: the line goes. The dense size has no such line: there the check looks for it in the CSS
   for (const front of fronts) for (const name of front.undrawn) { const [part, state] = [name.split('.')[0], name.split('.').slice(1).join('.')]; if (state && state !== 'dense' && parts.includes(part) && !front.broken.has(part) && !front.met.has(name)) kept.push({ look: front.look, part, state, rule: 'undrawn', reason: `it is drawn: take "${name}" out of the list of ${front.look} in ui/lib/undrawn.json` }); }
   for (const front of fronts) {
+    if (front.lacks.length) notes.push(`${front.look} does not draw ${front.lacks.join(', ')}`);
     if (front.undrawn.size) notes.push(`${front.look} does not draw yet: ${[...front.undrawn].map(n => n.startsWith('*.') ? `${n.slice(2)}, of all parts` : n).join('; ')}`);
     for (const name of front.undrawn) if (name !== '*.dense' && !known.includes(name) && !statesOf(name.split('.')[0]).filter(Boolean).includes(name.split('.').slice(1).join('.'))) kept.push({ look: front.look, rule: 'undrawn', reason: `"${name}" is no part and no state of a contract: ui/lib/undrawn.json` });
   }

@@ -233,6 +233,8 @@ const desk = async (browser: any, dir: string, changes: Change[], parts: string[
 const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a page for a finger and a dense one', ['button', 'menu', 'popover', 'tooltip', 'table'], [], []],
   ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
+  ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
+  ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
   ['a target under 24 px, dense', ['button'], [css(null, `${DENSE}.keys > .btn.rep { min-height: 20px; height: 20px; }`)], ['hit size / button / dense']],
   ['a dense size that is as high as the other', ['button'], [css(null, `${DENSE}{ --hit: 44px; } ${DENSE}.planet { width: 48px; height: 48px; }`)], ['state / button / dense']],
   ['a mark of the focus that cuts the words, dense only', ['menu'], [['desk.css', null, `${DENSE}.d-item:focus-visible { outline-offset: -11px; }`]], ['focus / menu / dense, open, focus']],

@@ -16,7 +16,7 @@ define('popover', {
     give(el, 'role', 'dialog');
   },
   opens(el, root) {
-    for (const button of within(el, '[popovertarget]')) { const box = boxOf(button, 'popover', root); if (box && !isControlled(box)) { give(button, 'aria-haspopup', 'dialog'); give(button, 'aria-expanded', isOpen(box)); } }
+    for (const button of within(el, '[popovertarget]')) { const box = boxOf(button, 'popover', root); if (box && !isControlled(box)) { give(button, 'aria-haspopup', 'dialog'); set(button, 'aria-expanded', isOpen(box)); } }
   },
   on: listens('popover'),
 });

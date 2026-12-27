@@ -9,7 +9,7 @@ FOLDERS = {n: UI / "fronts" / n for n in ORDER["looks"]} | {n: UI / "concepts" /
 PARTS = {f.stem: json.loads(f.read_text("utf-8")) for f in (UI / "lib" / "parts").glob("*.json") if not f.name.endswith(".guide.json")}
 OTHERS = {n for n in FOLDERS if n != "rcl"}
 
-# How the list began: step -> what came with it, and the looks that did not draw it on that day. A new slice adds a line for its own new parts and states. A line that is here never gets longer.
+# How the list began: step -> what came with it, and the looks that did not draw it on that day. A new slice adds a line for its own new parts and states. A look that draws a part goes out of the list and out of its line here, in the same pull request, so a line can only get shorter.
 BEGAN = {"AR-18.1": ({"*.dense", "menu", "popover", "tooltip"}, OTHERS)}
 # drawn in all looks before there was a list: such a part never comes in, only a new state of it (as "tabs.more")
 OLD = set("alert button card checkbox choice contents continue copy danger disclosure drawer edit-list field fit gallery grouped-list hidden-controls link long-press pager questions radio reader row search select sheet slider switch table tabs theme tick-row tiles toast wide".split())
@@ -18,6 +18,8 @@ OLD = set("alert button card checkbox choice contents continue copy danger discl
 def faults(listed: dict, drawn) -> list:
     """What is wrong with a list. drawn(look, name): is it in the folder of the look?"""
     out, began = [], {(look, name) for names, looks in BEGAN.values() for name in names for look in looks}
+    here = {(look, n) for look, names in listed.items() for n in names}
+    out += [f"{look}, {n}: it went out of the list, so it goes out of BEGAN too: else it could come back with nobody asked" for look, n in sorted(began - here)]
     for look, names in listed.items():
         out += [f"{look}: no such look"] if look not in FOLDERS else []
         out += [f"{look}, {n}: two times" for n in set(names) if names.count(n) > 1]
@@ -58,7 +60,7 @@ class Undrawn(unittest.TestCase):
 
     def test_planted_a_part_goes_and_nobody_says_so(self):
         self.assertEqual(faults(LIST, lambda look, part: there(look, part) and (look, part) != ("ram", "tick-row")), ["ram, tick-row: it is not drawn, and the list does not say so"])
-        self.assertEqual(faults({**LIST, "ram": [n for n in LIST["ram"] if n != "menu"]}, there), ["ram, menu: it is not drawn, and the list does not say so"])
+        self.assertEqual(faults({**LIST, "ram": [n for n in LIST["ram"] if n != "menu"]}, there), ["ram, menu: it went out of the list, so it goes out of BEGAN too: else it could come back with nobody asked", "ram, menu: it is not drawn, and the list does not say so"])
 
     def test_no_old_part_was_left_out_here(self):
         self.assertEqual(set(PARTS) - OLD, {n for names, _ in BEGAN.values() for n in names if n[0] != "*"})

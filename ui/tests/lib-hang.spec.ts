@@ -235,6 +235,54 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
 });
 
+// what the review of AR-18.1 found: each of these was red before its repair
+test.describe('the review', () => {
+  test.use({ viewport: { width: 700, height: 500 } });
+  const TIP = '<button type="button" id="b" popovertarget="BOX" aria-labelledby="t">x</button><div data-part="tooltip" id="t" popover="manual">More actions</div>';
+  test('a long level below under a menu with little room: all of it is in the window, and its last item too', async ({ page }) => {
+    await open(page, `<div style="padding-top: 300px">${bare('menu').replace('value="mail">Email</button>', `value="mail">Email</button>${Array.from({ length: 12 }, (_, i) => `<button type="button" data-el="item">More ${i}</button>`).join('')}`)}</div>`);
+    await page.locator('[data-el="opener"]').click(); await page.keyboard.press('s'); await page.keyboard.press('ArrowRight'); await inside(page, '#send-to');
+    await page.keyboard.press('End'); expect(await at(page)).toBe('More 11'); expect(await page.evaluate(() => (window as any).root.activeElement.getBoundingClientRect().bottom)).toBeLessThan(500);
+  });
+  for (const [box, html] of [['m', '<div data-part="menu" id="m" popover><button type="button" data-el="item">One</button></div>'], ['p', '<div data-part="popover" id="p" popover aria-label="Box"><button type="button">One</button></div>']]) test(`a tooltip on the button of a ${box === 'm' ? 'menu' : 'popover'}: no error when the focus comes back, and each word that comes also goes`, async ({ page }) => {
+    await open(page, TIP.replace('BOX', box) + html);
+    await page.keyboard.press('Tab'); await expect(page.locator('#t')).toBeVisible(); await page.keyboard.press('Enter'); await drawn(page); await expect(page.locator(`#${box}`)).toBeVisible(); await expect(page.locator('#t')).not.toBeVisible();
+    if (box === 'p') await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape'); await drawnAfter(page, 50); await expect(page.locator(`#${box}`)).not.toBeVisible(); await expect(page.locator('#t'), 'the focus is on the button again').toBeVisible();
+    await page.keyboard.press('Escape'); await drawnAfter(page, 50); const all = (await told(page)).filter(e => e.of === 't').map(e => e.open); expect(all).toEqual([true, false, true, false]);
+  });
+  test('the words of a control that goes away while the mouse rests on it: no error', async ({ page }) => {
+    await open(page, TIP.replace('BOX', 'x')); await page.locator('#b').hover(); await page.evaluate(() => (window as any).one('#t').remove()); await page.waitForTimeout(700);
+  });
+  for (const [what, html] of [['a menu', '<div data-part="menu" id="m" popover><button type="button" data-el="item">One</button></div>'], ['a second box', '<div data-part="popover" id="m" popover aria-label="Second"><button type="button">One</button></div>']]) test(`${what} from a button in a box, that does not stand in that box: both are open, one Escape closes one`, async ({ page }) => {
+    await open(page, `<button type="button" id="b" popovertarget="p">Open</button><div data-part="popover" id="p" popover aria-label="Box"><button type="button" id="in" popovertarget="m">More</button></div>${html}`);
+    await page.locator('#b').click(); await page.locator('#in').click(); await drawnAfter(page, 50); expect([await isOpen(page, 'p'), await isOpen(page, 'm')]).toEqual([true, true]);
+    if (what === 'a second box') { await page.keyboard.press('Tab'); await drawnAfter(page, 50); }
+    expect(await at(page)).toBe('One'); expect([await isOpen(page, 'p'), await isOpen(page, 'm')]).toEqual([true, true]);
+    await page.keyboard.press('Escape'); await drawnAfter(page, 50); expect([await isOpen(page, 'p'), await isOpen(page, 'm')]).toEqual([true, false]); expect(await at(page)).toBe('More');
+  });
+  test('the page moves the button with no scroll: the box goes along', async ({ page }) => {
+    await open(page, `<div id="top"></div>${PIN('').replace('position: absolute; ', '')}`); await page.locator('#b').click(); await drawn(page);
+    await page.evaluate(() => { (window as any).one('#top').style.height = '100px'; }); await drawnAfter(page, 50); const [box, b] = await boxes(page, '#p', '#b'); expect(Math.round(b.top)).toBe(100); expect(Math.round(box.top - b.bottom)).toBe(4);
+  });
+  test('a menu whose button has its name from a tooltip has that name', async ({ page }) => {
+    await open(page, `${TIP.replace('BOX', 'm')}<div data-part="menu" id="m" popover><button type="button" data-el="item">One</button></div>`); await page.locator('#b').click(); await expect(page.getByRole('menu', { name: 'More actions' })).toBeVisible();
+  });
+  test('a button that stands out of a box which does not hold it is in view', async ({ page }) => {
+    await open(page, `<div style="position: relative"><div style="width: 50px; height: 20px; overflow: hidden">${PIN('left: 200px; top: 100px')}</div></div>`); await page.locator('#b').click(); await drawnAfter(page, 150); expect(await isOpen(page, 'p')).toBe(true); await inside(page, '#p');
+  });
+  test('the app takes the open box away: its button says so. It draws the button again: the box stays, at the new one', async ({ page }) => {
+    await open(page, PIN('left: 300px; top: 200px')); await page.locator('#b').click(); await drawn(page);
+    await page.evaluate(() => { const b = (window as any).one('#b'), n = b.cloneNode(true); n.style.left = '100px'; n.removeAttribute('aria-expanded'); b.replaceWith(n); }); await drawnAfter(page, 50);
+    expect(await isOpen(page, 'p')).toBe(true); const [box, b] = await boxes(page, '#p', '#b'); expect(Math.round(box.left)).toBe(Math.round(b.left)); await expect(page.locator('#b')).toHaveAttribute('aria-expanded', 'true');
+    await page.evaluate(() => (window as any).one('#p').remove()); await drawnAfter(page, 50); await expect(page.locator('#b')).toHaveAttribute('aria-expanded', 'false');
+  });
+  test('a key that is held opens the menu and chooses nothing', async ({ page }) => {
+    await open(page, bare('menu')); await page.locator('[data-el="opener"]').focus(); for (let i = 0; i < 5; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+    await expect(page.locator('#actions')).toBeVisible(); expect((await told(page)).filter(e => e.value)).toEqual([]);
+  });
+});
+
 test('menu, from right to left: the level below opens at the left, and the arrows turn', async ({ page }) => {
   await page.setViewportSize({ width: 700, height: 500 }); await open(page, bare('menu'), { dir: 'rtl' });
   await page.locator('[data-el="opener"]').click(); await page.keyboard.press('s'); await page.keyboard.press('ArrowRight'); await expect(page.locator('#send-to')).not.toBeVisible();

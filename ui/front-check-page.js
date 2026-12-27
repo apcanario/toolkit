@@ -297,7 +297,7 @@ function fits(limit, where) {
   return out;
 }
 /** The least size of a target: 44 px for a finger; in the dense size 24, for a mouse (WCAG 2.2, 2.5.8). */
-const leastOf = el => el.closest('[data-size="dense"]') || host.matches('[data-size="dense"]') ? 24 : 44;
+const leastOf = () => host.dataset.size === 'dense' ? 24 : 44; // the check sets it, and no markup of a look
 /** What a control has as its place: the words of a checkbox are its place too. */
 const placeOf = el => { const label = el.closest('label'); return box(label?.control === el ? label : el); };
 /** A control that is smaller than its least size can have a larger place to tap, drawn by a pseudo element or a label. */

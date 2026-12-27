@@ -3,7 +3,7 @@
   "group": "layout",
   "elements": { "sheet": "a native dialog with an id; it is the part", "heading": "h1 to h3: it names the sheet", "close": "a button, 1 or more", "body": "scrolls" },
   "opener": "any element with data-opens=\"<id>\"",
-  "states": { "closed": ":not([open])", "open": ":modal", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete" },
+  "states": { "closed": ":not([open])", "open": ":modal", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
   "events": { "cancel": "native: Escape and a tap on the scrim; the app can refuse", "close": "native" },
   "sets": ["aria-labelledby", "aria-haspopup on the opener", "closedby"],
   "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside. It still writes one thing outside the sheet: aria-haspopup on the opener",
