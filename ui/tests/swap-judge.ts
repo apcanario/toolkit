@@ -33,7 +33,7 @@ export const MOST = 3;
 const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
 
 /** runner: how much slower than normal this runner is, never under 1. by: what a time is divided by, the same number, but CAP at the most: more than that is not trusted.
-    A time that is under the limit after the correction by CAP is under it with a larger one too, so a runner beyond the cap is still judged, and more strictly than a normal one. */
+    A time that is under the limit after the correction by CAP is under it with a larger one too, so a runner beyond the cap is still judged, and more strictly than with the full correction. */
 export const correction = (measured: number, normal: number | null = NORMAL) => { const runner = normal ? Math.max(1, measured / normal) : 1; return { runner, by: Math.min(CAP, runner) }; };
 
 /** again: the swaps over the limit after the correction; one of them can be a stall of a shared

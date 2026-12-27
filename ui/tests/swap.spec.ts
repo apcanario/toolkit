@@ -107,9 +107,10 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
     return out;
   }, LOOKS);
   const work = (before + await runner()) / 2, { runner: slower, by } = correction(work, browserName === 'chromium' ? NORMAL : null), middle = LOOKS.map(look => [look, Math.round([...times[look]].sort((a, b) => a - b)[1] / by)] as const);
-  console.log(`swap with the ${seen} in view, the middle of three; the runner ${slower.toFixed(2)}x slower, fixed work ${work.toFixed(1)} ms, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`);
+  const said = `swap with the ${seen} in view, the middle of three; the runner ${slower.toFixed(2)}x slower, fixed work ${work.toFixed(1)} ms, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`;
+  console.log(said);
   // the limit is asked first of the corrected times: a runner beyond the cap is red only when it matters
-  expect(middle.filter(([, t]) => t >= LIMIT), slower > CAP ? `over the limit, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x` : 'over the limit').toEqual([]);
+  expect(middle.filter(([, t]) => t >= LIMIT), slower > CAP ? `over the limit, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit. ${said}`).toEqual([]);
 });
 
 test('the judge: a slow runner is corrected up to the cap, a stall is forgiven, a slow look and many stalls are not', () => {
