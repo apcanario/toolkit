@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" aria-describedby="rate">Rate</button>
+<div data-part="tooltip" data-el="tooltip" id="rate" popover="manual">The rate of today. <a href="#rates">All rates</a></div>
+
+<script type="module">
+import './lib/tooltip.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
