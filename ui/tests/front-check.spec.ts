@@ -286,6 +286,13 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no sign which row has the open menu', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button[aria-expanded="true"] { background: none; color: inherit; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open']],
   ['no mark of the focus on a button of a row', ['work-table'], [['desk.css', null, '.d-cells.d-cells button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
   ['a second column that never stays', ['work-table'], [['desk.css', null, '.d-cells.d-cells tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
+  ['the ticks and the line for many, for a finger, and dense', ['pick-rows', 'act-on-many'], [], []],
+  ['a tick that looks as one that is off', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input:checked::before { background: none; } .d-cells.d-cells [data-tick] > input:checked::after { display: none; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], []],
+  ['a tick that is too small', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input { width: 30px; height: 30px; }']], []],
+  ['the names go under the ticks with no ground', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells tbody th { background: none; }']], []],
+  ['a line for many that is higher with some ticked', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing:not([data-bare]) { min-height: 60px; }']], []],
+  ['how many in weak letters', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing > .d-sum { color: #777; }']], []],
+  ['no mark of the focus in the line for many', ['act-on-many'], [['desk.css', null, '.d-doing .d-tool.d-tool:focus-visible { outline: none; }']], []],
   ['weak words of nothing here', ['nothing-here'], [['desk.css', null, '.d-why { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
@@ -401,14 +408,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 57 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 59 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 57]);
+  expect([said.faults, said.parts.length]).toEqual([[], 59]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

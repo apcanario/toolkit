@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<style>th, td { padding: 8px 12px; background: Canvas; } [data-tick] input { width: 24px; height: 24px; } [data-part="act-on-many"] { min-height: 44px; gap: 8px; }</style>
+
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Open invoices</caption>
+<thead><tr><td data-tick></td><th scope="col">Customer</th><th scope="col" data-number>Price</th></tr></thead>
+<tbody>
+<tr><td data-tick><input type="checkbox" value="1042" aria-label="Tick"></td><th scope="row">Mill Bakery</th><td data-number>240</td></tr>
+<tr><td data-tick><input type="checkbox" value="1041" aria-label="Tick"></td><th scope="row">Harbour School</th><td data-number>75</td></tr>
+<tr><td data-tick><input type="checkbox" value="1039" aria-label="Tick"></td><th scope="row">North Garage</th><td data-number>1180</td></tr>
+<tr><td data-tick><input type="checkbox" value="1036" aria-label="Tick"></td><th scope="row">Old Mill Press</th><td data-number>310</td></tr>
+</tbody>
+</table>
+</div>
+<button type="button">Delete</button>
+
+<script type="module">
+import './lib/table.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

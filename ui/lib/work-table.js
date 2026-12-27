@@ -18,7 +18,8 @@ const actsOf = el => rowsOf(el).map(row => row.querySelector(ACT)).filter(act =>
 const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(el, { stop: null, at: 0, of: null, shut: null }); return worlds.get(el); };
 /** The part whose rows have the focus, on a button or in their menu. There is one focus, so there is one. */
 let holder = null;
-const nowhere = root => { const at = root.activeElement, out = document.activeElement; return (!at || at === document.body) && (root.nodeType === 9 || !out || out === document.body); };
+/** Nothing in this root has the focus, and nothing outside of it. */
+export const nowhere = root => { const at = root.activeElement, out = document.activeElement; return (!at || at === document.body) && (root.nodeType === 9 || !out || out === document.body); };
 
 /** One stop of the Tab key for all rows. Its row is gone: the row with the same value, for the app drew it again, or the one that has its place now. */
 function rove(el) {
@@ -51,20 +52,21 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  if (!lost && !(held && !isSeen(at))) return;
+  // a tick is of pick-rows, which gives the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('[data-tick]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
 
 const seen = new WeakSet(), waits = new Set();
 let sizes, frame = 0;
-/** How wide the first column is, and how much stays: a second column stays only where the rest has room, and nothing that has the focus lies under what stays. */
+/** How wide the first column is, with the ticks before it when there are some, and how much stays: a second column stays only where the rest has room, and nothing that has the focus lies under what stays. */
 function measure(el) {
-  const box = named(el, 'table'), grid = named(el, 'grid'), heads = grid?.tHead?.rows[0]?.cells, tell = (name, px) => { const v = `${px}px`; if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v); };
-  if (!heads?.length || !box.clientWidth) return;
-  const wide = one => one?.getBoundingClientRect().width ?? 0, first = wide(heads[0]), second = el.dataset.fixed === '2' ? wide(heads[1]) : 0, end = wide([...heads].find(th => th.hasAttribute('data-act'))), high = grid.tHead.offsetHeight, two = second > 0 && first + second + end <= box.clientWidth * MOST;
+  const box = named(el, 'table'), grid = named(el, 'grid'), heads = [...grid?.tHead?.rows[0]?.cells ?? []], tell = (name, px) => { const v = `${px}px`; if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v); };
+  if (!heads.length || !box.clientWidth) return;
+  const wide = one => one?.getBoundingClientRect().width ?? 0, tick = heads[0].hasAttribute('data-tick') ? wide(heads.shift()) : 0, first = tick + wide(heads[0]), second = el.dataset.fixed === '2' ? wide(heads[1]) : 0, end = wide(heads.find(th => th.hasAttribute('data-act'))), high = grid.tHead.offsetHeight, two = second > 0 && first + second + end <= box.clientWidth * MOST;
   put(el, 'data-two', two);
-  tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high);
+  tell('--held-tick', tick); tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high);
 }
 function watch(el) {
   // in the next frame: a new size inside this answer would be a second one, and the browser says so as an error
@@ -74,7 +76,7 @@ function watch(el) {
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) measure(one); waits.clear(); });
   });
   const heads = named(el, 'grid')?.tHead?.rows[0]?.cells ?? [];
-  for (const one of [named(el, 'table'), heads[0], heads[1], heads[heads.length - 1]]) if (one && !seen.has(one)) { seen.add(one); sizes.observe(one); }
+  for (const one of [named(el, 'table'), heads[0], heads[1], heads[2], heads[heads.length - 1]]) if (one && !seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
 define(PART, {
@@ -88,8 +90,9 @@ define(PART, {
       if (!el) return;
       // a browser leaves what is in view in part where it is, half under a column that stays. Only by key: under a mouse that presses nothing moves
       if (e.target.closest('table') && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      const w = worldOf(el);
-      if (act && act !== w.stop && !isControlled(el)) { if (w.stop) set(w.stop, 'tabindex', -1); set(act, 'tabindex', 0); w.stop = act; w.at = actsOf(el).indexOf(act); }
+      // from the tick of a row Tab goes to the button of the same row
+      const w = worldOf(el), next = act ?? e.target.closest('[data-tick]')?.parentElement.querySelector(ACT);
+      if (next && !next.disabled && next !== w.stop && !isControlled(el)) { if (w.stop) set(w.stop, 'tabindex', -1); set(next, 'tabindex', 0); w.stop = next; w.at = actsOf(el).indexOf(next); }
     },
     // the focus goes nowhere: a person let go, or the app took the row. The rows are looked at in this task, so in the next one it was a person, and a row that goes later does not call the focus back
     focusout(e, root) { if (!e.relatedTarget && partOf(e, PART) === holder) setTimeout(() => { if (nowhere(root)) holder = null; }); },

@@ -1,0 +1,10 @@
+<style>#bar { padding: 8px; background: #101014; color: #fff; }</style>
+
+<div id="bar" hidden><button type="button">Delete</button></div>
+<label><input type="checkbox"> The gate</label>
+<label><input type="checkbox"> The mill</label>
+
+<script type="module">
+const bar = document.getElementById('bar');
+document.addEventListener('change', () => { bar.hidden = !document.querySelector('input:checked'); });
+</script>
