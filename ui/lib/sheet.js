@@ -29,15 +29,21 @@ const listens = () => {};
 export function begin(el, opener) {
   if (!opener) return;
   used.set(el, opener);
-  if (el.getRootNode().activeElement !== opener) opener.focus({ preventScroll: true });
+  const root = el.getRootNode(), at = openerOf(el, root);
+  if (root.activeElement !== at) at?.focus({ preventScroll: true });
 }
-/** The focus goes back: to the opener that a person used, or another one; when none can take it, into the dialog that is on top now. What cannot be reached takes no focus, so the first one that has it is right. */
+/** The focus goes back: to the opener that a person used, or the button of the closed menu that it stands in, or another opener; when none can take it, into the dialog that is on top now, or into a panel that is open beside the page. What cannot be reached takes no focus, so the first one that has it is right. */
 export function back(el, root) {
   const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
-  if (![openerOf(el, root), ...openersOf(el, root)].some(takes)) all(root, `dialog${MODAL}`).filter(other => other !== el).some(under => takes(stopsIn(under)[0]));
+  const opener = openerOf(el, root), menu = opener?.closest('[popover]'), others = selector => all(root, selector).filter(other => other !== el);
+  if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
+  others(`dialog${MODAL}`).some(under => takes(stopsIn(under)[0])) || others('dialog[open]').some(panel => takes(named(panel, 'heading')) || takes(stopsIn(panel)[0]));
 }
 
-/** What a native dialog does as a part. open(el, opener): how it opens, and where the focus goes. close(el, value): how it closes. again(el, opener): it is open, and an opener is pressed. `tells`: each way in and out sends partchange, {open, item: the opener}, and the app can refuse, and a tap on the scrim closes with closedby="any" alone; without it only a part with data-controlled sends. */
+/** The app may have drawn it again in its listener: then it is the new one with this id. */
+export const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getElementById(el.id) || null;
+
+/** What a native dialog does as a part. open(el, opener): how it opens, and where the focus goes. close(el, value): how it closes. again(el, opener, e): it is open, and an opener is pressed. `tells`: each way in and out sends partchange, {open, item: the opener}, and the app can refuse, and a tap on the scrim closes with closedby="any" alone; without it only a part with data-controlled sends. */
 export function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
   const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
   const leave = (el, value) => { if (may(el, { open: false })) close(el, value); };
@@ -62,8 +68,8 @@ export function modal(name, { open = el => el.showModal(), close = (el, value) =
         if (down && onScrim(e, name)) return ask(e.target);
         const opener = e.target.closest?.('[data-opens]'), el = opener && root.getElementById(opener.dataset.opens);
         if (el?.dataset.part === name) {
-          if (el.open) again?.(el, opener);
-          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { used.set(el, opener); open(el, opener); }
+          if (el.open) again?.(el, opener, e);
+          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { const now = drawnAgain(el, root); if (now) { used.set(now, opener); open(now, opener); } }
         }
         // a toast in the sheet has a close button of its own
         const button = e.target.closest?.('[data-el="close"]'), own = button?.closest('dialog[data-part], [data-part="toast"]');

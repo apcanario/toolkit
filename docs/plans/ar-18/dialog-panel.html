@@ -465,7 +465,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-ways { gap: 14px; } :host([data-size="dense"]) .d-way > .d-tell { line-height: 18px; } :host([data-size="dense"]) .d-what { line-height: 18px; } :host([data-size="dense"]) .d-wait:not([data-area]) > .d-tell { line-height: 18px; } :host([data-size="dense"]) .d-way { gap: 5px 12px; } :host([data-size="dense"]) .d-fill { height: 8px; } :host([data-size="dense"]) .d-wait { gap: 8px; } :host([data-size="dense"]) .d-beat { --s: 6px; } :host([data-size="dense"]) .d-wait[data-area] { padding-block: 12px; } :host([data-size="dense"]) .d-wait[data-area] > .d-beat { --s: 12px; }
 :host([data-size="dense"]) .d-leaf { padding: 0 9px; } :host([data-size="dense"]) .d-leaves { margin-inline-start: -9px; } :host([data-size="dense"]) .d-leaf[aria-selected="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-view { padding: 10px 0; }
 :host([data-size="dense"]) .d-turns { padding: 2px 0; } :host([data-size="dense"]) .d-turn:first-child { margin-inline-start: -10px; padding-inline-start: 10px; } :host([data-size="dense"]) .d-place { line-height: 24px; } :host([data-size="dense"]) .d-turn::before { width: 7px; height: 12px; } :host([data-size="dense"]) .d-num { min-width: 34px; } :host([data-size="dense"]) .d-left { width: 34px; } :host([data-size="dense"]) .d-num[aria-current]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-to-page { width: 48px; }
-:host([data-size="dense"]) :is(.d-ask, .d-beside) { --pad: 14px; } :host([data-size="dense"]) .d-title { padding-block: 8px; } :host([data-size="dense"]) .d-x { width: 40px; min-height: 40px; } :host([data-size="dense"]) .d-x::before { width: 12px; height: 12px; } :host([data-size="dense"]) .d-said { gap: 10px; } :host([data-size="dense"]) .d-ends > .btn { min-height: 38px; padding-block: 4px; } :host([data-size="dense"]) .d-row { min-height: 32px; padding-block: 3px; }
+:host([data-size="dense"]) .d-ask { --pad: 14px; } :host([data-size="dense"]) .d-beside { --pad: 14px; } :host([data-size="dense"]) .d-title { padding-block: 8px; } :host([data-size="dense"]) .d-x { width: 40px; min-height: 40px; } :host([data-size="dense"]) .d-x::before { width: 12px; height: 12px; } :host([data-size="dense"]) .d-said { gap: 10px; } :host([data-size="dense"]) .d-ends > .btn { min-height: 38px; padding-block: 4px; } :host([data-size="dense"]) .d-row { min-height: 32px; padding-block: 3px; }
 @media (prefers-reduced-motion: reduce) { .d-box, .d-ask, .d-ask::backdrop { transition: none; } }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); }
 .root > .d-both { min-height: 100vh; height: auto; } .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 24px; font: var(--w-text) var(--t-row)/1.4 var(--sans); } .page p { margin: 0; min-height: 1.4em; }
@@ -716,15 +716,21 @@ const listens = () => {};
 function begin(el, opener) {
   if (!opener) return;
   used.set(el, opener);
-  if (el.getRootNode().activeElement !== opener) opener.focus({ preventScroll: true });
+  const root = el.getRootNode(), at = openerOf(el, root);
+  if (root.activeElement !== at) at?.focus({ preventScroll: true });
 }
-/** The focus goes back: to the opener that a person used, or another one; when none can take it, into the dialog that is on top now. What cannot be reached takes no focus, so the first one that has it is right. */
+/** The focus goes back: to the opener that a person used, or the button of the closed menu that it stands in, or another opener; when none can take it, into the dialog that is on top now, or into a panel that is open beside the page. What cannot be reached takes no focus, so the first one that has it is right. */
 function back(el, root) {
   const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
-  if (![openerOf(el, root), ...openersOf(el, root)].some(takes)) all(root, `dialog${MODAL}`).filter(other => other !== el).some(under => takes(stopsIn(under)[0]));
+  const opener = openerOf(el, root), menu = opener?.closest('[popover]'), others = selector => all(root, selector).filter(other => other !== el);
+  if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
+  others(`dialog${MODAL}`).some(under => takes(stopsIn(under)[0])) || others('dialog[open]').some(panel => takes(named(panel, 'heading')) || takes(stopsIn(panel)[0]));
 }
 
-/** What a native dialog does as a part. open(el, opener): how it opens, and where the focus goes. close(el, value): how it closes. again(el, opener): it is open, and an opener is pressed. `tells`: each way in and out sends partchange, {open, item: the opener}, and the app can refuse, and a tap on the scrim closes with closedby="any" alone; without it only a part with data-controlled sends. */
+/** The app may have drawn it again in its listener: then it is the new one with this id. */
+const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getElementById(el.id) || null;
+
+/** What a native dialog does as a part. open(el, opener): how it opens, and where the focus goes. close(el, value): how it closes. again(el, opener, e): it is open, and an opener is pressed. `tells`: each way in and out sends partchange, {open, item: the opener}, and the app can refuse, and a tap on the scrim closes with closedby="any" alone; without it only a part with data-controlled sends. */
 function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
   const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
   const leave = (el, value) => { if (may(el, { open: false })) close(el, value); };
@@ -749,8 +755,8 @@ function modal(name, { open = el => el.showModal(), close = (el, value) => el.cl
         if (down && onScrim(e, name)) return ask(e.target);
         const opener = e.target.closest?.('[data-opens]'), el = opener && root.getElementById(opener.dataset.opens);
         if (el?.dataset.part === name) {
-          if (el.open) again?.(el, opener);
-          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { used.set(el, opener); open(el, opener); }
+          if (el.open) again?.(el, opener, e);
+          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { const now = drawnAgain(el, root); if (now) { used.set(now, opener); open(now, opener); } }
         }
         // a toast in the sheet has a close button of its own
         const button = e.target.closest?.('[data-el="close"]'), own = button?.closest('dialog[data-part], [data-part="toast"]');
@@ -776,7 +782,7 @@ function modal(name, { open = el => el.showModal(), close = (el, value) => el.cl
 }
 
 define('sheet', modal('sheet'));
-return { stopsIn, isModal, used, openerOf, openersOf, begin, back, modal };
+return { stopsIn, isModal, used, openerOf, openersOf, begin, back, drawnAgain, modal };
 })();
 const $dialog = (() => {
 // Dialog: a box in the middle that stops the rest of the app until a person answers or closes it. Its name and its buttons stay in view, and what is between them scrolls.
@@ -788,7 +794,7 @@ const { begin, modal, stopsIn } = $sheet;
 
 const PART = 'dialog', TYPED = 'input:not([type="button"], [type="submit"], [type="reset"], [type="hidden"]), select, textarea, [contenteditable]';
 const isQuestion = el => el.getAttribute('role') === 'alertdialog';
-const ours = new WeakSet(), stops = new WeakSet(); // the dialogs whose `closedby` is of this file; the bodies that it made a stop for the keyboard
+const ours = new WeakSet(), stops = new WeakMap(); // the dialogs whose `closedby` is of this file; the bodies that it made a stop for the keyboard -> what it wrote there
 
 /** A click beside it closes it only when nothing is lost by that: no question, and no field in it. What the app wrote stays. */
 function soften(el) {
@@ -799,8 +805,16 @@ function soften(el) {
 function reach(body) {
   const el = body.closest(`[data-part="${PART}"]`), more = body.scrollHeight > body.clientHeight + 1;
   if (!body.clientHeight || !el || isControlled(el)) return;
-  if (more && !body.hasAttribute('tabindex')) { stops.add(body); set(body, 'tabindex', 0); give(body, 'role', 'region'); if (el.hasAttribute('aria-labelledby')) give(body, 'aria-labelledby', el.getAttribute('aria-labelledby')); }
-  else if (!more && stops.delete(body)) for (const name of ['tabindex', 'role', 'aria-labelledby']) body.removeAttribute(name);
+  if (more && !body.hasAttribute('tabindex')) {
+    const title = body.hasAttribute('aria-label') ? null : el.getAttribute('aria-labelledby'), wants = Object.entries({ tabindex: 0, role: 'region', 'aria-labelledby': title }).filter(([name, value]) => value !== null && !body.hasAttribute(name));
+    stops.set(body, wants.map(([name]) => name));
+    for (const [name, value] of wants) set(body, name, value);
+  } else if (!more && stops.has(body)) {
+    const held = body.getRootNode().activeElement === body;
+    for (const name of stops.get(body)) body.removeAttribute(name);
+    stops.delete(body);
+    if (held) first(el)?.focus();
+  }
 }
 const sizes = new ResizeObserver(list => { for (const { target } of list) if (target.isConnected) reach(target); });
 
@@ -846,11 +860,13 @@ const $side_panel = (() => {
 // The W3C has no pattern for a panel that leaves the page in use. Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ for the focus. The rule: parts/side-panel.json.
 //   import './side-panel.js'; import { mount } from './core.js'; mount(document);
 const { all, define, give, isControlled, named, partOf, send, set } = $core;
-const { back, begin, isModal, modal, openerOf, openersOf, stopsIn } = $sheet;
+const { back, begin, drawnAgain, isModal, modal, openerOf, openersOf, stopsIn } = $sheet;
 
 const PART = 'side-panel', PANEL = `[data-part="${PART}"]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
 const quiet = new WeakMap(); // a panel that changes its place -> how many `close` the browser still sends, and nobody closed it
+// a native box that is open: Escape is for it, also with the focus at its button
+const BOX = CSS.supports('selector(:popover-open)') ? ':is([popover=""], [popover="auto"]):popover-open' : 'no-box';
 const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
 /** Which opener is it open for? One of a list says so, and the others do not. */
 const tell = (el, root) => { const list = openersOf(el, root), at = openerOf(el, root) ?? (list.length === 1 ? list[0] : null); for (const opener of list) set(opener, 'aria-expanded', el.open && opener === at); };
@@ -868,6 +884,9 @@ function place(el) {
 }
 /** It is open and has to stand in the other place: a window that gets wider, a tablet that is turned. What was typed, how far it was scrolled and the focus stay. */
 function turn(el, root) {
+  if (!el.open || isControlled(el) || isModal(el) !== isSide(el)) return;
+  // a dialog is over it: opened anew the panel would lie over that one. It turns when the dialog is closed
+  if ([...new Set([root, document])].some(one => all(one, 'dialog[open]').some(other => other !== el && isModal(other)))) return;
   const at = root.activeElement, body = named(el, 'body'), top = body?.scrollTop;
   quiet.set(el, (quiet.get(el) ?? 0) + 1);
   el.close();
@@ -897,16 +916,21 @@ function hide(el, value) {
 const kind = modal(PART, {
   open: show, close: hide, tells: true,
   // the page is in use, so its openers are too: the same one closes it, and another one takes it over
-  again(el, opener) { if (openerOf(el, el.getRootNode()) === opener) { if (send(el, { open: false })) hide(el); } else if (send(el, { open: true, item: opener })) show(el, opener); },
+  again(el, opener, e) {
+    const root = el.getRootNode();
+    if (openerOf(el, root) !== opener) { if (send(el, { open: true, item: opener })) { const now = drawnAgain(el, root); if (now) show(now, opener); } }
+    // the second press of a double click is no wish to close it
+    else if (!(e.detail > 1) && send(el, { open: false })) hide(el);
+  },
 });
 define(PART, {
   ...kind,
   sync(el, root) {
     const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
-    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, PANEL)) if (one.dataset.side === media && one.open && !isControlled(one) && isModal(one) === isSide(one)) turn(one, root); }); }
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, PANEL)) if (one.dataset.side === media) turn(one, root); }); }
     closes(el);
     kind.sync(el, root);
-    if (el.open && isModal(el) === isSide(el)) turn(el, root);
+    turn(el, root);
     tell(el, root);
   },
   // an opener that came after the panel
@@ -917,13 +941,14 @@ define(PART, {
       kind.on.keydown(e, root);
       // beside the page Escape is for the panel only while the focus is in it, and in no box over it
       const el = partOf(e, PART);
-      if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !el?.open || isModal(el) || e.target.closest('dialog, [popover]') !== el) return;
+      if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !el?.open || isModal(el) || e.target.closest('dialog, [popover]') !== el || el.querySelector(BOX)) return;
       e.preventDefault();
       kind.leave(el);
     },
     close(e, root) {
       const el = e.target;
-      if (el.dataset?.part !== PART) return;
+      // what was over a panel is closed: a panel that waited to change its place does it now
+      if (el.dataset?.part !== PART) { if (el.matches?.('dialog')) for (const one of all(root, PANEL)) turn(one, root); return; }
       const left = quiet.get(el);
       if (left) { quiet.set(el, left - 1); e.stopImmediatePropagation(); return; }
       if (!isControlled(el)) tell(el, root);

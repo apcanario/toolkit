@@ -56,8 +56,23 @@ test('Escape is not for the panel while a menu in it is open; and the app can sa
   await page.evaluate(() => { (window as any).no = (d: any) => !d.open; }); await told(page); await escape(page); await page.locator('#x').click(); await page.locator('#one').click(); expect(await opened(page)).toBe('p'); expect(await told(page)).toEqual(Array(3).fill({ of: 'p', open: false }));
   await page.evaluate(() => { (window as any).no = (d: any) => d.open; }); await page.locator('#two').click(); expect(await says(page), 'another row is refused').toBe('true,false,false'); await page.locator('#x').focus(); await escape(page); await page.locator('#two').click(); expect(await opened(page)).toBe('');
 });
+test('the window gets narrower or wider while a question is over the panel: the question stays on top, and the focus goes back two times', async ({ page }) => {
+  for (const shadow of [false, true]) for (const [from, to, before, after] of [[1024, 600, 'p', 'p over'], [600, 1024, 'p over', 'p']] as const) {
+    await wide(page, from); await open(page, panel(), { shadow, css: CSS }); await page.locator('#two').click(); await page.locator('#drop').click(); await wide(page, to); await page.evaluate(() => (window as any).sync((window as any).one('#p'))); expect([await opened(page), await on(page)]).toEqual([`${before},ask over`, 'keep']);
+    await escape(page); expect([await opened(page), await on(page)], `${from} to ${to}, the first Escape`).toEqual([after, 'drop']); await escape(page); expect([await opened(page), await on(page)], 'the second').toEqual(['', 'two']);
+  }
+  await wide(page, 1024); await open(page, `${panel('', '')}`.replace('It goes.', '<button type="button" data-opens="top" id="more">More</button>') + '<dialog data-part="dialog" id="top" aria-label="Top"><button type="button" id="in">In</button></dialog>', { css: CSS });
+  for (const id of ['two', 'drop', 'more']) await page.locator(`#${id}`).click(); await wide(page, 600); for (const want of [['p,ask over', 'more'], ['p over', 'drop'], ['', 'two']]) { await escape(page); expect([await opened(page), await on(page)], 'two over it').toEqual(want); }
+});
+test('the app draws the panel again when it hears of a row: the new one opens, with the focus in it', async ({ page }) => {
+  await open(page, panel(), { css: CSS, app: `one('#frame').addEventListener('partchange', e => { if (e.detail.open) one('#p').outerHTML = one('#p').outerHTML.replace(/Mill Bakery|Row [a-z]+/, 'Row ' + e.detail.item.id); });` });
+  for (const id of ['one', 'three']) { await page.locator(`#${id}`).click(); await drawn(page); expect([await opened(page), await on(page)], id).toEqual(['p', 'name']); await expect(page.locator('#name')).toHaveText(`Row ${id}`); } await escape(page); expect([await opened(page), await on(page)]).toEqual(['', 'three']);
+});
+test('two quick presses on a row open the panel, and do not close it', async ({ page }) => {
+  await open(page, panel(), { css: CSS }); await page.locator('#two').dblclick(); expect(await opened(page)).toBe('p');
+});
 test('a native box in it that the library does not know: its Escape is its own', async ({ page }) => {
-  await open(page, panel('', '<button type="button" id="more" popovertarget="m">More</button><div id="m" popover><button type="button" id="in">In</button></div>'), { css: CSS }); await page.locator('#one').click(); await page.locator('#more').click(); await page.locator('#in').focus(); await escape(page); expect(await opened(page)).toBe('p'); await expect(page.locator('#m')).toBeHidden(); await escape(page); expect(await opened(page)).toBe('');
+  await open(page, panel('', '<button type="button" id="more" popovertarget="m">More</button><div id="m" popover><button type="button" id="in">In</button></div>'), { css: CSS }); await page.locator('#one').click(); await page.locator('#more').click(); await escape(page); expect(await opened(page), 'the focus is at its button').toBe('p'); await expect(page.locator('#m')).toBeHidden(); await escape(page); expect(await opened(page)).toBe('');
 });
 test('in a frame with a height of its own, under a bar, from right to left, and a low window: whole, and its end can be reached', async ({ page }) => {
   await open(page, panel('', '<p style="height: 3000px">Words</p>'), { css: `${CSS} #frame { height: 400px } #page { overflow: auto }`, dir: 'rtl' }); await page.locator('#one').click(); let r = (await page.locator('#p').boundingBox())!; expect([r.x, r.y, r.width, r.height]).toEqual([0, 0, 360, 400]); await expect(page.locator('#drop')).toBeInViewport({ ratio: .98 });

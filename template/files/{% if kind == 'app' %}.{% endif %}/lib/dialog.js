@@ -7,7 +7,7 @@ import { begin, modal, stopsIn } from './sheet.js';
 
 const PART = 'dialog', TYPED = 'input:not([type="button"], [type="submit"], [type="reset"], [type="hidden"]), select, textarea, [contenteditable]';
 const isQuestion = el => el.getAttribute('role') === 'alertdialog';
-const ours = new WeakSet(), stops = new WeakSet(); // the dialogs whose `closedby` is of this file; the bodies that it made a stop for the keyboard
+const ours = new WeakSet(), stops = new WeakMap(); // the dialogs whose `closedby` is of this file; the bodies that it made a stop for the keyboard -> what it wrote there
 
 /** A click beside it closes it only when nothing is lost by that: no question, and no field in it. What the app wrote stays. */
 function soften(el) {
@@ -18,8 +18,16 @@ function soften(el) {
 function reach(body) {
   const el = body.closest(`[data-part="${PART}"]`), more = body.scrollHeight > body.clientHeight + 1;
   if (!body.clientHeight || !el || isControlled(el)) return;
-  if (more && !body.hasAttribute('tabindex')) { stops.add(body); set(body, 'tabindex', 0); give(body, 'role', 'region'); if (el.hasAttribute('aria-labelledby')) give(body, 'aria-labelledby', el.getAttribute('aria-labelledby')); }
-  else if (!more && stops.delete(body)) for (const name of ['tabindex', 'role', 'aria-labelledby']) body.removeAttribute(name);
+  if (more && !body.hasAttribute('tabindex')) {
+    const title = body.hasAttribute('aria-label') ? null : el.getAttribute('aria-labelledby'), wants = Object.entries({ tabindex: 0, role: 'region', 'aria-labelledby': title }).filter(([name, value]) => value !== null && !body.hasAttribute(name));
+    stops.set(body, wants.map(([name]) => name));
+    for (const [name, value] of wants) set(body, name, value);
+  } else if (!more && stops.has(body)) {
+    const held = body.getRootNode().activeElement === body;
+    for (const name of stops.get(body)) body.removeAttribute(name);
+    stops.delete(body);
+    if (held) first(el)?.focus();
+  }
 }
 const sizes = new ResizeObserver(list => { for (const { target } of list) if (target.isConnected) reach(target); });
 

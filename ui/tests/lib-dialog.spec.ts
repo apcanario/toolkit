@@ -58,6 +58,17 @@ test('a body that scrolls can be read by key, and is no stop when it does not sc
   await expect(page.getByRole('region', { name: 'Rules' })).toBeVisible(); await page.keyboard.press('End'); await expect.poll(() => body.evaluate(e => e.scrollTop)).toBeGreaterThan(800); for (const id of ['#d-x', '#done']) await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
   await body.evaluate(e => { e.innerHTML = '<p>Short</p>'; }); await drawn(page); await expect(body).not.toHaveAttribute('tabindex'); await expect(body).not.toHaveAttribute('role'); await body.evaluate(e => { e.querySelector('p')!.style.height = '1500px'; }); await expect(body, 'and again').toHaveAttribute('tabindex', '0');
 });
+test('the body stops to scroll: what the app wrote on it stays, and the focus stays in the dialog', async ({ page }) => {
+  await open(page, `${opener('d')}${dialog('d', 'Rules', TEXT, '<button data-el="close" id="done">Done</button>').replace('data-el="body"', 'data-el="body" role="group" aria-label="All rules"')}`, { css: CSS }); await page.locator('#to-d').click(); expect(await on(page)).toBe('d-body');
+  await page.locator('#d-body').evaluate(e => { e.innerHTML = '<p>Short</p>'; }); await drawn(page); expect(await on(page)).toBe('done'); await expect(page.getByRole('group', { name: 'All rules' })).toBeVisible(); await expect(page.locator('#d-body')).not.toHaveAttribute('tabindex');
+});
+test('the app draws the dialog again when it hears that it opens: the new one opens', async ({ page }) => {
+  await open(page, `<div id="round">${TWO}</div>`, { css: CSS, app: `one('#round').addEventListener('partchange', e => { if (e.detail.open) e.target.outerHTML = e.target.outerHTML; });` }); await page.locator('#to-edit').click(); await drawn(page); expect([await opened(page), await on(page)]).toEqual(['edit', 'name']); await escape(page); expect([await opened(page), await on(page)]).toEqual(['', 'to-edit']);
+});
+test('the opener is in a menu that closes with the press, or stood in a panel beside the page and is gone', async ({ page }) => {
+  await open(page, `<button type="button" id="more" popovertarget="m">More</button><div id="m" popover>${opener('drop')}</div>${TWO.slice(TWO.indexOf('<dialog data-part="dialog" id="drop"'))}`, { css: CSS }); await page.locator('#more').click(); await page.locator('#to-drop').click(); expect(await on(page)).toBe('keep'); await escape(page); expect(await on(page), 'the button of the menu').toBe('more');
+  await open(page, `<div data-el="frame"><div data-el="page">${opener('p')}</div><dialog data-part="side-panel" id="p"><h2 data-el="heading" id="name">P</h2>${opener('drop')}</dialog></div>${TWO.slice(TWO.indexOf('<dialog data-part="dialog" id="drop"'))}`, { css: CSS }); await page.locator('#to-p').click(); await page.locator('#to-drop').click(); await page.locator('#to-drop').evaluate(e => e.remove()); await escape(page); expect(await on(page), 'the panel').toBe('name');
+});
 test('a click beside it closes it when nothing is lost by that: no field, no question', async ({ page }) => {
   const foot = '<button data-el="close">Done</button>';
   for (const [what, html, left] of [['words', dialog('d', 'D', '<p>Words</p>', foot), ''], ['a field', dialog('d', 'D', '<input aria-label="A">', foot), 'd'], ['a question', dialog('d', 'D', '<p>Words</p>', foot, ' role="alertdialog"'), 'd'], ['the app says so', dialog('d', 'D', '<input aria-label="A">', foot, ' closedby="any"'), '']] as const) {

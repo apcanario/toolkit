@@ -33,7 +33,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           const r = (e.closest('label') ?? e).getBoundingClientRect();
           if (e.closest('table')) continue;
           // what is in a closed box has no place, and so has a part that waits for its drawing in this look
-          if (e.closest('[popover]:not(:popover-open)') || cell.hasAttribute('data-board-waits')) continue;
+          if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
           // the value of a combobox: an input that nobody sees
           if (e.matches('[data-el="value"][hidden]')) continue;
           // a tool with no room in the row is in the menu
