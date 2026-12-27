@@ -6,15 +6,15 @@
     "nothing-here": "any element; it is the part. A native section with aria-labelledby, or a div",
     "title": "a native heading of the level that the place has: what is not here",
     "text": "optional: why, or what comes here",
-    "next": "optional: one native button or link, for the step that a person can do now"
+    "offer": "optional: one native button or link, for the step that a person can do now"
   },
   "states": {
     "rest": "",
-    "with no next step": "no next in it: a person can do nothing here",
+    "with no next step": "no offer in it: a person can do nothing here",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
   },
   "order": {
-    "title, text, next": "as one reads"
+    "title, text, offer": "as one reads"
   },
   "events": {},
   "roles": "none of its own. One that comes in answer to a person is heard from a line with role=\"status\" that was in the page before: `waiting` has one, and work-table ties the two",
