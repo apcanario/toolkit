@@ -78,6 +78,9 @@ test('the buttons: all that one sees, and none; by key, in the way of the Tab ke
   await keys(page, 'Escape'); await expect(field(page)).toBeFocused(); await expect(list(page)).toHaveCount(0); await field(page).fill(''); await keys(page, 'ArrowDown', 'Tab', 'Tab', 'Tab'); await expect(page.locator('#ref')).toBeFocused(); await expect(list(page)).toHaveCount(0); await expect(field(page), 'gone from it with nothing').toHaveAttribute('aria-invalid', 'true');
   await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([]);
 });
+test('500 answers: Tab goes from the field to the buttons, and does not stop on the list that scrolls', async ({ page }) => {
+  await open(page, part(NAMES)); await field(page).focus(); await keys(page, 'ArrowDown', 'Tab'); await expect(page.getByRole('button', { name: 'Pick all of these' })).toBeFocused(); await keys(page, 'Shift+Tab'); await expect(field(page)).toBeFocused();
+});
 test('the whole words of one answer pick it, and never take it away; a marked one is not picked by Tab', async ({ page }) => {
   await open(page, `${part(['Évora Press', 'Mill', 'Mill', 'Garden'])}<button type="button" id="after">After</button>`); const leave = () => page.locator('#after').focus();
   await field(page).fill('evora press'); await leave(); expect(await values(page)).toEqual(['c1']); await expect(field(page)).toHaveValue(''); await field(page).fill('Évora press'); await leave(); expect(await values(page), 'again').toEqual(['c1']); await expect(field(page)).toHaveValue(''); await expect(field(page)).not.toHaveAttribute('aria-invalid', 'true');
@@ -89,6 +92,7 @@ test('the whole words of one answer pick it, and never take it away; a marked on
 test('with the mouse: the list stays open for the next one, the focus stays in the field, and a click beside it closes', async ({ page }) => {
   await open(page, `${part(NAMES)}<p style="margin-top: 480px">Beside</p>`); await page.locator('[data-el="open"]').click(); await expect(list(page)).toBeVisible(); await expect(field(page)).toBeFocused();
   for (const n of [0, 2]) await page.getByRole('option').nth(n).click(); expect(await values(page)).toEqual(['c1', 'c3']); await expect(list(page)).toBeVisible(); await expect(field(page)).toBeFocused(); await page.getByRole('option').nth(0).click(); expect(await values(page)).toEqual(['c3']);
+  await page.keyboard.type('mill'); await page.getByRole('option', { name: 'Mill Clinic 4', exact: true }).click(); await page.keyboard.type('north'); await expect(field(page), 'the next letters begin a new search').toHaveValue('north'); await field(page).fill('');
   await page.getByText('Beside').click(); await expect(list(page)).toHaveCount(0); await field(page).click(); await expect(list(page)).toBeVisible(); await page.locator('[data-el="open"]').click(); await expect(list(page)).toHaveCount(0);
 });
 test('its place: as wide as the field, and the list scrolls, so the buttons under it stay in view', async ({ page }) => {
@@ -98,6 +102,7 @@ test('its place: as wide as the field, and the list scrolls, so the buttons unde
 test('one that is off stays as it is; the app can refuse, and so hold a greatest number', async ({ page }) => {
   await open(page, part(['Mill', 'North', 'Press'], { value: 'c2' }).replace('data-value="c2"', 'data-value="c2" aria-disabled="true"')); await field(page).focus(); await keys(page, 'ArrowDown'); expect(await marked(page)).toBe('North'); await keys(page, 'Enter'); expect(await values(page)).toEqual(['c2']);
   await page.evaluate(() => { (window as any).no = (d: any) => d.values?.length > 2; }); await keys(page, 'ArrowDown', 'Enter', 'ArrowDown', 'Enter'); expect(await values(page)).toEqual(['c2', 'c3']);
+  const none = page.getByRole('button', { name: 'Pick none' }); await none.click(); expect(await values(page), 'none but the one that is off').toEqual(['c2']); await expect(none).toHaveAttribute('aria-disabled', 'true'); await keys(page, 'ArrowDown', 'Enter', 'Escape', 'Delete'); expect(await values(page), 'by key too').toEqual(['c2']);
 });
 test('a reset brings the first ones back; the app writes values and calls sync; a value with no answer is taken away; a field that is off sends nothing', async ({ page }) => {
   await open(page, form(part(['Mill', 'North', 'Press'], { value: 'c1\nc2' })), { app: SENT }); await field(page).focus(); await keys(page, 'Delete'); expect(await values(page)).toEqual([]); await page.getByRole('button', { name: 'Empty' }).press('Enter'); await drawn(page); expect(await values(page)).toEqual(['c1', 'c2']); await expect(page.getByText('2 picked')).toBeVisible(); await expect(field(page)).not.toHaveAttribute('aria-invalid', 'true');
@@ -106,7 +111,8 @@ test('a reset brings the first ones back; the app writes values and calls sync; 
   await field(page).evaluate((e: HTMLInputElement) => { e.disabled = true; }); await drawn(page); await page.locator('[data-el="open"]').click(); await expect(list(page)).toHaveCount(0); await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([['ref=']]);
 });
 test('two of them with one name, and another field with it: each value goes out one time', async ({ page }) => {
-  await open(page, form(`${part(['Mill', 'North'], { value: 'c1\nc2', required: false })}<input name="customers" value="other" aria-label="Other">`), { app: SENT }); await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([['ref=', 'customers=c1', 'customers=c2', 'customers=other']]);
+  const second = part(['Press', 'Garden'], { value: 'c1\nc2', required: false }).replaceAll('"customers"', '"more"').replace('name="more"', 'name="customers"').replaceAll('data-value="c', 'data-value="d').replace('>c1\nc2<', '>d1\nd2<');
+  await open(page, form(`${part(['Mill', 'North'], { value: 'c1\nc2', required: false })}${second}<input name="customers" value="other" aria-label="Other">`), { app: SENT }); await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([['ref=', 'customers=c1', 'customers=c2', 'customers=d1', 'customers=d2', 'customers=other']]);
 });
 test('in the long form: nothing picked has its line, the line leads into the field, and a pick repairs it', async ({ page }) => {
   await open(page, `<form data-part="form" aria-label="Report"><div data-el="errors" hidden><h3 data-el="heading">Not sent</h3><ul><li data-el="line" hidden><a href="#customers">Customers: pick one or more</a></li></ul></div>${part(['Mill', 'North'])}<button>Save</button></form>`, { app: SENT });

@@ -358,12 +358,12 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-home { display: flex; align-items: center; min-width: var(--hit); min-height: var(--bar); padding: 0 13px; background: var(--fg); color: var(--bg); font: 400 19px/1 var(--sans); letter-spacing: -.01em; text-decoration: none; }
 .d-tab { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--hit); min-height: var(--bar); padding: 0 14px; border: 0; color: var(--fg); font: inherit; text-decoration: none; white-space: nowrap; }
 .d-pages:not([popover]) { display: flex; } .d-end { min-height: var(--bar); }
-.d-tab[aria-current]::after, .d-fold:has(> .d-here:not(:empty))::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); } .d-tab[aria-current]::after { position: absolute; left: calc(50% - 3px); bottom: 9px; } .d-tab[aria-current] { background: var(--soft); }
+.d-tab[aria-current]:not([aria-current="false"])::after, .d-fold:has(> .d-here:not(:empty))::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); } .d-tab[aria-current]:not([aria-current="false"])::after { position: absolute; left: calc(50% - 3px); bottom: 9px; } .d-tab[aria-current]:not([aria-current="false"]) { background: var(--soft); }
 .d-fold::after { content: ""; flex: none; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); } .d-fold::before { flex: none; } .d-fold { padding: 0 8px; gap: 5px; } @media (max-width: 340px) { .d-fold.d-fold::before { display: none; } } .d-sign { padding: 0; }
 @media (hover: hover) { .d-tab:hover:not(:active, [aria-expanded="true"]) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } .d-home:hover:not(:active) { text-decoration: underline var(--hair); text-underline-offset: 5px; } }
 .d-tab:active, .d-tab[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-tab[aria-expanded="true"] { box-shadow: inset 1px 0 var(--bg), inset -1px 0 var(--bg); } .d-home:active { background: var(--bg); color: var(--fg); }
 .d-tab:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; } .d-home:focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
-.d-pages[popover], .d-find[popover] { border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); padding: 4px; } .d-pages[popover]:popover-open { display: grid; min-width: 208px; } .d-pages[popover] > .d-tab { justify-content: start; min-height: var(--hit); padding-inline: 28px 14px; } .d-pages[popover] > .d-tab[aria-current]::after { left: auto; inset-inline-start: 12px; bottom: calc(50% - 3px); }
+.d-pages[popover], .d-find[popover] { border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); padding: 4px; } .d-pages[popover]:popover-open { display: grid; min-width: 208px; } .d-pages[popover] > .d-tab { justify-content: start; min-height: var(--hit); padding-inline: 28px 14px; } .d-pages[popover] > .d-tab[aria-current]:not([aria-current="false"])::after { left: auto; inset-inline-start: 12px; bottom: calc(50% - 3px); }
 .d-find { width: 216px; margin: 0; padding-inline: 14px; } .d-find[popover] { width: min(342px, var(--hang-wide, 100vw)); padding: 16px; } .d-find .d-in { padding-inline-end: 0; -webkit-appearance: none; appearance: none; } .d-find .d-in { width: 100%; }
 .d-find ::-webkit-search-cancel-button { -webkit-appearance: none; width: 14px; height: 14px; margin-inline: 8px 4px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); cursor: pointer; }
 .d-skip { display: flex; align-items: center; min-height: var(--bar); padding: 0 16px; background: var(--bg); color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); white-space: nowrap; } .d-skip:focus { outline: 2px solid var(--red); outline-offset: -5px; }
@@ -373,7 +373,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-tags { gap: 2px 6px; } :host([data-size="dense"]) .d-tag { font-size: 14px; } :host([data-size="dense"]) .d-tag::before { inset-block: 2px; } :host([data-size="dense"]) .d-word { padding: 4px 8px; } :host([data-size="dense"]) .d-word:has(+ .d-cut) { padding-inline-end: 0; } :host([data-size="dense"]) .d-cut { padding: 4px; } :host([data-size="dense"]) .d-cut::before { width: 10px; height: 10px; } :host([data-size="dense"]) .d-cut:focus-visible { outline-offset: -4px; }
 :host([data-size="dense"]) .d-seek { padding: 12px; } :host([data-size="dense"]) .d-field .d-type { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) .d-picks { --pick-high: 266px; } :host([data-size="dense"]) .d-one { padding-block: 2px; } :host([data-size="dense"]) .d-told { padding: 5px 12px; }
 :host([data-size="dense"]) .d-count { margin-inline-end: 34px; padding: 2px 6px; } :host([data-size="dense"]) .d-hold:has(> .d-count:not([hidden])) > .d-in { padding-inline-end: 124px; } :host([data-size="dense"]) .d-names { padding-top: 2px; font-size: 13.5px; } :host([data-size="dense"]) .d-tick { padding-inline-start: 36px; } :host([data-size="dense"]) .d-tick::before { top: calc(50% - 8px); width: 16px; height: 16px; } :host([data-size="dense"]) .d-one.d-tick[aria-selected="true"]::after { inset-inline-start: 14px; top: calc(50% - 6px); width: 12px; height: 12px; } :host([data-size="dense"]) .d-act { padding: 0 8px; font-size: 14px; }
-:host([data-size="dense"]) .d-top { --bar: 36px; } :host([data-size="dense"]) .d-home { padding: 0 12px; font-size: 15px; } :host([data-size="dense"]) .d-tab { padding: 0 10px; font-size: 14px; } :host([data-size="dense"]) .d-tab[aria-current]::after { bottom: 4px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-pages[popover] > .d-tab { padding-inline-start: 24px; } :host([data-size="dense"]) .d-pages[popover] > .d-tab[aria-current]::after { bottom: calc(50% - 2px); } :host([data-size="dense"]) .d-find { width: 176px; padding-inline: 10px; } :host([data-size="dense"]) .d-find[popover] { width: min(300px, var(--hang-wide, 100vw)); padding: 10px; } :host([data-size="dense"]) .d-find .d-in { min-height: var(--hit); font-size: 14px; }
+:host([data-size="dense"]) .d-top { --bar: 36px; } :host([data-size="dense"]) .d-home { padding: 0 12px; font-size: 15px; } :host([data-size="dense"]) .d-tab { padding: 0 10px; font-size: 14px; } :host([data-size="dense"]) .d-tab[aria-current]:not([aria-current="false"])::after { bottom: 4px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-pages[popover] > .d-tab { padding-inline-start: 24px; } :host([data-size="dense"]) .d-pages[popover] > .d-tab[aria-current]:not([aria-current="false"])::after { bottom: calc(50% - 2px); } :host([data-size="dense"]) .d-find { width: 176px; padding-inline: 10px; } :host([data-size="dense"]) .d-find[popover] { width: min(300px, var(--hang-wide, 100vw)); padding: 10px; } :host([data-size="dense"]) .d-find .d-in { min-height: var(--hit); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; font: 300 var(--t-text)/1.4 var(--sans); } .page:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
@@ -383,7 +383,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 <header data-part="top-bar" data-el="top-bar" class="d-top" id="bar"><a data-el="skip" class="d-skip" href="#content">To the content</a><a data-el="name" class="d-home" href="#today">Tern</a>
 <button type="button" data-el="open" class="d-tab d-fold" popovertarget="pages" data-away>Pages: <span data-el="now" class="d-here"></span></button><nav data-el="fold" class="d-pages" id="pages" aria-label="Pages"><a data-el="link" class="d-tab" href="#today">Today</a><a data-el="link" class="d-tab" href="#invoices">Invoices</a><a data-el="link" class="d-tab" href="#customers">Customers</a><a data-el="link" class="d-tab" href="#goods">Goods</a><a data-el="link" class="d-tab" href="#reports" aria-current="page">Reports</a></nav>
 <button type="button" data-el="open" class="d-tab d-sign" popovertarget="find" aria-label="Search" data-away><i class="p-lens"></i></button><form data-el="fold" class="d-find" id="find" role="search" aria-label="All of Tern"><div class="p-hold"><input data-el="input" class="q p-in p-find d-in" type="search" name="words" aria-label="Search"><i class="p-lens"></i></div></form>
-<div data-el="end" class="d-end"><button type="button" data-el="tool" class="d-tab" id="help" aria-label="Help" aria-describedby="help-words">?</button><button type="button" data-el="tool" class="d-tab" popovertarget="account">Ana</button></div></header>
+<div data-el="end" class="d-end"><button type="button" data-el="tool" class="d-tab" id="help" aria-label="Help" aria-describedby="help-words">?</button><button type="button" data-el="tool" class="d-tab" popovertarget="account">Account</button></div></header>
 <div data-part="tooltip" data-el="tooltip" class="d-box d-tip" id="help-words" popover="manual">How a report is made</div>
 <div data-part="menu" data-el="menu" class="d-box d-menu" id="account" popover><button type="button" data-el="item" class="d-item" value="settings">Settings</button><button type="button" data-el="item" class="d-item" value="out">Sign out</button></div>
 <main class="page" id="content">
@@ -826,6 +826,8 @@ function roles(el, root) {
   const input = inputOf(el), list = listOf(el), box = boxOf(el), button = named(el, 'open'), label = named(el, 'label'), carrier = carrierOf(el), id = idOf(list, root);
   give(input, 'role', 'combobox'); give(input, 'aria-autocomplete', 'list'); give(input, 'autocomplete', 'off'); set(input, 'aria-controls', id); set(input, 'aria-expanded', isOpen(box));
   give(list, 'role', 'listbox');
+  // a list that scrolls would be a stop of the Tab key of its own, and there no key of the field is heard
+  give(list, 'tabindex', -1);
   if (label && !list.hasAttribute('aria-label')) give(list, 'aria-labelledby', idOf(label, root));
   if (button) { set(button, 'tabindex', -1); set(button, 'aria-controls', id); set(button, 'aria-expanded', isOpen(box)); }
   if (named(el, 'said')) give(named(el, 'said'), 'role', 'status');
@@ -1075,6 +1077,9 @@ const judge = el => { const { value } = inputOf(el); if (!isControlled(el)) rule
 /** The answers that the button for all of them would take: those that one sees. */
 const freeOf = el => { const values = new Set(valuesOf(el)); return optionsOf(el).filter(option => !option.hidden && !isOff(option) && !values.has(valueOf(option))); };
 
+/** The values that nobody can take away: their answers are off. */
+const heldOf = el => { const off = new Set(optionsOf(el).filter(isOff).map(valueOf)); return valuesOf(el).filter(value => off.has(value)); };
+
 /** How many, which ones, and what the two buttons can do. */
 function tell(el, root) {
   const input = inputOf(el), values = valuesOf(el), known = knownOf(el), count = named(el, 'count'), names = named(el, 'names'), off = input.matches(':disabled');
@@ -1092,7 +1097,7 @@ function tell(el, root) {
     hideIt(names, !text);
   }
   // aria-disabled and not disabled: a button that goes off under the finger keeps the focus
-  for (const [name, no] of [['all', off || !freeOf(el).length], ['clear', off || !values.length]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', no); }
+  for (const [name, no] of [['all', off || !freeOf(el).length], ['clear', off || values.length === heldOf(el).length]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', no); }
 }
 function put(el, values) {
   const w = worldOf(el);
@@ -1113,7 +1118,7 @@ function toggle(el, option) {
   change(el, on ? [...had, value] : had.filter(one => one !== value), { value, on, words: wordsOf(option), option });
 }
 const takeAll = el => { const more = freeOf(el).map(valueOf); if (more.length) change(el, [...valuesOf(el), ...more], { on: true, option: null }); };
-const takeNone = el => { if (valuesOf(el).length) change(el, [], { on: false, option: null }); };
+const takeNone = el => { const held = heldOf(el); if (valuesOf(el).length > held.length) change(el, held, { on: false, option: null }); };
 /** Words with which something was picked have done their work. The whole words of one answer are that answer; never does it take one away. */
 function settle(el) {
   const input = inputOf(el), text = plain(input.value), same = text && input.value !== worldOf(el).used ? optionsOf(el).filter(option => !isOff(option) && plainOf(option) === text) : [];
@@ -1130,6 +1135,8 @@ function leave(el) {
   if (input.value && input.value === w.used && !isControlled(el)) { input.value = w.used = ''; judge(el); shown(el); tell(el, el.getRootNode()); }
   base.on.change({ target: input });
 }
+/** The next letter begins a new search. */
+const anew = el => { const input = inputOf(el); if (input.value && input.value === worldOf(el).used) input.select(); };
 const partWith = (e, name) => { const el = partOf(e, PART); return el && e.target === named(el, name) ? el : null; };
 const inPart = (el, one) => !!one && (one === inputOf(el) || boxOf(el).contains(one));
 
@@ -1177,8 +1184,7 @@ define(PART, {
         if (!on) settle(el);
         else if (now) toggle(el, now);
         else if (!settle(el) && !isBusy(el)) close(el); // on their way: the list stays, for they come into it
-        // the next letter begins a new search
-        if (on && input.value && input.value === worldOf(el).used) input.select();
+        if (on) anew(el);
       } else if (key === 'Delete' && !on && !input.value && !e.repeat && !input.readOnly) takeNone(el);
     },
     reset(e) {
@@ -1201,7 +1207,7 @@ define(PART, {
     click(e) {
       const el = partOf(e, PART), on = name => el && named(el, name)?.contains(e.target), option = el && e.target.closest('[data-el="option"]'), input = el && inputOf(el);
       if (!el || e.defaultPrevented) return;
-      if (option) { toggle(el, option); input.focus({ preventScroll: true }); }
+      if (option) { toggle(el, option); input.focus({ preventScroll: true }); anew(el); }
       else if (on('all')) { if (!isOff(named(el, 'all'))) takeAll(el); }
       else if (on('clear')) { if (!isOff(named(el, 'clear'))) takeNone(el); }
       else if (on('open')) { const was = isOpen(boxOf(el)); input.focus({ preventScroll: true }); if (was) close(el); else open(el); }
@@ -1222,6 +1228,7 @@ const { hide, isOpen, listens } = $hang;
 
 const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
 const widths = new WeakMap(), shared = listens(FOLD);
+const NOW = '[aria-current]:not([aria-current="false"])';
 const buttonOf = (el, fold) => fold.id ? all(el, `[data-el="open"][popovertarget="${CSS.escape(fold.id)}"]`)[0] : undefined;
 /** What can fold, and its button. One with no button stays in the row. */
 const pairs = el => all(el, FOLD).flatMap(fold => { const button = buttonOf(el, fold); return button ? [[fold, button]] : []; });
@@ -1231,7 +1238,7 @@ function fold(box, button, on) {
   if (box.hasAttribute('popover') !== on) { if (on) box.setAttribute('popover', ''); else box.removeAttribute('popover'); }
   put(button, !on);
 }
-/** Does something in the row stand out of it? Also what stands in a group of it. */
+/** Does something in the row stand out of it? */
 function isOver(el) {
   const s = getComputedStyle(el), r = el.getBoundingClientRect(), px = name => parseFloat(s[name]), left = r.left + px('borderLeftWidth') + px('paddingLeft'), right = r.right - px('borderRightWidth') - px('paddingRight');
   return [...el.children].some(one => {
@@ -1252,13 +1259,13 @@ function fit(el) {
   for (const [box, button] of list) fold(box, button, false);
   for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
   // the focus stays with the pages, or with the search
-  if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector('[aria-current]') ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
+  if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
 /** The button of the pages says which one is the current one: folded, nobody would see it. */
 function tell(el) {
   for (const [box, button] of pairs(el)) {
     set(button, 'aria-expanded', box.hasAttribute('popover') && isOpen(box));
-    const now = named(button, 'now'), current = now && box.querySelector('[aria-current]:not([aria-current="false"])');
+    const now = named(button, 'now'), current = now && box.querySelector(NOW);
     if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
   }
 }
@@ -1294,9 +1301,9 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       skip(e);
-      // a link goes to another place: the box is out of its way
+      // a link goes to another place: the box is out of its way, also when the router of an app took the click
       const box = e.target.closest?.(`${FOLD}[popover]`);
-      if (box && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
+      if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
     },
     toggle(e, root) {
       shared.toggle(e, root);
@@ -1319,7 +1326,7 @@ root.getElementById('pages').addEventListener('click', e => {
   if (!link) return;
   e.preventDefault();
   for (const one of root.querySelectorAll('#pages a')) if (one === link) one.setAttribute('aria-current', 'page'); else one.removeAttribute('aria-current');
-  root.getElementById('title').textContent = link.textContent; const box = root.getElementById('pages'); if (box.matches(':popover-open')) box.hidePopover();
+  root.getElementById('title').textContent = link.textContent;
 });
 root.querySelector('[data-el="name"]').addEventListener('click', e => e.preventDefault());
 root.getElementById('find').addEventListener('submit', e => { e.preventDefault(); said.textContent = `You look for: ${new FormData(e.target).get('words')}`; });

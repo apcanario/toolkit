@@ -100,6 +100,8 @@ export function roles(el, root) {
   const input = inputOf(el), list = listOf(el), box = boxOf(el), button = named(el, 'open'), label = named(el, 'label'), carrier = carrierOf(el), id = idOf(list, root);
   give(input, 'role', 'combobox'); give(input, 'aria-autocomplete', 'list'); give(input, 'autocomplete', 'off'); set(input, 'aria-controls', id); set(input, 'aria-expanded', isOpen(box));
   give(list, 'role', 'listbox');
+  // a list that scrolls would be a stop of the Tab key of its own, and there no key of the field is heard
+  give(list, 'tabindex', -1);
   if (label && !list.hasAttribute('aria-label')) give(list, 'aria-labelledby', idOf(label, root));
   if (button) { set(button, 'tabindex', -1); set(button, 'aria-controls', id); set(button, 'aria-expanded', isOpen(box)); }
   if (named(el, 'said')) give(named(el, 'said'), 'role', 'status');

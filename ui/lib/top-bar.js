@@ -6,6 +6,7 @@ import { hide, isOpen, listens } from './hang.js';
 
 const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
 const widths = new WeakMap(), shared = listens(FOLD);
+const NOW = '[aria-current]:not([aria-current="false"])';
 const buttonOf = (el, fold) => fold.id ? all(el, `[data-el="open"][popovertarget="${CSS.escape(fold.id)}"]`)[0] : undefined;
 /** What can fold, and its button. One with no button stays in the row. */
 const pairs = el => all(el, FOLD).flatMap(fold => { const button = buttonOf(el, fold); return button ? [[fold, button]] : []; });
@@ -15,7 +16,7 @@ function fold(box, button, on) {
   if (box.hasAttribute('popover') !== on) { if (on) box.setAttribute('popover', ''); else box.removeAttribute('popover'); }
   put(button, !on);
 }
-/** Does something in the row stand out of it? Also what stands in a group of it. */
+/** Does something in the row stand out of it? */
 function isOver(el) {
   const s = getComputedStyle(el), r = el.getBoundingClientRect(), px = name => parseFloat(s[name]), left = r.left + px('borderLeftWidth') + px('paddingLeft'), right = r.right - px('borderRightWidth') - px('paddingRight');
   return [...el.children].some(one => {
@@ -36,13 +37,13 @@ function fit(el) {
   for (const [box, button] of list) fold(box, button, false);
   for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
   // the focus stays with the pages, or with the search
-  if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector('[aria-current]') ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
+  if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
 /** The button of the pages says which one is the current one: folded, nobody would see it. */
 function tell(el) {
   for (const [box, button] of pairs(el)) {
     set(button, 'aria-expanded', box.hasAttribute('popover') && isOpen(box));
-    const now = named(button, 'now'), current = now && box.querySelector('[aria-current]:not([aria-current="false"])');
+    const now = named(button, 'now'), current = now && box.querySelector(NOW);
     if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
   }
 }
@@ -78,9 +79,9 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       skip(e);
-      // a link goes to another place: the box is out of its way
+      // a link goes to another place: the box is out of its way, also when the router of an app took the click
       const box = e.target.closest?.(`${FOLD}[popover]`);
-      if (box && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
+      if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
     },
     toggle(e, root) {
       shared.toggle(e, root);

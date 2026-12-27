@@ -15,6 +15,9 @@ const judge = el => { const { value } = inputOf(el); if (!isControlled(el)) rule
 /** The answers that the button for all of them would take: those that one sees. */
 const freeOf = el => { const values = new Set(valuesOf(el)); return optionsOf(el).filter(option => !option.hidden && !isOff(option) && !values.has(valueOf(option))); };
 
+/** The values that nobody can take away: their answers are off. */
+const heldOf = el => { const off = new Set(optionsOf(el).filter(isOff).map(valueOf)); return valuesOf(el).filter(value => off.has(value)); };
+
 /** How many, which ones, and what the two buttons can do. */
 function tell(el, root) {
   const input = inputOf(el), values = valuesOf(el), known = knownOf(el), count = named(el, 'count'), names = named(el, 'names'), off = input.matches(':disabled');
@@ -32,7 +35,7 @@ function tell(el, root) {
     hideIt(names, !text);
   }
   // aria-disabled and not disabled: a button that goes off under the finger keeps the focus
-  for (const [name, no] of [['all', off || !freeOf(el).length], ['clear', off || !values.length]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', no); }
+  for (const [name, no] of [['all', off || !freeOf(el).length], ['clear', off || values.length === heldOf(el).length]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', no); }
 }
 function put(el, values) {
   const w = worldOf(el);
@@ -53,7 +56,7 @@ function toggle(el, option) {
   change(el, on ? [...had, value] : had.filter(one => one !== value), { value, on, words: wordsOf(option), option });
 }
 const takeAll = el => { const more = freeOf(el).map(valueOf); if (more.length) change(el, [...valuesOf(el), ...more], { on: true, option: null }); };
-const takeNone = el => { if (valuesOf(el).length) change(el, [], { on: false, option: null }); };
+const takeNone = el => { const held = heldOf(el); if (valuesOf(el).length > held.length) change(el, held, { on: false, option: null }); };
 /** Words with which something was picked have done their work. The whole words of one answer are that answer; never does it take one away. */
 function settle(el) {
   const input = inputOf(el), text = plain(input.value), same = text && input.value !== worldOf(el).used ? optionsOf(el).filter(option => !isOff(option) && plainOf(option) === text) : [];
@@ -70,6 +73,8 @@ function leave(el) {
   if (input.value && input.value === w.used && !isControlled(el)) { input.value = w.used = ''; judge(el); shown(el); tell(el, el.getRootNode()); }
   base.on.change({ target: input });
 }
+/** The next letter begins a new search. */
+const anew = el => { const input = inputOf(el); if (input.value && input.value === worldOf(el).used) input.select(); };
 const partWith = (e, name) => { const el = partOf(e, PART); return el && e.target === named(el, name) ? el : null; };
 const inPart = (el, one) => !!one && (one === inputOf(el) || boxOf(el).contains(one));
 
@@ -117,8 +122,7 @@ define(PART, {
         if (!on) settle(el);
         else if (now) toggle(el, now);
         else if (!settle(el) && !isBusy(el)) close(el); // on their way: the list stays, for they come into it
-        // the next letter begins a new search
-        if (on && input.value && input.value === worldOf(el).used) input.select();
+        if (on) anew(el);
       } else if (key === 'Delete' && !on && !input.value && !e.repeat && !input.readOnly) takeNone(el);
     },
     reset(e) {
@@ -141,7 +145,7 @@ define(PART, {
     click(e) {
       const el = partOf(e, PART), on = name => el && named(el, name)?.contains(e.target), option = el && e.target.closest('[data-el="option"]'), input = el && inputOf(el);
       if (!el || e.defaultPrevented) return;
-      if (option) { toggle(el, option); input.focus({ preventScroll: true }); }
+      if (option) { toggle(el, option); input.focus({ preventScroll: true }); anew(el); }
       else if (on('all')) { if (!isOff(named(el, 'all'))) takeAll(el); }
       else if (on('clear')) { if (!isOff(named(el, 'clear'))) takeNone(el); }
       else if (on('open')) { const was = isOpen(boxOf(el)); input.focus({ preventScroll: true }); if (was) close(el); else open(el); }

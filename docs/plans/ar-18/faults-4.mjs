@@ -13,7 +13,7 @@ export const FAULTS = [
   { name: "the second one takes the place of the first", file: "multiselect.js", from: "on ? [...had, value]", to: "on ? [value]", test: "500 answers: some" },
   { name: "a second Enter does not take it away", file: "multiselect.js", from: "on = !had.includes(value)", to: "on = true", test: "500 answers: some" },
   { name: "the values go out in one entry", file: "multiselect.js", from: "for (const one of [...had.slice(0, at), ...valuesOf(el), ...had.slice(at + 1)]) e.formData.append(name, one);", to: "for (const one of had) e.formData.append(name, one);", test: "500 answers: some" },
-  { name: "the next letters stand behind the old ones", file: "multiselect.js", from: "input.select();", to: "", test: "500 answers: some" },
+  { name: "the next letters stand behind the old ones", file: "multiselect.js", from: "        if (on) anew(el);\n", to: "", test: "500 answers: some" },
   { name: "the Enter that picks sends the form too", file: "multiselect.js", from: "if (on || e.repeat) e.preventDefault();", to: "", test: "500 answers: some" },
   { name: "nobody hears how many", file: "multiselect.js", from: "    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');", to: "", test: "its roles and names" },
   { name: "nobody sees how many", file: "multiselect.js", from: "    hideIt(count, !values.length);", to: "", test: "its roles and names" },
@@ -44,7 +44,7 @@ export const FAULTS = [
   { name: "the app cannot refuse", file: "multiselect.js", from: "if (!send(el, { values, ...detail })) return;", to: "send(el, { values, ...detail });", test: "one that is off stays" },
   { name: "a value that nobody sees goes out", file: "multiselect.js", from: ".filter(value => there.has(value) || known.has(value))", to: "", test: "a reset brings the first" },
   { name: "one value two times", file: "multiselect.js", from: "[...new Set(valuesOf(el))]", to: "valuesOf(el)", test: "a reset brings the first" },
-  { name: "another field with the same name is lost", file: "multiselect.js", from: "...had.slice(at + 1)]", to: "]", test: "two of them with one name" },
+  { name: "another field with the same name is lost", file: "multiselect.js", from: ", ...had.slice(at + 1)]", to: "]", test: "two of them with one name" },
   { name: "the form does not hear of a pick", file: "multiselect.js", from: "inputOf(el).dispatchEvent(new Event('change', { bubbles: true }));", to: "", test: "in the long form: nothing" },
   { name: "a held key picks again and again", file: "multiselect.js", from: "if (e.repeat) return;", to: "", test: "a key that is held" },
   { name: "a held Delete takes all", file: "multiselect.js", from: "!e.repeat && ", to: "", test: "a key that is held" },
@@ -63,7 +63,7 @@ export const FAULTS = [
   { name: "a search opens and one cannot type", file: "top-bar.js", from: "if (field) field.focus({ preventScroll: true });", to: "", test: "by key: a box opens" },
   { name: "a link leaves the box open", file: "top-bar.js", from: "e.target.closest('a[href]')) hide(box);", to: "false) hide(box);", test: "by key: a box opens" },
   { name: "the focus is lost when it folds", file: "top-bar.js", from: "  if (held) {", to: "  if (false) {", test: "when it folds" },
-  { name: "the focus goes to the first page and not to the current one", file: "top-bar.js", from: "box.querySelector('[aria-current]') ?? ", to: "", test: "when it folds" },
+  { name: "the focus goes to the first page and not to the current one", file: "top-bar.js", from: "box.querySelector(NOW) ?? ", to: "", test: "when it folds" },
   { name: "a tool that changes closes the box", file: "top-bar.js", from: "widths.get(el) === wide) return;", to: "false) return;", test: "when it folds" },
   { name: "a new current page is not heard", file: "top-bar.js", from: "marks.observe(el,", to: "0 && marks.observe(el,", test: "an app that draws" },
   { name: "aria-current=\"false\" is the current page", file: "top-bar.js", from: ":not([aria-current=\"false\"])", to: "", test: "an app that draws" },
@@ -76,6 +76,11 @@ export const FAULTS = [
   { name: "a long name of a page stands out", file: "top-bar.css", from: "flex: 0 1 auto;", to: "flex: none;", test: "no room for all of it" },
   { name: "the bar takes the width of what is in it", file: "top-bar.css", from: "contain: inline-size;", to: "", test: "no room for all of it" },
   { name: "with no script the pages stand out", file: "top-bar.css", from: " { flex-wrap: wrap; }", to: " { }", test: "with no script all of it" },
+  { name: "the button takes away one that is off", file: "multiselect.js", from: "change(el, held, {", to: "change(el, [], {", test: "one that is off stays" },
+  { name: "the button for none has work when all are off", file: "multiselect.js", from: "values.length === heldOf(el).length", to: "!values.length", test: "one that is off stays" },
+  { name: "with the mouse the next letters stand behind the old ones", file: "multiselect.js", from: "input.focus({ preventScroll: true }); anew(el); }", to: "input.focus({ preventScroll: true }); }", test: "with the mouse" },
+  { name: "the list that scrolls is a stop", file: "pick-list.js", from: "give(list, 'tabindex', -1);", to: "", test: "500 answers: Tab goes" },
+  { name: "a router leaves the box open", file: "top-bar.js", from: "if (box && !e.ctrlKey", to: "if (box && !e.defaultPrevented && !e.ctrlKey", test: "by key: a box opens" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

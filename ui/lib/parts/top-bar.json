@@ -20,7 +20,7 @@
     "hover": "link:hover, name:hover, open:hover, tool:hover",
     "focus": ":focus-visible",
     "pressed": ":active",
-    "current": "link[aria-current]",
+    "current": "link[aria-current], but for aria-current=\"false\"",
     "all fits": "no fold[popover]; each open has data-away",
     "folded": "fold[popover]; its open has no data-away",
     "open": "fold:popover-open; at its button aria-expanded=\"true\"",
@@ -37,7 +37,7 @@
     "Space": "native, on a button: opens or does what it says",
     "Escape": "closes the open box, and the focus goes back to its button"
   },
-  "rule": "the last fold folds first, so the pages stay in the row longer than the search. A fold is one element in both places, so each link stands in the page one time. When what has the focus is folded, the focus goes to its button, and back when there is room. An open box closes when the bar gets another width, and when a person takes a link in it. A search that a person opens has the focus",
+  "rule": "the last fold folds first, so the pages stay in the row longer than the search. A fold is one element in both places, so each link stands in the page one time. When what has the focus is folded, the focus goes to its button, and back when there is room. An open box closes when the bar gets another width, and when a person takes a link in it, also when the app takes the click (preventDefault). A search that a person opens has the focus",
   "sets": ["data-row on the bar", "popover on a fold that has no room", "data-away on the button of a fold that has room", "aria-expanded on the buttons of the folds", "the text of now", "tabindex -1 on the content, when a person goes there with the link", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on an open box"],
   "controlled": "the app writes all of these, and so it decides what is folded. The library brings the focus to the content, finds the place of an open box, hears Escape and gives the focus back",
   "front_draws": ["the bar: a ground that nothing shines through, and an edge to the page", "the room between its things, and one line of a height that does not change when something folds", "the current page, in more than its colour, in the row and in the box", "the box of a fold: fold[popover]; a ground, an edge, a padding, and no place", "that a button opens something", "the link to the content when it has the focus", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no wrap in the row", "no motion with prefers-reduced-motion other than opacity"],

@@ -1258,6 +1258,8 @@ function roles(el, root) {
   const input = inputOf(el), list = listOf(el), box = boxOf(el), button = named(el, &#x27;open&#x27;), label = named(el, &#x27;label&#x27;), carrier = carrierOf(el), id = idOf(list, root);
   give(input, &#x27;role&#x27;, &#x27;combobox&#x27;); give(input, &#x27;aria-autocomplete&#x27;, &#x27;list&#x27;); give(input, &#x27;autocomplete&#x27;, &#x27;off&#x27;); set(input, &#x27;aria-controls&#x27;, id); set(input, &#x27;aria-expanded&#x27;, isOpen(box));
   give(list, &#x27;role&#x27;, &#x27;listbox&#x27;);
+  // a list that scrolls would be a stop of the Tab key of its own, and there no key of the field is heard
+  give(list, &#x27;tabindex&#x27;, -1);
   if (label &amp;&amp; !list.hasAttribute(&#x27;aria-label&#x27;)) give(list, &#x27;aria-labelledby&#x27;, idOf(label, root));
   if (button) { set(button, &#x27;tabindex&#x27;, -1); set(button, &#x27;aria-controls&#x27;, id); set(button, &#x27;aria-expanded&#x27;, isOpen(box)); }
   if (named(el, &#x27;said&#x27;)) give(named(el, &#x27;said&#x27;), &#x27;role&#x27;, &#x27;status&#x27;);
@@ -2247,6 +2249,9 @@ const judge = el =&gt; { const { value } = inputOf(el); if (!isControlled(el)) r
 /** The answers that the button for all of them would take: those that one sees. */
 const freeOf = el =&gt; { const values = new Set(valuesOf(el)); return optionsOf(el).filter(option =&gt; !option.hidden &amp;&amp; !isOff(option) &amp;&amp; !values.has(valueOf(option))); };
 
+/** The values that nobody can take away: their answers are off. */
+const heldOf = el =&gt; { const off = new Set(optionsOf(el).filter(isOff).map(valueOf)); return valuesOf(el).filter(value =&gt; off.has(value)); };
+
 /** How many, which ones, and what the two buttons can do. */
 function tell(el, root) {
   const input = inputOf(el), values = valuesOf(el), known = knownOf(el), count = named(el, &#x27;count&#x27;), names = named(el, &#x27;names&#x27;), off = input.matches(&#x27;:disabled&#x27;);
@@ -2264,7 +2269,7 @@ function tell(el, root) {
     hideIt(names, !text);
   }
   // aria-disabled and not disabled: a button that goes off under the finger keeps the focus
-  for (const [name, no] of [[&#x27;all&#x27;, off || !freeOf(el).length], [&#x27;clear&#x27;, off || !values.length]]) { const button = named(el, name); if (button) set(button, &#x27;aria-disabled&#x27;, no); }
+  for (const [name, no] of [[&#x27;all&#x27;, off || !freeOf(el).length], [&#x27;clear&#x27;, off || values.length === heldOf(el).length]]) { const button = named(el, name); if (button) set(button, &#x27;aria-disabled&#x27;, no); }
 }
 function put(el, values) {
   const w = worldOf(el);
@@ -2285,7 +2290,7 @@ function toggle(el, option) {
   change(el, on ? [...had, value] : had.filter(one =&gt; one !== value), { value, on, words: wordsOf(option), option });
 }
 const takeAll = el =&gt; { const more = freeOf(el).map(valueOf); if (more.length) change(el, [...valuesOf(el), ...more], { on: true, option: null }); };
-const takeNone = el =&gt; { if (valuesOf(el).length) change(el, [], { on: false, option: null }); };
+const takeNone = el =&gt; { const held = heldOf(el); if (valuesOf(el).length &gt; held.length) change(el, held, { on: false, option: null }); };
 /** Words with which something was picked have done their work. The whole words of one answer are that answer; never does it take one away. */
 function settle(el) {
   const input = inputOf(el), text = plain(input.value), same = text &amp;&amp; input.value !== worldOf(el).used ? optionsOf(el).filter(option =&gt; !isOff(option) &amp;&amp; plainOf(option) === text) : [];
@@ -2302,6 +2307,8 @@ function leave(el) {
   if (input.value &amp;&amp; input.value === w.used &amp;&amp; !isControlled(el)) { input.value = w.used = &#x27;&#x27;; judge(el); shown(el); tell(el, el.getRootNode()); }
   base.on.change({ target: input });
 }
+/** The next letter begins a new search. */
+const anew = el =&gt; { const input = inputOf(el); if (input.value &amp;&amp; input.value === worldOf(el).used) input.select(); };
 const partWith = (e, name) =&gt; { const el = partOf(e, PART); return el &amp;&amp; e.target === named(el, name) ? el : null; };
 const inPart = (el, one) =&gt; !!one &amp;&amp; (one === inputOf(el) || boxOf(el).contains(one));
 
@@ -2349,8 +2356,7 @@ define(PART, {
         if (!on) settle(el);
         else if (now) toggle(el, now);
         else if (!settle(el) &amp;&amp; !isBusy(el)) close(el); // on their way: the list stays, for they come into it
-        // the next letter begins a new search
-        if (on &amp;&amp; input.value &amp;&amp; input.value === worldOf(el).used) input.select();
+        if (on) anew(el);
       } else if (key === &#x27;Delete&#x27; &amp;&amp; !on &amp;&amp; !input.value &amp;&amp; !e.repeat &amp;&amp; !input.readOnly) takeNone(el);
     },
     reset(e) {
@@ -2373,7 +2379,7 @@ define(PART, {
     click(e) {
       const el = partOf(e, PART), on = name =&gt; el &amp;&amp; named(el, name)?.contains(e.target), option = el &amp;&amp; e.target.closest(&#x27;[data-el=&quot;option&quot;]&#x27;), input = el &amp;&amp; inputOf(el);
       if (!el || e.defaultPrevented) return;
-      if (option) { toggle(el, option); input.focus({ preventScroll: true }); }
+      if (option) { toggle(el, option); input.focus({ preventScroll: true }); anew(el); }
       else if (on(&#x27;all&#x27;)) { if (!isOff(named(el, &#x27;all&#x27;))) takeAll(el); }
       else if (on(&#x27;clear&#x27;)) { if (!isOff(named(el, &#x27;clear&#x27;))) takeNone(el); }
       else if (on(&#x27;open&#x27;)) { const was = isOpen(boxOf(el)); input.focus({ preventScroll: true }); if (was) close(el); else open(el); }
@@ -2394,6 +2400,7 @@ const { hide, isOpen, listens } = $hang;
 
 const PART = &#x27;top-bar&#x27;, BAR = `[data-part=&quot;${PART}&quot;]`, FOLD = `${BAR} [data-el=&quot;fold&quot;]`, AWAY = &#x27;data-away&#x27;, CAN = &#x27;a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex=&quot;0&quot;]&#x27;;
 const widths = new WeakMap(), shared = listens(FOLD);
+const NOW = &#x27;[aria-current]:not([aria-current=&quot;false&quot;])&#x27;;
 const buttonOf = (el, fold) =&gt; fold.id ? all(el, `[data-el=&quot;open&quot;][popovertarget=&quot;${CSS.escape(fold.id)}&quot;]`)[0] : undefined;
 /** What can fold, and its button. One with no button stays in the row. */
 const pairs = el =&gt; all(el, FOLD).flatMap(fold =&gt; { const button = buttonOf(el, fold); return button ? [[fold, button]] : []; });
@@ -2403,7 +2410,7 @@ function fold(box, button, on) {
   if (box.hasAttribute(&#x27;popover&#x27;) !== on) { if (on) box.setAttribute(&#x27;popover&#x27;, &#x27;&#x27;); else box.removeAttribute(&#x27;popover&#x27;); }
   put(button, !on);
 }
-/** Does something in the row stand out of it? Also what stands in a group of it. */
+/** Does something in the row stand out of it? */
 function isOver(el) {
   const s = getComputedStyle(el), r = el.getBoundingClientRect(), px = name =&gt; parseFloat(s[name]), left = r.left + px(&#x27;borderLeftWidth&#x27;) + px(&#x27;paddingLeft&#x27;), right = r.right - px(&#x27;borderRightWidth&#x27;) - px(&#x27;paddingRight&#x27;);
   return [...el.children].some(one =&gt; {
@@ -2424,13 +2431,13 @@ function fit(el) {
   for (const [box, button] of list) fold(box, button, false);
   for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
   // the focus stays with the pages, or with the search
-  if (held) { const [box, button] = held, on = box.hasAttribute(&#x27;popover&#x27;); if (on !== button.contains(at)) (on ? button : box.querySelector(&#x27;[aria-current]&#x27;) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
+  if (held) { const [box, button] = held, on = box.hasAttribute(&#x27;popover&#x27;); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
 /** The button of the pages says which one is the current one: folded, nobody would see it. */
 function tell(el) {
   for (const [box, button] of pairs(el)) {
     set(button, &#x27;aria-expanded&#x27;, box.hasAttribute(&#x27;popover&#x27;) &amp;&amp; isOpen(box));
-    const now = named(button, &#x27;now&#x27;), current = now &amp;&amp; box.querySelector(&#x27;[aria-current]:not([aria-current=&quot;false&quot;])&#x27;);
+    const now = named(button, &#x27;now&#x27;), current = now &amp;&amp; box.querySelector(NOW);
     if (now) { const words = current?.textContent.trim().replace(/\s+/g, &#x27; &#x27;) ?? &#x27;&#x27;; if (now.textContent !== words) now.textContent = words; }
   }
 }
@@ -2466,9 +2473,9 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       skip(e);
-      // a link goes to another place: the box is out of its way
+      // a link goes to another place: the box is out of its way, also when the router of an app took the click
       const box = e.target.closest?.(`${FOLD}[popover]`);
-      if (box &amp;&amp; !e.defaultPrevented &amp;&amp; !e.ctrlKey &amp;&amp; !e.metaKey &amp;&amp; !e.shiftKey &amp;&amp; e.target.closest(&#x27;a[href]&#x27;)) hide(box);
+      if (box &amp;&amp; !e.ctrlKey &amp;&amp; !e.metaKey &amp;&amp; !e.shiftKey &amp;&amp; e.target.closest(&#x27;a[href]&#x27;)) hide(box);
     },
     toggle(e, root) {
       shared.toggle(e, root);

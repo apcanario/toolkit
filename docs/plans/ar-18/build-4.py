@@ -41,7 +41,7 @@ BODY = f"""
 <header data-part="top-bar" data-el="top-bar" class="d-top" id="bar"><a data-el="skip" class="d-skip" href="#content">To the content</a><a data-el="name" class="d-home" href="#today">Tern</a>
 <button type="button" data-el="open" class="d-tab d-fold" popovertarget="pages" data-away>Pages: <span data-el="now" class="d-here"></span></button><nav data-el="fold" class="d-pages" id="pages" aria-label="Pages">{LINKS}</nav>
 <button type="button" data-el="open" class="d-tab d-sign" popovertarget="find" aria-label="Search" data-away><i class="p-lens"></i></button><form data-el="fold" class="d-find" id="find" role="search" aria-label="All of Tern"><div class="p-hold"><input data-el="input" class="q p-in p-find d-in" type="search" name="words" aria-label="Search"><i class="p-lens"></i></div></form>
-<div data-el="end" class="d-end"><button type="button" data-el="tool" class="d-tab" id="help" aria-label="Help" aria-describedby="help-words">?</button><button type="button" data-el="tool" class="d-tab" popovertarget="account">Ana</button></div></header>
+<div data-el="end" class="d-end"><button type="button" data-el="tool" class="d-tab" id="help" aria-label="Help" aria-describedby="help-words">?</button><button type="button" data-el="tool" class="d-tab" popovertarget="account">Account</button></div></header>
 <div data-part="tooltip" data-el="tooltip" class="d-box d-tip" id="help-words" popover="manual">How a report is made</div>
 <div data-part="menu" data-el="menu" class="d-box d-menu" id="account" popover><button type="button" data-el="item" class="d-item" value="settings">Settings</button><button type="button" data-el="item" class="d-item" value="out">Sign out</button></div>
 <main class="page" id="content">
@@ -90,7 +90,7 @@ root.getElementById('pages').addEventListener('click', e => {{
   if (!link) return;
   e.preventDefault();
   for (const one of root.querySelectorAll('#pages a')) if (one === link) one.setAttribute('aria-current', 'page'); else one.removeAttribute('aria-current');
-  root.getElementById('title').textContent = link.textContent; const box = root.getElementById('pages'); if (box.matches(':popover-open')) box.hidePopover();
+  root.getElementById('title').textContent = link.textContent;
 }});
 root.querySelector('[data-el="name"]').addEventListener('click', e => e.preventDefault());
 root.getElementById('find').addEventListener('submit', e => {{ e.preventDefault(); said.textContent = `You look for: ${{new FormData(e.target).get('words')}}`; }});
