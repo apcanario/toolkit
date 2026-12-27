@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -105,5 +105,52 @@ To press: `tools-form.html`, one file (`build-2.py`). An invented invoice, for a
 cd ui && npx playwright test lib-toolbar lib-long-form    # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-2.mjs                        # 46 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.3: tag, and search and pick
+
+To press: `tag-pick.html`, one file (`build-3.py`). An invented invoice: 500 customers in the page, and goods from a server that needs 1.2 s. The address picks: `tag-pick.html?size=dense&mode=dark&dir=rtl&wait=3000`.
+
+| | |
+|---|---|
+| The main things of both parts on one picture for a phone, light and dark, each whole. `pictures-3.mjs` stops when something is cut, or does not show what its title says | `phone-3.jpg` |
+| Tags; 500 answers; opened again with one picked; a slow app; none found; words that are no answer; sent | `pick-390.jpg` for a finger, `pick-dense.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) and [its example with a list](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/) | The focus stays in the field, and `aria-activedescendant` says which answer is marked. Down and up open the list and go round; Alt with them opens and closes it. Enter takes the marked one, Escape closes, left, right, Home and End are of the words. The button is no stop of the Tab key |
+| [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | The roles; `aria-selected` for what is picked. Being picked and being marked are two things |
+
+What the table of AR-17 has from Material 3 (the key Delete) and Atlassian (the focus after a tag is gone) was taken from there and not read again.
+
+## Decided
+
+- **Nothing is marked by itself.** A person who types and leaves has picked nothing, but for one answer whose whole words were typed. Lost: the first answer is taken, which sends what nobody read.
+- **Words that are no answer stay and are an error.** Lost: to take them away, for then a person does not see what was wrong.
+- **The value is in an input of its own with `hidden`,** and not of the type hidden: a reset brings its first value back.
+- **Escape closes and does not empty.** The W3C leaves it free, and in a dialog a second Escape is for the dialog.
+- **Tab takes the marked one,** as a native select keeps where the arrows went.
+- **The app writes the answers.** The library makes no node, so 500 answers stand in the markup, or the app writes those that it found.
+- **While new answers are on their way the old ones that still fit stay.** When they are there, the app is right, also when its words do not have the letters.
+- **An answer that comes after the person has left the field counts,** and until then no error is told.
+- **The box is a popover of the kind manual:** the browser would close the other kind on a click in the field itself.
+- **A tag is taken out by the library,** as a row of `edit-list`. What the tag stood for is the app's.
+- **A tag with words only is no button,** and is not drawn as one: only the cross is.
+
+## Left out, with its reason
+
+- Pick many, and tags in the field: they are other lines of the plan ("Pick many", "Tags in a field").
+- A tag that is picked: `choice` does it. "+3" for the rest and cut words: no case asks for them yet.
+- Groups, a second line, and words of one's own that become a new answer: no case asks for them yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-tag lib-combobox         # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-3.mjs                        # 47 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

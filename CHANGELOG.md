@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27 — AR-18.3: tag, and search and pick (no version)
+AR-18.3 · 2026-12-27 · 15:46 to @READY@
+- **`combobox`, search and pick:** letters make a list of up to about 500 answers shorter, one is picked by key or mouse, and its value goes out with the form. Words that are no answer are an error, and stay. With `data-asks` the app finds the answers: it is asked when a person rests, the list says that it looks, and an old question is aborted.
+- **`tag`:** a short word about a thing, with a cross when a person can take it away. The focus goes to the next cross, and at the end to the set.
+- **`ui/lib/core.js`** looks at `aria-busy` too. **`hang.js`** tells a box how wide its button is (`--hang-at`). **`form.js`** knows the new field.
+- **The front check** knows answers of a list as targets, and looks at the two lines under it: waiting, and none found. It read the words of an open popover as cut by what stands round it in the markup; a popover lies over the page, so they are read whole now. No limit changed.
+- **The documentation:** no script of the site has a part of a desktop app in it: no page shows one live.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tag-pick.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.2: toolbar and long form (no version)
 AR-18.2 · 2026-12-27 · 13:21 to 15:11 UTC · 110 min
 - **`toolbar`:** tools in one row with one stop of the Tab key, the arrows, Home and End. What does not fit goes into the part `menu` at its end and comes back when there is room; the focus stays in the row.

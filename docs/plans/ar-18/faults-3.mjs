@@ -40,6 +40,7 @@ export const FAULTS = [
   { name: "the list is not as wide as its field", file: "combobox.css", from: "width: var(--hang-at, auto);", to: "", test: "its place: as wide" },
   { name: "the box scrolls away under the words", file: "combobox.css", from: "overflow: auto; overscroll-behavior", to: "overscroll-behavior", test: "its place: as wide" },
   { name: "over the field it jumps under it", file: "combobox.js", from: "w.side = true; set(box, 'data-side', 'over');", to: "", test: "its place: as wide" },
+  { name: "closed and opened in one frame, Escape is for nobody", file: "hang.js", from: "if (e.target === box && e.newState === 'closed') stop();", to: "", test: "its roles and names" },
   { name: "a reset keeps the words", file: "combobox.js", from: "if (carrier.value !== w.value) {", to: "if (w.value === undefined) {", test: "a reset brings back" },
   { name: "a field that is off sends its value", file: "combobox.js", from: "if (carrier.disabled !== input.disabled) carrier.disabled = input.disabled;", to: "", test: "a reset brings back" },
   { name: "a field that is off opens", file: "combobox.js", from: "if (input.matches(':disabled') || input.readOnly) return false;", to: "", test: "a reset brings back" },

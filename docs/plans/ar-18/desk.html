@@ -586,6 +586,8 @@ function hang(box, at, close = () => hide(box)) {
   hung.set(box, stop);
   enter(box, close);
   addEventListener('resize', () => again(), { signal: off.signal });
+  // however it closes, the hold ends with it: when it opens again in the same frame it gets a new one, and Escape is for it
+  box.addEventListener('beforetoggle', e => { if (e.target === box && e.newState === 'closed') stop(); }, { signal: off.signal });
   sizes.observe(box);
   place(box, at);
   look();
