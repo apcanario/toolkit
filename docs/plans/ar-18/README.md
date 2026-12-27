@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -292,6 +292,69 @@ The page of the W3C design system on pagination could not be opened. What the ta
 cd ui && npx playwright test lib-many-tabs lib-pagination  # what the parts do
 cd ui && npx playwright test front-check -g desk           # planted faults of a look
 node docs/plans/ar-18/faults-6.mjs                         # 56 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.9: nothing here, and a table for work
+
+To press: `work-table.html`, one file (`build-9.py`). 500 invented invoices in 20 columns; the switch shows the four states. The address picks: `work-table.html?size=dense&mode=dark&dir=rtl&is=work&whole=1&rows=1000`.
+
+| | |
+|---|---|
+| The table, the wait, nothing here and the menu of a row at 390 px, and the table at 1440 px, light and dark. `pictures-9.mjs` stops when something is cut, or does not show what its title says | `phone-9.jpg` |
+| The table at 1440, 1024 and 390 px | `table-9.jpg`, dense `dense-9.jpg` |
+| The four states at 390 and 1024 px; a wait and a bad end with rows that are there | `states-9.jpg` |
+| The same rows in the part `table`, which was there before | `before-after-9.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) and [its example that sorts](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) | A native table where possible. The state of the order is on the head, and a button fills it. Each control in a table is a stop of its own: with 500 rows that is not taken |
+| [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | One stop for all, and the arrows. But each cell takes the focus, and a screen reader leaves its way of reading. So this is no grid; the buttons alone take the arrows, and Page Down goes ten rows |
+| [WCAG 2.2, 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | What has the focus is not under what stays; `scroll-padding` is the way |
+
+What the table of AR-17 has from Carbon, Atlassian and Ant Design was taken from there and not read again.
+
+## Measured
+
+500 rows of 20 columns, 10,966 elements, in the look rcl, with the picture after it; the middle of 5 runs, in ms, in Chromium on 4 cores (`measure-9.mjs`).
+
+| | As it is | 4 times slower |
+|---|---|---|
+| The rows come | 221 | 999 |
+| Sort by a number, by words | 180, 198 | 854, 777 |
+| Whole words | 103 | 501 |
+| The menu of a row opens | 22 | 66 |
+| The arrow to the next row | 21 | 39 |
+| A row goes | 37 | 158 |
+| Between two pictures while it scrolls | 17 | 57 |
+
+With 1,000 rows each takes about two times as long. The library needs about 20 ms of a sort, and the browser the rest, for the layout of the cells. The old part `table` needs 118 where this one needs 147 (without the picture). **The limit in the contract is 500 rows of 20 columns,** and a test holds the sort under a second.
+
+## Decided
+
+- **`work-table` is a frame round `table`,** which did not change. The plan has it as states of `table`, in all looks. Lost, as with `many-tabs`: each small table would load the menu and the wait, and the row asks for rcl alone.
+- **With no rows the table goes, heads and all.** Nobody goes through 20 names of columns to hear that there is nothing. While rows are on their way the heads stay, for they are known.
+- **Rows that are there stay while new ones load,** also after a bad end. Nothing is dimmed: the words can be read.
+- **One line under the table is always there.** The wait, the bad end and the button for whole words stand in it, so nothing moves.
+- **Cut words have one button for all of them.** Lost: a tooltip on each cell, for a cell takes no focus and a finger has no hover. A name and a number are never cut.
+- **A second column stays only where the rest has room:** what stays takes at most 60 % of the width. On a phone the names and the buttons stay.
+- **One menu for all rows.** The app hears the row and the action in one event.
+- **`nothing-here` has no code and no picture.** A bad end is not "nothing here": there may be a lot.
+
+## Left out, with its reason
+
+- Rows that one selects, a bar over the table: slices 11 and 12.
+- Grey rows while it loads: another line of the plan.
+- Only the rows in view: the contract says 500, and the search of the browser finds all of them.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-work-table              # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-9.mjs                       # 42 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

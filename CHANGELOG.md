@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
+AR-18.9 · 2026-12-27 · 22:23 to READY
+- **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.
+- **`nothing-here`:** words in the place of a thing that is not there, and the one step that a person can do. It has no code.
+- **The limit stands in the contract,** 500 rows of 20 columns: a sort takes about 0.2 s here, and about 0.9 s on a processor that is 4 times slower. To measure: `docs/plans/ar-18/measure-9.mjs`.
+- **Other than the plan of AR-17:** it wanted these states in `table`, in all looks. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.9.
+- **The front check** knows both parts, and asks of the work table that nothing shows through what stays. No limit changed. In the search of the documentation "data grid" now leads to `work-table`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/work-table.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.6: many tabs, and the pages of a list (no version)
 AR-18.6 · 2026-12-27 · 21:37 to 22:39 UTC · 62 min
 - **`many-tabs`:** a frame round the part `tabs`. What has no room is in a menu at the end of the row; the chosen tab, and the one with the focus, always stand in the row. An arrow goes to each tab, and a screen reader counts all of them. `tabs` did not change.
@@ -18,6 +27,13 @@ AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min
 - **The template** of a new product carries the new letters (`template/carry.py`).
 - **`design/md/styles.py`** takes the size of a `font:` that has its weight from a token too, and not the weight. The other `DESIGN.md` files stay as they were.
 - **The picture:** `docs/plans/ar-20/phone.jpg` and `wide.jpg`. No version, no tag.
+
+## 2026-12-27 — TK-28: a test of the menu at the side was red now and then (no version)
+TK-28 · 2026-12-27 · 21:25 to 22:20 UTC · 55 min
+- **The cause:** the box of a group is open at once, and gets its place in the frame after it, before the browser draws. The test asked between the two when that frame was late, and found the box where the browser puts it with no place: 1024 where 1000 is the limit. It could be red from left to right too (0 where 24 is the limit).
+- **A person does not see it:** in Chromium, with a mouse and with a key, the first picture had the box in its place, 160 times of 160, half of them on a CPU six times slower. So no part changed, and no limit.
+- **A second cause in the same test,** found on GitHub: over the page the menu is seen at once, and the focus goes into it when the browser tells of it (`toggle`), a task of its own. On a CPU six times slower that was one or two pictures later in 21 of 50 openings. The end is always right, so the test waits for that event, here and in the test of Escape.
+- **The test** waits for that frame. A new one reads the first picture that the browser draws, by mouse and by key, in both directions. Two planted faults, a place that comes late and one that comes one picture late, are found (`docs/plans/ar-18/faults-5.mjs`, 62 and 63).
 
 ## 2026-12-27 — AR-18.5: the menu at the side, and breadcrumbs (no version)
 AR-18.5 · 2026-12-27 · 18:07 to 19:07 UTC · 60 min

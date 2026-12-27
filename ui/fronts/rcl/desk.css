@@ -192,7 +192,7 @@
 
 /* ---- Work table: hairlines, one ground and the full ink. What stays at its side has a hairline towards what goes under it. The menu of a row is three points; its row keeps the soft ground while the menu is open ---- */
 .d-work { --side: 12px; --row: color-mix(in srgb, var(--fg) 5%, var(--bg)); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); }
-.d-scroll { border-bottom: var(--hair) solid var(--fg); background: var(--bg); } .d-scroll:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.d-scroll { border-bottom: var(--hair) solid var(--fg); background: var(--bg); } .d-work[data-bare] > .d-scroll { border-bottom: 0; } .d-scroll:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .d-cells caption { padding: 0 0 10px; font: 400 var(--t-row)/1.3 var(--sans); }
 .d-cells :is(th, td) { height: var(--hit); padding: 0 var(--side); border-bottom: var(--hair) solid var(--line); background: var(--bg); font-weight: var(--w-text); } .d-cells tbody tr:last-child > * { border-bottom: 0; }
 /* the look takes each least width away (*), so the columns of words get theirs again */

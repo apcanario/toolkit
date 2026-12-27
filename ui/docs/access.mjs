@@ -87,7 +87,7 @@ export const HELD = {
   breadcrumbs: { ...fits('lib-breadcrumbs', 'axe finds nothing: in the line, folded, and with the box open'), keys: { Tab: WAY_KEYS, Enter: WAY_KEYS, Space: WAY_KEYS, Escape: WAY_KEYS }, file: 'lib-breadcrumbs' },
   'many-tabs': { ...fits('lib-many-tabs', 'axe finds nothing: all in the row, some in the menu, and with the menu open; a screen reader counts all ten'), keys: { Tab: TEN_KEYS, 'ArrowRight, ArrowLeft': TEN_KEYS, 'Home, End': TEN_KEYS, 'ArrowDown, ArrowUp': [TEN_KEYS, 'ArrowDown'] }, file: 'lib-many-tabs' },
   pagination: { ...fits('lib-pagination', 'axe finds nothing: 1 page, 400, no known end, and narrow'), keys: { Tab: TURN_KEYS, 'Enter, Space': NUMBER_KEYS, Enter: NUMBER_KEYS }, file: 'lib-pagination' },
-  'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': fits('lib-work-table', ROWS_AXE),
+  'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': { ...fits('lib-work-table', ROWS_AXE), keys: away('it has no key of its own: its step is a native button or a link') },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

@@ -190,8 +190,8 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `400 t-text/1.2`, `w-text t-text/1.4`, `w-text t-text/1.45`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.6`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `400 t-text/1.2`, `w-text t-text/1.45`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.2`.
 
 Weights:
 
@@ -285,6 +285,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
+- **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
@@ -311,6 +312,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
 - **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
+- **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.
 
 ### Instruments
 

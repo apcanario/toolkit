@@ -1,5 +1,14 @@
 # Next
 
+**Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
+- **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.
+- **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
+- **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
+- Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.
+- Open: before the script runs the menu of a row does not open.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Many tabs, and the pages of a list (2026-12-27, step AR-18.6):** the parts `many-tabs` and `pagination`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.6. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-6.jpg` (the others stand beside it), and the merge.
 - **The table of a later slice** takes `pagination` under it as it is: `partchange` has `{at}` and `{at, size}`, and the app writes `data-count` and the words in the output.
@@ -17,6 +26,14 @@
 - Open: the grey of the quiet words (`--mut`) is as before, 4.58:1 by day. Only size and weight were asked for.
 - Open: the older pictures of rcl (`docs/plans/ar-18/`, `docs/plans/s15/`) show the letters of before.
 - Not seen: a real Safari, Firefox, a real phone.
+
+**The test of the menu at the side that was red now and then (2026-12-27, step TK-28):** repaired in `ui/tests/lib-side-nav.spec.ts`; no part changed. No version.
+- **For each test that reads where a box stands:** a native popover is open before `hang.js` has given it its place, so `toBeVisible()` is not enough. `await drawn(page)` first.
+- **For each test that asks where the focus is after a popover opens:** the event `toggle` comes in a later task, also after a frame or two. Wait for the event, as `opens()` does in that file.
+- **Red with `ui/late.config.ts`, and right all the same:** "in the rail the first picture of the box of a group". That config holds back the frame of the script and not the picture.
+- Backlog: an app that opens such a box in a frame of its own (`requestAnimationFrame(() => head.click())`) has one first picture with the box at the edge of the window, for the place comes a frame later. Seen in Chromium. The place would have to be found in the same frame (`ui/lib/hang.js`, `beforetoggle`).
+- Backlog: `ui/tests/lib-hang.spec.ts:257`, "a menu from a button in a box, that does not stand in that box", is red with `ui/late.config.ts`, 4 times of 4: one Escape closes both boxes. The cause was not looked for: the test, or a person who is faster than the frame.
+- Not seen: WebKit. The nightly run is the first to ask there for the first picture; red there means that the part, and not the test, wants a look.
 
 **The menu at the side, and breadcrumbs (2026-12-27, step AR-18.5):** the parts `side-nav` and `breadcrumbs`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-5.jpg` (the others stand beside it), and the merge.
