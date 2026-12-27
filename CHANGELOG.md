@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
-AR-18.7 · 2026-12-27 · 22:23 to READY UTC · MINUTES min
+AR-18.7 · 2026-12-27 · 22:23 to 23:10 UTC · 47 min
 - **`dialog`:** a box in the middle. Its name and its buttons stay in view, and what is between them scrolls. As a question it begins at the button that changes nothing. Two over each other: Escape closes the one on top, and the focus goes back two times.
 - **`side-panel`:** beside the page, which gets narrower and stays in use. Each row of a list opens it, and the focus goes back to that row. Where there is no room it lies over the page and holds the focus.
 - **`sheet`:** its code is now for all three (`modal()` in `sheet.js`). New for it: when its opener is gone and another sheet lies under it, the focus goes there.

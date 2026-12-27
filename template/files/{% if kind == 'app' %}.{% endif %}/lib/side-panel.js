@@ -63,7 +63,7 @@ const kind = modal(PART, {
     const root = el.getRootNode();
     if (openerOf(el, root) !== opener) { if (send(el, { open: true, item: opener })) { const now = drawnAgain(el, root); if (now) show(now, opener); } }
     // the second press of a double click is no wish to close it
-    else if (!(e.detail > 1) && send(el, { open: false })) hide(el);
+    else if (e.detail > 1) enter(el); else kind.leave(el);
   },
 });
 define(PART, {

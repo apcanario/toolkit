@@ -68,8 +68,15 @@ test('the app draws the panel again when it hears of a row: the new one opens, w
   await open(page, panel(), { css: CSS, app: `one('#frame').addEventListener('partchange', e => { if (e.detail.open) one('#p').outerHTML = one('#p').outerHTML.replace(/Mill Bakery|Row [a-z]+/, 'Row ' + e.detail.item.id); });` });
   for (const id of ['one', 'three']) { await page.locator(`#${id}`).click(); await drawn(page); expect([await opened(page), await on(page)], id).toEqual(['p', 'name']); await expect(page.locator('#name')).toHaveText(`Row ${id}`); } await escape(page); expect([await opened(page), await on(page)]).toEqual(['', 'three']);
 });
+test('the app draws the box again when it hears that it closes, with its `open`: it closes all the same, and the focus goes back', async ({ page }) => {
+  for (const how of ['button', 'Escape', 'the same row']) {
+    await open(page, `<div id="all">${panel()}</div>`, { css: CSS, app: `one('#all').addEventListener('partchange', e => { if (!e.detail.open) e.target.outerHTML = e.target.outerHTML; });` }); await page.locator('#two').click();
+    if (how !== 'the same row') { await page.locator('#drop').click(); if (how === 'button') await page.locator('#keep').click(); else await escape(page); await drawn(page); expect([await opened(page), await on(page)], `the dialog, ${how}`).toEqual(['p', 'drop']); }
+    if (how === 'button') await page.locator('#x').click(); else if (how === 'Escape') await escape(page); else await page.locator('#two').click(); await drawn(page); expect([await opened(page), await on(page), await says(page)], how).toEqual(['', 'two', 'false,false,false']);
+  }
+});
 test('two quick presses on a row open the panel, and do not close it', async ({ page }) => {
-  await open(page, panel(), { css: CSS }); await page.locator('#two').dblclick(); expect(await opened(page)).toBe('p');
+  await open(page, panel(), { css: CSS }); await page.locator('#two').dblclick(); expect([await opened(page), await on(page)]).toEqual(['p', 'name']);
 });
 test('a native box in it that the library does not know: its Escape is its own', async ({ page }) => {
   await open(page, panel('', '<button type="button" id="more" popovertarget="m">More</button><div id="m" popover><button type="button" id="in">In</button></div>'), { css: CSS }); await page.locator('#one').click(); await page.locator('#more').click(); await escape(page); expect(await opened(page), 'the focus is at its button').toBe('p'); await expect(page.locator('#m')).toBeHidden(); await escape(page); expect(await opened(page)).toBe('');

@@ -46,7 +46,15 @@ export const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getE
 /** What a native dialog does as a part. open(el, opener): how it opens, and where the focus goes. close(el, value): how it closes. again(el, opener, e): it is open, and an opener is pressed. `tells`: each way in and out sends partchange, {open, item: the opener}, and the app can refuse, and a tap on the scrim closes with closedby="any" alone; without it only a part with data-controlled sends. */
 export function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
   const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
-  const leave = (el, value) => { if (may(el, { open: false })) close(el, value); };
+  // drawn again in the listener, perhaps with its `open`: then the new one closes, and it knows the opener of the old one
+  const shut = (el, root, value) => {
+    const now = drawnAgain(el, root);
+    if (!now) return;
+    if (now !== el && used.has(el)) used.set(now, used.get(el));
+    close(now, value);
+    if (now !== el && [null, document.body].includes(root.activeElement)) back(now, root);
+  };
+  const leave = (el, value) => { const root = el.getRootNode(); if (may(el, { open: false })) shut(el, root, value); };
   // where requestClose() is there, `cancel` asks
   const ask = el => { if (el.requestClose && !isControlled(el)) el.requestClose(); else leave(el); };
   let down = false;
@@ -76,7 +84,10 @@ export function modal(name, { open = el => el.showModal(), close = (el, value) =
         if (own?.dataset.part === name) leave(own, button.value);
       },
       // the app draws `open`: Escape asks it. A second Escape with no tap between is not refused by the browser: then `close` tells the app
-      cancel(e) { if (e.target.dataset?.part === name && !may(e.target, { open: false })) e.preventDefault(); },
+      cancel(e, root) {
+        if (e.target.dataset?.part !== name) return;
+        if (!may(e.target, { open: false })) e.preventDefault(); else if (!e.target.isConnected) shut(e.target, root);
+      },
       keydown(e, root) {
         const el = partOf(e, name);
         if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !el?.matches(MODAL) || e.target.closest('dialog') !== el) return;

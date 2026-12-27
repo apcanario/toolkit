@@ -341,7 +341,7 @@ The W3C has no pattern for a panel that leaves the page in use, and the table of
 ```
 cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
-node docs/plans/ar-18/faults-7.mjs                        # 60 planted faults of the library, each is found
+node docs/plans/ar-18/faults-7.mjs                        # 62 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
