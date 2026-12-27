@@ -489,3 +489,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 groups before, 8 after, the longest 15 parts. A change of look with the processor six times slower: the corrected median 99 ms, 102 before, on one machine that was too slow for the test to judge. The 12 first parts and the 29 instruments in 15 looks, by day, at one size: no style and no place in a tile is different from the board of before (the 12 tiles of the plain set were not compared). A fresh reader found five parts of five in the menu, two of them at the second place.
 - **Went wrong:** a field with the name `group` was there already, in eight contracts, for the front check. The first draft of the page jumped by 44 px on a slow machine, for the names came in after their tiles. A rule of the board for `[data-name]` moved seven parts that have an attribute of that name: the tests did not see it, a comparison with the old board did. The colours of a look reached the names of the groups and the switch of the sound. Fields that now stand on the first screen showed an old fault of the browser, one step of colour beside the rest of a gradient.
 - **Picture:** `docs/plans/ds-groups/before-after.jpg`.
+
+## 2026-12-27
+
+### AR-18.1: the base of the parts of a desktop app
+- **Changed:** `menu`, `popover` and `tooltip`, a dense size for a mouse, and one list that says which look does not draw what yet. Drawn in rcl alone.
+- **Decision:** one look first, and the 14 others after Pedro has seen it. Until now a part came into all looks at once; the price of one look first is the list, `ui/lib/undrawn.json`. One script finds the place of each box; lost: the anchors of CSS, which would have been a second way to test.
+- **Numbers:** 38 tests of the behaviour, 35 planted faults in the library and 16 in a look, each found (`docs/plans/ar-18/faults.mjs`, `ui/tests/front-check.spec.ts`). The same list of 12 rows is 600 px high for a finger and 400 px dense (`docs/plans/ar-18/desk.html`).
+- **Went wrong:** for one frame after a box had opened, Escape belonged to nobody, and a drawer under it closed too; a test that pressed the key at once found it. The first dense drawing had letters of 11.5 px, under the least size of rcl; an old test found that. The front check had passed over a part beside the board that a look lacks, without a word: nobody had needed that case before.
+- **Picture:** `docs/plans/ar-18/sizes-1280-light.jpg`, `docs/plans/ar-18/menu-1280.jpg`

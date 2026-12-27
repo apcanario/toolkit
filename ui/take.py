@@ -268,7 +268,7 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"{folder}{p}.css" for folder in ("", "instruments/") for p in parts)]
     css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
-    for sheet in ("components.css", "extra.css", "plain.css", "reader.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts. They come only with one of their parts
+    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app. They come only with one of their parts
         if f"{home}/{sheet}" not in source.there or sheet != "components.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
             continue
         pages, rest = apart(in_page(text(f"{home}/{sheet}")))
@@ -424,6 +424,7 @@ def dress(bare: str, markup: str) -> str:
         if name := el[1].get("data-el"):
             live.setdefault(name, []).append(el)
     places = [n for n in every(stamp) if n[1].get("data-el")]
+    inner = [n for box in every(top) if "popover" in box[1] for n in every(box) if "popover" in n[1]]      # a box in a box (the level below in a menu) keeps its place among what is round it
     top[2].extend(stamp[2])
     home = lambda node: next((up[2], i) for up in [top, *every(top)] for i, c in enumerate(up[2]) if c is node)
     for place in places:
@@ -433,7 +434,7 @@ def dress(bare: str, markup: str) -> str:
         el[1].pop("class", None)
         if place[1].get("class"):
             el[1]["class"] = place[1]["class"]
-        if not (el[0] == "dialog" or "popover" in el[1] or el[1].get("data-part") == "toast"):
+        if not (el[0] == "dialog" or "popover" in el[1] or el[1].get("data-part") == "toast") or any(el is n for n in inner):
             old, at = home(el)
             del old[at]
             new, at = home(place)
@@ -524,6 +525,9 @@ def main(argv: list[str] | None = None) -> int:
         before = locked(args.into)["files"]
         lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)
         print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
+        drawn = {Path(n).stem for n in lock["files"] if n.startswith("look/markup/")}
+        if drawn and (lacks := sorted(n[:-5] for n in lock["files"] if re.fullmatch(r"[\w-]+\.json", n) and n[:-5] not in drawn)):
+            print(f"{lock['look']} does not draw {', '.join(lacks)}: {'it comes' if len(lacks) == 1 else 'they come'} with no look")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
             print(f"another markup now, so your page needs what is new in it: {', '.join(other)}")
     bad = check(args.into or args.check)

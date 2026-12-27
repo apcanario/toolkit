@@ -1,7 +1,7 @@
 // The plain fields and buttons of the switchboard, and the parts of a form: they stand in the groups of their parts (board_build.py, groups()). How they are drawn is judged by ui/front-check.mjs.
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
-import { FORM as TILES, LOOKS, MODES } from './looks';
+import { DESK, FORM as TILES, LOOKS, MODES } from './looks';
 import { allDressed, drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
@@ -32,6 +32,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           // the words of a checkbox are its place too; a table scrolls in its own box
           const r = (e.closest('label') ?? e).getBoundingClientRect();
           if (e.closest('table')) continue;
+          // what is in a closed box has no place, and so has a part that waits for its drawing in this look
+          if (e.closest('[popover]:not(:popover-open)') || cell.previousElementSibling?.matches('[data-board-undrawn]:not([style*="none"])')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
           if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) bad.push(`${(e as HTMLInputElement).id || e.textContent}: out of its tile`);
         }
@@ -48,7 +50,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
 test('the states are native, and a screen reader hears them', async ({ page }) => {
   await page.goto(FILE);
   const form = page.locator('#grid');
-  expect(await form.locator('[data-board-plain]').count()).toBe(Object.keys(TILES).length);
+  expect(await form.locator('[data-board-plain]').count()).toBe(Object.keys(TILES).length + Object.keys(DESK).length);
   await expect(form.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Slow water');
   await expect(form.getByRole('textbox', { name: 'Place' })).toHaveAttribute('placeholder', 'Town or beach');
   await expect(form.getByRole('textbox', { name: 'Password' })).toHaveAttribute('type', 'password');
@@ -189,4 +191,24 @@ test('the search counts what it finds', async ({ page }) => {
   for (const [words, said] of [['Choir', '2 of 14 recordings'], ['take', '2 of 14 recordings'], ['the', '5 of 14 recordings'], ['zz', '0 of 14 recordings'], ['', '14 recordings'], ['rain', '2 of 14 recordings']]) { await input.fill(words); await expect(found, words).toHaveText(said); }
   await search.locator('[data-el="clear"]').click();
   await expect(found).toHaveText('14 recordings');
+});
+
+test('the parts of a desktop app: a look that does not draw one says so in its tile, in the view of one part too; one that does opens it, and a change of look keeps the size of the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await page.goto(`${FILE}?theme=esc`); await allDressed(page);
+  const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
+  const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
+  expect((await seen()).sort()).toEqual(['undrawn-menu', 'undrawn-popover', 'undrawn-tooltip']);
+  await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
+  const was = await high();
+  await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
+  expect(await seen()).toEqual([]); expect(await high()).toBe(was);
+  const opener = page.locator('#grid [data-item="menu"] [data-el="opener"]'), menu = page.locator('#grid #actions');
+  await opener.click(); await expect(menu).toBeVisible(); await page.keyboard.press('s'); await page.keyboard.press('ArrowRight'); await expect(page.locator('#grid #send-to')).toBeVisible();
+  await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await expect(menu).not.toBeVisible();
+  // the level below stands right after its item, as the pattern says, also where a look has dressed it
+  expect(await page.locator('#grid #send-to').evaluate(e => e.previousElementSibling!.getAttribute('popovertarget'))).toBe('send-to');
+  await page.goto(`${FILE}?theme=rcl&part=menu`);
+  const tiles = page.locator('#compare-list > li'); await expect(tiles).toHaveCount(LOOKS.length);
+  await expect(tiles.filter({ hasText: 'Not drawn yet.' })).toHaveCount(LOOKS.length - 1);
 });

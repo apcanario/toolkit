@@ -29,7 +29,8 @@ LINE = re.compile(r"(^|-)(line|rule|stroke|hair|border|thick|edge-width)($|-)")
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?|oklch)\([^()]*\)")
 DIMENSION = re.compile(r"-?\d*\.?\d+(px|rem|em)")
 EASE = re.compile(r"linear|ease(-in|-out|-in-out)?|steps\([^()]*\)|cubic-bezier\([^()]*\)")
-SHEETS = ("components.css", "plain.css", "extra.css", "reader.css")
+SHEETS = ("components.css", "plain.css", "extra.css", "reader.css", "desk.css")
+DENSE = re.compile(r'(?:^|(?<=\}))\s*:host\(\[data-size="dense"\]\)[^{}]*\{[^{}]*\}')     # the second size of a control, for a mouse: this file says the first one
 AS = {"accent": "primary", "ground": "surface", "text": "on-surface", "line": "outline"}   # our role: the name that the format recommends
 
 # Written for these files, one short fact each. No text of a person: say so where they are shown.
@@ -100,7 +101,7 @@ class Look:
         self.themes = self.read.themes(doc, self.roles["ground"], self.roles["text"])      # light first
         self.base = next(t for t in self.themes if t.set == self.read.base_of(doc))
         self.pairs = doc.get("$extensions", {}).get(self.read.NS, {}).get("pairs", [])
-        self.css = {n: looks.bare((front / n).read_text("utf-8")) for n in SHEETS if (front / n).exists()}
+        self.css = {n: DENSE.sub("", looks.bare((front / n).read_text("utf-8"))) for n in SHEETS if (front / n).exists()}
         self.all_css = "\n".join(self.css.values())
         self.said = sentences(front)
         self.sort()

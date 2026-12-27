@@ -1,0 +1,50 @@
+{
+  "part": "menu",
+  "is": "A few actions for one thing, behind one button.",
+  "use_when": [
+    { "say": "one record has five things that one can do with it, and there is room for one button", "seen": "docs/plans/ar-17/README.md, the line \"Menu of actions\": a short list of actions or choices that opens from a control" },
+    { "say": "a view has some settings that are on or off, and one changes them now and then", "seen": "WAI-ARIA pattern menubar" },
+    { "say": "a button in a row of a table opens what one can do with that row", "seen": "WAI-ARIA pattern menu-button" }
+  ],
+  "not_when": [
+    { "say": "there is room for the two or three buttons", "instead": "button", "why": "what is behind a menu is not seen, and costs one more tap" },
+    { "say": "the box holds words, a field or a form", "instead": "popover", "why": "in a menu there are items alone: the arrows go from one to the next, and a field could not be typed in" },
+    { "say": "a person picks a value that goes out with a form", "instead": "select", "why": "a menu does something; a select has a value, a label and an error" },
+    { "say": "the entries are the pages of the site", "instead": "drawer", "why": "a page is a link: one opens it in a new window, and it says which one is open" },
+    { "say": "each choice needs a line that explains it", "instead": "sheet", "why": "a menu has short words; the sheet has room for them, and waits" },
+    { "say": "there are more than about twelve, or a person looks for a command by typing", "instead": "none", "why": "the library has no list of commands that one searches" }
+  ],
+  "app_gives": [
+    "the native attribute popover and an id on the menu, and popovertarget on its button",
+    "a listener for partchange on the menu: detail.value says which item. The same event with no value says that it opens or closes",
+    "aria-checked on each item that has a tick, and aria-disabled on one that is off",
+    "for a menu in a dialog: its place in that dialog"
+  ],
+  "words": [
+    "a verb, or a verb and a noun, in one to three words: \"Make a copy\"",
+    "three dots at the end when more is asked before it is done: \"Rename…\"",
+    "an item with a tick keeps its word: \"Show the grid\", and not \"Hide the grid\"",
+    "what cannot be taken back stands last, after a line, and asks in a dialog"
+  ],
+  "examples": [
+    { "name": "what one can do with an invoice", "good": true, "markup": "menu.record.html", "why": "five actions behind one button, those that go to a person are one level below, and the page says what was done" },
+    { "name": "the pages of a site", "good": false, "markup": "menu.bad-pages.html", "why": "these are links: nobody can open one in a new window, and a screen reader says menu where a person looks for the way through the site" }
+  ],
+  "access": [
+    "a screen reader hears a menu with the name of its button, how many items it has, and which of them have a tick",
+    "an item that is off is reached and heard as off, so a person knows that it exists",
+    "the focus is in the menu while it is open, and goes back to the button",
+    "the same is there for the keyboard alone, the mouse and the finger"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one level below, and no more: a menu in three levels is lost under a hand",
+    "no item that is one of some, as in a set of radios: take a choice in the box of a popover",
+    "no key of its own beside an item (\"Ctrl D\")",
+    "it does not open with the right button of the mouse yet; openMenu() takes a point already",
+    "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["popover", "button", "long-press"],
+  "status": { "state": "trial", "since": "b8bdc7be", "reviewed": null }
+}

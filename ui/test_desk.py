@@ -1,0 +1,58 @@
+"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts. What a look does not draw yet: test_undrawn.py."""
+import json
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+UI = Path(__file__).resolve().parent
+PLAN = UI.parent / "docs" / "plans" / "ar-18"
+PARTS = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["desk"]
+DRAWN = sorted(f.parent for f in UI.glob("*/*/desk.css"))
+bare = lambda text: re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+code = lambda name: re.sub(r"^\s*//.*$|\s//.*$|/\*\*.*?\*/", "", (UI / "lib" / name).read_text("utf-8"), flags=re.M | re.S)
+
+
+class Desk(unittest.TestCase):
+    def test_the_page_is_current_and_asks_for_nothing(self):
+        done = subprocess.run([sys.executable, str(PLAN / "build.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        page = (PLAN / "desk.html").read_text("utf-8")
+        self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
+
+    def test_a_drawing_has_the_colours_of_its_look_and_no_name_that_the_look_has_already(self):
+        self.assertTrue(DRAWN)
+        for look in DRAWN:
+            css, tokens = bare((look / "desk.css").read_text("utf-8")), set(re.findall(r"(--[\w-]+):", (look / "design" / "tokens.css").read_text("utf-8") + (look / "components.css").read_text("utf-8")))
+            self.assertNotRegex(css, r":[^;{}]*#(?!(?:000|fff)\b)[0-9a-fA-F]{3,8}\b|rgba?\(", look)
+            self.assertEqual(sorted(set(re.findall(r"var\((--[\w-]+)\)", css)) - tokens - set(re.findall(r"(--[\w-]+):", css))), [], look)
+            own, others = {n for n in re.findall(r"\.([a-z][\w-]*)", css)}, set()
+            for f in look.glob("*.css"):
+                if f.name != "desk.css":
+                    others |= set(re.findall(r"\.([a-z][\w-]*)", bare(f.read_text("utf-8"))))
+            self.assertEqual({n for n in own & others if n != "btn"}, set(), "the buttons in a box are those of the look; another name would draw over a part")
+
+    def test_the_place_is_of_the_library_and_not_of_the_look(self):
+        css = bare((UI / "lib" / "hang.css").read_text("utf-8"))
+        self.assertNotRegex(css, r"(?:^|[\s;{])(?:color|background[\w-]*|border[\w-]*|box-shadow|font[\w-]*|transition|animation)\s*:")
+        for look in DRAWN:
+            for rule in re.findall(r"\.d-(?:box|menu|note|tip)\b[^{}]*\{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))):
+                self.assertNotRegex(rule, r"(?:^|[\s;])(?:position|inset|left|top|right|bottom|max-height|overflow|margin)\s*:", look)
+
+    def test_the_library_makes_no_node_writes_no_word_and_stores_nothing(self):
+        for name in ("hang.js", *(f"{p}.js" for p in PARTS)):
+            for word in ("createElement", "className", "classList", "innerHTML", "Storage", "setInterval", "history."):
+                self.assertNotIn(word, code(name), name)
+
+    def test_a_tooltip_holds_words_alone(self):
+        """In the bare markup and in each good example; the bad example has the link."""
+        has = lambda text: re.search(r'<[a-z]+ data-part="tooltip"[^>]*>[^<]*<(?!/div)', text)
+        self.assertTrue(has((UI / "lib" / "parts" / "tooltip.bad-link.html").read_text("utf-8")), "the test finds one")
+        for f in [*(UI / "lib" / "parts").glob("*.html"), PLAN / "desk.html"]:
+            if ".bad-" not in f.name:
+                self.assertIsNone(has(f.read_text("utf-8")), f.name)
+
+
+if __name__ == "__main__":
+    unittest.main()

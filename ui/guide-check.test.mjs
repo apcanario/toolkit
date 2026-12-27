@@ -43,13 +43,13 @@ test('the copy itself has no fault', () => assert.deepEqual(faults(() => {}), []
 
 planted('1, a contract with no guide', ({ drop }) => drop(TABS), ['ui/lib/parts/tabs.guide.json', 'the file', 'rule 1', 'write the guide of tabs']);
 planted('1, a known gap that has a guide', ({ list }) => list.gaps.push('tabs'), ['ui/guide-known.json', 'gaps: "tabs"', 'rule 1', 'take its name out']);
-planted('1, a known gap that is no part', ({ list }) => list.gaps.push('menu'), ['ui/guide-known.json', 'gaps: "menu"', 'rule 1', 'take it out']);
+planted('1, a known gap that is no part', ({ list }) => list.gaps.push('megamenu'), ['ui/guide-known.json', 'gaps: "megamenu"', 'rule 1', 'take it out']);
 planted('1, a guide with no contract', ({ write }) => write('parts/tab.guide.json', '{}'), ['ui/lib/parts/tab.guide.json', 'rule 1', 'the name of a contract']);
 planted('2, instead names nothing', tabs(g => { g.not_when[1].instead = 'choise'; }), ['ui/lib/parts/tabs.guide.json', 'not_when[1].instead', 'rule 2', '"choise" is no part', 'choice']);
 planted('2, instead names a form that nobody has written', ({ list, drop, edit }) => { drop('parts/pager.guide.json'); list.gaps.push('pager'); edit(TABS, g => { g.not_when[1].instead = 'pager:dots'; }); }, [TABS, 'not_when[1].instead', 'rule 2', 'write "pager"']);
 planted('2, instead names a form that is not there', ({ edit }) => { edit(PAN, g => { g.forms = [{ name: 'slide', is: 'Bands to slide over.' }]; }); edit(TABS, g => { g.related.push('handpan:bands'); }); }, [TABS, 'related[3]', 'rule 2', 'handpan:slide']);
 planted('2, a native element that does nothing', tabs(g => { g.not_when[0].instead = 'native:div'; }), [TABS, 'not_when[0].instead', 'rule 2', 'select']);
-planted('2, related names nothing', tabs(g => { g.related[0] = 'menu'; }), [TABS, 'related[0]', 'rule 2', '"menu" is no part']);
+planted('2, related names nothing', tabs(g => { g.related[0] = 'megamenu'; }), [TABS, 'related[0]', 'rule 2', '"megamenu" is no part']);
 planted('3, a case with no source', tabs(g => { delete g.use_when[0].seen; }), [TABS, 'use_when[0].seen', 'rule 3', 'has no source', 'at <commit>']);
 planted('3, a source with no commit', tabs(g => { g.use_when[2].seen = g.use_when[2].seen.replace(/, at \w+$/, ''); }), [TABS, 'use_when[2].seen', 'rule 3', 'names no commit']);
 planted('3, a repo that is not in the list', tabs(g => { g.use_when[0].seen = 'elsewhere src/app.ts: tabs, at 1234567'; }), [TABS, 'use_when[0].seen', 'rule 3', '"elsewhere" is not in the list of public repos', 'write the case in a plan']);

@@ -88,6 +88,11 @@ test.describe('the place', () => {
     await page.evaluate(() => { (window as any).one('#s').scrollTop = 400; }); await drawn(page);
     expect(await isOpen(page, 'p'), 'nobody sees its button any more').toBe(false);
   });
+  test('in a page that scrolls, its button in a shadow root: it goes along', async ({ page }) => {
+    await open(page, PIN('left: 300px; top: 200px'), { shadow: true, css: '#host { position: relative; height: 2000px }' });
+    await page.click('#b'); await drawn(page); await page.evaluate(() => scrollTo(0, 80)); await drawn(page);
+    const [box, b] = await boxes(page, '#p', '#b'); expect(Math.round(b.top)).toBe(120); expect(Math.round(box.top - b.bottom)).toBe(4);
+  });
   test('it goes along when it gets other content, and when its button grows', async ({ page }) => {
     await open(page, PIN('left: 300px; bottom: 100px').replace('height: 120px', ''), { css: '#p p { height: 100px }' });
     await page.click('#b'); await drawn(page);
@@ -141,7 +146,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
 
   test('tooltip: after a rest of the mouse, at once with the focus; it stays under the mouse, goes with Escape, a press or the focus, and never has the focus', async ({ page }) => {
-    await open(page, `<div style="padding: 60px">${bare('tooltip')}</div>`, { shadow });
+    await open(page, `<button type="button">First</button><div style="padding: 60px">${bare('tooltip')}</div>`, { shadow });
     const [icon, send] = [page.locator('[data-el="opener"]').first(), page.locator('[data-el="opener"]').last()], tip = page.locator('#put-away'), when = page.locator('#when');
     await expect(page.getByRole('button', { name: 'Put away' }), 'its name, also while nobody sees the words').toBeVisible(); await expect(send).toHaveAccessibleDescription('It goes out at six in the evening');
     await icon.hover(); await page.waitForTimeout(150); expect(await isOpen(page, 'put-away'), 'a mouse that only goes by').toBe(false); await expect(tip).toBeVisible(); await expect(tip).toHaveAttribute('role', 'tooltip');
@@ -152,14 +157,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await icon.hover(); await expect(tip).toBeVisible(); await page.keyboard.press('Escape'); await expect(tip).not.toBeVisible(); await page.waitForTimeout(700); await expect(tip, 'and it stays away').not.toBeVisible();
     await page.mouse.move(600, 450);
     // the keyboard
-    await page.waitForTimeout(500); await page.keyboard.press('Tab'); await expect(tip).toBeVisible({ timeout: 300 }); await page.keyboard.press('Tab'); await expect(tip).not.toBeVisible(); await expect(when).toBeVisible(); expect(await at(page)).toBe('Send');
-    await page.keyboard.press('Escape'); await expect(when).not.toBeVisible(); expect(await at(page), 'the focus stays').toBe('Send');
-    await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await expect(when).toBeVisible(); await page.keyboard.press('Enter'); await expect(when, 'a press').not.toBeVisible();
+    await page.waitForTimeout(500); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(tip).toBeVisible({ timeout: 300 }); await page.keyboard.press('Tab'); await expect(tip).not.toBeVisible(); await expect(when).toBeVisible(); expect(await at(page)).toBe('Publish');
+    await page.keyboard.press('Escape'); await expect(when).not.toBeVisible(); expect(await at(page), 'the focus stays').toBe('Publish');
+    await page.keyboard.press('Shift+Tab'); await expect(tip).toBeVisible(); await page.keyboard.press('Shift+Tab'); expect(await at(page)).toBe('First'); await expect(tip, 'the focus is on what has no words').not.toBeVisible(); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(when).toBeVisible(); await page.keyboard.press('Enter'); await expect(when, 'a press').not.toBeVisible();
   });
   test('tooltip: a press takes it away until the mouse comes again; the next control answers at once; a finger gets none; the app can say no', async ({ page }) => {
     await open(page, `<div style="padding: 60px">${bare('tooltip')}</div>`, { shadow });
     const [icon, send] = [page.locator('[data-el="opener"]').first(), page.locator('[data-el="opener"]').last()], tip = page.locator('#put-away'), when = page.locator('#when');
-    await icon.hover(); await expect(tip).toBeVisible(); await icon.click(); await expect(tip).not.toBeVisible(); await page.waitForTimeout(700); await expect(tip).not.toBeVisible();
+    await icon.hover(); await expect(tip).toBeVisible(); await page.mouse.down(); await expect(tip, 'with the press, and not after it').not.toBeVisible({ timeout: 1000 }); await page.mouse.up(); await page.waitForTimeout(700); await expect(tip).not.toBeVisible();
     await page.mouse.move(600, 450); await icon.hover(); await expect(tip).toBeVisible(); await send.hover(); await expect(when).toBeVisible({ timeout: 400 }); await expect(tip, 'one at a time').not.toBeVisible();
     await page.mouse.move(600, 450); await expect(when).not.toBeVisible(); await page.waitForTimeout(500);
     await icon.dispatchEvent('pointerover', { pointerType: 'touch', bubbles: true }); await page.waitForTimeout(700); await expect(tip, 'a finger').not.toBeVisible();

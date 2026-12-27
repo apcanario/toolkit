@@ -26,7 +26,7 @@ const TODO = {
   },
   states: {
     out: name => `take the drawing of "${name}" out of your look: nothing gets into this state now`,
-    in: (name, text) => `draw the state "${name}" in your look${text ? `: ${short(text)}` : ''}`,
+    in: (name, text) => optional(text) ? null : `draw the state "${name}" in your look${text ? `: ${short(text)}` : ''}`,
     other: (name, was, is) => `change the selector of "${name}" in your look. It was: ${short(was) || 'none'}. It is: ${short(is) || 'none'}`,
   },
   events: {

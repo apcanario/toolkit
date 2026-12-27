@@ -9,6 +9,9 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | starts something, now | button |
 | goes to another page or another address | link |
 | does what cannot be taken back | danger |
+| picks one of some actions behind one button | menu |
+| opens a small box beside its button, and goes on with the page | popover |
+| wants to know what a picture on a button means | tooltip |
 | turns one thing on or off, and it acts at once | switch |
 | turns one thing on or off, and it acts at the next bar | queued-switch |
 | picks one of a few named values, or some of them | choice |
@@ -143,6 +146,12 @@ Ask the question. The first answer is the part at the left.
 | contents, tabs | Is all of the text on the page at once? | contents: a list that goes along | tabs: one view at a time |
 | reader, pager | Is it one text, with a list of its steps? | reader | pager: it counts, and knows no text |
 | questions, disclosure | Must the question stay in view? | questions | disclosure: the line that one taps opens |
+| menu, popover | Are there items alone, and no field and no text? | menu | popover: anything can stand in it |
+| menu, select | Does a tap do something, and no value stays? | menu | select: the value goes out with the form |
+| menu, sheet | Is there a mouse, and are the words short? | menu | sheet: on a phone, and when an action needs a line |
+| popover, sheet | Can the page be used meanwhile? | popover | sheet: a person must answer |
+| popover, disclosure | May it cover what is under it? | popover | disclosure: it pushes the rest down |
+| popover, tooltip | Is there something to press in it? | popover: it opens with a click | tooltip: it comes with the mouse or the focus |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it
@@ -154,5 +163,5 @@ Ask the question. The first answer is the part at the left.
 | waits for a file that loads | native:progress | |
 | picks one of some named values, and it waits for the bar | none | the queued switch knows only on and off |
 | looks for a value in a long list by typing | none | no combobox |
-| opens a menu of commands | none | a sheet with buttons does it on a phone |
+| looks for a command by typing | none | a few commands behind a button are a menu |
 | plays a keyboard of more than one octave | none | the handpan holds twelve notes |

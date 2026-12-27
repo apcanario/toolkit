@@ -1,0 +1,68 @@
+"""What a look does not draw yet (ui/lib/undrawn.json): the one list, and it only gets shorter. Each look and the starter draws each part of ui/lib/parts/, or stands in the list with it."""
+import json
+import unittest
+from pathlib import Path
+
+UI = Path(__file__).resolve().parent
+ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
+FOLDERS = {n: UI / "fronts" / n for n in ORDER["looks"]} | {n: UI / "concepts" / n for n in [*ORDER["concepts"], *ORDER["starters"]]}
+PARTS = {f.stem: json.loads(f.read_text("utf-8")) for f in (UI / "lib" / "parts").glob("*.json") if not f.name.endswith(".guide.json")}
+OTHERS = {n for n in FOLDERS if n != "rcl"}
+
+# How the list began: step -> what came with it, and the looks that did not draw it on that day. A new slice adds a line for its own new parts and states. A line that is here never gets longer.
+BEGAN = {"AR-18.1": ({"*.dense", "menu", "popover", "tooltip"}, OTHERS)}
+# drawn in all looks before there was a list: such a part never comes in, only a new state of it (as "tabs.more")
+OLD = set("alert button card checkbox choice contents continue copy danger disclosure drawer edit-list field fit gallery grouped-list hidden-controls link long-press pager questions radio reader row search select sheet slider switch table tabs theme tick-row tiles toast wide".split())
+
+
+def faults(listed: dict, drawn) -> list:
+    """What is wrong with a list. drawn(look, name): is it in the folder of the look?"""
+    out, began = [], {(look, name) for names, looks in BEGAN.values() for name in names for look in looks}
+    for look, names in listed.items():
+        out += [f"{look}: no such look"] if look not in FOLDERS else []
+        out += [f"{look}, {n}: two times" for n in set(names) if names.count(n) > 1]
+        for n in names:
+            part, _, state = n.partition(".")
+            if n in OLD:
+                out.append(f"{look}, {n}: it was drawn, and stays drawn")
+            elif (look, n) not in began:
+                out.append(f"{look}, {n}: the list only gets shorter")
+            if not (part in PARTS and (not state or state in PARTS[part]["states"]) or part == "*" and any(state in p["states"] for p in PARTS.values())):
+                out.append(f"{look}, {n}: no part and no state of a contract")
+    for look in FOLDERS:
+        for part in PARTS:
+            if drawn(look, part) == (part in listed.get(look, [])):
+                out.append(f"{look}, {part}: " + ("it is drawn, so it goes out of the list" if drawn(look, part) else "it is not drawn, and the list does not say so"))
+    return out
+
+
+LIST = json.loads((UI / "lib" / "undrawn.json").read_text("utf-8"))["looks"]
+there = lambda look, part: (FOLDERS[look] / "markup" / f"{part}.html").is_file()
+
+
+class Undrawn(unittest.TestCase):
+    def test_each_look_and_the_starter_draws_each_part_or_is_in_the_list(self):
+        self.assertEqual(faults(LIST, there), [])
+
+    def test_the_dense_size_is_drawn_or_is_in_the_list(self):
+        for look, folder in FOLDERS.items():
+            css = "".join(f.read_text("utf-8") for f in folder.glob("*.css"))
+            self.assertNotEqual('[data-size="dense"]' in css, "*.dense" in LIST.get(look, []), look)
+
+    def test_planted_the_list_gets_longer(self):
+        more = lambda look, name: {**LIST, look: [*LIST.get(look, []), name]}
+        self.assertEqual(faults(more("rcl", "menu"), there), ["rcl, menu: the list only gets shorter", "rcl, menu: it is drawn, so it goes out of the list"])
+        self.assertIn("esc, tabs: it was drawn, and stays drawn", faults(more("esc", "tabs"), lambda look, part: there(look, part) and (look, part) != ("esc", "tabs")))
+        self.assertEqual(faults(more("esc", "tabs.chosen"), there), ["esc, tabs.chosen: the list only gets shorter"])
+        self.assertIn("esc, menu.sleepy: no part and no state of a contract", faults(more("esc", "menu.sleepy"), there))
+
+    def test_planted_a_part_goes_and_nobody_says_so(self):
+        self.assertEqual(faults(LIST, lambda look, part: there(look, part) and (look, part) != ("ram", "tick-row")), ["ram, tick-row: it is not drawn, and the list does not say so"])
+        self.assertEqual(faults({**LIST, "ram": [n for n in LIST["ram"] if n != "menu"]}, there), ["ram, menu: it is not drawn, and the list does not say so"])
+
+    def test_no_old_part_was_left_out_here(self):
+        self.assertEqual(set(PARTS) - OLD, {n for names, _ in BEGAN.values() for n in names if n[0] != "*"})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,31 @@
+/* The parts of a desktop app in rcl: what opens beside its button. A box on the ground of the page with one full hairline, as the status line has: near is in front, and there is no shadow.
+   In a menu the item of now has the soft ground, and a press fills it. The tick is that of the checkbox: the red point says which one of many, and a menu asks yes or no. The words of a tooltip stand on the full tone, so nobody takes them for a box to press. */
+.d-tile { display: grid; place-content: center; grid-auto-flow: column; gap: 12px; }
+.d-sign { border: 1px solid var(--line); } .d-pic { width: 16px; height: 16px; fill: none; stroke: currentColor; }
+
+.d-box { border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); -webkit-font-smoothing: antialiased; opacity: 0; transition: opacity 240ms var(--e), display 240ms allow-discrete, overlay 240ms allow-discrete; }
+.d-box:popover-open { opacity: 1; } @starting-style { .d-box:popover-open { opacity: 0; } }
+
+/* ---- Menu ---- */
+.d-menu { padding: 4px; min-width: 176px; } .d-menu:popover-open { display: grid; }
+.d-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--hit); padding: 4px 12px; text-align: start; overflow-wrap: anywhere; }
+/* with a tick in it all words of the menu stand in one line, clear of the tick */
+.d-menu:has(> [aria-checked]) > .d-item { padding-inline-start: 36px; } .d-item[aria-checked] { position: relative; }
+.d-item[aria-checked="true"]::before { content: ""; position: absolute; inset-inline-start: 12px; top: calc(50% - 7px); width: 14px; height: 14px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }
+.d-item[popovertarget]::after { content: ""; flex: none; width: 6px; height: 10px; margin-inline-start: auto; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } .d-item[popovertarget]:dir(rtl)::after { rotate: 180deg; }
+.d-item[aria-expanded="true"] { background: var(--soft); } .d-item:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .d-item:hover:not([aria-disabled="true"], :active) { background: var(--soft); } }
+/* by its ink and not by an opacity: it takes the focus too, and the mark of that stays strong */
+.d-item[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-item:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-line { height: 1px; margin: 4px 0; border: 0; background: var(--line); }
+
+/* ---- Popover: a word in thin letters, what it says, and what one can do ---- */
+.d-note { width: min(280px, var(--hang-wide, 100vw)); padding: 16px; } .d-note:popover-open { display: grid; justify-items: start; gap: 8px; } .d-note > .btn { margin-top: 6px; }
+.d-name { font: 300 21px/1.15 var(--sans); letter-spacing: -.01em; }
+
+/* ---- Tooltip ---- */
+.d-tip { max-width: min(260px, var(--hang-wide, 100vw)); padding: 6px 10px; border: 0; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/1.35 var(--mono); }
+
+:host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 16px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
+@media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }

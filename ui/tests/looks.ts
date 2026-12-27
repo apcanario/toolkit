@@ -8,6 +8,8 @@ export const MODES = ['light', 'dark'];
 export const PARTS = ORDER.parts;
 /** The tiles of the group "Form", each with its words. */
 export const FORM = ORDER.form;
+/** The parts of a desktop app: a look can wait with its drawing (ui/lib/undrawn.json), and its tile says so. */
+export const DESK: Record<string, string> = ORDER.desk;
 /** How many parts the board has: those of the grid, and the tiles of "Form" that have a contract. */
 const NATIVE = [...PARTS, ...Object.keys(FORM).filter(n => existsSync(new URL(`../lib/parts/${n}.json`, import.meta.url)))];
 export const COUNT = NATIVE.length;

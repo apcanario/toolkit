@@ -177,7 +177,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `300 16px/1.45`, `400 16px/1.4`, `300 t-row/1.3`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `300 t-text/1.4`, `300 16px/1.45`, `400 16px/1.4`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.6`, `400 t-mono/1.3`.
 
 The font files and their licences are in the folder `fonts` of the look.
@@ -262,7 +262,9 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **menu**: A few actions for one thing, behind one button.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
+- **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
@@ -278,6 +280,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
 - **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
+- **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 
 ### Instruments

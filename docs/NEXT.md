@@ -1,8 +1,15 @@
 # Next
 
+**The base of the parts of a desktop app (2026-12-27, step AR-18.1):** dense size, "not drawn yet", `popover`, `tooltip`, `menu`. How it works, what was read and what is open: `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the pictures in `docs/plans/ar-18/` (rcl), and the new words for "Not planned" in that README.
+- **A later slice that opens a box** (combobox, date, split button) takes `hang.js` and has nothing of its own to place: `listens(name)` for its events, `show(box, at)` for a box that code opens.
+- **A new part of a slice:** its tile in `"desk"` of `ui/gallery/board.json`, its drawing in `desk.css`, its height in `BESIDE` of `ui/front-check.mjs`, and a line in `BEGAN` of `ui/test_undrawn.py` with the looks that lack it.
+- **A menu on the right button** is not built. `openMenu(menu, point)` is tested at a point in each corner.
+- Not seen: Safari, Firefox, a real phone, a screen reader. WebKit runs `lib-hang` in the nightly run.
+
 **What a desktop B2B app needs (2026-12-27, step AR-17):** `docs/plans/ar-17/`: `README.md` (the table), `plan.md` (the slices of the next row), `short-list.md` (for Pedro). Documents only.
-- Waits for Pedro: which parts go out, one look first or all 15, and the public "not planned" in `ui/product/BACKLOG.md`, which a desktop app needs.
-- Before the first line of code: read the W3C patterns at `www.w3.org`. The network refused it here, and what the table marks "(from memory)" hangs on it.
+- Decided on 27 December: all 84 parts, rcl first, and the parts of this plan may come in with no app. They stay `trial`.
+- What the table marks "(from memory)" is read at `www.w3.org` before the code that needs it. Done for menu, tooltip and the least size of a target (AR-18.1).
 
 **Make your kit (2026-12-25, step LOOK-GEN):** `ui/make/`, how it works: `ui/make/README.md`. No release, no tag.
 - It is a page of the documentation (`ui/docs/build.py`) and goes with it into armory. To touch without a server: `docs/plans/look-gen/make-your-kit.html`, one file. After a change: `python3 ui/make/build.py --to docs/plans/look-gen/make-your-kit.html`.

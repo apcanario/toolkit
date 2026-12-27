@@ -25,6 +25,15 @@ A look is a folder: its tokens, its CSS, its markup for each part, its fonts wit
 - **accent**: the one colour that says "here"
 - **line**: edges and rules
 
+## Two sizes: for a finger, and dense
+
+A control is drawn for a finger: 44 px. A desktop app with long lists has a second size, for a mouse. Write `data-size="dense"` on `<html>`, or on a box round some parts, and all in it is lower. Nothing else changes: no state, no key, no word.
+
+- **You or the person choose.** The library does not look at the machine by itself, for a laptop can have both a mouse and a finger. A good beginning: `if (matchMedia('(pointer: fine)').matches) document.documentElement.dataset.size = 'dense'`, and a setting for the person that is stronger.
+- **The least is 24 by 24 px,** as WCAG 2.2 asks (2.5.8). A look draws more: `rcl` has rows of 28 px.
+- A text field under 16 px makes Safari on a phone zoom into it. So dense is not for a phone.
+- A look that does not draw it yet shows the size for a finger. The state `dense` in the contract of a part says that it has one.
+
 ## Motion
 
 A change of state is a short transition. Nothing moves at rest. When a person asks for less motion, nothing goes from place to place: a change is light only.
@@ -36,12 +45,12 @@ The keyboard stops one time at a group, and moves in it from there. The mark of 
 ## Access
 
 - Each part has live native elements under the drawing. A finger, a key and a screen reader use the same box.
-- A place to tap is 44 by 44 px or more. Text has a contrast of 4.5:1. Chosen differs in more than its colour. A program checks this for the standard parts in each look.
+- A place to tap is 44 by 44 px or more. In the dense size, for a mouse, it is 24 by 24 px or more. Text has a contrast of 4.5:1. Chosen differs in more than its colour. A program checks this for the standard parts in each look.
 - **Not tested: a person with a screen reader.** Each page says when one tested the part.
 
 ## What the library does not have
 
-It has no menu with levels, no tree, no date picker of its own, no table for thousands of rows, and no words in any language. When you need these, take Carbon, Primer or React Aria. The parts that each kit has are here so that the others have a page to live in.
+It has no tree, no menu with more than one level below, no date picker of its own, no table for thousands of rows, and no words in any language. When you need these, take Carbon, Primer or React Aria. The parts that each kit has are here so that the others have a page to live in.
 
 ## Engines
 

@@ -61,6 +61,7 @@ def dress(bare: str, markup: str) -> str:
         if name := el[1].get("data-el"):
             live.setdefault(name, []).append(el)
     places = [n for n in every(stamp) if n[1].get("data-el")]
+    inner = [n for box in every(top) if "popover" in box[1] for n in every(box) if "popover" in n[1]]  # a box in a box (the level below in a menu) keeps its place among what is round it
     top[2].extend(stamp[2])
 
     def home(node):
@@ -74,7 +75,7 @@ def dress(bare: str, markup: str) -> str:
         el[1].pop("class", None)
         if place[1].get("class"):
             el[1]["class"] = place[1]["class"]
-        if not (el[0] == "dialog" or "popover" in el[1] or el[1].get("data-part") == "toast"):
+        if not (el[0] == "dialog" or "popover" in el[1] or el[1].get("data-part") == "toast") or any(el is n for n in inner):
             old, at = home(el)
             del old[at]
             new, at = home(place)
