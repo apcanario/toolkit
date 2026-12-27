@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/top-bar.css">
+
+<header data-part="top-bar" data-el="top-bar">
+<a data-el="skip" href="#content">To the content</a>
+<a data-el="name" href="#today">Tern</a>
+<button type="button" data-el="open" popovertarget="pages" data-away>Pages: <span data-el="now"></span></button>
+<nav data-el="fold" id="pages" aria-label="Pages">
+<a data-el="link" href="#today">Today</a>
+<a data-el="link" href="#invoices" aria-current="page">Invoices</a>
+<a data-el="link" href="#people">People</a>
+<a data-el="link" href="#reports">Reports</a>
+</nav>
+<button type="button" data-el="open" popovertarget="find" data-away>Search</button>
+<form data-el="fold" id="find" role="search" aria-label="All of Tern"><label for="words">Search</label> <input type="search" id="words" name="words"></form>
+<div data-el="end">
+<button type="button" data-el="tool" popovertarget="account">Account</button>
+</div>
+</header>
+<div data-part="menu" id="account" popover>
+<button type="button" data-el="item" value="settings">Settings</button>
+<button type="button" data-el="item" value="out">Sign out</button>
+</div>
+<main id="content"><h1>Invoices</h1><p>Make the window narrow, and the bar folds.</p></main>
+<p role="status"></p>
+
+<script type="module">
+import './lib/top-bar.js';
+import './lib/menu.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// an app that draws its pages itself: it moves the mark, and the button follows
+const status = document.querySelector('[role="status"]');
+document.querySelector('#pages').addEventListener('click', ({ target }) => {
+  const link = target.closest('a');
+  if (!link) return;
+  for (const one of document.querySelectorAll('#pages a')) if (one === link) one.setAttribute('aria-current', 'page'); else one.removeAttribute('aria-current');
+  document.querySelector('h1').textContent = link.textContent;
+});
+document.querySelector('#find').addEventListener('submit', e => { e.preventDefault(); status.textContent = `You look for: ${new FormData(e.target).get('words')}`; });
+</script>

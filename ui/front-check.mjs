@@ -14,7 +14,7 @@ import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
 import { at, change, changed, crossed, decode, drawnAt, edge, light, mark, share, turned } from './front-check-pixels.mjs';
-import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
+import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
 export const MODES = ['light', 'dark'];
@@ -44,9 +44,9 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
-const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox'];
+const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
@@ -75,6 +75,7 @@ const HANDLED = {
   menu: 'closed open opening closing rest hover focus pressed off on dense|level below open', popover: 'closed open opening closing dense', tooltip: 'closed open opening closing dense',
   toolbar: 'rest hover focus pressed disabled off on busy dense|menu open|all fits|not all fits', form: 'rest hover focus pressed dense|sent wrong|repaired|one column|two columns',
   tag: 'rest hover focus pressed disabled dense|only words|can go', combobox: 'closed open rest hover focus empty disabled pressed marked chosen off dense|not valid|waits|none found',
+  multiselect: 'closed open rest hover focus disabled pressed marked chosen off dense|not valid|waits|none found|none picked|some picked', 'top-bar': 'rest hover focus pressed current open dense|all fits|folded',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
@@ -343,7 +344,8 @@ async function otherReaders(tab, part, layer, say, snap, high) {
 
 /** All that needs a browser, for one part of one look in one mode. */
 async function look(tab, job) {
-  let high = SCREEN.height; // of the page that is in view
+  let high = SCREEN.height, broad = SCREEN.width; // of the page that is in view
+  const grow = (box, by, to = SCREEN.height) => growIn(box, by, to, broad);
   const { front, part, mode, first } = job, faults = [];
   const say = (rule, reason, more = {}) => { const fault = { look: front.look, part, mode, rule, reason, ...more }; faults.push(fault); return fault; };
   await tab.load(front, part, mode);
@@ -411,8 +413,8 @@ async function look(tab, job) {
         } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : part === 'link' ? 8 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
         if (['pressed', 'dragging'].includes(state)) await moved(id, places, state, name);
         if (!['disabled', 'at an end', 'first', 'last', 'off'].includes(state)) {
-          // a button that says other words gets wider: they are read in all of its new size
-          await contrast(at.text, ['copied', 'refused'].includes(state) ? grow(now.box, 12, high) : own, state);
+          // a button that says other words gets wider, and the link to the content is a point until it has the focus: they are read in all of their new size
+          await contrast(at.text, ['copied', 'refused'].includes(state) || name.startsWith('skip') ? grow(now.box, 12, high) : own, state);
           await shapes(at, img, own, target, state);
         }
         await snap();
@@ -431,7 +433,7 @@ async function look(tab, job) {
           if (tab.cdp) await contrast((await tab.do('about', id)).text, clip, `${state}, hover`);
           await snap();
           await tab.free();
-          if (target.states.includes('pressed')) { const at = await tab.do('others', id); await tab.force(id, 'pressed'); await moved(id, at, `${state}, pressed`, name); await tab.free(); }
+          if (target.states.includes('pressed')) { const at = await tab.do('others', id); await tab.force(id, 'pressed'); await moved(id, at, `${state}, pressed`, name); if (part === 'top-bar') await contrast((await tab.do('about', id)).text, clip, `${state}, pressed`); await tab.free(); }
         }
         await tab.do('clear', id);
       }
@@ -485,6 +487,16 @@ async function look(tab, job) {
     if (first && front.full) await otherReaders(tab, part, false, say, snap, OPEN_HIGH.form);
     await tab.load(front, part, mode); area = tileClip; high = SCREEN.height;
   }
+  if (part === 'top-bar') { // and with room for all of it: the pages and the search stand in the row
+    broad = ROOMY + 2 * AT.x; area = grow({ ...AT, w: ROOMY, h: tall }, 0);
+    await tab.page.setViewportSize({ ...SCREEN, width: broad }); await tab.do('size', ROOMY, tall);
+    if (await tab.do('folded')) say('fit', `its pages or its search are folded in ${ROOMY} px`, { state: 'all fits' });
+    await contrast(await tab.do('words'), area, 'all fits');
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'all fits', element: f.name, box: f.box });
+    if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'all fits', element: f.name, box: f.box });
+    await snap(); await states(); await tight(', all fits');
+    await tab.load(front, part, mode); await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); area = tileClip; broad = SCREEN.width;
+  }
   if (part === 'wide') await edges(tab, tileClip, say);
   if (part === 'theme') { const [a, b] = await tab.do('signs'); if (a === b) say('state', `it shows ${a} of its two signs in this mode: one says which light a tap brings`, { state: mode, element: 'theme' }); }
   if (PLAIN[part]) for (const f of await plain(tab, part, tileClip)) say(f.rule, f.reason, { state: f.state, element: f.name });
@@ -518,7 +530,7 @@ async function look(tab, job) {
       area = all;
       await states();
       await tight(', open');
-      if (part === 'combobox') for (const [ask, state] of [['wait', 'waits'], ['none', 'none found']]) { // the words under the list
+      if (PICKS.includes(part)) for (const [ask, state] of [['wait', 'waits'], ['none', 'none found']]) { // the words under the list
         await tab.do(ask, true);
         const now = await tab.do('words'), at = await tab.do('layer'), line = await tab.do('line', ask);
         if (!now.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state, element: name });

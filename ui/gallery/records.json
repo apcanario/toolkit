@@ -1,7 +1,7 @@
 {
  "looks": 15,
- "shown": 54,
- "parts": 27,
+ "shown": 56,
+ "parts": 29,
  "libraries": 1,
  "library": {
   "lines": 445,
@@ -45,7 +45,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 95.3,
+   "kB": 104.2,
    "fonts_kB": 60.1
   },
   "minimal": {

@@ -11,7 +11,7 @@
     { "say": "it does something else than go", "instead": "button", "why": "a tag with a cross has one act, and its words have none" },
     { "say": "a whole sentence says that something worked or failed", "instead": "alert", "why": "a tag has one to three words and is not said aloud by itself" },
     { "say": "a person writes names, changes them and moves them", "instead": "edit-list", "why": "there the words can be changed, and each row has its place" },
-    { "say": "one picks many things in a field and sees them in it", "instead": "none", "why": "no part has tags in a field yet" }
+    { "say": "one picks many things in a field and sees them in it", "instead": "multiselect", "why": "the number and the names stand at the field there; no part has tags in a field yet" }
   ],
   "app_gives": [
     "a value for each tag that can go, and a name for the set: \"Filters that are on\"",

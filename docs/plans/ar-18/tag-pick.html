@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="tooltip"], [data-part="menu"], [data-part="combobox"] [data-el="box"] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], [data-part="top-bar"] [data-el="fold"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 [data-part="combobox"] [data-el="box"] { box-sizing: border-box; width: var(--hang-at, auto); }
 [data-part="combobox"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
 :where([data-part="combobox"]) :where([data-el="list"]) { min-height: 0; max-height: var(--pick-high, 20em); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
@@ -333,11 +333,34 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (hover: hover) { .d-one:hover:not([aria-disabled="true"], :active) { background: var(--soft); } } .d-one[data-now] { background: var(--soft); outline: 2px solid var(--red); outline-offset: -2px; } .d-one:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
 .d-one[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
 .d-told { margin: 0; padding: 11px 12px; }
+.d-count { justify-self: end; margin-inline-end: 50px; padding: 4px 8px; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/1.3 var(--mono); white-space: nowrap; pointer-events: none; } .d-hold:has(> .d-count:not([hidden])) > .d-in { padding-inline-end: 148px; } .d-hold:has(> :disabled) > .d-count { opacity: .5; }
+.d-names { grid-area: 3 / 1; padding-top: 5px; font: 300 var(--t-text)/1.2 var(--sans); } .d-names:has(~ .d-foot:not([hidden])), .d-names:not([hidden]) ~ .d-hint { display: none; }
+.d-tick { --in: var(--bg); padding-inline: 44px 12px; } .d-tick::before { content: ""; position: absolute; inset-inline-start: 12px; top: calc(50% - 10px); box-sizing: border-box; width: 20px; height: 20px; border: 1px solid; } .d-tick[aria-selected="true"]::before { background: currentColor; }
+.d-one.d-tick[aria-selected="true"]::after { inset-inline: 15px auto; top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 0; background: var(--in); clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); } .d-tick:active:not([aria-disabled="true"]) { --in: var(--fg); }
+.d-acts { display: flex; flex-wrap: wrap; margin-top: 4px; padding-top: 4px; border-top: var(--hair) solid var(--line); }
+.d-act { min-height: var(--hit); padding: 0 12px; color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); text-decoration: underline var(--hair); text-underline-offset: 5px; }
+@media (hover: hover) { .d-act:hover:not([aria-disabled="true"], :active) { background: var(--soft); text-decoration-thickness: 2px; } } .d-act:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-act:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-act[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); text-decoration: none; cursor: default; }
+.d-top { --bar: 56px; min-height: var(--bar); border-bottom: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); }
+.d-home { display: flex; align-items: center; min-width: var(--hit); min-height: var(--bar); padding: 0 13px; background: var(--fg); color: var(--bg); font: 400 19px/1 var(--sans); letter-spacing: -.01em; text-decoration: none; }
+.d-tab { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--hit); min-height: var(--bar); padding: 0 14px; border: 0; color: var(--fg); font: inherit; text-decoration: none; white-space: nowrap; }
+.d-pages:not([popover]) { display: flex; } .d-end { min-height: var(--bar); }
+.d-tab[aria-current]:where(:not([aria-current="false"]))::after, .d-fold:has(> .d-here:not(:empty))::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); } .d-tab[aria-current]:where(:not([aria-current="false"]))::after { position: absolute; left: calc(50% - 3px); bottom: 9px; } .d-tab[aria-current]:where(:not([aria-current="false"])) { background: var(--soft); }
+.d-fold::after { content: ""; flex: none; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); } .d-fold::before { flex: none; } .d-fold { padding: 0 8px; gap: 5px; } @media (max-width: 340px) { .d-fold.d-fold::before { display: none; } } .d-sign { padding: 0; }
+@media (hover: hover) { .d-tab:hover:not(:active, [aria-expanded="true"]) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } .d-home:hover:not(:active) { text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-tab:active, .d-tab[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-tab[aria-expanded="true"] { box-shadow: inset 1px 0 var(--bg), inset -1px 0 var(--bg); } .d-home:active { background: var(--bg); color: var(--fg); }
+.d-tab:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; } .d-home:focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
+.d-pages[popover], .d-find[popover] { border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); padding: 4px; } .d-pages[popover]:popover-open { display: grid; min-width: 208px; } .d-pages[popover] > .d-tab { justify-content: start; min-height: var(--hit); padding-inline: 28px 14px; } .d-pages[popover] > .d-tab[aria-current]:where(:not([aria-current="false"]))::after { left: auto; inset-inline-start: 12px; bottom: calc(50% - 3px); }
+.d-find { width: 216px; margin: 0; padding-inline: 14px; } .d-find[popover] { width: min(342px, var(--hang-wide, 100vw)); padding: 16px; } .d-find .d-in { padding-inline-end: 0; -webkit-appearance: none; appearance: none; } .d-find .d-in { width: 100%; }
+.d-find ::-webkit-search-cancel-button { -webkit-appearance: none; width: 14px; height: 14px; margin-inline: 8px 4px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); cursor: pointer; }
+.d-skip { display: flex; align-items: center; min-height: var(--bar); padding: 0 16px; background: var(--bg); color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); white-space: nowrap; } .d-skip:focus { outline: 2px solid var(--red); outline-offset: -5px; }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 16px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
 :host([data-size="dense"]) .d-tags { gap: 2px 6px; } :host([data-size="dense"]) .d-tag { font-size: 14px; } :host([data-size="dense"]) .d-tag::before { inset-block: 2px; } :host([data-size="dense"]) .d-word { padding: 4px 8px; } :host([data-size="dense"]) .d-word:has(+ .d-cut) { padding-inline-end: 0; } :host([data-size="dense"]) .d-cut { padding: 4px; } :host([data-size="dense"]) .d-cut::before { width: 10px; height: 10px; } :host([data-size="dense"]) .d-cut:focus-visible { outline-offset: -4px; }
 :host([data-size="dense"]) .d-seek { padding: 12px; } :host([data-size="dense"]) .d-field .d-type { min-height: var(--hit); font-size: 14px; } :host([data-size="dense"]) .d-picks { --pick-high: 266px; } :host([data-size="dense"]) .d-one { padding-block: 2px; } :host([data-size="dense"]) .d-told { padding: 5px 12px; }
+:host([data-size="dense"]) .d-count { margin-inline-end: 34px; padding: 2px 6px; } :host([data-size="dense"]) .d-hold:has(> .d-count:not([hidden])) > .d-in { padding-inline-end: 124px; } :host([data-size="dense"]) .d-names { padding-top: 2px; font-size: 13.5px; } :host([data-size="dense"]) .d-tick { padding-inline-start: 36px; } :host([data-size="dense"]) .d-tick::before { top: calc(50% - 8px); width: 16px; height: 16px; } :host([data-size="dense"]) .d-one.d-tick[aria-selected="true"]::after { inset-inline-start: 14px; top: calc(50% - 6px); width: 12px; height: 12px; } :host([data-size="dense"]) .d-act { padding: 0 8px; font-size: 14px; }
+:host([data-size="dense"]) .d-top { --bar: 36px; } :host([data-size="dense"]) .d-home { padding: 0 12px; font-size: 15px; } :host([data-size="dense"]) .d-tab { padding: 0 10px; font-size: 14px; } :host([data-size="dense"]) .d-tab[aria-current]:where(:not([aria-current="false"]))::after { bottom: 4px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-pages[popover] > .d-tab { padding-inline-start: 24px; } :host([data-size="dense"]) .d-pages[popover] > .d-tab[aria-current]:where(:not([aria-current="false"]))::after { bottom: calc(50% - 2px); } :host([data-size="dense"]) .d-find { width: 176px; padding-inline: 10px; } :host([data-size="dense"]) .d-find[popover] { width: min(300px, var(--hang-wide, 100vw)); padding: 10px; } :host([data-size="dense"]) .d-find .d-in { min-height: var(--hit); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
@@ -530,8 +553,10 @@ const open = []; // the boxes that are open, the last one on top: { box, close }
 
 /** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
 const openersOf = (box, root) => all(root, `[popovertarget="${CSS.escape(box.id)}"]`).filter(button => box.id && !box.contains(button));
+/** A kind of box: the name of its part, or a selector for a box that is an element of a part. */
+const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
 /** The box of this kind that a button opens, or null. */
-const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.dataset.part === name && !box.contains(button) ? box : null; };
+const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
 const isOpen = box => box.matches(OPEN);
 
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
@@ -652,13 +677,13 @@ function back(box) {
 
 /** Is it in the box, or in another one that a button in it has opened? */
 const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
-/** The listeners of a part that is such a box. refuses(box): it may not open. */
+/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
 const listens = (name, refuses = () => false) => ({
   // the button that a person used: the box hangs on that one
   click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) used.set(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
-    if (box.dataset?.part !== name || on && isOpen(box)) return;
+    if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
     if (on && refuses(box)) return e.preventDefault();
     const go = send(box, { open: on });
     if (on && !go && !isControlled(box)) return e.preventDefault();
@@ -668,15 +693,166 @@ const listens = (name, refuses = () => false) => ({
     if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
     else { hung.get(box)?.(); leave(box); }
   },
-  toggle(e) { if (e.target.dataset?.part === name && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
+  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
   // the focus goes on to the page: the box would lie over the place that has it
   focusout(e, root) {
     const to = e.relatedTarget;
     if (!to) return;
-    for (let box = e.target.closest?.(`[data-part="${name}"]`); box; box = box.parentElement?.closest(`[data-part="${name}"]`)) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
+    for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
 return { openersOf, boxOf, isOpen, hang, show, hide, listens };
+})();
+const $pick_list = (() => {
+// Pick list: a field where a person types, and the list under it that gets shorter. What combobox and multiselect do in the same way; no part of its own: ui/take.py brings it with the two.
+// The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ (a list, picked by hand) and listbox/, read on 2026-12-27. The place of the box is of hang.js.
+const { all, give, idOf, isControlled, named, send, set } = $core;
+const { isOpen, show } = $hang;
+
+const NOW = 'data-now', REST = 200; // ms that a person rests before the app is asked
+const worlds = new WeakMap(), texts = new WeakMap();
+const worldOf = el => { if (!worlds.has(el)) worlds.set(el, {}); return worlds.get(el); };
+const inputOf = el => named(el, 'input');
+const boxOf = el => named(el, 'box');
+const listOf = el => named(el, 'list');
+const carrierOf = el => named(el, 'value');
+const optionsOf = el => all(el, '[data-el="option"]');
+const nowOf = el => el.querySelector(`[${NOW}]`);
+const wordsOf = option => option.textContent.trim().replace(/\s+/g, ' ');
+const valueOf = option => option.dataset.value ?? wordsOf(option);
+const isBusy = el => listOf(el).getAttribute('aria-busy') === 'true';
+const asks = el => el.hasAttribute('data-asks');
+/** What is picked: one value, or one on each line of a textarea. */
+const valuesOf = el => carrierOf(el).value.split('\n').filter(Boolean);
+const hideIt = (one, off) => { if (one && one.hidden !== off) one.hidden = off; };
+/** Without accents and capitals. Some letters are not taken apart by Unicode. */
+const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', æ: 'ae', œ: 'oe' };
+const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[ßøłđıæœ]/g, x => ALIKE[x]).trim().replace(/\s+/g, ' ');
+/** The same of an option, made one time for as long as its words are the same: there can be hundreds. */
+function plainOf(option) { const raw = option.textContent, had = texts.get(option); if (had?.raw === raw) return had.text; const text = plain(raw); texts.set(option, { raw, text }); return text; }
+/** What the list is made shorter with. The words of the one that is picked look for nothing: then all of them are there. */
+const queryOf = el => { const text = inputOf(el).value; return carrierOf(el).value && text === worldOf(el).words ? '' : text; };
+
+/** Which answers show, and the words when there are none or when they are on their way. */
+function filter(el) {
+  if (isControlled(el)) return;
+  const busy = isBusy(el), words = plain(queryOf(el)).split(' ').filter(Boolean);
+  // the app found these for what is typed, and may know more than their words say. While new ones are on their way the old ones that still fit stay
+  const all = asks(el) && !busy;
+  let shown = 0;
+  for (const option of optionsOf(el)) { const on = all || words.every(word => plainOf(option).includes(word)); hideIt(option, !on); if (on) shown++; }
+  hideIt(listOf(el), !shown); hideIt(named(el, 'wait'), !busy); hideIt(named(el, 'none'), busy || shown > 0);
+  if (nowOf(el)?.hidden) mark(el, null);
+}
+/** An answer is in view in its list; the page does not move. */
+function reveal(el, option) {
+  const list = listOf(el), a = list.getBoundingClientRect(), b = option.getBoundingClientRect();
+  if (b.top < a.top) list.scrollTop -= a.top - b.top; else if (b.bottom > a.bottom) list.scrollTop += b.bottom - a.bottom;
+}
+/** The answer that the keyboard is on. The focus stays in the field. */
+function mark(el, option) {
+  const input = inputOf(el);
+  for (const old of all(el, `[${NOW}]`)) if (old !== option) old.removeAttribute(NOW);
+  if (!option) return input.removeAttribute('aria-activedescendant');
+  option.toggleAttribute(NOW, true);
+  set(input, 'aria-activedescendant', idOf(option, el.getRootNode()));
+  reveal(el, option);
+}
+/** The first answer in the list that is picked. */
+const pickedOf = el => { const values = new Set(valuesOf(el)); return values.size ? optionsOf(el).find(option => values.has(valueOf(option))) : undefined; };
+
+/** Ask the app for answers. An older question that has none yet is taken back: its signal is aborted. */
+function ask(el, rest = 0) {
+  const w = worldOf(el), text = queryOf(el), list = listOf(el);
+  if (!asks(el) || w.asked === text && isBusy(el)) return;
+  clearTimeout(w.late); w.stop?.abort();
+  const stop = w.stop = new AbortController();
+  w.asked = text;
+  if (!isControlled(el)) set(list, 'aria-busy', true);
+  const go = () => { if (el.isConnected) send(el, { text, signal: stop.signal }); };
+  if (rest) w.late = setTimeout(go, rest); else go();
+}
+
+/** Open the list, also in code. False: the field is off. */
+function openList(el) {
+  const input = inputOf(el), box = boxOf(el), w = worldOf(el);
+  if (input.matches(':disabled') || input.readOnly) return false;
+  if (isOpen(box)) return true;
+  ask(el);
+  filter(el);
+  if (!show(box, input)) return false;
+  // it stays at the side that it took, also when it gets lower while a person types
+  if (box.dataset.hangs === 'over' && !box.hasAttribute('data-side')) { w.side = true; set(box, 'data-side', 'over'); }
+  const picked = pickedOf(el);
+  if (picked && !picked.hidden) reveal(el, picked);
+  return true;
+}
+/** The box itself and not hide() of hang.js: the focus was never in it, and that one would bring it back to a field that a person is leaving. */
+const close = el => { const box = boxOf(el); if (isOpen(box)) box.hidePopover(); };
+
+/** What is wrong in the words of the field the browser is told too: with it a form stops. A rule of the app stays. */
+function rule(el, wrong) {
+  const w = worldOf(el), input = inputOf(el);
+  if (wrong && !input.validity.customError) { w.rule = (named(el, 'error') ?? named(el, 'label') ?? input).textContent.trim() || '?'; input.setCustomValidity(w.rule); }
+  else if (!wrong && w.rule) { if (!input.validationMessage || input.validationMessage === w.rule) input.setCustomValidity(''); w.rule = ''; }
+}
+const choose = el => { const values = new Set(valuesOf(el)); for (const option of optionsOf(el)) set(option, 'aria-selected', values.has(valueOf(option))); };
+function step(el, by) {
+  const list = optionsOf(el).filter(option => !option.hidden), now = list.indexOf(nowOf(el)), picked = list.indexOf(pickedOf(el));
+  if (list.length) mark(el, list[now >= 0 ? (now + by + list.length) % list.length : picked >= 0 ? picked : by > 0 ? 0 : list.length - 1]);
+}
+/** The roles and names of the field, its list and its button. */
+function roles(el, root) {
+  const input = inputOf(el), list = listOf(el), box = boxOf(el), button = named(el, 'open'), label = named(el, 'label'), carrier = carrierOf(el), id = idOf(list, root);
+  give(input, 'role', 'combobox'); give(input, 'aria-autocomplete', 'list'); give(input, 'autocomplete', 'off'); set(input, 'aria-controls', id); set(input, 'aria-expanded', isOpen(box));
+  give(list, 'role', 'listbox');
+  // a list that scrolls would be a stop of the Tab key of its own, and there no key of the field is heard
+  give(list, 'tabindex', -1);
+  if (label && !list.hasAttribute('aria-label')) give(list, 'aria-labelledby', idOf(label, root));
+  if (button) { set(button, 'tabindex', -1); set(button, 'aria-controls', id); set(button, 'aria-expanded', isOpen(box)); }
+  if (named(el, 'said')) give(named(el, 'said'), 'role', 'status');
+  for (const option of optionsOf(el)) give(option, 'role', 'option');
+  // the way back of the browser fills in the value and not the words
+  give(carrier, 'autocomplete', 'off');
+  // a field that is off sends nothing
+  if (carrier.disabled !== input.disabled) carrier.disabled = input.disabled;
+}
+/** What the list shows, after the markup changed. */
+function shown(el) {
+  filter(el);
+  if (!nowOf(el) && inputOf(el).hasAttribute('aria-activedescendant')) mark(el, null);
+}
+/** A letter came: ask the app when the person rests, and show what fits. */
+function typed(el) {
+  mark(el, null);
+  ask(el, REST);
+  if (isOpen(boxOf(el))) { filter(el); listOf(el).scrollTop = 0; } else if (inputOf(el).value) openList(el);
+}
+/** The keys that move in the list. True: this was one. */
+function moves(el, e) {
+  const { key } = e, by = key === 'ArrowDown' ? 1 : -1;
+  if (key === 'ArrowDown' || key === 'ArrowUp') {
+    e.preventDefault();
+    if (e.altKey) { if (by > 0) openList(el); else close(el); } else if (openList(el)) step(el, by);
+  } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) mark(el, null); // back in the words
+  else return false;
+  return true;
+}
+/** A reset: a question that is on its way is of the old words. */
+function unasked(el) {
+  const w = worldOf(el);
+  clearTimeout(w.late); w.stop?.abort(); w.owes = false; w.asked = undefined; close(el);
+  if (!isControlled(el)) listOf(el).removeAttribute('aria-busy');
+}
+/** The box opens or closes: the field and its button say so. */
+function turns(el, box, on) {
+  for (const one of [inputOf(el), named(el, 'open')]) if (one) set(one, 'aria-expanded', on);
+  if (on) return;
+  mark(el, null);
+  const w = worldOf(el);
+  if (w.side) { w.side = false; box.removeAttribute('data-side'); }
+}
+return { worldOf, inputOf, boxOf, listOf, carrierOf, optionsOf, nowOf, wordsOf, valueOf, isBusy, asks, valuesOf, hideIt, ALIKE, plain, plainOf, queryOf, filter, reveal, mark, pickedOf, ask, openList, close, rule, choose, step, roles, shown, typed, moves, unasked, turns };
 })();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -753,91 +929,17 @@ return {  };
 })();
 const $combobox = (() => {
 // Combobox, "search and pick": a person types, the list under the field gets shorter, and one of its answers is picked. The value of that one goes out with the form.
-// The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ (a list, picked by hand) and listbox/, read on 2026-12-27. The rule: parts/combobox.json.
-// The answers are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. The place of the box is of hang.js; label, hint and error are those of a field (entry.js).
-const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } = $core;
+// The answers are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. The list, its keys and its roles are of pick-list.js; label, hint and error are those of a field (entry.js). The rule: parts/combobox.json.
+const { all, define, isOff, named, partOf, send } = $core;
 const { entry } = $entry;
-const { isOpen, show } = $hang;
+const { isOpen } = $hang;
+const { boxOf, carrierOf, choose, close, filter, inputOf, isBusy, moves, nowOf, openList, optionsOf, pickedOf, plain, plainOf, roles, rule, shown, turns, typed, unasked, valueOf, wordsOf, worldOf } = $pick_list;
 
-const PART = 'combobox', NOW = 'data-now', REST = 200; // ms that a person rests before the app is asked
-const base = entry(PART), worlds = new WeakMap(), texts = new WeakMap();
-const worldOf = el => { if (!worlds.has(el)) worlds.set(el, {}); return worlds.get(el); };
-const inputOf = el => named(el, 'input'), boxOf = el => named(el, 'box'), listOf = el => named(el, 'list'), carrierOf = el => named(el, 'value');
-const optionsOf = el => all(el, '[data-el="option"]'), nowOf = el => el.querySelector(`[${NOW}]`);
-const wordsOf = option => option.textContent.trim().replace(/\s+/g, ' '), valueOf = option => option.dataset.value ?? wordsOf(option);
-const isBusy = el => listOf(el).getAttribute('aria-busy') === 'true', asks = el => el.hasAttribute('data-asks');
-const hideIt = (one, off) => { if (one && one.hidden !== off) one.hidden = off; };
-/** Without accents and capitals. Some letters are not taken apart by Unicode. */
-const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', æ: 'ae', œ: 'oe' };
-const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[ßøłđıæœ]/g, x => ALIKE[x]).trim().replace(/\s+/g, ' ');
-/** The same of an option, made one time for as long as its words are the same: there can be hundreds. */
-function plainOf(option) { const raw = option.textContent, had = texts.get(option); if (had?.raw === raw) return had.text; const text = plain(raw); texts.set(option, { raw, text }); return text; }
-/** What the list is made shorter with. The words of the one that is picked look for nothing: then all of them are there. */
-const queryOf = el => { const text = inputOf(el).value; return carrierOf(el).value && text === worldOf(el).words ? '' : text; };
-
-/** Which answers show, and the words when there are none or when they are on their way. */
-function filter(el) {
-  if (isControlled(el)) return;
-  const busy = isBusy(el), words = plain(queryOf(el)).split(' ').filter(Boolean);
-  // the app found these for what is typed, and may know more than their words say. While new ones are on their way the old ones that still fit stay
-  const all = asks(el) && !busy;
-  let shown = 0;
-  for (const option of optionsOf(el)) { const on = all || words.every(word => plainOf(option).includes(word)); hideIt(option, !on); if (on) shown++; }
-  hideIt(listOf(el), !shown); hideIt(named(el, 'wait'), !busy); hideIt(named(el, 'none'), busy || shown > 0);
-  if (nowOf(el)?.hidden) mark(el, null);
-}
-/** An answer is in view in its list; the page does not move. */
-function reveal(el, option) {
-  const list = listOf(el), a = list.getBoundingClientRect(), b = option.getBoundingClientRect();
-  if (b.top < a.top) list.scrollTop -= a.top - b.top; else if (b.bottom > a.bottom) list.scrollTop += b.bottom - a.bottom;
-}
-/** The answer that the keyboard is on. The focus stays in the field. */
-function mark(el, option) {
-  const input = inputOf(el);
-  for (const old of all(el, `[${NOW}]`)) if (old !== option) old.removeAttribute(NOW);
-  if (!option) return input.removeAttribute('aria-activedescendant');
-  option.toggleAttribute(NOW, true);
-  set(input, 'aria-activedescendant', idOf(option, el.getRootNode()));
-  reveal(el, option);
-}
-const pickedOf = el => { const { value } = carrierOf(el); return value ? optionsOf(el).find(option => valueOf(option) === value) : undefined; };
-
-/** Ask the app for answers. An older question that has none yet is taken back: its signal is aborted. */
-function ask(el, rest = 0) {
-  const w = worldOf(el), text = queryOf(el), list = listOf(el);
-  if (!asks(el) || w.asked === text && isBusy(el)) return;
-  clearTimeout(w.late); w.stop?.abort();
-  const stop = w.stop = new AbortController();
-  w.asked = text;
-  if (!isControlled(el)) set(list, 'aria-busy', true);
-  const go = () => { if (el.isConnected) send(el, { text, signal: stop.signal }); };
-  if (rest) w.late = setTimeout(go, rest); else go();
-}
-
+const PART = 'combobox', base = entry(PART);
 /** Open the list, also in code. False: the field is off. */
-function open(el) {
-  const input = inputOf(el), box = boxOf(el), w = worldOf(el);
-  if (input.matches(':disabled') || input.readOnly) return false;
-  if (isOpen(box)) return true;
-  ask(el);
-  filter(el);
-  if (!show(box, input)) return false;
-  // it stays at the side that it took, also when it gets lower while a person types
-  if (box.dataset.hangs === 'over' && !box.hasAttribute('data-side')) { w.side = true; set(box, 'data-side', 'over'); }
-  const picked = pickedOf(el);
-  if (picked && !picked.hidden) reveal(el, picked);
-  return true;
-}
-/** The box itself and not hide() of hang.js: the focus was never in it, and that one would bring it back to a field that a person is leaving. */
-const close = el => { const box = boxOf(el); if (isOpen(box)) box.hidePopover(); };
-
-/** Words that are none of the answers are no value, and the browser is told so: with it a form stops. A rule of the app stays. */
-function judge(el) {
-  const w = worldOf(el), input = inputOf(el), wrong = input.value !== '' && !carrierOf(el).value;
-  if (wrong && !input.validity.customError) { w.rule = (named(el, 'error') ?? named(el, 'label') ?? input).textContent.trim() || '?'; input.setCustomValidity(w.rule); }
-  else if (!wrong && w.rule) { if (!input.validationMessage || input.validationMessage === w.rule) input.setCustomValidity(''); w.rule = ''; }
-}
-const choose = el => { const { value } = carrierOf(el); for (const option of optionsOf(el)) set(option, 'aria-selected', value !== '' && valueOf(option) === value); };
+const open = openList;
+/** Words that are none of the answers are no value. */
+const judge = el => rule(el, inputOf(el).value !== '' && !carrierOf(el).value);
 /** The value and the words of the field. */
 function put(el, value, words) {
   const w = worldOf(el), input = inputOf(el);
@@ -862,35 +964,20 @@ function settle(el) {
   if (same.length === 1) take(el, same[0]);
   return same.length === 1;
 }
-function step(el, by) {
-  const list = optionsOf(el).filter(option => !option.hidden), now = list.indexOf(nowOf(el)), picked = list.indexOf(pickedOf(el));
-  if (list.length) mark(el, list[now >= 0 ? (now + by + list.length) % list.length : picked >= 0 ? picked : by > 0 ? 0 : list.length - 1]);
-}
 const partWith = (e, name) => { const el = partOf(e, PART); return el && e.target === named(el, name) ? el : null; };
 
 define(PART, {
   sync(el, root) {
-    const w = worldOf(el), input = inputOf(el), list = listOf(el), box = boxOf(el), button = named(el, 'open'), label = named(el, 'label'), carrier = carrierOf(el), id = idOf(list, root);
+    const w = worldOf(el), input = inputOf(el), box = boxOf(el), carrier = carrierOf(el);
     base.sync(el, root);
-    give(input, 'role', 'combobox'); give(input, 'aria-autocomplete', 'list'); give(input, 'autocomplete', 'off'); set(input, 'aria-controls', id); set(input, 'aria-expanded', isOpen(box));
-    give(list, 'role', 'listbox');
-    if (label && !list.hasAttribute('aria-label')) give(list, 'aria-labelledby', idOf(label, root));
-    if (button) { set(button, 'tabindex', -1); set(button, 'aria-controls', id); set(button, 'aria-expanded', isOpen(box)); }
-    if (named(el, 'said')) give(named(el, 'said'), 'role', 'status');
-    for (const option of optionsOf(el)) give(option, 'role', 'option');
-    // the way back of the browser fills in the value and not the words
-    give(carrier, 'autocomplete', 'off');
-    // a field that is off sends nothing
-    if (carrier.disabled !== input.disabled) carrier.disabled = input.disabled;
+    roles(el, root);
     if (carrier.value !== w.value) { // at the start, after a reset, or the app wrote it
       const option = pickedOf(el);
       // a value with no words and no answer of its own: nobody would see what goes out
       if (carrier.value && !option && !input.value) carrier.value = '';
       put(el, carrier.value, option ? wordsOf(option) : w.value && !carrier.value && input.value === w.words ? '' : undefined);
     } else { judge(el); choose(el); }
-    filter(el);
-    const now = nowOf(el);
-    if (!now && input.hasAttribute('aria-activedescendant')) mark(el, null);
+    shown(el);
     // the answers came after the person had left the field, or had said that this is it
     if (w.owes && !isBusy(el)) { w.owes = false; if (!isOpen(box) && !settle(el) && root.activeElement !== input) base.on.change({ target: input }); }
   },
@@ -903,9 +990,7 @@ define(PART, {
       // other words: what was picked is no more
       if (carrier.value && e.target.value !== w.words && send(el, { value: '', words: '', option: null })) put(el, '');
       judge(el);
-      mark(el, null);
-      ask(el, REST);
-      if (isOpen(boxOf(el))) { filter(el); listOf(el).scrollTop = 0; } else if (e.target.value) open(el);
+      typed(el);
       base.on.input(e);
     },
     change(e) {
@@ -917,23 +1002,18 @@ define(PART, {
     keydown(e) {
       const el = partWith(e, 'input'), { key } = e;
       if (!el || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey) return;
-      const box = boxOf(el), on = isOpen(box), now = on ? nowOf(el) : null;
-      if (key === 'ArrowDown' || key === 'ArrowUp') {
-        const by = key === 'ArrowDown' ? 1 : -1;
-        e.preventDefault();
-        if (e.altKey) { if (by > 0) open(el); else close(el); } else if (open(el)) step(el, by);
-      } else if (key === 'Enter') {
+      const on = isOpen(boxOf(el)), now = on ? nowOf(el) : null;
+      if (moves(el, e)) return;
+      if (key === 'Enter') {
         // a key that is held picked an answer: it does not send the form too
         if (on || e.repeat) e.preventDefault();
         if (!on || e.repeat) return;
         if (now) take(el, now); else if (!settle(el) && !isBusy(el)) close(el); // on their way: the list stays, for they come into it
       } else if (key === 'Tab') { if (now) take(el, now); } // as in a select: a person went to it with the arrows
-      else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) mark(el, null); // back in the words
     },
     reset(e) {
       base.on.reset(e);
-      // a question that is on its way is of the old words
-      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, `[data-part="${PART}"]`)) { const w = worldOf(el); clearTimeout(w.late); w.stop?.abort(); w.owes = false; w.asked = undefined; close(el); if (!isControlled(el)) listOf(el).removeAttribute('aria-busy'); } });
+      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, `[data-part="${PART}"]`)) unasked(el); });
     },
     // the focus stays in the field
     mousedown(e) { const el = partOf(e, PART); if (el && (boxOf(el).contains(e.target) || named(el, 'open')?.contains(e.target))) e.preventDefault(); },
@@ -945,15 +1025,7 @@ define(PART, {
       else if (e.target === input) open(el);
     },
     focusout(e) { const el = partWith(e, 'input'), box = el && boxOf(el); if (el && !box.contains(e.relatedTarget)) close(el); },
-    beforetoggle(e) {
-      const el = partWith(e, 'box'), on = e.newState === 'open';
-      if (!el) return;
-      for (const one of [inputOf(el), named(el, 'open')]) if (one) set(one, 'aria-expanded', on);
-      if (on) return;
-      mark(el, null);
-      const w = worldOf(el);
-      if (w.side) { w.side = false; e.target.removeAttribute('data-side'); }
-    },
+    beforetoggle(e) { const el = partWith(e, 'box'); if (el) turns(el, e.target, e.newState === 'open'); },
   },
 });
 return { open };

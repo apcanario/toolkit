@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -152,5 +152,55 @@ What the table of AR-17 has from Material 3 (the key Delete) and Atlassian (the 
 cd ui && npx playwright test lib-tag lib-combobox         # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-3.mjs                        # 53 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.4: pick many, and the bar at the top
+
+To press: `many-bar.html`, one file (`build-4.py`). An invented invoice program: a bar with five pages, a search and an account, and a report of some of 500 customers and of goods from a server that needs 1.2 s. The address picks: `many-bar.html?size=dense&mode=dark&dir=rtl&wait=3000`.
+
+| | |
+|---|---|
+| The main things of both parts on one picture for a phone, light and dark. `pictures-4.mjs` stops when something is cut, or does not show what its title says | `phone-4.jpg` |
+| The bar at 1440, 1024 and 390 px, and its two boxes | `top-bar.jpg` |
+| Pick many: 500 answers, closed, a slow app, none found, left with nothing, sent | `many-390.jpg` |
+| Both, dense | `many-bar-dense.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | `aria-multiselectable`; the arrows move and pick nothing; first the first one that is picked. Buttons for all and for none are "significantly" better than a key |
+| [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | The focus stays in the field, as in slice 3 |
+| [Landmarks](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) | A native `header` in the body is the banner; one for a page |
+| [G1](https://www.w3.org/WAI/WCAG22/Techniques/general/G1) | The first thing that takes the focus is a link to the content, and it moves the focus. It may be seen with the focus alone |
+| [WCAG 2.2, 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | A bar that stays may not cover what has the focus: `scroll-padding-top` |
+
+## Decided
+
+- **Pick many is a part of its own, `multiselect`.** What it does as `combobox` stands one time, in `pick-list.js`. Lost: one part with a switch, whose contract would say "or" in each line.
+- **Enter picks, and Space is a letter.** The table of AR-17 has both, for a button that opens a list. Here a person types in a field, and names have spaces.
+- **The values stand in a hidden textarea, one on each line,** and at the `formdata` of the browser each becomes an entry of its own, as with a native select. Lost: a hidden input for each value, for the library makes no node; and one text with commas, which a value can have.
+- **Words with which something was picked go when the person leaves; words that picked nothing stay and are an error,** as in slice 3.
+- **The whole words of one answer pick it and never take it away.**
+- **`required` becomes `aria-required`.** The browser would look at the words in the field, and they are no value.
+- **The number is loud, and the names stand under the field.** Lost: tags in the field, which are another line of the plan.
+- **What is folded in the bar is the same element,** in the row or as a popover. Lost: the pages a second time in a drawer, as other systems do: each link would be there two times, and the mark of the current page too.
+- **The search folds before the pages.** The sign of a search is known; the names of the pages are not.
+- **Folded, the button says the current page.** Else nobody on a phone sees where they are.
+- **It is measured, and no width stands in the CSS.** Three short pages stay in a row where five long ones fold.
+
+## Left out, with its reason
+
+- A greatest number to pick: the app refuses in `partchange`. "Only the picked ones" as a view of the list, and the picked ones first: no case asks for them yet.
+- A page in the bar that opens more pages; the way to another product; a key for the search: no case asks for them.
+- The main menu at the side is the next line of slice 8 of the plan.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-multiselect lib-top-bar  # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-4.mjs                        # 74 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

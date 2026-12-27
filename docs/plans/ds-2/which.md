@@ -43,6 +43,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types words | field |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
+| picks some of hundreds in one field of a form | multiselect |
+| goes between the main pages of an app, and finds the search and the account on each | top-bar |
 | takes away one of some short words, or reads them | tag |
 | looks for words in a list or a site | search |
 | reads that it worked, or that it failed, and it stays there | alert |
@@ -154,6 +156,10 @@ Ask the question. The first answer is the part at the left.
 | menu, toolbar | Does a person take them again and again, and is there a row for them? | toolbar: what does not fit is in its menu | menu: one button for all |
 | toolbar, button | Are there three or more, side by side? | toolbar: one stop of the keyboard | button |
 | combobox, select | Does a person type to find it, among more than about thirty? | combobox: the list gets shorter | select: the browser shows all of them |
+| multiselect, combobox | Can more than one be right? | multiselect: a tick each, and the list stays open | combobox: the list closes, and its words stand in the field |
+| multiselect, checkbox | Are there more than about ten? | multiselect | checkbox: all of them are in sight |
+| top-bar, drawer | Are there seven pages or less, and no groups? | top-bar: seen at once, and folded when there is no room | drawer: a list at the side, with groups that fold |
+| top-bar, toolbar | Is it the same on each page? | top-bar: pages, search, account | toolbar: the tools for the thing that is open |
 | combobox, search | Does a picked value stay and go out with a form? | combobox | search: the words look for something on the page |
 | tag, choice | Is it gone after a tap? | tag: it was a word about the thing | choice: all of them stay, on or off |
 | form, field | Do many values go out together? | form: groups, and a list of what is wrong | field: one value |

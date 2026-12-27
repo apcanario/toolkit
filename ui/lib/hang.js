@@ -10,8 +10,10 @@ const open = []; // the boxes that are open, the last one on top: { box, close }
 
 /** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
 export const openersOf = (box, root) => all(root, `[popovertarget="${CSS.escape(box.id)}"]`).filter(button => box.id && !box.contains(button));
+/** A kind of box: the name of its part, or a selector for a box that is an element of a part. */
+const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
 /** The box of this kind that a button opens, or null. */
-export const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.dataset.part === name && !box.contains(button) ? box : null; };
+export const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
 export const isOpen = box => box.matches(OPEN);
 
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
@@ -132,13 +134,13 @@ function back(box) {
 
 /** Is it in the box, or in another one that a button in it has opened? */
 const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
-/** The listeners of a part that is such a box. refuses(box): it may not open. */
+/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
 export const listens = (name, refuses = () => false) => ({
   // the button that a person used: the box hangs on that one
   click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) used.set(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
-    if (box.dataset?.part !== name || on && isOpen(box)) return;
+    if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
     if (on && refuses(box)) return e.preventDefault();
     const go = send(box, { open: on });
     if (on && !go && !isControlled(box)) return e.preventDefault();
@@ -148,11 +150,11 @@ export const listens = (name, refuses = () => false) => ({
     if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
     else { hung.get(box)?.(); leave(box); }
   },
-  toggle(e) { if (e.target.dataset?.part === name && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
+  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
   // the focus goes on to the page: the box would lie over the place that has it
   focusout(e, root) {
     const to = e.relatedTarget;
     if (!to) return;
-    for (let box = e.target.closest?.(`[data-part="${name}"]`); box; box = box.parentElement?.closest(`[data-part="${name}"]`)) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
+    for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
