@@ -1,5 +1,9 @@
 # Next
 
+**Five small faults (2026-12-27, step AR-19):** `docs/plans/ar-19/README.md`. No version.
+- **The portfolio** takes a new pin, sets `--sx-margin` to its own margin on the page around the token sheet, and the look rcl then leads to the case `rcl`.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops with "No such file: ui/fronts/esc/markup/menu.html" since AR-18.1, so `docs/plans/ds-2/guides.html` cannot be made anew.
+
 **The base of the parts of a desktop app (2026-12-27, step AR-18.1):** dense size, "not drawn yet", `popover`, `tooltip`, `menu`. How it works, what was read and what is open: `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone.jpg` (rcl; the others stand beside it), the merge, and the new words for "Not planned" in that README.
 - **A later slice that opens a box** (combobox, date, split button) takes `hang.js` and has nothing of its own to place: `listens(name)` for its events, `show(box, at)` for a box that code opens.
@@ -466,7 +470,7 @@
 **rcl, the tenth real look (2026-12-24, step S15):** `ui/fronts/rcl/`, page `docs/plans/s15/rcl.html`, sources of each part `docs/plans/s15/pairs.md`.
 - Pedro opens the page on a phone: is it his app, and are the two solid tones right where the app has many greys?
 - Change a drawing or a value in `docs/plans/s15/rcl.py`, not in the markup; the CSS is written by hand. Then `python3 docs/plans/s15/build.py`, and the pages of all looks (`docs/plans/i2`, `i4`, `i5`), or their tests are red.
-- The portfolio takes it with its next copy of `ui/`: `rcl` has no `live` and no `source`, its case is `brain`, and the switch bar has ten apps (`--below`, `--few`).
+- The portfolio takes it with its next copy of `ui/`: `rcl` has no `live` and no `source`, its case is `rcl` (`brain` until AR-19), and the switch bar has ten apps (`--below`, `--few`).
 - Not seen: a real phone, a screen reader. The tenth app has no digit key.
 
 **Engines (2026-12-24, step EN):** `engines/README.md` is the guide, `random` the first engine. Next: esc, in one run (part 7 of `docs/plans/2026-12-23-stacks.md`): pictures, the loose type check (`gate/README.md`), seven engines (`random` is there: clock, sound start, stage, haptics, pitch and wake lock are not), library parts. Then rdr takes six of them with no change.

@@ -50,7 +50,7 @@ OWN = """.page { box-sizing: border-box; min-height: 100vh; display: flex; flex-
 header, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } header { justify-content: space-between; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 .tools .find.form, :host([data-size="dense"]) .tools .find.form { padding: 0; gap: 0; } .find { flex: 1 1 200px; max-width: 320px; margin-inline-start: auto; } .find .k { position: absolute; clip-path: inset(50%); } .sheet-of { flex: none; height: 600px; border: 1px solid var(--line); } :host([data-size="dense"]) .sheet-of { height: 400px; }
 .p-grid { width: 100%; border-collapse: separate; border-spacing: 0; } .more { justify-content: center; width: var(--hit); padding: 0; margin-inline-start: auto; } .p-grid .more { font: 400 13px/1 var(--mono); border: 0; } .p-grid .more::after { content: none; } .unseen { position: absolute; clip-path: inset(50%); } .p-grid td:last-child { padding: 0; }
-@media (max-width: 600px) { .page { padding: 16px 12px; } }"""
+@media (max-width: 600px) { .page { padding: 16px 12px; } .find { max-width: none; } }"""
 
 
 def page() -> str:

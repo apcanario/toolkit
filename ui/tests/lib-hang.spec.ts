@@ -323,3 +323,18 @@ test('stop() of mount() takes all listeners away', async ({ page }) => {
   await open(page, bare('menu')); await page.evaluate(() => (window as any).stop());
   await page.locator('[data-el="opener"]').click(); expect(await at(page), 'the browser opens it alone').toBe('Actions');
 });
+test('the demo page (docs/plans/ar-18/desk.html): the search field on a line of its own has the edges of the line, and beside the buttons it ends at the edge', async ({ page }) => {
+  const lines = new Set<string>();
+  for (const size of ['finger', 'dense']) for (const wide of [360, 390, 430, 480, 520, 600, 601, 1280]) {
+    await page.setViewportSize({ width: wide, height: 700 });
+    await page.goto(new URL(`../../docs/plans/ar-18/desk.html?size=${size}`, import.meta.url).href);
+    const { left, right, own } = await page.evaluate(() => {
+      const root = document.getElementById('host')!.shadowRoot!, box = (s: string) => root.querySelector(s)!.getBoundingClientRect(), line = box('.tools'), field = box('.find');
+      return { left: field.left - line.left, right: line.right - field.right, own: field.top >= box('#tip').bottom };
+    });
+    lines.add(own ? 'own' : 'beside');
+    expect(Math.abs(right), `right, ${size}, ${wide} px`).toBeLessThan(.5);
+    if (own) expect(Math.abs(left), `left, ${size}, ${wide} px`).toBeLessThan(.5);
+  }
+  expect([...lines].sort(), 'both cases were seen').toEqual(['beside', 'own']);
+});

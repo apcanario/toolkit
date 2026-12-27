@@ -57,7 +57,7 @@
 /* side by side they stand at the two ends; with no room for that they are under each other, equally wide */
 .p-danger > button { flex: 1 1 auto; justify-content: center; width: auto; max-width: 300px; overflow-wrap: anywhere; min-height: 48px; margin: 0; padding: 0 14px; text-align: center; }
 .p-keep { width: auto !important; font-family: var(--block); }
-.p-act { position: relative; font: var(--t-1)/16px var(--block); letter-spacing: 0; text-transform: none; cursor: pointer; padding: 0 10px !important; color: var(--fg); background: var(--bg); border: 4px solid var(--fg); border-radius: 0; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--fg); }
+.p-act { position: relative; font: var(--t-1)/16px var(--block); letter-spacing: 0; text-transform: none; cursor: pointer; padding: 10px !important; color: var(--fg); background: var(--bg); border: 4px solid var(--fg); border-radius: 0; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--fg); }
 .p-act:active:not(:disabled) { background: var(--fg); color: var(--bg); box-shadow: none; } .p-act:focus-visible { outline: 4px solid var(--fg); outline-offset: 3px; }
 .p-act:disabled { cursor: default; opacity: .45; border-style: dotted; } .p-act[aria-busy="true"] { cursor: progress; border-style: dashed; box-shadow: none; }
 @media (hover: hover) { .p-act:hover:not(:active, :disabled) { box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 6px var(--fg); } }

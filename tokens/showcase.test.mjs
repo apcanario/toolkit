@@ -54,3 +54,28 @@ for (const family of ["DM Sans", "Gentium Book Plus", "Space Mono", "system-ui"]
   }
   await page.close();
 });
+
+// A page that holds the sheet has a margin of its own: --sx-margin on the page brings the words of the sheet onto it. The words are measured, and not the padding.
+test("the sheet stands on the margin of the page that holds it", async () => {
+  const css = join(dir, "margin.css"), out = join(dir, "margin.html");
+  writeFileSync(css, ":root{--bg:#fff;--fg:#000}\n");
+  execFileSync("python3", [join(here, "extract.py"), css, "--out", dir, "--force"]);
+  execFileSync("python3", [join(here, "showcase.py"), join(dir, "tokens.json"), "--name", "Demo", "--out", out]);
+  const page = await browser.newPage();
+  const sides = () => page.evaluate(() => {
+    const at = document.querySelector(".sx-strip").getBoundingClientRect(), box = document.querySelector(".sx section").getBoundingClientRect(), all = document.documentElement.clientWidth;
+    return { words: document.querySelector(".sx h1").getBoundingClientRect().left, strip: at.left, left: box.left, right: all - box.right };
+  });
+  const near = (found, want, what) => { for (const [side, px] of Object.entries(found)) assert.ok(Math.abs(px - want) < 0.1, `${what}: ${side} is ${px}, not ${want}`); };
+  for (const width of [390, 768, 1024, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(pathToFileURL(out).href);
+    near(await sides(), Math.min(40, Math.max(16, width * 0.032)), `no property, ${width}px`);
+    for (const margin of ["32px", "24px", "clamp(20px, 5vw, 72px)"]) {
+      const want = margin.startsWith("clamp") ? Math.min(72, Math.max(20, width * 0.05)) : parseFloat(margin);
+      await page.evaluate((m) => document.body.style.setProperty("--sx-margin", m), margin);
+      near(await sides(), want, `--sx-margin: ${margin}, ${width}px`);
+    }
+  }
+  await page.close();
+});
