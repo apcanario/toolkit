@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
-AR-18.9 · 2026-12-27 · 22:23 to 23:24 UTC · 61 min
+AR-18.9 · 2026-12-27 · 22:23 to 23:48 UTC · 85 min
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.
 - **`nothing-here`:** words in the place of a thing that is not there, and the one step that a person can do. It has no code.
 - **The limit stands in the contract,** 500 rows of 20 columns: a sort takes 0.2 to 0.3 s here, and 0.8 to 1.6 s on a processor that is 4 times slower. To measure: `docs/plans/ar-18/measure-9.mjs`.
@@ -10,7 +10,7 @@ AR-18.9 · 2026-12-27 · 22:23 to 23:24 UTC · 61 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/work-table.html`. No version, no tag.
 
 ## 2026-12-27 — AR-18.6: many tabs, and the pages of a list (no version)
-AR-18.6 · 2026-12-27 · 21:37 to 22:57 UTC · 80 min
+AR-18.6 · 2026-12-27 · 21:37 to 23:30 UTC · 81 min, and 32 min parked
 - **`many-tabs`:** a frame round the part `tabs`. What has no room is in a menu at the end of the row; the chosen tab, and the one with the focus, always stand in the row. An arrow goes to each tab, and a screen reader counts all of them. `tabs` did not change.
 - **`pagination`:** one on, one back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. 1 page, 7, 400, and a list whose end nobody knows. Seven places, or five on a phone; the steps stand before them and never move.
 - **Other than the plan of AR-17:** it wanted the menu in `tabs`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.6.
