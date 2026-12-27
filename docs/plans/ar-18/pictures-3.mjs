@@ -42,5 +42,5 @@ async function sheet(name, wide, rows, wideOf, size, most) {
   console.log(`${name}.jpg: ${wide} by ${high}`);
 }
 const ALL = [['Tags: a word, and three to take away', 'tags'], ['500 answers, some letters typed', 'letters'], ['Opened again: all 500, one is picked', 'picked'], ['A slow app', 'slow'], ['None found', 'none'], ['Left with words that are no answer', 'wrong'], ['Sent: the values go out', 'sent']];
-await Promise.all([sheet('phone-3', 800, ALL.filter(([, what]) => ['tags', 'letters', 'none', 'sent'].includes(what)), 390, 'finger', 2400), sheet('pick-390', 1640, ALL, 390, 'finger'), sheet('pick-dense', 1640, ALL, 452, 'dense')]);
+await Promise.all([sheet('phone-3', 800, ALL.filter(([, what]) => ['tags', 'letters', 'slow', 'none', 'sent'].includes(what)), 390, 'finger', 2400), sheet('pick-390', 1640, ALL, 390, 'finger'), sheet('pick-dense', 1640, ALL, 452, 'dense')]);
 await browser.close();

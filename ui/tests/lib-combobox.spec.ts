@@ -79,7 +79,8 @@ test('a slow app that finds none; and one whose answer comes after the person ha
 });
 test('the whole words of one answer are that answer, with no regard to accents; words of two are none; nothing else is picked by itself', async ({ page }) => {
   await open(page, `${part(['Évora Press', 'Mill', 'Mill', 'Mill Garden'])}<button type="button">After</button>`);
-  await field(page).focus(); await page.keyboard.type('evora press'); expect(await value(page), 'not while a person types').toBe(''); await page.keyboard.press('Tab'); await expect(field(page)).toHaveValue('Évora Press'); expect(await value(page)).toBe('c1');
+  await field(page).focus(); await page.keyboard.type('evora press'); expect(await value(page), 'not while a person types').toBe(''); await page.keyboard.press('Tab'); await expect(field(page)).toHaveValue('Évora Press'); expect(await value(page)).toBe('c1'); await expect(page.getByRole('button', { name: 'After' }), 'the focus goes on').toBeFocused();
+  await field(page).fill('Evora  press'); await page.getByRole('button', { name: 'After' }).click(); expect(await value(page)).toBe('c1'); await expect(page.getByRole('button', { name: 'After' }), 'with the mouse too').toBeFocused();
   for (const text of ['mill', 'garden']) { await field(page).fill(text); await page.keyboard.press('Tab'); expect(await value(page), text).toBe(''); await expect(field(page)).toHaveValue(text); await expect(field(page)).toHaveAttribute('aria-invalid', 'true'); }
   await field(page).fill('garden'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Tab'); expect(await value(page), 'a marked one is picked by Tab').toBe('c4'); await expect(page.getByRole('button', { name: 'After' })).toBeFocused();
 });
@@ -117,7 +118,7 @@ test('a reset brings back the first one; the app writes a value and calls sync; 
 });
 test('in the long form: a field with words that are no answer has its line, and the line leads into it; a rule of the app stays', async ({ page }) => {
   await open(page, `<form data-part="form" aria-label="Invoice"><div data-el="errors" hidden><h3 data-el="heading">Not sent</h3><ul><li data-el="line" hidden><a href="#customer">Customer: choose one from the list</a></li></ul></div>${part(['Mill', 'North'])}<button>Save</button></form>`, { app: SENT });
-  await field(page).fill('mi'); await page.getByRole('button', { name: 'Save' }).press('Enter'); expect(await sent(page)).toEqual([]); const line = page.getByRole('link', { name: /Customer/ }); await expect(line).toBeVisible(); await line.press('Enter'); await expect(field(page)).toBeFocused();
+  await field(page).fill('mi'); await page.getByRole('button', { name: 'Save' }).press('Enter'); expect(await sent(page)).toEqual([]); const line = page.getByRole('link', { name: /Customer/ }); await expect(line).toBeVisible(); await expect(field(page), 'its own error stays').toHaveAttribute('aria-invalid', 'true'); await expect(page.getByText('Choose a customer from the list')).toBeVisible(); expect((await told(page)).filter(t => t.of === 'combobox' && t.valid)).toEqual([]); await line.press('Enter'); await expect(field(page)).toBeFocused();
   await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await expect(page.locator('[data-el="line"]')).toHaveAttribute('data-mended', '');
   await field(page).evaluate((e: HTMLInputElement) => e.setCustomValidity('closed')); await field(page).fill('North'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([]); await field(page).evaluate((e: HTMLInputElement) => e.setCustomValidity('')); await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([{ customer: 'c2' }]);
 });
@@ -128,11 +129,28 @@ test('data-controlled: the app writes the value, and the library opens the list 
 test('a key that is held picks an answer and does not send the form', async ({ page }) => {
   await open(page, form(part(['Mill'])), { app: SENT }); await field(page).focus(); await page.keyboard.press('ArrowDown'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect(await value(page)).toBe('c1'); expect(await sent(page)).toEqual([]);
 });
-test('500 answers: a letter takes less than a frame of a slow machine', async ({ page, browserName }) => {
+test('a reset takes the question back, and a late answer tells of no error in an empty form', async ({ page }) => {
+  await open(page, form(part([], { more: 'data-asks' })), { app: SLOW }); await field(page).focus(); await page.keyboard.type('mi'); await page.keyboard.press('Tab'); await expect.poll(() => asked(page)).toContain('mi');
+  await page.getByRole('button', { name: 'Empty' }).click(); await drawn(page); await expect(page.locator('[data-el="list"]')).not.toHaveAttribute('aria-busy'); await answer(page, 'mi', ['Mill 1']); expect(await page.locator('[data-el="option"]').count(), 'the old question is aborted').toBe(0);
+  await expect(field(page)).toHaveValue(''); await expect(field(page)).not.toHaveAttribute('aria-invalid', 'true');
+});
+test('Enter while the answers are on their way leaves the list open', async ({ page }) => {
+  await open(page, form(part([], { more: 'data-asks' })), { app: SLOW }); await field(page).focus(); await page.keyboard.type('mi'); await page.keyboard.press('Enter'); await answer(page, 'mi', ['Mill 1', 'Mill 2']); expect(await shown(page)).toEqual(['Mill 1', 'Mill 2']);
+});
+test('no value goes out whose words nobody sees: not after the way back of the browser, and not when the app writes one that is not in the list', async ({ page }) => {
+  await open(page, form(part([], { more: 'data-asks', required: false })), { app: SLOW }); await field(page).focus(); await page.keyboard.type('Mill'); await answer(page, 'Mill', ['Mill']); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); expect(await value(page)).toBe('mill');
+  await page.goto('about:blank'); await page.goBack(); await page.waitForFunction(() => (window as any).ready); await drawn(page); expect(await value(page) === '', 'both or none').toBe(await field(page).inputValue() === '');
+  const write = (to: string, words: string) => page.evaluate(([to, words]) => { (window as any).one('[data-el="value"]').value = to; (window as any).one('#customer').value = words; (window as any).sync((window as any).one('[data-part="combobox"]')); }, [to, words]);
+  await write('x7', ''); expect(await value(page)).toBe(''); await write('x7', 'Mill 7'); expect(await value(page)).toBe('x7'); await expect(field(page)).toHaveValue('Mill 7');
+});
+test('letters that Unicode does not take apart: lodz finds Łódź', async ({ page }) => {
+  await open(page, part(['Łódź', 'Tromsø', 'Gießen'])); for (const [text, want] of [['lodz', 'Łódź'], ['tromso', 'Tromsø'], ['giessen', 'Gießen']]) { await field(page).fill(text); expect(await shown(page)).toEqual([want]); }
+});
+test('500 answers: a letter is answered in less than 100 ms by a machine four times slower', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
   await open(page, part(NAMES)); await field(page).focus(); await page.keyboard.press('ArrowDown'); await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const ms = await page.evaluate(async () => { const input = (window as any).one('#customer') as HTMLInputElement, took: number[] = []; for (const text of ['m', 'mi', 'mil', 'mill', 'mil', 'mi', 'm', '', 'h', 'ha', '']) { input.value = text; const from = performance.now(); input.dispatchEvent(new Event('input', { bubbles: true })); await null; document.body.offsetHeight; /* with what the library does after the change */ took.push(performance.now() - from); } return took.sort((a, b) => a - b)[5]; });
-  console.log(`a letter with 500 answers, processor 4 times slower: ${ms.toFixed(1)} ms`); expect(ms).toBeLessThan(100);
+  const ms = await page.evaluate(async () => { const input = (window as any).one('#customer') as HTMLInputElement, took: number[] = []; for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) /* each of them changes the list */ { input.value = text; const from = performance.now(); input.dispatchEvent(new Event('input', { bubbles: true })); await null; document.body.offsetHeight; /* with what the library does after the change */ took.push(performance.now() - from); } return Math.max(...took); });
+  console.log(`a letter with 500 answers, processor 4 times slower, the slowest of 8: ${ms.toFixed(1)} ms`); expect(ms).toBeLessThan(100);
 });
 test('with no script it is a field, and the list is not in the page', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await open(page, bare('combobox'), { script: false }); await expect(page.getByLabel('Town', { exact: true })).toHaveValue('Porto'); await expect(page.getByText('Braga')).not.toBeVisible(); await page.context().close();

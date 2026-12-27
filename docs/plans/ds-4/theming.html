@@ -534,7 +534,7 @@ font: 400 var(--normal)/1.4 var(--face); color: var(--text); background: var(--g
 &lt;label data-el=&quot;label&quot; for=&quot;town&quot;&gt;Town&lt;/label&gt;
 &lt;input data-el=&quot;input&quot; id=&quot;town&quot; type=&quot;text&quot; value=&quot;Porto&quot; required&gt;
 &lt;button type=&quot;button&quot; data-el=&quot;open&quot; aria-label=&quot;Show the towns&quot;&gt;&lt;/button&gt;
-&lt;input data-el=&quot;value&quot; name=&quot;town&quot; value=&quot;opo&quot; hidden&gt;
+&lt;input data-el=&quot;value&quot; name=&quot;town&quot; value=&quot;opo&quot; autocomplete=&quot;off&quot; hidden&gt;
 &lt;p data-el=&quot;hint&quot;&gt;Type a few letters.&lt;/p&gt;
 &lt;p data-el=&quot;error&quot; hidden&gt;Choose a town from the list.&lt;/p&gt;
 &lt;div data-el=&quot;box&quot; id=&quot;towns&quot; popover=&quot;manual&quot;&gt;
@@ -1877,7 +1877,8 @@ function look(form) {
   // and one whose rule the app took away in code is right again
   for (const one of form.elements) if (isRight(one)) {
     const part = one.closest(&#x27;[data-part=&quot;field&quot;], [data-part=&quot;select&quot;], [data-part=&quot;combobox&quot;]&#x27;), error = part &amp;&amp; named(part, &#x27;error&#x27;);
-    if (error &amp;&amp; !error.hidden &amp;&amp; send(part, { valid: true })) error.hidden = true;
+    // the part can hold more than its input: a value with no words, a button
+    if (error &amp;&amp; one === named(part, &#x27;input&#x27;) &amp;&amp; !error.hidden &amp;&amp; send(part, { valid: true })) error.hidden = true;
   }
   if (send(form, { valid: !wrong.length, wrong })) {
     const lines = linesOf(form);
@@ -1929,7 +1930,7 @@ const $combobox = (() =&gt; {
 // The answers are the app&#x27;s: all of them in the markup, or with data-asks those that it finds for what is typed. The place of the box is of hang.js; label, hint and error are those of a field (entry.js).
 const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } = $core;
 const { entry } = $entry;
-const { hide, isOpen, show } = $hang;
+const { isOpen, show } = $hang;
 
 const PART = &#x27;combobox&#x27;, NOW = &#x27;data-now&#x27;, REST = 200; // ms that a person rests before the app is asked
 const base = entry(PART), worlds = new WeakMap(), texts = new WeakMap();
@@ -1939,8 +1940,9 @@ const optionsOf = el =&gt; all(el, &#x27;[data-el=&quot;option&quot;]&#x27;), no
 const wordsOf = option =&gt; option.textContent.trim().replace(/\s+/g, &#x27; &#x27;), valueOf = option =&gt; option.dataset.value ?? wordsOf(option);
 const isBusy = el =&gt; listOf(el).getAttribute(&#x27;aria-busy&#x27;) === &#x27;true&#x27;, asks = el =&gt; el.hasAttribute(&#x27;data-asks&#x27;);
 const hideIt = (one, off) =&gt; { if (one &amp;&amp; one.hidden !== off) one.hidden = off; };
-/** Without accents and capitals. */
-const plain = text =&gt; text.normalize(&#x27;NFD&#x27;).replace(/\p{M}/gu, &#x27;&#x27;).toLowerCase().trim().replace(/\s+/g, &#x27; &#x27;);
+/** Without accents and capitals. Some letters are not taken apart by Unicode. */
+const ALIKE = { ß: &#x27;ss&#x27;, ø: &#x27;o&#x27;, ł: &#x27;l&#x27;, đ: &#x27;d&#x27;, ı: &#x27;i&#x27;, æ: &#x27;ae&#x27;, œ: &#x27;oe&#x27; };
+const plain = text =&gt; text.normalize(&#x27;NFD&#x27;).replace(/\p{M}/gu, &#x27;&#x27;).toLowerCase().replace(/[ßøłđıæœ]/g, x =&gt; ALIKE[x]).trim().replace(/\s+/g, &#x27; &#x27;);
 /** The same of an option, made one time for as long as its words are the same: there can be hundreds. */
 function plainOf(option) { const raw = option.textContent, had = texts.get(option); if (had?.raw === raw) return had.text; const text = plain(raw); texts.set(option, { raw, text }); return text; }
 /** What the list is made shorter with. The words of the one that is picked look for nothing: then all of them are there. */
@@ -1999,7 +2001,8 @@ function open(el) {
   if (picked &amp;&amp; !picked.hidden) reveal(el, picked);
   return true;
 }
-const close = el =&gt; { const box = boxOf(el); if (isOpen(box)) hide(box); };
+/** The box itself and not hide() of hang.js: the focus was never in it, and that one would bring it back to a field that a person is leaving. */
+const close = el =&gt; { const box = boxOf(el); if (isOpen(box)) box.hidePopover(); };
 
 /** Words that are none of the answers are no value, and the browser is told so: with it a form stops. A rule of the app stays. */
 function judge(el) {
@@ -2048,10 +2051,14 @@ define(PART, {
     if (button) { set(button, &#x27;tabindex&#x27;, -1); set(button, &#x27;aria-controls&#x27;, id); set(button, &#x27;aria-expanded&#x27;, isOpen(box)); }
     if (named(el, &#x27;said&#x27;)) give(named(el, &#x27;said&#x27;), &#x27;role&#x27;, &#x27;status&#x27;);
     for (const option of optionsOf(el)) give(option, &#x27;role&#x27;, &#x27;option&#x27;);
+    // the way back of the browser fills in the value and not the words
+    give(carrier, &#x27;autocomplete&#x27;, &#x27;off&#x27;);
     // a field that is off sends nothing
     if (carrier.disabled !== input.disabled) carrier.disabled = input.disabled;
     if (carrier.value !== w.value) { // at the start, after a reset, or the app wrote it
       const option = pickedOf(el);
+      // a value with no words and no answer of its own: nobody would see what goes out
+      if (carrier.value &amp;&amp; !option &amp;&amp; !input.value) carrier.value = &#x27;&#x27;;
       put(el, carrier.value, option ? wordsOf(option) : w.value &amp;&amp; !carrier.value &amp;&amp; input.value === w.words ? &#x27;&#x27; : undefined);
     } else { judge(el); choose(el); }
     filter(el);
@@ -2092,9 +2099,14 @@ define(PART, {
         // a key that is held picked an answer: it does not send the form too
         if (on || e.repeat) e.preventDefault();
         if (!on || e.repeat) return;
-        if (now) take(el, now); else if (!settle(el)) { if (isBusy(el)) worldOf(el).owes = true; close(el); }
+        if (now) take(el, now); else if (!settle(el) &amp;&amp; !isBusy(el)) close(el); // on their way: the list stays, for they come into it
       } else if (key === &#x27;Tab&#x27;) { if (now) take(el, now); } // as in a select: a person went to it with the arrows
       else if ([&#x27;ArrowLeft&#x27;, &#x27;ArrowRight&#x27;, &#x27;Home&#x27;, &#x27;End&#x27;].includes(key)) mark(el, null); // back in the words
+    },
+    reset(e) {
+      base.on.reset(e);
+      // a question that is on its way is of the old words
+      setTimeout(() =&gt; { if (!e.defaultPrevented) for (const el of all(e.target, `[data-part=&quot;${PART}&quot;]`)) { const w = worldOf(el); clearTimeout(w.late); w.stop?.abort(); w.owes = false; w.asked = undefined; close(el); if (!isControlled(el)) listOf(el).removeAttribute(&#x27;aria-busy&#x27;); } });
     },
     // the focus stays in the field
     mousedown(e) { const el = partOf(e, PART); if (el &amp;&amp; (boxOf(el).contains(e.target) || named(el, &#x27;open&#x27;)?.contains(e.target))) e.preventDefault(); },
@@ -2105,8 +2117,7 @@ define(PART, {
       else if (named(el, &#x27;open&#x27;)?.contains(e.target)) { const on = isOpen(boxOf(el)); input.focus({ preventScroll: true }); if (on) close(el); else open(el); }
       else if (e.target === input) open(el);
     },
-    // the box itself and not hide(): that one would bring the focus back
-    focusout(e) { const el = partWith(e, &#x27;input&#x27;), box = el &amp;&amp; boxOf(el); if (el &amp;&amp; isOpen(box) &amp;&amp; !box.contains(e.relatedTarget)) box.hidePopover(); },
+    focusout(e) { const el = partWith(e, &#x27;input&#x27;), box = el &amp;&amp; boxOf(el); if (el &amp;&amp; !box.contains(e.relatedTarget)) close(el); },
     beforetoggle(e) {
       const el = partWith(e, &#x27;box&#x27;), on = e.newState === &#x27;open&#x27;;
       if (!el) return;

@@ -28,7 +28,7 @@ GOODS = ["Paper, 80 g", "Paper, 120 g", "Paper, recycled", "Envelopes, small", "
 
 def seek(name, words, wrong, wait, none, options="", more="", hint="") -> str:
     return (f'<div data-part="combobox" data-el="combobox" class="d-field"{more}><label data-el="label" class="k" for="{name}">{words}</label>'
-            f'<div class="p-hold d-hold"><input data-el="input" class="q p-in d-in d-type" id="{name}" type="text" autocomplete="off" required><button type="button" data-el="open" class="d-open" aria-label="Show the list"></button></div><input data-el="value" name="{name}" hidden>'
+            f'<div class="p-hold d-hold"><input data-el="input" class="q p-in d-in d-type" id="{name}" type="text" autocomplete="off" required><button type="button" data-el="open" class="d-open" aria-label="Show the list"></button></div><input data-el="value" name="{name}" autocomplete="off" hidden>'
             f'<p data-el="hint" class="k d-hint">{hint}</p><p data-el="error" class="k wrong d-foot" hidden>{wrong}</p>'
             f'<div data-el="box" class="d-box d-picks" popover="manual"><ul data-el="list" class="d-ones">{options}</ul><div data-el="said"><p data-el="wait" class="d-told" hidden>{wait}</p><p data-el="none" class="d-told" hidden>{none}</p></div></div></div>')
 

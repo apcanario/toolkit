@@ -28,7 +28,8 @@ export function look(form) {
   // and one whose rule the app took away in code is right again
   for (const one of form.elements) if (isRight(one)) {
     const part = one.closest('[data-part="field"], [data-part="select"], [data-part="combobox"]'), error = part && named(part, 'error');
-    if (error && !error.hidden && send(part, { valid: true })) error.hidden = true;
+    // the part can hold more than its input: a value with no words, a button
+    if (error && one === named(part, 'input') && !error.hidden && send(part, { valid: true })) error.hidden = true;
   }
   if (send(form, { valid: !wrong.length, wrong })) {
     const lines = linesOf(form);

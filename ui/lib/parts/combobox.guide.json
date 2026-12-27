@@ -15,7 +15,7 @@
   ],
   "app_gives": [
     "the answers in the markup, up to about 500, each with a value; or a listener that finds them",
-    "with a server: write the answers and take aria-busy away, also when it failed, and give the signal to fetch()",
+    "with a server: write the answers and take aria-busy away, also when it failed; say then in the line for none found that it failed, and give the signal to fetch()",
     "a name for the hidden input: that value goes out, and never the words",
     "words for four things: nothing found, still looking, choose one from the list, and the name of the button that opens it",
     "an answer that a person can tell from all others: \"Mill Bakery, Porto\" when there are two"
