@@ -1,6 +1,7 @@
 /* The layout of the pages of a list, one for all looks: the steps, the numbers and what stands beside them in one line, and in more lines where there is no room. The numbers never break.
+   Its width comes from the page and not from its numbers: else five places would never have room for seven again.
    No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
-:where([data-part="pagination"]) { display: flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="pagination"]) { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; inline-size: 100%; }
 :where([data-part="pagination"]) :where([data-el="pages"]) { display: flex; flex: none; align-items: center; }
 :where([data-part="pagination"]) :where([data-el="go"], [data-el="rows"]) { display: flex; align-items: center; }
 /* one page: there is nowhere to go. How many there are, and how many rows a page has, stay */

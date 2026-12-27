@@ -537,7 +537,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.6: many tabs, and the pages of a list
 - **Changed:** `many-tabs`, tabs that are more than the row has room for, with the rest in a menu; and `pagination`, the pages of a long list, also when nobody knows how many there are. Drawn in rcl alone.
 - **Decision:** the chosen tab comes into the row and the order stays. Lost: a row that scrolls, for nobody sees what is left. The two steps stand side by side before the numbers. Lost: one at each end, where the step "on" moves under the finger.
-- **Numbers:** 22 tests of the behaviour, 49 planted faults in the library (`docs/plans/ar-18/faults-6.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 26 tests of the behaviour, 56 planted faults in the library (`docs/plans/ar-18/faults-6.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** five planted faults were missed at first. One of them took the chosen tab out of the row, which is the promise of the part: the test had compared the row with itself. The pictures showed what no check did: the words of the open button were gone while the mouse was on it, and the first sign did not stand on the margin of the page.
 - **Picture:** `docs/plans/ar-18/phone-6.jpg`, `docs/plans/ar-18/pages-6.jpg`
 

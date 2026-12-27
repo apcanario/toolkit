@@ -275,7 +275,7 @@ The page of the W3C design system on pagination could not be opened. What the ta
 - **The chosen tab comes into the row, and the order stays.** Lost: a row that scrolls to the side, for nobody sees how many are left and which; and the chosen tab at the first place, for then the others jump.
 - **After a choice in the menu the focus is at the tab.** Lost: at the button, for the next step of a person is the panel.
 - **The two steps stand side by side before the numbers.** Lost: one at each end, as most systems have it. There the step "on" moves when the numbers do, and a person presses it again and again.
-- **Always seven places, or five where seven have no room.** So nothing moves from page to page. A gap never stands for one page alone.
+- **Seven places, or five where seven have no room.** So the row has one length from page to page, up to the digits that have room in a place. With no known end it grows to seven. A gap never stands for one page alone.
 - **The numbers are no way to page 212, a field is.** It is there only when pages are left out. Lost: a menu at the three dots (Carbon), for with 400 pages it has 395 lines.
 - **A wrong number is told by the browser,** in the language of the person. Lost: to take the last page for 900 with no word.
 - **With no known end there is no last number and no field,** and a gap says that it goes on. When the last page is found the app writes `data-count`.
@@ -291,7 +291,7 @@ The page of the W3C design system on pagination could not be opened. What the ta
 ```
 cd ui && npx playwright test lib-many-tabs lib-pagination  # what the parts do
 cd ui && npx playwright test front-check -g desk           # planted faults of a look
-node docs/plans/ar-18/faults-6.mjs                         # 49 planted faults of the library, each is found
+node docs/plans/ar-18/faults-6.mjs                         # 56 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

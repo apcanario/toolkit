@@ -1,7 +1,7 @@
 // Pagination: the pages of a long list. A step on and back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. A list whose end nobody knows has no last number.
-// The app writes the buttons; the library writes a number into each, hides those that it does not need, and makes no node. The row has always the same number of places, and five where seven do not fit, so nothing moves under a finger.
+// The app writes the buttons; the library writes a number into each, hides those that it does not need, and makes no node. With more pages than places the row has always seven of them, or five where seven do not fit; the steps stand before them and never move.
 // aria-current="page" is what WAI-ARIA 1.2 has for it, read on 2026-12-27. The rule: parts/pagination.json.
-import { all, define, isControlled, isOff, named, partOf, redrawn, send, set, sync, write } from './core.js';
+import { all, define, give, isControlled, isOff, named, partOf, redrawn, send, set, sync, write } from './core.js';
 
 const PART = 'pagination', FEW = 5; // places in a narrow row
 const sizeWas = new WeakMap(); // the select of the size -> what it said before a person changed it
@@ -57,11 +57,21 @@ function draw(el) {
     // a page that is far: only where some are left out, and one knows how many there are
     show(go, count < Infinity && list.includes(null));
   } else show(go, count > 1 && count < Infinity);
-  if (field) { set(field, 'min', 1); if (count < Infinity) set(field, 'max', count); }
-  if (text && (count < Infinity || !text.includes('{count}'))) write(named(el, 'output'), text.replace('{at}', at).replace('{count}', count));
+  if (field) {
+    set(field, 'min', 1);
+    if (count < Infinity) set(field, 'max', count); else field.removeAttribute('max');
+    // the page is open, or nobody sees the field: a number in it that is wrong now would stop a form round it
+    if (field.value && (go.hidden || +field.value === at)) field.value = '';
+  }
+  // with no known end there are no words for how many: none is better than those of the page before
+  if (text) write(named(el, 'output'), count === Infinity && text.includes('{count}') ? '' : text.replace('{at}', at).replace('{count}', count));
   if (size) sizeWas.set(size, size.value);
   // what had the focus is gone: one page is left, or all pages are in the row now
-  if (inside && !now.getClientRects().length) (el.hasAttribute('data-one') ? size : pages?.querySelector('[aria-current]'))?.focus({ preventScroll: true });
+  if (inside && !now.getClientRects().length) {
+    const next = (el.hasAttribute('data-one') ? size : pages?.querySelector('[aria-current]')) ?? el;
+    if (next === el) give(el, 'tabindex', -1);
+    next.focus({ preventScroll: true });
+  }
 }
 /** The part goes to a page, when the app does not say no. */
 function turn(el, at, from, root, more) {

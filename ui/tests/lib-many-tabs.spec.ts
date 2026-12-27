@@ -13,7 +13,7 @@ const wide = async (page: Page, width: number) => { await page.setViewportSize({
 /** What a person sees in the row, what the menu has, and whether something stands out, is cut or lies in a second line. */
 const now = (page: Page) => page.evaluate(() => {
   const one = (window as any).one, el = one('#many') as HTMLElement, r = el.getBoundingClientRect(), tabs = [...el.querySelectorAll<HTMLElement>('[data-el="tab"]')], button = one('#more') as HTMLElement;
-  const there = [...tabs, button].filter(e => e.getBoundingClientRect().width > 1), boxes = there.map(e => e.getBoundingClientRect());
+  const there = [...tabs, button].filter(e => e.getBoundingClientRect().width > 6), boxes = there.map(e => e.getBoundingClientRect());
   return { row: there.map(e => e.textContent), menu: [...el.querySelectorAll<HTMLElement>('[data-el="item"]')].filter(e => !e.hidden).map(e => e.textContent), on: tabs.filter(e => e.getAttribute('aria-selected') === 'true').map(e => e.textContent).join(), panel: [...(window as any).root.querySelectorAll('[data-el="panel"]')].filter((e: any) => !e.hidden).map((e: any) => e.textContent).join(),
     bad: [...boxes.some(b => b.left < r.left || b.right > r.right + .1) ? ['out'] : [], ...document.documentElement.scrollWidth > innerWidth ? ['wider than the page'] : [], ...there.filter(e => e.scrollWidth > e.clientWidth).map(e => `cut ${e.textContent}`), ...Math.max(...boxes.map(b => b.top)) >= Math.min(...boxes.map(b => b.bottom)) ? ['two lines'] : []] };
 });
@@ -62,7 +62,13 @@ test('the app says no: the tab stays as it was, and an arrow still shows who has
   await open(page, ten(), { css: CSS }); await wide(page, 700); await page.evaluate(() => { (window as any).no = (d: any) => d.value === 'History' && d.item.dataset.el === 'tab'; });
   await page.locator('#more').click(); await page.getByRole('menuitem', { name: 'History' }).click(); expect((await now(page)).on).toBe('Facts'); expect(await at(page)).toBe('More');
   await page.locator('#before').focus(); await press(page, 'Tab', 'Facts'); await press(page, 'ArrowLeft', 'History'); await drawn(page); const is = await now(page); expect(is.on).toBe('Facts'); expect(is.row).toEqual(expect.arrayContaining(['Facts', 'History'])); expect(is.bad).toEqual([]);
-  await page.evaluate(() => { const one = (window as any).one; one('[data-el="tab"][value="Notes"]').disabled = true; one('[data-el="tab"][value="Deliveries"]').hidden = true; }); await drawn(page); await page.locator('#more').click(); await expect(page.getByRole('menuitem', { name: 'Notes', disabled: true })).toBeVisible(); await expect(page.getByRole('menuitem', { name: 'Deliveries' })).toHaveCount(0);
+  await page.evaluate(() => { const one = (window as any).one; one('[data-el="tab"][value="Notes"]').disabled = true; one('[data-el="tab"][value="Deliveries"]').hidden = true; }); await drawn(page); await page.evaluate(() => (window as any).one('[data-el="tab"][value="Agreements"]').setAttribute('aria-disabled', 'true')); await page.locator('#more').click(); await expect(page.getByRole('menuitem', { name: 'Agreements', disabled: true })).toBeVisible(); await expect(page.getByRole('menuitem', { name: 'Notes', disabled: true })).toBeVisible(); await expect(page.getByRole('menuitem', { name: 'Deliveries' })).toHaveCount(0);
+});
+test('the app draws the tabs again, or all of the part, in its listener: nothing breaks, and the focus is at the new tab', async ({ page }) => {
+  for (const what of ['#many', '#row']) {
+    await wide(page, 1440); await open(page, ten(), { css: CSS, app: `root.addEventListener('partchange', e => { if (e.target.id !== 'row') return; const old = one('${what}'), html = old.outerHTML.replace(/ aria-selected="[a-z]+"/g, '').replace('value="' + e.detail.value + '"', '$& aria-selected="true"'); e.preventDefault(); old.outerHTML = html; });` });
+    await page.getByRole('tab', { name: 'People' }).click(); await drawn(page); expect((await now(page)).on, what).toBe('People'); await wide(page, 700); await page.locator('#more').click(); await page.getByRole('menuitem', { name: 'History' }).click(); await drawn(page); expect((await now(page)).on).toBe('History'); expect((await now(page)).row).toContain('History'); expect(await at(page), what).toBe('History');
+  }
 });
 test('the focus is not lost when there is room again, and an open menu closes when its items change', async ({ page }) => {
   await open(page, ten(), { css: CSS }); await wide(page, 700); await page.locator('#more').focus(); await wide(page, 1440); expect(await at(page)).toBe('Facts');

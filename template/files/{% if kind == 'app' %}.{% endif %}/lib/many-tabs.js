@@ -28,6 +28,8 @@ function measure(el, row, tabs, more) {
   put(more, AWAY, gone);
   return out;
 }
+/** An item is off when its tab is. */
+const same = pair => { for (const [tab, item] of pair) if (isOff(tab)) set(item, 'aria-disabled', true); else item.removeAttribute('aria-disabled'); };
 /** Which tabs are in the row: as many of the first ones as there is room for, and always the chosen one and the one that has the focus. In one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   const row = rowOf(el), more = named(el, 'more'), menu = row && menuOf(el);
@@ -48,8 +50,8 @@ function fit(el) {
   for (const [tab, item] of pair) {
     const off = tab.hidden || !tab.hasAttribute(AWAY);
     if (item.hidden !== off) item.hidden = off;
-    if (isOff(tab)) set(item, 'aria-disabled', true); else item.removeAttribute('aria-disabled');
   }
+  same(pair);
   const held = more === el.getRootNode().activeElement;
   put(more, AWAY, !some);
   // the button had the focus and is not needed any more: the focus stays with the tabs
@@ -73,18 +75,23 @@ define(PART, {
   on: {
     // an app that keeps the choice for itself lets an arrow go to a tab that is away: who has the focus is seen
     focusin(e) { const el = partOf(e, PART); if (el && e.target.closest(`[data-part="tabs"] [${AWAY}]`)) fit(el); },
+    // the app may have turned a tab off, and nothing told of it
+    beforetoggle(e) { const menu = e.target, el = menu.parentElement?.closest(FRAME); if (el && e.newState === 'open' && !isControlled(el) && menuOf(el) === menu) same(pairs(el, menu)); },
     // an item of the menu stands for a tab: the tab is clicked, comes into the row, and has the focus
-    partchange(e) {
+    partchange(e, root) {
       const menu = e.target, el = menu.parentElement?.closest(FRAME), item = e.detail?.item;
-      if (!el || !item || e.defaultPrevented || menuOf(el) !== menu) return;
+      if (!el || !item || e.defaultPrevented || menu.dataset.part !== 'menu' || !menu.isConnected || menuOf(el) !== menu) return;
       const tab = [...pairs(el, menu)].find(([, one]) => one === item)?.[0];
       if (!tab) return;
       e.preventDefault();
       if (isOff(tab)) return;
+      const { id } = el, value = valueOf(tab);
       tab.click();
-      if (!tab.isConnected || tab.getAttribute(STATE) !== 'true') return; // the app said no, or draws it itself
-      fit(el);
-      tab.focus({ preventScroll: true });
+      // the app may have drawn the tabs again, or all of the part: then it is the new tab with this value
+      const now = el.isConnected ? el : id && root.getElementById(id), there = now && all(rowOf(now), TAB).find(one => valueOf(one) === value);
+      if (there?.getAttribute(STATE) !== 'true') return; // the app said no, or says it later
+      if (!isControlled(now)) fit(now);
+      there.focus({ preventScroll: true });
     },
   },
 });

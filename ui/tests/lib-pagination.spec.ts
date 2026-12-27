@@ -62,7 +62,21 @@ test('it comes to rest: no number is written again and again', async ({ page }) 
 });
 test('the focus is not lost when one page is left; the place in words is written when the app asks for it', async ({ page }) => {
   await open(page, pages({ at: 7, more: ' data-text="{at} of {count}"' }), { css: CSS }); await expect(page.locator('#p output')).toHaveText('7 of 400'); await page.getByRole('button', { name: 'Page 8' }).focus(); await put(page, 1, 1); expect(await on(page)).toBe('size'); await put(page, 1, 400); await page.locator('#to').focus(); await put(page, 2, 5); expect(await on(page)).toBe('2');
-  await put(page, 9); expect(await row(page), 'a page that is not there any more').toBe('1 2 3 4 [5]'); await put(page, 2, null); await expect(page.locator('#p output'), 'no word for how many').toHaveText('5 of 5');
+  await put(page, 9); expect(await row(page), 'a page that is not there any more').toBe('1 2 3 4 [5]'); await put(page, 2, null); await expect(page.locator('#p output'), 'no word for how many, and not the ones of before').toHaveText(''); await put(page, 2, 5); await expect(page.locator('#p output')).toHaveText('2 of 5');
+  await page.locator('[data-el="rows"]').evaluate(e => e.remove()); await page.getByRole('button', { name: 'Page 3' }).focus(); await put(page, 1, 1); expect(await on(page), 'no select: the part').toBe('Pages of invoices');
+});
+test('a number that stays in the field stops no form when the field goes, and goes when an app opens that page later', async ({ page }) => {
+  await open(page, `<form id="f">${pages({ at: 7 })}<button id="send">Send</button></form>`, { css: CSS, app: `window.sent = 0; one('#f').addEventListener('submit', e => { e.preventDefault(); sent++; });` }); const field = page.locator('#to');
+  await field.fill('300'); await put(page, 1, 7); await page.locator('#send').click(); expect(await page.evaluate(() => (window as any).sent)).toBe(1); await put(page, 1, 400); await expect(field).toHaveValue(''); await put(page, 1, null); await expect(field).not.toHaveAttribute('max');
+  await put(page, 1, 400); await page.evaluate(() => { (window as any).no = () => true; }); await field.fill('50'); await field.press('Enter'); await expect(field).toHaveValue('50'); await put(page, 50); await expect(field).toHaveValue('');
+});
+test('in a flex box or a grid that puts it in the middle: five places, and seven again', async ({ page }) => {
+  for (const css of ['display: flex; justify-content: center', 'display: grid; justify-items: center']) { await wide(page, 1024); await open(page, pages({ at: 7 }), { css: `${CSS} #host { ${css}; flex-wrap: wrap } #p > :is([data-el="go"], [data-el="rows"], output) { display: none }` }); for (const [px, want] of [[1024, '1 … 6 [7] 8 … 400'], [390, '1 … [7] … 400'], [1024, '1 … 6 [7] 8 … 400']] as const) { await wide(page, px); expect(await row(page), css).toBe(want); } }
+});
+test('in rcl the signs are there in the forced colours of the system too', async ({ browser }) => {
+  const page = await (await browser.newContext({ forcedColors: 'active', viewport: { width: 700, height: 700 } })).newPage(); await page.goto(new URL('../../docs/plans/ar-18/tabs-pages.html?at=7&size=finger', import.meta.url).href);
+  for (const [name, side] of [['[data-step]', '::before'], ['[data-el="tab"][aria-selected="true"]', '::after'], ['[data-el="page"][aria-current]', '::after'], ['#more', '::after'], ['.d-pick', '::after']]) { const [adjust, ground] = await page.locator(name).first().evaluate((e, side) => { const s = getComputedStyle(e, side); return [s.forcedColorAdjust, s.backgroundColor]; }, side); expect(adjust, name).toBe('none'); expect(ground, name).not.toMatch(/^rgba\(.*, 0\)$/); }
+  await page.context().close();
 });
 test('data-controlled: the library writes nothing and says what a person wants; Enter in the field sends no form round it', async ({ page }) => {
   await open(page, `<form id="f">${pages({ at: 7, more: ' data-controlled' })}</form>`, { css: CSS, app: `window.sent = 0; one('#f').addEventListener('submit', e => { e.preventDefault(); sent++; }); one('[data-el="page"]').textContent = '3';` }); const was = await page.locator('#p').evaluate(e => e.outerHTML);

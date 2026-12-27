@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 /** Each: a text in a file of ui/lib/, and what stands there instead. `test`: words of the test that can see it. */
 export const FAULTS = [
   { name: "an app's word is not heard: the item chooses nothing", file: "many-tabs.js", from: "tab.click();", to: ";", test: "ten tabs at 700" },
-  { name: "the focus stays at the button", file: "many-tabs.js", from: "tab.focus({ preventScroll: true });", to: "", test: "ten tabs at 700" },
+  { name: "the focus stays at the button", file: "many-tabs.js", from: "there.focus({ preventScroll: true });", to: "", test: "ten tabs at 700" },
   { name: "the chosen tab goes with the others", file: "many-tabs.js", from: "tab === on || tab === at", to: "tab === at", test: "at each width" },
   { name: "who has the focus is not seen", file: "many-tabs.js", from: "tab === on || tab === at", to: "tab === on", test: "the app says no" },
   { name: "the focus on a tab that is away asks nothing", file: "many-tabs.js", from: "if (el && e.target.closest(`[data-part=\"tabs\"] [${AWAY}]`)) fit(el);", to: "", test: "the app says no" },
@@ -22,7 +22,7 @@ export const FAULTS = [
   { name: "one tab too few in the row", file: "many-tabs.js", from: "for (first--; first > 0 && needs(first) > left + .02;) first--;", to: "for (first--; first > 0 && needs(first + 1) > left + .02;) first--;", test: "at each width" },
   { name: "a tab with no item goes", file: "many-tabs.js", from: "tab === at || !pair.has(tab)", to: "tab === at", test: "a name that is wider" },
   { name: "a new name is not heard", file: "many-tabs.js", from: "for (const one of [el, ...all(el, `${TAB}, [data-el=\"more\"]`)])", to: "for (const one of [el])", test: "a name that is wider" },
-  { name: "the app says no and the focus goes", file: "many-tabs.js", from: "if (!tab.isConnected || tab.getAttribute(STATE) !== 'true') return;", to: "", test: "the app says no" },
+  { name: "the app says no and the focus goes", file: "many-tabs.js", from: "if (there?.getAttribute(STATE) !== 'true') return;", to: "", test: "the app says no" },
   { name: "an item does not say that its tab is off", file: "many-tabs.js", from: "if (isOff(tab)) set(item, 'aria-disabled', true); else item", to: "item", test: "the app says no" },
   { name: "a tab that is gone stays in the menu", file: "many-tabs.js", from: "const off = tab.hidden || !tab", to: "const off = !tab", test: "the app says no" },
   { name: "the focus is lost with the button", file: "many-tabs.js", from: "if (held && !some) on?.focus({ preventScroll: true });", to: "", test: "the focus is not lost" },
@@ -45,7 +45,7 @@ export const FAULTS = [
   { name: "a number has no word", file: "pagination.js", from: "if (text) set(slot, 'aria-label', text.replace('{at}', to[i]));", to: "", test: "a press on a number" },
   { name: "the focus stays at the place and not at the number", file: "pagination.js", from: "if (held !== null)", to: "if (false)", test: "a press on a number" },
   { name: "a wrong number goes to the app", file: "pagination.js", from: "if (!field.reportValidity()) return;", to: "", test: "a press on a number" },
-  { name: "the field has no last page", file: "pagination.js", from: "if (count < Infinity) set(field, 'max', count);", to: "", test: "a press on a number" },
+  { name: "the field has no last page", file: "pagination.js", from: "if (count < Infinity) set(field, 'max', count); else", to: "", test: "a press on a number" },
   { name: "the field keeps its number", file: "pagination.js", from: "|| turn(el, +field.value, from, root)) field.value = '';", to: "|| turn(el, +field.value, from, root)) ;", test: "a press on a number" },
   { name: "the open page is asked for again", file: "pagination.js", from: "if (to !== at) turn", to: "turn", test: "a press on a number" },
   { name: "with other rows it stays at the number of the page", file: "pagination.js", from: "Math.floor(first / rows) + 1", to: "place(el).at", test: "other rows" },
@@ -58,6 +58,13 @@ export const FAULTS = [
   { name: "Enter sends the form round it", file: "pagination.js", from: "e.preventDefault(); // a form", to: "// a form", test: "data-controlled" },
   { name: "the rest is not under the row", file: "pagination.css", from: "flex-wrap: wrap; ", to: "", test: "five places" },
   { name: "the numbers of one page are seen", file: "pagination.css", from: "[data-part=\"pagination\"][data-one] :is([data-el=\"step\"], [data-el=\"pages\"], [data-el=\"go\"]) { display: none !important; }", to: "", test: "1 page, 7" },
+  { name: "the listener takes the tabs for a menu", file: "many-tabs.js", from: " || menu.dataset.part !== 'menu' || !menu.isConnected", to: "", test: "the app draws" },
+  { name: "the focus is not at the new tab", file: "many-tabs.js", from: "el.isConnected ? el : id && root.getElementById(id)", to: "el", test: "the app draws" },
+  { name: "a tab that is off later is on in the menu", file: "many-tabs.js", from: "menuOf(el) === menu) same(pairs(el, menu));", to: "menuOf(el) === menu) ;", test: "the app says no" },
+  { name: "a number that nobody sees stops the form", file: "pagination.js", from: "go.hidden || ", to: "", test: "a number that stays" },
+  { name: "the field keeps the page that is open", file: "pagination.js", from: " || +field.value === at", to: "", test: "a number that stays" },
+  { name: "the words of the page before stay", file: "pagination.js", from: "count === Infinity && text.includes('{count}') ? ''", to: "false ? ''", test: "the focus is not lost" },
+  { name: "five places stay five", file: "pagination.css", from: " inline-size: 100%;", to: "", test: "in a flex box" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

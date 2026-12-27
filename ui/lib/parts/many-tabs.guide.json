@@ -75,6 +75,7 @@
     "each name is written two times, and the app keeps them equal",
     "no tab can be closed, added or moved",
     "a row from side to side: none that stands upright",
+    "an app that draws the choice itself and later (data-controlled on the tabs) also brings the focus to the tab",
     "an arrow shows a panel at once: a panel that loads slowly is loaded for each tab on the way",
     "before the script runs the tabs take as many rows as they need, and there is no menu",
     "no person has tested it with a screen reader"

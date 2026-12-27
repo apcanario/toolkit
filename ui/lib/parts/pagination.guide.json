@@ -42,6 +42,7 @@
     "a name: what the pages are of, as \"Pages of invoices\"",
     "data-at and data-count. With no known end: no data-count, and data-count when the last page is found",
     "the rows, in the listener of partchange, and the output when they are there",
+    "a width that comes from the page: in a box that is as wide as what is in it five places stay five",
     "data-count again when a person takes another number of rows, in the same listener or later",
     "the page in the address, if a person shall come back to it"
   ],
@@ -73,6 +74,7 @@
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "with no known end a person sees the way back and one step on, and no more",
+    "a number with more digits than a place has room for makes its place wider: the row gets longer, and the steps do not move",
     "numbers have no sign for the thousands",
     "with no script the buttons are empty and do nothing",
     "what a wrong number in the field is, the browser says, in its own way and its own look",

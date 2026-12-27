@@ -18,9 +18,9 @@
 :where([data-part="many-tabs"][data-row]) :where([data-part="tabs"]) { flex-wrap: nowrap; }
 :where([data-part="many-tabs"][data-row]) :where([data-el="tab"]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-part="many-tabs"] [data-el="more"][data-away] { display: none !important; }
-[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 [data-part="many-tabs"][data-asks] :is([data-part="tabs"], [data-el="tab"]) { flex: none !important; }
-:where([data-part="pagination"]) { display: flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="pagination"]) { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; inline-size: 100%; }
 :where([data-part="pagination"]) :where([data-el="pages"]) { display: flex; flex: none; align-items: center; }
 :where([data-part="pagination"]) :where([data-el="go"], [data-el="rows"]) { display: flex; align-items: center; }
 [data-part="pagination"][data-one] :is([data-el="step"], [data-el="pages"], [data-el="go"]) { display: none !important; }
@@ -392,28 +392,29 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-tile:has(> .d-many) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding: 12px; }
 .d-many { border-bottom: var(--hair) solid var(--line); } .d-leaves { margin-inline-start: -12px; } 
 .d-many > .d-more.d-more[aria-expanded="true"] { background: var(--fg); color: var(--bg); text-decoration: none; }
-.d-leaf { position: relative; min-width: var(--hit); height: var(--hit); padding: 0 12px; border: 0; color: var(--mut); font: 400 var(--t-text)/var(--hit) var(--sans); text-align: center; }
+.d-leaf { position: relative; min-width: var(--hit); height: var(--hit); padding: 0 12px; border: 0; color: var(--mut); font: var(--w-text) var(--t-text)/var(--hit) var(--sans); text-align: center; }
 .d-leaf[aria-selected="true"] { color: var(--fg); } .d-leaf[aria-selected="true"]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
 @media (hover: hover) { .d-leaf:hover:not(:disabled, [aria-disabled="true"], :active) { background: var(--soft); color: var(--fg); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
 .d-leaf:active:not(:disabled, [aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-leaf:is(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
 .d-leaf:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 .d-view { padding: 14px 0; color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }
 .d-tile:has(> .d-turns) { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-.d-turns { gap: 4px 20px; padding: 4px 0; border-block: var(--hair) solid var(--line); color: var(--fg); font: 400 var(--t-text)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+.d-turns { gap: 4px 20px; padding: 4px 0; border-block: var(--hair) solid var(--line); color: var(--fg); font: var(--w-text) var(--t-text)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
 .d-turn, .d-num { position: relative; display: grid; place-items: center; min-width: var(--hit); height: var(--hit); padding: 0 4px; border: 0; color: var(--fg); font: inherit; } .d-turn + .d-turn { margin-inline-start: -20px; } .d-turn:first-child { justify-items: start; margin-inline-start: -12px; padding-inline-start: 12px; }
 .d-turn::before { content: ""; width: 9px; height: 16px; background: currentColor; clip-path: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); } .d-turn + .d-turn::before { rotate: 180deg; } .d-turn:dir(rtl)::before { rotate: 180deg; } .d-turn + .d-turn:dir(rtl)::before { rotate: 0deg; }
 .d-left { display: block; width: var(--hit); text-align: center; color: var(--mut); }
 .d-num[aria-current] { background: var(--soft); } .d-num[aria-current]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
-@media (hover: hover) { :is(.d-turn, .d-num):hover:not([aria-disabled="true"], :active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
-:is(.d-turn, .d-num):active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-turn[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
-:is(.d-turn, .d-num):focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+@media (hover: hover) { .d-turn:hover:not([aria-disabled="true"], :active), .d-num:hover:not([aria-disabled="true"], :active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-turn:active:not([aria-disabled="true"]), .d-num:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-turn[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-turn:focus-visible, .d-num:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 .d-jump, .d-rows { gap: 10px; min-height: var(--hit); } .d-rows { margin-inline-start: auto; } .d-jump > .d-tool { margin-inline-start: -10px; }
 .d-to-page, .d-size { height: var(--hit); padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; -webkit-appearance: none; appearance: none; }
 .d-to-page { width: 56px; text-align: center; -moz-appearance: textfield; } .d-to-page::-webkit-inner-spin-button { display: none; }
 .d-size { grid-area: 1 / 1; width: 100%; padding-inline: 4px 38px; cursor: pointer; } .d-size > option { background: var(--bg); color: var(--fg); }
 .d-pick { display: inline-grid; align-items: center; } .d-pick::after { content: ""; grid-area: 1 / 1; justify-self: end; width: 10px; height: 10px; margin-inline-end: 14px; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); pointer-events: none; }
-@media (hover: hover) { :is(.d-to-page, .d-size):hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } :is(.d-to-page, .d-size):focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+@media (hover: hover) { .d-to-page:hover:not(:focus-visible), .d-size:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } .d-to-page:focus-visible, .d-size:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
 .d-place { display: block; line-height: 32px; }
+@media (forced-colors: active) { .d-turn::before, .d-leaf::after, .d-num::after, .d-pick::after, .d-many > .d-more::after { forced-color-adjust: none; } .d-turn::before, .d-many > .d-more::after, .d-pick::after { background: ButtonText; } .d-turn[aria-disabled="true"]::before { background: GrayText; } .d-leaf[aria-selected="true"]::after, .d-num[aria-current]::after { background: Highlight; } }
 .d-ways { gap: 20px; } .d-tell { margin: 0; color: var(--fg); font: var(--w-text) var(--t-text)/22px var(--sans); overflow-wrap: anywhere; }
 .d-way { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 16px; color: var(--fg); } .d-what { font: 400 var(--t-row)/22px var(--sans); overflow-wrap: anywhere; } .d-far { font: 400 var(--t-mono)/18px var(--mono); } 
 .d-way > .d-tell { grid-column: 1 / -1; }
@@ -929,6 +930,8 @@ function measure(el, row, tabs, more) {
   put(more, AWAY, gone);
   return out;
 }
+/** An item is off when its tab is. */
+const same = pair => { for (const [tab, item] of pair) if (isOff(tab)) set(item, 'aria-disabled', true); else item.removeAttribute('aria-disabled'); };
 /** Which tabs are in the row: as many of the first ones as there is room for, and always the chosen one and the one that has the focus. In one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   const row = rowOf(el), more = named(el, 'more'), menu = row && menuOf(el);
@@ -949,8 +952,8 @@ function fit(el) {
   for (const [tab, item] of pair) {
     const off = tab.hidden || !tab.hasAttribute(AWAY);
     if (item.hidden !== off) item.hidden = off;
-    if (isOff(tab)) set(item, 'aria-disabled', true); else item.removeAttribute('aria-disabled');
   }
+  same(pair);
   const held = more === el.getRootNode().activeElement;
   put(more, AWAY, !some);
   // the button had the focus and is not needed any more: the focus stays with the tabs
@@ -974,18 +977,23 @@ define(PART, {
   on: {
     // an app that keeps the choice for itself lets an arrow go to a tab that is away: who has the focus is seen
     focusin(e) { const el = partOf(e, PART); if (el && e.target.closest(`[data-part="tabs"] [${AWAY}]`)) fit(el); },
+    // the app may have turned a tab off, and nothing told of it
+    beforetoggle(e) { const menu = e.target, el = menu.parentElement?.closest(FRAME); if (el && e.newState === 'open' && !isControlled(el) && menuOf(el) === menu) same(pairs(el, menu)); },
     // an item of the menu stands for a tab: the tab is clicked, comes into the row, and has the focus
-    partchange(e) {
+    partchange(e, root) {
       const menu = e.target, el = menu.parentElement?.closest(FRAME), item = e.detail?.item;
-      if (!el || !item || e.defaultPrevented || menuOf(el) !== menu) return;
+      if (!el || !item || e.defaultPrevented || menu.dataset.part !== 'menu' || !menu.isConnected || menuOf(el) !== menu) return;
       const tab = [...pairs(el, menu)].find(([, one]) => one === item)?.[0];
       if (!tab) return;
       e.preventDefault();
       if (isOff(tab)) return;
+      const { id } = el, value = valueOf(tab);
       tab.click();
-      if (!tab.isConnected || tab.getAttribute(STATE) !== 'true') return; // the app said no, or draws it itself
-      fit(el);
-      tab.focus({ preventScroll: true });
+      // the app may have drawn the tabs again, or all of the part: then it is the new tab with this value
+      const now = el.isConnected ? el : id && root.getElementById(id), there = now && all(rowOf(now), TAB).find(one => valueOf(one) === value);
+      if (there?.getAttribute(STATE) !== 'true') return; // the app said no, or says it later
+      if (!isControlled(now)) fit(now);
+      there.focus({ preventScroll: true });
     },
   },
 });
@@ -993,9 +1001,9 @@ return {  };
 })();
 const $pagination = (() => {
 // Pagination: the pages of a long list. A step on and back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. A list whose end nobody knows has no last number.
-// The app writes the buttons; the library writes a number into each, hides those that it does not need, and makes no node. The row has always the same number of places, and five where seven do not fit, so nothing moves under a finger.
+// The app writes the buttons; the library writes a number into each, hides those that it does not need, and makes no node. With more pages than places the row has always seven of them, or five where seven do not fit; the steps stand before them and never move.
 // aria-current="page" is what WAI-ARIA 1.2 has for it, read on 2026-12-27. The rule: parts/pagination.json.
-const { all, define, isControlled, isOff, named, partOf, redrawn, send, set, sync, write } = $core;
+const { all, define, give, isControlled, isOff, named, partOf, redrawn, send, set, sync, write } = $core;
 
 const PART = 'pagination', FEW = 5; // places in a narrow row
 const sizeWas = new WeakMap(); // the select of the size -> what it said before a person changed it
@@ -1051,11 +1059,21 @@ function draw(el) {
     // a page that is far: only where some are left out, and one knows how many there are
     show(go, count < Infinity && list.includes(null));
   } else show(go, count > 1 && count < Infinity);
-  if (field) { set(field, 'min', 1); if (count < Infinity) set(field, 'max', count); }
-  if (text && (count < Infinity || !text.includes('{count}'))) write(named(el, 'output'), text.replace('{at}', at).replace('{count}', count));
+  if (field) {
+    set(field, 'min', 1);
+    if (count < Infinity) set(field, 'max', count); else field.removeAttribute('max');
+    // the page is open, or nobody sees the field: a number in it that is wrong now would stop a form round it
+    if (field.value && (go.hidden || +field.value === at)) field.value = '';
+  }
+  // with no known end there are no words for how many: none is better than those of the page before
+  if (text) write(named(el, 'output'), count === Infinity && text.includes('{count}') ? '' : text.replace('{at}', at).replace('{count}', count));
   if (size) sizeWas.set(size, size.value);
   // what had the focus is gone: one page is left, or all pages are in the row now
-  if (inside && !now.getClientRects().length) (el.hasAttribute('data-one') ? size : pages?.querySelector('[aria-current]'))?.focus({ preventScroll: true });
+  if (inside && !now.getClientRects().length) {
+    const next = (el.hasAttribute('data-one') ? size : pages?.querySelector('[aria-current]')) ?? el;
+    if (next === el) give(el, 'tabindex', -1);
+    next.focus({ preventScroll: true });
+  }
 }
 /** The part goes to a page, when the app does not say no. */
 function turn(el, at, from, root, more) {
