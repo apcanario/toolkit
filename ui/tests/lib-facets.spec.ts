@@ -213,12 +213,12 @@ test('the change from sheet to side comes in the frame after the size is told, s
   expect(await page.evaluate(() => (window as any).first)).toBe(true);
 });
 
-test('what a person writes is never lost: a tap right after a word takes the word with it in one event, and a late count of the app writes nothing in the field', async ({ page }) => {
+test('what a person writes is never lost: a tap right after a word takes the word with it in one event', async ({ page }) => {
   await page.setViewportSize(WIDE);
   await page.clock.install();
   await open(page, 'facets');
   // the part waits 120 ms for the next letter, and on a slow machine the tap came later than that: so the clock of the page stands still, and goes on by 100 ms
-  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1000);
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 60_000); // a jump, and no wait
   await page.locator('input').pressSequentially('beans', { delay: 5 });
   await page.clock.runFor(100);
   await item(page, 'level', 'easy').click();
@@ -227,6 +227,11 @@ test('what a person writes is never lost: a tap right after a word takes the wor
   await page.clock.resume();
   await drawnAfter(page, 200);
   expect(await told(page), 'the word is not told a second time').toHaveLength(1);
+});
+
+// with the real clock: under page.clock the late count comes only when the typing is over
+test('what a person writes is never lost: a late count of the app, in the middle of the typing, writes nothing in the field', async ({ page }) => {
+  await page.setViewportSize(WIDE);
   await open(page, 'facets', { data: { groups: GROUPS, left: 9, all: 9 }, script: "part.addEventListener('partchange', e => setTimeout(() => lib.count(part, { left: 5, all: 9, state: e.detail.state }), 150));" });
   await page.locator('input').pressSequentially('soup', { delay: 5 }); await drawnAfter(page, 160);
   await page.locator('input').pressSequentially(' with bread', { delay: 25 });
