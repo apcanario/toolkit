@@ -39,10 +39,10 @@
     "no public app runs on this part yet: so it is a trial",
     "on a phone it scrolls to the side: with more than about five columns a person loses the place",
     "one row of heads, and no cell over two rows or columns when it can be sorted",
-    "some hundred rows are not tried: it draws all of them",
+    "some hundred rows: it draws all of them, and a sort of 500 rows of 20 columns takes about 0.2 s. `work-table` is made for them",
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["row", "card"],
+  "related": ["row", "card", "work-table"],
   "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
 }

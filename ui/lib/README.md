@@ -40,6 +40,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | pagination | the numbers with a first and a last one, seven places or five, a field for a page that is far, the rows on a page; a list with no known end (`pagination.css`: its layout) | `data-at`, `data-count`, `aria-current`, `aria-disabled` |
 | progress | says the start and the end and no step; a full bar when it is done; the words of the app are the value | native `progress`, `data-is`, `hidden` |
 | waiting | shows its sign and its words after a second, always says the end; what loads is busy (`waiting.css`: the end is heard and not seen) | `data-is`, `hidden`, `aria-busy` |
+| nothing-here | no code: words in the place of a thing that is not there, and one step | - |
+| work-table | round `table`: on its way, there, nothing here, failed; one menu for all rows, and the arrows go from row to row; a second column that stays; long words cut or whole (`work-table.css`: its layout) | `hidden`, `data-bare`, `data-two`, `data-whole`, `tabindex` on the buttons of the rows |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

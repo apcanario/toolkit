@@ -58,6 +58,8 @@ const MANY_KEYS = '500 answers: some are picked by key alone, the list stays ope
 const SIDE_KEYS = 'by key: Tab goes through all rows, Enter and Space open a group, the box in the rail has its links after its head, Escape gives the focus back', OVER_KEYS = 'over the page: Escape, the button, a click beside it, a link and a focus that goes on close it, and the focus goes back', WAY_KEYS = 'by key: the button opens the steps, Tab goes into them, Escape gives the focus back, and a link closes the box';
 // the parts of step AR-18.6
 const TEN_KEYS = 'by key: one stop, an arrow goes to all ten and round, and the one with the focus is always seen', TURN_KEYS = 'by key: Tab goes through all of it, and a step at its end is reached and heard as off', NUMBER_KEYS = 'a press on a number, on a step, and the field: the app hears the page, and the focus goes with its number';
+// the parts of step AR-18.9
+const ROWS_KEYS = 'by key: the buttons of the rows are one stop, the arrows go from row to row, and Enter opens the menu', ROWS_AXE = 'axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -85,6 +87,7 @@ export const HELD = {
   breadcrumbs: { ...fits('lib-breadcrumbs', 'axe finds nothing: in the line, folded, and with the box open'), keys: { Tab: WAY_KEYS, Enter: WAY_KEYS, Space: WAY_KEYS, Escape: WAY_KEYS }, file: 'lib-breadcrumbs' },
   'many-tabs': { ...fits('lib-many-tabs', 'axe finds nothing: all in the row, some in the menu, and with the menu open; a screen reader counts all ten'), keys: { Tab: TEN_KEYS, 'ArrowRight, ArrowLeft': TEN_KEYS, 'Home, End': TEN_KEYS, 'ArrowDown, ArrowUp': [TEN_KEYS, 'ArrowDown'] }, file: 'lib-many-tabs' },
   pagination: { ...fits('lib-pagination', 'axe finds nothing: 1 page, 400, no known end, and narrow'), keys: { Tab: TURN_KEYS, 'Enter, Space': NUMBER_KEYS, Enter: NUMBER_KEYS }, file: 'lib-pagination' },
+  'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': fits('lib-work-table', ROWS_AXE),
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

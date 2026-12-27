@@ -1,0 +1,94 @@
+{
+  "part": "work-table",
+  "is": "Many records in rows and columns to work with: they load, they sort, and each row has its actions.",
+  "use_when": [
+    {
+      "say": "up to 500 records with many facts each, and a person finds one, compares and does something with it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Data table for work\": shows many records so that a person can compare them, sort them and act on them"
+    },
+    {
+      "say": "the rows come from a server, and there may be none",
+      "seen": "docs/plans/ar-17/README.md, the line \"Data table for work\": loading, empty"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is a small table that is only read, and it is there from the start",
+      "instead": "table",
+      "why": "no menu, no wait: less code for the same picture"
+    },
+    {
+      "say": "there is one fact for each thing",
+      "instead": "row",
+      "why": "a list is read faster, and it fits on a phone"
+    },
+    {
+      "say": "there are more than 500 rows",
+      "instead": "pagination",
+      "why": "take both: 50 rows on a page, and the server sorts"
+    },
+    {
+      "say": "a person writes in the cells",
+      "instead": "none",
+      "why": "no part is a sheet of cells to write in. Open the record beside the table"
+    }
+  ],
+  "app_gives": [
+    "all that `table` asks for: a caption, heads, a name for each row",
+    "a height for the box, or the head goes away with the page",
+    "that the rows are on their way, there, or did not come",
+    "the words for each of these, and for nothing here",
+    "a name for the button of each row that says the row: \"Actions for invoice 1042\"",
+    "what a choice in the menu does, and a question before it takes something away for good",
+    "when the server sorts: the rows in the new order"
+  ],
+  "words": [
+    "the caption says what the rows are: \"Invoices of 2026\"",
+    "\"Load again\" and not \"Retry\"",
+    "the end of a wait says how many: \"12 invoices are there\"",
+    "two or three words for an action, a verb first: \"Send a reminder\""
+  ],
+  "examples": [
+    {
+      "name": "invoices from a server",
+      "good": true,
+      "markup": "work-table.invoices.html",
+      "why": "the wait, a bad end and an empty list each have their words, and the menu knows its row"
+    },
+    {
+      "name": "an empty table while it loads",
+      "good": false,
+      "markup": "work-table.bad-empty.html",
+      "why": "it says that there is nothing, and two seconds later there are rows; and each button has the same name"
+    }
+  ],
+  "access": [
+    "a screen reader reads it as a table: each cell with its head and the name of its row",
+    "all buttons of the rows are one stop, and the focus is never under the head or a column that stays",
+    "words that are cut are heard whole, and one button shows them whole to all",
+    "the start and the end of a wait are heard, with how many rows there are",
+    "when a row goes, the focus is at the row that has its place"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "500 rows of 20 columns: it draws each row that it gets, and more rows are slower",
+    "no rows to select, no filter: those are later parts",
+    "the pattern of the W3C has a stop for each button in a table. Here a person must know that the arrows go from row to row",
+    "rows that go with no wait are not said aloud: the app has a line for it",
+    "on a phone two columns stay only when they are narrow",
+    "one column with buttons, and one button in a row",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "table",
+    "nothing-here",
+    "waiting",
+    "pagination",
+    "menu"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "SINCE",
+    "reviewed": null
+  }
+}
