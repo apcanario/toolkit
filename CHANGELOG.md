@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
-AR-20 · 2026-12-27 · 19:24 to 20:29 UTC · 65 min
+AR-20 · 2026-12-27 · 19:24 to 20:37 UTC · 73 min
 - **The type of the look rcl is larger and stronger,** at its source, the tokens: `--t-mono` 12.5 to 14 px, `--t-text` 15 to 16 px, `--t-row` 16 to 17 px. New are `--w-text` (400), the weight of all letters under 18 px, which were 300, and `--t-read` (16 px), for running text, which does not get smaller in the dense size.
 - **Dense:** text 13 to 14 px, rows of a list 14 to 15 px, the small words 12.5 to 14 px. A row still has 28 px.
 - **About 50 sizes that stood in the CSS** of the parts take a token now. Letters of 18 px and more keep their thin weight.
