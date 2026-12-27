@@ -44,7 +44,7 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, progress: 200, waiting: 200 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, progress: 200, waiting: 216 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
