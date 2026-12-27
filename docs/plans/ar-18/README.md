@@ -295,6 +295,55 @@ node docs/plans/ar-18/faults-6.mjs                         # 56 planted faults o
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
+# AR-18.7: dialog, and a panel beside the page
+
+To press: `dialog-panel.html`, one file (`build-7.py`). An invented list of customers: a row opens the panel, "Change" a dialog, "Delete" a question over it. The address picks: `dialog-panel.html?size=dense&mode=dark&dir=rtl&open=panel,change,question`.
+
+| | |
+|---|---|
+| Both parts at 1440 and 390 px on one picture for a phone, light and dark. `pictures-7.mjs` stops when something is cut, or does not show what its title says | `phone-7.jpg` |
+| The panel at 1440, 1024 and 390 px | `panel-7.jpg` |
+| Two over each other, a few fields, long words | `dialog-7.jpg`, on a phone `dialog-7-390.jpg` |
+| Both, dense, at 1440, 1024 and 390 px | `dense-7.jpg` |
+| The same page with the part `sheet`, which was there before | `before-after-7.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | Tab goes round, Escape closes, the focus goes back to the opener or to what follows from the work. The first focus depends on what is in it: for a step that nobody takes back, the button that costs least; with long words, so that their beginning stays in view |
+| [Alert dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) | A question has this role, and its text is read with its name |
+
+The W3C has no pattern for a panel that leaves the page in use, and the table of AR-17 found no page that says what Escape does there.
+
+## Decided
+
+- **Two parts, one code.** `modal()` in `sheet.js` has what the three do in one way. The plan wanted a place and a size as states of `sheet`. Lost, for one reason: 14 looks draw `sheet`, so "not drawn yet" would stand at a state and not at a part.
+- **Where the focus goes first.** The systems do not agree. Here: the first field; in a question the way out; with long words the text itself, so the arrows scroll it. Lost: always the cross.
+- **A click beside it closes a dialog only when nothing is lost by that.** With a field in it, or as a question, it stays. Lost: always, as `sheet` does.
+- **The app can say no to each way out** in `partchange`, for words that were typed and not kept.
+- **The panel is the native dialog in both places:** `show()` beside the page, `showModal()` over it. A window that gets narrower moves it, and it keeps the words, the place and the focus. Lost: to close it, for a task would be gone when a tablet is turned.
+- **Escape is for the panel only while the focus is in it.** In the page it belongs to the page.
+- **Another row takes the panel over,** and the focus goes back to that row. The same row closes it.
+- **The focus goes to the heading of the panel,** which says what it is about. The table of AR-17 has "the first item": here that would be the cross.
+- **The page gets narrower and nothing is covered.** The app says from which width there is room, as with the menu at the side.
+- **The buttons fill the foot from edge to edge,** each as wide as the next. What costs something has the thick line of `danger`; red stays the sign for what is picked.
+
+## Left out, with its reason
+
+- A width that a person drags: no case asks for it yet.
+- Many steps in one dialog: the app writes the next one into it and brings the focus to its heading.
+- A state "busy" of the whole box: the button that works says it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-7.mjs                        # 51 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
 # AR-18.8: progress bar, and waiting
 
 To press: `waiting.html`, one file (`build-8.py`). An invented app: 12 files, a report, an address, a list. "Let it fail" gives a bad end, and the line at the foot says what a screen reader hears. The address picks: `waiting.html?size=dense&mode=dark&dir=rtl&slow=3`.

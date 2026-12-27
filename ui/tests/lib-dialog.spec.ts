@@ -42,6 +42,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await open(page, `${opener('a', 'one')}${opener('a', 'two')}${dialog('a', 'A', '', '<button data-el="close">Done</button>')}`, { shadow, css: CSS }); await page.locator('#two').click(); await page.locator('#two').evaluate(e => { e.outerHTML = e.outerHTML; }); await escape(page); expect(await on(page), 'the same one of two').toBe('two');
   });
 });
+test('two sheets over each other do the same', async ({ page }) => {
+  await open(page, TWO.replaceAll('data-part="dialog"', 'data-part="sheet"'), { css: CSS }); await page.locator('#to-edit').click(); await page.locator('#to-drop').click(); expect(await opened(page)).toBe('edit,drop'); await escape(page); expect([await opened(page), await on(page)]).toEqual(['edit', 'to-drop']); await escape(page); expect([await opened(page), await on(page)]).toEqual(['', 'to-edit']);
+});
 test('where the focus goes first', async ({ page }) => {
   const foot = '<button type="button" data-el="close" id="done">Done</button><button type="button" id="more">More</button>';
   for (const [what, html, want] of [
@@ -68,7 +71,7 @@ test('the app says no: to the opener, to each way out; and it hears what the but
   await open(page, TWO, { css: CSS }); await page.evaluate(() => { (window as any).no = () => true; }); await page.locator('#to-edit').click(); expect(await opened(page)).toBe('');
   await page.evaluate(() => { (window as any).no = (d: any) => !d.open; }); await page.locator('#to-edit').click(); await page.locator('#edit-x').click(); await page.locator('#name').press('Escape'); await drawn(page); expect(await opened(page)).toBe('edit'); expect((await told(page)).map((d: any) => d.open)).toEqual([true, true, false, false]);
   await page.evaluate(() => { (window as any).no = null; (window as any).one('#edit-no').value = 'no'; }); await page.locator('#edit-no').click(); expect(await page.evaluate(() => (window as any).one('#edit').returnValue)).toBe('no');
-  await page.evaluate(() => { const w = window as any; w.lib.dialog.show(w.one('#drop'), w.one('#page')); }); expect(await on(page), 'your own code opens it').toBe('keep'); await page.evaluate(() => (window as any).one('#drop').close()); await drawn(page); expect(await on(page)).toBe('to-edit');
+  await page.evaluate(() => { const w = window as any; w.lib.dialog.show(w.one('#drop'), w.one('#page')); }); expect(await on(page), 'your own code opens it').toBe('keep'); await page.evaluate(() => (window as any).one('#drop').close()); await drawn(page); expect(await on(page), 'back to what your code named').toBe('page');
 });
 for (const [width, height] of [[1440, 900], [1024, 600], [390, 844], [320, 256]]) test(`at ${width} by ${height} it is in the middle and whole, in each size, and the page behind it stays; from right to left too`, async ({ page }) => {
   for (const [size, px] of [['small', 400], ['', 560], ['large', 800], ['huge', 1120], ['full', 9999]] as const) for (const body of [TEXT, '<p>Words</p>']) {

@@ -19,6 +19,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`breadcrumbs`,** where a page stands and the way back up, in one line. With no room the steps in the middle fold into one button. `rcl` draws it; the other looks do not yet.
 - **`many-tabs`,** `tabs` that are more than the row has room for. The rest is in a menu at the end of the row, and the chosen tab always stands in it. `rcl` draws it; the other looks do not yet.
 - **`pagination`,** the pages of a long list: one on, one back, the numbers, a field for a page that is far, and how many rows a page has. It works when nobody knows how many pages there are. `rcl` draws it; the other looks do not yet.
+- **`dialog`,** a box in the middle that stops the page until a person answers or closes it. Its name and its buttons stay in view while a long text scrolls. As a question (`role="alertdialog"`) it begins at the button that changes nothing, and a click beside it does not answer it. Two can stand over each other. `rcl` draws it; the other looks do not yet.
+- **`side-panel`,** more about one thing beside the page, which stays in use. A list opens it with each of its rows, and where there is no room it lies over the page. `rcl` draws it; the other looks do not yet.
 - **`progress`,** how far a longer job is, with the native bar. A screen reader hears the start and the end, and no step between. `rcl` draws it; the other looks do not yet.
 - **`waiting`,** a sign and a line of words while your app works and nobody knows how long. It shows after a second, and its end is always said. `rcl` draws it; the other looks do not yet.
 - **A dense size, for a mouse:** `data-size="dense"` on the page or on a box, and the controls in it are lower. With no such word nothing changes. `rcl` draws it; the other looks show the size for a finger.
@@ -26,6 +28,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **`sheet`:** when what opened it is gone and another sheet lies under it, the focus goes into that one. `sheet.js` has a few functions more, for the two new parts. Your markup and your code stay as they are.
 - **The letters of the look `rcl` are larger and stronger:** none under 14 px, and none under 18 px is thin, in the dense size too. If you took this look, take it again and look at your own rules: some parts are a little higher or wider.
 - The check of a look (`front-check.mjs`) opens a look that has rules for `[data-size="dense"]` a second time in that size: there a target has 24 by 24 px or more, as WCAG 2.2 asks. For a finger it is 44 by 44 px, as before.
 

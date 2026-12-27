@@ -25,6 +25,12 @@ export const openerOf = (el, root) => { const was = used.get(el); return was && 
 export const openersOf = (el, root) => all(root, `[data-opens="${CSS.escape(el.id)}"]`);
 // iOS sends a click only to an element that listens for one, or to a control; the document does not count. The one on the root does the work.
 const listens = () => {};
+/** It opens for this one. The browser goes back to what has the focus now: that is the opener, also when your own code named it, and in Safari, where a press gives a button no focus. */
+export function begin(el, opener) {
+  if (!opener) return;
+  used.set(el, opener);
+  if (el.getRootNode().activeElement !== opener) opener.focus({ preventScroll: true });
+}
 /** The focus goes back: to the opener that a person used, or another one; when none can take it, into the dialog that is on top now. What cannot be reached takes no focus, so the first one that has it is right. */
 export function back(el, root) {
   const takes = to => { to?.focus(); return !!to && root.activeElement === to; };

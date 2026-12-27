@@ -3,7 +3,7 @@
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ and https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/. The rule: parts/dialog.json.
 //   import './dialog.js'; import { mount } from './core.js'; mount(document);
 import { define, give, idOf, isControlled, named, set } from './core.js';
-import { modal, stopsIn, used } from './sheet.js';
+import { begin, modal, stopsIn } from './sheet.js';
 
 const PART = 'dialog', TYPED = 'input:not([type="button"], [type="submit"], [type="reset"], [type="hidden"]), select, textarea, [contenteditable]';
 const isQuestion = el => el.getAttribute('role') === 'alertdialog';
@@ -36,7 +36,7 @@ function first(el) {
 /** Open it, for a person who pressed `opener`, or for your own code. */
 export function show(el, opener) {
   if (el.open) return;
-  if (opener) used.set(el, opener);
+  begin(el, opener);
   if (!isControlled(el)) soften(el);
   el.showModal();
   const body = named(el, 'body');

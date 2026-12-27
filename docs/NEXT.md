@@ -1,5 +1,15 @@
 # Next
 
+**Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.
+- **A later box over the page** takes `modal()` of `sheet.js`: two over each other, one Escape for the one on top, the focus back.
+- **The table of a later slice** opens `side-panel` with each of its rows: `partchange` has `{open, item}`, and the app writes there what is in it.
+- **The next version of the plan:** line 5 of `docs/plans/ar-17/plan.md` still says that both are states of `sheet`. It was not changed.
+- Open: while the focus is in the page nothing says aloud that the words in the panel changed. No case asks for it yet: a press on a row brings the focus into the panel.
+- Open: in a shadow root an app writes the rule that holds the page still by itself, for `sheet` too.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops at the first part that a look does not draw (`breadcrumbs` in esc), so `ds-2/guides.html` is not built again.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Many tabs, and the pages of a list (2026-12-27, step AR-18.6):** the parts `many-tabs` and `pagination`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.6. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-6.jpg` (the others stand beside it), and the merge.
 - **The table of a later slice** takes `pagination` under it as it is: `partchange` has `{at}` and `{at, size}`, and the app writes `data-count` and the words in the output.
