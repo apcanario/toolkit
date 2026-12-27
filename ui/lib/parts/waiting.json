@@ -1,0 +1,31 @@
+{
+  "part": "waiting",
+  "group": "feedback",
+  "source": "The line \"Wait with no known end\" of docs/plans/ar-17/README.md: the second before it shows is of Atlassian, the word at the end of Carbon. The role status and aria-busy of WAI-ARIA 1.2, and WCAG 2.2, 4.1.3. No app has it yet",
+  "elements": {
+    "waiting": "any element; it is the part, with data-is. In the page before the wait begins, and beside what loads, not in it",
+    "sign": "an empty element with aria-hidden=\"true\" and hidden in the markup: what a look draws",
+    "said": "what holds the three lines below: a screen reader hears when one of them comes",
+    "start": "words for the wait, with hidden in the markup: \"The invoices are on their way\"",
+    "done": "words for a good end, with hidden in the markup: \"12 invoices are there\". They are heard and not seen",
+    "failed": "words for a bad end and what one can do, with hidden in the markup. They are seen too"
+  },
+  "takes": {
+    "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun: a page that comes with all of it there writes none. The element stays the same for the whole wait: one that is drawn anew begins its second anew, and says its words again",
+    "data-region": "optional: the id of what loads. It has aria-busy=\"true\" for the time of the wait",
+    "data-after": "optional: ms until the sign and the words of the start come. 1000; 0: at once, for a wait that is always long",
+    "data-area": "optional: it stands in the place of what comes, for a part of the page or for the whole page. With none it is one line, beside a button or in a row"
+  },
+  "layout": "waiting.css: the line for a good end has a place of 1 px, so it is heard and not seen",
+  "states": {
+    "not begun": "with no data-is", "just begun": "[data-is=\"work\"], and sign and start are hidden", "at work": "[data-is=\"work\"], and sign and start show", "done": "[data-is=\"done\"]: nothing is seen", "failed": "[data-is=\"failed\"]: words with no sign",
+    "in an area": "[data-area]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": { "sign, start": "left to right" },
+  "events": {},
+  "rule": "a wait of less than a second shows nothing, and its end is said all the same. A longer one is said at its start and at its end. The rest of the page can be used all the time, and the focus stays where it is",
+  "sets": ["role status on said", "hidden on sign, start, done and failed", "aria-busy on what data-region names"],
+  "controlled": "the app shows and hides the sign and the lines, has the time, and writes aria-busy on what loads",
+  "front_draws": ["the sign at 3:1, in one line with the words, and larger in an area", "a sign that is a sign too when it stands still", "a bad end told from the wait with no colour", "text at 4.5:1", "no motion with prefers-reduced-motion"],
+  "library_never": ["covers the page or takes the focus", "writes a word", "says that it still waits", "ends a wait after a time: the app says that it failed"]
+}

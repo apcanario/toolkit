@@ -46,6 +46,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | picks some of hundreds in one field of a form | multiselect |
 | goes between the main pages of an app, and finds the search and the account on each | top-bar |
 | takes away one of some short words, or reads them | tag |
+| sees how far a longer job is | progress |
+| waits, and nobody knows how long | waiting |
 | looks for words in a list or a site | search |
 | reads that it worked, or that it failed, and it stays there | alert |
 | sees one thing, with a title and some words | card |
@@ -162,6 +164,10 @@ Ask the question. The first answer is the part at the left.
 | top-bar, toolbar | Is it the same on each page? | top-bar: pages, search, account | toolbar: the tools for the thing that is open |
 | combobox, search | Does a picked value stay and go out with a form? | combobox | search: the words look for something on the page |
 | tag, choice | Is it gone after a tap? | tag: it was a word about the thing | choice: all of them stay, on or off |
+| progress, waiting | Does the app know how much there is, or does the job go on beside other work? | progress | waiting: a sign and a line, gone at the end |
+| waiting, work-steps | Does the app tell each step of an answer? | work-steps | waiting: one line for the whole wait |
+| waiting, toast | Is it still going on? | waiting | toast: it is done |
+| progress, meter | Does it go one way, to its end? | progress | meter: it goes up and falls |
 | form, field | Do many values go out together? | form: groups, and a list of what is wrong | field: one value |
 | menu, select | Does a tap do something, and no value stays? | menu | select: the value goes out with the form |
 | menu, sheet | Is there a mouse, and are the words short? | menu | sheet: on a phone, and when an action needs a line |
@@ -176,7 +182,6 @@ Ask the question. The first answer is the part at the left.
 |---|---|---|
 | picks a date | native:input[type=date] | |
 | picks a colour | native:input[type=color] | |
-| waits for a file that loads | native:progress | |
 | picks one of some named values, and it waits for the bar | none | the queued switch knows only on and off |
 | looks for a command by typing | none | a few commands behind a button are a menu |
 | plays a keyboard of more than one octave | none | the handpan holds twelve notes |

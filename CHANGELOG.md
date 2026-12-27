@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.8: progress bar, and waiting (no version)
+AR-18.8 · 2026-12-27 · 17:53 to 18:37 UTC · 44 min
+- **`progress`:** how far a longer job is, on the native element, with a known or an unknown amount, done and stopped. The app writes one word, `data-is`, and how far it is. A screen reader hears the start and the end, and no step between.
+- **`waiting`:** a sign and a line of words while nobody knows how long it takes, in one line or in the place of what comes. It shows after a second; a shorter wait shows nothing, and its end is said all the same. What loads has `aria-busy`.
+- **`ui/lib/said.js`** is what the two share: one live region with a line for each state. **`core.js`** looks at `data-is` too, and tells a part that it is out of the page (`gone`).
+- **The front check** looks at both ends of the two parts, and that the bar at work, with no known end and stopped are three pictures with no colour. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/waiting.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.4: pick many, and the bar at the top (no version)
 AR-18.4 · 2026-12-27 · 17:04 to 17:50 UTC · 46 min
 - **`multiselect`, pick many:** letters make a list of up to about 500 answers shorter, and each one that is picked gets a tick while the list stays open. The field says how many and which. One button picks all that is in view, one picks none. The form has one entry for each value. A slow app, none found and nothing picked work as in `combobox`.

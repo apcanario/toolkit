@@ -257,6 +257,13 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['weak words in the row alone', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { color: #aaa; }']], ['contrast / top-bar / all fits', 'contrast / top-bar / dense', 'contrast / top-bar / dense, all fits', 'contrast / top-bar / rest']],
   ['a bar with no room for its pages', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { padding: 0 90px; }']], ['fit / top-bar / all fits']],
   ['the link to the content has no mark of the focus and weak words', ['top-bar'], [['desk.css', '.d-skip:focus { outline: 2px solid var(--red); outline-offset: -5px; }', '.d-skip:focus { outline: none; color: #bbb; }']], ['contrast / top-bar / focus']],
+  ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
+  ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
+  ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
+  ['nothing says a bad end', ['progress', 'waiting'], [['desk.css', null, '.d-bad.d-bad { display: none; }']], ['state / progress / failed', 'state / waiting / failed']],
+  ['the words for a good end are seen, and the list is there too', ['waiting'], [['desk.css', null, '.d-wait .d-tell > :first-child + span { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; }']], ['state / waiting / done']],
+  ['weak words for a wait', ['waiting'], [['desk.css', null, '.d-tell { color: #aaa; }']], ['contrast / waiting / as it opens', 'contrast / waiting / failed']],
+  ['a sign that moves for a person who asked for less', ['waiting'], [['desk.css', null, '.d-beat.d-beat { animation: d-beat 1.2s steps(3) infinite !important; }']], ['motion / waiting / rest']],
   ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
   ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
   ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
@@ -364,14 +371,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 49 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 51 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 49]);
+  expect([said.faults, said.parts.length]).toEqual([[], 51]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

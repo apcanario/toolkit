@@ -7,7 +7,7 @@
     { "say": "a screen reader must not hear each step", "seen": "docs/plans/i11/cases.md, work steps 3: the whole talk again at each step" }
   ],
   "not_when": [
-    { "say": "it is known how long it takes, or how many there are", "instead": "native:progress", "why": "a bar says how far it is; a line of words does not" },
+    { "say": "it is known how long it takes, or how many there are", "instead": "progress", "why": "a bar says how far it is; a line of words does not" },
     { "say": "it is a text that a person opens, and nothing works", "instead": "disclosure", "why": "the line of now and the count would never be used" },
     { "say": "something is done, and there is no answer", "instead": "toast", "why": "it says so one time and goes away" },
     { "say": "it is a list of errors for the people who repair the machine", "instead": "none", "why": "a step is one short line for the person who asked" }

@@ -34,6 +34,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | combobox | the list gets shorter while one types, the keys, the mark, one answer is picked and its value goes out; asks an app that is slow (`combobox.css`: its layout) | an input with the value, `aria-selected`, `data-now`, `aria-busy` |
 | multiselect | as combobox, but the list stays open, each answer has a tick, the field says how many, and the form gets one entry for each value (`multiselect.css`: its layout) | a textarea with a value on each line, `aria-selected`, `data-now`, `aria-busy` |
 | top-bar | folds what has no room into its button, says there which page is the current one, brings the focus to the content (`top-bar.css`: its layout) | `popover` on what is folded, `data-away`, `aria-current` |
+| progress | says the start and the end and no step; a full bar when it is done; the words of the app are the value | native `progress`, `data-is`, `hidden` |
+| waiting | shows its sign and its words after a second, always says the end; what loads is busy (`waiting.css`: the end is heard and not seen) | `data-is`, `hidden`, `aria-busy` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
@@ -159,6 +161,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - **Search and pick** (`combobox`) has its value in an input of its own with `hidden`, which goes out with the form, and its words in another one with no name. With `data-asks` the app finds the answers: it gets the text and a `signal`, writes the options, and takes `aria-busy` away.
 - **Pick many** (`multiselect`) has its values in a textarea with `hidden`, one on each line. The library puts one entry for each into the form, so `getAll(name)` gives them all. What it shares with `combobox` is in `pick-list.js`, which is no part.
 - **The bar at the top** (`top-bar`) has each link one time: `<nav data-el="fold" id="pages">` stands in the row, or it is a box that `<button data-el="open" popovertarget="pages">` opens. The library writes `popover` on it and takes it away.
+- **A wait** (`progress`, `waiting`; what they share is in `said.js`) is one word that the app writes, `data-is`: `work`, then `done` or `failed`. The library shows the line of that word in a live region, so a screen reader hears the start and the end. A count goes into `value`, which is not in that region.
 - **Two sizes.** `data-size="dense"` on the page or on a box. A look draws it; the state `dense` in a contract says that the part has it.
 - **What a look does not draw yet** stands in `undrawn.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
 

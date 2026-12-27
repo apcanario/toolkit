@@ -1,5 +1,14 @@
 # Next
 
+**Progress bar, and waiting (2026-12-27, step AR-18.8):** the parts `progress` and `waiting`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-8.jpg` (the others stand beside it), and the merge.
+- **A later slice that loads something** (a table, a list) takes `waiting` with `data-area` and `data-region`, and has no words of its own for it. The part stands beside what loads and not in it.
+- **The words for "nothing here, and what to do",** the third part of slice 2 of the plan, are not built: they were not in this row.
+- **Forced colours:** the bar and the sign are drawn in the colours of the system. Open, older than this step: no other part of rcl was looked at in them.
+- Open: nothing says after a long time that it still waits.
+- Open: a wait that begins and ends in one task of the script is not seen, so it is not said.
+- Not seen: a real Safari, Firefox (its bar has rules of its own in the look, and no test), a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Pick many, and the bar at the top (2026-12-27, step AR-18.4):** the parts `multiselect` and `top-bar`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-4.jpg` (the others stand beside it), and the merge.
 - **The next line, the main menu at the side:** the bar does not open it today, for its pages fold into a box of their own. An app that has a `drawer` can put its button (`data-drawer`) into the bar and leave the folded pages out; nobody has tried it.

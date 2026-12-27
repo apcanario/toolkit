@@ -54,6 +54,8 @@ const fits = (file, test) => ({ ...hanging, wcag: partly(T(file), test, 'on the 
 const TAG_KEYS = 'a tag goes by key; the focus is on the next one, then on the one before, and at the end on the set; one with words only is no stop', PICK_KEYS = '500 answers: letters make the list shorter, one is picked by key alone, and its value goes out with the form', LIST_KEYS = 'its roles and names; all answers are there again when it is opened, with the picked one in view';
 // the parts of step AR-18.4
 const MANY_KEYS = '500 answers: some are picked by key alone, the list stays open, and all values go out with the form', TICK_KEYS = 'its roles and names: the number is read with the field, the names stand beside it, and the first picked one is in view', ACT_KEYS = 'the buttons: all that one sees, and none; by key, in the way of the Tab key, and the list stays open', TOP_KEYS = 'by key: a box opens, Escape closes it and gives the focus back; a search has the focus when it opens; a link closes the box', SKIP_KEYS = 'the first stop is the link to the content: the focus goes there, and not under the bar';
+// the parts of step AR-18.8: nobody taps them
+const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
 export const HELD = {
   button: { ...front, keys: held(T('lib'), 'button: aria-pressed turns by a tap, Enter and Space; the app can keep the state', 'native: the contract names no key') },
@@ -75,6 +77,7 @@ export const HELD = {
   combobox: { ...fits('lib-combobox', 'axe finds nothing: closed, open, with an answer marked, none found and wrong'), keys: { letters: PICK_KEYS, 'ArrowDown, ArrowUp': PICK_KEYS, 'Alt+ArrowDown, Alt+ArrowUp': LIST_KEYS, Enter: PICK_KEYS, Escape: LIST_KEYS, Tab: 'the whole words of one answer are that answer, with no regard to accents; words of two are none; nothing else is picked by itself', 'ArrowLeft, ArrowRight, Home, End': [LIST_KEYS, 'ArrowLeft, ArrowRight, End'] }, file: 'lib-combobox' },
   multiselect: { ...fits('lib-multiselect', 'axe finds nothing: closed, open, with one marked and one picked, none found and wrong'), keys: { letters: MANY_KEYS, 'ArrowDown, ArrowUp': MANY_KEYS, 'Alt+ArrowDown, Alt+ArrowUp': TICK_KEYS, Enter: MANY_KEYS, Space: MANY_KEYS, Escape: MANY_KEYS, Tab: ACT_KEYS, Delete: TICK_KEYS, 'ArrowLeft, ArrowRight, Home, End': [TICK_KEYS, 'ArrowLeft, ArrowRight, End'] }, file: 'lib-multiselect' },
   'top-bar': { ...fits('lib-top-bar', 'axe finds nothing: in the row, folded, and with each box open; it is the banner of the page'), keys: { Tab: SKIP_KEYS, Enter: TOP_KEYS, Space: TOP_KEYS, Escape: TOP_KEYS }, file: 'lib-top-bar' },
+  progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 
   handpan: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-handpan', 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'), size: held(T('lib-handpan'), 'each field is in its look, has 48 px for a finger, and is the one under the hand'), motion: held(T('lib-handpan'), 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'),
