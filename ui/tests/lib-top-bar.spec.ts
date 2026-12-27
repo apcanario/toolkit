@@ -39,7 +39,7 @@ for (const shadow of [false, true]) for (const dir of ['', 'rtl']) test.describe
 });
 test('the first stop is the link to the content: the focus goes there, and not under the bar', async ({ page }) => {
   for (const shadow of [false, true]) {
-    await open(page, BAR, { shadow, css: `${CSS} html { scroll-padding-top: 60px }` }); const skip = page.getByRole('link', { name: 'To the content' }); expect((await skip.boundingBox())!.width).toBeLessThan(3); await page.keyboard.press('Tab'); await expect(skip).toBeFocused(); expect((await skip.boundingBox())!.width).toBeGreaterThan(60);
+    await open(page, BAR, { shadow, css: `${CSS} html { scroll-padding-top: 60px }` }); const skip = page.getByRole('link', { name: 'To the content' }); const over = () => skip.evaluate(e => { const r = e.getBoundingClientRect(); return (e.getRootNode() as Document).elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e; }); expect(await over(), 'nobody sees it, and nobody taps it').toBe(false); await page.keyboard.press('Tab'); await expect(skip).toBeFocused(); expect(await over()).toBe(true);
     await page.keyboard.press('Enter'); expect(await at(page)).toBe('content'); await page.keyboard.press('Tab'); expect(await at(page)).toBe('first');
     await page.evaluate(() => scrollTo(0, 900)); await drawn(page); expect(await page.evaluate(() => (window as any).one('#bar').getBoundingClientRect().top), 'it stays at the top').toBe(0);
     await skip.focus(); await page.keyboard.press('Enter'); await drawn(page); expect(await page.evaluate(() => (window as any).one('h1').getBoundingClientRect().top >= (window as any).one('#bar').getBoundingClientRect().bottom - 1)).toBe(true);

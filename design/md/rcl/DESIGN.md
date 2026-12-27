@@ -177,7 +177,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `300 t-text/1.4`, `300 16px/1.45`, `400 16px/1.4`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `400 t-text/1.2`, `300 t-text/1.4`, `300 16px/1.45`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.6`, `400 t-mono/1.3`.
 
 The font files and their licences are in the folder `fonts` of the look.
@@ -265,6 +265,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **menu**: A few actions for one thing, behind one button.
+- **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
@@ -285,6 +286,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
 - **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
+- **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 
 ### Instruments

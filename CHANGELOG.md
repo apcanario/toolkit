@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.4: pick many, and the bar at the top (no version)
+AR-18.4 · 2026-12-27 · 17:04 to TT:TT UTC · DD min
+- **`multiselect`, pick many:** letters make a list of up to about 500 answers shorter, and each one that is picked gets a tick while the list stays open. The field says how many and which. One button picks all that is in view, one picks none. The form has one entry for each value. A slow app, none found and nothing picked work as in `combobox`.
+- **`top-bar`, the head of an app:** name, pages, search, tools and account in one row that stays. What has no room folds into its button, the search first and then the pages; the button says which page is the current one. The first stop of the keyboard is a link to the content.
+- **`ui/lib/pick-list.js`** is new and no part: what `combobox` and `multiselect` do in the same way. `combobox` does what it did. **`hang.js`** also serves a box that is an element of a part.
+- **The front check** knows both parts, and looks at the bar folded and in 760 px. No limit changed. Two things are read in another way: the link to the content is hidden by the library until it has the focus, and with words 40 % longer the name of the page at the folded button may be cut with three dots, as its contract says.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/many-bar.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.3: tag, and search and pick (no version)
 AR-18.3 · 2026-12-27 · 15:46 to 16:29 UTC · 43 min
 - **`combobox`, search and pick:** letters make a list of up to about 500 answers shorter, one is picked by key or mouse, and its value goes out with the form. Words that are no answer are an error, and stay. With `data-asks` the app finds the answers: it is asked when a person rests, the list says that it looks, and an old question is aborted.

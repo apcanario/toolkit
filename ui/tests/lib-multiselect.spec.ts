@@ -41,7 +41,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
   test('its roles and names: the number is read with the field, the names stand beside it, and the first picked one is in view', async ({ page }) => {
     await open(page, part(NAMES, { value: 'c321\nc400' }), { shadow });
-    await expect(field(page)).toHaveAccessibleDescription('2 picked'); await expect(page.getByText('2 picked')).toBeVisible(); await expect(page.locator('[data-el="names"]')).toHaveText(`${NAMES[320]}, ${NAMES[399]}`); await expect(field(page)).toHaveAttribute('aria-required', 'true');
+    await expect(field(page)).toHaveAccessibleDescription('2 picked'); await expect(page.getByText('2 picked')).toBeVisible(); await expect(page.locator('[data-el="names"]')).toHaveText(`${NAMES[320]} · ${NAMES[399]}`); await expect(field(page)).toHaveAttribute('aria-required', 'true');
     await field(page).focus(); await keys(page, 'Alt+ArrowDown'); await expect(list(page)).toHaveAttribute('aria-multiselectable', 'true'); expect(await shown(page)).toHaveLength(500);
     expect(await page.evaluate(() => { const one = (window as any).one('[aria-selected="true"]').getBoundingClientRect(), box = (window as any).one('[data-el="list"]').getBoundingClientRect(); return one.top >= box.top - 1 && one.bottom <= box.bottom + 1; })).toBe(true);
     await keys(page, 'ArrowDown'); expect(await marked(page), 'the arrows begin at the first picked one').toBe(NAMES[320]); await keys(page, 'Enter'); await expect(field(page)).toHaveAccessibleDescription('1 picked'); await keys(page, 'ArrowDown', 'ArrowUp', 'Home'); expect(await marked(page), 'back in the words').toBe(''); await keys(page, 'Alt+ArrowUp'); await expect(list(page)).toHaveCount(0);
@@ -61,7 +61,7 @@ const answer = async (page: Page, text: string, names: string[]) => { await expe
 test('a slow app: the list says that it looks; what is picked stays, with its words, when other answers come', async ({ page }) => {
   await open(page, form(part([], { more: 'data-asks' })), { app: SLOW }); await field(page).focus(); await keys(page, 'ArrowDown'); await expect(page.getByRole('status')).toContainText('Looking for customers…');
   await answer(page, '', ['Mill 1', 'North 1']); await keys(page, 'ArrowDown', 'Enter'); expect(await values(page)).toEqual(['mill-1']);
-  await page.keyboard.type('nor'); await expect(page.getByText('Looking for customers…')).toBeVisible(); await answer(page, 'nor', ['North 1', 'North 2']); expect(await values(page)).toEqual(['mill-1']); await keys(page, 'ArrowDown', 'ArrowDown', 'Enter'); await expect(page.locator('[data-el="names"]')).toHaveText('Mill 1, North 2');
+  await page.keyboard.type('nor'); await expect(page.getByText('Looking for customers…')).toBeVisible(); await answer(page, 'nor', ['North 1', 'North 2']); expect(await values(page)).toEqual(['mill-1']); await keys(page, 'ArrowDown', 'ArrowDown', 'Enter'); await expect(page.locator('[data-el="names"]')).toHaveText('Mill 1 · North 2');
   await page.keyboard.type('mill'); await answer(page, 'mill', ['Mill 1', 'Mill 2']); await expect(page.getByRole('option', { selected: true })).toHaveText('Mill 1'); await page.keyboard.type('zz'); await answer(page, 'millzz', []); await expect(page.getByText('No customer has these letters')).toBeVisible();
   await field(page).fill(''); await keys(page, 'Escape', 'Enter'); expect(await sent(page)).toEqual([['ref=', 'customers=mill-1', 'customers=north-2']]);
 });

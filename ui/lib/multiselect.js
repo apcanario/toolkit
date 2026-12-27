@@ -27,7 +27,7 @@ function tell(el, root) {
     if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
   }
   if (names) {
-    const text = values.map(value => known.get(value)).filter(Boolean).join(', ');
+    const text = values.map(value => known.get(value)).filter(Boolean).join(' · ');
     if (names.textContent !== text) names.textContent = text;
     hideIt(names, !text);
   }

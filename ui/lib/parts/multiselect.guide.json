@@ -44,11 +44,11 @@
     "up to about 500 answers in the page were tried; for more let the app find them",
     "the picked answers stay where they are in the list: to take one away a person looks for it, or takes all away",
     "the names are cut after one line; the number says how many there are",
-    "names have a comma between them, in each language",
+    "a point stands between the names, in each language",
     "before the script runs, or with none, it is a field that sends the values of the start, in one entry",
     "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
     "no person has tested it with a screen reader, and this part needs it as much as the one that picks one"
   ],
   "related": ["combobox", "checkbox", "tag", "form"],
-  "status": { "state": "trial", "since": "0000000", "reviewed": null }
+  "status": { "state": "trial", "since": "be17e397", "reviewed": null }
 }

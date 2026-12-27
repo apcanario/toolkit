@@ -14,7 +14,7 @@ import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
 import { at, change, changed, crossed, decode, drawnAt, edge, light, mark, share, turned } from './front-check-pixels.mjs';
-import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
+import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
 export const MODES = ['light', 'dark'];
@@ -413,8 +413,8 @@ async function look(tab, job) {
         } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : part === 'link' ? 8 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
         if (['pressed', 'dragging'].includes(state)) await moved(id, places, state, name);
         if (!['disabled', 'at an end', 'first', 'last', 'off'].includes(state)) {
-          // a button that says other words gets wider: they are read in all of its new size
-          await contrast(at.text, ['copied', 'refused'].includes(state) ? grow(now.box, 12, high) : own, state);
+          // a button that says other words gets wider, and the link to the content is a point until it has the focus: they are read in all of their new size
+          await contrast(at.text, ['copied', 'refused'].includes(state) || name.startsWith('skip') ? grow(now.box, 12, high) : own, state);
           await shapes(at, img, own, target, state);
         }
         await snap();
