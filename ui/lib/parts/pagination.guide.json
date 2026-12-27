@@ -13,6 +13,11 @@
   ],
   "not_when": [
     {
+      "say": "the parts of the list have names, as the letters or the months",
+      "instead": "many-tabs",
+      "why": "a person goes to a name; a number says nothing of what is there"
+    },
+    {
       "say": "one goes through a few things in their order: days, steps, chapters",
       "instead": "pager",
       "why": "one on and one back is all that it needs, with the name of the place between"
@@ -42,7 +47,7 @@
     "a name: what the pages are of, as \"Pages of invoices\"",
     "data-at and data-count. With no known end: no data-count, and data-count when the last page is found",
     "the rows, in the listener of partchange, and the output when they are there",
-    "a width that comes from the page: in a box that is as wide as what is in it five places stay five",
+    "a box round it whose width comes from the page: in one that is as wide as what is in it five places stay five",
     "data-count again when a person takes another number of rows, in the same listener or later",
     "the page in the address, if a person shall come back to it"
   ],

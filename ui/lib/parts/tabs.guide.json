@@ -32,6 +32,6 @@
     "an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus"
   ],
   "limits": ["before the script runs the tabs are buttons with no role", "the looks are not tested from right to left", "no person has tested it with a screen reader"],
-  "related": ["choice", "pager", "disclosure", "many-tabs"],
+  "related": ["choice", "pager", "disclosure"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
 }

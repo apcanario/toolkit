@@ -13,9 +13,9 @@ const wide = async (page: Page, width: number) => { await page.setViewportSize({
 /** What a person sees in the row, what the menu has, and whether something stands out, is cut or lies in a second line. */
 const now = (page: Page) => page.evaluate(() => {
   const one = (window as any).one, el = one('#many') as HTMLElement, r = el.getBoundingClientRect(), tabs = [...el.querySelectorAll<HTMLElement>('[data-el="tab"]')], button = one('#more') as HTMLElement;
-  const there = [...tabs, button].filter(e => e.getBoundingClientRect().width > 6), boxes = there.map(e => e.getBoundingClientRect());
+  const there = [...tabs, button].filter(e => !e.hasAttribute('data-away')), boxes = there.map(e => e.getBoundingClientRect());
   return { row: there.map(e => e.textContent), menu: [...el.querySelectorAll<HTMLElement>('[data-el="item"]')].filter(e => !e.hidden).map(e => e.textContent), on: tabs.filter(e => e.getAttribute('aria-selected') === 'true').map(e => e.textContent).join(), panel: [...(window as any).root.querySelectorAll('[data-el="panel"]')].filter((e: any) => !e.hidden).map((e: any) => e.textContent).join(),
-    bad: [...boxes.some(b => b.left < r.left || b.right > r.right + .1) ? ['out'] : [], ...document.documentElement.scrollWidth > innerWidth ? ['wider than the page'] : [], ...there.filter(e => e.scrollWidth > e.clientWidth).map(e => `cut ${e.textContent}`), ...Math.max(...boxes.map(b => b.top)) >= Math.min(...boxes.map(b => b.bottom)) ? ['two lines'] : []] };
+    bad: [...tabs.some(e => e.hasAttribute('data-away') && getComputedStyle(e).clipPath === 'none') ? ['away, and seen'] : [], ...boxes.some(b => b.left < r.left || b.right > r.right + .1) ? ['out'] : [], ...document.documentElement.scrollWidth > innerWidth ? ['wider than the page'] : [], ...there.filter(e => e.scrollWidth > e.clientWidth).map(e => `cut ${e.textContent}`), ...Math.max(...boxes.map(b => b.top)) >= Math.min(...boxes.map(b => b.bottom)) ? ['two lines'] : []] };
 });
 const whole = (row: string[], on: string) => ({ row, menu: TEN.filter(n => !row.includes(n)), on, panel: `All ${on}`, bad: [] as string[] });
 

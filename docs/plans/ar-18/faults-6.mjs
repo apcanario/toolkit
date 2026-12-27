@@ -64,7 +64,7 @@ export const FAULTS = [
   { name: "a number that nobody sees stops the form", file: "pagination.js", from: "go.hidden || ", to: "", test: "a number that stays" },
   { name: "the field keeps the page that is open", file: "pagination.js", from: " || +field.value === at", to: "", test: "a number that stays" },
   { name: "the words of the page before stay", file: "pagination.js", from: "count === Infinity && text.includes('{count}') ? ''", to: "false ? ''", test: "the focus is not lost" },
-  { name: "five places stay five", file: "pagination.css", from: " inline-size: 100%;", to: "", test: "in a flex box" },
+  { name: "five places stay five", file: "pagination.js", from: ", around(el)])", to: "])", test: "in a flex box" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
