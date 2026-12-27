@@ -1,11 +1,22 @@
 # Changelog
 
 ## 2026-12-27 — TK-27: the change of look on a slow runner is judged (no version)
-TK-27 · 2026-12-27 · 23:04 to 23:16 UTC · 12 min
+TK-27 · 2026-12-27 · 23:04 to 23:39 UTC · 35 min
 - **The cause:** the tests "CPU 6x" of `ui/tests/swap.spec.ts` measure the runner and correct their times by it, 1.5 times at the most. Beyond 1.5 they were red with "runner too slow to judge" before they looked at the times. In the red run of pull request 117 the runner was 1.4 to 1.7 times slower than normal, and each time was under the limit with a correction of 1.5 alone.
 - **Now** the correction stops at 1.5 and the limit is asked of what comes out. A time that is under the limit so is under it with a larger correction too, so nothing passes that the full correction would call slow. Over the limit on such a runner is red as before, and the sentence says that nobody can tell which of the two it is.
 - **No limit changed:** 200 ms, 1.5 times, 52 ms for the normal runner, 3 second looks. The two searches at CPU 6x did it this way already.
 - **`swap.spec.ts:318`** (reduced motion) has another cause, in pull request 118 and not in the machine: see `docs/NEXT.md`.
+
+## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
+AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min
+- **The type of the look rcl is larger and stronger,** at its source, the tokens: `--t-mono` 12.5 to 14 px, `--t-text` 15 to 16 px, `--t-row` 16 to 17 px. New are `--w-text` (400), the weight of all letters under 18 px, which were 300, and `--t-read` (16 px), for running text, which does not get smaller in the dense size.
+- **Dense:** text 13 to 14 px, rows of a list 14 to 15 px, the small words 12.5 to 14 px. A row still has 28 px.
+- **About 50 sizes that stood in the CSS** of the parts take a token now. Letters of 18 px and more keep their thin weight.
+- **Room:** in tiles under 200 px the tabs and the rows stand closer; two fields in a tile of 230 px, the folded pages in a window of 340 px and the dense table too. The words in the breath ring stand in two short lines, clear of the ring. No limit of a check changed. The bar of `progress` stands on whole pixels, whatever is said under it.
+- **Tests:** `ui/tests/board-rcl.spec.ts` reads each text of each part, light and dark, for a finger and dense, at 390 and 1440 px; `ui/test_rcl.py` reads the files. In `ui/tests/front-check.spec.ts` a planted page in the top bar is 28 px high and not 30, for its point covered too little of the larger letters to be found; and the button of the folded steps is found without its mark in the dense size too.
+- **The template** of a new product carries the new letters (`template/carry.py`).
+- **`design/md/styles.py`** takes the size of a `font:` that has its weight from a token too, and not the weight. The other `DESIGN.md` files stay as they were.
+- **The picture:** `docs/plans/ar-20/phone.jpg` and `wide.jpg`. No version, no tag.
 
 ## 2026-12-27 — TK-28: a test of the menu at the side was red now and then (no version)
 TK-28 · 2026-12-27 · 21:25 to 22:20 UTC · 55 min

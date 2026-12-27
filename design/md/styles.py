@@ -226,7 +226,7 @@ def computed(sheet: list, node: Node, state: dict) -> dict[str, str]:
         weight = (*max(sure or [f[1] for f in found]), order)
         for prop, value in said.items():
             prop = LONG.get(prop, prop)
-            if prop == "font-size" and (m := re.search(r"(?:^| )(var\(--[\w-]+\))(?:/| (?=var|\"))", value)):
+            if prop == "font-size" and (m := re.search(r"(?:^| )(var\(--[\w-]+\))/", value) or re.search(r"(?:^| )(var\(--[\w-]+\)) (?=var|\")", value)):  # the one before the "/": the first can be the weight
                 value = m[1] if "/" in value else value
             if weight >= won.get(prop, ((-1,),))[0]:
                 won[prop] = (weight, value if sure else None)

@@ -33,7 +33,8 @@ The app has no instrument. All six are new, from the sphere:
 | What | In the app | Here | Why |
 |---|---|---|---|
 | muted words, light (`--mut`) | `rgba(16,16,20,.58)` | `rgba(16,16,20,.59)` | contrast on the ground was 4.43:1, now 4.58:1 |
-| small words | 11 px | 12.5 to 13 px | the phone rules of the app, everywhere |
+| small words | 11 px | 14 px | 12.5 to 13 px until AR-20: too small to read |
+| weight of letters under 18 px | 300 | 400 | AR-20: thin letters are for large words alone |
 | height of a filter line and a tag | 36 and 28 px | 44 px or more | a finger |
 | an option that is off | opacity .38 | the muted colour, and a small square | the words were under 4.5:1 |
 | a wrong value | red words | words in the text colour, a red line and a red point | red words were under 4.5:1 by day |

@@ -56,7 +56,7 @@ BODY = f"""
 <p role="status" id="said" class="k">Harbour School, 2 December, 1,240.00</p>
 <section id="long"><h2 class="d-name" id="new">New customer</h2>{FORM}</section>
 """
-OWN = """.page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+OWN = """.page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 #long { max-width: 860px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .ends { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 600px) { .page { padding: 16px; } }"""
