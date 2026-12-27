@@ -1,9 +1,9 @@
 # Next
 
 **The base of the parts of a desktop app (2026-12-27, step AR-18.1):** dense size, "not drawn yet", `popover`, `tooltip`, `menu`. How it works, what was read and what is open: `docs/plans/ar-18/README.md`. No version.
-- **Waits for Pedro:** the pictures in `docs/plans/ar-18/` (rcl), and the new words for "Not planned" in that README.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone.jpg` (rcl; the others stand beside it), the merge, and the new words for "Not planned" in that README.
 - **A later slice that opens a box** (combobox, date, split button) takes `hang.js` and has nothing of its own to place: `listens(name)` for its events, `show(box, at)` for a box that code opens.
-- **A new part of a slice:** its tile in `"desk"` of `ui/gallery/board.json`, its drawing in `desk.css`, its height in `BESIDE` of `ui/front-check.mjs`, and a line in `BEGAN` of `ui/test_undrawn.py` with the looks that lack it.
+- **A new part of a slice:** its tile in `"desk"` of `ui/gallery/board.json` (a test of the board that asks for `[data-el="item"]` names the tile too: a menu has items), its drawing in `desk.css`, its height in `BESIDE` of `ui/front-check.mjs`, and a line in `BEGAN` of `ui/test_undrawn.py` with the looks that lack it.
 - **A menu on the right button** is not built. `openMenu(menu, point)` is tested at a point in each corner.
 - Open, not proved: the last two repairs after the review (a list in a box keeps its scroll; a hand on a text field shows no tooltip) have tests and planted faults, and no second look by the reviewer. What an open box costs in each frame (it reads one rectangle) was not measured.
 - Open: with the CSS property `zoom` on a page a box stands beside its place. A second box from a button in the first one, that does not stand in it, was tried in a new Chromium only.

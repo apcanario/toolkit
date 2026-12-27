@@ -32,4 +32,23 @@ for (const what of ['box', 'tooltip', 'menu']) {
   await beside(`${what}-1280`, await all(['light', 'dark'].map(mode => [1280, 520, 'dense', mode, what])), 2620);
 }
 await beside('menu-rtl', await all([[390, 560, 'finger', 'light', 'menu', 'rtl'], [800, 520, 'dense', 'light', 'menu', 'rtl']]), 1300);
+
+/** All on one picture for a phone, 800 px wide: each piece is cut out and stands larger than on its page. */
+const piece = async (size, mode, what, w, clip) => {
+  const page = await browser.newPage({ viewport: { width: w, height: 800 }, deviceScaleFactor: 2 });
+  await page.goto(`file://${HERE}desk.html?size=${size}&mode=${mode}`); await page.evaluate(() => document.fonts.ready);
+  await DO[what]?.(page);
+  const png = await page.screenshot({ clip }); await page.close();
+  return `<img src="data:image/png;base64,${png.toString('base64')}">`;
+};
+const MODES = ['light', 'dark'], top = { x: 0, y: 0, width: 320, height: 400 }, cut = height => ({ x: 10, y: 70, width: 270, height });
+const rows = [
+  ['A page for a finger, and a dense one', MODES.flatMap(mode => ['finger', 'dense'].map(size => [size, mode, '', 320, top]))],
+  ['The hanging box', MODES.map(mode => ['finger', mode, 'box', 390, { ...cut(240), x: 70, width: 320 }])],
+  ['The tooltip', MODES.map(mode => ['finger', mode, 'tooltip', 390, { ...cut(110), x: 116 }])],
+  ['The menu, with its second level open', MODES.map(mode => ['finger', mode, 'menu', 390, cut(310)])],
+];
+const sheet = await browser.newPage({ viewport: { width: 800, height: 100 } });
+await sheet.setContent(`<!doctype html><style>body { margin: 0; padding: 14px; background: #777; font: 600 27px/1 sans-serif; color: #fff; } p { margin: 18px 0 10px; } p:first-child { margin-top: 4px; } div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } img { display: block; width: 100%; }</style>${(await Promise.all(rows.map(async ([words, list]) => `<p>${words}</p><div>${(await Promise.all(list.map(a => piece(...a)))).join('')}</div>`))).join('')}`);
+await sheet.screenshot({ fullPage: true, path: `${to}/phone.jpg`, type: 'jpeg', quality: 86 });
 await browser.close();
