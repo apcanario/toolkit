@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.6: many tabs, and the pages of a list (no version)
-AR-18.6 · 2026-12-27 · 21:37 to 22:21 UTC · 44 min
+AR-18.6 · 2026-12-27 · 21:37 to 22:39 UTC · 62 min
 - **`many-tabs`:** a frame round the part `tabs`. What has no room is in a menu at the end of the row; the chosen tab, and the one with the focus, always stand in the row. An arrow goes to each tab, and a screen reader counts all of them. `tabs` did not change.
 - **`pagination`:** one on, one back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. 1 page, 7, 400, and a list whose end nobody knows. Seven places, or five on a phone; the steps stand before them and never move.
 - **Other than the plan of AR-17:** it wanted the menu in `tabs`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.6.
