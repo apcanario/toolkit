@@ -66,7 +66,7 @@ mount(root);
 
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
 // the link to the content is a point in the bar until it has the focus: nobody sees it, and top-bar.css hides it, not the look
-const UNSEEN = '[data-el="skip"]:not(:focus), [data-part="many-tabs"] [data-away]', seen = el => !el.closest(UNSEEN) && el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) && getComputedStyle(el).visibility !== 'hidden'; // two names for one question: WebKit knows the older one
+const UNSEEN = '[data-el="skip"]:not(:focus)', seen = el => !el.closest(UNSEEN) && el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) && getComputedStyle(el).visibility !== 'hidden'; // two names for one question: WebKit knows the older one
 const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.getAttribute('class') ? '.' + el.getAttribute('class').trim().split(/\s+/).join('.') : ''); };
 const CONTROL = 'button, a[href], input, select, textarea, summary, [role="option"]';
 const all = selector => [...cell.querySelectorAll(selector)];

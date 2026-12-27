@@ -18,7 +18,7 @@
 :where([data-part="many-tabs"][data-row]) :where([data-part="tabs"]) { flex-wrap: nowrap; }
 :where([data-part="many-tabs"][data-row]) :where([data-el="tab"]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-part="many-tabs"] [data-el="more"][data-away] { display: none !important; }
-[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset: 0 auto auto 0 !important; width: 1px !important; min-width: 0 !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; opacity: 0 !important; clip-path: inset(50%); pointer-events: none; }
 [data-part="many-tabs"][data-asks] :is([data-part="tabs"], [data-el="tab"]) { flex: none !important; }
 :where([data-part="pagination"]) { display: flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="pagination"]) :where([data-el="pages"]) { display: flex; flex: none; align-items: center; }
