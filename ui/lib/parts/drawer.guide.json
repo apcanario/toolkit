@@ -8,7 +8,7 @@
   "not_when": [
     {"say": "a person must answer before they go on", "instead": "sheet", "why": "a sheet holds the focus and the page behind it is dead; a drawer is a way round"},
     {"say": "settings of the page open for a moment, on each screen", "instead": "sheet", "why": "there is nothing to stand at the side, and a sheet is what the other settings use"},
-    {"say": "there are four pages or less", "instead": "native:nav", "why": "a row of links in the top bar is seen; a menu is not"},
+    {"say": "there are seven pages or less", "instead": "top-bar", "why": "a row of links in the top bar is seen; a menu is not"},
     {"say": "one block of a page opens and closes", "instead": "disclosure", "why": "a drawer is for the way through a site"}
   ],
   "app_gives": [
@@ -36,6 +36,6 @@
     "stop() does not end the listener of the media query", "an open drawer that is taken out of the page leaves its scrim until the next tap, and with data-behind the page dead: call shut() first", "an element of data-behind that the app draws anew while the drawer is open is inert after sync(drawer)",
     "no person has tested it with a screen reader"
   ],
-  "related": ["sheet", "disclosure", "contents"],
+  "related": ["sheet", "disclosure", "contents", "top-bar"],
   "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
 }

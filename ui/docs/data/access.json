@@ -914,6 +914,56 @@
    }
   },
   {
+   "part": "multiselect",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-multiselect.spec.ts",
+     "test": [
+      "500 answers: some are picked by key alone, the list stays open, and all values go out with the form",
+      "its roles and names: the number is read with the field, the names stand beside it, and the first picked one is in view",
+      "the buttons: all that one sees, and none; by key, in the way of the Tab key, and the list stays open"
+     ],
+     "say": "not pressed by a test: ArrowLeft, ArrowRight, End"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-multiselect.spec.ts",
+     "test": "axe finds nothing: closed, open, with one marked and one picked, none found and wrong",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "pager",
    "kind": "part",
    "cells": {
@@ -1765,6 +1815,54 @@
      "state": "partly",
      "by": "ui/tests/lib-hang.spec.ts",
      "test": "axe finds nothing, with each box open",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "top-bar",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-top-bar.spec.ts",
+     "test": [
+      "the first stop is the link to the content: the focus goes there, and not under the bar",
+      "by key: a box opens, Escape closes it and gives the focus back; a search has the focus when it opens; a link closes the box"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-top-bar.spec.ts",
+     "test": "axe finds nothing: in the row, folded, and with each box open; it is the banner of the page",
      "say": "on the bare part, with no look"
     },
     "person": {

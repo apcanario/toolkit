@@ -246,6 +246,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no sign which answer is picked', ['combobox'], [['desk.css', '.d-one[aria-selected="true"] { font-weight: 400; } .d-one[aria-selected="true"]::after {', '.d-one[aria-none]::after {']], ['state / combobox / chosen']],
   ['weak words for none found', ['combobox'], [['desk.css', null, '.d-told { color: #999; }']], ['contrast / combobox / none found', 'contrast / combobox / waits']],
   ['the line for none found is not drawn', ['combobox'], [['desk.css', null, '.d-told[data-el="none"] { display: none; }']], ['state / combobox / none found']],
+  ['a field to pick many in and a bar at the top for a finger, and dense', ['multiselect', 'top-bar'], [], []],
+  ['no box with a tick at an answer', ['multiselect'], [['desk.css', '.d-tick[aria-selected="true"]::before {', '.d-tick[aria-none]::before {'], ['desk.css', '.d-one.d-tick[aria-selected="true"]::after {', '.d-one.d-tick[aria-none]::after { content: none; } .d-one.d-one[aria-selected="true"]::after { content: none; } .d-one.d-one[aria-selected="true"] { font-weight: inherit; } .d-none {']], ['state / multiselect / chosen']],
+  ['a button under the list that is too small', ['multiselect'], [['desk.css', null, '.d-act { min-height: 30px; }']], ['hit size / multiselect / open']],
+  ['no sign that there is nothing to take away', ['multiselect'], [['desk.css', '.d-act[aria-disabled="true"] {', '.d-act[aria-none] {']], ['state / multiselect / off']],
+  ['a weak number in the field', ['multiselect'], [['desk.css', null, '.d-count { color: #777; }']], ['contrast / multiselect / as it opens']],
+  ['no sign which page is the current one, in the row and in the box', ['top-bar'], [['desk.css', null, '.d-tab.d-tab[aria-current]:not(:active) { background: none; } .d-tab.d-tab[aria-current]::after { content: none; }']], ['state / top-bar / current']],
+  ['the current page has no words while it is pressed', ['top-bar'], [['desk.css', null, '.d-tab.d-tab[aria-current] { background: var(--soft); }']], ['contrast / top-bar / current, pressed']],
+  ['a page in the row that is too small', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { min-height: 30px; }']], ['contrast / top-bar / current', 'contrast / top-bar / current, hover', 'contrast / top-bar / current, pressed', 'hit size / top-bar / all fits']],
+  ['weak words in the row alone', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { color: #aaa; }']], ['contrast / top-bar / all fits', 'contrast / top-bar / dense', 'contrast / top-bar / dense, all fits', 'contrast / top-bar / rest']],
+  ['a bar with no room for its pages', ['top-bar'], [['desk.css', null, '.d-pages:not([popover]) > .d-tab { padding: 0 90px; }']], ['fit / top-bar / all fits']],
+  ['the link to the content has no mark of the focus and weak words', ['top-bar'], [['desk.css', '.d-skip:focus { outline: 2px solid var(--red); outline-offset: -5px; }', '.d-skip:focus { outline: none; color: #bbb; }']], ['contrast / top-bar / focus']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -360,14 +371,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 49 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 51 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 49]);
+  expect([said.faults, said.parts.length]).toEqual([[], 51]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

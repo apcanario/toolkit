@@ -1,0 +1,8 @@
+/* The layout of the list of a multiselect, one for all looks: as wide as its field, and it is the list that scrolls, so the words and the buttons under it stay in view. The place is of hang.css.
+   No colour, no gap: a look gives them, and the greatest height of the list with --pick-high. */
+[data-part="multiselect"] [data-el="box"] { box-sizing: border-box; width: var(--hang-at, auto); }
+[data-part="multiselect"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
+:where([data-part="multiselect"]) :where([data-el="list"]) { min-height: 0; max-height: var(--pick-high, 20em); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
+:where([data-part="multiselect"]) :where([data-el="option"]) { cursor: pointer; }
+/* one line: the names of a hundred are cut, and the number says how many */
+:where([data-part="multiselect"]) :where([data-el="names"]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

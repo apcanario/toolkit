@@ -8,9 +8,18 @@
 - Open: a wait that begins and ends in one task of the script is not seen, so it is not said.
 - Not seen: a real Safari, Firefox (its bar has rules of its own in the look, and no test), a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**Pick many, and the bar at the top (2026-12-27, step AR-18.4):** the parts `multiselect` and `top-bar`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-4.jpg` (the others stand beside it), and the merge.
+- **The next line, the main menu at the side:** the bar does not open it today, for its pages fold into a box of their own. An app that has a `drawer` can put its button (`data-drawer`) into the bar and leave the folded pages out; nobody has tried it.
+- **A part with a field and a list** takes `pick-list.js`; its values are the lines of the hidden field.
+- Open, for `combobox` too: with `data-controlled` it still writes `setCustomValidity()` while a person types, and its contract says that the app writes the rule. `multiselect` does not.
+- Open: to take one of many picked ones away a person looks for it in the list. A view of the picked ones alone would help; no case asks for it yet.
+- Open: the bar asks for its room when its own width changes, or that of something in it, and not when an app moves it into another place of the same width.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Tag, and search and pick (2026-12-27, step AR-18.3):** the parts `tag` and `combobox`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-3.jpg` (the others stand beside it), and the merge.
-- **The next slice, pick many from a list,** can take the list, the filter and the mark of `combobox.js`; its value is more than one. Tags in the field are not built.
+- Tags in the field are not built. Pick many is (AR-18.4).
 - **A part that asks a slow app** can do it as `combobox` does: `{text, signal}` in `partchange`, and `aria-busy` on the list, which the app takes away.
 - **A test with a real screen reader** is asked for by the plan for this part, more than for any other. Nobody has done one.
 - Open: how many answers are left is not said by the library: it writes no word, and a number alone says nothing.
