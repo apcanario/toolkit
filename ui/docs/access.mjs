@@ -51,6 +51,8 @@ const POPOVER_KEYS = 'popover: the button opens it and says so, it has a name, t
 // the parts of step AR-18.2: judged as those are, and their behaviour in files of their own
 const fits = (file, test) => ({ ...hanging, wcag: partly(T(file), test, 'on the bare part, with no look') }), BAR_KEYS = 'one stop of the Tab key; the arrows go round, Home and End; a tool that is off is found; back in it is the tool of the last time', REST_KEYS = 'what does not fit goes into the menu, is used there by key alone, and comes back when there is room', SENT_KEYS = 'a wrong form sent by key: it is not sent, the focus is on the list of errors, each line leads to its field, and the repaired form goes out';
 // the parts of step AR-18.3
+// the parts of step AR-18.8: nobody taps them
+const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 const TAG_KEYS = 'a tag goes by key; the focus is on the next one, then on the one before, and at the end on the set; one with words only is no stop', PICK_KEYS = '500 answers: letters make the list shorter, one is picked by key alone, and its value goes out with the form', LIST_KEYS = 'its roles and names; all answers are there again when it is opened, with the picked one in view';
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
 export const HELD = {
@@ -71,6 +73,7 @@ export const HELD = {
   form: { ...fits('lib-long-form', 'axe finds nothing, empty and sent wrong'), keys: { Enter: SENT_KEYS, Tab: SENT_KEYS }, file: 'lib-long-form' },
   tag: { ...hanging, wcag: partly(T('lib-tag'), 'axe finds nothing', 'on the bare part, with no look'), keys: { 'Enter, Space': TAG_KEYS, 'Delete, Backspace': [TAG_KEYS, 'Backspace takes it away too; a key that is held takes one and not all; a key with Ctrl is of the browser'], Tab: TAG_KEYS }, file: 'lib-tag' },
   combobox: { ...fits('lib-combobox', 'axe finds nothing: closed, open, with an answer marked, none found and wrong'), keys: { letters: PICK_KEYS, 'ArrowDown, ArrowUp': PICK_KEYS, 'Alt+ArrowDown, Alt+ArrowUp': LIST_KEYS, Enter: PICK_KEYS, Escape: LIST_KEYS, Tab: 'the whole words of one answer are that answer, with no regard to accents; words of two are none; nothing else is picked by itself', 'ArrowLeft, ArrowRight, Home, End': [LIST_KEYS, 'ArrowLeft, ArrowRight, End'] }, file: 'lib-combobox' },
+  progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 
   handpan: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-handpan', 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'), size: held(T('lib-handpan'), 'each field is in its look, has 48 px for a finger, and is the one under the hand'), motion: held(T('lib-handpan'), 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'),

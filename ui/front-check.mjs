@@ -44,7 +44,7 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, progress: 200, waiting: 200 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox'];
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
@@ -75,6 +75,7 @@ const HANDLED = {
   menu: 'closed open opening closing rest hover focus pressed off on dense|level below open', popover: 'closed open opening closing dense', tooltip: 'closed open opening closing dense',
   toolbar: 'rest hover focus pressed disabled off on busy dense|menu open|all fits|not all fits', form: 'rest hover focus pressed dense|sent wrong|repaired|one column|two columns',
   tag: 'rest hover focus pressed disabled dense|only words|can go', combobox: 'closed open rest hover focus empty disabled pressed marked chosen off dense|not valid|waits|none found',
+  progress: 'dense|not begun|at work|no known end|done|failed', waiting: 'dense|not begun|just begun|at work|done|failed|in an area',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
@@ -485,6 +486,7 @@ async function look(tab, job) {
     if (first && front.full) await otherReaders(tab, part, false, say, snap, OPEN_HIGH.form);
     await tab.load(front, part, mode); area = tileClip; high = SCREEN.height;
   }
+  if (['progress', 'waiting'].includes(part)) await ends(tab, part, tileClip, say, contrast, first);
   if (part === 'wide') await edges(tab, tileClip, say);
   if (part === 'theme') { const [a, b] = await tab.do('signs'); if (a === b) say('state', `it shows ${a} of its two signs in this mode: one says which light a tap brings`, { state: mode, element: 'theme' }); }
   if (PLAIN[part]) for (const f of await plain(tab, part, tileClip)) say(f.rule, f.reason, { state: f.state, element: f.name });
@@ -594,6 +596,26 @@ async function look(tab, job) {
   for (const n of tab.noise) say(n.rule, n.reason);
   await snap();
   return { faults, pictures, portrait, seen, silent, ...styles };
+}
+
+/** The ends of a wait, and a way with no known end: each is drawn in its own way, and its words are there. The wait itself is the tile as it opens. */
+async function ends(tab, part, clip, say, contrast, first) {
+  const work = await tab.shot(clip), seen = {};
+  for (const [is, element] of [['done', 'done'], ['failed', 'failed']]) {
+    await tab.do('end', is);
+    const now = await tab.shot(clip), words = await tab.do('words'), line = await tab.do('line', element);
+    seen[is] = now;
+    if (changed(now, work, whole(clip)) < DRAWN) say('state', 'the paint is the same as at work', { state: is, element: part });
+    if (part === 'progress' || is === 'failed') { if (!words.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state: is, element }); } else if (words.some(w => w.rect.w > 2 && w.rect.h > 2)) say('state', 'words are seen, and what was waited for is there', { state: is, element });
+    await contrast(words, clip, is);
+    if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: is, element: f.name, box: f.box });
+  }
+  // with no words and no colour: the bars alone, each stopped at the same place
+  if (part === 'progress') for (const [is, other] of [['work', 'failed'], ['work', 'unknown'], ['failed', 'unknown']]) {
+    const bars = []; for (const one of [is, other]) { const box = await tab.do('barOf', one); bars.push(await tab.shot(box)); }
+    if (changed(...bars, { x: 0, y: 0, w: bars[0].width, h: bars[0].height }) < DRAWN) say('state', `the bar looks as the one that is ${is === 'work' ? 'at work' : is}`, { state: other === 'unknown' ? 'no known end' : other, element: 'bar' });
+  }
+  await tab.do('end', 'work');
 }
 
 /** A finger near the left end of a slider, then near its right end. */

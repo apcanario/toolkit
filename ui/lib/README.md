@@ -32,6 +32,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | form | stops a wrong form, shows the list of errors and brings the focus to it; a line leads to its field (`form.css`: one column or two) | the browser's validity, `hidden` |
 | tag | a cross takes it away; the focus goes to the next one; the cross has the name of its tag | the tags that are there |
 | combobox | the list gets shorter while one types, the keys, the mark, one answer is picked and its value goes out; asks an app that is slow (`combobox.css`: its layout) | an input with the value, `aria-selected`, `data-now`, `aria-busy` |
+| progress | says the start and the end and no step; a full bar when it is done; the words of the app are the value | native `progress`, `data-is`, `hidden` |
+| waiting | shows its sign and its words after a second, always says the end; what loads is busy (`waiting.css`: the end is heard and not seen) | `data-is`, `hidden`, `aria-busy` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
@@ -155,6 +157,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - **A toolbar and its menu** hold each tool two times, with one value: a tool in the row, and an item in the menu. One of the two is shown. No node is moved, so an app that draws its page itself keeps what it drew. The items click their tools: the app listens to the tools.
 - **A long form** has its lines of errors in the markup, hidden. `look(form)` shows them in code, after a server said no.
 - **Search and pick** (`combobox`) has its value in an input of its own with `hidden`, which goes out with the form, and its words in another one with no name. With `data-asks` the app finds the answers: it gets the text and a `signal`, writes the options, and takes `aria-busy` away.
+- **A wait** (`progress`, `waiting`; what they share is in `said.js`) is one word that the app writes, `data-is`: `work`, then `done` or `failed`. The library shows the line of that word in a live region, so a screen reader hears the start and the end. A count goes into `value`, which is not in that region.
 - **Two sizes.** `data-size="dense"` on the page or on a box. A look draws it; the state `dense` in a contract says that the part has it.
 - **What a look does not draw yet** stands in `undrawn.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
 

@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+
+<button type="button" id="load">Load the invoices</button>
+<div data-part="waiting" data-el="waiting" data-region="invoices">
+<span data-el="sign" aria-hidden="true" hidden>…</span>
+<p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>3 invoices are there</span><span data-el="failed" hidden>The invoices did not come. Load them again</span></p>
+</div>
+<ul id="invoices" aria-label="Invoices"></ul>
+
+<script type="module">
+import './lib/waiting.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="waiting"]'), list = document.getElementById('invoices');
+// an app asks its server here
+const ask = () => new Promise(done => setTimeout(done, 2500, ['Mill bakery, 240', 'North garage, 1,180', 'Harbour school, 75']));
+document.getElementById('load').addEventListener('click', async () => {
+  if (part.dataset.is === 'work') return;
+  part.dataset.is = 'work';
+  try {
+    list.replaceChildren(...(await ask()).map(words => Object.assign(document.createElement('li'), { textContent: words })));
+    part.dataset.is = 'done';
+  } catch { part.dataset.is = 'failed'; }
+});
+</script>

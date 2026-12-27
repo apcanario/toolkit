@@ -1,20 +1,20 @@
 {
   "about": "What a look of this repo does not draw yet: a part (\"menu\"), a state of a part (\"tabs.more\"), or a state of all parts (\"*.dense\"). This is the one place that says it: the front check, the tests, the board, the documentation and take.py read it here. A line that is drawn goes out, and no part that was drawn comes in (ui/test_undrawn.py). A look that is not here draws all.",
   "looks": {
-    "esc": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "ram": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "wado": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "rdr": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "academy": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "rstr": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "rlx": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "grv": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "portfolio": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "minimal": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "fantasy": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "scifi": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "eightbit": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "tube": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"],
-    "starter": ["*.dense", "combobox", "form", "menu", "popover", "tag", "toolbar", "tooltip"]
+    "esc": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "ram": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "wado": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "rdr": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "academy": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "rstr": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "rlx": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "grv": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "portfolio": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "minimal": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "fantasy": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "scifi": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "eightbit": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "tube": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"],
+    "starter": ["*.dense", "combobox", "form", "menu", "popover", "progress", "tag", "toolbar", "tooltip", "waiting"]
   }
 }

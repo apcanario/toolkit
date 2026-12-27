@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+
+<div id="invoices">
+<div data-part="waiting" data-el="waiting" data-is="work" data-region="invoices">
+<span data-el="sign" aria-hidden="true" hidden>…</span>
+<p data-el="said" role="status"><span data-el="start" hidden>Loading</span><span data-el="done" hidden>Done</span><span data-el="failed" hidden>Error</span></p>
+</div>
+</div>
+
+<script type="module">
+import './lib/waiting.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+setTimeout(() => { document.getElementById('invoices').innerHTML = '<ul><li>Mill bakery, 240</li></ul>'; }, 2500);
+</script>
