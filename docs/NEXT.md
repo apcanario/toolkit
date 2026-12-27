@@ -1,5 +1,12 @@
 # Next
 
+**The change of look on a slow runner (2026-12-27, step TK-27):** the tests "CPU 6x" of `ui/tests/swap.spec.ts` judge a runner beyond 1.5 times too, with a correction of 1.5 (`correction` in `swap-judge.ts`). No part and no limit changed. No version.
+- **Red with "over the limit, and the runner too slow to judge":** run the job again. Red with "over the limit" alone, or "slow at the second look too" with a runner under 1.5: the look is slow.
+- **By hand, on any machine:** `SWAP_RATE=10` makes the runner slower, `SWAP_PLANT=250000` makes one look (rlx) slower. Both serve the tests with a part in view too now.
+- Open: a runner can still be too slow. With the slowest times of 27 December the thread is red from about 1.7 times and the sphere from about 1.8; the slowest runner seen in 76 runs was 1.65.
+- Backlog: the fixed work has steps. It ends with a frame, so it holds a wait for the screen (at CPU 6x here 11 of 52 ms), and on GitHub it comes out near 36, 52, 69 or 85 ms, one frame of 60 Hz apart. A runner that is a little slower can count as a third slower. To measure the work without the wait needs a new `NORMAL`, from runs on GitHub.
+- Backlog: `swap.spec.ts:318` (reduced motion: no slide, no spring, no fade of the palette) ran into its 90 s in pull request 118 at e669279. Not a slow machine: the test wanted to press the tab "Facts", which `many-tabs` had put away for want of room, and the log says 175 times "element is not visible". It is on that branch alone; its next commit, d1692f4, passes over such a tab. To do: nothing when 118 is merged. A new part that puts something away in its tile on the board brings the same red again.
+
 **The test of the menu at the side that was red now and then (2026-12-27, step TK-28):** repaired in `ui/tests/lib-side-nav.spec.ts`; no part changed. No version.
 - **For each test that reads where a box stands:** a native popover is open before `hang.js` has given it its place, so `toBeVisible()` is not enough. `await drawn(page)` first.
 - **For each test that asks where the focus is after a popover opens:** the event `toggle` comes in a later task, also after a frame or two. Wait for the event, as `opens()` does in that file.

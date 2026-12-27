@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — TK-27: the change of look on a slow runner is judged (no version)
+TK-27 · 2026-12-27 · 23:04 to @@ UTC · @@ min
+- **The cause:** the tests "CPU 6x" of `ui/tests/swap.spec.ts` measure the runner and correct their times by it, 1.5 times at the most. Beyond 1.5 they were red with "runner too slow to judge" before they looked at the times. In the red run of pull request 117 the runner was 1.4 to 1.7 times slower than normal, and each time was under the limit with a correction of 1.5 alone.
+- **Now** the correction stops at 1.5 and the limit is asked of what comes out. A time that is under the limit so is under it with a larger correction too, so nothing passes that the full correction would call slow. Over the limit on such a runner is red as before, and the sentence says that nobody can tell which of the two it is.
+- **No limit changed:** 200 ms, 1.5 times, 52 ms for the normal runner, 3 second looks. The two searches at CPU 6x did it this way already.
+- **`swap.spec.ts:318`** (reduced motion) has another cause, in pull request 118 and not in the machine: see `docs/NEXT.md`.
+
 ## 2026-12-27 — TK-28: a test of the menu at the side was red now and then (no version)
 TK-28 · 2026-12-27 · 21:25 to 22:20 UTC · 55 min
 - **The cause:** the box of a group is open at once, and gets its place in the frame after it, before the browser draws. The test asked between the two when that frame was late, and found the box where the browser puts it with no place: 1024 where 1000 is the limit. It could be red from left to right too (0 where 24 is the limit).

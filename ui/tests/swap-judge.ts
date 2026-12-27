@@ -32,10 +32,15 @@ export type Again = Record<number, number[]>;
 export const MOST = 3;
 const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
 
-/** by: how much slower than normal this runner is, never under 1. again: the swaps over the limit after the correction; one of them can be a stall of a shared
-    machine, so its pair is measured five times more. slow: those whose middle of the five is over the limit too, or that have no second look. tooMany: more than MOST needed one. */
+/** runner: how much slower than normal this runner is, never under 1. by: what a time is divided by, the same number, but CAP at the most: more than that is not trusted.
+    A time that is under the limit after the correction by CAP is under it with a larger one too, so a runner beyond the cap is still judged, and more strictly than a normal one. */
+export const correction = (measured: number, normal: number | null = NORMAL) => { const runner = normal ? Math.max(1, measured / normal) : 1; return { runner, by: Math.min(CAP, runner) }; };
+
+/** again: the swaps over the limit after the correction; one of them can be a stall of a shared
+    machine, so its pair is measured five times more. slow: those whose middle of the five is over the limit too, or that have no second look. tooMany: more than MOST needed one.
+    tooSlow: the times are over the limit and the runner is beyond the cap, so nobody can say which of the two it is. It is red too, with a sentence of its own. */
 export function judge(times: number[], measured: number, second: Again = {}, normal: number | null = NORMAL) {
-  const by = normal ? Math.max(1, measured / normal) : 1, over = (t: number) => t / by >= LIMIT;
-  const again = times.flatMap((t, i) => over(t) ? [i] : []);
-  return { by, tooSlow: by > CAP, again, slow: again.filter(i => !second[i]?.length || over(middle(second[i]))), tooMany: again.length > MOST };
+  const { runner, by } = correction(measured, normal), over = (t: number) => t / by >= LIMIT;
+  const again = times.flatMap((t, i) => over(t) ? [i] : []), slow = again.filter(i => !second[i]?.length || over(middle(second[i]))), tooMany = again.length > MOST;
+  return { runner, by, tooSlow: runner > CAP && (slow.length > 0 || tooMany), again, slow, tooMany };
 }
