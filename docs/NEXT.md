@@ -1,5 +1,13 @@
 # Next
 
+**Letters of rcl that one can read (2026-12-27, step AR-20):** no text under 14 px, none lighter than 400 under 18 px. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
+- **A new part of rcl** takes `--t-mono`, `--t-text`, `--t-row` or `--t-read`, with `--w-text`, and no number of its own: `ui/tests/board-rcl.spec.ts` is red under 14 px.
+- **An app that took rcl by copy** keeps the old letters until it takes the files again, and its own rules may need room.
+- Open: the grey of the quiet words (`--mut`) is as before, 4.58:1 by day. Only size and weight were asked for.
+- Open: the older pictures of rcl (`docs/plans/ar-18/`, `docs/plans/s15/`) show the letters of before.
+- Not seen: a real Safari, Firefox, a real phone.
+
 **The menu at the side, and breadcrumbs (2026-12-27, step AR-18.5):** the parts `side-nav` and `breadcrumbs`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-5.jpg` (the others stand beside it), and the merge.
 - **The frame of an app** is `top-bar`, `side-nav` and `breadcrumbs` together: `docs/plans/ar-18/side-crumbs.html`. The button of the menu stands in the bar, before the name.

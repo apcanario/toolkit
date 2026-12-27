@@ -54,7 +54,7 @@ BODY = f"""
 </main>
 """
 OWN = """.root { min-height: 100vh; background: var(--bg); color: var(--fg); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
-.page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; font: 300 var(--t-text)/1.4 var(--sans); } .page:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+.page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; font: var(--w-text) var(--t-text)/1.4 var(--sans); } .page:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 #pick, .lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 420px; } .ends { display: flex; flex-wrap: wrap; gap: 8px; } #said { overflow-wrap: anywhere; }
 @media (max-width: 600px) { .page { padding: 16px; } }"""

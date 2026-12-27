@@ -26,7 +26,9 @@ COLOURS = {
     "a1": ("#e0457b", "#ff9fb2"), "a2": ("#c98a00", "#e9c46a"), "a3": ("#0a9a6e", "#2fc49a"), "a4": ("#e8742c", "#f4a261"), "a5": ("#e23d3d", "#ff6b6b"),
     "a6": ("#7b3fe4", "#aa75e9"), "a7": ("#4a5f8a", "#8d9bb8"), "a8": ("#1f6fa8", "#6ea8cc"), "a9": ("#8a7a55", "#d9c9a0"),
 }
-OTHER = {"t-mono": "12.5px", "t-text": "15px", "t-row": "16px", "t-head": "26px", "edge": "12px", "hair": "1px", "hit": "44px", "touch": "120ms", "ease": "600ms", "slow": "1200ms", "e": "cubic-bezier(.22, .61, .36, 1)"}
+OTHER = {"t-mono": "14px", "t-text": "16px", "t-read": "16px", "t-row": "17px", "t-head": "26px", "edge": "12px", "hair": "1px", "hit": "44px", "touch": "120ms", "ease": "600ms", "slow": "1200ms", "e": "cubic-bezier(.22, .61, .36, 1)"}
+# t-text and t-row get smaller in the dense size; t-read, for what a person reads and does not press, stays
+WEIGHT = {"w-text": 400}  # of all letters under 18 px (AR-20): 200 and 300 are for the large ones alone
 FACES = {"sans": ["rcl/Archivo", "system-ui", "sans-serif"], "mono": ["rcl/Space Mono", "ui-monospace", "monospace"]}
 PAIRS = [("fg", "bg"), ("bg", "fg"), ("mut", "bg")]
 
@@ -36,6 +38,7 @@ def tokens() -> str:
     light = {n: front_tokens.token(a) for n, (a, _) in COLOURS.items()}
     light |= {n: {"$type": "fontFamily", "$value": v, "$extensions": {front_tokens.NS: {"css": said(v)}}} for n, v in FACES.items()}
     light |= {n: front_tokens.token(v) for n, v in OTHER.items()}
+    light |= {n: {"$type": "fontWeight", "$value": v} for n, v in WEIGHT.items()}
     dark = {n: front_tokens.token(b) for n, (_, b) in COLOURS.items()}
     doc = {
         "$description": "Written by docs/plans/s15/rcl.py. Do not edit.",

@@ -51,13 +51,17 @@ colors:
 typography:
   t-mono:
     fontFamily: "\"Space Mono\", ui-monospace, monospace"
-    fontSize: "12.5px"
+    fontSize: "14px"
   t-text:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "16px"
+    fontWeight: 400
+  t-read:
+    fontSize: "16px"
   t-row:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "17px"
+    fontWeight: 400
   t-head:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "26px"
@@ -85,6 +89,8 @@ components:
     textColor: "{colors.light.mut}"
   choice-item:
     textColor: "{colors.light.mut}"
+  disclosure-summary:
+    typography: "{typography.t-mono}"
   field-label:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
@@ -100,6 +106,7 @@ components:
     height: "44px"
   pager-output:
     textColor: "{colors.light.fg}"
+    typography: "{typography.t-mono}"
   row-meta:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
@@ -130,8 +137,10 @@ components:
     textColor: "{colors.light.mut}"
   tabs-tab:
     textColor: "{colors.light.mut}"
+    typography: "{typography.t-mono}"
   tabs-tab-chosen:
     textColor: "{colors.light.fg}"
+    typography: "{typography.t-mono}"
   toast-opener:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
@@ -141,6 +150,8 @@ components:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
     typography: "{typography.t-text}"
+  toast-text:
+    typography: "{typography.t-mono}"
   toast-action:
     height: "44px"
     typography: "{typography.t-mono}"
@@ -154,7 +165,7 @@ components:
 
 The app of the second brain: flat dots, thin lines and one red point.
 
-Flat dots with no shading, on one ground. What is near is large and full, what is far is small and faint, and what is in front covers what is behind: that is all the depth there is. Two tones for each mode and one red point, the thing that is picked. Any other colour is only on a square of 7 px and on a large point. Hairlines, square corners, circles. Thin Archivo, Space Mono for what is counted. All moves are slow and go out softly (--e). The signature is the sphere with its tilted ring.
+Flat dots with no shading, on one ground. What is near is large and full, what is far is small and faint, and what is in front covers what is behind: that is all the depth there is. Two tones for each mode and one red point, the thing that is picked. Any other colour is only on a square of 7 px and on a large point. Hairlines, square corners, circles. Archivo, thin only where it is large: no letter is under 14 px, and none under 18 px is lighter than --w-text. Space Mono for what is counted. All moves are slow and go out softly (--e). The signature is the sphere with its tilted ring.
 
 The look: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl
 
@@ -177,8 +188,12 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `400 t-text/1.2`, `300 t-text/1.4`, `300 16px/1.45`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.6`, `400 t-mono/1.3`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `400 t-text/1.2`, `w-text t-text/1.4`, `w-text t-text/1.45`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.6`.
+
+Weights:
+
+- `w-text`: `400`
 
 The font files and their licences are in the folder `fonts` of the look.
 

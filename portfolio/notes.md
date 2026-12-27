@@ -540,3 +540,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 15 tests of the behaviour, 26 planted faults in the library (`docs/plans/ar-18/faults-8.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** a bar that an app set back to 0 after a good end was filled again; a test found it. The script of the planted faults said "each is found" when no browser had started, so it asks for that now. Two faults were then missed, and their tests were made stronger. In the large form the sign stood beside the words and broke their line: the picture showed it. A fresh reviewer found an error that the tests had not: a framework that takes the part out left the loaded list marked as busy, so a screen reader could keep still about it for ever. The same reader found that in the high contrast of the system the bar and the sign were not there. On GitHub the tile of Waiting was 2 px too low for two lines of large words, at four widths.
 - **Picture:** `docs/plans/ar-18/phone-8.jpg`, `docs/plans/ar-18/before-after-8.jpg`
+
+### AR-20: letters of rcl that one can read
+- **Changed:** the type of the look rcl, in size and weight. The frame, the colours and the drawings stay.
+- **Decision:** at the source, the tokens, with one weight for all letters under 18 px. Lost: larger letters part by part. In the dense size running text keeps 16 px and only the controls get smaller.
+- **Numbers:** labels 12.5 to 14 px, text 15 to 16 px, dense 13 to 14 px, weight 300 to 400 (`ui/fronts/rcl/design/tokens.css`). The new test was red on 20 of 20 pages and widths before, and is green on all (`ui/tests/board-rcl.spec.ts`).
+- **Went wrong:** the tokens of the look were not the source of all its letters: about 60 sizes stood in the CSS as numbers. The first draft gave running text the token of the controls, so in the dense size a log got smaller than before; a picture showed it, no check did. A word in a tile of 158 px, a field and the line in a small ring had no room at first; the front check found them.
+- **Picture:** `docs/plans/ar-20/phone.jpg`, `docs/plans/ar-20/wide.jpg`

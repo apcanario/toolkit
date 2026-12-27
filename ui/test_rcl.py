@@ -1,4 +1,4 @@
-"""rcl: its drawings and tokens are the ones of its script, its page is current, and its words are 12.5 px or more."""
+"""rcl: its drawings and tokens are the ones of its script, its page is current, and its words are 14 px or more."""
 import re
 import subprocess
 import sys
@@ -25,11 +25,23 @@ class Rcl(unittest.TestCase):
         page = (PLAN / "rcl.html").read_text("utf-8")
         self.assertNotRegex(page, r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//""")
 
-    def test_no_word_is_under_12_5_px(self):
-        for file in [RCL / "components.css", *(RCL / "instruments").glob("*.css")]:
+    def test_no_word_is_under_14_px_and_none_under_18_px_is_thin(self):
+        """The files; what the browser makes of them: tests/board-rcl.spec.ts. The least of a size that grows counts, and a token by its value, dense too."""
+        self.assertEqual(re.findall(r"--w-text: (\d+)", (RCL / "design" / "tokens.css").read_text("utf-8")), ["400"])
+        sizes = {}
+        for name, px in re.findall(r"--(t-\w+): ([\d.]+)px", (RCL / "design" / "tokens.css").read_text("utf-8") + (RCL / "components.css").read_text("utf-8")):
+            sizes[name] = min(float(px), sizes.get(name, 99))
+        self.assertGreaterEqual(min(sizes.values()), 14, sizes)
+        seen = 0
+        for file in [*RCL.glob("*.css"), *(RCL / "instruments").glob("*.css")]:
             css = re.sub(r"/\*.*?\*/", "", file.read_text("utf-8"), flags=re.S)
+            css = re.sub(r"var\(--(t-\w+)\)", lambda m: f"{sizes[m[1]]}px", css)
             for size in re.findall(r"font(?:-size)?:[^;}]*?(?<![\w.])(\d+(?:\.\d+)?)px", css):
-                self.assertGreaterEqual(float(size), 12.5, file.name)
+                self.assertGreaterEqual(float(size), 14, file.name)
+                seen += 1
+            for weight, size in re.findall(r"font: ([23]00) [^;}/]*?(?<![\w.])(\d+(?:\.\d+)?)px", css):
+                self.assertGreaterEqual(float(size), 18, f"{file.name}: {weight}")
+        self.assertGreater(seen, 100)
 
     def test_the_two_tones_have_no_shading(self):
         css = re.sub(r"/\*.*?\*/", "", (RCL / "components.css").read_text("utf-8"), flags=re.S)

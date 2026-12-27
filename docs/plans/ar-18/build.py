@@ -46,10 +46,10 @@ BODY = f"""
 <div data-part="popover" class="d-box d-note" id="due" popover><h2 data-el="heading" class="d-name">Three are open</h2><p data-el="text">1,240.00 is due in 12 days. North Mill is late by five.</p><button type="button" data-part="button" class="btn" popovertarget="due" popovertargetaction="hide">Done</button></div>
 <div data-part="tooltip" class="d-box d-tip" id="away" popover="manual">Put away</div>
 """
-OWN = """.page { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+OWN = """.page { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } header { justify-content: space-between; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 .tools .find.form, :host([data-size="dense"]) .tools .find.form { padding: 0; gap: 0; } .find { flex: 1 1 200px; max-width: 320px; margin-inline-start: auto; } .find .k { position: absolute; clip-path: inset(50%); } .sheet-of { flex: none; height: 600px; border: 1px solid var(--line); } :host([data-size="dense"]) .sheet-of { height: 400px; }
-.p-grid { width: 100%; border-collapse: separate; border-spacing: 0; } .more { justify-content: center; width: var(--hit); padding: 0; margin-inline-start: auto; } .p-grid .more { font: 400 13px/1 var(--mono); border: 0; } .p-grid .more::after { content: none; } .unseen { position: absolute; clip-path: inset(50%); } .p-grid td:last-child { padding: 0; }
+.p-grid { width: 100%; border-collapse: separate; border-spacing: 0; } .more { justify-content: center; width: var(--hit); padding: 0; margin-inline-start: auto; } .p-grid .more { font: 400 var(--t-mono)/1 var(--mono); border: 0; } .p-grid .more::after { content: none; } .unseen { position: absolute; clip-path: inset(50%); } .p-grid td:last-child { padding: 0; }
 @media (max-width: 600px) { .page { padding: 16px 12px; } .find { max-width: none; } }"""
 
 

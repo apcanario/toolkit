@@ -27,7 +27,7 @@ To press: `desk.html`, one file. An invented list of invoices, for a finger and 
 - **The browser has the state of open and closed,** also with `data-controlled`.
 - **A menu tells the app after it is closed** and the button has the focus. So a dialog that the app opens then gives the focus back to the button.
 - **The dense size is one word, `data-size="dense"`,** and a look draws it. The library does not turn it on by itself: a laptop can have a mouse and a finger.
-- **rcl draws 28 px** for a dense row; the check asks 24. No letter is under 12.5 px, which is the rule of that look.
+- **rcl draws 28 px** for a dense row; the check asks 24. No letter is under 14 px, which is the rule of that look (12.5 px until AR-20).
 
 ## Left out, with its reason
 
