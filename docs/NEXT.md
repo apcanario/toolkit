@@ -5,6 +5,9 @@
 - **A later slice that opens a box** (combobox, date, split button) takes `hang.js` and has nothing of its own to place: `listens(name)` for its events, `show(box, at)` for a box that code opens.
 - **A new part of a slice:** its tile in `"desk"` of `ui/gallery/board.json`, its drawing in `desk.css`, its height in `BESIDE` of `ui/front-check.mjs`, and a line in `BEGAN` of `ui/test_undrawn.py` with the looks that lack it.
 - **A menu on the right button** is not built. `openMenu(menu, point)` is tested at a point in each corner.
+- Open, not proved: the last two repairs after the review (a list in a box keeps its scroll; a hand on a text field shows no tooltip) have tests and planted faults, and no second look by the reviewer. What an open box costs in each frame (it reads one rectangle) was not measured.
+- Open: with the CSS property `zoom` on a page a box stands beside its place. A second box from a button in the first one, that does not stand in it, was tried in a new Chromium only.
+- Open: the starter does not draw `bands`, `breath-ring` and `halo`, and never did. The front check names it now in a note.
 - Not seen: Safari, Firefox, a real phone, a screen reader. WebKit runs `lib-hang` in the nightly run.
 
 **The nightly template (2026-12-27, step GR-17):** the job `parts` of `workflows/full-nightly.yml` checks out the whole history. No release, no tag.

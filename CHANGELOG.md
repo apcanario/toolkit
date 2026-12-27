@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.1: the base of the parts of a desktop app (no version)
-AR-18.1 · 2026-12-27 · 09:27 to @@READY@@
+AR-18.1 · 2026-12-27 · 09:27 to 10:38 UTC · 1 h 11 min
 - **Three new parts:** `menu`, `popover`, `tooltip`, each with contract, guide, examples and tests. Native `popover`; `ui/lib/hang.js` is the one piece of code that finds the place, for these and for each later box. The keys come from the pages of the W3C, read on this day.
 - **The dense size:** `data-size="dense"`, a new optional state of 22 parts. `hit size` of the front check asks 24 by 24 px there (WCAG 2.2, 2.5.8), and 44 by 44 px everywhere else, as before.
 - **"Not drawn yet" in one place,** `ui/lib/undrawn.json`: the front check, `ui/test_undrawn.py`, the board, the documentation and `take.py` read it. It begins with these three parts and the dense size in the 14 other looks and the starter, and only gets shorter.
