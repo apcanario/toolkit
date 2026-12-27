@@ -323,6 +323,7 @@ The W3C has no pattern for a panel that leaves the page in use, and the table of
 - **A click beside it closes a dialog only when nothing is lost by that.** With a field in it, or as a question, it stays. Lost: always, as `sheet` does.
 - **The app can say no to each way out** in `partchange`, for words that were typed and not kept.
 - **The panel is the native dialog in both places:** `show()` beside the page, `showModal()` over it. A window that gets narrower moves it, and it keeps the words, the place and the focus. Lost: to close it, for a task would be gone when a tablet is turned.
+- **While a dialog is over the panel, it waits with its new place** until that one is closed: opened anew it would lie over the dialog.
 - **Escape is for the panel only while the focus is in it.** In the page it belongs to the page.
 - **Another row takes the panel over,** and the focus goes back to that row. The same row closes it.
 - **The focus goes to the heading of the panel,** which says what it is about. The table of AR-17 has "the first item": here that would be the cross.
@@ -340,7 +341,7 @@ The W3C has no pattern for a panel that leaves the page in use, and the table of
 ```
 cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
-node docs/plans/ar-18/faults-7.mjs                        # 51 planted faults of the library, each is found
+node docs/plans/ar-18/faults-7.mjs                        # 60 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

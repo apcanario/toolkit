@@ -544,8 +544,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.7: dialog, and a panel beside the page
 - **Changed:** `dialog`, a box in the middle that stops the page; and `side-panel`, more about one row beside a list that stays in use, or over the page where there is no room. Drawn in rcl alone.
 - **Decision:** both stand on the code of `sheet`, and all three are the native dialog. A click beside a dialog closes it only when nothing is lost by that. Lost: a click beside it always closes, as in the sheet.
-- **Numbers:** 51 planted faults in the library (`docs/plans/ar-18/faults-7.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** four planted faults were missed at first. One of them was a true fault: a dialog that the app's own code opens for a button gave the focus back to another place. The tests found one more before that: after a second row took the panel over and the window got narrower, the focus went back to the first row.
+- **Numbers:** 60 planted faults in the library (`docs/plans/ar-18/faults-7.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** four planted faults were missed at first. One of them was a true fault: a dialog that the app's own code opens for a button gave the focus back to another place. The tests found one more before that: after a second row took the panel over and the window got narrower, the focus went back to the first row. A fresh reviewer found what 32 green tests had not: a tablet that is turned while a question is open put the panel over the question, and the other way round Escape did nothing. It also found that an app that draws the box again got nothing, that a press on Escape closed the panel under an open native menu, and that the focus was lost behind a menu. And a test of the board had been green by chance since the step before: it pressed a tab that does not move, and saw the motion of a tile near it.
 - **Picture:** `docs/plans/ar-18/phone-7.jpg`, `docs/plans/ar-18/before-after-7.jpg`
 
 ### AR-18.8: progress bar, and waiting
