@@ -65,6 +65,10 @@ test('a slow app: the list says that it looks; what is picked stays, with its wo
   await page.keyboard.type('mill'); await answer(page, 'mill', ['Mill 1', 'Mill 2']); await expect(page.getByRole('option', { selected: true })).toHaveText('Mill 1'); await page.keyboard.type('zz'); await answer(page, 'millzz', []); await expect(page.getByText('No customer has these letters')).toBeVisible();
   await field(page).fill(''); await keys(page, 'Escape', 'Enter'); expect(await sent(page)).toEqual([['ref=', 'customers=mill-1', 'customers=north-2']]);
 });
+test('a slow app: a picked answer that is off is held also when the list has others now', async ({ page }) => {
+  await open(page, form(part(['Mill 1', 'North 1'], { more: 'data-asks', value: 'c1\nc2' }).replace('data-value="c1"', 'data-value="c1" aria-disabled="true"')), { app: SLOW }); await field(page).focus(); await page.keyboard.type('gar'); await answer(page, 'gar', ['Garden 1']);
+  await page.getByRole('button', { name: 'Pick none' }).click(); expect(await values(page)).toEqual(['c1']); await expect(page.getByRole('button', { name: 'Pick none' })).toHaveAttribute('aria-disabled', 'true');
+});
 test('a slow app whose answer comes after the person has left: the whole words count, and until then no error is told', async ({ page }) => {
   await open(page, form(part([], { more: 'data-asks' })), { app: SLOW }); await field(page).focus(); await page.keyboard.type('North 1'); await page.locator('#ref').focus(); await expect(field(page), 'nobody knows yet').not.toHaveAttribute('aria-invalid', 'true');
   await answer(page, 'North 1', ['North 1', 'North 10']); expect(await values(page)).toEqual(['north-1']); await expect(field(page)).toHaveValue(''); await expect(page.locator('#ref')).toBeFocused();
@@ -92,7 +96,7 @@ test('the whole words of one answer pick it, and never take it away; a marked on
 test('with the mouse: the list stays open for the next one, the focus stays in the field, and a click beside it closes', async ({ page }) => {
   await open(page, `${part(NAMES)}<p style="margin-top: 480px">Beside</p>`); await page.locator('[data-el="open"]').click(); await expect(list(page)).toBeVisible(); await expect(field(page)).toBeFocused();
   for (const n of [0, 2]) await page.getByRole('option').nth(n).click(); expect(await values(page)).toEqual(['c1', 'c3']); await expect(list(page)).toBeVisible(); await expect(field(page)).toBeFocused(); await page.getByRole('option').nth(0).click(); expect(await values(page)).toEqual(['c3']);
-  await page.keyboard.type('mill'); await page.getByRole('option', { name: 'Mill Clinic 4', exact: true }).click(); await page.keyboard.type('north'); await expect(field(page), 'the next letters begin a new search').toHaveValue('north'); await field(page).fill('');
+  await page.keyboard.type('mill'); await page.getByRole('option', { name: 'Mill Clinic 4', exact: true }).click(); await page.keyboard.type('north'); await expect(field(page), 'the next letters begin a new search').toHaveValue('north'); await page.getByRole('button', { name: 'Pick all of these' }).click(); await page.keyboard.type('mill'); await expect(field(page), 'after the button too').toHaveValue('mill'); await field(page).fill('');
   await page.getByText('Beside').click(); await expect(list(page)).toHaveCount(0); await field(page).click(); await expect(list(page)).toBeVisible(); await page.locator('[data-el="open"]').click(); await expect(list(page)).toHaveCount(0);
 });
 test('its place: as wide as the field, and the list scrolls, so the buttons under it stay in view', async ({ page }) => {

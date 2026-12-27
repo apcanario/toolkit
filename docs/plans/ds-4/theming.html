@@ -2242,20 +2242,20 @@ const { boxOf, carrierOf, choose, close, hideIt, inputOf, isBusy, listOf, moves,
 const PART = &#x27;multiselect&#x27;, base = entry(PART);
 /** Open the list, also in code. False: the field is off. */
 const open = openList;
-/** The words of what is picked, also when the app has other answers in the list now. */
+/** What is picked: its words, and if its answer is off, also when the app has other answers in the list now. */
 const knownOf = el =&gt; worldOf(el).known ??= new Map();
 /** Wrong: nothing is picked and something must be, or words with which nothing was picked. */
 const judge = el =&gt; { const { value } = inputOf(el); if (!isControlled(el)) rule(el, inputOf(el).getAttribute(&#x27;aria-required&#x27;) === &#x27;true&#x27; &amp;&amp; !valuesOf(el).length || value !== &#x27;&#x27; &amp;&amp; value !== worldOf(el).used); };
 /** The answers that the button for all of them would take: those that one sees. */
 const freeOf = el =&gt; { const values = new Set(valuesOf(el)); return optionsOf(el).filter(option =&gt; !option.hidden &amp;&amp; !isOff(option) &amp;&amp; !values.has(valueOf(option))); };
 
-/** The values that nobody can take away: their answers are off. */
-const heldOf = el =&gt; { const off = new Set(optionsOf(el).filter(isOff).map(valueOf)); return valuesOf(el).filter(value =&gt; off.has(value)); };
+/** The values that nobody can take away: their answers are off, or were when they were in the list. */
+const heldOf = el =&gt; { const there = new Map(optionsOf(el).map(option =&gt; [valueOf(option), isOff(option)])); return valuesOf(el).filter(value =&gt; there.get(value) ?? knownOf(el).get(value)?.off); };
 
 /** How many, which ones, and what the two buttons can do. */
 function tell(el, root) {
   const input = inputOf(el), values = valuesOf(el), known = knownOf(el), count = named(el, &#x27;count&#x27;), names = named(el, &#x27;names&#x27;), off = input.matches(&#x27;:disabled&#x27;);
-  for (const option of optionsOf(el)) if (option.getAttribute(&#x27;aria-selected&#x27;) === &#x27;true&#x27;) known.set(valueOf(option), wordsOf(option));
+  for (const option of optionsOf(el)) if (option.getAttribute(&#x27;aria-selected&#x27;) === &#x27;true&#x27;) known.set(valueOf(option), { words: wordsOf(option), off: isOff(option) });
   if (count) {
     if (el.dataset.text) write(count, el.dataset.text.replaceAll(&#x27;{count}&#x27;, values.length));
     hideIt(count, !values.length);
@@ -2264,7 +2264,7 @@ function tell(el, root) {
     if (ids) set(input, &#x27;aria-describedby&#x27;, ids); else input.removeAttribute(&#x27;aria-describedby&#x27;);
   }
   if (names) {
-    const text = values.map(value =&gt; known.get(value)).filter(Boolean).join(&#x27; · &#x27;);
+    const text = values.map(value =&gt; known.get(value)?.words).filter(Boolean).join(&#x27; · &#x27;);
     if (names.textContent !== text) names.textContent = text;
     hideIt(names, !text);
   }
@@ -2380,7 +2380,7 @@ define(PART, {
       const el = partOf(e, PART), on = name =&gt; el &amp;&amp; named(el, name)?.contains(e.target), option = el &amp;&amp; e.target.closest(&#x27;[data-el=&quot;option&quot;]&#x27;), input = el &amp;&amp; inputOf(el);
       if (!el || e.defaultPrevented) return;
       if (option) { toggle(el, option); input.focus({ preventScroll: true }); anew(el); }
-      else if (on(&#x27;all&#x27;)) { if (!isOff(named(el, &#x27;all&#x27;))) takeAll(el); }
+      else if (on(&#x27;all&#x27;)) { if (!isOff(named(el, &#x27;all&#x27;))) { takeAll(el); if (el.getRootNode().activeElement === input) anew(el); } }
       else if (on(&#x27;clear&#x27;)) { if (!isOff(named(el, &#x27;clear&#x27;))) takeNone(el); }
       else if (on(&#x27;open&#x27;)) { const was = isOpen(boxOf(el)); input.focus({ preventScroll: true }); if (was) close(el); else open(el); }
       else if (e.target === input) open(el);

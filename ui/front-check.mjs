@@ -433,7 +433,7 @@ async function look(tab, job) {
           if (tab.cdp) await contrast((await tab.do('about', id)).text, clip, `${state}, hover`);
           await snap();
           await tab.free();
-          if (target.states.includes('pressed')) { const at = await tab.do('others', id); await tab.force(id, 'pressed'); await moved(id, at, `${state}, pressed`, name); await tab.free(); }
+          if (target.states.includes('pressed')) { const at = await tab.do('others', id); await tab.force(id, 'pressed'); await moved(id, at, `${state}, pressed`, name); if (part === 'top-bar') await contrast((await tab.do('about', id)).text, clip, `${state}, pressed`); await tab.free(); }
         }
         await tab.do('clear', id);
       }

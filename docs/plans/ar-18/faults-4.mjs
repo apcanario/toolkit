@@ -26,7 +26,7 @@ export const FAULTS = [
   { name: "the words stay after the work is done", file: "multiselect.js", from: "input.value = w.used = ''; ", to: "", test: "none found: it says so" },
   { name: "a late answer is lost for a person who has left", file: "multiselect.js", from: "if (w.owes && !isBusy(el)) {", to: "if (false) {", test: "a slow app whose answer" },
   { name: "wrong is told before anybody knows", file: "multiselect.js", from: "{ w.owes = true; return; }", to: "{ w.owes = true; }", test: "a slow app whose answer" },
-  { name: "the words of one that is no longer in the list are lost", file: "multiselect.js", from: "known.set(valueOf(option), wordsOf(option));", to: ";", test: "a slow app: the list says" },
+  { name: "the words of one that is no longer in the list are lost", file: "multiselect.js", from: "known.set(valueOf(option), { words: wordsOf(option), off: isOff(option) });", to: ";", test: "a slow app: the list says" },
   { name: "the button takes those that nobody sees", file: "multiselect.js", from: "!option.hidden && !isOff(option)", to: "!isOff(option)", test: "the buttons: all" },
   { name: "the button takes one that is off", file: "multiselect.js", from: "!option.hidden && !isOff(option)", to: "!option.hidden", test: "the buttons: all" },
   { name: "the button for all forgets the first ones", file: "multiselect.js", from: "[...valuesOf(el), ...more]", to: "more", test: "the buttons: all" },
@@ -81,6 +81,8 @@ export const FAULTS = [
   { name: "with the mouse the next letters stand behind the old ones", file: "multiselect.js", from: "input.focus({ preventScroll: true }); anew(el); }", to: "input.focus({ preventScroll: true }); }", test: "with the mouse" },
   { name: "the list that scrolls is a stop", file: "pick-list.js", from: "give(list, 'tabindex', -1);", to: "", test: "500 answers: Tab goes" },
   { name: "a router leaves the box open", file: "top-bar.js", from: "if (box && !e.ctrlKey", to: "if (box && !e.defaultPrevented && !e.ctrlKey", test: "by key: a box opens" },
+  { name: "one that is off is forgotten when the list has others", file: "multiselect.js", from: "?? knownOf(el).get(value)?.off", to: "", test: "a slow app: a picked answer" },
+  { name: "after the button for all the next letters stand behind the old ones", file: "multiselect.js", from: "activeElement === input) anew(el);", to: "activeElement === input) ;", test: "with the mouse" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -8,20 +8,20 @@ import { boxOf, carrierOf, choose, close, hideIt, inputOf, isBusy, listOf, moves
 const PART = 'multiselect', base = entry(PART);
 /** Open the list, also in code. False: the field is off. */
 export const open = openList;
-/** The words of what is picked, also when the app has other answers in the list now. */
+/** What is picked: its words, and if its answer is off, also when the app has other answers in the list now. */
 const knownOf = el => worldOf(el).known ??= new Map();
 /** Wrong: nothing is picked and something must be, or words with which nothing was picked. */
 const judge = el => { const { value } = inputOf(el); if (!isControlled(el)) rule(el, inputOf(el).getAttribute('aria-required') === 'true' && !valuesOf(el).length || value !== '' && value !== worldOf(el).used); };
 /** The answers that the button for all of them would take: those that one sees. */
 const freeOf = el => { const values = new Set(valuesOf(el)); return optionsOf(el).filter(option => !option.hidden && !isOff(option) && !values.has(valueOf(option))); };
 
-/** The values that nobody can take away: their answers are off. */
-const heldOf = el => { const off = new Set(optionsOf(el).filter(isOff).map(valueOf)); return valuesOf(el).filter(value => off.has(value)); };
+/** The values that nobody can take away: their answers are off, or were when they were in the list. */
+const heldOf = el => { const there = new Map(optionsOf(el).map(option => [valueOf(option), isOff(option)])); return valuesOf(el).filter(value => there.get(value) ?? knownOf(el).get(value)?.off); };
 
 /** How many, which ones, and what the two buttons can do. */
 function tell(el, root) {
   const input = inputOf(el), values = valuesOf(el), known = knownOf(el), count = named(el, 'count'), names = named(el, 'names'), off = input.matches(':disabled');
-  for (const option of optionsOf(el)) if (option.getAttribute('aria-selected') === 'true') known.set(valueOf(option), wordsOf(option));
+  for (const option of optionsOf(el)) if (option.getAttribute('aria-selected') === 'true') known.set(valueOf(option), { words: wordsOf(option), off: isOff(option) });
   if (count) {
     if (el.dataset.text) write(count, el.dataset.text.replaceAll('{count}', values.length));
     hideIt(count, !values.length);
@@ -30,7 +30,7 @@ function tell(el, root) {
     if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
   }
   if (names) {
-    const text = values.map(value => known.get(value)).filter(Boolean).join(' · ');
+    const text = values.map(value => known.get(value)?.words).filter(Boolean).join(' · ');
     if (names.textContent !== text) names.textContent = text;
     hideIt(names, !text);
   }
@@ -146,7 +146,7 @@ define(PART, {
       const el = partOf(e, PART), on = name => el && named(el, name)?.contains(e.target), option = el && e.target.closest('[data-el="option"]'), input = el && inputOf(el);
       if (!el || e.defaultPrevented) return;
       if (option) { toggle(el, option); input.focus({ preventScroll: true }); anew(el); }
-      else if (on('all')) { if (!isOff(named(el, 'all'))) takeAll(el); }
+      else if (on('all')) { if (!isOff(named(el, 'all'))) { takeAll(el); if (el.getRootNode().activeElement === input) anew(el); } }
       else if (on('clear')) { if (!isOff(named(el, 'clear'))) takeNone(el); }
       else if (on('open')) { const was = isOpen(boxOf(el)); input.focus({ preventScroll: true }); if (was) close(el); else open(el); }
       else if (e.target === input) open(el);
