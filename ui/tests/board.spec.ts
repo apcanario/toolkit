@@ -190,7 +190,7 @@ test('the build dresses the grid as the browser does', async ({ browser, page })
   // names that the library gives, the marks it writes, and the space between two tags are not part of the dress
   const dress = (p: Page) => p.locator('#grid').evaluate(host => {
     const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
-    return [...host.shadowRoot!.querySelectorAll('[data-cell]')].map(say);
+    return [...host.shadowRoot!.querySelectorAll('[data-cell]:not([data-board-waits])')].map(say); // one that waits for its drawing shows nothing
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
   await page.goto(`${FILE}?seed=0C4F-2A19`); // the throw of a look that draws by chance: the one that the build writes

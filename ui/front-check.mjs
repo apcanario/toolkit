@@ -818,7 +818,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   // a state that is on the list and has no fault is drawn: the line goes. The dense size has no such line: there the check looks for it in the CSS
   for (const front of fronts) for (const name of front.undrawn) { const [part, state] = [name.split('.')[0], name.split('.').slice(1).join('.')]; if (state && state !== 'dense' && parts.includes(part) && !front.broken.has(part) && !front.met.has(name)) kept.push({ look: front.look, part, state, rule: 'undrawn', reason: `it is drawn: take "${name}" out of the list of ${front.look} in ui/lib/undrawn.json` }); }
   for (const front of fronts) {
-    if (front.undrawn.size) notes.push(`${front.look}: not drawn yet: ${[...front.undrawn].map(n => n.startsWith('*.') ? `${n.slice(2)}, of all parts` : n).join('; ')}`);
+    if (front.undrawn.size) notes.push(`${front.look} does not draw yet: ${[...front.undrawn].map(n => n.startsWith('*.') ? `${n.slice(2)}, of all parts` : n).join('; ')}`);
     for (const name of front.undrawn) if (name !== '*.dense' && !known.includes(name) && !statesOf(name.split('.')[0]).filter(Boolean).includes(name.split('.').slice(1).join('.'))) kept.push({ look: front.look, rule: 'undrawn', reason: `"${name}" is no part and no state of a contract: ui/lib/undrawn.json` });
   }
   for (const front of fronts) for (const name of front.unused) {

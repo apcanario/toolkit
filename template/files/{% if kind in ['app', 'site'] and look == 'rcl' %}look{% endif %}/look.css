@@ -217,6 +217,17 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .form .form-area { height: 92px; padding: 10px 0; line-height: 1.3; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet { text-decoration: underline var(--hair); text-underline-offset: 6px; } .form-quiet:not(:active, :hover) { border-color: transparent; }
+
+/* ---- Dense, for a mouse (data-size="dense" on the page, or on a box round a part): the same drawing with lower controls and smaller letters, none under 12.5 px. A row has 28 px, and the mark of the focus stays in the 6 px between two of them ---- */
+:root[data-size="dense"] { --hit: 28px; --t-text: 13px; --t-row: 14px; --t-head: 21px; --edge: 10px; }
+:root[data-size="dense"] .btn { padding-inline: 10px; } :root[data-size="dense"] .form-keys > .btn { min-height: var(--hit); }
+:root[data-size="dense"] .planet { width: 30px; height: 30px; } :root[data-size="dense"] .planet > svg { width: 24px; height: 24px; }
+:root[data-size="dense"] .picks { grid-template-rows: minmax(0, 1fr) 30px; } :root[data-size="dense"] .fl { flex-direction: row; gap: 5px; }
+:root[data-size="dense"] .turns { justify-content: center; } :root[data-size="dense"] .turn { flex: none; min-height: var(--hit); font-size: var(--t-text); } :root[data-size="dense"] .way { scale: .8; transform-origin: 100%; } :root[data-size="dense"] .way:dir(rtl) { transform-origin: 0; }
+:root[data-size="dense"] .nav { height: 30px; } :root[data-size="dense"] .tab { font-size: 12.5px; }
+:root[data-size="dense"] .head { min-height: var(--hit); font-size: 12.5px; } :root[data-size="dense"] .fold:not([open]) { flex: none; } :root[data-size="dense"] .open-of { height: calc(100cqh - 57px); } :root[data-size="dense"] .disc { width: 12px; height: 12px; }
+:root[data-size="dense"] .ask { grid-template-rows: minmax(0, 1fr) 34px 20px; } :root[data-size="dense"] .big { height: 34px; font-size: 24px; letter-spacing: -.02em; }
+:root[data-size="dense"] .form { gap: 8px; padding: 12px; } :root[data-size="dense"] .form-line { gap: 2px; } :root[data-size="dense"] .form .q { min-height: var(--hit); font-size: 14px; } :root[data-size="dense"] .form .form-area { height: 60px; padding: 4px 0; } :root[data-size="dense"] .q:not(.form .q) { min-height: 32px; font-size: 18px; }
 /* The plain set of rcl: select, checkbox, radio, link, danger, search, alert, table. Hairlines on one ground, circles, one red point for what is picked.
    Danger: a line of 3 px, the one thick line in a look of hairlines. Red is the point that is picked, so it cannot say danger. */
 .p-ground { position: relative; }
@@ -306,6 +317,45 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
 /* on a small phone longer words of another language still have their place */
 @container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }
+
+/* ---- Dense, for a mouse: the plain set ---- */
+:root[data-size="dense"] .p-ground > :is(.plain, .p-table) { font-size: 13px; } :root[data-size="dense"] .p-ground > .plain { gap: 8px; padding: 12px; } :root[data-size="dense"] .p-hint { font-size: 12.5px; }
+:root[data-size="dense"] .p-row { min-height: 28px; gap: 8px; } :root[data-size="dense"] .p-row:has([data-all]) ~ .p-row { margin-inline-start: 26px; } :root[data-size="dense"] .p-mark { width: 18px; height: 18px; } :root[data-size="dense"] .p-mark::before { width: 12px; height: 12px; } :root[data-size="dense"] .p-mark[type="checkbox"]:indeterminate::before { clip-path: inset(5px 1px); } :root[data-size="dense"] .p-mark[type="radio"]::before { width: 8px; height: 8px; }
+:root[data-size="dense"] .p-in { padding-inline-end: 30px; } :root[data-size="dense"] .p-open { width: 10px; height: 10px; margin-inline-end: 9px; } :root[data-size="dense"] .p-lens { width: 13px; height: 13px; } :root[data-size="dense"] .p-find { padding-inline-start: 21px !important; } :root[data-size="dense"] .p-hold > .p-find:focus-visible { outline-offset: 1px; }
+:root[data-size="dense"] .p-clear { width: 28px; height: 28px; margin-inline-end: 0; } :root[data-size="dense"] .p-cross { width: 10px; height: 10px; } :root[data-size="dense"] .p-clear:focus-visible { outline-offset: -3px; }
+:root[data-size="dense"] .p-alone { min-height: 28px; } :root[data-size="dense"] .p-danger > button { min-height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-act { border-width: 2px; }
+:root[data-size="dense"] .p-grid caption { padding: 8px 10px 5px; font-size: 14px; } :root[data-size="dense"] .p-grid :is(th, td) { height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-grid thead th { padding: 0; } :root[data-size="dense"] .p-grid button { min-height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-grid button:focus-visible { outline-offset: -3px; }
+/* The parts of a desktop app in rcl: what opens beside its button. A box on the ground of the page with one full hairline, as the status line has: near is in front, and there is no shadow.
+   In a menu the item of now has the soft ground, and a press fills it. The tick is that of the checkbox: the red point says which one of many, and a menu asks yes or no. The words of a tooltip stand on the full tone, so nobody takes them for a box to press. */
+.d-tile { display: grid; place-content: center; grid-auto-flow: column; gap: 12px; }
+.d-sign { border: 1px solid var(--line); } .d-pic { width: 16px; height: 16px; fill: none; stroke: currentColor; }
+
+.d-box { border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); -webkit-font-smoothing: antialiased; opacity: 0; transition: opacity 240ms var(--e), display 240ms allow-discrete, overlay 240ms allow-discrete; }
+.d-box:popover-open { opacity: 1; } @starting-style { .d-box:popover-open { opacity: 0; } }
+
+/* ---- Menu ---- */
+.d-menu { padding: 4px; min-width: 176px; } .d-menu:popover-open { display: grid; }
+.d-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--hit); padding: 4px 12px; text-align: start; overflow-wrap: anywhere; }
+/* with a tick in it all words of the menu stand in one line, clear of the tick */
+.d-menu:has(> [aria-checked]) > .d-item { padding-inline-start: 36px; } .d-item[aria-checked] { position: relative; }
+.d-item[aria-checked="true"]::before { content: ""; position: absolute; inset-inline-start: 12px; top: calc(50% - 7px); width: 14px; height: 14px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }
+.d-item[popovertarget]::after { content: ""; flex: none; width: 6px; height: 10px; margin-inline-start: auto; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } .d-item[popovertarget]:dir(rtl)::after { rotate: 180deg; }
+.d-item[aria-expanded="true"] { background: var(--soft); } .d-item:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .d-item:hover:not([aria-disabled="true"], :active) { background: var(--soft); } }
+/* by its ink and not by an opacity: it takes the focus too, and the mark of that stays strong */
+.d-item[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-item:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-line { height: 1px; margin: 4px 0; border: 0; background: var(--line); }
+
+/* ---- Popover: a word in thin letters, what it says, and what one can do ---- */
+.d-note { width: min(280px, var(--hang-wide, 100vw)); padding: 16px; } .d-note:popover-open { display: grid; justify-items: start; gap: 8px; } .d-note > .btn { margin-top: 6px; }
+.d-name { font: 300 21px/1.15 var(--sans); letter-spacing: -.01em; }
+
+/* ---- Tooltip ---- */
+.d-tip { max-width: min(260px, var(--hang-wide, 100vw)); padding: 6px 10px; border: 0; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/1.35 var(--mono); }
+
+:root[data-size="dense"] .d-note { padding: 10px 12px; gap: 5px; } :root[data-size="dense"] .d-name { font-size: 16px; } :root[data-size="dense"] .d-item { padding-block: 2px; } :root[data-size="dense"] .d-tip { padding: 4px 8px; }
+@media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--bg); color: var(--fg); font: 300 var(--t-text)/1.4 var(--sans); }

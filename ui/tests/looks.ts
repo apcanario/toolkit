@@ -10,8 +10,8 @@ export const PARTS = ORDER.parts;
 export const FORM = ORDER.form;
 /** The parts of a desktop app: a look can wait with its drawing (ui/lib/undrawn.json), and its tile says so. */
 export const DESK: Record<string, string> = ORDER.desk;
-/** How many parts the board has: those of the grid, and the tiles of "Form" that have a contract. */
-const NATIVE = [...PARTS, ...Object.keys(FORM).filter(n => existsSync(new URL(`../lib/parts/${n}.json`, import.meta.url)))];
+/** How many parts the board has: those of the grid, and the tiles of "Form" that have a contract, and those of a desktop app. */
+const NATIVE = [...PARTS, ...Object.keys(FORM).filter(n => existsSync(new URL(`../lib/parts/${n}.json`, import.meta.url))), ...Object.keys(DESK)];
 export const COUNT = NATIVE.length;
 /** How many parts of the library the board shows, with those that its script puts in. */
 const played = (n: string) => [...readFileSync(new URL(`../lib/instruments/${n}.html`, import.meta.url), 'utf8').matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]);

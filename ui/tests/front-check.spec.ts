@@ -257,7 +257,7 @@ test('desk: a look of this repo that lacks a part is named, and is a fault when 
   cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'markup/menu.html')); rmSync(join(dir, 'markup/tick-row.html'));
   const look = (undrawn?: string[]) => check([dir], { parts: ['menu', 'tick-row'], jobs: 1, browser, modes: ['light'], undrawn });
   expect((await look([])).faults.map(short)).toEqual(['missing / menu', 'missing / tick-row']);
-  const said = await look(['menu', 'tick-row']); expect([said.faults, said.notes]).toEqual([[], ['rcl: not drawn yet: menu; tick-row']]);
+  const said = await look(['menu', 'tick-row']); expect([said.faults, said.notes]).toEqual([[], ['rcl does not draw yet: menu; tick-row']]);
   expect((await look()).faults, 'a look from outside').toEqual([]);
 });
 

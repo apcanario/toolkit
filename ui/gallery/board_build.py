@@ -320,7 +320,7 @@ def groups(board: Board, look: Look, styles: str, tag: str = "main", play: bool 
         # the tile of a part that some look does not draw yet stays, and says so: the words stand in the page, as the names do
         hide, waits = ' style="display:none"', lambda n: n in board.form and board.form[n]["desk"]
         note = lambda n: f'<div data-board-undrawn{hide if n in look.markup else ""}><slot name="undrawn-{n}"></slot></div>' if waits(n) else ""
-        cells = "".join(f'<div data-item="{n}"{" data-board-plain" if n in board.form else " data-board-wide" if n in wide else ""}{"" if n in look.markup or waits(n) else " style=" + chr(34) + "display:none" + chr(34)}>{note(n)}<div data-cell="{n}"{hide if waits(n) and n not in look.markup else ""}>'
+        cells = "".join(f'<div data-item="{n}"{" data-board-plain" if n in board.form else " data-board-wide" if n in wide else ""}{"" if n in look.markup or waits(n) else " style=" + chr(34) + "display:none" + chr(34)}>{note(n)}<div data-cell="{n}"{" data-board-waits" if waits(n) and n not in look.markup else ""}>'
                         f'{board_still.dress(board.bare[n] if n in board.bare else board.form[n]["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n in tiles)
         out += f'<section data-board-group="{g}"{"" if tiles else " data-board-play"} ><div data-board-name><slot name="name-{g}"></slot></div>{f"<div data-board-tiles>{cells}</div>" if tiles else ""}{f"""<slot name="played-{g}"></slot>""" if played else ""}</section>'
         loud = any(SOUNDS & set(parts_of(board.ui, n)[:1]) for n in played)

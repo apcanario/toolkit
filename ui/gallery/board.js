@@ -184,7 +184,7 @@ export function wear(root, cells, name, form) {
       // a part that waits for its drawing in this look (ui/lib/undrawn.json) keeps its tile and says so; what a look leaves out for good stays away
       const note = cell.parentElement.querySelector('[data-board-undrawn]');
       cell.parentElement.style.display = has || note ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : '';
-      if (note) { cell.style.display = has ? '' : 'none'; note.style.display = has ? 'none' : ''; }
+      if (note) { cell.toggleAttribute('data-board-waits', !has); note.style.display = has ? 'none' : ''; }
     }
     if (wait) late.add(one); else if (has) dress(one, name);
   }

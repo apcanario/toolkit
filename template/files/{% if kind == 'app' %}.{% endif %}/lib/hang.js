@@ -1,0 +1,132 @@
+// Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
+// The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too
+import { all, isControlled, send, set } from './core.js';
+
+const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
+const hung = new WeakMap(); // box -> what ends its hold
+const used = new WeakMap(); // box -> the button that opened it
+const open = []; // the boxes that are open, the last one on top: { box, close }
+
+/** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
+export const openersOf = (box, root) => all(root, `[popovertarget="${CSS.escape(box.id)}"]`).filter(button => box.id && !box.contains(button));
+/** The box of this kind that a button opens, or null. */
+export const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.dataset.part === name && !box.contains(button) ? box : null; };
+export const isOpen = box => box.matches(OPEN);
+
+const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
+/** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
+function inView(at) {
+  let { left, top, right, bottom } = at.getBoundingClientRect();
+  const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
+  const { clientWidth, clientHeight } = document.documentElement;
+  cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
+  if (at.nodeType !== 1) return right >= left && bottom >= top; // a point
+  for (let el = at, on = true; on && el; el = above(el)) {
+    const s = getComputedStyle(el);
+    if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
+    on = s.position !== 'fixed'; // what is over the page is fixed too
+  }
+  return right > left && bottom > top;
+}
+
+/** Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
+function place(box, at) {
+  const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
+  const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); }, scrolled = box.scrollTop;
+  // its own size first, with no limit but the window
+  put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
+  box.style.removeProperty('--hang-high');
+  const w = box.offsetWidth, h = box.offsetHeight, [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
+  const beside = box.dataset.side === 'beside' ? fits[ahead] >= w ? ahead : fits[back] >= w ? back : null : null;
+  // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
+  const [first, other] = box.dataset.side === 'over' ? ['over', 'under'] : ['under', 'over'], side = beside ?? (fits[first] >= h || fits[first] >= fits[other] ? first : other);
+  const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
+  const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
+  put('--hang-high', `${Math.floor(most)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl ? r.right - w : r.left, w, wide)}px`);
+  put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
+  if (box.scrollTop !== scrolled) box.scrollTop = scrolled;
+  set(box, 'data-hangs', side);
+}
+
+/** Hold an open box at its button, or at a point: it goes along when something scrolls or gets another size, and closes when nobody sees the button any more. close: how it closes. */
+export function hang(box, at, close = () => hide(box)) {
+  hung.get(box)?.();
+  const off = new AbortController(), how = { capture: true, passive: true, signal: off.signal };
+  let asked = 0;
+  const stop = () => { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); hung.delete(box); leave(box); };
+  const again = () => { if (!box.isConnected || !isOpen(box)) stop(); else if (!inView(at)) close(); else place(box, at); };
+  // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
+  const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(again); });
+  hung.set(box, stop);
+  enter(box, close);
+  const scrolled = e => { if (!(e.target.nodeType === 1 && box.contains(e.target))) again(); };
+  // a scroll does not leave its shadow root: each root on the way up hears its own
+  for (let root = (at.nodeType === 1 ? at : box).getRootNode(); root; root = root.host?.getRootNode()) root.addEventListener('scroll', scrolled, how);
+  addEventListener('resize', again, how);
+  sizes.observe(box);
+  if (at.nodeType === 1) sizes.observe(at);
+  place(box, at);
+  return stop;
+}
+const leave = box => { const i = open.findIndex(one => one.box === box); if (i >= 0) open.splice(i, 1); if (!open.length) document.removeEventListener('keydown', escape, true); };
+/** From now on Escape is for this box. */
+function enter(box, close) { leave(box); open.push({ box, close }); document.addEventListener('keydown', escape, true); }
+// One Escape closes one box, the one on top, and nobody else hears it: a drawer or a dialog under it would close too
+function escape(e) {
+  while (open.length && !isOpen(open.at(-1).box)) leave(open.at(-1).box);
+  const top = open.at(-1);
+  if (e.key !== 'Escape' || e.isComposing || !top || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  top.close();
+}
+
+/** Open a box at a button, or at what is given. False: the app said no. */
+export function show(box, at) {
+  if (at) used.set(box, at);
+  if (!isOpen(box)) box.showPopover();
+  if (!isOpen(box)) return false;
+  if (!hung.has(box)) hold(box, box.getRootNode());
+  return true;
+}
+/** Close it; the focus goes back to its button when it was in the box, or nowhere. */
+export function hide(box) {
+  if (!isOpen(box)) return;
+  box.hidePopover();
+  back(box);
+}
+const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
+function hold(box, root) { const at = openerOf(box, root); if (at) hang(box, at); }
+/** The focus goes back to the button, unless a person took it to another place. */
+function back(box) {
+  const root = box.getRootNode(), at = root.activeElement, opener = openerOf(box, root);
+  if ((!at || at === document.body || box.contains(at)) && (root.nodeType !== 9 || !document.activeElement || document.activeElement === document.body || box.contains(document.activeElement))) opener?.focus?.({ preventScroll: true });
+}
+
+/** The listeners of a part that is such a box. refuses(box): it may not open. */
+export const listens = (name, refuses = () => false) => ({
+  // the button that a person used: the box hangs on that one
+  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) used.set(box, button); },
+  beforetoggle(e, root) {
+    const box = e.target, on = e.newState === 'open';
+    if (box.dataset?.part !== name || on && isOpen(box)) return;
+    if (on && refuses(box)) return e.preventDefault();
+    const go = send(box, { open: on });
+    if (on && !go && !isControlled(box)) return e.preventDefault();
+    if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, 'aria-expanded', on);
+    // the browser opens it after this: Escape is for it at once, and before the next picture it has its place
+    if (on) enter(box, () => hide(box));
+    if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
+    else { hung.get(box)?.(); leave(box); }
+  },
+  toggle(e) { if (e.target.dataset?.part === name && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
+  // the focus goes on to the page: the box would lie over the place that has it
+  focusout(e, root) {
+    const to = e.relatedTarget;
+    if (!to) return;
+    for (let box = e.target.closest?.(`[data-part="${name}"]`); box; box = box.parentElement?.closest(`[data-part="${name}"]`)) if (isOpen(box) && !box.contains(to) && !openersOf(box, root).includes(to)) box.hidePopover();
+  },
+});

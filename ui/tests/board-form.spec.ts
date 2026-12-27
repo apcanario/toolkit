@@ -33,7 +33,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           const r = (e.closest('label') ?? e).getBoundingClientRect();
           if (e.closest('table')) continue;
           // what is in a closed box has no place, and so has a part that waits for its drawing in this look
-          if (e.closest('[popover]:not(:popover-open)') || cell.previousElementSibling?.matches('[data-board-undrawn]:not([style*="none"])')) continue;
+          if (e.closest('[popover]:not(:popover-open)') || cell.hasAttribute('data-board-waits')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
           if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) bad.push(`${(e as HTMLInputElement).id || e.textContent}: out of its tile`);
         }
