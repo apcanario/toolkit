@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone; its part is further down. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -243,6 +243,6 @@ To press: `side-crumbs.html`, one file (`build-5.py`). An invented invoice progr
 ```
 cd ui && npx playwright test lib-side-nav lib-breadcrumbs  # what the parts do
 cd ui && npx playwright test front-check -g desk           # planted faults of a look
-node docs/plans/ar-18/faults-5.mjs                         # 55 planted faults of the library, each is found
+node docs/plans/ar-18/faults-5.mjs                         # 60 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

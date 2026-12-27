@@ -38,7 +38,7 @@ class Desk(unittest.TestCase):
         for name in ("hang.css", "toolbar.css", "form.css", "combobox.css", "multiselect.css", "top-bar.css", "side-nav.css", "breadcrumbs.css"):
             self.assertNotRegex(bare((UI / "lib" / name).read_text("utf-8")), r"(?:^|[\s;{])(?:color|background[\w-]*|border[\w-]*|box-shadow|font[\w-]*|transition|animation)\s*:")
         for look in DRAWN:
-            for rule in re.findall(r"\.d-(?:box|menu|note|tip|picks|under|mid)\b[^{}]*\{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))):
+            for rule in re.findall(r"\.d-(?:box|menu|note|tip|picks)\b[^{}]*\{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))) + re.findall(r"\.d-(?:under|mid|say|side)\[popover\] \{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))):
                 self.assertNotRegex(rule, r"(?:^|[\s;])(?:position|inset|left|top|right|bottom|max-height|overflow|margin)\s*:", look)
 
     def test_the_library_makes_no_node_writes_no_word_and_stores_nothing(self):

@@ -3,7 +3,7 @@
 import { all, define, isControlled, named, partOf, set } from './core.js';
 import { hide, isOpen, listens } from './hang.js';
 
-const PART = 'breadcrumbs', FOLD = `[data-part="${PART}"] [data-el="fold"]`, AWAY = 'data-away', ASKS = 'data-asks';
+const PART = 'breadcrumbs', FOLD = `[data-part="${PART}"] [data-el="fold"]`, AWAY = 'data-away', ASKS = 'data-asks', CUT = 'data-cut';
 const widths = new WeakMap(), shared = listens(FOLD);
 /** The list in the middle and its button. With no button it stays in the line. */
 const pairOf = el => { const box = named(el, 'fold'), button = box?.id && all(el, `[data-el="open"][popovertarget="${CSS.escape(box.id)}"]`)[0]; return button ? [box, button] : null; };
@@ -27,11 +27,12 @@ function fit(el) {
   if (pair?.[0].hasAttribute('popover') && isOpen(pair[0]) && widths.get(el) === wide) return;
   widths.set(el, wide);
   el.toggleAttribute('data-row', true); // from now on it is one line: with no script it is as many as it needs
-  if (!pair) return;
+  if (!pair) { el.toggleAttribute(CUT, isOver(el)); return; }
   const [box, button] = pair, at = el.getRootNode().activeElement, held = !!at && (box.contains(at) || button === at);
   fold(box, button, false);
   if (isOver(el)) fold(box, button, true);
   const on = box.hasAttribute('popover');
+  el.toggleAttribute(CUT, on && isOver(el));
   set(button, 'aria-expanded', on && isOpen(box));
   // the focus stays with these links
   if (held && on !== (button === at)) (on ? button : box.querySelector('a[href]'))?.focus({ preventScroll: true });

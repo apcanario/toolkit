@@ -452,7 +452,7 @@ async function around(on) {
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
 /** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
-const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"], [data-part="side-nav"] :is([data-el="body"], [data-el="close"])') && !el.matches(UNSEEN) && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"], [data-part="side-nav"] [data-el="head"][aria-expanded="false"] ~ [data-el="body"], [data-part="side-nav"]:not([popover]) :is([data-el="close"], [data-el="title"])') && !el.matches(UNSEEN) && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
 /** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
 function dropped(css) {
   const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
@@ -474,7 +474,7 @@ function face() {
 }
 const kept = new Map();
 /** The name of the current page at the button of the pages, or the last steps of the way back up, are cut with three dots when all is folded and there is still no room. Only the longer words may come to it. */
-const atLast = f => FOLDS && kept.size > 0 && all('[data-el="now"], [data-el="path"] > [data-el="step"] > :is([data-el="here"], [data-el="link"])').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && getComputedStyle(el).textOverflow === 'ellipsis');
+const atLast = f => FOLDS && kept.size > 0 && all('[data-el="now"], [data-el="path"] > [data-el="step"] > :is([data-el="here"], [data-el="link"])').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && getComputedStyle(el).textOverflow === 'ellipsis' && (part === 'top-bar' || box(el).w >= 2 * parseFloat(getComputedStyle(el).fontSize)));
 /** Fitted words that are at their smallest size are cut with three dots: the contract of `fit` calls that a state (cut). Only the longer words may come to it. */
 const atFloor = f => part === 'fit' && kept.size > 0 && all('[data-el="words"]').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && parseFloat(getComputedStyle(el).fontSize) <= (+el.dataset.fit || 12) && getComputedStyle(el).textOverflow === 'ellipsis');
 /** Each word 40 % longer, as other languages have it; a number stays. */

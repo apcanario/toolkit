@@ -60,10 +60,15 @@ export const FAULTS = [
   { name: "the focus is lost with the steps", file: "breadcrumbs.js", from: "if (held && on !== (button === at))", to: "if (false)", test: "when it folds" },
   { name: "a new word closes the open box", file: "breadcrumbs.js", from: "&& widths.get(el) === wide) return;", to: "&& false) return;", test: "when it folds" },
   { name: "the line takes the width of its words", file: "breadcrumbs.css", from: "contain: inline-size;", to: "", test: "folded and still" },
-  { name: "the first step is cut too", file: "breadcrumbs.css", from: "{ flex-shrink: 0; }", to: "{ }", test: "folded and still" },
+  { name: "the first step is cut too", file: "breadcrumbs.css", from: ":is(:first-child, :has(", to: ":is(:has(", test: "folded and still" },
   { name: "the step over it is cut before the last one", file: "breadcrumbs.css", from: "flex-shrink: 1000; ", to: "", test: "folded and still" },
   { name: "with no script the line stands out", file: "breadcrumbs.css", from: "flex-wrap: wrap;", to: "", test: "with no script" },
   { name: "controlled, and the library folds", file: "breadcrumbs.js", from: "if (isControlled(el) || !el.getClientRects().length) return;", to: "", test: "with no button" },
+  { name: "the focus is lost when the menu closes", file: "side-nav.js", from: "e.newState === 'closed' && !on", to: "false", test: "over the page: Escape" },
+  { name: "the focus is lost when a group becomes a box", file: "side-nav.js", from: "if (held && !isSeen(at))", to: "if (false)", test: "when it becomes a rail" },
+  { name: "the current page goes to nothing", file: "breadcrumbs.css", from: "min-width: 4em;", to: "", test: "folded and still no room, in" },
+  { name: "a long first step pushes the others out", file: "breadcrumbs.css", from: "max-width: 40%;", to: "", test: "folded and still no room, in" },
+  { name: "the button of the steps is pressed together", file: "breadcrumbs.css", from: ", :has(> [data-el=\"open\"]:not([data-away]))", to: "", test: "folded and still no room, in" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

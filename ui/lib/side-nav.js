@@ -38,8 +38,9 @@ function names(el, rail) {
 }
 /** In the rail a group is a box that its head opens; in full it folds in its place, and is as it was before. */
 function boxes(el, rail) {
+  const at = el.getRootNode().activeElement;
   for (const [head, body] of groups(el)) {
-    const is = body.hasAttribute('popover');
+    const is = body.hasAttribute('popover'), held = is !== rail && body.contains(at);
     if (rail && !is) {
       kept.set(head, head.getAttribute('aria-expanded') === 'true');
       set(body, 'popover', ''); give(body, 'data-side', 'beside'); set(head, 'popovertarget', idOf(body, el.getRootNode()));
@@ -48,6 +49,8 @@ function boxes(el, rail) {
       set(head, 'aria-expanded', !!kept.get(head));
     }
     if (rail) set(head, 'aria-expanded', isOpen(body)); else give(head, 'aria-expanded', false);
+    // the links went away with the focus on one of them
+    if (held && !isSeen(at)) head.focus({ preventScroll: true });
   }
 }
 /** A closed group that has the current page in it says so at its head. In the rail always, for the rail is all that stands there. */
@@ -109,7 +112,11 @@ define(PART, {
     },
     toggle(e, root) {
       const el = navOf(e);
-      if (!el) shared.toggle(e, root); else if (e.newState === 'open' && isOpen(el) && !el.contains(root.activeElement)) startOf(el)?.focus();
+      if (!el) return shared.toggle(e, root);
+      const on = isOpen(el), at = root.activeElement;
+      if (e.newState === 'open' && on && !el.contains(at)) startOf(el)?.focus();
+      // the browser loses the focus in a shadow root, and with a click beside the menu. One that a person took to another place stays there
+      else if (e.newState === 'closed' && !on && (!at || at === document.body || el.contains(at)) && [null, document.body, root.host].includes(document.activeElement)) openersOf(el, root).find(isSeen)?.focus({ preventScroll: true });
     },
     // the focus goes on to the page: the menu would lie over the place that has it
     focusout(e, root) {

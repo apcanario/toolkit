@@ -35,7 +35,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | multiselect | as combobox, but the list stays open, each answer has a tick, the field says how many, and the form gets one entry for each value (`multiselect.css`: its layout) | a textarea with a value on each line, `aria-selected`, `data-now`, `aria-busy` |
 | top-bar | folds what has no room into its button, says there which page is the current one, brings the focus to the content (`top-bar.css`: its layout) | `popover` on what is folded, `data-away`, `aria-current` |
 | side-nav | the main menu at the side: folds to a rail of pictures, where a group is a box beside it and the words of a row are its tooltip; lies over the page where the window is narrow; a closed group says that it holds the current page (`side-nav.css`: its layout) | `data-rail`, `popover`, `aria-expanded`, `aria-current` |
-| breadcrumbs | one line; folds the steps in the middle into their button when there is no room (`breadcrumbs.css`: its layout) | `popover` on what is folded, `data-away` |
+| breadcrumbs | one line; folds the steps in the middle into their button when there is no room (`breadcrumbs.css`: its layout) | `popover` on what is folded, `data-away`, `data-cut` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

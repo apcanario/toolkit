@@ -54,7 +54,7 @@ BODY = f"""
 <div data-el="end" class="d-end"><button type="button" data-el="tool" class="d-tab" popovertarget="account">Account</button></div></header>
 <div data-part="menu" data-el="menu" class="d-box d-menu" id="account" popover><button type="button" data-el="item" class="d-item" value="settings">Settings</button><button type="button" data-el="item" class="d-item" value="out">Sign out</button></div>
 <div class="frame">
-<nav data-part="side-nav" data-el="side-nav" class="d-side" id="menu" aria-label="Main" data-side="(min-width: 700px)"><button type="button" data-el="rail" class="d-thin" aria-expanded="true">{row("Menu")}</button><button type="button" data-el="close" class="d-shut">Close</button>
+<nav data-part="side-nav" data-el="side-nav" class="d-side" id="menu" aria-label="Main" data-side="(min-width: 700px)"><button type="button" data-el="rail" class="d-way d-thin" aria-expanded="true">{row("Menu")}</button><button type="button" data-el="close" class="d-way d-shut">Close</button>
 <ul data-el="list" class="d-list-in">{"".join(entry(one) for one in MENU)}</ul></nav>
 <main class="page" id="content">
 <div class="over">{CRUMBS}<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger" aria-checked="true">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div></div>

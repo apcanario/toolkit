@@ -5,10 +5,11 @@
 :where([data-part="breadcrumbs"]) :where([data-el="step"]) { display: flex; align-items: center; min-width: 0; }
 :where([data-part="breadcrumbs"]) :where([data-el="fold"][popover]) { list-style: none; }
 :where([data-part="breadcrumbs"][data-row]) :where([data-el="path"], [data-el="fold"]:not([popover])) { flex-wrap: nowrap; }
-/* folded and still no room: the last step is cut with three dots, and the one over it after that */
-:where([data-part="breadcrumbs"][data-row] [data-el="path"] > *) { flex: 0 1 auto; }
-:where([data-part="breadcrumbs"][data-row] [data-el="path"] > :last-child:not(:first-child)) { flex-shrink: 1000; min-width: 4em; }
-:where([data-part="breadcrumbs"][data-row] [data-el="path"] > :first-child) { flex-shrink: 0; }
+/* folded and still no room: the last step is cut with three dots, and the one over it after that. With their weight: a look that takes all least widths away would let the current page go to nothing */
+[data-part="breadcrumbs"][data-row] [data-el="path"] > * { flex: 0 1 auto; }
+[data-part="breadcrumbs"][data-row] [data-el="path"] > :is(:first-child, :has(> [data-el="open"]:not([data-away]))) { flex-shrink: 0; }
+[data-part="breadcrumbs"][data-row] [data-el="path"] > :last-child:not(:first-child) { flex-shrink: 1000; min-width: 4em; }
+[data-part="breadcrumbs"][data-cut] [data-el="path"] > :first-child:not(:last-child) { max-width: 40%; }
 :where([data-part="breadcrumbs"][data-row] [data-el="path"] [data-el="step"]) > :is([data-el="link"], [data-el="here"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where([data-part="breadcrumbs"][data-row] [data-el="open"]) { flex: none; }
 /* while the library asks how much room the whole words need */

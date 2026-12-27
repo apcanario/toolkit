@@ -44,6 +44,14 @@ test('folded and still no room: the last step is cut first, and it never takes a
   await open(page, WAY.replace('>Invoice 1042</span>', '>Invoice 1042 for the bread of the whole winter and the next one</span>'), { css: `${CSS} #host { display: grid }` }); await wide(page, 390); expect(await line(page)).toMatchObject({ lines: 1, out: false, cut: ['Invoice 1042 for the bread of the whole winter and the next one'] });
   await page.evaluate(() => { (window as any).one('[href="#Mill Bakery"]').textContent = 'The bakery at the old mill behind the harbour'; }); await wide(page, 300); expect(await line(page)).toMatchObject({ lines: 1, out: false }); expect((await line(page)).cut.length).toBe(2);
 });
+test('folded and still no room, in a look that takes all least widths away: the current page, the button and the first step keep their place', async ({ page }) => {
+  const at = (first: string, over: string) => WAY.replace('>Tern<', `>${first}<`).replace('>Mill Bakery<', `>${over}<`), css = `${CSS} *, *::before { min-width: 0; box-sizing: border-box } #way button { flex: none; width: 44px; min-width: 44px } #way [data-el="step"] { font: 14px/1.2 sans-serif }`;
+  for (const [first, over] of [['Tern', 'International Bakery Partnership of the North'], ['A very long name of an app of a company that never ends', 'Mill Bakery']]) for (const px of [390, 320]) {
+    await open(page, at(first, over), { css }); await wide(page, px); expect(await line(page), `${first}, ${over}, ${px}`).toMatchObject({ lines: 1, out: false });
+    const w = await page.locator('#way [data-el="path"] > *').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().width))); expect(w[3], 'the current page').toBeGreaterThanOrEqual(56); expect(w[1], 'the button').toBe(44); expect(w[0], 'the first').toBeGreaterThan(30); expect(w[2], 'the one over it').toBeGreaterThan(20); await expect(page.locator('#way')).toHaveAttribute('data-cut', '');
+  }
+  await wide(page, 1440); await expect(page.locator('#way')).not.toHaveAttribute('data-cut'); expect((await line(page)).cut).toEqual([]);
+});
 test('with no button nothing folds; data-controlled: the library writes nothing; the bare markup stays as it is', async ({ page }) => {
   await open(page, WAY.replace('popovertarget="mid"', ''), { css: CSS }); await wide(page, 390); expect((await line(page)).out).toBe(false); expect(await page.locator('#way [popover]').count()).toBe(0);
   await open(page, WAY.replace('id="way"', 'id="way" data-controlled'), { css: CSS }); const was = await page.locator('#way').evaluate(e => e.outerHTML); await wide(page, 1440); await wide(page, 390); expect(await page.locator('#way').evaluate(e => e.outerHTML)).toBe(was);

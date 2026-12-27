@@ -58,13 +58,16 @@ test('the state is kept: the app writes the rail before the start or later, hear
   await page.evaluate(() => { (window as any).no = () => true; }); await page.locator('#r').click(); expect(await told(page)).toEqual([{ of: 'menu', rail: true }]); await expect(page.locator('#menu')).not.toHaveAttribute('data-rail'); await page.locator('#h-Reports').click(); expect(await told(page)).toEqual([{ of: 'b-Reports', open: false }]); await expect(page.locator('#h-Reports')).toHaveAttribute('aria-expanded', 'true');
   await wide(page, 390); await page.locator('#o').click(); await expect(page.locator('#menu')).toBeHidden(); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'false');
 });
-test('over the page: Escape, the button, a click beside it, a link and a focus that goes on close it, and the focus goes back', async ({ page }) => {
-  await open(page, NAV, { css: CSS }); await wide(page, 390); const menu = page.locator('#menu'), go = async () => { await page.locator('#o').click(); await expect(menu).toBeVisible(); await drawn(page); };
-  await go(); expect(await at(page), 'the group is closed, so its head').toBe('h-Customers'); await page.keyboard.press('Escape'); await expect(menu).toBeHidden(); expect(await at(page)).toBe('o'); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'false');
-  await go(); await page.locator('#x').click(); await expect(menu).toBeHidden(); expect(await at(page)).toBe('o'); await go(); await page.mouse.click(380, 300); await expect(menu).toBeHidden();
+for (const shadow of [false, true]) test(`over the page: Escape, the button, a click beside it, a link and a focus that goes on close it, and the focus goes back${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
+  await open(page, NAV, { shadow, css: CSS }); await wide(page, 390); const menu = page.locator('#menu'), go = async () => { await page.locator('#o').click(); await expect(menu).toBeVisible(); await drawn(page); };
+  await go(); expect(await at(page), 'the group is closed, so its head').toBe('h-Customers'); await page.keyboard.press('Escape'); await expect(menu).toBeHidden(); await expect.poll(() => at(page)).toBe('o'); await expect(page.locator('#o')).toHaveAttribute('aria-expanded', 'false');
+  await go(); await page.locator('#x').click(); await expect(menu).toBeHidden(); expect(await at(page)).toBe('o'); await go(); await page.mouse.click(380, 300); await expect(menu).toBeHidden(); await expect.poll(() => at(page)).toBe('o');
   await go(); await page.locator('#h-Customers').click(); await expect(menu, 'a group folds in it').toBeVisible(); await page.getByRole('link', { name: 'All' }).click(); await expect(menu).toBeHidden(); expect(page.url()).toContain('#All');
   await page.evaluate(() => (window as any).one('#menu').addEventListener('click', (e: Event) => e.preventDefault())); await go(); await page.getByRole('link', { name: 'Settings' }).click(); await expect(menu, 'a router took the click').toBeHidden(); expect(page.url()).toContain('#All');
   await go(); await page.locator('#first').focus(); await expect(menu).toBeHidden(); expect(await at(page)).toBe('first');
+});
+test('when it becomes a rail with the focus on a link of an open group, the head of that group has it', async ({ page }) => {
+  for (const shadow of [false, true]) { await open(page, NAV, { shadow, css: CSS }); await page.getByRole('link', { name: 'Month' }).focus(); await page.evaluate(() => (window as any).one('#menu').setAttribute('data-rail', '')); await drawn(page); expect(await at(page)).toBe('h-Reports'); }
 });
 test('when the width changes the focus stays with the menu, or with its button', async ({ page }) => {
   await open(page, NAV, { css: CSS }); await page.getByRole('link', { name: 'Settings' }).focus(); await wide(page, 390); expect(await at(page)).toBe('o'); await wide(page, 1440); expect(await at(page), 'the closed group of the page').toBe('h-Customers');

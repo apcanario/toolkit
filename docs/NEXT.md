@@ -6,6 +6,7 @@
 - **The next version of the plan:** line 8 of `docs/plans/ar-17/plan.md` still says that the menu is `drawer` with a third state. It was not changed.
 - Open: over the page the menu does not hold the page still; it can scroll behind it.
 - Open: a finger sees no words in the rail. An app for a tablet begins in full, or has pictures that people know.
+- Open, for all of rcl: with the forced colours of Windows a red point and a soft ground are not drawn, so the current page has no mark for the eye. No sheet of rcl looks at `forced-colors`.
 - Open: the steps in the middle fold in one go. A step that is cut can be read whole in the heading of the page alone.
 - Open: the front check does not look at the button of the folded steps in the dense size: in its tile all steps fit then.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
