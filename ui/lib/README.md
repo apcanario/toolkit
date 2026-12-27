@@ -42,6 +42,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | waiting | shows its sign and its words after a second, always says the end; what loads is busy (`waiting.css`: the end is heard and not seen) | `data-is`, `hidden`, `aria-busy` |
 | nothing-here | no code: words in the place of a thing that is not there, and one step | - |
 | work-table | round `table`: on its way, there, nothing here, failed; one menu for all rows, and the arrows go from row to row; a second column that stays; long words cut or whole (`work-table.css`: its layout) | `hidden`, `data-bare`, `data-two`, `data-whole`, `tabindex` on the buttons of the rows |
+| table-bar | the search, the tools, how many there are and the filters that are on, in one bar: one word to the app when all filters go, and the focus of what went; a place for the actions of the ticked rows, which moves nothing (`table-bar.css`: its layout) | `hidden` on the button for all filters and on the place |
+| record-facts | no code: the facts of one record in as many columns as have room (`record-facts.css`: its layout) | - |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

@@ -1,0 +1,64 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/table-bar.css">
+<style>[data-el="upper"] { gap: 8px 16px; } [data-el="lower"] { gap: 0 12px; min-height: 44px; } [data-el="tags"] { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } [data-part="search"] { display: flex; }</style>
+
+<div data-part="table-bar" data-el="table-bar" aria-label="Search and filters of the invoices">
+<div data-el="upper">
+<form data-part="search" data-el="search" role="search">
+<input data-el="input" type="search" aria-label="Find an invoice" placeholder="Name of the customer" autocomplete="off">
+<button type="button" data-el="clear" aria-label="Clear the search" hidden>×</button>
+</form>
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools for the invoices">
+<button type="button" data-el="tool" value="late" aria-pressed="false">Late</button>
+<button type="button" data-el="tool" value="porto" aria-pressed="false">Porto</button>
+<button type="button" data-el="tool" value="export">Export</button>
+<button type="button" data-el="more" popovertarget="bar-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="bar-rest" popover>
+<button type="button" data-el="item" value="export">Export</button>
+</div>
+</div>
+</div>
+<div data-el="lower">
+<p data-el="count">4 invoices</p>
+<ul data-el="tags" aria-label="Filters that are on"></ul>
+<button type="button" data-el="all-off" hidden>Take all away</button>
+</div>
+</div>
+<ul id="rows"></ul>
+
+<script type="module">
+import './lib/button.js';
+import './lib/table-bar.js';
+import { mount } from './lib/core.js';
+
+const all = [['Mill Bakery', 'late', 'porto'], ['Harbour School', 'late'], ['North Garage', 'porto'], ['West Clinic']];
+const bar = document.querySelector('[data-part="table-bar"]'), tags = bar.querySelector('[data-el="tags"]'), input = bar.querySelector('input'), tools = [...bar.querySelectorAll('[data-el="tool"][aria-pressed]')];
+const on = () => [...tags.children].map(tag => tag.dataset.value);
+function draw() {
+  const left = all.filter(([name, ...facts]) => name.toLowerCase().includes(input.value.toLowerCase()) && on().every(value => facts.includes(value)));
+  document.getElementById('rows').replaceChildren(...left.map(([name]) => Object.assign(document.createElement('li'), { textContent: name })));
+  bar.querySelector('[data-el="count"]').textContent = left.length === all.length ? `${all.length} invoices` : `${left.length} of ${all.length} invoices`;
+  for (const tool of tools) tool.setAttribute('aria-pressed', on().includes(tool.value));
+}
+function put({ value, textContent }) {
+  const tag = document.createElement('li');
+  Object.assign(tag.dataset, { part: 'tag', el: 'tag', value });
+  tag.innerHTML = '<span data-el="words"></span> <button type="button" data-el="remove" aria-label="Remove">×</button>';
+  tag.firstChild.textContent = textContent;
+  tags.append(tag);
+}
+bar.addEventListener('click', ({ target }) => {
+  if (!tools.includes(target)) return;
+  if (on().includes(target.value)) tags.querySelector(`[data-value="${target.value}"]`).remove(); else put(target);
+  draw();
+});
+// a filter goes after the app has heard it, so the rows are drawn in the next task
+bar.addEventListener('partchange', () => setTimeout(draw));
+bar.addEventListener('submit', e => e.preventDefault());
+input.addEventListener('input', draw);
+put(tools[0]);
+draw();
+mount(document);
+</script>

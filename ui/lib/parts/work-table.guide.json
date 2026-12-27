@@ -72,7 +72,7 @@
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "500 rows of 20 columns: it draws each row that it gets, and more rows are slower",
-    "no rows to select, no filter: those are later parts",
+    "no rows to select: that is a later part. The filters stand over it, in `table-bar`",
     "the pattern of the W3C has a stop for each button in a table. Here a person must know that the arrows go from row to row",
     "rows that go with no wait are not said aloud: the app has a line for it",
     "on a phone two columns stay only when they are narrow",
@@ -84,7 +84,9 @@
     "nothing-here",
     "waiting",
     "pagination",
-    "menu"
+    "menu",
+    "table-bar",
+    "record-facts"
   ],
   "status": {
     "state": "trial",
