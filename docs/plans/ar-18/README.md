@@ -330,7 +330,7 @@ What the table of AR-17 has from Carbon, Atlassian and Ant Design was taken from
 | A row goes | 37 | 158 |
 | Between two pictures while it scrolls | 17 | 57 |
 
-With 1,000 rows each takes about two times as long. The library needs about 20 ms of a sort, and the browser the rest, for the layout of the cells. The old part `table` needs 118 where this one needs 147 (without the picture). **The limit in the contract is 500 rows of 20 columns,** and a test holds the sort under a second.
+With 1,000 rows each takes about two times as long. The library needs about 20 ms of a sort, and the browser the rest, for the layout of the cells. The old part `table` needs 118 where this one needs 147 (without the picture). **The limit in the contract is 500 rows of 20 columns,** and a test holds the sort under 2 seconds, also on a busy computer.
 
 ## Decided
 
