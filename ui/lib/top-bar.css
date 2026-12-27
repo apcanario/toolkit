@@ -13,6 +13,6 @@
 :where([data-part="top-bar"]) :where([data-el="now"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* the way to the content: seen by who comes with the keyboard, over the start of the bar */
 :where([data-part="top-bar"]) :where([data-el="skip"]) { position: absolute; z-index: 1; inset-inline-start: 0; top: 0; }
-[data-part="top-bar"] [data-el="skip"]:not(:focus, :active) { clip-path: inset(50%); }
+[data-part="top-bar"] [data-el="skip"]:not(:focus, :active) { opacity: 0; clip-path: inset(50%); }
 /* what has the focus is not under the bar. A page in a shadow root writes this rule itself */
 :where(html:has(> body > [data-part="top-bar"])) { scroll-padding-top: var(--top-bar-high, 4.5em); }

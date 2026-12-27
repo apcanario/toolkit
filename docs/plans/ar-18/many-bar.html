@@ -27,7 +27,7 @@
 :where([data-part="top-bar"][data-row] > [data-el="open"]) { flex: 0 1 auto; }
 :where([data-part="top-bar"]) :where([data-el="now"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where([data-part="top-bar"]) :where([data-el="skip"]) { position: absolute; z-index: 1; inset-inline-start: 0; top: 0; }
-[data-part="top-bar"] [data-el="skip"]:not(:focus, :active) { clip-path: inset(50%); }
+[data-part="top-bar"] [data-el="skip"]:not(:focus, :active) { opacity: 0; clip-path: inset(50%); }
 :where(html:has(> body > [data-part="top-bar"])) { scroll-padding-top: var(--top-bar-high, 4.5em); }
 :host {
 --bg: #efeee9;
