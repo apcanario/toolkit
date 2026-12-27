@@ -505,3 +505,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** clear between the words and the inner frame in eightbit: 0 px with two lines and -4 px with three before, 6 px now (`ui/tests/board-eightbit.spec.ts`). The search field at 390 px began 46 px after the edge of its line, now 0 (`ui/tests/lib-hang.spec.ts`).
 - **Went wrong:** the button was right on the board of this repo, where its words have one line at 1280 px. The narrower tile of the site showed the fault.
 - **Picture:** `docs/plans/ar-19/1-danger.jpg`, `docs/plans/ar-19/5-search.jpg`
+
+### AR-18.2: toolbar and long form
+- **Changed:** `toolbar`, a row of tools with one stop of the Tab key, where what does not fit goes into the menu of AR-18.1 and comes back; and `form`, groups of fields in one column or two, with a list of errors that has the focus after a wrong form is sent. Drawn in rcl alone.
+- **Decision:** each tool stands two times in the markup, and one of the two is shown. Lost: to move the node into the menu, which takes it from an app that draws its page itself. The list of errors is a named group and no alert; lost: the role of the W3C tutorial, for the pattern alert says that an alert does not move the focus, and here it moves.
+- **Numbers:** 27 tests of the behaviour, 39 planted faults in the library (`docs/plans/ar-18/faults-2.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the first drawing had the error of a field nearer to the next label than to its own, a dashed line under the red one of a select, and in the menu the room for a tick that nobody saw: the picture showed it, no check did. Three of the planted faults were missed at first, so three tests were too weak. The new step of the front check cut its pictures at 600 px and told of a button with no state that had one. The check of what goes public stopped an example with an address of a mail.
+- **Picture:** `docs/plans/ar-18/phone-2.jpg`, `docs/plans/ar-18/form-1280.jpg`

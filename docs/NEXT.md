@@ -1,5 +1,14 @@
 # Next
 
+**Toolbar and long form (2026-12-27, step AR-18.2):** the parts `toolbar` and `form`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-2.jpg` (the others stand beside it), and the merge.
+- **A later slice that needs a bar** (over a table, for the rows that are selected) takes `toolbar`: each tool two times, with one value. A search field stands beside the row and not in it.
+- **A part whose drawing is higher in one of its states** (the form with its list of errors) has that height in `OPEN_HIGH` of `ui/front-check.mjs`, and a step of its own in `look()`.
+- Open: a set of radios or boxes has no error beside it, only its line in the list.
+- Open: a line that is repaired is struck out for the eye; a screen reader hears it as before until the form is sent again.
+- Open: for the time of one frame after a change of width a tool can stand out of the row.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader.
+
 **Five small faults (2026-12-27, step AR-19):** `docs/plans/ar-19/README.md`. No version.
 - **The portfolio** takes a new pin, sets `--sx-margin` to its own margin on the page around the token sheet, and the look rcl then leads to the case `rcl`.
 - Open, older than this step: `docs/plans/ds-2/build.py` stops with "No such file: ui/fronts/esc/markup/menu.html" since AR-18.1, so `docs/plans/ds-2/guides.html` cannot be made anew.
