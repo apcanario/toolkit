@@ -14,7 +14,7 @@
     "list": "best a ul: one for the menu, and one in each body",
     "entry": "an li with one link",
     "link": "a link. aria-current=\"page\" on the one that is open: the app writes it",
-    "sign": "a picture in a link, a head or a button, with aria-hidden=\"true\". A row that has none is empty in the rail",
+    "sign": "optional: a picture in a link, a head or a button, with aria-hidden=\"true\". A row that has none is empty in the rail",
     "words": "a span with the words of that link, head or button. Not needed in a body"
   },
   "takes": {

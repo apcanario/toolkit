@@ -5,6 +5,8 @@
 body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; margin: 0; }
 @media (max-width: 699.98px) { body { grid-template-columns: minmax(0, 1fr); } }
 #menu:not([data-rail]) { width: 240px; }
+/* as high as its rows, and not as the window: an example has no window of its own */
+#menu:not([popover]) { height: auto; }
 #menu :is(a, button) { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 #menu [aria-current] { font-weight: 700; }
 </style>
