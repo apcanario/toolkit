@@ -33,15 +33,22 @@ function inView(at) {
   return right > left && bottom > top;
 }
 
+const own = new WeakMap(); // box -> its own size, with no limit but the window
+/** Its own size. To measure it the limit goes for a moment, and what scrolls in the box would jump to its top: what comes back puts it there again, when the limit is there. */
+function measure(box, put) {
+  const scrolled = [box, ...all(box, '*')].filter(el => el.scrollTop || el.scrollLeft).map(el => [el, el.scrollTop, el.scrollLeft]);
+  // a value and not none at all: a box in a box would take the limit of the one round it
+  put('--hang-high', 'none');
+  own.set(box, [box.offsetWidth, box.offsetHeight]);
+  return () => { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
+}
 /** Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
-function place(box, at) {
+function place(box, at, anew = true) {
   const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
-  const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); }, scrolled = box.scrollTop;
-  // its own size first, with no limit but the window. A value and not none at all: a box in a box would take the limit of the one round it
+  const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
-  put('--hang-high', 'none');
-  const w = box.offsetWidth, h = box.offsetHeight, [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
+  const restore = anew || !own.has(box) ? measure(box, put) : null, [w, h] = own.get(box), [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
   const beside = box.dataset.side === 'beside' ? fits[ahead] >= w ? ahead : fits[back] >= w ? back : null : null;
   // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
   const [first, other] = box.dataset.side === 'over' ? ['over', 'under'] : ['under', 'over'], side = beside ?? (fits[first] >= h || fits[first] >= fits[other] ? first : other);
@@ -50,7 +57,7 @@ function place(box, at) {
   put('--hang-high', `${Math.floor(most)}px`);
   put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
-  if (box.scrollTop !== scrolled) box.scrollTop = scrolled;
+  restore?.();
   set(box, 'data-hangs', side);
 }
 
@@ -63,21 +70,22 @@ export function hang(box, at, close = () => hide(box)) {
   const isEl = at.nodeType === 1, home = (isEl ? at : box).getRootNode();
   let asked = 0, looked = 0, last = '';
   const stop = () => { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); cancelAnimationFrame(looked); hung.delete(box); leave(box); };
-  const again = () => {
+  // anew: false when only the button moved
+  const again = (anew = true) => {
     // the app took it out of the page, and the browser said nothing
     if (!box.isConnected) { tell(box, home, false); return stop(); }
     if (!isOpen(box)) return stop();
     // the app drew the button again: the box is of the new one
     if (isEl && !at.isConnected) { const now = openersOf(box, home)[0]; if (now) { used.set(box, at = now); tell(box, home, true); } }
-    if (inView(at)) place(box, at); else close();
+    if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
-  const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(again); });
+  const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
   enter(box, close);
-  addEventListener('resize', again, { signal: off.signal });
+  addEventListener('resize', () => again(), { signal: off.signal });
   sizes.observe(box);
   place(box, at);
   look();

@@ -902,15 +902,22 @@ function inView(at) {
   return right &gt; left &amp;&amp; bottom &gt; top;
 }
 
+const own = new WeakMap(); // box -&gt; its own size, with no limit but the window
+/** Its own size. To measure it the limit goes for a moment, and what scrolls in the box would jump to its top: what comes back puts it there again, when the limit is there. */
+function measure(box, put) {
+  const scrolled = [box, ...all(box, &#x27;*&#x27;)].filter(el =&gt; el.scrollTop || el.scrollLeft).map(el =&gt; [el, el.scrollTop, el.scrollLeft]);
+  // a value and not none at all: a box in a box would take the limit of the one round it
+  put(&#x27;--hang-high&#x27;, &#x27;none&#x27;);
+  own.set(box, [box.offsetWidth, box.offsetHeight]);
+  return () =&gt; { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
+}
 /** Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
-function place(box, at) {
+function place(box, at, anew = true) {
   const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === &#x27;rtl&#x27;;
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
-  const put = (name, value) =&gt; { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); }, scrolled = box.scrollTop;
-  // its own size first, with no limit but the window. A value and not none at all: a box in a box would take the limit of the one round it
+  const put = (name, value) =&gt; { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put(&#x27;--hang-wide&#x27;, `${Math.max(0, wide - 2 * EDGE)}px`);
-  put(&#x27;--hang-high&#x27;, &#x27;none&#x27;);
-  const w = box.offsetWidth, h = box.offsetHeight, [ahead, back] = rtl ? [&#x27;left&#x27;, &#x27;right&#x27;] : [&#x27;right&#x27;, &#x27;left&#x27;];
+  const restore = anew || !own.has(box) ? measure(box, put) : null, [w, h] = own.get(box), [ahead, back] = rtl ? [&#x27;left&#x27;, &#x27;right&#x27;] : [&#x27;right&#x27;, &#x27;left&#x27;];
   const beside = box.dataset.side === &#x27;beside&#x27; ? fits[ahead] &gt;= w ? ahead : fits[back] &gt;= w ? back : null : null;
   // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
   const [first, other] = box.dataset.side === &#x27;over&#x27; ? [&#x27;over&#x27;, &#x27;under&#x27;] : [&#x27;under&#x27;, &#x27;over&#x27;], side = beside ?? (fits[first] &gt;= h || fits[first] &gt;= fits[other] ? first : other);
@@ -919,7 +926,7 @@ function place(box, at) {
   put(&#x27;--hang-high&#x27;, `${Math.floor(most)}px`);
   put(&#x27;left&#x27;, `${keep(side === &#x27;left&#x27; ? r.left - GAP - w : side === &#x27;right&#x27; ? r.right + GAP : rtl ? r.right - w : r.left, w, wide)}px`);
   put(&#x27;top&#x27;, `${keep(side === &#x27;over&#x27; ? r.top - GAP - tall : side === &#x27;under&#x27; ? r.bottom + GAP : r.top, tall, high)}px`);
-  if (box.scrollTop !== scrolled) box.scrollTop = scrolled;
+  restore?.();
   set(box, &#x27;data-hangs&#x27;, side);
 }
 
@@ -932,21 +939,22 @@ function hang(box, at, close = () =&gt; hide(box)) {
   const isEl = at.nodeType === 1, home = (isEl ? at : box).getRootNode();
   let asked = 0, looked = 0, last = &#x27;&#x27;;
   const stop = () =&gt; { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); cancelAnimationFrame(looked); hung.delete(box); leave(box); };
-  const again = () =&gt; {
+  // anew: false when only the button moved
+  const again = (anew = true) =&gt; {
     // the app took it out of the page, and the browser said nothing
     if (!box.isConnected) { tell(box, home, false); return stop(); }
     if (!isOpen(box)) return stop();
     // the app drew the button again: the box is of the new one
     if (isEl &amp;&amp; !at.isConnected) { const now = openersOf(box, home)[0]; if (now) { used.set(box, at = now); tell(box, home, true); } }
-    if (inView(at)) place(box, at); else close();
+    if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () =&gt; { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(); } };
+  const look = () =&gt; { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
-  const sizes = new ResizeObserver(() =&gt; { cancelAnimationFrame(asked); asked = requestAnimationFrame(again); });
+  const sizes = new ResizeObserver(() =&gt; { cancelAnimationFrame(asked); asked = requestAnimationFrame(() =&gt; again()); });
   hung.set(box, stop);
   enter(box, close);
-  addEventListener(&#x27;resize&#x27;, again, { signal: off.signal });
+  addEventListener(&#x27;resize&#x27;, () =&gt; again(), { signal: off.signal });
   sizes.observe(box);
   place(box, at);
   look();
@@ -1565,7 +1573,7 @@ const { define, give, isControlled, send } = $core;
 const { hang, isOpen } = $hang;
 
 const WAIT = 500, LEAVE = 200, WARM = 400; // ms: the mouse rests this long, has this long for the way to the words, and the next control answers at once so long after one was read
-let now = null, next, end, warm = -Infinity, pressed = null; // now: { el, at, stop }
+let now = null, next, end, warm = -Infinity, pressed = null, hand = null; // now: { el, at, stop }. hand: the control that a pointer took last, until a key is pressed
 
 /** The tooltip of what the event is on, and its control. */
 function of(e, root) {
@@ -1617,11 +1625,12 @@ define(&#x27;tooltip&#x27;, {
       // the focus is on the control: the words are for the keyboard now
       if ((same(one) || inWords(e)) &amp;&amp; !(now.at === root.activeElement &amp;&amp; now.at.matches(&#x27;:focus-visible&#x27;))) { clearTimeout(end); end = setTimeout(close, LEAVE); }
     },
-    // a task later: the focus can come back from a box that the browser is still closing, and then no other one may open
-    focusin(e, root) { const one = of(e, root); if (one &amp;&amp; one.at === e.target &amp;&amp; one.at.matches(&#x27;:focus-visible&#x27;)) { clearTimeout(next); next = setTimeout(() =&gt; { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
+    // not for a focus that a pointer gave: a text field counts as focus-visible then too. A task later: the focus can come back from a box that the browser is still closing, and then no other one may open
+    focusin(e, root) { const one = of(e, root); if (one &amp;&amp; one.at === e.target &amp;&amp; one.at !== hand &amp;&amp; one.at.matches(&#x27;:focus-visible&#x27;)) { clearTimeout(next); next = setTimeout(() =&gt; { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
     focusout(e) { if (now?.at === e.target) close(); },
     // the control does its work: the words are out of the way, until a person comes again
-    pointerdown(e, root) { const one = of(e, root); clearTimeout(next); if (one) { pressed = one.at; if (same(one)) close(); } },
+    pointerdown(e, root) { const one = of(e, root); clearTimeout(next); hand = one?.at ?? null; if (one) { pressed = one.at; if (same(one)) close(); } },
+    keydown() { hand = null; },
     click(e, root) { const one = of(e, root); if (same(one)) close(); },
   },
 });

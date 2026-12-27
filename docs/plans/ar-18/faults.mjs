@@ -15,7 +15,7 @@ export const FAULTS = [
   { name: "beside has one side only", file: "hang.js", from: "fits[back] >= w ? back : null", to: "null", test: "beside at the right edge" },
   { name: "from right to left it begins at the wrong end", file: "hang.js", from: "rtl ? r.right - w : r.left", to: "r.left", test: "from right to left it begins" },
   { name: "a high box has no greatest height", file: "hang.css", from: " max-height: var(--hang-high, 100vh);", to: "", test: "higher than its room" },
-  { name: "it hangs on a button that nobody sees", file: "hang.js", from: "if (inView(at)) place(box, at); else close();", to: "place(box, at);", test: "in a box that scrolls" },
+  { name: "it hangs on a button that nobody sees", file: "hang.js", from: "if (inView(at)) place(box, at, anew); else close();", to: "place(box, at, anew);", test: "in a box that scrolls" },
   { name: "a new size of the box is not heard", file: "hang.js", from: "  sizes.observe(box);\n", to: "", test: "it goes along when it gets other content" },
   { name: "the focus does not go back", file: "hang.js", from: "opener?.focus?.({ preventScroll: true });", to: "opener;", test: "click outside and its own button" },
   { name: "the button does not say that it is open", file: "hang.js", from: "set(button, 'aria-expanded', on); };", to: "set(button, 'data-x', on); };", test: "click outside and its own button" },
@@ -52,6 +52,8 @@ export const FAULTS = [
   { name: "a new button is a button that went", file: "hang.js", from: "if (now) { used.set(box, at = now); tell(box, home, true); }", to: "", test: "It draws the button again" },
   { name: "the button says that a box is open that is gone", file: "hang.js", from: "{ tell(box, home, false); return stop(); }", to: "return stop();", test: "It draws the button again" },
   { name: "a key that is held chooses", file: "menu.js", from: "if (e.repeat && (key === 'Enter' || key === ' ')) return e.preventDefault();", to: "", test: "a key that is held" },
+  { name: "a list in the box jumps to its top", file: "hang.js", from: "  restore?.();\n", to: "", test: "a list that scrolls in the box" },
+  { name: "a field that a hand takes shows its words", file: "tooltip.js", from: "one.at !== hand && ", to: "", test: "a text field that a mouse" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

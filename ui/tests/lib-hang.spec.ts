@@ -277,6 +277,20 @@ test.describe('the review', () => {
     expect(await isOpen(page, 'p')).toBe(true); const [box, b] = await boxes(page, '#p', '#b'); expect(Math.round(box.left)).toBe(Math.round(b.left)); await expect(page.locator('#b')).toHaveAttribute('aria-expanded', 'true');
     await page.evaluate(() => (window as any).one('#p').remove()); await drawnAfter(page, 50); await expect(page.locator('#b')).toHaveAttribute('aria-expanded', 'false');
   });
+  test('a list that scrolls in the box stays where it is when the page scrolls, and when the window gets another size', async ({ page }) => {
+    await open(page, `<div style="height: 1500px">${PIN('left: 300px; top: 150px').replace('width: 200px; height: 120px', 'width: 200px').replace('Words', '<h2>List</h2><div id="list" style="overflow: auto; flex: 0 1 auto; min-height: 0"><p style="height: 1400px">Words</p></div>')}</div>`, { css: '#p:popover-open { display: flex; flex-direction: column }' });
+    await page.locator('#b').click(); await drawn(page); const top = () => page.evaluate(() => (window as any).one('#list').scrollTop);
+    await page.evaluate(() => { (window as any).one('#list').scrollTop = 300; }); await page.evaluate(() => scrollTo(0, 40)); await drawnAfter(page, 60); expect(await top()).toBe(300); await inside(page, '#p');
+    await page.setViewportSize({ width: 700, height: 460 }); await drawnAfter(page, 60); expect(await top()).toBe(300); await inside(page, '#p');
+  });
+  for (const hand of ['mouse', 'finger']) test(`a text field that a ${hand} takes shows no tooltip; one that the keyboard comes to does`, async ({ browser }) => {
+    const page = await (await browser.newContext({ hasTouch: hand === 'finger', viewport: { width: 700, height: 500 } })).newPage();
+    await open(page, '<button type="button">First</button><input id="f" aria-label="Rate" aria-describedby="t"><div data-part="tooltip" id="t" popover="manual">Of today</div>');
+    if (hand === 'finger') await page.locator('#f').tap(); else { await page.locator('#f').hover(); await page.mouse.down(); await page.mouse.up(); }
+    await page.waitForTimeout(700); expect(await page.evaluate(() => document.activeElement!.id)).toBe('f'); expect(await isOpen(page, 't')).toBe(false);
+    await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); await expect(page.locator('#t')).toBeVisible();
+    await page.context().close();
+  });
   test('a key that is held opens the menu and chooses nothing', async ({ page }) => {
     await open(page, bare('menu')); await page.locator('[data-el="opener"]').focus(); for (let i = 0; i < 5; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
     await expect(page.locator('#actions')).toBeVisible(); expect((await told(page)).filter(e => e.value)).toEqual([]);

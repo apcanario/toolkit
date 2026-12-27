@@ -4,7 +4,7 @@ import { define, give, isControlled, send } from './core.js';
 import { hang, isOpen } from './hang.js';
 
 const WAIT = 500, LEAVE = 200, WARM = 400; // ms: the mouse rests this long, has this long for the way to the words, and the next control answers at once so long after one was read
-let now = null, next, end, warm = -Infinity, pressed = null; // now: { el, at, stop }
+let now = null, next, end, warm = -Infinity, pressed = null, hand = null; // now: { el, at, stop }. hand: the control that a pointer took last, until a key is pressed
 
 /** The tooltip of what the event is on, and its control. */
 function of(e, root) {
@@ -56,11 +56,12 @@ define('tooltip', {
       // the focus is on the control: the words are for the keyboard now
       if ((same(one) || inWords(e)) && !(now.at === root.activeElement && now.at.matches(':focus-visible'))) { clearTimeout(end); end = setTimeout(close, LEAVE); }
     },
-    // a task later: the focus can come back from a box that the browser is still closing, and then no other one may open
-    focusin(e, root) { const one = of(e, root); if (one && one.at === e.target && one.at.matches(':focus-visible')) { clearTimeout(next); next = setTimeout(() => { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
+    // not for a focus that a pointer gave: a text field counts as focus-visible then too. A task later: the focus can come back from a box that the browser is still closing, and then no other one may open
+    focusin(e, root) { const one = of(e, root); if (one && one.at === e.target && one.at !== hand && one.at.matches(':focus-visible')) { clearTimeout(next); next = setTimeout(() => { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
     focusout(e) { if (now?.at === e.target) close(); },
     // the control does its work: the words are out of the way, until a person comes again
-    pointerdown(e, root) { const one = of(e, root); clearTimeout(next); if (one) { pressed = one.at; if (same(one)) close(); } },
+    pointerdown(e, root) { const one = of(e, root); clearTimeout(next); hand = one?.at ?? null; if (one) { pressed = one.at; if (same(one)) close(); } },
+    keydown() { hand = null; },
     click(e, root) { const one = of(e, root); if (same(one)) close(); },
   },
 });
