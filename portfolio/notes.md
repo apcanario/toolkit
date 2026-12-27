@@ -551,8 +551,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.9: nothing here, and a table for work
 - **Changed:** `work-table`, a frame round `table` that loads, fails, is empty, and has a menu for each row; and `nothing-here`, words in the place of a thing that is not there. Drawn in rcl alone.
 - **Decision:** it is a table and no grid, so a screen reader reads it in its own way. Lost: arrows from cell to cell. The buttons of 500 rows are one stop of the Tab key and share one menu. Lost: 500 stops, as the pattern of the W3C has it, and 500 menus.
-- **Numbers:** 500 rows of 20 columns: the rows come in 0.2 s, a sort takes 0.2 s, the menu opens in 0.02 s; on a processor 4 times slower 1.0, 0.9 and 0.07 s (`docs/plans/ar-18/measure-9.mjs`). 12 tests of the behaviour, 42 planted faults in the library (`docs/plans/ar-18/faults-9.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
+- **Numbers:** 500 rows of 20 columns: the rows come in 0.2 s, a sort takes 0.2 s, the menu opens in 0.02 s; on a processor 4 times slower 1.0, 0.9 and 0.07 s (`docs/plans/ar-18/measure-9.mjs`). 15 tests of the behaviour, 50 planted faults in the library (`docs/plans/ar-18/faults-9.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the review found that the focus was lost when a row was drawn again under its open menu, or moved by the app. Before that: the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
 - **Picture:** `docs/plans/ar-18/phone-9.jpg`, `docs/plans/ar-18/table-9.jpg`
 
 ### AR-20: letters of rcl that one can read

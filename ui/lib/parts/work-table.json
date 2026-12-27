@@ -26,7 +26,7 @@
   },
   "takes": {
     "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none the rows are there from the start. An empty table with no wait is \"nothing here\", so a page that loads its rows comes with \"work\"",
-    "data-fixed": "optional: \"2\": the second column stays at its side too, where both and the buttons take at most 60 % of the width"
+    "data-fixed": "optional: \"2\": the second column stays at its side too, where both and the buttons take at most 60 % of the width. It is read when a size changes: write it in the markup"
   },
   "layout": "work-table.css, and table.css, waiting.css and hang.css with it. The box needs a height, as in `table`",
   "states": {
@@ -53,7 +53,7 @@
     "Enter, Space": "a head sorts, a button opens the menu of its row (native)",
     "Escape": "closes the menu; the focus is at the button of the row"
   },
-  "rule": "it is a table and no grid: a screen reader reads the cells in its own way, and hears each cell with its head. The pattern of the W3C gives each button in a table a stop of its own; with 500 rows that is 500, so the buttons are one group here. The focus is never lost: a row that goes gives it to the row in its place, a table that goes to what comes, a button that goes to the box",
+  "rule": "it is a table and no grid: a screen reader reads the cells in its own way, and hears each cell with its head. The pattern of the W3C gives each button in a table a stop of its own; with 500 rows that is 500, so the buttons are one group here. The focus of the rows is not lost: a row that is drawn again or moved keeps it, also with its menu open; a row that goes, is hidden or is off gives it to the row in its place; a table that goes gives it to what comes, a button that goes to the box",
   "sets": [
     "hidden on the table, none, again and whole",
     "data-bare, data-whole and data-two on the part",

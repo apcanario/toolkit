@@ -136,12 +136,12 @@ test('one tile in all looks: a tap on its name, the word of each look, and the w
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(FILE);
   for (const [name, word] of Object.entries(TILES)) {
-    await page.getByRole('button', { name: `${word} in all looks` }).click();
+    await page.getByRole('button', { name: `${word} in all looks`, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`part=${name}`));
     await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
     expect(await page.locator('.one').evaluateAll(all => all.filter(b => { const c = b.shadowRoot!.querySelector('[data-cell]')!, r = c.getBoundingClientRect(); return [...c.querySelectorAll('input, textarea, button, p')].some(e => { const q = e.getBoundingClientRect(); return !e.closest('table') && q.height && (q.bottom > r.bottom + 1 || q.right > r.right + 1); }); }).length), `${name}: out of its tile`).toBe(0);
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: `${word} in all looks` })).toBeFocused();
+    await expect(page.getByRole('button', { name: `${word} in all looks`, exact: true })).toBeFocused();
   }
 });
 

@@ -449,18 +449,18 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-void:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .d-work { --side: 12px; --row: color-mix(in srgb, var(--fg) 5%, var(--bg)); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); }
 .d-scroll { border-bottom: var(--hair) solid var(--fg); background: var(--bg); } .d-work[data-bare] > .d-scroll { border-bottom: 0; } .d-scroll:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.d-cells caption { padding: 0 0 10px; font: 400 var(--t-row)/1.3 var(--sans); }
-.d-cells :is(th, td) { height: var(--hit); padding: 0 var(--side); border-bottom: var(--hair) solid var(--line); background: var(--bg); font-weight: var(--w-text); } .d-cells tbody tr:last-child > * { border-bottom: 0; }
+.d-cells caption { padding: 0 0 10px; font: var(--w-text) var(--t-row)/1.3 var(--sans); }
+.d-cells :is(th, td) { height: var(--hit); padding: 0 var(--side); border-bottom: var(--hair) solid var(--line); background: var(--on, var(--bg)); font-weight: var(--w-text); } .d-cells tbody tr:last-child > * { border-bottom: 0; }
 .d-cells tbody th { min-width: min(18ch, 30cqi); padding-block: 4px; } .d-work[data-whole] .d-cells td[data-long] { min-width: min(26ch, 56cqi); padding-block: 8px; } .d-cells[data-el] tr > :first-child { padding-inline-start: 0; }
-.d-cells thead :is(th, td) { border-block: var(--hair) solid var(--fg); font: 400 var(--t-mono)/1.2 var(--mono); } .d-cells thead th:has(> button) { padding: 0; }
-.d-work:not([data-two]) .d-cells tr > :first-child, .d-work[data-two] .d-cells tr > :nth-child(2) { border-inline-end: var(--hair) solid var(--line); } .d-cells tr > [data-act] { padding: 0; border-inline-start: var(--hair) solid var(--line); }
+.d-cells thead :is(th, td) { border-block: var(--hair) solid var(--fg); font: var(--w-text) var(--t-mono)/1.2 var(--mono); } .d-cells thead th:has(> button) { padding: 0; }
+.d-work:not([data-two]) .d-cells tr > :first-child, .d-work[data-two] .d-cells tr > :nth-child(2) { border-inline-end: var(--hair) solid var(--line); } .d-cells tr > [data-act] { padding: 0; border-inline-start: var(--hair) solid var(--line); box-shadow: 1px 0 var(--on, var(--bg)); } .d-cells tr > [data-act]:dir(rtl) { box-shadow: -1px 0 var(--on, var(--bg)); } 
 .d-cells thead button { display: flex; align-items: center; gap: 7px; width: 100%; min-width: var(--hit); min-height: var(--hit); padding: 0 var(--side); color: inherit; font: inherit; text-align: start; white-space: nowrap; } .d-cells thead tr > :first-child > button { padding-inline-start: 6px; margin-inline-start: -6px; } .d-cells thead [data-number] > button { flex-direction: row-reverse; }
 .d-cells thead button::after { content: ""; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .6; } .d-cells thead [aria-sort] > button::after { width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 1; } .d-cells thead [aria-sort="descending"] > button::after { rotate: 180deg; }
 .d-cells thead [aria-sort] > button { text-decoration: underline var(--hair); text-underline-offset: 6px; }
 .d-cells td > button { position: relative; display: block; width: var(--hit); height: var(--hit); color: inherit; }
 .d-cells td > button::before { content: ""; position: absolute; left: calc(50% - 8px); top: calc(50% - 2px); width: 16px; height: 4px; background: linear-gradient(currentColor, currentColor) 0 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 50% 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / 4px 4px no-repeat; }
-@media (hover: hover) { .d-cells tbody tr:hover > * { background: var(--row); } .d-cells thead button:hover:not(:active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 6px; } .d-cells td > button:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
-.d-cells tbody tr:has(> [data-act] > [aria-expanded="true"]) > * { background: var(--row); }
+@media (hover: hover) { .d-cells tbody tr:hover > * { --on: var(--row); } .d-cells thead button:hover:not(:active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 6px; } .d-cells td > button:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
+.d-cells tbody tr:has(> [data-act] > [aria-expanded="true"]) > * { --on: var(--row); }
 .d-cells thead button:active, .d-cells td > button:active, .d-cells td > button[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-cells button:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
 .d-seek > .d-work { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); max-height: 100%; min-height: 0; } .d-seek:has(> .d-work) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
 .d-under-it { gap: 0 16px; min-height: var(--hit); padding-top: 4px; } .d-under-it > .d-whole { margin-inline: auto -12px; } .d-again { text-decoration: underline var(--hair); text-underline-offset: 5px; }
@@ -999,8 +999,8 @@ const $work_table = (() => {
 // Work table: a frame round the part `table`, for many rows that a person works with. On its way, there, nothing here, failed; two columns that stay; long words cut and whole; one menu for all rows.
 // The table is that of table.js: its names, its order, its layout. The words of the wait are those of waiting.js, and the menu that of menu.js. The library makes no node: 500 rows have 500 buttons and one menu.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/table/ and grid/. It is a table and no grid: the rule and why: parts/work-table.json.
-const { all, define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } = $core;
-const { isOpen } = $hang;
+const { define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } = $core;
+const { hang, hide, isOpen, show: hold } = $hang;
 const { openMenu } = $menu;
 const { hideIt, isOf } = $said;
 
@@ -1010,29 +1010,45 @@ const valueOf = one => one.getAttribute('value') ?? one.dataset.value ?? one.tex
 const put = (one, name, on) => { if (one.hasAttribute(name) !== on) one.toggleAttribute(name, on); };
 const rowsOf = el => [...named(el, 'grid')?.tBodies ?? []].flatMap(body => [...body.rows]).filter(row => !row.hidden);
 const actsOf = el => rowsOf(el).map(row => row.querySelector(ACT)).filter(act => act && !act.disabled);
-/** Of each part: the button of a row that the Tab key stops at, its place in the rows, whether it has the focus, and the one that the menu hangs on. */
-const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(el, { stop: null, at: 0, held: false, of: null, shut: null }); return worlds.get(el); };
+/** Of each part: the button of a row that the Tab key stops at, its place in the rows, the one that the menu hangs on, and the one that a press has closed the menu of. */
+const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(el, { stop: null, at: 0, of: null, shut: null }); return worlds.get(el); };
+/** The part whose rows have the focus, on a button or in their menu. There is one focus, so there is one. */
+let holder = null;
+const nowhere = root => { const at = root.activeElement, out = document.activeElement; return (!at || at === document.body) && (root.nodeType === 9 || !out || out === document.body); };
 
 /** One stop of the Tab key for all rows. Its row is gone: the row with the same value, for the app drew it again, or the one that has its place now. */
-function rove(el, to) {
+function rove(el) {
   const w = worldOf(el), acts = actsOf(el), menu = menuOf(el), old = w.stop, same = old && !acts.includes(old) && acts.find(act => valueOf(act) === valueOf(old));
-  w.stop = to ?? (acts.includes(old) ? old : same || acts[Math.min(w.at, acts.length - 1)]) ?? null;
+  w.stop = (acts.includes(old) ? old : same || acts[Math.min(w.at, acts.length - 1)]) ?? null;
   w.at = Math.max(0, acts.indexOf(w.stop));
   for (const act of acts) { set(act, 'tabindex', act === w.stop ? 0 : -1); if (menu) give(act, 'aria-haspopup', 'menu'); }
+  return acts;
+}
+/** The menu is of this button now. */
+function own(el, menu, act, root) { worldOf(el).of = act; set(menu, 'aria-labelledby', idOf(act, root)); }
+/** The button of an open menu went: the menu goes to the one with the same value, or closes. */
+function follow(el, acts, root) {
+  const menu = menuOf(el), { of } = worldOf(el);
+  if (!menu || !of || acts.includes(of) || !isOpen(menu)) return;
+  const now = acts.find(act => valueOf(act) === valueOf(of));
+  if (!now) return hide(menu);
+  own(el, menu, now, root); set(now, 'aria-expanded', true);
+  hold(menu, now); hang(menu, now);
 }
 /** What shows for the state of now, and the focus of what went. */
 function show(el, root) {
-  const box = named(el, 'table'), none = named(el, 'none'), again = named(el, 'again'), wait = el.querySelector('[data-part="waiting"]'), whole = named(el, 'whole'), is = isOf(el), bare = !rowsOf(el).length, empty = bare && !['work', 'failed'].includes(is), w = worldOf(el), at = root.activeElement, held = at && el.contains(at);
-  const lost = w.held && !w.stop?.isConnected && (!at || at === document.body);
+  const box = named(el, 'table'), none = named(el, 'none'), again = named(el, 'again'), wait = el.querySelector('[data-part="waiting"]'), whole = named(el, 'whole'), is = isOf(el), bare = !rowsOf(el).length, empty = bare && !['work', 'failed'].includes(is), at = root.activeElement, mine = holder === el, held = at && el.contains(at);
   put(el, 'data-bare', bare);
   // the table with its heads goes too: nobody goes through the names of 20 columns to hear that there is nothing in them
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== 'failed'); hideIt(whole, bare);
   if (whole) { give(whole, 'aria-pressed', false); put(el, 'data-whole', whole.getAttribute('aria-pressed') === 'true'); }
   if (wait) { give(wait, 'data-region', idOf(named(el, 'grid'), root)); if (is) set(wait, 'data-is', is); else wait.removeAttribute('data-is'); }
-  rove(el);
+  const acts = rove(el), { stop } = worldOf(el);
+  follow(el, acts, root);
+  // the button that had the focus is gone, off or in another place, and nobody took the focus since
+  const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menuOf(el)?.contains(at) && !isSeen(at));
   if (!lost && !(held && !isSeen(at))) return;
-  w.held = false;
-  if (lost && w.stop) return w.stop.focus();
+  if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
 
@@ -1040,11 +1056,11 @@ const seen = new WeakSet(), waits = new Set();
 let sizes, frame = 0;
 /** How wide the first column is, and how much stays: a second column stays only where the rest has room, and nothing that has the focus lies under what stays. */
 function measure(el) {
-  const box = named(el, 'table'), grid = named(el, 'grid'), heads = grid?.tHead?.rows[0]?.cells, own = (name, px) => { const v = `${px}px`; if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v); };
+  const box = named(el, 'table'), grid = named(el, 'grid'), heads = grid?.tHead?.rows[0]?.cells, tell = (name, px) => { const v = `${px}px`; if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v); };
   if (!heads?.length || !box.clientWidth) return;
   const wide = one => one?.getBoundingClientRect().width ?? 0, first = wide(heads[0]), second = el.dataset.fixed === '2' ? wide(heads[1]) : 0, end = wide([...heads].find(th => th.hasAttribute('data-act'))), high = grid.tHead.offsetHeight, two = second > 0 && first + second + end <= box.clientWidth * MOST;
   put(el, 'data-two', two);
-  own('--held-first', first); own('--held-start', first + (two ? second : 0)); own('--held-end', end); own('--held-top', high);
+  tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high);
 }
 function watch(el) {
   // in the next frame: a new size inside this answer would be a second one, and the browser says so as an error
@@ -1064,26 +1080,27 @@ define(PART, {
   on: {
     focusin(e) {
       const el = partOf(e, PART), act = e.target.closest?.(ACT);
+      holder = el && (act || menuOf(el)?.contains(e.target)) ? el : null;
       if (!el) return;
-      const w = worldOf(el);
-      w.held = !!act;
       // a browser leaves what is in view in part where it is, half under a column that stays. Only by key: under a mouse that presses nothing moves
       if (e.target.closest('table') && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const w = worldOf(el);
       if (act && act !== w.stop && !isControlled(el)) { if (w.stop) set(w.stop, 'tabindex', -1); set(act, 'tabindex', 0); w.stop = act; w.at = actsOf(el).indexOf(act); }
     },
-    // the focus goes away: a row that the app takes out later does not call it back. One that goes with its row is still held
-    focusout(e) { const el = partOf(e, PART), act = e.target.closest?.(ACT); if (el && act) queueMicrotask(() => { const at = act.getRootNode().activeElement; if (act.isConnected && !(el.contains(at) && at.matches(ACT))) worldOf(el).held = false; }); },
+    // the focus goes nowhere: a person let go, or the app took the row. The rows are looked at in this task, so in the next one it was a person, and a row that goes later does not call the focus back
+    focusout(e, root) { if (!e.relatedTarget && partOf(e, PART) === holder) setTimeout(() => { if (nowhere(root)) holder = null; }); },
     pointerdown(e) { const el = partOf(e, PART), menu = el && menuOf(el), act = e.target.closest?.(ACT); if (el) worldOf(el).shut = act && menu && isOpen(menu) && worldOf(el).of === act ? act : null; },
     click(e, root) {
       const el = partOf(e, PART), act = e.target.closest?.(ACT), whole = e.target.closest?.('[data-el="whole"]');
       if (!el || e.defaultPrevented) return;
       if (whole && !isOff(whole)) { const on = whole.getAttribute('aria-pressed') !== 'true'; if (send(el, { whole: on })) set(whole, 'aria-pressed', on); }
-      const menu = act && menuOf(el), w = worldOf(el);
-      if (!menu || isOff(act)) return;
-      // the press on the button of an open menu has closed it already
-      if (w.shut === act) { w.shut = null; return; }
-      w.of = act;
-      set(menu, 'aria-labelledby', idOf(act, root));
+      const menu = act && menuOf(el), w = worldOf(el), closed = w.shut === act && e.detail > 0;
+      w.shut = null;
+      // the press of a mouse or a finger on the button of an open menu has closed it already
+      if (!menu || isOff(act) || closed) return;
+      // a press with no pointer, as of a screen reader: nothing has closed it
+      if (isOpen(menu)) { const same = w.of === act; hide(menu); if (same) return; }
+      own(el, menu, act, root);
       openMenu(menu, act);
     },
     // up and down the rows. The menu opens with Enter or Space, as each button does

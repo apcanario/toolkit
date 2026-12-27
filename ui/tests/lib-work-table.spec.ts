@@ -69,7 +69,28 @@ test('the focus is never lost: a row goes, all go, the table goes, a button goes
   await is(page, 'failed'); expect(await has(page)).toBe('box'); await page.getByRole('button', { name: 'Load again' }).focus(); await is(page, 'work'); expect(await has(page)).toBe('box');
   await is(page, 'done'); expect(await has(page)).toBe('none');
   // a person who went on is not called back
-  await is(page, '', lines(3)); await page.locator('[value="1"]').focus(); await page.locator('#after').focus(); await page.evaluate(() => (document.activeElement as HTMLElement).blur()); await drop(1); expect(await has(page)).toBe('');
+  await is(page, '', lines(3)); await page.locator('[value="1"]').focus(); await page.evaluate(() => (document.activeElement as HTMLElement).blur()); await drawn(page); await drop(1); expect(await has(page)).toBe('');
+});
+test('the focus stays with the row that the app draws again, moves, hides or turns off, also with its menu open', async ({ page }) => {
+  await open(page, table(lines(5)), { css: CSS }); const run = async (f: string) => { await page.evaluate(`{ const one = window.one, act = n => one('[value="' + n + '"]'), rows = one('#rows'); ${f} }`); await drawnAfter(page, 60); }, menu = page.locator('#menu');
+  // the menu is open, and all rows are drawn again: it hangs on the new button, and says the row
+  await page.locator('[value="3"]').click(); await page.keyboard.press('ArrowDown'); await run(`rows.innerHTML = '${lines(5)}';`); await expect(menu).toBeVisible(); expect(await has(page)).toBe('Void'); await expect(page.locator('[value="3"]')).toHaveAttribute('aria-expanded', 'true'); await expect(page.getByRole('menu', { name: 'Actions for 3' })).toBeVisible();
+  await told(page); await page.keyboard.press('Enter'); expect((await told(page)).filter(e => e.of === 'work').map(e => [e.row, e.value])).toEqual([['3', 'void']]); expect(await has(page)).toBe('Actions for 3');
+  // its row goes: the menu closes, and the row in its place has the focus
+  await page.keyboard.press('Enter'); await run("act(3).closest('tr').remove();"); await expect(menu).toBeHidden(); expect(await has(page)).toBe('Actions for 4');
+  await run("rows.prepend(act(4).closest('tr'));"); expect(await has(page), 'a new order').toBe('Actions for 4');
+  await run('act(4).disabled = true;'); expect(await has(page), 'turned off').toBe('Actions for 1'); await run("act(1).closest('tr').hidden = true;"); expect(await has(page), 'hidden').toBe('Actions for 2');
+  // the app has given the focus to another place in the same moment: it stays there
+  await run("act(2).closest('tr').remove(); document.getElementById('after').focus();"); expect(await has(page)).toBe('after');
+});
+test('in a shadow root: a row goes, and the app gives the focus to a place outside: it stays there', async ({ page }) => {
+  await open(page, table(lines(3)), { css: CSS, shadow: true }); await page.locator('[value="2"]').focus(); await page.evaluate(() => { const out = document.createElement('button'); out.id = 'out'; document.body.append(out); (window as any).one('[value="2"]').closest('tr').remove(); out.focus(); }); await drawnAfter(page, 60); expect(await page.evaluate(() => document.activeElement!.id)).toBe('out');
+});
+test('a press that is not a mouse’s: the open menu closes at its button, and goes to another one; a press that ends elsewhere takes no key away', async ({ page }) => {
+  await open(page, table(lines(6)), { css: CSS }); const click = (n: number) => page.evaluate(n => (window as any).one(`[value="${n}"]`).click(), n), menu = page.locator('#menu');
+  await click(2); await expect(menu).toBeVisible(); await click(2); await expect(menu).toBeHidden(); await click(2); await click(5); await expect(page.getByRole('menu', { name: 'Actions for 5' })).toBeVisible(); await drawn(page);
+  expect(await page.locator('[aria-expanded="true"]').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value))).toEqual(['5']); const [a, b] = [await page.locator('[value="5"]').boundingBox(), await menu.boundingBox()]; expect(Math.abs(b!.y - a!.y - a!.height)).toBeLessThan(6);
+  await page.locator('[value="5"]').hover(); await page.mouse.down(); await page.mouse.move(5, 5); await page.mouse.up(); await expect(menu).toBeHidden(); await page.locator('[value="5"]').focus(); await page.keyboard.press('Enter'); await expect(menu).toBeVisible();
 });
 test('long words are cut, and one button shows all of them whole; a name and a number are never cut', async ({ page }) => {
   await open(page, table(lines(3).replace('Customer 1', 'The kitchens and the gardens of the old mill')), { css: CSS }); await page.setViewportSize({ width: 390, height: 700 }); await drawn(page);
