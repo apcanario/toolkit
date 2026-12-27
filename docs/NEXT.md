@@ -4,6 +4,7 @@
 - **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
 - **A new part of rcl** takes `--t-mono`, `--t-text`, `--t-row` or `--t-read`, with `--w-text`, and no size of its own. The text of `card` and `tabs`, a hint and some titles still say 14 to 17 px themselves: `ui/tests/board-rcl.spec.ts` is red under 14 px.
 - **An app that took rcl by copy** keeps the old letters until it takes the files again, and its own rules may need room.
+- **Backlog, older than this step: `ui/tests/lib-side-nav.spec.ts:34` is red now and then,** on `main` too (31e746f2, job "board 4/4"). It measures the box of a group as soon as it is seen, and `hang.js` gives it its place one frame later. To do: the test waits for `data-hangs` on the box before it measures.
 - Open: the grey of the quiet words (`--mut`) is as before, 4.58:1 by day. Only size and weight were asked for.
 - Open: the older pictures of rcl (`docs/plans/ar-18/`, `docs/plans/s15/`) show the letters of before.
 - Not seen: a real Safari, Firefox, a real phone.
@@ -16,7 +17,7 @@
 - Open: a finger sees no words in the rail. An app for a tablet begins in full, or has pictures that people know.
 - Open, for all of rcl: with the forced colours of Windows a red point and a soft ground are not drawn, so the current page has no mark for the eye. Only `progress` and `waiting` look at `forced-colors`.
 - Open: the steps in the middle fold in one go. A step that is cut can be read whole in the heading of the page alone.
-- Open: the front check does not look at the button of the folded steps in the dense size: in its tile all steps fit then.
+- The front check looks at the button of the folded steps in the dense size too, since AR-20: with the larger letters it is there.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Progress bar, and waiting (2026-12-27, step AR-18.8):** the parts `progress` and `waiting`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
