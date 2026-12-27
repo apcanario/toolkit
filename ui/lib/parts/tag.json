@@ -1,0 +1,26 @@
+{
+  "part": "tag",
+  "group": "lists",
+  "source": "The line \"Tag and chip\" of docs/plans/ar-17/README.md: the key Delete is of Material 3, the focus after it of Atlassian. No app has it yet",
+  "elements": {
+    "tag": "any element; it is the part. It can stand alone, or in a set. data-value: what it is for the app; with none it is its words",
+    "words": "its words",
+    "remove": "optional: a native button in it that takes it away, with aria-label: \"Remove\". With none the tag only says something, and takes no focus",
+    "tags": "optional: what holds a set of them, as a ul, with a name (aria-label)"
+  },
+  "states": {
+    "rest": "", "only words": "with no button", "can go": "with the button", "hover": "remove:hover", "focus": "remove:focus-visible", "pressed": "remove:active", "disabled": "remove:disabled, remove[aria-disabled=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "tag": "left to right. What does not fit goes on in the next line" },
+  "events": { "partchange": "{value, on: false, item}, before the tag goes. preventDefault() keeps it" },
+  "keys": {
+    "Enter, Space": "native: on the button of a tag, takes it away",
+    "Delete, Backspace": "the same; on a Mac the key with the word Delete is the second one",
+    "Tab": "native: each tag that can go is a stop, one with words only is none"
+  },
+  "rule": "after a tag is gone the focus is on the button of the next one, or of the one before; with none left on the set, which has a name. A tag that a mouse takes away in a browser that gives a button no focus moves no focus",
+  "sets": ["aria-labelledby on the button: its own name and the words of its tag, so it is heard as \"Remove Late\"", "tabindex -1 on the set, when no tag is left"],
+  "controlled": "the app takes the tag out in its answer to partchange; when it does so at once, the library still moves the focus. The name of the button is the app's",
+  "front_draws": ["the tag, so that it is told from a button: only its cross is one", "the cross, and each state above in each mode", "the room between two tags, and long words in more than one line", "a hit area of 44 by 44 px or more for the cross, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a tag", "writes a word", "cuts the words", "keeps what was taken away: the app has its value"]
+}
