@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.5: the menu at the side, and breadcrumbs (no version)
-AR-18.5 · 2026-12-27 · 18:07 to 18:41 UTC · 33 min
+AR-18.5 · 2026-12-27 · 18:07 to 18:49 UTC · 41 min
 - **`side-nav`, the main menu at the side:** in full, folded to a rail of pictures, or over the page where the window is narrow; one element in all three. In the rail a group opens as a box beside it, and the words of a row are its tooltip. A closed group says that it holds the current page. The app hears the change and keeps the rail.
 - **`breadcrumbs`, the way back up:** one line that never becomes two. With no room the steps in the middle fold into one button; then the last step is cut first.
 - **Other than the plan of AR-17:** it wanted the rail as a third state of `drawer`. It is a part of its own; the reasons are in `docs/plans/ar-18/README.md`.
