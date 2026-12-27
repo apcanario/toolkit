@@ -69,6 +69,7 @@ export const FAULTS = [
   { name: "the current page goes to nothing", file: "breadcrumbs.css", from: "min-width: 4em;", to: "", test: "folded and still no room, in" },
   { name: "a long first step pushes the others out", file: "breadcrumbs.css", from: "max-width: 40%;", to: "", test: "folded and still no room, in" },
   { name: "the button of the steps is pressed together", file: "breadcrumbs.css", from: ", :has(> [data-el=\"open\"]:not([data-away]))", to: "", test: "folded and still no room, in" },
+  { name: "the last step is cut while it asks for room", file: "breadcrumbs.css", from: "[data-asks][data-asks][data-asks]", to: "[data-asks]", test: "at each width" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

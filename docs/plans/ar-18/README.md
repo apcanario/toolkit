@@ -243,6 +243,6 @@ To press: `side-crumbs.html`, one file (`build-5.py`). An invented invoice progr
 ```
 cd ui && npx playwright test lib-side-nav lib-breadcrumbs  # what the parts do
 cd ui && npx playwright test front-check -g desk           # planted faults of a look
-node docs/plans/ar-18/faults-5.mjs                         # 60 planted faults of the library, each is found
+node docs/plans/ar-18/faults-5.mjs                         # 61 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

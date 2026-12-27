@@ -12,6 +12,6 @@
 [data-part="breadcrumbs"][data-cut] [data-el="path"] > :first-child:not(:last-child) { max-width: 40%; }
 :where([data-part="breadcrumbs"][data-row] [data-el="path"] [data-el="step"]) > :is([data-el="link"], [data-el="here"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where([data-part="breadcrumbs"][data-row] [data-el="open"]) { flex: none; }
-/* while the library asks how much room the whole words need */
-[data-part="breadcrumbs"][data-asks] [data-el="path"] :is([data-el="step"], [data-el="link"], [data-el="here"], [data-el="fold"]) { flex: none; min-width: max-content; }
+/* while the library asks how much room the whole words need. Named three times: it must win over each rule above, or a step is cut and nothing folds */
+[data-part="breadcrumbs"][data-asks][data-asks][data-asks] [data-el="path"] :is([data-el="step"], [data-el="link"], [data-el="here"], [data-el="fold"]) { flex: none; min-width: max-content; }
 [data-part="breadcrumbs"] [data-away], [data-part="breadcrumbs"] [data-el="fold"][popover]:not(:popover-open) { display: none !important; }

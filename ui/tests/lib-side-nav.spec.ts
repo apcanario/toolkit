@@ -102,3 +102,15 @@ test('axe finds nothing: in full, as a rail with a box, a tooltip, and over the 
   await open(page, NAV, { css: CSS }); await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(1); expect(await faults()).toEqual([]); await page.locator('#r').click(); expect(await faults()).toEqual([]); await page.locator('#h-Customers').click(); expect(await faults(), 'the box').toEqual([]); await page.keyboard.press('Escape'); await page.keyboard.press('Shift+Tab'); await expect(page.locator('[role="tooltip"]:popover-open')).toHaveCount(1); expect(await faults(), 'the tooltip').toEqual([]); await wide(page, 390); await page.locator('#o').click(); expect(await faults(), 'over the page').toEqual([]);
   await wide(page, 1440); await open(page, `${bare('side-nav')}<main><h1>Page</h1></main>`); expect(await faults()).toEqual([]); expect(await page.locator('#menu').evaluate(e => e.outerHTML)).toBe(await page.evaluate(html => { const t = document.createElement('template'); t.innerHTML = html; return (t.content.firstElementChild as HTMLElement).outerHTML; }, bare('side-nav')));
 });
+test('rcl: in the rail the point of the current page and the arrow of its group do not touch, for a finger and dense, open and closed, light and dark, in both directions', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 600 });
+  for (const size of ['finger', 'dense']) for (const mode of ['light', 'dark']) for (const dir of ['ltr', 'rtl']) {
+    await page.goto(new URL(`../../docs/plans/ar-18/side-crumbs.html?size=${size}&mode=${mode}&dir=${dir}&rail=1`, import.meta.url).href); const head = page.locator('#menu [data-el="head"][aria-current="true"]'); await expect(head).toBeVisible();
+    for (const open of [false, true]) {
+      if (open) await head.click(); await expect(head).toHaveAttribute('aria-expanded', String(open)); await drawn(page);
+      // from its foot to its top: an arrow that is turned by a quarter is as high as it was wide
+      const gap = await head.evaluate(e => { const at = (which: string) => { const s = getComputedStyle(e, which), [w, h, t] = [s.width, s.height, s.top].map(parseFloat), high = s.rotate === 'none' ? h : w; return { top: t + h / 2 - high / 2, foot: t + h / 2 + high / 2 }; }; return at('::after').top - at('::before').foot; });
+      expect(gap, `${size}, ${mode}, ${dir}, ${open ? 'open' : 'closed'}`).toBeGreaterThanOrEqual(2);
+    }
+  }
+});

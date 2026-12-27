@@ -52,6 +52,11 @@ test('folded and still no room, in a look that takes all least widths away: the 
   }
   await wide(page, 1440); await expect(page.locator('#way')).not.toHaveAttribute('data-cut'); expect((await line(page)).cut).toEqual([]);
 });
+test('at each width from 320 to 900 px a step is cut only when the middle is folded', async ({ page }) => {
+  await open(page, WAY, { css: CSS }); const bad: number[] = [], folds = new Set<boolean>();
+  for (let px = 320; px <= 900; px += 20) { await wide(page, px); const folded = await page.locator('#mid').evaluate(e => e.hasAttribute('popover')), now = await line(page); folds.add(folded); expect(now, `${px} px`).toMatchObject({ lines: 1, out: false }); if (now.cut.length && !folded) bad.push(px); }
+  expect(bad).toEqual([]); expect(folds.size, 'it saw both').toBe(2);
+});
 test('with no button nothing folds; data-controlled: the library writes nothing; the bare markup stays as it is', async ({ page }) => {
   await open(page, WAY.replace('popovertarget="mid"', ''), { css: CSS }); await wide(page, 390); expect((await line(page)).out).toBe(false); expect(await page.locator('#way [popover]').count()).toBe(0);
   await open(page, WAY.replace('id="way"', 'id="way" data-controlled'), { css: CSS }); const was = await page.locator('#way').evaluate(e => e.outerHTML); await wide(page, 1440); await wide(page, 390); expect(await page.locator('#way').evaluate(e => e.outerHTML)).toBe(was);
