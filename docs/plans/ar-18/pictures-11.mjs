@@ -34,7 +34,7 @@ const at = (wide, high, shows, ask, more) => ({ wide, high, shows, ask, ...more 
 await Promise.all([
   sheet('phone-11', 800, [['At 390 px: the bar, the table, one invoice', at(390, 1130, ALL)], ['The filters', at(390, 560, `${ALL} box`, '', { open: 'Filters', part: '#list' })], ['Nothing is like this', at(390, 1000, 'bar filters all more none facts', 'q=zz', { part: '#list' })], ['At 1440 px', at(1440, 900, WIDE), true]], 'finger', 1),
   sheet('desktop-11', 1500, [['At 1440 px', at(1440, 900, WIDE), true], ['At 1024 px', at(1024, 900, WIDE), true]], 'finger', 1),
-  sheet('dense-11', 1500, [['Dense, at 1440 px', at(1440, 760, WIDE), true], ['Dense, at 1024 px', at(1024, 760, WIDE)], ['Dense, at 390 px, the names at the side', at(390, 1000, ALL, 'names=side')]], 'dense', 1),
+  sheet('dense-11', 1500, [['Dense, at 1440 px, the names at the side', at(1440, 760, WIDE, 'names=side&open=1229'), true], ['Dense, at 1440 px', at(1440, 760, WIDE), true], ['Dense, at 1024 px', at(1024, 760, WIDE)], ['Dense, at 390 px, the names at the side', at(390, 1000, ALL, 'names=side')]], 'dense', 1),
   sheet('before-after-11', 1500, [['Before: search and row, at 390 px', at(390, 1130, 'rows', 'old=1')], ['After, at 390 px', at(390, 1130, ALL)], ['Before, at 1024 px', at(1024, 900, 'rows', 'old=1')], ['After, at 1024 px', at(1024, 900, WIDE)]], 'finger', 2),
 ]);
 await browser.close();

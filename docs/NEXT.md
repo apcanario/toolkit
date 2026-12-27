@@ -4,7 +4,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-11.jpg` and `desktop-11.jpg`, and the merge, after AR-18.6, 18.9, 18.7 and 18.10.
 - **AR-18.10 (tick rows, act on many)** puts its bar into `instead` of `table-bar`: with `hidden` in the markup, and no higher than the search and the tools. Taking `hidden` away is all that it does; the focus is moved only when it stood in what goes.
 - **The example page of the last slice** can begin from `docs/plans/ar-18/table-facts.html`. The facts there stand under the table; in the panel of AR-18.7 they have as many columns as the panel has room for.
-- Backlog: many filters on a phone take many lines. A "+3" that opens the rest is not made.
+- Backlog: filters on a phone take more lines, from the second one. A "+3" that opens the rest is not made.
 - Backlog, older than this step: `python3 docs/plans/ds-2/build.py` stops, because it asks the look esc for a part that it does not draw yet.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 

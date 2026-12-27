@@ -70,9 +70,7 @@
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "it filters nothing",
-    "many filters take more lines, and the table goes down: from about four on a phone. There is no \"+3\"",
-    "on a phone the first filter can take a line of its own, when the number of rows is long",
-    "an app that draws all its filters again after each press loses the focus: it keeps those that stay",
+    "filters with no room take more lines, and the table goes down: on a phone from the second one. There is no \"+3\"",
     "the actions for ticked rows are not in it, only their place",
     "no person has tested it with a screen reader"
   ],

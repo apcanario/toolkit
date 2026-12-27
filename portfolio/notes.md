@@ -558,8 +558,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.11: a bar over a table, and the facts of a record
 - **Changed:** `table-bar`, the search, the tools, the number of rows and the filters that are on in one bar; and `record-facts`, one record as names with values. Drawn in rcl alone.
 - **Decision:** the filters that are on stand as words under the search. Lost: a number on the button "Filters", which takes less room and does not say which. The actions for ticked rows get the place of the search and the tools. Lost: a line of their own, which moves the table under the hand.
-- **Numbers:** 12 tests of the behaviour (`ui/tests/lib-table-bar.spec.ts`), 35 planted faults in the library (`docs/plans/ar-18/faults-11.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** a test found that the bar took the number of the ticked rows for its own. The documentation could not say how to take a part that has a layout and no code: this is the first one.
+- **Numbers:** 14 tests of the behaviour (`ui/tests/lib-table-bar.spec.ts`), 41 planted faults in the library (`docs/plans/ar-18/faults-11.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** a fresh reviewer found that "Take all away" took the tags of another list in the bar too, that the focus was lost when the app took a filter away later, and that with the names at the side a long value stood under no column. A test found that the bar took the number of the ticked rows for its own. The documentation could not say how to take a part that has a layout and no code: this is the first one.
 - **Picture:** `docs/plans/ar-18/phone-11.jpg`, `docs/plans/ar-18/desktop-11.jpg`
 
 ### AR-20: letters of rcl that one can read

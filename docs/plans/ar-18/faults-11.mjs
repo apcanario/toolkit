@@ -42,8 +42,14 @@ export const FAULTS = [
   { name: "a wide fact is narrow", file: "record-facts.css", from: "{ grid-column: 1 / -1; }", to: "{ }", test: "as many columns" },
   { name: "a long value stands out", file: "record-facts.css", from: " overflow-wrap: anywhere;", to: "", test: "as many columns" },
   { name: "the browser moves the values in", file: "record-facts.css", from: "min-width: 0; margin: 0;", to: "min-width: 0;", test: "as many columns" },
-  { name: "the names at the side: too many columns", file: "record-facts.css", from: "max(18em, 30%)", to: "18em", test: "at the side" },
-  { name: "the names stay over the values", file: "record-facts.css", from: "{ display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; }", to: "{ }", test: "at the side" },
+  { name: "the names at the side: too many columns", file: "record-facts.css", from: "max(7em, 11%)", to: "4em", test: "at the side" },
+  { name: "the names stay over the values", file: "record-facts.css", from: "grid-column: span 2; display: grid;", to: "grid-column: span 2;", test: "at the side" },
+  { name: "the tags of another list go too", file: "table-bar.js", from: "all(tags, '[data-part=\"tag\"]')", to: "all(el, '[data-part=\"tag\"]')", test: "another list" },
+  { name: "a filter that the app takes out loses the focus", file: "table-bar.js", from: "!held.tag.isConnected && nowhere(root)", to: "false", test: "takes a filter away itself" },
+  { name: "drawn again: the place and not the filter", file: "table-bar.js", from: "left.find(tag => valueOf(tag) === value) ??", to: "", test: "takes a filter away itself" },
+  { name: "a person who let go is called back", file: "table-bar.js", from: "if (held?.tag.isConnected && nowhere(root)) held = null;", to: "", test: "takes a filter away itself" },
+  { name: "the focus is taken from the app", file: "table-bar.js", from: "!held.tag.isConnected && nowhere(root)", to: "!held.tag.isConnected", test: "takes a filter away itself" },
+  { name: "the value of a wide fact stands beside the others", file: "record-facts.css", from: "{ grid-column: 2 / -1; }", to: "{ grid-column: 3 / -1; }", test: "at the side" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -160,7 +160,7 @@ test('the button that empties the search is over the input, also while the input
   await page.locator('#grid [data-item="text-field"]').evaluate(e => e.scrollIntoView());
   for (const look of LOOKS) {
     await theme(page, look).evaluate((e: HTMLElement) => e.click());
-    const search = page.locator('#grid [data-board-plain] [data-part="search"]'), input = search.locator('[data-el="input"]');
+    const search = page.locator('#grid [data-item="search"] [data-part="search"]'), input = search.locator('[data-el="input"]');
     await input.fill('rain');
     await expect(input).toBeFocused();
     // the click waits for two frames, and in WebKit with no graphics card one alone came after 4 s: the 3 s are for a button that something covers
@@ -198,7 +198,7 @@ test('esc by day on a dark device: the group comes in its light and does not fad
 
 test('the search counts what it finds', async ({ page }) => {
   await page.goto(FILE);
-  const search = page.locator('#grid [data-board-plain] [data-part="search"]'), input = search.locator('[data-el="input"]'), found = search.locator('[data-el="found"]');
+  const search = page.locator('#grid [data-item="search"] [data-part="search"]'), input = search.locator('[data-el="input"]'), found = search.locator('[data-el="found"]');
   await expect(found).toHaveText('2 of 14 recordings');
   for (const [words, said] of [['Choir', '2 of 14 recordings'], ['take', '2 of 14 recordings'], ['the', '5 of 14 recordings'], ['zz', '0 of 14 recordings'], ['', '14 recordings'], ['rain', '2 of 14 recordings']]) { await input.fill(words); await expect(found, words).toHaveText(said); }
   await search.locator('[data-el="clear"]').click();

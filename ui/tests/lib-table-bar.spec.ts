@@ -77,6 +77,19 @@ test('a bar with no tools, with no search, with neither: what is there has the w
   await open(page, bar({ instead: true }), { css: CSS }); await run(page, "one('[data-part=\"toolbar\"]').remove();"); const high = (await page.locator('[data-el="upper"]').boundingBox())!, find = (await page.locator('[data-part="search"]').boundingBox())!; expect([find.width, find.height]).toEqual([high.width, high.height]);
   await run(page, "one('#instead').hidden = false; one('[data-part=\"search\"]').remove(); one('[data-el=\"count\"]:not(#instead *)').remove();"); await page.locator('#away').focus(); await run(page, "one('#instead').hidden = true;"); expect(await has(page), 'no count: the set').toBe('tags');
 });
+test('tags of another list in the bar are no filters of it: they stay, and are not counted', async ({ page }) => {
+  await open(page, bar({ instead: true }), { css: CSS }); await run(page, `one('#instead').insertAdjacentHTML('beforeend', '<ul data-el="tags">${tag('x')}${tag('y')}</ul>');`); await all(page).click(); await drawn(page);
+  expect(await told(page)).toEqual([{ of: 'table-bar', clear: true, values: ['late', 'porto'] }]); await expect(page.locator('#instead [data-part="tag"]')).toHaveCount(2); await expect(all(page)).toBeHidden();
+});
+test('the app takes a filter away itself, later, or draws all of them again: the focus is at the filter in its place, then at the count', async ({ page }) => {
+  await open(page, bar(), { css: CSS }); await run(page, `window.no = () => true; one('ul').innerHTML = '${tag('a')}${tag('b')}${tag('c')}';`); const go = (f: string) => run(page, f);
+  await page.locator('[data-value="b"] button').focus(); await page.keyboard.press('Delete'); await go(`one('ul').innerHTML = '${tag('a')}${tag('c')}';`); expect(await has(page), 'the one in its place').toBe('c');
+  await go(`one('ul').innerHTML = '${tag('n')}${tag('a')}${tag('c')}';`); expect(await has(page), 'the same one, drawn again').toBe('c');
+  await go("one('[data-value=\"c\"]').remove();"); expect(await has(page)).toBe('a'); await go("one('ul').replaceChildren();"); expect(await has(page)).toBe('count');
+  // a person who let go is not called back, and an app that gives the focus elsewhere keeps it
+  await go(`one('ul').innerHTML = '${tag('a')}';`); await page.locator('[data-value="a"] button').focus(); await page.evaluate(() => (document.activeElement as HTMLElement).blur()); await drawn(page); await go("one('ul').replaceChildren();"); expect(await has(page)).toBe('');
+  await go(`one('ul').innerHTML = '${tag('a')}';`); await page.locator('[data-value="a"] button').focus(); await go("one('ul').replaceChildren(); one('#after').focus();"); expect(await has(page)).toBe('after');
+});
 test('data-controlled: the library writes nothing, and the app hears all of it', async ({ page }) => {
   await open(page, bar().replace('data-el="table-bar"', 'data-el="table-bar" data-controlled'), { css: CSS }); await expect(count(page)).not.toHaveAttribute('role'); await all(page).click(); await drawn(page);
   expect(await told(page)).toEqual([{ of: 'table-bar', clear: true, values: ['late', 'porto'] }]); await expect(page.locator('[data-part="tag"]')).toHaveCount(2); await expect(all(page)).toBeVisible();
@@ -99,9 +112,11 @@ for (const dir of ['', 'rtl']) test(`the facts: as many columns as have room, a 
 });
 test('the facts with the names at the side: each name on the line of its value, one column on a phone and three at most', async ({ page }) => {
   await open(page, `<div id="room">${facts(' data-names="side"')}</div>`, { css: 'dl { column-gap: 20px; font-size: 16px } #room { padding: 16px }' });
-  for (const [width, want] of [[390, 1], [1024, 3], [1440, 3]]) {
+  for (const [width, want] of [[320, 1], [390, 1], [1024, 3], [1440, 3], [1920, 3]]) {
     await page.setViewportSize({ width, height: 900 }); await drawn(page); expect(await columns(page), `${width}`).toBe(want);
     expect(await page.locator('[data-el="fact"]').evaluateAll(all => all.every(e => { const [a, b] = [...e.children].map(c => c.getBoundingClientRect()); return Math.abs(a.top - b.top) < 1 && a.right <= b.left; }))).toBe(true);
+    // the value of a wide fact stands under those of the first column, and goes on to the end of the line
+    const [first, wide, list] = await Promise.all(['dd', '[data-wide] dd', 'dl'].map(s => page.locator(s).first().boundingBox())); expect(Math.abs(wide!.x - first!.x), `${width}: wide`).toBeLessThan(1); expect(Math.abs(wide!.x + wide!.width - list!.x - list!.width)).toBeLessThan(1);
   }
 });
 test('axe finds nothing: the bar with filters, with none, with the actions in its place; and the facts, which a screen reader has as names with values', async ({ page }) => {

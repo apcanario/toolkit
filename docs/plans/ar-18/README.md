@@ -447,6 +447,6 @@ The page of HTML itself was not open from here, so a `div` round each `dt` and `
 ```
 cd ui && npx playwright test lib-table-bar               # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-11.mjs                      # 35 planted faults of the library, each is found
+node docs/plans/ar-18/faults-11.mjs                      # 41 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

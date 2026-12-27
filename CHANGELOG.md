@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
-AR-18.11 · 2026-12-27 · 23:29 to TIME
+AR-18.11 · 2026-12-27 · 23:29 to 23:55 UTC · 25 min
 - **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.
 - **The place for the ticked rows** (AR-18.10) is in the bar, `instead`, and empty: what the app puts there stands over the search and the tools, and the table does not move.
 - **`record-facts`:** names with their values, in as many columns as have room, four at most, or with the names at the side. It has no code, only a layout.

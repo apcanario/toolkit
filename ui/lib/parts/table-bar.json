@@ -7,7 +7,7 @@
     "upper": "the first line: the search, the tools, instead. It can lack each of them",
     "search": "optional: the part `search`. Its input can have its name in aria-label",
     "toolbar": "optional: the part `toolbar`: the filters, the columns, the main action. Five at most in the row, the rest in its menu",
-    "instead": "optional: any element with a name (aria-label) and with hidden in the markup: what can be done with the ticked rows. With no hidden it stands in the place of the search and the tools",
+    "instead": "optional: any element with a name (aria-label) and with hidden in the markup: what can be done with the ticked rows, no higher than the search and the tools, or the table moves. With no hidden it stands in the place of the search and the tools",
     "lower": "the second line, always there: count, tags, all-off",
     "count": "how many rows there are, in words: the app writes it",
     "tags": "optional: a ul with a name (aria-label), for one part `tag` for each filter that is on, with a data-value",
@@ -38,7 +38,7 @@
     "Enter, Space": "a button (native)",
     "Delete, Backspace": "on the button of a filter: takes it away, as `tag` says"
   },
-  "rule": "what goes with the focus on it gives it to count, which says what is there now: the last filter, all-off, and instead when it goes. When instead comes while the focus is in the search or on a tool, instead takes it. The app that moved the focus itself keeps it",
+  "rule": "a filter that goes gives the focus to the one in its place, also when the app takes it out later or draws all of them again. What else goes with the focus on it gives it to count, which says what is there now: the last filter, all-off, and instead when it goes. When instead comes while the focus is in the search or on a tool, instead takes it. The app that moved the focus itself keeps it",
   "sets": [
     "role group on the part, role status on count",
     "hidden on all-off",
