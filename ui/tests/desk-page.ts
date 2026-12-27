@@ -1,0 +1,39 @@
+// The page of the parts of a desktop app from AR-18.2 on: bare markup and the library, in the document or in a shadow root.
+// FAULT=<n> plants one fault of docs/plans/ar-18/faults-2.mjs in the files that the page gets: then a test must be red.
+import { expect, type Page } from '@playwright/test';
+import { existsSync, readFileSync } from 'node:fs';
+import { FAULTS } from '../../docs/plans/ar-18/faults-2.mjs';
+
+type Fault = { file: string; from: string; to: string; name: string };
+const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, fault = (FAULTS as Fault[])[Number(process.env.FAULT) - 1];
+const read = (path: string) => {
+  const text = readFileSync(new URL(path, LIB), 'utf8');
+  if (fault?.file !== path) return text;
+  if (!text.includes(fault.from)) throw new Error(`the fault "${fault.name}" finds nothing to change in ${path}`);
+  return text.replace(fault.from, () => fault.to);
+};
+export const bare = (name: string) => read(`parts/${name}.html`);
+const PARTS = ['button', 'field', 'select', 'radio', 'checkbox', 'menu', 'tooltip', 'toolbar', 'form'].filter(f => existsSync(new URL(`${f}.js`, LIB)));
+
+/** window.told: what the app hears; window.no: what it refuses; window.one(selector), window.root. */
+export async function open(page: Page, html: string, { shadow = false, css = '', dir = '', app = '', script = true } = {}) {
+  const styles = `<style>${['lib.css', 'hang.css', 'toolbar.css', 'form.css'].map(read).join('\n')} body { margin: 0; font: 14px/1.2 sans-serif } [popover] { border: 1px solid; padding: 4px; background: #fff } button { min-width: 60px; min-height: 28px } [data-part="menu"]:popover-open { display: grid; width: 160px } ${css}</style>`;
+  const body = `<!doctype html><html lang="en"${dir && ` dir="${dir}"`}><meta charset="utf-8"><title>desk</title>${styles}<div id="host">${shadow ? `<template shadowrootmode="open">${styles}${html}</template>` : html}</div>${script ? `<script type="module">
+    import { mount, sync } from './core.js'; ${PARTS.map((f, i) => `import * as m${i} from './${f}.js';`).join(' ')}
+    const host = document.getElementById('host'), root = host.shadowRoot ?? document;
+    Object.assign(window, { root, one: s => root.querySelector(s), told: [], no: null, sync, lib: { ${PARTS.map((f, i) => `'${f}': m${i}`).join(', ')} } });
+    root.addEventListener('partchange', e => { const { item, wrong, ...rest } = e.detail; told.push({ of: e.target.id || e.target.dataset.part, ...rest, ...wrong && { wrong: wrong.map(w => w.id || w.name) } }); if (window.no?.(e.detail)) e.preventDefault(); });
+    ${app}
+    window.stop = mount(root); window.ready = true;</script>` : ''}</html>`;
+  await page.route('http://desk.test/**', r => {
+    const path = new URL(r.request().url()).pathname.slice(1);
+    if (path === 'page.html') return r.fulfill({ contentType: 'text/html', body });
+    return existsSync(new URL(path, LIB)) ? r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) }) : r.fulfill({ status: 404 });
+  });
+  await page.goto('http://desk.test/page.html');
+  if (script) await page.waitForFunction(() => (window as any).ready);
+}
+export const told = (page: Page) => page.evaluate(() => (window as any).told.splice(0) as any[]);
+/** The words, or the id, of what has the focus. */
+export const at = (page: Page) => page.evaluate(() => { const e = (window as any).root.activeElement; return e && e !== document.body ? (e.matches('input, select, textarea') ? e.id : e.dataset.el === 'errors' ? 'the list of errors' : e.textContent.trim() || e.id) : ''; });
+export const press = async (page: Page, key: string, want: string) => { await page.keyboard.press(key); expect(await at(page), key).toBe(want); };

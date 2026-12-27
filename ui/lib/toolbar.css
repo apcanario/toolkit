@@ -1,0 +1,6 @@
+/* The layout of a toolbar, one for all looks: one row. Its width comes from the page and never from its tools, so it can see that there is no room, and it pushes nothing out of the page.
+   Before the script runs it has as many rows as it needs. A tool that is in the menu has no box here. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="toolbar"]) { display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
+:where([data-part="toolbar"][data-row]) { flex-wrap: nowrap; }
+:where([data-part="toolbar"] > *) { flex: none; }
+[data-part="toolbar"] [data-away] { display: none !important; }
