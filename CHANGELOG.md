@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-19: three small faults of the library, two of the demo pictures (no version)
-AR-19 · 2026-12-27 · 12:34 to @@ UTC · @@ min
+AR-19 · 2026-12-27 · 12:34 to 12:48 UTC · 13 min
 - **eightbit, the danger button:** 10 px over and under its words, as at their sides. With two lines they lay on the inner frame; the button grows now.
 - **rcl:** `case` in `ui/fronts/rcl/app.toml` is `rcl`, and was `brain`. Nothing in this repo reads it; the portfolio does, with its next pin.
 - **The token sheet:** `--sx-margin` on the page that holds it is its margin, left and right. With no such property the margin is the one of before.

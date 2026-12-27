@@ -11,10 +11,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = fileURLToPath(new URL('.', import.meta.url)), NOW = fileURLToPath(new URL('../../../', import.meta.url)), TREES = [['Before', process.argv[2]], ['After', NOW]], tmp = mkdtempSync(join(tmpdir(), 'ar-19-'));
 const browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {});
 const src = png => `data:image/${png[0] === 0x89 ? 'png' : 'jpeg'};base64,${png.toString('base64')}`;
-/** Before at the left and after at the right; a row for each line of `rows`: its words and two pictures. */
-async function compare(name, rows) {
+/** Before at the left and after at the right, or under each other; a row for each line of `rows`: its words and two pictures. */
+async function compare(name, rows, under = false) {
   const page = await browser.newPage({ viewport: { width: 800, height: 100 } });
-  await page.setContent(`<!doctype html><style>body { margin: 0; padding: 16px; background: #555; font: 600 24px/1.2 sans-serif; color: #fff; } section + section { margin-top: 24px; } h2 { margin: 0 0 12px; font: inherit; } div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; align-items: start; } p { margin: 0; font-weight: 400; } img { display: block; width: 100%; }</style>${rows.map(([words, two]) => `<section><h2>${words}</h2><div>${TREES.map(t => `<p>${t[0]}</p>`).join('')}${two.map(png => `<img src="${src(png)}">`).join('')}</div></section>`).join('')}`);
+  await page.setContent(`<!doctype html><style>body { margin: 0; padding: 16px; background: #555; font: 600 24px/1.2 sans-serif; color: #fff; } section + section { margin-top: 24px; } h2 { margin: 0 0 12px; font: inherit; } div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; align-items: start; } p { margin: 0; font-weight: 400; } img { display: block; width: 100%; }</style>${rows.map(([words, two]) => `<section><h2>${words}</h2><div>${under ? two.map((png, i) => `<p style="grid-column: 1 / -1">${TREES[i][0]}</p><img style="grid-column: 1 / -1" src="${src(png)}">`).join('') : TREES.map(t => `<p>${t[0]}</p>`).join('') + two.map(png => `<img src="${src(png)}">`).join('')}</div></section>`).join('')}`);
   await page.screenshot({ fullPage: true, path: join(HERE, `${name}.jpg`), type: 'jpeg', quality: 86 });
   await page.close();
 }
@@ -42,7 +42,17 @@ const margin = side => both(async tree => {
 await compare('3-margin', [['The left edge, 768 px wide', await margin('left')], ['The right edge', await margin('right')]]);
 
 // 4. the picture for a phone; 5. the search field of the demo page
-await compare('4-phone', [['phone.jpg', await both(tree => readFileSync(join(tree, 'docs/plans/ar-18/phone.jpg')))]]);
+// two pieces cut out of the two pictures, for a phone cannot show the whole of both: where they stand in each is measured by hand
+const piece = async places => {
+  const out = [];
+  for (const [i, [, tree]] of TREES.entries()) {
+    const [x, y, width, height] = places[i], page = await browser.newPage({ viewport: { width, height } });
+    await page.setContent(`<body style="margin:0;overflow:hidden"><img style="position:absolute;left:${-x}px;top:${-y}px" src="${src(readFileSync(join(tree, 'docs/plans/ar-18/phone.jpg')))}">`);
+    out.push(await page.screenshot()); await page.close();
+  }
+  return out;
+};
+await compare('4-phone', [['The dense page', await piece([[406, 55, 380, 475], [16, 1177, 768, 366]])], ['The tooltip', await piece([[14, 1412, 380, 155], [16, 2833, 768, 236]])]], true);
 const search = mode => both(async tree => { const page = await open(`${pathToFileURL(join(tree, 'docs/plans/ar-18/desk.html'))}?size=finger&mode=${mode}`, 390, 340); const png = await page.screenshot(); await page.close(); return png; });
 await compare('5-search', [['390 px wide, light', await search('light')], ['Dark', await search('dark')]]);
 await browser.close(); rmSync(tmp, { recursive: true });

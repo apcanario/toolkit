@@ -470,7 +470,7 @@
 **rcl, the tenth real look (2026-12-24, step S15):** `ui/fronts/rcl/`, page `docs/plans/s15/rcl.html`, sources of each part `docs/plans/s15/pairs.md`.
 - Pedro opens the page on a phone: is it his app, and are the two solid tones right where the app has many greys?
 - Change a drawing or a value in `docs/plans/s15/rcl.py`, not in the markup; the CSS is written by hand. Then `python3 docs/plans/s15/build.py`, and the pages of all looks (`docs/plans/i2`, `i4`, `i5`), or their tests are red.
-- The portfolio takes it with its next copy of `ui/`: `rcl` has no `live` and no `source`, its case is `brain`, and the switch bar has ten apps (`--below`, `--few`).
+- The portfolio takes it with its next copy of `ui/`: `rcl` has no `live` and no `source`, its case is `rcl` (`brain` until AR-19), and the switch bar has ten apps (`--below`, `--few`).
 - Not seen: a real phone, a screen reader. The tenth app has no digit key.
 
 **Engines (2026-12-24, step EN):** `engines/README.md` is the guide, `random` the first engine. Next: esc, in one run (part 7 of `docs/plans/2026-12-23-stacks.md`): pictures, the loose type check (`gate/README.md`), seven engines (`random` is there: clock, sound start, stage, haptics, pitch and wake lock are not), library parts. Then rdr takes six of them with no change.
