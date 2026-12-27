@@ -11,8 +11,8 @@ const DO = {
   menu: async (page, dir) => { await page.locator('#act').click(); await page.keyboard.press('s'); await page.keyboard.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'); await quiet(page); },
 };
 /** Some pages beside each other, as one picture. */
-async function beside(name, shots, wide) {
-  const page = await browser.newPage({ viewport: { width: wide, height: 100 } });
+async function beside(name, shots) {
+  const page = await browser.newPage({ viewport: { width: shots.reduce((sum, s) => sum + s.w + 16, 16), height: 100 } });
   await page.setContent(`<!doctype html><body style="margin:0;padding:16px;display:flex;gap:16px;align-items:start;width:max-content;background:#777">${shots.map(s => `<img style="width:${s.w}px;display:block" src="data:image/png;base64,${s.png.toString('base64')}">`).join('')}`);
   await page.screenshot({ fullPage: true, path: `${to}/${name}.jpg`, type: 'jpeg', quality: 82 });
   await page.close();
@@ -25,30 +25,52 @@ const shot = async (w, h, size, mode, what, dir = 'ltr') => {
   return { png, w };
 };
 const all = (list) => Promise.all(list.map(a => shot(...a)));
-await beside('sizes-390', await all(['light', 'dark'].flatMap(mode => ['finger', 'dense'].map(size => [390, 800, size, mode]))), 1700);
-for (const mode of ['light', 'dark']) await beside(`sizes-1280-${mode}`, await all(['finger', 'dense'].map(size => [1280, 800, size, mode])), 2620);
+await beside('sizes-390', await all(['light', 'dark'].flatMap(mode => ['finger', 'dense'].map(size => [390, 800, size, mode]))));
+for (const mode of ['light', 'dark']) await beside(`sizes-1280-${mode}`, await all(['finger', 'dense'].map(size => [1280, 800, size, mode])));
 for (const what of ['box', 'tooltip', 'menu']) {
-  await beside(`${what}-390`, await all(['light', 'dark'].map(mode => [390, 560, 'finger', mode, what])), 860);
-  await beside(`${what}-1280`, await all(['light', 'dark'].map(mode => [1280, 520, 'dense', mode, what])), 2620);
+  await beside(`${what}-390`, await all(['light', 'dark'].map(mode => [390, 560, 'finger', mode, what])));
+  await beside(`${what}-1280`, await all(['light', 'dark'].map(mode => [1280, 520, 'dense', mode, what])));
 }
-await beside('menu-rtl', await all([[390, 560, 'finger', 'light', 'menu', 'rtl'], [800, 520, 'dense', 'light', 'menu', 'rtl']]), 1300);
+await beside('menu-rtl', await all([[390, 560, 'finger', 'light', 'menu', 'rtl'], [800, 520, 'dense', 'light', 'menu', 'rtl']]));
 
-/** All on one picture for a phone, 800 px wide: each piece is cut out and stands larger than on its page. */
-const piece = async (size, mode, what, w, clip) => {
-  const page = await browser.newPage({ viewport: { width: w, height: 800 }, deviceScaleFactor: 2 });
+/** What the clip or the edge of the table cuts: each heading, control, cell and open box that is seen must stand whole in both. */
+const cuts = (page, clip) => page.evaluate(({ x, y, width, height }) => {
+  const root = document.getElementById('host').shadowRoot, table = root.querySelector('.p-table').getBoundingClientRect();
+  const inside = (e, b) => e.left >= b.left - .5 && e.top >= b.top - .5 && e.right <= b.right + .5 && e.bottom <= b.bottom + .5, all = { left: x, top: y, right: x + width, bottom: y + height };
+  return [...root.querySelectorAll('h1, h2, p, button, input, th, td, .p-table, [popover]')].filter(e => e.checkVisibility() && !e.closest('.p-clear'))
+    .filter(e => { const box = e.getBoundingClientRect(); return !inside(box, all) || e.closest('.p-grid') && !inside(box, table); })
+    .map(e => `${e.localName} "${e.textContent.trim().slice(0, 24)}"`);
+}, clip);
+/** All on one picture for a phone, 800 px wide. The list has its first four rows, so that the page is whole; a box hangs on the row of buttons alone. 16 px around each piece. */
+const piece = async (size, mode, what) => {
+  const page = await browser.newPage({ viewport: { width: 560, height: 800 }, deviceScaleFactor: 2 });
   await page.goto(`file://${HERE}desk.html?size=${size}&mode=${mode}`); await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(what => {
+    const root = document.getElementById('host').shadowRoot, style = document.createElement('style');
+    style.textContent = `.page { padding: 16px; } tbody tr:nth-child(n + 5) { display: none; } ${what ? 'header, .find, .sheet-of { display: none !important; }' : ''}`;
+    root.append(style);
+    const sheet = root.querySelector('.sheet-of'); sheet.style.height = `${root.querySelector('.p-grid').offsetHeight + sheet.offsetHeight - sheet.clientHeight}px`;
+  }, what);
   await DO[what]?.(page);
+  const clip = await page.evaluate(what => {
+    const root = document.getElementById('host').shadowRoot, seen = [...root.querySelectorAll(what ? '.tools > button, [popover]' : 'header, .tools, .sheet-of')].filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect());
+    const x = Math.min(...seen.map(b => b.left)) - 16, y = Math.min(...seen.map(b => b.top)) - 16;
+    return { x, y, width: Math.max(...seen.map(b => b.right)) + 16 - x, height: Math.max(...seen.map(b => b.bottom)) + 16 - y };
+  }, what);
+  const cut = await cuts(page, clip);
+  if (cut.length) throw new Error(`phone.jpg, ${size}, ${mode}, ${what || 'page'}: not whole: ${cut.join(', ')}`);
   const png = await page.screenshot({ clip }); await page.close();
   return `<img src="data:image/png;base64,${png.toString('base64')}">`;
 };
-const MODES = ['light', 'dark'], top = { x: 0, y: 0, width: 320, height: 400 }, cut = height => ({ x: 10, y: 70, width: 270, height });
+const MODES = ['light', 'dark'], pair = what => MODES.map(mode => ['finger', mode, what]);
 const rows = [
-  ['A page for a finger, and a dense one', MODES.flatMap(mode => ['finger', 'dense'].map(size => [size, mode, '', 320, top]))],
-  ['The hanging box', MODES.map(mode => ['finger', mode, 'box', 390, { ...cut(240), x: 70, width: 320 }])],
-  ['The tooltip', MODES.map(mode => ['finger', mode, 'tooltip', 390, { ...cut(110), x: 116 }])],
-  ['The menu, with its second level open', MODES.map(mode => ['finger', mode, 'menu', 390, cut(310)])],
+  ['A page for a finger', pair('')],
+  ['The same page, dense', MODES.map(mode => ['dense', mode, ''])],
+  ['The hanging box', pair('box')],
+  ['The tooltip', pair('tooltip')],
+  ['The menu, with its second level open', pair('menu')],
 ];
 const sheet = await browser.newPage({ viewport: { width: 800, height: 100 } });
-await sheet.setContent(`<!doctype html><style>body { margin: 0; padding: 14px; background: #777; font: 600 27px/1 sans-serif; color: #fff; } p { margin: 18px 0 10px; } p:first-child { margin-top: 4px; } div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } img { display: block; width: 100%; }</style>${(await Promise.all(rows.map(async ([words, list]) => `<p>${words}</p><div>${(await Promise.all(list.map(a => piece(...a)))).join('')}</div>`))).join('')}`);
+await sheet.setContent(`<!doctype html><style>body { margin: 0; padding: 16px; background: #777; font: 600 27px/1 sans-serif; color: #fff; } p { margin: 20px 0 12px; } p:first-child { margin-top: 0; } div { display: grid; gap: 12px; } img { display: block; width: 100%; }</style>${(await Promise.all(rows.map(async ([words, list]) => `<p>${words}</p><div>${(await Promise.all(list.map(a => piece(...a)))).join('')}</div>`))).join('')}`);
 await sheet.screenshot({ fullPage: true, path: `${to}/phone.jpg`, type: 'jpeg', quality: 86 });
 await browser.close();

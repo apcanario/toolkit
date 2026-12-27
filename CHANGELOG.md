@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — AR-19: three small faults of the library, two of the demo pictures (no version)
+AR-19 · 2026-12-27 · 12:34 to @@ UTC · @@ min
+- **eightbit, the danger button:** 10 px over and under its words, as at their sides. With two lines they lay on the inner frame; the button grows now.
+- **rcl:** `case` in `ui/fronts/rcl/app.toml` is `rcl`, and was `brain`. Nothing in this repo reads it; the portfolio does, with its next pin.
+- **The token sheet:** `--sx-margin` on the page that holds it is its margin, left and right. With no such property the margin is the one of before.
+- **The demo of AR-18.1:** on a phone the search field has the whole line (a fault of the demo page, not of the library). `phone.jpg` shows each piece whole, and `pictures.mjs` stops when something is cut. The other pictures are new too, with the same margin at each side.
+
 ## 2026-12-27 — AR-18.1: the base of the parts of a desktop app (no version)
 AR-18.1 · 2026-12-27 · 09:27 to 11:45 UTC · 2 h 18 min, in two sessions
 - **Three new parts:** `menu`, `popover`, `tooltip`, each with contract, guide, examples and tests. Native `popover`; `ui/lib/hang.js` is the one piece of code that finds the place, for these and for each later box. The keys come from the pages of the W3C, read on this day.

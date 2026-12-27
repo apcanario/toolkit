@@ -6,7 +6,7 @@ To press: `desk.html`, one file. An invented list of invoices, for a finger and 
 
 | | |
 |---|---|
-| The main things on one picture for a phone, light and dark; the boxes in the size for a finger | `phone.jpg` |
+| The main things on one picture for a phone, light and dark, each whole: the page with its first four rows, and each box on the row of buttons alone, in the size for a finger. `pictures.mjs` stops when something is cut | `phone.jpg` |
 | Dense beside a page for a finger | `sizes-390.jpg`, `sizes-1280-light.jpg`, `sizes-1280-dark.jpg` |
 | The box, the tooltip, the menu with its second level | `box-*.jpg`, `tooltip-*.jpg`, `menu-*.jpg`, `menu-rtl.jpg` |
 

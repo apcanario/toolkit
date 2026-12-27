@@ -16,6 +16,10 @@ What is new for a person who uses the library, the newest version first. The for
 
 - The check of a look (`front-check.mjs`) opens a look that has rules for `[data-size="dense"]` a second time in that size: there a target has 24 by 24 px or more, as WCAG 2.2 asks. For a finger it is 44 by 44 px, as before.
 
+### Fixed
+
+- **The danger button of `eightbit`** grows with its words. When they took two lines they lay on the inner frame of the button; now 6 px are clear on each side.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

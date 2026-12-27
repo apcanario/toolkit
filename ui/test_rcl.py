@@ -2,6 +2,7 @@
 import re
 import subprocess
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,10 @@ class Rcl(unittest.TestCase):
         for script in ("rcl.py", "build.py"):
             done = subprocess.run([sys.executable, str(PLAN / script), "--check"], capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_the_look_leads_to_the_case_of_its_own_app(self):
+        """A site that shows the looks makes its link from `case`; nothing in this repo reads it."""
+        self.assertEqual(tomllib.loads((RCL / "app.toml").read_text("utf-8"))["case"], "rcl")
 
     def test_the_page_asks_for_nothing(self):
         page = (PLAN / "rcl.html").read_text("utf-8")

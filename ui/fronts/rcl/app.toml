@@ -1,5 +1,5 @@
 name = "rcl"
-case = "brain"
+case = "rcl"
 line = "The app of the second brain: flat dots, thin lines and one red point."
 
 # Drawn for the gallery, each from the nearest control that the app has: docs/plans/s15/pairs.md. For us and the checks; the page does not show it.

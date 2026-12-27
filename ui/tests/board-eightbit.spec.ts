@@ -66,3 +66,24 @@ for (const mode of MODES) for (const [w, h] of [[172, 184], [264, 222], [540, 24
     expect.soft(seen.split, `${part}: dots that are not whole, the first five`).toEqual([]);
   }
 });
+
+/** What is clear between the words of the danger button and its inner frame: the border has 4 px and the frame in it 4 px. A line of words is as high as the line, and not as its ink. */
+for (const mode of MODES) test(`eightbit, ${mode}: the words of the danger button keep off its inner frame, in one line, two and three`, async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 520 });
+  await page.goto(`${FILE}?theme=eightbit&mode=${mode}`);
+  await page.evaluate(() => document.fonts.ready);
+  const seen = await page.locator('#grid').evaluate(host => [172, 220, 264, 292, 540].map(wide => {
+    const item = host.shadowRoot!.querySelector<HTMLElement>('[data-item="danger"]')!, act = item.querySelector<HTMLElement>('[data-el="act"]')!;
+    item.style.cssText = `position: fixed; left: 0; top: 0; width: ${wide}px; content-visibility: visible`;
+    const range = document.createRange(), box = act.getBoundingClientRect(), style = getComputedStyle(act), high = parseFloat(style.lineHeight);
+    range.selectNodeContents(act);
+    const rows = [...new Set([...range.getClientRects()].map(r => (r.top + r.bottom) / 2))], words = range.getBoundingClientRect(), FRAME = 8;
+    return { wide, lines: rows.length, over: Math.min(...rows) - high / 2 - box.top - FRAME, under: box.bottom - FRAME - Math.max(...rows) - high / 2, left: words.left - box.left - FRAME, right: box.right - FRAME - words.right };
+  }));
+  expect([...new Set(seen.map(s => s.lines))].sort(), 'the test sees one line, two and three').toEqual([1, 2, 3]);
+  for (const s of seen) {
+    for (const side of ['over', 'under', 'left', 'right'] as const) expect(s[side], `${side}, in a tile of ${s.wide} px with ${s.lines} lines`).toBeGreaterThanOrEqual(6);
+    expect(Math.abs(s.over - s.under), `over and under the same, ${s.wide} px`).toBeLessThan(.1);
+    expect(Math.abs(s.left - s.right), `left and right the same, ${s.wide} px`).toBeLessThan(.1);
+  }
+});
