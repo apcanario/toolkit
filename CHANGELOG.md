@@ -1,12 +1,13 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.2: toolbar and long form (no version)
-AR-18.2 · 2026-12-27 · 13:21 to 14:02 UTC · 41 min
+AR-18.2 · 2026-12-27 · 13:21 to 14:37 UTC · 1 h 16 min
 - **`toolbar`:** tools in one row with one stop of the Tab key, the arrows, Home and End. What does not fit goes into the part `menu` at its end and comes back when there is room; the focus stays in the row.
 - **`form`:** fields in groups, one column or two, words for what need not be filled in. A wrong form is not sent: the focus goes to a list of errors at the top, and each line leads to its field. `look(form)` does it in code, after a server said no.
 - **`ui/lib/core.js`** hears `submit` on the way down, before the app. No part before this one listened to it.
 - **The front check** looks at a form a second time after it was sent wrong. Its pictures can be higher than the screen for such a part; the limits of its rules are the same.
 - **The documentation:** the script of a page of words has no part of a desktop app in it (22 kB with gzip, 30 is the limit).
+- **A test that lost a race in WebKit:** `ui/tests/board-form.spec.ts`, "the button that empties the search", waits for the picture before its click. One frame came after 4 s there, measured in WebKitGTK on `main` too; the click has 3 s, as before.
 - **The template of an app** has `toolbar.css` and `form.css` beside the two scripts.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tools-form.html`. No version, no tag.
 

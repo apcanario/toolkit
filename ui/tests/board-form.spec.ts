@@ -2,7 +2,7 @@
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
 import { DESK, FORM as TILES, LOOKS, MODES } from './looks';
-import { allDressed, drawnAfter } from './drawn';
+import { allDressed, drawn, drawnAfter } from './drawn';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
@@ -155,6 +155,8 @@ test('the button that empties the search is over the input, also while the input
     const search = page.locator('#grid [data-board-plain] [data-part="search"]'), input = search.locator('[data-el="input"]');
     await input.fill('rain');
     await expect(input).toBeFocused();
+    // the click waits for two frames, and in WebKit with no graphics card one alone came after 4 s: the 3 s are for a button that something covers
+    await drawn(page);
     await search.locator('[data-el="clear"]').click({ timeout: 3000 });
     await expect(input, look).toHaveValue('');
   }
