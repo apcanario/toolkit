@@ -540,3 +540,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 15 tests of the behaviour, 26 planted faults in the library (`docs/plans/ar-18/faults-8.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** a bar that an app set back to 0 after a good end was filled again; a test found it. The script of the planted faults said "each is found" when no browser had started, so it asks for that now. Two faults were then missed, and their tests were made stronger. In the large form the sign stood beside the words and broke their line: the picture showed it. A fresh reviewer found an error that the tests had not: a framework that takes the part out left the loaded list marked as busy, so a screen reader could keep still about it for ever. The same reader found that in the high contrast of the system the bar and the sign were not there. On GitHub the tile of Waiting was 2 px too low for two lines of large words, at four widths.
 - **Picture:** `docs/plans/ar-18/phone-8.jpg`, `docs/plans/ar-18/before-after-8.jpg`
+
+### TK-28: a test of the menu at the side that was red now and then
+- **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
+- **Decision:** the part stays as it is, for a person never sees the box at the wrong place. Lost: a wait for the attribute `data-hangs`, for a place that comes too late for the eye would then be green.
+- **Numbers:** with late frames (`ui/late.config.ts`) the old test was red 23 times of 120, the new one 0 of 120. The first picture was right 160 times of 160, by mouse and by key. Two more planted faults, each found (`docs/plans/ar-18/faults-5.mjs`).
+- **Went wrong:** the first proof of the planted faults counted for nothing: no browser had started, and the script said "found". It was run again.

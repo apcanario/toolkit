@@ -70,13 +70,15 @@ export const FAULTS = [
   { name: "a long first step pushes the others out", file: "breadcrumbs.css", from: "max-width: 40%;", to: "", test: "folded and still no room, in" },
   { name: "the button of the steps is pressed together", file: "breadcrumbs.css", from: ", :has(> [data-el=\"open\"]:not([data-away]))", to: "", test: "folded and still no room, in" },
   { name: "the last step is cut while it asks for room", file: "breadcrumbs.css", from: "[data-asks][data-asks][data-asks]", to: "[data-asks]", test: "at each width" },
+  { name: "the box of a group gets its place late", file: "hang.js", from: "if (on) requestAnimationFrame(() => {", to: "if (on) (f => setTimeout(f, 1000))(() => {", test: "right at 1440" },
+  { name: "the box of a group gets its place one picture late", file: "hang.js", from: "if (on) requestAnimationFrame(() => {", to: "if (on) (f => requestAnimationFrame(() => requestAnimationFrame(f)))(() => {", test: "in the rail the first picture" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const some = process.argv.slice(2).map(Number), left = FAULTS.map((f, i) => ({ ...f, n: i + 1 })).filter(f => !some.length || some.includes(f.n)), missed = [], UI = fileURLToPath(new URL('../../../ui/', import.meta.url));
   const one = f => new Promise(done => {
     const out = mkdtempSync(join(tmpdir(), 'fault-')), words = f.test.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const p = spawn('npx', ['playwright', 'test', f.file.startsWith('side-nav') ? 'lib-side-nav' : 'lib-breadcrumbs', '--project', 'chromium', '--workers', '1', '--timeout', '15000', '--max-failures', '1', '--output', out, '-g', words], { cwd: UI, env: { ...process.env, FAULT: `5.${f.n}` } });
+    const p = spawn('npx', ['playwright', 'test', f.file.startsWith('breadcrumbs') ? 'lib-breadcrumbs' : 'lib-side-nav', '--project', 'chromium', '--workers', '1', '--timeout', '15000', '--max-failures', '1', '--output', out, '-g', words], { cwd: UI, env: { ...process.env, FAULT: `5.${f.n}` } });
     let said = ''; p.stdout.on('data', d => { said += d; });
     p.on('close', code => { rmSync(out, { recursive: true, force: true }); const ok = code === 1 && /\d+ failed/.test(said) && !/finds nothing to change/.test(said); console.log(`${ok ? 'found ' : 'MISSED'} ${f.n} ${f.name}`); if (!ok) missed.push(f.n); done(); });
   });
