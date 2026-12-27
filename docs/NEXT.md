@@ -1,8 +1,17 @@
 # Next
 
+**The menu at the side, and breadcrumbs (2026-12-27, step AR-18.5):** the parts `side-nav` and `breadcrumbs`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-5.jpg` (the others stand beside it), and the merge.
+- **The frame of an app** is `top-bar`, `side-nav` and `breadcrumbs` together: `docs/plans/ar-18/side-crumbs.html`. The button of the menu stands in the bar, before the name.
+- **The next version of the plan:** line 8 of `docs/plans/ar-17/plan.md` still says that the menu is `drawer` with a third state. It was not changed.
+- Open: over the page the menu does not hold the page still; it can scroll behind it.
+- Open: a finger sees no words in the rail. An app for a tablet begins in full, or has pictures that people know.
+- Open: the steps in the middle fold in one go. A step that is cut can be read whole in the heading of the page alone.
+- Open: the front check does not look at the button of the folded steps in the dense size: in its tile all steps fit then.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Pick many, and the bar at the top (2026-12-27, step AR-18.4):** the parts `multiselect` and `top-bar`, in rcl alone. What was read and decided: the end of `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-4.jpg` (the others stand beside it), and the merge.
-- **The next line, the main menu at the side:** the bar does not open it today, for its pages fold into a box of their own. An app that has a `drawer` can put its button (`data-drawer`) into the bar and leave the folded pages out; nobody has tried it.
 - **A part with a field and a list** takes `pick-list.js`; its values are the lines of the hidden field.
 - Open, for `combobox` too: with `data-controlled` it still writes `setCustomValidity()` while a person types, and its contract says that the app writes the rule. `multiselect` does not.
 - Open: to take one of many picked ones away a person looks for it in the list. A view of the picked ones alone would help; no case asks for it yet.

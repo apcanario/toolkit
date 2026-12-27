@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.5: the menu at the side, and breadcrumbs (no version)
+AR-18.5 · 2026-12-27 · 18:07 to TIME UTC · MIN min
+- **`side-nav`, the main menu at the side:** in full, folded to a rail of pictures, or over the page where the window is narrow; one element in all three. In the rail a group opens as a box beside it, and the words of a row are its tooltip. A closed group says that it holds the current page. The app hears the change and keeps the rail.
+- **`breadcrumbs`, the way back up:** one line that never becomes two. With no room the steps in the middle fold into one button; then the last step is cut first.
+- **Other than the plan of AR-17:** it wanted the rail as a third state of `drawer`. It is a part of its own; the reasons are in `docs/plans/ar-18/README.md`.
+- **The front check** knows both parts, and looks at the menu four times: in full, as a rail, with the box of a group, over the page. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/side-crumbs.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.4: pick many, and the bar at the top (no version)
 AR-18.4 · 2026-12-27 · 17:04 to 17:50 UTC · 46 min
 - **`multiselect`, pick many:** letters make a list of up to about 500 answers shorter, and each one that is picked gets a tick while the list stays open. The field says how many and which. One button picks all that is in view, one picks none. The form has one entry for each value. A slow app, none found and nothing picked work as in `combobox`.
