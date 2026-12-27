@@ -56,3 +56,5 @@
 @media (min-width: 1700px) {
   [data-grid] { gap: 12px 20px; grid-template-areas: "button choice switch slider slider tabs" "sheet disclosure disclosure pager field field" "sheet card card row row toast"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+/* in two columns the first screen of a tablet ends in this tile and not between two groups: one sees that the page goes on */
+@media (min-width: 720px) and (max-width: 999px) { [data-board-tiles] > [data-item="toolbar"] { min-height: 264px; } }

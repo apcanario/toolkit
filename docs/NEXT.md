@@ -4,6 +4,7 @@
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-2.jpg` (the others stand beside it), and the merge.
 - **A later slice that needs a bar** (over a table, for the rows that are selected) takes `toolbar`: each tool two times, with one value. A search field stands beside the row and not in it.
 - **A part whose drawing is higher in one of its states** (the form with its list of errors) has that height in `OPEN_HIGH` of `ui/front-check.mjs`, and a step of its own in `look()`.
+- **The scripts of the documentation:** the page of words has no part of a desktop app in its script now (22 kB, limit 30). The page of a standard part stands at 89 kB, limit 90: the next slice needs a script for the desktop parts alone.
 - Open: a set of radios or boxes has no error beside it, only its line in the list.
 - Open: a line that is repaired is struck out for the eye; a screen reader hears it as before until the form is sent again.
 - Open: for the time of one frame after a change of width a tool can stand out of the row.

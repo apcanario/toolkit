@@ -674,7 +674,9 @@ def scripts(lib: Library, out: Path) -> None:
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
     own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
     page = "../docs/page.js"
-    (out / "js" / "page.js").write_text(bare(kit.script(board, (page,)) + "\n"), "utf-8")
+    # a page of words uses no part of a desktop app: they are in the scripts of the pages that show parts
+    words_alone = replace(board, form={n: f for n, f in board.form.items() if not f["desk"]})
+    (out / "js" / "page.js").write_text(bare(kit.script(words_alone, (page,)) + "\n"), "utf-8")
     (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
         more = replace(board, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})

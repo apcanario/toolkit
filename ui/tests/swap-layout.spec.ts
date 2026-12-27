@@ -13,7 +13,7 @@ const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, imp
 const partOf = (tile: string) => OF[tile] ?? tile, groupOf = (tile: string) => json(`lib/parts/${partOf(tile)}.json`).group;
 const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.fromEntries(Object.keys(GROUPS).map(g => [g, TILES.filter(t => groupOf(t) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0)])), PARTS = Object.values(IN).flat();
 // [width, height, tiles in the first row, in a full row]
-const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 2], [390, 844, 1, 2], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 4, 6]];
+const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 2], [390, 844, 1, 2], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 5, 6]];
 
 // the looks in two halves; each begins with the first look, which all the others are held against
 const HALVES = [LOOKS.slice(0, Math.ceil(LOOKS.length / 2)), [LOOKS[0], ...LOOKS.slice(Math.ceil(LOOKS.length / 2))]];
