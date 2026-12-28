@@ -1642,7 +1642,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="more"]) { margin: var(--gap) 0 calc((20 - 8 * var(--a-dense)) * var(--a-unit)); }
 [data-place][data-place] :where([data-part="filter-rules"] > [data-el="foot"]) { gap: var(--gap); padding-top: var(--gap); border-top: var(--a-control-line) solid var(--a-ink); }
 @container (max-width: 619.98px) {
-[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { font-size: calc(var(--a-size-head) * .8); }
+[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { font-size: calc(var(--a-size-head) * (.8 + .1 * var(--a-dense))); }
 }
 @container (min-width: 620px) {
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="more"]) { margin-inline-start: calc(4.5em + var(--gap)); }
@@ -8058,7 +8058,7 @@ const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () 
 // ---- the cells
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
-const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table, [data-place] [data-el]') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them. In a part that the base draws ([data-place]) all of it is the app's, as the cells of a row
 const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);

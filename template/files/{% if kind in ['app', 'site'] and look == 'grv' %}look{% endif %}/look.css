@@ -482,7 +482,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="filter-rules"] [data-el="more"]):where(:not([class])) { margin: var(--gap) 0 calc((20 - 8 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="filter-rules"] > [data-el="foot"]):where(:not([class])) { gap: var(--gap); padding-top: var(--gap); border-top: var(--a-control-line) solid var(--a-ink); }
 @container (max-width: 619.98px) {
-:root:root :where([data-part="filter-rules"] > [data-el="sentence"]):where(:not([class])) { font-size: calc(var(--a-size-head) * .8); }
+:root:root :where([data-part="filter-rules"] > [data-el="sentence"]):where(:not([class])) { font-size: calc(var(--a-size-head) * (.8 + .1 * var(--a-dense))); }
 }
 @container (min-width: 620px) {
 :root:root :where([data-part="filter-rules"] [data-el="more"]):where(:not([class])) { margin-inline-start: calc(4.5em + var(--gap)); }

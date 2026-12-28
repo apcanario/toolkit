@@ -15,7 +15,7 @@
 [data-part="filter-rules"] [data-el="more"] { margin: var(--gap) 0 calc((20 - 8 * var(--a-dense)) * var(--a-unit)); }
 [data-part="filter-rules"] > [data-el="foot"] { gap: var(--gap); padding-top: var(--gap); border-top: var(--a-control-line) solid var(--a-ink); }
 /* on a phone the sentence is long, so its letters are smaller */
-@container (max-width: 619.98px) { [data-part="filter-rules"] > [data-el="sentence"] { font-size: calc(var(--a-size-head) * .8); } }
+@container (max-width: 619.98px) { [data-part="filter-rules"] > [data-el="sentence"] { font-size: calc(var(--a-size-head) * (.8 + .1 * var(--a-dense))); } }
 /* the button for one more stands under the fields, and the one for "or" under the word */
 @container (min-width: 620px) { [data-part="filter-rules"] [data-el="more"] { margin-inline-start: calc(4.5em + var(--gap)); } }
 @media (forced-colors: active) { [data-part="filter-rules"] [data-el="or"] { border: 1px solid; } [data-part="filter-rules"] select { -webkit-appearance: auto; appearance: auto; } }
