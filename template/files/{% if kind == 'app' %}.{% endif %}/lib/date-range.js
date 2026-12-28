@@ -103,11 +103,14 @@ define(PART, {
       if (e.newState !== 'open') return void open.delete(el);
       if (isOpen(e.target)) return;
       begin(el);
-      // the browser gives the focus to it as it opens
+      came.delete(el);
+      // the browser gives the focus to it as it opens, and to the first one that has the word: "toggle", which takes it away, can come after the next opening
+      for (const button of all(el, '[data-el="day"][autofocus]')) button.removeAttribute('autofocus');
       const table = named(el, 'days');
       if (table) calendar.buttonOf(table, open.get(el).at)?.setAttribute('autofocus', '');
     },
-    focusin(e) { const el = partOf(e, PART), state = el && open.get(el); if (state) state.on = !!e.target.closest('[data-el="day"]'); },
+    // closed, and the focus is back in the field: "toggle" comes later and gives it no second time
+    focusin(e) { const el = partOf(e, PART), state = el && open.get(el); if (el && !state && e.target === came.get(el)) came.delete(el); if (state) state.on = !!e.target.closest('[data-el="day"]'); },
     toggle(e, root) {
       shared.toggle(e, root);
       const el = partOfBox(e.target), field = el && came.get(el);

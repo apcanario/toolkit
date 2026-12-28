@@ -129,7 +129,9 @@ test('from right to left the two side arrows change places', async ({ page }) =>
 });
 test('lines of four, or as many as --times says; in a low window the box scrolls to the time', async ({ page }) => {
   const row = () => page.locator('[data-el="option"]').evaluateAll(all => all.filter(e => (e as HTMLElement).offsetTop === (all[0] as HTMLElement).offsetTop).length); await open(page, HTML, { css: CSS }); await begin(page); expect(await row()).toBe(4);
-  await page.setViewportSize({ width: 400, height: 200 }); await open(page, HTML.replace('value="09:30" required', 'value="16:30" required'), { css: `${CSS} [data-el="list"] { --times: 2 }` }); await begin(page, '16:30'); expect(await row()).toBe(2); await expect.poll(async () => { const [o, b] = [await option(page, '16:30').boundingBox(), await box(page).boundingBox()]; return o!.y >= b!.y && o!.y + o!.height <= b!.y + b!.height + 1; }).toBe(true); expect((await box(page).boundingBox())!.height).toBeLessThan(200);
+  await page.setViewportSize({ width: 400, height: 200 }); await open(page, HTML.replace('value="09:30" required', 'value="16:30" required'), { css: `${CSS} [data-el="list"] { --times: 2 }` }); await begin(page, '16:30'); expect(await row()).toBe(2);
+  // the box gets its place and its height with the first picture after it opens; before that it is as high as the window, and nobody sees it
+  await expect.poll(async () => (await box(page).boundingBox())!.height).toBeLessThan(200); await expect.poll(async () => { const [o, b] = [await option(page, '16:30').boundingBox(), await box(page).boundingBox()]; return o!.y >= b!.y && o!.y + o!.height <= b!.y + b!.height + 1; }).toBe(true);
 });
 test('an input outside its form follows a reset, and data-controlled leaves the drawing to the app', async ({ page }) => {
   await open(page, `<form id="far"><button type="reset" id="reset">Reset</button></form>${HTML.replace('id="pick-up"', 'id="pick-up" form="far"')}`, { css: CSS }); await input(page).fill('12:00'); await page.locator('#reset').click(); await expect.poll(() => chosen(page)).toBe('09:30');
