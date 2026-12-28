@@ -49,6 +49,10 @@ test('the same element for another fault, or hidden and shown again, has its fir
 test('an answer that comes late says nothing about the page that stands there now', async ({ page }) => {
   await open(page, PAGE, { app: TRIES }); await again(page).click(); await run(page, "one('#lost').hidden = true"); await run(page, "one('#lost').hidden = false"); await expect(again(page)).not.toHaveAttribute('aria-busy'); await run(page, 'end(false)'); expect(await words(page)).toBe(FIRST);
 });
+test('another fault comes into the same element while it tries: its button is free', async ({ page }) => {
+  await open(page, PAGE, { app: TRIES }); await again(page).click(); await expect(again(page)).toHaveAttribute('aria-busy', 'true'); await run(page, "one('[data-el=title]').textContent = 'The invoices do not open'"); await expect(again(page)).not.toHaveAttribute('aria-busy');
+  await run(page, 'end(false)'); expect(await words(page)).toBe(FIRST); await told(page); await again(page).click(); expect((await told(page)).length).toBe(1);
+});
 test('the app puts the real page there in its listener: the focus goes nowhere else', async ({ page }) => {
   await open(page, PAGE, { app: "root.addEventListener('partchange', e => { e.target.outerHTML = '<h1 id=\"real\">Orders</h1><button>New order</button>'; });" }); await again(page).focus(); await page.keyboard.press('Enter'); await expect(page.locator('#real')).toBeVisible(); expect(await at(page), 'not to the button under it').toBe('');
 });

@@ -21,6 +21,12 @@ for (const shadow of [false, true]) test(`the numbers say how it stands, and one
   await open(page, space(), { shadow }); expect([await is(page), await line(page)]).toEqual(['good', '']);
   for (const [value, state, says] of [[8.9, 'good', ''], [9, 'near', 'Nearly full'], [9.9, 'near', 'Nearly full'], [10, 'full', 'Full'], [10.1, 'over', 'Over the limit'], [3, 'good', ''], [0, 'good', '']] as const) { await put(page, value); expect([await is(page), await line(page)], `${value}`).toEqual([state, says]); }
 });
+test('the number alone changes, and its words are rounded and stay: it is seen all the same', async ({ page }) => {
+  await open(page, `<div id="there">${space()}</div>`); const only = async (js: string) => { await page.evaluate(js); await drawn(page); return `${await is(page)}, ${await line(page)}`; };
+  expect(await only("one('#bar').value = 9.04")).toBe('near, Nearly full'); expect(await only("one('#bar').setAttribute('value', 10)")).toBe('full, Full'); expect(await only("one('#bar').high = 2; one('#bar').value = 5")).toBe('near, Nearly full'); expect(await only("one('#bar').removeAttribute('value')")).toBe('none, ');
+  await page.evaluate(html => { (window as any).one('#there').innerHTML = html; }, space()); await drawn(page); expect(await only("one('#bar').value = 10"), 'one that came later').toBe('full, Full');
+  await open(page, space({ more: ' data-controlled' })); await page.evaluate("one('#bar').value = 10"); await drawn(page); expect(await is(page), 'the app draws it').toBe(null);
+});
 test('nobody counted it yet: that is not empty, and not full', async ({ page }) => {
   await open(page, space()); await put(page, null, 'Not counted yet'); expect([await is(page), await line(page)]).toEqual(['none', '']); await put(page, 10); expect(await is(page)).toBe('full');
   await open(page, space({ value: ' value=""' })); expect(await is(page)).toBe('none');

@@ -42,6 +42,7 @@
   "limits": [
     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "when nothing of your app loads, no script runs either: let the server send a plain page with the same words",
+    "keep the same element while it tries: one that is drawn anew does not know that the try was in vain",
     "it does not try again by itself, and does not say when it works again",
     "no person has tested it with a screen reader"
   ],

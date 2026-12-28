@@ -772,7 +772,7 @@ The HTML standard could not be reached from here: that `value` of a meter never 
 ```
 cd ui && npx playwright test lib-error-page lib-used-space      # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-30.mjs                             # 42 planted faults of the library, each is found
+node docs/plans/ar-18/faults-30.mjs                             # 44 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

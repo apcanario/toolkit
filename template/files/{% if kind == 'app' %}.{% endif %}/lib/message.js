@@ -13,7 +13,8 @@ const tried = new WeakMap(), tries = new WeakMap(); // a message whose try did n
 export function tidy(message, root, over = message.hidden) {
   const shut = named(message, 'shut'), title = named(message, 'title');
   if (shut && title && !shut.hasAttribute('aria-labelledby')) set(shut, 'aria-labelledby', `${idOf(shut, root)} ${idOf(title, root)}`);
-  if (over && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
+  const now = tries.get(message);
+  if (now && (over || now.said !== wordsOf(message))) { tries.delete(message); named(message, 'action')?.removeAttribute('aria-busy'); } // it is over or speaks of another thing, and an answer that comes late is about nothing
   if (!tried.has(message) || !message.hidden && tried.get(message) === wordsOf(message)) return;
   tried.delete(message);
   hideIt(named(message, 'again'), true); hideIt(named(message, 'text'), false);
@@ -49,7 +50,7 @@ function stillNot(message) {
 export function act(el, message, button, away) {
   const detail = { action: true, message };
   if (!ask(el, message, detail) || !detail.until) return;
-  const said = wordsOf(message), now = {};
+  const said = wordsOf(message), now = { said };
   tries.set(message, now);
   set(button, 'aria-busy', true);
   const end = good => {

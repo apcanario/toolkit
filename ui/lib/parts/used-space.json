@@ -37,7 +37,7 @@
   "keys": {
     "Enter": "native, on offer. The bar takes no focus"
   },
-  "rule": "the app writes the attribute value on the bar and the words of value in one go. A screen reader hears when it gets nearly full, full or over, and no step between. A line that is in the page from the start is not said",
+  "rule": "the app writes the number on the bar and the words of value in one go. Each new number is seen, also when its words are the same. A screen reader hears when it gets nearly full, full or over, and no step between. A line that is in the page from the start is not said",
   "sets": [
     "data-is on the part",
     "hidden on near, full and over",

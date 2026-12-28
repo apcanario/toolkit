@@ -593,8 +593,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.30: error page, and used space
 - **Changed:** `error-page`, for a page that does not open, with a second try on the spot; and `used-space`, "8 of 10 GB", with a line when it gets tight. Drawn in rcl alone.
 - **Decision:** one flat block draws both. Twelve blocks make a wall across the page, and the one that is wrong is red: missing, shut, or fallen out of the row. Lost: a large 404, which says nothing to a person, and a funny drawing. Twenty blocks make the bar: ink while there is room, red when it is full, and one slab with no gaps when it is over the limit. Lost: green, yellow and red, which say nothing with no colour.
-- **Numbers:** 42 planted faults in the code (`docs/plans/ar-18/faults-30.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** after a good try the first words of the page came back, so a screen reader would have said "The fault is ours" at the moment when all was well. Chromium hung the fill of the native bar half its height too high, over the words. And a planted fault was not found, for the line that it broke was not needed: the line went.
+- **Numbers:** 44 planted faults in the code (`docs/plans/ar-18/faults-30.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** after a good try the first words of the page came back, so a screen reader would have said "The fault is ours" at the moment when all was well. Chromium hung the fill of the native bar half its height too high, over the words. And a planted fault was not found, for the line that it broke was not needed: the line went. The reviewer found the worst one: 8.96 and 9.04 are both "9 of 10 GB", and with the same words nobody was told that it is nearly full.
 - **Picture:** `docs/plans/ar-18/phone-30.jpg`, `docs/plans/ar-18/desktop-30.jpg`
 
 ### AR-18.29: several notes, and grey forms

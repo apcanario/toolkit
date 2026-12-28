@@ -805,11 +805,11 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-wall::before, .d-wall::after { content: ""; position: absolute; top: 0; inset-inline-start: calc(var(--step) * var(--at)); box-sizing: border-box; width: var(--block); height: calc(100% - 4px); }
 .d-halt[data-kind="missing"] > .d-wall::before { background: var(--bg); border: 3px solid var(--red); }
 .d-halt[data-kind="closed"] > .d-wall { --on: color-mix(in srgb, var(--fg) 22%, var(--bg)); } .d-halt[data-kind="closed"] > .d-wall::before { inset-inline-start: 0; width: calc(var(--step) * var(--at) - 4px); background: linear-gradient(90deg, var(--fg) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--at)) 100% repeat-x; }
-.d-halt[data-kind="closed"] > .d-wall::after { top: -50%; height: calc(200% - 4px); background: var(--red); } .d-halt[data-kind="closed"] > .d-wall { margin-block: calc(50% / var(--n)) calc(50% / var(--n) + var(--under)); }
-.d-halt[data-kind="fault"] > .d-wall::before { width: calc(var(--block) + 4px); margin-inline-start: -2px; background: var(--bg); } .d-halt[data-kind="fault"] > .d-wall::after { top: 60%; background: var(--red); } .d-halt[data-kind="fault"] > .d-wall { margin-bottom: calc(60% / var(--n) + var(--under)); }
-@container (max-width: 560px) { .d-halt { --n: 6; --at: 4; } }
+.d-halt[data-kind="closed"] > .d-wall::after { top: -50%; height: calc(200% - 4px); background: linear-gradient(var(--red) 0 0), var(--bg); } .d-halt[data-kind="closed"] > .d-wall { margin-block: calc(50% / var(--n)) calc(50% / var(--n) + var(--under)); }
+.d-halt[data-kind="fault"] > .d-wall::before { width: calc(var(--block) + 4px); margin-inline-start: -2px; background: var(--bg); } .d-halt[data-kind="fault"] > .d-wall::after { top: 60%; background: linear-gradient(var(--red) 0 0), var(--bg); } .d-halt[data-kind="fault"] > .d-wall { margin-bottom: calc(60% / var(--n) + var(--under)); }
+@container (max-width: 560px) { .d-halt { --n: 6; --at: 4; } } @container (min-width: 1500px) { .d-halt { --n: 18; --at: 12; } } @container (min-width: 2300px) { .d-halt { --n: 27; --at: 18; } }
 .d-fact { font: 300 clamp(26px, 5cqw, 48px)/1.08 var(--sans); letter-spacing: -.02em; text-wrap: balance; } .d-fact:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-.d-because { max-width: 52ch; padding-top: 10px; text-wrap: pretty; } .d-ahead { gap: 8px; padding-top: 20px; } .d-ahead > .btn { height: auto; padding-block: 8px; line-height: 1.2; text-align: center; text-decoration: none; white-space: normal; } .d-ahead > .btn:not(.pri, :hover, :active) { color: inherit; }
+.d-because { max-width: 52ch; padding-top: 10px; text-wrap: pretty; } .d-ahead { gap: 8px; padding-top: 20px; } .d-ahead > .btn { height: auto; padding-block: 8px; line-height: 1.2; text-align: center; text-decoration: none; white-space: normal; } .d-ahead > .btn + .btn:not(:hover, :active) { color: inherit; }
 .d-trace { margin-top: 24px; padding-top: 12px; border-top: var(--hair) solid var(--line); color: var(--mut); } .d-cipher { color: var(--fg); font: 400 var(--t-mono)/1.4 var(--mono); white-space: nowrap; }
 @media (forced-colors: active) { .d-wall, .d-wall::before, .d-wall::after { forced-color-adjust: none; --fg: CanvasText; --bg: Canvas; --red: Highlight; } }
 .d-stores { gap: 28px; }
@@ -1041,7 +1041,7 @@ function mount(root = document) {
 return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
 const $said = (() => {
-// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way. No part of its own: ui/take.py brings it with each of them.
+// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way, and hideIt() of others. No part of its own: ui/take.py brings it with each of them.
 // One live region with a line for the start, one for a good end and one for a bad end. The library shows one of them, and that is what a screen reader hears: no step between.
 const { give, isControlled, named } = $core;
 
@@ -1087,7 +1087,8 @@ const tried = new WeakMap(), tries = new WeakMap(); // a message whose try did n
 function tidy(message, root, over = message.hidden) {
   const shut = named(message, 'shut'), title = named(message, 'title');
   if (shut && title && !shut.hasAttribute('aria-labelledby')) set(shut, 'aria-labelledby', `${idOf(shut, root)} ${idOf(title, root)}`);
-  if (over && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
+  const now = tries.get(message);
+  if (now && (over || now.said !== wordsOf(message))) { tries.delete(message); named(message, 'action')?.removeAttribute('aria-busy'); } // it is over or speaks of another thing, and an answer that comes late is about nothing
   if (!tried.has(message) || !message.hidden && tried.get(message) === wordsOf(message)) return;
   tried.delete(message);
   hideIt(named(message, 'again'), true); hideIt(named(message, 'text'), false);
@@ -1123,7 +1124,7 @@ function stillNot(message) {
 function act(el, message, button, away) {
   const detail = { action: true, message };
   if (!ask(el, message, detail) || !detail.until) return;
-  const said = wordsOf(message), now = {};
+  const said = wordsOf(message), now = { said };
   tries.set(message, now);
   set(button, 'aria-busy', true);
   const end = good => {
@@ -1257,7 +1258,7 @@ return {  };
 const $used_space = (() => {
 // Used space: how much of a place that has an end is full, with the native element: 8 of 10 GB. The app writes the numbers and all the words; the library says which line is true now, and a screen reader hears it when that changes, and no step between.
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/meter/ (no progress bar, for no job goes to its end here; the value in words). The rule: parts/used-space.json.
-const { define, give, idOf, named, set } = $core;
+const { define, give, idOf, named, set, sync } = $core;
 const { hideIt } = $said;
 
 const LINES = ['near', 'full', 'over'], words = el => el?.textContent.trim() ?? '';
@@ -1268,10 +1269,20 @@ function stand(bar) {
   const most = has('max') ? at('max') : 1, value = at('value');
   return value > most ? 'over' : value === most ? 'full' : value >= at('high') ? 'near' : 'good';
 }
+// core.js does not look at the number of a bar, and its words can stay the same: 8.96 and 9.04 are both "9 of 10 GB"
+const watched = new WeakSet();
+let numbers;
+function watch(bar) {
+  if (watched.has(bar)) return;
+  watched.add(bar);
+  numbers ??= new MutationObserver(list => { for (const el of new Set(list.map(r => /** @type {any} */ (r.target).closest('[data-part="used-space"]')))) if (el?.isConnected) sync(el); });
+  numbers.observe(bar, { attributes: true, attributeFilter: ['value', 'high'] });
+}
 define('used-space', {
   sync(el, root) {
     const bar = named(el, 'bar'), label = named(el, 'label'), said = named(el, 'said'), small = el.hasAttribute('data-small');
     if (!bar) return;
+    watch(bar);
     const is = stand(bar);
     set(el, 'data-is', is);
     if (label?.localName === 'label') give(label, 'for', idOf(bar, root)); else if (label && !bar.ariaLabel) give(bar, 'aria-labelledby', idOf(label, root));
