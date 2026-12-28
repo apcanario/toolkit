@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.19: edit in place, and upload (no version)
-AR-18.19 · 2026-12-28 · 03:55 to 04:30 UTC · 35 min
+AR-18.19 · 2026-12-28 · 03:55 to 05:00 UTC · 1 h 5 min
 - **`edit-in-place`:** a value stands in the page as words, and a press makes a field of it, round the part `field`. Enter, the save button and leaving the field save. Escape gives the old value back, with the focus on it, and what is round it hears no Escape: a dialog stays open.
 - **A write that takes time or fails:** the listener gives its promise in `e.detail.until`, as with `edit-list`. The field stays open and read only until the app has the value. When the write fails, what was typed is still there, and a line says so.
 - **`upload`:** a native file input over the place where files are dropped, so by key, by voice and by finger it is the browser's own. Files that come later are added, a wrong type and a file that is too large do not get in, and each file has a row with the part `progress` in it. One that failed can be tried again in its place.
