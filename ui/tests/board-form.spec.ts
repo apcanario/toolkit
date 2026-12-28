@@ -40,6 +40,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.hasAttribute('data-away')) continue;
           // a place of the numbers that a narrow row, or a short list, does not need
           if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
+          // nothing here, and the button after a bad end: the work table shows them in their state
+          if (e.closest('[data-part="work-table"] [hidden]')) continue;
           // the button that closes the menu is there when it lies over the page
           if (e.matches('[data-part="side-nav"]:not([popover]) [data-el="close"]')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
@@ -134,12 +136,12 @@ test('one tile in all looks: a tap on its name, the word of each look, and the w
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(FILE);
   for (const [name, word] of Object.entries(TILES)) {
-    await page.getByRole('button', { name: `${word} in all looks` }).click();
+    await page.getByRole('button', { name: `${word} in all looks`, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`part=${name}`));
     await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
     expect(await page.locator('.one').evaluateAll(all => all.filter(b => { const c = b.shadowRoot!.querySelector('[data-cell]')!, r = c.getBoundingClientRect(); return [...c.querySelectorAll('input, textarea, button, p')].some(e => { const q = e.getBoundingClientRect(); return !e.closest('table') && q.height && (q.bottom > r.bottom + 1 || q.right > r.right + 1); }); }).length), `${name}: out of its tile`).toBe(0);
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: `${word} in all looks` })).toBeFocused();
+    await expect(page.getByRole('button', { name: `${word} in all looks`, exact: true })).toBeFocused();
   }
 });
 
@@ -208,7 +210,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-form', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-pagination', 'undrawn-popover', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting']);
+  expect((await seen()).sort()).toEqual(['undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-form', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-pagination', 'undrawn-popover', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting', 'undrawn-work-table']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
