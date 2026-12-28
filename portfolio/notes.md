@@ -600,7 +600,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.28: message to close, and app message
 - **Changed:** `message-to-close`, a message in the page with a cross and a button that tries again; and `app-message`, one strip over the whole app that hears the network by itself. Drawn in rcl alone.
 - **Decision:** a message is a strip of squares on one grid: the sign, the words, the button, the cross. Red fills one square, the one of a fault. Lost: a soft red ground, which makes the words weak and says nothing with no colour. The strip shows one message, the worst. Lost: a pile of them, which pushes the page out of the window. When a message is closed by key the focus goes to the next thing. Lost: to leave it to the browser, which forgets it.
-- **Numbers:** 57 planted faults in the code (`docs/plans/ar-18/faults-28.mjs`) and 8 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 58 planted faults in the code (`docs/plans/ar-18/faults-28.mjs`) and 8 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** Enter that was held closed the next message too. The repair worked with one part in the page and failed with two, for each of them wrote on the same note. A fresh reviewer found it once more, in a shadow root inside a page that is mounted too. The same reviewer saw that "Try again" under "No network" did nothing one could see when it worked, for the browser still said no. The name `close` for the cross would have closed the dialog that a message stands in, so it is `shut`.
 - **Picture:** `docs/plans/ar-18/phone-28.jpg`, `docs/plans/ar-18/desktop-28.jpg`
 

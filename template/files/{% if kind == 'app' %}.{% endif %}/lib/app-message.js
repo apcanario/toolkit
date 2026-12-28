@@ -37,7 +37,7 @@ function sync(el, root) {
   give(el, 'role', 'status');
   watch(el);
   const list = all(el, '[data-el="message"]'), top = list.filter(isSo).sort((a, b) => rank(a) - rank(b))[0];
-  for (const one of list) { hideIt(one, one !== top); tidy(one, root); }
+  for (const one of list) { hideIt(one, one !== top); tidy(one, root, !isSo(one)); }
   for (const one of list) goOn(el, one, root);
 }
 define(PART, {

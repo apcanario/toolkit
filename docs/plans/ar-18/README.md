@@ -819,7 +819,7 @@ Not read, for this session could not reach them: the pages of MDN and of the HTM
 ```
 cd ui && npx playwright test lib-message-to-close lib-app-message   # what the parts do
 cd ui && npx playwright test front-check -g desk                    # planted faults of a look
-node docs/plans/ar-18/faults-28.mjs                                 # 57 planted faults of the library, each is found
+node docs/plans/ar-18/faults-28.mjs                                 # 58 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

@@ -794,8 +794,8 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-retry { box-sizing: border-box; display: grid; place-items: center; min-width: var(--hit); min-height: var(--hit); margin: -1px 0 0 0; margin-inline-start: -1px; padding: 0 16px; border: 0 solid var(--rule); border-top-width: 1px; border-inline-start-width: 1px; background: none; color: inherit; font: 400 var(--t-mono)/1.2 var(--mono); text-align: center; text-decoration: none; }
 .d-out { display: flex; justify-content: center; box-sizing: border-box; width: var(--hit); min-height: var(--hit); padding: calc(var(--hit) / 2 - 6px) 0 0; border: 0 solid var(--rule); border-inline-start-width: 1px; background: none; color: inherit; }
 .d-out::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
-:is(.d-retry, .d-out):active { background: var(--ink); color: var(--under); } :is(.d-retry, .d-out):focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
-@media (hover: hover) { :is(.d-retry, .d-out):hover:not(:active) { background: color-mix(in srgb, var(--ink) 12%, var(--under)); } .d-retry:hover:not(:active) { text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-notice :is(.d-retry, .d-out):active { background: var(--ink); color: var(--under); } .d-notice :is(.d-retry, .d-out):focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+@media (hover: hover) { .d-notice :is(.d-retry, .d-out):hover:not(:active) { background: color-mix(in srgb, var(--ink) 12%, var(--under)); } .d-retry:hover:not(:active) { text-decoration: underline var(--hair); text-underline-offset: 5px; } }
 .d-retry[aria-busy="true"] { cursor: progress; text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px) 0 calc(100% - 6px) / 100% 2px no-repeat; }
 .d-overall > .d-notice { border-width: 0 0 1px; } .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) { --under: var(--fg); --ink: var(--bg); --rule: color-mix(in srgb, var(--bg) 40%, var(--fg)); border-color: var(--fg); }
 .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) :is(.d-retry, .d-out):focus-visible { outline-color: currentColor; } .d-overall > .d-notice > .d-out { width: calc(var(--hit) + 8px); }
@@ -1051,11 +1051,11 @@ const messageOf = e => e.target.closest?.('[data-el="message"]');
 const wordsOf = message => ['title', 'text'].map(name => named(message, name)?.textContent.trim()).join('\n');
 const tried = new WeakMap(), tries = new WeakMap(); // a message whose try did not work -> what it said then; one that tries now -> that try
 
-/** The cross says what it closes: "Close Not saved". And a message that is gone, or that says another thing now, has its first words again. */
-function tidy(message, root) {
+/** The cross says what it closes: "Close Not saved". And a message that is gone, or that says another thing now, has its first words again. over: it is no longer so; behind a worse one it still is. */
+function tidy(message, root, over = message.hidden) {
   const shut = named(message, 'shut'), title = named(message, 'title');
   if (shut && title && !shut.hasAttribute('aria-labelledby')) set(shut, 'aria-labelledby', `${idOf(shut, root)} ${idOf(title, root)}`);
-  if (message.hidden && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
+  if (over && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
   if (!tried.has(message) || !message.hidden && tried.get(message) === wordsOf(message)) return;
   tried.delete(message);
   hideIt(named(message, 'again'), true); hideIt(named(message, 'text'), false);
@@ -1097,7 +1097,7 @@ function act(el, message, button, away) {
     if (tries.get(message) !== now) return; // the app took it away meanwhile
     tries.delete(message);
     button.removeAttribute('aria-busy');
-    if (!message.isConnected || message.hidden || wordsOf(message) !== said) return; // it speaks of another thing
+    if (!message.isConnected || wordsOf(message) !== said) return; // it speaks of another thing
     if (good) away(el, message); else stillNot(message);
   };
   Promise.resolve(detail.until).then(good => end(good !== false), () => end(false));
@@ -1252,7 +1252,7 @@ function sync(el, root) {
   give(el, 'role', 'status');
   watch(el);
   const list = all(el, '[data-el="message"]'), top = list.filter(isSo).sort((a, b) => rank(a) - rank(b))[0];
-  for (const one of list) { hideIt(one, one !== top); tidy(one, root); }
+  for (const one of list) { hideIt(one, one !== top); tidy(one, root, !isSo(one)); }
   for (const one of list) goOn(el, one, root);
 }
 define(PART, {

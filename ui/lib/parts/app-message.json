@@ -51,7 +51,7 @@
     "aria-busy on the button while the app tries",
     "hidden on text and on again"
   ],
-  "controlled": "the app writes hidden and aria-busy, and hears the network itself. The library sends partchange, and moves no focus",
+  "controlled": "the app writes hidden and aria-busy, and hears the network itself. The library sends partchange, and moves the focus only when the app takes the message out of the page in its listener",
   "front_draws": [
     "a ground, for the page goes by under it",
     "a sign for each kind with a form of its own, so that one knows it with no colour, at 3:1",
