@@ -81,7 +81,7 @@
     "the halo says nothing to a screen reader"
   ],
   "limits": [
-    "esc alone has it",
+    "one app has it: esc",
     "not tested: a screen reader over ten minutes of words",
     "the halo of esc moves in 4 s and 6 s whatever the pattern is: the times are in its look, and the part gives no length of a phase yet",
     "the box must be a size container: the layout reads its width and height"
@@ -92,7 +92,7 @@
     "dial"
   ],
   "status": {
-    "state": "trial",
+    "state": "done",
     "since": "014954e",
     "reviewed": null
   }

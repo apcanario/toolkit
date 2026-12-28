@@ -22,10 +22,10 @@
   ],
   "access": ["both are native links, and what is not there is hidden for a screen reader too", "the link says where it goes: the word and the name of the page are read as one"],
   "limits": [
-    "trial: one app has it",
+    "one app has it",
     "on another device the page is not known, unless the app keeps it elsewhere",
     "with no script the way to begin is there and the link is not, if the markup hides it"
   ],
   "related": ["reader", "pager"],
-  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "done", "since": "12b62dc", "reviewed": null}
 }

@@ -22,5 +22,5 @@
   "access": ["a tile says if its panel is open", "the focus stays on the tile when its panel opens: the panel is found by reading on", "a panel that closes gives the focus back to its tile, so nobody starts again at the top of the page"],
   "limits": ["with no script no panel opens: an app that must work then puts links in the place of the buttons", "nothing says to a screen reader that the panel came after the last tile, and not after this one", "no person has tested it with a screen reader"],
   "related": ["disclosure", "tabs", "sheet", "card"],
-  "status": {"state": "trial", "since": "ead3d27", "reviewed": null}
+  "status": {"state": "done", "since": "ead3d27", "reviewed": null}
 }

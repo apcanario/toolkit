@@ -38,7 +38,7 @@
     "what has the focus on the page does not stand under the bar"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one level of pages: no page opens a list of more pages",
     "the name and the tools at the end never fold: with a long name and five tools a phone has no room",
     "the last thing that can fold goes first; the app says by the order what stays longer",
@@ -47,5 +47,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["page-head", "side-nav", "breadcrumbs", "drawer", "menu", "tooltip", "search"],
-  "status": { "state": "trial", "since": "be17e397", "reviewed": null }
+  "status": { "state": "progress", "since": "be17e397", "reviewed": null }
 }

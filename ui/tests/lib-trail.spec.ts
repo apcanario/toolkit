@@ -206,10 +206,16 @@ test('a finger on the text: the text scrolls, and at its end the page goes on', 
   await page.evaluate(() => { document.body.style.paddingBottom = '2000px'; });
   await drawnAfter(page, 400); // it comes in
   const cdp = await page.context().newCDPSession(page), r = (await body(page).boundingBox())!, x = r.x + r.width / 2, y = Math.min(r.y + r.height - 20, 560), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x, y }] });
-  const swipe = async () => { await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 16 * i); await page.waitForTimeout(16); } await send('touchEnd'); };
+  // the finger rests before it goes up, so that nothing rolls on after a stroke
+  const swipe = async () => { await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 16 * i); await page.waitForTimeout(16); } await page.waitForTimeout(100); await send('touchEnd'); };
   await swipe();
   await expect.poll(() => top(page)).toBeGreaterThan(60); expect(await page.evaluate(() => scrollY)).toBe(0);
-  await body(page).evaluate(b => { b.scrollTop = b.scrollHeight; }); await drawnAfter(page, 400);
+  // the finger goes the last 60 px to the end, as a person does: a script stops at a whole pixel, here 0.23 px before the end, and then Chromium gives all of the next stroke to that rest and none to the page
+  const rest = () => body(page).evaluate(b => b.scrollHeight - b.clientHeight - b.scrollTop);
+  await body(page).evaluate(b => { b.scrollTop = b.scrollHeight - b.clientHeight - 60; }); await drawnAfter(page, 400);
+  expect(await rest()).toBe(60);
+  await swipe();
+  await expect.poll(rest).toBeLessThan(1); await drawnAfter(page, 400); expect(await page.evaluate(() => scrollY), 'the stroke that comes to the end stays in the text').toBe(0);
   await swipe();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(60);
 });

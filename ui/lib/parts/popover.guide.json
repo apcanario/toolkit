@@ -32,13 +32,18 @@
     "when the focus goes on to the page the box closes, so it never covers what has the focus"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "a second box closes the first, but for one that stands in it",
     "it has no beak that points to its button",
     "with the CSS property zoom on the page the box stands beside its place; the zoom of the browser changes nothing", "a second box from a button in the first one: write it into the first one. When it stands elsewhere, an older browser closes the first; only a new Chromium was tried",
     "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
     "no person has tested it with a screen reader"
   ],
+<<<<<<< HEAD
   "related": ["small-question", "menu", "tooltip", "sheet", "disclosure", "help-button"],
   "status": { "state": "trial", "since": "b8bdc7be", "reviewed": null }
+=======
+  "related": ["menu", "tooltip", "sheet", "disclosure", "help-button"],
+  "status": { "state": "progress", "since": "b8bdc7be", "reviewed": null }
+>>>>>>> origin/main
 }

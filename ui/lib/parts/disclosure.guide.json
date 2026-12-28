@@ -52,6 +52,11 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
+<<<<<<< HEAD
   "related": ["open-rows", "tree", "sheet", "tabs", "row", "cited-answer", "help-button"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+=======
+  "related": ["tree", "sheet", "tabs", "row", "cited-answer", "help-button"],
+  "status": { "state": "done", "since": "361cd11", "reviewed": null }
+>>>>>>> origin/main
 }

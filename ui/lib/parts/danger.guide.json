@@ -29,12 +29,17 @@
     "both are buttons, in the order: the way back, then the act"
   ],
   "limits": [
-    "no public app runs on this part yet: so it is a trial",
+    "no public app runs on this part yet",
     "it does not ask a second time, and does not hold a tap back",
     "in a row of a list write the button alone, with the name of the thing in it",
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
+<<<<<<< HEAD
   "related": ["small-question", "button", "sheet", "toast"],
   "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+=======
+  "related": ["button", "sheet", "toast"],
+  "status": { "state": "done", "since": "ffec0da", "reviewed": null }
+>>>>>>> origin/main
 }

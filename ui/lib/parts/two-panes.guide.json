@@ -63,7 +63,7 @@
     "with no room for both they stand under each other, also when a person makes the page four times as large"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "two parts: for three put one inside another",
     "one pointer with no drag closes and opens, and gives no size between: that needs buttons of your own",
     "only the first part closes",
@@ -77,7 +77,7 @@
     "tabs"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "c57d7799",
     "reviewed": null
   }

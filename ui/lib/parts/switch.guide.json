@@ -36,7 +36,7 @@
     "the look shows on and off with no colour: the front check asks for it"
   ],
   "limits": [
-    "little use yet: two public apps have the case, and none of them runs on this part. So it is a trial",
+    "little use yet: two public apps have the case, and none of them runs on this part",
     "it sends nothing with a form: `switch-field` does",
     "a drag of the thumb does nothing: it is a tap",
     "before the script runs it is a plain button, and nobody hears that it is a switch",
@@ -44,5 +44,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["switch-field", "choice", "button", "queued-switch"],
-  "status": { "state": "trial", "since": "361cd11", "reviewed": null }
+  "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }
