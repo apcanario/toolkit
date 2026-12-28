@@ -119,3 +119,19 @@ test('axe finds nothing, and the roles are there: closed, open, typed, none foun
   await expect(page.getByRole('dialog', { name: 'Find a command or a page' })).toBeVisible(); await expect(page.getByRole('combobox', { name: 'Find a command or a page', expanded: true })).toBeFocused(); await expect(page.getByRole('listbox', { name: 'Find a command or a page' }).getByRole('group', { name: 'Go to' }).getByRole('option')).toHaveCount(2); await expect(page.getByRole('option', { name: 'Send the invoice No invoice is open' })).toBeDisabled();
   await page.keyboard.type('new'); await look('typed'); await page.keyboard.type('zz'); await look('none found');
 });
+test('from words that one edits in the page: the place in them is where it was, after Escape and after a command', async ({ page }) => {
+  await open(page, `<div id="paper" contenteditable="true" role="textbox" aria-label="Paper"><p>hello world</p><p>second line</p></div>${HTML}`, { css: CSS });
+  for (const [key, want] of [['Escape', 'secXond line'], ['Enter', 'secXXond line']]) {
+    await page.evaluate(() => { const paper = (window as any).one('#paper'); paper.focus(); getSelection()!.collapse(paper.children[1].firstChild, 3); }); await page.keyboard.press('Control+k'); await page.keyboard.press(key); await expect(box(page)).toBeHidden(); await drawnAfter(page, 50); await page.keyboard.type('X'); await expect(page.locator('#paper p').nth(1)).toHaveText(want);
+  }
+});
+test('a person who scrolls the list is not called back: not by the number that comes, nor by a word that the app changes', async ({ page }) => {
+  await open(page, HTML.replace('<a data-el="option"', `${Array.from({ length: 60 }, (_, i) => `<button type="button" data-el="option" value="${i}"><span data-el="word">New page ${i}</span></button>`).join('')}<a data-el="option"`), { css: CSS });
+  await page.keyboard.press('Control+k'); await page.keyboard.type('new'); const list = page.locator('[data-el="list"]'); await list.evaluate(e => { e.scrollTop = 600; }); await expect(page.locator('[data-el="found"]')).toHaveText('62 found'); await drawnAfter(page, 50); expect(await list.evaluate(e => e.scrollTop)).toBe(600);
+  await page.evaluate(() => { (window as any).one('[value="59"] [data-el="word"]').textContent = 'New page, the last'; }); await drawnAfter(page, 50); expect(await list.evaluate(e => e.scrollTop)).toBe(600);
+  await page.keyboard.type(' p'); await expect.poll(() => list.evaluate(e => e.scrollTop), 'a letter goes to the first').toBe(0);
+});
+test('a question that stands in another root holds the key back too; and an Enter that ends a word of an input method runs nothing', async ({ page }) => {
+  await open(page, `<div id="far"></div>${HTML}`, { css: CSS }); await page.evaluate(() => { const far = document.querySelector('#far')!.attachShadow({ mode: 'open' }); far.innerHTML = '<dialog><button>Yes</button></dialog>'; far.querySelector('dialog')!.showModal(); }); await page.keyboard.press('Control+k'); await expect(box(page)).toBeHidden();
+  await page.evaluate(() => document.querySelector('#far')!.shadowRoot!.querySelector('dialog')!.close()); await page.keyboard.press('Control+k'); await field(page).evaluate(e => { const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }); Object.defineProperty(enter, 'keyCode', { value: 229 }); e.dispatchEvent(enter); }); await expect(box(page)).toBeVisible();
+});

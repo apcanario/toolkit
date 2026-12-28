@@ -87,3 +87,17 @@ test('axe finds nothing, and each step has its name and is told', async ({ page 
   for (const name of ['Three things to know', 'An order begins here', 'See this again']) { await expect(page.getByRole('dialog', { name })).toBeVisible(); await look(name); if (name !== 'See this again') await page.keyboard.press('Enter'); }
   await expect(page.locator('[data-el="steps"]')).toHaveAttribute('aria-live', 'polite'); await expect(box(page)).toHaveAccessibleDescription('The tour stays behind this button.');
 });
+for (const what of ['the steps', 'the whole tour']) test(`the app draws ${what} again as it hears of a step: it goes on to the end all the same, and quickly`, async ({ page }) => {
+  const again = what === 'the steps' ? "const s = one('[data-el=\"steps\"]'); s.innerHTML = s.innerHTML;" : "const old = one('#round'), now = document.createElement('div'); now.innerHTML = html; old.replaceWith(now.firstElementChild);";
+  await open(page, HTML, { css: CSS, app: `const html = one('#round').outerHTML; root.addEventListener('partchange', e => { if (e.detail.step) { ${again} } });` }); await page.locator('#show-round').click();
+  for (const want of ['2 of 3', '3 of 3']) { await page.keyboard.press('Enter'); await expect(count(page)).toHaveText(want); } expect(await at(page)).toBe('done'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Enter'); await expect(count(page)).toHaveText('2 of 3'); await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden(); await expect.poll(() => at(page)).toBe('show-round');
+  await page.locator('#show-round').click(); await page.evaluate(() => { for (let i = 0; i < 2; i++) (window as any).one('[data-el="next"]').click(); }); await expect(count(page)).toHaveText('3 of 3');
+});
+test('steps with no name that are written again: the same one is there', async ({ page }) => {
+  await open(page, HTML.replace(/ data-value="welcome"| data-about="[\w-]+"/g, ''), { css: CSS }); await page.locator('#show-round').click(); await page.keyboard.press('Enter'); await page.evaluate(() => { const s = (window as any).one('[data-el="steps"]'); s.innerHTML = String(s.innerHTML); }); await drawnAfter(page, 50); await expect(count(page)).toHaveText('2 of 3'); await expect(head(page)).toHaveText('An order begins here');
+  await page.evaluate(() => { const s = (window as any).one('[data-el="steps"]'); s.innerHTML = String(s.innerHTML); (window as any).one('[data-el="next"]').click(); }); await expect(count(page), 'a press in the same moment goes on').toHaveText('3 of 3');
+});
+test('a thing under a bar that stays at the top comes out from under it', async ({ page }) => {
+  await open(page, `<div id="bar" style="position: sticky; top: 0; height: 80px; background: #ccc"></div><div style="height: 900px"></div>${HTML}<div style="height: 2000px"></div>`, { css: CSS }); await page.locator('#show-round').click(); await page.keyboard.press('Escape');
+  await page.evaluate(() => { const r = (window as any).one('#new-order').getBoundingClientRect(); scrollBy(0, r.top - 20); (window as any).lib.tour.show((window as any).one('#round')); }); await page.keyboard.press('Enter'); await drawn(page); expect((await page.locator('#new-order').boundingBox())!.y).toBeGreaterThan(84);
+});

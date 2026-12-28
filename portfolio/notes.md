@@ -593,8 +593,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.33: commands, and a tour
 - **Changed:** `commands`, one field behind Ctrl K that finds each command and each page and runs it; and `tour`, small boxes that show a new person round. Drawn in rcl alone.
 - **Decision:** the list is closed and the focus is back before a command runs. Lost: to run it first, for then a dialog that it opens loses the focus. A letter counts at the beginning of a word: "new" finds "New order" and not "Renewed". Lost: a guess that takes any letters in a row. In the tour the page waits under a veil, and the thing that is spoken of is clear, with the one loud line round it. Lost: a page that stays in use, where a press takes the thing away in the middle of a step.
-- **Numbers:** 70 planted faults in the code (`docs/plans/ar-18/faults-33.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** an Enter that was held on the button of the tour ran through all its steps, and one on "Done" began it again. When the app drew the button anew while the list was open, the command ran with the focus still in the closed list; six planted faults that no test found led to it.
+- **Numbers:** 79 planted faults in the code (`docs/plans/ar-18/faults-33.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** an Enter that was held on the button of the tour ran through all its steps, and one on "Done" began it again. When the app drew the button anew while the list was open, the command ran with the focus still in the closed list; six planted faults that no test found led to it. A fresh reviewer found that the tour stayed at its first step for ever when the app wrote the steps again as it heard of one, that the list jumped back under a hand that scrolled, and that the place in a text that one edits in the page was lost: a browser gives the focus back, and not that.
 - **Picture:** `docs/plans/ar-18/phone-33.jpg`, `docs/plans/ar-18/desktop-33.jpg`
 
 ### AR-18.31: button group, and time

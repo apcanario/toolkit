@@ -4,19 +4,23 @@
 import { all, define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } from './core.js';
 import { place } from './hang.js';
 import { hideIt } from './said.js';
-import { begin, modal } from './sheet.js';
+import { begin, drawnAgain, modal, openerOf, placeIn } from './sheet.js';
 
 const PART = 'tour', ROOM = 4, FRAME = 4, AIR = 8, EDGE = 8; // px: from the thing to the hole, round the hole for the line of a look, from that line to the box, and from the box to the edge of the window
-const worlds = new WeakMap(); // part -> { step: the one that shows, frame, last: where its thing was, moved: what was scrolled for it -> where it was, nowhere: nothing had the focus }
+const worlds = new WeakMap(); // part -> { step: the one that shows, at: its place among all, frame, last: where its thing was, moved: what was scrolled for it -> where it was, nowhere: nothing had the focus }
 let held = false; // the Enter that is down began here: held on, it presses nothing more
-const thingOf = step => { const { about } = step.dataset, thing = about && step.getRootNode().getElementById(about); return thing && isSeen(thing) && thing.getClientRects().length ? thing : null; };
+const thingOf = step => { const { about } = step.dataset, thing = about && step.getRootNode().getElementById?.(about); return thing && isSeen(thing) && thing.getClientRects().length ? thing : null; };
 /** The steps that there are now. One about a thing that is not on this page, or not on this screen, is left out; one about nothing stands in the middle. */
 const stepsOf = (el, now) => all(el, '[data-el="step"]').filter(step => step === now || !step.dataset.about || thingOf(step));
 const valueOf = step => step.dataset.value ?? step.dataset.about ?? '';
+/** The app wrote the steps again: the one with the same name, or the one in its place. */
+const fresh = (steps, old, i) => steps.find(step => step === old) ?? steps.find(step => valueOf(step) && valueOf(step) === valueOf(old)) ?? steps[Math.max(0, Math.min(i, steps.length - 1))];
+function renew(el, w) { if (!w.step.isConnected) w.step = fresh(stepsOf(el), w.step, w.at) || w.step; }
 const nowhere = root => [null, document.body].includes(root.activeElement);
 
 function draw(el, w, root) {
   const steps = stepsOf(el, w.step), at = steps.indexOf(w.step), last = at === steps.length - 1, one = steps.length === 1, count = named(el, 'count'), next = named(el, 'next'), done = named(el, 'done');
+  w.at = at;
   for (const step of all(el, '[data-el="step"]')) hideIt(step, step !== w.step);
   const head = named(w.step, 'heading'), text = named(w.step, 'text');
   if (head) set(el, 'aria-labelledby', idOf(head, root));
@@ -59,7 +63,9 @@ function bring(step, moved) {
   for (let up = thing; (up = up.assignedSlot ?? up.parentElement ?? up.getRootNode().host);) if (!moved.has(up)) moved.set(up, [up.scrollLeft, up.scrollTop]);
   const r = thing.getBoundingClientRect(), { clientHeight: high, clientWidth: wide } = document.documentElement;
   if (r.height > high) { if (r.top > high / 2 || r.bottom < high / 2) thing.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' }); return; }
-  thing.scrollIntoView({ block: r.top < 0 || r.bottom > high ? 'center' : 'nearest', inline: r.left < 0 || r.right > wide ? 'center' : 'nearest', behavior: 'instant' });
+  // near an edge a bar of the page can lie over it. A thing that is in such a bar itself stays with it
+  let stuck = false; for (let up = thing; up && !stuck; up = up.parentElement) stuck = /fixed|sticky/.test(getComputedStyle(up).position);
+  thing.scrollIntoView({ block: !stuck && (r.top < high / 4 || r.bottom > high * 3 / 4) ? 'center' : 'nearest', inline: r.left < 0 || r.right > wide ? 'center' : 'nearest', behavior: 'instant' });
 }
 /** While it is open each frame reads where the thing is: the page can move under it, or draw it later. */
 function follow(el, w) {
@@ -72,11 +78,12 @@ function follow(el, w) {
 function turnTo(el, w, step, root) { w.step = step; draw(el, w, root); bring(step, w.moved); el.scrollTop = 0; w.last = ''; follow(el, w); }
 
 /** Begin at the first step; in code too, for a person who is here for the first time. False: there is no step to show. */
-export function show(el, opener) {
+export function show(el, opener) { return start(el, opener); }
+function start(el, opener, was = null, to = null) {
   if (el.open) return true;
   const root = el.getRootNode(), steps = stepsOf(el);
   if (!steps.length) return false;
-  const w = { step: steps[0], frame: 0, last: '', moved: new Map(), nowhere: nowhere(root) };
+  const w = { moved: new Map(), nowhere: nowhere(root), place: placeIn(root), ...was, step: to ?? steps[0], at: 0, frame: 0, last: '' };
   worlds.set(el, w);
   begin(el, opener);
   if (!isControlled(el)) draw(el, w, root);
@@ -89,11 +96,15 @@ const kind = modal(PART, { open: show, tells: true });
 /** Leave it, in code. done: the person saw all of it. */
 export function hide(el, done = false) { if (el.open && kind.may(el, { open: false, done })) el.close(); }
 function go(el, by, root) {
-  const w = worlds.get(el), steps = w ? stepsOf(el, w.step) : [], step = steps[steps.indexOf(w?.step) + by];
-  if (!step || !send(el, { step: valueOf(step), at: steps.indexOf(step) + 1, all: steps.length })) return;
-  // the app drew something in its listener, and the thing of this step is gone: the next one that there is
-  const now = stepsOf(el, w.step), to = now.includes(step) ? step : now[now.indexOf(w.step) + by];
-  if (to && el.open) turnTo(el, w, to, root);
+  const w = worlds.get(el);
+  if (!w) return;
+  renew(el, w);
+  const steps = stepsOf(el, w.step), at = steps.indexOf(w.step) + by, step = steps[at], opener = openerOf(el, root);
+  if (!step || !send(el, { step: valueOf(step), at: at + 1, all: steps.length })) return;
+  // the app can have drawn something in its listener: the steps, all of the tour, or the page, so that the thing of this step is gone and the next one counts
+  const now = drawnAgain(el, root), left = now ? stepsOf(now) : [], to = left.length ? fresh(left, step, by > 0 ? at : at - 1) : null;
+  if (!to) return;
+  if (now === el) { if (el.open) turnTo(el, w, to, root); } else { cancelAnimationFrame(w.frame); start(now, opener, w, to); }
 }
 
 define(PART, {
@@ -103,8 +114,7 @@ define(PART, {
     for (const name of ['count', 'steps']) if (named(el, name)) give(named(el, name), 'aria-live', 'polite');
     const w = worlds.get(el);
     if (!el.open || !w) return kind.sync(el, root);
-    // the app wrote the steps again
-    if (!w.step.isConnected) { const steps = stepsOf(el); w.step = steps.find(step => valueOf(step) === valueOf(w.step)) ?? steps[0] ?? w.step; }
+    renew(el, w);
     draw(el, w, root); w.last = '';
   },
   opens: kind.opens,
@@ -131,6 +141,7 @@ define(PART, {
       kind.on.close(e, root);
       if (el.dataset?.part !== PART || el.open || !w) return;
       cancelAnimationFrame(w.frame); worlds.delete(el);
+      w.place?.();
       // the page was moved for the steps: back to where the person was, and what has the focus is in view
       for (const [up, [left, top]] of w.moved) if (up.scrollLeft !== left || up.scrollTop !== top) up.scrollTo({ left, top, behavior: 'instant' });
       if (!w.nowhere && !nowhere(root)) root.activeElement.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });

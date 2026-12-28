@@ -769,7 +769,7 @@ Not read, for this session could not reach it: the pages of MDN.
 ```
 cd ui && npx playwright test lib-commands lib-tour              # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-33.mjs                             # 70 planted faults of the library, each is found
+node docs/plans/ar-18/faults-33.mjs                             # 79 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

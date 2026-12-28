@@ -22,7 +22,7 @@
     "found": "optional: how many there are. data-one, data-text and so on, with {count}, as in `count`"
   },
   "takes": {
-    "data-key": "on the part: a letter. Ctrl and this letter opens the list from anywhere, on a Mac the command key and this letter; again, and it closes. Without it no key opens it",
+    "data-key": "on the part: a letter. Ctrl and this letter opens the list from anywhere in the document, on a Mac the command key and this letter; again, and it closes. Without it no key opens it. In a shadow root the key is heard while the focus is in that root: for an app that is one, listen in the page and call show()",
     "data-words": "on an option: other words that it is found by, such as \"add create\"",
     "data-recent": "on a group: it shows while nothing is typed. For what this person used last",
     "data-asks": "on the part: the app finds some answers itself, as on a server",
@@ -59,7 +59,7 @@
     "click": "native, at the option, after the list is closed"
   },
   "keys": {
-    "Ctrl+K": "with data-key=\"k\", from anywhere in the page: opens it, and closes it. On a Mac ⌘+K. A person with another alphabet presses the same key",
+    "Ctrl+K": "with data-key=\"k\", from anywhere in the root that the library is mounted on: opens it, and closes it. On a Mac ⌘+K. A person with another alphabet presses the same key",
     "letters": "the list gets shorter: each word that is typed must begin a word of the command, with no regard to capitals, accents and order. When no command has that, one that has it anywhere",
     "ArrowDown, ArrowUp": "the next command, the one before, and round",
     "Enter": "runs the marked one. One that is off does nothing",

@@ -4,7 +4,7 @@
 import { all, define, give, idOf, isControlled, isOff, named, partOf, set, within } from './core.js';
 import { ask, hideIt, inputOf, isBusy, listOf, mark, nowOf, optionsOf, plain, worldOf } from './pick-list.js';
 import { wordsFor } from './plural.js';
-import { back, begin, drawnAgain, isModal, modal, openersOf } from './sheet.js';
+import { back, begin, drawnAgain, isModal, modal, openersOf, placeIn } from './sheet.js';
 
 const PART = 'commands', REST = 200, TELL = 400, MAC = /Mac|iP(hone|ad|od)/.test(navigator.platform); // ms: that a person rests before the app is asked, and before the number is told
 let held = false; // the Enter that is down began here: held on, it presses nothing that has the focus after it
@@ -22,6 +22,8 @@ const shownOf = el => optionsOf(el).filter(option => !option.hidden);
 function point(el, option) {
   for (const one of optionsOf(el)) set(one, 'aria-selected', one === option);
   worldOf(el).at = option ? valueOf(option) : null;
+  // the same one: a person can have scrolled on
+  if (option && option === nowOf(el)) return;
   mark(el, option ?? null);
   // the name of the first group is over it
   if (option && option === shownOf(el)[0]) listOf(el).scrollTop = 0;
@@ -57,6 +59,7 @@ export function show(el, opener) {
   if (el.open) return;
   const input = inputOf(el), w = worldOf(el);
   w.from = [null, document.body].includes(el.getRootNode().activeElement) && [scrollX, scrollY];
+  w.place = placeIn(el.getRootNode());
   begin(el, opener);
   el.showModal();
   input.focus();
@@ -75,8 +78,8 @@ export function hide(el) {
   if ([null, document.body].includes(root.activeElement) || el.contains(root.activeElement)) back(el, root);
   stay(el);
 }
-/** Nothing had the focus: then the button of the list has it, and the page does not go there. */
-function stay(el) { const { from } = worldOf(el); if (from) scrollTo({ left: from[0], top: from[1], behavior: 'instant' }); worldOf(el).from = null; }
+/** The place in the words is back too. When nothing had the focus the button of the list has it, and the page does not go there. */
+function stay(el) { const { from, place } = worldOf(el); place?.(); worldOf(el).place = null; if (from) scrollTo({ left: from[0], top: from[1], behavior: 'instant' }); worldOf(el).from = null; }
 
 const kind = modal(PART, { open: show, close: hide, tells: true });
 /** Closed first, with the focus back, and then the command: it can open a dialog or take the focus itself. */
@@ -126,12 +129,12 @@ define(PART, {
       const { key } = e;
       if (key === 'Enter' && e.repeat && (held || partOf(e, PART))) return e.preventDefault();
       if (!e.repeat) held = false;
-      if (e.defaultPrevented || e.isComposing) return;
+      if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return; // 229: Safari, for the key that ends a word of an input method
       const mine = all(root, `[data-part="${PART}"]`).find(one => isKey(e, one));
       if (mine) {
         e.preventDefault(); // the browser has a use for it too
         // under a dialog that waits for an answer nothing opens
-        if (e.repeat || !mine.open && all(root, 'dialog[open]').some(isModal)) return;
+        if (e.repeat || !mine.open && [...all(root, 'dialog[open]'), ...e.composedPath().filter(one => one.matches?.('dialog[open]'))].some(isModal)) return;
         const at = root.activeElement, opener = at && at !== document.body ? at : null;
         if (mine.open) return kind.leave(mine);
         if (!kind.may(mine, { open: true, item: opener })) return;

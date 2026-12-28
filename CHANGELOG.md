@@ -4,7 +4,7 @@
 AR-18.33 · 2026-12-28 · 13:14 to 13:59 UTC · 45 min
 - **`commands`:** Ctrl K opens one field from anywhere, on a Mac the command key with K. A few letters find each command and each page, and Enter runs the marked one. The list is closed and the focus is back, with the place in the text, before the command runs, so a command can open a dialog. A button does the same for a finger.
 - **`tour`:** small boxes, each beside its thing. The thing stays clear, with a red line round it, and the rest of the page is under a veil and waits. Enter goes on, Escape ends it, and at the end the focus and the page are where they were. A step about a thing that this screen does not show is left out and not counted.
-- **Shared code:** `hang.js` gives out how it finds a place, and `pick-list.js` works for a list with no value of its own. No other component does anything else.
+- **Shared code:** `hang.js` gives out how it finds a place, `sheet.js` has one more function that the two use, and `pick-list.js` works for a list with no value of its own. No other component does anything else.
 - **The front check** knows both. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/find-round.html`. No version, no tag.
 
