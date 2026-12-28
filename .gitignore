@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .gate/
-node_modules/
+node_modules
 *.egg-info/
 build/
 playwright-report/
