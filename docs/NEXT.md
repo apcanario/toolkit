@@ -1,5 +1,12 @@
 # Next
 
+**A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.
+- **Red with "over the limit in both measures":** the look is slow; both lines of times are in the message. With "and the runner too slow to judge" the machine was beyond 1.5 times in both: run the job again.
+- **By hand:** `SWAP_PLANT=800000` plants a slow look (red, proved with the thread; the seven other parts with 1200000; 250000 and 400000 come only to the limit), `SWAP_PLANT=800000 SWAP_STALL=1` a stall (the planted look is forgiven; on a busy machine another look can be red), `SWAP_RATE=10` a slow machine.
+- Open: a look that is right at the limit is red in fewer runs than before, about one of four and not one of two, for it must be over two times. With several looks at the limit the loss is larger: with three, by reckoning, about 6 of 10 and not 9. The first test of the file has had the same since it looks again.
+- Open: a page that is itself slow now and then looks like a stall, also when it is at another look each time. The line in the log still shows it. Here it was the machine: an empty page with no look had the same stalls.
+- Open: a machine that is slow through both measures can still turn a look red. On the machine of the step it did so in 4 of 30 runs, all in minutes in which the host took much time from it. On GitHub it has not been seen yet.
+
 **The plan of the base (2026-12-28, step AR-21):** one markup for each component, and a theme that is one folder: `docs/plans/ar-21/README.md`, with a trial to run in `proof/`. No version.
 - The planner accepted it on 28 December. The build: AR-21.2 to AR-21.8, section 4.
 - Right after it, before more slices: AR-22, the 74 components that the themes share.
@@ -317,7 +324,7 @@
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The change of look on a slow runner (2026-12-27, step TK-27):** the tests "CPU 6x" of `ui/tests/swap.spec.ts` judge a runner beyond 1.5 times too, with a correction of 1.5 (`correction` in `swap-judge.ts`). No part and no limit changed. No version.
-- **Red with "over the limit, and the runner too slow to judge":** run the job again. Red with "over the limit" alone, or "slow at the second look too" with a runner under 1.5: the look is slow.
+- (With a part in view the words are others since TK-32, above.) **Red with "over the limit, and the runner too slow to judge":** run the job again. Red with "over the limit" alone, or "slow at the second look too" with a runner under 1.5: the look is slow.
 - **By hand, on any machine:** `SWAP_RATE=10` makes the runner slower, `SWAP_PLANT=250000` makes one look (rlx) slower. Both serve the tests with a part in view too now.
 - Open: a runner can still be too slow. With the slowest times of 27 December the thread is red from about 1.7 times and the sphere from about 1.8; the slowest runner seen in 76 runs was 1.65 (about 86 ms of fixed work). The row spoke of 89 to 92 ms, 1.71 to 1.77 times: that is in no log of these runs, so it is not known where it was measured. At 1.77 the slowest sphere of that day comes to 198 ms and the slowest thread to 204, so a red is still possible there.
 - Backlog: the fixed work has steps. It ends with a frame, so it holds a wait for the screen (at CPU 6x here 11 of 52 ms), and on GitHub it comes out near 36, 52, 69 or 85 ms, one frame of 60 Hz apart. A runner that is a little slower can count as a third slower. To measure the work without the wait needs a new `NORMAL`, from runs on GitHub.
