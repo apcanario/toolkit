@@ -1,0 +1,48 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/pagination.css">
+<style>
+[data-part="pagination"] { gap: 8px; }
+[data-part="pagination"] button { min-width: 44px; min-height: 44px; }
+[data-el="gap"] { width: 44px; text-align: center; }
+[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+</style>
+
+<h1>Invoices</h1>
+<ul id="rows"></ul>
+<nav data-part="pagination" data-el="pagination" data-at="1" data-count="400" aria-label="Pages of invoices">
+<button type="button" data-el="step" data-step="-1" aria-label="Page before">‹</button>
+<button type="button" data-el="step" data-step="1" aria-label="Page after">›</button>
+<div data-el="pages" data-text="Page {at}">
+<button type="button" data-el="page"></button>
+<span data-el="gap" aria-hidden="true">…</span>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<span data-el="gap" aria-hidden="true">…</span>
+<button type="button" data-el="page"></button>
+</div>
+<div data-el="go"><label data-el="label" for="to-page">Go to page</label> <input data-el="input" id="to-page" type="number" inputmode="numeric"> <button type="button" data-el="take">Go</button></div>
+<label data-el="rows">Rows <select data-el="size"><option>20</option><option>50</option><option>100</option></select></label>
+<output data-el="output">1 to 20 of 7,990</output>
+</nav>
+
+<script type="module">
+import './lib/pagination.js';
+import { mount } from './lib/core.js';
+
+const ALL = 7990, pages = document.querySelector('[data-part="pagination"]'), rows = document.getElementById('rows');
+let size = 20;
+function show(at) {
+  const first = (at - 1) * size + 1, last = Math.min(at * size, ALL);
+  rows.replaceChildren(...Array.from({ length: last - first + 1 }, (_, i) => Object.assign(document.createElement('li'), { textContent: `Invoice ${first + i}` })));
+  pages.querySelector('output').textContent = `${first.toLocaleString('en')} to ${last.toLocaleString('en')} of ${ALL.toLocaleString('en')}`;
+}
+pages.addEventListener('partchange', e => {
+  if (e.detail.size) { size = e.detail.size; pages.dataset.count = Math.ceil(ALL / size); }
+  show(e.detail.at);
+});
+show(1);
+mount(document);
+</script>

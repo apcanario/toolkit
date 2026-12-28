@@ -130,6 +130,37 @@
 .d-up:active, .d-gap:active, .d-gap[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-up:focus-visible, .d-gap:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
 .d-mid[popover] { min-width: 176px; padding: 4px; border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); } .d-mid[popover] .d-up { width: 100%; padding: 0 14px; text-align: start; }
 
+/* ---- Many tabs: words on one hairline. The chosen one has the full ink and the red point under it; the point takes no place, so a choice makes no tab wider ---- */
+.d-tile:has(> .d-many) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding: 12px; }
+.d-many { border-bottom: var(--hair) solid var(--line); } .d-leaves { margin-inline-start: -12px; } /* the first word stands on the margin of the page */
+.d-many > .d-more.d-more[aria-expanded="true"] { background: var(--fg); color: var(--bg); text-decoration: none; }
+.d-leaf { position: relative; min-width: var(--hit); height: var(--hit); padding: 0 12px; border: 0; color: var(--mut); font: var(--w-text) var(--t-text)/var(--hit) var(--sans); text-align: center; }
+.d-leaf[aria-selected="true"] { color: var(--fg); } .d-leaf[aria-selected="true"]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+@media (hover: hover) { .d-leaf:hover:not(:disabled, [aria-disabled="true"], :active) { background: var(--soft); color: var(--fg); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-leaf:active:not(:disabled, [aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-leaf:is(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-leaf:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-view { padding: 14px 0; color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }
+
+/* ---- Pages of a list: the two steps stand side by side before the numbers, so what is pressed again and again never moves. Each number has a place of one width. The page that is open has the soft ground and the red point ---- */
+.d-tile:has(> .d-turns) { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+.d-turns { gap: 4px 20px; padding: 4px 0; border-block: var(--hair) solid var(--line); color: var(--fg); font: var(--w-text) var(--t-text)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+.d-turn, .d-num { position: relative; display: grid; place-items: center; min-width: var(--hit); height: var(--hit); padding: 0 4px; border: 0; color: var(--fg); font: inherit; } .d-turn + .d-turn { margin-inline-start: -20px; } .d-turn:first-child { justify-items: start; margin-inline-start: -12px; padding-inline-start: 12px; }
+.d-turn::before { content: ""; width: 9px; height: 16px; background: currentColor; clip-path: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); } .d-turn + .d-turn::before { rotate: 180deg; } .d-turn:dir(rtl)::before { rotate: 180deg; } .d-turn + .d-turn:dir(rtl)::before { rotate: 0deg; }
+.d-left { display: block; width: var(--hit); text-align: center; color: var(--mut); }
+.d-num[aria-current] { background: var(--soft); } .d-num[aria-current]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+@media (hover: hover) { .d-turn:hover:not([aria-disabled="true"], :active), .d-num:hover:not([aria-disabled="true"], :active) { background: var(--soft); text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-turn:active:not([aria-disabled="true"]), .d-num:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-turn[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-turn:focus-visible, .d-num:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-jump, .d-rows { gap: 10px; min-height: var(--hit); } .d-rows { margin-inline-start: auto; } .d-jump > .d-tool { margin-inline-start: -10px; }
+.d-to-page, .d-size { height: var(--hit); padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; -webkit-appearance: none; appearance: none; }
+.d-to-page { width: 56px; text-align: center; -moz-appearance: textfield; } .d-to-page::-webkit-inner-spin-button { display: none; }
+.d-size { grid-area: 1 / 1; width: 100%; padding-inline: 4px 38px; cursor: pointer; } .d-size > option { background: var(--bg); color: var(--fg); }
+.d-pick { display: inline-grid; align-items: center; } .d-pick::after { content: ""; grid-area: 1 / 1; justify-self: end; width: 10px; height: 10px; margin-inline-end: 14px; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); pointer-events: none; }
+@media (hover: hover) { .d-to-page:hover:not(:focus-visible), .d-size:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } .d-to-page:focus-visible, .d-size:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.d-place { display: block; line-height: 32px; }
+/* high contrast of the system: signs that are only grounds would go away */
+@media (forced-colors: active) { .d-turn::before, .d-leaf::after, .d-num::after, .d-pick::after, .d-many > .d-more::after { forced-color-adjust: none; } .d-turn::before, .d-many > .d-more::after, .d-pick::after { background: ButtonText; } .d-turn[aria-disabled="true"]::before { background: GrayText; } .d-leaf[aria-selected="true"]::after, .d-num[aria-current]::after { background: Highlight; } }
+
 /* ---- Progress and waiting: flat squares and no ring that turns. A known way is one full bar on a hairline, with the red at its head: so far it is. With no known end the way is cut into squares, and the red goes from one to the next;
    waiting has three of them. It stands still for a person who asked for that, and it is told from a full bar all the same. The moves are in components.css, as each part of the look has them ---- */
 .d-ways { gap: 20px; } .d-tell { margin: 0; color: var(--fg); font: var(--w-text) var(--t-text)/22px var(--sans); overflow-wrap: anywhere; }
@@ -164,4 +195,6 @@
 :host([data-size="dense"]) .d-side { --pad: 12px; --pic: 16px; width: 208px; font-size: var(--t-text); } :host([data-size="dense"]) .d-side[data-rail]:not([popover]) { width: 41px; } :host([data-size="dense"]) .d-go { gap: 10px; padding-block: 2px; } :host([data-size="dense"]) .d-under:not([popover]) .d-sub { padding-inline-start: 38px; } :host([data-size="dense"]) .d-side[data-rail]:not([popover]) .d-list-in > * > .d-go[aria-current]:where(:not([aria-current="false"]))::before { inset-inline-end: 3px; top: 2px; width: 6px; height: 6px; } :host([data-size="dense"]) .d-side[data-rail]:not([popover]) .d-lid::after { inset-inline-end: 1px; width: 7px; } :host([data-size="dense"]) .d-lede { padding: 4px 14px; }
 :host([data-size="dense"]) .d-up { padding-inline: 6px; } :host([data-size="dense"]) .d-now { padding-inline: 6px; } :host([data-size="dense"]) .d-steps > .d-step + .d-step::before, :host([data-size="dense"]) .d-mid:not([popover]) > .d-step + .d-step::before { margin: 0 4px; height: 14px; }
 :host([data-size="dense"]) .d-ways { gap: 14px; } :host([data-size="dense"]) .d-way > .d-tell { line-height: 18px; } :host([data-size="dense"]) .d-what { line-height: 18px; } :host([data-size="dense"]) .d-wait:not([data-area]) > .d-tell { line-height: 18px; } :host([data-size="dense"]) .d-way { gap: 5px 12px; } :host([data-size="dense"]) .d-fill { height: 8px; } :host([data-size="dense"]) .d-wait { gap: 8px; } :host([data-size="dense"]) .d-beat { --s: 6px; } :host([data-size="dense"]) .d-wait[data-area] { padding-block: 12px; } :host([data-size="dense"]) .d-wait[data-area] > .d-beat { --s: 12px; }
+:host([data-size="dense"]) .d-leaf { padding: 0 9px; } :host([data-size="dense"]) .d-leaves { margin-inline-start: -9px; } :host([data-size="dense"]) .d-leaf[aria-selected="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-view { padding: 10px 0; }
+:host([data-size="dense"]) .d-turns { padding: 2px 0; } :host([data-size="dense"]) .d-turn:first-child { margin-inline-start: -10px; padding-inline-start: 10px; } :host([data-size="dense"]) .d-place { line-height: 24px; } :host([data-size="dense"]) .d-turn::before { width: 7px; height: 12px; } :host([data-size="dense"]) .d-num { min-width: 34px; } :host([data-size="dense"]) .d-left { width: 34px; } :host([data-size="dense"]) .d-num[aria-current]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-to-page { width: 48px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }

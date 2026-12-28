@@ -56,6 +56,8 @@ const TAG_KEYS = 'a tag goes by key; the focus is on the next one, then on the o
 const MANY_KEYS = '500 answers: some are picked by key alone, the list stays open, and all values go out with the form', TICK_KEYS = 'its roles and names: the number is read with the field, the names stand beside it, and the first picked one is in view', ACT_KEYS = 'the buttons: all that one sees, and none; by key, in the way of the Tab key, and the list stays open', TOP_KEYS = 'by key: a box opens, Escape closes it and gives the focus back; a search has the focus when it opens; a link closes the box', SKIP_KEYS = 'the first stop is the link to the content: the focus goes there, and not under the bar';
 // the parts of step AR-18.5
 const SIDE_KEYS = 'by key: Tab goes through all rows, Enter and Space open a group, the box in the rail has its links after its head, Escape gives the focus back', OVER_KEYS = 'over the page: Escape, the button, a click beside it, a link and a focus that goes on close it, and the focus goes back', WAY_KEYS = 'by key: the button opens the steps, Tab goes into them, Escape gives the focus back, and a link closes the box';
+// the parts of step AR-18.6
+const TEN_KEYS = 'by key: one stop, an arrow goes to all ten and round, and the one with the focus is always seen', TURN_KEYS = 'by key: Tab goes through all of it, and a step at its end is reached and heard as off', NUMBER_KEYS = 'a press on a number, on a step, and the field: the app hears the page, and the focus goes with its number';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -81,6 +83,8 @@ export const HELD = {
   'top-bar': { ...fits('lib-top-bar', 'axe finds nothing: in the row, folded, and with each box open; it is the banner of the page'), keys: { Tab: SKIP_KEYS, Enter: TOP_KEYS, Space: TOP_KEYS, Escape: TOP_KEYS }, file: 'lib-top-bar' },
   'side-nav': { ...fits('lib-side-nav', 'axe finds nothing: in full, as a rail with a box, a tooltip, and over the page; the library changes nothing of the bare markup in full'), keys: { Tab: SIDE_KEYS, 'Enter, Space': SIDE_KEYS, Escape: OVER_KEYS }, file: 'lib-side-nav' },
   breadcrumbs: { ...fits('lib-breadcrumbs', 'axe finds nothing: in the line, folded, and with the box open'), keys: { Tab: WAY_KEYS, Enter: WAY_KEYS, Space: WAY_KEYS, Escape: WAY_KEYS }, file: 'lib-breadcrumbs' },
+  'many-tabs': { ...fits('lib-many-tabs', 'axe finds nothing: all in the row, some in the menu, and with the menu open; a screen reader counts all ten'), keys: { Tab: TEN_KEYS, 'ArrowRight, ArrowLeft': TEN_KEYS, 'Home, End': TEN_KEYS, 'ArrowDown, ArrowUp': [TEN_KEYS, 'ArrowDown'] }, file: 'lib-many-tabs' },
+  pagination: { ...fits('lib-pagination', 'axe finds nothing: 1 page, 400, no known end, and narrow'), keys: { Tab: TURN_KEYS, 'Enter, Space': NUMBER_KEYS, Enter: NUMBER_KEYS }, file: 'lib-pagination' },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

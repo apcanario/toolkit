@@ -1,0 +1,70 @@
+{
+  "part": "pagination",
+  "group": "navigation",
+  "source": "The line \"Pages of a list\" of docs/plans/ar-17/README.md, and aria-current=\"page\" of WAI-ARIA 1.2. No app has it yet",
+  "elements": {
+    "pagination": "a native nav with a name (aria-label). It is the part: data-at, from 1, and data-count, how many pages there are. With no data-count nobody knows how many",
+    "step": "a native button with data-step=\"-1\" or \"1\" and a name, 2, side by side before the numbers",
+    "pages": "optional: the row of the numbers. data-text=\"Page {at}\" is the name of each",
+    "page": "a native button in it, 7, with no words: the library writes the number. Another odd number from 5 on works too",
+    "gap": "a span in it with aria-hidden=\"true\", 2: after the first page and before the last one. It stands for the pages that are left out",
+    "go": "optional: a group for a page that is far, with a label, the input and the take button",
+    "label": "in the go group: a native label of the input",
+    "input": "in the go group: a native input[type=number]",
+    "take": "in the go group: a native button. A phone has no Enter for numbers",
+    "rows": "optional: a label with words and the size",
+    "size": "in the rows: a native select. Each value is a number of rows on a page",
+    "output": "optional: a native output with the place in words, as \"121 to 140 of 7,990\". The app writes it, or data-text=\"{at} of {count}\" on the part"
+  },
+  "layout": "pagination.css: one line, and more lines where there is no room; the numbers never break",
+  "states": {
+    "rest": "",
+    "hover": "page:hover, step:hover, take:hover",
+    "focus": ":focus-visible",
+    "pressed": "page:active, step:active, take:active",
+    "current": "page[aria-current=\"page\"]",
+    "at an end": "step[aria-disabled=\"true\"]",
+    "seven places": "numbers and gaps, always seven together when there are more than seven pages and their number is known",
+    "five places": "the same with five, where seven have no room in the line of the steps",
+    "one page": "[data-one]: also with none. No steps, no numbers, no field; the rows and the output stay",
+    "no known end": "no data-count: a gap at the end, no last number, no field",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "step, page": "left to right: back is left of on"
+  },
+  "events": {
+    "partchange": "{at}, or {at, size} when a person changed the rows, before the change. preventDefault() leaves the state to the app"
+  },
+  "keys": {
+    "Tab": "native: each button, the field and the select",
+    "Enter, Space": "native: a number or a step",
+    "Enter": "in the field: goes to that page, and sends no form"
+  },
+  "rule": "the first page, the last one and the current one are in the row, and with seven places also the ones beside it; with no known end the ones before it and none after; a gap never stands for one page alone. The focus goes with its number to another button, and a step at an end keeps it. The field takes a number from 1 to the last page; for another one the browser says what is wrong. It is there when pages are left out and their number is known. With other rows on a page the row that was first stays in view: the app writes data-count in its listener, or later",
+  "sets": [
+    "data-at",
+    "the number, the name, hidden and aria-current on a page",
+    "hidden on a gap and on the go group",
+    "aria-disabled on a step",
+    "min and max on the input",
+    "data-one on the part, and tabindex=\"-1\" when it takes the focus because one page is left and there is no select",
+    "the text of the output, only when the part has data-text: empty when that asks for {count} and nobody knows it"
+  ],
+  "controlled": "the app writes all of these. The library says which page a person wants, and writes nothing",
+  "front_draws": [
+    "a sign on each step, which turns from right to left",
+    "the current page, in more than its colour",
+    "places of one width, as long as the digits have room in it",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "makes a node",
+    "loads the rows, or says how many there are",
+    "changes the address",
+    "uses `disabled` for an end: the focus would be lost"
+  ]
+}

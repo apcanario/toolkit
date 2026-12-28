@@ -37,6 +37,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees which notes are held now, side by side on one scale | strip |
 | goes between two to five named views | tabs |
 | goes one on or one back in an order | pager |
+| goes between more named views than the row has room for | many-tabs |
+| goes through a long list page by page, and to a page that is far | pagination |
 | opens more in the place where it is | disclosure |
 | does one task over the page, then comes back | sheet |
 | hears that something is done, and can take it back | toast |
@@ -101,6 +103,8 @@ Ask the question. The first answer is the part at the left.
 | disclosure, sheet | Can the rest of the page be read and used meanwhile? | disclosure: it opens in its place | sheet: the page waits until it closes |
 | sheet, toast | Must a person answer before anything goes on? | sheet | toast: it goes away by itself, and nothing is lost |
 | slider, dial | Does it stand in a list of settings, one to a line? | slider: a tap on the track goes there | dial: some of them side by side, turned while it sounds; a touch alone changes nothing |
+| many-tabs, tabs | Do all names fit in one row at 320 px? | many-tabs: the rest is in a menu | tabs: all names are in sight |
+| pagination, pager | Is it a long list, and does a person go to a page that is far? | pagination: numbers, a field, the rows on a page | pager: one on, one back |
 | pager, tabs | Do the views come in an order, or are there too many to name? | pager | tabs: all names are in sight, and any order is right |
 | queued-switch, choice | Is it on or off, and does it wait for a clock? | queued-switch | choice: named values, at once |
 | queued-switch, switch | Does it wait for a clock? | queued-switch | switch: at once |

@@ -1,0 +1,65 @@
+{
+  "part": "many-tabs",
+  "group": "navigation",
+  "source": "The line \"Tabs that do not fit\" of docs/plans/ar-17/README.md, and the pattern tabs of WAI-ARIA. No app has it yet",
+  "elements": {
+    "many-tabs": "any element; it is the part, a frame round the part tabs and the button of its menu",
+    "tabs": "the part tabs, with its name (aria-label), its tabs and its panels: all that parts/tabs.json says is so here",
+    "tab": "a tab of it, 2 or more, each with a value and its panel (aria-controls)",
+    "panel": "a panel of it, not in the part",
+    "more": "a native button after the tabs: popovertarget=\"<id>\" of the menu, and data-away in the markup",
+    "menu": "the part menu, in the frame, with an item for each tab that may leave the row",
+    "item": "an item of that menu, with the same value as its tab: it is there when the tab is not seen. A tab with no item stays in the row"
+  },
+  "layout": "many-tabs.css: one row, as wide as the page lets it be; no size comes from the tabs. Before the script runs: as many rows as it needs",
+  "states": {
+    "rest": "",
+    "hover": "tab:hover",
+    "focus": "tab:focus-visible",
+    "pressed": "tab:active",
+    "chosen": "tab[aria-selected=\"true\"]",
+    "disabled": "tab:disabled",
+    "panel off": "panel[hidden]",
+    "menu open": "more[aria-expanded=\"true\"]",
+    "all fits": "more[data-away]",
+    "not all fits": "more:not([data-away]); a tab that is not seen has data-away",
+    "cut": "the chosen tab alone is wider than the row: its name ends with three dots",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "tab, more": "left to right, on one line"
+  },
+  "events": {
+    "partchange": "of the part tabs ({value, on, item}), also when a person chose the item in the menu. Listen at the tabs: the menu sends its own first, and it says nothing more"
+  },
+  "keys": {
+    "Tab": "one stop for all tabs, then the button of the menu, then the panel",
+    "ArrowRight, ArrowLeft": "the next tab, round the end, and its panel: also one that is not seen, which then comes into the row",
+    "Home, End": "the first and the last tab",
+    "ArrowDown, ArrowUp": "on the button: opens the menu, as the part menu says"
+  },
+  "rule": "in the row stand as many of the first tabs as have room, the chosen one, and the one with the focus; the order does not change. The others are in the menu. An item of it clicks its tab: the tab comes into the row and has the focus. When the app refuses, the focus stays at the button. An open menu closes when its items change",
+  "sets": [
+    "all that the part tabs writes",
+    "data-row on the part, data-away on a tab that is not seen and on the button when all fit",
+    "data-asks on the part, for the moment in which it measures",
+    "hidden and aria-disabled on the items"
+  ],
+  "controlled": "the app writes data-away and hidden, and so it decides what is in the menu. For the choice alone: data-controlled on the part tabs",
+  "front_draws": [
+    "the room between the tabs, and that they and the button stand in one row",
+    "each state above in each mode; chosen differs in more than its colour, and a choice makes no tab wider",
+    "that the button opens something",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1",
+    "no wrap, and nothing for a tab with data-away: these are the library's",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "makes a node, or moves one",
+    "writes a word",
+    "changes the order of the tabs",
+    "takes a tab away from a screen reader because there is no room"
+  ]
+}

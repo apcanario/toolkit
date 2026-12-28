@@ -9,8 +9,17 @@
   - `ui/tests/lib-install.spec.ts:41`, "each part alone has the styles of the gallery": 10 to 18 s of 90, for each part and instrument that the look draws.
   - `ui/tests/lib-docs.spec.ts:383`, "each page at ... px": 6 to 7 s of 90, and `:240`, "the search finds each part": 6 s of 30; and `:222`, "on the first screen of a phone", in four pieces of about 2 s. These grow with each new part of the library, also when rcl alone draws it.
   - With the parts of the switchboard, which are 12 and did not change in AR-18: `ui/tests/board.spec.ts:352`, 31 s of 120; `ui/tests/board-text.spec.ts:72` and `:86`, 9 to 15 s of 30.
-  - `ui/tests/front-check.spec.ts:385`, "all 53 parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
+  - `ui/tests/front-check.spec.ts:396`, "a clean look, all 55 parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
   - The rule pack on `/gallery/compare.html` (`ui/gallery.config.ts`): 37 s of 120. It grows with the parts of the old kit, and not with `ui/lib/`.
+
+**Many tabs, and the pages of a list (2026-12-27, step AR-18.6):** the parts `many-tabs` and `pagination`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.6. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-6.jpg` (the others stand beside it), and the merge.
+- **The table of a later slice** takes `pagination` under it as it is: `partchange` has `{at}` and `{at, size}`, and the app writes `data-count` and the words in the output.
+- **The next version of the plan:** line 9 of `docs/plans/ar-17/plan.md` still says that the tabs which do not fit are in `tabs`. It was not changed.
+- Open, older than this step: in `toolbar` the button "More" with its menu open loses its words while the mouse is on it (rcl, `.d-tool:hover` wins over `.d-more[aria-expanded="true"]`). In `many-tabs` it is repaired.
+- Open: an arrow shows a panel at once. An app whose panels load slowly loads each one on the way.
+- Open: the words of the browser for a wrong page number have its own look.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The change of look on a slow runner (2026-12-27, step TK-27):** the tests "CPU 6x" of `ui/tests/swap.spec.ts` judge a runner beyond 1.5 times too, with a correction of 1.5 (`correction` in `swap-judge.ts`). No part and no limit changed. No version.
 - **Red with "over the limit, and the runner too slow to judge":** run the job again. Red with "over the limit" alone, or "slow at the second look too" with a runner under 1.5: the look is slow.
