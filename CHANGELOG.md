@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.24: huge table, and list to select (no version)
-AR-18.24 · 2026-12-28 · 09:18 to not measured
+AR-18.24 · 2026-12-28 · 09:18 to 10:05 UTC · 47 min
 - **`huge-table`:** thousands of rows in one `work-table`, with no pages. The app draws the rows that one sees, and the library asks for them, keeps the room of the others and goes through all of them by key. The row with the focus stays in the page, and a screen reader gets the number of the list and of each row.
 - **`list-to-select`:** a list beside what it is about, in which one row is chosen, by press or by key. The arrows choose nothing.
 - **`pick-rows` in a huge table:** the tick in the head and Control+A are for the whole list, and with Shift the app says which rows lie between two. In a table of its own nothing changes.
