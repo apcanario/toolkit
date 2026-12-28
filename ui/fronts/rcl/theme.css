@@ -2,12 +2,11 @@
    Red is the point that is picked and not a fault: a fault has its form, and its sign is red as the point is. */
 :root {
   --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
-  --a-accent: var(--fg); --a-on-accent: var(--bg); --a-edge-main: var(--fg); --a-mark: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
+  --a-accent: var(--fg); --a-on-accent: var(--bg); --a-edge-main: var(--fg); --a-mark: var(--dot); --a-mark-main: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
   --a-font: var(--sans); --a-font-control: var(--mono); --a-font-data: var(--mono); --a-size-small: var(--t-mono); --a-size-control: var(--t-mono);
   --a-weight: var(--w-text); --a-weight-control: 400; --a-weight-head: 300; --a-weight-number: 300; --a-case-control: uppercase; --a-track-control: .08em; --a-leading-control: 1; --a-wrap-control: nowrap; --a-off: .32; --a-field: transparent; --a-field-line: 0 0 1px; --a-field-pad: 0px; --a-field-air: 0px; --a-weight-field: calc(300 + 100 * var(--a-dense)); --a-case-label: uppercase; --a-track-label: .12em; --a-fast: var(--ease); --a-ease: var(--e);
 }
 /* the button fills when a hand comes, and the full one gets empty: the two change places. A tool stays as the base has it */
-[data-part="button"][data-kind="main"][aria-busy="true"]::after { background: var(--dot); }
 @media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"], [data-part="toolbar"] > *) { --tint: none; --fill: var(--fg); --on-fill: var(--bg); } [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"]) { --fill: transparent; --on-fill: var(--fg); } }
 [data-part="button"]:active:not(:disabled, [aria-disabled="true"]) { transition-duration: var(--touch); } [data-part="button"][data-kind="main"]:is(:active:not([aria-disabled="true"]), :disabled) { --fill: transparent; --on-fill: var(--fg); }
 /* the arrow of a loud pair gets empty while its menu is open */
