@@ -82,7 +82,7 @@ The page is the one of the first component, with `lib/lib.css` in the place of `
 
 `ui/files.json` in the same place has the sha256 of each file under its name there: `shasum -a 256 lib/tabs.js` must give what stands beside `ui/lib/tabs.js`.
 
-**A theme does not come by hand.** Its CSS is written for a shadow root, and `take.py` turns it into CSS for a page. By hand you have the components with no theme, and you draw them yourself. In the contract, `states` has the selector of each state and `front_draws` what a drawing must show. With none, on and off look the same. A begin for the tabs:
+These are the components with no theme, and you draw them yourself. In the contract, `states` has the selector of each state and `front_draws` what a drawing must show. With none, on and off look the same. A begin for the tabs:
 
 ```css
 [data-el="tab"] { min-height: 44px; border: 0; background: none; font: inherit }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AM-2: an AI builds from the address (no version)
+AM-2 · 2026-12-28 · 11:00 to TIME UTC · DUR min
+- **The sentence on each component:** "Build with AI" stands before "Install", with the line to copy and the name of the component in it.
+- **`llms.txt` and `SKILL.md` begin with what to do,** in seven steps: choose, a theme, take, the page, the box, the events, try it. They stand one time, in `ui/docs/pages/steps.md`. The themes come with their colours and their typeface, and with the components that they do not draw.
+- **With no Python:** `ready/` has each theme to take as `take.py` would give it, in one style sheet with the layouts in it. The markup is there as `.txt`, for what fetches a page for an agent often gives it only the words of an HTML file. `ready/files.json` says which files go with which component.
+- **The proof:** three fresh agents with the sentence and a wish built a settings page that works, three of three, by touch and by key; so did one with no Python and no Git. What they stumbled over is repaired in the files, and three new ones built it again, three of three. `docs/plans/am-2/README.md`.
+- **Install** no longer says that a theme does not come by hand. A page of a component said "Python 3.11" where `take.py` needs 3.9.
+- **The copy key of the sentence** had a second line under it; the rule that should take it away was too weak.
+
 ## 2026-12-28 — AM-1: the site of armory has a home and one menu (no version)
 AM-1 · 2026-12-28 · 08:16 to 10:05 UTC · 1 h 49 min
 - **A home** in place of the gallery: what armory is, that it is free and that it grows, three keys, the handpan to touch in each theme, and the line that a person gives to an AI, with its copy key. The name leads there from each page.

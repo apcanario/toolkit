@@ -1,10 +1,19 @@
 # Next
 
+**An AI builds from the address (2026-12-28, step AM-2):** the sentence on each component, the steps first in `llms.txt` and `SKILL.md`, and `ready/` for an agent with no Python. How it was proved: `docs/plans/am-2/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, two short drafts in the pull request, and the merge. It is live after the next release.
+- **After the release, one time more:** a fresh agent with the public address. The proof was with the built site on this machine.
+- **A new theme or component comes into the steps and into `ready/` by itself.** The heights in step 5 are measured by eye in all 15 themes, and `ui/tests/lib-docs.spec.ts` presses the page of the steps in the themes to take.
+- Backlog: `ready/<theme>/look.css` has all components, 340 kB for `minimal` before gzip; `take.py` gives 22 kB for four. One sheet for each component needs a proof that the order of the rules does not count.
+- Backlog: no agent took the way with `take.py`, though all but one could: the copy lines use the address that they were given. So none has a lock, and an update means to copy again.
+- Backlog: the themes to take draw ten ticks on a slider, whatever `data-ticks` says; the contract asks for a mark for each step.
+- Backlog, older than this step: 45 components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take.
+- Not seen: an agent of another maker, a chat that can write no files, a real phone.
+
 **The site of armory has a home and one menu (2026-12-28, step AM-1):** how it is made: `ui/docs/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-1/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
 - **The home says "Many of them come in 15 themes":** 45 of the 111 components are drawn in rcl alone (`ui/lib/undrawn.json`). Pedro approved these words and the new short sentences on 28 December. `ui/test_docs.py` holds each letter.
 - **A new guide says "component" and "theme"** (`ui/guide.md`). One that says "part" and "look" is no fault: the page changes the words, and a contract stays as it is.
-- **The next row, AM-2:** the page Build with AI in full, and the proof that an AI builds from the address. Today the page has the line, the copy key and four files.
 - Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
 - Backlog: `ui/take.py` and the front check still answer with "part" and "look".
 - Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit (88 of 90 on GitHub; a machine with an older Chromium says 82): with many more components the menu could load by itself.

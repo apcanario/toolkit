@@ -58,6 +58,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **An AI builds from one address:** each component has the sentence to copy, with its name. `llms.txt` and `SKILL.md` begin with the steps, and an agent with no Python finds each theme ready to copy, with its markup and its typeface.
 - **The site has a home and one menu:** Get started, Components, Themes, Build with AI and Changelog. On a phone the key at the top opens it, on a wide screen it stands at the side, and the bar at the bottom is gone. The pages say "component" and "theme"; the names in the code (`data-part`, `partchange`, `--look`) and the addresses stay, so you have nothing to do.
 - **How far a part is:** `status.state` in a guide is now `done`, `update` or `progress`, and no longer `trial` or `stable`. If a program of yours reads it, change the words. `lib/states.json` says what each one means, and which parts are planned. The documentation shows it in the menu, in the list and on each page.
 - **The pages of the documentation** begin with the part itself, then say how to install it, why and how to use it, and end with the looks.
