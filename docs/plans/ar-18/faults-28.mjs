@@ -67,6 +67,7 @@ export const FAULTS = [
   { name: 'an answer that comes late counts', in: MSG, file: 'message.js', from: 'if (tries.get(message) !== now) return;', to: '', test: 'during a try' },
   { name: 'the browser counts more than the try', in: APP, file: 'app-message.js', from: 'net.denied = true;', to: '0;', test: 'counts more' },
   { name: 'the next loss is not told', in: APP, file: 'app-message.js', from: 'back, denied: false }', to: 'back }', test: 'counts more' },
+  { name: 'behind a worse one its answer is lost', in: APP, file: 'app-message.js', from: 'tidy(one, root, !isSo(one))', to: 'tidy(one, root)', test: 'a worse one comes' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

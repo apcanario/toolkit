@@ -9,11 +9,11 @@ export const messageOf = e => e.target.closest?.('[data-el="message"]');
 const wordsOf = message => ['title', 'text'].map(name => named(message, name)?.textContent.trim()).join('\n');
 const tried = new WeakMap(), tries = new WeakMap(); // a message whose try did not work -> what it said then; one that tries now -> that try
 
-/** The cross says what it closes: "Close Not saved". And a message that is gone, or that says another thing now, has its first words again. */
-export function tidy(message, root) {
+/** The cross says what it closes: "Close Not saved". And a message that is gone, or that says another thing now, has its first words again. over: it is no longer so; behind a worse one it still is. */
+export function tidy(message, root, over = message.hidden) {
   const shut = named(message, 'shut'), title = named(message, 'title');
   if (shut && title && !shut.hasAttribute('aria-labelledby')) set(shut, 'aria-labelledby', `${idOf(shut, root)} ${idOf(title, root)}`);
-  if (message.hidden && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
+  if (over && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
   if (!tried.has(message) || !message.hidden && tried.get(message) === wordsOf(message)) return;
   tried.delete(message);
   hideIt(named(message, 'again'), true); hideIt(named(message, 'text'), false);
@@ -55,7 +55,7 @@ function act(el, message, button, away) {
     if (tries.get(message) !== now) return; // the app took it away meanwhile
     tries.delete(message);
     button.removeAttribute('aria-busy');
-    if (!message.isConnected || message.hidden || wordsOf(message) !== said) return; // it speaks of another thing
+    if (!message.isConnected || wordsOf(message) !== said) return; // it speaks of another thing
     if (good) away(el, message); else stillNot(message);
   };
   Promise.resolve(detail.until).then(good => end(good !== false), () => end(false));
