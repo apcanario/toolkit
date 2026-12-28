@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 — AR-18.24: huge table, and list to select (no version)
+AR-18.24 · 2026-12-28 · 09:18 to not measured
+- **`huge-table`:** thousands of rows in one `work-table`, with no pages. The app draws the rows that one sees, and the library asks for them, keeps the room of the others and goes through all of them by key. The row with the focus stays in the page, and a screen reader gets the number of the list and of each row.
+- **`list-to-select`:** a list beside what it is about, in which one row is chosen, by press or by key. The arrows choose nothing.
+- **`pick-rows` in a huge table:** the tick in the head and Control+A are for the whole list, and with Shift the app says which rows lie between two. In a table of its own nothing changes.
+- **Repaired in `work-table`:** a head that got the focus moved the rows up by half a box when the table was scrolled.
+- **`letters.js`:** the first letters that lead to a name, out of `tree` and shared with `list-to-select`. `tree` does what it did.
+- **The front check** knows both parts. For the longer words of other languages it makes the longest word that the app names longer too, and a name in a huge table may then be cut at half of the box, as its contract says. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/huge-list.html`. How long it takes: `docs/plans/ar-18/measure-24.mjs`. No version, no tag.
+
 ## 2026-12-28 — AR-18.23: own columns, and cells to edit (no version)
 AR-18.23 · 2026-12-28 · 07:54 to 09:26 UTC · 1 h 32 min
 - **`own-columns`:** a person makes a column of `work-table` wider or narrower, moves it, or takes it away. One box has a line for each column, by press and by key; a bar at the end of a head does the width by drag. The app hears all columns as they stand and can put them back at the next visit.

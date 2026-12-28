@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,76 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.24: huge table, and list to select
+
+To press: `huge-list.html`, one file (`build-24.py`). 10,000 orders of a shop in one table, with ticks and a menu in each row, and messages of which one is open. The address picks: `huge-list.html?size=dense&mode=dark&dir=rtl&grey=1&view=list&old=1&rows=10000&at=4000&slow=600&own=1` (what each says stands in `build-24.py`; old: before this step; old=all: with all rows in the page).
+
+| | |
+|---|---|
+| Before and after at 390 px for both parts, and rows on their way, light and dark. `pictures-24.mjs` stops when nobody sees what a title says, when there is a hole in the rows, or something is cut | `phone-24.jpg` |
+| Before and after at 1440 and 1024 px, the last row by one key, and from right to left with the colour taken out | `desktop-24.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What was taken |
+|---|---|
+| [Grid and table properties of the W3C](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/) | `aria-rowcount` is all rows "including header rows", so 10,000 orders are 10,001. `aria-rowindex` on each row, the head too. "Missing or inconsistent values of aria-rowindex could have devastating effects" |
+| [Listbox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | The arrows, Home and End, the letters. The choice "may" follow the focus: not taken. "Does not support interacting with elements inside of an option": so no button in a row |
+| [Ant Design, table](https://ant.design/components/table/) | Its virtual table wants both sizes as numbers |
+
+The keys of the W3C for a list are what AR-17 has "from memory". For a table of which only some rows are there no page has keys.
+
+## Measured
+
+`node docs/plans/ar-18/measure-24.mjs`, 10,000 rows of 8 columns with ticks and buttons, 1440 by 900 px, dense. In ms, from the call to the picture after it. Chromium in a cloud container, and no real slow machine: its processor is slowed down.
+
+| | As it is | 4 times slower | 6 times slower | All rows in the page (`all`), as it is |
+|---|---|---|---|---|
+| The page is there | 136 | 511 | 703 | 8,376 |
+| To the middle | 35 | 163 | 212 | |
+| A screen on | 21 | 36 | 49 | |
+| The arrow to the next row | 19 | 26 | 27 | 74 |
+| End, and Home | 22 | 84 | 147 | |
+| A tick | 20 | 45 | 86 | 560 |
+| All ticked, and none | 22 | 68 | 95 | |
+| A sort by a number | 45 | 161 | 239 | 7,028 |
+| The slow pictures of a scroll | 36 | 119 | 179 | 290 |
+| Elements in the page | 958 | 958 | 958 | 130,086 |
+
+In 80 steps of 180 px no place was without its row.
+
+## Decided
+
+- **The app draws the rows, the library says which.** So the rows can come from a server, and no part makes a node.
+- **The place of a row stands on the row** (`data-at`). An app that is late, or draws more than it was asked for, is right all the same.
+- **The row with the focus stays in the page,** and the room up to the next row is its own height. So nothing in the way of a screen reader changes while one scrolls.
+- **A key on a row that is out of view brings it back first.** Nobody ticks what they do not see.
+- **The tick in the head is for the whole list.** "On this page" has no meaning here.
+- **All rows are of one height.** Lost: rows that are measured, for then the bar at the side jumps.
+- **The head names the longest word of its column.** Lost: widths from the rows that are there, for then the columns move.
+- **After a sort one is at the top.** The place of before means nothing in the new order.
+- **Which rows one sees is written and not said aloud:** each row has its number already.
+- **In the list the arrows choose nothing,** as in `tree`: to go past a message must not open it.
+
+## Left out, with its reason
+
+- A number of rows that nobody knows: the bar at the side needs it. `pagination` can do it.
+- Rows that open, and long words whole: both need rows of different heights.
+- Groups in the list, and buttons in its rows: the second one is a table for a screen reader.
+
+## For Pedro: "Not planned" in `ui/product/BACKLOG.md`
+
+The line says "A table for thousands of rows, a menu with levels, a tree. Other kits have good ones." The table and the tree are there now, and so is a menu with one level below. My proposal: take the line out.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-huge-table lib-list-to-select   # what the parts do
+cd ui && npx playwright test front-check -g desk                 # planted faults of a look
+node docs/plans/ar-18/faults-24.mjs                              # 70 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

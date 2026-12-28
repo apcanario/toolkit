@@ -1,5 +1,14 @@
 # Next
 
+**Huge table, and list to select (2026-12-28, step AR-18.24):** the parts `huge-table` and `list-to-select`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.24. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-24.jpg` and `desktop-24.jpg`, and the merge.
+- **A text of his:** `ui/product/BACKLOG.md` says in public that a table for thousands of rows is not planned. It is there now; the text was not changed. The new words for it stand in `docs/plans/ar-18/README.md`, "For Pedro".
+- Backlog: a huge table with `cells-to-edit`, whose keys go through the rows that are in the page. It was not tried.
+- Backlog: a screen reader that goes through the cells with its own keys comes to the end of the drawn rows. A person must try it; a switch to pages could be the way out.
+- Backlog: rows of different heights in a huge table, so that long words and `open-rows` work there.
+- Backlog: a list to select with groups, and one that goes out with a form.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Own columns, and cells to edit (2026-12-28, step AR-18.23):** the parts `own-columns` and `cells-to-edit`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.23. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-23.jpg` and `desktop-23.jpg`, and the merge.
 - **For the row "Huge table":** both parts go through all rows that are in the page. A table that draws only the rows in view must give each new cell its `data-column` and each row its `data-row`.
