@@ -1,6 +1,6 @@
 # Release text for `ui-v0.4.0`, 28 December 2026
 
-Each line stands in `ui/product/CHANGELOG.md`, word for word. The text begins under the line.
+Each sentence stands in `ui/product/CHANGELOG.md`, word for word. The text begins under the line.
 
 ---
 
@@ -27,7 +27,7 @@ Each line stands in `ui/product/CHANGELOG.md`, word for word. The text begins un
 
 ### Breaks
 
-- Nothing breaks.
+- Only if a button with `data-opens` opens a `<dialog>` that has no `data-part`: it does not open any more. Write `data-part="sheet"` on the `<dialog>`.
 
 ### Known limits
 

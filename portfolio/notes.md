@@ -763,5 +763,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 
 ### AM-4: armory 0.4.0
 - **Changed:** the number of the version, and no part. 0.3.0 had 66 parts, 0.4.0 has 121.
-- **Decision:** the changelog says "Nothing breaks" and not only leaves the group out, for a person who updates looks for that line. The text of the release is made of lines of the changelog alone. Lost: a text with sentences of its own, as 0.2.0 and 0.3.0 had it.
+- **Decision:** a `<dialog>` with no `data-part` does not open any more with `data-opens`. No contract promised it, and the changelog names it under "Breaks", for a page that worked must be changed. Lost: a repair in `sheet.js`, for two other components open by the same word now. The text of the release is made of lines of the changelog alone. Lost: a text with sentences of its own, as 0.2.0 and 0.3.0 had it.
 - **Numbers:** 66 parts in 15 looks, taken with 0.3.0 and updated: 0 files gone, 0 markups changed, 13 of 15 style sheets the same (`CHANGELOG.md`).
+- **Went wrong:** the first text said "Nothing breaks". The comparison looked at contracts, functions, files and drawings, and not at what a script did beside its contract; a fresh reviewer read the script and found it.

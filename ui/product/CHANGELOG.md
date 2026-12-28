@@ -83,7 +83,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
-- Nothing breaks.
+- Only if a button with `data-opens` opens a `<dialog>` that has no `data-part`: it does not open any more. Write `data-part="sheet"` on the `<dialog>`.
 
 ## [0.3.0] - 2026-12-26
 
