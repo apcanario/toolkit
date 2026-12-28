@@ -20,6 +20,7 @@ for (const shadow of [false, true]) test(`with no picture there are letters, ${s
   await run(page, `one('#one [data-el="face"]').insertAdjacentHTML('beforeend', \`<img data-el="picture" alt="" src="${DOT}">\`)`); await expect.poll(() => face(page), 'a picture that comes later').toBe('+picture');
   await run(page, "one('img').src = 'http://desk.test/none.png'"); await expect.poll(() => face(page), 'one that did not come').toBe('MB');
   await run(page, `one('img').src = "${DOT}"`); await expect.poll(() => face(page)).toBe('+picture'); await run(page, "one('img').removeAttribute('src')"); expect(await face(page), 'one with no address any more').toBe('MB');
+  await run(page, `one('img').srcset = "${DOT.replaceAll(' ', '%20')} 1x"`); await expect.poll(() => face(page)).toBe('+picture'); await run(page, "one('img').srcset = 'http://desk.test/none.png 1x'"); await expect.poll(() => face(page), 'another size of it that did not come').toBe('MB');
   await run(page, "one('img').remove()"); expect(await face(page)).toBe('MB');
 });
 test('until the picture is there one sees the letters, and nothing moves when it comes', async ({ page }) => {

@@ -593,7 +593,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.27: person, and cut words
 - **Changed:** `person`, a small picture or the letters of a name; and `cut-words`, a long text with a button for the rest. Drawn in rcl alone.
 - **Decision:** the letters stand in the full square of the look, black on light and light on black. Lost: a colour for each name, which says nothing about a person. The one with nobody has the red point, for that is the one that somebody must take. Lost: a grey head. The words open in their place, by the same press for a finger, a mouse and a key. Lost: a tooltip, which a finger never sees.
-- **Numbers:** 42 planted faults in the code (`docs/plans/ar-18/faults-27.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 43 planted faults in the code (`docs/plans/ar-18/faults-27.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** a fresh reviewer put one text that is cut into another, and the page froze: both took the first button that they found and wrote on it in turn. In the same way it took the second line of a person for its own words. Both parts pass the tests alone, so there is a test with the two together now. The gap before a button that was not there made a text in one line look too long. The first drawing of the picture was a square head, and looked like a toy.
 - **Picture:** `docs/plans/ar-18/phone-27.jpg`, `docs/plans/ar-18/desktop-27.jpg`
 
