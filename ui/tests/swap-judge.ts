@@ -49,9 +49,10 @@ export type Rounds = { rounds: number[][]; work: number };
 /** For the tests with a part in view. The middle of three rounds is judged for each look; two stalls in three rounds put it over the limit with no slow look, and with 15 looks that is no rare thing.
     So when one is over, `again` measures all of it one time more, on a page that is opened new, in five rounds and with a runner of its own. A slow look is over in both measures, also one that is slow
     only until the page is warm; a stall is not, and another look over the limit in the second measure alone is another stall. A machine can be slow for some seconds, over many looks, so the number of
-    them says nothing here (MOST is for the single swaps of the first test). The corrected time is rounded first, as these tests always did: 199.5 is over the limit. */
+    them says nothing here (MOST is for the single swaps of the first test). The corrected time is rounded first, as these tests always did: 199.5 is over the limit.
+    tooSlow: the runner was beyond the cap in both; one measure on a runner that can be judged is enough to call the look slow. */
 export async function judgeRounds(first: Rounds, again: () => Promise<Rounds>, normal: number | null = NORMAL) {
   const look = ({ rounds, work }: Rounds) => { const times = rounds.map(middle), { runner, by } = correction(work, normal), slow = times.flatMap((t, i) => Math.round(t / by) >= LIMIT ? [i] : []); return { rounds, work, runner, by, times, slow }; };
-  const one = look(first), two = one.slow.length ? look(await again()) : null, slow = one.slow.filter(i => two!.slow.includes(i)), runner = Math.max(one.runner, two?.runner ?? 1);
+  const one = look(first), two = one.slow.length ? look(await again()) : null, slow = one.slow.filter(i => two!.slow.includes(i)), runner = Math.min(one.runner, two?.runner ?? Infinity);
   return { one, two, slow, runner, tooSlow: runner > CAP && slow.length > 0 };
 }

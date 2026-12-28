@@ -159,7 +159,8 @@ test('the judge of the tests with a part in view: a stall is forgiven when it is
   expect((await judgeRounds(all(52, [210, 210, 210]), then(52, five(150), 210))).slow, 'a look is slow when it is over in both: another one in the second measure is another stall').toEqual([]);
   expect((await judgeRounds(all(52, [210, 210, 210], 220), then(52, five(210), 220))).slow, 'all looks are slow').toHaveLength(15);
   expect((await judgeRounds(all(80, [320, 320, 320]), then(52, five(210)))).slow, 'the second measure has a runner of its own').toEqual([14]);
-  expect(await judgeRounds(all(52, [310, 310, 310]), then(90, five(310))), 'over the limit with the cap').toMatchObject({ two: { by: 1.5 }, slow: [14], tooSlow: true });
+  expect(await judgeRounds(all(90, [310, 310, 310]), then(90, five(310))), 'over the limit with the cap').toMatchObject({ two: { by: 1.5 }, slow: [14], tooSlow: true });
+  expect(await judgeRounds(all(90, [310, 310, 310]), then(52, five(260))), 'a runner that can be judged says it too').toMatchObject({ slow: [14], tooSlow: false });
 });
 
 test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {
