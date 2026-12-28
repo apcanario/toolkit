@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — TK-30: a test of a finger in the trail reader was red now and then (no version)
+TK-30 · 2026-12-28 · 01:36 to READY UTC · MIN min
+- **The cause:** "a finger on the text" in `ui/tests/lib-trail.spec.ts` brought the text to its end by script. A script stops at a whole pixel, and the end of this text is 0.23 px further. Chromium then gives all of the next stroke to that rest, and the page does not move.
+- **Why only now and then:** mostly the text still rolled after the first stroke, and that carried it over the rest. When a slow machine sent the strokes late, nothing rolled.
+- **The test** comes to the end with a finger now, as a person does, and each stroke rests before the finger goes up, so nothing rolls by chance. It also asks that the stroke which comes to the end leaves the page where it is. No limit changed, and no part.
+- **A find in the part, not repaired:** after Back to a page that was left at its end, the first stroke is lost in the same way. It stands in `ui/product/BACKLOG.md`.
+
 ## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
 TK-29 · 2026-12-27 · 23:54 to 00:54 UTC (28 December) · 18 min, and 42 min parked
 - **The cause:** "two tints of one look" in `ui/tests/front-check-outside.spec.ts` made the whole check of 21 parts in each of two looks, and read 37 parts of the starter beside them. On GitHub that took from 57 s to more than its 120 s, with the runner.

@@ -1,5 +1,11 @@
 # Next
 
+**The test of a finger in the trail reader (2026-12-28, step TK-30):** repaired in `ui/tests/lib-trail.spec.ts`; no part changed. No version.
+- **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
+- **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
+- **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:206` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
+- Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
+
 **The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
 - **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter itself is looked at in "the starter: each ...", in Chromium, light and dark; a short test asks that no drawing of it is left out there.
 - **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired:

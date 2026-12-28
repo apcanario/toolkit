@@ -574,6 +574,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** the logs of 76 runs of the job `ui` on GitHub, 25 to 27 December, read again with the new rule: 6 tests in two runs (52180289352 and 51875810513, the first try of each) were red for the runner alone and are green, with 66 to 141 ms where 200 is the limit; the 5 that were red for a slow look, in the two tries of run 51863720150, stay red. On the machine of the step (`SWAP_RATE=10`, `SWAP_PLANT=250000` and `400000`, `ui/tests/swap.spec.ts`), with the brake at 10 in place of 6, the runner was 1.6 times slower: red before, green now, the slowest look 185 ms. With a slow look planted it is red, 209 ms, and at the normal brake too, 227 ms.
 - **Went wrong:** the red in `swap.spec.ts:318` looked like the same slow machine and was not: a tab that is put away cannot be pressed.
 
+### TK-30: a test of a finger that was red now and then
+- **Changed:** one test, `ui/tests/lib-trail.spec.ts`. The finger itself comes to the end of the text, and rests before it goes up.
+- **Decision:** the test does what a person does. Lost: a height of whole pixels in the page of the test, for it would hide the rest of a pixel; and a longer wait, for the fault stays also after 2 s.
+- **Numbers:** the old test was red 2 times of 120 with 4 tests at a time and 22 of 120 with 16. In a probe that is not kept, 13 of 100 were red: the 13 in which nothing rolled on after the first stroke, and no other. With a finger that rests, the old test was red each time (8 of 8). With an end 0.25 or 0.45 px past a whole pixel the stroke was lost 8 times of 8; with 0, 0.1, 0.5 or 0.75 px never. The new test: 100 of 100 with 4 at a time, with 16, and with the processor six times slower. With `overscroll-behavior: contain` planted in the part it is red.
+- **Went wrong:** the first guess was the opposite, that the text still rolled when the second stroke came. The log of the events said that the red runs were those where nothing rolled.
+
 ### TK-29: a test of two tints that was over its time
 - **Changed:** one test, `ui/tests/front-check-outside.spec.ts`: two tints of one look, with four parts and not with all. A new short test asks that every drawing of the starter is in one of the tests that look at all of them.
 - **Decision:** the look that the two are tints of is a copy with the same four parts. Lost: the starter of the repo, for it brings all its parts to each comparison; and a higher limit, for the time would have come again.
