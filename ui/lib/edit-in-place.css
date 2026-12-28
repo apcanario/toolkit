@@ -1,0 +1,8 @@
+/* The layout of a value that is edited in its place, one for all looks: the words and the field have the same row, and the field takes the room that its two buttons leave. :where() has no weight, so one class of a look wins. */
+:where([data-part="edit-in-place"]) :where([data-el="show"]) { display: flex; align-items: center; width: 100%; min-width: 0; text-align: start; }
+:where([data-part="edit-in-place"]) :where([data-el="words"], [data-el="none"]) { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+:where([data-part="edit-in-place"]) :where([data-el="sign"], [data-el="save"], [data-el="cancel"]) { flex: none; }
+:where([data-part="edit-in-place"]) :where([data-el="edit"]) { display: flex; align-items: stretch; min-width: 0; }
+:where([data-part="edit-in-place"]) :where([data-el="input"]) { flex: 1; min-width: 0; width: 100%; }
+/* a long text opens as high as it stood there, in a browser that can do it */
+:where([data-part="edit-in-place"]) :where(textarea) { field-sizing: content; }

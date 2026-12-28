@@ -10,7 +10,7 @@
     { "say": "each setting acts at once", "instead": "switch", "why": "there is nothing to send, so nothing can be wrong when it is sent" },
     { "say": "a few names in a list are written, moved and taken out", "instead": "edit-list", "why": "it knows rows and their order; a form has fields that are known before" },
     { "say": "two or three fields that a person fills in without leaving the page", "instead": "sheet", "why": "the box holds them, and all are in view: their own errors are enough" },
-    { "say": "it is long because it has steps that come in an order", "instead": "none", "why": "the library has no form in steps; the reader shows steps, and keeps no answers" }
+    { "say": "it is long because it has steps that come in an order", "instead": "form-steps", "why": "it stands round this part, shows one step at a time and asks for its answers before the next one" }
   ],
   "app_gives": [
     "the rule at each field: required, pattern, type, or setCustomValidity() for one of your own",
@@ -43,10 +43,10 @@
     "a set of radios or boxes has no error beside it: the list has the only words",
     "a line that is repaired is struck out for the eye alone; a screen reader hears it as before until the form is sent again",
     "it keeps no draft and asks nothing when a person leaves the page",
-    "no steps, and no field that comes when another one is filled in",
+    "no field that comes when another one is filled in",
     "with no script the browser stops a wrong form and shows its own bubble at the first field",
     "no person has tested it with a screen reader"
   ],
-  "related": ["field", "number-field", "select", "checkbox", "switch-field", "radio", "alert", "record-facts"],
+  "related": ["form-steps", "field", "number-field", "select", "checkbox", "switch-field", "radio", "alert", "record-facts"],
   "status": { "state": "progress", "since": "5c58c9dd", "reviewed": null }
 }

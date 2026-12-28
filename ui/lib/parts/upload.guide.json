@@ -1,0 +1,95 @@
+{
+  "part": "upload",
+  "is": "A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.",
+  "use_when": [
+    {
+      "say": "a person adds bills, pictures or papers to a record, some at a time",
+      "seen": "docs/plans/ar-17/README.md, the line \"File upload\": lets a person add files with a button or by dropping them"
+    },
+    {
+      "say": "files take a while to go, or can fail on their way",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Upload\": drop files, see how far"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is one small file, sent with a form and seldom",
+      "instead": "native:input[type=file]",
+      "why": "the browser has all of it, and a field round it has the label and the error"
+    },
+    {
+      "say": "the app makes the file, or brings it from another place",
+      "instead": "progress",
+      "why": "nobody picks a file there: how far it is is all there is to say"
+    },
+    {
+      "say": "the pictures are there to be looked at",
+      "instead": "gallery",
+      "why": "a row says the name of a file and does not show it"
+    },
+    {
+      "say": "a person puts things of the app in an order",
+      "instead": "edit-list",
+      "why": "this place takes files of the device, and its rows do not move"
+    }
+  ],
+  "app_gives": [
+    "one empty row for each file that there can be; a loop writes them",
+    "what may come in: accept, data-most, and multiple. The hint says the same in words",
+    "the words for a wrong type, for one that is too large, and for one that did not arrive",
+    "the sending: a listener of partchange takes the items and calls went(), arrived() and failed(). With no listener the files go with the form",
+    "a stop of its request, when it hears that a file is taken away or finds it in replaces",
+    "the check on the server: accept and data-most are help for a person, and no lock",
+    "to get the most out of it: send at once, so that a file that fails is seen while the person is still there"
+  ],
+  "words": [
+    "the label says what for: \"Bills\". The place says what one can do: \"Choose files, or drop them here\"",
+    "the hint has the types, the size and the number: \"PDF or picture, up to 5 MB. At most 5 files\"",
+    "an error says what is so: \"Larger than 5 MB\", and at a bad end what to do: \"Did not arrive. Try it again\"",
+    "a line in a row is read after the name of its file: \"may.pdf Is here\""
+  ],
+  "examples": [
+    {
+      "name": "bills, one of which fails",
+      "good": true,
+      "markup": "upload.bills.html",
+      "why": "each file has its own way and its own end, and the one that failed can be tried again in its place"
+    },
+    {
+      "name": "a file is refused, and nobody says why",
+      "good": false,
+      "markup": "upload.bad-silent.html",
+      "why": "the words for a wrong type and for a size are missing: the row is there with an empty line, and the person tries the same file again"
+    }
+  ],
+  "access": [
+    "the place is a native file input with the label and what one can do as its name: by key, by voice and by finger",
+    "a drop is never the only way: by key the window of the device opens",
+    "each button of a row is read with the name of its file: \"Remove may.pdf\"",
+    "a file that did not get in, one that arrived and one that failed are said with their name. The steps between are not said",
+    "after a file is taken away the focus is on the next one"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "it sends nothing itself",
+    "as many files as there are rows. A file that did not get in needs a row too; where none is free one line under the place says why. For one file write two rows",
+    "a folder is not opened: it is refused",
+    "a file that failed and is picked again has two rows until one is taken away",
+    "the form can be sent while a file is on its way: an app that sends the files itself holds it back",
+    "a file that was in the page from the start and is taken away does not come back with a reset",
+    "no picture of the file",
+    "before the script runs it is the file input of the browser: it takes the last pick alone, and shows no names",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "field",
+    "progress",
+    "edit-list",
+    "form"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "b9924ba7",
+    "reviewed": null
+  }
+}

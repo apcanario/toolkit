@@ -30,6 +30,7 @@ The part with no look, Install, Why use it, How to use it, Get the most out of i
 | `questions` | each "Answer" sounds the same | `BACKLOG.md` |
 | `find-all`, `glossary`, `picture-dictionary`, `facets` | an error in Safari before 17.4 | `BACKLOG.md` |
 | `drawer` | taken out while it is open, it leaves the page dead | `BACKLOG.md` |
+| `trail-reader` | on the way back the first stroke of a finger can be lost, in Chromium | `BACKLOG.md` |
 
 `choice` and `switch` are done: since AR-18.16 a choice goes out with a form, and `switch-field` of AR-18.15 does it for a switch.
 
@@ -40,5 +41,5 @@ Not counted: that a change of look is slow with `sphere`, `radar` or `thread`. T
 ## What is not in the list of planned parts
 
 - "Later" and "out" of AR-17: nobody has said that they come.
-- A tree, and a table of thousands of rows: `BACKLOG.md` says in public that they are not planned. It says the same of a date picker; but `date-range` is there since AR-18.18, and AR-18.17 is to bring the date and the month, so these two are in the list.
+- A table of thousands of rows: `BACKLOG.md` says in public that it is not planned. It says the same of a date picker and of a tree, but `date-range` is there since AR-18.18 and `tree` since AR-18.21, and AR-18.17 is to bring the date and the month: so these two are in the list.
 - What grows in a part that is there: it is the reason of an update above.

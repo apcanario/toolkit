@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,151 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.21: tree, and two panes
+
+To press: `tree-panes.html`, one file (`build-21.py`). The papers of a baker in a tree, and beside it the one that is chosen, with a bar between the two. Under it stands what the app heard. The address picks: `tree-panes.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&way=down&at=45&shut=1&pick=quay` (what each says stands in `build-21.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the way by letter, a branch that waits, and the paper under the tree, light and dark. `pictures-21.mjs` stops when a key does not lead where it should, or something is cut | `phone-21.jpg` |
+| Before and after at 1440 px. At 1024 px: the bar held by the mouse in the dense size, the tree closed, one over the other, and from right to left with the colour taken out | `desktop-21.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Tree view of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | "When focus is on a closed node, opens the node; focus does not move"; "Moves focus to the first child node"; "Moves focus to the next node that is focusable without opening or closing a node". "Type-ahead is recommended for all trees", and letters "in rapid succession" are one word. Enter chooses. The focus comes in at the chosen one |
+| [Window splitter of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) | The arrows move it, Home and End go to the smallest and the largest size, Enter closes the pane and "restores the splitter to its previous position". The bar has the name of the first pane. Its page says that the pattern has no example yet, and that its review is not done |
+
+So the keys that the table of AR-17 has "from memory" are confirmed: the letters, Home and End of the tree, and all keys and the role of the bar.
+
+## Decided
+
+- **The arrows choose nothing.** To go past a paper must not load it beside the tree. Lost: the choice that follows the focus, which the W3C allows for a tree of one.
+- **The line is the item for a screen reader, and it owns the list after it.** So the name of a branch is its line alone. Lost: the `li` as the item; its words are then all that is in the branch, and axe calls the name wrong.
+- **A press on a line chooses, a press on its arrow opens.** Each is a place of 44 px. Lost: one press for both, with which nobody can look into a folder without choosing it.
+- **One that is off is passed by the arrows and heard,** and a branch that is off opens all the same.
+- **A closed branch that holds the chosen thing has a ring,** and the Tab key comes in there.
+- **The place of the bar is a part of the whole, in hundredths,** as the W3C has it. Lost: px, with which a window that gets smaller needs a script at each step.
+- **One press of an arrow is 2 hundredths:** 28 px at 1440, and 25 presses go through half of the page. A key that is held goes on.
+- **A press with no move does what Enter does.** So one closes and opens it with one finger and no drag. The sizes between need a drag, a key, or buttons of the app.
+- **No room for both least sizes: one under the other, and no bar.** The least sizes say it, and no width of a window. A pane that was closed is there then, for nothing would open it.
+- **The bar is as wide as a finger, and that is the margin of both panes,** so nothing of a pane lies under it.
+
+## Left out, with its reason
+
+- Ticks for many things, a drag to another branch, and a button in a line: no case asks for them yet (`docs/NEXT.md`).
+- The star that opens all branches of a level, and F6 between the panes: the W3C calls both optional, and F6 is of the browser.
+- A double press for the first size, as Ant Design has it: here a press closes.
+- Moves that close the second pane: put the one that may go first.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-tree lib-two-panes             # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-21.mjs                             # 80 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.20: head of a page, and form in steps
+
+To press: `order-steps.html`, one file (`build-20.py`). An invoice with its head, and an order in four steps under it. Beside it stands what the app heard. The address picks: `order-steps.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&step=3` (grey: with no colour; old: before this step; step: the form begins there).
+
+| | |
+|---|---|
+| Before and after at 390 px, a step that is not right, the other actions, and the list of the steps, light and dark. `pictures-20.mjs` stops when the form goes on with a wrong answer, when the focus is not where it should be, or when something is cut | `phone-20.jpg` |
+| Before and after at 1440 px; at 1024 px the last step, dense, and from right to left with the colour taken out and a step to repair | `desktop-20.jpg` |
+
+## What was read, on 2026-12-28
+
+The W3C has no pattern for either of the two. Its tutorial has a page on forms in steps.
+
+| Page | What it decided |
+|---|---|
+| [W3C, multi-page forms](https://www.w3.org/WAI/tutorials/forms/multi-page/) | An ordered list of the steps; the word for a step that is done stands in it; a way back to the steps that are done, with no answer lost; each step says how far one is |
+| [Carbon, progress indicator, guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator/guidelines) | Three steps or more. The states. The answers are checked before one goes on. The arrows go from step to step. A step that is off takes no focus |
+| [Atlassian, progress tracker](https://atlassian.design/components/progress-tracker/usage) | A step that one has been in can be opened again. Not more than six |
+| [GOV.UK, question pages](https://design-system.service.gov.uk/patterns/question-pages/) | A way back on each step |
+| [Atlassian, page header](https://atlassian.design/components/page-header/usage) | One for a page, and none in a dialog. The name takes more lines and is not cut. Code can bring the focus to it |
+
+## Decided
+
+- **One native form for all steps.** So one submit, one `FormData`, one reset, and a page that works with no script. Lost: a form for each step.
+- **A step that is to come is not asked, and its fields are not off.** Lost: `disabled` on its fieldset, for then a draft that is kept on the way loses the answers of a later step that one has filled in already.
+- **To go ahead over some steps asks all of them,** and the first wrong one comes. To go back asks nothing.
+- **Three signs of what a step is are in the markup** (`aria-current`, `data-is`, `disabled`), and the library reads the first two when it starts. So an app can begin at a later step.
+- **The focus goes to the name of the new step,** and no live region says it a second time.
+- **The arrows move the focus and open nothing,** and each step stays a stop of the Tab key. They are buttons, and nothing tells a screen reader of the arrows.
+- **All actions but the first fold in one go,** as the middle of the breadcrumbs does. Lost: one after the other, as in the toolbar, which wants each of them two times in the markup.
+- **The actions are no toolbar and no menu.** AR-17 has it so: the head has no keys of its own, and the Tab key goes from button to button.
+- **The name is never cut.** With less than 16 times the size of its letters the actions go under it.
+
+## Left out, with its reason
+
+- A head that gets smaller and stays while one scrolls: on a phone it covers what has the focus. In the backlog (`docs/NEXT.md`).
+- Search and filters in the head: `table-bar` stands under it.
+- The steps down at the side, and steps that come with an answer: no case asks for them yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-page-head lib-form-steps       # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-20.mjs                             # 57 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.19: edit in place, and upload
+
+To press: `edit-files.html`, one file (`build-19.py`). One bill with four values and its files, and a net that is made up: "Gone" lets each value and each file fail. Beside it stands what the app heard. The address picks: `edit-files.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&net=gone&quick=1` (grey: with no colour; old: before this step; net: gone from the start; quick: no waiting, for a picture).
+
+| | |
+|---|---|
+| Before and after at 390 px, a value that is open, the same after Escape, one that was not saved, and four files picked by key with each its end, light and dark. `pictures-19.mjs` stops when Escape does not give the old value back, a file ends in another way, or something is cut | `phone-19.jpg` |
+| Before and after at 1440 px; at 1024 px a file over the place and a wrong amount, and from right to left with the colour taken out | `desktop-19.jpg` |
+
+## What was read, on 2026-12-28
+
+The W3C has no pattern for either of the two.
+
+| Page | What it decided |
+|---|---|
+| [Atlassian, inline edit](https://atlassian.design/components/inline-edit/usage) | "Use return to save and esc to cancel". The two buttons stand at the end of the field and are always seen. What is in the field is saved when a person leaves it. The words and the field have one size and one letter. Not for a form |
+| [Carbon, file uploader, accessibility](https://www.carbondesignsystem.com/building-blocks/core/components/file-uploader/accessibility) | The place is a button for the keyboard: Tab, then Enter or Space. The cross has the name of its file. Errors reach a screen reader |
+| [Carbon, file uploader, usage](https://carbondesignsystem.com/components/file-uploader/usage/) | After the window with the files the focus is where it was. The error stands in the row of its file |
+| [GOV.UK, file upload](https://design-system.service.gov.uk/components/file-upload/) | The words of the errors say what is so. A person who speaks to the page must be able to name the place: the words in it are a part of its name |
+
+React Spectrum could not be read: its host is not in the network settings of the session.
+
+## Decided
+
+- **To leave the field is to save it, also a long text.** Atlassian says for long texts: stay open. Here a wrong value and a write that fails stay open, and a right one is saved: nothing that was typed gets lost, and one rule holds for all.
+- **While it is written the field stays open.** Lost: the new value stands there at once, and goes back when the write fails. `edit-list` does that, for its fields are always open; here the words would close over what a person has to repair.
+- **Escape is heard before all else, on the window.** A box that hangs hears it on the document and would close, the field in it would lose the focus, and that would save.
+- **When the whole window loses the focus nothing is saved.** A person who looks something up in another window comes back to an open field.
+- **The file input lies over the whole place, unseen.** Lost: a button that opens a hidden one. The browser has the keys, the name, `required`, and with no script a drop too.
+- **The rows stand empty in the markup, as the days of a calendar do,** for the library makes no node. So the number of rows is the number of files. Lost: the app draws a row for each file, which is thirty lines in each app.
+- **In a row stands the part `progress`,** with its lines for the start, the end and the bad end. No step is said.
+- **The app gets an item and not a row.** A file can be taken away while it is on its way, and its row gets another file: what comes late for the first one then does nothing.
+- **A refused file has a row, and goes when the next files come.** Lost: one line for all of them, which cannot say which one is why.
+- **With one file the old one is asked about in the same question as the new one** (`replaces`). An app that says no has it back as it was. Lost: "remove" and then "add", for after a no to the second the first was gone.
+- **The input holds only what is kept.** So a form needs no code, and one with a file that failed does not send it.
+
+## Left out, with its reason
+
+- A picture of each file, the files of a folder, and a form that waits for the files: no case asks for them yet (`docs/NEXT.md`).
+- A date or a select that is edited in its place: each has its own Escape.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-edit-in-place lib-upload       # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-19.mjs                             # 103 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

@@ -15,6 +15,8 @@
     { "say": "it is about the whole form and about no single value", "instead": "alert", "why": "an error at one input says that this one is wrong" },
     { "say": "the words look for something and are not kept", "instead": "search", "why": "it has a button that empties it, and says how much was found" },
     { "say": "a unit or a button that shows the password stands beside the input", "instead": "field-extras", "why": "it stands in this part, round the input, and the rest is the same" },
+    { "say": "the value is read most of the time, and changed now and then", "instead": "edit-in-place", "why": "it stands there as words, and a press makes this part of it" },
+    { "say": "it is a file, and more than one can come", "instead": "upload", "why": "it has a row for each, and says how far it is" },
     { "say": "it is how many of a thing, and one more or one less is a likely answer", "instead": "number-field", "why": "it has a minus and a plus, and stays between the least and the most" },
     { "say": "it is a date", "instead": "native:input[type=date]", "why": "the browser has the calendar and the order of day and month of the person" },
     { "say": "it is a first and a last day", "instead": "date-range", "why": "one calendar picks both, and the last day is not before the first" },

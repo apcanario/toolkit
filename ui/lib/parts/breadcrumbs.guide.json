@@ -38,6 +38,6 @@
     "before the script runs it takes as many lines as it needs",
     "no person has tested it with a screen reader"
   ],
-  "related": ["side-nav", "top-bar", "pager"],
+  "related": ["page-head", "side-nav", "top-bar", "pager"],
   "status": { "state": "progress", "since": "ab3b47f0", "reviewed": null }
 }

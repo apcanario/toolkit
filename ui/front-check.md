@@ -100,6 +100,12 @@ An instrument that a look does not draw is a note and no fault.
 
 **From, to, and a slider with two ends** are drawn there too. The calendar is opened, and a day is looked at as the first one, the last one, both, one in between, today, and off. The place of a day of another month is hidden by the library, so nobody asks to see it. Of the slider each thumb is looked at with the focus, held, off and at its end, and a finger at the right end must give more than one at the left.
 
+**A tree** is measured at its lines and at the arrow of each branch, and what is in a closed branch is not asked for. **The bar between two panes** is a target too; dense, it is asked for its width and not for its height.
+
+**The head of a page, and the form in steps** are measured two times, as the bar at the top is: in the tile, where the actions and the steps are folded, and where they have room.
+
+**Edit in place, and upload** are drawn there too. Of two values one is closed and one is open, and each stays so while it is looked at. Of the upload the place is looked at with the focus, with a file over it, wrong and off, and three files stand under it: there, on its way and failed. The name of a file in the line of its row is for the ear, so nobody asks to see it.
+
 **Tags in a field** are drawn there too: the field with two tags, with none, wrong and off, and each cross. The number and the line of what is gone are for the ear, so nobody asks to see them.
 
 **Number and switch in a form** are drawn there too. The minus and the plus are pressed, and the one that has nowhere to go looks another way; a number that is wrong, off or read only does too. The switch is looked at on, off, wrong and disabled, and on differs from off with the colour out of the picture.
