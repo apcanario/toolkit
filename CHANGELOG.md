@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
-AR-18.29 · 2026-12-28 · 11:43 to 12:27 UTC · 44 min
+AR-18.29 · 2026-12-28 · 11:43 to 12:28 UTC · 45 min
 - **`several-notes`:** short notes over the page, the newest on top, each with its own Undo. One with an Undo has no time that runs out: it stays until a person uses it or closes it. The fourth one folds the oldest under a button, and that button opens all of them. While the mouse, a finger or the focus is there, none goes and none folds. F8 goes to them and back, Escape goes back and closes nothing, and a double click closes one alone.
 - **`grey-forms`:** the shape of what comes, in grey and in its own place. When the data is there nothing on the page moves. It stands only where nothing stood before, so nobody loses the row that they read. With less motion all of it stands still.
 - **`toast`** does what it did. Its guide sends to `several-notes` where a second note can come, and it is "Done" now. What lets a finger go through a note that slides in is one function for both.
@@ -9,7 +9,7 @@ AR-18.29 · 2026-12-28 · 11:43 to 12:27 UTC · 44 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/notes-grey.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.28: message to close, and app message (no version)
-AR-18.28 · 2026-12-28 · 11:43 to 12:16 UTC · 33 min
+AR-18.28 · 2026-12-28 · 11:43 to 12:24 UTC · 41 min
 - **`message-to-close`:** a message in the page, near the thing it is about. It is heard when it comes, and it goes when a person closes it or when a second try works. After a try in vain other words stand in its place. Closed by key, the focus goes on to the next thing. The empty place takes no room.
 - **`app-message`:** one strip over the whole app. One message at a time, the worst one first. "No network" comes by itself after a second, and "The network is back" stays for six. It pushes the page down, stays at the top, and writes its height into `--app-message`.
 - **`top-bar`** stays under the strip when there is one. With none nothing changes.
