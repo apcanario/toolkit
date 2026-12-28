@@ -74,7 +74,8 @@ const all = selector => [...cell.querySelectorAll(selector)];
 const over = () => cell.querySelector('dialog[open], :popover-open, [data-part="drawer"][data-open], [data-part="reader"] [data-el="menu"][open]') ?? cell;
 const up = el => { const list = []; for (let e = el; e && e !== cell; e = e.parentElement) list.push(e); return list; };
 /** What can cut an element: all round it up to an open popover, which lies over the page. What holds that one in the markup does not cut it. */
-const cutters = el => { const list = up(el), top = list.findIndex(e => e.matches(':popover-open')); return top < 0 ? list : list.slice(0, top + 1); };
+const cutters = el => { const list = up(el), top = list.findIndex(e => e.matches(':popover-open, dialog:modal')); // what lies over the page is cut by nothing round it
+  return top < 0 ? list : list.slice(0, top + 1); };
 
 const pen = document.createElement('canvas').getContext('2d');
 // a canvas knows the width of a face by these names only: a look with a width between two of them is measured with the nearest
@@ -98,7 +99,7 @@ function widthOf(s, text) {
 /** What stands in the first line of a text area. */
 const firstLine = (el, text, room, s) => { if (el.localName !== 'textarea') return text; let line = ''; for (const word of text.split(' ')) { if (line && widthOf(s, `${line} ${word}`) > room) break; line += `${line && ' '}${word}`; } return line; };
 // what scrolls in its own box: a table, a drawing, the text beside its list, the page of a reader
-const TABLES = ['table', 'work-table'], SCROLLS = [...TABLES, 'wide', 'contents', 'reader'];
+const TABLES = ['table', 'work-table', 'pick-rows'], MANY = ['pick-rows', 'act-on-many'].includes(part), SCROLLS = [...TABLES, 'wide', 'contents', 'reader'];
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
   // the link to the content lies over the start of the bar while it has the focus: what is under it is covered
@@ -109,6 +110,8 @@ function words(from = cell) {
     const clip = cutters(el).filter(e => !el.matches('input') || e !== el).filter(e => getComputedStyle(e).overflowX !== 'visible' || getComputedStyle(e).overflowY !== 'visible').map(box);
     // the buttons of the rows stay at the end, and the words of the other cells go under them
     const stays = part === 'work-table' && el.closest('table') && !el.closest('caption, [data-act]') && box(cell.querySelector('thead [data-act]'));
+    // long words end in three dots, and after them is the room of the cell: no ink of a word is there
+    const long = TABLES.includes(part) && el.closest('[data-long]'); if (long && long.scrollWidth > long.clientWidth) { const c = box(long), off = parseFloat(getComputedStyle(long).paddingInlineEnd) + 2 * size; clip.push({ x: s.direction === 'rtl' ? c.x + off : c.x, y: -1e5, w: c.w - off, h: 2e5 }); }
     if (stays) clip.push(getComputedStyle(el).direction === 'rtl' ? { x: stays.x + stays.w, y: -1e5, w: 1e5, h: 2e5 } : { x: stays.x - 1e5, y: -1e5, w: 1e5, h: 2e5 });
     for (const r of rects) {
       if (lid && el !== skip && under(r)) continue;
@@ -158,8 +161,8 @@ const TAKES = {
   'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
   tiles: { tile: [...PRESS, 'open', 'disabled'] }, gallery: { item: [...PRESS, 'chosen', 'disabled'], full: ['focus'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
-  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, toolbar: { tool: [...BUTTON, 'off'], more: [...PRESS, 'menu open'] }, form: { errors: ['focus'], to: [...PRESS, 'repaired'], input: ['hover', 'focus'] }, tag: { remove: [...PRESS, 'disabled'] }, progress: {}, waiting: {}, 'nothing-here': {}, 'help-button': { opener: [...PRESS, 'open'], link: PRESS, input: ['hover', 'focus'] }, 'split-button': { main: [...PRESS, 'disabled', 'busy'], more: [...PRESS, 'menu open', 'disabled'], item: PRESS }, state: {}, 'right-click': { opener: [...PRESS, 'menu open'] }, 'field-extras': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], show: [...PRESS, 'shown'] }, 'work-table': { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'], act: [...PRESS, 'menu open'], again: PRESS, whole: [...PRESS, 'on'], none: ['focus'] }, combobox: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'] }, multiselect: { input: ['hover', 'focus', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'], all: [...PRESS, 'off'], clear: [...PRESS, 'off'] }, 'top-bar': { skip: ['focus'], name: PRESS, open: [...PRESS, 'open'], link: [...PRESS, 'current'], tool: PRESS, input: ['hover', 'focus'] }, 'side-nav': { rail: PRESS, close: PRESS, head: [...PRESS, 'current', 'group open'], link: [...PRESS, 'current'] }, breadcrumbs: { link: PRESS, open: [...PRESS, 'open'] }, 'many-tabs': { tab: [...PRESS, 'chosen', 'disabled'], more: [...PRESS, 'menu open'], item: PRESS }, pagination: { step: [...PRESS, 'at an end'], page: [...PRESS, 'current'], input: ['hover', 'focus'], take: PRESS, size: ['hover', 'focus'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
-  bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
+  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, toolbar: { tool: [...BUTTON, 'off'], more: [...PRESS, 'menu open'] }, form: { errors: ['focus'], to: [...PRESS, 'repaired'], input: ['hover', 'focus'] }, tag: { remove: [...PRESS, 'disabled'] }, progress: {}, waiting: {}, 'nothing-here': {}, 'help-button': { opener: [...PRESS, 'open'], link: PRESS, input: ['hover', 'focus'] }, 'split-button': { main: [...PRESS, 'disabled', 'busy'], more: [...PRESS, 'menu open', 'disabled'], item: PRESS }, state: {}, 'right-click': { opener: [...PRESS, 'menu open'] }, 'field-extras': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], show: [...PRESS, 'shown'] }, 'work-table': { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'], act: [...PRESS, 'menu open'], again: PRESS, whole: [...PRESS, 'on'], none: ['focus'] }, 'record-facts': {}, 'table-bar': { input: ['hover', 'focus'], clear: PRESS, tool: BUTTON, more: [...PRESS, 'menu open'], count: ['focus'], remove: PRESS, 'all-off': PRESS }, 'act-on-many': { said: ['focus'], clear: PRESS, every: PRESS, tool: [...PRESS, 'off'], more: [...PRESS, 'menu open'] }, 'pick-rows': { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'], tick: [...PRESS, 'on', 'disabled'], lead: [...PRESS, 'on', 'some of them'], whole: [...PRESS, 'on'] }, combobox: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'] }, multiselect: { input: ['hover', 'focus', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'], all: [...PRESS, 'off'], clear: [...PRESS, 'off'] }, 'top-bar': { skip: ['focus'], name: PRESS, open: [...PRESS, 'open'], link: [...PRESS, 'current'], tool: PRESS, input: ['hover', 'focus'] }, 'side-nav': { rail: PRESS, close: PRESS, head: [...PRESS, 'current', 'group open'], link: [...PRESS, 'current'] }, breadcrumbs: { link: PRESS, open: [...PRESS, 'open'] }, 'many-tabs': { tab: [...PRESS, 'chosen', 'disabled'], more: [...PRESS, 'menu open'], item: PRESS }, pagination: { step: [...PRESS, 'at an end'], page: [...PRESS, 'current'], input: ['hover', 'focus'], take: PRESS, size: ['hover', 'focus'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
+  bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, dialog: { close: PRESS, input: ['focus'] }, 'side-panel': { opener: [...PRESS, 'open'], close: PRESS, heading: ['focus'] }, toast: {},
   select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
   link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
   'text-field': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, 'typed-fields': { input: ['hover', 'focus'] }, 'fixed-fields': { input: ['focus'] },
@@ -178,16 +181,16 @@ const turn = (el, on) => {
 const value = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
 const APPLY = {
   rest() {}, hover() {}, pressed() {}, dragging() {},
-  focus: el => el.focus(),
+  focus: el => { if (part === 'table-bar' && el.dataset.el === 'count') put(el, 'tabindex', -1); el.focus(); }, // the library gives it the focus of what went
   disabled: el => { el.disabled = true; }, busy: el => put(el, 'aria-busy', true), 'at an end': el => put(el, 'aria-disabled', true),
-  on: el => turn(el, true), chosen: el => { if (PICKS) picks(el.dataset.value); else turn(el, true); }, marked: el => put(el, 'data-now', ''), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(part === 'side-nav' && el.dataset.el === 'head' ? el.parentElement.querySelector('[data-el="link"]') : el, 'aria-current', true); }, 'group open': el => put(el, 'aria-expanded', true), open: el => { if (el.dataset.el === 'tile' || FOLDS || part === 'help-button') put(el, 'aria-expanded', true); else el.parentElement.open = true; },
+  on: el => turn(el, true), chosen: el => { if (PICKS) picks(el.dataset.value); else turn(el, true); }, marked: el => put(el, 'data-now', ''), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(part === 'side-nav' && el.dataset.el === 'head' ? el.parentElement.querySelector('[data-el="link"]') : el, 'aria-current', true); }, 'group open': el => put(el, 'aria-expanded', true), open: el => { if (el.dataset.el === 'tile' || FOLDS || ['side-panel', 'help-button'].includes(part)) put(el, 'aria-expanded', true); else el.parentElement.open = true; },
   'nothing chosen': el => { el.value = ''; }, 'nothing chosen, not valid': el => { el.value = ''; put(el, 'aria-invalid', true); }, visited: el => put(el, 'data-visited', ''), shown: el => put(el, 'aria-pressed', true), 'some of them': el => { el.checked = false; el.indeterminate = true; },
   'sorted up': el => put(el.closest('th'), 'aria-sort', 'ascending'), 'sorted down': el => put(el.closest('th'), 'aria-sort', 'descending'),
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
   folded: el => put(el, 'aria-expanded', false), copied: el => told(el, 'copied', 'Copied'), refused: el => told(el, 'refused', 'Selected: copy it by hand'),
-  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (['menu', 'toolbar'].includes(part) || PICKS) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (['menu', 'toolbar', 'act-on-many'].includes(part) || PICKS) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
@@ -215,10 +218,10 @@ const clear = el => {
   if (el.closest('[data-part]')) put(el.closest('[data-part]'), 'data-held', null);
   if (el.dataset.el === 'ring') el.style.removeProperty('--at');
   if (part === 'menu' && el.dataset.el === 'item') { put(el, 'aria-disabled', null); if (has(el, 'popovertarget')) put(el, 'aria-expanded', false); }
-  if (part === 'toolbar') { put(el, 'aria-disabled', null); if (el.dataset.el === 'more') put(el, 'aria-expanded', false); }
+  if (part === 'toolbar' || part === 'act-on-many' && el.localName === 'button') { put(el, 'aria-disabled', null); if (el.dataset.el === 'more') put(el, 'aria-expanded', false); }
   if (el.dataset.el === 'option') { put(el, 'data-now', null); if (!OFF.has(el)) put(el, 'aria-disabled', null); picks(cell.querySelector('[data-el="value"]').defaultValue); }
   if (PICKS && ['all', 'clear'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
-  if (['many-tabs', 'split-button'].includes(part) && el.dataset.el === 'more' || part === 'help-button' && el.dataset.el === 'opener') put(el, 'aria-expanded', false);
+  if (['many-tabs', 'table-bar', 'split-button'].includes(part) && el.dataset.el === 'more' || ['side-panel', 'help-button'].includes(part) && el.dataset.el === 'opener') put(el, 'aria-expanded', false);
   if (part === 'work-table' && el.matches('td[data-act] button') || part === 'right-click' && el.dataset.el === 'opener') put(el, 'aria-expanded', false);
   if (part === 'field-extras' && el.type === 'password') { el.value = el.defaultValue; el.placeholder = ''; }
   if (part === 'pagination') { put(el, 'aria-disabled', null); sync(cell.querySelector('[data-part="pagination"]')); }
@@ -239,16 +242,17 @@ const inSight = el => { const r = el.getBoundingClientRect(); return [[r.left + 
 /** The controls and rows that are drawn in different ways: one of each kind, with the states that it takes. */
 function find() {
   const kinds = new Map();
-  for (const el of over().querySelectorAll('[data-el], button:not([data-el])')) {
-    const own = TAKES[part]?.[el.dataset.el ?? (el.matches('th button') ? 'head' : el.matches('td[data-act] button') ? 'act' : PLAIN_BUTTON)], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
+  for (const el of over().querySelectorAll('[data-el], button:not([data-el]), [data-tick] input')) {
+    const own = TAKES[part]?.[el.dataset.el ?? (el.matches('[data-tick] input') ? el.closest('thead') ? 'lead' : 'tick' : el.matches('th button') ? 'head' : el.matches('td[data-act] button') ? 'act' : PLAIN_BUTTON)], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length || LISTS && !seen(el)) continue; // a closed drawer and a closed list have a place, and nobody sees them
-    if (part === 'work-table' && el.closest('table') && (el.closest('[data-bare]') || !inSight(el))) continue; // with no rows the heads are as with rows; it is under the buttons that stay, or out of the box: in a wide place it is looked at
+    if (MANY && el.dataset.el === 'said') { if (!el.closest('[data-bare][data-part="act-on-many"]')) continue; put(el, 'tabindex', -1); } // the words take the focus with none ticked
+    if (['work-table', 'pick-rows'].includes(part) && el.closest('table') && (el.closest('[data-bare]') || !inSight(el))) continue; // with no rows the heads are as with rows; it is under the buttons that stay, or out of the box: in a wide place it is looked at
     if (LISTS && !el.closest('[data-part="contents"], [data-part="drawer"]')) states = states.filter(s => s !== 'current');
     if (part === 'menu' && own) states = states.filter(s => s !== 'on' || has(el, 'aria-checked')).filter(s => s !== 'level below open' || has(el, 'popovertarget'));
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
-    if (!own || ['button', 'toolbar'].includes(part)) states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
+    if (!own || ['button', 'toolbar', 'table-bar'].includes(part)) states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
     const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
     if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
@@ -429,7 +433,7 @@ function order(names, way, flat) {
 }
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
-const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'help-button', 'split-button'], FITS = ['toolbar', 'many-tabs', 'pagination', 'work-table'].includes(part) || FOLDS, openerOf = top => PICKS ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
+const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'help-button', 'split-button'], FITS = ['toolbar', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar'].includes(part) || FOLDS, openerOf = top => PICKS ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
 /** Two frames: a box that hangs has its place again, and a row has put away what does not fit. */
 const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
 /** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
@@ -438,7 +442,7 @@ function sides() {
   const from = top === cell ? box(cell) : box(top), say = (name, r, frame = from) => at.push({ name, off: r.x + r.w / 2 - frame.x - frame.w / 2, box: r });
   // a box that hangs begins where its button begins, wherever that is in the window
   if (HANGS.includes(part) && top !== cell) say(nameOf(top), box(top), box(openerOf(top)));
-  else if (top !== cell && part !== 'reader') say(nameOf(top), box(top), { x: 0, w: innerWidth }); // the list of a reader stands in its bar, over the whole width
+  else if (top !== cell && part !== 'reader') say(nameOf(top), box(top), top.matches('dialog:not(:modal)') ? box(cell) : { x: 0, w: innerWidth }); // a panel beside the page stands in the tile; the list of a reader stands in its bar, over the whole width
   // the digits of a native date stand where the browser puts them in the language of the person.
   // one box for the first line of each text: in the other direction a full stop gets a box of its own
   const lines = new Map(), inline = el => getComputedStyle(el).display === 'inline' && !!el.textContent.trim(), inText = el => [...el.children].some(inline) || inline(el) && [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim()); // a sentence with a link in it: each stands where the sentence puts it
@@ -498,7 +502,7 @@ async function longer(on) {
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
 const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
 
-const layerOf = () => cell.querySelector({ sheet: 'dialog', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]', combobox: '[data-el="box"]', multiselect: '[data-el="box"]', 'top-bar': '[data-el="fold"]', breadcrumbs: '[data-el="fold"]', 'side-nav': '[data-el="body"]', 'many-tabs': '[data-part="menu"]', 'help-button': '[data-el="box"]', 'split-button': '[data-part="menu"]' }[part] ?? `[data-part="${part}"]`);
+const layerOf = () => cell.querySelector({ sheet: 'dialog', dialog: 'dialog[open]', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]', combobox: '[data-el="box"]', multiselect: '[data-el="box"]', 'top-bar': '[data-el="fold"]', breadcrumbs: '[data-el="fold"]', 'side-nav': '[data-el="body"]', 'many-tabs': '[data-part="menu"]', 'help-button': '[data-el="box"]', 'split-button': '[data-part="menu"]' }[part] ?? `[data-part="${part}"]`);
 const check = window.check = {
   signs: () => ['sun', 'moon'].map(n => { const el = cell.querySelector(`[data-el="${n}"]`); return !!el.getClientRects().length && seen(el); }), more: sides => { const el = cell.querySelector('[data-el="wide"]'); put(el, 'data-more', sides); },
   order, drawings, touches,
@@ -543,8 +547,14 @@ const check = window.check = {
   line: name => cell.querySelector(`[data-el="${name}"]`).textContent.trim(), wait: async on => { put(cell.querySelector('[data-el="list"]'), 'aria-busy', on ? true : null); await settled(); }, none: async on => { const input = cell.querySelector('[data-el="input"]'); value(input, on ? 'zz' : input.defaultValue); await settled(); },
   // the menu at the side: as a rail, and over the page. The words of a row would open as its tooltip with the focus, and count as its mark
   rail: async () => { cell.addEventListener('focusin', e => e.stopPropagation()); put(cell.querySelector('[data-part="side-nav"]'), 'data-rail', ''); await settled(); },
-  across: async () => { const nav = cell.querySelector('[data-part="side-nav"]'); put(nav, 'data-side', 'not all'); sync(nav); nav.showPopover(); await settled(); root.activeElement?.blur(); return box(nav); }, overFits: () => fits(over(), over()),
-  folded: () => !!cell.querySelector('[data-el="fold"][popover], [data-part="many-tabs"] [data-away][data-el="tab"]') || part === 'pagination' && all('[data-el="page"]:not([hidden])').length < 5 || part === 'work-table' && !cell.querySelector('[data-two]'),
+  across: async () => { const nav = cell.querySelector('[data-part="side-nav"]'); put(nav, 'data-side', 'not all'); sync(nav); nav.showPopover(); await settled(); root.activeElement?.blur(); return box(nav); }, overFits: () => fits(over(), over()), bothFit: () => [...fits(over(), over()), ...fits(cell, cell)],
+  // the panel beside the page: a media query that is always true, in the tile. The question: the second of the two dialogs
+  beside: async () => { const el = layerOf(); el.dataset.side = 'all'; all('[data-opens]')[0].click(); await settled(); root.activeElement?.blur(); return seen(el) && !el.matches(':modal'); },
+  question: async () => { all('[data-opens]')[1].click(); await settled(); root.activeElement?.blur(); return over().matches('[role="alertdialog"]:modal'); },
+  folded: () => !!cell.querySelector('[data-el="fold"][popover], [data-part="many-tabs"] [data-away][data-el="tab"]') || part === 'pagination' && all('[data-el="page"]:not([hidden])').length < 5 || part === 'work-table' && !cell.querySelector('[data-two]') || (MANY || part === 'table-bar') && !!cell.querySelector('[data-el="tool"][data-away]'),
+  /** The line for many with so many ticked. Gives back its words. */
+  many: async count => { const line = cell.querySelector('[data-part="act-on-many"]'), rows = cell.querySelector('[data-part="pick-rows"]'); root.activeElement?.blur(); if (rows) { put(rows, 'data-total', 9999); rows.querySelector('[data-el="value"]').value = [...count ? all('tbody [data-tick] input').map(e => e.value) : [], ...Array.from({ length: Math.max(0, count - 5) }, (_, i) => `x${i}`)].join('\n'); sync(rows); } else { put(line, 'data-count', count); put(line, 'data-offer', count ? '' : null); sync(line); } await settled(); return line.querySelector('[data-el="said"]').textContent.trim(); },
+  lineHigh: () => box(cell.querySelector('[data-part="act-on-many"]')).h,
   /** The work table in a state, with its rows or with none. Gives back the words that must say it. */
   tableIs: async (state, bare) => { const el = cell.querySelector('[data-part="work-table"]'), rows = el.querySelector('tbody'), is = { 'on its way': 'work', failed: 'failed' }[state]; root.activeElement?.blur(); if (bare) rows.replaceChildren(); el.querySelector('[data-el="waiting"]').dataset.after = 0; put(el, 'data-is', is ?? null); put(el.querySelector('[data-el="whole"]'), 'aria-pressed', state === 'whole words'); await settled(); if (state === 'nothing here') put(el.querySelector('[data-el="none"]'), 'tabindex', -1); return { work: el.querySelector('[data-el="start"]'), failed: el.querySelector('[data-el="failed"]'), none: el.querySelector('[data-el="title"]') }[is ?? (state === 'nothing here' ? 'none' : '')]?.textContent.trim(); },
   /** The states whose words break inside a word where a column gives them the least place: that is the width of their longest word. */
@@ -575,7 +585,7 @@ const check = window.check = {
   columns: () => all('[data-number]').filter(c => { const w = document.createRange(); w.selectNodeContents(c); const r = w.getBoundingClientRect(), b = box(c); return b.x + b.w - r.right > 24; }).slice(0, 1).map(c => `"${c.textContent}" is a number and does not stand at the right of its column`),
   scroll: (x, y) => { const el = cell.querySelector('[data-part="table"]'), head = el.querySelector('thead').getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop; el.scrollTop = y ? head + y : 0; el.scrollLeft = x; },
   scroller: on => { const el = cell.querySelector('[data-part="table"]'); if (on) el.focus({ focusVisible: true }); else root.activeElement?.blur(); return box(el); },
-  stays: what => { const b = box(cell.querySelector('[data-part="table"]')), r = box(cell.querySelector({ 'the head': 'thead th:nth-child(2)', 'the first column': 'tbody tr:nth-child(2) > :first-child', 'the button of a row': 'tbody tr:nth-child(2) > [data-act]' }[what])); const x = Math.max(r.x, b.x), y = Math.max(r.y, b.y), w = Math.min(r.x + r.w, b.x + b.w) - x, h = Math.min(r.y + r.h, b.y + b.h) - y; return w > 8 && h > 8 ? { x, y, w, h } : null; },
+  stays: what => { const b = box(cell.querySelector('[data-part="table"]')), r = box(cell.querySelector({ 'the head': 'thead th:nth-child(2)', 'the first column': 'tbody tr:nth-child(2) > :first-child', 'the names beside the ticks': 'tbody tr:nth-child(2) > [data-tick] + *', 'the button of a row': 'tbody tr:nth-child(2) > [data-act]' }[what])); const x = Math.max(r.x, b.x), y = Math.max(r.y, b.y), w = Math.min(r.x + r.w, b.x + b.w) - x, h = Math.min(r.y + r.h, b.y + b.h) - y; return w > 8 && h > 8 ? { x, y, w, h } : null; },
   foot: px => host.style.setProperty('--foot', `${px}px`),
   // more content than the screen holds: something in the sheet scrolls, the end can be reached and so can the close control
   scrolls: () => {

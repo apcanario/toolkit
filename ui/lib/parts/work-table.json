@@ -21,6 +21,7 @@
   },
   "inside": {
     "[data-long]": "on the cells of a column of long words: they are cut with three dots",
+    "[data-tick]": "optional: on the first cell of each row and of the head, with a native checkbox in it: the ticks of `pick-rows`. The names stand beside them, and both stay",
     "[data-act]": "on the last cell of each row, and on an empty td at the end of the head: the column of the buttons",
     "tbody [data-act] button": "optional: a native button, with the value of the row and a name that says which row"
   },
@@ -46,7 +47,7 @@
     "partchange": "{row, value, on, act, item}: act is the button. It comes on the part, after the menu is closed: what a person chose for which row. {whole} before the long words change; preventDefault() leaves them. The events of the table and of the menu come up too: look at e.target"
   },
   "keys": {
-    "Tab": "one stop for the box, one for each head that sorts, one for all buttons of the rows",
+    "Tab": "one stop for the box, one for each head that sorts, one for all buttons of the rows. From the tick of a row it goes to the button of that row",
     "ArrowDown, ArrowUp": "on the button of a row: the next row, the one before. On the box: scroll (native)",
     "PageDown, PageUp": "on the button of a row: ten rows on, ten rows back",
     "Home, End": "on the button of a row: the first row, the last one",
@@ -62,7 +63,7 @@
     "tabindex and aria-haspopup on the button of each row, aria-expanded on the one of an open menu",
     "aria-labelledby on the menu: the button of the row",
     "tabindex -1 on none, when it takes the focus",
-    "--held-first, --held-start, --held-end and --held-top on the part: how much stays at each side"
+    "--held-tick, --held-first, --held-start, --held-end and --held-top on the part: how much stays at each side"
   ],
   "controlled": "the app writes hidden, tabindex and data-whole. The library opens the menu, moves the focus, measures what stays, and says what a person chose",
   "front_draws": [

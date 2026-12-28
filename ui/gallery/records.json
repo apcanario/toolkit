@@ -1,11 +1,11 @@
 {
  "looks": 15,
- "shown": 69,
- "parts": 42,
+ "shown": 75,
+ "parts": 48,
  "libraries": 1,
  "library": {
-  "lines": 446,
-  "kB": 27.8
+  "lines": 493,
+  "kB": 31.2
  },
  "fronts": {
   "esc": {
@@ -45,7 +45,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 147.1,
+   "kB": 165.9,
    "fonts_kB": 60.1
   },
   "minimal": {
