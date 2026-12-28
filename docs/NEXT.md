@@ -17,6 +17,7 @@
 - Backlog: the busy button of `small-question`, `dialog` and `page-head` stands beside others that do not wait. `button-group` could stand in their foot.
 - Backlog, a find: `date-range` takes the focus back to its day when the app changes something in it while the focus is nowhere (`ui/lib/date-range.js`, the end of `sync`). `time-field` does it only when the time with the focus went. Not changed here.
 - Backlog, a find: `docs/plans/ds-2/build.py` stops with an error since parts came that not each look draws: it asks for the markup of each part in esc. It is so on `main` too, and no test runs it.
+- Backlog, a find: with the sphere-swap in view the change to `ram` took 210 ms one time on GitHub (run 52317267347, a runner 1.29 times slower; the limit is 200). The run before had 149 ms with the same page. In that run all three measures were higher, also after the correction for a slow runner, so the correction does not take all of it out. AR-18.30 has the same find with `eightbit`.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
@@ -27,6 +28,10 @@
 - Backlog: `used-space` in a cell of a `work-table`. It was tried in a plain table.
 - Backlog, a find: the protocol of Chromium gives the words of a value (`aria-valuetext`) empty for each role, so no test here proves that they are heard. A person with a screen reader must.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**armory 0.4.0 (2026-12-28, step AM-4):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.4.0.md`.
+- **After the merge:** `python3 ui/product/build.py <clone of apcanario/armory>`, look for private things, push to its `main`. Then the planner publishes the release with the tag `ui-v0.4.0`; the worker of this row does not.
+- After the release: the portfolio takes it.
 
 **An AI builds from the address (2026-12-28, step AM-2):** the sentence on each component, the steps first in `llms.txt` and `SKILL.md`, and `ready/` for an agent with no Python. How it was proved: `docs/plans/am-2/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, and the merge. He approved the words on 28 December, and all are in. It is live after the next release.
