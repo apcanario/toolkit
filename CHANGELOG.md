@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — TK-30: a test of a finger in the trail reader was red now and then (no version)
-TK-30 · 2026-12-28 · 01:36 to READY UTC · MIN min
+TK-30 · 2026-12-28 · 01:36 to 01:52 UTC · 16 min
 - **The cause:** "a finger on the text" in `ui/tests/lib-trail.spec.ts` brought the text to its end by script. A script stops at a whole pixel, and the end of this text is 0.23 px further. Chromium then gives all of the next stroke to that rest, and the page does not move.
 - **Why only now and then:** mostly the text still rolled after the first stroke, and that carried it over the rest. When a slow machine sent the strokes late, nothing rolled.
 - **The test** comes to the end with a finger now, as a person does, and each stroke rests before the finger goes up, so nothing rolls by chance. It also asks that the stroke which comes to the end leaves the page where it is. No limit changed, and no part.
