@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
-AR-18.9 · 2026-12-27 · 22:23 to 23:48 UTC · 85 min
+AR-18.9 · 2026-12-27 · 22:23 to 00:30 UTC · 86 min, and 41 min parked
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.
 - **`nothing-here`:** words in the place of a thing that is not there, and the one step that a person can do. It has no code.
 - **The limit stands in the contract,** 500 rows of 20 columns: a sort takes 0.2 to 0.3 s here, and 0.8 to 1.6 s on a processor that is 4 times slower. To measure: `docs/plans/ar-18/measure-9.mjs`.
