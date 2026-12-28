@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
+TK-29 · 2026-12-27 · 23:54 to READY UTC · DUR min
+- **The cause:** "two tints of one look" in `ui/tests/front-check-outside.spec.ts` made the whole check of 21 parts in each of two looks, and read 37 parts of the starter beside them. On GitHub that took from 57 s to more than its 120 s, with the runner.
+- **The new parts were not the cause yet:** the starter does not draw the parts of AR-18, so the test had the same 21 parts before them and after, and the same times. It would have grown with the first of them that the starter draws.
+- **The test** has four parts now, `card`, `disclosure`, `pager` and `row`, in the two tints and in the look they are tints of. It asks more than before: each tint is named a tint of that look, and each pair of the three was compared, in these four parts and no other. Its limit went from 120 to 60 s.
+- **All parts are looked at in one place,** the tests "the starter: each ..." in the same file. They ask now that no part which the starter draws was left out.
+- **Other tests that grow with the parts** are named in `docs/NEXT.md`. None was changed. No version, no tag.
+
 ## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
 AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min
 - **The type of the look rcl is larger and stronger,** at its source, the tokens: `--t-mono` 12.5 to 14 px, `--t-text` 15 to 16 px, `--t-row` 16 to 17 px. New are `--w-text` (400), the weight of all letters under 18 px, which were 300, and `--t-read` (16 px), for running text, which does not get smaller in the dense size.

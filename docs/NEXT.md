@@ -1,5 +1,15 @@
 # Next
 
+**The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
+- **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter is looked at in "the starter: each ...", and there alone.
+- **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired:
+  - `ui/tests/front-check-outside.spec.ts`, "a tint is named a tint" and "a tint that says so is no fault": 66 and 72 s of 120. Each checks all parts of a copy of the starter and reads all parts of `starter`, `minimal` and `esc`. They grow when one of these draws a new part, and they say "of 21 parts" in words, so they are red then too. The next ones to go over the limit.
+  - The same file, "the starter: each part, the first half" and "the second half": 72 and 51 s of 120. They must look at all parts, so more parts want more pieces: pieces of a fixed size, and not two halves.
+  - `ui/tests/lib-install.spec.ts:41`, "each part alone has the styles of the gallery": 10 to 18 s of 90, for each part and instrument that the look draws.
+  - `ui/tests/lib-docs.spec.ts:383`, "each page at ... px": 6 to 7 s of 90, and `:240`, "the search finds each part": 6 s of 30. These two grow with each new part of the library, also when rcl alone draws it.
+  - With the parts of the switchboard, which are 12 and did not change in AR-18: `ui/tests/board.spec.ts:352`, 31 s of 120; `ui/tests/board-text.spec.ts:72` and `:86`, 9 to 15 s of 30.
+  - `ui/tests/front-check.spec.ts:385`, "all 53 parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
+
 **Letters of rcl that one can read (2026-12-27, step AR-20):** no text under 14 px, none lighter than 400 under 18 px. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
 - **A new part of rcl** takes `--t-mono`, `--t-text`, `--t-row` or `--t-read`, with `--w-text`, and no size of its own. The text of `card` and `tabs`, a hint and some titles still say 14 to 17 px themselves: `ui/tests/board-rcl.spec.ts` is red under 14 px.

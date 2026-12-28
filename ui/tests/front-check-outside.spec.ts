@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { check, lineFor, sift } from '../front-check.mjs';
+import { check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
 
 const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('front-check/reserved', import.meta.url));
@@ -141,18 +141,29 @@ test('a tint that says so is no fault', async ({ browser }, info) => {
   expect(said.notes.join()).toMatch(/autumn is a tint of starter: (?:19|2[01]) of 21 parts/);
 });
 
-const SAYS: Change = ['app.toml', /^/, 'tint_of = "starter"\n'], alone = (folders: string[], browser: Browser, more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
+const alone = (folders: string[], browser: Browser, more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
 test('an empty look is no look, and a folder that is not there is told', async ({ browser }, info) => {
   test.setTimeout(120_000);
   const empty = copy(info.outputDir, [css(/[\s\S]+/, '\n')], 'empty');
   expect((await alone([empty], browser)).faults.map(lineFor).join()).toMatch(/components\.css is empty/);
   await expect(alone([empty, STARTER.replace(/starter$/, 'nothing')], browser)).rejects.toThrow(/no such folder/);
 });
+// What is asked here is said of looks and not of parts, so four parts are enough, and a part that the starter draws later makes this test no longer. Each part of the starter is looked at in "the starter: each ..." below.
+// `plain` is the starter with the same four, beside the two: the starter of this repo would bring all its parts.
+const WAITS = JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.starter as string[]; // what the starter does not draw yet
+const FEW = ['card', 'disclosure', 'pager', 'row'], REST = [...contract().parts.filter(p => !FEW.includes(p)), ...WAITS.filter(n => n.includes('.'))];
+const few = (dir: string) => { for (const f of readdirSync(join(slim(dir), 'markup'))) if (!FEW.includes(f.replace(/\.html$/, ''))) rmSync(join(dir, 'markup', f)); return dir; };
 test('two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
-  test.setTimeout(120_000);
-  const two = [slim(copy(info.outputDir, [SAYS], 'autumn')), slim(copy(info.outputDir, [SAYS, ['design/tokens.json', '"value": 13,', '"value": 12,']], 'winter'))];
-  expect((await alone(two, browser)).faults.map(lineFor)).toEqual([]);
-  expect((await alone([two[0]], browser, { parts: ['card'] })).faults.map(lineFor)).toEqual([]);
+  test.setTimeout(60_000);
+  const says: Change = ['app.toml', /^/, 'tint_of = "plain"\n'], more = { siblings: ['plain'], undrawn: REST };
+  few(copy(info.outputDir, [], 'plain'));
+  const two = [few(copy(info.outputDir, [says], 'autumn')), few(copy(info.outputDir, [says, ['design/tokens.json', '"value": 13,', '"value": 12,']], 'winter'))];
+  const { faults, notes, alike } = await alone(two, browser, more);
+  expect(faults.map(lineFor)).toEqual([]);
+  for (const name of ['autumn', 'winter']) expect(notes.join('\n')).toContain(`${name} is a tint of plain: 4 of 4 parts have its drawing`);
+  // each pair of the three was compared, and in these parts alone
+  expect(alike.map((a: any) => [...a.looks, a.part].join(' ')).sort()).toEqual(['autumn plain', 'autumn winter', 'winter plain'].flatMap(pair => FEW.map(part => `${pair} ${part}`)));
+  expect((await alone([two[0]], browser, { ...more, parts: ['card'] })).faults.map(lineFor)).toEqual([]);
 });
 
 test('through a link to the toolkit the command does the same, and a wrong number of workers is told', async ({}, info) => {
@@ -167,16 +178,17 @@ test('the starter has a drawing for each standard part', () => {
   // a standard part that came later has its drawing here too, also when it is not on the board: a new look begins from this folder
   const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
   // or it waits for it, and the one list says so. ui/test_undrawn.py holds that the list only gets shorter
-  const waits = JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.starter as string[];
-  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual(waits.filter(n => !n.includes('.')).map(n => `${n}.html`));
+  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual(WAITS.filter(n => !n.includes('.')).map(n => `${n}.html`));
 });
 // four tests, for all of it in one was near its time, and the standard parts in one were too: 1.7 of 2 minutes on GitHub
 const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));
 const PARTS = DRAWN.filter(p => !OF_FORM.includes(p)), HALF = Math.ceil(PARTS.length / 2);
 for (const [what, parts] of [['part, the first half', PARTS.slice(0, HALF)], ['part, the second half', PARTS.slice(HALF)], ['part of a form', OF_FORM], ['instrument that the board has', PLAYED]] as const) test(`the starter: each ${what}, with no fault`, async () => {
   test.setTimeout(120_000);
-  const { faults, notes } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
+  const { faults, notes, parts: seen } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
   expect(faults.map(lineFor)).toEqual([]);
+  // this is the one place that looks at all that the starter draws: none is left out without a word
+  expect([...seen].sort()).toEqual(parts.filter(p => ['markup', 'instruments'].some(f => existsSync(join(STARTER, f, `${p}.html`)))).sort());
   // a part that came after the starter is told, and is no fault
   expect(notes.filter(n => !/does not draw/.test(n))).toEqual([]);
 });
