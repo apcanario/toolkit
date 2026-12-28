@@ -44,11 +44,11 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
-const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit']; // a row that is measured again where it has room for all of it
+const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel']; // a native dialog that lies over the page
-const LAYERS = [...MODALS, 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question', 'own-columns'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
+const LAYERS = [...MODALS, 'toast', 'several-notes', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question', 'own-columns'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
@@ -92,6 +92,10 @@ const HANDLED = {
   'small-question': 'closed open opening closing rest hover focus pressed dense|on its way|failed', 'open-rows': 'rest hover focus pressed open disabled dense|all open|on its way|failed',
   'own-columns': 'closed open opening closing rest hover focus pressed off away stays dragging dense|box open|at an end|another width', 'cells-to-edit': 'rest hover focus pressed editing saving saved failed dense|not valid|read only',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
+  'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
+  'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
+  'several-notes': 'closed open opening closing rest hover focus pressed dense|newest|with no way back|folded|all open', 'grey-forms': 'dense|not begun|just begun|at work|new data|done|failed',
+  'message-to-close': 'rest hover focus pressed busy dense|information|success|warning|fault|tried in vain|closed', 'app-message': 'rest hover focus pressed busy dense|information|success|warning|fault|tried in vain|none',
   'large-number': 'rest hover focus pressed dense|up|down|the same|up and bad|down and bad|on its way|no value', history: 'rest hover focus pressed disabled busy dense|still going on|went wrong|done|failed',
   state: 'dense|neutral|information|at work|success|warning|fault',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
@@ -249,7 +253,7 @@ const FACES = /@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*/g; // these do nothin
 const SITE = 'http://front.test';
 
 /** The layouts of the parts that a part is made of. */
-const MADE_OF = { 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
+const MADE_OF = { 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 function pageOf(front, part) {
@@ -510,7 +514,7 @@ async function look(tab, job) {
   if (ROOMS.includes(part)) { // and with room for all of it: the pages and the search stand in the row, all tabs, and seven places for the numbers
     broad = ROOMY + 2 * AT.x; area = grow({ ...AT, w: ROOMY, h: tall }, 0);
     await tab.page.setViewportSize({ ...SCREEN, width: broad }); await tab.do('size', ROOMY, tall);
-    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'page-head': 'its actions are', 'form-steps': 'its steps are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is', 'pick-rows': 'its last tools are', 'act-on-many': 'its last tools are', 'table-bar': 'a tool is', 'open-rows': 'a column is', 'own-columns': 'a column is', 'cells-to-edit': 'a column is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
+    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'page-head': 'its actions are', 'form-steps': 'its steps are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is', 'pick-rows': 'its last tools are', 'act-on-many': 'its last tools are', 'table-bar': 'a tool is', 'open-rows': 'a column is', 'own-columns': 'a column is', 'cells-to-edit': 'a column is', 'huge-table': 'a column is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
     await contrast(await tab.do('words'), area, 'all fits');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'all fits', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'all fits', element: f.name, box: f.box });
@@ -556,6 +560,71 @@ async function look(tab, job) {
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
       await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(); await tight(`, ${state}`);
     }
+    await tab.load(front, part, mode);
+  }
+  if (part === 'huge-table') { // a row whose words are on their way: it is as high as the others, and it does not look as one that is empty
+    const { box, high } = await tab.do('rowWaits'), still = await tab.shot(area);
+    if (Math.abs(high[0] - high[1]) > .5) say('fit', `it is ${high[1]} px high, and a row with words ${high[0]} px`, { state: 'on its way', element: 'grid', box });
+    await tab.do('rowWaits', false);
+    if (changed(await tab.shot(area), still, box) < DRAWN) say('state', 'it looks as a row with nothing in it', { state: 'on its way', element: 'grid', box });
+    await tab.load(front, part, mode);
+  }
+  if (part === 'move-by-hand') { // the second row in the hand: it is told from the others with no colour, and its two buttons are there
+    const state = 'held', box = await tab.do('inHand', false), clip = grow({ ...box, w: box.w / 2 }, 0), still = await tab.shot(clip); // the half with its name: the buttons at the end are no answer
+    await tab.do('inHand');
+    if (greyed(await tab.shot(clip), still) < DRAWN) say('state', 'with no colour it looks as the others', { state, element: 'row', box });
+    await contrast(await tab.do('words'), area, state);
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+    if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(); await tight(`, ${state}`);
+    await tab.load(front, part, mode);
+  }
+  if (part === 'count') { // one that is quiet is told from one that is new with no colour, the point is seen, and at 0 there is nothing
+    const { quiet, point } = await tab.do('counts'), clip = grow(quiet, 0), was = await tab.shot(clip), round = grow(point, 0), dot = await tab.shot(round);
+    await tab.do('countsAre', 'new');
+    if (greyed(await tab.shot(clip), was) < DRAWN) say('state', 'with no colour it looks as one that is new', { state: 'quiet', element: 'count', box: quiet });
+    await tab.do('countsAre', 'none');
+    const r = change(dot, await tab.shot(round), whole(round), SIGN_AREA);
+    if (r < SHAPE - ROUND) say('contrast', `the point has ${said(r)}:1, not ${SHAPE}:1`, { state: 'point', element: 'count', box: point });
+    for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state: 'none', element, box });
+    await tab.load(front, part, mode);
+  }
+  if (part === 'person') { // the picture did not come: the letters can be read. And one that is nobody is told from one that is somebody with no colour
+    const nobody = await tab.do('nobody'), clip = grow(nobody, 0), was = await tab.shot(clip);
+    await tab.do('somebody');
+    if (greyed(await tab.shot(clip), was) < DRAWN) say('state', 'with no colour it looks as somebody', { state: 'nobody', element: 'face', box: nobody });
+    for (const state of ['letters', 'large']) {
+      await tab.do('facesAre', state); await contrast(await tab.do('words'), area, state);
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall + 120); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall);
+    }
+    await tab.load(front, part, mode);
+  }
+  if (part === 'cut-words') { // cut, its button is there and the lines are as many as were asked for; open, one sees all of it
+    for (const reason of await tab.do('cutsRight')) say('state', reason, { state: 'cut', element: 'words' });
+    const state = 'open', high = tall + 160; await tab.do('openWords'); await tab.do('size', wide, high); area = { ...tileClip, height: tileClip.height + 160 };
+    for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+    await contrast(await tab.do('words'), area, state);
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+    if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, high); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); area = tileClip;
+    await tab.load(front, part, mode);
+  }
+  if (['message-to-close', 'app-message'].includes(part)) { // each kind has its sign and its words; after a try in vain other words stand there; and with nothing to say nothing is there
+    if (part === 'message-to-close') await kinds(tab, part, say); else await kinds(tab, part, say, ['fault', 'warning', 'info', 'success'].map(kind => ['oneMessage', kind]));
+    const looked = async state => {
+      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+      await contrast(await tab.do('words'), area, state);
+      for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
+    };
+    if (part === 'app-message') for (const kind of ['warning', 'info', 'success']) { await tab.do('oneMessage', kind); const state = kind === 'info' ? 'information' : kind; await looked(state); await states(); await tight(`, ${state}`); }
+    await tab.load(front, part, mode);
+    const words = await tab.do('inVain'), state = 'tried in vain';
+    if (!(await tab.do('words')).some(w => w.text === words && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
+    await looked(state);
+    await tab.do('noMessage'); for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state: part === 'app-message' ? 'none' : 'closed', element, box });
     await tab.load(front, part, mode);
   }
   if (part === 'cells-to-edit') { // the price of the second row: open, wrong, on its way, saved, and not saved
@@ -606,7 +675,14 @@ async function look(tab, job) {
       await tab.load(front, part, mode);
     }
   }
-  if (['progress', 'waiting'].includes(part)) await ends(tab, part, tileClip, say, contrast, first);
+  if (part === 'grey-forms') { // each block and each line is seen on the ground
+    const drawn = await tab.shot(area), list = await tab.do('greys');
+    await tab.do('greyless');
+    const none = await tab.shot(area);
+    for (const { name: element, box } of list) if (changed(drawn, none, inClip(box, tileClip)) < DRAWN) { say('state', 'nobody sees where it stands', { state: 'at work', element, box }); break; }
+    await tab.load(front, part, mode);
+  }
+  if (['progress', 'waiting', 'grey-forms'].includes(part)) await ends(tab, part, tileClip, say, contrast, first);
   if (['state', 'history', 'large-number'].includes(part)) await kinds(tab, part, say);
   if (part === 'history') await failed(tab, tileClip, say, contrast, first, [wide, tall]);
   if (part === 'wide') await edges(tab, tileClip, say);
@@ -633,7 +709,7 @@ async function look(tab, job) {
         { x: 0, y: 0, w: Math.max(box.x, 0), h: SCREEN.height }, { x: box.x + box.w, y: 0, w: Math.max(0, SCREEN.width - box.x - box.w), h: SCREEN.height }];
       if (!covers && beside.every(r => changed(after, before, r) < DRAWN)) say('state', `no backdrop: the page beside the ${part} looks as before`, { state: 'backdrop', element: name });
       for (const reason of await tab.do('scrolls')) say('fit', reason, { state: 'open', element: name });
-    } else if (part === 'toast' && box.y + box.h > SCREEN.height - 100 + 1) say('fit', 'the note covers what the page keeps free at its foot (--foot)', { state: 'open', element: name });
+    } else if (['toast', 'several-notes'].includes(part) && box.y + box.h > SCREEN.height - 100 + 1) say('fit', 'the note covers what the page keeps free at its foot (--foot)', { state: 'open', element: name });
     if (box.x < -1 || box.y < -1 || box.x + box.w > SCREEN.width + 1 || box.y + box.h > SCREEN.height + 1) say('fit', 'it goes out of the screen', { state: 'open', element: name });
     if (shown) {
       await contrast(await tab.do('words'), grow(box, 0), 'open');
@@ -642,6 +718,18 @@ async function look(tab, job) {
       area = all;
       await states();
       await tight(', open');
+      if (part === 'several-notes') { // the newest is told from the one under it with no colour, though both say the same; and all of them are open
+        const [one, two] = (await tab.do('twoNotes')).map(b => grow(b, -3)), low = Math.min(one.height, two.height) - 4, top = await tab.shot({ ...one, height: low }), apart = [];
+        for (const down of [0, 1, 2, 3, 4]) apart.push(greyed(top, await tab.shot({ ...two, y: two.y + down - 2, height: low }))); // the line between two notes moves the words of the second one by a pixel: they are laid on each other. A height with half a pixel leaves the edges of the letters, some 80 pixels, so a hundredth of the note must differ
+        if (Math.min(...apart) < one.width * low / 100) say('state', 'with no colour it looks as the others', { state: 'newest', element: 'note', box });
+        const state = 'all open'; if (await tab.do('allNotes') !== 4) say('state', 'not all of them stand there', { state, element: 'rest' });
+        const at = await tab.do('layer');
+        if (at.box.y < -1 || at.box.y + at.box.h > SCREEN.height - 100 + 1) say('fit', 'it goes out of the screen, or over the foot of the page', { state, element: name });
+        await contrast(await tab.do('words'), grow(at.box, 0), state);
+        for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+        if (first) for (const f of await tab.do('layerFits')) say('fit', f.reason, { state, element: f.name, box: f.box });
+        await snap();
+      }
       if (part === 'small-question') {
         for (const f of await tab.do('danger')) if (f.rule === 'state') say('state', f.reason, { state: 'open', element: 'act' });
         for (const state of ['on its way', 'failed']) {
@@ -754,11 +842,11 @@ async function ends(tab, part, clip, say, contrast, first) {
 }
 
 const SIGN_AREA = 24; // pixels: so much of a sign has its contrast
-/** The six kinds of a state, the marks of a history, the five ways of a trend: each has a sign, one sees it, and no two signs have one form. The colours are out of it: a sign counts as ink on its ground. */
-async function kinds(tab, part, say) {
-  const signs = [], broken = part === 'state' ? await tab.do('broken') : [], element = { state: 'state', history: 'event', 'large-number': 'trend' }[part];
+/** The six kinds of a state, the four of a message, the marks of a history, the five ways of a trend: each has a sign, one sees it, and no two signs have one form. The colours are out of it: a sign counts as ink on its ground. */
+async function kinds(tab, part, say, asks = part === 'large-number' ? [['states'], ['fifth']] : [['states']]) {
+  const signs = [], broken = part === 'state' ? await tab.do('broken') : [], element = { state: 'state', history: 'event', 'large-number': 'trend' }[part] ?? 'message';
   if (broken.length) say('fit', `in a narrow column these words break into letters: ${broken.join(', ')}`, { state: 'narrow', element: 'state' });
-  for (const ask of part === 'large-number' ? ['states', 'fifth'] : ['states']) for (const { kind, box } of await tab.do(ask)) {
+  for (const ask of asks) for (const { kind, box } of await tab.do(...ask)) {
     const img = box.w > 4 ? await tab.shot(grow(box, 0)) : null, own = img && Array.from({ length: img.w * img.h }, (_, i) => ratio(at(img, i % img.w, Math.floor(i / img.w)), at(img, 0, 0))).sort((a, b) => b - a), strong = own?.[SIGN_AREA - 1] ?? 1;
     if (strong < 1.2) { say('missing', 'it has no sign: its words alone say it', { state: kind, element, box }); continue; }
     if (strong < SHAPE - ROUND) say('contrast', `its sign has ${said(strong)}:1, not ${SHAPE}:1`, { state: kind, element, box });

@@ -2,17 +2,11 @@
 // How many is a number of the app, or of pick-rows, in data-count. The tools are the part `toolbar`, so what does not fit is in its menu. The rule: parts/act-on-many.json.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/ and https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
 import { define, give, isOff, isSeen, named, partOf, send, sync, write } from './core.js';
+import { wordsFor } from './plural.js';
 import { hideIt } from './said.js';
 import './toolbar.js';
 
 const PART = 'act-on-many', BAR = '[data-part="toolbar"]';
-/** The words for a number, from the app: data-none for 0, data-one, data-few and so on for the forms that the language of the page has, data-text for the rest. */
-function wordsFor(el, count) {
-  const own = el.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined;
-  let form, digits;
-  try { form = new Intl.PluralRules(own).select(count); digits = count.toLocaleString(own); } catch { form = 'other'; digits = String(count); } // a language that the browser cannot read
-  return (count ? el.dataset[form] ?? el.dataset.text : el.dataset.none)?.replaceAll('{count}', digits);
-}
 
 define(PART, {
   sync(el, root) {

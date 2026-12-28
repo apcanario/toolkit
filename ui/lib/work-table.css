@@ -7,6 +7,8 @@
 /* what stays is in view already: with the focus on it the rows do not go to the side. For this it says that it stands beside the room of what stays */
 :where([data-part="work-table"]) :where([data-act] button) { scroll-margin-inline: var(--held-end, 0px) calc(-1 * var(--held-end, 0px)); }
 :where([data-part="work-table"]) :where(thead tr > :first-child button), :where([data-part="work-table"][data-two]) :where(thead tr > :nth-child(2) button) { scroll-margin-inline: calc(-1 * var(--held-start, 0px)) var(--held-start, 0px); }
+/* and the rows do not go up or down for the head */
+:where([data-part="work-table"]) :where(thead button, thead input) { scroll-margin-block-start: calc(-1 * var(--held-top, 0px)); }
 :where([data-part="work-table"][data-two]) :where(tr > :nth-child(2)) { position: sticky; inset-inline-start: var(--held-first); }
 :where([data-part="work-table"][data-two]) :where(thead tr > :nth-child(2)) { z-index: 2; }
 /* the ticks of pick-rows stand before the names, and both stay */

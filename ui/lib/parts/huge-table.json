@@ -1,0 +1,72 @@
+{
+  "part": "huge-table",
+  "group": "lists",
+  "source": "The line \"Thousands of rows\" of docs/plans/ar-17/README.md, and of WAI-ARIA the practice for tables of which only some rows are in the page. No app has it yet",
+  "limit": {
+    "rows": 10000,
+    "why": "Measured with 10,000 rows of 8 columns, also on a computer that is 6 times slower: docs/plans/ar-18/measure-24.mjs. About 70 rows are in the page, however long the list is"
+  },
+  "elements": {
+    "huge-table": "any element; it is the part, with data-total. Round one `work-table`, or round `pick-rows` with one in it, and `own-columns` can stand round it",
+    "work-table": "the part `work-table`, with its contract, but for whole and [data-more]: a row has one height",
+    "table": "in work-table: the part `table`. It needs a height, or a height at most: it is what scrolls",
+    "grid": "the native table, with one tbody and one row of heads",
+    "foot": "in work-table: its line",
+    "place": "optional, in the foot: which rows one sees, as \"401 to 420 of 10,000\""
+  },
+  "inside": {
+    "tbody tr[data-at]": "each row has its place in the list: 0 is the first one. The rows stand in this order",
+    "tr[aria-busy=\"true\"]": "optional: a row whose words are not there yet. It has its cells, so it is as high as the others, and no tick and no button",
+    "th[data-longest]": "optional: the longest word or number of the column, so that it is as wide from the start. A look can put it in the type of the cells",
+    "th[data-names]": "on the head of the names: on a phone they take at most half of the box"
+  },
+  "takes": {
+    "data-total": "how many rows the list has. It is not read again by itself: call showRows(el, total)",
+    "data-text": "on place: the words, with {from}, {to} and {total}"
+  },
+  "layout": "huge-table.css, and work-table.css, table.css, waiting.css and hang.css with it. All rows are of one height, that of the first one: no word takes a second line, a long one is cut with three dots, a number never",
+  "states": {
+    "rest": "",
+    "hover": "what `work-table` has: a head, a tick, a button of a row: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "on its way": "tr[aria-busy=\"true\"]: its cells are empty",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more. The row at the top stays there"
+  },
+  "events": {
+    "partchange": "{rows, fresh}: the places of the rows that must be in the page now, in their order: those that one sees, some before and after, and the one with the focus. The app draws these and no others. fresh: the list is another one, so the rows that are there are of the old one. Listen before mount(), or call showRows(el) after it. Of the table comes {column, order}, when a head was pressed: sort your list in this listener; the library marks the head and asks for the first rows. preventDefault() on it: you do both yourself. Of `pick-rows` comes {span: [value, value], values}, when a person ticks with Shift: put the values from the one to the other into e.detail.values, with both"
+  },
+  "calls": {
+    "showRows(el, total, {top})": "the list is another one: a filter, a new row, one that went. It asks for the rows again. When a ticked row went from the list, take its value out with pick() of `pick-rows`. top: from the first one on",
+    "goToRow(el, at)": "the row with this place stands in the middle. The focus stays where it is",
+    "putRows(el, detail, make)": "for an app with no framework: puts the rows of the event in. make(at) gives a tr. A row that is there already stays, and so does its focus"
+  },
+  "keys": {
+    "Tab": "as in `work-table` and `pick-rows`: one stop for all ticks, one for all buttons of the rows. It comes in at the row of before, or at the first one in view when that one is out of view",
+    "ArrowDown, ArrowUp": "on a tick or a button of a row: the next row, the one before, also when it was not in the page yet. On the box: scroll (native)",
+    "PageDown, PageUp": "on a tick or a button of a row: as many rows as one sees, less one",
+    "Home, End": "on a tick or a button of a row: the first row of the list, the last one",
+    "Space, Enter": "on a row that is out of view: it comes into view, and the key does what it does",
+    "Control+A": "on a tick: all of the list"
+  },
+  "rule": "the row with the focus is always in the page, also when a person scrolls away from it: an arrow goes on from there. What is ticked is a list of values, so it stays when its row goes out of the page. The tick in the head is for all of the list, so `pick-rows` has its entire here. The number of the rows is of the list, and so is the number of each row; the head is row 1, as the W3C says it. After a sort one is at the top. When all rows get higher or lower, the one at the top stays",
+  "sets": [
+    "aria-rowcount on the grid, aria-rowindex on the head and on each row",
+    "data-gap and a height on a row that the next one does not follow; --before and --after on the tbody",
+    "aria-sort on the heads",
+    "data-total, by showRows()",
+    "the text of place"
+  ],
+  "controlled": "the app writes aria-rowcount, aria-rowindex, aria-sort and place. The library says which rows it needs, keeps the room of the others, and moves the focus",
+  "front_draws": [
+    "all rows of one height, with no border that only some of them have",
+    "a row that is on its way, and a least width for the ticks and the buttons, so that no column moves when its words come",
+    "a place for the words of place, so that nothing moves",
+    "what `work-table` and `pick-rows` ask for"
+  ],
+  "library_never": [
+    "makes a row or writes a word of its own",
+    "loads, sorts or filters",
+    "says aloud which rows one sees"
+  ]
+}

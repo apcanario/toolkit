@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/message-to-close.css">
+<style>[data-el="message"] { border: 1px solid; max-width: 560px; } [data-el="words"] { padding: 10px 12px; } button { min-width: 44px; min-height: 44px; }</style>
+<main id="page"><p><button type="button" id="save">Save</button></p>
+<div data-part="message-to-close" data-el="message-to-close"><div data-el="message" data-kind="fault"><div data-el="body"><div data-el="words"><p data-el="title">Attention!</p></div></div><button type="button" data-el="shut" aria-label="Close">×</button></div></div></main>
+<script type="module">
+  import "./lib/message-to-close.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+  const page = document.getElementById("page"), whole = page.querySelector('[data-part]').cloneNode(true);
+  // the place and its words come in one go: nobody was listening there
+  document.getElementById("save").addEventListener("click", () => page.append(whole.cloneNode(true)));
+</script>

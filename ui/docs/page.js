@@ -69,7 +69,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
   if (came || 'ready' in find.dataset) return;
   came = true;
-  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('count').textContent = 'The search did not load. Close it and open it again.'; } }));
+  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('found-now').textContent = 'The search did not load. Close it and open it again.'; } }));
 });
 
 // ---- which section a person reads: in the menu, under the page

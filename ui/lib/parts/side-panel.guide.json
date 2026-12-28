@@ -91,6 +91,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "list-to-select",
     "open-rows",
     "two-panes",
     "dialog",

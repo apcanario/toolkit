@@ -9,7 +9,8 @@
     {"say": "a person does the rows and does not change them", "instead": "tick-row", "why": "a tick is one tap; a row of fields and buttons is in its way"},
     {"say": "the list is long and only the newest rows matter", "instead": "grouped-list", "why": "this component shows all rows, each with its buttons"},
     {"say": "each row has more than one value", "instead": "native:table", "why": "a row has one name; more columns want a head that names them"},
-    {"say": "the rows are there to be read", "instead": "row", "why": "a field says that the words can change"}
+    {"say": "the rows are there to be read", "instead": "row", "why": "a field says that the words can change"},
+    {"say": "only the order changes, and by more than a place or two", "instead": "move-by-hand", "why": "a handle to drag, and one key to the top"}
   ],
   "app_gives": ["the rows, each with an id in data-value", "a name for each field and button that says which row it is of", "the row that was added: the library asks for it with partchange and does not make it", "the write, as a promise in e.detail.until", "a message with a way back after a remove, which calls undo()"],
   "words": ["a name is one to three words", "the button says what it does and to which row: \"Move Stretch up\", not \"Up\""],
@@ -19,6 +20,6 @@
   ],
   "access": ["the focus stays on the button or the field that was used, also when its row moves", "after a remove the focus is in the next row, so the next one can go too", "the ends are off and keep the focus", "the app says in a live region that a row went, with the way back"],
   "limits": ["no drag", "the names of the fields and buttons are the app's: after a move or a rename it writes them again", "only the last removed row can come back with undo()"],
-  "related": ["edit-in-place", "field", "row", "tick-row"],
+  "related": ["edit-in-place", "field", "row", "tick-row", "move-by-hand"],
   "status": {"state": "update", "plan": "docs/plans/ar-17/README.md", "since": "014954e", "reviewed": null}
 }

@@ -1,0 +1,103 @@
+{
+  "part": "list-to-select",
+  "is": "A list in which one row is chosen, and the page shows what that row is about.",
+  "use_when": [
+    {
+      "say": "a list stands beside what it is about: messages and the one that is open, customers and their facts",
+      "seen": "docs/plans/ar-17/README.md, the line \"List of rows to select\": shows items in one column that a person can open, select or act on"
+    },
+    {
+      "say": "a person goes from one to the next and back, and must see at each moment which one it is",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"List to select\": one row is chosen"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are two to seven short values, side by side",
+      "instead": "choice",
+      "why": "they need no column of their own"
+    },
+    {
+      "say": "each row leads to a page with an address",
+      "instead": "row",
+      "why": "that is a link: it opens in a new window too, and the browser knows the way back"
+    },
+    {
+      "say": "it is an answer in a form",
+      "instead": "radio",
+      "why": "radios go out with the form and can be required; this value is for the page alone"
+    },
+    {
+      "say": "the things lie in folders",
+      "instead": "tree",
+      "why": "that one has levels, and this one has none"
+    },
+    {
+      "say": "a person compares some facts of each",
+      "instead": "work-table",
+      "why": "in columns the same fact stands under the same"
+    },
+    {
+      "say": "a person picks some of them, to do one thing with all",
+      "instead": "pick-rows",
+      "why": "it has ticks, and a line for what can be done"
+    },
+    {
+      "say": "each row has buttons of its own",
+      "instead": "work-table",
+      "why": "a screen reader reads a row of this list as one text, and finds no button in it"
+    }
+  ],
+  "app_gives": [
+    "a name for the list, and a value for each row",
+    "which one is chosen at the start",
+    "what the page shows for the chosen one",
+    "which one is chosen next, when the chosen one goes"
+  ],
+  "words": [
+    "the name of the row first: a person hears it to the end each time, and a letter leads there",
+    "no word that all names begin with",
+    "a second line of five words or less"
+  ],
+  "examples": [
+    {
+      "name": "messages, and the one that is open",
+      "good": true,
+      "markup": "list-to-select.messages.html",
+      "why": "one goes past a message with no harm, and opens it when one wants to"
+    },
+    {
+      "name": "names that begin the same",
+      "good": false,
+      "markup": "list-to-select.bad-names.html",
+      "why": "each row begins with \"Order number\": a letter leads nowhere, and one hears it with each row"
+    }
+  ],
+  "access": [
+    "a screen reader hears the name, the place among all, and if it is chosen",
+    "the keyboard stops one time at the list, at the chosen one",
+    "to go past a row does not choose it, so nothing else on the page changes meanwhile",
+    "a row that goes gives the focus to the one in its place"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one row at a time, and no groups in the list",
+    "no button, link or field in a row: what one does with the chosen one stands beside the list",
+    "it sends nothing with a form",
+    "with no script it is a list, and nobody can choose",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "tree",
+    "two-panes",
+    "side-panel",
+    "row",
+    "choice",
+    "move-by-hand"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "39de7e09",
+    "reviewed": null
+  }
+}

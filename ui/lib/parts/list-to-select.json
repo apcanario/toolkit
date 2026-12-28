@@ -1,0 +1,61 @@
+{
+  "part": "list-to-select",
+  "group": "lists",
+  "source": "The line \"List of rows to select\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern listbox. No app has it yet",
+  "limit": {
+    "rows": 200,
+    "why": "All of them are in the page, and a person goes through them by eye. With more: a search over it, or a table"
+  },
+  "elements": {
+    "list-to-select": "a ul with a name (aria-label, or aria-labelledby). It is the part. With an id when the app draws it again in its listener",
+    "item": "an li: one row, what one sees and presses. Its value in data-value. aria-selected=\"true\" on the one that is chosen, aria-disabled=\"true\" on one that cannot be. No button and no link in it",
+    "name": "in it: its name, that no other row begins with",
+    "about": "optional: a second line in small type",
+    "end": "optional: one short thing at the end of the first line: a day, a sum"
+  },
+  "layout": "list-to-select.css. The list scrolls when it has a height",
+  "states": {
+    "rest": "",
+    "hover": "item:hover",
+    "focus": "item:focus-visible",
+    "pressed": "item:active",
+    "chosen": "item[aria-selected=\"true\"]",
+    "off": "item[aria-disabled=\"true\"]: it has the focus as the others, and it is not chosen",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{value, on: true, item}, at the part, before it changes; not when it was chosen already. preventDefault() keeps the one of before"
+  },
+  "keys": {
+    "Tab": "one stop: at the chosen one, or at the first",
+    "ArrowDown, ArrowUp": "the next one, the one before; at the ends it stops",
+    "PageDown, PageUp": "ten rows on, ten rows back",
+    "Home, End": "the first one, the last one",
+    "Enter, Space": "chooses the one with the focus",
+    "a letter": "the next one whose name begins with it; letters that come soon after each other are one word, with its spaces. An accent does not count"
+  },
+  "gestures": {
+    "press": "on a row: chooses it"
+  },
+  "rule": "one row is chosen, or none, and the arrows choose nothing: to go past a row must not load it in the app. The W3C allows both. A row that goes gives the focus to the one in its place, and one that is drawn again keeps it. When the chosen row goes, none is chosen: the app says which one comes next",
+  "sets": [
+    "role on the part and on the rows",
+    "aria-selected and tabindex on the rows"
+  ],
+  "controlled": "the app writes aria-selected and tabindex. The library sends partchange and moves the focus",
+  "front_draws": [
+    "that the row under the mouse can be pressed",
+    "the chosen one, in more than its colour",
+    "that one is off",
+    "a focus mark with 3:1 against the ground",
+    "a row of 44 px or more; 24 or more when dense",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "makes a node",
+    "chooses more than one",
+    "loads what the row is about",
+    "sends the value with a form"
+  ]
+}

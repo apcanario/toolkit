@@ -2,8 +2,9 @@
 // The markup is a list in a list. The line of each thing is the treeitem, and it owns the list that comes after it, as in the navigation tree of the W3C: so the name of a branch is its own line, and not all that is under it. Open or closed is aria-expanded alone (tree.css hides the rest), chosen is aria-selected alone.
 // The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/treeview/, read on 2026-12-28. The rule: parts/tree.json.
 import { all, chosen, define, give, idOf, isControlled, isOff, named, partOf, pick, redrawn, send, set, sync } from './core.js';
+import { find, isTyping } from './letters.js';
 
-const PART = 'tree', TREE = `[data-part="${PART}"]`, NODE = '[data-el="node"]', LINE = '[data-el="line"]', KIND = { items: LINE, state: 'aria-selected' }, SOON = 700; // ms: letters that come sooner are one word
+const PART = 'tree', TREE = `[data-part="${PART}"]`, NODE = '[data-el="node"]', LINE = '[data-el="line"]', KIND = { items: LINE, state: 'aria-selected' };
 const child = (el, name) => [...el.children].find(one => one.dataset.el === name);
 const nodeOf = line => line.closest(NODE);
 const groupOf = line => child(nodeOf(line), 'group');
@@ -58,17 +59,6 @@ function turn(el, line, open, root) {
   sync(el);
 }
 
-const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
-let typed = { el: null, text: '', at: 0 };
-const isTyping = (el, now) => typed.el === el && now - typed.at < SOON;
-/** The next one whose name begins with what was typed. The same letter again goes to the next one that has it. */
-function find(el, list, at, key, now) {
-  const text = isTyping(el, now) ? typed.text + key : key, has = (from, start) => [...list.slice(from), ...list.slice(0, from)].find(one => plain(wordsOf(one)).startsWith(start));
-  typed = { el, text, at: now };
-  const start = plain(text) + (/\S\s+$/.test(text) ? ' ' : '');
-  return start && (has(text.length > 1 ? at : at + 1, start) ?? (new Set(start).size === 1 ? has(at + 1, start[0]) : null));
-}
-
 define(PART, {
   sync(el, root) { draw(el, root); watch(el); },
   on: {
@@ -84,7 +74,7 @@ define(PART, {
       const letter = key.length === 1 && (key !== ' ' || isTyping(el, e.timeStamp));
       if (e.shiftKey && !letter) return;
       const list = inView(el), at = list.indexOf(line), [ahead, back] = getComputedStyle(el).direction === 'rtl' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'], open = isOpen(line);
-      if (letter) { const to = find(el, list, at, key, e.timeStamp); if (to) to.focus(); else if (key === ' ') pick(el, line, root, KIND); else return; }
+      if (letter) { const to = find(el, list, at, key, e.timeStamp, wordsOf); if (to) to.focus(); else if (key === ' ') pick(el, line, root, KIND); else return; }
       else if (key === ahead) { if (groupOf(line)) { if (open) inView(groupOf(line))[0]?.focus(); else turn(el, line, true, root); } }
       else if (key === back) { if (open) turn(el, line, false, root); else above(line)?.focus(); }
       else if (key === 'Enter' || key === ' ') pick(el, line, root, KIND);

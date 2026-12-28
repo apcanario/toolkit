@@ -1,0 +1,14 @@
+/* The layout of the strip over the whole app, one for all looks. It pushes the page down and stays at the top, over the bar of the app. No colour, no gap: a look gives them, and a ground, for the page goes by under it. :where() has no weight, so one class of a look wins. */
+:where([data-part="app-message"]) { position: sticky; z-index: 3; top: 0; min-width: 0; }
+/* a window that is so low belongs to the page */
+@media (max-height: 420px) { :where([data-part="app-message"]) { position: static; } }
+/* the empty place stays in the page, or nobody hears what comes into it. It takes no room, and no gap of a grid */
+[data-part="app-message"]:not(:has(> [data-el="message"]:not([hidden]))) { position: absolute; }
+:where([data-part="app-message"] [data-el="message"]) { display: flex; }
+:where([data-part="app-message"] [data-el="message"]) > * { flex: none; }
+:where([data-part="app-message"] [data-el="message"] > [data-el="body"]) { flex: 1; display: flex; flex-wrap: wrap; min-width: 0; }
+:where([data-part="app-message"] [data-el="words"]) { flex: 999 1 9em; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="app-message"] [data-el="action"]) { flex: 1 0 auto; max-width: 100%; }
+:where([data-part="app-message"]) :where([data-el="title"], [data-el="text"], [data-el="again"]) { margin: 0; }
+/* what has the focus is not under it. With a top-bar its own rule counts both. A page in a shadow root writes this rule itself */
+:where(html:has(> body > [data-part="app-message"]):not(:has(> body > [data-part="top-bar"]))) { scroll-padding-top: var(--app-message, 0px); }

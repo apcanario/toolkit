@@ -1,0 +1,74 @@
+{
+  "part": "move-by-hand",
+  "group": "lists",
+  "source": "The line \"Move and order by hand\" of docs/plans/ar-17/README.md; of the W3C the list that one puts in order, and 2.5.7 of WCAG 2.2. No app has it yet",
+  "limit": {
+    "rows": 100,
+    "why": "A person drags past each of them. With more: a number that one types, or an order that the app makes"
+  },
+  "elements": {
+    "move-by-hand": "any element round the list; it is the part. With an id when the app draws all of it again in its listener",
+    "list": "an ol with a name (aria-label) and role=\"list\", for Safari hears no list where a look takes the numbers away. The rows are its children",
+    "row": "an li, one thing. What it is for the app in data-value",
+    "handle": "optional: a native button in the row, with a name of its own (\"Move Heat the oven\"). A row with none stays, and the others go past it",
+    "name": "in the row: the words that name it, also in what is said",
+    "end": "optional: one short thing at the end of the row: a time, a sum. While the row is in the hand the two buttons stand there",
+    "up": "a native button in the row, with a name (\"Heat the oven: up\"). It is there while the row is in the hand",
+    "down": "the same, the other way",
+    "told": "an empty p. The library writes each move in it, and a screen reader says it; nobody sees it. Its words are of the app: data-taken, data-text for each step, data-put, data-back, with {name}, {at}, {total}, and {from} in data-put"
+  },
+  "layout": "move-by-hand.css",
+  "order": {
+    "handle, name, end": "left to right"
+  },
+  "states": {
+    "rest": "",
+    "hover": "handle:hover",
+    "focus": "handle:focus-visible",
+    "pressed": "handle:active",
+    "held": "row[data-held], with aria-pressed=\"true\" on its handle",
+    "first": "up[aria-disabled=\"true\"]: it is at the top",
+    "last": "down[aria-disabled=\"true\"]: it is at the bottom",
+    "off": "handle:disabled, handle[aria-disabled=\"true\"]: this row does not move now",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{value, from, to, order: the values as they stand now, item: the row, until}, one time, when a row is put down at another place. preventDefault() puts it back. The listener sets e.detail.until to the promise of its write: when that fails, or gives false, the row goes back and that is said"
+  },
+  "keys": {
+    "Tab": "native: each handle is a stop. A row that is in the hand is put down where it is when one goes on",
+    "Enter, Space": "on a handle: takes the row in the hand, and puts it down",
+    "ArrowUp, ArrowDown": "with a row in the hand: one place up, one place down",
+    "Home, End": "with a row in the hand: to the top, to the bottom",
+    "Escape": "the row goes back to the place where it was taken, also in the middle of a drag",
+    "Alt+ArrowUp, Alt+ArrowDown": "on a handle: one place up or down at once, with nothing in the hand"
+  },
+  "gestures": {
+    "drag": "the handle up or down: the row goes with the finger, and the others step aside. Near an edge the page scrolls",
+    "press": "on the handle: takes the row, and a second press puts it down. In between the two buttons move it"
+  },
+  "rule": "the order that one sees is the order that one gets. The row in the hand never leaves the page, so the focus and the finger stay with it: the others go round it. One row is in the hand in the whole page",
+  "sets": [
+    "the order of the rows",
+    "data-held on the row in the hand, and --by on it: how far it is from its place, in px",
+    "aria-pressed on the handles, aria-disabled on up and down of the row in the hand",
+    "role=\"status\" on the line that is heard, and its words"
+  ],
+  "controlled": "while a row is in the hand the library moves the rows; when it is put down they stand again as the app drew them, the library sends partchange, and the app draws the new order in its listener, or before the promise in e.detail.until is done. Then the end is said, and the focus goes to the handle of the same row",
+  "front_draws": [
+    "the handle as something that one can take, and that is no menu",
+    "the row in the hand, in more than its colour, on a ground that the others do not show through",
+    "the two buttons, and each state above in each mode",
+    "a line or a gap between two rows",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion: the row that goes with the finger is no animation"
+  ],
+  "library_never": [
+    "makes a row or a word",
+    "keeps the order: the app has it in the event",
+    "moves a row to another list",
+    "moves a row that has no handle by itself"
+  ]
+}

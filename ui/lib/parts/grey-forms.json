@@ -1,0 +1,35 @@
+{
+  "part": "grey-forms",
+  "group": "feedback",
+  "source": "The line \"Grey forms while data comes\" of docs/plans/ar-17/README.md: the same size is of Atlassian, aria-busy and one live region of Fluent 2, the first load alone of Carbon. No app has it yet",
+  "elements": {
+    "grey-forms": "a block round all of it; it is the part, with data-is",
+    "said": "optional, directly in it and first: what holds the three lines below. In a page with some of these parts one alone has it, or one hears each of them",
+    "start": "words for the wait, with hidden in the markup: \"The orders are on their way\". They are heard and not seen",
+    "done": "words for a good end, with hidden in the markup: \"3 orders are there\". They are heard and not seen",
+    "failed": "words for a bad end and what one can do, with hidden in the markup. They are seen too",
+    "forms": "directly in it: a block with aria-hidden=\"true\": what is drawn in grey. Nothing in it can be pressed",
+    "shape": "in it, one for each thing that comes: give it the class of that thing, and it has its size",
+    "block": "optional, in a shape: an empty span in the place of a picture or a face",
+    "lines": "in a shape: a span round some lines",
+    "line": "an empty span, as high as one line of words in the same face. --wide says how long it is; the last of some is shorter",
+    "content": "directly in it, after the forms: where the app puts what came. Empty until then"
+  },
+  "takes": {
+    "data-is": "the app writes it: \"work\", then \"done\" or \"failed\". With none nothing has begun",
+    "data-after": "optional: ms until the grey is seen; its room is there from the start. 300; 0: at once. In a page that comes from its server with data-is=\"work\" it is there at once, when this is not written"
+  },
+  "layout": "grey-forms.css",
+  "states": {
+    "not begun": "with no data-is", "just begun": "[data-is=\"work\"][data-early]: the room alone", "at work": "[data-is=\"work\"]: the forms stand, and content is hidden", "new data": "[data-is=\"work\"] and content was not empty: it stays, and it is busy",
+    "done": "[data-is=\"done\"]: content alone", "failed": "[data-is=\"failed\"]: the words for it",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": { "block, lines": "as one reads" },
+  "events": {},
+  "rule": "the grey stands only where nothing stood before: what a person reads is not taken away for it. It goes in the same moment in which the content comes, so put the content in first and write data-is after it. A wait of less than a second is not said at its start, and its end always is",
+  "sets": ["hidden on forms, content, start, done and failed", "aria-busy on content", "data-early on the part", "role status on said"],
+  "controlled": "the app shows and hides the forms, the content and the lines, and writes aria-busy",
+  "front_draws": ["the grey apart from the ground, and weaker than words", "one sign that it is still at work, and that is a sign too when it stands still", "a bad end that is told with no colour", "text at 4.5:1", "no motion with prefers-reduced-motion"],
+  "library_never": ["guesses how much comes: the app draws as many shapes as it awaits", "takes words away that stand there", "takes the focus", "makes a node", "ends a wait after a time: the app says that it failed"]
+}

@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/huge-table.css">
+<style>th, td { box-sizing: border-box; height: 44px; padding: 0 12px; background: Canvas; } [data-part="table"] { height: 420px; } button { min-width: 44px; min-height: 44px; }</style>
+
+<div data-part="huge-table" data-el="huge-table" id="orders" data-total="10000">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Orders of 2026</caption>
+<thead><tr><th scope="col">No</th><th scope="col" data-number>Kilos</th><th scope="col" data-number>Sum</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div data-el="foot"><p data-el="place" data-text="{from} to {to} of {total}"></p></div>
+</div>
+</div>
+<script type="module">
+import { putRows } from './lib/huge-table.js';
+import { mount } from './lib/core.js';
+
+const table = document.getElementById('orders');
+function row(at) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<th scope="row">${at + 1}</th><td data-number>${at}</td><td data-number>${(at * at * 7).toLocaleString('en')}.00</td>`;
+  return tr;
+}
+table.addEventListener('partchange', ({ detail }) => { if (detail.rows) putRows(table, detail, row); });
+mount(document);
+</script>

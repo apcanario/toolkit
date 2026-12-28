@@ -9,6 +9,50 @@ AM-2 · 2026-12-28 · 11:00 to 11:31 UTC · 31 min
 - **Install** no longer says that a theme does not come by hand. A page of a component said "Python 3.11" where `take.py` needs 3.9.
 - **The copy key of the sentence** had a second line under it; the rule that should take it away was too weak.
 
+## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
+AR-18.29 · 2026-12-28 · 11:43 to 12:23 UTC · 40 min
+- **`several-notes`:** short notes over the page, the newest on top, each with its own Undo. One with an Undo has no time that runs out: it stays until a person uses it or closes it. The fourth one folds the oldest under a button, and that button opens all of them. While the mouse, a finger or the focus is there, none goes and none folds. F8 goes to them and back, Escape goes back and closes nothing, and a double click closes one alone.
+- **`grey-forms`:** the shape of what comes, in grey and in its own place. When the data is there nothing on the page moves. It stands only where nothing stood before, so nobody loses the row that they read. With less motion all of it stands still.
+- **`toast`** does what it did. Its guide sends to `several-notes` where a second note can come, and it is "Done" now. What lets a finger go through a note that slides in is one function for both.
+- **The front check** knows both: the newest note is told from the others with no colour, all notes that are open stay in the screen and over the foot of the page, and each grey form is seen.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/notes-grey.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.28: message to close, and app message (no version)
+AR-18.28 · 2026-12-28 · 11:43 to 12:16 UTC · 33 min
+- **`message-to-close`:** a message in the page, near the thing it is about. It is heard when it comes, and it goes when a person closes it or when a second try works. After a try in vain other words stand in its place. Closed by key, the focus goes on to the next thing. The empty place takes no room.
+- **`app-message`:** one strip over the whole app. One message at a time, the worst one first. "No network" comes by itself after a second, and "The network is back" stays for six. It pushes the page down, stays at the top, and writes its height into `--app-message`.
+- **`top-bar`** stays under the strip when there is one. With none nothing changes.
+- **`message.js`:** what the two share. No component of its own.
+- **`alert`** is "done": what its page still promised, a way to close it and a place over the app, are these two.
+- **The front check** knows both components. The strip is looked at in each of its four kinds. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/messages.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.27: person, and cut words (no version)
+AR-18.27 · 2026-12-28 · 11:00 to 11:40 UTC · 40 min
+- **`person`:** a small picture of a person or a firm. With no picture, with one that does not load, and until it is there, one sees the letters of the name in the same square. A face can stand alone, large, or for nobody yet; a row of them ends in a button for the list of all.
+- **`cut-words`:** a text that is cut after 1 to 6 lines, and a button that shows all of it. It is there only when something is cut, in this width and this face. The name of a file can keep its end. A link in the cut piece opens it, and on paper all of it stands.
+- **The core** hears that a picture came or did not come (`load` and `error`, on the way down), and that its address changed (`src`).
+- **The front check** knows both parts. Words that are cut on purpose are asked when they are open; a cut text must have as many lines as were asked for, and a button that one sees.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/people-notes.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.26: move by hand, and count (no version)
+AR-18.26 · 2026-12-28 · 10:00 to 10:39 UTC · 39 min
+- **`move-by-hand`:** a list whose order a person makes. A handle to drag, by mouse and by finger; one press on it and two buttons in the row do the same; by key Enter takes the row, the arrows, Home and End move it, Enter puts it down and Escape puts it back. Alt with an arrow moves it one place at once. Each move is said. The app hears the new order one time, and a write that fails puts the row back.
+- **`count`:** how many are new, on a button, a link or a picture. One sees 99+ and hears 128; at 0 there is nothing. It can be a point with no number, or a quiet number.
+- **`plural.js`:** the words of the app for a number, out of `act-on-many` and shared with `count`. `act-on-many` does what it did.
+- **The front check** knows both parts: the row in the hand and the quiet count are told with no colour, and the point is seen. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/order-count.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.24: huge table, and list to select (no version)
+AR-18.24 · 2026-12-28 · 09:18 to 10:05 UTC · 47 min
+- **`huge-table`:** thousands of rows in one `work-table`, with no pages. The app draws the rows that one sees, and the library asks for them, keeps the room of the others and goes through all of them by key. The row with the focus stays in the page, and a screen reader gets the number of the list and of each row.
+- **`list-to-select`:** a list beside what it is about, in which one row is chosen, by press or by key. The arrows choose nothing.
+- **`pick-rows` in a huge table:** the tick in the head and Control+A are for the whole list, and with Shift the app says which rows lie between two. In a table of its own nothing changes.
+- **Repaired in `work-table`:** a head that got the focus moved the rows up by half a box when the table was scrolled.
+- **`letters.js`:** the first letters that lead to a name, out of `tree` and shared with `list-to-select`. `tree` does what it did.
+- **The front check** knows both parts. For the longer words of other languages it makes the longest word that the app names longer too, and a name in a huge table may then be cut at half of the box, as its contract says. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/huge-list.html`. How long it takes: `docs/plans/ar-18/measure-24.mjs`. No version, no tag.
+
 ## 2026-12-28 — AM-1: the site of armory has a home and one menu (no version)
 AM-1 · 2026-12-28 · 08:16 to 10:05 UTC · 1 h 49 min
 - **A home** in place of the gallery: what armory is, that it is free and that it grows, three keys, the handpan to touch in each theme, and the line that a person gives to an AI, with its copy key. The name leads there from each page.

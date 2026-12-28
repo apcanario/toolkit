@@ -1,0 +1,62 @@
+{
+  "part": "message-to-close",
+  "group": "feedback",
+  "source": "The line \"Message in the page\" of docs/plans/ar-17/README.md, the pattern alert of WAI-ARIA, and the inline notification of Carbon. No app has it yet",
+  "elements": {
+    "message-to-close": "a div; it is the part and the place. It is in the page from the start, also when there is nothing to say: what comes into it is heard. For a fault that stops the person the app writes role=\"alert\" on it",
+    "message": "in it, one: a div with data-kind. The app writes hidden on it, and takes it away when it is so",
+    "body": "in a message: a div round the words and the button",
+    "words": "in body: a div round the texts",
+    "title": "what is so, in two to six words: it says the kind with no colour and no sign",
+    "text": "optional: what it means for the person, or what to do now",
+    "again": "optional, hidden: other words, that stand in the place of text after a try that did not work",
+    "action": "optional, in body: one button that tries again, or a link",
+    "shut": "a button with aria-label=\"Close\". Its name is not `close`: in a dialog that name closes the dialog",
+    "group": "optional: what holds some of them, the worst one first"
+  },
+  "layout": "message-to-close.css: the button stands at the end of the words, and under them where there is no room",
+  "order": {
+    "body, shut": "left to right"
+  },
+  "states": {
+    "information": "[data-kind=\"info\"]",
+    "success": "[data-kind=\"success\"]",
+    "warning": "[data-kind=\"warning\"]",
+    "fault": "[data-kind=\"fault\"]",
+    "closed": "message[hidden]: the place is there and takes no room",
+    "hover": ":hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "busy": "action[aria-busy=\"true\"]: it tries again",
+    "tried in vain": "again:not([hidden]), and text[hidden]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open: false, message} when the cross is pressed, {action: true, message} when the button is, each before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it is good the message goes, when it fails or gives false the message says so. An app that draws the page again after the listener sets the focus itself"
+  },
+  "keys": {
+    "Tab": "to the button and to the cross",
+    "Enter, Space": "on the cross: closes the message, and the focus goes on to the next thing, as Tab does. On the button: tries again"
+  },
+  "rule": "it goes when a person closes it or when it is no longer so, and never after a time. It does not take the focus when it comes",
+  "sets": [
+    "hidden on the message, when it is closed",
+    "role status, when the app wrote no other",
+    "aria-labelledby on the cross: its own name and the title",
+    "aria-busy on the button while the app tries",
+    "hidden on text and on again"
+  ],
+  "controlled": "the app writes hidden and aria-busy. The library sends partchange, and moves the focus only when the app takes the message out of the page in its listener",
+  "front_draws": [
+    "a sign for each kind with a form of its own, so that one knows it with no colour, at 3:1",
+    "a hit area of 44 by 44 px or more for the button and the cross, 24 or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "takes it away after a time: toast does that",
+    "remembers that it was closed: the app does",
+    "takes the focus when it comes",
+    "makes a node"
+  ]
+}

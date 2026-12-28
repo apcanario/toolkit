@@ -1,0 +1,15 @@
+/* The layout of grey forms, one for all looks: a line is as high as a line of words in the same place, so nothing moves when the words come. No colour: a look gives it. :where() has no weight, so one class of a look wins. */
+:where([data-part="grey-forms"] > [data-el="said"]) { margin: 0; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="shape"]) { display: flex; align-items: center; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="block"]) { display: block; flex: none; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="lines"]) { display: block; flex: 1; min-width: 0; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="line"]) { display: block; width: var(--wide, 100%); max-width: 100%; }
+/* the last line of some is shorter, as in a text */
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="line"]:last-child:not(:first-child)) { width: var(--wide, 60%); }
+/* a letter with no width: the line gets the height that its face gives a word */
+[data-part="grey-forms"] > [data-el="forms"] [data-el="line"]::before { content: "\200b"; }
+/* the room is there from the first moment, and the grey a little later */
+[data-part="grey-forms"][data-early] > [data-el="forms"] { visibility: hidden; }
+/* heard and not seen: what comes is there to see */
+[data-part="grey-forms"] > [data-el="said"] > :is([data-el="start"], [data-el="done"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where([data-part="grey-forms"]) { position: relative; }

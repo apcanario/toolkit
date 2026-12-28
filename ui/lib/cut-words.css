@@ -1,0 +1,19 @@
+/* The layout of words that are cut, one for all looks: so many lines, three dots, and the button under them; with one line the button stands at its end. No colour, no size: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="cut-words"]) { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; min-width: 0; --lines: 3; }
+:where([data-part="cut-words"][data-lines="1"]) { --lines: 1; } :where([data-part="cut-words"][data-lines="2"]) { --lines: 2; } :where([data-part="cut-words"][data-lines="4"]) { --lines: 4; } :where([data-part="cut-words"][data-lines="5"]) { --lines: 5; } :where([data-part="cut-words"][data-lines="6"]) { --lines: 6; }
+:where([data-part="cut-words"][data-lines="1"]) { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+:where([data-part="cut-words"]) :where([data-el="words"]) { min-width: 0; max-width: 100%; margin: 0; overflow-wrap: anywhere; }
+:where([data-part="cut-words"]) :where([data-el="all"]) { flex: none; white-space: nowrap; }
+@media not print {
+  /* data-measure: the library asks how it is with the words cut and the button out of the way, in one go, before anybody sees it */
+  [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="words"]:not(:has(> [data-el="start"])), [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="start"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow: hidden; }
+  /* cut in the middle: the end stands whole, and the start gives way */
+  [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="words"]:has(> [data-el="start"]) { display: flex; }
+  [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="start"] { min-width: 0; -webkit-line-clamp: 1; word-break: break-all; }
+  [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="end"] { flex: none; box-sizing: border-box; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+  [data-part="cut-words"][data-measure] [data-el="all"] { position: absolute; }
+}
+/* with no button there is no room for one, and no gap before it */
+[data-part="cut-words"]:is([data-measure], :has(> [data-el="all"][hidden])) { column-gap: 0; }
+/* on paper nobody can press: all of it stands there */
+@media print { [data-part="cut-words"] [data-el="all"] { display: none; } }

@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -485,7 +485,7 @@ What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken
 ```
 cd ui && npx playwright test lib-pick-rows               # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-10.mjs                      # 70 planted faults of the library, each is found
+node docs/plans/ar-18/faults-10.mjs                      # 74 planted faults of the library, each is found
 cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-13.mjs                             # 28 planted faults of the library, each is found
@@ -580,7 +580,7 @@ The page of HTML itself was not open from here, so a `div` round each `dt` and `
 ```
 cd ui && npx playwright test lib-table-bar               # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-11.mjs                      # 42 planted faults of the library, each is found
+node docs/plans/ar-18/faults-11.mjs                      # 43 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -722,6 +722,269 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.29: several notes, and grey forms
+
+To press: `notes-grey.html`, one file (`build-29.py`). The orders of a bakery for tomorrow: they come after a moment, and each one that is taken off can come back. The address picks: `notes-grey.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&stay=1&fail=1&off=3&all=1` (what each says stands in `build-29.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px: the wait, the orders, three and five taken off, all notes open, a bad end, and with the colour taken out, light and dark. `pictures-29.mjs` stops when the line under the list moves, or when an Undo is not there | `phone-29.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, and from right to left | `desktop-29.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [WCAG 2.2, 2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) | A time that runs out is right only when the same thing can be done another way. The Undo is often the only way, so it has no time |
+| [React Spectrum, toast](https://react-spectrum.adobe.com/Toast) | One with an action does not go by itself; the time stops with the pointer or the focus in it |
+| [Atlassian, flag](https://atlassian.design/components/flag/usage) | The newest stands on top |
+| [Fluent 2, toast](https://fluent2.microsoft.design/components/web/react/core/toast/usage) | Not more than four at once |
+| [Alert of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) | A message does not take the focus |
+| [Atlassian, skeleton](https://atlassian.design/components/skeleton/usage) | The same size as what comes, and away at once |
+| [Fluent 2, skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage) | `aria-busy`, one live region and not many, and the focus is not disturbed |
+| [Carbon, loading](https://www.carbondesignsystem.com/building-blocks/core/patterns/loading) | For the first load, and not for buttons and menus |
+
+The page of Material 3 needs a script to be read, so it decided nothing here.
+
+## Decided
+
+- **A part of its own, and not a `toast` that grew.** `toast` is drawn in each look and stays as it is.
+- **An Undo has no time.** Lost: more seconds. Nobody knows how many are enough.
+- **The older ones fold, and none goes.** Lost: the fourth one waits until there is room, for then a person hears late what is done.
+- **The newest on top, at the lower edge.** What stands there does not move when one comes, so a press on Undo is for the note that one saw.
+- **Escape closes nothing.** In a `toast` it closes the note; here an Undo would go with it.
+- **F8 goes to the notes.** One key with no letter, so it is in the way of no text. The app can take another, or none.
+- **The library copies the last empty note of the markup,** and takes a closed one out of the page. Lost: a fixed number, for then one has to go; and a closed note that is used again, for an answer that comes late then takes the wrong one away.
+- **The grey stands only in an empty place.** Lost: grey over rows that one reads.
+- **The room at once, the grey after 0.3 s.** So a short wait does not flash, and nothing moves either way.
+
+## Left out, with its reason
+
+- One press that closes all: each Undo would go with it.
+- Signs for good and bad in a note: what went wrong belongs in the page (`alert`).
+- A shine that runs over the grey: a red piece on the line over it says the same, and it is flat.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-several-notes lib-grey-forms   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-29.mjs                             # 68 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.28: message to close, and app message
+
+To press: `messages.html`, one file (`build-28.py`). One order of a bakery that was not saved, and the strip over the whole app. The address picks: `messages.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&say=warning&vain=1` (say: what the strip says; the others stand in `build-28.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, after a second try, with the network back, with news, and with the colour taken out, light and dark. `pictures-28.mjs` stops when a thing goes out of the window, or when the strip does not say what the title says | `phone-28.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, and from right to left | `desktop-28.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Alert of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) | It does not take the focus, it does not go away by itself, and one that is there from the start is not said |
+| [Status messages of the W3C](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | `role="status"` for how things stand, heard with no focus; `alert` for an error |
+| [Atlassian, banner](https://atlassian.design/components/banner/usage) | At the top, it pushes the page down, one at a time, and a person cannot close what is still so |
+| [Carbon, notification](https://www.carbondesignsystem.com/building-blocks/core/components/notification/usage) | One button at most, under the words on a phone; the cross at the end; it stays until it is closed or solved |
+
+Not read, for this session could not reach them: the pages of MDN and of the HTML standard about `navigator.onLine`. What stands here about it (that "online" can lead nowhere, and the two events) is from memory.
+
+## Decided
+
+- **The place is the component, and the message is in it.** The place is there from the start, or a screen reader says nothing. Empty, it takes no room and no gap.
+- **Two new components, and `alert` stays as it is.** Lost: a cross in `alert`, which would need a drawing in 15 looks and code for each app that has one.
+- **Polite, for all kinds.** The app writes `role="alert"` when a fault stops the person.
+- **A try in vain gets other words in the same place.** Lost: a second message under the first one.
+- **`shut` and not `close`:** a dialog closes on a button with that name.
+- **By key the focus goes to the next thing in the page.** With a mouse or a finger nothing jumps, and no keyboard comes up on a phone.
+- **A loss of less than a second is not told,** nor is its end.
+- **The strip stays at the top,** but not in a window of 420 px or lower: there it would take the page away.
+
+## Left out, with its reason
+
+- A time after which a message goes: `toast` does that.
+- A question to the server if it is there: only the app knows its server.
+- Escape: in a dialog it would close both.
+- A memory of what was closed: the library stores nothing.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-message-to-close lib-app-message   # what the parts do
+cd ui && npx playwright test front-check -g desk                    # planted faults of a look
+node docs/plans/ar-18/faults-28.mjs                                 # 58 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.27: person, and cut words
+
+To press: `people-notes.html`, one file (`build-27.py`). One order of a bakery: who has it, who is on it, a long note, two files. The address picks: `people-notes.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&none=1&open=1` (none: no picture comes; the others stand in `build-27.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, with no picture, the list of all, the words open, and with the colour taken out, light and dark. `pictures-27.mjs` stops when a thing goes out of the window, or when a face has not what its title says | `phone-27.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense with no picture, and from right to left | `desktop-27.jpg` |
+
+The picture of Pedro is a drawing made for this page, and shows nobody.
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Decorative images of the W3C](https://www.w3.org/WAI/tutorials/images/decorative/) | An image that the words beside it describe has an empty alt: the name is always text, and the picture says nothing |
+| [Atlassian, avatar](https://atlassian.design/components/avatar/usage) | No tooltip on a face that nobody can press: a keyboard does not get there |
+| [Atlassian, avatar group](https://atlassian.design/components/avatar-group/usage) | "+N" for the rest, a press opens the list with the names, and the group has a name of its own |
+| [Fluent 2, avatar](https://fluent2.microsoft.design/components/web/react/core/avatar/usage) | A status needs its words too |
+| [Disclosure of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Enter and Space, `aria-expanded`, `aria-controls` |
+| [Carbon, overflow](https://www.carbondesignsystem.com/building-blocks/core/patterns/overflow-content) | Titles, labels and errors are never cut; "Show more" is a button; cut in the middle where the ends differ |
+
+## Decided
+
+- **Letters until the picture is there.** Lost: an empty square, or the sign of the browser for a broken picture.
+- **The letters are of the first word and the last one.** One word gives one letter. The app can write others.
+- **A new name with the picture of the one before shows letters** until the new picture is there.
+- **The words open in their place.** Lost: a tooltip, which a finger does not get, and a box over the page.
+- **It is measured and not counted.** The button is there only when something is cut, in this width and this face.
+- **The end of the name of a file is a piece of its own,** which the app gives. Lost: the library cuts it, for it makes no node.
+
+## Left out, with its reason
+
+- A point for who is there now: no app knows it yet. In the backlog (`docs/NEXT.md`).
+- A round face: in this look what is round is a point.
+- A cut at the start: no case asks for it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-person lib-cut-words           # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-27.mjs                             # 43 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.26: move by hand, and count
+
+To press: `order-count.html`, one file (`build-26.py`). The work of a day in a workshop, and the counts of its office. Under the list stands what was said and what the app heard. The address picks: `order-count.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&bad=1` (what each says stands in `build-26.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, a drag, by key, put down, and with the colour taken out, light and dark. `pictures-26.mjs` stops when something is cut, or when the words were not said | `phone-26.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, and from right to left | `desktop-26.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [2.5.7 of WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | "A sortable list of elements may, after tapping or clicking on a list element, provide adjacent controls": so the two buttons come after a press on the handle. The keys alone are not enough |
+| [List to rearrange of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) | Alt with an arrow moves one place; a live region confirms what was done |
+| [Atlassian, accessibility of a drag](https://atlassian.design/components/pragmatic-drag-and-drop/accessibility-guidelines) | What is said has "the name of the item being moved, as well as its old and new position", "both during and after"; the focus stays at what began it |
+| [Atlassian, design of a drag](https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines) | "An always visible drag handle", and nothing is turned |
+| [4.1.3 of WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | A count that changes can be a message, said with its words and not as a bare "three" |
+| [Ant Design, badge](https://ant.design/components/badge/) and [Carbon, status](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators) | 99 and then a plus; nothing at 0; a point where no number is needed |
+
+Enter, the arrows and Escape on a handle are what AR-17 has "from memory". No page that was read has them for a handle; Alt with an arrow is of the W3C.
+
+## Decided
+
+- **The rows step aside while one moves.** Lost: a line that shows the place. The order in the page is then the order that a screen reader reads.
+- **The app hears it one time,** when the row is put down, with the whole order. Lost: an event for each step.
+- **The row in the hand never leaves the page:** the others go round it, so the focus and the finger stay.
+- **The two buttons stand where the time of the row stood,** and their place is always kept. So nothing moves but the rows.
+- **Who goes on with Tab puts the row down.** Lost: it goes back. What one sees stays.
+- **Where the app draws the rows** it finds them in its own order again before the event, for a framework goes on from what it knows.
+- **The count is a piece of the name of its thing.** So a thing with an `aria-label` hides it, and the bad example shows that.
+- **A count says no change aloud by itself.** The app knows if it matters.
+- **No red under a number:** white on the red of rcl has less than 4.5:1.
+
+## Left out, with its reason
+
+- From one list to another, and many rows at once: no case asks for it yet. In the backlog (`docs/NEXT.md`).
+- Files that are dropped: `upload` has them.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-move-by-hand lib-count          # what the parts do
+cd ui && npx playwright test front-check -g desk                 # planted faults of a look
+node docs/plans/ar-18/faults-26.mjs                              # 59 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.24: huge table, and list to select
+
+To press: `huge-list.html`, one file (`build-24.py`). 10,000 orders of a shop in one table, with ticks and a menu in each row, and messages of which one is open. The address picks: `huge-list.html?size=dense&mode=dark&dir=rtl&grey=1&view=list&old=1&rows=10000&at=4000&slow=600&own=1` (what each says stands in `build-24.py`; old: before this step; old=all: with all rows in the page).
+
+| | |
+|---|---|
+| Before and after at 390 px for both parts, and rows on their way, light and dark. `pictures-24.mjs` stops when nobody sees what a title says, when there is a hole in the rows, or something is cut | `phone-24.jpg` |
+| Before and after at 1440 and 1024 px, the last row by one key, and from right to left with the colour taken out | `desktop-24.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What was taken |
+|---|---|
+| [Grid and table properties of the W3C](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/) | `aria-rowcount` is all rows "including header rows", so 10,000 orders are 10,001. `aria-rowindex` on each row, the head too. "Missing or inconsistent values of aria-rowindex could have devastating effects" |
+| [Listbox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | The arrows, Home and End, the letters. The choice "may" follow the focus: not taken. "Does not support interacting with elements inside of an option": so no button in a row |
+| [Ant Design, table](https://ant.design/components/table/) | Its virtual table wants both sizes as numbers |
+
+The keys of the W3C for a list are what AR-17 has "from memory". For a table of which only some rows are there no page has keys.
+
+## Measured
+
+`node docs/plans/ar-18/measure-24.mjs`, 10,000 rows of 8 columns with ticks and buttons, 1440 by 900 px, dense. In ms, from the call to the picture after it. Chromium in a cloud container, and no real slow machine: its processor is slowed down.
+
+| | As it is | 4 times slower | 6 times slower | All rows in the page (`all`), as it is |
+|---|---|---|---|---|
+| The page is there | 168 | 468 | 709 | 8,376 |
+| To the middle | 37 | 170 | 237 | |
+| A screen on | 24 | 37 | 46 | |
+| The arrow to the next row | 20 | 28 | 31 | 74 |
+| End, and Home | 24 | 95 | 144 | |
+| A tick | 20 | 43 | 64 | 560 |
+| All ticked, and none | 21 | 68 | 108 | |
+| A sort by a number | 32 | 185 | 257 | 7,028 |
+| The slow pictures of a scroll | 44 | 123 | 203 | 290 |
+| Elements in the page | 958 | 958 | 958 | 130,086 |
+
+In 80 steps of 180 px no place was without its row.
+
+## Decided
+
+- **The app draws the rows, the library says which.** So the rows can come from a server, and no part makes a node.
+- **The place of a row stands on the row** (`data-at`). An app that is late, or draws more than it was asked for, is right all the same.
+- **The row with the focus stays in the page,** and the room up to the next row is its own height. So nothing in the way of a screen reader changes while one scrolls.
+- **A key on a row that is out of view brings it back first.** Nobody ticks what they do not see.
+- **A key can go to a row whose words are still on their way.** The focus follows when it is there, and not when the person went elsewhere meanwhile.
+- **The tick in the head is for the whole list.** "On this page" has no meaning here.
+- **All rows are of one height.** Lost: rows that are measured, for then the bar at the side jumps.
+- **The head names the longest word of its column.** Lost: widths from the rows that are there, for then the columns move.
+- **After a sort one is at the top.** The place of before means nothing in the new order.
+- **Which rows one sees is written and not said aloud:** each row has its number already.
+- **In the list the arrows choose nothing,** as in `tree`: to go past a message must not open it.
+
+## Left out, with its reason
+
+- A number of rows that nobody knows: the bar at the side needs it. `pagination` can do it.
+- Rows that open, and long words whole: both need rows of different heights.
+- Groups in the list, and buttons in its rows: the second one is a table for a screen reader.
+
+## For Pedro: "Not planned" in `ui/product/BACKLOG.md`
+
+The line says "A table for thousands of rows, a menu with levels, a tree. Other kits have good ones." The table and the tree are there now, and so is a menu with one level below. My proposal: take the line out.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-huge-table lib-list-to-select   # what the parts do
+cd ui && npx playwright test front-check -g desk                 # planted faults of a look
+node docs/plans/ar-18/faults-24.mjs                              # 74 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
