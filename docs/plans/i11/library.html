@@ -4359,7 +4359,8 @@ const said = new WeakMap(); // the textarea -> the lines that it and the items l
 /** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
 function agree(el, items, { state, many }) {
   const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
-  if (!carrier) return;
+  // the items can come later than the value
+  if (!carrier || !items.length) return;
   give(carrier, 'autocomplete', 'off');
   const had = said.get(carrier);
   // the app wrote the state and no value: that is what a reset brings back too
@@ -4374,6 +4375,8 @@ function agree(el, items, { state, many }) {
 }
 /** The browser says no change of what a script writes: the form hears it here. */
 function heard(el, does) {
+  // what the app wrote and did not say comes first: the last act is that of the person
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
   const carrier = carrierOf(el), had = carrier?.value;
   does();
   if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));

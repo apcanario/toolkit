@@ -4,6 +4,7 @@
 import { all, define, give, isControlled, isOff, named, partOf, set } from './core.js';
 import { heldOf, letGo, open } from './multiselect.js';
 import { hideIt, valuesOf } from './pick-list.js';
+import { holders } from './tag.js';
 
 const PART = 'tag-field', TAG = '[data-part="tag"]', REMOVE = '[data-el="remove"]';
 const fieldOf = el => el.closest('[data-part="multiselect"]');
@@ -23,12 +24,16 @@ function tell(el) {
   const field = fieldOf(el), input = inputOf(el);
   if (!input || isTheirs(el)) return;
   const values = new Set(valuesOf(field)), held = new Set(heldOf(field)), off = input.matches(':disabled') || input.readOnly;
+  let back = false;
   for (const tag of all(el, TAG)) {
     const value = valueOf(tag);
+    back ||= tag.hidden && values.has(value);
     hideIt(tag, !values.has(value));
     if (buttonOf(tag)) set(buttonOf(tag), 'aria-disabled', off || held.has(value));
   }
   hideIt(named(el, 'tags'), !all(el, TAG).some(tag => !tag.hidden));
+  // one that is there again is not gone; and the same words are heard anew the next time
+  if (back) say(el, '');
   stops(el, seen(el).find(tag => tag.contains(el.getRootNode().activeElement)));
 }
 /** What a screen reader hears when one is gone: the words of the app, in a line that nobody sees. */
@@ -48,6 +53,9 @@ function away(el, tag, root) {
   goTo(buttonOf(left.get(next)));
 }
 
+// tag.js would take the tag out of the page: here it is hidden, and shows when its answer is picked again
+holders.set(PART, away);
+
 define(PART, {
   sync(el) {
     const line = named(el, 'told');
@@ -56,17 +64,12 @@ define(PART, {
   },
   on: {
     // after each pick and each one that goes, when the values are there
-    change(e) { const el = partOf(e, PART); if (el && e.target === inputOf(el)) { say(el, ''); tell(el); } },
-    // tag.js would take the tag out of the page: here it is hidden, and shows when its answer is picked again
-    partchange(e, root) {
-      const el = partOf(e, PART), tag = e.target.closest?.(TAG);
-      if (!el || !tag || e.defaultPrevented) return;
-      e.preventDefault();
-      away(el, tag, root);
-    },
+    change(e) { const el = partOf(e, PART); if (el && e.target === inputOf(el)) tell(el); },
     keydown(e, root) {
       const el = partOf(e, PART), input = el && inputOf(el), { key } = e;
       if (!input || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      // nobody says when a fieldset, read-only or an answer goes on again
+      tell(el);
       const tags = seen(el), rtl = getComputedStyle(el).direction === 'rtl', back = key === (rtl ? 'ArrowRight' : 'ArrowLeft'), on = key === (rtl ? 'ArrowLeft' : 'ArrowRight');
       if (e.target === input) {
         if (key === 'Backspace' && !input.value) {
@@ -82,9 +85,9 @@ define(PART, {
       const to = key === 'Home' ? 0 : key === 'End' ? tags.length : back ? Math.max(0, at - 1) : at + 1;
       goTo(to < tags.length ? buttonOf(tags[to]) : input);
     },
-    focusin(e) { const el = partOf(e, PART), tag = el && e.target.closest(TAG); if (tag && e.target.closest(REMOVE)) stops(el, tag); },
+    focusin(e) { const el = partOf(e, PART); if (el && e.target.closest(REMOVE)) tell(el); },
     // the focus stays where it is, and an open list stays open
-    mousedown(e) { const el = partOf(e, PART); if (el && e.target !== inputOf(el)) e.preventDefault(); },
+    mousedown(e) { const el = partOf(e, PART); if (!el) return; tell(el); if (e.target !== inputOf(el)) e.preventDefault(); },
     // a press on the ground of the field is one on its input
     click(e) { const el = partOf(e, PART); if (el && !e.defaultPrevented && [el, named(el, 'tags')].includes(e.target) && !inputOf(el).matches(':disabled')) { goTo(inputOf(el)); open(fieldOf(el)); } },
   },

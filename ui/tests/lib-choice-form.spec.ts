@@ -48,6 +48,12 @@ test('the state at the start with no value written: it is sent, and a reset brin
   await open(page, form(one('noon', '') + many(['card'], ''))); expect(await sends(page)).toEqual(['time=noon', 'extra=card']); await item(page, 'evening').click(); await item(page, 'card').click(); expect(await sends(page)).toEqual(['time=evening']);
   await page.getByRole('button', { name: 'Reset' }).click(); await expect.poll(() => sends(page)).toEqual(['time=noon', 'extra=card']); await expect(item(page, 'noon')).toHaveAttribute('aria-checked', 'true');
 });
+test('a tap wins over a value that the app wrote and did not say; items that come later find their value', async ({ page }) => {
+  await open(page, form(one() + many())); await page.evaluate(() => { (window as any).one('[name="time"]').value = 'morning'; }); await item(page, 'evening').click(); expect(await sends(page)).toContain('time=evening'); await expect(item(page, 'evening')).toHaveAttribute('aria-checked', 'true');
+  await page.evaluate(() => { (window as any).one('[name="extra"]').value = 'ribbon'; }); await item(page, 'box').click(); expect(await sends(page)).toEqual(['time=evening', 'extra=ribbon', 'extra=box']);
+  await open(page, form('<div data-part="choice" data-el="choice" id="time" aria-label="Time"><textarea data-el="value" name="time" hidden>noon</textarea></div>')); await page.evaluate(() => { const b = document.createElement('button'); b.type = 'button'; b.dataset.el = 'item'; b.value = 'noon'; b.textContent = 'noon'; (window as any).one('#time').append(b); });
+  await expect(item(page, 'noon')).toHaveAttribute('aria-checked', 'true'); expect(await sends(page)).toEqual(['time=noon']);
+});
 test('a choice outside its form is sent and reset with it', async ({ page }) => {
   await open(page, `${form('')}${one('noon', 'noon', ' form="f"')}`); await item(page, 'evening').click(); expect(await sends(page)).toEqual(['time=evening']); await page.getByRole('button', { name: 'Reset' }).click(); await expect(item(page, 'noon')).toHaveAttribute('aria-checked', 'true'); expect(await sends(page)).toEqual(['time=noon']);
 });

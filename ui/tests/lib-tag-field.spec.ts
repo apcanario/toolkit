@@ -73,6 +73,28 @@ test('one that is off stays: Backspace takes the one before it, its button says 
 test('the app says no: the tag stays, at the tag or at the field, and the focus with it', async ({ page }) => {
   for (const no of ['d => "values" in d', 'd => !("values" in d)']) { await open(page, FORM(), { app: `window.no = ${no};` }); await cross(page, 'Faro').focus(); await press(page, 'Delete', 'Faro'); expect(await tags(page)).toEqual(['Faro', 'Porto']); expect(await sent(page)).toEqual(['fao', 'opo']); await expect(page.locator('[data-el="told"]')).toHaveText(''); }
 });
+test('a fieldset that goes on, a field that is no longer read-only and an answer that is on again are heard: Backspace and the cross take the tag', async ({ page }) => {
+  const OFF = 'aria-disabled="true"', set = (does: string) => page.evaluate(does), ways: [string, string][] = [[FORM(`<fieldset id="set" disabled>${HTML}</fieldset>`), "one('#set').disabled = false"], [FORM(HTML.replace('id="stops"', 'id="stops" readonly')), "one('#stops').readOnly = false"], [FORM(HTML.replace('data-el="option" data-value="opo"', `data-el="option" ${OFF} data-value="opo"`)), "one('[data-el=\"option\"][data-value=\"opo\"]').removeAttribute('aria-disabled')"]];
+  for (const [html, does] of ways) {
+    await open(page, html); await set(does); await field(page).focus(); await keys(page, 'Backspace'); expect(await tags(page), does).toEqual(['Faro']);
+    await open(page, html); await set(does); await cross(page, 'Porto').click({ force: true }); expect(await tags(page), does).toEqual(['Faro']);
+    await open(page, html); await set(does); await cross(page, 'Porto').focus(); await press(page, 'Delete', 'Faro'); expect(await tags(page), does).toEqual(['Faro']);
+  }
+});
+test('an app that listens only after mount can say no too, and hears the tag before the field', async ({ page }) => {
+  await open(page, FORM()); await page.evaluate(() => { const w = window as any; w.heard = []; w.root.addEventListener('partchange', (e: any) => { w.heard.push(e.target.dataset.part); if (w.stay && !('values' in e.detail)) e.preventDefault(); }); w.stay = true; });
+  await cross(page, 'Faro').click(); expect(await tags(page)).toEqual(['Faro', 'Porto']); await page.evaluate(() => { (window as any).stay = false; (window as any).heard = []; }); await cross(page, 'Faro').click(); expect(await tags(page)).toEqual(['Porto']); expect(await page.evaluate(() => (window as any).heard.slice(0, 2))).toEqual(['tag', 'multiselect']);
+});
+test('words that one is typing stay when a tag goes: whole ones are picked, others are told as wrong', async ({ page }) => {
+  await open(page, FORM()); await field(page).focus(); await page.keyboard.type('Braga'); await cross(page, 'Faro').click(); await keys(page, 'Tab'); expect(await tags(page)).toEqual(['Braga', 'Porto']);
+  await open(page, FORM()); await field(page).focus(); await page.keyboard.type('zzz'); await cross(page, 'Faro').click(); await keys(page, 'Tab'); await expect(field(page)).toHaveValue('zzz'); await expect(page.getByText('Choose stops from the list.')).toBeVisible();
+});
+test('Delete in the empty input takes nothing: all tags would go at once', async ({ page }) => {
+  await open(page, FORM()); await field(page).focus(); await keys(page, 'Delete'); expect(await tags(page)).toEqual(['Faro', 'Porto']);
+});
+test('the line of what is gone is empty when the tag is back after a reset', async ({ page }) => {
+  await open(page, FORM()); await field(page).focus(); await keys(page, 'Backspace'); await expect(page.locator('[data-el="told"]')).toHaveText('Porto is gone'); await page.getByRole('button', { name: 'Reset' }).click(); await expect.poll(() => tags(page)).toEqual(['Faro', 'Porto']); await expect(page.locator('[data-el="told"]')).toHaveText('');
+});
 test('one is needed: with none left there is no error until the person leaves, then the form is not sent', async ({ page }) => {
   await open(page, FORM(START(HTML, ['fao']).replace('id="stops"', 'id="stops" required')), { app: 'window.sent = 0; root.addEventListener("submit", e => { e.preventDefault(); sent++; });' }); const error = page.getByText('Choose stops from the list.'); await field(page).focus(); await keys(page, 'Backspace'); await expect(error).toBeHidden(); await keys(page, 'Tab', 'Tab'); await expect(error).toBeVisible();
   await page.getByRole('button', { name: 'Save' }).click(); expect(await page.evaluate(() => (window as any).sent)).toBe(0); await page.keyboard.type('por'); await keys(page, 'ArrowDown', 'Enter'); await expect(error).toBeHidden(); await page.getByRole('button', { name: 'Save' }).click(); expect(await page.evaluate(() => (window as any).sent)).toBe(1);

@@ -24,7 +24,7 @@
     "empty": "no tag shows: tags[hidden]",
     "with tags": "tags:not([hidden])",
     "not valid": "input[aria-invalid=\"true\"]",
-    "disabled": "input:disabled; the button of each tag has aria-disabled",
+    "disabled": "input:disabled; when a person comes to the field, the button of each tag has aria-disabled",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": { "tag": "left to right, in the order of the markup and not in that of the picking. What does not fit goes on in the next line" },
@@ -37,6 +37,7 @@
     "ArrowLeft": "with the caret at the start of the input: to the last tag. In the tags: to the one before",
     "ArrowRight": "in the tags: to the next one, and after the last one into the input",
     "Home, End": "in the tags: to the first one, and into the input",
+    "Delete": "in the empty input: nothing. In a multiselect with no tags it takes all away",
     "Enter, Space": "native: on the button of a tag, takes it away",
     "Delete, Backspace": "on the button of a tag: the same",
     "Tab": "native: all tags are one stop, at the last one or where one was; then the input",

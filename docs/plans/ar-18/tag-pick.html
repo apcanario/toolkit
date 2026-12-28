@@ -1071,7 +1071,8 @@ const said = new WeakMap(); // the textarea -> the lines that it and the items l
 /** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
 function agree(el, items, { state, many }) {
   const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
-  if (!carrier) return;
+  // the items can come later than the value
+  if (!carrier || !items.length) return;
   give(carrier, 'autocomplete', 'off');
   const had = said.get(carrier);
   // the app wrote the state and no value: that is what a reset brings back too
@@ -1086,6 +1087,8 @@ function agree(el, items, { state, many }) {
 }
 /** The browser says no change of what a script writes: the form hears it here. */
 function heard(el, does) {
+  // what the app wrote and did not say comes first: the last act is that of the person
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
   const carrier = carrierOf(el), had = carrier?.value;
   does();
   if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1125,6 +1128,8 @@ const $tag = (() => {
 const { all, define, give, idOf, isOff, named, partOf, send, set } = $core;
 
 const PART = 'tag', TAG = `[data-part="${PART}"]`, BUTTON = '[data-el="remove"]';
+/** A part that has tags in it and takes them away itself (tag-field.js): its name -> what it does with one, when the app said yes. */
+const holders = new Map();
 const setOf = tag => tag.closest('[data-el="tags"]');
 const buttonOf = tag => { const button = named(tag, 'remove'); return button && !isOff(button) && !tag.hidden ? button : null; };
 
@@ -1132,7 +1137,9 @@ function remove(tag) {
   const button = named(tag, 'remove'), root = tag.getRootNode(), list = setOf(tag), held = tag.contains(root.activeElement);
   const tags = list ? all(list, TAG) : [], at = tags.indexOf(tag), others = [...tags.slice(at + 1), ...tags.slice(0, at).reverse()];
   if (!button || isOff(button)) return;
+  const [holder, take] = [...holders].map(([name, take]) => [tag.closest(`[data-part="${name}"]`), take]).find(([el]) => el) ?? [];
   const go = send(tag, { value: tag.dataset.value ?? (named(tag, 'words') ?? tag).textContent.trim(), on: false, item: tag });
+  if (go && holder) return take(holder, tag, root);
   if (go) tag.remove();
   // the app keeps it, or draws the set itself: then its focus is its own
   if (!held || tag.isConnected) return;
@@ -1159,7 +1166,7 @@ define(PART, {
     },
   },
 });
-return {  };
+return { holders };
 })();
 const $combobox = (() => {
 // Combobox, "search and pick": a person types, the list under the field gets shorter, and one of its answers is picked. The value of that one goes out with the form.

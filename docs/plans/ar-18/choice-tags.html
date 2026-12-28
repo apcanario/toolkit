@@ -26,7 +26,8 @@
 :where([data-part="tag-field"]) :where([data-part="tag"]) { min-width: 0; max-width: 100%; cursor: default; }
 :where([data-part="tag-field"]) > :where([data-el="input"]) { flex: 1 1 var(--type-wide, 7em); width: 0; min-width: 0; }
 :where([data-part="tag-field"]) > :where([data-el="open"]) { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
-[data-part="tag-field"] > :is([data-el="count"], [data-el="told"]) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="tag-field"] > [data-el="count"] { display: none; }
+[data-part="tag-field"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :host {
 --bg: #efeee9;
 --fg: #101014;
@@ -1096,7 +1097,8 @@ const said = new WeakMap(); // the textarea -> the lines that it and the items l
 /** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
 function agree(el, items, { state, many }) {
   const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
-  if (!carrier) return;
+  // the items can come later than the value
+  if (!carrier || !items.length) return;
   give(carrier, 'autocomplete', 'off');
   const had = said.get(carrier);
   // the app wrote the state and no value: that is what a reset brings back too
@@ -1111,6 +1113,8 @@ function agree(el, items, { state, many }) {
 }
 /** The browser says no change of what a script writes: the form hears it here. */
 function heard(el, does) {
+  // what the app wrote and did not say comes first: the last act is that of the person
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
   const carrier = carrierOf(el), had = carrier?.value;
   does();
   if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1236,6 +1240,8 @@ const $tag = (() => {
 const { all, define, give, idOf, isOff, named, partOf, send, set } = $core;
 
 const PART = 'tag', TAG = `[data-part="${PART}"]`, BUTTON = '[data-el="remove"]';
+/** A part that has tags in it and takes them away itself (tag-field.js): its name -> what it does with one, when the app said yes. */
+const holders = new Map();
 const setOf = tag => tag.closest('[data-el="tags"]');
 const buttonOf = tag => { const button = named(tag, 'remove'); return button && !isOff(button) && !tag.hidden ? button : null; };
 
@@ -1243,7 +1249,9 @@ function remove(tag) {
   const button = named(tag, 'remove'), root = tag.getRootNode(), list = setOf(tag), held = tag.contains(root.activeElement);
   const tags = list ? all(list, TAG) : [], at = tags.indexOf(tag), others = [...tags.slice(at + 1), ...tags.slice(0, at).reverse()];
   if (!button || isOff(button)) return;
+  const [holder, take] = [...holders].map(([name, take]) => [tag.closest(`[data-part="${name}"]`), take]).find(([el]) => el) ?? [];
   const go = send(tag, { value: tag.dataset.value ?? (named(tag, 'words') ?? tag).textContent.trim(), on: false, item: tag });
+  if (go && holder) return take(holder, tag, root);
   if (go) tag.remove();
   // the app keeps it, or draws the set itself: then its focus is its own
   if (!held || tag.isConnected) return;
@@ -1270,7 +1278,7 @@ define(PART, {
     },
   },
 });
-return {  };
+return { holders };
 })();
 const $multiselect = (() => {
 // Multiselect, "pick many": a person types, the list under the field gets shorter, and each answer that is taken gets a tick while the list stays open. The field says how many, and all their values go out with the form.
@@ -1312,17 +1320,17 @@ function tell(el, root) {
   // aria-disabled and not disabled: a button that goes off under the finger keeps the focus
   for (const [name, no] of [['all', off || !freeOf(el).length], ['clear', off || values.length === heldOf(el).length]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', no); }
 }
-function put(el, values) {
+function put(el, values, used = inputOf(el).value) {
   const w = worldOf(el);
   carrierOf(el).value = values.join('\n');
   w.value = carrierOf(el).value;
-  w.used = inputOf(el).value;
+  w.used = used;
   choose(el); judge(el); tell(el, el.getRootNode());
 }
 /** The app is asked, then the values are written. The browser says no change of what a script writes: the form, the error and the app hear it here. */
-function change(el, values, detail) {
+function change(el, values, detail, used) {
   if (!send(el, { values, ...detail })) return;
-  put(el, values);
+  put(el, values, used);
   inputOf(el).dispatchEvent(new Event('change', { bubbles: true }));
 }
 function toggle(el, option) {
@@ -1336,7 +1344,7 @@ const takeNone = el => { const held = heldOf(el); if (valuesOf(el).length > held
 function letGo(el, value) {
   const input = inputOf(el), had = valuesOf(el);
   if (input.matches(':disabled') || input.readOnly || !had.includes(value) || heldOf(el).includes(value)) return false;
-  change(el, had.filter(one => one !== value), { value, on: false, words: knownOf(el).get(value)?.words, option: optionsOf(el).find(option => valueOf(option) === value) ?? null });
+  change(el, had.filter(one => one !== value), { value, on: false, words: knownOf(el).get(value)?.words, option: optionsOf(el).find(option => valueOf(option) === value) ?? null }, worldOf(el).used ?? null); // the words in the field are not of this one: they are still to be settled
   return !valuesOf(el).includes(value);
 }
 /** Words with which something was picked have done their work. The whole words of one answer are that answer; never does it take one away. */
@@ -1405,7 +1413,7 @@ define(PART, {
         else if (now) toggle(el, now);
         else if (!settle(el) && !isBusy(el)) close(el); // on their way: the list stays, for they come into it
         if (on) anew(el);
-      } else if (key === 'Delete' && !on && !input.value && !e.repeat && !input.readOnly) takeNone(el);
+      } else if (key === 'Delete' && !on && !input.value && !e.repeat && !input.readOnly && !named(el, 'tag-field')) takeNone(el); // with tags in the field a person takes them one by one
     },
     reset(e) {
       base.on.reset(e);
@@ -1448,6 +1456,7 @@ const $tag_field = (() => {
 const { all, define, give, isControlled, isOff, named, partOf, set } = $core;
 const { heldOf, letGo, open } = $multiselect;
 const { hideIt, valuesOf } = $pick_list;
+const { holders } = $tag;
 
 const PART = 'tag-field', TAG = '[data-part="tag"]', REMOVE = '[data-el="remove"]';
 const fieldOf = el => el.closest('[data-part="multiselect"]');
@@ -1467,12 +1476,16 @@ function tell(el) {
   const field = fieldOf(el), input = inputOf(el);
   if (!input || isTheirs(el)) return;
   const values = new Set(valuesOf(field)), held = new Set(heldOf(field)), off = input.matches(':disabled') || input.readOnly;
+  let back = false;
   for (const tag of all(el, TAG)) {
     const value = valueOf(tag);
+    back ||= tag.hidden && values.has(value);
     hideIt(tag, !values.has(value));
     if (buttonOf(tag)) set(buttonOf(tag), 'aria-disabled', off || held.has(value));
   }
   hideIt(named(el, 'tags'), !all(el, TAG).some(tag => !tag.hidden));
+  // one that is there again is not gone; and the same words are heard anew the next time
+  if (back) say(el, '');
   stops(el, seen(el).find(tag => tag.contains(el.getRootNode().activeElement)));
 }
 /** What a screen reader hears when one is gone: the words of the app, in a line that nobody sees. */
@@ -1492,6 +1505,9 @@ function away(el, tag, root) {
   goTo(buttonOf(left.get(next)));
 }
 
+// tag.js would take the tag out of the page: here it is hidden, and shows when its answer is picked again
+holders.set(PART, away);
+
 define(PART, {
   sync(el) {
     const line = named(el, 'told');
@@ -1500,17 +1516,12 @@ define(PART, {
   },
   on: {
     // after each pick and each one that goes, when the values are there
-    change(e) { const el = partOf(e, PART); if (el && e.target === inputOf(el)) { say(el, ''); tell(el); } },
-    // tag.js would take the tag out of the page: here it is hidden, and shows when its answer is picked again
-    partchange(e, root) {
-      const el = partOf(e, PART), tag = e.target.closest?.(TAG);
-      if (!el || !tag || e.defaultPrevented) return;
-      e.preventDefault();
-      away(el, tag, root);
-    },
+    change(e) { const el = partOf(e, PART); if (el && e.target === inputOf(el)) tell(el); },
     keydown(e, root) {
       const el = partOf(e, PART), input = el && inputOf(el), { key } = e;
       if (!input || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      // nobody says when a fieldset, read-only or an answer goes on again
+      tell(el);
       const tags = seen(el), rtl = getComputedStyle(el).direction === 'rtl', back = key === (rtl ? 'ArrowRight' : 'ArrowLeft'), on = key === (rtl ? 'ArrowLeft' : 'ArrowRight');
       if (e.target === input) {
         if (key === 'Backspace' && !input.value) {
@@ -1526,9 +1537,9 @@ define(PART, {
       const to = key === 'Home' ? 0 : key === 'End' ? tags.length : back ? Math.max(0, at - 1) : at + 1;
       goTo(to < tags.length ? buttonOf(tags[to]) : input);
     },
-    focusin(e) { const el = partOf(e, PART), tag = el && e.target.closest(TAG); if (tag && e.target.closest(REMOVE)) stops(el, tag); },
+    focusin(e) { const el = partOf(e, PART); if (el && e.target.closest(REMOVE)) tell(el); },
     // the focus stays where it is, and an open list stays open
-    mousedown(e) { const el = partOf(e, PART); if (el && e.target !== inputOf(el)) e.preventDefault(); },
+    mousedown(e) { const el = partOf(e, PART); if (!el) return; tell(el); if (e.target !== inputOf(el)) e.preventDefault(); },
     // a press on the ground of the field is one on its input
     click(e) { const el = partOf(e, PART); if (el && !e.defaultPrevented && [el, named(el, 'tags')].includes(e.target) && !inputOf(el).matches(':disabled')) { goTo(inputOf(el)); open(fieldOf(el)); } },
   },

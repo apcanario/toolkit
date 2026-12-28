@@ -2114,7 +2114,8 @@
      "by": "ui/tests/lib-tag-field.spec.ts",
      "test": [
       "all by key: type, pick, Backspace takes the last one away, and each value goes out with the form",
-      "all by key: the tags are one stop, the arrows walk over them and into the input, and the focus goes on when one is gone"
+      "all by key: the tags are one stop, the arrows walk over them and into the input, and the focus goes on when one is gone",
+      "Delete in the empty input takes nothing: all tags would go at once"
      ],
      "say": "not pressed by a test: Backspace with words in the input is of the words; one that is held stops when they are gone; with Ctrl it is of the browser; Space; ArrowDown"
     },

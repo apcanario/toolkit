@@ -63,7 +63,7 @@
     "Space": "native: a letter, for names have spaces",
     "Escape": "closes the list; the focus is in the field",
     "Tab": "native: with an open list to the buttons under it, then on. It picks nothing",
-    "Delete": "with a closed list and no words in the field: picks none, but for those that are off",
+    "Delete": "with a closed list and no words in the field: picks none, but for those that are off. With tags in the field: nothing",
     "ArrowLeft, ArrowRight, Home, End": "native, in the words; no answer is marked then"
   },
   "rule": "the list stays open until the person leaves the field, closes it, or clicks beside it. Words with which something was picked go when the person leaves the field. Words with which nothing was picked stay, and are not valid; the whole words of one answer pick it, and never take it away. While the list is open no error comes. An answer of an app that comes late counts for the person who has left the field already",

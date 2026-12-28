@@ -1091,7 +1091,8 @@ const said = new WeakMap(); // the textarea -> the lines that it and the items l
 /** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
 function agree(el, items, { state, many }) {
   const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
-  if (!carrier) return;
+  // the items can come later than the value
+  if (!carrier || !items.length) return;
   give(carrier, 'autocomplete', 'off');
   const had = said.get(carrier);
   // the app wrote the state and no value: that is what a reset brings back too
@@ -1106,6 +1107,8 @@ function agree(el, items, { state, many }) {
 }
 /** The browser says no change of what a script writes: the form hears it here. */
 function heard(el, does) {
+  // what the app wrote and did not say comes first: the last act is that of the person
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
   const carrier = carrierOf(el), had = carrier?.value;
   does();
   if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1341,17 +1344,17 @@ function tell(el, root) {
   // aria-disabled and not disabled: a button that goes off under the finger keeps the focus
   for (const [name, no] of [['all', off || !freeOf(el).length], ['clear', off || values.length === heldOf(el).length]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', no); }
 }
-function put(el, values) {
+function put(el, values, used = inputOf(el).value) {
   const w = worldOf(el);
   carrierOf(el).value = values.join('\n');
   w.value = carrierOf(el).value;
-  w.used = inputOf(el).value;
+  w.used = used;
   choose(el); judge(el); tell(el, el.getRootNode());
 }
 /** The app is asked, then the values are written. The browser says no change of what a script writes: the form, the error and the app hear it here. */
-function change(el, values, detail) {
+function change(el, values, detail, used) {
   if (!send(el, { values, ...detail })) return;
-  put(el, values);
+  put(el, values, used);
   inputOf(el).dispatchEvent(new Event('change', { bubbles: true }));
 }
 function toggle(el, option) {
@@ -1365,7 +1368,7 @@ const takeNone = el => { const held = heldOf(el); if (valuesOf(el).length > held
 function letGo(el, value) {
   const input = inputOf(el), had = valuesOf(el);
   if (input.matches(':disabled') || input.readOnly || !had.includes(value) || heldOf(el).includes(value)) return false;
-  change(el, had.filter(one => one !== value), { value, on: false, words: knownOf(el).get(value)?.words, option: optionsOf(el).find(option => valueOf(option) === value) ?? null });
+  change(el, had.filter(one => one !== value), { value, on: false, words: knownOf(el).get(value)?.words, option: optionsOf(el).find(option => valueOf(option) === value) ?? null }, worldOf(el).used ?? null); // the words in the field are not of this one: they are still to be settled
   return !valuesOf(el).includes(value);
 }
 /** Words with which something was picked have done their work. The whole words of one answer are that answer; never does it take one away. */
@@ -1434,7 +1437,7 @@ define(PART, {
         else if (now) toggle(el, now);
         else if (!settle(el) && !isBusy(el)) close(el); // on their way: the list stays, for they come into it
         if (on) anew(el);
-      } else if (key === 'Delete' && !on && !input.value && !e.repeat && !input.readOnly) takeNone(el);
+      } else if (key === 'Delete' && !on && !input.value && !e.repeat && !input.readOnly && !named(el, 'tag-field')) takeNone(el); // with tags in the field a person takes them one by one
     },
     reset(e) {
       base.on.reset(e);
