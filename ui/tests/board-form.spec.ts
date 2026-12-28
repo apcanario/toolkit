@@ -40,6 +40,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.hasAttribute('data-away')) continue;
           // a place of the numbers that a narrow row, or a short list, does not need
           if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
+          // the tag of an answer that is not picked
+          if (e.closest('[data-part="tag-field"] [data-part="tag"][hidden]')) continue;
           // nothing here, and the button after a bad end: the work table shows them in their state
           if (e.closest('[data-part="work-table"] [hidden]')) continue;
           // the button that closes the menu is there when it lies over the page
