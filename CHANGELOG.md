@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AM-6: the menu and the search of the armory site, in one grid of lines (no version)
-AM-6 · 2026-12-28 · 19:34 to 20:12 UTC · 38 min
+AM-6 · 2026-12-28 · 19:34 to 20:21 UTC · 47 min
 - **The menu opens and closes:** a press on the name of the open component closes its nine places, and the next press opens them; Enter and Space do the same. So do the eight groups, each with its number of components. It stays so on the next page, for as long as the tab is open. Where the current page is out of sight, the closed group or section that has it is marked.
 - **One grid:** the menu is a field from the bar to the foot of the window, at the left edge. Full lines divide the bar, the menu, the content, its sections and the cells of the lists, in two weights and in the colour of the text. The page takes the whole width, with three columns of components from 1600 px. No round corner in the frame.
 - **The search is a field in the bar,** on a phone too, and its answers stand in a list under it. No `<dialog>`, no dimmed page. It finds from the first letter; "/" goes to it, the arrows go through the answers, Enter opens, Escape empties it. It says how many it found, and shows the best six: before, it said "6 found" for any number.
