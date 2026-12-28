@@ -1,0 +1,13 @@
+/* The layout of many tabs, one for all looks: one row, the tabs and the button of the menu at its end. Its width comes from the page and never from its tabs, so it can see that there is no room, and it pushes nothing out of the page.
+   Before the script runs it has as many rows as it needs. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="many-tabs"]) { position: relative; display: flex; align-items: center; contain: inline-size; }
+:where([data-part="many-tabs"]) :where([data-part="tabs"]) { display: flex; flex-wrap: wrap; min-width: 0; }
+:where([data-part="many-tabs"]) :where([data-el="more"]) { flex: none; }
+:where([data-part="many-tabs"][data-row]) :where([data-part="tabs"]) { flex-wrap: nowrap; }
+/* one chosen tab that is wider than all of the row is cut with three dots. Nothing else is */
+:where([data-part="many-tabs"][data-row]) :where([data-el="tab"]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-part="many-tabs"] [data-el="more"][data-away] { display: none !important; }
+/* not seen, and there: an arrow goes to it, and a screen reader counts it. It keeps its size, takes no room, and is never wider than the row */
+[data-part="many-tabs"] [data-el="tab"][data-away] { position: absolute !important; inset-block: 0 auto !important; inset-inline: 0 auto !important; max-width: 100%; opacity: 0 !important; clip-path: inset(50%); pointer-events: none; }
+/* while the library asks how much room the whole words need */
+[data-part="many-tabs"][data-asks] :is([data-part="tabs"], [data-el="tab"]) { flex: none !important; }

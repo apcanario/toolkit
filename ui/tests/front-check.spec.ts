@@ -268,6 +268,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a step that is too small', ['breadcrumbs'], [['desk.css', null, '.d-up { line-height: 30px; }']], ['hit size / breadcrumbs', 'hit size / breadcrumbs / all fits', 'hit size / breadcrumbs / open', 'state / breadcrumbs / dense, all fits', 'state / breadcrumbs / dense, open']],
   ['weak words at the page where one is', ['breadcrumbs'], [['desk.css', null, '.d-now { color: #999; }']], ['contrast / breadcrumbs / as it opens']],
   ['no mark of the focus on the button of the steps', ['breadcrumbs'], [['desk.css', null, '.d-gap.d-gap:focus-visible { outline: none; }']], ['focus / breadcrumbs / dense, focus', 'focus / breadcrumbs / focus']],
+  ['many tabs and the pages of a list for a finger, and dense', ['many-tabs', 'pagination'], [], []],
+  ['no sign which tab is chosen', ['many-tabs'], [['desk.css', null, '.d-leaf.d-leaf[aria-selected="true"]:not(:active) { color: var(--mut); } .d-leaf.d-leaf[aria-selected="true"]::after { content: none; }']], ['contrast / many-tabs / chosen, hover', 'state / many-tabs / chosen']],
+  ['a tab that is too small', ['many-tabs'], [['desk.css', null, '.d-leaf { height: 30px; line-height: 30px; }']], ['hit size / many-tabs', 'hit size / many-tabs / all fits', 'state / many-tabs / dense, all fits']],
+  ['a wide page with no room for all tabs', ['many-tabs'], [['desk.css', null, '@media (min-width: 700px) { .d-leaf { padding: 0 60px; } }']], ['fit / many-tabs / all fits']],
+  ['weak words of the tabs', ['many-tabs'], [['desk.css', null, '.d-leaf:not([aria-selected="true"]) { color: #aaa; }']], ['contrast / many-tabs / all fits', 'contrast / many-tabs / as it opens', 'contrast / many-tabs / dense', 'contrast / many-tabs / dense, all fits', 'contrast / many-tabs / dense, open', 'contrast / many-tabs / rest', 'state / many-tabs / disabled']],
+  ['the words of the button go when its menu is open', ['many-tabs'], [['desk.css', null, '.d-more.d-more.d-more.d-more[aria-expanded="true"] { background: var(--bg); }']], ['contrast / many-tabs / menu open']],
+  ['no sign which page is open', ['pagination'], [['desk.css', null, '.d-num.d-num[aria-current]:not(:active) { background: none; } .d-num.d-num[aria-current]::after { content: none; }']], ['state / pagination / current']],
+  ['a number that is too small', ['pagination'], [['desk.css', null, '.d-num.d-num { min-width: 30px; }']], ['hit size / pagination', 'hit size / pagination / all fits']],
+  ['numbers with no room for seven in a wide page', ['pagination'], [['desk.css', null, '@media (min-width: 700px) { .d-num.d-num { min-width: 125px; } }']], ['fit / pagination / all fits', 'fit / pagination / at 1000 px']],
+  ['no mark of the focus on a step', ['pagination'], [['desk.css', null, '.d-turn.d-turn:focus-visible { outline: none; }']], ['focus / pagination / dense, all fits, focus', 'focus / pagination / dense, focus', 'focus / pagination / focus']],
+  ['a step at an end looks as before', ['pagination'], [['desk.css', null, '.d-turn.d-turn[aria-disabled="true"] { color: var(--fg); }']], ['state / pagination / at an end']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -382,14 +393,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 53 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 55 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 53]);
+  expect([said.faults, said.parts.length]).toEqual([[], 55]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

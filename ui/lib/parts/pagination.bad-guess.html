@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/pagination.css">
+<style>
+[data-part="pagination"] { gap: 8px; }
+[data-part="pagination"] button { min-width: 44px; min-height: 44px; }
+[data-el="gap"] { width: 44px; text-align: center; }
+[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+</style>
+
+<h1>Letters</h1>
+<nav data-part="pagination" data-el="pagination" data-at="1" data-count="99" aria-label="Pages">
+<button type="button" data-el="step" data-step="-1" aria-label="Page before">‹</button>
+<button type="button" data-el="step" data-step="1" aria-label="Page after">›</button>
+<div data-el="pages">
+<button type="button" data-el="page"></button>
+<span data-el="gap" aria-hidden="true">…</span>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<span data-el="gap" aria-hidden="true">…</span>
+<button type="button" data-el="page"></button>
+</div>
+<div data-el="go"><label data-el="label" for="to-page">Go to page</label> <input data-el="input" id="to-page" type="number" inputmode="numeric"> <button type="button" data-el="take">Go</button></div>
+<label data-el="rows">Rows <select data-el="size"><option>20</option><option>50</option><option>100</option></select></label>
+<output data-el="output">1 to 20 of about 2,000</output>
+</nav>
+
+<script type="module">
+import './lib/pagination.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

@@ -247,6 +247,54 @@ node docs/plans/ar-18/faults-5.mjs                         # 61 planted faults o
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
+# AR-18.6: many tabs, and the pages of a list
+
+To press: `tabs-pages.html`, one file (`build-6.py`). An invented customer with ten tabs, and four lists: 1 page, 7, 400, and one whose end nobody knows. The address picks: `tabs-pages.html?size=dense&mode=dark&dir=rtl&list=open&at=7&tab=history`.
+
+| | |
+|---|---|
+| Both parts at 1440 and 390 px on one picture for a phone, light and dark. `pictures-6.mjs` stops when something is cut, or does not show what its title says | `phone-6.jpg` |
+| Ten tabs at 700 px, with the first and with the last one chosen; 1024 and 390 px | `tabs-6.jpg` |
+| 1 page, 7, 400, and nobody knows how many | `pages-6.jpg`, on a phone `pages-6-390.jpg` |
+| Both, dense, at 1440, 1024 and 390 px | `dense-6.jpg` |
+| The same page with the parts `tabs` and `pager`, which were there before | `before-after-6.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | One stop, the arrows go round, Home and End. A panel may show with the focus when it is there at once. A tab list holds tabs: so the button of the menu stands beside it and not in it |
+| [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), `aria-current` | `page` is for the current one of a set of links to pages. The numbers here are buttons, as in the systems of AR-17 |
+
+The page of the W3C design system on pagination could not be opened. What the table of AR-17 has from Carbon, Atlassian and Ant Design was taken from there and not read again.
+
+## Decided
+
+- **`many-tabs` is a frame round `tabs`,** which did not change. The plan of AR-17 has it as a state of `tabs`. Lost, for two reasons: each app with three tabs would load the menu and the code of the boxes; and the 14 other looks draw `tabs`, so "not drawn yet" would stand at a state and not at a part.
+- **A tab with no room is not seen, and is still there.** Lost: `display: none`, as in `toolbar`. Then an arrow could not go to it, and a screen reader would count seven of ten.
+- **The chosen tab comes into the row, and the order stays.** Lost: a row that scrolls to the side, for nobody sees how many are left and which; and the chosen tab at the first place, for then the others jump.
+- **After a choice in the menu the focus is at the tab.** Lost: at the button, for the next step of a person is the panel.
+- **The two steps stand side by side before the numbers.** Lost: one at each end, as most systems have it. There the step "on" moves when the numbers do, and a person presses it again and again.
+- **Seven places, or five where seven have no room.** So the row has one length from page to page, up to the digits that have room in a place. With no known end it grows to seven. A gap never stands for one page alone.
+- **The numbers are no way to page 212, a field is.** It is there only when pages are left out. Lost: a menu at the three dots (Carbon), for with 400 pages it has 395 lines.
+- **A wrong number is told by the browser,** in the language of the person. Lost: to take the last page for 900 with no word.
+- **With no known end there is no last number and no field,** and a gap says that it goes on. When the last page is found the app writes `data-count`.
+- **With one page the steps and the numbers go.** How many rows there are, and how many a page has, stay: with fewer rows on a page there may be two.
+
+## Left out, with its reason
+
+- Tabs that one closes, adds or moves; tabs one under the other; a picture in a tab: no case asks for them yet.
+- Pages that are links with an address: an app that needs it writes links, or writes the address in `partchange`.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-many-tabs lib-pagination  # what the parts do
+cd ui && npx playwright test front-check -g desk           # planted faults of a look
+node docs/plans/ar-18/faults-6.mjs                         # 56 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
 # AR-18.8: progress bar, and waiting
 
 To press: `waiting.html`, one file (`build-8.py`). An invented app: 12 files, a report, an address, a list. "Let it fail" gives a bad end, and the line at the foot says what a screen reader hears. The address picks: `waiting.html?size=dense&mode=dark&dir=rtl&slow=3`.

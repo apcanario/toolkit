@@ -329,8 +329,8 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=light`);
-    // what is in a closed box (the items of a menu) cannot be clicked; the motion of a box is judged by ui/front-check.mjs
-    for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled], [popover] *)').all()) await el.click();
+    // what is in a closed box (the items of a menu), in a tile that waits for its drawing, or away for want of room (a tab, whose item is in the menu) cannot be clicked; the motion of a box is judged by ui/front-check.mjs
+    for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled], [popover] *, [data-board-waits] *, [data-away])').all()) await el.click();
     await page.locator('[data-opens="sheet"]').click();
     const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
     expect(moving, look).toEqual([]);
