@@ -650,7 +650,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (prefers-reduced-motion: reduce) {
 :root:root :where([data-part="machine-mark"] > [data-el="box"]):where(:not([class])) { transition: none; }
 }
-:root:root :where([data-part="machine-mark"] [data-el="text"]):where(:not([class])) { margin: 0; }
+:root:root :where([data-part="machine-mark"] [data-el="text"]):where(:not([class])) { margin: 0; color: inherit; }
 :root:root :where([data-part="machine-mark"] [data-el="facts"]):where(:not([class])) { margin: calc((14 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; border-bottom: var(--a-hair) solid var(--a-line); }
 :root:root :where([data-part="machine-mark"] [data-el="fact"]):where(:not([class])) { padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0; border-top: var(--a-hair) solid var(--a-line); font-size: var(--a-size-small); }
 :root:root :where([data-part="machine-mark"] [data-el="name"]):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
@@ -708,6 +708,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="old-notes"] > [data-el="box"]):where(:not([class])) { transition: none; }
 }
 :root:root :where([data-part="old-notes"] > [data-el="box"] > [data-el="heading"]):where(:not([class])) { margin: 0; padding: var(--side); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+:root:root :where([data-part="old-notes"] :is([data-el="none"], [data-el="text"])):where(:not([class])) { margin: 0; color: inherit; }
 :root:root :where([data-part="old-notes"] [data-el="none"]):where(:not([class])) { padding: 0 var(--side) var(--side); }
 :root:root :where([data-part="old-notes"] [data-el="list"]):where(:not([class])) { border-top: var(--a-hair) solid var(--a-line); }
 :root:root :where([data-part="old-notes"] [data-el="note"]):where(:not([class])) { gap: calc(4 * var(--a-unit)); padding: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); padding-inline-start: calc(var(--side) + 28px); --sign: var(--a-sign-none); --sign-ink: currentColor; }
@@ -722,7 +723,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="old-notes"] [data-el="fresh"]):where(:not([class])) { padding: 0 calc(6 * var(--a-unit)); border-radius: min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); }
 :root:root :where([data-part="old-notes"] :is([data-el="go"], [data-el="settings"])):where(:not([class])) { box-sizing: border-box; display: inline-flex; align-items: center; min-height: var(--a-hit); color: var(--a-ink); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 :root:root :where([data-part="old-notes"] [data-el="go"]):where(:not([class])) { margin: calc(-8px * (1 - var(--a-dense))) -6px; padding: 0 6px; }
-:root:root :where([data-part="old-notes"] [data-el="settings"]):where(:not([class])) { min-height: calc(var(--a-hit) + 4px); padding: 0 var(--side); border-top: var(--a-control-line) solid var(--a-ink); }
+:root:root :where([data-part="old-notes"] [data-el="settings"]):where(:not([class])) { min-height: calc(var(--a-hit) + 4px); padding: 0 var(--side); border-top: var(--a-hair) solid var(--a-ink); }
 @media (hover: hover) {
 :root:root :where([data-part="old-notes"] :is([data-el="go"], [data-el="settings"]):hover):where(:not([class])) { text-decoration-thickness: 3px; }
 }

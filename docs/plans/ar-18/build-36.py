@@ -61,7 +61,7 @@ def page() -> str:
 <style>body {{ margin: 0; }}
 {board_build.small("".join(f for f, _ in sheets.values()))}</style>
 <div id="host"><template shadowrootmode="open"><style>{board_build.small(lib)}</style>
-{styles}<style>{board_build.small(OWN)}</style><div class="root" id="root">{BODY}</div></template></div>
+{styles}<style>{board_build.small(OWN)}</style><div class="root" id="root" data-cell="page">{BODY}</div></template></div>
 <script>
 'use strict';
 {{
