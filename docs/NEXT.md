@@ -2,7 +2,7 @@
 
 **A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.
 - **Red with "over the limit in both measures":** the look is slow; both lines of times are in the message. With "and the runner too slow to judge" the machine was beyond 1.5 times in both: run the job again.
-- **By hand:** `SWAP_PLANT=800000` plants a slow look (red; 250000 and 400000 come only to the limit), `SWAP_PLANT=800000 SWAP_STALL=1` a stall (forgiven), `SWAP_RATE=10` a slow machine.
+- **By hand:** `SWAP_PLANT=800000` plants a slow look (red, proved with the thread; the seven other parts with 1200000; 250000 and 400000 come only to the limit), `SWAP_PLANT=800000 SWAP_STALL=1` a stall (the planted look is forgiven; on a busy machine another look can be red), `SWAP_RATE=10` a slow machine.
 - Open: a look that is right at the limit is red in fewer runs than before, about one of four and not one of two, for it must be over two times. With several looks at the limit the loss is larger: with three, by reckoning, about 6 of 10 and not 9. The first test of the file has had the same since it looks again.
 - Open: a page that is itself slow now and then looks like a stall, also when it is at another look each time. The line in the log still shows it. Here it was the machine: an empty page with no look had the same stalls.
 - Open: a machine that is slow through both measures can still turn a look red. On the machine of the step it did so in 4 of 30 runs, all in minutes in which the host took much time from it. On GitHub it has not been seen yet.

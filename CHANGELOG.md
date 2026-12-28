@@ -1,11 +1,12 @@
 # Changelog
 
 ## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
-TK-32 · 2026-12-28 · 14:25 to 16:16 UTC · 111 min
+TK-32 · 2026-12-28 · 14:25 to 16:17 UTC · 112 min
 - **The cause:** the machine stalls, for a moment or for some seconds, and the tests of a change of look with a part in view took the middle of three times and never looked again. Two stalls in three rounds made a look red. The thread is the part nearest to the limit, so it was red most. No look was slow again and again.
 - **The judge (`judgeRounds` in `ui/tests/swap-judge.ts`):** when a look is over the limit, all looks are measured one time more, on a new page, in five rounds, with a measure of the runner of its own. A look that is over in both is red.
+- **What is left:** on a busy machine these tests can still be red with no slow look. On the machine of the step that came down from 14 of 30 runs with the old rule to 4, on the same times.
 - **As before:** 200 ms, the cap of 1.5 for a slow runner, the first measure of three rounds, all eight tests. The clock of these tests is 240 s, 120 before, so that a second measure ends in the judge.
-- **By hand:** `SWAP_PLANT=800000` makes a look slow, and it was red in 12 of 12 runs; with `SWAP_STALL=1` too it is a stall, gone in the second measure, and it was forgiven in 10 of 10. 250000 and 400000 bring the look only to the limit.
+- **By hand:** `SWAP_PLANT=800000` makes a look slow, and it was red in 12 of 12 runs; with `SWAP_STALL=1` too it is a stall, gone in the second measure: it was forgiven in 10 of 10, and 4 of these runs were red for other looks, in slow minutes of the machine. 250000 and 400000 bring the look only to the limit.
 
 ## 2026-12-28 — AR-18.31: button group, and time (no version)
 AR-18.31 · 2026-12-28 · 12:26 to 15:37 UTC · 3 h 11 min
