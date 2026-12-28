@@ -590,7 +590,7 @@ define('long-press', {
     contextmenu(e) { if (e.target.closest?.(HELD)) e.preventDefault(); },
   },
 });
-return {  };
+return { swallow };
 })();
 const $fit = (() => {
 // Fitted words: the words of an element with data-part="fit", or with data-fit beside another part, get smaller, 1 px at a time, until they are in their box. At the floor (12 px, or the value of data-fit) they stay, and the front end cuts them.

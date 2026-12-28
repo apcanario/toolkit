@@ -11,6 +11,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | does what cannot be taken back | danger |
 | picks one of some actions behind one button | menu |
 | does the usual thing with one press, and sees that there are other ways | split-button |
+| does something with one of many things, with the right button of the mouse | right-click |
 | opens a small box beside its button, and goes on with the page | popover |
 | wants to know what a picture on a button means | tooltip |
 | does not know a word at a field, and wants it explained | help-button |
@@ -47,9 +48,15 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks at one row after the other, beside the list | side-panel |
 | hears that something is done, and can take it back | toast |
 | types words | field |
+| types a number with a unit, or a password that one can look at | field-extras |
+| types how many, or goes one more or one less | number-field |
+| turns a setting on or off in a form, and saves it with the rest | switch-field |
+| gives a first and a last day | date-range |
+| gives a least and a most, as of a price | range-slider |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
+| picks some, sees each one in the field, and takes one back with one press | tag-field |
 | goes between the main pages of an app, and finds the search and the account on each | top-bar |
 | goes between many main pages of an app, in groups, and wants their width back at times | side-nav |
 | sees where a record stands in an app, and goes back up | breadcrumbs |
@@ -128,7 +135,7 @@ Ask the question. The first answer is the part at the left.
 | button, switch | Is it something to do, or a tool that stays in the hand? | button | switch: a setting that has a name and is on or off |
 | checkbox, switch | Does it count only when a form is sent? | checkbox | switch: at once |
 | checkbox, radio | Can more than one be on, or none? | checkbox | radio: always one of them |
-| choice, radio | Does it act at once, with short words? | choice: beside each other | radio: a form sends it, one to a line |
+| choice, radio | Are the words short, and is one chosen at the start? | choice: beside each other; it acts at once, and a form can send it | radio: one to a line, and `required` |
 | choice, select | Are there about seven or fewer? | choice: all in sight | select: the browser opens the list |
 | radio, select | Are there about seven or fewer in a form? | radio: all in sight | select |
 | button, link | Does the address stay the same? | button | link |
@@ -180,6 +187,8 @@ Ask the question. The first answer is the part at the left.
 | toolbar, button | Are there three or more, side by side? | toolbar: one stop of the keyboard | button |
 | combobox, select | Does a person type to find it, among more than about thirty? | combobox: the list gets shorter | select: the browser shows all of them |
 | multiselect, combobox | Can more than one be right? | multiselect: a tick each, and the list stays open | combobox: the list closes, and its words stand in the field |
+| tag-field, multiselect | Must each one be seen, with a cross, while one picks? | tag-field: the field grows with the tags | multiselect: one line, and the number in it |
+| tag-field, tag | Does one type to find the next one? | tag-field | tag: the words stand alone, over a list or at a record |
 | multiselect, checkbox | Are there more than about ten? | multiselect | checkbox: all of them are in sight |
 | top-bar, drawer | Are there seven pages or less, and no groups? | top-bar: seen at once, and folded when there is no room | drawer: a list at the side, with groups that fold |
 | side-nav, top-bar | Are there more than seven main pages, or groups of them? | side-nav | top-bar: a row takes no width from the page |
@@ -220,6 +229,19 @@ Ask the question. The first answer is the part at the left.
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
 | state, tag | Does it say how the thing stands? | state: a sign says good or bad with it | tag: it sorts the thing, or it can be taken away |
 | state, alert | Is one word enough? | state: in a row, or beside a name | alert: what happened, and what to do |
+| right-click, menu | Are there many things, and a mouse? | right-click: round them, and the menu opens at the mouse too | menu: its button alone |
+| right-click, long-press | Does it open the menu of a button? | right-click | long-press: the app hears a hold and does one thing |
+| field-extras, field | Does a unit or a button stand beside what one types? | field-extras: in the field, round its input | field |
+| number-field, field | Is one more or one less a likely answer? | number-field: "Guests, 4" | field: a phone, a post code, a year of birth |
+| number-field, field-extras | Does a person press to get the number? | number-field: a minus and a plus | field-extras: typed, with its unit in the line |
+| number-field, slider | Does the exact number matter? | number-field | slider: about the right amount |
+| date-range, field | Are there two days, a first and a last? | date-range: one calendar for both | field: round one native date input |
+| range-slider, slider | Is there a least and a most? | range-slider: two thumbs that do not cross | slider: one amount |
+| range-slider, number-field | Is about right enough? | range-slider | number-field: two of them, for exact numbers |
+| range-slider, facets | Is it an amount, from this to that? | range-slider | facets: answers that are on or off |
+| range-slider, date-range | Are the two ends days? | date-range | range-slider: amounts |
+| switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
+| switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it

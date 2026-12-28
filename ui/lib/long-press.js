@@ -7,7 +7,7 @@ let press = null; // the finger that is down: { el, id, x, y, timer }
 
 const stop = () => { clearTimeout(press?.timer); press = null; };
 // The click at the end of a hold. The next press or key is a new one, also when that click never came (the finger was moved away).
-function swallow(el, root) {
+export function swallow(el, root) {
   const off = new AbortController(), how = { capture: true, signal: off.signal };
   root.addEventListener('click', e => { off.abort(); if (el.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); } }, how);
   for (const type of ['pointerdown', 'keydown']) root.addEventListener(type, () => off.abort(), how);

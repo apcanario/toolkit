@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], [data-part="help-button"] [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 [data-part="combobox"] [data-el="box"] { box-sizing: border-box; width: var(--hang-at, auto); }
 [data-part="combobox"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
 :where([data-part="combobox"]) :where([data-el="list"]) { min-height: 0; max-height: var(--pick-high, 20em); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
@@ -509,6 +509,59 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-state[data-kind="warning"]::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
 .d-state[data-kind="fault"]::before { background: var(--red); clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
 @media (forced-colors: active) { .d-state::before, .d-state[data-kind="fault"]::before { forced-color-adjust: none; background: CanvasText; } }
+.d-things { margin: 0; padding: 0; border-block: var(--hair) solid var(--line); list-style: none; }
+.d-thing { display: flex; align-items: center; min-height: var(--hit); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-thing + .d-thing { border-top: var(--hair) solid var(--line); } .d-thing > .d-called { flex: 1; min-width: 0; padding-block: 4px; padding-inline-end: 12px; overflow-wrap: anywhere; }
+.d-dots { position: relative; flex: none; width: var(--hit); height: var(--hit); color: var(--fg); }
+.d-dots::before { content: ""; position: absolute; left: calc(50% - 8px); top: calc(50% - 2px); width: 16px; height: 4px; background: linear-gradient(currentColor, currentColor) 0 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 50% 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / 4px 4px no-repeat; }
+.d-thing:has([aria-expanded="true"]) { background: var(--soft); } @media (hover: hover) { .d-thing:hover { background: var(--soft); } .d-dots:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
+.d-dots:active, .d-dots[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-dots:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+@media (forced-colors: active) { .d-dots::before { forced-color-adjust: none; background: ButtonText; } }
+.d-asks { display: grid; gap: 12px; }
+.d-with { border-bottom: 1px solid var(--fg); color: var(--fg); } .d-field .d-with > .d-in { border-bottom: 0; box-shadow: none; } .d-field .d-with > .d-in:focus-visible { outline-offset: -2px; } .d-with > .d-in:not(:first-child) { padding-inline-start: 8px; }
+.d-unit { color: var(--mut); font: 400 18px/1 var(--sans); } .d-unit:last-child { padding-inline-start: 8px; }
+.d-with:has(> [aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-with:has(> :disabled) { opacity: .36; } .d-with > .d-in:disabled { opacity: 1; } @media (hover: hover) { .d-with:not(:has(> :disabled, > [aria-invalid="true"])):hover { box-shadow: 0 1px 0 var(--fg); } }
+.d-eye { position: relative; width: var(--hit); min-height: var(--hit); color: var(--fg); }
+.d-eye::before, .d-eye::after { content: ""; position: absolute; left: calc(50% - 11px); top: calc(50% - 8px); width: 22px; height: 16px; background: currentColor; clip-path: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); }
+.d-eye::after { clip-path: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z"); } .d-eye[aria-pressed="true"]::after { left: calc(50% - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--dot); clip-path: none; } .d-eye[aria-pressed="true"] { background: var(--soft); }
+@media (hover: hover) { .d-eye:hover:not(:active) { background: var(--line); } } .d-eye:active { background: var(--fg); color: var(--bg); } .d-eye:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+@media (forced-colors: active) { .d-eye::before, .d-eye::after { forced-color-adjust: none; background: ButtonText; } }
+.d-pm { position: relative; flex: none; width: var(--hit); min-height: var(--hit); border-inline-start: var(--hair) solid var(--line); color: var(--fg); }
+.d-pm::before, .d-up-one::after { content: ""; position: absolute; left: calc(50% - 7px); top: calc(50% - 1px); width: 14px; height: 2px; background: currentColor; } .d-up-one::after { rotate: 90deg; }
+.d-pm[aria-disabled="true"] { cursor: default; } .d-pm[aria-disabled="true"]::before, .d-pm[aria-disabled="true"]::after { opacity: .3; } .d-pm:not([aria-disabled="true"]):active { background: var(--fg); color: var(--bg); } @media (hover: hover) { .d-pm:hover:not(:active, [aria-disabled="true"]) { background: var(--soft); } }
+.d-pm:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; } .d-field .d-with > .d-in:has(+ .d-pm):focus-visible { position: relative; z-index: 1; outline-offset: 1px; }  .d-with:has(> .d-pm):has(> .d-in:read-only:not(:disabled)) { border-bottom-style: dashed; }
+@media (forced-colors: active) { .d-pm::before, .d-pm::after { forced-color-adjust: none; background: ButtonText; } }
+.d-flip { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--hit); border-bottom: 1px solid var(--fg); color: var(--fg); cursor: pointer; } .d-field > .d-flip { font: 300 18px/1.25 var(--sans); letter-spacing: 0; text-transform: none; } .d-flip > span { padding-block: 6px; }
+.d-roll { --moon: 22px; --way: 52px; -webkit-appearance: none; appearance: none; position: relative; flex: none; width: var(--way); height: var(--moon); margin: 0; border: 0; background: linear-gradient(var(--fg), var(--fg)) 50% / 100% 1px no-repeat; cursor: inherit; }
+.d-roll::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; width: var(--moon); height: var(--moon); border: 1px solid var(--fg); border-radius: 50%; background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%) 100% 0 / 200% 100%; transition: translate 900ms var(--e), rotate 900ms var(--e), background-position 900ms var(--e); }
+.d-roll:checked::before { translate: calc(var(--way) - var(--moon)); rotate: 180deg; background-position: 0 0; } .d-roll:checked:dir(rtl)::before { translate: calc(var(--moon) - var(--way)); }
+.d-flip:active:not(:has(:disabled)) > .d-roll::before { outline: 1px solid var(--red); outline-offset: 3px; } @media (hover: hover) { .d-flip:hover:not(:has(:disabled)) { background: var(--soft); box-shadow: 0 1px 0 var(--fg); } }
+.d-roll:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .d-roll[aria-invalid="true"] { background: linear-gradient(var(--red), var(--red)) 50% / 100% 3px no-repeat; } .d-flip:has([aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-flip:has(:disabled) { opacity: .36; cursor: default; }
+@media (forced-colors: active) { .d-roll, .d-roll::before { forced-color-adjust: none; } .d-roll { background-image: linear-gradient(ButtonText, ButtonText); } .d-roll::before { border-color: ButtonText; background-image: linear-gradient(90deg, ButtonText 50%, Canvas 50%); } }
+.d-tagged { gap: 0 8px; padding-inline-end: var(--hit); } .d-tagged > .d-tags:not([hidden]) + .d-in { padding-inline-start: 4px; }
+.d-field > .d-tagged > .d-in:focus-visible { outline-offset: -4px; } .d-tagged:has(> :disabled) .d-cut { cursor: default; }
+.d-span { gap: 0 12px; } .d-span > .d-head { margin: 0 0 8px; color: var(--fg); }
+.d-cal { position: relative; align-self: start; width: var(--hit); height: var(--hit); margin-top: calc(var(--t-mono) * 1.3); color: var(--fg); border-bottom: 1px solid var(--fg); }
+.d-cal::before { content: ""; position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); width: 18px; height: 18px; background: currentColor; clip-path: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+.d-cal:is(:disabled, [aria-disabled="true"]) { opacity: .36; cursor: default; } .d-cal:not(:disabled, [aria-disabled="true"]):is(:active, [aria-expanded="true"]) { background: var(--fg); color: var(--bg); } @media (hover: hover) { .d-cal:hover:not(:active, [aria-expanded="true"], :disabled, [aria-disabled="true"]) { background: var(--soft); } } .d-cal:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.d-days { --day: var(--hit); } .d-days:popover-open { display: block; } .d-moon { display: flex; align-items: center; border-bottom: var(--hair) solid var(--line); } .d-moon > .d-name { flex: 1; min-width: 0; margin: 0; text-align: center; font-size: 18px; }
+.d-flick { position: relative; flex: none; width: var(--hit); height: var(--hit); color: var(--fg); } .d-flick::before { content: ""; position: absolute; left: calc(50% - 4.5px); top: calc(50% - 8px); width: 9px; height: 16px; background: currentColor; clip-path: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); rotate: 180deg; } .d-back::before, .d-flick:dir(rtl)::before { rotate: 0deg; } .d-back:dir(rtl)::before { rotate: 180deg; }
+.d-flick[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; } .d-flick:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); } @media (hover: hover) { .d-flick:hover:not(:active, [aria-disabled="true"]) { background: var(--soft); } }
+.d-grid { border-collapse: collapse; table-layout: fixed; width: calc(7 * var(--day)); max-width: 100%; } .d-grid :is(th, td) { padding: 0; } .d-week { height: 32px; color: var(--fg); font: 400 var(--t-mono)/1 var(--mono); text-align: center; }
+.d-day { position: relative; display: block; width: 100%; height: var(--day); padding: 0; color: var(--fg); font: 400 var(--t-text)/var(--day) var(--sans); font-variant-numeric: tabular-nums; text-align: center; }
+.d-day[data-is="in"] { background: color-mix(in srgb, var(--fg) 14%, var(--bg)); } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]) { background: var(--fg); color: var(--bg); }
+.d-day[aria-current]::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+.d-day[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; } @media (hover: hover) { .d-day:hover:not(:active, [aria-disabled="true"], [data-is="from"], [data-is="to"], [data-is="both"]) { background: var(--line); } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]):hover { text-decoration: underline var(--hair); text-underline-offset: 4px; } } .d-day:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
+.d-flick:focus-visible, .d-day:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]):focus-visible { box-shadow: inset 0 0 0 4px var(--bg); }
+.d-hear { padding: 10px 14px; border-top: var(--hair) solid var(--line); } .d-hear > p { margin: 0; }
+@media (forced-colors: active) { .d-cal::before, .d-flick::before { forced-color-adjust: none; background: ButtonText; } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; } .d-day[data-is="in"] { text-decoration: underline 2px; text-underline-offset: 4px; } .d-day[aria-current]::after { forced-color-adjust: none; background: currentColor; } }
+.d-reach { --thumb: 22px; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--fg); } .d-of { text-transform: uppercase; letter-spacing: .12em; }
+.d-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding-top: 4px; color: var(--mut); font: 400 var(--t-text)/1.3 var(--sans); } .d-much { color: var(--fg); font: 300 21px/1.3 var(--sans); }
+.d-track { height: var(--hit); background: linear-gradient(var(--fg), var(--fg)) 0 50% / 100% 1px no-repeat; } .d-track::before { content: ""; grid-area: 1 / 1; height: 4px; margin-inline: calc(11px + var(--low, 0) * (100% - 22px)) calc(11px + (1 - var(--high, 1)) * (100% - 22px)); background: var(--fg); }
+.d-thumb { -webkit-appearance: none; appearance: none; height: var(--hit); background: none; } .d-thumb::-webkit-slider-runnable-track { height: 22px; } .d-thumb::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border: 1px solid var(--fg); border-radius: 50%; background: radial-gradient(circle, var(--dot) 5px, var(--bg) 5.6px); } .d-thumb::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 1px solid var(--fg); border-radius: 50%; background: radial-gradient(circle, var(--dot) 5px, var(--bg) 5.6px); }
+.d-thumb:focus-visible { outline: none; } .d-thumb:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--red); outline-offset: 2px; } .d-thumb:focus-visible::-moz-range-thumb { outline: 2px solid var(--red); outline-offset: 2px; }
+.d-reach[data-held="low"] [data-el="low"]::-webkit-slider-thumb, .d-reach[data-held="high"] [data-el="high"]::-webkit-slider-thumb { background: var(--dot); border-color: var(--dot); } .d-reach[data-held="low"] [data-el="low"]::-moz-range-thumb, .d-reach[data-held="high"] [data-el="high"]::-moz-range-thumb { background: var(--dot); border-color: var(--dot); }
+@media (hover: hover) { .d-track:hover:has(:enabled)::before { height: 6px; } } .d-thumb:disabled { opacity: .4; } .d-reach:not(:has(.d-thumb:enabled)) { opacity: .4; } .d-reach:not(:has(.d-thumb:enabled)) > .d-track { cursor: default; } .d-reach:not(:has(.d-thumb:enabled)) .d-thumb { opacity: 1; }
+@media (forced-colors: active) { .d-track, .d-track::before, .d-thumb::-webkit-slider-thumb { forced-color-adjust: none; } }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
@@ -527,6 +580,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-sift { gap: 2px; } :host([data-size="dense"]) .d-upper { gap: 4px 20px; } :host([data-size="dense"]) .d-hunt .d-in.d-in { min-height: var(--hit); font-size: var(--t-text); } :host([data-size="dense"]) .d-hunt .d-wipe { width: var(--hit); height: var(--hit); } :host([data-size="dense"]) .d-upper .d-bar { padding: 0; } :host([data-size="dense"]) .d-upper > .d-bar { margin-inline-start: -8px; } :host([data-size="dense"]) .d-upper .d-bar > .btn { margin-inline-start: 6px; } :host([data-size="dense"]) .d-lower { column-gap: 12px; } :host([data-size="dense"]) .d-all-off { margin-inline: -8px; }
 :host([data-size="dense"]) .d-crown { padding-bottom: 6px; } :host([data-size="dense"]) .d-pair { padding: 5px 0 7px; } :host([data-size="dense"]) .d-facts[data-names="side"] .d-pair { padding: 5px 0; }
 :host([data-size="dense"]) .d-query { --ring: 20px; } :host([data-size="dense"]) .d-note > .d-more-of { margin-block: -2px -4px; } :host([data-size="dense"]) .d-field:has(> .d-help) > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-duo > .btn:first-child { padding-block: 2px; } :host([data-size="dense"]) .d-duo > .d-arm { padding: 0; }
+:host([data-size="dense"]) .d-thing > .d-called { padding-block: 2px; } :host([data-size="dense"]) .d-asks { gap: 6px; } :host([data-size="dense"]) .d-field .d-with > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-unit { font-size: var(--t-text); } :host([data-size="dense"]) .d-eye::before { transform: scale(.8); } :host([data-size="dense"]) .d-eye:not([aria-pressed="true"])::after { transform: scale(.8); } :host([data-size="dense"]) .d-eye[aria-pressed="true"]::after { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; }
+:host([data-size="dense"]) .d-pm::before, :host([data-size="dense"]) .d-up-one::after { left: calc(50% - 5px); width: 10px; } :host([data-size="dense"]) .d-field > .d-flip { font: var(--w-text) var(--t-text)/1.25 var(--sans); } :host([data-size="dense"]) .d-flip > span { padding-block: 2px; } :host([data-size="dense"]) .d-roll { --moon: 16px; --way: 38px; }
+:host([data-size="dense"]) .d-tagged { gap: 0 6px; }
+:host([data-size="dense"]) .d-span > .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-span > .d-head { margin-bottom: 4px; font-size: 14px; } :host([data-size="dense"]) .d-days { --day: 30px; } :host([data-size="dense"]) .d-week { height: 26px; } :host([data-size="dense"]) .d-day[aria-current]::after { bottom: 2px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-moon > .d-name { font-size: 15px; font-weight: 400; } :host([data-size="dense"]) .d-hear { padding: 6px 10px; } :host([data-size="dense"]) .d-much { font-size: 15px; font-weight: 400; } :host([data-size="dense"]) .d-amount { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .d-ask, .d-ask::backdrop { transition: none; } }
 .page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
@@ -676,7 +733,11 @@ const $entry = (() => {
 // Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
 const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
+/** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
+const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
+
 // One input with a label, a hint and an error: field and select
+/** late: the person has left it, so an error may show. */
 const judge = (el, late) => {
   const input = el && named(el, 'input'), error = el && named(el, 'error');
   if (!input || !error) return;
@@ -703,20 +764,22 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { entry };
+return { outside, judge, entry };
 })();
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
 // The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
-//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too. `of` on a point: the element that it lies on, and what cuts that one cuts the point
 const { all, isControlled, send, set } = $core;
 
 const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
 const hung = new WeakMap(); // box -> what ends its hold
-const used = new WeakMap(); // box -> the button that opened it
+const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
+const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
 const open = []; // the boxes that are open, the last one on top: { box, close }
 
 /** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
@@ -737,8 +800,8 @@ function inView(at) {
   const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
   const { clientWidth, clientHeight } = document.documentElement;
   cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
-  if (at.nodeType !== 1) return right >= left && bottom >= top; // a point
-  for (let el = at, on = true, out = false; on && el; el = above(el)) {
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
     const s = getComputedStyle(el);
     // an element that is placed by one farther up is not cut by what stands between them
     if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
@@ -746,7 +809,7 @@ function inView(at) {
     if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
     on = s.position !== 'fixed'; // what is over the page is fixed too
   }
-  return right > left && bottom > top;
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
 }
 
 const own = new WeakMap(); // box -> its own size, with no limit but the window
@@ -773,14 +836,22 @@ function place(box, at, anew = true) {
   const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
   const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
   put('--hang-high', `${Math.floor(most)}px`);
-  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (at.nodeType === 1 && box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
   restore?.();
   set(box, 'data-hangs', side);
 }
 
-/** What the buttons of a box say: is it open? */
-const tell = (box, root, on) => { if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, 'aria-expanded', on); };
+/** The button that opened a box, or what it was opened at. */
+const usedBy = box => pressed.get(box) ?? used.get(box);
+const press = (box, button) => { used.set(box, button); pressed.set(box, button); };
+/** The button that the app drew in the place of one that is gone: with the same id or the same value. */
+function drawn(old, all) {
+  const value = old.getAttribute('value'), same = all.filter(button => value !== null ? button.getAttribute('value') === value : !button.hasAttribute('value'));
+  return (old.id && all.find(button => button.id === old.id)) || (same.length === 1 ? same[0] : null);
+}
+/** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = pressed.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
 /** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 function hang(box, at, close = () => hide(box)) {
   hung.get(box)?.();
@@ -793,12 +864,20 @@ function hang(box, at, close = () => hide(box)) {
     // the app took it out of the page, and the browser said nothing
     if (!box.isConnected) { tell(box, home, false); return stop(); }
     if (!isOpen(box)) return stop();
-    // the app drew the button again: the box is of the new one
-    if (isEl && !at.isConnected) { const now = openersOf(box, home)[0]; if (now) { used.set(box, at = now); tell(box, home, true); } }
+    // the app drew the button again: the box is of the new one. When that one is not there, the box is of nothing
+    const old = pressed.get(box);
+    if (old && !old.isConnected) {
+      const all = openersOf(box, home), now = alone.has(box) && all.length === 1 ? all[0] : drawn(old, all), held = used.get(box);
+      if (!now) return close();
+      pressed.set(box, now);
+      if (!held || held.nodeType === 1 && !held.isConnected) used.set(box, now);
+      if (isEl && !at.isConnected) at = now;
+      tell(box, home, true);
+    }
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, pressed.get(box)?.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
@@ -827,6 +906,8 @@ function escape(e) {
 /** Open a box at a button, or at what is given. False: the app said no. */
 function show(box, at) {
   if (at) used.set(box, at);
+  // opened anew: at one of its buttons, or at another thing. In an open one only the focus gets another way back
+  if (at && !isOpen(box)) { if (at.nodeType === 1 && openersOf(box, box.getRootNode()).includes(at)) pressed.set(box, at); else pressed.delete(box); }
   // from which button: then the browser knows that a box which a button in another box opens is of that one, and leaves both open
   if (!isOpen(box)) box.showPopover(at?.nodeType === 1 ? { source: at } : {});
   if (!isOpen(box)) return false;
@@ -840,7 +921,15 @@ function hide(box) {
   back(box);
 }
 const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
-function hold(box, root) { const at = openerOf(box, root); if (at) hang(box, at); }
+function hold(box, root) {
+  const all = openersOf(box, root);
+  // the app opened it in code: a button of an earlier time that is gone says nothing
+  if (pressed.get(box)?.isConnected === false) pressed.delete(box);
+  const at = openerOf(box, root);
+  if (!pressed.has(box) && all.includes(at)) pressed.set(box, at);
+  if (all.length === 1) alone.add(box); else alone.delete(box);
+  if (at) hang(box, at);
+}
 /** The focus goes back to the button, unless a person took it to another place. */
 function back(box) {
   const root = box.getRootNode(), at = root.activeElement, opener = openerOf(box, root);
@@ -852,7 +941,7 @@ const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box 
 /** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
 const listens = (name, refuses = () => false) => ({
   // the button that a person used: the box hangs on that one
-  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) used.set(box, button); },
+  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
     if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
@@ -873,7 +962,7 @@ const listens = (name, refuses = () => false) => ({
     for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
-return { openersOf, boxOf, isOpen, hang, show, hide, listens };
+return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
 })();
 const $pick_list = (() => {
 // Pick list: a field where a person types, and the list under it that gets shorter. What combobox and multiselect do in the same way; no part of its own: ui/take.py brings it with the two.
@@ -952,7 +1041,8 @@ function openList(el) {
   if (isOpen(box)) return true;
   ask(el);
   filter(el);
-  if (!show(box, input)) return false;
+  // with tags in the field the list hangs on all of it, and not on the piece that is left for the letters
+  if (!show(box, named(el, 'tag-field') ?? input)) return false;
   // it stays at the side that it took, also when it gets lower while a person types
   if (box.dataset.hangs === 'over' && !box.hasAttribute('data-side')) { w.side = true; set(box, 'data-side', 'over'); }
   const picked = pickedOf(el);
@@ -1038,21 +1128,67 @@ return {  };
 const $choice = (() => {
 // Choice: native buttons, one of many (radios) or many (data-many: pressed buttons).
 // One of many has one tab stop, and an arrow key selects. With many, each item is a tab stop, and an arrow key only moves.
-const { all, arrows, chosen, define, give, partOf, pick, rove } = $core;
+// With a textarea in it (data-el="value") what is chosen goes out with a form: one value on each line, and one entry for each, as multiselect.js does it.
+const { all, arrows, chosen, define, give, isControlled, named, partOf, pick, rove, set, sync } = $core;
 
-const ITEMS = '[data-el="item"]';
+const PART = 'choice', ITEMS = '[data-el="item"]';
 const kind = el => { const many = el.hasAttribute('data-many'); return { items: ITEMS, state: many ? 'aria-pressed' : 'aria-checked', many, upDown: true }; };
+const valueOf = item => item.getAttribute('value') ?? item.dataset.value ?? (item.id || item.textContent.trim());
+/** The textarea of a part, or null: with none the part sends nothing. */
+const carrierOf = el => { const one = named(el, 'value'); return one?.localName === 'textarea' ? one : null; };
+const linesOf = carrier => carrier.value.split('\n').filter(Boolean);
+const said = new WeakMap(); // the textarea -> the lines that it and the items last said
 
-define('choice', {
+/** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
+function agree(el, items, { state, many }) {
+  const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
+  // the items can come later than the value
+  if (!carrier || !items.length) return;
+  give(carrier, 'autocomplete', 'off');
+  const had = said.get(carrier);
+  // the app wrote the state and no value: that is what a reset brings back too
+  if (had === undefined && !carrier.value) carrier.defaultValue = on();
+  else if (carrier.value !== had) {
+    const lines = linesOf(carrier), now = items.filter(item => lines.includes(valueOf(item)));
+    for (const item of items) set(item, state, many ? now.includes(item) : item === now[0]);
+  }
+  // a value with no item goes: nobody would see what is sent
+  if (carrier.value !== on()) carrier.value = on();
+  said.set(carrier, carrier.value);
+}
+/** The browser says no change of what a script writes: the form hears it here. */
+function heard(el, does) {
+  // what the app wrote and did not say comes first: the last act is that of the person
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
+  const carrier = carrierOf(el), had = carrier?.value;
+  does();
+  if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+define(PART, {
   sync(el) {
-    const { state, many } = kind(el), items = all(el, ITEMS);
+    const how = kind(el), { state, many } = how, items = all(el, ITEMS);
     give(el, 'role', many ? 'group' : 'radiogroup');
     for (const item of items) { if (!many) give(item, 'role', 'radio'); give(item, state, false); }
+    agree(el, items, how);
     if (!many) rove(items, chosen(items, state));
   },
   on: {
-    click(e, root) { const el = partOf(e, 'choice'), item = el && e.target.closest(ITEMS); if (item) pick(el, item, root, kind(el)); },
-    keydown(e, root) { const el = partOf(e, 'choice'); if (el) arrows(e, el, root, kind(el)); },
+    click(e, root) { const el = partOf(e, PART), item = el && e.target.closest(ITEMS); if (item) heard(el, () => pick(el, item, root, kind(el))); },
+    keydown(e, root) { const el = partOf(e, PART); if (el) heard(el, () => arrows(e, el, root, kind(el))); },
+    // in the place of the lines one entry for each value, and none for none, as native radios and checkboxes. This is of the browser and no state, so with data-controlled too
+    formdata(e, root) {
+      for (const el of all(root, `[data-part="${PART}"]`)) {
+        const carrier = carrierOf(el), name = carrier?.name;
+        if (!name || carrier.form !== e.target || carrier.disabled) continue;
+        const had = e.formData.getAll(name), at = had.findIndex(one => typeof one === 'string' && one.replaceAll('\r\n', '\n') === carrier.value);
+        if (at < 0) continue;
+        e.formData.delete(name);
+        for (const one of [...had.slice(0, at), ...linesOf(carrier), ...had.slice(at + 1)]) e.formData.append(name, one);
+      }
+    },
+    // one that stands outside its form (form="..."): core.js looks at what is in it
+    reset({ target }, root) { setTimeout(() => { for (const el of all(root, `[data-part="${PART}"]`)) if (carrierOf(el)?.form === target && !target.contains(el)) sync(el); }); },
   },
 });
 return {  };
@@ -1063,14 +1199,19 @@ const $tag = (() => {
 const { all, define, give, idOf, isOff, named, partOf, send, set } = $core;
 
 const PART = 'tag', TAG = `[data-part="${PART}"]`, BUTTON = '[data-el="remove"]';
+/** A part that has tags in it and takes them away itself (tag-field.js): its name -> { ready(el): bring its tags in line before one is judged, take(el, tag, root): what it does with one when the app said yes }. */
+const holders = new Map();
 const setOf = tag => tag.closest('[data-el="tags"]');
 const buttonOf = tag => { const button = named(tag, 'remove'); return button && !isOff(button) && !tag.hidden ? button : null; };
 
 function remove(tag) {
   const button = named(tag, 'remove'), root = tag.getRootNode(), list = setOf(tag), held = tag.contains(root.activeElement);
   const tags = list ? all(list, TAG) : [], at = tags.indexOf(tag), others = [...tags.slice(at + 1), ...tags.slice(0, at).reverse()];
+  const [holder, does] = [...holders].map(([name, does]) => [tag.closest(`[data-part="${name}"]`), does]).find(([el]) => el) ?? [];
+  if (holder) does.ready(holder);
   if (!button || isOff(button)) return;
   const go = send(tag, { value: tag.dataset.value ?? (named(tag, 'words') ?? tag).textContent.trim(), on: false, item: tag });
+  if (go && holder) return does.take(holder, tag, root);
   if (go) tag.remove();
   // the app keeps it, or draws the set itself: then its focus is its own
   if (!held || tag.isConnected) return;
@@ -1097,7 +1238,7 @@ define(PART, {
     },
   },
 });
-return {  };
+return { holders };
 })();
 const $combobox = (() => {
 // Combobox, "search and pick": a person types, the list under the field gets shorter, and one of its answers is picked. The value of that one goes out with the form.
@@ -1185,7 +1326,9 @@ define(PART, {
     },
     reset(e) {
       base.on.reset(e);
-      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, `[data-part="${PART}"]`)) unasked(el); });
+      // taken now: in a shadow root the event has no target any more when the timer runs
+      const { target } = e;
+      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(target, `[data-part="${PART}"]`)) unasked(el); });
     },
     // the focus stays in the field
     mousedown(e) { const el = partOf(e, PART); if (el && (boxOf(el).contains(e.target) || named(el, 'open')?.contains(e.target))) e.preventDefault(); },

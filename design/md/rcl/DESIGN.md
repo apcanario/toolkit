@@ -192,7 +192,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `400 t-text/1.2`, `w-text t-text/1.3`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.6`.
 
 Weights:
@@ -267,16 +267,18 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
-- **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once.
+- **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
+- **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
@@ -290,6 +292,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **menu**: A few actions for one thing, behind one button.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
+- **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
@@ -297,8 +300,10 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **progress**: How far a longer job is, and what became of it.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
+- **range-slider**: A least and a most on one line, each with a thumb of its own.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
 - **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
+- **right-click**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.
 - **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
 - **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
 - **select**: One of many known answers, from a list that the browser opens.
@@ -308,10 +313,12 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
+- **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table-bar**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
+- **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.

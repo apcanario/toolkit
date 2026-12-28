@@ -1,0 +1,51 @@
+{
+  "part": "tag-field",
+  "group": "inputs",
+  "source": "The line \"Chosen things as tags in the field\" of docs/plans/ar-17/README.md: Backspace is of Fluent 2, the arrows over the tags are named there of Atlassian. No app has it yet",
+  "elements": {
+    "multiselect": "the part `multiselect` round it: its label, its list, its values, its hint and its error, with all of its contract. names is not needed: the tags say it",
+    "tag-field": "any element in it, round the tags, the input and the button of the list; it is the part",
+    "tags": "in it: a ul with a name (aria-label). It is hidden while nothing is picked",
+    "tag": "the part `tag`: one for each answer that can be picked, with the data-value of that answer, and with hidden when it is not picked at the start. For answers that the app finds later (data-asks) the app adds the tag in its listener of partchange, before the answer is taken",
+    "words": "the words of the tag, as in the list",
+    "remove": "a native button in the tag, with aria-label: \"Remove\". One reads it with the words of its tag",
+    "input": "the input of the multiselect, after the tags",
+    "open": "optional: the button of the multiselect that shows the list",
+    "count": "optional: the count of the multiselect: here it is for the ear alone",
+    "told": "optional: an empty p. The library writes in it what is gone, and a screen reader says it; nobody sees it"
+  },
+  "takes": { "data-says": "optional, needed with told: the words for a tag that is gone, as \"{words} is gone\"" },
+  "layout": "tag-field.css: the tags and the input flow in lines, and the input goes to a new one when less than --type-wide (7em) is left. The button of the list is at the end of the first line: the look leaves its place free with a padding. The list is as wide as the whole field",
+  "states": {
+    "rest": "",
+    "hover": "input:hover, remove:hover",
+    "focus": ":focus-visible, of the input and of the buttons",
+    "pressed": "remove:active, open:active",
+    "empty": "no tag shows: tags[hidden]",
+    "with tags": "tags:not([hidden])",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled; when a person comes to the field, the button of each tag has aria-disabled",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "tag": "left to right, in the order of the markup and not in that of the picking. What does not fit goes on in the next line" },
+  "events": {
+    "partchange": "that of the multiselect: {value, on, values, words, option}, before one is picked or goes, however it goes. preventDefault() keeps it. The tag sends its own before it, {value, on: false, item}: preventDefault() there keeps it too",
+    "change": "native, at the input, when the values and the tags are there"
+  },
+  "keys": {
+    "Backspace": "in the empty input: the last tag that can go is gone. With words in the input: native. A key that is held empties the words and stops there",
+    "ArrowLeft": "with the caret at the start of the input: to the last tag. In the tags: to the one before",
+    "ArrowRight": "in the tags: to the next one, and after the last one into the input",
+    "Home, End": "in the tags: to the first one, and into the input",
+    "Delete": "in the empty input: nothing. In a multiselect with no tags it takes all away",
+    "Enter, Space": "native: on the button of a tag, takes it away",
+    "Delete, Backspace": "on the button of a tag: the same",
+    "Tab": "native: all tags are one stop, at the last one or where one was; then the input",
+    "letters, ArrowDown, ArrowUp, Escape": "those of the multiselect"
+  },
+  "rule": "from right to left the two arrows change places. After a tag is gone by key the focus is on the button of the next one, or of the one before; with none left in the input. A press with a mouse or a finger on the cross moves no focus, and an open list stays open. A press on the ground of the field is one on its input. A tag whose answer is off stays, and its button says that it is off",
+  "sets": ["hidden on the tags and on their list", "aria-disabled and tabindex on the buttons of the tags", "role status on told, and its text", "what tag sets on a tag"],
+  "controlled": "with data-controlled on the multiselect the app writes the values, hidden on the tags, aria-disabled and tabindex; the library sends partchange and moves the focus over the tags",
+  "front_draws": ["one line or one frame round all of it, so that the tags read as in the field", "the tags as in `tag`, and the input beside them with room for some letters", "a place for the button of the list, clear of the tags", "a hit area of 44 by 44 px or more for each cross, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1; 16 px or more in the input (lib.css holds it)"],
+  "library_never": ["makes a tag or takes one out of the page: it shows and hides them", "cuts the tags, or writes \"+3\"", "takes a word that is no answer"]
+}

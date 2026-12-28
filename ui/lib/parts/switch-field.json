@@ -1,0 +1,38 @@
+{
+  "part": "switch-field",
+  "group": "inputs",
+  "source": "The line \"Switch\" of docs/plans/ar-17/README.md, and the switch from a native checkbox of WAI-ARIA. No app has it yet",
+  "elements": {
+    "switch-field": "any element; it is the part",
+    "item": "a label: it holds the words and the input, and all of it can be tapped",
+    "words": "the name of the setting. It is the same when it is on and when it is off",
+    "input": "a native input with type=\"checkbox\", role=\"switch\", a name, and checked when it is on at the start. value is what is sent; with none it is \"on\"",
+    "hint": "optional: words that are always there",
+    "error": "optional, for one with required: the app's words, hidden while it is right"
+  },
+  "states": {
+    "off": "",
+    "on": "input:checked",
+    "hover": "item:hover",
+    "focus": "input:focus-visible",
+    "pressed": "item:active",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "words, input": "as one reads: the switch is after its name or under it" },
+  "events": { "input, change": "native, after it is turned", "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app" },
+  "keys": { "Tab": "to it (native)", "Space": "turns it (native)", "Enter": "sends the form, as in a checkbox (native)" },
+  "rule": "the value is that of the native input: on sends its name and its value, off sends nothing, a reset brings the first state back. It changes nothing before the form is sent",
+  "sets": ["role=\"switch\" on the input, when it is missing", "aria-describedby from the hint and the error that show", "aria-invalid, only with an error element", "role alert on the error", "hidden on the error"],
+  "controlled": "the app writes all of these",
+  "front_draws": [
+    "on and off, so that one sees which is which with no colour",
+    "a focus mark with 3:1 against the ground",
+    "a height of 44 px or more for the item",
+    "not valid in more than its colour",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": ["acts at once on what it means: the form sends it. For what acts at once: `switch`", "handles a drag of the thumb", "sends a word for off"]
+}

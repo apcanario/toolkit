@@ -1,5 +1,42 @@
 # Next
 
+**From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
+- **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.
+- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a date picker is not planned. It was not changed. The line about a slider with two thumbs went out of the list of missing parts, for it is there now.
+- Backlog: days that are not free, as in a booking. The native fields do not know them, so it asks for an error of its own.
+- Backlog: spans that are ready ("last 30 days") in the box. An app can put a `choice` before the part.
+- Backlog: two months side by side on a wide window.
+- Backlog: a language whose months have another form in a date ("5 января") has one form for both here.
+- Not seen: a real Safari, Firefox (a click on a date field may open its own calendar too), a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Choice in a form, and tags in a field (2026-12-28, step AR-18.16):** `choice` sends its value, in all looks; the part `tag-field` is drawn in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.16. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-16.jpg` and `desktop-16.jpg`, and the merge.
+- Backlog: "+3" for the rest of the tags. A field with twenty of them fills half a phone.
+- Backlog: a `choice` that must have an answer (`required`) with its own error. `radio` has it.
+- Backlog: the entries of `choice` and `multiselect` stand after those of the other fields in what a form sends, for the browser can only add at the end. The order among one name is right.
+- Backlog: a `combobox` outside its form (`form="..."`) keeps the words that it had when that form is reset. `multiselect` has its repair since this step.
+- Backlog: the eight lines that send one entry for each value stand in `choice.js` and in `multiselect.js`. One file for both would bring every app with a `choice` a second file.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Number, and switch in a form (2026-12-28, step AR-18.15):** the parts `number-field` and `switch-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.15. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-15.jpg` and `desktop-15.jpg`, and the merge.
+- **The rules (a) to (g) of AR-18** and a line for AR-18.15 are named by the row, and stand in no file of this repo. The two lines "Number with minus and plus" and "Switch" of `docs/plans/ar-17/README.md` and the rules in `plan.md` there were followed.
+- Backlog: a unit in the line of `number-field` (€, kg). `field-extras` has one for a typed number; the two do not stand in each other yet.
+- Backlog: a press on plus says nothing to a screen reader on a phone, for the focus is not in the number.
+- Backlog: `field-extras` in rcl, a find: when the input stands first in its line, as the weight does, the mark of the focus cuts through the first letter. The front check looks at the first field alone, which has its unit before it. `number-field` has its own answer in `desk.css`.
+- Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
+- Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.
+- **Rows to tick (AR-18.10) and a right click:** the menu is of the one row under the mouse, also when others have a tick. A menu for all of them needs a word in the contract, and an app that asks for it.
+- **The example page of slice 12** puts `right-click` round its `work-table` and writes `data-el="thing"` on each row; nothing else changes.
+- Backlog: a counter of letters in a field. It has an error of its own, and a voice that must not speak at each letter, so it is a step of its own.
+- Backlog: `long-press` stops the menu of the browser on a link and in a field too. `right-click` leaves it there.
+- Not seen: a real Safari, Firefox, a Mac (there the menu comes while the button is still down; that was tried in Chromium on Linux, which does the same), a real phone, a screen reader. WebKit runs the new tests in the nightly run, all but the finger.
+
 **Help button, and split button (2026-12-28, step AR-18.13):** the parts `help-button` and `split-button`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.13. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-13.jpg` and `desk-13.jpg` (two more stand beside them), and the merge.
 - **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. The contracts of all four name it.
