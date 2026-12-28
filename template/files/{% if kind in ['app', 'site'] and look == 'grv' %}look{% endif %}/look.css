@@ -876,6 +876,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root:root :where([data-part="menu"] > [data-el="item"]):where(:not([class])) { background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
 :root:root:root :where([data-part="menu"] > [data-el="item"][aria-expanded="true"]):where(:not([class])) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
 :root:root:root :where([data-part="menu"] > [data-el="item"][aria-checked="true"]:not([aria-disabled="true"])):where(:not([class])) { background: var(--teal); color: var(--on); --a-focus: var(--on); }
+:root:root:root :where([data-part="menu"] > [data-el="item"]:focus-visible):where(:not([class])) { outline-offset: -5px; }
 @media (hover: hover) {
 :root:root:root :where([data-part="menu"] > [data-el="item"]:hover):where(:not([class])) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
 :root:root:root :where([data-part="menu"] > [data-el="item"][aria-checked="true"]:not([aria-disabled="true"]):hover):where(:not([class])) { background: linear-gradient(var(--a-soft) 0 0), var(--teal); }
