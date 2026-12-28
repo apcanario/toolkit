@@ -500,6 +500,8 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-flip:active:not(:has(:disabled)) > .d-roll::before { outline: 1px solid var(--red); outline-offset: 3px; } @media (hover: hover) { .d-flip:hover:not(:has(:disabled)) { background: var(--soft); box-shadow: 0 1px 0 var(--fg); } }
 .d-roll:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .d-roll[aria-invalid="true"] { background: linear-gradient(var(--red), var(--red)) 50% / 100% 3px no-repeat; } .d-flip:has([aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-flip:has(:disabled) { opacity: .36; cursor: default; }
 @media (forced-colors: active) { .d-roll, .d-roll::before { forced-color-adjust: none; } .d-roll { background-image: linear-gradient(ButtonText, ButtonText); } .d-roll::before { border-color: ButtonText; background-image: linear-gradient(90deg, ButtonText 50%, Canvas 50%); } }
+.d-tagged { gap: 0 8px; padding-inline-end: var(--hit); } .d-tagged > .d-tags:not([hidden]) + .d-in { padding-inline-start: 4px; }
+.d-field > .d-tagged > .d-in:focus-visible { outline-offset: -4px; } .d-tagged:has(> :disabled) .d-cut { cursor: default; }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
@@ -516,6 +518,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-ask { --ring: 20px; } :host([data-size="dense"]) .d-note > .d-more-of { margin-block: -2px -4px; } :host([data-size="dense"]) .d-field:has(> .d-help) > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-duo > .btn:first-child { padding-block: 2px; } :host([data-size="dense"]) .d-duo > .d-arm { padding: 0; }
 :host([data-size="dense"]) .d-thing > .d-called { padding-block: 2px; } :host([data-size="dense"]) .d-asks { gap: 6px; } :host([data-size="dense"]) .d-field .d-with > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-unit { font-size: var(--t-text); } :host([data-size="dense"]) .d-eye::before { transform: scale(.8); } :host([data-size="dense"]) .d-eye:not([aria-pressed="true"])::after { transform: scale(.8); } :host([data-size="dense"]) .d-eye[aria-pressed="true"]::after { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; }
 :host([data-size="dense"]) .d-pm::before, :host([data-size="dense"]) .d-up-one::after { left: calc(50% - 5px); width: 10px; } :host([data-size="dense"]) .d-field > .d-flip { font: var(--w-text) var(--t-text)/1.25 var(--sans); } :host([data-size="dense"]) .d-flip > span { padding-block: 2px; } :host([data-size="dense"]) .d-roll { --moon: 16px; --way: 38px; }
+:host([data-size="dense"]) .d-tagged { gap: 0 6px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .page { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sizes { display: flex; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
@@ -911,21 +914,64 @@ return {  };
 const $choice = (() => {
 // Choice: native buttons, one of many (radios) or many (data-many: pressed buttons).
 // One of many has one tab stop, and an arrow key selects. With many, each item is a tab stop, and an arrow key only moves.
-const { all, arrows, chosen, define, give, partOf, pick, rove } = $core;
+// With a textarea in it (data-el="value") what is chosen goes out with a form: one value on each line, and one entry for each, as multiselect.js does it.
+const { all, arrows, chosen, define, give, isControlled, named, partOf, pick, rove, set, sync } = $core;
 
-const ITEMS = '[data-el="item"]';
+const PART = 'choice', ITEMS = '[data-el="item"]';
 const kind = el => { const many = el.hasAttribute('data-many'); return { items: ITEMS, state: many ? 'aria-pressed' : 'aria-checked', many, upDown: true }; };
+const valueOf = item => item.getAttribute('value') ?? item.dataset.value ?? (item.id || item.textContent.trim());
+/** The textarea of a part, or null: with none the part sends nothing. */
+const carrierOf = el => { const one = named(el, 'value'); return one?.localName === 'textarea' ? one : null; };
+const linesOf = carrier => carrier.value.split('\n').filter(Boolean);
+const said = new WeakMap(); // the textarea -> the lines that it and the items last said
 
-define('choice', {
+/** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
+function agree(el, items, { state, many }) {
+  const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
+  if (!carrier) return;
+  give(carrier, 'autocomplete', 'off');
+  const had = said.get(carrier);
+  // the app wrote the state and no value: that is what a reset brings back too
+  if (had === undefined && !carrier.value) carrier.defaultValue = on();
+  else if (carrier.value !== had) {
+    const lines = linesOf(carrier), now = items.filter(item => lines.includes(valueOf(item)));
+    for (const item of items) set(item, state, many ? now.includes(item) : item === now[0]);
+  }
+  // a value with no item goes: nobody would see what is sent
+  if (carrier.value !== on()) carrier.value = on();
+  said.set(carrier, carrier.value);
+}
+/** The browser says no change of what a script writes: the form hears it here. */
+function heard(el, does) {
+  const carrier = carrierOf(el), had = carrier?.value;
+  does();
+  if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+define(PART, {
   sync(el) {
-    const { state, many } = kind(el), items = all(el, ITEMS);
+    const how = kind(el), { state, many } = how, items = all(el, ITEMS);
     give(el, 'role', many ? 'group' : 'radiogroup');
     for (const item of items) { if (!many) give(item, 'role', 'radio'); give(item, state, false); }
+    agree(el, items, how);
     if (!many) rove(items, chosen(items, state));
   },
   on: {
-    click(e, root) { const el = partOf(e, 'choice'), item = el && e.target.closest(ITEMS); if (item) pick(el, item, root, kind(el)); },
-    keydown(e, root) { const el = partOf(e, 'choice'); if (el) arrows(e, el, root, kind(el)); },
+    click(e, root) { const el = partOf(e, PART), item = el && e.target.closest(ITEMS); if (item) heard(el, () => pick(el, item, root, kind(el))); },
+    keydown(e, root) { const el = partOf(e, PART); if (el) heard(el, () => arrows(e, el, root, kind(el))); },
+    // in the place of the lines one entry for each value, and none for none, as native radios and checkboxes. This is of the browser and no state, so with data-controlled too
+    formdata(e, root) {
+      for (const el of all(root, `[data-part="${PART}"]`)) {
+        const carrier = carrierOf(el), name = carrier?.name;
+        if (!name || carrier.form !== e.target || carrier.disabled) continue;
+        const had = e.formData.getAll(name), at = had.findIndex(one => typeof one === 'string' && one.replaceAll('\r\n', '\n') === carrier.value);
+        if (at < 0) continue;
+        e.formData.delete(name);
+        for (const one of [...had.slice(0, at), ...linesOf(carrier), ...had.slice(at + 1)]) e.formData.append(name, one);
+      }
+    },
+    // one that stands outside its form (form="..."): core.js looks at what is in it
+    reset({ target }, root) { setTimeout(() => { for (const el of all(root, `[data-part="${PART}"]`)) if (carrierOf(el)?.form === target && !target.contains(el)) sync(el); }); },
   },
 });
 return {  };

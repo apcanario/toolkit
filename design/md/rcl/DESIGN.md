@@ -266,7 +266,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
-- **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once.
+- **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
@@ -310,6 +310,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
+- **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.

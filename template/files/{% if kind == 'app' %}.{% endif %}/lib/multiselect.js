@@ -1,11 +1,11 @@
 // Multiselect, "pick many": a person types, the list under the field gets shorter, and each answer that is taken gets a tick while the list stays open. The field says how many, and all their values go out with the form.
 // The answers are the app's, as in combobox; the list, its keys and its roles are of pick-list.js, and label, hint and error are those of a field (entry.js). The rule: parts/multiselect.json.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from './core.js';
-import { entry } from './entry.js';
+import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync, write } from './core.js';
+import { entry, outside } from './entry.js';
 import { isOpen } from './hang.js';
 import { boxOf, carrierOf, choose, close, hideIt, inputOf, isBusy, listOf, moves, nowOf, openList, optionsOf, plain, plainOf, roles, rule, shown, turns, typed, unasked, valueOf, valuesOf, wordsOf, worldOf } from './pick-list.js';
 
-const PART = 'multiselect', base = entry(PART);
+const PART = 'multiselect', MINE = `[data-part="${PART}"]`, base = entry(PART);
 /** Open the list, also in code. False: the field is off. */
 export const open = openList;
 /** What is picked: its words, and if its answer is off, also when the app has other answers in the list now. */
@@ -16,7 +16,7 @@ const judge = el => { const { value } = inputOf(el); if (!isControlled(el)) rule
 const freeOf = el => { const values = new Set(valuesOf(el)); return optionsOf(el).filter(option => !option.hidden && !isOff(option) && !values.has(valueOf(option))); };
 
 /** The values that nobody can take away: their answers are off, or were when they were in the list. */
-const heldOf = el => { const there = new Map(optionsOf(el).map(option => [valueOf(option), isOff(option)])); return valuesOf(el).filter(value => there.get(value) ?? knownOf(el).get(value)?.off); };
+export const heldOf = el => { const there = new Map(optionsOf(el).map(option => [valueOf(option), isOff(option)])); return valuesOf(el).filter(value => there.get(value) ?? knownOf(el).get(value)?.off); };
 
 /** How many, which ones, and what the two buttons can do. */
 function tell(el, root) {
@@ -57,6 +57,13 @@ function toggle(el, option) {
 }
 const takeAll = el => { const more = freeOf(el).map(valueOf); if (more.length) change(el, [...valuesOf(el), ...more], { on: true, option: null }); };
 const takeNone = el => { const held = heldOf(el); if (valuesOf(el).length > held.length) change(el, held, { on: false, option: null }); };
+/** Take one away without the list, as the button of a tag does (tag-field.js). False: it cannot go, or the app keeps it. */
+export function letGo(el, value) {
+  const input = inputOf(el), had = valuesOf(el);
+  if (input.matches(':disabled') || input.readOnly || !had.includes(value) || heldOf(el).includes(value)) return false;
+  change(el, had.filter(one => one !== value), { value, on: false, words: knownOf(el).get(value)?.words, option: optionsOf(el).find(option => valueOf(option) === value) ?? null });
+  return !valuesOf(el).includes(value);
+}
 /** Words with which something was picked have done their work. The whole words of one answer are that answer; never does it take one away. */
 function settle(el) {
   const input = inputOf(el), text = plain(input.value), same = text && input.value !== worldOf(el).used ? optionsOf(el).filter(option => !isOff(option) && plainOf(option) === text) : [];
@@ -127,7 +134,9 @@ define(PART, {
     },
     reset(e) {
       base.on.reset(e);
-      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, `[data-part="${PART}"]`)) unasked(el); });
+      const { target } = e;
+      // core.js brings what is in the form in line, and not a field outside it (form="...")
+      setTimeout(() => { if (e.defaultPrevented) return; const out = outside(target, MINE); for (const el of [...all(target, MINE), ...out]) unasked(el); out.forEach(sync); });
     },
     // one entry for each value, as a native select gives them. This is of the browser and no state, so with data-controlled too
     formdata(e, root) {
