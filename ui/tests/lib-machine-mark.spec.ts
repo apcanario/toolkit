@@ -44,3 +44,7 @@ test('axe finds nothing: closed, and open', async ({ page }) => {
   await open(page, HTML); const axe = async () => (await new AxeBuilder({ page }).disableRules(['region', 'landmark-one-main', 'page-has-heading-one', 'color-contrast', 'heading-order']).analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html}`);
   expect(await axe()).toEqual([]); await page.locator('[popovertarget="week-mark"]').click(); expect(await axe()).toEqual([]);
 });
+test('a link in the box closes it; and a mark that is hidden takes the strip with it', async ({ page }) => {
+  await open(page, HTML); await page.locator('[popovertarget="week-mark"]').click(); await page.locator('#week-mark [data-el="link"]').click(); await expect(page.locator('#week-mark')).toBeHidden();
+  const place = () => page.locator('[data-el="made"]').evaluate(e => getComputedStyle(e).position); expect(await place()).toBe('relative'); await page.evaluate(() => { (window as any).one('[data-el="made"] [data-part]').hidden = true; }); expect(await place()).toBe('static');
+});

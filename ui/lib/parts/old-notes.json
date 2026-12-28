@@ -33,7 +33,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "at the box: {open: true}, and {open: false, seen} before it closes: the values of the new ones that were in view. Keep them, or they are new again the next day. preventDefault() stops the opening; a close cannot be stopped. At the part: {came: true, text, value}, before a note of data-takes is kept. preventDefault() leaves it out"
+    "partchange": "at the box: {open: true}, and {open: false, seen} before it closes: the values of the new ones that were in view, and nothing for one with no value. Keep them, or they are new again the next day. preventDefault() stops the opening; a close cannot be stopped. At the part: {came: true, text, value}, before a note of data-takes is kept. e.detail.value can get a value there, for a toast gives none. preventDefault() leaves it out"
   },
   "calls": {
     "add(el, text, {value, kind, when})": "one more, new, on top. when is a Date, now with none. Gives back its li, for a link of the app in it; null with data-controlled",

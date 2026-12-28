@@ -70,7 +70,7 @@ test('the app says no: to one that comes, to the note over the page, and to its 
   await page.evaluate(() => { (window as any).no = (d: any) => d.why === 'action'; }); await page.locator('[data-notes]').click(); await expect(notes(page)).toHaveCount(5); await page.locator('#news [data-el="action"]:visible').first().click(); await drawnAfter(page, 30); await expect(notes(page), 'the Undo is on its way').toHaveCount(5);
 });
 test('a link in it closes the box, and with Ctrl it does not', async ({ page }) => {
-  await open(page, HTML, { css: CSS }); await button(page).click(); await page.evaluate(() => (window as any).one('[data-el="go"]').addEventListener('click', (e: Event) => e.preventDefault())); await page.locator('#past [data-el="go"]').click({ modifiers: ['Control'] }); await expect(box(page)).toBeVisible(); await page.locator('#past [data-el="go"]').click(); await expect(box(page)).toBeHidden(); expect(await at(page)).toBe('opener');
+  await open(page, HTML, { css: CSS }); await button(page).click(); await page.evaluate(() => (window as any).one('[data-el="go"]').addEventListener('click', (e: Event) => e.preventDefault())); await page.locator('#past [data-el="go"]').click({ modifiers: ['Control'] }); await expect(box(page)).toBeVisible(); await page.locator('#past [data-el="go"]').evaluate(e => { (e as HTMLAnchorElement).target = '_blank'; }); await page.locator('#past [data-el="go"]').click(); await expect(box(page)).toBeVisible(); await page.locator('#past [data-el="go"]').evaluate(e => e.removeAttribute('target')); await page.locator('#past [data-el="go"]').click(); await expect(box(page)).toBeHidden(); expect(await at(page)).toBe('opener');
 });
 test('opened and closed again in one go: each opening counts for itself', async ({ page }) => {
   await open(page, HTML, { css: CSS }); await lib(page, "const box = one('#notes-kept'); box.showPopover(); box.hidePopover();"); expect(await fresh(page)).toEqual([]); await lib(page, "add(past, 'One more', { value: 'more' }); const box = one('#notes-kept'); box.showPopover(); box.hidePopover();"); expect((await told(page)).at(-1).seen).toEqual(['more']);
@@ -85,4 +85,30 @@ test('what a screen reader hears: a dialog and a list with a name, and the word 
 test('axe finds nothing: closed, open, and with nothing in it', async ({ page }) => {
   await open(page, HTML, { css: CSS }); const axe = async () => (await new AxeBuilder({ page }).disableRules(['region', 'landmark-one-main', 'page-has-heading-one', 'color-contrast', 'heading-order']).analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html}`);
   expect(await axe()).toEqual([]); await button(page).click(); await drawn(page); expect(await axe()).toEqual([]); await lib(page, "for (const v of ['1042', 'backup', 'milk', 'space']) drop(past, v)"); expect(await axe()).toEqual([]);
+});
+test('the app takes the view away while the box is open: what was in view counts, and no other', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 320 }); await open(page, `<div id="view">${HTML}</div>`, { css: `${CSS} [data-el="note"] { height: 60px }` }); await lib(page, 'for (let i = 0; i < 9; i++) add(past, `Invoice ${i}`, { value: i })'); await button(page).click(); await drawnAfter(page, 50);
+  await page.evaluate(() => { (window as any).one('#view').style.display = 'none'; }); await expect(box(page)).toBeHidden(); await expect.poll(async () => (await fresh(page)).length).toBeLessThan(11); expect((await fresh(page)).length).toBeGreaterThan(5); expect(await fresh(page)).toContain('backup'); expect((await told(page)).at(-1).seen.slice(0, 2)).toEqual(['8', '7']);
+});
+test('the focus goes past the box: it closes, and lies over nothing', async ({ page }) => {
+  await open(page, HTML, { css: CSS }); await button(page).focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Shift+Tab'); await drawnAfter(page, 30); expect(await at(page)).toBe('before'); await expect(box(page)).toBeHidden();
+  await lib(page, "for (const v of ['1042', 'backup', 'milk', 'space']) drop(past, v); one('[data-el=\"settings\"]').remove()"); await button(page).focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Tab'); await drawnAfter(page, 30); expect(await at(page)).toBe('next'); await expect(box(page)).toBeHidden();
+});
+test('a press on the heading keeps the box, also where the main place of the page takes the focus', async ({ page }) => {
+  await open(page, `<main tabindex="-1">${HTML}</main>`, { css: CSS }); await button(page).click(); await page.locator('#past [data-el="list"]').focus(); await page.locator('#past [data-el="heading"]').click(); await drawnAfter(page, 30); await expect(box(page)).toBeVisible();
+});
+test('the Undo of a toast takes its own note out: with spaces round its words, and none of before when the app refused the last one', async ({ page }) => {
+  await open(page, `${HTML}${TOAST.replace('Saved to Friday"', ' Saved to Friday "')}`, { css: CSS }); const undo = page.locator('#said [data-el="action"]'); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await undo.click(); await expect(notes(page)).toHaveCount(4);
+  await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await page.evaluate(() => { (window as any).no = (d: any) => d.came; }); await page.locator('#save').click(); await drawnAfter(page, 30); await undo.click(); await drawnAfter(page, 30); await expect(notes(page), 'the one of before stays').toHaveCount(5);
+});
+test('a note of a toast has the value that the app gives it, and one with none is not told', async ({ page }) => {
+  await open(page, `${HTML}${TOAST}`, { css: CSS, app: "root.addEventListener('partchange', e => { if (e.detail.came && window.gives) e.detail.value = 'friday'; });" }); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await page.evaluate(() => { (window as any).gives = true; }); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(6); await page.locator('#said [data-el="close"]').click();
+  await button(page).click(); await drawn(page); await page.keyboard.press('Escape'); expect((await told(page)).at(-1).seen).toEqual(['friday', '1042', 'backup']);
+});
+test('a list that the app draws again while the box is open is followed too', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 320 }); await open(page, HTML, { css: `${CSS} [data-el="note"] { height: 60px }` }); await lib(page, 'for (let i = 0; i < 9; i++) add(past, `Invoice ${i}`, { value: i })'); await button(page).click(); await drawn(page); const list = page.locator('#past [data-el="list"]');
+  await list.evaluate(e => e.replaceWith(e.cloneNode(true))); await list.evaluate(e => { e.scrollTop = e.scrollHeight; }); await drawnAfter(page, 50); await list.evaluate(e => { e.scrollTop = 0; }); await drawnAfter(page, 50); await page.keyboard.press('Escape'); expect((await told(page)).at(-1).seen).toContain('backup');
+});
+test('a window of 320 by 256 px, as at 400 percent: the list keeps a height, and the box scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 }); await open(page, `<div style="height: 90px"></div>${HTML}`, { css: `${CSS} [data-el="heading"] { padding: 16px } [data-el="settings"] { line-height: 48px }` }); await button(page).click(); await drawn(page); expect((await page.locator('#past [data-el="list"]').boundingBox())!.height).toBeGreaterThanOrEqual(48); const b = (await box(page).boundingBox())!; expect(b.y + b.height).toBeLessThanOrEqual(256); await page.locator('#past [data-el="settings"]').focus(); await expect(page.locator('#past [data-el="settings"]')).toBeInViewport();
 });

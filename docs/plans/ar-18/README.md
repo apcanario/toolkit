@@ -1652,6 +1652,6 @@ To press: `mark-notes.html`, one file (`build-36.py`). The week of a bakery, wit
 ```
 cd ui && npx playwright test lib-machine-mark lib-old-notes
 cd ui && npx playwright test front-check -g "machine mark|old note"
-node docs/plans/ar-18/faults-36.mjs                             # 32 planted faults of the library, each is found
+node docs/plans/ar-18/faults-36.mjs                             # 44 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```

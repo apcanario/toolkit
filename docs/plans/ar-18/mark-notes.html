@@ -26,14 +26,14 @@
 :where([data-part="count"] [data-el="number"]) { direction: ltr; unicode-bidi: isolate; }
 [data-part="count"] [data-el="words"], [data-el="mark"] > [data-el="name"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-part="machine-mark"]) { display: inline-block; vertical-align: middle; }
-:where([data-el="made"]:has([data-part="machine-mark"])) { position: relative; min-width: 0; overflow-wrap: anywhere; }
+:where([data-el="made"]:has([data-part="machine-mark"]:not([hidden]))) { position: relative; min-width: 0; overflow-wrap: anywhere; }
 :where([data-el="line"]:has(> [data-part="machine-mark"])) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
 :where([data-part="machine-mark"] [data-el="fact"]) { display: grid; grid-template-columns: 7em minmax(0, 1fr); }
 :where([data-part="machine-mark"] [data-el="value"]) { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 :where([data-part="old-notes"]) { display: inline-block; }
 :where([data-part="old-notes"]) > [data-el="box"]:popover-open { display: flex; flex-direction: column; }
 :where([data-part="old-notes"] > [data-el="box"] > *) { flex: none; margin: 0; }
-:where([data-part="old-notes"] [data-el="list"]) { flex: 0 1 auto; min-height: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; list-style: none; }
+:where([data-part="old-notes"] [data-el="list"]) { flex: 0 1 auto; min-height: 3.5em; padding: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; list-style: none; }
 :where([data-part="old-notes"] [data-el="note"]) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 :where([data-part="old-notes"] :is([data-el="text"], [data-el="about"])) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="old-notes"] [data-el="about"]) { display: flex; flex-wrap: wrap; align-items: center; }
@@ -158,10 +158,10 @@
 [data-place][data-place] :where([data-part="count"][data-quiet]) { background: none; color: CanvasText; }
 [data-place][data-place] :where([data-part="count"]:not(:has(> [data-el="number"]))) { background: Highlight; }
 }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="words"]) { margin: 0; color: inherit; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden]))) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="words"]) { margin: 0; color: inherit; }
 [data-place][data-place] :where([data-el="line"]:has(> [data-part="machine-mark"])) { gap: 0 calc(4 * var(--a-unit)); min-height: var(--a-hit); margin-top: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); font-variant-numeric: tabular-nums; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"]) { box-sizing: border-box; display: inline-flex; align-items: center; gap: calc(8 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; margin-inline-start: -8px; padding: 0 8px; border: 0; border-radius: min(var(--a-corner), 12px); background: none; color: var(--a-ink); font: 400 var(--a-size-small)/1.3 var(--a-font-data); text-align: start; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-machine); }
@@ -184,7 +184,7 @@
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { forced-color-adjust: none; background: ButtonText; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"][aria-expanded="true"]) { outline: 1px solid; }
 }
@@ -437,10 +437,10 @@
 [data-place][data-place] :where([data-part="count"][data-quiet]) { background: none; color: CanvasText; }
 [data-place][data-place] :where([data-part="count"]:not(:has(> [data-el="number"]))) { background: Highlight; }
 }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="words"]) { margin: 0; color: inherit; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden]))) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="words"]) { margin: 0; color: inherit; }
 [data-place][data-place] :where([data-el="line"]:has(> [data-part="machine-mark"])) { gap: 0 calc(4 * var(--a-unit)); min-height: var(--a-hit); margin-top: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); font-variant-numeric: tabular-nums; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"]) { box-sizing: border-box; display: inline-flex; align-items: center; gap: calc(8 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; margin-inline-start: -8px; padding: 0 8px; border: 0; border-radius: min(var(--a-corner), 12px); background: none; color: var(--a-ink); font: 400 var(--a-size-small)/1.3 var(--a-font-data); text-align: start; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-machine); }
@@ -463,7 +463,7 @@
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { forced-color-adjust: none; background: ButtonText; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"][aria-expanded="true"]) { outline: 1px solid; }
 }
@@ -631,10 +631,10 @@
 [data-place][data-place] :where([data-part="count"][data-quiet]) { background: none; color: CanvasText; }
 [data-place][data-place] :where([data-part="count"]:not(:has(> [data-el="number"]))) { background: Highlight; }
 }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="words"]) { margin: 0; color: inherit; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden]))) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="words"]) { margin: 0; color: inherit; }
 [data-place][data-place] :where([data-el="line"]:has(> [data-part="machine-mark"])) { gap: 0 calc(4 * var(--a-unit)); min-height: var(--a-hit); margin-top: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); font-variant-numeric: tabular-nums; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"]) { box-sizing: border-box; display: inline-flex; align-items: center; gap: calc(8 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; margin-inline-start: -8px; padding: 0 8px; border: 0; border-radius: min(var(--a-corner), 12px); background: none; color: var(--a-ink); font: 400 var(--a-size-small)/1.3 var(--a-font-data); text-align: start; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-machine); }
@@ -657,7 +657,7 @@
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { forced-color-adjust: none; background: ButtonText; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"][aria-expanded="true"]) { outline: 1px solid; }
 }
@@ -849,10 +849,10 @@
 [data-place][data-place] :where([data-part="count"][data-quiet]) { background: none; color: CanvasText; }
 [data-place][data-place] :where([data-part="count"]:not(:has(> [data-el="number"]))) { background: Highlight; }
 }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]) > [data-el="words"]) { margin: 0; color: inherit; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden]))) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); padding-inline-start: calc((24 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: repeating-linear-gradient(var(--a-ink) 0 6px, transparent 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="title"]) { margin: 0; padding-bottom: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])) > [data-el="words"]) { margin: 0; color: inherit; }
 [data-place][data-place] :where([data-el="line"]:has(> [data-part="machine-mark"])) { gap: 0 calc(4 * var(--a-unit)); min-height: var(--a-hit); margin-top: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); font-variant-numeric: tabular-nums; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"]) { box-sizing: border-box; display: inline-flex; align-items: center; gap: calc(8 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; margin-inline-start: -8px; padding: 0 8px; border: 0; border-radius: min(var(--a-corner), 12px); background: none; color: var(--a-ink); font: 400 var(--a-size-small)/1.3 var(--a-font-data); text-align: start; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-machine); }
@@ -875,7 +875,7 @@
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-place][data-place] :where([data-part="machine-mark"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
+[data-place][data-place] :where([data-el="made"]:has([data-part="machine-mark"]:not([hidden])))::before { forced-color-adjust: none; background: repeating-linear-gradient(CanvasText 0 6px, Canvas 6px 12px); }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"])::before { forced-color-adjust: none; background: ButtonText; }
 [data-place][data-place] :where([data-part="machine-mark"] > [data-el="opener"][aria-expanded="true"]) { outline: 1px solid; }
 }
@@ -1370,7 +1370,7 @@ const $machine_mark = (() => {
 // Machine mark: says that a machine wrote or worked out a thing, and opens how it came to it. The words stand in the page right after the button, so a screen reader hears that they are open and reads them next.
 // The box is of hang.js: its place, Escape, a click beside it, the focus back. Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ and the AI label of Carbon. The rule: parts/machine-mark.json.
 const { define, give, idOf, isControlled, named, partOf, set } = $core;
-const { boxOf, isOpen, listens } = $hang;
+const { boxOf, hide, isOpen, listens } = $hang;
 
 const PART = 'machine-mark', BOX = `[data-part="${PART}"] [data-el="box"]`, shared = listens(BOX);
 
@@ -1385,6 +1385,12 @@ define(PART, {
   },
   on: {
     ...shared,
+    click(e, root) {
+      shared.click(e, root);
+      // a link leads there, and the box is out of the way. One in a tab of its own leaves it as it is
+      const el = partOf(e, PART), box = el && named(el, 'box');
+      if (box?.contains(e.target) && e.target.closest('a[href]:not([target="_blank"])') && !e.ctrlKey && !e.metaKey && !e.shiftKey) hide(box);
+    },
     focusout(e, root) {
       // a press on the words: the focus goes to what holds all of it, and nobody went on
       if (partOf(e, PART) && e.composedPath().includes(e.relatedTarget)) return;
@@ -1401,12 +1407,13 @@ const $old_notes = (() => {
 // Old notes: what the app has told, to read again, in a box at a button. The button says how many are new. When the box closes, those that a person had in view are new no more; one further down stays new.
 // It can keep what a toast or several-notes says (data-takes). The box is of hang.js. Read on 2026-12-28: the notification panel of Carbon, https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ . The rule: parts/old-notes.json.
 const { all, define, give, idOf, isControlled, named, partOf, send, set } = $core;
-const { hide, isOpen, listens } = $hang;
+const { boxOf, hide, isOpen, listens } = $hang;
 const { hideIt } = $said;
 
 const PART = 'old-notes', MINE = `[data-part="${PART}"]`, BOX = `${MINE} > [data-el="box"]`, NEW = 'data-new', MOST = 50;
 const looked = new WeakMap(); // part -> the new notes that were in view since the box opened
 const kept = new WeakMap(); // note -> { from, value, text }: which note of the app it was
+const last = new WeakMap(); // toast -> its last words, as a Map of part -> note: it has one note at a time, and at its Undo it says no words
 const notesOf = el => all(el, '[data-el="note"]'), partIn = box => box.closest(MINE);
 
 /** Remember which of the new ones are in view now: the middle of the note is. */
@@ -1414,13 +1421,14 @@ function look(el) {
   const list = named(el, 'list'), seen = looked.get(el) ?? new Set();
   looked.set(el, seen);
   if (!list) return seen;
-  const { top, bottom } = list.getBoundingClientRect();
+  const [a, b] = [list, named(el, 'box')].map(one => one.getBoundingClientRect()), top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
+  if (bottom <= top) return seen; // the app took the view away: nobody sees a thing, and what was seen before still counts
   for (const note of notesOf(el)) { const r = note.getBoundingClientRect(), middle = r.top + r.height / 2; if (note.hasAttribute(NEW) && middle >= top && middle <= bottom) seen.add(note); }
   return seen;
 }
 const seenIn = el => [...look(el)].filter(note => note.isConnected && note.hasAttribute(NEW));
 // the box closes: the app hears which ones a person has seen, and can keep it for the next day
-const shared = listens(BOX, undefined, box => isOpen(box) ? { seen: seenIn(partIn(box)).map(note => note.dataset.value) } : {});
+const shared = listens(BOX, undefined, box => isOpen(box) ? { seen: seenIn(partIn(box)).map(note => note.dataset.value).filter(value => value !== undefined) } : {});
 
 /** The words of the list, the marks and the number, from the notes that are there. */
 function draw(el) {
@@ -1465,12 +1473,17 @@ function drop(el, value) { if (!isControlled(el)) out(el, notesOf(el).filter(not
 
 /** A toast, or several-notes, said something: it is kept. When a person took it back, it goes from here too. */
 function takes(from, { open, text, value, why, note }, root) {
-  const words = text ?? named(note ?? from, 'text')?.textContent.trim();
+  const words = (text ?? named(note ?? from, 'text')?.textContent)?.trim();
   if (!from.id || !words || !(open === true || open === false && why === 'action')) return;
   for (const el of all(root, `${MINE}[data-takes~="${CSS.escape(from.id)}"]`)) {
-    if (open) { if (send(el, { came: true, text: words, value })) { const one = add(el, words, { value }); if (one) kept.set(one, { from: from.id, value, text: words }); } continue; }
-    const one = notesOf(el).find(li => { const k = kept.get(li); return k?.from === from.id && k.value === value && k.text === words; });
-    if (one && !isControlled(el)) out(el, [one]);
+    if (open) {
+      const detail = { came: true, text: words, value }, one = send(el, detail) ? add(el, words, { value: detail.value }) : null; // the app can give it a value of its own
+      if (one) kept.set(one, { from: from.id, value, text: words });
+      last.set(from, (last.get(from) ?? new Map()).set(el, one));
+      continue;
+    }
+    const one = !note ? last.get(from)?.get(el) : notesOf(el).find(li => { const k = kept.get(li); return k?.from === from.id && k.value === value && k.text === words; });
+    if (one?.isConnected && !isControlled(el)) out(el, [one]);
   }
 }
 
@@ -1495,17 +1508,29 @@ define(PART, {
       shared.beforetoggle(e, root);
       if (!el || e.defaultPrevented) return;
       looked.delete(el);
-      if (e.newState === 'open') return named(el, 'list')?.addEventListener('scroll', () => { if (isOpen(e.target)) look(el); }, { passive: true, signal: listening(el) });
+      if (e.newState === 'open') {
+        const box = e.target, now = () => { if (el.isConnected && isOpen(box)) look(el); }; // later the event has no target
+        requestAnimationFrame(now); // it has its place by then
+        return box.addEventListener('scroll', now, { capture: true, passive: true, signal: listening(el) });
+      }
       listeners.get(el)?.abort();
       if (isControlled(el)) return;
       for (const note of seen) note.removeAttribute(NEW);
       draw(el);
     },
+    focusout(e, root) {
+      // a press on the words: the focus goes to what holds all of it, and nobody went on
+      if (partOf(e, PART) && e.composedPath().includes(e.relatedTarget)) return;
+      shared.focusout(e, root);
+      // from the button past the box: back, or on when nothing in it takes the focus. It would lie over what has the focus now
+      const button = partOf(e, PART) && e.target.closest('[data-el="opener"]'), box = boxOf(button, BOX, root), to = e.relatedTarget;
+      if (box && to && isOpen(box) && !box.contains(to)) box.hidePopover();
+    },
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), box = el && named(el, 'box');
       // a link leads there, and the box is out of the way. One in a tab of its own leaves it as it is
-      if (box?.contains(e.target) && e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) hide(box);
+      if (box?.contains(e.target) && e.target.closest('a[href]:not([target="_blank"])') && !e.ctrlKey && !e.metaKey && !e.shiftKey) hide(box);
     },
     // the app can say no to it in a listener that comes after this one
     partchange(e, root) { const { target, detail } = e; if (detail && !target.closest?.(MINE)) queueMicrotask(() => { if (!e.defaultPrevented) takes(target, detail, root); }); }, // after the event it has no target any more
