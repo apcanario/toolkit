@@ -4,9 +4,12 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { DESK, FORM, LOOKS, MODES, PARTS as OLD } from './looks';
 import { drawnAfter } from './drawn';
+import { standsStill } from './stands-still';
 
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
 test.describe.configure({ timeout: 90_000 });
+// two times on GitHub the page got no more frames, and nobody knows why (docs/NEXT.md, step TK-31): the next time the log says what stood still
+test.afterEach(async ({ page }, info) => { if (info.status === 'timedOut') console.log(`${info.title}: ${await standsStill(page)}`); });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 // the tiles that the page has from the build, as they stand: the groups of lib/groups.json, and in each the parts from A to Z, with the tiles of one part beside each other
 const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')), GROUPS: Record<string, string> = json('lib/groups.json'), OF: Record<string, string> = { 'text-field': 'field', 'typed-fields': 'field', 'fixed-fields': 'field', 'form-buttons': 'button' };
