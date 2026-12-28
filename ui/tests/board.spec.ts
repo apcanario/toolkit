@@ -133,7 +133,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`no c
     // the faces of the first look come in after its first frame: words move a little in their tile, one time, and no tile does
     expect(await page.evaluate(() => { const was = (window as any).moved; (window as any).moved = 0; return was; })).toBeLessThan(.01);
     // a look can move the sign of its busy button for ever, and the browser counts that as a shift: here the button is at rest
-    await page.locator('#grid [data-el][aria-busy="true"]').evaluate(e => e.removeAttribute('aria-busy'));
+    await page.locator('#grid button[data-el][aria-busy="true"]').evaluate(e => e.removeAttribute('aria-busy'));
     const before = await cellsOf(page);
     for (const look of [...LOOKS.slice(1), first]) {
       await theme(page, look).evaluate((el: HTMLElement) => el.click());
