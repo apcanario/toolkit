@@ -544,7 +544,7 @@
 
 /* ---- Grey forms: the rows of a list in the grey of a hairline, on its lines. On the line over them a red piece goes from field to field; with less motion it stands at the first one ---- */
 .d-soon { color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); } .d-ghosts { position: relative; border-top: var(--hair) solid var(--line); }
-.d-ghosts::before { content: ""; position: absolute; inset: -1px 0 auto; height: 4px; background: linear-gradient(var(--dot), var(--dot)) 0 0 / 12.5% 100% no-repeat; animation: d-along 2.4s steps(8, jump-none) infinite; } .d-ghosts:dir(rtl)::before { background-position-x: 100%; animation-direction: reverse; } @keyframes d-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.d-ghosts::before { content: ""; position: absolute; inset: -1px 0 auto; height: 4px; background: linear-gradient(var(--dot), var(--dot)) 0 0 / 12.5% 100% no-repeat; animation: d-along 2.4s steps(8, jump-none) infinite; } .d-ghosts:dir(rtl)::before { background-position-x: 100%; animation-direction: reverse; }
 .d-ghost { gap: 12px; padding: 14px 0; border-bottom: var(--hair) solid var(--line); } .d-slab { width: 44px; height: 44px; background: var(--line); } .d-streak { background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 10px no-repeat; }
 @media (prefers-reduced-motion: reduce) { .d-ghosts::before { animation: none; } } @media (forced-colors: active) { .d-slab, .d-streak, .d-ghosts::before { forced-color-adjust: none; --line: GrayText; --dot: Highlight; } }
 
