@@ -73,6 +73,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | hears that something is so for the whole app, such as "No network" | app-message |
 | answers one question with one of two or three buttons | button-group |
 | gives a time of the day, typed or taken from those that are free | time-field |
+| finds a command or a page by typing, from anywhere, with no mouse | commands |
+| is here for the first time, and is shown round | tour |
 | comes to a page that is not there, or that they may not see, and wants to go on | error-page |
 | sees how full a place is, before nothing more goes in | used-space |
 | looks for a thing in folders that are in folders | tree |
@@ -308,6 +310,11 @@ Ask the question. The first answer is the part at the left.
 | time-field, field | Are there times that are offered, and others that are not? | time-field: they stand in a box | field: a native time input alone, for any minute |
 | time-field, number-field | Is it how long, and not when? | number-field: 45 minutes | time-field: at 14:30 |
 | time-field, choice | Are there more than seven times? | time-field | choice: all of them in one row |
+| commands, combobox | Is something done, or is a value given to a form? | commands: it is done, and the list is gone | combobox: the value stands in its field |
+| commands, menu | Is it about the whole app? | commands | menu: about the thing that it hangs on |
+| commands, side-nav | Does a person know the name of what they want? | commands: a few letters are enough | side-nav: it shows what there is |
+| tour, help-button | Is it said one time? | tour | help-button: it stays beside its field |
+| tour, dialog | Must a person answer? | dialog | tour: one reads, and goes on |
 | grey-forms, waiting | Is the place empty, and is the form of what comes known? | grey-forms | waiting: a sign and a line |
 | grey-forms, progress | Is it known how much is done? | progress | grey-forms: only that it comes |
 | cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |
