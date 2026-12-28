@@ -12,7 +12,7 @@ AR-18.20 · 2026-12-28 · 04:38 to TIME
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/order-steps.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.19: edit in place, and upload (no version)
-AR-18.19 · 2026-12-28 · 03:55 to 04:30 UTC · 35 min
+AR-18.19 · 2026-12-28 · 03:55 to 05:00 UTC · 1 h 5 min
 - **`edit-in-place`:** a value stands in the page as words, and a press makes a field of it, round the part `field`. Enter, the save button and leaving the field save. Escape gives the old value back, with the focus on it, and what is round it hears no Escape: a dialog stays open.
 - **A write that takes time or fails:** the listener gives its promise in `e.detail.until`, as with `edit-list`. The field stays open and read only until the app has the value. When the write fails, what was typed is still there, and a line says so.
 - **`upload`:** a native file input over the place where files are dropped, so by key, by voice and by finger it is the browser's own. Files that come later are added, a wrong type and a file that is too large do not get in, and each file has a row with the part `progress` in it. One that failed can be tried again in its place.
@@ -23,17 +23,18 @@ AR-18.19 · 2026-12-28 · 03:55 to 04:30 UTC · 35 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/edit-files.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
-AR-18.18 · 2026-12-28 · 03:13 to 04:26 UTC · 34 min, and 39 min parked
+AR-18.18 · 2026-12-28 · 03:13 to 04:39 UTC · 47 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.
 - **The words of the calendar and the first day of the week are of the app:** twelve months, seven heads in the order of the week, and how a day is read aloud. The library has no name of a month in it.
 - **A last day before the first is not valid,** so no form goes out with it. The error of the last field says it, and goes when either of the two is put right. An error that the app wrote there stays.
 - **`range-slider`:** two native ranges on one track. The thumb that moves stops at the other one, and the app never hears that they crossed. Each has a name ("Price from") and the words of its value. A finger takes the nearer thumb; when both are on one place, the first move says which one goes. A touch that becomes a scroll of the page changes nothing.
 - **`calendar.js`:** the days of a month and their keys, in a file of its own that is no part, for the row AR-18.17 to take over.
 - **The front check** knows both parts. A finger at the right end of a slider is asked for a higher sum of its values: with one thumb that is the same question. No limit changed.
+- **The documentation is lighter:** its scripts carried the layouts of the parts of a desktop app, which no page of it shows live. The page of `tabs` went from 90 to 87 kB; its limit of 90 stayed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/from-to.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.16: choice in a form, and tags in a field (no version)
-AR-18.16 · 2026-12-28 · 02:40 to 04:23 UTC · 1 h 43 min
+AR-18.16 · 2026-12-28 · 02:40 to 04:33 UTC · 1 h 53 min
 - **`choice`:** what is chosen goes out with a form, when the part has a hidden textarea with a name (`data-el="value"`). One of many is one entry, some of many are one entry each, and none is no entry: as with native radios and checkboxes, which the test holds beside it. A reset brings the first state back, and a fieldset that is off takes it out. With no textarea nothing changes. It has no new drawing, so it holds in all looks.
 - **`tag-field`:** round the input of a `multiselect`, with a tag for each answer that is picked. Backspace in the empty input takes the last one away, the arrows walk over the tags, and all of them are one stop of the Tab key. After one is gone the focus is on the next one, and a screen reader hears which one it was.
 - **The list of a field with tags** is as wide as the whole field, and goes along when the tags take one more line.
@@ -42,7 +43,7 @@ AR-18.16 · 2026-12-28 · 02:40 to 04:23 UTC · 1 h 43 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/choice-tags.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.15: number, and switch in a form (no version)
-AR-18.15 · 2026-12-28 · 02:02 to TIME
+AR-18.15 · 2026-12-28 · 02:02 to 04:24 UTC · 1 h 6 min, and 1 h 16 min parked
 - **`number-field`:** a number that a person types, or changes with a minus and a plus. The arrows go one press, Page Up and Page Down ten. A button that has nowhere to go is off. One press can go further than the smallest step (`data-by`).
 - **`switch-field`:** a setting in a form that is on or off, and is saved with the rest. `switch` stays the one that acts at once.
 - **The values of both go with the form as those of the browser's own fields do,** for they are such fields: a native number input, and a native checkbox with the role switch. A reset, a fieldset that is off and `required` work with no code of ours.
@@ -53,7 +54,7 @@ AR-18.15 · 2026-12-28 · 02:02 to TIME
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/number-switch.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
-AR-18.14 · 2026-12-28 · 01:15 to 01:44 UTC · 29 min
+AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked
 - **`right-click`:** the menu that a button in a line opens comes at the mouse too: with the right button, with Shift+F10 or the key for a menu, and with a finger that holds. It is the same menu, and the app hears which thing it was for. Round a `work-table` it needs one word on each row. The browser keeps its own menu on a link, in a field, on marked words and with Shift.
 - **`field-extras`:** a unit before or after what one types (€, kg), and a button that shows the password. A password that is seen is hidden again before its form is sent.
 - **`menu`:** one menu can serve many buttons: it has the name of the button that opens it, and that button alone says that it is open. With one button nothing changes.
