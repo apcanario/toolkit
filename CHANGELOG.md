@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
+AR-18.11 · 2026-12-27 · 23:29 to 01:55 UTC · 40 min, and 106 min parked
+- **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.
+- **The place for the ticked rows:** `instead`, in the bar and empty. The part `act-on-many` of AR-18.10 can stand in it, over the search and the tools, and the table does not move.
+- **`record-facts`:** names with their values, in as many columns as have room, four at most, or with the names at the side. It has no code, only a layout.
+- **The documentation** can say how an app takes a part that has a layout and no code.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/table-facts.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.10: rows to tick, and one line to act on many (no version)
 AR-18.10 · 2026-12-27 · 23:27 to 01:52 UTC (28 December) · 1 h 24 min, and 1 h 1 min parked
 - **`pick-rows`:** a frame round `work-table`. A person ticks one row, some with Shift, all on this page, or all of the list. What is ticked is a list of values in a hidden field, so a sort, a filter and another page keep it.

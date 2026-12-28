@@ -1533,6 +1533,50 @@
    }
   },
   {
+   "part": "record-facts",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "it has no key of its own: its action is a native button or a link"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-table-bar.spec.ts",
+     "test": "axe finds nothing: the bar with filters, with none, with the actions in its place; and the facts, which a screen reader has as names with values",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "row",
    "kind": "part",
    "cells": {
@@ -1859,6 +1903,52 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "table-bar",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-table-bar.spec.ts",
+     "test": "by key: the search, the tools as one stop, each filter, all of them; one filter after the other goes, and the last one gives the focus to the count",
+     "say": "not pressed by a test: Space; Backspace"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-table-bar.spec.ts",
+     "test": "axe finds nothing: the bar with filters, with none, with the actions in its place; and the facts, which a screen reader has as names with values",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",

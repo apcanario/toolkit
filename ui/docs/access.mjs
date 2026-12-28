@@ -64,6 +64,8 @@ const TWO_OVER = 'two over each other: Escape closes the one on top, and the foc
 const ROWS_KEYS = 'by key: the buttons of the rows are one stop, the arrows go from row to row, and Enter opens the menu', ROWS_AXE = 'axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone';
 // the parts of step AR-18.10
 const MANY_ROWS_KEYS = 'by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none', MANY_ROWS_AXE = 'axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone';
+// the parts of step AR-18.11
+const SIFT_KEYS = 'by key: the search, the tools as one stop, each filter, all of them; one filter after the other goes, and the last one gives the focus to the count', FACTS_AXE = 'axe finds nothing: the bar with filters, with none, with the actions in its place; and the facts, which a screen reader has as names with values';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -96,6 +98,7 @@ export const HELD = {
   'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': { ...fits('lib-work-table', ROWS_AXE), keys: away('it has no key of its own: its step is a native button or a link') },
   'pick-rows': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: Object.fromEntries(['Tab', 'Space', 'Shift+Space', 'ArrowDown, ArrowUp', 'Shift+ArrowDown, Shift+ArrowUp', 'PageDown, PageUp', 'Home, End', 'Control+A', 'Escape'].map(k => [k, MANY_ROWS_KEYS])), file: 'lib-pick-rows' },
   'act-on-many': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: { Tab: MANY_ROWS_KEYS, 'ArrowRight, ArrowLeft, Home, End': [MANY_ROWS_KEYS, 'ArrowRight'], 'Enter, Space': [MANY_ROWS_KEYS, 'Enter'] }, file: 'lib-pick-rows' },
+  'table-bar': { ...fits('lib-table-bar', FACTS_AXE), keys: { Tab: SIFT_KEYS, Escape: SIFT_KEYS, 'ArrowRight, ArrowLeft': SIFT_KEYS, 'Enter, Space': [SIFT_KEYS, 'Space'], 'Delete, Backspace': [SIFT_KEYS, 'Backspace'] }, file: 'lib-table-bar' }, 'record-facts': { ...fits('lib-table-bar', FACTS_AXE), keys: away('it has no key of its own: its action is a native button or a link') },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

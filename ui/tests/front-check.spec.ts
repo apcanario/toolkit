@@ -294,6 +294,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['how many in weak letters', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing:not([data-bare]) > .d-sum { color: #777; }']], ['contrast / act-on-many / all of the list', 'contrast / act-on-many / as it opens', 'contrast / act-on-many / dense, all of the list']],
   ['no mark of the focus in the line for many', ['act-on-many'], [['desk.css', null, '.d-doing .d-tool.d-tool:focus-visible { outline: none; }']], ['focus / act-on-many / dense, all fits, focus', 'focus / act-on-many / dense, all of the list, focus', 'focus / act-on-many / dense, focus', 'focus / act-on-many / focus']],
   ['weak words of nothing here', ['nothing-here'], [['desk.css', null, '.d-why { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
+  ['the bar over a table and the facts of a record for a finger, and dense', ['table-bar', 'record-facts'], [], []],
+  ['no mark of the focus on how many there are', ['table-bar'], [['desk.css', null, '.d-tally.d-tally:focus-visible { outline: none; }']], ['focus / table-bar / dense, all fits, focus', 'focus / table-bar / dense, focus', 'focus / table-bar / focus']],
+  ['a button for all filters that is too low', ['table-bar'], [['desk.css', null, '.d-lower.d-lower > .d-all-off { min-height: 30px; }']], ['hit size / table-bar', 'hit size / table-bar / all fits']],
+  ['weak names of the facts', ['record-facts'], [['desk.css', null, '.d-call { color: #aaa; }']], ['contrast / record-facts / as it opens']],
+  ['a fact that is not there, and too weak', ['record-facts'], [['desk.css', null, '.d-told-of[data-none] { opacity: .4; }']], ['contrast / record-facts / as it opens']],
   ['a dialog and a panel for a finger, and dense', ['dialog', 'side-panel'], [], []],
   ['nothing behind a dialog', ['dialog'], [['desk.css', '.d-ask::backdrop, .d-beside::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }', '.d-ask::backdrop { background: none; }']], ['state / dialog / backdrop']],
   ['a cross of a dialog that is too small', ['dialog'], [['desk.css', null, '.d-x.d-x { width: 30px; }']], ['hit size / dialog / open']],
@@ -416,14 +421,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 61 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 63 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 61]);
+  expect([said.faults, said.parts.length]).toEqual([[], 63]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

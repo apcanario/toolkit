@@ -61,6 +61,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks for one line in a list | row |
 | compares numbers in columns | table |
 | works with some hundred records: sorts them, and does something with one | work-table |
+| looks for records in a table, and sees which filters are on | table-bar |
+| reads all that is known of one record | record-facts |
 | does the same thing with many records at once | pick-rows |
 | has ticked some things, and wants to do something with all of them | act-on-many |
 | goes from one thing to what is linked to it | sphere |
@@ -199,6 +201,13 @@ Ask the question. The first answer is the part at the left.
 | pick-rows, tick-row | Does a tap do its work at once? | pick-rows: no, it is collected first | tick-row: yes |
 | pick-rows, multiselect | Is it records, with facts to compare? | pick-rows | multiselect: words, in one field of a form |
 | act-on-many, toolbar | Is it for what is ticked? | act-on-many: it says how many, and waits for the first tick | toolbar: for the page, and always there |
+| table-bar, search | Is there a table under it, with filters or tools? | table-bar: it has the search in it | search: a list, and words are enough |
+| table-bar, toolbar | Is there a search, or are there filters that are on? | table-bar: the tools stand in it | toolbar: tools and no more |
+| table-bar, filter-rail | Does a person see which filters are on, or pick them? | table-bar: each that is on, with a cross; a box or a panel has the choice | filter-rail: all of them stay in view beside the list |
+| record-facts, row | Is it one thing with many facts? | record-facts | row: many things with one fact each |
+| record-facts, table | Is it one record? | record-facts | table: more than one, and one compares them |
+| record-facts, form | Does a person write in it now? | form | record-facts: it is read, and a button opens the form |
+| table-bar, act-on-many | Is something ticked? | act-on-many: what one can do with the ticked rows. It can stand in the place that the bar has for it | table-bar: it is for all rows |
 | nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
