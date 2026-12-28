@@ -13,7 +13,7 @@
   "takes": {
     "data-way": "on trend: \"up\", \"down\" or \"same\". The app writes it, for the library reads no number",
     "data-bad": "on trend: optional. More is not always better: three more late invoices are up, and bad",
-    "data-is": "on the part, optional: \"work\", while the number is on its way. Its words stand in value: \"On its way\"",
+    "data-is": "on the part, optional: \"work\", while the number is on its way. Its words stand in value: \"On its way\", and the app takes the old trend out",
     "data-wide": "on group, optional: numbers of eight digits and more. Fewer stand beside each other"
   },
   "layout": "large-number.css: as many beside each other as have room, all of one width; the names, the numbers and the trends of a line stand at one height each",

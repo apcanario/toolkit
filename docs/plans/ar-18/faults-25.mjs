@@ -45,6 +45,8 @@ export const FAULTS = [
   { ...sum, name: 'the band does not fill the page', from: 'repeat(auto-fit, minmax(min(100%, 7.2em), 1fr))', to: 'repeat(auto-fit, 7.2em)', test: 'all are of one width' },
   { ...sum, name: 'the wide form is as narrow as the other', from: '14em), 1fr)', to: '7.2em), 1fr)', test: 'the wide form' },
   { ...sum, name: 'long words push the trend beside them down', from: 'grid-row: span 2;', to: '', test: 'long words' },
+  { ...sum, name: 'one that stands alone takes three rows of the page', from: ':where([data-el="group"] > li > [data-part="large-number"]) { min-width: 0;', to: ':where([data-part="large-number"]) { min-width: 0;', test: 'stands alone' },
+  { ...sum, name: 'a name of one line stands away from its number', from: 'align-self: end;', to: '', test: 'at one height' },
   { ...sum, name: 'a long number goes out of its place', from: 'overflow-wrap: anywhere;', to: '', test: 'long words' },
   { ...words, name: 'the number is heard before its name', from: '<p data-el="name">Late invoices</p><p data-el="value">7</p>', to: '<p data-el="value">7</p><p data-el="name">Late invoices</p>', test: 'heard in one go' },
   { ...words, name: 'a trend that hangs on its sign alone', from: '3 more than in November', to: '+3', test: 'each way of a trend' },

@@ -38,7 +38,8 @@ test('the names, the numbers and the trends of a line stand at one height, also 
   await open(page, bare('large-number').replace('Late invoices', 'Late invoices of customers who have paid late before'), { css: LOOK });
   const [names, values, trends] = [await places(page, 'name'), await places(page, 'value'), await places(page, 'trend')];
   expect(await page.locator('[data-el="name"]').nth(1).evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects().length; })).toBeGreaterThan(1);
-  for (const of of [names, values, trends]) expect(new Set(of.slice(0, 4).map((o: any) => o.y)).size).toBe(1);
+  expect(names[0].y + names[0].h).toBe(names[1].y + names[1].h); expect(names[0].h).toBeLessThan(names[1].h);
+  for (const of of [values, trends]) expect(new Set(of.slice(0, 4).map((o: any) => o.y)).size).toBe(1);
   expect(values[1].y).toBeGreaterThanOrEqual(names[1].y + names[1].h);
 });
 test('all are of one width, as many beside each other as have room, and nothing goes out', async ({ page }) => {
@@ -49,6 +50,13 @@ test('all are of one width, as many beside each other as have room, and nothing 
     expect(new Set(all.map((a: any) => a.x)).size, `${wide} px`).toBe(columns); expect(Math.max(...all.map((a: any) => a.w)) - Math.min(...all.map((a: any) => a.w)), `${wide} px`).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${wide} px`).toBe(true); expect(Math.abs(Math.max(...all.map((a: any) => a.x + a.w)) - wide), `${wide} px`).toBeLessThanOrEqual(1);
   }
+});
+test('one that stands alone in a grid of the page is one thing in it, and not three rows', async ({ page }) => {
+  const lone = '<div data-part="large-number" data-el="large-number"><p data-el="name">Sales</p><p data-el="value">12</p><p data-el="trend" data-way="up">1 more</p></div>';
+  await open(page, `<div style="display: grid; gap: 40px">${lone}<p id="next">Next</p></div>`, { css: '#next { margin: 0 }' });
+  const [name, value, trend] = [(await places(page, 'name'))[0], (await places(page, 'value'))[0], (await places(page, 'trend'))[0]];
+  expect(Math.abs(value.y - name.y - name.h)).toBeLessThanOrEqual(1); expect(Math.abs(trend.y - value.y - value.h)).toBeLessThanOrEqual(1);
+  expect(Math.abs((await page.locator('#next').boundingBox())!.y - trend.y - trend.h - 40)).toBeLessThanOrEqual(1);
 });
 test('the wide form has room for long numbers', async ({ page }) => {
   await page.setViewportSize({ width: 720, height: 600 });

@@ -47,7 +47,7 @@
   "words": [
     "a sentence with who and what: \"The office sent a reminder\", and not \"Reminder\"",
     "what it was and what it is: \"The day changed from 4 to 11 March\"",
-    "the time itself: \"14:05\", and not \"2 hours ago\", which is wrong an hour later",
+    "the time itself: \"14:05\", and not \"2 hours ago\", which is wrong an hour later. With no headings for the days: \"21 December\"",
     "a button that says what comes: \"Show earlier\""
   ],
   "examples": [
@@ -76,6 +76,7 @@
     "a press with the mouse in Safari gives a button no focus, and then no event takes it",
     "all of it stays in the page: after some hundred events take a table with pages",
     "all events stand at one side of the line",
+    "printed with no grounds the signs are gone, and the words stay",
     "no person has tested it with a screen reader"
   ],
   "related": [

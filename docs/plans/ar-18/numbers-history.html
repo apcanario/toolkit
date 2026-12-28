@@ -23,9 +23,11 @@
 :where([data-part="record-facts"][data-names="side"]) :where([data-el="fact"][data-wide] > [data-el="value"]) { grid-column: 2 / -1; }
 :where([data-el="group"]:has(> li > [data-part="large-number"])) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.2em), 1fr)); margin: 0; padding: 0; list-style: none; }
 :where([data-el="group"][data-wide]:has(> li > [data-part="large-number"])) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); }
-:where([data-el="group"] > li:has(> [data-part="large-number"])), :where([data-part="large-number"]) { min-width: 0; grid-row: span 3; display: grid; grid-template: subgrid / minmax(0, 1fr); }
+:where([data-part="large-number"]) { min-width: 0; }
+:where([data-el="group"] > li:has(> [data-part="large-number"])), :where([data-el="group"] > li > [data-part="large-number"]) { min-width: 0; grid-row: span 3; display: grid; grid-template: subgrid / minmax(0, 1fr); }
 :where([data-part="large-number"]) :where([data-el="name"], [data-el="value"], [data-el="trend"]) { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-:where([data-part="large-number"]) > :where([data-el="value"]:last-child) { grid-row: span 2; }
+:where([data-el="group"] > li > [data-part="large-number"]) > :where([data-el="value"]:last-child) { grid-row: span 2; }
+:where([data-el="group"] > li > [data-part="large-number"]) > :where([data-el="name"]) { align-self: end; }
 :where([data-part="history"]) { min-width: 0; }
 :where([data-part="history"]) :where([data-el="events"]) { display: grid; grid-template-columns: fit-content(34%) var(--history-line, 28px) minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 :where([data-part="history"]) :where([data-el="event"]) { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
@@ -709,7 +711,7 @@ a.d-sum-up:active { background: var(--fg); color: var(--bg); } a.d-sum-up:active
 :host([data-size="dense"]) .d-entry > .d-its-name { padding-block: 2px; } :host([data-size="dense"]) .d-shelf > .d-panes { padding: 12px; } :host([data-size="dense"]) .d-seam:focus-visible { outline-offset: -5px; } :host([data-size="dense"]) .d-panes[data-under] { gap: 16px; } :host([data-size="dense"]) .d-panes[data-under] > .d-pane + .d-seam + .d-pane { padding-top: 16px; }
 :host([data-size="dense"]) .d-doubt { padding: 10px 12px 0; } :host([data-size="dense"]) .d-loss { padding: 3px 12px 0; } :host([data-size="dense"]) .d-outcome { min-height: 26px; padding: 3px 12px 5px; line-height: 18px; } :host([data-size="dense"]) .d-sure > .d-ends > .btn { min-height: 34px; padding: 4px 8px; } :host([data-size="dense"]) .d-cells [data-inner] { padding-block: 0 10px; } :host([data-size="dense"]) .d-cells [data-inner]::before { inset-block: -4px 10px; } :host([data-size="dense"]) .d-cells [data-more] [data-again] { margin-inline-start: -8px; margin-bottom: -6px; padding: 0 8px; }
 :host([data-size="dense"]) .d-sum-up > :first-child { padding-top: 5px; } :host([data-size="dense"]) .d-sum-up > :is(.d-moved, .d-digits.d-digits:last-child) { padding-bottom: 9px; } :host([data-size="dense"]) .d-digits { min-height: 34px; padding: 1px 0 2px; font-size: 28px; } :host([data-size="dense"]) :is(.d-digits[data-none], .d-sum-up[data-is="work"] > .d-digits) { padding: 9px 0 5px; font-size: var(--t-text); }
-:host([data-size="dense"]) .d-date { padding: 12px 0 6px; } :host([data-size="dense"]) .d-earlier { margin-top: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) { margin-bottom: 9px; } :host([data-size="dense"]) .d-event:not(:last-child) > [data-el="what"]::after { bottom: calc(-9px - .7em + 12px); }
+:host([data-size="dense"]) .d-date { padding: 12px 0 6px; } :host([data-size="dense"]) .d-earlier { margin-top: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) { margin-bottom: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) > [data-el="what"]::after { top: calc(.7em + 10px); bottom: calc(-12px - .7em + 10px); }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .d-ask, .d-ask::backdrop { transition: none; } }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); } .root[data-grey] { filter: grayscale(1); }
