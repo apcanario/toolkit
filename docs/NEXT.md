@@ -7,6 +7,16 @@
 - Open: a page that is itself slow now and then looks like a stall, also when it is at another look each time. The line in the log still shows it. Here it was the machine: an empty page with no look had the same stalls.
 - Open: a machine that is slow through both measures can still turn a look red. On the machine of the step it did so in 4 of 30 runs, all in minutes in which the host took much time from it. On GitHub it has not been seen yet.
 
+**Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-31.jpg` and `desktop-31.jpg`, and the merge.
+- Backlog: a first and a last time that belong together, as `date-range` has it for days.
+- Backlog: `date-range` and `time-field` side by side, for a day and its time. The app writes the times again when the day changes; no part does it for both.
+- Backlog: the busy button of `small-question`, `dialog` and `page-head` stands beside others that do not wait. `button-group` could stand in their foot.
+- Backlog, a find: `date-range` takes the focus back to its day when the app changes something in it while the focus is nowhere (`ui/lib/date-range.js`, the end of `sync`). `time-field` does it only when the time with the focus went. Not changed here.
+- Backlog, a find: `docs/plans/ds-2/build.py` stops with an error since parts came that not each look draws: it asks for the markup of each part in esc. It is so on `main` too, and no test runs it.
+- Backlog, a find: with the sphere-swap in view the change to `ram` took 210 ms one time on GitHub (run 52317267347, a runner 1.29 times slower; the limit is 200). The run before had 149 ms with the same page. In that run all three measures were higher, also after the correction for a slow runner, so the correction does not take all of it out. AR-18.30 has the same find with `eightbit`.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-30.jpg` and `desktop-30.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost `error-page`; both are "in progress" now.

@@ -1,0 +1,93 @@
+{
+  "part": "time-field",
+  "is": "A time of the day: typed as in any field, or taken with one press from the times that are free.",
+  "use_when": [
+    {
+      "say": "a person books a time, and only some times are offered: a pick-up, a visit, a call",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Time\": in our own look"
+    },
+    {
+      "say": "the times come in steps, such as each half hour, and typing them is slower than a press",
+      "seen": "docs/plans/ar-17/README.md, the line \"Time\": takes a time of day, typed or picked, with a step such as 30 minutes"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "each minute is as likely as the next one: when a train left, when a pain began",
+      "instead": "field",
+      "why": "the native time input alone is enough, and a list of 1,440 times helps nobody"
+    },
+    {
+      "say": "it is how long something takes",
+      "instead": "number-field",
+      "why": "45 minutes is a number and not a time of the day"
+    },
+    {
+      "say": "a day must be chosen, and not a time",
+      "instead": "native:input[type=date]",
+      "why": "a time has no day"
+    },
+    {
+      "say": "there are two or three times to choose from",
+      "instead": "choice",
+      "why": "all of them are seen, and one press is enough"
+    },
+    {
+      "say": "a first and a last day belong together",
+      "instead": "date-range",
+      "why": "it holds the last one behind the first one"
+    }
+  ],
+  "app_gives": [
+    "the times, as buttons with a value. Leave out what is never offered, and mark with aria-disabled=\"true\" what is taken: a person then sees that it exists, and tries another day",
+    "min, max and step on the input: they hold for what is typed. The box follows them by itself",
+    "new times when the day changes: write the buttons again, also while the box is open",
+    "a setCustomValidity() for a taken time that somebody types. The library does not know that it is taken",
+    "a check on the server: two people can take the same time in the same minute"
+  ],
+  "words": [
+    "the label says what happens then: \"Pick-up\", and not \"Time\"",
+    "the hint says from when to when, and the time zone when people are in more than one: \"We are open from 8:00 to 17:00, in Lisbon\"",
+    "the error says which times are right, and not \"Not valid\"",
+    "leave the buttons empty, and they are written in the language of the browser, as the field mostly is. Your own words stay as you write them"
+  ],
+  "examples": [
+    {
+      "name": "a pick-up on two days",
+      "good": true,
+      "markup": "time-field.pick-up.html",
+      "why": "the day changes which times are free, the taken ones are still seen, and a taken one that is typed is refused with words"
+    },
+    {
+      "name": "each minute of an hour",
+      "good": false,
+      "markup": "time-field.bad-minutes.html",
+      "why": "sixty times in the box: typing is quicker, and one has to look for a minute among all the others"
+    }
+  ],
+  "access": [
+    "the input is native: a phone shows its own wheel, and a screen reader says the hour and the minutes apart",
+    "the box is heard as a list with the name of the field, and each time says if it is chosen or off",
+    "a taken time can be reached by key, and does nothing when it is pressed",
+    "after a time is taken the focus is where it was before the box opened"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "the browser draws its field in 12 or 24 hours by its own settings, and a page cannot read them or change them. The times in the box go by the language of the browser. On a computer where the two are not the same, the box can say 14:30 and the field 2:30 PM",
+    "no time zone, and no change of summer time: the value is what one sees on a clock",
+    "the arrows go in lines and in steps, which a screen reader does not say",
+    "with no script the input works alone, and the button opens nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "field",
+    "date-range",
+    "number-field",
+    "choice"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "f38344f6",
+    "reviewed": null
+  }
+}

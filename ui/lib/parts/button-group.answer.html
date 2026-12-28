@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/button-group.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="button-group"] { gap: 1px; }
+[data-el="button"] { min-height: 44px; padding: 0 16px; }
+</style>
+
+<p>Order 1042, Mill Bakery: 40 loaves for tomorrow</p>
+<div data-part="button-group" data-el="button-group" aria-label="Your answer to order 1042">
+<button type="button" data-part="button" data-el="button" value="approved">Approve</button>
+<button type="button" data-part="button" data-el="button" value="sent back">Send back</button>
+<button type="button" data-part="button" data-el="button" value="declined">Decline</button>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/button-group.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const said = document.querySelector('[role="status"]');
+// your server answers here
+const save = () => new Promise(done => setTimeout(done, 1500));
+document.querySelector('[data-part="button-group"]').addEventListener('click', async e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  // this one word makes the others wait
+  button.setAttribute('aria-busy', 'true');
+  said.textContent = 'One moment';
+  try { await save(); said.textContent = `Order 1042 is ${button.value}`; } catch { said.textContent = 'That did not work. Press it again'; }
+  button.setAttribute('aria-busy', 'false');
+});
+</script>

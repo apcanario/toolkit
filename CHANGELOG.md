@@ -1,11 +1,18 @@
 # Changelog
 
 ## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
-TK-32 · 2026-12-28 · 14:25 to 16:15 UTC · 110 min
+TK-32 · 2026-12-28 · 14:25 to 16:16 UTC · 111 min
 - **The cause:** the machine stalls, for a moment or for some seconds, and the tests of a change of look with a part in view took the middle of three times and never looked again. Two stalls in three rounds made a look red. The thread is the part nearest to the limit, so it was red most. No look was slow again and again.
 - **The judge (`judgeRounds` in `ui/tests/swap-judge.ts`):** when a look is over the limit, all looks are measured one time more, on a new page, in five rounds, with a measure of the runner of its own. A look that is over in both is red.
 - **As before:** 200 ms, the cap of 1.5 for a slow runner, the first measure of three rounds, all eight tests. The clock of these tests is 240 s, 120 before, so that a second measure ends in the judge.
 - **By hand:** `SWAP_PLANT=800000` makes a look slow, and it was red in 12 of 12 runs; with `SWAP_STALL=1` too it is a stall, gone in the second measure, and it was forgiven in 10 of 10. 250000 and 400000 bring the look only to the limit.
+
+## 2026-12-28 — AR-18.31: button group, and time (no version)
+AR-18.31 · 2026-12-28 · 12:26 to 15:37 UTC · 3 h 11 min
+- **`button-group`:** two or three buttons that answer one question. While one is busy the others wait, and no press comes through, so nobody approves and declines the same order. All have one width. With no room in one line all of them stand under each other, the main one on top.
+- **`time-field`:** a native time input, and a box beside it with the times that the app offers, four in a line. One press takes a time. A taken one is struck out, and what min, max or step do not allow is off by itself. Any other right time can be typed.
+- **The front check** knows both. It reads the words of a native time input as it reads those of a date input. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/answer-time.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.30: error page, and used space (no version)
 AR-18.30 · 2026-12-28 · 12:26 to 15:33 UTC · 187 min
