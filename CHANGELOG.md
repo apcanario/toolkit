@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.12: state (no version)
-TIMELINE
+AR-18.12 · 2026-12-28 · 00:52 to 01:05 UTC · 12 min
 - **`state`:** how a thing stands, in one or two words with a sign: open, late, done. Six kinds, written as `data-kind`: none, `info`, `work`, `success`, `warning`, `fault`. It has no code and takes no focus.
 - **Told with no colour:** each kind has a sign with a form of its own, and the words say it too. The red is for a fault alone.
 - **The front check** knows the part: each kind has a sign, at 3:1, and no two signs have one form when the colour is out of the picture; in a narrow column no word breaks into letters. No limit changed.
