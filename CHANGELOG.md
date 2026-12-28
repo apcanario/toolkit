@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
+TK-29 · 2026-12-27 · 23:54 to 00:54 UTC (28 December) · 18 min, and 42 min parked
+- **The cause:** "two tints of one look" in `ui/tests/front-check-outside.spec.ts` made the whole check of 21 parts in each of two looks, and read 37 parts of the starter beside them. On GitHub that took from 57 s to more than its 120 s, with the runner.
+- **The new parts were not the cause yet:** the starter does not draw the parts of AR-18, so the test had the same 21 parts before them and after, and the same times. It would have grown with the first of them that the starter draws.
+- **The test** has four parts now, `card`, `disclosure`, `pager` and `row`, in the two tints and in the look they are tints of. It asks more than before: each tint is named a tint of that look, and each pair of the three was compared, in these four parts and no other. On GitHub it took 13.9 s on a slow runner and 9.6 s on a faster one. Its limit went from 120 to 60 s.
+- **Each part of the starter itself is looked at** in the tests "the starter: each ..." in the same file, light and dark. A new short test asks that each drawing in its folder is in one of them, one time.
+- **Other tests that grow with the parts** are named in `docs/NEXT.md`. None was changed. No version, no tag.
+
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
 AR-18.9 · 2026-12-27 · 22:23 to 00:30 UTC · 86 min, and 41 min parked
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.
