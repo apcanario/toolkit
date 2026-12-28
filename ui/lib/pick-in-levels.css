@@ -4,7 +4,7 @@
 /* the way reads in the direction of the page, whatever letters the names have */
 :where([data-part="pick-in-levels"]) :where([data-el="way"], [data-el="last"]) { unicode-bidi: isolate; }
 /* the value of the form. It is there for the browser, which brings the focus to it, and it has no room */
-[data-part="pick-in-levels"] > [data-el="input"] { position: absolute; bottom: 0; inset-inline-start: 0; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+[data-part="pick-in-levels"] > [data-el="input"] { position: absolute; bottom: 0; inset-inline-start: 0; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
 [data-part="pick-in-levels"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
 :where([data-part="pick-in-levels"]) :where([data-el="list"]) { display: flex; min-height: 0; }
 :where([data-part="pick-in-levels"]) :where([data-el="level"]) { box-sizing: border-box; flex: none; width: calc(var(--level-wide, 220) * 1px); max-height: var(--level-high, 20em); overflow: auto; overscroll-behavior: contain; }
