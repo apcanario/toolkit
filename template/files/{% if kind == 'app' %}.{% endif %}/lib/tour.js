@@ -14,7 +14,7 @@ const thingOf = step => { const { about } = step.dataset, thing = about && step.
 const stepsOf = (el, now) => all(el, '[data-el="step"]').filter(step => step === now || !step.dataset.about || thingOf(step));
 const valueOf = step => step.dataset.value ?? step.dataset.about ?? '';
 /** The app wrote the steps again: the one with the same name, or the one in its place. */
-const fresh = (steps, old, i) => steps.find(step => step === old) ?? steps.find(step => valueOf(step) && valueOf(step) === valueOf(old)) ?? steps[Math.max(0, Math.min(i, steps.length - 1))];
+const fresh = (steps, old, i) => steps.find(step => step === old) ?? [steps[i]].find(step => step && valueOf(step) === valueOf(old)) ?? steps.find(step => valueOf(step) && valueOf(step) === valueOf(old)) ?? steps[Math.max(0, Math.min(i, steps.length - 1))];
 function renew(el, w) { if (!w.step.isConnected) w.step = fresh(stepsOf(el), w.step, w.at) || w.step; }
 const nowhere = root => [null, document.body].includes(root.activeElement);
 
@@ -57,7 +57,7 @@ function stand(el, w) {
   place(el, { getBoundingClientRect: () => at });
 }
 /** The thing comes into view, in the middle when it was not; one that is higher than the window with its top. */
-function bring(step, moved) {
+function bring(el, step, moved) {
   const thing = thingOf(step);
   if (!thing) return;
   for (let up = thing; (up = up.assignedSlot ?? up.parentElement ?? up.getRootNode().host);) if (!moved.has(up)) moved.set(up, [up.scrollLeft, up.scrollTop]);
@@ -65,7 +65,10 @@ function bring(step, moved) {
   if (r.height > high) { if (r.top > high / 2 || r.bottom < high / 2) thing.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' }); return; }
   // near an edge a bar of the page can lie over it. A thing that is in such a bar itself stays with it
   let stuck = false; for (let up = thing; up && !stuck; up = up.parentElement) stuck = /fixed|sticky/.test(getComputedStyle(up).position);
-  thing.scrollIntoView({ block: !stuck && (r.top < high / 4 || r.bottom > high * 3 / 4) ? 'center' : 'nearest', inline: r.left < 0 || r.right > wide ? 'center' : 'nearest', behavior: 'instant' });
+  // a tall one goes only so far that the box has its room under it
+  const edge = !stuck && (r.top < high / 4 || r.bottom > high * 3 / 4), room = el.offsetHeight + ROOM + FRAME + AIR + EDGE + 4, middle = (high - r.height) / 2 >= room;
+  thing.scrollIntoView({ block: edge ? 'center' : 'nearest', inline: r.left < 0 || r.right > wide ? 'center' : 'nearest', behavior: 'instant' });
+  if (edge && !middle) scrollBy({ top: thing.getBoundingClientRect().top - Math.max(0, high - room - r.height), behavior: 'instant' });
 }
 /** While it is open each frame reads where the thing is: the page can move under it, or draw it later. */
 function follow(el, w) {
@@ -75,7 +78,7 @@ function follow(el, w) {
   if (now !== w.last) { w.last = now; stand(el, w); }
   w.frame = requestAnimationFrame(() => follow(el, w));
 }
-function turnTo(el, w, step, root) { w.step = step; draw(el, w, root); bring(step, w.moved); el.scrollTop = 0; w.last = ''; follow(el, w); }
+function turnTo(el, w, step, root) { w.step = step; draw(el, w, root); bring(el, step, w.moved); el.scrollTop = 0; w.last = ''; follow(el, w); }
 
 /** Begin at the first step; in code too, for a person who is here for the first time. False: there is no step to show. */
 export function show(el, opener) { return start(el, opener); }
@@ -83,9 +86,9 @@ function start(el, opener, was = null, to = null) {
   if (el.open) return true;
   const root = el.getRootNode(), steps = stepsOf(el);
   if (!steps.length) return false;
-  const w = { moved: new Map(), nowhere: nowhere(root), place: placeIn(root), ...was, step: to ?? steps[0], at: 0, frame: 0, last: '' };
+  const w = { moved: new Map(), nowhere: nowhere(root), place: placeIn(root), home: nowhere(root) ? null : root.activeElement, ...was, step: to ?? steps[0], at: 0, frame: 0, last: '' };
   worlds.set(el, w);
-  begin(el, opener);
+  begin(el, opener ?? (was ? w.home : null));
   if (!isControlled(el)) draw(el, w, root);
   el.showModal();
   turnTo(el, w, w.step, root);
@@ -104,7 +107,7 @@ function go(el, by, root) {
   // the app can have drawn something in its listener: the steps, all of the tour, or the page, so that the thing of this step is gone and the next one counts
   const now = drawnAgain(el, root), left = now ? stepsOf(now) : [], to = left.length ? fresh(left, step, by > 0 ? at : at - 1) : null;
   if (!to) return;
-  if (now === el) { if (el.open) turnTo(el, w, to, root); } else { cancelAnimationFrame(w.frame); start(now, opener, w, to); }
+  if (now === el) { if (el.open) turnTo(el, w, to, root); } else { cancelAnimationFrame(w.frame); now.removeAttribute('open'); start(now, opener, w, to); }
 }
 
 define(PART, {

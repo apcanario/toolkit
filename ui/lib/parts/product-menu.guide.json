@@ -1,0 +1,85 @@
+{
+  "part": "product-menu",
+  "is": "A button in the head of an app that leads to the other products of the same firm.",
+  "use_when": [
+    {
+      "say": "a person works in two or more products of one firm, and goes from one to the other in a day",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Product menu\": go to another product"
+    },
+    {
+      "say": "there are more products than a head has room for, and each person needs three or four of them",
+      "seen": "docs/plans/ar-17/README.md, the line \"Change of product\": all products or only recent and frequent ones"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the links lead to the pages of this app",
+      "instead": "top-bar",
+      "why": "pages are seen all the time; what is behind a button is found by few"
+    },
+    {
+      "say": "there are many pages in groups",
+      "instead": "side-nav",
+      "why": "it has room for them, and says where one is"
+    },
+    {
+      "say": "the entries do something, and lead nowhere",
+      "instead": "menu",
+      "why": "those are actions, and a menu has the arrows for them"
+    },
+    {
+      "say": "there is one other product",
+      "instead": "native:a",
+      "why": "one link is one press, and a box makes it two"
+    }
+  ],
+  "app_gives": [
+    "the products that this person has. One that they cannot open is not in it",
+    "aria-current=\"true\" on the product that is open",
+    "first the ones that a person needs often, and in rest those that they seldom need",
+    "a place that stays the same in each of the products: first or last in the head"
+  ],
+  "words": [
+    "the button has the name \"Products\"",
+    "the name of a product, and two to four words on what it is for: \"Pay and holidays\"",
+    "the button for the rest says how many there are: \"All 7 products\""
+  ],
+  "examples": [
+    {
+      "name": "the products of a firm",
+      "good": true,
+      "markup": "product-menu.firm.html",
+      "why": "four that one needs often, with what they are for, and two more after a press"
+    },
+    {
+      "name": "the pages of the app behind it",
+      "good": false,
+      "markup": "product-menu.bad-pages.html",
+      "why": "three pages have room in the head. Behind nine squares nobody looks for them, and none says that it is the current one"
+    }
+  ],
+  "access": [
+    "a screen reader finds the open box as a region with a name, and hears how many products there are",
+    "the product of now is heard as the current one",
+    "these are links and no menu, so a person goes through them as through any links of a page",
+    "after a link, and when the box closes, the focus is on the button"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "a person with a keyboard goes to one link after the other, and no key goes a line down in the grid",
+    "no search: with more than about twenty products a page for them is better",
+    "with no script the button opens nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "top-bar",
+    "menu",
+    "popover",
+    "side-nav"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "196c249c",
+    "reviewed": null
+  }
+}

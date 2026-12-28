@@ -21,12 +21,14 @@ function textOf(option) {
 const shownOf = el => optionsOf(el).filter(option => !option.hidden);
 function point(el, option) {
   for (const one of optionsOf(el)) set(one, 'aria-selected', one === option);
-  worldOf(el).at = option ? valueOf(option) : null;
-  // the same one: a person can have scrolled on
-  if (option && option === nowOf(el)) return;
+  const w = worldOf(el), list = listOf(el);
+  w.at = option ? valueOf(option) : null;
+  // the same one, and a person has scrolled on: the list stays there. Not scrolled: answers that came in over it take it out of view, and it comes back
+  if (option && option === nowOf(el) && list.scrollTop !== w.top) return;
   mark(el, option ?? null);
   // the name of the first group is over it
-  if (option && option === shownOf(el)[0]) listOf(el).scrollTop = 0;
+  if (option && option === shownOf(el)[0]) list.scrollTop = 0;
+  w.top = list.scrollTop;
 }
 /** Which commands show: each word that is typed begins a word of it. When none does so, one that has it anywhere. What the app found itself shows as it is. */
 function filter(el) {

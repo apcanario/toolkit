@@ -9,6 +9,15 @@
 - Backlog, a find: `docs/plans/ds-4/build.py` knows no `--check`: with that word it writes `theming.html` anew, and `docs/plans/ds-2/build.py` stops at the first look that does not draw a part. No test runs the two. Not changed here.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a Mac, a screen reader. WebKit runs the new tests in the nightly run.
 
+**Pick in levels, and product menu (2026-12-28, step AR-18.32):** the parts `pick-in-levels` and `product-menu`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.32. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-32.jpg` and `desktop-32.jpg`, and the merge.
+- Backlog: a search in all levels of `pick-in-levels`. Today a letter looks in the level that one is in.
+- Backlog: many things from many branches, with a parent that is partly ticked. It belongs to the ticks in a `tree`.
+- Backlog: some thousand options that are all in the page. Each step reads all of them again, and that was not measured.
+- Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
+- Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-31.jpg` and `desktop-31.jpg`, and the merge.
 - Backlog: a first and a last time that belong together, as `date-range` has it for days.

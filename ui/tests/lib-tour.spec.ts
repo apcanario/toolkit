@@ -101,3 +101,17 @@ test('a thing under a bar that stays at the top comes out from under it', async 
   await open(page, `<div id="bar" style="position: sticky; top: 0; height: 80px; background: #ccc"></div><div style="height: 900px"></div>${HTML}<div style="height: 2000px"></div>`, { css: CSS }); await page.locator('#show-round').click(); await page.keyboard.press('Escape');
   await page.evaluate(() => { const r = (window as any).one('#new-order').getBoundingClientRect(); scrollBy(0, r.top - 20); (window as any).lib.tour.show((window as any).one('#round')); }); await page.keyboard.press('Enter'); await drawn(page); expect((await page.locator('#new-order').boundingBox())!.y).toBeGreaterThan(84);
 });
+test('a tall thing near an edge: the box still has its room beside it', async ({ page }) => {
+  for (const high of [120, 300, 400, 450]) for (const top of [20, 660]) {
+    await open(page, `<div style="height: 1200px"></div>${HTML}<div style="height: 2000px"></div>`, { css: `${CSS} #new-order { display: block; width: 860px; height: ${high}px } #round { min-height: 215px }` });
+    await page.evaluate(top => { const w = window as any; scrollBy(0, w.one('#new-order').getBoundingClientRect().top - top); w.lib.tour.show(w.one('#round')); }, top); await page.keyboard.press('Enter'); await drawn(page); await expect(page.locator('#new-order')).toBeInViewport({ ratio: .99 }); await apart(page, (await lit(page, 'new-order')).hole);
+  }
+});
+test('two steps about one thing, and the app writes the steps again: it goes on', async ({ page }) => {
+  await open(page, HTML.replace('data-about="show-round"', 'data-about="new-order"'), { css: CSS, app: "root.addEventListener('partchange', e => { if (e.detail.step) { const s = one('[data-el=\"steps\"]'); s.innerHTML = String(s.innerHTML); } });" });
+  await page.locator('#show-round').click(); for (const want of ['2 of 3', '3 of 3']) { await page.keyboard.press('Enter'); await expect(count(page)).toHaveText(want); }
+});
+for (const how of ['with no word of its state', 'with the word that it is open']) test(`begun in code, and all of it is drawn again ${how}: it goes on, and the focus goes back to where it was`, async ({ page }) => {
+  await open(page, HTML, { css: CSS, app: `const html = one('#round').outerHTML; root.addEventListener('partchange', e => { if (e.detail.step) { const old = one('#round'), now = document.createElement('div'); now.innerHTML = ${how.startsWith('with no') ? 'html' : 'old.outerHTML'}; old.replaceWith(now.firstElementChild); } });` });
+  await page.locator('#note').focus(); await page.evaluate(() => (window as any).lib.tour.show((window as any).one('#round'))); await page.keyboard.press('Enter'); await expect(count(page)).toHaveText('2 of 3'); expect(await box(page).evaluate(e => e.matches(':modal'))).toBe(true); expect(await at(page)).toBe('next'); await page.keyboard.press('Escape'); await expect.poll(() => at(page)).toBe('note');
+});

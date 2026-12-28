@@ -593,9 +593,16 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.33: commands, and a tour
 - **Changed:** `commands`, one field behind Ctrl K that finds each command and each page and runs it; and `tour`, small boxes that show a new person round. Drawn in rcl alone.
 - **Decision:** the list is closed and the focus is back before a command runs. Lost: to run it first, for then a dialog that it opens loses the focus. A letter counts at the beginning of a word: "new" finds "New order" and not "Renewed". Lost: a guess that takes any letters in a row. In the tour the page waits under a veil, and the thing that is spoken of is clear, with the one loud line round it. Lost: a page that stays in use, where a press takes the thing away in the middle of a step.
-- **Numbers:** 79 planted faults in the code (`docs/plans/ar-18/faults-33.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 84 planted faults in the code (`docs/plans/ar-18/faults-33.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** an Enter that was held on the button of the tour ran through all its steps, and one on "Done" began it again. When the app drew the button anew while the list was open, the command ran with the focus still in the closed list; six planted faults that no test found led to it. A fresh reviewer found that the tour stayed at its first step for ever when the app wrote the steps again as it heard of one, that the list jumped back under a hand that scrolled, and that the place in a text that one edits in the page was lost: a browser gives the focus back, and not that.
 - **Picture:** `docs/plans/ar-18/phone-33.jpg`, `docs/plans/ar-18/desktop-33.jpg`
+
+### AR-18.32: pick in levels, and product menu
+- **Changed:** `pick-in-levels`, one field for a street in a town in a country; and `product-menu`, the way to the other products of a firm. Drawn in rcl alone.
+- **Decision:** the open branches are the full tone, so the way reads as one dark track through the columns, and the chosen end has the red bar. Lost: a soft ground, which one has to look for. On a phone one level has the whole box. Lost: narrow columns that one pushes sideways. The products are words in a grid of hairlines. Lost: a coloured sign for each product.
+- **Numbers:** 62 planted faults in the code (`docs/plans/ar-18/faults-32.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found. No letter is smaller than 14 px, and `pictures-32.mjs` stops when one is.
+- **Went wrong:** the list of products forgot too late that a person had asked for all of them: opened again at once, it still showed all. The browser tells of a close later, and of a quick close and opening not at all. So it is folded when it opens. A fresh reviewer found three more: closed and opened again, a level was asked for twice and its streets came double; a window that got narrow took the focus away; and a small field had a box of its own small width. In the first pictures the squares had a grey ground: the mouse of the test lay over them.
+- **Picture:** `docs/plans/ar-18/phone-32.jpg`, `docs/plans/ar-18/desktop-32.jpg`
 
 ### AR-18.31: button group, and time
 - **Changed:** `button-group`, two or three buttons that answer one question; and `time-field`, a time that is typed or taken from those that are free. Drawn in rcl alone.
