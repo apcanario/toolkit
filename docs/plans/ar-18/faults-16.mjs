@@ -26,7 +26,7 @@ export const FAULTS = [
   { spec: TAGS, name: "Backspace takes a tag and not a letter", file: "tag-field.js", from: "key === 'Backspace' && !input.value", to: "key === 'Backspace'", test: "Backspace with words" },
   { spec: TAGS, name: "a key that is held goes on into the tags", file: "tag-field.js", from: "last && !e.repeat", to: "last", test: "Backspace with words" },
   { spec: TAGS, name: "a key with Ctrl takes a tag", file: "tag-field.js", from: "e.ctrlKey || ", to: "", test: "Backspace with words" },
-  { spec: TAGS, name: "tag.js takes the tag out of the page", file: "tag-field.js", from: "holders.set(PART, away);", to: "", test: "a reset brings the first tags" },
+  { spec: TAGS, name: "tag.js takes the tag out of the page", file: "tag-field.js", from: "holders.set(PART, { ready: tell, take: away });", to: "", test: "a reset brings the first tags" },
   { spec: TAGS, name: "each tag is a stop of the Tab key", file: "tag-field.js", from: "tag === on ? 0 : -1", to: "0", test: "all by key: the tags are one stop" },
   { spec: TAGS, name: "the stop does not go along with the focus", file: "tag-field.js", from: "stops(el, seen(el).find(tag => tag.contains(el.getRootNode().activeElement)));", to: "stops(el);", test: "all by key: the tags are one stop" },
   { spec: TAGS, name: "the arrows do not leave the tags", file: "tag-field.js", from: "to < tags.length ? buttonOf(tags[to]) : input", to: "buttonOf(tags[Math.min(to, tags.length - 1)])", test: "all by key: the tags are one stop" },

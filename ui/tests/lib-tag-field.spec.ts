@@ -78,6 +78,7 @@ test('a fieldset that goes on, a field that is no longer read-only and an answer
   for (const [html, does] of ways) {
     await open(page, html); await set(does); await field(page).focus(); await keys(page, 'Backspace'); expect(await tags(page), does).toEqual(['Faro']);
     await open(page, html); await set(does); await cross(page, 'Porto').click({ force: true }); expect(await tags(page), does).toEqual(['Faro']);
+    await open(page, html); await set(does); await cross(page, 'Porto').evaluate((e: HTMLElement) => e.click()); expect(await tags(page), `${does}: a click with no mouse, as of a screen reader`).toEqual(['Faro']);
     await open(page, html); await set(does); await cross(page, 'Porto').focus(); await press(page, 'Delete', 'Faro'); expect(await tags(page), does).toEqual(['Faro']);
   }
 });

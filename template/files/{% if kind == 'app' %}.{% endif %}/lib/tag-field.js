@@ -54,7 +54,7 @@ function away(el, tag, root) {
 }
 
 // tag.js would take the tag out of the page: here it is hidden, and shows when its answer is picked again
-holders.set(PART, away);
+holders.set(PART, { ready: tell, take: away });
 
 define(PART, {
   sync(el) {
