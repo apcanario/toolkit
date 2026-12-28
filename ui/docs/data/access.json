@@ -511,6 +511,57 @@
    }
   },
   {
+   "part": "date-range",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-date-range.spec.ts",
+     "test": [
+      "one stop for the days: Tab goes from the days out of the box, which closes; the opener says if it is open",
+      "all by key: open, go to the first day, take it, go to the last one, take it; the box closes and the form has both",
+      "in a field Space, F4 and Alt with the arrow open this calendar",
+      "the keys of the days: a day, a week, the ends of the week, a month, a year",
+      "Escape closes it, also after the first of two days: nothing has changed, and it begins anew"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-date-range.spec.ts",
+     "test": "axe finds nothing: closed, open, between the two days, wrong and off",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "dialog",
    "kind": "part",
    "cells": {
@@ -1287,6 +1338,55 @@
    }
   },
   {
+   "part": "number-field",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-number-field.spec.ts",
+     "test": [
+      "one stop of the keyboard for each field, and the two buttons have names",
+      "by key: the arrows go one press, the page keys ten, to the end and no further; Home and End move the caret",
+      "Enter sends the form with the number, and a wrong one is stopped"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-number-field.spec.ts",
+     "test": "axe finds nothing: at rest, at an end, wrong and off",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "pager",
    "kind": "part",
    "cells": {
@@ -1579,6 +1679,51 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "range-slider",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-range-slider.spec.ts",
+     "test": "by key: two stops, a thumb goes up to the other one and no further, and the app never hears that they crossed"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-range-slider.spec.ts",
+     "test": "axe finds nothing: at rest, on one place and off",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",
@@ -2102,6 +2247,51 @@
    }
   },
   {
+   "part": "switch-field",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-switch-field.spec.ts",
+     "test": "by key: Tab goes to each, Space turns it, Enter sends the form and turns nothing"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-switch-field.spec.ts",
+     "test": "axe finds nothing: on, off, wrong and disabled",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "switch",
    "kind": "part",
    "cells": {
@@ -2259,6 +2449,56 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "tag-field",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-tag-field.spec.ts",
+     "test": [
+      "all by key: type, pick, Backspace takes the last one away, and each value goes out with the form",
+      "all by key: the tags are one stop, the arrows walk over them and into the input, and the focus goes on when one is gone",
+      "Delete in the empty input takes nothing: all tags would go at once"
+     ],
+     "say": "not pressed by a test: Backspace with words in the input is of the words; one that is held stops when they are gone; with Ctrl it is of the browser; Space; ArrowDown"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-tag-field.spec.ts",
+     "test": "axe finds nothing: with tags, with none, with the list open and wrong",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",

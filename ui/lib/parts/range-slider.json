@@ -1,0 +1,70 @@
+{
+  "part": "range-slider",
+  "group": "inputs",
+  "source": "The line \"Slider with two thumbs\" of docs/plans/ar-17/README.md, and the pattern slider (multi-thumb) of WAI-ARIA. No app has it yet",
+  "elements": {
+    "range-slider": "any element round all of it; it is the part, and it is heard as a group",
+    "name": "optional when the part has aria-label: what the two values are of, \"Price\"",
+    "words": "optional: round the words of the two values",
+    "low-label": "optional when low has aria-label: the name of the lower thumb, \"from\". It is read after the name of the part",
+    "low-says": "optional: an output with the lower value in words",
+    "high-label": "optional in the same way: the name of the higher one, \"to\"",
+    "high-says": "optional: the same for the higher one",
+    "track": "round the two inputs, and only them: it hears the finger",
+    "low": "a native input type=\"range\", with a name of its own for the form",
+    "high": "the same, after it, with the same min, max and step"
+  },
+  "takes": {
+    "data-text": "on low-says and high-says: the words with \"{value}\", as \"{value} €\". With none the app writes the output"
+  },
+  "layout": "range-slider.css: both inputs lie on one track. --thumb on the part says how wide a thumb of the look is, in px (16px)",
+  "states": {
+    "rest": "",
+    "hover": "track:hover",
+    "focus": "low:focus-visible, high:focus-visible",
+    "held": "data-held=\"low\" or \"high\" on the part: a finger or a mouse has that thumb",
+    "disabled": "input:disabled. One of the two can be off alone: then it stays, and the other one goes up to it",
+    "minimum": "--low: 0",
+    "maximum": "--high: 1",
+    "both on one place": "--low and --high are the same",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "low, high": "low at the left, high at the right"
+  },
+  "events": {
+    "input": "native, at the input that moved, for each step of a key or of a finger. A move that the other thumb stops is no event",
+    "change": "native, at the same input, when the finger leaves",
+    "sync(part)": "the app calls it after it writes a value, min or max in code"
+  },
+  "keys": {
+    "Tab": "native: the lower thumb, then the higher one, wherever they are",
+    "ArrowRight, ArrowUp": "native: one step more, up to the other thumb",
+    "ArrowLeft, ArrowDown": "native: one step less, down to the other thumb",
+    "PageUp, PageDown": "native: a larger step",
+    "Home, End": "native: to the end, or to the other thumb when that comes first"
+  },
+  "rule": "the two do not cross: the one that moves stops at the other one, and both can have the same value. A press on the track takes the thumb that is nearer. When both lie on each other, the first move that changes a value says which one goes. A touch that becomes a scroll of the page changes nothing. The values go with the form as those of two native ranges",
+  "sets": [
+    "value on the input that a finger moves, and on one that would lie past the other",
+    "--low and --high on the part, 0 to 1",
+    "data-held on the part",
+    "the text of low-says and high-says, only with data-text; aria-live=\"off\" on them",
+    "aria-valuetext on each input, from its words",
+    "role group and aria-labelledby on the part, aria-labelledby on the inputs"
+  ],
+  "controlled": "the app writes --low, --high, the words, aria-valuetext, the role and the names. The library still moves the values, holds them apart and writes data-held",
+  "front_draws": [
+    "one track, and what lies between the two thumbs in another way than the rest",
+    "two thumbs, as wide as --thumb, on inputs with no ground of their own",
+    "a track that is 44 px high, 24 px or more when dense",
+    "a focus mark with 3:1 against the ground, at the thumb that has the focus",
+    "disabled, and a thumb that is held"
+  ],
+  "library_never": [
+    "pushes the other thumb, or changes the two",
+    "replaces the native ranges",
+    "makes a node",
+    "knows a number format: the app writes such words"
+  ]
+}

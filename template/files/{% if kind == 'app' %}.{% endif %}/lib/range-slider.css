@@ -1,0 +1,8 @@
+/* The layout of a slider with two thumbs, one for all looks: both inputs lie on one track, and the track hears the finger (range-slider.js). --thumb on the part: how wide a thumb of the look is, in px. 16 px is that of the browser. */
+:where([data-part="range-slider"]) { --thumb: 16px; }
+:where([data-part="range-slider"]) :where([data-el="track"]) { display: grid; align-items: center; cursor: pointer; }
+:where([data-part="range-slider"]) :where([data-el="low"], [data-el="high"]) { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; }
+[data-part="range-slider"] [data-el="track"] { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+[data-part="range-slider"] :is([data-el="low"], [data-el="high"]) { pointer-events: none; }
+/* where both lie on each other one sees the one that has the focus */
+[data-part="range-slider"] :is([data-el="low"], [data-el="high"]):focus { position: relative; z-index: 1; }

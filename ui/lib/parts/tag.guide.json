@@ -12,7 +12,7 @@
     { "say": "a whole sentence says that something worked or failed", "instead": "alert", "why": "a tag has one to three words and is not said aloud by itself" },
     { "say": "the word says how the thing stands: \"Late\", \"Paid\"", "instead": "state", "why": "a sign with a form of its own goes with the word there" },
     { "say": "a person writes names, changes them and moves them", "instead": "edit-list", "why": "there the words can be changed, and each row has its place" },
-    { "say": "one picks many things in a field and sees them in it", "instead": "multiselect", "why": "the number and the names stand at the field there; no part has tags in a field yet" }
+    { "say": "one picks many things in a field and sees them in it", "instead": "tag-field", "why": "there the tags stand in the field, and a list under it has the next ones" }
   ],
   "app_gives": [
     "a value for each tag that can go, and a name for the set: \"Filters that are on\"",
@@ -42,6 +42,6 @@
     "no way back of its own",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "edit-list", "combobox", "table-bar", "state"],
+  "related": ["tag-field", "choice", "edit-list", "combobox", "table-bar", "state"],
   "status": { "state": "trial", "since": "10cf5060", "reviewed": null }
 }
