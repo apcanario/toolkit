@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.30: error page, and used space, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,57 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.30: error page, and used space
+
+To press: `no-page-space.html`, one file (`build-30.py`). An app of a bakery that comes to a page that does not open, and its page of the used space; "Add a file" fills the first bar. The address picks: `no-page-space.html?at=space&size=dense&mode=dark&dir=rtl&grey=1&old=1&vain=1` (at: missing, closed, fault or space; the others stand in `build-30.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px: not found, no right, a fault after a try in vain, the used space, and with the colour taken out, light and dark. `pictures-30.mjs` stops when a thing goes out of the window, or when a space does not stand as its number says | `phone-30.jpg` |
+| Before and after at 1440 px, and at 1024 px dense, from right to left, and with the colour taken out | `desktop-30.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [GOV.UK, page not found](https://design-system.service.gov.uk/patterns/page-not-found-pages/) | What was looked for, why it may not be there, and a way on |
+| [GOV.UK, a problem with the service](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) | No "500", and no red text. Say what became of what a person wrote |
+| [Ant Design, result](https://ant.design/components/result/) | Three of its kinds are web errors: 404, 403, 500. A large sign, a title, a line, one or two buttons |
+| [Atlassian, empty state](https://atlassian.design/components/empty-state/usage) | It says why and what to do next, with few buttons; a picture that is only for looks has no words |
+| [Carbon, empty states](https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states) | No right to see: say how to ask for it |
+| [Meter of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/meter/) | A meter and no progress bar, for no job goes to its end here. The value in words where a percent says little. No key |
+| [ARIA in HTML](https://www.w3.org/TR/html-aria/) | The native `meter` may have `aria-valuetext`, and no max of its own |
+| [React Spectrum, meter](https://react-spectrum.adobe.com/Meter) | "Storage space" is its example; the words of the value can be of the app |
+
+The HTML standard could not be reached from here: that `value` of a meter never gives more than its `max` was seen in Chromium. From memory, as `docs/plans/ar-17/README.md` has it: the focus goes to the title after a change of page.
+
+## Decided
+
+- **The title says it in words, and the number is not there.** Lost: a large 404. It says nothing to a person.
+- **Three kinds, by what a person can do:** go on, ask for the right, try again. Lost: seven kinds, as in Ant Design.
+- **The try is on the page,** and in vain it says so where one looks. Lost: "load the page again", which loses what the person sees.
+- **The app moves the focus and writes the title of the document,** as `page-head` has it. Lost: the library does it, for it cannot know if the page came new from the server.
+- **After a good try nothing is said:** the page that comes says it. Lost: the first words back, which were heard once more.
+- **The app says from where on it is nearly full** (`high`). Lost: 90 % for all: a place that fills with films needs it sooner.
+- **More than full is a state of its own.** The number is read as it is written, for the browser cuts it at the end.
+- **In a table nothing speaks by itself.** The state is heard with the bar.
+- **The look: one kind of block for both.** Twelve make a wall, and one is missing, shut or fallen. Twenty make a bar. Lost: a drawing of a person or a thing, for it is a joke for one who came for work.
+
+## Left out, with its reason
+
+- A page for "done": no case, and `toast` says it on the spot.
+- What takes the room, as pieces in the bar: each would need a colour of its own, and the look has one. A table with a small bar in each row says it.
+- A level with its middle: no case of a used space has one.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-error-page lib-used-space      # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-30.mjs                             # 42 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

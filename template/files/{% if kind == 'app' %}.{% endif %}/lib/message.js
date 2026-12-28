@@ -1,4 +1,4 @@
-// Message: what message-to-close and app-message do in the same way. No part of its own: ui/take.py brings it with each of them.
+// Message: what message-to-close and app-message do in the same way, and the second try of error-page. No part of its own: ui/take.py brings it with each of them.
 // A message has a cross (`shut`), or one button that tries again (`action`), and it goes at once. The focus that was in it goes on to the next thing, as with the Tab key, so a person with a keyboard is never left nowhere.
 // The names are `shut` and not `close`: in a dialog a button with the name `close` closes the dialog.
 import { all, idOf, isOff, isSeen, named, partOf, send, set } from './core.js';
@@ -32,6 +32,7 @@ export function goOn(el, message, root) { if (message.hidden) heirs(el, message,
 function ask(el, message, detail) {
   const root = el.getRootNode(), next = heirs(el, message, root), go = send(el, detail);
   if (message.isConnected) return go;
+  if (message === el) return false; // a whole page (error-page): the app has another one there, and brings the focus to its title
   if (!root.activeElement || root.activeElement === document.body) next.find(can)?.focus();
   return false;
 }
@@ -45,7 +46,7 @@ function stillNot(message) {
   setTimeout(() => { again.style.visibility = ''; }, AGAIN);
 }
 /** The app does it, and gives its promise in e.detail.until: the button is busy so long, and then the message goes, or says that it did not work. */
-function act(el, message, button, away) {
+export function act(el, message, button, away) {
   const detail = { action: true, message };
   if (!ask(el, message, detail) || !detail.until) return;
   const said = wordsOf(message), now = {};

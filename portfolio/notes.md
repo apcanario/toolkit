@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.30: error page, and used space
+- **Changed:** `error-page`, for a page that does not open, with a second try on the spot; and `used-space`, "8 of 10 GB", with a line when it gets tight. Drawn in rcl alone.
+- **Decision:** one flat block draws both. Twelve blocks make a wall across the page, and the one that is wrong is red: missing, shut, or fallen out of the row. Lost: a large 404, which says nothing to a person, and a funny drawing. Twenty blocks make the bar: ink while there is room, red when it is full, and one slab with no gaps when it is over the limit. Lost: green, yellow and red, which say nothing with no colour.
+- **Numbers:** 42 planted faults in the code (`docs/plans/ar-18/faults-30.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** after a good try the first words of the page came back, so a screen reader would have said "The fault is ours" at the moment when all was well. Chromium hung the fill of the native bar half its height too high, over the words. And a planted fault was not found, for the line that it broke was not needed: the line went.
+- **Picture:** `docs/plans/ar-18/phone-30.jpg`, `docs/plans/ar-18/desktop-30.jpg`
+
 ### AR-18.29: several notes, and grey forms
 - **Changed:** `several-notes`, notes over the page that each keep their Undo; and `grey-forms`, the shape of what comes in its own place. Drawn in rcl alone.
 - **Decision:** an Undo has no time that runs out, and older notes fold under a button. Lost: some seconds more, and a fixed number of notes. The newest stands on top, so those that one is about to press do not move. The one loud thing is a red bar at the newest note, and each button is a field of its own on the grid. Lost: loose boxes with a shadow. The grey has the class of the real row, so both have one size. Lost: a shine that runs over it.
