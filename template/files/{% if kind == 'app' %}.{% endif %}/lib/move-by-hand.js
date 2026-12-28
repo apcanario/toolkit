@@ -193,6 +193,7 @@ define(PART, {
     focusout(e, root) {
       if (!partOf(e, PART) || hand?.row.contains(e.relatedTarget)) return;
       setTimeout(() => {
+        if (hand && hand.root === root && !hand.row.isConnected) { const { el } = hand; open(); refocus(el, root); } // drawn again where the library does not draw
         const at = root.activeElement;
         if (hand && !drag?.on && hand.root === root && !hand.row.contains(at)) end(true);
         if (!at || at === document.body) last = null;
