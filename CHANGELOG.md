@@ -1,11 +1,11 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.13: help button, and split button (no version)
-AR-18.13 · 2026-12-28 · 00:53 to 01:16 UTC · 23 min
+AR-18.13 · 2026-12-28 · 00:53 to 01:34 UTC · 41 min
 - **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
 - **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
 - **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.
-- **The front check** knows both parts. No limit changed.
+- **The front check** knows both parts. No limit changed. On the board the group "Actions" has a sixth tile, so at 1920 px its first row is full: the test asks for 6 there, and asked for 5.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/help-split.html`. No version, no tag.
 
 ## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
