@@ -7,7 +7,6 @@
     "todo": {"name": "Not done yet", "means": "It is planned. There is no page yet."}
   },
   "coming": [
-    {"part": "act-on-many", "group": "actions", "state": "todo", "is": "One action for all ticked rows.", "from": "bulk-actions"},
     {"part": "cells-to-edit", "group": "lists", "state": "todo", "is": "Type in a table as in a sheet.", "from": "table-edit"},
     {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"},
     {"part": "count", "group": "feedback", "state": "todo", "is": "How many are new, on a thing.", "from": "badge"},
@@ -25,7 +24,6 @@
     {"part": "own-columns", "group": "lists", "state": "todo", "is": "Columns that a person makes wider, moves or hides.", "from": "table-columns"},
     {"part": "page-head", "group": "navigation", "state": "todo", "is": "The title of a page, its state and its actions.", "from": "page-header"},
     {"part": "person", "group": "lists", "state": "todo", "is": "A person as a small picture, or as letters.", "from": "avatar"},
-    {"part": "pick-rows", "group": "lists", "state": "todo", "is": "Some rows ticked, or all.", "from": "table-selection"},
     {"part": "record-facts", "group": "lists", "state": "todo", "is": "The facts of one customer or one order.", "from": "description-list"},
     {"part": "right-click", "group": "actions", "state": "todo", "is": "The same menu, at the mouse.", "from": "context-menu"},
     {"part": "row-that-opens", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},

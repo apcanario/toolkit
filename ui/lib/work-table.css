@@ -9,6 +9,14 @@
 :where([data-part="work-table"]) :where(thead tr > :first-child button), :where([data-part="work-table"][data-two]) :where(thead tr > :nth-child(2) button) { scroll-margin-inline: calc(-1 * var(--held-start, 0px)) var(--held-start, 0px); }
 :where([data-part="work-table"][data-two]) :where(tr > :nth-child(2)) { position: sticky; inset-inline-start: var(--held-first); }
 :where([data-part="work-table"][data-two]) :where(thead tr > :nth-child(2)) { z-index: 2; }
+/* the ticks of pick-rows stand before the names, and both stay */
+:where([data-part="work-table"]) :where(tr > [data-tick]) { width: 1px; }
+:where([data-part="work-table"]) :where(tr > [data-tick] + *) { position: sticky; inset-inline-start: var(--held-tick, 0px); }
+:where([data-part="work-table"][data-two]) :where(tr > [data-tick] + * + *) { position: sticky; inset-inline-start: var(--held-first); }
+:where([data-part="work-table"]) :where(thead tr > [data-tick], thead tr > [data-tick] + *) { top: 0; z-index: 2; }
+:where([data-part="work-table"][data-two]) :where(thead tr > [data-tick] + * + *) { z-index: 2; }
+:where([data-part="work-table"]) :where([data-tick] input) { scroll-margin-inline: calc(-1 * var(--held-start, 0px)) var(--held-start, 0px); }
+:where([data-part="work-table"]) :where(thead tr > [data-tick] + * > button), :where([data-part="work-table"][data-two]) :where(thead tr > [data-tick] + * + * > button) { scroll-margin-inline: calc(-1 * var(--held-start, 0px)) var(--held-start, 0px); }
 :where([data-part="work-table"]) :where(tr > [data-act]) { position: sticky; inset-inline-end: 0; width: 1px; text-align: center; }
 :where([data-part="work-table"]) :where(thead tr > [data-act]) { top: 0; z-index: 2; }
 /* the names of the rows are never cut: they take a second line, and at most half of a phone */

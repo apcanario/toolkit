@@ -4,9 +4,18 @@
 AM-3 · 2026-12-28 · 01:45 to 02:19 UTC · 34 min
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
 - **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
-- **The parts that are planned** stand in the list too, 30 of them from AR-17, with no page. One leaves the list when its contract comes.
-- **85 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
+- **The parts that are planned** stand in the list too, 28 of them from AR-17, with no page. One leaves the list when its contract comes.
+- **87 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
 - **The weight:** a page of a standard part loads 81 kB before a scroll; it was 86. No limit changed. No version, no tag.
+
+## 2026-12-28 — AR-18.10: rows to tick, and one line to act on many (no version)
+AR-18.10 · 2026-12-27 · 23:27 to 01:52 UTC (28 December) · 1 h 24 min, and 1 h 1 min parked
+- **`pick-rows`:** a frame round `work-table`. A person ticks one row, some with Shift, all on this page, or all of the list. What is ticked is a list of values in a hidden field, so a sort, a filter and another page keep it.
+- **`act-on-many`:** one line that is there with nothing ticked too, so nothing moves. It says how many are ticked, also aloud, and has the tools for all of them; what has no room is in its menu. The app gives the words, one form for each plural of its language.
+- **`work-table`** has room for the ticks before the names, and both stay at their side. From the tick of a row Tab goes to the button of the same row. With no ticks it is as before.
+- **Two planted faults of AR-18.9** (`docs/plans/ar-18/faults-9.mjs`, 10 and 16) name the new text of the lines that they change.
+- **The front check** knows both parts: the line has one height, with none ticked and with 1,234. Of words that end in three dots it measures the words, and not the room after the dots. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/pick-rows.html`. No version, no tag.
 
 ## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
 AR-18.7 · 2026-12-27 · 22:23 to 23:33 UTC · 70 min
@@ -307,7 +316,6 @@ Backlog item 33 of ram has the list. No name and no argument has changed: `inter
 - **WebKit gives a click for a tap only where an element listens for one,** and the listeners of the library are on the document: a tap on a radar or a bloom in a page that scrolls was lost there. The surface listens itself now, and so does the stage of the sphere.
 - The sphere measures how fast the ball goes by the clock: on a slow machine it seemed too fast, and the names stayed away.
 - `docs/plans/lib-swipe/touch-webkit.mjs`: real touches for a WebKit (WebKitGTK), for the one of Playwright has no door for a stroke.
-
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).

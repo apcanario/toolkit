@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -406,6 +406,49 @@ The W3C has no pattern for a panel that leaves the page in use, and the table of
 cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-7.mjs                        # 62 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.10: rows to tick, and one line to act on many
+
+To press: `pick-rows.html`, one file (`build-10.py`). 214 invented invoices on pages of 25. The address picks: `pick-rows.html?size=dense&mode=dark&dir=rtl&ticked=page` (or `ticked=all`, or numbers: `ticked=1213,1211`).
+
+| | |
+|---|---|
+| Two ticked, none, the whole page with the menu open, at 390 px; and at 1440 px; light and dark. `pictures-10.mjs` stops when something is cut, or the line does not say what the title says | `phone-10.jpg` |
+| At 1440 and 1024 px | `ticks-10.jpg`, dense `dense-10.jpg` |
+| The work table with no ticks, as it was | `before-after-10.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | Space ticks; the box in the head is mixed when some are on. A native box says it by itself |
+| [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | Shift with Space takes all from the last one to this one; Shift with an arrow; Control and A |
+| [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | "Extends selection" for Shift with an arrow: so it only adds, and does not turn a tick off |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | The tools are one stop |
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | How many are ticked is told without the focus: a status |
+
+What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken from there and not read again. Escape that takes the ticks away is from React Spectrum.
+
+## Decided
+
+- **What is ticked is a list of values** in a hidden field, and not a state of the rows. So page 3 knows page 1, and it can go out with a form. Its price: a value whose row the app took away stays until the app says `pick(el)`.
+- **The line is always there.** Lost: a bar that comes over the head of the table, or pushes the rows down. It costs 46 px.
+- **All of the list is a second wish,** after all of this page. The library then says `all` and what is not in it; it does not load 4,000 rows.
+- **The words are the app's,** one for each plural (`Intl.PluralRules`). The line says each change one time, also for 500 rows.
+- **The ticks are a column of their own,** before the names. Lost: a tick in the cell of the name, which saves 44 px on a phone and puts "checkbox" into the name of each row for a screen reader.
+- **All ticks are one stop of the Tab key,** as the buttons of the rows are.
+- **The menu of a row stays on** while rows are ticked. Carbon turns it off; its name says which row it is for.
+- **`act-on-many` stands in the group "Lists and data",** beside `pick-rows`, for it works with a list alone. Lost: "Actions", where the alphabet makes it the first tile of the board, and 14 looks do not draw it yet.
+- **`pick-rows` and not `tick-rows`:** `tick-row` is another part.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-pick-rows               # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-10.mjs                      # 70 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

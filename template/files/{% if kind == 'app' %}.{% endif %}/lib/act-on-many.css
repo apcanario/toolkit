@@ -1,0 +1,6 @@
+/* The layout of the line for many, one for all looks: how many, the two buttons, and the tools in the room that is left. No colour: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="act-on-many"]) { display: flex; align-items: center; min-width: 0; }
+:where([data-part="act-on-many"] > *) { flex: none; }
+:where([data-part="act-on-many"] > [data-part="toolbar"]) { flex: 1; min-width: 0; }
+:where([data-part="act-on-many"] > [data-el="said"]) { margin: 0; }
+:where([data-part="act-on-many"][data-bare] > [data-el="said"]) { flex: 1; min-width: 0; }

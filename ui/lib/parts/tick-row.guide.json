@@ -19,6 +19,6 @@
   ],
   "access": ["a screen reader hears a button that is pressed or not", "the line through the words is not the only sign: the state is told", "a row that goes back is not told by itself: the app says why in a live region"],
   "limits": ["the way back has no motion of its own", "a tap during a write counts: the last one decides, and the writes of the app must end in their order"],
-  "related": ["button", "switch", "choice", "long-press", "edit-list", "fit"],
+  "related": ["button", "switch", "choice", "long-press", "edit-list", "fit", "pick-rows"],
   "status": {"state": "done", "since": "014954e", "reviewed": null}
 }

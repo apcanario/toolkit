@@ -1,0 +1,75 @@
+{
+  "part": "act-on-many",
+  "is": "One line that says how many are ticked, and has what can be done with all of them at once.",
+  "use_when": [
+    {
+      "say": "a person has ticked some rows or pictures and does one thing with all of them",
+      "seen": "docs/plans/ar-17/README.md, the line \"Actions for the selected rows\": shows the actions for all marked rows at once, with a count and a way to stop"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the actions are for one row",
+      "instead": "menu",
+      "why": "it hangs on the button of that row"
+    },
+    {
+      "say": "the tools are for the whole page and always there",
+      "instead": "toolbar",
+      "why": "it has no number, and it never waits for a tick"
+    },
+    {
+      "say": "the ticks are in a table",
+      "instead": "pick-rows",
+      "why": "it has this line in it, and keeps the ticks"
+    }
+  ],
+  "app_gives": [
+    "how many are ticked, in data-count; in `pick-rows` that part writes it",
+    "the words for none, for one and for a number",
+    "a value and a word for each tool, and the same ones in the menu",
+    "what happens after a press, and after \"take all away\"",
+    "one height for the line, when you draw it yourself"
+  ],
+  "words": [
+    "with none ticked it says what to do: \"Tick rows to act on them\"",
+    "a verb first: \"Mark as paid\"",
+    "the first tool is the one that is used most: the last ones go into the menu"
+  ],
+  "examples": [
+    {
+      "name": "pictures for an album",
+      "good": true,
+      "markup": "act-on-many.photos.html",
+      "why": "the line is there before the first tick, says how many, and takes all away in one press"
+    },
+    {
+      "name": "a bar that comes over the list",
+      "good": false,
+      "markup": "act-on-many.bad-jumps.html",
+      "why": "with the first tick the list jumps down under the finger, and nobody hears that a bar came"
+    }
+  ],
+  "access": [
+    "how many is said aloud after each change, and the line is in the page before the first one",
+    "a person goes past all tools in one step",
+    "when the buttons go, the focus stays in the line, or goes back to the rows in `pick-rows`"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "it takes the height of one line also with none ticked",
+    "no question before it takes something away for good: the app asks",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "pick-rows",
+    "toolbar",
+    "menu",
+    "work-table"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "08f80ef8",
+    "reviewed": null
+  }
+}

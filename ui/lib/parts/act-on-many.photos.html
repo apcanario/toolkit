@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/act-on-many.css">
+<style>[data-part="act-on-many"] { min-height: 44px; gap: 8px; } label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-inline-end: 16px; }</style>
+
+<div id="photos">
+<label><input type="checkbox" value="gate"> The gate</label>
+<label><input type="checkbox" value="mill"> The mill</label>
+<label><input type="checkbox" value="quay"> The quay</label>
+</div>
+<div data-part="act-on-many" data-el="act-on-many" data-count="0" data-none="Tick pictures to act on them" data-one="1 picture ticked" data-text="{count} pictures ticked">
+<p data-el="said" role="status">Tick pictures to act on them</p>
+<button type="button" data-el="clear" hidden>Take all ticks away</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked pictures" hidden>
+<button type="button" data-el="tool" value="send">Send a sender</button>
+<button type="button" data-el="tool" value="album">Put in an album</button>
+<button type="button" data-el="more" popovertarget="photo-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="photo-rest" popover>
+<button type="button" data-el="item" value="send">Send a sender</button>
+<button type="button" data-el="item" value="album">Put in an album</button>
+</div>
+</div>
+</div>
+<p id="heard" role="status"></p>
+
+<script type="module">
+import './lib/act-on-many.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const line = document.querySelector('[data-part="act-on-many"]'), ticks = [...document.querySelectorAll('#photos input')];
+const count = () => { line.dataset.count = ticks.filter(one => one.checked).length; };
+document.getElementById('photos').addEventListener('change', count);
+line.addEventListener('partchange', ({ target, detail }) => {
+  if (target !== line) return;
+  if (detail.clear) { for (const one of ticks) one.checked = false; ticks[0].focus(); count(); }
+  if (detail.act) document.getElementById('heard').textContent = `${detail.tool.textContent}: ${line.dataset.count}`;
+});
+</script>
