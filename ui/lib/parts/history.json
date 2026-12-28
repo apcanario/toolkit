@@ -1,0 +1,69 @@
+{
+  "part": "history",
+  "group": "lists",
+  "source": "The line \"What happened, in order\" of docs/plans/ar-17/README.md, and \"History\" of docs/plans/ar-17/short-list.md. No app has it yet",
+  "elements": {
+    "history": "any element, with a name (aria-labelledby or aria-label); it is the part",
+    "title": "optional: a native heading of the level that the place has",
+    "day": "optional: a native heading, one level below, over the events of that day",
+    "events": "a native ol, one for each day, or one for all. In the order of the app",
+    "event": "a li in it. data-kind: how a person should take it",
+    "when": "a native time with datetime: the hour under a day, or the day where there are no days",
+    "what": "what holds the words",
+    "line": "one sentence: who did what",
+    "who": "optional, in line: who did it",
+    "note": "optional: one or two sentences more, or what it was before and what it is now",
+    "more": "optional: a native button with data-part=\"button\", under all events, for the ones that are not in the page yet",
+    "said": "optional: what holds the two lines below: a screen reader hears when one of them comes",
+    "start": "optional: in said, words for a wait, with hidden: \"The earlier ones are on their way\"",
+    "failed": "optional: in said, words for a bad end and what one can do, with hidden"
+  },
+  "takes": {
+    "data-kind": "on event, optional: \"work\", it still goes on; \"fault\", it went wrong. Its words say it too"
+  },
+  "layout": "history.css: the time, a small column for the line and its marks, and the words. The times of one day are as wide as the widest",
+  "states": {
+    "rest": "",
+    "focus": ":focus-visible, on more, and on an event that came",
+    "hover": ":hover, on more",
+    "pressed": ":active, on more",
+    "disabled": "more:disabled",
+    "still going on": "event[data-kind=\"work\"]",
+    "went wrong": "event[data-kind=\"fault\"]",
+    "busy": "more[aria-busy=\"true\"], and [data-is=\"work\"] on the part: more are on their way",
+    "done": "[data-is=\"done\"] on the part: they came",
+    "failed": "[data-is=\"failed\"] on the part: they did not come, and more can be pressed again",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": {
+    "when, what": "as one reads"
+  },
+  "events": {
+    "partchange": "{more: true}, when more is pressed; preventDefault() stops it. The app puts the next events in and sets e.detail.until to the promise of that. Until then more is busy. When it fails, or gives false, the words of failed show. With no more to come the app hides more before the promise ends"
+  },
+  "keys": {
+    "Enter, Space": "on more, native: the next events come, and the focus is on the first of them"
+  },
+  "rule": "the events that are there stay where they are: what comes stands under them. A person who went on to another place while they were on their way stays there. When nothing came and more is gone, the focus is on the last event",
+  "sets": [
+    "role list on events",
+    "aria-busy on more",
+    "data-is on the part",
+    "tabindex=\"-1\" on the event that takes the focus",
+    "role status on said, hidden on its two lines"
+  ],
+  "controlled": "the library sends partchange and does nothing more: the app writes aria-busy, data-is, hidden and the roles, and moves the focus",
+  "front_draws": [
+    "the time told from the words",
+    "a mark for each event, and one with a form of its own for the two kinds, so that they are told with no colour",
+    "the marks at 3:1 against the ground, the words at 4.5:1",
+    "a line from mark to mark, or a space that says that they belong together",
+    "a focus mark with 3:1 on more and on an event",
+    "a hit area of 44 by 44 px or more for more"
+  ],
+  "library_never": [
+    "sorts the events, or writes a time or a word",
+    "loads more by itself when a person scrolls",
+    "makes a node, or takes an event away"
+  ]
+}

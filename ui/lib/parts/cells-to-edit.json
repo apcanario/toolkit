@@ -13,11 +13,11 @@
     "start": "in said: \"Saving\", with hidden",
     "done": "in said: \"Saved\", with hidden",
     "failed": "in said: \"Not saved. What you typed is still in its cell\", with hidden",
-    "error": "one element with popover=\"manual\", for what is wrong: it hangs at the cell",
-    "fields": "one element with hidden: the fields stand in it while no cell is open"
+    "error": "beside the table: one element with popover=\"manual\", for what is wrong: it hangs at the cell",
+    "fields": "beside the table: one element with hidden: the fields stand in it while no cell is open"
   },
   "inside": {
-    "th[data-column]": "a head with the name of its column",
+    "th[data-column]": "a head with the name of its column. The cells have it too when `own-columns` stands round the table",
     "tr[data-row]": "on each row: which one it is",
     "[data-field]": "in fields: one for each column in which a person writes, with the name of the column. In it stands one native input, select or textarea, with no name attribute: it is no field of a form",
     "[data-field] [data-wrong]": "on the input: the words for a value that required, pattern, min or max refuse",

@@ -7,6 +7,12 @@
 - Backlog: copy and paste of many cells, and a way back after a save. Today the app hears `was` and can offer it.
 - Backlog: a table that is sorted by a column that is away says so nowhere.
 - Backlog: a tick or a date in a cell. A native date field opens its own calendar, and that was not tried in a cell.
+
+**Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-25.jpg` and `desktop-25.jpg`, and the merge.
+- Backlog: a small drawing of the way a number went. It belongs to the charts.
+- Backlog: a history with the oldest first, whose button stands on top. What comes there pushes the page down.
+- Backlog: a press with the mouse in Safari gives a button no focus, so no event takes it after "Show earlier". `grouped-list` has the same.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **A small question, and rows that open (2026-12-28, step AR-18.22):** the parts `small-question` and `open-rows`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.22. No version.

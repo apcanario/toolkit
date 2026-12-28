@@ -87,6 +87,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | has ticked some things, and wants to do something with all of them | act-on-many |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
+| asks who changed a record, and when | history |
+| sees at once how things stand: sales, late invoices | large-number |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
 | makes a long list short with several conditions at the same time | facets |
@@ -237,6 +239,11 @@ Ask the question. The first answer is the part at the left.
 | table-bar, act-on-many | Is something ticked? | act-on-many: what one can do with the ticked rows. It can stand in the place that the bar has for it | table-bar: it is for all rows |
 | nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
+| history, thread | Does the hour matter, or the day? | history: each event has its time | thread: a year is a place on a line |
+| history, ladder | Is all of it over? | history | ladder: it shows what is still to come |
+| history, work-table | Does a person read it from top to bottom? | history | work-table: one sorts it and looks for one kind |
+| large-number, record-facts | Does this one count more than the others? | large-number | record-facts: all are of the same weight |
+| large-number, table | Are there six or fewer? | large-number | table: the digits stand under each other |
 | state, tag | Does it say how the thing stands? | state: a sign says good or bad with it | tag: it sorts the thing, or it can be taken away |
 | state, alert | Is one word enough? | state: in a row, or beside a name | alert: what happened, and what to do |
 | right-click, menu | Are there many things, and a mouse? | right-click: round them, and the menu opens at the mouse too | menu: its button alone |

@@ -6,7 +6,7 @@
     { "say": "a year must open in its place, with the others still there", "seen": "docs/plans/i7/cases.md, thread 2: one year opens between the others" }
   ],
   "not_when": [
-    { "say": "all is in one month or one day", "instead": "row", "why": "one year is one disc: there is nothing to compare" },
+    { "say": "all is in one month or one day, and the hour matters", "instead": "history", "why": "one year is one disc: there is nothing to compare. A history has the time of each event" },
     { "say": "what is linked to what is the point", "instead": "sphere", "why": "the thread knows an order and no links" },
     { "say": "a person looks for one thing by its name", "instead": "field", "why": "a closed year does not show what is in it" },
     { "say": "how long a thing went on is the point", "instead": "none", "why": "a thing has one date and no end. A chart with bars does it, and the library has none yet" }
@@ -19,6 +19,6 @@
   ],
   "access": ["a year says how many things it has, the most important one, and if it is open", "a date that is not exact is said as such: about 1987, some time in 2019", "the keyboard stops one time at the years and one time at the days of each open year", "with less motion the years stand still and open at once", "not tested: a person who uses it with a screen reader"],
   "limits": ["5 to 100 years, 20 to 5,000 things", "1 to 150 things in a year are best: all of them come into the page when it opens", "in a box with a height a swipe scrolls the years, and the page only from the first or the last year on. Where a person must get past it fast, give it no height: then the page scrolls and nothing holds a finger", "no hours, no spans of time"],
-  "related": ["sphere", "disclosure", "row"],
+  "related": ["sphere", "disclosure", "row", "history"],
   "status": { "state": "done", "since": "cc1dbce", "reviewed": null }
 }

@@ -2,7 +2,7 @@
 // There is one field for each column, and not one for each cell: it stands beside the table, and the library puts it into the cell that is open and takes it back. It makes no node.
 // The app writes: the listener of partchange sets e.detail.until to the promise of its write. A person types on meanwhile, and what could not be saved stays in its cell and says so.
 // The keys and the role are those of https://www.w3.org/WAI/ARIA/apg/patterns/grid/, read on 2026-12-28. The rule: parts/cells-to-edit.json.
-import { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set } from './core.js';
+import { all, define, give, idOf, isControlled, isSeen, partOf, send, set } from './core.js';
 import { hang } from './hang.js';
 import { say } from './said.js';
 import { beside, nowhere } from './work-table.js';
@@ -14,7 +14,11 @@ const rowsOf = el => [...gridOf(el)?.tBodies ?? []].flatMap(body => [...body.row
 const cellsOf = row => [...row.cells].filter(cell => !cell.hidden);
 /** A cell with a tick, an arrow or the button of its row: that one takes the focus, and the cell of words takes it itself. */
 const isTool = cell => cell.matches('[data-tick], [data-act]'), toolOf = cell => all(cell, WIDGET).find(one => !one.disabled && !one.hidden) ?? null;
-const headOf = (el, cell) => gridOf(el).tHead?.rows[0]?.cells[cell.cellIndex] ?? null, columnOf = (el, cell) => headOf(el, cell)?.dataset.column ?? '';
+const headsOf = el => [...gridOf(el)?.tHead?.rows[0]?.cells ?? []];
+/** The column of a cell: its own word for it, or that of the head over it. With own-columns the rows can stand in another order for a moment, and then only the word is right. */
+const columnOf = (el, cell) => cell.dataset.column ?? headsOf(el)[cell.cellIndex]?.dataset.column ?? '', headOf = (el, cell) => headsOf(el).find(th => th.dataset.column === columnOf(el, cell)) ?? null;
+/** What stands beside the table and is of this part: a field in a row that is open has an error too. */
+const mine = (el, name) => all(el, `[data-el="${name}"]`).find(one => one.parentElement.closest('[data-part]') === el) ?? null;
 const rowOf = cell => cell.parentElement.dataset.row ?? '';
 /** Of each part: its fields by column, also one whose cell the app took away; the cell that the Tab key stops at and its place; the open one; what is being written and what was not saved, each with the last good value. */
 const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(el, { fields: new Map(), stop: null, row: '', column: '', y: 0, x: 0, open: null, busy: new Map(), failed: new Map(), done: false }); return worlds.get(el); };
@@ -22,6 +26,9 @@ const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(
 let holder = null;
 const keyOf = (row, column) => JSON.stringify([row, column]);
 const find = (el, row, column) => { const tr = rowsOf(el).find(tr => tr.dataset.row === row), at = tr && cellsOf(tr).find(cell => columnOf(el, cell) === column); return at ?? null; };
+/** The same, also when it is hidden: a filter that takes a row away does not end what is on its way in it. */
+const seek = (el, row, column) => [...gridOf(el)?.tBodies ?? []].flatMap(body => [...body.rows]).filter(tr => tr.dataset.row === row).flatMap(tr => [...tr.cells]).find(cell => columnOf(el, cell) === column) ?? null;
+const given = new WeakSet(); // the cells that are read only by the library, and not by the app
 const fieldOf = (el, cell) => cell.getAttribute('aria-readonly') === 'true' ? null : worldOf(el).fields.get(columnOf(el, cell)) ?? null;
 const inputOf = field => field.querySelector('input, select, textarea');
 const valueOf = cell => cell.dataset.value ?? cell.textContent.trim();
@@ -57,7 +64,7 @@ const MOVES = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'PageDown', 'P
 
 /** What is wrong hangs at its cell, over the page: the box of the table does not cut it. */
 function complain(el) {
-  const { input, cell } = worldOf(el).open, box = named(el, 'error'), root = el.getRootNode(), words = input.validity.customError ? input.validationMessage : input.dataset.wrong ?? '';
+  const { input, cell } = worldOf(el).open, box = mine(el, 'error'), root = el.getRootNode(), words = input.validity.customError ? input.validationMessage : input.dataset.wrong ?? '';
   set(input, 'aria-invalid', true);
   if (!box || !words) return;
   if (box.textContent !== words) box.textContent = words;
@@ -65,7 +72,7 @@ function complain(el) {
   if (!box.matches(':popover-open')) box.showPopover();
   hang(box, cell, () => box.hidePopover());
 }
-function calm(el, input) { const box = named(el, 'error'); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); if (box?.matches(':popover-open')) box.hidePopover(); }
+function calm(el, input) { const box = mine(el, 'error'); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); if (box?.matches(':popover-open')) box.hidePopover(); }
 
 /** empty: Delete opened it, and nothing is lost before it is saved. A letter that opened it goes into the field after this, over what stands there. */
 function start(el, cell, { empty = false } = {}) {
@@ -78,7 +85,10 @@ function start(el, cell, { empty = false } = {}) {
   const value = valueOf(at), good = w.failed.get(keyOf(row, column));
   w.open = { cell: at, row, column, field, input, was: good ? good.was : value, value };
   input.setCustomValidity(''); input.readOnly = false;
-  input.value = empty ? '' : value;
+  input.value = value;
+  // what the field makes of the value counts, for a list may not have it: who only goes through a cell changes nothing
+  w.open.value = input.value;
+  if (empty) input.value = '';
   const names = [at.parentElement.querySelector(':scope > th'), headOf(el, at)].filter(one => one && one !== at);
   if (!input.hasAttribute('aria-label')) set(input, 'aria-labelledby', names.map(one => idOf(one, root)).join(' '));
   if (w.stop !== at) { if (w.stop) set(w.stop, 'tabindex', -1); w.stop = at; rove(el); }
@@ -93,7 +103,7 @@ function shut(el, focus) {
   w.open = null;
   calm(el, input);
   if (focus && cell.isConnected) { w.stop = cell; rove(el); cell.focus({ preventScroll: true }); }
-  named(el, 'fields')?.append(field);
+  mine(el, 'fields')?.append(field);
 }
 const holds = el => { const w = worldOf(el), at = el.getRootNode().activeElement; return !!at && !!w.open?.cell.contains(at); };
 function cancel(el) {
@@ -104,7 +114,7 @@ function cancel(el) {
 const textOf = (field, input) => input.localName === 'select' ? input.selectedOptions[0]?.textContent.trim() ?? '' : input.value && (field.dataset.text ?? '{value}').replace('{value}', () => input.value);
 /** The one line under the table: is something on its way, or was something not saved? */
 function outcome(el) {
-  const w = worldOf(el), line = named(el, 'outcome'), is = w.busy.size ? 'work' : w.failed.size ? 'failed' : w.done ? 'done' : '';
+  const w = worldOf(el), line = mine(el, 'outcome'), is = w.busy.size ? 'work' : w.failed.size ? 'failed' : w.done ? 'done' : '';
   if (!line) return;
   if (is) set(line, 'data-is', is); else line.removeAttribute('data-is');
   say(line, SHORT);
@@ -136,7 +146,7 @@ function wait(el, row, column, was, until) {
   const done = kept => {
     if (w.busy.get(key) !== turn) return;
     w.busy.delete(key); w.done = kept;
-    find(el, row, column)?.removeAttribute('aria-busy');
+    seek(el, row, column)?.removeAttribute('aria-busy');
     if (!kept) w.failed.set(key, { was });
     if (el.isConnected) draw(el, el.getRootNode());
   };
@@ -152,14 +162,17 @@ function nextField(el, cell, by) {
 function draw(el, root) {
   const w = worldOf(el), grid = gridOf(el);
   if (!grid) return;
-  for (const field of all(el, '[data-field]')) w.fields.set(field.dataset.field, field);
+  for (const field of all(mine(el, 'fields') ?? el, '[data-field]')) w.fields.set(field.dataset.field, field);
   give(grid, 'role', 'grid');
   const heads = [...grid.tHead?.rows[0]?.cells ?? []];
   for (const th of heads) { const on = w.fields.has(th.dataset.column ?? ''); if (th.hasAttribute('data-edits') !== on) th.toggleAttribute('data-edits', on); }
-  const edits = heads.map(th => th.hasAttribute('data-edits')), rows = rowsOf(el);
-  for (const row of rows) for (const cell of row.cells) if (!edits[cell.cellIndex] && !isTool(cell)) give(cell, 'aria-readonly', true);
-  for (const key of [...w.failed.keys()]) { const [row, column] = JSON.parse(key); if (!rows.some(tr => tr.dataset.row === row)) w.failed.delete(key); else { const cell = find(el, row, column); if (cell) set(cell, 'aria-invalid', true); } }
-  for (const key of w.busy.keys()) { const cell = find(el, ...JSON.parse(key)); if (cell) set(cell, 'aria-busy', true); }
+  const names = heads.map(th => th.dataset.column ?? '');
+  for (const row of rowsOf(el)) for (const cell of row.cells) {
+    if (isTool(cell)) continue;
+    if (!w.fields.has(cell.dataset.column ?? names[cell.cellIndex] ?? '')) { if (!cell.hasAttribute('aria-readonly')) { given.add(cell); set(cell, 'aria-readonly', true); } } else if (given.delete(cell)) cell.removeAttribute('aria-readonly');
+  }
+  for (const key of [...w.failed.keys()]) { const cell = seek(el, ...JSON.parse(key)); if (cell) set(cell, 'aria-invalid', true); else w.failed.delete(key); }
+  for (const key of w.busy.keys()) { const cell = seek(el, ...JSON.parse(key)); if (cell) set(cell, 'aria-busy', true); }
   outcome(el);
   if (w.open && !w.open.cell.isConnected) {
     // the app drew the row again while a person types in it: the field goes on in the new cell, with what was typed
@@ -199,7 +212,7 @@ define(PART, {
       setTimeout(() => { if (el.isConnected && worldOf(el).open === mark && !holds(el)) save(el, false); });
     },
     // the focus stays in the field: a press beside it, in the same cell or on what is wrong, does not leave it
-    mousedown(e) { const el = partOf(e, PART), open = el && worldOf(el).open; if (open && e.target !== open.input && !open.input.contains(e.target) && (open.cell.contains(e.target) || e.target === named(el, 'error'))) e.preventDefault(); },
+    mousedown(e) { const el = partOf(e, PART), open = el && worldOf(el).open; if (open && e.target !== open.input && !open.input.contains(e.target) && (open.cell.contains(e.target) || e.target === mine(el, 'error'))) e.preventDefault(); },
     click(e, root) {
       const el = partOf(e, PART), cell = el && !e.defaultPrevented && cellOf(el, e.target), open = el && worldOf(el).open;
       if (!cell || isTool(cell) || cell === open?.cell || e.target.closest(`${WIDGET}, label`)) return;
@@ -220,8 +233,9 @@ define(PART, {
       if (open.input.hasAttribute('aria-invalid') && open.input.validity.valid) calm(el, open.input);
     },
     keydown(e) {
-      const el = partOf(e, PART), cell = el && !e.defaultPrevented && !e.isComposing && cellOf(el, e.target), { key } = e, ctrl = e.ctrlKey || e.metaKey;
-      if (!cell || e.altKey) return;
+      const el = partOf(e, PART), cell = el && !e.defaultPrevented && !e.isComposing && cellOf(el, e.target), { key } = e, graph = key.length === 1 && e.getModifierState('AltGraph'), ctrl = (e.ctrlKey || e.metaKey) && !graph;
+      // AltGr is Ctrl and Alt on Windows, and it types a letter. 229: the key ends a word of an input method, and Safari does not say so in isComposing
+      if (!cell || e.altKey && !graph || e.keyCode === 229) return;
       const { open } = worldOf(el);
       if (open && open.field.contains(e.target)) {
         if (ctrl || key !== 'Enter' && key !== 'Tab' && key !== 'F2') return;

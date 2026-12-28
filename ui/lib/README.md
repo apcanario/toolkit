@@ -68,6 +68,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | own-columns | round `work-table`: a person makes a column wider, moves it, or takes it away, in one box with a line for each, or with a bar at the end of a head (`own-columns.css`: its layout) | `hidden`, `data-wide` and the order of the heads |
 | cells-to-edit | round `work-table`: one types in the cells as in a sheet; the arrows go from cell to cell, one field for each column, a write that takes time or fails (`cells-to-edit.css`: its layout) | `aria-readonly`, `aria-busy` and `aria-invalid` on the cells, `data-is` |
 | two-panes | two panes and a bar between them that goes by finger, mouse and key, and closes the first one; with no room they stand under each other (`two-panes.css`: its layout) | `aria-valuenow` on the bar, `--at`, `data-folded`, `data-under` |
+| large-number | no code: a number with its name and how it changed; the numbers of a line stand at one height (`large-number.css`: its layout) | - |
+| history | the button for more: busy until the app has them, a word when they do not come, and the focus on the first one that came (`history.css`: its layout) | `aria-busy` on the button, `data-is`, `hidden` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

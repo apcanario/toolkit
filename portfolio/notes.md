@@ -593,9 +593,16 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.23: own columns, and cells to edit
 - **Changed:** `own-columns`, one box in which a person sets the width, the place and the presence of each column; and `cells-to-edit`, a table in which one types as in a sheet. Drawn in rcl alone.
 - **Decision:** all that a drag does, one press in the box does too. Lost: a menu in each head, which on a phone shows two columns at a time. The table to edit is a grid, with one stop and the arrows; the table to read stays a table. Lost: one part for both, which would give each reader the keys of a sheet. A write is waited for in its cell, so a person goes on typing. Lost: the field that waits, as in `edit-in-place`.
-- **Numbers:** 99 planted faults in the code (`docs/plans/ar-18/faults-23.mjs`) and 12 in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** a width of 160 px was 176, for the padding came on top; and a column that got wider took its room from its neighbours. The tests found both. The field was at least 12 letters wide at first and lay over the cell beside it: the check of the look found it when a sign in the head was taken away.
+- **Numbers:** 111 planted faults in the code (`docs/plans/ar-18/faults-23.mjs`) and 12 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** a width of 160 px was 176, for the padding came on top; and a column that got wider took its room from its neighbours. The tests found both. The field was at least 12 letters wide at first and lay over the cell beside it: the check of the look found it when a sign in the head was taken away. A fresh reviewer found ten faults that the tests had not. The worst: with both parts on one table, a value went into the column beside it when the app drew the rows again, for a cell was known by its place and not by its name.
 - **Picture:** `docs/plans/ar-18/phone-23.jpg`, `docs/plans/ar-18/desktop-23.jpg`
+
+### AR-18.25: large number, and history
+- **Changed:** `large-number`, one number that matters with its name and how it changed; and `history`, who did what and when. Drawn in rcl alone.
+- **Decision:** the app says if a change is bad, and the sign for it has another form and the one red. Lost: red for down and green for up, for three more late invoices are up. In the history the focus goes to the first event that a press brought. Lost: it stays on the button, which then stands under all that is new.
+- **Numbers:** 40 planted faults in the code and the layout (`docs/plans/ar-18/faults-25.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** four of the first planted faults were missed. Two tests were too weak, one had words that were too short to show the fault, and one fault showed a guard in the code that did nothing, so it went out. A first repair let the last row take all that very long words need; the front check then showed those words cut in a narrow place, so it went out again, and the guide says how long they may be. Two of the first pictures showed the wrong part of the page, for the press had scrolled it. A fresh reviewer found that a number that stands alone in a grid of the page was pulled apart over three of its rows; it has a test now.
+- **Picture:** `docs/plans/ar-18/phone-25.jpg`, `docs/plans/ar-18/desktop-25.jpg`
 
 ### AR-18.22: a small question, and rows that open
 - **Changed:** `small-question`, a box beside the button that was pressed, which asks before a thing goes; and `open-rows`, an arrow in a row of the work table that shows more below it. Drawn in rcl alone.

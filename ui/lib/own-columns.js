@@ -1,7 +1,7 @@
 // Own columns: a frame round `work-table`. A person makes a column wider, moves it, or takes it away, for this table and this person.
 // One box has a line for each column: a tick, narrower and wider, earlier and later. A bar at the end of a head does the width by drag too. All of it works by key and by one press.
 // The heads are the truth: their order, `hidden` and data-wide; the cells follow by data-column. The library makes no node, it puts the cells that are there in another order. The rule: parts/own-columns.json.
-import { all, define, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { all, define, isControlled, isOff, partOf, send, set } from './core.js';
 import './popover.js';
 import { beside } from './work-table.js';
 
@@ -11,7 +11,9 @@ const put = (one, name, on) => { if (one.hasAttribute(name) !== on) one.toggleAt
 const gridOf = el => beside(el, '[data-el="grid"]');
 const headsOf = el => [...gridOf(el)?.tHead?.rows[0]?.cells ?? []].filter(th => th.dataset.column);
 const headOf = (el, column) => headsOf(el).find(th => th.dataset.column === column);
-const linesOf = el => all(el, LINE), lineOf = (el, column) => linesOf(el).find(line => line.dataset.line === column);
+/** What stands in the box, and not something of the same name in the table or before it: a wait has a line that is said, and a field with a list has a list. */
+const boxOf = el => all(el, '[data-el="box"]').find(one => one.parentElement.closest('[data-part]') === el), inBox = (el, name) => boxOf(el)?.querySelector(`[data-el="${name}"]`);
+const linesOf = el => all(boxOf(el) ?? el, LINE), lineOf = (el, column) => linesOf(el).find(line => line.dataset.line === column);
 const stays = th => th.hasAttribute('data-stays'), wideOf = th => Number(th.dataset.wide) || null;
 const widthOf = th => Math.round(th.getBoundingClientRect().width);
 /** How the columns stand now, in their order: this is what an app keeps for the next visit. */
@@ -61,7 +63,7 @@ function draw(el) {
   lines(el, w, heads);
 }
 function lines(el, w, heads) {
-  const list = named(el, 'list');
+  const list = inBox(el, 'list');
   if (!list) return;
   const lines = inOrder(linesOf(el), 'line', heads.map(th => th.dataset.column)), free = heads.filter(th => !stays(th));
   arrange(list, lines);
@@ -74,7 +76,7 @@ function lines(el, w, heads) {
     for (const button of all(line, 'button')) if (button.value in off) set(button, 'aria-disabled', off[button.value]);
     for (const one of all(line, 'button, input')) set(one, 'tabindex', line === w.stop ? 0 : -1);
   }
-  const reset = named(el, 'reset');
+  const reset = inBox(el, 'reset');
   if (reset) set(reset, 'aria-disabled', JSON.stringify(columnsOf(el)) === JSON.stringify(w.first));
 }
 
@@ -112,25 +114,36 @@ function change(el, columns, detail) {
 }
 const but = (el, column, how) => columnsOf(el).map(one => one.column === column ? { ...one, ...how } : one);
 function tell(el, column, name, values) {
-  const said = named(el, 'said'), words = said?.dataset[name], line = lineOf(el, column);
+  const said = inBox(el, 'said'), words = said?.dataset[name], line = lineOf(el, column);
   if (!words) return;
   const name_ = (line?.querySelector('label') ?? headOf(el, column)).textContent.trim(), text = words.replace(/\{(\w+)\}/g, (all, key) => ({ name: name_, ...values })[key] ?? all);
   if (said.textContent !== text) said.textContent = text;
 }
-/** Make it so wide, and look what the browser made of it: a head and a number are never cut, and a name takes no more than half of the box. */
-function resize(el, column, wide) {
-  const th = headOf(el, column), w = worldOf(el), before = widthOf(th), was = w.last;
+/** How wide it is now. A table with no rows is hidden: then what was asked for counts. */
+const nowOf = th => widthOf(th) || wideOf(th) || 0;
+/** What the browser makes of a width: a head and a number are never cut, and a name takes no more than half of the box. It is tried and taken back in one go, so the app hears a width that is there. */
+function tryOut(el, column, wide) {
+  if (!widthOf(headOf(el, column))) return wide;
+  const was = columnsOf(el);
+  write(el, but(el, column, { wide }));
+  const got = widthOf(headOf(el, column));
+  write(el, was);
+  return Math.abs(got - wide) > 1 ? got : wide;
+}
+function resize(el, column, asked) {
+  const before = nowOf(headOf(el, column)), w = worldOf(el), was = w.last, { least, most } = w;
+  if (!before) return;
   w.last = column;
+  const wide = isControlled(el) ? asked : tryOut(el, column, asked);
+  if (asked < before) { most.delete(column); if (wide > asked) least.set(column, wide); } else { least.delete(column); if (wide < asked) most.set(column, wide); }
+  // it stands at its end already
+  if (wide === wideOf(headOf(el, column)) && wide !== asked) return draw(el);
   const now = change(el, but(el, column, { wide }), { column, wide });
-  if (!now) { w.last = was; return; }
-  const got = widthOf(headOf(now, column)), { least, most } = worldOf(now);
-  if (wide < before) { most.delete(column); if (got > wide + 1) least.set(column, got); } else { least.delete(column); if (got < wide - 1) most.set(column, got); }
-  if (Math.abs(got - wide) > 1) write(now, but(now, column, { wide: got }));
-  tell(now, column, 'sized', { wide: got });
+  if (now) tell(now, column, 'sized', { wide }); else w.last = was;
 }
 const ACTS = {
-  narrower: (el, column) => { resize(el, column, Math.max(LEAST, widthOf(headOf(el, column)) - STEP)); },
-  wider: (el, column) => { resize(el, column, Math.min(MOST, widthOf(headOf(el, column)) + STEP)); },
+  narrower: (el, column) => { resize(el, column, Math.max(LEAST, nowOf(headOf(el, column)) - STEP)); },
+  wider: (el, column) => { resize(el, column, Math.min(MOST, nowOf(headOf(el, column)) + STEP)); },
   earlier: (el, column) => { step(el, column, -1); },
   later: (el, column) => { step(el, column, 1); },
 };
@@ -148,7 +161,9 @@ function end(keep) {
   drag = null;
   el.removeAttribute('data-drags');
   if (bar.hasPointerCapture?.(id)) bar.releasePointerCapture(id);
-  if (!moved || !el.isConnected) return;
+  if (!el.isConnected) return;
+  // rows that came while the bar was held have no order yet
+  if (!moved) { if (!isControlled(el)) draw(el); return; }
   if (!isControlled(el)) { worldOf(el).last = last; write(el, was); }
   if (keep) resize(el, column, wide);
 }
@@ -161,7 +176,7 @@ define(PART, {
     click(e) {
       const el = partOf(e, PART), button = el && !e.defaultPrevented && e.target.closest('button');
       if (!button || isOff(button)) return;
-      if (button.dataset.el === 'reset') { const w = worldOf(el); w.last = ''; w.least.clear(); w.most.clear(); change(el, clean(el, w.first), { reset: true }); return; }
+      if (button === inBox(el, 'reset')) { const w = worldOf(el); w.last = ''; w.least.clear(); w.most.clear(); change(el, clean(el, w.first), { reset: true }); return; }
       const line = button.closest(LINE);
       if (line && Object.hasOwn(ACTS, button.value)) ACTS[button.value](el, line.dataset.line);
     },
