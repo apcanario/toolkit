@@ -41,6 +41,6 @@
     "no way back of its own",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "edit-list", "combobox"],
+  "related": ["choice", "edit-list", "combobox", "table-bar"],
   "status": { "state": "progress", "since": "10cf5060", "reviewed": null }
 }

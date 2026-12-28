@@ -36,6 +36,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["field", "select", "row"],
+  "related": ["field", "select", "row", "table-bar"],
   "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }
