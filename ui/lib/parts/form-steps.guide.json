@@ -44,6 +44,7 @@
     "a line in the list of errors for each field of each step",
     "a listener for submit: it comes one time, after the last step",
     "a listener for the change of step, when your server must look at the answers first, or when you keep a draft",
+    "an id on the part, when it is drawn again in your listener: else the focus is lost",
     "a last step in which one reads what one is about to send, when the step cannot be taken back"
   ],
   "words": [

@@ -3,7 +3,7 @@
   "group": "inputs",
   "source": "The line \"Form in steps (wizard)\" of docs/plans/ar-17/README.md, and the page on multi-page forms of the W3C. No app has it yet",
   "elements": {
-    "form-steps": "a div round the steps and the form. It is the part",
+    "form-steps": "a div round the steps and the form. It is the part. With an id when the app draws it again in its listener: by that the library finds the new one and brings the focus to its step",
     "steps": "a native nav with a name (aria-label), a child of the part, before the form",
     "open": "optional: a native button with popovertarget=\"<id>\" of the fold, and data-away in the markup. It says where one is when the steps have no room: \"Step 2 of 4: Delivery\", from its data-text",
     "fold": "an ol with an id: the steps in their order",

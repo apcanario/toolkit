@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.20: head of a page, and form in steps (no version)
-AR-18.20 · 2026-12-28 · 04:38 to TIME
+AR-18.20 · 2026-12-28 · 04:38 to 05:19 UTC · 41 min
 - **`page-head`:** the way back up, the name of the page as its h1, the part `state` beside it, one line under it, and the actions. Where the actions have no room beside each other, all but the first go behind one button. Each action stands in the page one time, so the app has one listener. An app that changes its pages itself brings the focus to the name.
 - **`form-steps`:** round the part `form`. It shows one step at a time, and a line over it says which ones are done, where one is and what is to come. To go on, the answers of the step must be right; to go back asks nothing and loses nothing. The app hears one `submit`, after the last step, with all answers.
 - **A wrong answer in an earlier step** brings that step, with the list of errors, also when the server said no after the last one. A line of the list leads into its field in each step.
