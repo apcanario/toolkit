@@ -1,0 +1,32 @@
+{%- import 'template/privacy.jinja' as words -%}
+{%- set file = 'www/privacy.html' if kind == 'page' else 'src/privacy.html' -%}
+// The page about privacy has the approved words, and nothing in it is left to fill in. tests/page.spec.mjs looks at the link to it and at the mark.
+// Red after a change of a sentence? The sentence is a promise: it changes only with the yes of the person who gives it, here and in the page.
+// A test cannot know if a sentence is true. Before the app is published a person checks each one (README.md).
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+{% if kind == 'page' %}import test from 'node:test';{% else %}import { test } from 'vitest';{% endif %}
+
+const page = readFileSync(new URL('../{{ file }}', import.meta.url), 'utf8').replace(/<!--[^]*?-->/g, '');
+const words = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const parts = [...page.matchAll(/<h2>(.*?)<\/h2>([^]*?)(?=<h2>|<\/main>)/g)].map(m => ({ name: words(m[1]), html: m[2], text: words(m[2]) }));
+const part = name => parts.find(p => p.name === name) ?? { html: '', text: '' };
+
+const APPROVED = {
+  'What I collect': "{{ words.app_collect }}",
+  'Changes': "{{ words.changes }}",
+  'Copyright': "{{ words.rights }}",
+};
+
+test('{{ file }} has the approved words, in their order', () => {
+  for (const [name, text] of Object.entries(APPROVED)) assert.equal(part(name).text, text, name);
+  const order = ['What I collect', 'What stays on your phone', 'Changes', 'Copyright', 'Contact'];
+  assert.deepEqual(parts.map(p => p.name).filter(n => order.includes(n)), order);
+});
+
+test('nothing in {{ file }} is left to fill in', () => {
+  assert.deepEqual(page.match(/TO FILL IN[^<]*/g) ?? [], []);
+  assert.match(words(page.match(/<p[^>]* id="date">([^]*?)<\/p>/)?.[1] ?? ''), /\b20\d\d\b/, 'the date of the text');
+  assert.match(part('What stays on your phone').text, /\w/, 'what the app keeps on the phone');
+  assert.match(part('Contact').html, /<a [^>]*href="[^"]+"[^>]*>\s*\w/, 'a link to write to');
+});

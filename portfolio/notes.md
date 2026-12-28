@@ -600,3 +600,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the look that the two are tints of is a copy with the same four parts. Lost: the starter of the repo, for it brings all its parts to each comparison; and a higher limit, for the time would have come again.
 - **Numbers:** 57 s to more than 120 s on GitHub before (49 runs of 27 December 2026), 13.9 s after, on a slow runner (run 52192192420). Here 30 s and 4 s. With three more parts drawn by the starter: 4 s still.
 - **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.
+
+### PV-12: a new product begins with its page about privacy
+- **Changed:** no part of the library. The template gives a page, an app and a site the page about privacy, the link to it and the mark in each head.
+- **Decision:** the words stand one time in `template/privacy.jinja`, for the page and for the test of the product, and a second time in `template/test_template.py`, so that a change of the first is red. The check of a new product is red until a person has given the date, the contact and what stays on the phone. Lost: questions of `copier` for these, for an answer would stand in `.copier-answers.yml`; and a file at the root of an app, for the list of its gate does not name it.
+- **Numbers:** ten looks and the plain style, an app and a site, light and dark, five widths: green, but for the first page of an app in esc, which is red on `main` too (`docs/NEXT.md`, PV-12).
+- **Went wrong:** the link home had the class `way`, a name that the look rcl uses for a drawn line: the link was struck through and stood on two lines. All checks were green; a picture showed it. Five looks had lines of 82 or 83 letters where 80 is the limit.
+- **Picture:** `docs/plans/pv-12/phone.jpg`, `docs/plans/pv-12/desktop.jpg`

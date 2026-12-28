@@ -21,6 +21,21 @@ ENGINE = FILES / "{% if kind == 'engine' %}.{% endif %}"
 OLD = "{% if kind in ['page', 'app'] %}"                # a file that only a page and an app get
 PRIVATE = re.compile(rb"personal-assistant|session_\w{8}|\b(opus|sonnet|haiku)\b", re.I)       # no product starts with one of these
 
+MARK = '<meta name="tdm-reservation" content="1">'
+# The approved words of the page about privacy, letter by letter. They stand here a second time on purpose: a change of template/privacy.jinja is red.
+CHANGES = "That promise does not change. If another part of this page changes, the new text comes to this address with a new date."
+RIGHTS = ("All rights reserved. You may not use my work, or any part of it, to train, test or improve AI or machine learning models, and you may not mine it "
+          "for text and data. This reserves my rights under Article 4(3) of Directive (EU) 2019/790. Parts that come with their own licence keep it.")
+APP_WORDS = {
+    "What I collect": "I will never gather your data. I will never use this app, or anything that you make with it, to train AI or large language models. "
+                      "This holds for everything that I publish.",
+    "Changes": CHANGES, "Copyright": RIGHTS}
+SITE_WORDS = {
+    "What I collect": "Nothing. There is no account, and no ads, analytics or tracking. I will never gather your data. I will never use this site, or anything "
+                      "that you do on it, to train AI or large language models. This holds for everything that I publish.",
+    "What the host sees": "The site is on GitHub. Like any host, GitHub gets the address of your connection when you open a page. I don't get it.",
+    "Changes": CHANGES, "Copyright": RIGHTS}
+
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -292,7 +307,49 @@ class Scratch(unittest.TestCase):
         cls.commit_template("first")
         cls.repo = cls.top / "scratch"
         cls.copy(cls.repo, *(w for a in cls.answers for w in ("-d", a)))
+        cls.fill()
         cls.commit("first")
+
+    # The places of the page about privacy that a person fills in: {the start of the text that stands there: an invented answer}.
+    privacy = "www/privacy.html"
+    places = {"TO FILL IN: the date": "31 January 2027", "TO FILL IN: what the app": "The level that you set.",
+              "TO FILL IN: where a person": '<a href="mailto:test@example.invalid">test@example.invalid</a>'}
+
+    @classmethod
+    def fill(cls):
+        file = cls.repo / cls.privacy
+        cls.empty = file.read_text(encoding="utf-8")
+        text = cls.empty
+        for start, answer in cls.places.items():
+            text, n = re.subn(re.escape(start) + r"""[^<"']*""", lambda m: answer, text)
+            if n != 1:
+                raise AssertionError(f"{cls.privacy}: {n} times: {start}")
+        file.write_text(text, encoding="utf-8")
+
+    def the_promise(self, words, built, step):
+        """The built page has the approved words, and the gate is red when one of them, a place to fill in, the link or the mark is missing."""
+        import html
+        parts = re.findall(r"(?s)<h2>(.*?)</h2>\s*<p[^>]*>(.*?)</p>", self.read(built))
+        self.assertEqual({n: html.unescape(p) for n, p in parts if n in words}, words)
+        names = [n for n, _ in parts]
+        self.assertEqual([n for n in names if n in words], list(words))
+        self.assertEqual(names[-3:], ["Changes", "Copyright", "Contact"])
+        for name in ("README.md", "docs/NEXT.md"):
+            for word in (f"`{self.privacy}`", "Before this is published, a person checks", "accounts, analytics, crash reports, what a server sees"):
+                self.assertIn(word, self.read(name), name)
+        for start, answer in self.places.items():                       # each place alone
+            left = re.search(re.escape(start) + r"""[^<"']*""", self.empty)[0]
+            with self.subTest(start):
+                self.fault(self.privacy, lambda b: b.replace(answer.encode(), left.encode()), "unit", start)
+            with self.subTest(f"nothing in the place of: {start}"):
+                self.fault(self.privacy, lambda b: b.replace(answer.encode(), b""), "unit", '"passed": false')
+        for name, text in words.items():                                # one full stop less
+            with self.subTest(name):
+                self.fault(self.privacy, lambda b: b.replace(text.encode(), text[:-1].encode()), "unit", name)
+        for file in self.marked:
+            with self.subTest(f"the mark of {file}"):
+                self.fault(file, lambda b: b.replace(MARK.encode(), b""), step, "the mark in the head")
+        self.fault(self.marked[0], lambda b: re.sub(rb"<footer.*?</footer>", b"", b), step, "a link to privacy")
 
     @classmethod
     def sh(cls, cwd, *args, ok=True):
@@ -377,13 +434,14 @@ class Scratch(unittest.TestCase):
 class Product(Scratch):
     """One page. The tests run in the order of their names."""
     answers = ("name=scratch", "title=Scratch Product", "description=A scratch product.")
+    marked = ("www/index.html", "www/privacy.html")
 
     def test_1_the_first_commit_passes_the_gate_and_the_tests(self):
         self.assertEqual(self.whole(), [])
         tree = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
         out = self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", tree)
         self.assertIn("verify: OK", out)
-        self.assertIn("2 passed", self.sh(self.repo, "npm", "run", "page"))
+        self.assertIn("5 passed", self.sh(self.repo, "npm", "run", "page"))
         self.assertIn("kind: page", self.read(".copier-answers.yml"))
         for name in ("src", "public", "lib", "index.html", "vite.config.ts", "tsconfig.json", "tools/taken.mjs", ".gitattributes"):
             self.assertFalse((self.repo / name).exists(), name)       # what only an app has
@@ -399,6 +457,9 @@ class Product(Scratch):
         for theme in ("light", "dark"):
             self.assertTrue((self.repo / f".media/first-look-{theme}.png").is_file(), theme)
         self.assertNotIn("assets", self.sh(self.repo, "git", "check-ignore", "-v", "www/assets/logo.svg", ok=False))
+
+    def test_1a_the_page_about_privacy_is_there_and_a_fault_in_it_is_red(self):
+        self.the_promise(APP_WORDS, "dist/privacy.html", "page")
 
     def test_1b_the_release_path_is_in_the_product_and_in_its_gate(self):
         for name, src in load("release", ROOT / "release" / "release.py").FILES.items():
@@ -491,6 +552,8 @@ class App(Scratch):
     """One app with each engine, a look and Android. The tests run in the order of their names."""
     engines = ("clock", "file-out", "haptics", "pitch", "random", "sound-start", "stage", "storage", "wake-lock")
     answers = ("kind=app", "name=scratch", "title=Scratch App", f"engines=[{', '.join(engines)}]", "look=rcl", "targets=[web, android]")
+    privacy = "src/privacy.html"
+    marked = ("index.html", "src/privacy.html")
 
     def test_1_the_first_commit_passes_the_gate(self):
         self.assertEqual(self.whole(), ["engines/lock.json", "lib/lock.json", "look/lock.json"])
@@ -513,6 +576,17 @@ class App(Scratch):
         self.sh(self.repo, "git", "checkout", "package.json")
         built = {"./" + p.relative_to(self.repo / "dist").as_posix() for p in (self.repo / "dist").rglob("*") if p.is_file()}
         self.assertEqual({*kept, "./sw.js"}, {*built, "./"})
+
+    def test_1a_the_page_about_privacy_is_there_and_a_fault_in_it_is_red(self):
+        self.the_promise(APP_WORDS, "dist/privacy.html", "page")
+        self.assertFalse((self.repo / "dist" / "src").exists())
+        (self.repo / "src/privacy.html").rename(self.repo / "kept.html")       # an app from before this page: an update brings vite.config.ts
+        try:
+            self.sh(self.repo, "npm", "run", "build")
+            self.assertTrue((self.repo / "dist/index.html").is_file())
+            self.assertFalse((self.repo / "dist/privacy.html").exists())
+        finally:
+            (self.repo / "kept.html").rename(self.repo / "src/privacy.html")
 
     def test_2_the_first_script_has_no_type_error_with_any_engines(self):
         import itertools
@@ -578,6 +652,9 @@ class App(Scratch):
 class Site(Scratch):
     """One site of many pages, with a look. The tests run in the order of their names."""
     answers = ("kind=site", "name=scratch", "title=Scratch Site", "look=esc")
+    privacy = "src/draw.py"
+    places = {k: v for k, v in Scratch.places.items() if "the app" not in k}
+    marked = ("src/draw.py", "tools/build.py")
 
     @classmethod
     def setUpClass(cls):
@@ -612,6 +689,9 @@ class Site(Scratch):
         kept = json.loads(re.search(r"const FILES = (\[.*?\]);", self.read("dist/sw.js"))[1])
         self.assertFalse([k for k in kept if "first-steps" in k or "builds" in k])          # a module is kept when it is opened
         self.assertIn("./look/fonts/inter-latin-400-normal.woff2", kept)
+
+    def test_1a_the_page_about_privacy_is_there_and_a_fault_in_it_is_red(self):
+        self.the_promise(SITE_WORDS, "dist/privacy/index.html", "unit")
 
     def test_2_the_gate_finds_each_fault(self):
         page = "modules/first-steps/write-a-page.md"
@@ -699,6 +779,7 @@ class Site(Scratch):
 class Engine(Scratch):
     """One engine with no screen. The tests run in the order of their names."""
     answers = ("kind=engine", "name=bar-maker", "title=Bar Maker", 'description=Draws "bars".')
+    fill = classmethod(lambda cls: None)                       # no screen, no page
 
     def test_1_the_first_commit_passes_the_gate(self):
         self.assertEqual(self.whole(), [])

@@ -1,5 +1,13 @@
 # Next
 
+**A new product begins with its page about privacy (2026-12-28, step PV-12):** in the template, for a page, an app and a site. How: `template/README.md`, "From go to a green repo", point 9. The words: `template/privacy.jinja`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/pv-12/phone.jpg` and `desktop.jpg`, and the merge.
+- **Waits for Pedro:** an app that is on the web has a host, and the host gets the address of the connection. The approved words of an app have no sentence about that; those of a site have one. The start of a product says it to the person who checks.
+- **A page of plain HTML** (`kind=page`) has the words of an app, for it is installed and can be an Android app.
+- Backlog: an older product gets no page by an update. Each one needs a row of its own.
+- Backlog, older than this step: a new app with `look=esc` is red on its first page. The rule `clipped` finds the words of the button, the slider and the disclosure outside their tile (`/`, light and dark). The same on `main` without this step.
+- Not seen: a real phone, the page inside an Android app.
+
 **A bar over a table, and the facts of a record (2026-12-27, step AR-18.11):** the parts `table-bar` and `record-facts`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.11. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-11.jpg` and `desktop-11.jpg`, and the merge, after AR-18.7 and AR-18.10.
 - **The ticked rows in the bar:** `act-on-many` can stand in `instead` of `table-bar`, with both in `pick-rows`. The app takes `hidden` away when its number is above 0. Tested with both parts, and nothing moves. As AR-18.10 has it, the line stands under the table and is always there: both ways are right.

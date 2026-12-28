@@ -1,4 +1,4 @@
-"""Draws the pages: the only file with HTML in it. Yours. tools/build.py calls pages() and BLOCKS; what it gives you is described there (Site, Module, Page).
+{% import 'template/privacy.jinja' as words %}"""Draws the pages: the only file with HTML in it. Yours. tools/build.py calls pages() and BLOCKS; what it gives you is described there (Site, Module, Page).
 
 `to(address)` is the way from the page that is drawn to another address: to("site.css"), to(module.address), to(page.address), to("") for the home.
 Never write an address with / at its start: the site can stand in a folder.
@@ -8,7 +8,7 @@ from html import escape
 
 def pages(site):
     """Each page of the site: {address: a function that gets `to` and gives the HTML}. Add your own here, as out["about/"] = ..."""
-    out = {"": lambda to: home(site, to), "offline/": lambda to: offline(site, to)}
+    out = {"": lambda to: home(site, to), "offline/": lambda to: offline(site, to), "privacy/": lambda to: privacy(site, to)}
     for m in site.modules:
         out[m.address] = lambda to, m=m: module(site, m, to)
         for i, p in enumerate(m.pages):
@@ -25,6 +25,7 @@ def shell(site, to, title, line, main, trail=None):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="tdm-reservation" content="1">
   <title>{escape(name)}</title>
   <meta name="description" content="{escape(line)}">
   <link rel="manifest" href="{to("manifest.webmanifest")}">
@@ -46,6 +47,7 @@ def shell(site, to, title, line, main, trail=None):
   <main>
 {main}
   </main>
+  <footer class="page-foot"><a href="{to("privacy/")}">Privacy</a></footer>
 </body>
 </html>
 """
@@ -97,6 +99,24 @@ def page(site, m, i, to):
 def offline(site, to):
     words = "This page is not on your device yet. Open it one time with a network, and it stays."
     return shell(site, to, "No network", words, head("No network", words) + rows(site.modules, to))
+
+
+# The page about privacy. The words of "What I collect", "What the host sees", "Changes" and "Copyright" are approved: no change without a yes.
+# Fill in the date and the contact here. `npm test` is red until both are there.
+DATE = "TO FILL IN: the date of this text, as 31 January 2027"
+CONTACT = 'TO FILL IN: where a person can write, as a link'
+PRIVACY = (
+    ("What I collect", "{{ words.site_collect }}"),
+    ("What the host sees", "{{ words.site_host }}"),
+    ("Changes", "{{ words.changes }}"),
+    ("Copyright", "{{ words.rights }}"),
+)
+
+
+def privacy(site, to):
+    parts = "".join(f"<h2>{name}</h2>\n<p>{text}</p>\n" for name, text in PRIVACY)
+    main = f'<h1>Privacy</h1>\n<p class="page-line" id="date">{DATE}</p>\n<article>\n{parts}<h2>Contact</h2>\n<p id="contact">{CONTACT}</p>\n</article>'
+    return shell(site, to, "Privacy", "", main)
 
 
 # ---------- the blocks of a page in JSON: {"<name>": value} in its `body`. Add your own: a function that

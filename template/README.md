@@ -3,13 +3,14 @@
 A new product, complete from the first commit. A `copier` template (`copier.yml` at the root of the toolkit, files in `template/files/`). Needs Python 3.11+, git, Node 22, npm. Built in step P2.
 
 ## From go to a green repo
-For a public repo that a person made and that is empty. An agent can do all of it, apart from the last step. About 30 seconds of machine time up to `verify.sh`. A browser for the page test, first, one time for each machine: point 3.
+For a public repo that a person made and that is empty. An agent can do all of it, apart from the last step and what a person must say for the page about privacy (point 9). About 30 seconds of machine time up to `verify.sh`. A browser for the page test, first, one time for each machine: point 3.
 ```
 git clone https://github.com/<owner>/<name> && cd <name>
 git commit --allow-empty -m "Start" && git push -u origin main      # only when the repo has no commit: a pull request needs a main
 git switch -c start
 uvx --from copier==9.19.1 copier copy --defaults --vcs-ref main -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" -d kind=<page, app, site or engine> gh:apcanario/toolkit .
 npm ci                                                              # not for an engine
+                                                                    # fill in the page about privacy: here (point 9), not for an engine
                                                                     # your own slices: here (point 5)
 npx cap add android                                                 # only with the target android
 git add -A && git commit -m "First commit"
@@ -24,8 +25,13 @@ git push -u origin start                                            # then open 
 4. **`verify.sh` compares with `main`**, so that empty first commit is why it looks at each file. `not run here: gitleaks, actionlint, zizmor` in its last line is no fault: GitHub runs them. To have them here: `sh scripts/guard/tools.sh`.
 5. **You bring your own slices?** Say `-d own_slices=true`: the board then has no item "plan the slices" and no example slice. Before the first commit, put a file for each slice in `backlog/`, with `python3 .agent/board.py add "<title>" --size S --done-when "<line>"`, then `board.py view` and `board.py check`, and write the first one in `docs/NEXT.md`. Without it: fill `04-slice-1`, or delete it when your own slices are there.
 6. **Not on GitHub yet?** `mkdir <name> && cd <name> && git init -b main` in the place of the first line, and no `git push`.
-7. **After the merge, the owner, one time:** `sh guard/ruleset.sh --apply <name>` from a clone of the toolkit makes `gate` and `guard` required (`guard/README.md`, step 6). Pages: Settings, Pages, Source: GitHub Actions.
+7. **After the merge, the owner, one time:** `sh guard/ruleset.sh --apply <name>` from a clone of the toolkit makes `gate` and `guard` required (`guard/README.md`, step 6). Pages: Settings, Pages, Source: GitHub Actions, and only after the check of point 9.
 8. **The first change** comes after that merge, on a new branch from `main`, with a line in `docs/CHANGELOG.md` under `[Unreleased]`: the check is red without it when source changed. While you work: `python3 .agent/gate.py run --base HEAD`. `"kind": "nothing"` with `"passed": true` means that only docs or the board changed, so no test had to run. Before the push: `sh scripts/guard/verify.sh`.
+9. **The page about privacy.** A page, an app and a site have it from the first day, with a link to it and the mark `<meta name="tdm-reservation" content="1">` in the head of each page. Its file: `www/privacy.html`, in an app `src/privacy.html`, in a site the block "The page about privacy" in `src/draw.py`.
+   - **Fill in** each place that says `TO FILL IN`: the date, the contact as a link and, in a page or an app, what it keeps on the phone. The check is red until then. An agent does not invent them: it asks.
+   - **Before it is published, a person checks that each sentence there is true for this product:** is there an account? Analytics? Does it send crash reports? What does a server see? The host of an app that is on the web gets the address of the connection too, and the approved words of an app have no sentence about that. Look again with each change that touches one of these.
+   - **The words are Pedro's**, approved one by one: `template/privacy.jinja`. A sentence that is not true in a product, or one that is missing, waits for his yes. Then it changes in the page and in its test (`tests/privacy.test.mjs`, in a site `tests/test_site.py`).
+   - A page of your own needs the mark and the link too; in a site `shell()` gives both. A product from before this page gets none by an update.
 
 ## New product
 What the command above can ask, with no `--defaults`: name, title (default the name), one line, kind (**page**: one page of plain HTML; **app**: TypeScript and Vite, see "A new app"; **site**: many pages from folders of Markdown and data, see "A new site"; **engine**: a Python package with no screen, see "A new engine"), for a page or an app its targets (web, Android) and its app id (Android only), for an app its engines, for an app or a site its look, for a page "old repo?" (no), and "your own slices?" (no). `--vcs-ref main` takes the newest commit of `main`; the product pins that commit. Never run it without `--vcs-ref`: the old tags have no template. Slice 01 adds the nightly run.
@@ -47,9 +53,9 @@ npm run check      # types, unit tests, the locks of the copies, the build, the 
 **Where things are.**
 | Folder | What | Whose |
 |---|---|---|
-| `index.html`, `src/` | the page, its code and CSS. `src/main.ts` starts the app and uses each engine in one line; `src/settings.ts` is logic with no page in it, its test beside it | yours |
+| `index.html`, `src/` | the page, its code and CSS. `src/main.ts` starts the app and uses each engine in one line; `src/settings.ts` is logic with no page in it, its test beside it; `src/privacy.html` is the page about privacy, at `/privacy.html` | yours |
 | `public/` | files that keep their name: manifest, icons, all that the code loads by its address | yours |
-| `tests/` | `page.spec.mjs` (the built page: the rule pack, each file, no network, one thing that a person does), `shell.test.mjs` | yours |
+| `tests/` | `page.spec.mjs` (the built page: the rule pack, each file, no network, one thing that a person does), `shell.test.mjs`, `privacy.test.mjs` | yours |
 | `lib/` | what a control does: all parts of `ui/lib/` (`ui/lib/README.md`). Import those that the page has | a copy |
 | `engines/`, `look/` | the engines and the look that you chose | a copy |
 | `vite.config.ts`, `tsconfig.json`, `tools/` | the build, the type check, the offline shell with the list of the built files | the template's |
@@ -225,7 +231,7 @@ It also writes the release files (`release/README.md`) for a repo with a version
 No tag is needed. A product is behind when `copier.yml` or `template/` changed after its commit (`drift/`).
 
 ## Change the template
-**What has its source elsewhere in the toolkit** (the guard, the gate, the board, the release path, `lib/`, `engines/`, `look/`, the lock files of npm) is a copy in `template/files/`, so that `copier copy` runs no script. `template/carry.py` writes these copies; its head says after which change to run it, and a test is red until you did. The same after a merge that touched one of the sources: `python3 template/carry.py`, never by hand. No `_tasks` in `copier.yml`: with one entry copier asks for `--trust` again. The drawn parts of the first page of an app are in `template/html/`.
+**What has its source elsewhere in the toolkit** (the guard, the gate, the board, the release path, `lib/`, `engines/`, `look/`, the lock files of npm) is a copy in `template/files/`, so that `copier copy` runs no script. `template/carry.py` writes these copies; its head says after which change to run it, and a test is red until you did. The same after a merge that touched one of the sources: `python3 template/carry.py`, never by hand. No `_tasks` in `copier.yml`: with one entry copier asks for `--trust` again. The drawn parts of the first page of an app are in `template/html/`, with the page about privacy of a page and an app; its words for all kinds are in `template/privacy.jinja`.
 
 What only an app gets is in the folder `template/files/{% if kind == 'app' %}.{% endif %}/` (its name becomes `.`, or nothing). The folders with `site` and `engine` in their name do the same. A file that more kinds have, with small differences, is one `.jinja` file; one with large differences has a condition in its own name. What a kind does not get is in `_exclude` of `copier.yml`. **A change for one kind keeps the bytes of the others**: `docs/plans/tpl-2/same.sh` compares each kind with `main` (from a commit that has `carry.py`). A new engine in `engines/`: its name in `copier.yml` and its line in `src/main.ts.jinja`; a test asks for both. A new look: its name in `copier.yml`.
 

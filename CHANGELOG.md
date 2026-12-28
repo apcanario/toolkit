@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — PV-12: a new product begins with its page about privacy (no version)
+PV-12 · 2026-12-28 · 03:55 to TIME UTC · DUR min
+- **The template:** a new page, app or site has the page about privacy with the approved words, a link to it, and `<meta name="tdm-reservation" content="1">` in the head of each published page, also of an old address that leads on. An engine has no page.
+- **Red when one is missing:** a changed sentence, the link, the mark, and each place that says `TO FILL IN` (the date, the contact, and in a page or an app what it keeps on the phone). So a new product is red until a person has given these.
+- **Before it is published** a person checks that each sentence is true there: accounts, analytics, crash reports, what a server sees. `template/README.md` (point 9), the last words of `copier copy`, and `README.md` and `docs/NEXT.md` of the product say so.
+- **An update** brings no page to an older product and does not make its check red. In an older site the old addresses that lead on get the mark.
+- **The licence** of the toolkit does not change. No version, no tag.
+
 ## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
 AR-18.11 · 2026-12-27 · 23:29 to 01:55 UTC · 40 min, and 106 min parked
 - **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.

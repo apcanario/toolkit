@@ -7,4 +7,5 @@ Where: phone, Claude app, Code tab, new session on {{ name }} | Other place: lap
 Paste:
   Attach the vault (the private repo with the process). Read system/pipeline/stages/plan.md in it and run it for this repo. You may merge your own pull request where the merge deploys nothing.
 You are done when you see a list of slices and one question.
+{% endif %}{% if kind != 'engine' %}Open: Before this is published, a person checks that each sentence of the page about privacy (`{{ {'page': 'www/privacy.html', 'app': 'src/privacy.html', 'site': 'src/draw.py'}[kind] }}`) is true here: accounts, analytics, crash reports, what a server sees. This line goes when that person has said yes.
 {% endif %}Notes:
