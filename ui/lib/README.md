@@ -73,6 +73,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | count | how many are new, on a thing: a short number that one sees, the whole one that one hears, nothing at 0 (`count.css`: its layout) | `hidden`, its two texts |
 | person | a small picture of a person or a firm, and the letters of the name when there is none (`person.css`: its layout) | the letters, `data-is` |
 | cut-words | a text that is cut after some lines, and a button that shows all of it, there only when something is cut (`cut-words.css`: its layout) | `data-open`, `aria-expanded`, `hidden` on the button and its words |
+| several-notes | notes over the page, the newest on top, each with its own way back; one with a way back has no time, and more than three fold under a button (`several-notes.css`: its layout) | native popover, `hidden` and `data-folded` on the notes, `data-open` |
+| grey-forms | grey shapes in the place of what comes, only where nothing stands yet; they go when the content is there (`grey-forms.css`: its layout) | `data-is`, `hidden`, `aria-busy` |
 | two-panes | two panes and a bar between them that goes by finger, mouse and key, and closes the first one; with no room they stand under each other (`two-panes.css`: its layout) | `aria-valuenow` on the bar, `--at`, `data-folded`, `data-under` |
 | large-number | no code: a number with its name and how it changed; the numbers of a line stand at one height (`large-number.css`: its layout) | - |
 | history | the button for more: busy until the app has them, a word when they do not come, and the focus on the first one that came (`history.css`: its layout) | `aria-busy` on the button, `data-is`, `hidden` |

@@ -82,6 +82,8 @@ const SURE_KEYS = 'all by key: it opens with the focus on the one that changes n
 const ORDER_KEYS = 'by key: a handle takes it, the arrows move it, Enter puts it down, and each move is said';
 // the parts of step AR-18.27
 const CUT_KEYS = 'by key: Enter and Space show all of it and cut it again, and the focus stays on the button';
+// the parts of step AR-18.29
+const NOTE_KEYS = 'by key: F8 goes to the newest and back; Enter takes one back, and the focus is on the next one, then where it was';
 // the parts of step AR-18.24
 const HUGE_KEYS = 'by key through 10,000 rows: one on, a page on, to the end and back, and the row is always there', PICKED_KEYS = 'by key: the arrows, a page, Home and End, and nothing is chosen on the way';
 // the parts of step AR-18.23
@@ -144,6 +146,8 @@ export const HELD = {
   count: { ...fits('lib-count', 'axe finds nothing: with numbers, with a point, and at 0'), keys: away('nobody can press it: it takes no focus') },
   person: { ...fits('lib-person', 'axe finds nothing: with a picture, with letters, with nobody, and in a group'), keys: away('nobody can press it: the link round it takes the focus') },
   'cut-words': { ...fits('lib-cut-words', 'axe finds nothing: cut, open, and with nothing to cut'), keys: { Tab: 'a link in what is cut takes the focus: all of it is shown', 'Enter, Space': CUT_KEYS }, file: 'lib-cut-words' },
+  'several-notes': { ...fits('lib-several-notes', 'axe finds nothing: with no note, with some, folded and all open'), keys: { F8: NOTE_KEYS, Tab: NOTE_KEYS, 'Enter, Space': NOTE_KEYS, Escape: 'Escape goes back and closes nothing; another key, or none' }, file: 'lib-several-notes' },
+  'grey-forms': { ...fits('lib-grey-forms', 'axe finds nothing: at work, done and failed'), ...still },
   'list-to-select': { ...fits('lib-list-to-select', 'axe finds nothing: with one chosen, with none, and with one that is off'), keys: { Tab: 'one stop: at the chosen one, or at the first, and back there', 'ArrowDown, ArrowUp': PICKED_KEYS, 'PageDown, PageUp': PICKED_KEYS, 'Home, End': PICKED_KEYS, 'Enter, Space': 'a press, Enter and Space choose, one time each, and not one that is off', 'a letter': 'by letter: a name, a word with a space, the same letter again, and no accent' }, file: 'lib-list-to-select' },
   'cells-to-edit': { ...fits('lib-cells-to-edit', 'axe finds nothing: at rest, open, wrong, on its way and after a bad end'), keys: { Tab: [CELL_KEYS, 'Tab in a field goes on to the next cell that one can change, and is open there; from the last one out of the table'], 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp': CELL_KEYS, 'Home, End': CELL_KEYS, 'Ctrl+Home, Ctrl+End': CELL_KEYS, 'PageDown, PageUp': CELL_KEYS, Enter: SHEET_KEYS, 'F2, Space': SHEET_KEYS, 'a letter, a digit': SHEET_KEYS, 'Delete, Backspace': BACK_CELL, Escape: BACK_CELL }, file: 'lib-cells-to-edit' },
   tree: { ...fits('lib-tree', 'axe finds nothing: at rest, with all open, and on its way'), keys: { Tab: 'one stop: Tab comes in at the chosen one and leaves from anywhere; the next time it is at the chosen one again', 'ArrowDown, ArrowUp': LEVEL_KEYS, ArrowRight: LEVEL_KEYS, ArrowLeft: LEVEL_KEYS, 'Home, End': LEVEL_KEYS, 'Enter, Space': 'Enter and Space choose one, a press on the line too; a press on the arrow opens; the app hears each one time', 'a letter': 'by letter: the next one in view that begins with it, round to the top; letters that come soon are one word; an accent does not count' }, file: 'lib-tree' },

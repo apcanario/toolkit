@@ -26,14 +26,18 @@ let later;
 const through = (value, e) => { clearTimeout(later); for (const note of shown) if (!e?.composedPath().includes(note)) note.style.pointerEvents = note.isConnected ? value : (shown.delete(note), ''); };
 const down = e => { through(''); through('none', e); }, click = () => through('');
 const up = () => { later = setTimeout(click, 400); }; // the click of a touch comes after this, and a swipe has none
+/** From now on this open note takes no tap that began beside it (several-notes.js too). */
+export function slipsIn(note) {
+  shown.add(note);
+  for (const [type, on] of Object.entries({ pointerdown: down, click, pointerup: up, pointercancel: up })) document.addEventListener(type, on, true); // the same one is added one time only
+}
 /** Show the app's words. opener: the element that gets the focus back when the person closes the note. */
 export function toast(el, text, opener) {
   if (opener) from.set(el, opener);
   if (!send(el, { open: true, text })) return;
   const note = noteOf(el);
   if (!isOpen(el)) note.showPopover();
-  shown.add(note);
-  for (const [type, on] of Object.entries({ pointerdown: down, click, pointerup: up, pointercancel: up })) document.addEventListener(type, on, true); // the same one is added one time only
+  slipsIn(note);
   // the words come into a region that is there already: this is what a screen reader hears
   if (text) write(named(el, 'text'), text);
   start(el);
