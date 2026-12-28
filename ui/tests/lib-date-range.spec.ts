@@ -108,6 +108,12 @@ test('an app that draws the part again at each event ends with the two days that
     root.addEventListener('input', e => { state[e.target.name] = e.target.value; root.getElementById('app').innerHTML = html.replace('2026-12-07', state.from).replace('2026-12-18', state.to); });` });
   await opener(page).click(); await day(page, '2026-12-21').click(); await day(page, '2026-12-24').click(); await are(page, '2026-12-21', '2026-12-24'); expect(await page.evaluate(() => (window as any).state)).toEqual({ from: '2026-12-21', to: '2026-12-24' });
 });
+test('a day that the app corrects as it hears of it stays corrected: the last one at the first, and one at itself', async ({ page }) => {
+  const f = 'root.getElementById("report-from")', t = 'root.getElementById("report-to")';
+  for (const [listens, want] of [[`if (e.target === ${f}) ${t}.value = "2026-12-23"`, ['2026-12-21', '2026-12-23']], [`if (e.target === ${f}) ${f}.value = "2026-12-22"`, ['2026-12-22', '2026-12-24']]] as const) {
+    await open(page, bare('date-range'), { app: `root.addEventListener('input', e => { ${listens}; });` }); await opener(page).click(); await day(page, '2026-12-21').click(); await day(page, '2026-12-24').click(); await are(page, want[0], want[1]);
+  }
+});
 test('an app that draws the days again while one has the focus: the arrows go on from there', async ({ page }) => {
   await open(page, bare('date-range')); await opener(page).click(); await expect.poll(() => at(page)).toBe('2026-12-07'); await keys(page, ['ArrowRight', '2026-12-08'], ['Enter', '2026-12-08']);
   await page.evaluate(() => { const body = (window as any).one('[data-el="days"] tbody'); body.innerHTML = body.innerHTML; }); await expect.poll(() => at(page)).toBe('2026-12-08'); await keys(page, ['ArrowRight', '2026-12-09']); await expect(page.getByText('Pick the last day')).toBeVisible();

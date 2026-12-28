@@ -105,11 +105,9 @@ define(PART, {
       const drag = drags.get(e.pointerId);
       if (!drag || e.clientX === drag.x) return;
       if (!drag.input) {
-        // a finger that trembles, or goes on past the end of the line, has said nothing yet
-        const low = named(drag.el, 'low'), would = low.cloneNode();
-        would.value = valueAt(drag.el, low, e.clientX - drag.off);
-        if (+would.value === +low.value) return;
-        begin(drag, +would.value > +low.value ? named(drag.el, 'high') : low);
+        // a finger that trembles, or goes on past the end of the line, has said nothing yet: the one that goes is one that can
+        const [low, high] = TWO.map(name => named(drag.el, name)), would = input => { const copy = input.cloneNode(); copy.value = valueAt(drag.el, input, e.clientX - drag.off); return +copy.value; };
+        if (would(high) > +high.value) begin(drag, high); else if (would(low) < +low.value) begin(drag, low); else return;
       }
       if (!can(drag.input)) return;
       drag.jump = false;

@@ -355,7 +355,7 @@ With 1,000 rows each takes about two times as long. The library needs about 20 m
 ```
 cd ui && npx playwright test lib-work-table              # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-9.mjs                       # 58 planted faults of the library, each is found
+node docs/plans/ar-18/faults-9.mjs                       # 59 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -545,7 +545,7 @@ The line of AR-17 says that Home goes to the first day of the month. That is Mat
 ```
 cd ui && npx playwright test lib-date-range lib-range-slider    # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-18.mjs                             # 58 planted faults of the library, each is found
+node docs/plans/ar-18/faults-18.mjs                             # 59 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

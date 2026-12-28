@@ -64,6 +64,8 @@ test('both on one place: a finger that trembles first still takes the one that c
     await open(page, bare('range-slider').replace('value="10"', `value="${at}"`).replace('value="50"', `value="${at}"`), { css: CSS }); const p = await place(page, at), q = await place(page, to);
     await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + by, p.y); await page.mouse.move(q.x, q.y); await page.mouse.up(); await are(page, want[0], want[1]);
   }
+  // so near that they look like one, at the end of a fine scale
+  await open(page, bare('range-slider').replaceAll('max="100"', 'max="10000"').replace('value="10"', 'value="9999"').replace('value="50"', 'value="10000"'), { css: CSS }); const e = await place(page, 100); await page.mouse.move(e.x, e.y); await page.mouse.down(); await page.mouse.move(e.x + 3, e.y); await page.mouse.move(e.x - 200, e.y); await page.mouse.up(); await expect(to(page)).toHaveValue('10000'); expect(+await from(page).inputValue()).toBeLessThan(6000);
   await open(page, bare('range-slider').replace('value="10"', 'value="0"').replace('value="50"', 'value="0"'), { css: CSS }); const p = await place(page, 0); await page.mouse.click(p.x, p.y); await expect(to(page)).toBeFocused(); await page.keyboard.press('ArrowRight'); await are(page, '0', '1');
 });
 test('from right to left the track turns, with the keys', async ({ page }) => {
