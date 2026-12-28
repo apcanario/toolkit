@@ -1,12 +1,20 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.13: help button, and split button (no version)
-AR-18.13 · 2026-12-28 · 00:53 to 01:15 UTC · 22 min
+AR-18.13 · 2026-12-28 · 00:53 to 01:16 UTC · 23 min
 - **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
 - **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
 - **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.
 - **The front check** knows both parts. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/help-split.html`. No version, no tag.
+
+## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
+TK-29 · 2026-12-27 · 23:54 to 00:54 UTC (28 December) · 18 min, and 42 min parked
+- **The cause:** "two tints of one look" in `ui/tests/front-check-outside.spec.ts` made the whole check of 21 parts in each of two looks, and read 37 parts of the starter beside them. On GitHub that took from 57 s to more than its 120 s, with the runner.
+- **The new parts were not the cause yet:** the starter does not draw the parts of AR-18, so the test had the same 21 parts before them and after, and the same times. It would have grown with the first of them that the starter draws.
+- **The test** has four parts now, `card`, `disclosure`, `pager` and `row`, in the two tints and in the look they are tints of. It asks more than before: each tint is named a tint of that look, and each pair of the three was compared, in these four parts and no other. On GitHub it took 13.9 s on a slow runner and 9.6 s on a faster one. Its limit went from 120 to 60 s.
+- **Each part of the starter itself is looked at** in the tests "the starter: each ..." in the same file, light and dark. A new short test asks that each drawing in its folder is in one of them, one time.
+- **Other tests that grow with the parts** are named in `docs/NEXT.md`. None was changed. No version, no tag.
 
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
 AR-18.9 · 2026-12-27 · 22:23 to 00:30 UTC · 86 min, and 41 min parked
