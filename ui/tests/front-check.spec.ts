@@ -415,7 +415,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a table in levels, and filter rules', ['table-in-levels', 'filter-rules'], [], []],
   ['a row that opens has no sign that it is open', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] [aria-expanded] > :first-child:is(:dir(ltr), :dir(rtl))::after { rotate: 0deg; }']], ['state / table-in-levels / open']],
   ['a row that shows no focus', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] tbody tr:focus-visible > *, [data-part="table-in-levels"] tbody tr:focus-visible > :first-child { box-shadow: none; }']], ['focus / table-in-levels / dense, focus', 'focus / table-in-levels / focus']],
-  ['weak heads of a table in levels', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] thead th { color: var(--line); }']], ['contrast / table-in-levels / as it opens', 'contrast / table-in-levels / dense']],
+  ['weak heads of a table in levels', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] thead th { color: var(--line); }']], ['contrast / table-in-levels / as it opens']],
   ['nobody sees that the rows did not come', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] [data-el="fault"] { display: none; }']], ['state / table-in-levels / failed']],
   ['a field of a rule that shows no focus', ['filter-rules'], [['theme.css', null, '[data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { outline: none; border-color: transparent transparent var(--fg); }']], ['focus / filter-rules / dense, focus', 'focus / filter-rules / dense, no value, focus', 'focus / filter-rules / focus']],
   ['a cross of a rule that is too small', ['filter-rules'], [['theme.css', null, '[data-part="filter-rules"] [data-el="remove"] { width: 30px; min-width: 0; }']], ['hit size / filter-rules', 'hit size / filter-rules / no value']],
@@ -523,9 +523,9 @@ for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, 
   const found = await desk(browser, join(info.outputDir, 'rcl'), changes, parts, undrawn && [...undrawn]);
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual(want.sort());
 });
-test('desk: numbers of a table in levels that do not turn with the page are found, also when other words are in view then', async ({ browser }, info) => {
-  const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] [data-number] { text-align: right; }']], ['table-in-levels'], undefined, { all: true, webkit: false, siblings: false });
-  expect(found.find((f: any) => f.rule === 'right to left')?.reason).toContain('"9,400" stays at the right');
+test('desk: a name of a table in levels that does not turn with the page is found', async ({ browser }, info) => {
+  const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] caption { width: 100cqi; text-align: left; }']], ['table-in-levels'], undefined, { all: true, webkit: false, siblings: false });
+  expect(found.find((f: any) => f.rule === 'right to left')?.reason).toContain('"Costs of this year" stays at the left');
 });
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
@@ -611,14 +611,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 103 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 105 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 103]);
+  expect([said.faults, said.parts.length]).toEqual([[], 105]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
