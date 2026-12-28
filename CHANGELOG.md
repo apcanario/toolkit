@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.32: pick in levels, and product menu (no version)
-AR-18.32 · 2026-12-28 · 13:14 to 13:52 UTC · 38 min
+AR-18.32 · 2026-12-28 · 13:14 to 14:35 UTC · 81 min (with the wait for GitHub)
 - **`pick-in-levels`:** a street in a town in a country, in one field. The levels stand side by side, and where they have no room there is one at a time with a way back. All of it goes by key, and the focus is on the button again when the box closes. A level can come from the server when it is opened: the box says that it is on its way, or that it did not come.
 - **`product-menu`:** nine small squares in the head of an app that open the links to the other products of the firm, with the one of now marked. The seldom ones come after a press. A link closes the box, and the focus is on the button.
 - **The front check** knows both: the levels side by side, one alone, on its way and not come, and all products. In its small window it makes the levels narrow for one look, so that the branches are seen too. No limit changed. The board test leaves out one input that nobody sees, as it does that of `combobox`.
