@@ -838,6 +838,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-busy="true"]):where(:not([class])) { outline: 1px dashed; outline-offset: -4px; }
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-busy="true"]:not([aria-pressed="true"], [data-el="more"])):where(:not([class]))::after { content: none; }
 :root:root :where([data-part="toolbar"] > [data-part="button"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+:root:root :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible):where(:not([class])) { outline-color: var(--a-on-full); }
 :root:root :where([data-part="toolbar"] > [data-el="line"]):where(:not([class])) { width: 0; height: calc(24px - 8px * var(--a-dense)); margin: 0 calc((5 - 2 * var(--a-dense)) * var(--a-unit)); border: 0; border-inline-start: var(--a-hair) solid var(--a-line); }
 @media (forced-colors: active) {
 :root:root :where([data-part="toolbar"] > [data-part="button"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
@@ -867,7 +868,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
   --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-soft-more: color-mix(in srgb, var(--wtx) 24%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); background: var(--win); color: var(--wtx);
 }
 :root:root:root :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="button"]:not([data-kind="quiet"], [data-part="toolbar"] > :is(:disabled, [aria-disabled="true"])), [data-part="field"] > :is([data-el="input"], [data-part="help-button"]))):where(:not([class])) {
-  --a-over: var(--body); --a-ink: var(--ink); --a-quiet: var(--mut); --a-faint: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-line: var(--led); --a-edge-box: var(--ink); --a-mark: var(--ink); --a-bad: currentColor; --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-soft-more: color-mix(in srgb, var(--ink) 16%, transparent); --a-full: var(--win); --a-on-full: var(--wtx);
+  --a-over: var(--body); --a-ink: var(--ink); --a-quiet: var(--mut); --a-faint: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-faint-over: var(--a-faint); --a-line: var(--led); --a-edge-box: var(--ink); --a-mark: var(--ink); --a-bad: currentColor; --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-soft-more: color-mix(in srgb, var(--ink) 16%, transparent); --a-full: var(--win); --a-on-full: var(--wtx);
 }
 :root:root:root :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="field"] > [data-el="input"]):where(:not([class])) { color: var(--ink); caret-color: var(--ink); }
 :root:root:root :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="toolbar"] > [data-part="button"]:not(:disabled, [aria-disabled="true"]), [data-part="field"] > [data-part="help-button"])):where(:not([class])), :root:root:root :where([data-part="small-question"] > [data-el="foot"] > [data-part="button"]):where(:not([class])) { --a-focus: var(--ink); }
@@ -889,6 +890,9 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root:root :where([data-part="toolbar"] > [data-part="button"]:hover:not(:disabled, [aria-disabled="true"], :active)):where(:not([class])) { --tint: linear-gradient(var(--a-soft) 0 0); }
 }
 :root:root:root :where([data-part="button"][aria-busy="true"]:not([data-part="toolbar"] > *):not([data-part="split-button"] > [data-el="more"])):where(:not([class]))::after { inset: 0; width: auto; height: auto; margin: 0; padding: calc(5px - 2px * var(--a-dense)); border-radius: inherit; background: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 10px) 0 0 / 14.142px 14.142px; -webkit-mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0); mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0); animation: a-march var(--step) linear infinite; }
+@media (forced-colors: active) {
+:root:root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { color: ButtonText; }
+}
 @keyframes a-march { to { background-position: 14.142px 0; } }
 @media (prefers-reduced-motion: reduce) {
 :root:root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { animation: none !important; }

@@ -1448,6 +1448,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-busy="true"]):where(:not([class])) { outline: 1px dashed; outline-offset: -4px; }
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-busy="true"]:not([aria-pressed="true"], [data-el="more"])):where(:not([class]))::after { content: none; }
 :root:root :where([data-part="toolbar"] > [data-part="button"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+:root:root :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible):where(:not([class])) { outline-color: var(--a-on-full); }
 :root:root :where([data-part="toolbar"] > [data-el="line"]):where(:not([class])) { width: 0; height: calc(24px - 8px * var(--a-dense)); margin: 0 calc((5 - 2 * var(--a-dense)) * var(--a-unit)); border: 0; border-inline-start: var(--a-hair) solid var(--a-line); }
 @media (forced-colors: active) {
 :root:root :where([data-part="toolbar"] > [data-part="button"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
@@ -1500,6 +1501,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where([data-part="dialog"] > [data-el="foot"] > [data-kind="main"]:is(:hover, :active):focus-visible):where(:not([class])) { outline-color: var(--red); }
 :root:root:root :where([data-part="small-question"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 :root:root:root :where([data-part="several-notes"] [data-el="close"]):where(:not([class]))::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
+:root:root:root :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible):where(:not([class])) { outline-color: var(--red); }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }

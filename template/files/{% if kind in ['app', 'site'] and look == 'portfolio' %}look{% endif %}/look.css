@@ -893,6 +893,7 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-busy="true"]):where(:not([class])) { outline: 1px dashed; outline-offset: -4px; }
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-busy="true"]:not([aria-pressed="true"], [data-el="more"])):where(:not([class]))::after { content: none; }
 :root:root :where([data-part="toolbar"] > [data-part="button"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+:root:root :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible):where(:not([class])) { outline-color: var(--a-on-full); }
 :root:root :where([data-part="toolbar"] > [data-el="line"]):where(:not([class])) { width: 0; height: calc(24px - 8px * var(--a-dense)); margin: 0 calc((5 - 2 * var(--a-dense)) * var(--a-unit)); border: 0; border-inline-start: var(--a-hair) solid var(--a-line); }
 @media (forced-colors: active) {
 :root:root :where([data-part="toolbar"] > [data-part="button"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
