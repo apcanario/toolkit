@@ -7,6 +7,6 @@
 [data-part="toolbar"] > [data-part="button"]:active:not(:disabled, [aria-disabled="true"]), [data-part="toolbar"] > [data-el="more"][aria-expanded="true"] { --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-part="toolbar"] > [data-part="button"]:is(:disabled, [aria-disabled="true"]) { --on-fill: var(--a-faint); opacity: 1; }
 [data-part="toolbar"] > [data-part="button"][aria-busy="true"] { outline: 1px dashed; outline-offset: -4px; } [data-part="toolbar"] > [data-part="button"][aria-busy="true"]:not([aria-pressed="true"], [data-el="more"])::after { content: none; }
-[data-part="toolbar"] > [data-part="button"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="toolbar"] > [data-part="button"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; } [data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible { outline-color: var(--a-on-full); }
 [data-part="toolbar"] > [data-el="line"] { width: 0; height: calc(24px - 8px * var(--a-dense)); margin: 0 calc((5 - 2 * var(--a-dense)) * var(--a-unit)); border: 0; border-inline-start: var(--a-hair) solid var(--a-line); }
 @media (forced-colors: active) { [data-part="toolbar"] > [data-part="button"]::after { forced-color-adjust: none; background: ButtonText; } [data-part="toolbar"] > [data-part="button"][aria-pressed="true"]::after { background: Highlight; } }

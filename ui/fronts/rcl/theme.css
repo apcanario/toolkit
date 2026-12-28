@@ -30,3 +30,4 @@
 [data-part="small-question"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 /* the cross of a note is a thin line of 1 px */
 [data-part="several-notes"] [data-el="close"]::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
+[data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible { outline-color: var(--red); }

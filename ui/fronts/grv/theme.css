@@ -16,7 +16,7 @@
 }
 /* what brings its own ground into a window has the names of the plate again: a key, a menu, a field. A quiet key and a tool that is off have no ground, so they stay as the window is */
 :is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="button"]:not([data-kind="quiet"], [data-part="toolbar"] > :is(:disabled, [aria-disabled="true"])), [data-part="field"] > :is([data-el="input"], [data-part="help-button"])) {
-  --a-over: var(--body); --a-ink: var(--ink); --a-quiet: var(--mut); --a-faint: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-line: var(--led); --a-edge-box: var(--ink); --a-mark: var(--ink); --a-bad: currentColor; --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-soft-more: color-mix(in srgb, var(--ink) 16%, transparent); --a-full: var(--win); --a-on-full: var(--wtx);
+  --a-over: var(--body); --a-ink: var(--ink); --a-quiet: var(--mut); --a-faint: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-faint-over: var(--a-faint); --a-line: var(--led); --a-edge-box: var(--ink); --a-mark: var(--ink); --a-bad: currentColor; --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-soft-more: color-mix(in srgb, var(--ink) 16%, transparent); --a-full: var(--win); --a-on-full: var(--wtx);
 }
 :is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="field"] > [data-el="input"] { color: var(--ink); caret-color: var(--ink); }
 /* the mark of the focus: round a key it is on the window, in one it is on the key */
@@ -38,6 +38,7 @@
 @media (hover: hover) { [data-part="toolbar"] > [data-part="button"]:hover:not(:disabled, [aria-disabled="true"], :active) { --tint: linear-gradient(var(--a-soft) 0 0); } }
 /* a key that works has the hatched frame, and it runs */
 [data-part="button"][aria-busy="true"]:not([data-part="toolbar"] > *):not([data-part="split-button"] > [data-el="more"])::after { inset: 0; width: auto; height: auto; margin: 0; padding: calc(5px - 2px * var(--a-dense)); border-radius: inherit; background: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 10px) 0 0 / 14.142px 14.142px; -webkit-mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0); mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0); animation: a-march var(--step) linear infinite; }
+@media (forced-colors: active) { [data-part="button"][aria-busy="true"]::after { color: ButtonText; } }
 @keyframes a-march { to { background-position: 14.142px 0; } }
 @media (prefers-reduced-motion: reduce) { [data-part="button"][aria-busy="true"]::after { animation: none !important; } }
 /* the tile of the board has the corner of the plate */
