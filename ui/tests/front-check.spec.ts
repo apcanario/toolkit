@@ -410,6 +410,16 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['nobody sees the grey', ['grey-forms'], [['desk.css', null, '.d-streak.d-streak, .d-slab.d-slab { background: none; }']], ['state / grey-forms / at work']],
   ['grey forms that move for a person who asked for less', ['grey-forms'], [['desk.css', null, '.d-ghosts.d-ghosts::before { animation: d-along 2.4s steps(8, jump-none) infinite !important; }']], ['motion / grey-forms / rest']],
   ['nothing says that they did not come', ['grey-forms'], [['desk.css', null, '.d-soon .d-bad.d-bad { display: none; }']], ['state / grey-forms / failed']],
+  ['a button group, and a time', ['button-group', 'time-field'], [], []],
+  ['the buttons that wait look as before', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn[data-waits] { opacity: 1; }']], ['state / button-group / the others wait']],
+  ['words of a group that are cut', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn.btn { width: 60px; white-space: nowrap; overflow: hidden; }']], ['fit / button-group / at 320, 360, 390, 1000, 1920 px', 'fit / button-group / dense']],
+  ['a button of a group that shows no focus', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn:focus-visible { outline: none; }']], ['focus / button-group / dense, focus', 'focus / button-group / focus']],
+  ['a button of a group that is too low for a finger', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn { min-height: 30px; padding-block: 2px; }']], ['hit size / button-group', 'state / button-group / dense']],
+  ['the chosen time looks as all others', ['time-field'], [['desk.css', null, '.d-slot.d-slot[aria-selected="true"] { background: none; color: var(--fg); } .d-slot.d-slot[aria-selected="true"]::before { content: none; }']], ['state / time-field / chosen']],
+  ['a taken time looks as a free one', ['time-field'], [['desk.css', null, '.d-slot.d-slot[aria-disabled="true"] { color: var(--fg); text-decoration: none; }']], ['state / time-field / off']],
+  ['times that are too low for a finger', ['time-field'], [['desk.css', null, '.d-slot.d-slot { min-height: 30px; }']], ['hit size / time-field / open', 'state / time-field / dense, open']],
+  ['a clock that shows no focus', ['time-field'], [['desk.css', null, '.d-clock.d-clock:focus-visible { outline: none; }']], ['focus / time-field / dense, focus', 'focus / time-field / focus']],
+  ['times that are too weak', ['time-field'], [['desk.css', null, '.d-slot.d-slot { color: var(--line); }']], ['contrast / time-field / chosen', 'contrast / time-field / chosen, hover', 'contrast / time-field / open']],
   ['a message to close, and a strip over the app', ['message-to-close', 'app-message'], [], []],
   ['what went well with the sign of news', ['message-to-close'], [['desk.css', null, '.d-notice.d-notice[data-kind="success"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }']], ['state / message-to-close / success']],
   ['a message with no sign', ['message-to-close', 'app-message'], [['desk.css', null, '.d-notice.d-notice > .d-seal::before { content: none; }']], ['missing / app-message / fault', 'missing / app-message / information', 'missing / app-message / success', 'missing / app-message / warning', 'missing / message-to-close / fault', 'missing / message-to-close / information', 'missing / message-to-close / success', 'missing / message-to-close / warning']],
@@ -553,14 +563,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 95 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 97 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 95]);
+  expect([said.faults, said.parts.length]).toEqual([[], 97]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

@@ -1,5 +1,13 @@
 # Next
 
+**Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-31.jpg` and `desktop-31.jpg`, and the merge.
+- Backlog: a first and a last time that belong together, as `date-range` has it for days.
+- Backlog: `date-range` and `time-field` side by side, for a day and its time. The app writes the times again when the day changes; no part does it for both.
+- Backlog: the busy button of `small-question`, `dialog` and `page-head` stands beside others that do not wait. `button-group` could stand in their foot.
+- Backlog, a find: `date-range` takes the focus back to its day when the app changes something in it while the focus is nowhere (`ui/lib/date-range.js`, the end of `sync`). `time-field` does it only when the time with the focus went. Not changed here.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Several notes, and grey forms (2026-12-28, step AR-18.29):** the parts `several-notes` and `grey-forms`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.29. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-29.jpg` and `desktop-29.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost `grey-forms`; both are "in progress" now. `toast` is "done": what was planned for it is `several-notes`.

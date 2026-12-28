@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.31: button group, and time, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,56 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.31: button group, and time
+
+To press: `answer-time.html`, one file (`build-31.py`). One order of a bakery that somebody must answer: when it is picked up, and approve, send back or decline. The address picks: `answer-time.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&open=1&busy=1&wrong=1&said=1` (what each says stands in `build-31.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px: the order, the times open, Decline on its way, a taken time that was typed, approved, at 320 px, in 12 hours, and with the colour taken out, light and dark. `pictures-31.mjs` stops when a thing goes out of the window, or when the wrong buttons wait | `phone-31.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, wrong, and from right to left | `desktop-31.jpg` |
+
+**The case of the group:** a person presses Decline, nothing seems to happen, and they press Approve. Now yes and no to the same order are both sent.
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Carbon, button](https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines) | Two or three buttons, all of one width, that of the longest word. Under each other the main one is on top |
+| [React Spectrum, button group](https://react-spectrum.adobe.com/ButtonGroup) | With no room it goes under each other by itself |
+| [Listbox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | The roles; the focus comes in at the chosen one; Home, End and the first letters. Going there does not have to choose |
+| [Atlassian, date and time](https://atlassian.design/components/datetime-picker/usage) | Typing is always there beside the list, the button has a name of its own, and a time that is off needs words when it is typed |
+| [React Spectrum, time field](https://react-spectrum.adobe.com/TimeField) | 12 or 24 hours comes from the language of the person |
+
+Not read, for this session could not reach it: the page of MDN about the native time input. What stands here about min later than max, and about step, was tried in Chromium.
+
+## Decided
+
+- **While one button is busy no press comes through,** also not a second one on the busy button. Lost: to leave it to each app, which forgets it.
+- **All in one line, or all under each other.** Lost: two and one, which looks as if the third was of another kind.
+- **The main one first, at the left and on top.** The library has it so for all buttons.
+- **No choice in it.** What stays chosen is `choice`, and it goes out with a form.
+- **The native time input stays, and a box stands beside it.** Lost: a text field that guesses what "930" means, for then the wheel of a phone goes, and what a person typed is changed.
+- **The app writes the times, and the library their words.** So a taken time can stand there, struck out. Lost: a list that the library makes from a step, which knows of nothing that is taken.
+- **Four in a line, and not one long column.** A whole day is seen with no scrolling. The arrows up and down go a line, and left and right one time, as in the calendar. The W3C has no pattern for a listbox in lines.
+- **The browser says what is off.** A copy of the input is asked for each time, so min, max, step and a night are judged as they are when a person types.
+
+## Left out, with its reason
+
+- A clock face to turn: typing is quicker, and no page that was read needs it for a desktop.
+- A time zone: the hint says it.
+- A first and a last time that belong together: no case asks for it yet. In the backlog (`docs/NEXT.md`).
+- Buttons with a gap between them: a look can draw it, and rcl does not.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-button-group lib-time-field    # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-31.mjs                             # 52 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

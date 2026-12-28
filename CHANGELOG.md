@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — AR-18.31: button group, and time (no version)
+AR-18.31 · 2026-12-28 · 12:26 to TIME
+- **`button-group`:** two or three buttons that answer one question. While one is busy the others wait, and no press comes through, so nobody approves and declines the same order. All have one width. With no room in one line all of them stand under each other, the main one on top.
+- **`time-field`:** a native time input, and a box beside it with the times that the app offers, four in a line. One press takes a time. A taken one is struck out, and what min, max or step do not allow is off by itself. Any other right time can be typed.
+- **The front check** knows both. It reads the words of a native time input as it reads those of a date input. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/answer-time.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
 AR-18.29 · 2026-12-28 · 11:43 to 12:23 UTC · 40 min
 - **`several-notes`:** short notes over the page, the newest on top, each with its own Undo. One with an Undo has no time that runs out: it stays until a person uses it or closes it. The fourth one folds the oldest under a button, and that button opens all of them. While the mouse, a finger or the focus is there, none goes and none folds. F8 goes to them and back, Escape goes back and closes nothing, and a double click closes one alone.

@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.31: button group, and time
+- **Changed:** `button-group`, two or three buttons that answer one question; and `time-field`, a time that is typed or taken from those that are free. Drawn in rcl alone.
+- **Decision:** the buttons are one block cut by hairlines, and while one works no other can be pressed. Lost: loose buttons, where one can press yes after no. The times stand four in a line on a grid, the full hours in the full ink and the others quiet, so one finds the hour first. Lost: one long column that scrolls. The input stays that of the browser, so a phone keeps its wheel. Lost: a text field that guesses.
+- **Numbers:** 52 planted faults in the code (`docs/plans/ar-18/faults-31.mjs`) and 9 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the box of the times scrolled by one pixel, for the lines at its edge hung over it. Nobody saw it, but the check could not tell a chosen time from the others any more, and two planted faults that were not found led to it. In the first pictures the field said "09:30 AM" and the box "09:30": the test tool sets the language of the page and not that of the browser. With a browser that is set as a person sets it both are the same.
+- **Picture:** `docs/plans/ar-18/phone-31.jpg`, `docs/plans/ar-18/desktop-31.jpg`
+
 ### AR-18.29: several notes, and grey forms
 - **Changed:** `several-notes`, notes over the page that each keep their Undo; and `grey-forms`, the shape of what comes in its own place. Drawn in rcl alone.
 - **Decision:** an Undo has no time that runs out, and older notes fold under a button. Lost: some seconds more, and a fixed number of notes. The newest stands on top, so those that one is about to press do not move. The one loud thing is a red bar at the newest note, and each button is a field of its own on the grid. Lost: loose boxes with a shadow. The grey has the class of the real row, so both have one size. Lost: a shine that runs over it.

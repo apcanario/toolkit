@@ -71,6 +71,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees where the things will stand before they are there | grey-forms |
 | reads what went wrong with one thing in the page, tries again there, and closes it | message-to-close |
 | hears that something is so for the whole app, such as "No network" | app-message |
+| answers one question with one of two or three buttons | button-group |
+| gives a time of the day, typed or taken from those that are free | time-field |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -298,6 +300,12 @@ Ask the question. The first answer is the part at the left.
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
 | several-notes, history | Must one find it next week? | history | several-notes: a note that is closed is gone |
+| button-group, choice | Does one of them stay chosen? | choice | button-group: a press does something, and it is over |
+| button-group, toolbar | Are there more than three? | toolbar: one stop of the keyboard | button-group |
+| button-group, split-button | Does nearly everybody press the same one? | split-button: the others are in its menu | button-group: each of them is likely |
+| time-field, field | Are there times that are offered, and others that are not? | time-field: they stand in a box | field: a native time input alone, for any minute |
+| time-field, number-field | Is it how long, and not when? | number-field: 45 minutes | time-field: at 14:30 |
+| time-field, choice | Are there more than seven times? | time-field | choice: all of them in one row |
 | grey-forms, waiting | Is the place empty, and is the form of what comes known? | grey-forms | waiting: a sign and a line |
 | grey-forms, progress | Is it known how much is done? | progress | grey-forms: only that it comes |
 | cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |

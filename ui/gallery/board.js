@@ -66,6 +66,8 @@ import './several-notes.js';
 import './grey-forms.js';
 import './message-to-close.js';
 import './app-message.js';
+import './button-group.js';
+import './time-field.js';
 
 import './history.js';
 import { mount } from './core.js';
