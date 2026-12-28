@@ -10,12 +10,19 @@ AR-18.9 · 2026-12-27 · 22:23 to 23:48 UTC · 85 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/work-table.html`. No version, no tag.
 
 ## 2026-12-27 — AR-18.6: many tabs, and the pages of a list (no version)
-AR-18.6 · 2026-12-27 · 21:37 to 23:30 UTC · 81 min, and 32 min parked
+AR-18.6 · 2026-12-27 · 21:37 to 00:09 UTC (28 December) · 1 h 22 min, and 1 h 10 min parked
 - **`many-tabs`:** a frame round the part `tabs`. What has no room is in a menu at the end of the row; the chosen tab, and the one with the focus, always stand in the row. An arrow goes to each tab, and a screen reader counts all of them. `tabs` did not change.
 - **`pagination`:** one on, one back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. 1 page, 7, 400, and a list whose end nobody knows. Seven places, or five on a phone; the steps stand before them and never move.
 - **Other than the plan of AR-17:** it wanted the menu in `tabs`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.6.
 - **The front check** knows both parts, and looks at them in a wide place too. No limit changed. In the search of the documentation the word "pagination" now leads to `pagination` and no longer to `pager`.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tabs-pages.html`. No version, no tag.
+
+## 2026-12-27 — TK-27: the change of look on a slow runner is judged (no version)
+TK-27 · 2026-12-27 · 23:04 to 23:39 UTC · 35 min
+- **The cause:** the tests "CPU 6x" of `ui/tests/swap.spec.ts` measure the runner and correct their times by it, 1.5 times at the most. Beyond 1.5 they were red with "runner too slow to judge" before they looked at the times. In the red run of pull request 117 the runner was 1.4 to 1.7 times slower than normal, and each time was under the limit with a correction of 1.5 alone.
+- **Now** the correction stops at 1.5 and the limit is asked of what comes out. A time that is under the limit so is under it with a larger correction too, so nothing passes that the full correction would call slow. Over the limit on such a runner is red as before, and the sentence says that nobody can tell which of the two it is.
+- **No limit changed:** 200 ms, 1.5 times, 52 ms for the normal runner, 3 second looks. The two searches at CPU 6x did it this way already.
+- **`swap.spec.ts:318`** (reduced motion) has another cause, in pull request 118 and not in the machine: see `docs/NEXT.md`.
 
 ## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
 AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min
