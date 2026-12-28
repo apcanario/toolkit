@@ -1,3 +1,10 @@
-<div class="tile d-tile"><div data-el="split-button" class="d-duo d-loud"><button data-el="main" class="btn pri"></button><button data-el="more" class="btn pri d-arm"></button>
-  <div data-el="menu" class="d-box d-menu"><button data-el="item" class="d-item"></button><button data-el="item" class="d-item"></button><hr data-el="line" class="d-line"><button data-el="item" class="d-item"></button></div>
-</div></div>
+<div data-part="split-button" data-el="split-button">
+<button type="button" data-part="button" data-kind="main" data-el="main">Send</button>
+<button type="button" data-part="button" data-kind="main" data-el="more" popovertarget="ways" aria-label="Other ways to send"></button>
+<div data-part="menu" data-el="menu" id="ways" popover>
+<button type="button" data-el="item" value="later">Send tomorrow</button>
+<button type="button" data-el="item" value="copy">Send with a copy to me</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="draft">Keep as a draft</button>
+</div>
+</div>
