@@ -9,6 +9,8 @@
     { "say": "it can go away by itself after some seconds", "instead": "toast", "why": "an alert keeps its place, and the page is longer for it" },
     { "say": "one value is wrong", "instead": "field", "why": "the words belong to the input: there they are read with it" },
     { "say": "the person must answer before anything goes on", "instead": "sheet", "why": "an alert can be passed by" },
+    { "say": "a person may close it, or can try again right there", "instead": "message-to-close", "why": "it has a cross and a button, and gives the focus on when it goes" },
+    { "say": "it is true for the whole app", "instead": "app-message", "why": "one strip stands over all pages, and nobody asks which thing is meant" },
     { "say": "it is a thing in a list with a title and some words", "instead": "card", "why": "a sign says \"look here\", and after three of them nobody does" }
   ],
   "app_gives": [
@@ -32,12 +34,12 @@
     "one that comes later is heard only when the element that takes it was there before"
   ],
   "limits": [
-    "no button that closes it",
+    "no button that closes it: `message-to-close` has one",
     "no public app runs on this component yet",
     "four kinds and no more",
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["toast", "field", "card", "nothing-here", "state"],
-  "status": { "state": "update", "plan": "docs/plans/ar-17/README.md", "since": "ffec0da", "reviewed": null }
+  "related": ["message-to-close", "app-message", "toast", "field", "card", "nothing-here", "state"],
+  "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

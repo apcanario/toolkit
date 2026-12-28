@@ -64,6 +64,8 @@ import './person.js';
 import './cut-words.js';
 import './several-notes.js';
 import './grey-forms.js';
+import './message-to-close.js';
+import './app-message.js';
 
 import './history.js';
 import { mount } from './core.js';

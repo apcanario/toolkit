@@ -9,6 +9,14 @@
 - Backlog, a find: the front check looks for a sign in a row of `huge-table` and in a cell of `cells-to-edit` at a place that is 24 px beside it, for the picture begins at the tile and the box at the window (`ui/front-check.mjs`, `changed(await tab.shot(area), still, box)`). `inClip(box, area)` is the way. Not changed here.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**Message to close, and app message (2026-12-28, step AR-18.28):** the parts `message-to-close` and `app-message`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.28. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-28.jpg` and `desktop-28.jpg`, and the merge.
+- Backlog: the guide of `toast` still sends "no network" to `alert`; `app-message` is the better answer. Not changed here, for AR-18.29 works on the notes.
+- Backlog: a strip that is heard while a dialog is open over the page.
+- Backlog: how many more messages wait behind the one in the strip.
+- Backlog: `side-nav` and other things that stay at the top do not know `--app-message` yet; an app writes it for them.
+- Not seen: a real Safari and Firefox, a real phone, a real loss of the network, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Person, and cut words (2026-12-28, step AR-18.27):** the parts `person` and `cut-words`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.27. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-27.jpg` and `desktop-27.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.

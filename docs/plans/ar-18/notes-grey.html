@@ -15,21 +15,21 @@
 [data-part="waiting"] [data-el="done"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-part="several-notes"] > [data-el="box"]) { position: fixed; margin: 0; padding: 0; box-sizing: border-box; overflow: hidden; }
 :where([data-part="several-notes"]) > [data-el="box"]:popover-open { display: flex; flex-direction: column; max-height: calc(100dvh - var(--foot, 0px) - 48px); }
-:where([data-part="several-notes"] [data-el="list"]) { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+:where([data-part="several-notes"] [data-el="list"]) { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; list-style: none; }
 :where([data-part="several-notes"] [data-el="note"]) { display: flex; align-items: center; }
 :where([data-part="several-notes"] [data-el="note"] > [data-el="text"]) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="several-notes"] [data-el="note"] > button, [data-part="several-notes"] [data-el="rest"]) { flex: none; }
 [data-part="several-notes"] [data-el="note"][data-folded] { display: none; }
 [data-part="several-notes"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-part="grey-forms"] [data-el="said"]) { margin: 0; }
-:where([data-part="grey-forms"] [data-el="shape"]) { display: flex; align-items: center; }
-:where([data-part="grey-forms"] [data-el="block"]) { display: block; flex: none; }
-:where([data-part="grey-forms"] [data-el="lines"]) { display: block; flex: 1; min-width: 0; }
-:where([data-part="grey-forms"] [data-el="line"]) { display: block; width: var(--wide, 100%); max-width: 100%; }
-:where([data-part="grey-forms"] [data-el="line"]:last-child:not(:first-child)) { width: var(--wide, 60%); }
-[data-part="grey-forms"] [data-el="line"]::before { content: "\200b"; }
+:where([data-part="grey-forms"] > [data-el="said"]) { margin: 0; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="shape"]) { display: flex; align-items: center; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="block"]) { display: block; flex: none; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="lines"]) { display: block; flex: 1; min-width: 0; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="line"]) { display: block; width: var(--wide, 100%); max-width: 100%; }
+:where([data-part="grey-forms"] > [data-el="forms"] [data-el="line"]:last-child:not(:first-child)) { width: var(--wide, 60%); }
+[data-part="grey-forms"] > [data-el="forms"] [data-el="line"]::before { content: "\200b"; }
 [data-part="grey-forms"][data-early] > [data-el="forms"] { visibility: hidden; }
-[data-part="grey-forms"] :is([data-el="start"], [data-el="done"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="grey-forms"] > [data-el="said"] > :is([data-el="start"], [data-el="done"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-part="grey-forms"]) { position: relative; }
 :host {
 --bg: #efeee9;
@@ -575,11 +575,11 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-stands { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px 16px; margin: 0; padding: 0; list-style: none; color: var(--fg); }
 .d-state { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; padding-inline-start: 24px; color: inherit; font: var(--w-text) var(--t-text)/1.3 var(--sans); letter-spacing: normal; overflow-wrap: break-word; }
 .d-state::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 2a6 6 0 1 1 0 12 6 6 0 1 1 0-12z"); }
-.d-state[data-kind="info"]::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }
+.d-state[data-kind="info"]::before, .d-notice[data-kind="info"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }
 .d-state[data-kind="work"]::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 2a6 6 0 0 1 0 12z"); }
-.d-state[data-kind="success"]::before { clip-path: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z"); }
-.d-state[data-kind="warning"]::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
-.d-state[data-kind="fault"]::before { background: var(--red); clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
+.d-state[data-kind="success"]::before, .d-notice[data-kind="success"] > .d-seal::before { clip-path: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z"); }
+.d-state[data-kind="warning"]::before, .d-notice[data-kind="warning"] > .d-seal::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
+.d-state[data-kind="fault"]::before { background: var(--red); } .d-state[data-kind="fault"]::before, .d-notice[data-kind="fault"] > .d-seal::before { clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
 @media (forced-colors: active) { .d-state::before, .d-state[data-kind="fault"]::before { forced-color-adjust: none; background: CanvasText; } }
 .d-things { margin: 0; padding: 0; border-block: var(--hair) solid var(--line); list-style: none; }
 .d-thing { display: flex; align-items: center; min-height: var(--hit); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-thing + .d-thing { border-top: var(--hair) solid var(--line); } .d-thing > .d-called { flex: 1; min-width: 0; padding-block: 4px; padding-inline-end: 12px; overflow-wrap: anywhere; }
@@ -787,6 +787,21 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-ghosts::before { content: ""; position: absolute; inset: -1px 0 auto; height: 4px; background: linear-gradient(var(--dot), var(--dot)) 0 0 / 12.5% 100% no-repeat; animation: d-along 2.4s steps(8, jump-none) infinite; } .d-ghosts:dir(rtl)::before { background-position-x: 100%; animation-direction: reverse; } @keyframes d-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .d-ghost { gap: 12px; padding: 14px 0; border-bottom: var(--hair) solid var(--line); } .d-slab { width: 44px; height: 44px; background: var(--line); } .d-streak { background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 10px no-repeat; }
 @media (prefers-reduced-motion: reduce) { .d-ghosts::before { animation: none; } } @media (forced-colors: active) { .d-slab, .d-streak, .d-ghosts::before { forced-color-adjust: none; --line: GrayText; --dot: Highlight; } }
+.d-notices { display: grid; gap: 8px; padding: 16px; }
+.d-notice { --under: var(--bg); --ink: var(--fg); --rule: var(--line); border: var(--hair) solid var(--rule); background: var(--under); color: var(--ink); font: var(--w-text) var(--t-text)/1.35 var(--sans); }
+.d-notice:is([data-kind="fault"], [data-kind="warning"]) { --rule: var(--fg); }
+.d-seal { box-sizing: border-box; width: var(--hit); padding-top: calc(var(--hit) / 2 - 8px); border-inline-end: var(--hair) solid var(--rule); } .d-seal::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto; background: currentColor; }
+.d-notice[data-kind="warning"] > .d-seal { background: var(--ink); color: var(--under); } .d-notice[data-kind="fault"] > .d-seal { background: var(--red); color: var(--bg); border-color: var(--red); }
+.d-notice > [data-el="body"] { overflow: hidden; } .d-news { padding: calc(var(--hit) / 2 - .675em) 14px; } .d-detail { color: color-mix(in srgb, var(--ink) 70%, var(--under)); }
+.d-retry { box-sizing: border-box; display: grid; place-items: center; min-width: var(--hit); min-height: var(--hit); margin: -1px 0 0 0; margin-inline-start: -1px; padding: 0 16px; border: 0 solid var(--rule); border-top-width: 1px; border-inline-start-width: 1px; background: none; color: inherit; font: 400 var(--t-mono)/1.2 var(--mono); text-align: center; text-decoration: none; }
+.d-out { display: flex; justify-content: center; box-sizing: border-box; width: var(--hit); min-height: var(--hit); padding: calc(var(--hit) / 2 - 6px) 0 0; border: 0 solid var(--rule); border-inline-start-width: 1px; background: none; color: inherit; }
+.d-out::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+:is(.d-retry, .d-out):active { background: var(--ink); color: var(--under); } :is(.d-retry, .d-out):focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+@media (hover: hover) { :is(.d-retry, .d-out):hover:not(:active) { background: color-mix(in srgb, var(--ink) 12%, var(--under)); } .d-retry:hover:not(:active) { text-decoration: underline var(--hair); text-underline-offset: 5px; } }
+.d-retry[aria-busy="true"] { cursor: progress; text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px) 0 calc(100% - 6px) / 100% 2px no-repeat; }
+.d-overall > .d-notice { border-width: 0 0 1px; } .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) { --under: var(--fg); --ink: var(--bg); --rule: color-mix(in srgb, var(--bg) 40%, var(--fg)); border-color: var(--fg); }
+.d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) :is(.d-retry, .d-out):focus-visible { outline-color: currentColor; } .d-overall > .d-notice > .d-out { width: calc(var(--hit) + 8px); }
+@media (forced-colors: active) { .d-seal::before, .d-out::before { forced-color-adjust: none; background: CanvasText; } .d-notice > .d-seal.d-seal { background: Canvas; } }
 .d-band { column-gap: 16px; }
 .d-sum-up > :first-child { padding-top: 9px; } .d-sum-up > .d-moved, .d-sum-up > .d-digits.d-digits:last-child { padding-bottom: 16px; }
 .d-sum-up { border-top: var(--hair) solid var(--line); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); text-decoration: none; }
@@ -854,6 +869,7 @@ a.d-sum-up:active { background: var(--fg); color: var(--bg); } a.d-sum-up:active
 :host([data-size="dense"]) .d-crowd { gap: 10px; padding: 12px; } :host([data-size="dense"]) .d-human { gap: 8px; } :host([data-size="dense"]) .d-face { width: 32px; height: 32px; } :host([data-size="dense"]) .d-human[data-large] > .d-face { width: 64px; height: 64px; } :host([data-size="dense"]) .d-plus { min-width: 32px; height: 32px; padding: 0 6px; } :host([data-size="dense"]) .d-unfold { min-height: 26px; } :host([data-size="dense"]) .d-clip:not([data-lines="1"]) > .d-unfold { margin-top: 4px; } :host([data-size="dense"]) .d-clip[data-lines="1"] > .d-prose { padding-block: calc((26px - 1.4em) / 2) 0; }
 :host([data-size="dense"]) .d-notice { min-height: 40px; } :host([data-size="dense"]) .d-notice > .d-news { padding-block: 6px; padding-inline: 16px 8px; } :host([data-size="dense"]) .d-notice > button { min-height: 32px; } :host([data-size="dense"]) .d-undo { padding: 0 14px; } :host([data-size="dense"]) .d-dismiss { width: 40px; } :host([data-size="dense"]) .d-older { min-height: 32px; padding: 0 16px; } @media (min-width: 720px) { :host([data-size="dense"]) .d-notes { width: 380px; } }
 :host([data-size="dense"]) .d-ghost { gap: 8px; padding: 8px 0; } :host([data-size="dense"]) .d-slab { width: 32px; height: 32px; } :host([data-size="dense"]) .d-soon { line-height: 1.3; } :host([data-size="dense"]) .d-streak { background-size: 100% 8px; }
+:host([data-size="dense"]) .d-notices { gap: 6px; padding: 12px; } :host([data-size="dense"]) .d-news { padding-inline: 10px; } :host([data-size="dense"]) .d-retry { padding: 0 10px; }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); } .root[data-grey] { filter: grayscale(1); }
 .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; max-width: 1040px; padding: 32px; font: var(--w-text) var(--t-text)/1.4 var(--sans); } .page :is(.h, p) { margin: 0; }
 .over, .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .sizes { display: flex; } .sizes .btn { padding: 0 12px; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
@@ -1016,10 +1032,10 @@ function say(el, after = 0, shown = _ => {}) {
   if (!said) return;
   worlds.set(el, w);
   if (w.region !== said) Object.assign(w, { region: said, born: performance.now() });
-  const line = () => named(el, LINE[is]);
+  const line = () => named(said, LINE[is]);
   give(said, 'role', 'status');
   if (w.is !== is) { clearTimeout(w.timer); Object.assign(w, { is, told: !is, timer: 0 }); }
-  for (const [state, name] of Object.entries(LINE)) if (state !== is) hideIt(named(el, name), true);
+  for (const [state, name] of Object.entries(LINE)) if (state !== is) hideIt(named(said, name), true);
   const show = () => { w.told = true; hideIt(line(), false); shown(is === 'work'); };
   // a line that is there already is not said again; and what an app writes in the time of a wait does not begin it anew
   if (w.told || line() && !line().hidden) return is ? show() : shown(false);
@@ -1225,7 +1241,7 @@ const { hideIt } = $said;
 const { slipsIn } = $toast;
 
 const PART = 'several-notes', TIME = 6000, MOST = 3, KEY = 'F8', TOLD = 100, LIFT = 400, OPEN = 'data-open', FOLDED = 'data-folded';
-const worlds = new WeakMap(), facts = new WeakMap(), live = new Set(); // facts: note -> { value, opener }; live: the parts with a note that one sees
+const worlds = new WeakMap(), facts = new WeakMap(), spent = new WeakSet(), live = new Set(); // spent: notes that are closed, and never used again, for the app can hold one and call for it late; facts: note -> { value, opener }; live: the parts with a note that one sees
 let finger = false; // the last pointer was a finger: after a tap the browser says that it still hovers
 const worldOf = el => { if (!worlds.has(el)) worlds.set(el, { timers: new Map(), pressed: 0, back: null, closed: false, byKey: true, words: [], tell: 0 }); return worlds.get(el); };
 const notesOf = el => all(el, '[data-el="note"]'), openOf = el => notesOf(el).filter(note => !note.hidden), rootOf = el => /** @type {any} */ (el.getRootNode());
@@ -1277,7 +1293,7 @@ function putAway(el, note, byKey) {
   const had = note.contains(rootOf(el).activeElement), kind = had && rootOf(el).activeElement.dataset.el, at = openOf(el).indexOf(note), { opener } = facts.get(note) ?? {};
   if (at < 0) return;
   note.hidden = true;
-  note.removeAttribute(FOLDED);
+  spent.add(note);
   facts.delete(note);
   if (had) {
     draw(el);
@@ -1285,8 +1301,11 @@ function putAway(el, note, byKey) {
     if (button) button.focus({ preventScroll: true }); else goBack(el, opener);
   }
   draw(el);
+  note.remove();
   if (live.has(el)) return;
-  worldOf(el).back = null;
+  const world = worldOf(el);
+  clearTimeout(world.pressed);
+  Object.assign(world, { back: null, pressed: 0 });
   if (!worldOf(el).tell) write(named(el, 'told'), ''); // nobody finds old news in the page
 }
 /** Asks the app, and closes. False: the app said no, and the note stays. */
@@ -1304,26 +1323,22 @@ function tell(el, text) {
 }
 /** Show the app's words in a new note. value: what the app hears again when it closes; action: false when there is no way back; opener: gets the focus back. Gives back the note, or null when the app said no. */
 function note(el, text, { value, action = true, opener } = {}) {
-  if (!send(el, { open: true, text, value })) return null;
-  const some = notesOf(el), root = rootOf(el);
-  let one = some.find(li => li.hidden);
-  if (!one) {
-    if (!some.length) return null;
-    // all are in use: one more, as the app drew it
-    one = some.at(-1).cloneNode(true);
-    one.hidden = true;
-    for (const old of within(one, '[id]')) { for (const by of all(one, `[aria-describedby="${CSS.escape(old.id)}"]`)) by.removeAttribute('aria-describedby'); old.removeAttribute('id'); }
-  }
+  if (!el.isConnected || !send(el, { open: true, text, value })) return null;
+  const root = rootOf(el), empty = notesOf(el).filter(li => li.hidden && !spent.has(li)), one = empty[0];
+  if (!one) return null;
+  // the last empty one stays as the app drew it: a copy of it is there for the next note
+  if (empty.length === 1) { const next = one.cloneNode(true); for (const old of within(next, '[id]')) old.removeAttribute('id'); one.after(next); }
   // over the others: what stands already does not move, and a press on it is never for another one
-  const list = named(el, 'list'), words = named(one, 'text');
+  const list = named(el, 'list'), words = named(one, 'text'), before = list.scrollHeight - list.clientHeight;
   if (list.firstElementChild !== one) list.prepend(one);
   write(words, text);
   hideIt(named(one, 'action'), !action);
   for (const name of ['action', 'close']) if (named(one, name)) give(named(one, name), 'aria-describedby', idOf(words, root));
-  one.removeAttribute(FOLDED);
   facts.set(one, { value, opener });
   one.hidden = false;
   draw(el);
+  // a list that scrolls grows at its top: it goes along by as much
+  list.scrollTop = isHeld(el) ? list.scrollTop + list.scrollHeight - list.clientHeight - before : 0;
   tell(el, text);
   return one;
 }
@@ -1368,10 +1383,12 @@ define(PART, {
     keydown(e, root) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       const inside = partOf(e, PART);
+      // a key that is held closes one note, and not the one that gets the focus after it
+      if (inside && e.repeat && e.key === 'Enter' && e.target.closest('[data-el="note"]')) return e.preventDefault();
       // back to the page. It closes nothing, so no way back goes with it
       if (inside && e.key === 'Escape') { e.preventDefault(); goBack(inside); }
       each(root, el => {
-        if (e.defaultPrevented || e.key !== (el.dataset.key ?? KEY)) return;
+        if (e.defaultPrevented || e.key !== (el.dataset.key ?? KEY) || e.key.length === 1 && (e.target.isContentEditable || e.target.matches?.('input, textarea, select'))) return;
         e.preventDefault();
         if (named(el, 'box').contains(root.activeElement)) goBack(el); else firstOf(openOf(el)[0])?.focus();
       });
@@ -1392,18 +1409,20 @@ const $grey_forms = (() => {
 // Grey forms: what the page is about to show, drawn in grey in its own place until the data is there. They come only where nothing stands yet, so no word goes away and no focus is lost.
 // Read on 2026-12-28: https://atlassian.design/components/skeleton/usage (the same size, away at once), https://fluent2.microsoft.design/components/web/react/core/skeleton/usage (aria-busy, one live region),
 // https://www.carbondesignsystem.com/building-blocks/core/patterns/loading (the first load of a page, and no button). The rule: parts/grey-forms.json.
-const { define, isControlled, named, set } = $core;
+const { define, isControlled, set } = $core;
 const { hideIt, isOf, say } = $said;
 
 const PART = 'grey-forms', EARLY = 'data-early', AFTER = 300, LATE = 1000; // ms: shorter, and no grey is seen; shorter, and the start is not said
 const worlds = new WeakMap();
+/** Its own, and not one of a component in what came. */
+const own = (el, name) => el.querySelector(`:scope > [data-el="${name}"]`);
 const isEmpty = el => !el || !el.childElementCount && !el.textContent.trim();
 const end = world => { clearTimeout(world?.timer); };
 
 define(PART, {
   gone(el) { end(worlds.get(el)); worlds.delete(el); },
   sync(el) {
-    const is = isOf(el), content = named(el, 'content'), was = worlds.get(el);
+    const is = isOf(el), content = own(el, 'content'), was = worlds.get(el);
     if (was?.is !== is) {
       const after = +(el.dataset.after ?? AFTER), world = { is, grey: is === 'work' && isEmpty(content), timer: 0 };
       end(was);
@@ -1414,9 +1433,9 @@ define(PART, {
       if (early) world.timer = setTimeout(() => { if (!isControlled(el)) el.removeAttribute(EARLY); }, after);
     }
     const { grey } = worlds.get(el);
-    hideIt(named(el, 'forms'), !grey);
+    hideIt(own(el, 'forms'), !grey);
     if (content) { hideIt(content, grey); if (is === 'work') set(content, 'aria-busy', true); else content.removeAttribute('aria-busy'); }
-    say(el, LATE);
+    if (own(el, 'said')) say(el, LATE);
   },
 });
 return {  };

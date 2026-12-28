@@ -1,0 +1,87 @@
+{
+  "part": "app-message",
+  "is": "One strip over the whole app for a thing that touches everybody in it, such as \"No network\".",
+  "use_when": [
+    {
+      "say": "the network is gone, and the person wonders if the work is lost",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"App message\": \"no network\""
+    },
+    {
+      "say": "a thing that all pages need does not work now, or will stop at a known hour",
+      "seen": "docs/plans/ar-17/README.md, the line \"Message over the whole app\": one strip over the whole app for a serious thing that touches everybody"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is about one record or one part of the page",
+      "instead": "message-to-close",
+      "why": "over the whole app nobody knows which thing is meant"
+    },
+    {
+      "say": "a person did something, and it worked",
+      "instead": "toast",
+      "why": "it is over in a moment, and a strip pushes the whole page down for it"
+    },
+    {
+      "say": "it is an offer, a tip or a new feature",
+      "instead": "none",
+      "why": "after the second one nobody reads the strip, and then comes the one that counts. Put it on a page of its own"
+    },
+    {
+      "say": "the person cannot go on at all until they decide",
+      "instead": "dialog",
+      "why": "beside a strip the work goes on"
+    }
+  ],
+  "app_gives": [
+    "the place as the first thing in the page, with each message that can come, hidden",
+    "data-is=\"on\" on a message as long as it is so, and it taken away after",
+    "for the network a message with data-when, and nothing more: it comes and goes by itself",
+    "a question to its own server when it must be sure: a browser can say that there is a network when it leads nowhere. Then write data-is=\"on\" on the same message",
+    "a memory for news that a person closed"
+  ],
+  "words": [
+    "the title is the thing itself: \"No network\"",
+    "the text says what becomes of the work: \"What you write is kept on this computer.\" Write it only when it is true",
+    "with an hour when there is one: \"Closed on Friday from 20:00 to 21:00\"",
+    "one line on a desktop: it stands over all pages"
+  ],
+  "examples": [
+    {
+      "name": "a day without a network",
+      "good": true,
+      "markup": "app-message.network.html",
+      "why": "it comes when the network goes, says that the text is kept, and says also that it is over. The news about Friday waits behind it, for only one is shown"
+    },
+    {
+      "name": "an offer over the whole app",
+      "good": false,
+      "markup": "app-message.bad-offer.html",
+      "why": "nothing is wrong, and it stands over each page. When the network goes, a person has learned to look past the strip"
+    }
+  ],
+  "access": [
+    "it is heard when it comes, after what the screen reader says just now, and the focus stays where it is",
+    "it comes first in the page, so its button is the first stop",
+    "what gets the focus is never under the strip",
+    "in a low window, or with the page made very large, it goes away with the page and leaves the room to it"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "a browser knows only if there is a network, and not if your server answers",
+    "while a dialog is open the strip lies behind it, and a screen reader may not say it: put a message-to-close into the dialog",
+    "how many more wait behind the first one is not shown",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "message-to-close",
+    "alert",
+    "toast",
+    "top-bar"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "b3782183",
+    "reviewed": null
+  }
+}
