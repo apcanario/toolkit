@@ -17,6 +17,11 @@ What is new for a person who uses the library, the newest version first. The for
 - **One markup for each theme.** The eight components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
 - **`table-in-levels`,** rows that hold other rows, with the same columns for all: a sum opens to what it is made of. It goes by finger, by mouse and by key, into the cells too. Your app can bring the rows when one is opened; the row says that they are on their way, or that they did not come. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`filter-rules`,** a filter from rules with "and" and "or". The whole of it stands there as one sentence, and a screen reader hears it after each change. Your app gets the rules as data, and can put saved ones back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+
+## [0.5.0] - 2026-12-28
+
+### Added
+
 - **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
 - **`used-space`,** how much of a place is full: "8 of 10 GB". It says when it is nearly full, full or over the limit, to the eye and to a screen reader. A small one goes into a table. `rcl` draws it; the other looks do not yet.
 - **`pick-in-levels`,** one thing that stands under others, such as a street in a town in a country. On a desktop the levels stand side by side; on a phone there is one at a time, with a way back. A level can come from your server when it is opened. `rcl` draws it; the other looks do not yet.
@@ -33,6 +38,13 @@ What is new for a person who uses the library, the newest version first. The for
 ### Fixed
 
 - **`message-to-close` and `app-message`:** when other words come into a message while it tries again, its button is free at once, and does not wait for the old answer.
+- **`date-range`:** when a person opens the calendar again at once, the focus is on the day that they picked last. When it closes, the focus stays where the person puts it.
+- **The picture of `toast` in `academy`** stays in its box when the box is high.
+
+### Breaks
+
+- Only if your app writes other words into the title or the text of a `message-to-close` or an `app-message` while its button works, such as "Sending 1 of 2": the button is free at once, a second press calls your app again, and the message stays when the first try ends well. Show how far it is outside these two, or let your app take no second press.
+- Nothing else breaks since 0.4.0. To update: `python3 take.py --tag ui-v0.5.0 --into lib`.
 
 ## [0.4.0] - 2026-12-28
 
