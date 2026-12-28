@@ -235,7 +235,7 @@ main .results { margin: 0 var(--out); padding: 0; max-width: none; } .results { 
   .making .top { grid-template-columns: 56px auto minmax(0, 1fr); } .making .top .find { border-right: 0; } .making .top .opener { display: grid; }
   .find label { left: var(--side); } .find label svg { display: none; } .find label span { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .find input[type="search"] { padding: 0 20px 0 108px; }
   .page { display: grid; grid-template: minmax(0, 1fr) auto / var(--wide) minmax(0, 1fr); min-height: calc(100vh - var(--bar)); min-height: calc(100dvh - var(--bar)); }
-  main, footer { grid-column: 2; } footer { min-width: 0; }
+  .page > :is(main, footer) { grid-column: 2; min-width: 0; }
   /* the menu stands at the side at once, before the library takes its popover away, and with no script */
   body:not(.making) .side, body:not(.making) .side[popover]:not(:popover-open) { display: block !important; grid-area: 1 / 1 / 3 / 2; position: sticky; inset: auto; top: var(--bar); align-self: start; width: auto; height: calc(100vh - var(--bar)); height: calc(100dvh - var(--bar)); max-height: none; margin: 0 0 -2px; overflow-y: auto; font-size: 15px; scrollbar-width: thin; } /* -2px: the page can end at a part of a pixel, and the menu stays where it is there too */
   body.making .side { --side: 24px; padding: 0; border-right: var(--line); } .side { --side: 24px; }
@@ -260,7 +260,7 @@ main .results { margin: 0 var(--out); padding: 0; max-width: none; } .results { 
   :is(.listed, main) > .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .parts > li:nth-child(n) { border-right: var(--thin); } .parts > li:nth-child(3n) { border-right: 0; }
   .two, .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
-.making footer { display: none; } .making :is(#k-head, #k-desk, #k-said) { border-color: var(--text); }
+.making > .page > footer { display: none; } /* the foot of the page alone: a dialog has one too */ .making :is(#k-head, #k-desk, #k-said) { border-color: var(--text); }
 @media (prefers-reduced-motion: no-preference) { #themes { scroll-behavior: smooth; }  }
 @media (forced-colors: active) { .dots i, .sign::before { forced-color-adjust: none; } .switch[aria-checked="true"], [data-el="tab"][aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
 .no-script { display: none; }
