@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, names, looks, wide = 358, size = ''] = process.argv.slice(2), parts = names.split(','), HIGH = { tag: 130, state: 190, 'nothing-here': 240, count: 170, 'large-number': 430, 'record-facts': 400, person: 340, 'cut-words': 300 };
+const [out, names, looks, wide = 358, size = ''] = process.argv.slice(2), parts = names.split(','), HIGH = { tag: 130, state: 190, 'nothing-here': 240, count: 170, 'large-number': 430, 'record-facts': 484, person: 340, 'cut-words': 300 };
 const d = JSON.parse(execFileSync('python3', ['-c', `
 import sys, json; sys.path.insert(0, 'ui/gallery')
 import board_build as b

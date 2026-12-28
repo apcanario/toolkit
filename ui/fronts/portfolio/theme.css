@@ -8,3 +8,5 @@
 [data-part="count"]:not([data-quiet]):has(> [data-el="number"]) { background: var(--orange); color: var(--on-orange); font-weight: 700; }
 /* its reading text is a little closer */
 [data-part="cut-words"] { line-height: 1.35; }
+/* two facts stand beside each other on a phone of 390 px: a column needs 9.5 of these letters, and 16.5 px was 8 px too much */
+[data-part="record-facts"] { --a-size: calc(16px - 2px * var(--a-dense)); }
