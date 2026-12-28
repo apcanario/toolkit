@@ -51,6 +51,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | turns a setting on or off in a form, and saves it with the rest | switch-field |
 | gives a first and a last day | date-range |
 | gives a least and a most, as of a price | range-slider |
+| reads a value, and changes it in its place now and then | edit-in-place |
+| adds files, and sees how far each one is | upload |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -219,6 +221,11 @@ Ask the question. The first answer is the part at the left.
 | range-slider, number-field | Is about right enough? | range-slider | number-field: two of them, for exact numbers |
 | range-slider, facets | Is it an amount, from this to that? | range-slider | facets: answers that are on or off |
 | range-slider, date-range | Are the two ends days? | date-range | range-slider: amounts |
+| edit-in-place, field | Is the value read more often than it is changed? | edit-in-place: words, and one press makes a field of them | field: open at once, in a form |
+| edit-in-place, edit-list | Is it one value with a name of its own? | edit-in-place | edit-list: a list of names, with rows that move and go |
+| edit-in-place, form | Is each value saved alone? | edit-in-place: as one leaves it | form: all of them, with one button |
+| upload, progress | Does a person pick the files? | upload: a row for each, with this part in it | progress: one job of the app |
+| upload, field | Is it a file? | upload: some files, with how far each is | field: words and numbers; also round one native file input |
 | switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
 | switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |

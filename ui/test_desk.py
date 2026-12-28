@@ -1,4 +1,4 @@
-"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts, lib-toolbar.spec.ts, lib-long-form.spec.ts, lib-combobox.spec.ts, lib-tag.spec.ts, lib-multiselect.spec.ts, lib-top-bar.spec.ts, lib-side-nav.spec.ts, lib-breadcrumbs.spec.ts, lib-many-tabs.spec.ts, lib-pagination.spec.ts, lib-waiting.spec.ts, lib-work-table.spec.ts, lib-help-button.spec.ts, lib-split-button.spec.ts, lib-state.spec.ts, lib-right-click.spec.ts, lib-field-extras.spec.ts, lib-number-field.spec.ts, lib-switch-field.spec.ts, lib-tag-field.spec.ts, lib-date-range.spec.ts, lib-range-slider.spec.ts. What a look does not draw yet: test_undrawn.py."""
+"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts, lib-toolbar.spec.ts, lib-long-form.spec.ts, lib-combobox.spec.ts, lib-tag.spec.ts, lib-multiselect.spec.ts, lib-top-bar.spec.ts, lib-side-nav.spec.ts, lib-breadcrumbs.spec.ts, lib-many-tabs.spec.ts, lib-pagination.spec.ts, lib-waiting.spec.ts, lib-work-table.spec.ts, lib-help-button.spec.ts, lib-split-button.spec.ts, lib-state.spec.ts, lib-right-click.spec.ts, lib-field-extras.spec.ts, lib-number-field.spec.ts, lib-switch-field.spec.ts, lib-tag-field.spec.ts, lib-date-range.spec.ts, lib-range-slider.spec.ts, lib-edit-in-place.spec.ts, lib-upload.spec.ts. What a look does not draw yet: test_undrawn.py."""
 import json
 import re
 import subprocess
@@ -26,7 +26,7 @@ def twice(css: str) -> dict:
 
 class Desk(unittest.TestCase):
     def test_the_page_is_current_and_asks_for_nothing(self):
-        for build, name in (("build.py", "desk.html"), ("build-2.py", "tools-form.html"), ("build-3.py", "tag-pick.html"), ("build-4.py", "many-bar.html"), ("build-5.py", "side-crumbs.html"), ("build-6.py", "tabs-pages.html"), ("build-8.py", "waiting.html"), ("build-9.py", "work-table.html"), ("build-13.py", "help-split.html"), ("build-12.py", "state.html"), ("build-14.py", "right-field.html"), ("build-15.py", "number-switch.html"), ("build-16.py", "choice-tags.html"), ("build-18.py", "from-to.html")):
+        for build, name in (("build.py", "desk.html"), ("build-2.py", "tools-form.html"), ("build-3.py", "tag-pick.html"), ("build-4.py", "many-bar.html"), ("build-5.py", "side-crumbs.html"), ("build-6.py", "tabs-pages.html"), ("build-8.py", "waiting.html"), ("build-9.py", "work-table.html"), ("build-13.py", "help-split.html"), ("build-12.py", "state.html"), ("build-14.py", "right-field.html"), ("build-15.py", "number-switch.html"), ("build-16.py", "choice-tags.html"), ("build-18.py", "from-to.html"), ("build-19.py", "edit-files.html")):
             done = subprocess.run([sys.executable, str(PLAN / build), "--check"], capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stderr)
             page = (PLAN / name).read_text("utf-8")
@@ -51,7 +51,7 @@ class Desk(unittest.TestCase):
         self.assertEqual(twice(text + "/* ---- Planted ---- */\n.d-way { width: 52px; }"), {"d-way": 2})
 
     def test_the_place_is_of_the_library_and_not_of_the_look(self):
-        for name in ("hang.css", "toolbar.css", "form.css", "combobox.css", "multiselect.css", "top-bar.css", "side-nav.css", "breadcrumbs.css", "many-tabs.css", "pagination.css", "waiting.css", "work-table.css", "split-button.css", "right-click.css", "field-extras.css", "number-field.css", "tag-field.css", "date-range.css", "range-slider.css"):
+        for name in ("hang.css", "toolbar.css", "form.css", "combobox.css", "multiselect.css", "top-bar.css", "side-nav.css", "breadcrumbs.css", "many-tabs.css", "pagination.css", "waiting.css", "work-table.css", "split-button.css", "right-click.css", "field-extras.css", "number-field.css", "tag-field.css", "date-range.css", "range-slider.css", "edit-in-place.css", "upload.css"):
             self.assertNotRegex(bare((UI / "lib" / name).read_text("utf-8")), r"(?:^|[\s;{])(?:color|background[\w-]*|border[\w-]*|box-shadow|font[\w-]*|transition|animation)\s*:")
         for look in DRAWN:
             for rule in re.findall(r"\.d-(?:box|menu|note|tip|picks)\b[^{}]*\{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))) + re.findall(r"\.d-(?:under|mid|say|side)\[popover\] \{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))):

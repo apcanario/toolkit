@@ -42,6 +42,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
           // the tag of an answer that is not picked
           if (e.closest('[data-part="tag-field"] [data-part="tag"][hidden]')) continue;
+          // a value that is edited, or is not: the other half has no place; and a file that did not fail has no button to try it again
+          if (e.closest('[data-part="edit-in-place"] [hidden], [data-part="upload"] [data-el="row"][hidden]') || e.matches('[data-part="upload"] [data-el="again"][hidden]')) continue;
           // nothing here, and the button after a bad end: the work table shows them in their state
           if (e.closest('[data-part="work-table"] [hidden]')) continue;
           // the button that closes the menu is there when it lies over the page
@@ -212,7 +214,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-date-range', 'undrawn-field-extras', 'undrawn-form', 'undrawn-help-button', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-number-field', 'undrawn-pagination', 'undrawn-popover', 'undrawn-progress', 'undrawn-range-slider', 'undrawn-right-click', 'undrawn-side-nav', 'undrawn-split-button', 'undrawn-state', 'undrawn-switch-field', 'undrawn-tag', 'undrawn-tag-field', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting', 'undrawn-work-table']);
+  expect((await seen()).sort()).toEqual(['undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-date-range', 'undrawn-edit-in-place', 'undrawn-field-extras', 'undrawn-form', 'undrawn-help-button', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-number-field', 'undrawn-pagination', 'undrawn-popover', 'undrawn-progress', 'undrawn-range-slider', 'undrawn-right-click', 'undrawn-side-nav', 'undrawn-split-button', 'undrawn-state', 'undrawn-switch-field', 'undrawn-tag', 'undrawn-tag-field', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-upload', 'undrawn-waiting', 'undrawn-work-table']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
