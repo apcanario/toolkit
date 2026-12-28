@@ -5,6 +5,7 @@
 - Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.
 - Backlog: a file or a picture in a comment, with `upload` and `large-picture`.
 - Backlog: a turned picture that is saved turned.
+- Backlog, asked for by the planner for PDF and slides: size and place of `large-picture` in a file of their own, with nothing of a picture in it: it takes an element and its size, and gives back scale and position. Today they are in `ui/lib/large-picture.js`: `draw()` (the edges), `zoomTo()`, `move()` and `listen()` (wheel, drag, two fingers, two taps). Not done here: the turn, the map and the wipe stand in the same code, and it was built and reviewed. The tests and `docs/plans/ar-18/faults-35.mjs` hold what it does.
 - Backlog: when `field` comes into the base (AR-21.4), the field of `comments` can take its drawing from there, and `minus` and `plus` of `number-field` the two signs.
 - Backlog, a find: `* { margin: 0 }` of a page takes away what a layout file of the library says in `:where()`. A step in or a least width that a component needs must stand in `draw/` too.
 - Not seen: a real Safari and Firefox, a real phone with two fingers, a screen reader. WebKit runs the new tests in the nightly run.
