@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-21.2: the base, and the first eight components (no version)
-AR-21.2 · 2026-12-28 · 16:20 to 17:13 UTC · 53 min (in it the wait for the checks of the plan)
+AR-21.2 · 2026-12-28 · 16:20 to 18:20 UTC · 2 h 0 min (in it about 60 min of wait for checks)
 - **One markup, four themes:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words` have a default drawing in `ui/lib/draw/`, made of names. rcl, esc, portfolio and grv each have a `theme.css`, and the markup is that of the library in each. Until now rcl alone drew them.
 - **An app changes one line:** `take.py` gives the same markup for each theme, with no class and no box round it. Old and new parts stand on one page.
 - **rcl is the same:** 998 pairs of pictures, before and after, with each state of the eight contracts, light, dark, dense, right to left and with forced colours (`docs/plans/ar-21/same.mjs`). 0 pixels differ but in 35 pictures with forced colours, and those are a repair: the cross of a tag and the point of a busy button went away there, and are seen now; a count and its point have the colours of the system.
