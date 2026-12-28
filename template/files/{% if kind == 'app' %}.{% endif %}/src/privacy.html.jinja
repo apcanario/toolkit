@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="tdm-reservation" content="1">
+  <title>Privacy · {{ title | e }}</title>
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/lib/lib.css">
+{%- if look == 'none' %}
+  <link rel="stylesheet" href="/src/tokens.css">
+{%- else %}
+  <link rel="stylesheet" href="/look/look.css">
+  <script>
+    // The look reads its mode from <html data-mode>. It follows the phone.
+    { const dark = matchMedia('(prefers-color-scheme: dark)'), show = () => { document.documentElement.dataset.mode = dark.matches ? 'dark' : 'light'; }; show(); dark.addEventListener('change', show); }
+  </script>
+{%- endif %}
+  <link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+{% include 'template/html/privacy.html' %}</body>
+</html>

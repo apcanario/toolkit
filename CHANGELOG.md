@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — PV-12: a new product begins with its page about privacy (no version)
+PV-12 · 2026-12-28 · 03:55 to 07:29 UTC · 41 min, and 2 h 53 min parked
+- **The template:** a new page, app or site has the page about privacy with the approved words, a link to it, and `<meta name="tdm-reservation" content="1">` in the head of each published page, also of an old address that leads on. An engine has no page.
+- **Red when one is missing:** a changed sentence, the link, the mark, and each place that says `TO FILL IN` (the date, the contact, and in a page or an app what it keeps on the phone). So a new product is red until a person has given these.
+- **Before it is published** a person checks that each sentence is true there: accounts, analytics, crash reports, what a server sees. `template/README.md` (point 9), the last words of `copier copy`, and `README.md` and `docs/NEXT.md` of the product say so.
+- **An update** brings no page to an older product and does not make its check red. In an older site the old addresses that lead on get the mark.
+- **The licence** of the toolkit does not change. No version, no tag.
+
 ## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
 AM-3 · 2026-12-28 · 01:45 to 07:24 UTC · 2 h 36 min, and 3 h 3 min parked
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.

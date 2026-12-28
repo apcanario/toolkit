@@ -1,0 +1,80 @@
+{% import 'template/privacy.jinja' as words %}"""The site installs, and the files from the toolkit are looked at. Yours: add your own tests of the content here."""
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+import tomllib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MARK = '<meta name="tdm-reservation" content="1">'
+# The approved words of the page about privacy. A sentence is a promise: it changes only with the yes of the person who gives it, here and in src/draw.py.
+# A test cannot know if a sentence is true. Before the site is published a person checks each one (README.md).
+APPROVED = {
+    "What I collect": "{{ words.site_collect }}",
+    "What the host sees": "{{ words.site_host }}",
+    "Changes": "{{ words.changes }}",
+    "Copyright": "{{ words.rights }}",
+}
+
+
+def editions():
+    """{edition: {address of a page: its HTML, with no comments}}, as tools/build.py makes them."""
+    spec = importlib.util.spec_from_file_location("build", ROOT / "tools" / "build.py")
+    build = sys.modules["build"] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    names = tomllib.loads((ROOT / "catalog.toml").read_text(encoding="utf-8"))["editions"]
+    return {n: {p: re.sub(r"(?s)<!--.*?-->", "", b.decode()) for p, b in build.build(ROOT, n)[1].items() if p.endswith(".html")} for n in names}
+
+
+def words(html):
+    return " ".join(re.sub(r"<[^>]*>", " ", html).split())
+
+
+class Privacy(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.editions = editions()
+
+    def test_each_page_has_the_mark_and_a_link_to_the_page_about_privacy(self):
+        for edition, pages in self.editions.items():
+            for name, page in pages.items():
+                with self.subTest(edition=edition, page=name):
+                    head, _, body = page.partition("</head>")
+                    self.assertIn(MARK, head, "the mark in the head")
+                    if 'http-equiv="refresh"' not in head and name != "privacy/index.html":      # an old address leads on at once
+                        self.assertRegex(body, r'<a [^>]*href="(\.\.?/)*privacy/"[^>]*>\s*\w', "a link to privacy/")
+
+    def test_the_page_about_privacy_has_the_approved_words_and_nothing_is_left_to_fill_in(self):
+        for edition, pages in self.editions.items():
+            with self.subTest(edition=edition):
+                page = pages["privacy/index.html"]
+                parts = re.findall(r"(?s)<h2>(.*?)</h2>(.*?)(?=<h2>|</main>)", page)
+                for name, text in APPROVED.items():
+                    self.assertEqual([words(h) for n, h in parts if n == name], [text], name)
+                order = [*APPROVED, "Contact"]
+                self.assertEqual([n for n, _ in parts if n in order], order)
+                self.assertEqual(re.findall(r"(?:TO FILL IN|where a person can write, as)[^<]*", page), [], "src/draw.py")
+                self.assertRegex(words((re.search(r'(?s)<p[^>]* id="date">(.*?)</p>', page) or ["", ""])[1]), r"^\d{1,2}\.? ([^\W\d_]+\.? )+20\d\d$", "the date of the text: 31 January 2027")
+                self.assertRegex(dict(parts)["Contact"], r'<a [^>]*href="(mailto:|https:)[^"]+"[^>]*>\s*\w', "a link to write to")
+
+
+class Site(unittest.TestCase):
+    def test_the_manifest_can_be_installed(self):
+        m = json.loads((ROOT / "public/manifest.webmanifest").read_text(encoding="utf-8"))
+        for key in ("name", "short_name", "start_url", "display", "theme_color", "background_color"):
+            self.assertTrue(m.get(key), key)
+        self.assertLessEqual({"192x192", "512x512"}, {i["sizes"] for i in m["icons"]})
+        for icon in m["icons"]:
+            self.assertTrue((ROOT / "public" / icon["src"]).is_file(), icon["src"])
+
+    def test_npm_test_names_each_folder_that_came_from_the_toolkit(self):
+        words = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["scripts"]["test"].split()
+        for folder in ("lib", "look"):
+            if (ROOT / folder).exists():
+                self.assertIn(folder, words[words.index("tools/taken.mjs"):])
+
+
+if __name__ == "__main__":
+    unittest.main()

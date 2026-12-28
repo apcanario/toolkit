@@ -1,5 +1,13 @@
 # Next
 
+**A new product begins with its page about privacy (2026-12-28, step PV-12):** in the template, for a page, an app and a site. How: `template/README.md`, "From go to a green repo", point 9. The words: `template/privacy.jinja`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/pv-12/phone.jpg` and `desktop.jpg`, and the merge.
+- **Waits for Pedro:** an app that is on the web has a host, and the host gets the address of the connection. The approved words of an app have no sentence about that; those of a site have one. The start of a product says it to the person who checks.
+- **A page of plain HTML** (`kind=page`) has the words of an app, for it is installed and can be an Android app.
+- Backlog: an older product gets no page by an update. Each one needs a row of its own.
+- Backlog, older than this step: a new app with `look=esc` is red on its first page. The rule `clipped` finds the words of the button, the slider and the disclosure outside their tile (`/`, light and dark). The same on `main` without this step.
+- Not seen: a real phone, the page inside an Android app.
+
 **The page of a part, and how far each part is (2026-12-28, step AM-3):** one order for all pages of the site, the looks last; one state for each part. What was decided and why: `docs/plans/am-3/README.md`. No version.
 - **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
 - **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
