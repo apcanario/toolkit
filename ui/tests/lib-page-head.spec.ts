@@ -34,7 +34,7 @@ for (const shadow of [false, true]) for (const dir of ['', 'rtl']) test(`${shado
   }
   await wide(page, 390); expect(await line(page)).toEqual(SHORT); expect((await box(page, '#main')).y, 'under the name').toBeGreaterThan((await box(page, '[data-el="about"]')).y);
   await page.locator('#more').click(); await expect(page.locator('#more')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('#rest button')).toHaveText(['Edit', 'Send again', 'Make a copy']); await expect(page.locator('#copy')).toBeVisible();
-  expect(await told(page)).toEqual([{ of: 'rest', open: true }]); const r = await box(page, '#rest'); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(390); const b = await box(page, '#more'); expect(Math.abs(r.y - b.y - b.height - 4), 'right under its button').toBeLessThanOrEqual(1); expect(r.height, 'and as high as what is in it').toBeLessThan(200);
+  expect(await told(page)).toEqual([{ of: 'rest', open: true }]); await drawnAfter(page, 50); const r = await box(page, '#rest'); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(390); const b = await box(page, '#more'); expect(Math.abs(r.y - b.y - b.height - 4), 'right under its button').toBeLessThanOrEqual(1); expect(r.height, 'and as high as what is in it').toBeLessThan(200);
   await wide(page, 1440); expect(await line(page)).toEqual(ALL); await expect(page.locator('#more')).toHaveAttribute('aria-expanded', 'false');
 });
 test('by key: Tab goes from action to action, the button opens the others, Escape gives the focus back', async ({ page }) => {
