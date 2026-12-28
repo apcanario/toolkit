@@ -1,0 +1,6 @@
+/* The default drawing of a place with nothing in it: words between two weak lines, in the place of the thing. No picture. */
+[data-part="nothing-here"] { box-sizing: border-box; display: grid; align-content: center; justify-items: start; gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); min-width: 0; padding-block: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); border-block: var(--a-hair) solid var(--a-line); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-part="nothing-here"] > [data-el="title"] { min-width: 0; margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; overflow-wrap: anywhere; }
+[data-part="nothing-here"] > [data-el="text"] { min-width: 0; max-width: 46ch; margin: 0; color: inherit; overflow-wrap: anywhere; }
+[data-part="nothing-here"] > [data-el="offer"] { margin-top: calc(8 * var(--a-unit)); }
+[data-part="nothing-here"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }

@@ -1,0 +1,109 @@
+// The base: one markup for each part, and a theme that is one file. The same page and the same tests in each look that has a theme.css; only the address of one style sheet is another one.
+// The parts come as an app gets them, from take.py, which reads a commit: a change in ui/ is here after `git commit`.
+import { expect, test, type Page } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+
+const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => p !== 'names' && p !== 'button').sort();
+const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
+const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+const made = new Map<string, string>();
+const taken = (theme: string, parts = PARTS) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
+test.afterAll(() => { for (const to of made.values()) rmSync(to, { recursive: true }); });
+const markup = (to: string, part: string) => readFileSync(join(to, 'look/markup', `${part}.html`), 'utf8');
+
+/** The page of an app. `look` stands in one place of it, in the address of the style sheet. */
+async function app(page: Page, look: string, { css = '', body = '', mode = 'light', size = '' } = {}) {
+  const to = taken(look), scripts = PARTS.filter(p => existsSync(join(to, `${p}.js`)));
+  const html = `<!doctype html><html lang="en" data-mode="${mode}"${size && ` data-size="${size}"`}><meta charset="utf-8"><title>app</title><link rel="stylesheet" href="/look/look.css"><style>body { margin: 0; padding: 16px; background: var(--a-page) } section { margin-block-end: 24px } ${css}</style>${body || PARTS.map(p => `<section id="${p}">${markup(to, p)}</section>`).join('')}
+    <script type="module">${scripts.map(p => `import './${p}.js';`).join('')} import { mount } from './core.js'; window.told = []; document.addEventListener('partchange', e => told.push([e.target.dataset.part, Object.keys(e.detail).sort().join()])); mount(document); window.ready = true;</script></html>`;
+  await page.route('http://base.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: html }); const f = join(to, path); return existsSync(f) ? r.fulfill({ contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) }) : r.fulfill({ status: 404 }); });
+  await page.goto('http://base.test/'); await page.waitForFunction(() => (window as any).ready); await page.evaluate(() => document.fonts.ready.then(() => null));
+}
+
+test('one markup: that of the library, the same in each theme, with no class', () => {
+  expect(THEMES.length).toBeGreaterThanOrEqual(4);
+  for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').trim() + '\n');
+});
+
+for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}, ${mode}: the parts work and stand right at 390, 1024 and 1440 px, large and dense`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await app(page, theme, { mode });
+  for (const size of ['', 'dense']) for (const width of [390, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width} ${size}: nothing goes out at the side`).toBeLessThanOrEqual(0);
+    const small = await page.evaluate(least => [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least).map(b => b.outerHTML.slice(0, 80)), size ? 24 : 44);
+    expect(small, `${width} ${size}: a target is large enough`).toEqual([]);
+  }
+  await page.setViewportSize({ width: 390, height: 900 }); await page.evaluate(() => { document.documentElement.dataset.size = ''; });
+  // a tag goes, and the focus goes to the next one
+  await page.locator('#tag').getByRole('button').first().click();
+  await expect(page.locator('#tag [data-part="tag"]')).toHaveCount(2);
+  expect(await page.evaluate(() => document.activeElement!.closest('section')!.id)).toBe('tag');
+  // cut words open and close by key
+  const all = page.locator('#cut-words').getByRole('button').first(); await all.focus(); await page.keyboard.press('Enter');
+  await expect(all).toHaveAttribute('aria-expanded', 'true'); await page.keyboard.press('Space'); await expect(all).toHaveAttribute('aria-expanded', 'false');
+  // the picture or the letters, and a count that is heard in full
+  await expect(page.locator('#person [data-part="person"]').nth(1)).toHaveAttribute('data-is', 'letters');
+  await expect(page.locator('#count').getByRole('button', { name: 'Orders 128 new' })).toBeVisible();
+  // the same words to the app
+  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]))).toEqual(['tag', 'cut-words', 'cut-words']);
+  // a hand on a button is seen, and a press too
+  const act = page.locator('#record-facts').getByRole('button'), look = () => act.evaluate(b => { const s = getComputedStyle(b); return s.backgroundImage + s.backgroundColor + s.color; });
+  await act.scrollIntoViewIfNeeded(); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.mouse.move(0, 0); const rest = await look(); await act.hover(); const over = await look(); await page.mouse.down(); const down = await look(); await page.mouse.up();
+  expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
+});
+
+test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border].join('|'); }));
+  await app(page, 'grv'); const was = await see(); await page.unrouteAll();
+  await app(page, 'grv', { css: '* { margin: 0; padding: 0 } button { background: hotpink; border: 3px solid; font: 9px serif } p, h3, dt { color: hotpink }' });
+  expect(await see()).toEqual(was);
+});
+
+test('a page that is dark, with a dense box in it: the names follow the box', async ({ page }) => {
+  await app(page, 'rcl', { mode: 'dark', body: '<main id="tag"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul><div data-size="dense"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div><div data-mode="light"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div></main>' });
+  const got = await page.locator('[data-part="tag"]').evaluateAll(all => all.map(e => [getComputedStyle(e).color, getComputedStyle(e).minHeight]));
+  expect(got).toEqual([['rgb(238, 237, 232)', '44px'], ['rgb(238, 237, 232)', '28px'], ['rgb(16, 16, 20)', '44px']]);
+});
+
+test('a dense page with a box in it that picks a mode: the box is dense too', async ({ page }) => {
+  const tag = '<ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul>';
+  for (const theme of THEMES) {
+    await app(page, theme, { size: 'dense', body: `<main>${tag}<div data-mode="dark">${tag}</div><div data-size="">${tag}<div data-mode="dark">${tag}</div></div></main>` });
+    const [out, inner, large, largeInner] = await page.locator('[data-part="tag"]').evaluateAll(all => all.map(e => [getComputedStyle(e).minHeight, getComputedStyle(e).fontSize].join()));
+    expect([inner, largeInner], theme).toEqual([out, large]); expect(out, theme).not.toBe(large); await page.unrouteAll();
+  }
+});
+
+test('a page has names of its own, as --fg: the look does not take them, and does not change them', async ({ page }) => {
+  await app(page, 'rcl', { css: ':root { --fg: hotpink; --bg: lime } main { color: var(--fg) } .loud { --a-ink: blue }', body: '<main>x<ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul><div class="loud"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div></main>' });
+  const ink = (sel: string) => page.locator(sel).evaluate(e => getComputedStyle(e).color);
+  expect([await ink('main'), await ink('main > ul > li'), await ink('.loud li')]).toEqual(['rgb(255, 105, 180)', 'rgb(16, 16, 20)', 'rgb(0, 0, 255)']);
+  // the line of the changelog: one colour for the page and for each box that picks a mode
+  await page.unrouteAll(); await app(page, 'rcl', { css: ':root, [data-mode], [data-size] { --a-ink: blue }', body: '<main data-mode="dark"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></main>' });
+  expect(await ink('main li')).toBe('rgb(0, 0, 255)');
+});
+
+test('with forced colours each sign is seen', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
+  for (const theme of THEMES) {
+    await app(page, theme);
+    const [ground, ...signs] = await page.evaluate(() => { const of = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor; document.querySelector('#record-facts button')!.setAttribute('data-sign', 'play');
+      const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))')]; });
+    for (const sign of signs) expect(sign, theme).not.toBe(ground); await page.unrouteAll();
+  }
+});
+
+test('old and new on one page: a part in a cell keeps each pixel, and one outside is drawn by the base', async ({ page }) => {
+  const parts = ['slider', 'tabs', 'tag'], to = taken('esc', parts), css = readFileSync(join(to, 'look/look.css'), 'utf8');
+  expect(markup(to, 'slider')).toContain('data-cell="slider"'); expect(markup(to, 'tag')).not.toContain('data-cell');
+  // the same sheet with every rule of the base taken out: what the cells looked like without it
+  const from = css.indexOf(':where(:root, [data-mode]'), end = css.indexOf('/* The box of a part'); expect(from).toBeGreaterThan(0); expect(end).toBeGreaterThan(from);
+  const shot = async (sheet: string) => {
+    await page.route('http://old.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>old</title><link rel="stylesheet" href="/look/look.css"><style>* { transition: none !important; animation: none !important }</style><div id="old">${markup(to, 'slider')}${markup(to, 'tabs')}</div>` }); if (path === '/look/look.css') return r.fulfill({ contentType: 'text/css', body: sheet }); const f = join(to, path); return r.fulfill(existsSync(f) ? { contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) } : { status: 404 }); });
+    await page.goto('http://old.test/'); await page.evaluate(() => document.fonts.ready.then(() => null)); const png = await page.locator('#old').screenshot(); await page.unrouteAll(); return png; };
+  expect((await shot(css)).equals(await shot(css.slice(0, from) + css.slice(end)))).toBe(true);
+});

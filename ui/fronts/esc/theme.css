@@ -1,0 +1,12 @@
+/* esc over the base: values, and the light on the glass. What one presses is raised, what is on is pressed in.
+   New here, for the app has neither: an opaque ground (--a-over), and a quiet ink that is a colour (the app uses opacity). */
+:root {
+  --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), linear-gradient(var(--b1), var(--b2));
+  --a-ink: var(--fg); --a-quiet: color-mix(in srgb, var(--fg) 88%, var(--b1)); --a-line: var(--line-sunk); --a-edge: var(--line); --a-control: var(--surface-calm);
+  --a-accent: var(--lit); --a-on-accent: var(--on-lit); --a-full: var(--lit); --a-on-full: var(--on-lit); --a-picked: var(--chip-on-bg); --a-on-picked: var(--accent); --a-mark: var(--accent); --a-focus: var(--focus); --a-bad: var(--alert);
+  --a-font: var(--font); --a-font-head: var(--font-display); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(28px - 5px * var(--a-dense)); --a-size-number: calc(44px - 12px * var(--a-dense)); --a-weight-control: var(--control-weight); --a-weight-head: var(--display-weight); --a-weight-number: var(--display-weight);
+  --a-corner: var(--radius-pill); --a-raise: var(--shadow); --a-off: var(--disabled-opacity); --a-fast: var(--time-release);
+}
+[data-part="button"]:is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
+/* the frame of the focus stays clear of the last line */
+[data-part="cut-words"] { line-height: 1.5; }

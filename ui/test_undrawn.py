@@ -11,13 +11,15 @@ OTHERS = {n for n in FOLDERS if n != "rcl"}
 
 # How the list began: step -> what came with it, and the looks that did not draw it on that day. A new slice adds a line for its own new parts and states. A look that draws a part goes out of the list and out of its line here, in the same pull request, so a line can only get shorter.
 BEGAN = {"AR-18.1": ({"*.dense", "menu", "popover", "tooltip"}, OTHERS), "AR-18.2": ({"form", "toolbar"}, OTHERS), "AR-18.3": ({"combobox", "tag"}, OTHERS), "AR-18.4": ({"multiselect", "top-bar"}, OTHERS), "AR-18.5": ({"breadcrumbs", "side-nav"}, OTHERS), "AR-18.6": ({"many-tabs", "pagination"}, OTHERS), "AR-18.7": ({"dialog", "side-panel"}, OTHERS), "AR-18.8": ({"progress", "waiting"}, OTHERS), "AR-18.9": ({"nothing-here", "work-table"}, OTHERS), "AR-18.10": ({"act-on-many", "pick-rows"}, OTHERS), "AR-18.11": ({"record-facts", "table-bar"}, OTHERS), "AR-18.12": ({"state"}, OTHERS), "AR-18.13": ({"help-button", "split-button"}, OTHERS), "AR-18.14": ({"field-extras", "right-click"}, OTHERS), "AR-18.15": ({"number-field", "switch-field"}, OTHERS), "AR-18.16": ({"tag-field"}, OTHERS), "AR-18.18": ({"date-range", "range-slider"}, OTHERS), "AR-18.19": ({"edit-in-place", "upload"}, OTHERS), "AR-18.20": ({"form-steps", "page-head"}, OTHERS), "AR-18.21": ({"tree", "two-panes"}, OTHERS), "AR-18.22": ({"open-rows", "small-question"}, OTHERS), "AR-18.23": ({"cells-to-edit", "own-columns"}, OTHERS), "AR-18.24": ({"huge-table", "list-to-select"}, OTHERS), "AR-18.26": ({"count", "move-by-hand"}, OTHERS), "AR-18.27": ({"cut-words", "person"}, OTHERS), "AR-18.29": ({"grey-forms", "several-notes"}, OTHERS), "AR-18.32": ({"pick-in-levels", "product-menu"}, OTHERS), "AR-18.31": ({"button-group", "time-field"}, OTHERS), "AR-18.33": ({"commands", "tour"}, OTHERS), "AR-18.28": ({"app-message", "message-to-close"}, OTHERS), "AR-18.30": ({"error-page", "used-space"}, OTHERS), "AR-18.25": ({"history", "large-number"}, OTHERS)}
+# What went out of those lines: step -> the parts that the base draws since then (ui/lib/draw/), and the looks that have a theme.css for it. A new row of the base adds its line
+WENT = {"AR-21.2": ({"count", "cut-words", "large-number", "nothing-here", "person", "record-facts", "state", "tag"}, {"esc", "portfolio", "grv"})}
 # drawn in all looks before there was a list: such a part never comes in, only a new state of it (as "tabs.more")
 OLD = set("alert button card checkbox choice contents continue copy danger disclosure drawer edit-list field fit gallery grouped-list hidden-controls link long-press pager questions radio reader row search select sheet slider switch table tabs theme tick-row tiles toast wide".split())
 
 
 def faults(listed: dict, drawn) -> list:
     """What is wrong with a list. drawn(look, name): is it in the folder of the look?"""
-    out, began = [], {(look, name) for names, looks in BEGAN.values() for name in names for look in looks}
+    out, began = [], {(look, name) for names, looks in BEGAN.values() for name in names for look in looks} - {(look, name) for names, looks in WENT.values() for name in names for look in looks}
     here = {(look, n) for look, names in listed.items() for n in names}
     out += [f"{look}, {n}: it went out of the list, so it goes out of BEGAN too: else it could come back with nobody asked" for look, n in sorted(began - here)]
     for look, names in listed.items():
@@ -39,7 +41,8 @@ def faults(listed: dict, drawn) -> list:
 
 
 LIST = json.loads((UI / "lib" / "undrawn.json").read_text("utf-8"))["looks"]
-there = lambda look, part: (FOLDERS[look] / "markup" / f"{part}.html").is_file()
+BASED = {f.stem for f in (UI / "lib" / "draw").glob("*.css")} - {"names"}
+there = lambda look, part: (FOLDERS[look] / "markup" / f"{part}.html").is_file() or part in BASED and (FOLDERS[look] / "theme.css").is_file()
 
 
 class Undrawn(unittest.TestCase):

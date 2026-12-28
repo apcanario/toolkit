@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-28 — AR-21.2: the base, and the first eight components (no version)
+AR-21.2 · 2026-12-28 · 16:20 to 17:13 UTC · 53 min (in it the wait for the checks of the plan)
+- **One markup, four themes:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words` have a default drawing in `ui/lib/draw/`, made of names. rcl, esc, portfolio and grv each have a `theme.css`, and the markup is that of the library in each. Until now rcl alone drew them.
+- **An app changes one line:** `take.py` gives the same markup for each theme, with no class and no box round it. Old and new parts stand on one page.
+- **rcl is the same:** 998 pairs of pictures, before and after, with each state of the eight contracts, light, dark, dense, right to left and with forced colours (`docs/plans/ar-21/same.mjs`). 0 pixels differ but in 35 pictures with forced colours, and those are a repair: the cross of a tag and the point of a busy button went away there, and are seen now; a count and its point have the colours of the system.
+- **Not compared:** a button that is pressed on, or has a sign. rcl drew these only in the button's own tile.
+- **The layout stands one time:** `ui/test_base.py` is red when a theme sets the layout of a component with no written reason. None does.
+- **`button` in the base** is for what stands in other components. Its own tile stays drawn by hand until AR-22.
+- **A page keeps its own names:** the tokens of a look are `--theme-...` there, so a `--bg` of the page is not the one of the look.
+- **The board needs no `take.py`:** `ui/gallery/board_base.py` has the same code, and a test holds the two equal.
+- **The template** takes the base too: a new product with one of the four looks has these eight.
+- **The front check** reads `theme.css`, and looks at the dense size of what the base draws in each theme. No limit changed.
+
 ## 2026-12-28 — AR-21: the plan of the base (no version)
 AR-21 · 2026-12-28 · 16:09 to 16:19 UTC · 10 min
 - **One markup for each component, in each theme:** the plan is `docs/plans/ar-21/README.md`. The four themes rcl, esc, portfolio and grv have the same tree of names in all 74 components that they share; only classes, ornaments and in five the order differ. The 63 that rcl draws alone need no class.

@@ -75,19 +75,24 @@ def release(repo):
 GROUND = {"esc": "b1"}
 
 
-def look_files(name, body):
+def look_files(name, body, read, there):
     """{file of look/: bytes}: one look of ui/fronts/ for a page. Its CSS was written for a shadow root (`:host`): here the root is <html>.
 
-    `body`: {file of ui/fronts/<name>/: bytes}."""
+    `body`: {file of ui/fronts/<name>/: bytes}. `read(name)`: the text of a file of the toolkit, `there`: the names of its files: what the base draws in this look has the one markup of the library."""
     import json
+    sys.path.insert(0, str(TOOLKIT / "ui"))
+    import take
     css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css", "plain.css", "desk.css") if n in body)
     css = re.sub(r":host\(((?:[^()]|\([^()]*\))*)\)", r":root\1", css).replace(":host", ":root")
+    drawn = {p: read(f"{take.PATH}/parts/{p}.html").strip() + "\n" for p in take.based(there) if "theme.css" in body and f"markup/{p}.html" not in body}
+    if drawn:
+        css += "\n/* The base: parts with one markup for all looks, as in markup/. It draws no element that has a class, for those are of the look above: put a class of yours on a box round a part. */\n" + take.base_of(f"ui/fronts/{name}", take.based(there), read, apart=take.BARE)
     roles = json.loads(body["roles.json"])
     text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground
     css += (f"\n/* The page itself, from roles.json. */\nbody {{ margin: 0; background: var(--{GROUND.get(name, roles['ground'])}); color: var(--{roles['text']}); font: {text.strip()}; }}\n"
             f"canvas {{ color: var(--{roles['accent']}); }}\n")
     # front.js and what it imports: a look that draws with a script (rstr). The app starts it
-    return {"look.css": css.encode(), **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE")) or re.fullmatch(r"[\w-]+\.js", n)}}
+    return {"look.css": css.encode(), **{f"markup/{p}.html": html.encode() for p, html in drawn.items()}, **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE")) or re.fullmatch(r"[\w-]+\.js", n)}}
 
 
 def take_look(repo, name):
@@ -102,7 +107,8 @@ def take_look(repo, name):
     if into.exists() and (bad := take.check(into)):
         sys.exit("template: look/ was changed by hand, nothing was written: " + "; ".join(bad))
     body = {p[len(front) + 1:]: take.git(TOOLKIT, "show", f"HEAD:{p}") for p in there}
-    files = look_files(name, body)
+    lib = take.git(TOOLKIT, "ls-tree", "-r", "--name-only", "HEAD", "--", take.PATH + "/").decode().splitlines()
+    files = look_files(name, body, lambda n: take.git(TOOLKIT, "show", f"HEAD:{n}").decode().replace("\r\n", "\n"), lib)
     if into.exists():
         for old in take.locked(into)["files"]:                    # another look: the files of the last one go
             (into / old).unlink()

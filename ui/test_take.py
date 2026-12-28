@@ -32,6 +32,7 @@ class Clone(unittest.TestCase):
 
     def save(self, files):
         for name, body in files.items():
+            (self.clone / "ui" / "lib" / name).parent.mkdir(parents=True, exist_ok=True)
             (self.clone / "ui" / "lib" / name).write_bytes(body)
         self.git("add", "-A")
         self.git("commit", "-qm", "x")
@@ -70,6 +71,34 @@ class Take(Clone):
         self.assertEqual(set(self.take("select", "table")["files"]), {"core.js", "entry.js", "select.js", "table.js", "lib.css", "table.css"})
         self.assertEqual(set(self.take()["files"]), {"core.js", "entry.js", "select.js", "table.js", "lib.css", "table.css"}, "the same again")
         self.assertEqual(set(self.take("select", "link")["files"]), {"core.js", "entry.js", "select.js", "table.js", "lib.css", "table.css", "link.json"})
+
+    def test_it_runs_in_python_3_9(self):
+        """Users have it, and CI has a newer one. Since 3.12 an f-string takes a backslash in its braces, and before that the whole file does not start."""
+        import ast
+        text = (LIB.parent / "take.py").read_text("utf-8")
+        tree = ast.parse(text, feature_version=(3, 9))
+        inner = [n.value for n in ast.walk(tree) if isinstance(n, ast.FormattedValue)]
+        self.assertTrue(inner)
+        self.assertEqual([s for n in inner if "\\" in (s := ast.get_source_segment(text, n) or "")], [])
+        planted = ast.parse('f"{re.findall(r\'\\w\', x)}"')
+        self.assertIn("\\", ast.get_source_segment('f"{re.findall(r\'\\w\', x)}"', next(n.value for n in ast.walk(planted) if isinstance(n, ast.FormattedValue))))
+
+    def test_a_look_gives_the_one_markup_for_what_the_base_draws(self):
+        """Only new parts, only old ones, both: with the files of this folder, as a clone would give them."""
+        class Here:
+            name, there = "here", {f.relative_to(LIB.parents[1]).as_posix() for f in (LIB.parent).rglob("*") if f.is_file() and "node_modules" not in f.parts}
+            read = staticmethod(lambda n: (LIB.parents[1] / n).read_bytes())
+        for look in ("rcl", "esc"):
+            new, old, both = (take.look_of(look, parts, Here) for parts in (["tag"], ["tabs"], ["tabs", "tag"]))
+            self.assertEqual(new["look/markup/tag.html"], (LIB / "parts/tag.html").read_bytes().strip() + b"\n")
+            self.assertNotIn(b"[data-cell] {", new["look/look.css"])
+            self.assertNotIn(b"@property", new["look/look.css"], "a name that is registered is registered for the page too")
+            self.assertRegex(new["look/look.css"].decode(), r":where\(:root, \[data-mode\]\) \{\s*--theme-")
+            self.assertNotRegex(new["look/look.css"].decode(), r"var\(--(?!theme-|a-|fill|on-fill|tint|sign|sign-ink)", "a token of the look is --theme-..., for a page has a --bg of its own")
+            self.assertNotIn(b"--a-ink", old["look/look.css"])
+            self.assertIn(b'data-cell="tabs"', both["look/markup/tabs.html"])
+            self.assertEqual(both["look/markup/tag.html"], new["look/markup/tag.html"])
+            self.assertTrue({n for n in new if n.startswith("look/fonts/")})
 
     def test_the_check_names_a_file_edited_missing_or_not_in_the_lock(self):
         self.take("choice", "sheet")

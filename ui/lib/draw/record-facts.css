@@ -1,0 +1,11 @@
+/* The default drawing of the facts of a record: a weak line over each, the name small and quiet, the value in full ink. */
+[data-part="record-facts"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-part="record-facts"] > [data-el="head"] { gap: calc(8 * var(--a-unit)) calc(16 * var(--a-unit)); min-height: var(--a-hit); padding-bottom: calc((10 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="record-facts"] [data-el="title"] { min-width: 0; margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; overflow-wrap: anywhere; }
+[data-part="record-facts"] > [data-el="head"]:focus-visible, [data-part="record-facts"] [data-el="title"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+[data-part="record-facts"] > [data-el="facts"] { column-gap: calc(20 * var(--a-unit)); margin: 0; border-bottom: var(--a-hair) solid var(--a-line); }
+[data-part="record-facts"] [data-el="fact"] { box-sizing: border-box; padding: calc((9 - 4 * var(--a-dense)) * var(--a-unit)) 0 calc((13 - 6 * var(--a-dense)) * var(--a-unit)); border-top: var(--a-hair) solid var(--a-line); }
+[data-part="record-facts"][data-names="side"] [data-el="fact"] { padding-bottom: calc((9 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="record-facts"] [data-el="name"] { margin: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-part="record-facts"] [data-el="value"] { margin: 0; color: inherit; font-variant-numeric: tabular-nums; }
+[data-part="record-facts"] [data-el="value"][data-none] { color: var(--a-quiet); }

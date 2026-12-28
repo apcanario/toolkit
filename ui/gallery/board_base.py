@@ -1,0 +1,72 @@
+"""The base for a board: the CSS of the parts that have one markup for all looks (ui/lib/draw/), with the weight of its rules. The same code is in ui/take.py, for that file must stand alone, and a site that takes
+the board can be without it. Change it there and here: ui/test_base.py holds the two equal."""
+import re
+
+from board_still import Tree
+
+PATH = "ui/lib"
+
+
+def rules(css: str):
+    """(what stands before the brace, what is in it) of each rule; None in it for a statement with no braces."""
+    start = depth = brace = 0
+    for m in re.finditer(r"""/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^"')][^)]*\)|[{};]""", css, re.S):
+        if m[0] == "{":
+            depth += 1
+            brace = m.start() if depth == 1 else brace
+        elif m[0] == "}":
+            depth -= 1
+            if not depth:
+                yield css[start:brace], css[brace + 1:m.start()]
+                start = m.end()
+        elif m[0] == ";" and not depth:
+            yield css[start:m.end()], None
+            start = m.end()
+
+
+# ---- the base: one markup for each part, a default drawing made of names (ui/lib/draw/), and a look that is a file of values (theme.css) ----
+
+DRAW = f"{PATH}/draw"
+# a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
+APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
+BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
+
+
+def based(there) -> list[str]:
+    """The parts that the base draws, in a look that has a theme.css."""
+    return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
+
+
+def stamp(part: str, bare: str) -> str:
+    """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them."""
+    return f'<div data-place="{part}">' + "".join(f'<i data-el="{n[1]["data-el"]}"></i>' for n in Tree(bare).top[2] if not isinstance(n, str)) + "</div>"
+
+
+def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART) -> str:
+    """One weight for each rule of the base, and one more for each of a look: so the later line wins in each of the two, a look wins over the base, and no `* { padding: 0 }` or `button { ... }` of a page wins over them.
+    page=False: for a shadow root, as the board and the front check have it."""
+    before = (":root" if page else "[data-place]") * (3 if theme else 2) + (" " if page else "")      # two, for `button:focus-visible { ... }` of a page weighs more than one
+    out = ""
+    for head, body in rules(css):
+        name = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
+        if body is None or name.startswith(("@font-face", "@property", "@keyframes")):
+            out += name + ("" if body is None else f" {{{body}}}") + "\n"
+        elif name.startswith("@"):
+            out += f"{name} {{\n{weighed(body, theme, page, apart)}}}\n"
+        elif name == ":root":            # the names: on each box that picks a mode or a size again, for a name is worked out where it is written
+            out += f"{':where(:root, [data-mode], [data-size])' if page else ':host'} {{{body}}}\n"
+        elif re.fullmatch(r"(?:(?:^|, )(?::root|\[data-(?:mode|size)(?:=\"\w+\")?\]))+", name):
+            out += (f":where({name})" if page else ", ".join(":host" if n == ":root" else f":host({n})" for n in name.split(", "))) + f" {{{body}}}\n"
+        else:
+            each = []
+            for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):
+                sel, tail = re.fullmatch(r"(.*?)(::[\w-]+)?", one.strip(), re.S).groups()
+                # in a shadow root the place itself can be meant, and what is in it
+                each += [f"{before}:where({sel}){apart}{tail or ''}"] if page else [f"{before} :where({sel}){tail or ''}", *([f"{before}:where({sel}){tail or ''}"] if "[data-place" in sel else [])]
+            out += f"{', '.join(each)} {{{body}}}\n"
+    return out
+
+
+def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
+    """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *dict.fromkeys(parts)]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)

@@ -5,7 +5,7 @@
 // It opens each part in each mode in Chromium, puts each control in each state of the contract, and judges the pixels.
 // One line per fault, then a summary. Exit 0: no fault. 1: faults. 2: it could not run.
 import { chromium, webkit } from '@playwright/test';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, normalize, relative, resolve } from 'node:path';
@@ -174,6 +174,12 @@ function roles(folder, say) {
   for (const role of ['ground', 'text', 'accent', 'line']) if (!own?.[role]) say('token', `roles.json does not say which token is the "${role}"`); else if (!new RegExp(`"${String(own[role]).replace(/\W/g, '\\$&')}"\\s*:`).test(tokens)) say('token', `roles.json: the "${role}" is "${own[role]}", and design/tokens.json has no such token`);
 }
 
+/** { css, markup: { part: its place } } of what the base draws in a look with a theme.css (ui/lib/draw/), made by the same code as the board: board_build.py, based(). */
+function basedOf(folder) {
+  if (!existsSync(join(folder, 'theme.css'))) return { css: '', markup: {} };
+  return JSON.parse(execFileSync('python3', ['-c', 'import sys, json; from pathlib import Path; sys.path.insert(0, sys.argv[1]); import board_build; markup, css = board_build.based(Path(sys.argv[2])); print(json.dumps({"css": css, "markup": markup}))', join(UI, 'gallery'), folder], { maxBuffer: 1 << 26 }));
+}
+
 /** list: what this look does not draw yet; null: a look from outside, which nobody asks. */
 function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[basename(folder)] ?? [] : null) {
   const look = basename(folder), faults = [], say = (rule, reason, more = {}) => faults.push({ look, rule, reason, ...more });
@@ -181,9 +187,12 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
   for (const file of ['components.css', 'design/tokens.json', 'roles.json', 'app.toml']) if (!existsSync(join(folder, file))) say('missing', `${file} is not there`);
   if (raw !== null && !css.trim()) say('missing', 'components.css is empty: nothing is drawn');
   if (full) roles(folder, say);
+  const based = basedOf(folder);
+  if (based.css) sheets.push(['theme.css', noComments(read(join(folder, 'theme.css')))]);
 
   for (const part of parts) {
-    const where = PLAYED.includes(part) ? 'instruments' : 'markup', html = read(join(folder, where, `${part}.html`)), bare = places(bareOf(part));
+    // a part that the base draws has one markup, that of the library: the look has no file for it
+    const where = PLAYED.includes(part) ? 'instruments' : 'markup', html = read(join(folder, where, `${part}.html`)) ?? based.markup[part] ?? null, bare = places(bareOf(part));
     if (html !== null && undrawn.has(part)) say('undrawn', `it is drawn: take "${part}" out of the list of ${look} in ui/lib/undrawn.json`, { part });
     // a look from outside can leave out a part beside the board. One of this repo draws it, or the list says that it does not yet
     if (html === null && list && PLAYED.includes(part) && !undrawn.has(part)) lacks.push(part); // an instrument is no fault: it is named
@@ -194,7 +203,7 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
     if (where === 'instruments' && !sheets.some(([f]) => f === sheet)) sheets.push([sheet, noComments(read(join(folder, sheet)) ?? '')]);
     if (html === null) { say('missing', `markup/${part}.html is not there`, { part }); broken.add(part); continue; }
     markup[part] = html.replace(/<!--[\s\S]*?-->/g, '').replace(/\s*\n\s*/g, '');
-    const own = places(markup[part]);
+    const own = part in based.markup ? bare : places(markup[part]);
     for (const name of new Set([...Object.keys(bare), ...Object.keys(own)])) {
       if ((bare[name] ?? 0) === (own[name] ?? 0)) continue;
       say('missing', `${where}/${part}.html has ${own[name] ?? 0} of data-el="${name}", the part has ${bare[name] ?? 0}`, { part }); broken.add(part);
@@ -216,7 +225,8 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
   }
   for (const [file, text] of texts.filter(([f]) => f.endsWith('.css'))) {
     for (const m of text.matchAll(/@import\b[^;]*;?/g)) say('import', `${file}:${lineOf(text, m.index)} @import: a look has no shared file`);
-    for (const [line, selector, bad] of outside(text)) say('root selector', `${file}:${line} "${selector}": a look lives in :host, it does not reach ${bad}`);
+    // theme.css is written on :root, and its reader makes the root of the look of it: weighed() in take.py
+    for (const [line, selector, bad] of outside(file === 'theme.css' ? text.replace(/:root\b/g, ':host') : text)) say('root selector', `${file}:${line} "${selector}": a look lives in :host, it does not reach ${bad}`);
   }
   if (css && full) licences(folder, css, say);
   if (full) spelling(read(join(folder, 'design/tokens.json')), say);
@@ -226,9 +236,9 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
     for (const m of text.matchAll(/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b/g)) say('network', `front.js:${lineOf(text, m.index)} ${m[0]}`);
     for (const m of text.matchAll(/\bimport\s*(?:\(|[^'"`;(]*?from\s*)?\s*['"`](?!\.\/)([^'"`]+)['"`]/g)) say('import', `front.js:${lineOf(text, m.index)} imports ${m[1]}: a look takes nothing from outside its folder`);
   }
-  const dense = sheets.some(([, text]) => DENSE.test(text ?? ''));
+  const dense = sheets.some(([f, text]) => f !== 'theme.css' && DENSE.test(text ?? ''));
   if (dense && undrawn.has('*.dense')) say('undrawn', `it is drawn: take "*.dense" out of the list of ${look} in ui/lib/undrawn.json`);
-  return { look, folder, css, sheets: Object.fromEntries(sheets), markup, broken, faults, script: !!script, full, undrawn, lacks, dense: dense || !!list && !undrawn.has('*.dense') };
+  return { look, folder, css, sheets: Object.fromEntries(sheets), markup, based, broken, faults, script: !!script, full, undrawn, lacks, dense: dense || !!list && !undrawn.has('*.dense') };
 }
 
 /** The tokens as CSS, and what app.toml says is the same on purpose. */
@@ -262,7 +272,7 @@ const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '')
 function pageOf(front, part) {
   const own = front.played?.[part];
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
-  const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets['desk.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
+  const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets['desk.css'], front.based.css, front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
     lib: ['lib.css', ...MADE_OF[part] ?? [], `${part}.css`, ...hangs(part) || part in MADE_OF ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
   };
@@ -468,7 +478,7 @@ async function look(tab, job) {
   };
   /** The dense size: the same controls, lower, each still a place of 24 by 24 px for a mouse, the words in their places and the mark of the focus in none of them. */
   const tight = async where => {
-    if (!front.dense || front.undrawn.has(`${part}.dense`)) return;
+    if (!front.dense && !(part in front.based.markup) || front.undrawn.has(`${part}.dense`)) return; // what the base draws has the dense size in each look
     const state = `dense${where}`, was = await tab.do('heights');
     await tab.do('dense', true);
     const now = await tab.do('heights');

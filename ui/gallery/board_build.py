@@ -27,6 +27,7 @@ if str(HERE) not in sys.path:  # a site loads this file by its path
     sys.path.insert(0, str(HERE))
 import board_foundations  # noqa: E402
 import board_still  # noqa: E402
+import board_base  # noqa: E402
 
 UI = HERE.parent
 OUT = HERE / "out"
@@ -159,6 +160,19 @@ def read_played(front: Path, names: list) -> dict:
     return {n: {"html": html(n), "css": small("\n".join(for_document(f.read_text("utf-8"))[1] for f in [*(own / f"{c}.css" for c in held[n]), sheets[n]])), "js": js(n)} for n in held}
 
 
+def based(front: Path, names=None) -> tuple[dict, str]:
+    """({part: its markup}, the CSS) of the parts that the base draws in a look that has a theme.css: one markup for all looks, that of the library (ui/lib/draw/). names: those that are asked for."""
+    if not (front / "theme.css").exists():
+        return {}, ""
+    ui = front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI
+    read = lambda name: (ui.parent / name).read_text("utf-8")      # an absolute name stays what it is: a look can stand outside
+    parts = [p for p in board_base.based([f"{board_base.DRAW}/{f.name}" for f in (ui / "lib" / "draw").glob("*.css")]) if not (front / "markup" / f"{p}.html").exists()]
+    parts = [p for p in parts if names is None or p in names]
+    nested = [p.stem for p in (ui / "lib" / "draw").glob("*.css") if p.stem != "names" and any(f'data-part="{p.stem}"' in (ui / "lib" / "parts" / f"{q}.html").read_text("utf-8") for q in parts)]
+    css = board_base.base_of(str(front.resolve()), sorted({*parts, *nested}), read, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
+    return {p: board_base.stamp(p, (ui / "lib" / "parts" / f"{p}.html").read_text("utf-8")) for p in parts}, css
+
+
 def read_front(front: Path) -> str:
     """The script of a look: front.js with the files of the folder that it imports. {start, draw}: ui/lib/README.md."""
     path = front / "front.js"
@@ -180,6 +194,10 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles, *(n for n in desk if (front / "markup" / f"{n}.html").exists())]}
+    new, base = based(front, desk) if desk else ({}, "")
+    markup |= new
+    if base:
+        css[1:] = ["\n".join([*css[1:], base])]
     return Look(front.name, app["name"], front, app, f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
 
 
@@ -230,7 +248,7 @@ def records(board: Board) -> dict:
     return {
         "looks": len(board.looks), "shown": len({*board.bare, *(p for n in board.played for p in parts_of(board.ui, n)), *(n for n, f in board.form.items() if f["part"])}), "parts": len(board.bare) + sum(f["part"] for f in board.form.values()), "libraries": 1,
         "library": {"lines": sum(len(p.read_text("utf-8").splitlines()) for p in lib), "kB": size(lib)},
-        "fronts": {n: {"kB": size([*(f for n in (*SHEETS, DESK) if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
+        "fronts": {n: {"kB": size([*(f for n in (*SHEETS, DESK, "theme.css") if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
                        "fonts_kB": size((k.folder / "fonts").glob("*.woff2"))} for n, k in board.looks.items() if (k.folder / "design" / "tokens.css").exists()},
         **({"swap": swap} if swap else {}),
     }
