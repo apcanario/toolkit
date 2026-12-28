@@ -1,5 +1,15 @@
 # Next
 
+**From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
+- **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.
+- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a date picker is not planned. It was not changed. The line about a slider with two thumbs went out of the list of missing parts, for it is there now.
+- Backlog: days that are not free, as in a booking. The native fields do not know them, so it asks for an error of its own.
+- Backlog: spans that are ready ("last 30 days") in the box. An app can put a `choice` before the part.
+- Backlog: two months side by side on a wide window.
+- Backlog: a language whose months have another form in a date ("5 января") has one form for both here.
+- Not seen: a real Safari, Firefox (a click on a date field may open its own calendar too), a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Choice in a form, and tags in a field (2026-12-28, step AR-18.16):** `choice` sends its value, in all looks; the part `tag-field` is drawn in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.16. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-16.jpg` and `desktop-16.jpg`, and the merge.
 - Backlog: "+3" for the rest of the tags. A field with twenty of them fills half a phone.
