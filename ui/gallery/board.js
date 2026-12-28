@@ -56,6 +56,8 @@ import './small-question.js';
 import './open-rows.js';
 import './own-columns.js';
 import './cells-to-edit.js';
+import './huge-table.js';
+import './list-to-select.js';
 
 import './history.js';
 import { mount } from './core.js';

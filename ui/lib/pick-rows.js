@@ -15,15 +15,19 @@ const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(
 /** The part with the focus on a tick. */
 let holder = null;
 
+/** Round it stands huge-table: what is in the page is some rows of a long list, so "all" is the list, and between two rows there can be some that are not here. */
+const hugeOf = el => el.closest('[data-part="huge-table"]');
+/** How many can be ticked: the number of the app, or of the long list. */
+const totalOf = el => Number(el.dataset.total ?? hugeOf(el)?.dataset.total) || 0;
 /** The state: all of the list but these, or these. It is no question of how many the list has: what was taken out is never read as ticked. */
 const stateOf = el => ({ all: !!named(el, 'entire')?.checked, listed: new Set(named(el, 'value').value.split('\n').filter(Boolean)) });
-const told = (el, { all, listed }) => ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, (Number(el.dataset.total) || 0) - listed.size) : listed.size });
+const told = (el, { all, listed }) => ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, totalOf(el) - listed.size) : listed.size });
 /** What is ticked: {all, values, except, count}. all: the whole list but `except`, also what is not in the page. */
 export const picksOf = el => told(el, stateOf(el));
 
-/** The box in the head: all on this page, some, none. */
+/** The box in the head: all on this page (of a huge table: all of the list), some, none. */
 function lead(el) {
-  const ticks = ticksOf(el), on = ticks.filter(tick => tick.checked).length;
+  const huge = hugeOf(el), ticks = huge ? { length: totalOf(el) } : ticksOf(el), on = huge ? told(el, stateOf(el)).count : ticks.filter(tick => tick.checked).length;
   for (const one of all(el, `thead ${TICK}`)) { one.checked = on > 0 && on === ticks.length; one.indeterminate = on > 0 && on < ticks.length; }
   return on > 0 && on === ticks.length;
 }
@@ -48,7 +52,7 @@ function draw(el, root) {
   if (!bar) return;
   // the line has nothing to press any more: the focus goes back to the rows
   if (!count && bar.contains(root.activeElement)) worldOf(el).stop?.focus();
-  const more = page && !!named(el, 'entire') && Number(el.dataset.total) > count;
+  const more = page && !!named(el, 'entire') && totalOf(el) > count;
   if (bar.hasAttribute('data-offer') !== more) bar.toggleAttribute('data-offer', more);
   set(bar, 'data-count', count);
   sync(bar);
@@ -65,7 +69,7 @@ export function pick(el, values = [], { all = false } = {}) { write(el, { all, l
 /** The app is asked first. */
 function change(el, next, detail) {
   // all of it but all of it is nothing
-  if (next.all && next.listed.size >= Number(el.dataset.total)) next = { all: false, listed: new Set() };
+  if (next.all && next.listed.size >= totalOf(el)) next = { all: false, listed: new Set() };
   if (send(el, { ...told(el, next), ...detail })) write(el, next);
 }
 function take(el, ticks, on, row = null) {
@@ -73,6 +77,22 @@ function take(el, ticks, on, row = null) {
   for (const { value } of ticks) if (on !== all) listed.add(value); else listed.delete(value);
   if (listed.size !== was) change(el, { all, listed }, { on, row });
 }
+/** All that one sees with the tick in the head or Control+A: this page, or all of a huge table. */
+function whole(el, on) {
+  if (!hugeOf(el)) return take(el, ticksOf(el), on);
+  const { all, listed } = stateOf(el);
+  if (all !== on || listed.size) change(el, { all: on, listed: new Set() }, { on, row: null });
+}
+/** From the row that was pressed last to this one. Of a huge table the app has the values: some of the rows are not here. */
+function between(el, ticks, last, tick) {
+  const from = ticks.findIndex(one => one.value === last), at = ticks.indexOf(tick);
+  if (!hugeOf(el)) return from < 0 ? [tick] : ticks.slice(Math.min(from, at), Math.max(from, at) + 1);
+  const detail = { span: [last, tick.value], values: [] };
+  send(el, detail);
+  return detail.values.length ? detail.values.map(value => ({ value: String(value) })) : [tick];
+}
+/** From now on the Tab key comes in at this row, as in work-table. */
+export function comeIn(el, row) { const tick = row.querySelector(TICK); if (tick && !tick.disabled) { worldOf(el).stop = tick; rove(el, el.getRootNode()); } }
 /** Is there a wish? Also one for all of a list whose number the app does not say now. */
 const some = el => { const { all, listed } = stateOf(el); return all || listed.size > 0; };
 const none = el => { if (some(el)) change(el, { all: false, listed: new Set() }, { on: false, row: null }); };
@@ -96,7 +116,7 @@ define(PART, {
       if (!el || !tick || e.defaultPrevented || e.altKey) return;
       const w = worldOf(el), ticks = ticksOf(el), at = ticks.indexOf(tick);
       if (key === ' ') w.shift = shiftKey;
-      else if ((e.ctrlKey || e.metaKey) && !shiftKey && key.toLowerCase() === 'a') { e.preventDefault(); take(el, ticks, true); }
+      else if ((e.ctrlKey || e.metaKey) && !shiftKey && key.toLowerCase() === 'a') { e.preventDefault(); whole(el, true); }
       else if (e.ctrlKey || e.metaKey) return;
       // with nothing ticked the key is that of the dialog round it
       else if (key === 'Escape') { if (some(el)) { e.preventDefault(); none(el); } }
@@ -114,13 +134,13 @@ define(PART, {
     change(e) {
       const el = partOf(e, PART), tick = e.target.closest?.(TICK);
       if (!el || !tick) return;
-      const w = worldOf(el), ticks = ticksOf(el), on = tick.checked, from = w.shift ? ticks.findIndex(one => one.value === w.last) : -1, at = ticks.indexOf(tick);
+      const w = worldOf(el), ticks = ticksOf(el), on = tick.checked, { shift, last } = w;
       w.shift = false;
       // back to what it was: the app may keep the state for itself
       tick.checked = !on; lead(el);
-      if (at < 0) return take(el, ticks, on);
+      if (!ticks.includes(tick)) return whole(el, on);
       w.last = tick.value;
-      take(el, from < 0 ? [tick] : ticks.slice(Math.min(from, at), Math.max(from, at) + 1), on, tick.value);
+      take(el, shift && last !== null ? between(el, ticks, last, tick) : [tick], on, tick.value);
     },
     // of the line: take all away, all of the list, or something to do with what is ticked
     partchange(e) {
