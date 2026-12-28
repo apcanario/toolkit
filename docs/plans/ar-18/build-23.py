@@ -59,7 +59,7 @@ FIELDS = f"""<div data-el="fields" hidden><div data-field="what"><input type="te
 CELLS = f"""<div data-part="cells-to-edit" data-el="cells-to-edit" class="d-types" id="cells">{table(True)}
 <div data-el="outcome" class="d-became"><p data-el="said" class="d-went" role="status"><span data-el="start" hidden>Saving</span><span data-el="done" class="d-kept" hidden>Saved</span><span data-el="failed" class="d-bad" hidden>Not saved. What you typed is still in its cell</span></p></div>
 <p data-el="error" class="d-box d-amiss" role="alert" popover="manual"></p>{FIELDS}</div>"""
-BOX = f"""<div data-part="popover" data-el="box" class="d-box d-cols" id="columns" data-from="end" popover><h2 data-el="heading" class="d-name d-cols-of">Columns</h2><ul data-el="list" class="d-lines">{"".join(line(*one) for one in COLUMNS)}</ul>
+BOX = f"""<div data-part="popover" data-el="box" class="d-box d-cols" id="columns" data-from="end" popover><h2 data-el="heading" class="d-name d-headed">Columns</h2><ul data-el="list" class="d-lines">{"".join(line(*one) for one in COLUMNS)}</ul>
 <p data-el="said" class="d-heard" role="status" data-moved="{{name}} is column {{at}} of {{of}}" data-sized="{{name}} is {{wide}} px wide"></p><button type="button" data-el="reset" class="d-tool d-as-was">As it was</button></div>"""
 TOLD = '<section class="goes" aria-labelledby="goes"><h2 class="also" id="goes">What the app heard</h2><ol id="told"></ol></section>'
 BODY = f"""<div class="tools">{SIZE}</div><main class="page"><h1 class="h">Breads</h1>
