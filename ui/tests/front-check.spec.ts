@@ -331,6 +331,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['days that are too small', ['date-range'], [['desk.css', null, '.d-days.d-days { --day: 22px; }']], ['hit size / date-range / open']],
   ['a thumb that has the focus and does not show it', ['range-slider'], [['desk.css', null, '.d-thumb.d-thumb:focus-visible::-webkit-slider-thumb { outline: none; }']], ['focus / range-slider / dense, focus', 'focus / range-slider / focus']],
   ['a track that is too low for a finger', ['range-slider'], [['desk.css', null, '.d-track.d-track, .d-track > .d-thumb.d-thumb { height: 22px; }']], ['hit size / range-slider', 'hit size / range-slider / dense', 'state / range-slider / dense']],
+  ['a value to edit, and an upload', ['edit-in-place', 'upload'], [], []],
+  ['a save button whose tick is not seen', ['edit-in-place'], [['desk.css', null, '.d-yes.d-yes::before { background: var(--fg); }']], ['contrast / edit-in-place / rest']],
+  ['words to press that show no focus', ['edit-in-place'], [['desk.css', null, '.d-gist.d-gist:focus-visible { outline: none; }']], ['focus / edit-in-place / dense, focus', 'focus / edit-in-place / focus']],
+  ['a place for files that looks the same with a file over it', ['upload'], [['desk.css', null, '.d-land.d-land.d-land[data-over] { background: none; color: var(--fg); border-style: dashed; }']], ['state / upload / dragging over']],
+  ['a place for files that shows no focus', ['upload'], [['desk.css', null, '.d-land.d-land:has(> :focus-visible) { outline: none; }']], ['focus / upload / dense, focus', 'focus / upload / focus']],
+  ['a button of a file that is too small', ['upload'], [['desk.css', null, '.d-file.d-file > .d-bin { width: 30px; height: 30px; }']], ['hit size / upload']],
   ['tags in a field, for a finger and dense', ['tag-field'], [], []],
   ['a cross in the field that is too small', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged .d-cut { width: 36px; }']], ['hit size / tag-field']],
   ['a field with tags whose wrong state is not seen', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged:has(> [aria-invalid="true"]) { border-color: var(--fg); box-shadow: none; } .d-foot.d-foot.d-foot { display: none; } .d-hint.d-hint.d-hint.d-hint { display: block; }']], ['state / tag-field / not valid']],
@@ -453,14 +459,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 73 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 75 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 73]);
+  expect([said.faults, said.parts.length]).toEqual([[], 75]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

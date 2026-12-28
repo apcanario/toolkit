@@ -1,0 +1,12 @@
+/* The layout of an upload, one for all looks: the native input lies over the whole place, unseen, so a press, a key and a drop are the browser's own. A look draws the place. :where() has no weight, so one class of a look wins. */
+:where([data-part="upload"]) :where([data-el="area"]) { position: relative; }
+[data-part="upload"] [data-el="area"] > [data-el="input"] { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+/* the button that the browser draws in it has a cursor of its own */
+[data-part="upload"] [data-el="input"]::file-selector-button { width: 100%; height: 100%; cursor: pointer; }
+[data-part="upload"] [data-el="input"]:disabled { cursor: default; }
+:where([data-part="upload"]) :where([data-el="rows"]) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="upload"]) :where([data-el="label"], [data-el="why"]) { min-width: 0; overflow-wrap: anywhere; }
+/* a name and a size have their own direction: from right to left "1.2 MB" would be "MB 1.2" */
+[data-part="upload"] [data-el="row"] :is([data-el="label"], [data-el="size"]) { unicode-bidi: plaintext; }
+/* the name in a line of a row: heard, for over it one sees it */
+[data-part="upload"] [data-el="row"] [data-el="of"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

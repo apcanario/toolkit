@@ -1,10 +1,12 @@
-// Said: what progress and waiting do in the same way. No part of its own: ui/take.py brings it with the two.
+// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way. No part of its own: ui/take.py brings it with each of them.
 // One live region with a line for the start, one for a good end and one for a bad end. The library shows one of them, and that is what a screen reader hears: no step between.
 import { give, isControlled, named } from './core.js';
 
 const LINE = { work: 'start', done: 'done', failed: 'failed' }, NEW = 100; // ms: what stands in a region that came just now is not heard, so its line comes a little later
 const worlds = new WeakMap();
 export const isOf = el => el.dataset.is in LINE ? el.dataset.is : '';
+/** The same element is about another thing from now on: its next line comes after a moment, as in a region that is new. */
+export const anew = el => { clearTimeout(worlds.get(el)?.timer); worlds.delete(el); };
 export const hideIt = (el, off) => { if (el && el.hidden !== off) el.hidden = off; };
 
 /** Show the line of what is so now. `after`: ms until the start is told; an end waits for nothing. shown(on): the start is told, or it is over. */
