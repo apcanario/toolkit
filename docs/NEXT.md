@@ -5,6 +5,7 @@
 - Backlog: a letter that is left out or wrong finds nothing in `commands`.
 - Backlog: the library could run the keys that stand beside a command (Ctrl O). Today the app does it.
 - Backlog: `commands` in a shadow root hears its key only while the focus is in that root. `several-notes` has the same with F8.
+- Backlog: an app that draws the whole page again while a tour is open, and not as it hears of a step: the new box is there, but the page does not wait any more. Escape closes it.
 - Backlog: a tour whose step opens a menu first, to show what is in it.
 - Backlog, a find: `docs/plans/ds-4/build.py` knows no `--check`: with that word it writes `theming.html` anew, and `docs/plans/ds-2/build.py` stops at the first look that does not draw a part. No test runs the two. Not changed here.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a Mac, a screen reader. WebKit runs the new tests in the nightly run.
