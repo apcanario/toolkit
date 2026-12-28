@@ -8,6 +8,8 @@ What is new for a person who uses the library, the newest version first. The for
 
 - **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
 - **`used-space`,** how much of a place is full: "8 of 10 GB". It says when it is nearly full, full or over the limit, to the eye and to a screen reader. A small one goes into a table. `rcl` draws it; the other looks do not yet.
+- **`button-group`,** two or three buttons that answer one question. While one works the others wait, so nobody approves and declines the same thing. With no room in one line all of them stand under each other. `rcl` draws it; the other looks do not yet.
+- **`time-field`,** a time that a person types or takes with one press. The box shows the times that your app offers, with the taken ones struck out, and it follows min, max and step of the input. The times are written in 12 or 24 hours, by the language of the browser. `rcl` draws it; the other looks do not yet.
 
 ### Fixed
 

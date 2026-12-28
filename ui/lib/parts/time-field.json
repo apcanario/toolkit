@@ -1,0 +1,80 @@
+{
+  "part": "time-field",
+  "group": "inputs",
+  "source": "The line \"Time\" of docs/plans/ar-17/README.md, and the pattern listbox of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+    "time-field": "any element in the field, round the input, the button and the box; it is the part",
+    "input": "in it: a native input with type=\"time\". min, max, step and required as in any such input; a step under 60 asks for seconds too. The browser counts the steps from min, or with no min from the first value",
+    "opener": "a native button with type=\"button\" and a name. The library ties it to the box",
+    "box": "a native popover (the attribute popover) in the part",
+    "list": "in the box: what holds the times. It takes the name of the label, or its own aria-label",
+    "option": "in the list: a native button with type=\"button\", one for each time that the app offers, from early to late. Its value is the time as \"14:30\". With no words the library writes them in the language of the browser: \"14:30\" or \"2:30 PM\". aria-disabled=\"true\" on one that is taken"
+  },
+  "takes": {
+    "--times": "a CSS property on the list: how many times stand in a line. 4 when it is missing; 2 or 4 keep the full hours under each other",
+    "data-from=\"end\"": "on the box, with data-side: as in `popover`"
+  },
+  "layout": "time-field.css: the input takes the room that the button leaves, and the times stand in lines of four. hang.css: the place of the box; with more times than room it scrolls",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of each control",
+    "pressed": ":active, of a button",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "empty": "an input with no value",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled; the opener has aria-disabled",
+    "read only": "input:read-only; the opener has aria-disabled",
+    "chosen": "option[aria-selected=\"true\"]: the time of the input",
+    "off": "option[aria-disabled=\"true\"]: taken, or not allowed by min, max and step",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "input, opener": "as one reads: the button is after the time"
+  },
+  "events": {
+    "partchange": "{value}, the time as \"14:30\", before the box writes it. preventDefault() leaves the field as it is. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+    "input, change": "native, and the same two after a time was taken from the box",
+    "sync(part)": "the app calls it after it writes value, min, max, step or readOnly in code"
+  },
+  "keys": {
+    "Tab": "native: through the hour and the minutes of the input, and to the button. In the box one stop; when the focus leaves the box, it closes",
+    "Enter, Space": "on the button: opens the box, with the focus on the time of the input, on the last one before it, or on the first that is free. On a time: takes it, and the box closes",
+    "Space, F4, Alt+ArrowDown": "in the input: opens the box, where the browser would open its own",
+    "ArrowRight, ArrowLeft": "in the box: the next time, or the one before; from right to left they change places",
+    "ArrowDown, ArrowUp": "in the box: a line down or up; at the ends it stops",
+    "Home, End": "in the box: the first and the last time",
+    "a digit": "in the box: the next time that begins with it; digits that come soon after each other are one word. \"9\" finds 09:00 too",
+    "Escape": "closes the box, and the time stays as it was. The focus goes back to the button, or to the input when a key in it opened the box"
+  },
+  "rule": "the value is that of the native input: it goes with the form under its name, a reset brings the first one back, and what a person types is judged and never changed. So a time that is not in the box can be typed, when min, max and step allow it. The box offers nothing that the input would refuse. min later than max is a night: from 22:00 to 06:00. With no time in the box it does not open",
+  "sets": [
+    "value on the input, after a time was taken",
+    "the words of an option that has none",
+    "role listbox and aria-labelledby on the list; role option, aria-selected, aria-disabled, data-out and tabindex on the options",
+    "autofocus on one option, while the box opens",
+    "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
+    "what hang.js sets on the box: left, top, data-hangs"
+  ],
+  "controlled": "with data-controlled on the part the app writes the value, the words, the roles, aria-selected, aria-disabled and aria-expanded, and ties the button to the box. The library sends partchange, moves the focus and writes tabindex",
+  "front_draws": [
+    "what `field` asks for",
+    "a sign on the button",
+    "the chosen time in more than its colour",
+    "a time that is off, told from the others with no colour too",
+    "a focus mark with 3:1 against the ground, also on the chosen time",
+    "times of 44 px or more in height, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node",
+    "changes or rounds a time that a person typed",
+    "chooses between 12 and 24 hours: the browser of the person does",
+    "knows which times are free",
+    "knows a time zone: write it in the hint"
+  ]
+}
