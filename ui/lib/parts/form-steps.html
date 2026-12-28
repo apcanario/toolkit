@@ -11,14 +11,14 @@
 <div data-el="errors" hidden>
 <h3 data-el="heading">Not yet: this is missing or wrong</h3>
 <ul data-el="list">
-<li data-el="line" hidden><a data-el="to" href="#buyer">Name: write who orders</a></li>
+<li data-el="line" hidden><a data-el="to" href="#buyer">Who orders: write the name</a></li>
 <li data-el="line" hidden><a data-el="to" href="#street">Street: write where it goes</a></li>
-<li data-el="line" hidden><a data-el="to" href="#bill-to">Email: write where the bill goes</a></li>
+<li data-el="line" hidden><a data-el="to" href="#bill-to">Bill goes to: write the whole address, with its @</a></li>
 </ul>
 </div>
 <section data-el="page" hidden>
 <h2 data-el="title" tabindex="-1">Customer</h2>
-<div data-part="field" data-el="field"><label data-el="label" for="buyer">Name</label><input data-el="input" id="buyer" name="buyer" type="text" value="Mill Bakery" required autocomplete="off"><p data-el="error" hidden>Write who orders</p></div>
+<div data-part="field" data-el="field"><label data-el="label" for="buyer">Who orders</label><input data-el="input" id="buyer" name="buyer" type="text" value="Mill Bakery" required autocomplete="off"><p data-el="error" hidden>Write the name</p></div>
 </section>
 <section data-el="page">
 <h2 data-el="title" tabindex="-1">Delivery</h2>
@@ -26,7 +26,7 @@
 </section>
 <section data-el="page" data-later hidden>
 <h2 data-el="title" tabindex="-1">Payment</h2>
-<div data-part="field" data-el="field"><label data-el="label" for="bill-to">Email</label><input data-el="input" id="bill-to" name="bill-to" type="email" required autocomplete="off"><p data-el="error" hidden>Write the whole address, with its @</p></div>
+<div data-part="field" data-el="field"><label data-el="label" for="bill-to">Bill goes to</label><input data-el="input" id="bill-to" name="bill-to" type="email" required autocomplete="off"><p data-el="error" hidden>Write the whole address, with its @</p></div>
 </section>
 <div data-el="foot">
 <button type="button" data-part="button" data-el="back">Back</button>
