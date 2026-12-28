@@ -20,7 +20,7 @@
     {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"},
     {"part": "own-columns", "group": "lists", "state": "todo", "is": "Columns that a person makes wider, moves or hides.", "from": "table-columns"},
     {"part": "person", "group": "lists", "state": "todo", "is": "A person as a small picture, or as letters.", "from": "avatar"},
-    {"part": "row-that-opens", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},
+    {"part": "open-rows", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},
     {"part": "small-question", "group": "layout", "state": "todo", "is": "“Delete this?”, at the button.", "from": "confirm"}
   ]
 }
