@@ -1178,7 +1178,7 @@ define('table', {
       if (!el || !head) return;
       const at = head.cellIndex, order = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
       if (!send(el, { column: at, order })) return;
-      for (const th of all(el, 'thead th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
+      for (const th of all(head.closest('thead'), 'th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
       const number = head.hasAttribute('data-number');
       for (const body of head.closest('table').tBodies) body.append(...together(body.rows).sort(([a], [b]) => compare(word(a, at), word(b, at), number, order === 'descending')).flat());
     },
@@ -1365,8 +1365,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick of a row is of pick-rows, which gives the focus on
-  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick]'))) return;
+  // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
@@ -1440,7 +1440,7 @@ define(PART, {
     },
   },
 });
-return { nowhere };
+return { beside, nowhere };
 })();
 const $toolbar = (() => {
 // Toolbar: the tools that a person needs often, in one row and with one stop of the Tab key. What does not fit goes into the menu at its end, and comes back when there is room.
@@ -1621,11 +1621,12 @@ const $pick_rows = (() => {
 // Pick rows: a frame round `work-table`, for rows that a person ticks: one, some with Shift, all on this page, all of the list. What is ticked stays when the rows are sorted, or are those of another page.
 // What is ticked is in a hidden field, one value on each line, and not in the ticks: a row that is not in the page has none. How many is said by `act-on-many`, and so is what can be done.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/ (the mixed one), listbox/ and grid/ (the keys for some and for all). The rule: parts/pick-rows.json.
-const { all, define, give, isControlled, isSeen, named, partOf, send, set, sync } = $core;
-const { nowhere } = $work_table;
+const { all, define, give, isControlled, isSeen, partOf, send, set, sync } = $core;
+const { beside, nowhere } = $work_table;
 
 const PART = 'pick-rows', TICK = '[data-tick] input', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
-const barOf = el => el.querySelector('[data-part="act-on-many"]');
+// not what stands in a row that is open (open-rows): a part there can have a value of its own
+const named = (el, name) => beside(el, `[data-el="${name}"]`), barOf = el => beside(el, '[data-part="act-on-many"]');
 /** The ticks that a person can press now: not of a row that the app hides, not one that is off. */
 const ticksOf = el => all(el, `tbody ${TICK}`).filter(tick => !tick.disabled && !tick.closest('tr').hidden);
 /** Of each part: the tick that the Tab key stops at, its place in the rows, the row of the last press, and if Shift was held. */

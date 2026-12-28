@@ -1,9 +1,9 @@
 // Open rows: a frame round `work-table`, for rows that show more below them. An arrow before the name opens the row under it, and the person stays in the same table.
 // What is below stands in a row of its own, right after its row. It can come late: the app says how far it is with data-is on that row, and the words of the wait are those of waiting.js.
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/, and Carbon and Ant Design on rows that open. The rule: parts/open-rows.json.
-import { all, define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } from './core.js';
+import { all, define, give, idOf, isControlled, isOff, isSeen, partOf, send, set } from './core.js';
 import { hideIt, isOf } from './said.js';
-import { nowhere } from './work-table.js';
+import { beside, nowhere } from './work-table.js';
 
 const PART = 'open-rows', TURN = '[data-tick] button', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
 const valueOf = turn => turn.getAttribute('value') ?? turn.dataset.value ?? '';
@@ -34,10 +34,11 @@ function below(turn, root) {
   if (!more) return;
   give(turn, 'aria-controls', idOf(more, root));
   hideIt(more, !on || turn.closest('tr').hidden);
-  const is = isOf(more), wait = more.querySelector('[data-part="waiting"]');
+  // a wait in what there is to see is the app's
+  const own = selector => all(more, selector).find(one => !one.closest('[data-body]')) ?? null, is = isOf(more), wait = own('[data-part="waiting"]');
   if (wait) { if (is) set(wait, 'data-is', is); else wait.removeAttribute('data-is'); }
   hideIt(more.querySelector('[data-body]'), is === 'work' || is === 'failed');
-  hideIt(more.querySelector('[data-again]'), is !== 'failed');
+  hideIt(own('[data-again]'), is !== 'failed');
 }
 function draw(el, root) {
   const turns = allTurns(el), every = everyOf(el), free = turnsOf(el), at = root.activeElement, held = at && el.contains(at);
@@ -45,22 +46,29 @@ function draw(el, root) {
   if (every) { set(every, 'aria-expanded', free.length > 0 && free.every(isOpen)); if (every.disabled !== !free.length) every.disabled = !free.length; }
   const stop = rove(el);
   // what had the focus is gone or closed, and nobody took the focus since
-  if (holder === el && (nowhere(root) || held && !isSeen(at))) (stop ?? named(el, 'table'))?.focus({ preventScroll: true });
+  if (holder !== el || !nowhere(root) && !(held && !isSeen(at))) return;
+  if (stop) return stop.focus({ preventScroll: true });
+  // no row is left: what stands in their place
+  const none = beside(el, '[data-el="none"]');
+  if (none && isSeen(none)) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else beside(el, '[data-el="table"]')?.focus({ preventScroll: true });
 }
 
-/** Open or close one row: the app hears it first, and can bring what is below it. */
-function turnTo(el, turn, on) {
-  if (isOff(turn) || isOpen(turn) === on || !send(el, { row: valueOf(turn), open: on, turn, more: moreOf(turn) })) return;
-  set(turn, 'aria-expanded', on);
-  draw(el, el.getRootNode());
+/** Tell the app, and then open or close these. It can draw the rows, or all of the part, again while it hears it: then the new ones are meant. */
+function change(el, turns, on, detail) {
+  const root = el.getRootNode(), { id } = el, rows = turns.map(valueOf), stop = worldOf(el).stop, had = holder === el;
+  if (!send(el, detail)) return;
+  const now = el.isConnected ? el : id && root.getElementById(id);
+  if (!now) return;
+  if (now !== el) { worldOf(now).stop = stop; if (had) holder = now; }
+  const meant = turns.every(turn => turn.isConnected) ? turns : allTurns(now).filter(turn => rows.includes(valueOf(turn)));
+  for (const turn of meant) set(turn, 'aria-expanded', on);
+  draw(now, root);
 }
+function turnTo(el, turn, on) { if (!isOff(turn) && isOpen(turn) !== on) change(el, [turn], on, { row: valueOf(turn), open: on, turn, more: moreOf(turn) }); }
 function turnAll(el) {
   const turns = turnsOf(el).filter(turn => !isOff(turn)), on = !turns.every(isOpen), which = turns.filter(turn => isOpen(turn) !== on);
-  if (!which.length || !send(el, { all: true, open: on, rows: which.map(valueOf) })) return;
-  for (const turn of which) set(turn, 'aria-expanded', on);
-  draw(el, el.getRootNode());
+  if (which.length) change(el, which, on, { all: true, open: on, rows: which.map(valueOf) });
 }
-
 /** Open one row in code, or close it, by the value of its arrow. No event: bring what is below it yourself. */
 export function openRow(el, row, on = true) {
   const turn = allTurns(el).find(turn => valueOf(turn) === row);
@@ -88,7 +96,7 @@ define(PART, {
       if (!button) return;
       if (button.matches(`tbody ${TURN}`)) return turnTo(el, button, !isOpen(button));
       if (button === everyOf(el) && !isOff(button)) return turnAll(el);
-      const more = button.hasAttribute('data-again') && button.closest('[data-more]'), turn = more && turnOf(el, more);
+      const more = button.hasAttribute('data-again') && !button.closest('[data-body]') && button.closest('[data-more]'), turn = more && turnOf(el, more);
       if (turn && moreOf(turn) === more) send(el, { row: valueOf(turn), again: true, turn, more });
     },
     keydown(e) {

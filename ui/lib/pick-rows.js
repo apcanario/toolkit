@@ -1,12 +1,13 @@
 // Pick rows: a frame round `work-table`, for rows that a person ticks: one, some with Shift, all on this page, all of the list. What is ticked stays when the rows are sorted, or are those of another page.
 // What is ticked is in a hidden field, one value on each line, and not in the ticks: a row that is not in the page has none. How many is said by `act-on-many`, and so is what can be done.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/ (the mixed one), listbox/ and grid/ (the keys for some and for all). The rule: parts/pick-rows.json.
-import { all, define, give, isControlled, isSeen, named, partOf, send, set, sync } from './core.js';
+import { all, define, give, isControlled, isSeen, partOf, send, set, sync } from './core.js';
 import './act-on-many.js';
-import { nowhere } from './work-table.js';
+import { beside, nowhere } from './work-table.js';
 
 const PART = 'pick-rows', TICK = '[data-tick] input', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
-const barOf = el => el.querySelector('[data-part="act-on-many"]');
+// not what stands in a row that is open (open-rows): a part there can have a value of its own
+const named = (el, name) => beside(el, `[data-el="${name}"]`), barOf = el => beside(el, '[data-part="act-on-many"]');
 /** The ticks that a person can press now: not of a row that the app hides, not one that is off. */
 const ticksOf = el => all(el, `tbody ${TICK}`).filter(tick => !tick.disabled && !tick.closest('tr').hidden);
 /** Of each part: the tick that the Tab key stops at, its place in the rows, the row of the last press, and if Shift was held. */

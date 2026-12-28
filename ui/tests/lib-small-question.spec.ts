@@ -60,6 +60,7 @@ test('the app draws the whole list again: the focus is at the place where the th
 });
 test('with no such button in the row that comes next the focus goes to what one can press there', async ({ page }) => {
   await open(page, `<ul>${ROW('a')}<li hidden><a href="#x" id="gone">x</a></li><li><a href="#y" id="next">y</a></li></ul>${BOX}`, { app: APP('take(d.value);') }); await page.locator('#a').click(); await act(page).click(); await expect.poll(() => at(page)).toBe('next');
+  await open(page, `<ul><li><a href="#y" id="next">y</a></li>${ROW('a')}</ul>${BOX}`, { app: APP('take(d.value);') }); await page.locator('#a').click(); await act(page).click(); await expect.poll(() => at(page), 'it was the last one').toBe('next');
 });
 test('a write that takes time: the box stays and says so, a second press does nothing, and it closes when it is done', async ({ page }) => {
   await open(page, LIST, { app: APP(`d.until = new Promise((yes, no) => Object.assign(window, { yes, fail: no }));`) }); await page.locator('#a').click(); await act(page).click();
@@ -87,6 +88,24 @@ test('opened in code from a menu of a row: it hangs on the button of the row, an
 test('an app that draws the state: the library writes no word and no state, and says what a person answered', async ({ page }) => {
   await open(page, LIST.replace('data-part="small-question"', 'data-part="small-question" data-controlled')); await page.locator('#a').click(); expect(await at(page)).toBe('keep'); await expect(page.locator('[data-el="ask"]')).toHaveText('Delete this invoice?'); await expect(page.locator('#a')).not.toHaveAttribute('aria-expanded');
   await act(page).click(); expect((await heard(page)).filter(e => e.yes)).toEqual([{ yes: true, value: 'a' }]); await expect(sure(page)).toBeVisible(); await page.keyboard.press('Escape'); await expect(sure(page)).toBeHidden(); expect(await at(page)).toBe('a');
+});
+const SLOW = APP(`d.until = new Promise((yes, no) => Object.assign(window, { yes, fail: no }));`);
+test('a button with no name brings the words of the markup back, and not those of the last thing', async ({ page }) => {
+  await open(page, LIST.replace(' data-name="Quay"', '')); await page.locator('#a').click(); await expect(page.locator('[data-el="ask"]')).toHaveText('Delete Mill?'); await page.keyboard.press('Escape'); await page.locator('#b').click(); await expect(page.locator('[data-el="ask"]')).toHaveText('Delete this invoice?');
+});
+test('the thing goes before its write is done: the focus goes to the next one, and so it does when the person closed the box meanwhile', async ({ page }) => {
+  const take = (id: string) => page.evaluate(id => (window as any).take(id), id), yes = () => page.evaluate(() => (window as any).yes());
+  await open(page, LIST, { app: SLOW }); await page.locator('#b').click(); await act(page).click(); await page.keyboard.press('Shift+Tab'); expect(await at(page)).toBe('keep'); await take('b'); await drawnAfter(page, 50); await yes(); await drawnAfter(page, 50); await expect(sure(page)).toBeHidden(); expect(await at(page)).toBe('c');
+  for (const first of [take, yes]) {
+    await open(page, LIST, { app: SLOW }); await page.locator('#a').click(); await act(page).click(); await page.keyboard.press('Escape'); expect(await at(page)).toBe('a'); await first('a'); await drawnAfter(page, 50); if (first === yes) await take('a'); await drawnAfter(page, 50); expect(await at(page)).toBe('b');
+  }
+});
+test('opened again for the thing that is still being written: it says so, and nothing is done twice', async ({ page }) => {
+  await open(page, LIST, { app: SLOW }); await page.locator('#a').click(); await act(page).click(); await page.keyboard.press('Escape'); await page.locator('#b').click(); await expect(act(page)).toHaveAttribute('aria-disabled', 'false'); await page.keyboard.press('Escape');
+  await page.locator('#a').click(); await expect(sure(page)).toHaveAttribute('data-is', 'work'); await act(page).click({ force: true }); expect((await heard(page)).filter(e => e.yes).length).toBe(1); await page.evaluate(() => (window as any).yes()); await expect(sure(page)).toBeHidden(); await page.locator('#a').click(); await expect(act(page)).toHaveAttribute('aria-disabled', 'false');
+});
+test('the app draws the row of the thing again and it is still there: the focus is on its new button', async ({ page }) => {
+  await open(page, LIST, { app: APP(`const row = root.getElementById('row-a'); row.outerHTML = row.outerHTML;`) }); await page.locator('#a').click(); await act(page).click(); await drawnAfter(page, 50); expect(await at(page)).toBe('a');
 });
 test('axe finds nothing: open, on its way and after a bad end', async ({ page }) => {
   await open(page, `<main><h1>Page</h1>${LIST}</main>`, { app: APP(`d.until = new Promise((yes, no) => Object.assign(window, { yes, fail: no }));`), css: 'button { min-height: 28px }' });

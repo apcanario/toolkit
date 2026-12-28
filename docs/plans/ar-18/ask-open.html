@@ -1234,7 +1234,7 @@ define('table', {
       if (!el || !head) return;
       const at = head.cellIndex, order = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
       if (!send(el, { column: at, order })) return;
-      for (const th of all(el, 'thead th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
+      for (const th of all(head.closest('thead'), 'th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
       const number = head.hasAttribute('data-number');
       for (const body of head.closest('table').tBodies) body.append(...together(body.rows).sort(([a], [b]) => compare(word(a, at), word(b, at), number, order === 'descending')).flat());
     },
@@ -1421,8 +1421,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick of a row is of pick-rows, which gives the focus on
-  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick]'))) return;
+  // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
@@ -1496,7 +1496,7 @@ define(PART, {
     },
   },
 });
-return { nowhere };
+return { beside, nowhere };
 })();
 const $toolbar = (() => {
 // Toolbar: the tools that a person needs often, in one row and with one stop of the Tab key. What does not fit goes into the menu at its end, and comes back when there is room.
@@ -1677,11 +1677,12 @@ const $pick_rows = (() => {
 // Pick rows: a frame round `work-table`, for rows that a person ticks: one, some with Shift, all on this page, all of the list. What is ticked stays when the rows are sorted, or are those of another page.
 // What is ticked is in a hidden field, one value on each line, and not in the ticks: a row that is not in the page has none. How many is said by `act-on-many`, and so is what can be done.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/ (the mixed one), listbox/ and grid/ (the keys for some and for all). The rule: parts/pick-rows.json.
-const { all, define, give, isControlled, isSeen, named, partOf, send, set, sync } = $core;
-const { nowhere } = $work_table;
+const { all, define, give, isControlled, isSeen, partOf, send, set, sync } = $core;
+const { beside, nowhere } = $work_table;
 
 const PART = 'pick-rows', TICK = '[data-tick] input', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
-const barOf = el => el.querySelector('[data-part="act-on-many"]');
+// not what stands in a row that is open (open-rows): a part there can have a value of its own
+const named = (el, name) => beside(el, `[data-el="${name}"]`), barOf = el => beside(el, '[data-part="act-on-many"]');
 /** The ticks that a person can press now: not of a row that the app hides, not one that is off. */
 const ticksOf = el => all(el, `tbody ${TICK}`).filter(tick => !tick.disabled && !tick.closest('tr').hidden);
 /** Of each part: the tick that the Tab key stops at, its place in the rows, the row of the last press, and if Shift was held. */
@@ -1825,63 +1826,68 @@ const hide = hang.hide;
 const valueOf = at => at?.getAttribute?.('value') ?? at?.dataset?.value ?? null;
 const about = box => ({ value: valueOf(usedBy(box)), at: usedBy(box) ?? null });
 const now = (el, is) => { if (is) set(el, 'data-is', is); else el.removeAttribute('data-is'); };
-/** The words name the thing: "Delete {name}?" has the data-name of the button in it. */
+const plain = new WeakMap(); // an element with data-text -> its words in the markup
+/** The words name the thing: "Delete {name}?" has the data-name of the button in it. A button with none: the words of the markup, and never those of the last thing. */
 function name(box) {
   const text = usedBy(box)?.dataset?.name;
-  if (text) for (const one of all(box, '[data-text]')) one.textContent = one.dataset.text.replaceAll('{name}', () => text);
+  for (const one of all(box, '[data-text]')) {
+    if (!plain.has(one)) plain.set(one, one.textContent);
+    one.textContent = text ? one.dataset.text.replaceAll('{name}', () => text) : plain.get(one);
+  }
 }
 
 const can = one => one?.isConnected && !isOff(one) && isSeen(one);
 const nowhere = root => { const at = root.activeElement, out = document.activeElement; return (!at || at === document.body) && (root.nodeType === 9 || !out || out === document.body); };
-/** Who takes the focus when the thing goes, and its button with it: the same button of the next thing, of the one before, or what one can press in the row that has its place now. It is asked before the thing goes. */
+/** Who takes the focus when the thing goes, and its button with it: its new button, when the app drew it again; the same button of the next thing, of the one before, or what one can press in the row that has its place now. It is asked before the thing goes. */
 function heirs(box, at, root) {
   if (at?.nodeType !== 1) return () => null;
-  const list = at.closest('tbody, ul, ol'), own = () => openersOf(box, root), same = own().includes(at) ? own : () => list ? all(list, '[data-act] button') : [];
+  const value = valueOf(at), list = at.closest('tbody, ul, ol'), own = () => openersOf(box, root), same = own().includes(at) ? own : () => list ? all(list, '[data-act] button') : [];
   const peers = same(), i = peers.indexOf(at), row = at.closest('tr, li'), rows = row ? [...row.parentElement.children] : [], j = rows.indexOf(row);
   const from = (list, i) => [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0)).reverse()];
   return () => {
     const fresh = same().filter(can);
-    return from(peers, i).find(can) ?? (i >= 0 ? fresh[Math.min(i, fresh.length - 1)] : null)
+    return fresh.find(one => value && valueOf(one) === value) ?? from(peers, i).find(can) ?? (i >= 0 ? fresh[Math.min(i, fresh.length - 1)] : null)
       ?? from(rows, j).filter(one => one.isConnected).flatMap(one => within(one, 'button, a[href], input')).find(can) ?? null;
   };
 }
-/** The focus is on the button of the thing. The app takes the thing away, now or later: the focus goes to its heir. It ends when a person goes on. */
-function mind(at, heir, root) {
-  const off = new AbortController(), { signal } = off, stop = () => { off.abort(); eye.disconnect(); };
+let minded = null; // {at, stop}: there is one focus, so there is one
+/** From a yes on: the app takes the thing away, at once, during its write or later, and the focus that is on its button or in the box goes to its heir. It ends when a person goes on. */
+function mind(box, at, heir, root) {
+  minded?.stop();
+  if (at?.nodeType !== 1) return;
+  const off = new AbortController(), { signal } = off, mine = minded = { at, stop() { off.abort(); eye.disconnect(); if (minded === mine) minded = null; } };
   const look = () => {
     if (can(at)) return;
-    stop();
-    if (nowhere(root) || root.activeElement === at) heir()?.focus({ preventScroll: true });
+    mine.stop();
+    // before the box closes, or it would give the focus to the first of its buttons
+    if (nowhere(root) || root.activeElement === at || box.contains(root.activeElement)) heir()?.focus({ preventScroll: true });
   };
   const eye = new MutationObserver(look);
   eye.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
-  root.addEventListener('focusin', e => { if (e.target !== at) stop(); }, { signal });
+  root.addEventListener('focusin', e => { if (e.target !== at && !box.contains(e.target)) mine.stop(); }, { signal });
   // a person let go of it. When the thing goes the browser says the same, and the button is gone then
-  root.addEventListener('focusout', e => { if (e.target === at && !e.relatedTarget) setTimeout(() => { if (can(at)) stop(); }); }, { signal });
+  root.addEventListener('focusout', e => { if (e.target === at && !e.relatedTarget) setTimeout(() => { if (can(at)) mine.stop(); }); }, { signal });
   look();
 }
 
-const busy = new WeakMap(); // box -> what is being written: what comes back late for another thing changes nothing
-function off(box, on) { for (const one of ['keep', 'act']) if (named(box, one)) set(named(box, one), 'aria-disabled', on); }
+const writes = new WeakMap(); // box -> the things that are being written now, by their value: one is not done twice, also when the box was closed meanwhile
+const keyOf = box => { const { value, at } = about(box); return value ?? at; };
+const isBusy = box => !!writes.get(box)?.has(keyOf(box));
+/** What the box says is of the thing that it asks about now. */
+function draw(box, is) { for (const one of ['keep', 'act']) if (named(box, one)) set(named(box, one), 'aria-disabled', is === 'work'); now(box, is); }
 function answer(box, root) {
-  const { value, at } = about(box), heir = heirs(box, at, root), detail = { yes: true, value, at };
-  const go = send(box, detail), end = () => {
-    // gone already: the focus goes on before the box closes, or the box would give it to the first of its buttons
-    const gone = at?.nodeType === 1 && !can(at) && box.contains(root.activeElement);
-    if (gone) heir()?.focus({ preventScroll: true });
-    hide(box);
-    if (at?.nodeType === 1 && !gone) mind(at, heir, root);
-  };
-  if (!go) return;
-  if (!detail.until) return end();
-  const mine = {};
-  busy.set(box, mine); off(box, true); now(box, 'work');
+  const { value, at } = about(box), key = keyOf(box), heir = heirs(box, at, root), detail = { yes: true, value, at };
+  if (!send(box, detail)) return;
+  mind(box, at, heir, root);
+  if (!detail.until) return hide(box);
+  if (!writes.has(box)) writes.set(box, new Set());
+  writes.get(box).add(key); draw(box, 'work');
   const done = kept => {
-    if (busy.get(box) !== mine) return;
-    busy.delete(box); off(box, false);
-    now(box, kept || !isOpen(box) ? '' : 'failed');
-    // it was closed meanwhile: the focus is where the person took it
-    if (kept && isOpen(box)) end();
+    writes.get(box).delete(key);
+    // it is closed, or asks about another thing: the focus is where the person took it
+    if (!isOpen(box) || keyOf(box) !== key) return;
+    draw(box, kept ? '' : 'failed');
+    if (kept) hide(box);
   };
   Promise.resolve(detail.until).then(kept => done(kept !== false), () => done(false));
 }
@@ -1904,8 +1910,8 @@ define(PART, {
       const box = e.target, on = e.newState === 'open';
       if (box.dataset?.part !== PART || on && isOpen(box)) return shared.beforetoggle(e, root);
       if (on) {
-        // about another thing: what is still being written for the last one says nothing here
-        if (!isControlled(box)) { busy.delete(box); off(box, false); now(box, ''); anew(box); name(box); }
+        if (minded && minded.at !== usedBy(box)) minded.stop();
+        if (!isControlled(box)) { anew(box); draw(box, isBusy(box) ? 'work' : ''); name(box); }
         // the browser gives the focus to it as it opens
         named(box, 'keep')?.setAttribute('autofocus', '');
       }
@@ -1929,9 +1935,9 @@ const $open_rows = (() => {
 // Open rows: a frame round `work-table`, for rows that show more below them. An arrow before the name opens the row under it, and the person stays in the same table.
 // What is below stands in a row of its own, right after its row. It can come late: the app says how far it is with data-is on that row, and the words of the wait are those of waiting.js.
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/, and Carbon and Ant Design on rows that open. The rule: parts/open-rows.json.
-const { all, define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } = $core;
+const { all, define, give, idOf, isControlled, isOff, isSeen, partOf, send, set } = $core;
 const { hideIt, isOf } = $said;
-const { nowhere } = $work_table;
+const { beside, nowhere } = $work_table;
 
 const PART = 'open-rows', TURN = '[data-tick] button', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
 const valueOf = turn => turn.getAttribute('value') ?? turn.dataset.value ?? '';
@@ -1962,10 +1968,11 @@ function below(turn, root) {
   if (!more) return;
   give(turn, 'aria-controls', idOf(more, root));
   hideIt(more, !on || turn.closest('tr').hidden);
-  const is = isOf(more), wait = more.querySelector('[data-part="waiting"]');
+  // a wait in what there is to see is the app's
+  const own = selector => all(more, selector).find(one => !one.closest('[data-body]')) ?? null, is = isOf(more), wait = own('[data-part="waiting"]');
   if (wait) { if (is) set(wait, 'data-is', is); else wait.removeAttribute('data-is'); }
   hideIt(more.querySelector('[data-body]'), is === 'work' || is === 'failed');
-  hideIt(more.querySelector('[data-again]'), is !== 'failed');
+  hideIt(own('[data-again]'), is !== 'failed');
 }
 function draw(el, root) {
   const turns = allTurns(el), every = everyOf(el), free = turnsOf(el), at = root.activeElement, held = at && el.contains(at);
@@ -1973,22 +1980,29 @@ function draw(el, root) {
   if (every) { set(every, 'aria-expanded', free.length > 0 && free.every(isOpen)); if (every.disabled !== !free.length) every.disabled = !free.length; }
   const stop = rove(el);
   // what had the focus is gone or closed, and nobody took the focus since
-  if (holder === el && (nowhere(root) || held && !isSeen(at))) (stop ?? named(el, 'table'))?.focus({ preventScroll: true });
+  if (holder !== el || !nowhere(root) && !(held && !isSeen(at))) return;
+  if (stop) return stop.focus({ preventScroll: true });
+  // no row is left: what stands in their place
+  const none = beside(el, '[data-el="none"]');
+  if (none && isSeen(none)) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else beside(el, '[data-el="table"]')?.focus({ preventScroll: true });
 }
 
-/** Open or close one row: the app hears it first, and can bring what is below it. */
-function turnTo(el, turn, on) {
-  if (isOff(turn) || isOpen(turn) === on || !send(el, { row: valueOf(turn), open: on, turn, more: moreOf(turn) })) return;
-  set(turn, 'aria-expanded', on);
-  draw(el, el.getRootNode());
+/** Tell the app, and then open or close these. It can draw the rows, or all of the part, again while it hears it: then the new ones are meant. */
+function change(el, turns, on, detail) {
+  const root = el.getRootNode(), { id } = el, rows = turns.map(valueOf), stop = worldOf(el).stop, had = holder === el;
+  if (!send(el, detail)) return;
+  const now = el.isConnected ? el : id && root.getElementById(id);
+  if (!now) return;
+  if (now !== el) { worldOf(now).stop = stop; if (had) holder = now; }
+  const meant = turns.every(turn => turn.isConnected) ? turns : allTurns(now).filter(turn => rows.includes(valueOf(turn)));
+  for (const turn of meant) set(turn, 'aria-expanded', on);
+  draw(now, root);
 }
+function turnTo(el, turn, on) { if (!isOff(turn) && isOpen(turn) !== on) change(el, [turn], on, { row: valueOf(turn), open: on, turn, more: moreOf(turn) }); }
 function turnAll(el) {
   const turns = turnsOf(el).filter(turn => !isOff(turn)), on = !turns.every(isOpen), which = turns.filter(turn => isOpen(turn) !== on);
-  if (!which.length || !send(el, { all: true, open: on, rows: which.map(valueOf) })) return;
-  for (const turn of which) set(turn, 'aria-expanded', on);
-  draw(el, el.getRootNode());
+  if (which.length) change(el, which, on, { all: true, open: on, rows: which.map(valueOf) });
 }
-
 /** Open one row in code, or close it, by the value of its arrow. No event: bring what is below it yourself. */
 function openRow(el, row, on = true) {
   const turn = allTurns(el).find(turn => valueOf(turn) === row);
@@ -2016,7 +2030,7 @@ define(PART, {
       if (!button) return;
       if (button.matches(`tbody ${TURN}`)) return turnTo(el, button, !isOpen(button));
       if (button === everyOf(el) && !isOff(button)) return turnAll(el);
-      const more = button.hasAttribute('data-again') && button.closest('[data-more]'), turn = more && turnOf(el, more);
+      const more = button.hasAttribute('data-again') && !button.closest('[data-body]') && button.closest('[data-more]'), turn = more && turnOf(el, more);
       if (turn && moreOf(turn) === more) send(el, { row: valueOf(turn), again: true, turn, more });
     },
     keydown(e) {

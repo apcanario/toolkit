@@ -70,6 +70,27 @@ test('a row that goes gives the focus to the arrow in its place, and one that is
   await page.locator('#t1').focus(); await take(1); await expect.poll(() => at(page)).toBe('t2'); await page.locator('#in3').focus(); await take(3); await expect.poll(() => at(page)).toBe('t2'); await page.evaluate(() => { const rows = (window as any).one('#rows'), html = rows.innerHTML; rows.innerHTML = html; rows.prepend(...[...rows.rows].slice(-2)); }); await expect.poll(() => at(page)).toBe('t2');
   await page.mouse.click(700, 580); await drawnAfter(page, 50); await take(2); await drawnAfter(page, 50); expect(await at(page)).toBe('');
 });
+test('ticks stay ticks with a part below a row that has a value of its own', async ({ page }) => {
+  for (const part of ['record-facts', 'tag-field']) {
+    await open(page, some(3, { open: true }, { tick: true }).replace('<a href="#x" id="in0">In Mill</a>', bare(part))); await page.locator('#k1').click(); await expect(page.locator('#k1')).toBeChecked();
+    expect(await page.evaluate(() => (window as any).one('#pick > [data-el="value"]').value), part).toBe('1');
+  }
+});
+test('the app draws the rows, or all of the part, again while it hears the press: the row opens, and the focus stays', async ({ page }) => {
+  for (const id of ['rows', 'open']) {
+    await open(page, some(3), { app: `root.addEventListener('partchange', e => { if (e.detail.open || e.detail.all) { const it = one('#${id}'); it.outerHTML = it.outerHTML; } });` }); await page.locator('#t1').click(); await expect(page.locator('#m1')).toBeVisible(); await expect.poll(() => at(page)).toBe('t1');
+    await page.locator('#every').click(); await expect(page.locator('#m0')).toBeVisible(); await expect(page.locator('#m2')).toBeVisible();
+  }
+});
+test('all rows go: the focus is on what stands in their place; the app hides a row and what is below it: on the arrow in its place', async ({ page }) => {
+  const none = '<div data-part="nothing-here" data-el="none" id="none" hidden><h2 data-el="title">None</h2></div><div data-el="foot">';
+  for (const from of ['#t1', '#in1']) { await open(page, some(3, { open: true }).replace('<div data-el="foot">', none)); await page.locator(from).focus(); await page.evaluate(() => (window as any).one('#rows').replaceChildren()); await expect.poll(() => at(page)).toBe('none'); }
+  await open(page, some(3, { open: true })); await page.locator('#in1').focus(); await page.evaluate(() => { for (const id of ['#row-1', '#m1']) (window as any).one(id).hidden = true; }); await expect.poll(() => at(page)).toBe('t2');
+});
+test('a wait in what there is to see is the app’s, and a sort leaves the order of a table in an open row alone', async ({ page }) => {
+  await open(page, some(2, { open: true }).replace('<a href="#x" id="in0">In Mill</a>', `${LATE.replace('data-el="waiting"', 'data-el="waiting" data-is="work" id="own"').replace('data-again hidden', 'data-again id="mine"')}<div data-part="table" data-el="table"><table data-el="grid"><thead><tr><th aria-sort="ascending" id="inner"><button type="button">x</button></th></tr></thead><tbody><tr><td>1</td></tr></tbody></table></div>`));
+  await expect(page.locator('#own')).toHaveAttribute('data-is', 'work'); await expect(page.locator('#mine')).toBeVisible(); await page.locator('#mine').click(); await page.locator('#sort').click(); await expect(page.locator('#inner')).toHaveAttribute('aria-sort', 'ascending'); expect(await heard(page)).toEqual([]);
+});
 test('the small question below a row: the thing goes, and the focus is on the arrow in its place', async ({ page }) => {
   const ask = bare('small-question').replace(/^<button.*?<\/button>\n/, ''), del = (i: number) => `<button type="button" id="d${i}" popovertarget="sure" value="${i}" data-name="${NAMES[i]}">Delete</button>`;
   await open(page, [0, 1, 2].reduce((html, i) => html.replace(`<a href="#x" id="in${i}">In ${NAMES[i]}</a>`, del(i)), table(row(0) + row(1, { open: true }) + row(2))) + ask, { app: `root.addEventListener('partchange', e => { if (e.detail.yes) for (const id of ['row-', 'm']) root.getElementById(id + e.detail.value).remove(); });` });

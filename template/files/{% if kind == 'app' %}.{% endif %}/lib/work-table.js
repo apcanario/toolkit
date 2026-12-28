@@ -10,7 +10,7 @@ import './waiting.js';
 
 const PART = 'work-table', ACT = 'tbody [data-act] button', PAGE = 10, MOST = .6; // PAGE: rows for one PageDown. MOST: the part of the box that columns which stay may take
 /** What is of the table and not of a row: a row that is open (open-rows) can hold a wait, a menu or a button of its own. */
-const beside = (el, selector) => all(el, selector).find(one => !one.closest('tbody')) ?? null, named = (el, name) => beside(el, `[data-el="${name}"]`);
+export const beside = (el, selector) => all(el, selector).find(one => !one.closest('tbody')) ?? null, named = (el, name) => beside(el, `[data-el="${name}"]`);
 const menuOf = el => beside(el, '[data-part="menu"]');
 const valueOf = one => one.getAttribute('value') ?? one.dataset.value ?? one.textContent.trim();
 const put = (one, name, on) => { if (one.hasAttribute(name) !== on) one.toggleAttribute(name, on); };
@@ -54,8 +54,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick of a row is of pick-rows, which gives the focus on
-  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick]'))) return;
+  // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }

@@ -1213,7 +1213,7 @@ define('table', {
       if (!el || !head) return;
       const at = head.cellIndex, order = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
       if (!send(el, { column: at, order })) return;
-      for (const th of all(el, 'thead th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
+      for (const th of all(head.closest('thead'), 'th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
       const number = head.hasAttribute('data-number');
       for (const body of head.closest('table').tBodies) body.append(...together(body.rows).sort(([a], [b]) => compare(word(a, at), word(b, at), number, order === 'descending')).flat());
     },
@@ -1431,8 +1431,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick of a row is of pick-rows, which gives the focus on
-  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick]'))) return;
+  // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
@@ -1506,7 +1506,7 @@ define(PART, {
     },
   },
 });
-return { nowhere };
+return { beside, nowhere };
 })();
 const $search = (() => {
 // Search: a native input of the type search, and the button that empties it. What is found is the app's: it listens to `input`.

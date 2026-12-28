@@ -752,6 +752,7 @@ So what the table of AR-17 has "from memory" for the small question is confirmed
 - **One question for all things of a kind.** It hangs on the button that was pressed, and `data-name` of that button stands in its words.
 - **The page stays in use.** A click beside it, Escape and the Tab key out of it are a no. Lost: a box that holds the focus; that is `dialog`.
 - **The app does the work in the listener,** and gives its promise when it takes time, as in `edit-in-place`. The line that says how it goes has its place from the start, so the buttons do not move.
+- **What is being written is known by its value,** so nobody does it twice by opening the question again.
 - **When the thing is gone the focus goes on:** to the same button of the next thing, of the one before, or to what one can press in the row in its place.
 - **An Enter that is held answers nothing:** the key that opened the box would press the button in it.
 - **The arrow has a cell of its own before the name,** and stands before the tick, as Carbon has it (the table of AR-17). The two share one cell, so the layout of the ticks is that of the arrow too. Lost: the name as the button, for its words are there to be copied.
@@ -771,7 +772,7 @@ So what the table of AR-17 has "from memory" for the small question is confirmed
 ```
 cd ui && npx playwright test lib-small-question lib-open-rows   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-22.mjs                             # 77 planted faults of the library, each is found
+node docs/plans/ar-18/faults-22.mjs                             # 89 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
