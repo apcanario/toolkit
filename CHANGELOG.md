@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — TK-34: a box that is opened again at once comes in at the right place (no version)
-TK-34 · 2026-12-28 · 18:38 to 20:08 UTC · 90 min
+TK-34 · 2026-12-28 · 18:38 to 20:07 UTC · 89 min
 - **`time-field`, `date-range`, `pick-in-levels`:** take a value and open the box again at once, and the focus is on the value just taken. Before, on a slow machine, it was on the old one.
 - **`time-field`, `date-range`, the way back:** opened by key from the field, closed, and then the button: the focus stays at the button. Before, it could jump back to the field, and then the next Enter opened nothing.
 - **The cause:** the browser tells of an opening and a closing with `toggle`, some time later. The three cleared only then what belonged to the time before. They clear it now as the box opens, and the way back as soon as the focus is back.
