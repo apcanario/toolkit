@@ -31,7 +31,7 @@
 [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="words"]:not(:has(> [data-el="start"])), [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="start"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow: hidden; }
 [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="words"]:has(> [data-el="start"]) { display: flex; }
 [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="start"] { min-width: 0; -webkit-line-clamp: 1; word-break: break-all; }
-[data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="end"] { flex: none; white-space: pre; }
+[data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="end"] { flex: none; box-sizing: border-box; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
 [data-part="cut-words"][data-measure] [data-el="all"] { position: absolute; }
 }
 [data-part="cut-words"]:is([data-measure], :has(> [data-el="all"][hidden])) { column-gap: 0; }
@@ -872,7 +872,7 @@ const $core = (() => {
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
-const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled'];
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
@@ -962,7 +962,7 @@ function mount(root = document) {
   const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
-    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load'].includes(type) });
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
@@ -1333,33 +1333,35 @@ let cutter;
 const first = word => { if (!Intl.Segmenter) return [...word][0]; cutter ??= new Intl.Segmenter(); return cutter.segment(word)[Symbol.iterator]().next().value.segment; };
 /** The first letter of the first word and that of the last one; of one word one letter. A bracket or a dash is no word. */
 function lettersOf(name, lang) {
-  const words = name.split(/\s+/).map(word => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean), text = (words.length > 1 ? [words[0], words.at(-1)] : words).map(first).join('');
-  try { return text.toLocaleUpperCase(lang); } catch { return text.toUpperCase(); } // a language that the browser cannot read
+  const words = name.split(/\s+/).map(word => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean), up = text => { try { return text.toLocaleUpperCase(lang); } catch { return text.toUpperCase(); } }; // a language that the browser cannot read
+  return (words.length > 1 ? [words[0], words.at(-1)] : words).map(word => first(up(first(word)))).join(''); // a large ß is two letters
 }
 /** Is the picture there? One that is on its way is not, also when the one of before still stands in its place. */
 const isThere = picture => !!picture && picture.complete && picture.naturalWidth > 0;
 
 function sync(el) {
-  const letters = named(el, 'letters'), own = el.dataset.letters, name = named(el, 'name')?.textContent ?? '';
+  const letters = named(el, 'letters'), own = el.dataset.letters, name = named(el, 'name');
   if (!letters) return; // nobody is there yet: the face has no letters
-  const text = own ?? lettersOf(name, el.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined);
-  if (text && letters.textContent !== text) letters.textContent = text;
+  const text = own ?? lettersOf(name?.textContent ?? '', el.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined);
+  if ((name || own) && letters.textContent !== text) letters.textContent = text;
   set(el, 'data-is', isThere(named(el, 'picture')) ? 'picture' : 'letters');
 }
 const came = e => { const el = e.target.dataset?.el === 'picture' && partOf(e, PART); if (el && !isControlled(el)) sync(el); };
-define(PART, { sync, on: { load: came, error: came } });
+define(PART, { sync, on: { load: came } });
 return { lettersOf };
 })();
 const $cut_words = (() => {
 // Cut words: a text that is too long for its place, cut after so many lines, with a button that shows all of it. The button is there only when something is cut, in this width and this face.
 // All the words stay in the page, so a screen reader and a search in the page have them. Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ . The rule: parts/cut-words.json.
-const { define, idOf, isControlled, isOff, named, partOf, send, set } = $core;
+const { all, define, idOf, isControlled, isOff, named, partOf, send, set } = $core;
 const { hideIt } = $said;
 
 const PART = 'cut-words', OPEN = 'data-open', ASKS = 'data-measure';
 const live = new Set(), waits = new Set(), seen = new WeakMap(); // seen: part -> the element whose size is watched
 let sizes, frame = 0;
-const cutIn = el => named(el, 'start') ?? named(el, 'words');
+/** An element of this part, and not of another one that stands in its words. */
+const own = (el, name) => all(el, `[data-el="${name}"]`).find(one => one.closest(`[data-part="${PART}"]`) === el);
+const cutIn = el => own(el, 'start') ?? own(el, 'words');
 
 /** Is something cut, with the button away? Half a line: a letter that hangs below its line is no line more. */
 function isCut(el) {
@@ -1370,12 +1372,12 @@ function isCut(el) {
   return cut;
 }
 function draw(el) {
-  const words = named(el, 'words'), button = named(el, 'all'), root = /** @type {any} */ (el.getRootNode()), on = el.hasAttribute(OPEN);
+  const words = own(el, 'words'), button = own(el, 'all'), root = /** @type {any} */ (el.getRootNode()), on = el.hasAttribute(OPEN);
   if (!words || !button) return;
   set(button, 'aria-controls', idOf(words, root));
   set(button, 'aria-expanded', on);
-  hideIt(named(el, 'more'), on);
-  hideIt(named(el, 'less'), !on);
+  hideIt(named(button, 'more'), on);
+  hideIt(named(button, 'less'), !on);
   // in a place that nobody sees nothing can be measured: its size tells when it is there. And a button that has the focus stays until a person goes on
   if (words.clientWidth) hideIt(button, !isCut(el) && root.activeElement !== button);
 }
@@ -1393,18 +1395,18 @@ function found(e) {
 function watch(el) {
   const words = cutIn(el), was = seen.get(el);
   if (!sizes) {
-    sizes = new ResizeObserver(all => later(all.map(one => one.target.closest(`[data-part="${PART}"]`)).filter(Boolean)));
+    sizes = new ResizeObserver(list => later(list.map(one => one.target.closest(`[data-part="${PART}"]`)).filter(Boolean)));
     document.fonts?.addEventListener('loadingdone', () => later(live)); // other letters in the same place
   }
   if (was === words) return;
   forget(el);
   if (!words) return;
-  sizes.observe(words);
+  sizes.observe(own(el, 'words')); // open, the start is a piece of a line and has no size
   words.addEventListener('scroll', found);
   seen.set(el, words);
   live.add(el);
 }
-const forget = el => { const words = seen.get(el); live.delete(el); seen.delete(el); if (words) { sizes.unobserve(words); words.removeEventListener('scroll', found); } };
+const forget = el => { const words = seen.get(el); live.delete(el); seen.delete(el); if (words) { const box = words.closest('[data-el="words"]'); if (box) sizes.unobserve(box); words.removeEventListener('scroll', found); } };
 /** Show all of it, or cut it. False: the app said no. */
 function put(el, on) {
   if (!send(el, { open: on })) return false;

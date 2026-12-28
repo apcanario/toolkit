@@ -1,12 +1,14 @@
 // Cut words: a text that is too long for its place, cut after so many lines, with a button that shows all of it. The button is there only when something is cut, in this width and this face.
 // All the words stay in the page, so a screen reader and a search in the page have them. Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ . The rule: parts/cut-words.json.
-import { define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { all, define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
 import { hideIt } from './said.js';
 
 const PART = 'cut-words', OPEN = 'data-open', ASKS = 'data-measure';
 const live = new Set(), waits = new Set(), seen = new WeakMap(); // seen: part -> the element whose size is watched
 let sizes, frame = 0;
-const cutIn = el => named(el, 'start') ?? named(el, 'words');
+/** An element of this part, and not of another one that stands in its words. */
+const own = (el, name) => all(el, `[data-el="${name}"]`).find(one => one.closest(`[data-part="${PART}"]`) === el);
+const cutIn = el => own(el, 'start') ?? own(el, 'words');
 
 /** Is something cut, with the button away? Half a line: a letter that hangs below its line is no line more. */
 function isCut(el) {
@@ -17,12 +19,12 @@ function isCut(el) {
   return cut;
 }
 function draw(el) {
-  const words = named(el, 'words'), button = named(el, 'all'), root = /** @type {any} */ (el.getRootNode()), on = el.hasAttribute(OPEN);
+  const words = own(el, 'words'), button = own(el, 'all'), root = /** @type {any} */ (el.getRootNode()), on = el.hasAttribute(OPEN);
   if (!words || !button) return;
   set(button, 'aria-controls', idOf(words, root));
   set(button, 'aria-expanded', on);
-  hideIt(named(el, 'more'), on);
-  hideIt(named(el, 'less'), !on);
+  hideIt(named(button, 'more'), on);
+  hideIt(named(button, 'less'), !on);
   // in a place that nobody sees nothing can be measured: its size tells when it is there. And a button that has the focus stays until a person goes on
   if (words.clientWidth) hideIt(button, !isCut(el) && root.activeElement !== button);
 }
@@ -40,18 +42,18 @@ function found(e) {
 function watch(el) {
   const words = cutIn(el), was = seen.get(el);
   if (!sizes) {
-    sizes = new ResizeObserver(all => later(all.map(one => one.target.closest(`[data-part="${PART}"]`)).filter(Boolean)));
+    sizes = new ResizeObserver(list => later(list.map(one => one.target.closest(`[data-part="${PART}"]`)).filter(Boolean)));
     document.fonts?.addEventListener('loadingdone', () => later(live)); // other letters in the same place
   }
   if (was === words) return;
   forget(el);
   if (!words) return;
-  sizes.observe(words);
+  sizes.observe(own(el, 'words')); // open, the start is a piece of a line and has no size
   words.addEventListener('scroll', found);
   seen.set(el, words);
   live.add(el);
 }
-const forget = el => { const words = seen.get(el); live.delete(el); seen.delete(el); if (words) { sizes.unobserve(words); words.removeEventListener('scroll', found); } };
+const forget = el => { const words = seen.get(el); live.delete(el); seen.delete(el); if (words) { const box = words.closest('[data-el="words"]'); if (box) sizes.unobserve(box); words.removeEventListener('scroll', found); } };
 /** Show all of it, or cut it. False: the app said no. */
 function put(el, on) {
   if (!send(el, { open: on })) return false;
