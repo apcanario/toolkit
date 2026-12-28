@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -625,5 +625,58 @@ What the table of AR-17 has from Carbon, Atlassian and React Spectrum (two of th
 ```
 cd ui && npx playwright test lib-state                   # how it is read
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.14: right click, and a field with extras
+
+To press: `right-field.html`, one file (`build-14.py`). Ten invented invoices, a parcel and its files. A right click on a row or on a file, a hold of a finger, Shift+F10 on its button and the button itself open one menu; the line at the foot says what the app heard. The address picks: `right-field.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the fields, and the list of files, light and dark. `pictures-14.mjs` stops when a menu does not begin at the point, or something is cut | `phone-14.jpg` |
+| 1440 px, and dense at 1024 px | `desktop-14.jpg` |
+| Before and after at 1440 px | `before-after-14.jpg` |
+| Each state of the fields, the colour taken out, and from right to left | `more-14.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Menu and menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) | A menu can be opened by a command "such as Shift + F10", and it is then the same pattern: its keys and roles are those of `menu` |
+| [Keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) | Shift+F10 opens it on Windows and Linux. For a Mac the table has no key: there the button is the way |
+| [Pointer Events 3](https://www.w3.org/TR/pointerevents3/) | `contextmenu` comes from the keyboard too, so the point is not always that of a mouse. The end of a press can be given to another element |
+| [WCAG 2.2, 2.5.2](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html) | Opening the menu does nothing yet, and it can be closed again; an item acts at the end of the press |
+| [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) | A button that is on or off keeps its name: "Show the password", on |
+| [WCAG 2.2, 3.3.8](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) | A button that shows the password helps a person who types with difficulty. Nothing may stop a paste |
+| [WCAG 2.2, 3.3.2](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) | A label or a hint says the format that is asked for: so the unit is in one of the two as words |
+
+What the table of AR-17 has from Carbon, Material and React Spectrum (one setting for the right click, the hold and the keys; the name of the button tells the action) was taken from there and not read again.
+
+## Decided
+
+- **The library presses the button of the thing, and hangs its menu at the point.** So it is the same menu in all four ways, with its name, its state and its app. Lost: a menu with a name in an attribute of each thing, which can be another one than that of the button, or one that no button opens.
+- **When the app draws the things again, an open menu stays with the button of the same value,** and closes when there is none. Before it went to the first button, so a choice was for the wrong thing.
+- **With no button in the thing nothing opens,** and the browser shows its own menu. A way that nobody sees must not be the only one.
+- **The browser keeps its menu** on a link, in a field, on words that are marked, and with Shift. Lost: one rule with no exception; a person then cannot open a link in a new window, or paste.
+- **The thing whose menu is open keeps its ground,** and its button is on the full tone: at the mouse the menu does not touch the button, and one must see what it is for.
+- **The menu begins 4 px under the point,** so the mouse is on no item yet.
+- **The unit is not heard, and the label says it.** Lost: the unit as a part of the description; a screen reader reads "kg" as two letters.
+- **The focus stays in the field** when the eye is pressed with a mouse or a finger, so the keyboard of a phone stays open.
+- **The eye has the red point when the words are seen,** as each thing that is on in this look, and it is struck out when they are not.
+
+## Left out, with its reason
+
+- A counter of letters: it has an error of its own, and must not speak at each letter. It is in the backlog (`docs/NEXT.md`).
+- A button that empties the field: `search` has it.
+- A unit that one picks: that is a `select` with a label of its own.
+- A right click for many rows with a tick: no case asks for it yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-right-click lib-field-extras   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-14.mjs                             # 39 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

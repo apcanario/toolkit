@@ -192,7 +192,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `400 t-text/1.2`, `w-text t-text/1.3`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.6`.
 
 Weights:
@@ -277,6 +277,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
@@ -299,6 +300,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
 - **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
+- **right-click**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.
 - **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
 - **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
 - **select**: One of many known answers, from a list that the browser opens.

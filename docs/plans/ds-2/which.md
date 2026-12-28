@@ -11,6 +11,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | does what cannot be taken back | danger |
 | picks one of some actions behind one button | menu |
 | does the usual thing with one press, and sees that there are other ways | split-button |
+| does something with one of many things, with the right button of the mouse | right-click |
 | opens a small box beside its button, and goes on with the page | popover |
 | wants to know what a picture on a button means | tooltip |
 | does not know a word at a field, and wants it explained | help-button |
@@ -47,6 +48,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks at one row after the other, beside the list | side-panel |
 | hears that something is done, and can take it back | toast |
 | types words | field |
+| types a number with a unit, or a password that one can look at | field-extras |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -220,6 +222,9 @@ Ask the question. The first answer is the part at the left.
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
 | state, tag | Does it say how the thing stands? | state: a sign says good or bad with it | tag: it sorts the thing, or it can be taken away |
 | state, alert | Is one word enough? | state: in a row, or beside a name | alert: what happened, and what to do |
+| right-click, menu | Are there many things, and a mouse? | right-click: round them, and the menu opens at the mouse too | menu: its button alone |
+| right-click, long-press | Does it open the menu of a button? | right-click | long-press: the app hears a hold and does one thing |
+| field-extras, field | Does a unit or a button stand beside what one types? | field-extras: in the field, round its input | field |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it

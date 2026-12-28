@@ -1,5 +1,13 @@
 # Next
 
+**Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.
+- **Rows to tick (AR-18.10) and a right click:** the menu is of the one row under the mouse, also when others have a tick. A menu for all of them needs a word in the contract, and an app that asks for it.
+- **The example page of slice 12** puts `right-click` round its `work-table` and writes `data-el="thing"` on each row; nothing else changes.
+- Backlog: a counter of letters in a field. It has an error of its own, and a voice that must not speak at each letter, so it is a step of its own.
+- Backlog: `long-press` stops the menu of the browser on a link and in a field too. `right-click` leaves it there.
+- Not seen: a real Safari, Firefox, a Mac (there the menu comes while the button is still down; that was tried in Chromium on Linux, which does the same), a real phone, a screen reader. WebKit runs the new tests in the nightly run, all but the finger.
+
 **Help button, and split button (2026-12-28, step AR-18.13):** the parts `help-button` and `split-button`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.13. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-13.jpg` and `desk-13.jpg` (two more stand beside them), and the merge.
 - **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. The contracts of all four name it.

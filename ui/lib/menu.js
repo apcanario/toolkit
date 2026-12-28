@@ -1,7 +1,7 @@
 // Menu: a few actions behind one button. The arrows, a first letter, Escape; an item that is off, one with a tick, a line between groups, one level below.
 // The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/menubar/ and menu-button/, read on 2026-12-27. The rule: parts/menu.json. The place comes from hang.js.
 import { all, define, give, idOf, isControlled, isOff, partOf, send, set, within } from './core.js';
-import { boxOf, hide, isOpen, listens, openersOf, show } from './hang.js';
+import { boxOf, hide, isOpen, listens, openersOf, show, usedBy } from './hang.js';
 
 const PART = 'menu', MENU = `[data-part="${PART}"]`, ITEM = '[data-el="item"]', REST = 200; // ms that the mouse rests on an item before the level below opens or closes: the way to it can go over other items
 const parentOf = menu => menu.parentElement?.closest(MENU) ?? null;
@@ -11,9 +11,18 @@ const wordsOf = item => (item.getAttribute('aria-label') ?? item.textContent).tr
 const rtl = el => getComputedStyle(el).direction === 'rtl';
 const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu))); // one level below, and no more
 let rest;
+const named = new WeakMap(); // menu -> the button that gave it its name
+/** The name of a menu is that of its button, or of the words that name the button (a tooltip): nobody follows two steps. One menu for many buttons has the name of the one that opens it. A name of the app stays. */
+function name(menu, button, root) {
+  if (!button || menu.hasAttribute('aria-label') || menu.hasAttribute('aria-labelledby') && named.get(menu) !== menu.getAttribute('aria-labelledby')) return;
+  const id = button.getAttribute('aria-labelledby') ?? idOf(button, root);
+  named.set(menu, id); set(menu, 'aria-labelledby', id);
+}
 
 /** Open a menu at its button, or at an element that is given; the focus goes to an item. end: to the last one. */
 export function openMenu(menu, at, end = false) {
+  const root = menu.getRootNode();
+  if (!isControlled(menu) && openersOf(menu, root).includes(at)) name(menu, at, root);
   if (show(menu, at)) itemsOf(menu).at(end ? -1 : 0)?.focus({ preventScroll: true });
 }
 function choose(menu, item) {
@@ -28,12 +37,11 @@ define(PART, {
     const button = openersOf(el, root)[0];
     give(el, 'role', 'menu');
     if (parentOf(el)) give(el, 'data-side', 'beside');
-    // a button that has its name from other words (a tooltip): the menu has it from the same, for nobody follows two steps
-    if (button && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', button.getAttribute('aria-labelledby') ?? idOf(button, root));
+    if (!named.has(el)) name(el, button, root);
     for (const item of itemsOf(el)) { give(item, 'role', item.hasAttribute('aria-checked') ? 'menuitemcheckbox' : 'menuitem'); set(item, 'tabindex', -1); }
   },
   opens(el, root) {
-    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu)); } }
+    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root), by = menu && usedBy(menu); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu) && (button === by || !openersOf(menu, root).includes(by))); } }
   },
   on: {
     ...shared,
