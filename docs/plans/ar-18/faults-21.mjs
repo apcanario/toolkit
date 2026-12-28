@@ -83,13 +83,14 @@ export const FAULTS = [
   { name: 'a key that is held closes and opens', in: PANES, file: 'two-panes.js', from: 'if (!e.repeat) flip', to: 'flip', test: 'a key with Control' },
   { name: 'with no script a pane that is closed is not there', in: PANES, file: 'two-panes.css', from: '[hidden] { display: block !important; }', to: '[hidden] { }', test: 'with no script' },
   { name: 'an inner bar moves the outer one', in: PANES, file: 'two-panes.js', from: 'const child = (el, name) => [...el.children].find(one => one.dataset.el === name);', to: 'const child = (el, name) => el.querySelector(`[data-el="${name}"]`);', test: 'two panes in a pane' },
-  { name: 'under each other it is laid out side by side for a moment', in: PANES, file: 'two-panes.js', from: '  const s = getComputedStyle(el), bar =', to: '  el.toggleAttribute(\'data-under\', false); void document.documentElement.offsetHeight; scrollBy(0, 0); const s = getComputedStyle(el), bar =', test: 'under each other, a change' },
+  { name: 'under each other it is laid out side by side for a moment', in: PANES, file: 'two-panes.js', from: '  const s = getComputedStyle(el), r =', to: '  el.toggleAttribute(\'data-under\', false); void document.documentElement.offsetHeight; scrollBy(0, 0); const s = getComputedStyle(el), r =', test: 'under each other, a change' },
   { name: 'the bar of a controlled part begins at thirty', in: PANES, file: 'two-panes.js', from: 'if (isControlled(el) && now > 0)', to: 'if (false)', test: 'data-controlled: what' },
   { name: 'it writes on a controlled bar that is held', in: PANES, file: 'two-panes.js', from: 'if (!isControlled(el)) set(bar, \'data-held\', \'\');', to: 'set(bar, \'data-held\', \'\');', test: 'data-controlled: what' },
   { name: 'the focus is lost when the app draws the part again', in: PANES, file: 'two-panes.js', from: 'redrawn(el, bar, id, root, focused,', to: 'redrawn(el, bar, id, root, false,', test: 'an app that draws the part' },
   { name: 'a drag ends when the app draws the part again', in: PANES, file: 'two-panes.js', from: '  Object.assign(drag, { el: now, bar });', to: '  drag = null; return;', test: 'an app that draws the part' },
   { name: 'with too little height it runs over what comes after it', in: PANES, file: 'two-panes.css', from: ':where([data-part="two-panes"][data-way="down"]) { overflow: auto; }', to: '', test: 'one under the other with too' },
   { name: 'the focus is lost when the bar is off', in: PANES, file: 'two-panes.js', from: 'isOff(bar) ? -1 : 0', to: 'isOff(bar) ? \'\' : 0', test: 'off: no stop' },
+  { name: 'under each other the bar has no width, and the two flicker', in: PANES, file: 'two-panes.css', from: 'visibility: hidden !important; }', to: 'display: none !important; }', test: 'that is wide by' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

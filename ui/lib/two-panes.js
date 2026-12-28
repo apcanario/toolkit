@@ -4,7 +4,7 @@
 import { define, give, idOf, isControlled, isOff, partOf, redrawn, send, set } from './core.js';
 
 const PART = 'two-panes', STEP = 2, FIRST = 30, STILL = 3, SHUT = 16; // hundredths for one press of a key, and where the bar begins when nobody says it; px that a press may tremble; px: what is smaller is closed, also with no least size
-const worlds = new WeakMap(); // part -> { wish: where a person or the app put the bar, wrote: what stands there from here, bar: how wide it was, in px }
+const worlds = new WeakMap(); // part -> { wish: where a person or the app put the bar, wrote: what stands there from here }
 let drag = null; // { id, el, bar, from, size, was, shut, moved }
 const child = (el, name) => [...el.children].find(one => one.dataset.el === name);
 const isDown = el => el.dataset.way === 'down';
@@ -15,9 +15,8 @@ const least = pane => Math.max(0, +(pane?.dataset.least ?? 0) || 0);
 const toggle = (el, name, on) => { if (el.hasAttribute(name) !== on) el.toggleAttribute(name, on); };
 /** The way that the bar goes: its length and that of the bar, in px. */
 function wayOf(el) {
-  const s = getComputedStyle(el), bar = child(el, 'bar'), box = bar.getBoundingClientRect(), down = isDown(el), w = worldOf(el);
-  // where there is no bar now, as wide as the look has it, or as it was. To lay the panes out beside each other for a moment would throw a page that is scrolled to its top
-  const r = { height: box.height, width: w.bar = box.width || parseFloat(getComputedStyle(bar).width) || w.bar };
+  // where the panes stand under each other nobody sees the bar, but it has its size (two-panes.css). To lay the panes out beside each other for a moment, to measure it, would throw a page that is scrolled to its top
+  const s = getComputedStyle(el), r = child(el, 'bar').getBoundingClientRect(), down = isDown(el);
   return down ? { long: el.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom), bar: r.height } : { long: el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), bar: r.width };
 }
 /** The ends of the way, in hundredths. */
@@ -28,7 +27,7 @@ function endsOf(el) {
   return { long, min, max: Math.max(min, (long - bar - least(child(el, 'second'))) / long * 100) };
 }
 const within = (value, { min, max }) => Math.min(max, Math.max(min, value));
-const worldOf = el => { let w = worlds.get(el); if (!w) worlds.set(el, w = { wish: FIRST, wrote: null, bar: 0 }); return w; };
+const worldOf = el => { let w = worlds.get(el); if (!w) worlds.set(el, w = { wish: FIRST, wrote: null }); return w; };
 
 function draw(el, root = el.getRootNode()) {
   const [first, bar, second] = ['first', 'bar', 'second'].map(name => child(el, name));

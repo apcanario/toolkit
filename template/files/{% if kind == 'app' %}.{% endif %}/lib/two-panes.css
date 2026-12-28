@@ -12,7 +12,8 @@
 :where([data-part="two-panes"][data-way="down"] > [data-el="bar"]) { cursor: row-resize; } :where([data-part="two-panes"] > [data-el="bar"][aria-disabled="true"]) { cursor: default; touch-action: auto; }
 [data-part="two-panes"]:has(> [data-held]) > :not([data-held]) { -webkit-user-select: none; user-select: none; }
 [data-part="two-panes"][data-under] { display: flex; flex-direction: column; } [data-part="two-panes"][data-under] > :where([data-el="first"], [data-el="second"]) { overflow: visible; }
-[data-part="two-panes"][data-under] > [data-el="bar"] { display: none !important; }
+/* nobody sees it and no key comes to it, but it has its width: by that the library knows when there is room again */
+[data-part="two-panes"][data-under] > [data-el="bar"] { position: absolute !important; height: 0 !important; min-height: 0 !important; overflow: hidden !important; visibility: hidden !important; }
 @media (scripting: none) {
   [data-part="two-panes"] { display: flex; flex-wrap: wrap; } [data-part="two-panes"] > [data-el="bar"] { display: none !important; }
   [data-part="two-panes"] > [data-el="first"] { flex: 1 1 240px; } [data-part="two-panes"] > [data-el="second"] { flex: 3 1 320px; } [data-part="two-panes"] > [data-el="first"][hidden] { display: block !important; }

@@ -768,7 +768,7 @@ So the keys that the table of AR-17 has "from memory" are confirmed: the letters
 ```
 cd ui && npx playwright test lib-tree lib-two-panes             # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-21.mjs                             # 79 planted faults of the library, each is found
+node docs/plans/ar-18/faults-21.mjs                             # 80 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
