@@ -280,6 +280,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no mark of the focus on a step', ['pagination'], [['desk.css', null, '.d-turn.d-turn:focus-visible { outline: none; }']], ['focus / pagination / dense, all fits, focus', 'focus / pagination / dense, focus', 'focus / pagination / focus']],
   ['a step at an end looks as before', ['pagination'], [['desk.css', null, '.d-turn.d-turn[aria-disabled="true"] { color: var(--fg); }']], ['state / pagination / at an end']],
   ['the work table and nothing here for a finger, and dense', ['work-table', 'nothing-here'], [], []],
+  ['the help button and the split button for a finger, and dense', ['help-button', 'split-button'], [], []],
+  ['no sign which help is open', ['help-button'], [['desk.css', null, '.d-query.d-query[aria-expanded="true"] { color: var(--fg); } .d-query.d-query[aria-expanded="true"]::before { border-color: currentColor; background: none; }']], ['state / help-button / open']],
+  ['a help button that is too small', ['help-button'], [['desk.css', null, '.d-query.d-query { --hit: 30px; }']], ['hit size / help-button']],
+  ['weak words of the help', ['help-button'], [['desk.css', null, '.d-help .d-note { color: #999; }']], ['contrast / help-button / open']],
+  ['no mark of the focus on the arrow', ['split-button'], [['desk.css', null, '.d-arm.d-arm:focus-visible { outline: none; }']], ['focus / split-button / dense, focus', 'focus / split-button / focus']],
+  ['no sign that the menu of the arrow is open', ['split-button'], [['desk.css', null, '.d-loud.d-loud > .d-arm[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-arm.d-arm::after { rotate: 0deg !important; }']], ['state / split-button / menu open']],
   ['rows with no ground at their name: the others show through', ['work-table'], [['desk.css', null, '.d-cells.d-cells :is(th, td) { background: none; }']], ['fit / work-table / scrolled']],
   ['a wait that nobody sees in an empty table', ['work-table'], [['desk.css', null, '.d-work[data-bare] .d-wait { display: none; }']], ['state / work-table / failed, no rows', 'state / work-table / on its way, no rows']],
   ['a button of a row that is too small', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button { width: 30px; height: 30px; }']], ['hit size / work-table', 'hit size / work-table / all fits', 'hit size / work-table / failed', 'hit size / work-table / on its way', 'hit size / work-table / whole words']],
@@ -427,14 +433,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 64 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 66 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 64]);
+  expect([said.faults, said.parts.length]).toEqual([[], 66]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

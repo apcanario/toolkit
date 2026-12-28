@@ -9,7 +9,7 @@
     "text": "optional: a word about it. Anything else can stand in the box too, and is the app's",
     "close": "optional: a button in the box with popovertarget=\"<id>\" and popovertargetaction=\"hide\""
   },
-  "takes": { "data-side": "optional: \"over\" or \"beside\". With none it is under the button" },
+  "takes": { "data-side": "optional: \"over\" or \"beside\". With none it is under the button", "data-from": "optional: \"end\". Under or over, it ends where its button ends" },
   "calls": ["show(el, at): open it in code, at a button or at anything with getBoundingClientRect(), as a point", "hide(el): close it; the focus goes back"],
   "layout": "hang.css: the box is fixed, as wide and as high as its room at the most, and scrolls when it is higher",
   "states": { "closed": ":not(:popover-open)", "open": ":popover-open; at the button aria-expanded=\"true\"", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
