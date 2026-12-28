@@ -1,0 +1,67 @@
+{
+  "part": "product-menu",
+  "group": "navigation",
+  "source": "The line \"Change of product\" of docs/plans/ar-17/README.md, and the disclosure navigation of WAI-ARIA. No app has it yet",
+  "elements": {
+    "product-menu": "any element, as the first or the last one in the head of the app; it is the part",
+    "opener": "in it: a native button with type=\"button\". With a sign alone it has a name (aria-label). The library ties it to the box",
+    "box": "after the opener: a nav that is a native popover (the attribute popover). It takes the name of the opener, or its own aria-label",
+    "list": "in the box: a ul with the products that a person has, each one in an entry",
+    "entry": "in the list and in the rest: a li, one for each product",
+    "link": "in the entry: a link to the product. aria-current=\"true\" on the one that is open: the app writes it",
+    "name": "in the link: the name of the product",
+    "about": "optional, in the link: what it is for, in two to four words",
+    "more": "optional, after the list: a native button with type=\"button\" that shows the rest",
+    "rest": "optional, after more: a ul as the list, with hidden, for what one seldom needs"
+  },
+  "takes": {
+    "--products": "a CSS property on the box: how many products stand side by side. 1 when it is missing",
+    "data-side, data-from": "on the box: as in `popover`"
+  },
+  "layout": "product-menu.css: the products in columns. hang.css: the place of the box, and it scrolls when it is higher than its room",
+  "states": {
+    "rest": "",
+    "hover": "opener:hover, link:hover, more:hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "current": "link[aria-current], but for aria-current=\"false\"",
+    "all of them": "rest has no hidden, and more has it",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open}, at the box, before it opens and before it closes. preventDefault() stops the opening. {all: true}, at the part, before the rest shows; preventDefault() leaves it away",
+    "click": "native, at each link"
+  },
+  "keys": {
+    "Enter, Space": "on the opener: opens and closes the box, and the focus stays there. On more: shows the rest, with the focus on its first link",
+    "Tab": "native: from the opener through the links. When the focus leaves the box, it closes",
+    "Enter": "native: follows a link, and the box closes",
+    "Escape": "closes the box, and the focus goes back to the opener"
+  },
+  "rule": "a link that a person takes closes the box, also when the app takes the click (preventDefault), and the focus is on the opener again. With Ctrl, Cmd or Shift the link opens beside this page, and the box stays. The rest is away each time the box opens; while the product of now is in it, it always shows. A key that is held opens the box one time, and follows no link",
+  "sets": [
+    "popovertarget and aria-expanded on the opener",
+    "aria-label on the box, from the opener",
+    "hidden on rest and more",
+    "what hang.js sets on the box: left, top, data-hangs"
+  ],
+  "controlled": "the app writes hidden, the name of the box and aria-expanded, and ties the opener to the box. The library sends partchange, closes the box after a link and gives the focus back",
+  "front_draws": [
+    "a sign on the opener, and one that says that a press closes it while the box is open",
+    "the name of a product stronger than what it is for",
+    "the product of now in more than its colour",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node",
+    "says which product is open, or which ones a person has",
+    "counts which ones are used often",
+    "has the role menu: these are links"
+  ]
+}

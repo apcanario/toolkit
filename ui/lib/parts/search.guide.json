@@ -36,6 +36,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["field", "select", "row", "table-bar"],
+  "related": ["field", "select", "row", "table-bar", "commands"],
   "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

@@ -48,6 +48,6 @@
     "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
     "no person has tested it with a screen reader, and this component needs it most"
   ],
-  "related": ["multiselect", "select", "field", "search", "form"],
+  "related": ["pick-in-levels", "multiselect", "select", "field", "search", "form", "commands"],
   "status": { "state": "progress", "since": "10cf5060", "reviewed": null }
 }
