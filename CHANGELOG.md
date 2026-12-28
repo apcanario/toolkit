@@ -14,6 +14,14 @@ AR-21.2 · 2026-12-28 · 16:20 to 17:13 UTC · 53 min (in it the wait for the ch
 - **The template** takes the base too: a new product with one of the four looks has these eight.
 - **The front check** reads `theme.css`, and looks at the dense size of what the base draws in each theme. No limit changed. The 27 faults that a test plants in these eight stand in `theme.css` now, with the same results.
 
+## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
+TK-32 · 2026-12-28 · 14:25 to 17:38 UTC · 193 min (81 min of them a wait: for the checks, and for the merge of AR-21)
+- **The cause:** the machine stalls, for a moment or for some seconds, and the tests of a change of look with a part in view took the middle of three times and never looked again. Two stalls in three rounds made a look red. The thread is the part nearest to the limit, so it was red most. No look was slow again and again.
+- **The judge (`judgeRounds` in `ui/tests/swap-judge.ts`):** when a look is over the limit, all looks are measured one time more, on a new page, in five rounds, with a measure of the runner of its own. A look that is over in both is red.
+- **What is left:** on a busy machine these tests can still be red with no slow look. On the machine of the step that came down from 14 of 30 runs with the old rule to 4, on the same times.
+- **As before:** 200 ms, the cap of 1.5 for a slow runner, the first measure of three rounds, all eight tests. The clock of these tests is 240 s, 120 before, so that a second measure ends in the judge.
+- **By hand:** `SWAP_PLANT=800000` makes a look slow, and it was red in 12 of 12 runs; with `SWAP_STALL=1` too it is a stall, gone in the second measure: it was forgiven in 10 of 10, and 4 of these runs were red for other looks, in slow minutes of the machine. 250000 and 400000 bring the look only to the limit.
+
 ## 2026-12-28 — AR-21: the plan of the base (no version)
 AR-21 · 2026-12-28 · 16:09 to 16:19 UTC · 10 min
 - **One markup for each component, in each theme:** the plan is `docs/plans/ar-21/README.md`. The four themes rcl, esc, portfolio and grv have the same tree of names in all 74 components that they share; only classes, ornaments and in five the order differ. The 63 that rcl draws alone need no class.
