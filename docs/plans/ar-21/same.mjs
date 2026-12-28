@@ -26,10 +26,14 @@ const FORMS = { state: [], tag: [['off', all('[data-el="remove"]', 'e.disabled =
   'large-number': [['down and bad', all('[data-el="trend"]', "e.dataset.way = 'down'; e.dataset.bad = ''")], ['wide', all('[data-el="group"]', "e.dataset.wide = ''")]], 'record-facts': [['names at the side', all('[data-part="record-facts"]', "e.dataset.names = 'side'")], ['off', all('button', 'e.disabled = true')], ['busy', all('button', "e.setAttribute('aria-busy', 'true')")], ['no act', all('button', 'e.remove()')], ['main', MAIN], ['main, off by aria', MAIN + all('button', "e.setAttribute('aria-disabled', 'true')")], ['main, off', MAIN + all('button', 'e.disabled = true')]],
   'nothing-here': [['no step', all('button', 'e.remove()')], ['off', all('button', "e.setAttribute('aria-disabled', 'true')")], ['long', all('[data-el="title"], [data-el="text"]', "e.textContent = 'Donaudampfschifffahrtsgesellschaft '.repeat(4)")]],
   person: [['large', all('[data-part="person"]', "e.dataset.large = ''")], ['letters', all('img', "e.remove()") + all('[data-part="person"]', "e.dataset.is = 'letters'")], ['rest open', all('[data-el="rest"]', "e.setAttribute('aria-expanded', 'true')")]],
+  menu: [['open', "root.querySelector('[data-el=\"opener\"]').click();"], ['level below open', "root.querySelector('[data-el=\"opener\"]').click(); setTimeout(() => root.querySelector('[popovertarget=\"send-to\"]').click(), 60);"]],
+  popover: [['open', "root.querySelector('[data-el=\"opener\"]').click();"]], tooltip: [['open', all('[data-part="tooltip"]', 'e.showPopover()')]],
   'cut-words': [['open', all('[data-el="all"]', 'e.click()')], ['nothing cut', all('[data-el="words"]', "e.textContent = 'Short'") + all('[data-el="all"]', 'e.hidden = true')]] };
 // each state of each contract, and the picture that has it: a state with none stops the run. Two of `button` are in no picture, for the button of rcl has no such drawing outside its own tile, which moves with AR-22: pressed on, and a sign
-const SEEN = { state: 'neutral information at-work success warning fault dense', tag: 'rest only-words can-go hover focus pressed disabled dense', count: 'new quiet cut point none dense', 'large-number': 'rest hover focus pressed up down the-same up-and-bad down-and-bad on-its-way no-value dense', 'record-facts': 'rest no-value names-at-the-side dense', 'nothing-here': 'rest with-no-next-step dense', person: 'picture letters alone large nobody hover focus pressed dense', 'cut-words': 'cut open whole hover focus pressed dense' };
+const SEEN = { menu: 'closed open opening closing rest hover focus pressed off on level-below-open dense', popover: 'closed open opening closing dense', tooltip: 'closed open opening closing dense', state: 'neutral information at-work success warning fault dense', tag: 'rest only-words can-go hover focus pressed disabled dense', count: 'new quiet cut point none dense', 'large-number': 'rest hover focus pressed up down the-same up-and-bad down-and-bad on-its-way no-value dense', 'record-facts': 'rest no-value names-at-the-side dense', 'nothing-here': 'rest with-no-next-step dense', person: 'picture letters alone large nobody hover focus pressed dense', 'cut-words': 'cut open whole hover focus pressed dense' };
 for (const p of parts) { const lost = Object.keys(JSON.parse(readFileSync(join(sides[1].at, 'ui/lib/parts', `${p}.json`), 'utf8')).states).filter(n => !(SEEN[p] ?? '').split(' ').includes(n.replaceAll(' ', '-'))); if (lost.length) { console.log(`${p}: no picture of ${lost.join(', ')}. Add it to FORMS and SEEN`); process.exit(2); } }
+// a lower level of a menu and the words of a tooltip come by themselves after a moment: both sides wait for them, in ms
+const OPENS = { menu: 600, tooltip: 900 };
 const VIEWS = [[358, 'light', ''], [358, 'dark', ''], [595, 'light', ''], [1100, 'dark', ''], [358, 'light', 'dense'], [595, 'dark', 'dense'], [358, 'light', 'rtl'], [358, 'light', 'forced']];
 // no partial raster: with it Chromium paints the edge of a sign in two ways, also with main against main
 const browser = await chromium.launch({ args: ['--disable-partial-raster'], ...process.env.VERIFY_CHROMIUM && { executablePath: process.env.VERIFY_CHROMIUM } }); let shots = 0; const red = [];
@@ -41,13 +45,13 @@ async function one(part) {
     await both((t, i) => t.goto(`http://127.0.0.1:${server.address().port}/${tabs.indexOf(t)}/page/${part}`)); await both(t => t.emulateMedia({ forcedColors: more === 'forced' ? 'active' : 'none', reducedMotion: 'reduce' }));
     await both(t => t.waitForFunction(() => window.ready, null, { timeout: 5000 })); await both(t => t.evaluate(([w, m, x]) => { const h = document.getElementById('host'); h.style.width = w + 'px'; h.dataset.mode = m; if (x === 'dense') h.dataset.size = x; if (x === 'rtl') document.documentElement.dir = h.dir = x; }, [wide, mode, more]));
     if (act) await both(t => t.evaluate(new Function('const root = window.root;' + act)));
-    await both(t => t.evaluate(async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 120)); })); const at = `${name} ${wide} ${mode} ${more}`.trim(); await compare(at);
+    await both(t => t.evaluate(async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 400)); })); const at = `${name} ${wide} ${mode} ${more}`.trim(); await compare(at);
     const n = await tabs[0].evaluate(() => window.root.querySelectorAll('button:not([hidden]), a').length);
-    for (let i = 0; i < Math.min(n, 5); i++) {
+    for (let i = 0; i < Math.min(n, 8); i++) {
       const it = t => t.locator('#host').locator('button:not([hidden]), a').nth(i);
-      if (await it(tabs[0]).evaluate(e => e.disabled)) continue;
-      await both(t => it(t).hover({ force: true })); await compare(`${at}, hover ${i}`);
-      await both(t => t.mouse.down()); await compare(`${at}, pressed ${i}`); await both(t => t.mouse.move(1190, 550)); await both(t => t.mouse.up());
+      if (await it(tabs[0]).evaluate(e => e.disabled || !e.checkVisibility())) continue;
+      await both(t => it(t).hover({ force: true })); if (part in OPENS) await both(t => t.waitForTimeout(OPENS[part])); await compare(`${at}, hover ${i}`);
+      await both(t => t.mouse.down()); if (part in OPENS) await both(t => t.waitForTimeout(OPENS[part])); await compare(`${at}, pressed ${i}`); await both(t => t.mouse.move(1190, 550)); await both(t => t.mouse.up());
       await both(async t => { await t.evaluate(() => window.root.activeElement?.blur()); await t.keyboard.press('Shift'); await it(t).focus(); }); await compare(`${at}, focus ${i}`); await both(t => t.evaluate(() => window.root.activeElement?.blur()));
     }
   }

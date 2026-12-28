@@ -227,6 +227,8 @@ CELL = """/* The box of a part. Your own CSS says another height, and data-mode=
 DRAW = f"{PATH}/draw"
 # a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
 APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
+# in a shadow root: the cell of a part of the base. Not its place alone, for a box that opens stands beside the place
+CELLED = "[data-cell]:has(> [data-place])"
 BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
 
 
@@ -243,7 +245,7 @@ def stamp(part: str, bare: str) -> str:
 def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART) -> str:
     """One weight for each rule of the base, and one more for each of a look: so the later line wins in each of the two, a look wins over the base, and no `* { padding: 0 }` or `button { ... }` of a page wins over them.
     page=False: for a shadow root, as the board and the front check have it."""
-    before = (":root" if page else "[data-place]") * (3 if theme else 2) + (" " if page else "")      # two, for `button:focus-visible { ... }` of a page weighs more than one
+    before = (":root" * (3 if theme else 2) if page else ("[data-cell]" if theme else "") + CELLED) + " "      # two, for `button:focus-visible { ... }` of a page weighs more than one
     out = ""
     for head, body in rules(css):
         name = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
@@ -252,15 +254,14 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
         elif name.startswith("@"):
             out += f"{name} {{\n{weighed(body, theme, page, apart)}}}\n"
         elif name == ":root":            # the names: on each box that picks a mode or a size again, for a name is worked out where it is written. In a shadow root on the place of a part and not on the host: there each element of the board had them, and a change of look cost half as much again in styles
-            out += f"{':where(:root, [data-mode], [data-size])' if page else '[data-place]'} {{{body}}}\n"
+            out += f"{':where(:root, [data-mode], [data-size])' if page else CELLED} {{{body}}}\n"
         elif re.fullmatch(r"(?:(?:^|, )(?::root|\[data-(?:mode|size)(?:=\"\w+\")?\]))+", name):
-            out += (f":where({name})" if page else ", ".join("[data-place]" if n == ":root" else f":host({n}) [data-place]" for n in name.split(", "))) + f" {{{body}}}\n"
+            out += (f":where({name})" if page else ", ".join(CELLED if n == ":root" else f":host({n}) {CELLED}" for n in name.split(", "))) + f" {{{body}}}\n"
         else:
             each = []
             for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):
                 sel, tail = re.fullmatch(r"(.*?)(::[\w-]+)?", one.strip(), re.S).groups()
-                # in a shadow root the place itself can be meant, and what is in it
-                each += [f"{before}:where({sel}){apart}{tail or ''}"] if page else [f"{before} :where({sel}){tail or ''}", *([f"{before}:where({sel}){tail or ''}"] if "[data-place" in sel else [])]
+                each.append(f"{before}:where({sel}){apart if page else ''}{tail or ''}")
             out += f"{', '.join(each)} {{{body}}}\n"
     return out
 

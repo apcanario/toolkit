@@ -1,7 +1,7 @@
 /* The parts of a desktop app in rcl. First what opens beside its button. A box on the ground of the page with one full hairline, as the status line has: near is in front, and there is no shadow.
    In a menu the item of now has the soft ground, and a press fills it. The tick is that of the checkbox: the red point says which one of many, and a menu asks yes or no. The words of a tooltip stand on the full tone, so nobody takes them for a box to press. */
 .d-tile { display: grid; place-content: center; grid-auto-flow: column; gap: 12px; }
-.d-sign { border: 1px solid var(--line); } .d-pic { width: 16px; height: 16px; fill: none; stroke: currentColor; }
+.d-sign { border: 1px solid var(--line); }
 
 .d-box { border: var(--hair) solid var(--fg); background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); -webkit-font-smoothing: antialiased; opacity: 0; transition: opacity 240ms var(--e), display 240ms allow-discrete, overlay 240ms allow-discrete; }
 .d-box:popover-open { opacity: 1; } @starting-style { .d-box:popover-open { opacity: 0; } }
@@ -25,7 +25,7 @@
 .d-name { font: 300 21px/1.15 var(--sans); letter-spacing: -.01em; }
 
 /* ---- Tooltip ---- */
-.d-tip { max-width: min(260px, var(--hang-wide, 100vw)); padding: 6px 10px; border: 0; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/1.35 var(--mono); }
+
 
 /* ---- Toolbar: words between two hairlines, with no line round each. One that is on has the red point under it, on the soft ground; the point takes no place, so a press moves nothing ---- */
 .d-strip { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 12px; }
@@ -661,7 +661,7 @@
 .d-earlier { margin-top: 22px; } .d-heard > :not([hidden]) { display: block; margin-top: 12px; } .d-lost { padding-inline-start: 10px; border-inline-start: 3px solid var(--red); }
 @media (forced-colors: active) { .d-event > [data-el="what"]::before, .d-event > [data-el="what"]::after { forced-color-adjust: none; background: CanvasText !important; } }
 
-:host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
+:host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
 :host([data-size="dense"]) .d-tags { gap: 2px 6px; } :host([data-size="dense"]) .d-tag::before { inset-block: 2px; } :host([data-size="dense"]) .d-word { padding: 4px 8px; } :host([data-size="dense"]) .d-word:has(+ .d-cut) { padding-inline-end: 0; } :host([data-size="dense"]) .d-cut { padding: 4px; } :host([data-size="dense"]) .d-cut::before { width: 10px; height: 10px; } :host([data-size="dense"]) .d-cut:focus-visible { outline-offset: -4px; }

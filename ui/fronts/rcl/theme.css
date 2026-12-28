@@ -10,6 +10,9 @@
 [data-part="button"] { line-height: 1; white-space: nowrap; } [data-part="button"][data-kind="main"] { border-color: var(--fg); }
 @media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: var(--fg); --on-fill: var(--bg); } [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"]) { --fill: transparent; --on-fill: var(--fg); } }
 [data-part="button"]:active:not(:disabled, [aria-disabled="true"]) { transition-duration: var(--touch); } [data-part="button"][data-kind="main"]:is(:active:not([aria-disabled="true"]), :disabled) { --fill: transparent; --on-fill: var(--fg); }
+/* a quiet one stays as it is and gets the soft ground */
+[data-part="button"][data-kind="quiet"] { border-color: var(--line); transition: none; } [data-part="button"][data-kind="quiet"]:focus-visible { outline-offset: -4px; }
+@media (hover: hover) { [data-part="button"][data-kind="quiet"]:hover:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--soft); --on-fill: var(--fg); } }
 /* the cross of a tag under a hand */
 @media (hover: hover) { [data-part="tag"] > [data-el="remove"]:hover:not(:disabled, [aria-disabled="true"], :active) { background-color: color-mix(in srgb, var(--fg) 34%, var(--bg)); } }
 [data-part="record-facts"] [data-el="title"] { font-weight: var(--w-text); }
