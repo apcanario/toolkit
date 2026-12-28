@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-21.2, repair: a link named `node_modules` is out of the repo (no version)
-AR-21.2 · 2026-12-28 · 21:12 to 21:18 UTC · 6 min
+AR-21.2 · 2026-12-28 · 21:12 to 21:14 UTC · 2 min
 - **What was wrong:** the last merge into AR-21.2 took a link of the builder's machine with it, `node_modules`, which leads nowhere elsewhere. A checkout of `main` put it in the place of the installed modules. If yours are gone: `npm ci`.
 - **Why it got in:** `.gitignore` had `node_modules/`, and that is for a folder and not for a link. Now it is `node_modules`, for both.
 
