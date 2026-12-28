@@ -313,6 +313,13 @@ test('with no script the browser opens the box and the menu, and the names are t
   await page.locator('[popovertarget="invoice"]').first().click(); await expect(page.locator('#invoice')).toBeVisible(); await expect(page.getByRole('button', { name: 'Put away' })).toHaveCount(1);
   await page.context().close();
 });
+for (const kind of ['menu', 'popover']) test(`a ${kind} that the app opens with showPopover(): it stays when its one button is drawn again, also with another value, and an older button is forgotten`, async ({ page }) => {
+  await open(page, `<div id="bar"><button type="button" id="b" value="1" popovertarget="x">Open</button></div><div data-part="${kind}" id="x" popover aria-label="Box"><button type="button" data-el="item">One</button></div>`);
+  const draw = (value: string) => page.evaluate(value => { (window as any).one('#bar').innerHTML = `<button type="button" value="${value}" popovertarget="x">Open</button>`; }, value), shows = () => page.evaluate(() => (window as any).one('#x').showPopover());
+  await shows(); await drawn(page); await draw('1'); await drawnAfter(page, 60); expect(await isOpen(page, 'x')).toBe(true);
+  await draw('2'); await drawnAfter(page, 60); expect(await isOpen(page, 'x')).toBe(true); await page.keyboard.press('Escape');
+  await page.click('#bar button'); await drawn(page); await page.keyboard.press('Escape'); await draw('3'); await shows(); await drawnAfter(page, 60); expect(await isOpen(page, 'x'), 'the button of the last time is gone').toBe(true);
+});
 test('axe finds nothing, with each box open', async ({ page }) => {
   await open(page, `<main><h1>Page</h1><h2>Boxes</h2>${bare('popover')}${bare('tooltip')}${bare('menu')}</main>`);
   const faults = async () => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join()}`);

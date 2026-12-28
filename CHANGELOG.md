@@ -4,9 +4,18 @@
 AM-3 · 2026-12-28 · 01:45 to 04:39 UTC · 2 h 22 min, and 32 min parked
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
 - **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
-- **The parts that are planned** stand in the list too, 23 of them from AR-17, with no page. One leaves the list when its contract comes.
-- **92 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
+- **The parts that are planned** stand in the list too, 21 of them from AR-17, with no page. One leaves the list when its contract comes.
+- **94 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
 - **The weight:** a page of a standard part loads 83 kB before a scroll; it was 86. No limit changed. No version, no tag.
+
+## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
+AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked
+- **`right-click`:** the menu that a button in a line opens comes at the mouse too: with the right button, with Shift+F10 or the key for a menu, and with a finger that holds. It is the same menu, and the app hears which thing it was for. Round a `work-table` it needs one word on each row. The browser keeps its own menu on a link, in a field, on marked words and with Shift.
+- **`field-extras`:** a unit before or after what one types (€, kg), and a button that shows the password. A password that is seen is hidden again before its form is sent.
+- **`menu`:** one menu can serve many buttons: it has the name of the button that opens it, and that button alone says that it is open. With one button nothing changes.
+- **The code that finds the place of a box (`hang.js`)** closes a menu at the mouse when the thing under it scrolls out of its box. When the app draws the buttons again, an open box stays with the one of the same id or value, and closes when there is none.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/right-field.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.13: help button, and split button (no version)
 AR-18.13 · 2026-12-28 · 00:53 to 04:02 UTC · 49 min, and 2 h 20 min parked

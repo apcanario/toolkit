@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/right-click.css">
+
+<div data-part="right-click" data-el="right-click">
+<p>Click a file with the right button to see what you can do.</p>
+<ul aria-label="Files">
+<li data-el="thing">Letter to the bank</li>
+<li data-el="thing">Plan of the garden</li>
+</ul>
+<!-- the one button that opens the menu stands in no file, and nobody sees it -->
+<button type="button" data-el="opener" popovertarget="actions" hidden>Actions</button>
+<div data-part="menu" data-el="menu" id="actions" popover aria-label="Actions">
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="bin">Put in the bin</button>
+</div>
+</div>
+
+<script type="module">
+import './lib/right-click.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

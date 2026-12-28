@@ -1,0 +1,49 @@
+{
+  "part": "field-extras",
+  "is": "A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.",
+  "use_when": [
+    { "say": "a number has a unit, and a person must not wonder which one or type it", "seen": "docs/plans/ar-17/README.md, the line \"Field with unit, icon, eye or counter\": a unit" },
+    { "say": "a person types a password and wants to see if it is right", "seen": "docs/plans/ar-17/README.md, the line \"Field with unit, icon, eye or counter\": a show-password button" }
+  ],
+  "not_when": [
+    { "say": "nothing fixed stands beside the input", "instead": "field", "why": "it is the same with one element less" },
+    { "say": "the button empties what one looks for", "instead": "search", "why": "it has that button, and says how much was found" },
+    { "say": "a person picks the unit", "instead": "select", "why": "a unit here is fixed: write a select beside the field, with a label of its own" },
+    { "say": "the sign opens a list or a calendar", "instead": "combobox", "why": "a list has its own keys and is heard as a list. A date is a native input" },
+    { "say": "the words beside it explain something", "instead": "field", "why": "a sentence is a hint and stands under the input" }
+  ],
+  "app_gives": [
+    "the part `field` round it, with its label, its hint and its error",
+    "the unit in the label or in the hint too, in words: \"Weight in kilograms\"",
+    "aria-hidden on the unit, so that it is not heard with no place",
+    "for a number with a unit: type=\"text\" with inputmode=\"decimal\", a pattern and the words of the error. The value goes out with no unit",
+    "for a password: autocomplete with current-password or new-password, so the browser can fill it in and offer a good one",
+    "to get the most out of it: show the password on a page where a person makes a new one, and take the second field \"again\" away"
+  ],
+  "words": [
+    "a unit is a sign or up to three letters: €, kg, m²",
+    "the unit stands where the person writes it: 12 kg, € 12 or 12 €",
+    "the button says what it does, and keeps its name: \"Show the password\". On or off says the rest",
+    "the error shows how to write it: \"Write a price, as 12.50\""
+  ],
+  "examples": [
+    { "name": "a parcel, and the way in", "good": true, "markup": "field-extras.parcel.html", "why": "the label says the unit in words, the value goes out as a number, and the password can be read before it is sent" },
+    { "name": "a unit that only the eye gets", "good": false, "markup": "field-extras.bad-unit.html", "why": "the label says \"Weight\" alone, so a screen reader never says that it is in pounds" }
+  ],
+  "access": [
+    "the label is the name of the input, and the unit is in it as words",
+    "the unit takes no focus; a press on it goes to the input",
+    "the button is heard as on or off, with a name that stays",
+    "a password that can be seen and pasted helps a person who types with difficulty"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no counter of letters and no button that empties the field: a counter has a fault and words of its own, and `search` has the button",
+    "it puts no commas between thousands and rounds nothing",
+    "before the script runs the button does nothing",
+    "a browser can lay its own sign for saved passwords over the end of the input",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["field", "form", "search", "select"],
+  "status": { "state": "progress", "since": "f454e9a1", "reviewed": null }
+}

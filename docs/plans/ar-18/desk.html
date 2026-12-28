@@ -513,6 +513,22 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-state[data-kind="warning"]::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
 .d-state[data-kind="fault"]::before { background: var(--red); clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
 @media (forced-colors: active) { .d-state::before, .d-state[data-kind="fault"]::before { forced-color-adjust: none; background: CanvasText; } }
+.d-things { margin: 0; padding: 0; border-block: var(--hair) solid var(--line); list-style: none; }
+.d-thing { display: flex; align-items: center; min-height: var(--hit); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-thing + .d-thing { border-top: var(--hair) solid var(--line); } .d-thing > .d-called { flex: 1; min-width: 0; padding-block: 4px; padding-inline-end: 12px; overflow-wrap: anywhere; }
+.d-dots { position: relative; flex: none; width: var(--hit); height: var(--hit); color: var(--fg); }
+.d-dots::before { content: ""; position: absolute; left: calc(50% - 8px); top: calc(50% - 2px); width: 16px; height: 4px; background: linear-gradient(currentColor, currentColor) 0 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 50% 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / 4px 4px no-repeat; }
+.d-thing:has([aria-expanded="true"]) { background: var(--soft); } @media (hover: hover) { .d-thing:hover { background: var(--soft); } .d-dots:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
+.d-dots:active, .d-dots[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-dots:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+@media (forced-colors: active) { .d-dots::before { forced-color-adjust: none; background: ButtonText; } }
+.d-asks { display: grid; gap: 12px; }
+.d-with { border-bottom: 1px solid var(--fg); color: var(--fg); } .d-field .d-with > .d-in { border-bottom: 0; box-shadow: none; } .d-field .d-with > .d-in:focus-visible { outline-offset: -2px; } .d-with > .d-in:not(:first-child) { padding-inline-start: 8px; }
+.d-unit { color: var(--mut); font: 400 18px/1 var(--sans); } .d-unit:last-child { padding-inline-start: 8px; }
+.d-with:has(> [aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-with:has(> :disabled) { opacity: .36; } .d-with > .d-in:disabled { opacity: 1; } @media (hover: hover) { .d-with:not(:has(> :disabled, > [aria-invalid="true"])):hover { box-shadow: 0 1px 0 var(--fg); } }
+.d-eye { position: relative; width: var(--hit); min-height: var(--hit); color: var(--fg); }
+.d-eye::before, .d-eye::after { content: ""; position: absolute; left: calc(50% - 11px); top: calc(50% - 8px); width: 22px; height: 16px; background: currentColor; clip-path: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); }
+.d-eye::after { clip-path: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z"); } .d-eye[aria-pressed="true"]::after { left: calc(50% - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--dot); clip-path: none; } .d-eye[aria-pressed="true"] { background: var(--soft); }
+@media (hover: hover) { .d-eye:hover:not(:active) { background: var(--line); } } .d-eye:active { background: var(--fg); color: var(--bg); } .d-eye:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+@media (forced-colors: active) { .d-eye::before, .d-eye::after { forced-color-adjust: none; background: ButtonText; } }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
@@ -531,6 +547,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-sift { gap: 2px; } :host([data-size="dense"]) .d-upper { gap: 4px 20px; } :host([data-size="dense"]) .d-hunt .d-in.d-in { min-height: var(--hit); font-size: var(--t-text); } :host([data-size="dense"]) .d-hunt .d-wipe { width: var(--hit); height: var(--hit); } :host([data-size="dense"]) .d-upper .d-bar { padding: 0; } :host([data-size="dense"]) .d-upper > .d-bar { margin-inline-start: -8px; } :host([data-size="dense"]) .d-upper .d-bar > .btn { margin-inline-start: 6px; } :host([data-size="dense"]) .d-lower { column-gap: 12px; } :host([data-size="dense"]) .d-all-off { margin-inline: -8px; }
 :host([data-size="dense"]) .d-crown { padding-bottom: 6px; } :host([data-size="dense"]) .d-pair { padding: 5px 0 7px; } :host([data-size="dense"]) .d-facts[data-names="side"] .d-pair { padding: 5px 0; }
 :host([data-size="dense"]) .d-query { --ring: 20px; } :host([data-size="dense"]) .d-note > .d-more-of { margin-block: -2px -4px; } :host([data-size="dense"]) .d-field:has(> .d-help) > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-duo > .btn:first-child { padding-block: 2px; } :host([data-size="dense"]) .d-duo > .d-arm { padding: 0; }
+:host([data-size="dense"]) .d-thing > .d-called { padding-block: 2px; } :host([data-size="dense"]) .d-asks { gap: 6px; } :host([data-size="dense"]) .d-field .d-with > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-unit { font-size: var(--t-text); } :host([data-size="dense"]) .d-eye::before { transform: scale(.8); } :host([data-size="dense"]) .d-eye:not([aria-pressed="true"])::after { transform: scale(.8); } :host([data-size="dense"]) .d-eye[aria-pressed="true"]::after { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .d-ask, .d-ask::backdrop { transition: none; } }
 .page { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
@@ -691,12 +708,14 @@ return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isC
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
 // The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
-//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too. `of` on a point: the element that it lies on, and what cuts that one cuts the point
 const { all, isControlled, send, set } = $core;
 
 const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
 const hung = new WeakMap(); // box -> what ends its hold
-const used = new WeakMap(); // box -> the button that opened it
+const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
+const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
 const open = []; // the boxes that are open, the last one on top: { box, close }
 
 /** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
@@ -717,8 +736,8 @@ function inView(at) {
   const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
   const { clientWidth, clientHeight } = document.documentElement;
   cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
-  if (at.nodeType !== 1) return right >= left && bottom >= top; // a point
-  for (let el = at, on = true, out = false; on && el; el = above(el)) {
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
     const s = getComputedStyle(el);
     // an element that is placed by one farther up is not cut by what stands between them
     if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
@@ -726,7 +745,7 @@ function inView(at) {
     if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
     on = s.position !== 'fixed'; // what is over the page is fixed too
   }
-  return right > left && bottom > top;
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
 }
 
 const own = new WeakMap(); // box -> its own size, with no limit but the window
@@ -753,14 +772,22 @@ function place(box, at, anew = true) {
   const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
   const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
   put('--hang-high', `${Math.floor(most)}px`);
-  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (at.nodeType === 1 && box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
   restore?.();
   set(box, 'data-hangs', side);
 }
 
-/** What the buttons of a box say: is it open? */
-const tell = (box, root, on) => { if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, 'aria-expanded', on); };
+/** The button that opened a box, or what it was opened at. */
+const usedBy = box => pressed.get(box) ?? used.get(box);
+const press = (box, button) => { used.set(box, button); pressed.set(box, button); };
+/** The button that the app drew in the place of one that is gone: with the same id or the same value. */
+function drawn(old, all) {
+  const value = old.getAttribute('value'), same = all.filter(button => value !== null ? button.getAttribute('value') === value : !button.hasAttribute('value'));
+  return (old.id && all.find(button => button.id === old.id)) || (same.length === 1 ? same[0] : null);
+}
+/** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = pressed.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
 /** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 function hang(box, at, close = () => hide(box)) {
   hung.get(box)?.();
@@ -773,12 +800,20 @@ function hang(box, at, close = () => hide(box)) {
     // the app took it out of the page, and the browser said nothing
     if (!box.isConnected) { tell(box, home, false); return stop(); }
     if (!isOpen(box)) return stop();
-    // the app drew the button again: the box is of the new one
-    if (isEl && !at.isConnected) { const now = openersOf(box, home)[0]; if (now) { used.set(box, at = now); tell(box, home, true); } }
+    // the app drew the button again: the box is of the new one. When that one is not there, the box is of nothing
+    const old = pressed.get(box);
+    if (old && !old.isConnected) {
+      const all = openersOf(box, home), now = alone.has(box) && all.length === 1 ? all[0] : drawn(old, all), held = used.get(box);
+      if (!now) return close();
+      pressed.set(box, now);
+      if (!held || held.nodeType === 1 && !held.isConnected) used.set(box, now);
+      if (isEl && !at.isConnected) at = now;
+      tell(box, home, true);
+    }
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, pressed.get(box)?.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
@@ -807,6 +842,8 @@ function escape(e) {
 /** Open a box at a button, or at what is given. False: the app said no. */
 function show(box, at) {
   if (at) used.set(box, at);
+  // opened anew: at one of its buttons, or at another thing. In an open one only the focus gets another way back
+  if (at && !isOpen(box)) { if (at.nodeType === 1 && openersOf(box, box.getRootNode()).includes(at)) pressed.set(box, at); else pressed.delete(box); }
   // from which button: then the browser knows that a box which a button in another box opens is of that one, and leaves both open
   if (!isOpen(box)) box.showPopover(at?.nodeType === 1 ? { source: at } : {});
   if (!isOpen(box)) return false;
@@ -820,7 +857,15 @@ function hide(box) {
   back(box);
 }
 const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
-function hold(box, root) { const at = openerOf(box, root); if (at) hang(box, at); }
+function hold(box, root) {
+  const all = openersOf(box, root);
+  // the app opened it in code: a button of an earlier time that is gone says nothing
+  if (pressed.get(box)?.isConnected === false) pressed.delete(box);
+  const at = openerOf(box, root);
+  if (!pressed.has(box) && all.includes(at)) pressed.set(box, at);
+  if (all.length === 1) alone.add(box); else alone.delete(box);
+  if (at) hang(box, at);
+}
 /** The focus goes back to the button, unless a person took it to another place. */
 function back(box) {
   const root = box.getRootNode(), at = root.activeElement, opener = openerOf(box, root);
@@ -832,7 +877,7 @@ const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box 
 /** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
 const listens = (name, refuses = () => false) => ({
   // the button that a person used: the box hangs on that one
-  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) used.set(box, button); },
+  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
     if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
@@ -853,7 +898,7 @@ const listens = (name, refuses = () => false) => ({
     for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
-return { openersOf, boxOf, isOpen, hang, show, hide, listens };
+return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
 })();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -1041,7 +1086,7 @@ const $menu = (() => {
 // Menu: a few actions behind one button. The arrows, a first letter, Escape; an item that is off, one with a tick, a line between groups, one level below.
 // The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/menubar/ and menu-button/, read on 2026-12-27. The rule: parts/menu.json. The place comes from hang.js.
 const { all, define, give, idOf, isControlled, isOff, partOf, send, set, within } = $core;
-const { boxOf, hide, isOpen, listens, openersOf, show } = $hang;
+const { boxOf, hide, isOpen, listens, openersOf, show, usedBy } = $hang;
 
 const PART = 'menu', MENU = `[data-part="${PART}"]`, ITEM = '[data-el="item"]', REST = 200; // ms that the mouse rests on an item before the level below opens or closes: the way to it can go over other items
 const parentOf = menu => menu.parentElement?.closest(MENU) ?? null;
@@ -1051,9 +1096,18 @@ const wordsOf = item => (item.getAttribute('aria-label') ?? item.textContent).tr
 const rtl = el => getComputedStyle(el).direction === 'rtl';
 const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu))); // one level below, and no more
 let rest;
+const named = new WeakMap(); // menu -> the button that gave it its name
+/** The name of a menu is that of its button, or of the words that name the button (a tooltip): nobody follows two steps. One menu for many buttons has the name of the one that opens it. A name of the app stays. */
+function name(menu, button, root) {
+  if (!button || menu.hasAttribute('aria-label') || menu.hasAttribute('aria-labelledby') && named.get(menu) !== menu.getAttribute('aria-labelledby')) return;
+  const id = button.getAttribute('aria-labelledby') ?? idOf(button, root);
+  named.set(menu, id); set(menu, 'aria-labelledby', id);
+}
 
 /** Open a menu at its button, or at an element that is given; the focus goes to an item. end: to the last one. */
 function openMenu(menu, at, end = false) {
+  const root = menu.getRootNode();
+  if (!isControlled(menu) && openersOf(menu, root).includes(at)) name(menu, at, root);
   if (show(menu, at)) itemsOf(menu).at(end ? -1 : 0)?.focus({ preventScroll: true });
 }
 function choose(menu, item) {
@@ -1068,12 +1122,11 @@ define(PART, {
     const button = openersOf(el, root)[0];
     give(el, 'role', 'menu');
     if (parentOf(el)) give(el, 'data-side', 'beside');
-    // a button that has its name from other words (a tooltip): the menu has it from the same, for nobody follows two steps
-    if (button && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', button.getAttribute('aria-labelledby') ?? idOf(button, root));
+    if (!named.has(el)) name(el, button, root);
     for (const item of itemsOf(el)) { give(item, 'role', item.hasAttribute('aria-checked') ? 'menuitemcheckbox' : 'menuitem'); set(item, 'tabindex', -1); }
   },
   opens(el, root) {
-    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu)); } }
+    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root), by = menu && usedBy(menu); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu) && (button === by || !openersOf(menu, root).includes(by))); } }
   },
   on: {
     ...shared,
