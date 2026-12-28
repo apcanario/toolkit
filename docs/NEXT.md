@@ -3,7 +3,7 @@
 **The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-3.jpg` and `desktop-3.jpg`, and the merge.
 - Next: AR-21.4, the 13 of a form, and with them the tile of `field`.
-- The public pages named under AR-21.2 now speak of 20 components, not of eight.
+- The public pages named under AR-21.2 are not changed yet. What they must say is true of 20 components now, and not of eight.
 
 **The base, the first eight (2026-12-28, step AR-21.2):** one markup and a default drawing for `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`, in rcl, esc, portfolio and grv. How it works, and how a slice writes for it: `ui/lib/README.md`, "The base". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-2.jpg` and `desktop-2.jpg`, and the merge.

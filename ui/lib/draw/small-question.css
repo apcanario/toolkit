@@ -13,6 +13,8 @@
 [data-part="small-question"] > [data-el="foot"] > [data-part="button"]:first-child { border-end-start-radius: max(0px, var(--a-corner-box) - var(--a-hair)); } [data-part="small-question"] > [data-el="foot"] > [data-part="button"]:last-child { border-end-end-radius: max(0px, var(--a-corner-box) - var(--a-hair)); }
 [data-part="small-question"] > [data-el="foot"] > [data-part="button"] + [data-part="button"] { border-inline-start: var(--a-hair) solid var(--a-line); } [data-part="small-question"] > [data-el="foot"] > [data-kind="danger"][data-kind] { border: 3px solid var(--a-ink); }
 [data-part="small-question"] > [data-el="foot"] > [data-part="button"]:focus-visible { outline-offset: -6px; } [data-part="small-question"] > [data-el="foot"] > [data-kind="main"]:focus-visible { outline-color: var(--on-fill); }
+/* on its way, a loud one: it gives its ground back */
+[data-part="small-question"] > [data-el="foot"] > [data-kind="main"][aria-disabled="true"] { --fill: transparent; border-color: var(--a-line); }
 /* on its way: quiet ink and not an opacity, for the focus stays there */
 [data-part="small-question"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-quiet); opacity: 1; } [data-part="small-question"] > [data-el="foot"] > [data-kind="danger"][aria-disabled="true"] { border-color: var(--a-quiet); }
 @media (forced-colors: active) { [data-part="small-question"] > [data-el="said"] > [data-el="failed"]::before { forced-color-adjust: none; background: Highlight; } }

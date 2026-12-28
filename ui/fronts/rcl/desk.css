@@ -20,12 +20,7 @@
 .d-item:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 .d-line { height: 1px; margin: 4px 0; border: 0; background: var(--line); }
 
-/* ---- Popover: a word in thin letters, what it says, and what one can do ---- */
-
 .d-name { font: 300 21px/1.15 var(--sans); letter-spacing: -.01em; }
-
-/* ---- Tooltip ---- */
-
 
 /* ---- Toolbar: words between two hairlines, with no line round each. One that is on has the red point under it, on the soft ground; the point takes no place, so a press moves nothing ---- */
 .d-strip { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 12px; }
@@ -37,7 +32,6 @@
 .d-tool:active:not(:disabled, [aria-disabled="true"]), .d-more[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
 .d-tool:is(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; } .d-tool[aria-busy="true"] { cursor: progress; outline: var(--hair) dashed; outline-offset: -4px; }
 .d-tool:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
-
 
 /* ---- Long form: the name of a group stands on its hairline. Under each field one line is free for its hint or its error, so nothing moves. The list of errors has a full line all round and the red point ---- */
 .d-page { overflow: auto; } .d-page > .d-form { padding: 16px; }
@@ -172,10 +166,6 @@
 
 .d-ends { display: flex; border-top: var(--hair) solid var(--line); } .d-ends > .btn { flex: 1 1 0; min-width: 0; min-height: 58px; padding: 8px 12px; border-width: 0; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; } .d-ends > .btn + .btn { border-inline-start: var(--hair) solid var(--line); } .d-ends > .btn:focus-visible { outline-offset: -6px; } .d-ends > .d-full:focus-visible { outline-color: var(--bg); } .d-ends > .d-full:is(:hover, :active):focus-visible { outline-color: var(--red); }
 
-
-
-
-
 @media (forced-colors: active) { .d-x::before { forced-color-adjust: none; } .d-x::before { background: ButtonText; }}
 
 /* ---- Progress and waiting: flat squares and no ring that turns. A known way is one full bar on a hairline, with the red at its head: so far it is. With no known end the way is cut into squares, and the red goes from one to the next;
@@ -262,23 +252,6 @@
 
 .d-lead:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
-/* ---- Help button: a question mark in a thin ring, after a name or at the end of the line of its field, where the select has its sign. While its words are there the ring is full ---- */
-
-
-
-
-
- /* its hit area reaches into the edge of the box, so the edge is the same at each side */
-
-/* ---- Split button: two buttons of the look with a hairline of the page between them. The arrow turns while its menu is open ---- */
-
-
-
-
-
-
-/* ---- State: a word with a sign of 16 px. Each sign has a form of its own and the full ink, those of the alert among them: a ring for not begun, half full at work. The red is for the fault alone, so one finds it in a long column. No ground and no line: nobody takes it for a tag or a button ---- */
-
 .d-state { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; padding-inline-start: 24px; color: inherit; font: var(--w-text) var(--t-text)/1.3 var(--sans); letter-spacing: normal; overflow-wrap: break-word; }
 .d-state::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 2a6 6 0 1 1 0 12 6 6 0 1 1 0-12z"); }
 .d-state[data-kind="info"]::before, .d-notice[data-kind="info"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }
@@ -287,15 +260,6 @@
 .d-state[data-kind="warning"]::before, .d-notice[data-kind="warning"] > .d-seal::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
 .d-state[data-kind="fault"]::before { background: var(--red); } .d-state[data-kind="fault"]::before, .d-notice[data-kind="fault"] > .d-seal::before { clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
 @media (forced-colors: active) { .d-state::before, .d-state[data-kind="fault"]::before { forced-color-adjust: none; background: CanvasText; } }
-
-/* ---- Right click: lines of a list, each with the button of its menu at its end, always in sight: the same three squares as in the work table. The line whose menu is open keeps the soft ground, so one sees what the menu at the mouse is for ---- */
-
-
-
-
-
-
-
 
 /* ---- Field with extras: the line of the field runs under all of it, so the unit reads as a part of what one types. The unit is quiet, the value has the full ink. The eye is that of the password: open, with the red point in it, when the words are seen, and struck out when they are not ---- */
 .d-asks { display: grid; gap: 12px; }
@@ -345,11 +309,7 @@
 .d-hear { padding: 10px 14px; border-top: var(--hair) solid var(--line); } .d-hear > p { margin: 0; }
 @media (forced-colors: active) { .d-cal::before, .d-flick::before { forced-color-adjust: none; background: ButtonText; } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; } .d-day[data-is="in"] { text-decoration: underline 2px; text-underline-offset: 4px; } .d-day[aria-current]::after { forced-color-adjust: none; background: currentColor; } }
 
-/* ---- Button group: one block, cut by hairlines. The main one is the full tone, and all are as wide as the widest. A press on one leaves the others there, quiet ---- */
-
 /* as wide as a phone, so its two edges stand under those of a field */
-
-
 
 /* ---- Time: the line of a field, with a square clock behind a hairline. The times stand on a grid of hairlines in the counted letters, the full hours in the full ink and those between them quiet. The chosen one is the full tone with a red bar at its edge, one that is taken is struck out ---- */
 .d-clock { position: relative; flex: none; width: var(--hit); min-height: var(--hit); border-inline-start: var(--hair) solid var(--line); color: var(--fg); }
@@ -499,10 +459,6 @@
 .d-panes[data-under] { gap: 24px; } .d-panes[data-under] > .d-pane + .d-seam + .d-pane { padding-top: 24px; border-top: var(--hair) solid var(--mut); }
 @media (forced-colors: active) { .d-seam::before, .d-seam::after { forced-color-adjust: none; background: ButtonText; } }
 
-/* ---- Small question: the box of the popover with the foot of the dialog. The question stands in thin letters, what is lost under it, and the act has the thick line of danger. The line that says how it went has its place from the start, so nothing moves under the hand ---- */
-
-
-
 /* ---- Rows that open: the arrow of the tree in the first cell. What is below a row has no line to it, stands under its name and not under its arrow, and a hairline comes down from the arrow. In the tile, where the elements in the table have no class, the last lines draw them ---- */
 .d-seek > .d-opens { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); max-height: 100%; min-height: 0; } .d-opens > .d-work { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; } .d-seek:has(> .d-opens) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
 .d-cells tr > [data-tick]:has(> button) { font-size: 0; line-height: 0; } .d-cells[data-el] [data-tick] > button { position: relative; display: inline-block; width: var(--hit); min-width: 0; height: var(--hit); min-height: 0; margin: 0; padding: 0; vertical-align: top; color: inherit; } .d-cells [data-tick] > button + input { display: inline-block; vertical-align: top; }
@@ -575,15 +531,6 @@
 .d-grip:focus-visible, .d-nudge:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; } .d-rank[data-held] > :is(.d-grip, .d-nudge):focus-visible { outline-color: currentColor; }
 @media (hover: hover) { .d-grip:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--soft); } .d-rank[data-held] > :is(.d-grip, .d-nudge):hover:not(:active, [aria-disabled="true"]) { background: color-mix(in srgb, var(--bg) 18%, var(--fg)); } }
 @media (forced-colors: active) { .d-rank[data-held] { outline: 3px solid; outline-offset: -3px; } }
-
-/* ---- Several notes: a stack on the grid of the page, a hairline between two, and each button a field of its own as high as its note. The newest has a red bar at its edge, the one loud thing. The rest stands under them as one line ---- */
-
-
-
-
-
-
-
 
 /* ---- Grey forms: the rows of a list in the grey of a hairline, on its lines. On the line over them a red piece goes from field to field; with less motion it stands at the first one ---- */
 .d-soon { color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); } .d-ghosts { position: relative; border-top: var(--hair) solid var(--line); }
@@ -677,7 +624,6 @@
 :host([data-size="dense"]) .d-cells [data-tick] > input::before { left: calc(50% - 8px); top: calc(50% - 8px); width: 16px; height: 16px; } :host([data-size="dense"]) .d-cells [data-tick] > input:is(:checked, :indeterminate)::after { left: calc(50% - 6px); top: calc(50% - 6px); width: 12px; height: 12px; } :host([data-size="dense"]) .d-cells [data-tick] > input:indeterminate::after { clip-path: inset(5px 1px); } :host([data-size="dense"]) .d-doing:not([data-bare]) > .d-sum { padding-inline: 10px 4px; gap: 8px; }
 :host([data-size="dense"]) .d-sift { gap: 2px; } :host([data-size="dense"]) .d-upper { gap: 4px 20px; } :host([data-size="dense"]) .d-hunt .d-in.d-in { min-height: var(--hit); font-size: var(--t-text); } :host([data-size="dense"]) .d-hunt .d-wipe { width: var(--hit); height: var(--hit); } :host([data-size="dense"]) .d-upper .d-bar { padding: 0; } :host([data-size="dense"]) .d-upper > .d-bar { margin-inline-start: -8px; } :host([data-size="dense"]) .d-upper .d-bar > .btn { margin-inline-start: 6px; } :host([data-size="dense"]) .d-lower { column-gap: 12px; } :host([data-size="dense"]) .d-all-off { margin-inline: -8px; }
 
-
  :host([data-size="dense"]) .d-asks { gap: 6px; } :host([data-size="dense"]) .d-field .d-with > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-unit { font-size: var(--t-text); } :host([data-size="dense"]) .d-eye::before { transform: scale(.8); } :host([data-size="dense"]) .d-eye:not([aria-pressed="true"])::after { transform: scale(.8); } :host([data-size="dense"]) .d-eye[aria-pressed="true"]::after { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; }
 :host([data-size="dense"]) .d-pm::before, :host([data-size="dense"]) .d-up-one::after { left: calc(50% - 5px); width: 10px; } :host([data-size="dense"]) .d-field > .d-flip { font: var(--w-text) var(--t-text)/1.25 var(--sans); } :host([data-size="dense"]) .d-flip > span { padding-block: 2px; } :host([data-size="dense"]) .d-roll { --moon: 16px; --way: 38px; }
 :host([data-size="dense"]) .d-tagged { gap: 0 6px; }
@@ -695,7 +641,6 @@
 :host([data-size="dense"]) .d-date { padding: 12px 0 6px; } :host([data-size="dense"]) .d-earlier { margin-top: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) { --after: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) > [data-el="what"]::after { top: calc(.7em + 10px); bottom: calc(10px - .7em - var(--after)); }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .d-ask, .d-ask::backdrop { transition: none; } }
-
 
 :host([data-size="dense"]) .d-ghost { gap: 8px; padding: 8px 0; } :host([data-size="dense"]) .d-slab { width: 32px; height: 32px; } :host([data-size="dense"]) .d-soon { line-height: 1.3; } :host([data-size="dense"]) .d-streak { background-size: 100% 8px; }
 :host([data-size="dense"]) .d-notices { gap: 6px; padding: 12px; } :host([data-size="dense"]) .d-news { padding-inline: 10px; } :host([data-size="dense"]) .d-retry { padding: 0 10px; }

@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 
-const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => p !== 'names' && p !== 'button').sort();
+const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => !['names', 'button', 'field'].includes(p)).sort();
 const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const made = new Map<string, string>();
@@ -57,10 +57,25 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
 });
 
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
-  await app(page, 'grv', { css: '* { margin: 0; padding: 0 } button { background: hotpink; border: 3px solid; font: 9px serif } p, h3, dt { color: hotpink }' });
+  await app(page, 'grv', { css: '* { margin: 0; padding: 0 } button, input { background: hotpink; border: 3px solid; font: 9px serif; border-radius: 9px; box-shadow: 0 0 9px; letter-spacing: 3px; text-transform: uppercase; min-width: 120px } p, h3, dt { color: hotpink }' });
   expect(await see()).toEqual(was);
+});
+
+test('a theme with a pill for a corner: a box that opens keeps its words', async ({ page }) => {
+  await app(page, 'grv', { css: ':root, [data-mode], [data-size] { --a-corner: 999px }' });
+  const round = (sel: string) => page.locator(sel).first().evaluate(e => getComputedStyle(e).borderTopLeftRadius);
+  expect(await round('#popover button')).toBe('999px');
+  for (const sel of ['[data-part="menu"]', '[data-part="popover"]', '[data-part="small-question"]', '[data-part="help-button"] > [data-el="box"]', '[data-part="dialog"]']) expect(await round(sel), sel).toBe('20px');
+});
+
+test('a small question on its way can be read, also with a loud act', async ({ page }) => {
+  for (const theme of THEMES) {
+    await app(page, theme);
+    const [ink, ground] = await page.evaluate(() => { const act = document.querySelector('#small-question [data-el="act"]')!; act.setAttribute('data-kind', 'main'); act.setAttribute('aria-disabled', 'true'); const s = getComputedStyle(act); return [s.color, s.backgroundColor]; });
+    expect(ink, theme).not.toBe(ground); expect(ground, theme).toBe('rgba(0, 0, 0, 0)'); await page.unrouteAll();
+  }
 });
 
 test('a page that is dark, with a dense box in it: the names follow the box', async ({ page }) => {

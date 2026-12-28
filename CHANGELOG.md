@@ -2,14 +2,16 @@
 
 ## 2026-12-28 — AR-21.3: the twelve that open over the page (no version)
 AR-21.3 · 2026-12-28 · 18:20 to @END@
-- **Twelve more with one markup:** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. With the eight of AR-21.2 that is 20 in rcl, esc, portfolio and grv. The twelve files of markup and 48 lines of CSS went out of rcl.
+- **Twelve more with one markup:** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. With the eight of AR-21.2 that is 20 in rcl, esc, portfolio and grv. The twelve files of markup went out of rcl, and 51 lines of its CSS.
 - **A default field** is in the base, as the button is, for the dialog and the help button have one in them. The tile of the field stays drawn by hand until AR-21.4.
 - **Three kinds of button more or less loud:** `main`, `danger` (the thick line) and `quiet`, as an attribute and not a class.
 - **rcl is the same,** pixel by pixel (`docs/plans/ar-21/same.mjs`, now with a window as narrow as a phone too), but for these, each on purpose:
   - with forced colours the point of a busy button, the line round a tooltip and the point of a tool that is on are seen; they went away there;
   - "More" of a toolbar stays full under the mouse while its menu is open; it lost its sign there;
   - the thin cross of a note differs by at most 10 of 255 at its edge.
-- **A find in the old board:** it stamped the side panel before the page, so the panel stood on the left and the rows were as narrow as their words. An app never had it. It is right now.
+- **A find:** the markup of `side-panel` in rcl had the panel before the page. So it stood on the left and the rows were as narrow as their words, on the board and in an app that copied it. The new markup is right.
+- **A theme with a pill for a corner:** a box that opens has at most 20 px, or it cuts its words. A test holds it.
+- **A rule of a page for each `button`** does not reach the bare buttons in a part any more with its corner, shadow, letters or least width.
 - **esc:** what lies over the page is the glass of the sheet of its app. Before that its notes shared 81 % of their styles with grv, and the limit is 80.
 - **portfolio:** two facts of a record stand beside each other on a phone of 390 px.
 - **A busy loud button** has its point in the ink of its words. In a theme whose mark is the colour of that button the point was not seen.
