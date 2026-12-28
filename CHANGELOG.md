@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — AR-18.12: state (no version)
+AR-18.12 · 2026-12-28 · 00:52 to 01:05 UTC · 12 min, and 1 h 32 min parked
+- **`state`:** how a thing stands, in one or two words with a sign: open, late, done. Six kinds, written as `data-kind`: none, `info`, `work`, `success`, `warning`, `fault`. It has no code and takes no focus.
+- **Told with no colour:** each kind has a sign with a form of its own, and the words say it too. The red is for a fault alone.
+- **The front check** knows the part: each kind has a sign, at 3:1, and no two signs have one form when the colour is out of the picture; in a narrow column no word breaks into letters. No limit changed.
+- **The guide of `tag`** no longer names "Draft" as a tag: that is a state, and it says so.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/state.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
 AR-18.11 · 2026-12-27 · 23:29 to 01:55 UTC · 40 min, and 106 min parked
 - **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.

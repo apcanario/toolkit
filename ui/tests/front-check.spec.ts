@@ -294,6 +294,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['how many in weak letters', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing:not([data-bare]) > .d-sum { color: #777; }']], ['contrast / act-on-many / all of the list', 'contrast / act-on-many / as it opens', 'contrast / act-on-many / dense, all of the list']],
   ['no mark of the focus in the line for many', ['act-on-many'], [['desk.css', null, '.d-doing .d-tool.d-tool:focus-visible { outline: none; }']], ['focus / act-on-many / dense, all fits, focus', 'focus / act-on-many / dense, all of the list, focus', 'focus / act-on-many / dense, focus', 'focus / act-on-many / focus']],
   ['weak words of nothing here', ['nothing-here'], [['desk.css', null, '.d-why { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
+  ['the six kinds of a state', ['state'], [], []],
+  ['two kinds of a state that only a colour tells apart', ['state'], [['desk.css', null, '.d-state.d-state[data-kind="warning"]::before { background: var(--red); clip-path: circle(8px); } .d-state.d-state[data-kind="info"]::before { background: var(--fg); clip-path: circle(8px); }']], ['state / state / warning']],
+  ['a kind of a state with no sign', ['state'], [['desk.css', null, '.d-state.d-state[data-kind="fault"]::before { display: none; }']], ['missing / state / fault']],
+  ['a sign of a state that is too weak', ['state'], [['desk.css', null, '.d-state.d-state:not([data-kind])::before { background: var(--line); }']], ['contrast / state / neutral']],
+  ['a state whose words break into letters in a narrow column', ['state'], [['desk.css', null, '.d-state.d-state { overflow-wrap: anywhere; }']], ['fit / state / narrow']],
+  ['words of a state that are cut', ['state'], [['desk.css', null, '.d-state.d-state { width: 60px; overflow: hidden; white-space: nowrap; }']], ['fit / state / at 320, 360, 390, 1000, 1920 px', 'fit / state / dense']],
   ['the bar over a table and the facts of a record for a finger, and dense', ['table-bar', 'record-facts'], [], []],
   ['no mark of the focus on how many there are', ['table-bar'], [['desk.css', null, '.d-tally.d-tally:focus-visible { outline: none; }']], ['focus / table-bar / dense, all fits, focus', 'focus / table-bar / dense, focus', 'focus / table-bar / focus']],
   ['a button for all filters that is too low', ['table-bar'], [['desk.css', null, '.d-lower.d-lower > .d-all-off { min-height: 30px; }']], ['hit size / table-bar', 'hit size / table-bar / all fits']],
@@ -421,14 +427,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 63 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 64 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 63]);
+  expect([said.faults, said.parts.length]).toEqual([[], 64]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
