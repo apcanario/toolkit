@@ -14,6 +14,13 @@
 - Next: AR-21.4, the 13 of a form, and with them the tile of `field`.
 - The public pages named under AR-21.2 are not changed yet. What they must say is true of 20 components now, and not of eight.
 
+**armory 0.5.0 (2026-12-28, step AM-7):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.5.0.md`.
+- **It is built from the source commit 3c6c6203eb1b8f294484b96d4009a5f4d1ba2206, and not from `main`:** the base (AR-21) is on `main` for eight components, and goes out when it is whole. In a checkout of that commit: `python3 ui/product/build.py <clone of apcanario/armory>`, look for private things, push to its `main`.
+- **Waits for Pedro:** Publish, with the tag `ui-v0.5.0`.
+- Backlog, a find of the review: since AR-18.30 other words in the title or the text of `message-to-close` and `app-message` end the try that runs (`tidy()` in `ui/lib/message.js`), and an app that shows progress there can send two times. The changelog names it under "Breaks"; the contracts of the two do not say it yet, for with them the made pages and the template change too.
+- What came after 8ceb42af stands under "Unreleased" in `ui/product/CHANGELOG.md`. "Before the next release" in the block of AR-21.2 is about the release after 0.5.0.
+- **For a release that is not from `main`:** GitHub tests a pull request as it is after its merge, so with `main` as its base it does not test the source commit. Pull request 160 began with the base `run/AM-6`, a branch that is in the history of the source commit, and got the base `main` after the checks were green.
+
 **Table in levels, and filter rules (2026-12-28, step AR-18.34):** the components `table-in-levels` and `filter-rules`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.34. The row "Search" is out of the menu of the armory site. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-34.jpg`, `desktop-34.jpg` and `themes-34.jpg`, and the merge.
 - Backlog: a sort in `table-in-levels` that sorts in each branch, and ticks where a parent is partly ticked.
