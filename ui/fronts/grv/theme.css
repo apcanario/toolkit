@@ -2,7 +2,7 @@
 :root {
   --a-ground: var(--body); --a-over: var(--body); --a-control: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: transparent; --a-edge-box: var(--ink); --a-hair: var(--stroke-hair);
   --a-accent: var(--orange); --a-on-accent: var(--on); --a-full: var(--win); --a-on-full: var(--wtx); --a-picked: var(--teal); --a-on-picked: var(--on); --a-mark: var(--ink);
-  --a-font: var(--sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--weight-semibold); --a-weight-head: var(--weight-semibold); --a-weight-number: var(--weight-semibold); --a-hit: calc(var(--hit) - 20px * var(--a-dense)); --a-corner: var(--r);
+  --a-font: var(--sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--weight-semibold); --a-weight-head: var(--weight-semibold); --a-weight-number: var(--weight-semibold); --a-hit: calc(var(--hit) - 20px * var(--a-dense)); --a-corner: var(--r); --a-field: var(--key); --a-field-edge: var(--mut); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense));
 }
 /* a box that opens has the ground of the page and a full line: on the ground of a key its own keys would not be seen */
 /* an empty place has the edge of a key that waits */

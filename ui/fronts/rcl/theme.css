@@ -1,19 +1,17 @@
 /* rcl over the base: values, and what no name can say. Hairlines on one ground, thin letters, the counted ones in mono, and one red point.
    Red is the point that is picked and not a fault: a fault has its form, and its sign is red as the point is. */
 :root {
-  --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-hair: var(--hair); --a-control: transparent;
-  --a-accent: var(--fg); --a-on-accent: var(--bg); --a-mark: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
+  --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
+  --a-accent: var(--fg); --a-on-accent: var(--bg); --a-edge-main: var(--fg); --a-mark: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
   --a-font: var(--sans); --a-font-control: var(--mono); --a-font-data: var(--mono); --a-size-small: var(--t-mono); --a-size-control: var(--t-mono);
-  --a-weight: var(--w-text); --a-weight-control: 400; --a-weight-head: 300; --a-weight-number: 300; --a-case-control: uppercase; --a-track-control: .08em; --a-off: .32; --a-fast: var(--ease); --a-ease: var(--e);
+  --a-weight: var(--w-text); --a-weight-control: 400; --a-weight-head: 300; --a-weight-number: 300; --a-case-control: uppercase; --a-track-control: .08em; --a-leading-control: 1; --a-wrap-control: nowrap; --a-off: .32; --a-field: transparent; --a-field-line: 0 0 1px; --a-field-pad: 0px; --a-field-air: 0px; --a-weight-field: calc(300 + 100 * var(--a-dense)); --a-case-label: uppercase; --a-track-label: .12em; --a-fast: var(--ease); --a-ease: var(--e);
 }
-/* the button fills when a hand comes, and the full one gets empty: the two change places */
-[data-part="button"] { line-height: 1; white-space: nowrap; } [data-part="button"][data-kind="main"] { border-color: var(--fg); }
-@media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: var(--fg); --on-fill: var(--bg); } [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"]) { --fill: transparent; --on-fill: var(--fg); } }
+/* the button fills when a hand comes, and the full one gets empty: the two change places. A tool stays as the base has it */
+[data-part="button"][data-kind="main"][aria-busy="true"]::after { background: var(--dot); }
+@media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"], [data-part="toolbar"] > *) { --tint: none; --fill: var(--fg); --on-fill: var(--bg); } [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"]) { --fill: transparent; --on-fill: var(--fg); } }
 [data-part="button"]:active:not(:disabled, [aria-disabled="true"]) { transition-duration: var(--touch); } [data-part="button"][data-kind="main"]:is(:active:not([aria-disabled="true"]), :disabled) { --fill: transparent; --on-fill: var(--fg); }
 /* the arrow of a loud pair gets empty while its menu is open */
 [data-part="split-button"] > [data-kind="main"][data-el="more"][aria-expanded="true"] { --fill: transparent; --on-fill: var(--fg); }
-[data-part="split-button"] > [data-part="button"], [data-part="button-group"] > [data-part="button"] { line-height: 1.2; } [data-part="split-button"] > [data-el="main"] { white-space: normal; }
-[data-part="button-group"]:is([data-under], [data-upright]) > [data-part="button"] { white-space: normal; }
 /* a quiet one stays as it is and gets the soft ground */
 [data-part="button"][data-kind="quiet"] { border-color: var(--line); transition: none; } [data-part="button"][data-kind="quiet"]:focus-visible { outline-offset: -4px; }
 @media (hover: hover) { [data-part="button"][data-kind="quiet"]:hover:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--soft); --on-fill: var(--fg); } }
@@ -22,3 +20,14 @@
 [data-part="record-facts"] [data-el="title"] { font-weight: var(--w-text); }
 [data-part="cut-words"] > [data-el="all"]:focus-visible { outline-offset: 2px; }
 [data-place], [data-part] { -webkit-font-smoothing: antialiased; }
+/* a field is one line, and a hand makes it stronger downwards */
+[data-part="field"] > [data-el="input"] { --a-off: .36; } [data-part="field"] > [data-el="input"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); }
+@media (hover: hover) { [data-part="field"] > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"]) { box-shadow: 0 1px 0 var(--fg); } }
+/* what one reads in a dialog and in a panel stays as large in the dense size, and what one writes there */
+[data-part="dialog"], [data-part="side-panel"] { --a-size: 16px; } [data-part="dialog"] [data-part="field"] { --a-field-air: 4px; --a-size-field: 18px; --a-weight-field: 300; --a-hit: calc(44px - 12px * var(--a-dense)); }
+:is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] > [data-el="heading"] { line-height: 1.1; letter-spacing: -.02em; }
+[data-part="dialog"] > [data-el="foot"] > [data-kind="main"]:is(:hover, :active):focus-visible { outline-color: var(--red); }
+/* it was not done: the red point, as each fault has it here */
+[data-part="small-question"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+/* the cross of a note is a thin line of 1 px */
+[data-part="several-notes"] [data-el="close"]::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }

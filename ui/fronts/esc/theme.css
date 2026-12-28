@@ -5,7 +5,7 @@
   --a-ink: var(--fg); --a-quiet: color-mix(in srgb, var(--fg) 88%, var(--b1)); --a-line: var(--line-sunk); --a-edge: var(--line); --a-control: var(--surface-calm);
   --a-accent: var(--lit); --a-on-accent: var(--on-lit); --a-full: var(--lit); --a-on-full: var(--on-lit); --a-picked: var(--chip-on-bg); --a-on-picked: var(--accent); --a-mark: var(--accent); --a-focus: var(--focus); --a-bad: var(--alert);
   --a-font: var(--font); --a-font-head: var(--font-display); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(28px - 5px * var(--a-dense)); --a-size-number: calc(44px - 12px * var(--a-dense)); --a-weight-control: var(--control-weight); --a-weight-head: var(--display-weight); --a-weight-number: var(--display-weight);
-  --a-corner: var(--radius-pill); --a-corner-box: var(--more-radius); --a-raise: var(--shadow); --a-raise-over: var(--shadow); --a-off: var(--disabled-opacity); --a-fast: var(--time-release);
+  --a-corner: var(--radius-pill); --a-corner-box: var(--more-radius); --a-corner-field: var(--radius); --a-field: var(--surface-sunk); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense)); --a-raise: var(--shadow); --a-raise-over: var(--shadow); --a-off: var(--disabled-opacity); --a-fast: var(--time-release);
 }
 [data-part="button"]:is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
 /* the frame of the focus stays clear of the last line */

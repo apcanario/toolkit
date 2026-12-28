@@ -267,8 +267,9 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
 
 
 def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
-    """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *dict.fromkeys(parts)]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
+    """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it.
+    The button and the field stand in other parts, so they come first and the part round them has the last word."""
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *sorted(dict.fromkeys(parts), key=lambda p: p not in ("button", "field"))]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
 
 
 def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:

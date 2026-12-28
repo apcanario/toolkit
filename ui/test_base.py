@@ -80,7 +80,7 @@ class Themes(unittest.TestCase):
     def test_a_part_of_the_base_has_no_markup_in_a_look(self):
         for f in THEMES:
             for part in PARTS:
-                if part != "button":         # the board has its own tile of it until AR-22
+                if part not in ("button", "field"):         # the board has its own tile of the two until their slices
                     self.assertFalse((f.parent / "markup" / f"{part}.html").exists(), f"{f.parent.name}/{part}")
 
     def test_a_look_with_a_theme_draws_each_part_of_the_base(self):
