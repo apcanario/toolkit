@@ -10,8 +10,11 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes to another page or another address | link |
 | does what cannot be taken back | danger |
 | picks one of some actions behind one button | menu |
+| does the usual thing with one press, and sees that there are other ways | split-button |
+| does something with one of many things, with the right button of the mouse | right-click |
 | opens a small box beside its button, and goes on with the page | popover |
 | wants to know what a picture on a button means | tooltip |
+| does not know a word at a field, and wants it explained | help-button |
 | takes one of some tools again and again | toolbar |
 | turns one thing on or off, and it acts at once | switch |
 | turns one thing on or off, and it acts at the next bar | queued-switch |
@@ -41,8 +44,11 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes through a long list page by page, and to a page that is far | pagination |
 | opens more in the place where it is | disclosure |
 | does one task over the page, then comes back | sheet |
+| answers a question, or fills in a few fields, in the middle of a wide window | dialog |
+| looks at one row after the other, beside the list | side-panel |
 | hears that something is done, and can take it back | toast |
 | types words | field |
+| types a number with a unit, or a password that one can look at | field-extras |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -53,12 +59,17 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees how far a longer job is | progress |
 | waits, and nobody knows how long | waiting |
 | comes to a place with nothing in it, and wants to know what to do | nothing-here |
+| sees how a thing stands: open, late, done | state |
 | looks for words in a list or a site | search |
 | reads that it worked, or that it failed, and it stays there | alert |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
 | compares numbers in columns | table |
 | works with some hundred records: sorts them, and does something with one | work-table |
+| looks for records in a table, and sees which filters are on | table-bar |
+| reads all that is known of one record | record-facts |
+| does the same thing with many records at once | pick-rows |
+| has ticked some things, and wants to do something with all of them | act-on-many |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -102,6 +113,10 @@ Ask the question. The first answer is the part at the left.
 |---|---|---|---|
 | choice, switch | Does each value have a name of its own? | choice: "Light, Dark" | switch: "Rain sounds", on or off |
 | choice, tabs | Is it only a value, with no panel under it? | choice | tabs: the panel changes with it |
+| dialog, sheet | Is it an app for a wide window, with a question or a few fields? | dialog: in the middle, its buttons always in view | sheet: from below on a phone, for one task |
+| side-panel, dialog | Does the page stay in use? | side-panel | dialog: a person must answer |
+| side-panel, sheet | Does a person go from row to row meanwhile? | side-panel: the list stays in use beside it | sheet: the page waits until it closes |
+| side-panel, trail-reader | Do links in it lead from page to page? | side-panel: one thing, and its buttons | trail-reader: it knows the way back |
 | disclosure, sheet | Can the rest of the page be read and used meanwhile? | disclosure: it opens in its place | sheet: the page waits until it closes |
 | sheet, toast | Must a person answer before anything goes on? | sheet | toast: it goes away by itself, and nothing is lost |
 | slider, dial | Does it stand in a list of settings, one to a line? | slider: a tap on the track goes there | dial: some of them side by side, turned while it sounds; a touch alone changes nothing |
@@ -184,11 +199,32 @@ Ask the question. The first answer is the part at the left.
 | menu, sheet | Is there a mouse, and are the words short? | menu | sheet: on a phone, and when an action needs a line |
 | popover, sheet | Can the page be used meanwhile? | popover | sheet: a person must answer |
 | popover, disclosure | May it cover what is under it? | popover | disclosure: it pushes the rest down |
+| help-button, tooltip | Does a finger need it too, or is there a link in it? | help-button: it opens with a click and stays | tooltip: it comes with the mouse or the focus |
+| help-button, popover | Are there words alone, about one name? | help-button | popover: settings, or something to do |
+| help-button, field | Can a person fill in the field without it? | help-button | field: its hint is always there |
+| split-button, menu | Do most people want the same one? | split-button: one press for it | menu: all of them are equal |
+| split-button, button | Are there three ways or more to do the one thing? | split-button | button: two of them, side by side |
 | popover, tooltip | Is there something to press in it? | popover: it opens with a click | tooltip: it comes with the mouse or the focus |
 | work-table, table | Do the rows load, or can a person do something with each? | work-table: the wait, a menu for each row, nothing here | table: it is there from the start, and it is read |
 | work-table, pagination | Are there more than 500 rows? | work-table: it draws each row that it gets | pagination: under the table, and the server sorts |
+| pick-rows, work-table | Does a person do the same thing with many rows? | pick-rows: ticks, and one line for all of them | work-table: the menu of each row |
+| pick-rows, tick-row | Does a tap do its work at once? | pick-rows: no, it is collected first | tick-row: yes |
+| pick-rows, multiselect | Is it records, with facts to compare? | pick-rows | multiselect: words, in one field of a form |
+| act-on-many, toolbar | Is it for what is ticked? | act-on-many: it says how many, and waits for the first tick | toolbar: for the page, and always there |
+| table-bar, search | Is there a table under it, with filters or tools? | table-bar: it has the search in it | search: a list, and words are enough |
+| table-bar, toolbar | Is there a search, or are there filters that are on? | table-bar: the tools stand in it | toolbar: tools and no more |
+| table-bar, filter-rail | Does a person see which filters are on, or pick them? | table-bar: each that is on, with a cross; a box or a panel has the choice | filter-rail: all of them stay in view beside the list |
+| record-facts, row | Is it one thing with many facts? | record-facts | row: many things with one fact each |
+| record-facts, table | Is it one record? | record-facts | table: more than one, and one compares them |
+| record-facts, form | Does a person write in it now? | form | record-facts: it is read, and a button opens the form |
+| table-bar, act-on-many | Is something ticked? | act-on-many: what one can do with the ticked rows. It can stand in the place that the bar has for it | table-bar: it is for all rows |
 | nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
+| state, tag | Does it say how the thing stands? | state: a sign says good or bad with it | tag: it sorts the thing, or it can be taken away |
+| state, alert | Is one word enough? | state: in a row, or beside a name | alert: what happened, and what to do |
+| right-click, menu | Are there many things, and a mouse? | right-click: round them, and the menu opens at the mouse too | menu: its button alone |
+| right-click, long-press | Does it open the menu of a button? | right-click | long-press: the app hears a hold and does one thing |
+| field-extras, field | Does a unit or a button stand beside what one types? | field-extras: in the field, round its input | field |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it

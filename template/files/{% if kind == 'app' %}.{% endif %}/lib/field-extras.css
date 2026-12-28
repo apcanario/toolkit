@@ -1,0 +1,7 @@
+/* The layout of a field with extras, one for all looks: the input takes the room that the unit and the button leave. :where() has no weight, so one class of a look wins. */
+:where([data-part="field-extras"]) { display: flex; align-items: stretch; min-width: 0; }
+:where([data-part="field-extras"]) :where([data-el="input"]) { flex: 1; min-width: 0; width: 100%; }
+:where([data-part="field-extras"]) :where([data-el="before"], [data-el="after"], [data-el="show"]) { flex: none; display: flex; align-items: center; }
+:where([data-part="field-extras"]) :where([data-el="before"], [data-el="after"]) { cursor: text; white-space: nowrap; }
+/* a browser with a button of its own would show two */
+[data-part="field-extras"] [data-el="input"]::-ms-reveal { display: none; }

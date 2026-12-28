@@ -28,10 +28,19 @@ import './side-nav.js';
 import './breadcrumbs.js';
 import './many-tabs.js';
 import './pagination.js';
+import './dialog.js';
+import './side-panel.js';
 import './tag.js';
 import './progress.js';
 import './waiting.js';
 import './work-table.js';
+import './act-on-many.js';
+import './pick-rows.js';
+import './table-bar.js';
+import './help-button.js';
+import './split-button.js';
+import './right-click.js';
+import './field-extras.js';
 import { mount } from './core.js';
 
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
@@ -212,7 +221,7 @@ export function atOnce(root) {
   requestAnimationFrame(() => setTimeout(put));
 }
 /** The page does not scroll behind an open sheet of this root. */
-export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
+export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.matches('dialog:modal'))).observe(sheet, { attributeFilter: ['open'] }); };
 
 // ---- the swap
 const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};

@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/split-button.css">
+
+<div data-part="split-button" data-el="split-button">
+<button type="button" data-el="main">Save</button>
+<button type="button" data-el="more" popovertarget="others" aria-label="More">&#9662;</button>
+<div data-part="menu" data-el="menu" id="others" popover>
+<button type="button" data-el="item" value="print">Print</button>
+<button type="button" data-el="item" value="delete">Delete the invoice</button>
+</div>
+</div>
+
+<script type="module">
+import './lib/split-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

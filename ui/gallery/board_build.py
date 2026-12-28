@@ -401,9 +401,9 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
 
 
 def joined(paths: list) -> str:
-    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js, hang.js, pick-list.js, said.js): no part, so no list names it."""
+    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js, hang.js, pick-list.js, said.js): no part, so no list names it. And long-press.js, a part that right-click.js takes its end of a hold from."""
     out, texts = [], {p: p.read_text("utf-8") for p in paths}
-    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry", "hang", "pick-list", "said") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in texts.values())]
+    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry", "hang", "pick-list", "said", "long-press") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in texts.values())]
     for path in [q for p in paths for q in ([p, *shared] if p.name == "core.js" else [p])]:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)

@@ -1,0 +1,2 @@
+/* Right click, one for all looks: a finger that holds a thing opens its menu, so the phone does not mark its words. With a mouse the words can be marked and copied as before. */
+@media (pointer: coarse) { :where([data-part="right-click"]) :where([data-el="thing"]) { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }

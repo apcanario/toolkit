@@ -3,8 +3,58 @@
 **The test of a finger in the trail reader (2026-12-28, step TK-30):** repaired in `ui/tests/lib-trail.spec.ts`; no part changed. No version.
 - **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
 - **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
-- **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:206` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
+- **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
 - Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
+
+**Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.
+- **Rows to tick (AR-18.10) and a right click:** the menu is of the one row under the mouse, also when others have a tick. A menu for all of them needs a word in the contract, and an app that asks for it.
+- **The example page of slice 12** puts `right-click` round its `work-table` and writes `data-el="thing"` on each row; nothing else changes.
+- Backlog: a counter of letters in a field. It has an error of its own, and a voice that must not speak at each letter, so it is a step of its own.
+- Backlog: `long-press` stops the menu of the browser on a link and in a field too. `right-click` leaves it there.
+- Not seen: a real Safari, Firefox, a Mac (there the menu comes while the button is still down; that was tried in Chromium on Linux, which does the same), a real phone, a screen reader. WebKit runs the new tests in the nightly run, all but the finger.
+
+**Help button, and split button (2026-12-28, step AR-18.13):** the parts `help-button` and `split-button`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.13. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-13.jpg` and `desk-13.jpg` (two more stand beside them), and the merge.
+- **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. The contracts of all four name it.
+- Open: a screen reader does not read the words of the help by itself. The pattern of the W3C has it so; a person with a screen reader has to say if that is enough.
+- Open, a find of the review: `popover` in a dialog closes when a person clicks its words after its link or button had the focus, for the dialog takes the focus (`focusout` in `hang.js`). `help-button` has its own answer; the shared one was not changed here.
+- Open: the main button of a split button does not remember the last way. No case asks for it.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader.
+
+**State (2026-12-28, step AR-18.12):** the part `state`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.12. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-12.jpg` and `desktop-12.jpg` (the others stand beside them), and the merge.
+- **The example page of slice 12** takes `state` in the column "State" of `work-table` and beside the title of a record. The pages of the older steps still have the word alone.
+- **A column of states that sorts** needs `data-value` on its cells: the order is of the app.
+- Open: a print with no grounds shows the words and no signs.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**A bar over a table, and the facts of a record (2026-12-27, step AR-18.11):** the parts `table-bar` and `record-facts`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.11. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-11.jpg` and `desktop-11.jpg`, and the merge, after AR-18.7 and AR-18.10.
+- **The ticked rows in the bar:** `act-on-many` can stand in `instead` of `table-bar`, with both in `pick-rows`. The app takes `hidden` away when its number is above 0. Tested with both parts, and nothing moves. As AR-18.10 has it, the line stands under the table and is always there: both ways are right.
+- **The example page of the last slice** can begin from `docs/plans/ar-18/table-facts.html`. The facts there stand under the table; in the panel of AR-18.7 they have as many columns as the panel has room for.
+- Backlog: filters on a phone take more lines, from the second one. A "+3" that opens the rest is not made.
+- Backlog, older than this step: `python3 docs/plans/ds-2/build.py` stops, because it asks the look esc for a part that it does not draw yet.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Rows to tick, and one line to act on many (2026-12-28, step AR-18.10):** the parts `pick-rows` and `act-on-many`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.10. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-10.jpg` (the others stand beside it), and the merge, after AR-18.7.
+- **Slice 12 (the bar over the table)** stands on both: after a new filter the app says what counts, or takes the ticks away with `pick(el)`.
+- **Backlog:** the line does not say how many of the ticked rows are on another page or hidden by a filter.
+- **Backlog:** Escape takes all ticks away, and there is no way back in the library. An app can keep the last list from the event.
+- **Backlog:** one row only, as with radios, is not built: no case asks for it yet.
+- Open: a stroke with a finger over some ticks is not built. A finger has no Shift: it ticks one by one, or the whole page.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.
+- **A later box over the page** takes `modal()` of `sheet.js`: two over each other, one Escape for the one on top, the focus back.
+- **The table of a later slice** opens `side-panel` with each of its rows: `partchange` has `{open, item}`, and the app writes there what is in it.
+- **The next version of the plan:** line 5 of `docs/plans/ar-17/plan.md` still says that both are states of `sheet`. It was not changed.
+- Open: while the focus is in the page nothing says aloud that the words in the panel changed. No case asks for it yet: a press on a row brings the focus into the panel.
+- Open: in a shadow root an app writes the rule that holds the page still by itself, for `sheet` too.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops at the first part that a look does not draw (`breadcrumbs` in esc), so `ds-2/guides.html` is not built again.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
 - **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter itself is looked at in "the starter: each ...", in Chromium, light and dark; a short test asks that no drawing of it is left out there.
@@ -20,7 +70,6 @@
 
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
-- **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.
 - **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
 - **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
 - Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.

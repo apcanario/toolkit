@@ -94,6 +94,10 @@ An instrument that a look does not draw is a note and no fault.
 
 **Progress and waiting** are drawn in `desk.css` too. Each is looked at at work and at both ends: its words are there, a good end of `waiting` is not seen, and with no colour the bar at work, the one with no known end and the one that failed are three different pictures.
 
+**State** is drawn there too. Each of its six kinds has a sign that one sees (3:1), and no two signs have one form when the colour is out of the picture. In the narrowest column no word breaks into letters.
+
+**Right click and a field with extras** are drawn there too. The button in each thing is in sight and has its size, and the one whose menu is open looks another way. A unit has the contrast of a text and does not lie on the value, and the button of a password that is seen looks another way.
+
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
 
 **Not drawn yet.** `lib/undrawn.json` says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.

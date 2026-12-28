@@ -43,6 +43,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["card", "disclosure"],
+  "related": ["card", "disclosure", "record-facts"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
 }

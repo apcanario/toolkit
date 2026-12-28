@@ -1,0 +1,30 @@
+{
+  "part": "help-button",
+  "group": "layout",
+  "source": "The line \"Help on a click (toggletip)\" of docs/plans/ar-17/README.md, and the pattern disclosure of WAI-ARIA. No app has it yet",
+  "elements": {
+    "help-button": "any element that can hold a div; it is the part. It stands beside the name that it explains, or in a field after the input, and never in the label",
+    "opener": "a native button. Its aria-label says what the help is about: \"Help: VAT number\"",
+    "box": "a native popover right after the button: the attribute popover, with no value",
+    "text": "the words: two or three sentences",
+    "link": "optional: a native link or a button, for a person who wants to know more. Other things can stand in the box too, and are the app's"
+  },
+  "takes": { "data-side": "optional, on the box: \"over\" or \"beside\". With none it is under the button", "data-from": "optional, on the box: \"end\". It ends where the button ends, as at the end of the line of a field. With none it begins where the button begins" },
+  "layout": "hang.css: the box is fixed, as wide and as high as its room at the most, and scrolls when it is higher",
+  "states": {
+    "rest": "", "hover": "opener:hover", "focus": ":focus-visible", "pressed": "opener:active",
+    "closed": "box:not(:popover-open)", "open": "box:popover-open; at the button aria-expanded=\"true\"", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": { "partchange": "{open}, at the box, before it opens and before it closes. preventDefault() stops the opening; a close cannot be stopped" },
+  "keys": {
+    "Enter, Space": "native, on the button: opens and closes the box. The focus stays at the button",
+    "Tab": "into the box when something in it takes the focus, and on from there. When the focus goes on, the box closes, also when it has words alone",
+    "Escape": "closes the box, and nothing that is under it; the focus goes back to the button"
+  },
+  "rule": "it opens on a click and never on hover, so a finger has it too. It stays open until a person closes it, goes on with the Tab key, or clicks beside it. One at a time. The words come right after the button in the page: a screen reader says that it is open, and reads them next",
+  "sets": ["aria-expanded and aria-controls on the button", "popovertarget on the button and an id on the box, where one is missing", "role note on the box", "left, top, --hang-wide, --hang-high and --hang-at on the box", "data-hangs: the side that it took: under, over, left or right"],
+  "controlled": "data-controlled on the box: the browser has the state, and the app writes the ids, the role, aria-controls and aria-expanded. The library finds the place of the box, hears Escape, closes it when the focus goes on, and gives the focus back",
+  "front_draws": ["the sign: a letter or a picture of 3:1 or more, small beside the name, in a hit area of 44 by 44 px or more, 24 or more when dense", "that its box is open, in more than its colour", "the box: a ground, an edge that tells it from the page, a padding and a width; no place, no greatest height and no overflow", "`display` on :popover-open only, or the box always shows", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["opens it on hover or on focus", "moves the focus when it opens", "makes a node, or writes a word"]
+}
