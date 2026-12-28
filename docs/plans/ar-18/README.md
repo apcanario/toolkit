@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.30: error page, and used space, in rcl alone; its part is further down. AR-18.31: button group, and time, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.30: error page, and used space, in rcl alone; its part is further down. AR-18.31: button group, and time, in rcl alone; its part is further down. AR-18.33: commands, and a tour, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,54 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.33: commands, and a tour
+
+To press: `find-round.html`, one file (`build-33.py`). The orders of a bakery: press Ctrl K, type three letters, press Enter; then "Show me round". The address picks: `find-round.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&find=1&type=new&round=2` (what each says stands in `build-33.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px: the page, the list, three letters, another word, nothing found, the three steps, at 320 px, and with the colour taken out, light and dark. `pictures-33.mjs` stops when a box goes out of the window, when the wrong command is marked, or when a box of the tour lies over its thing | `phone-33.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger and from right to left | `desktop-33.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Combobox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | The roles, the arrows, Enter; the focus stays in the field; Home and End may be of the words |
+| [Dialog of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | Tab stays in it, Escape closes it, the focus goes back; when what had it is gone, to something that makes sense |
+| [WCAG 2.2, Character Key Shortcuts](https://www.w3.org/TR/WCAG22/) | A key of one letter alone needs a way to turn it off. So the key has Ctrl, and there is none without `data-key` |
+| [Atlassian, spotlight](https://atlassian.design/components/spotlight/usage) | Three steps at the most, a count, Back from the second step on, Next and at the end Done, a cross at the upper corner |
+| [Ant Design, tour](https://ant.design/components/tour/) | A veil, a step about nothing in the middle, the thing comes into view, under it when there is room |
+
+Not read, for this session could not reach it: the pages of MDN.
+
+## Decided
+
+- **The list closes, the focus goes back, and then the command runs.** Lost: to run it first. A command that opens a dialog would lose the focus to what had it before.
+- **One is always marked,** the first that can run. Letters, Enter, done. When answers of a server come later the mark stays where it was: Enter is for what a person saw.
+- **A letter counts at the beginning of a word,** and in the middle only when nothing begins with it. Lost: any letters in a row, which finds much that nobody meant.
+- **The same key closes it.** Under a dialog that waits for an answer it opens nothing.
+- **A command is a button, and a page is a link.** So Ctrl and a press opens a page in a new tab.
+- **The page waits while the tour is open.** Lost: a page that stays in use, as in Atlassian's first step. A press on a menu in the middle of a step takes away what the box speaks of, and with keys alone nobody knows where the focus is.
+- **The focus is in the first box too.** Atlassian leaves it in the page there; then a person with a keyboard does not hear that something came.
+- **A press beside the box ends nothing.** A new person presses the thing that is shown.
+- **A step whose thing is not on this screen is left out,** and the count knows it. Lost: a box in the middle that speaks of something nobody sees.
+
+## Left out, with its reason
+
+- Commands that were used last: the app keeps them and writes the group.
+- Arrows for the steps of a tour: Enter goes on, and an arrow is of the screen reader.
+- A tour over more than one page, and one that opens a menu: no case yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-commands lib-tour              # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-33.mjs                             # 70 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

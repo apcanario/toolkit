@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.33: commands, and a tour
+- **Changed:** `commands`, one field behind Ctrl K that finds each command and each page and runs it; and `tour`, small boxes that show a new person round. Drawn in rcl alone.
+- **Decision:** the list is closed and the focus is back before a command runs. Lost: to run it first, for then a dialog that it opens loses the focus. A letter counts at the beginning of a word: "new" finds "New order" and not "Renewed". Lost: a guess that takes any letters in a row. In the tour the page waits under a veil, and the thing that is spoken of is clear, with the one loud line round it. Lost: a page that stays in use, where a press takes the thing away in the middle of a step.
+- **Numbers:** 70 planted faults in the code (`docs/plans/ar-18/faults-33.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** an Enter that was held on the button of the tour ran through all its steps, and one on "Done" began it again. When the app drew the button anew while the list was open, the command ran with the focus still in the closed list; six planted faults that no test found led to it.
+- **Picture:** `docs/plans/ar-18/phone-33.jpg`, `docs/plans/ar-18/desktop-33.jpg`
+
 ### AR-18.31: button group, and time
 - **Changed:** `button-group`, two or three buttons that answer one question; and `time-field`, a time that is typed or taken from those that are free. Drawn in rcl alone.
 - **Decision:** the buttons are one block cut by hairlines, and while one works no other can be pressed. Lost: loose buttons, where one can press yes after no. The times stand four in a line on a grid, the full hours in the full ink and the others quiet, so one finds the hour first. Lost: one long column that scrolls. The input stays that of the browser, so a phone keeps its wheel. Lost: a text field that guesses.

@@ -1,5 +1,14 @@
 # Next
 
+**Commands, and a tour (2026-12-28, step AR-18.33):** the parts `commands` and `tour`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.33. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-33.jpg` and `desktop-33.jpg`, and the merge.
+- Backlog: a letter that is left out or wrong finds nothing in `commands`.
+- Backlog: the library could run the keys that stand beside a command (Ctrl O). Today the app does it.
+- Backlog: `commands` in a shadow root hears its key only while the focus is in that root. `several-notes` has the same with F8.
+- Backlog: a tour whose step opens a menu first, to show what is in it.
+- Backlog, a find: `docs/plans/ds-4/build.py` knows no `--check`: with that word it writes `theming.html` anew, and `docs/plans/ds-2/build.py` stops at the first look that does not draw a part. No test runs the two. Not changed here.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard open, a Mac, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-31.jpg` and `desktop-31.jpg`, and the merge.
 - Backlog: a first and a last time that belong together, as `date-range` has it for days.
