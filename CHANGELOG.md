@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — TK-31: a page that stood still in a test (no version)
-TK-31 · 2026-12-28 · 04:38 to 06:13 UTC · 1 h 35 min
+TK-31 · 2026-12-28 · 04:38 to 06:39 UTC · 2 h 1 min
 - **No part changed.** In two runs on GitHub a page of the board stopped, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.
 - **The cause is not known.** In one of the two it was not the opening of the sheet: the press never reached it.
 - **`ui/tests/stands-still.ts`:** when a test of `swap-layout.spec.ts` is red, the log says what stood still: the script of the page, its pictures, or the whole browser. It changes no result and no limit.
