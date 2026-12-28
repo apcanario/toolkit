@@ -23,7 +23,6 @@ The part with no look, Install, Why use it, How to use it, Get the most out of i
 
 | Part | The reason | From |
 |---|---|---|
-| `choice` | the value does not go out with a form | AR-17, `ui/product/BACKLOG.md` |
 | `toast` | a new note takes the Undo of the old one with it | AR-17 |
 | `alert` | no button that closes it, no place over the whole app | AR-17 |
 | `edit-list` | no drag | AR-17 |
@@ -32,7 +31,7 @@ The part with no look, Install, Why use it, How to use it, Get the most out of i
 | `find-all`, `glossary`, `picture-dictionary`, `facets` | an error in Safari before 17.4 | `BACKLOG.md` |
 | `drawer` | taken out while it is open, it leaves the page dead | `BACKLOG.md` |
 
-`switch` is done: `switch-field` of AR-18.15 is the one that goes out with a form.
+`choice` and `switch` are done: since AR-18.16 a choice goes out with a form, and `switch-field` of AR-18.15 does it for a switch.
 
 `slider` is done: the slider with two thumbs, which `BACKLOG.md` has under "Parts", is planned as a part of its own (`range-slider`).
 

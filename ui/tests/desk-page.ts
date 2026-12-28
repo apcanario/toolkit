@@ -1,5 +1,5 @@
 // The page of the parts of a desktop app from AR-18.2 on: bare markup and the library, in the document or in a shadow root.
-// FAULT=<n> plants one fault of docs/plans/ar-18/faults-2.mjs in the files that the page gets, FAULT=3.<n> one of faults-3.mjs, FAULT=4.<n> one of faults-4.mjs, FAULT=5.<n> one of faults-5.mjs, FAULT=6.<n> one of faults-6.mjs, FAULT=7.<n> one of faults-7.mjs, FAULT=8.<n> one of faults-8.mjs, FAULT=9.<n> one of faults-9.mjs, FAULT=10.<n> one of faults-10.mjs, FAULT=11.<n> one of faults-11.mjs, FAULT=13.<n> one of faults-13.mjs, FAULT=14.<n> one of faults-14.mjs, FAULT=15.<n> one of faults-15.mjs: then a test must be red.
+// FAULT=<n> plants one fault of docs/plans/ar-18/faults-2.mjs in the files that the page gets, FAULT=3.<n> one of faults-3.mjs, FAULT=4.<n> one of faults-4.mjs, FAULT=5.<n> one of faults-5.mjs, FAULT=6.<n> one of faults-6.mjs, FAULT=7.<n> one of faults-7.mjs, FAULT=8.<n> one of faults-8.mjs, FAULT=9.<n> one of faults-9.mjs, FAULT=10.<n> one of faults-10.mjs, FAULT=11.<n> one of faults-11.mjs, FAULT=13.<n> one of faults-13.mjs, FAULT=14.<n> one of faults-14.mjs, FAULT=15.<n> one of faults-15.mjs, FAULT=16.<n> one of faults-16.mjs: then a test must be red.
 import { expect, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/ar-18/faults-2.mjs';
@@ -15,9 +15,10 @@ import { FAULTS as FAULTS_11 } from '../../docs/plans/ar-18/faults-11.mjs';
 import { FAULTS as FAULTS_13 } from '../../docs/plans/ar-18/faults-13.mjs';
 import { FAULTS as FAULTS_14 } from '../../docs/plans/ar-18/faults-14.mjs';
 import { FAULTS as FAULTS_15 } from '../../docs/plans/ar-18/faults-15.mjs';
+import { FAULTS as FAULTS_16 } from '../../docs/plans/ar-18/faults-16.mjs';
 
 type Fault = { file: string; from: string; to: string; name: string };
-const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, [file, n] = (process.env.FAULT ?? '').includes('.') ? process.env.FAULT!.split('.') : ['2', process.env.FAULT], fault = ({ 2: FAULTS, 3: FAULTS_3, 4: FAULTS_4, 5: FAULTS_5, 6: FAULTS_6, 7: FAULTS_7, 8: FAULTS_8, 9: FAULTS_9, 10: FAULTS_10, 11: FAULTS_11, 13: FAULTS_13, 14: FAULTS_14, 15: FAULTS_15 } as Record<string, Fault[]>)[file][Number(n) - 1];
+const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, [file, n] = (process.env.FAULT ?? '').includes('.') ? process.env.FAULT!.split('.') : ['2', process.env.FAULT], fault = ({ 2: FAULTS, 3: FAULTS_3, 4: FAULTS_4, 5: FAULTS_5, 6: FAULTS_6, 7: FAULTS_7, 8: FAULTS_8, 9: FAULTS_9, 10: FAULTS_10, 11: FAULTS_11, 13: FAULTS_13, 14: FAULTS_14, 15: FAULTS_15, 16: FAULTS_16 } as Record<string, Fault[]>)[file][Number(n) - 1];
 const read = (path: string) => {
   const text = readFileSync(new URL(path, LIB), 'utf8');
   if (fault?.file !== path) return text;
@@ -25,11 +26,11 @@ const read = (path: string) => {
   return text.replace(fault.from, () => fault.to);
 };
 export const bare = (name: string) => read(`parts/${name}.html`);
-const PARTS = ['button', 'field', 'select', 'radio', 'checkbox', 'menu', 'tooltip', 'toolbar', 'form', 'tag', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'pagination', 'sheet', 'dialog', 'side-panel', 'progress', 'waiting', 'work-table', 'act-on-many', 'pick-rows', 'search', 'table-bar', 'help-button', 'split-button', 'right-click', 'field-extras', 'number-field', 'switch-field'].filter(f => existsSync(new URL(`${f}.js`, LIB)));
+const PARTS = ['button', 'field', 'select', 'radio', 'checkbox', 'menu', 'tooltip', 'toolbar', 'form', 'tag', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'pagination', 'sheet', 'dialog', 'side-panel', 'progress', 'waiting', 'work-table', 'act-on-many', 'pick-rows', 'search', 'table-bar', 'help-button', 'split-button', 'right-click', 'field-extras', 'number-field', 'switch-field', 'choice', 'tag-field'].filter(f => existsSync(new URL(`${f}.js`, LIB)));
 
 /** window.told: what the app hears; window.no: what it refuses; window.one(selector), window.root. */
 export async function open(page: Page, html: string, { shadow = false, css = '', dir = '', app = '', script = true } = {}) {
-  const styles = `<style>${['lib.css', 'hang.css', 'toolbar.css', 'form.css', 'combobox.css', 'multiselect.css', 'top-bar.css', 'side-nav.css', 'breadcrumbs.css', 'many-tabs.css', 'pagination.css', 'dialog.css', 'side-panel.css', 'waiting.css', 'table.css', 'work-table.css', 'act-on-many.css', 'table-bar.css', 'record-facts.css', 'split-button.css', 'right-click.css', 'field-extras.css', 'number-field.css'].map(read).join('\n')} body { margin: 0; font: 14px/1.2 sans-serif } [popover] { border: 1px solid; padding: 4px; background: #fff } button { min-width: 60px; min-height: 28px } [data-part="menu"]:popover-open { display: grid; width: 160px } ${css}</style>`;
+  const styles = `<style>${['lib.css', 'hang.css', 'toolbar.css', 'form.css', 'combobox.css', 'multiselect.css', 'top-bar.css', 'side-nav.css', 'breadcrumbs.css', 'many-tabs.css', 'pagination.css', 'dialog.css', 'side-panel.css', 'waiting.css', 'table.css', 'work-table.css', 'act-on-many.css', 'table-bar.css', 'record-facts.css', 'split-button.css', 'right-click.css', 'field-extras.css', 'number-field.css', 'tag-field.css'].map(read).join('\n')} body { margin: 0; font: 14px/1.2 sans-serif } [popover] { border: 1px solid; padding: 4px; background: #fff } button { min-width: 60px; min-height: 28px } [data-part="menu"]:popover-open { display: grid; width: 160px } ${css}</style>`;
   const body = `<!doctype html><html lang="en"${dir && ` dir="${dir}"`}><meta charset="utf-8"><title>desk</title>${styles}<div id="host">${shadow ? `<template shadowrootmode="open">${styles}${html}</template>` : html}</div>${script ? `<script type="module">
     import { mount, sync } from './core.js'; ${PARTS.map((f, i) => `import * as m${i} from './${f}.js';`).join(' ')}
     const host = document.getElementById('host'), root = host.shadowRoot ?? document;

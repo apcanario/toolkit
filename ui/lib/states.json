@@ -27,7 +27,6 @@
     {"part": "range-slider", "group": "inputs", "state": "todo", "is": "From this to that, such as a price from 10 to 50.", "from": "range-slider"},
     {"part": "row-that-opens", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},
     {"part": "small-question", "group": "layout", "state": "todo", "is": "“Delete this?”, at the button.", "from": "confirm"},
-    {"part": "tag-field", "group": "inputs", "state": "todo", "is": "Shows in the field what a person picked.", "from": "tag-picker"},
     {"part": "two-panes", "group": "layout", "state": "todo", "is": "Two panes, and a bar between them that moves.", "from": "splitter"},
     {"part": "upload", "group": "inputs", "state": "todo", "is": "Drop files, and see how far they are.", "from": "file-upload"}
   ]

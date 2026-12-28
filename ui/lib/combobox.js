@@ -83,7 +83,9 @@ define(PART, {
     },
     reset(e) {
       base.on.reset(e);
-      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, `[data-part="${PART}"]`)) unasked(el); });
+      // taken now: in a shadow root the event has no target any more when the timer runs
+      const { target } = e;
+      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(target, `[data-part="${PART}"]`)) unasked(el); });
     },
     // the focus stays in the field
     mousedown(e) { const el = partOf(e, PART); if (el && (boxOf(el).contains(e.target) || named(el, 'open')?.contains(e.target))) e.preventDefault(); },
