@@ -1,8 +1,16 @@
 # Next
 
+**Rows to tick, and one line to act on many (2026-12-28, step AR-18.10):** the parts `pick-rows` and `act-on-many`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.10. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-10.jpg` (the others stand beside it), and the merge, after 116, 118, 119 and AR-18.7.
+- **Slice 12 (the bar over the table)** stands on both: after a new filter the app says what counts, or takes the ticks away with `pick(el)`.
+- **Backlog:** the line does not say how many of the ticked rows are on another page or hidden by a filter.
+- **Backlog:** Escape takes all ticks away, and there is no way back in the library. An app can keep the last list from the event.
+- **Backlog:** one row only, as with radios, is not built: no case asks for it yet.
+- Open: a stroke with a finger over some ticks is not built. A finger has no Shift: it ticks one by one, or the whole page.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
-- **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.
 - **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
 - **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
 - Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.
