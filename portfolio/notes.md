@@ -760,3 +760,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** twelve pages by fresh agents, three rounds: a settings page ten times and a handpan two times. All twelve worked at the first press by touch and by key (`docs/plans/am-2/README.md`; `press.cjs` for the settings pages). About one to two minutes for each.
 - **Went wrong:** all three of the first round guessed the name of the typeface, and their words stood 12 px out of line with the drawing: the steps named neither. Two pages of the site said different things about Python and about `lib.css`. The first test of the steps was red in four themes, for it cut the tabs out with the panels: there the panels come first. The proof with a settings page said nothing about instruments: a reviewer found that the steps left the drawing of a hit out.
 - **Picture:** `docs/plans/am-2/phone.jpg`, `docs/plans/am-2/desktop.jpg`
+
+### AM-4: armory 0.4.0
+- **Changed:** the number of the version, and no part. 0.3.0 had 66 parts, 0.4.0 has 121.
+- **Decision:** the changelog says "Nothing breaks" and not only leaves the group out, for a person who updates looks for that line. The text of the release is made of lines of the changelog alone. Lost: a text with sentences of its own, as 0.2.0 and 0.3.0 had it.
+- **Numbers:** 66 parts in 15 looks, taken with 0.3.0 and updated: 0 files gone, 0 markups changed, 13 of 15 style sheets the same (`CHANGELOG.md`).

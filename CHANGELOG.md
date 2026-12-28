@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — AM-4: armory 0.4.0 (no version of this repo)
+AM-4 · 2026-12-28 · 13:46 to 13:55 UTC · 9 min
+- **`ui/product/VERSION` is 0.4.0,** and what stood under "Unreleased" in `ui/product/CHANGELOG.md` has that number and its day. `VERSIONS.md` asks for no change: its number is filled in when the folder is built.
+- **Nothing breaks for a user of 0.3.0.** Looked at beside the tag `ui-v0.3.0` of armory: `node ui/breaking.mjs` names no contract. All 66 parts of 0.3.0, taken in each of the 15 looks and then updated: no file went, no markup is another one, no colour name went, and 13 looks have the same style sheet byte for byte; `eightbit` and `rcl` are drawn in another way, and the changelog says so. No function that a file gave out went. Two looks of 0.3.0 pass the new check of a look. Of the 40 test files of the parts in 0.3.0, 35 are as they were.
+- **The text of the release:** `docs/plans/ds-5/release-0.4.0.md`, each line out of the changelog.
+
 ## 2026-12-28 — AM-2: an AI builds from the address (no version)
 AM-2 · 2026-12-28 · 11:00 to 12:56 UTC · 80 min, and 36 min parked
 - **The sentence on each component:** "Build with AI" stands before "Install", with the line to copy and the name of the component in it.
