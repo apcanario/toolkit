@@ -7,7 +7,7 @@ import { hide, isOpen, listens, show } from './hang.js';
 import { find, isTyping } from './letters.js';
 
 const PART = 'pick-in-levels', MINE = `[data-part="${PART}"]`, BOX = `${MINE} [data-el="box"]`, LEVEL = '[data-el="level"]', OPTION = '[data-el="option"]', EDGE = 16, WIDE = 220; // px: what hang.js keeps free at the two edges of the window, and a level when a look says nothing
-const open = new Map(); // part -> what its open box knows: its box, is that one up, the branches that are open from the first level on, which branch waits for its level, is the focus in it and on which one
+const open = new Map(); // part -> what its open box knows: its box, is that one up, the branches that are open from the first level on, which branch waits for its level, is the focus in it, on which element, and the value of the last option that had it
 const said = new WeakMap(); // part -> the words of each value that it had: a value whose level is not there keeps those of the markup
 const tries = new WeakMap(); // a level that is on its way -> that try
 const partOfBox = box => box.matches?.(BOX) ? box.closest(MINE) : null;
@@ -175,7 +175,7 @@ define(PART, {
     const came = state.waits && levelOf(el, state.waits), at = root.activeElement;
     if (came && all(came, OPTION).length) { const wait = state.waits; state.waits = null; if (state.way.at(-1) === wait && (at === named(el, 'back') || at?.value === wait || nowhere(root))) return land(el); }
     // the app drew the options again, and the one with the focus went
-    if (state.on && isOpen(box) && nowhere(root)) return land(el, optionOf(el, state.at)?.closest(`${LEVEL}:not([hidden])`) ? state.at : undefined);
+    if (state.on && isOpen(box) && nowhere(root) && (!state.item.isConnected || state.item.closest('[hidden]'))) return land(el, optionOf(el, state.at)?.closest(`${LEVEL}:not([hidden])`) ? state.at : undefined);
     if (!list.contains(at)) stopAt(el, door(el));
   },
   on: {
@@ -189,7 +189,7 @@ define(PART, {
       if (!el || e.defaultPrevented) return;
       if (e.newState !== 'open') { open.delete(el); if (!open.size) removeEventListener('resize', room); return; }
       if (isOpen(e.target)) return;
-      const state = { box: e.target, up: false, way: wayTo(el, named(el, 'input').value), waits: null, on: false, at: '' };
+      const state = { box: e.target, up: false, way: wayTo(el, named(el, 'input').value), waits: null, on: false, item: null, at: '' };
       open.set(el, state);
       addEventListener('resize', room);
       // the browser opens it right after this. Is it closed by then, the part was moved in the same moment
@@ -212,7 +212,7 @@ define(PART, {
       const el = partOf(e, PART), option = el && e.target.closest(OPTION), state = el && open.get(el);
       // the name of the field, a list of errors and the browser itself go to the input
       if (el && e.target === named(el, 'input')) return named(el, 'opener')?.focus();
-      if (state) { state.on = named(el, 'box').contains(e.target); if (option) state.at = option.value; }
+      if (state) { state.on = named(el, 'box').contains(e.target); state.item = e.target; if (option) state.at = option.value; }
       if (option) stopAt(el, option);
     },
     click(e, root) {

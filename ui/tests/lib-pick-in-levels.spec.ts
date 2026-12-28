@@ -61,7 +61,7 @@ test('letters find an option of the level, with no accent, and a word with a spa
 });
 test('by mouse: a branch opens beside, another one takes its place, an end closes; a press beside the box closes it', async ({ page }) => {
   await open(page, `${HTML}<p id="beside" style="margin-top: 500px">Beside</p>`, { css: CSS, app: HEARS }); await opener(page).click(); await option(page, 'es').click(); expect(await levels(page)).toBe('- es'); await expect(option(page, 'es')).toHaveAttribute('aria-expanded', 'true'); await expect(option(page, 'pt')).toHaveAttribute('aria-expanded', 'false'); await expect(option(page, 'pt'), 'it holds what is chosen').toHaveAttribute('data-holds', '');
-  const [a, b] = [(await option(page, 'es').boundingBox())!, (await option(page, 'mad').boundingBox())!]; expect(b.x).toBeGreaterThanOrEqual(a.x + a.width); await option(page, 'sev').click(); await option(page, 'sierpes').click(); await expect(input(page)).toHaveValue('sierpes'); await expect(box(page)).toBeHidden(); expect(await heard(page)).toEqual(['input sierpes', 'change sierpes']); await expect(opener(page)).toBeFocused();
+  const [a, b] = await page.evaluate(() => ['es', 'mad'].map(v => { const r = (window as any).one(`[value="${v}"]`).getBoundingClientRect(); return { x: r.x, width: r.width }; })); expect(b.x).toBeGreaterThanOrEqual(a.x + a.width); await option(page, 'sev').click(); await option(page, 'sierpes').click(); await expect(input(page)).toHaveValue('sierpes'); await expect(box(page)).toBeHidden(); expect(await heard(page)).toEqual(['input sierpes', 'change sierpes']); await expect(opener(page)).toBeFocused();
   await opener(page).click(); await option(page, 'sierpes').click(); expect(await heard(page), 'the same one is no change').toEqual([]); await opener(page).click(); await page.locator('#beside').click(); await expect(box(page)).toBeHidden();
 });
 test('on a phone one level stands alone, as wide as the field, and the button over it goes back', async ({ page }) => {
@@ -116,6 +116,9 @@ test('the app draws the levels again while it is open: the focus stays on the sa
   await page.setViewportSize({ width: 390, height: 700 }); await expect(page.locator('[data-el="back"]'), 'the way back knows it too').toHaveText('Back from Portugal');
   await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden();
 });
+test('a focus that went away while the box is open stays away when the app calls sync', async ({ page }) => {
+  await open(page, HTML, { css: CSS }); await begin(page); await page.evaluate('root.activeElement.blur()'); await part(page, 'sync(el)'); expect(await at(page)).toBe(''); await expect(box(page)).toBeVisible();
+});
 test('an app that draws the part again when it hears the value gets the change too, and the focus is on the new button', async ({ page }) => {
   await open(page, `<div id="place">${HTML}</div>`, { css: CSS, app: `${HEARS} root.addEventListener("input", e => { const v = e.target.value; one("#place").innerHTML = one("#place").innerHTML; one("#street").value = v; });` }); await opener(page).click(); await option(page, 'almada').click(); expect(await heard(page)).toEqual(['input almada', 'change almada']); await expect(input(page)).toHaveValue('almada'); await expect(opener(page)).toBeFocused();
 });
@@ -123,7 +126,7 @@ test('drawn again or moved while it is open: the button says that it is closed, 
   await open(page, `${HTML}<div id="other"></div>`, { css: CSS }); await begin(page); await page.evaluate("one('#other').append(one('[data-part=\"field\"]'))"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await begin(page); await page.keyboard.press('Escape'); await expect(opener(page)).toBeFocused();
 });
 test('from right to left the two side arrows change places, and the levels go to the left', async ({ page }) => {
-  await open(page, HTML, { css: CSS, dir: 'rtl' }); await begin(page); await keys(page, ['ArrowRight', 'opo'], ['ArrowUp', 'lis'], ['ArrowLeft', 'augusta']); expect((await option(page, 'augusta').boundingBox())!.x).toBeLessThan((await option(page, 'lis').boundingBox())!.x);
+  await open(page, HTML, { css: CSS, dir: 'rtl' }); await begin(page); await keys(page, ['ArrowRight', 'opo'], ['ArrowUp', 'lis'], ['ArrowLeft', 'augusta']); const [end, branch] = await page.evaluate(() => ['augusta', 'lis'].map(v => (window as any).one(`[value="${v}"]`).getBoundingClientRect().x)); expect(end, 'both read in one moment: the box moves as it gets wider').toBeLessThan(branch);
 });
 test('many options: each level scrolls by itself, and the open one is in view in each', async ({ page }) => {
   await open(page, HTML, { css: CSS }); await part(page, `for (const [of, value] of [['pt', 'opo'], ['opo', 'flores']]) { const level = one('[data-of="' + of + '"]'); one('[value="' + value + '"]').insertAdjacentHTML('beforebegin', Array.from({ length: 60 }, (_, i) => '<button type="button" data-el="option" value="' + of + i + '">More ' + i + '</button>').join('')); }`); await begin(page);
