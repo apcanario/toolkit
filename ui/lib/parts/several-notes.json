@@ -7,7 +7,7 @@
     "told": "an empty p, the first in it, outside the box: the library writes the words of a new note in it, for the ear alone",
     "box": "popover=\"manual\", one; it holds the list and the button for the rest",
     "list": "an ol with role=\"list\", in it the notes",
-    "note": "an li with hidden, empty. One or more: when all are in use, the library copies one of them, so none has an id in it that the app needs",
+    "note": "an li with hidden, empty. One or more: the library keeps the last empty one and copies it for the next note, so none has an id in it that the app needs. A closed one goes out of the page and is not used again",
     "text": "in the note: a span. The library writes the words in it",
     "action": "in the note: a native button, the way back: \"Undo\". The library hides it in a note that has none",
     "close": "in the note: a native button with aria-label",
@@ -18,7 +18,7 @@
   "takes": {
     "data-time": "on the part: ms until a note with no way back goes. 6000; 0: it stays",
     "data-most": "on the part: how many stand there before the older ones fold. 3",
-    "data-key": "on the part: the key that goes to the notes and back. F8; \"\": none"
+    "data-key": "on the part: the key that goes to the notes and back. F8; \"\": none. One with a letter is of the text while a person writes in a field"
   },
   "opener": "any element with data-notes=\"<id>\" and data-text=\"<words>\", and data-value to know it again; with data-plain there is no way back. Or note(part, words, {value, action, opener}) in code",
   "layout": "several-notes.css: with all of them open the list scrolls, and the box stays under the top of the window and over --foot",
@@ -33,8 +33,8 @@
     "partchange": "{open: true, text, value}, then {open: false, why: 'action' | 'close' | 'time', value, note}, before the change; {all} before the rest opens or folds. preventDefault() keeps it as it is: a way back that takes time keeps its note, and away(note) takes it when it worked"
   },
   "calls": {
-    "note(part, words, {value, action, opener})": "a new note; gives back its li, or null when the app said no. action: false with no way back",
-    "away(note)": "takes one away in code, when its words are not true any more. The app is not asked"
+    "note(part, words, {value, action, opener})": "a new note; gives back its li, or null when the app said no or the section is out of the page. action: false with no way back",
+    "away(note)": "takes one away in code, when its words are not true any more. The app is not asked. On one that is closed already it does nothing"
   },
   "keys": {
     "F8": "goes to the newest note, and from the notes back to where one was",
@@ -42,10 +42,10 @@
     "Enter, Space": "on a button: takes it back, or closes the note. Then the focus is on the same button of the next note, and after the last one where it was before",
     "Escape": "in the notes: back to where one was. It closes nothing"
   },
-  "rule": "a new note takes the place of none. One with a way back stays until a person uses it or closes it, and folds under the rest when more come. One with none goes after its time. A new one stands on top, so those that stand there do not move. While the pointer, a finger or the focus is at the notes no time runs and none folds. The second half of a double click does nothing: it would hit the note that came into the place of the first one",
+  "rule": "a new note takes the place of none. One with a way back stays until a person uses it or closes it, and folds under the rest when more come. One with none goes after its time. A new one stands on top, so those that stand there do not move. While the pointer, a finger or the focus is at the notes no time runs and none folds. The second half of a double click does nothing: it would hit the note that came into the place of the first one. Enter that is held presses one time",
   "sets": [
     "the words of text, told and more", "hidden on the notes, on action and on rest", "data-folded on the notes, data-open on the part", "aria-describedby on action and close, aria-expanded and aria-controls on rest, aria-keyshortcuts on the part, role status on told", "an id on text and list when they have none",
-    "a copy of a note when all are in use, and the order of the notes", "pointer-events on the box, while a finger is down beside it"
+    "a copy of the last empty note, the order of the notes, and the place of the list when it scrolls", "pointer-events on the box, while a finger is down beside it"
   ],
   "controlled": "the app draws the notes, opens and closes the box, writes told and has the time. The library sends partchange for the openers and the buttons",
   "front_draws": [

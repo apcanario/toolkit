@@ -48,6 +48,13 @@ test('data-after, no words of its own, and an app that draws it itself', async (
   await open(page, HTML.replace(/<p data-el="said".*<\/p>/, ''), { css: CSS }); await run(page, `${ROWS} el.dataset.is = 'done';`); await expect(page.locator('[data-el="forms"]')).toBeHidden(); await expect(page.locator('[data-el="content"]')).toBeVisible();
   await open(page, HTML.replace('data-el="grey-forms"', 'data-el="grey-forms" data-controlled'), { css: CSS }); await run(page, "el.dataset.is = 'done'"); await expect(page.locator('[data-el="forms"]')).toBeVisible();
 });
+for (const own of [true, false]) test(`a component in the content keeps its words and the page goes on, ${own ? 'with' : 'without'} words of the outer one`, async ({ page }) => {
+  await open(page, own ? HTML : HTML.replace(/<p data-el="said".*<\/p>/, ''), { css: CSS }); const inner = `${bare('cut-words')}${bare('waiting')}${bare('grey-forms')}`;
+  await page.evaluate("void (window.writes = 0, new MutationObserver(all => { if ((writes += all.length) > 3000) { stop(); throw new Error('it goes round for ever'); } }).observe(document.body, { subtree: true, attributes: true, childList: true }))");
+  await run(page, `content.innerHTML = ${JSON.stringify(inner)}; el.dataset.is = 'done';`); await page.waitForTimeout(300); expect(await page.evaluate('writes')).toBeLessThan(500);
+  expect((await page.locator('[data-part="cut-words"] [data-el="start"]').boundingBox())!.width).toBeGreaterThan(50); expect(await page.locator('[data-el="content"] [data-part="grey-forms"] > [data-el="forms"]').isVisible()).toBe(true);
+  await page.evaluate("one('[data-part=\"waiting\"]').dataset.after = 0; one('[data-part=\"waiting\"]').dataset.is = 'work'"); await expect.poll(async () => (await page.locator('[data-part="waiting"] [data-el="start"]').first().boundingBox())?.width).toBeGreaterThan(50);
+});
 test('one that is taken out of the page during its wait leaves nothing behind', async ({ page }) => {
   await page.clock.install(); await open(page, IDLE, { css: CSS }); await run(page, "el.dataset.is = 'work'"); await run(page, 'window.kept = el; el.remove()'); await page.clock.runFor(2000); expect(await page.evaluate(() => (window as any).kept.hasAttribute('data-early')), 'nobody writes in it any more').toBe(true);
   await page.evaluate("root.body.prepend(kept)"); expect(await now(page)).toContain('forms');

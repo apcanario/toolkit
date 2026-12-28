@@ -7,7 +7,7 @@ import { hideIt } from './said.js';
 import { slipsIn } from './toast.js';
 
 const PART = 'several-notes', TIME = 6000, MOST = 3, KEY = 'F8', TOLD = 100, LIFT = 400, OPEN = 'data-open', FOLDED = 'data-folded';
-const worlds = new WeakMap(), facts = new WeakMap(), live = new Set(); // facts: note -> { value, opener }; live: the parts with a note that one sees
+const worlds = new WeakMap(), facts = new WeakMap(), spent = new WeakSet(), live = new Set(); // spent: notes that are closed, and never used again, for the app can hold one and call for it late; facts: note -> { value, opener }; live: the parts with a note that one sees
 let finger = false; // the last pointer was a finger: after a tap the browser says that it still hovers
 const worldOf = el => { if (!worlds.has(el)) worlds.set(el, { timers: new Map(), pressed: 0, back: null, closed: false, byKey: true, words: [], tell: 0 }); return worlds.get(el); };
 const notesOf = el => all(el, '[data-el="note"]'), openOf = el => notesOf(el).filter(note => !note.hidden), rootOf = el => /** @type {any} */ (el.getRootNode());
@@ -59,7 +59,7 @@ function putAway(el, note, byKey) {
   const had = note.contains(rootOf(el).activeElement), kind = had && rootOf(el).activeElement.dataset.el, at = openOf(el).indexOf(note), { opener } = facts.get(note) ?? {};
   if (at < 0) return;
   note.hidden = true;
-  note.removeAttribute(FOLDED);
+  spent.add(note);
   facts.delete(note);
   if (had) {
     draw(el);
@@ -67,8 +67,11 @@ function putAway(el, note, byKey) {
     if (button) button.focus({ preventScroll: true }); else goBack(el, opener);
   }
   draw(el);
+  note.remove();
   if (live.has(el)) return;
-  worldOf(el).back = null;
+  const world = worldOf(el);
+  clearTimeout(world.pressed);
+  Object.assign(world, { back: null, pressed: 0 });
   if (!worldOf(el).tell) write(named(el, 'told'), ''); // nobody finds old news in the page
 }
 /** Asks the app, and closes. False: the app said no, and the note stays. */
@@ -86,26 +89,22 @@ function tell(el, text) {
 }
 /** Show the app's words in a new note. value: what the app hears again when it closes; action: false when there is no way back; opener: gets the focus back. Gives back the note, or null when the app said no. */
 export function note(el, text, { value, action = true, opener } = {}) {
-  if (!send(el, { open: true, text, value })) return null;
-  const some = notesOf(el), root = rootOf(el);
-  let one = some.find(li => li.hidden);
-  if (!one) {
-    if (!some.length) return null;
-    // all are in use: one more, as the app drew it
-    one = some.at(-1).cloneNode(true);
-    one.hidden = true;
-    for (const old of within(one, '[id]')) { for (const by of all(one, `[aria-describedby="${CSS.escape(old.id)}"]`)) by.removeAttribute('aria-describedby'); old.removeAttribute('id'); }
-  }
+  if (!el.isConnected || !send(el, { open: true, text, value })) return null;
+  const root = rootOf(el), empty = notesOf(el).filter(li => li.hidden && !spent.has(li)), one = empty[0];
+  if (!one) return null;
+  // the last empty one stays as the app drew it: a copy of it is there for the next note
+  if (empty.length === 1) { const next = one.cloneNode(true); for (const old of within(next, '[id]')) old.removeAttribute('id'); one.after(next); }
   // over the others: what stands already does not move, and a press on it is never for another one
-  const list = named(el, 'list'), words = named(one, 'text');
+  const list = named(el, 'list'), words = named(one, 'text'), before = list.scrollHeight - list.clientHeight;
   if (list.firstElementChild !== one) list.prepend(one);
   write(words, text);
   hideIt(named(one, 'action'), !action);
   for (const name of ['action', 'close']) if (named(one, name)) give(named(one, name), 'aria-describedby', idOf(words, root));
-  one.removeAttribute(FOLDED);
   facts.set(one, { value, opener });
   one.hidden = false;
   draw(el);
+  // a list that scrolls grows at its top: it goes along by as much
+  list.scrollTop = isHeld(el) ? list.scrollTop + list.scrollHeight - list.clientHeight - before : 0;
   tell(el, text);
   return one;
 }
@@ -150,10 +149,12 @@ define(PART, {
     keydown(e, root) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       const inside = partOf(e, PART);
+      // a key that is held closes one note, and not the one that gets the focus after it
+      if (inside && e.repeat && e.key === 'Enter' && e.target.closest('[data-el="note"]')) return e.preventDefault();
       // back to the page. It closes nothing, so no way back goes with it
       if (inside && e.key === 'Escape') { e.preventDefault(); goBack(inside); }
       each(root, el => {
-        if (e.defaultPrevented || e.key !== (el.dataset.key ?? KEY)) return;
+        if (e.defaultPrevented || e.key !== (el.dataset.key ?? KEY) || e.key.length === 1 && (e.target.isContentEditable || e.target.matches?.('input, textarea, select'))) return;
         e.preventDefault();
         if (named(el, 'box').contains(root.activeElement)) goBack(el); else firstOf(openOf(el)[0])?.focus();
       });

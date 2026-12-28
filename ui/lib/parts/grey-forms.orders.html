@@ -7,7 +7,7 @@ main { max-width: 340px; font: 16px/1.4 sans-serif; }
 span.day { background: #ccc; } [data-el="line"] { background: linear-gradient(#ccc, #ccc) 0 50% / 100% 0.6em no-repeat; } [data-el="line"] + [data-el="line"] { font-size: smaller; }
 </style>
 <main>
-<h1>Orders</h1>
+<h1 tabindex="-1">Orders</h1>
 <div data-part="grey-forms" data-el="grey-forms" data-is="work">
 <p data-el="said" role="status"><span data-el="start" hidden>The orders are on their way</span><span data-el="done" hidden>3 orders are there</span><span data-el="failed" hidden>The orders did not come. Load them again</span></p>
 <div data-el="forms" aria-hidden="true">
@@ -27,13 +27,16 @@ import { mount } from './lib/core.js';
 
 mount(document);
 const part = document.querySelector('[data-part="grey-forms"]'), list = part.querySelector('[data-el="content"]'), again = document.getElementById('again');
-// an app asks its server here
-const ask = () => new Promise(done => setTimeout(done, 2500, [['Mo', 'Mill bakery', '12 loaves'], ['Tu', 'North garage', '4 cakes'], ['We', 'Harbour school', '60 rolls']]));
+// an app asks its server here. With ?fail in the address the first answer does not come
+let fails = location.search === '?fail';
+const ask = () => new Promise((done, no) => setTimeout(() => { if (fails) { fails = false; no(); } else done([['Mo', 'Mill bakery', '12 loaves'], ['Tu', 'North garage', '4 cakes'], ['We', 'Harbour school', '60 rolls']]); }, 2500));
 async function load() {
   part.dataset.is = 'work';
   try {
     list.innerHTML = (await ask()).map(([day, who, what]) => `<li class="row"><i class="day">${day}</i><span><b>${who}</b><small>${what}</small></span></li>`).join('');
     part.dataset.is = 'done';
+    // the button goes, so its focus goes to the title of what is there now
+    if (document.activeElement === again) document.querySelector('h1').focus();
     again.hidden = true;
   } catch { part.dataset.is = 'failed'; again.hidden = false; }
 }
