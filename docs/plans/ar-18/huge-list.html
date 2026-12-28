@@ -67,6 +67,7 @@
 [data-part="huge-table"] [data-part="table"] { overflow-anchor: none; }
 [data-part="huge-table"] [data-el="grid"] > tbody::before { content: ""; display: block; height: var(--before, 0px); }
 [data-part="huge-table"] [data-el="grid"] > tbody::after { content: ""; display: block; height: var(--after, 0px); }
+:where([data-part="huge-table"]) :where([data-el="place"]) { unicode-bidi: plaintext; }
 [data-part="huge-table"] tbody [data-gap] > * { vertical-align: top; }
 [data-part="huge-table"] tbody [data-at] > :is(th, td) { white-space: nowrap; }
 [data-part="huge-table"] tbody [data-at] > :is(th, td):not([data-number], [data-tick], [data-act]) { min-width: 0; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -1525,6 +1526,13 @@ let holder = null;
 /** Nothing in this root has the focus, and nothing outside of it. */
 const nowhere = root => { const at = root.activeElement, out = document.activeElement; return (!at || at === document.body) && (root.nodeType === 9 || !out || out === document.body); };
 
+/** The focus goes back to what an app drew again. In a huge table that row can be out of view, and the rows stay where they are. */
+function giveBack(el, control) {
+  const box = el.closest('[data-part="huge-table"]') && beside(el, '[data-part="table"]'), { scrollTop: top, scrollLeft: left } = box ?? {};
+  control.focus({ preventScroll: !!box });
+  if (box) { box.scrollTop = top; box.scrollLeft = left; }
+}
+
 /** One stop of the Tab key for all rows. Its row is gone: the row with the same value, for the app drew it again, or the one that has its place now. */
 function rove(el) {
   const w = worldOf(el), acts = actsOf(el), menu = menuOf(el), old = w.stop, same = old && !acts.includes(old) && acts.find(act => valueOf(act) === valueOf(old));
@@ -1560,7 +1568,7 @@ function show(el, root) {
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
   // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
   if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
-  if (lost && stop) return stop.focus();
+  if (lost && stop) return giveBack(el, stop);
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
 
@@ -1633,7 +1641,7 @@ define(PART, {
     },
   },
 });
-return { beside, nowhere, comeIn };
+return { beside, nowhere, giveBack, comeIn };
 })();
 const $toolbar = (() => {
 // Toolbar: the tools that a person needs often, in one row and with one stop of the Tab key. What does not fit goes into the menu at its end, and comes back when there is room.
@@ -1815,7 +1823,7 @@ const $pick_rows = (() => {
 // What is ticked is in a hidden field, one value on each line, and not in the ticks: a row that is not in the page has none. How many is said by `act-on-many`, and so is what can be done.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/ (the mixed one), listbox/ and grid/ (the keys for some and for all). The rule: parts/pick-rows.json.
 const { all, define, give, isControlled, isSeen, partOf, send, set, sync } = $core;
-const { beside, nowhere } = $work_table;
+const { beside, giveBack, nowhere } = $work_table;
 
 const PART = 'pick-rows', TICK = '[data-tick] input', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
 // not what stands in a row that is open (open-rows): a part there can have a value of its own
@@ -1850,7 +1858,7 @@ function rove(el, root) {
   w.at = Math.max(0, ticks.indexOf(w.stop));
   for (const tick of ticks) set(tick, 'tabindex', tick === w.stop ? 0 : -1);
   if (holder !== el || !nowhere(root) && !(at?.matches(`tbody ${TICK}`) && el.contains(at) && !ticks.includes(at))) return;
-  if (w.stop) return w.stop.focus();
+  if (w.stop) return giveBack(el, w.stop);
   // no row is left: what stands in their place
   const none = named(el, 'none'), box = named(el, 'table');
   if (none && isSeen(none)) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
@@ -2209,7 +2217,7 @@ const $huge_table = (() => {
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/ (aria-rowcount and aria-rowindex, with the head as row 1), table/ and grid/. The rule: parts/huge-table.json.
 const { all, define, isControlled, partOf, send, set } = $core;
 const { comeIn: comeToTick } = $pick_rows;
-const { beside, comeIn: comeToAct } = $work_table;
+const { beside, comeIn: comeToAct, giveBack, nowhere } = $work_table;
 
 const PART = 'huge-table', AHEAD = 24, NEAR = 8, MOST = 200; // rows: drawn before and after what one sees, the least of them before new ones are asked for, and the most at one time, when nobody gave the box a height
 const TICK = 'tbody [data-tick] input', ACT = 'tbody [data-act] button';
@@ -2273,15 +2281,14 @@ function ask(el, fresh = false) {
   const words = wanted.join();
   if (!fresh && words === w.asked) return; // the app is still at work on them
   w.asked = words;
-  const root = el.getRootNode(), at = root.activeElement, held = rows.find(row => row.contains(at)), kind = held && kindOf(at), place = held && placeOf(held), value = at?.value, { box } = room(el), top = box.scrollTop, had = w.high;
+  const root = el.getRootNode(), at = root.activeElement, held = rows.find(row => row.contains(at)), kind = held && kindOf(at), place = held && placeOf(held), value = at?.value, had = w.high;
   send(el, { rows: wanted, fresh });
   if (!el.isConnected) return;
   lay(el);
-  // an app that writes all rows anew takes the focus with them: the same row has it again, or the one in its place, and nothing moves
-  if (kind && !at.isConnected && (!root.activeElement || root.activeElement === document.body)) {
+  // an app that writes all rows anew takes the focus with them: the same row has it again, or the one in its place in the list, and nothing moves. When that one is still on its way, it is waited for
+  if (kind && !at.isConnected && nowhere(root)) {
     const now = rowsOf(el), row = now.find(one => one.querySelector(kind)?.value === value) ?? now.find(one => placeOf(one) === Math.min(place, total - 1));
-    controlOf(row, kind)?.focus({ preventScroll: true });
-    box.scrollTop = top;
+    if (controlOf(row, kind)) giveBack(el, controlOf(row, kind)); else if (total) w.want = { at: Math.min(place, total - 1), kind, way: 1, lost: true };
   }
   // now one knows how high a row is
   if (!had && w.high) ask(el);
@@ -2333,17 +2340,21 @@ function go(el, at, kind, way) {
   show(el, at);
   for (let to = at; to >= 0 && to <= most; to += way) {
     const row = rowAt(el, to);
-    if (!row || row.getAttribute('aria-busy') === 'true') { w.want = { at: to, kind }; return; }
+    if (!row || row.getAttribute('aria-busy') === 'true') { w.want = { at: to, kind, way, lost: false }; return; }
     const control = controlOf(row, kind);
     if (control) { w.want = null; show(el, to); control.focus(); return; }
   }
 }
-/** The row that a key wanted is there now. */
+/** The row that a key wanted is there now. Who went elsewhere meanwhile is not called back. */
 function arrive(el) {
-  const w = worldOf(el), row = w.want && rowAt(el, w.want.at), control = controlOf(row, w.want?.kind);
-  if (!control || row.getAttribute('aria-busy') === 'true') return;
+  const w = worldOf(el), { want } = w, root = el.getRootNode(), at = root.activeElement;
+  if (!want) return;
+  // lost: its row went, and work-table gave the focus to the box
+  if (!(want.lost ? nowhere(root) || at === boxOf(el) : el.contains(at) && kindOf(at))) { w.want = null; return; }
+  const row = rowAt(el, want.at);
+  if (!row || row.getAttribute('aria-busy') === 'true') return;
   w.want = null;
-  control.focus();
+  go(el, want.at, want.kind, want.way);
 }
 
 /** The list is another one: longer, shorter, or in another order. The app is asked for its rows again. top: from the first row on. */
@@ -2407,8 +2418,13 @@ globalThis.addEventListener?.('keydown', e => {
   if (!el || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
   const w = worldOf(el), most = totalOf(el) - 1, here = placeOf(target.closest('tr')), at = w.want?.at ?? here, page = Math.max(1, Math.floor((room(el).high - room(el).head) / w.high) - 1);
   if (e.shiftKey) {
-    // a row more, with Shift: pick-rows ticks it. Its neighbour must be here
-    if (['ArrowDown', 'ArrowUp'].includes(e.key) && kind === TICK) { const to = here + (e.key === 'ArrowDown' ? 1 : -1); if (to >= 0 && to <= most) { show(el, here); show(el, to); if (!controlOf(rowAt(el, to), kind)) e.preventDefault(); } }
+    // a row more, with Shift: pick-rows ticks it. The next one that is not off must be here
+    if (['ArrowDown', 'ArrowUp'].includes(e.key) && kind === TICK) { 
+      const way = e.key === 'ArrowDown' ? 1 : -1, isOffAt = at => { const row = rowAt(el, at); return row && row.getAttribute('aria-busy') !== 'true' && !controlOf(row, kind); };
+      let to = here + way;
+      for (; to >= 0 && to <= most; to += way) { show(el, to); if (!isOffAt(to)) break; }
+      if (!controlOf(rowAt(el, to), kind)) e.preventDefault();
+    }
     return;
   }
   const to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + page, PageUp: at - page, Home: 0, End: most }[e.key];
@@ -2508,7 +2524,7 @@ if (old) { // before this step: the work table, with 50 rows of many, or with al
     if (detail.rows) $huge_table.putRows(huge, detail, make);
     if (detail.order) { const sort = by[$('grid').tHead.rows[0].cells[detail.column].dataset.column]; orders.sort((a, b) => sort(a, b) * (detail.order === 'ascending' ? 1 : -1)); }
     if (detail.span) { const [from, to] = detail.span.map(v => orders.findIndex(o => String(o.number) === v)).sort((a, b) => a - b); detail.values = orders.slice(from, to + 1).map(o => o.number); }
-    if (['void'].includes(detail.value) && detail.row) { orders = orders.filter(o => String(o.number) !== detail.row); $huge_table.showRows(huge, orders.length); }
+    if (['void'].includes(detail.value) && detail.row) { const now = $pick_rows.picksOf($('pick')); $pick_rows.pick($('pick'), (now.all ? now.except : now.values).filter(v => v !== detail.row), { all: now.all }); orders = orders.filter(o => String(o.number) !== detail.row); $huge_table.showRows(huge, orders.length); }
   });
   if (asked.has('own')) {
     const BAR = '<span data-bar aria-hidden="true"></span>', line = th => { const c = th.dataset.column, name = th.textContent; return `<li data-line="${c}"><label><input type="checkbox" checked autocomplete="off">${name}</label>${['narrower', 'wider', 'earlier', 'later'].map(v => `<button type="button" value="${v}" aria-label="${name}: ${v}"></button>`).join('')}</li>`; }, heads = [...root.querySelectorAll('thead [data-column]')], own = Object.assign(document.createElement('div'), { className: 'd-own', id: 'own' });

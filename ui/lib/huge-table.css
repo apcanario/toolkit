@@ -3,6 +3,8 @@
 [data-part="huge-table"] [data-part="table"] { overflow-anchor: none; }
 [data-part="huge-table"] [data-el="grid"] > tbody::before { content: ""; display: block; height: var(--before, 0px); }
 [data-part="huge-table"] [data-el="grid"] > tbody::after { content: ""; display: block; height: var(--after, 0px); }
+/* English words that begin with a number, in a page from right to left */
+:where([data-part="huge-table"]) :where([data-el="place"]) { unicode-bidi: plaintext; }
 [data-part="huge-table"] tbody [data-gap] > * { vertical-align: top; }
 [data-part="huge-table"] tbody [data-at] > :is(th, td) { white-space: nowrap; }
 [data-part="huge-table"] tbody [data-at] > :is(th, td):not([data-number], [data-tick], [data-act]) { min-width: 0; max-width: 0; overflow: hidden; text-overflow: ellipsis; }

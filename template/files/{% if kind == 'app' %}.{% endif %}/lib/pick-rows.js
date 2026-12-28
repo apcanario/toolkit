@@ -3,7 +3,7 @@
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/ (the mixed one), listbox/ and grid/ (the keys for some and for all). The rule: parts/pick-rows.json.
 import { all, define, give, isControlled, isSeen, partOf, send, set, sync } from './core.js';
 import './act-on-many.js';
-import { beside, nowhere } from './work-table.js';
+import { beside, giveBack, nowhere } from './work-table.js';
 
 const PART = 'pick-rows', TICK = '[data-tick] input', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
 // not what stands in a row that is open (open-rows): a part there can have a value of its own
@@ -38,7 +38,7 @@ function rove(el, root) {
   w.at = Math.max(0, ticks.indexOf(w.stop));
   for (const tick of ticks) set(tick, 'tabindex', tick === w.stop ? 0 : -1);
   if (holder !== el || !nowhere(root) && !(at?.matches(`tbody ${TICK}`) && el.contains(at) && !ticks.includes(at))) return;
-  if (w.stop) return w.stop.focus();
+  if (w.stop) return giveBack(el, w.stop);
   // no row is left: what stands in their place
   const none = named(el, 'none'), box = named(el, 'table');
   if (none && isSeen(none)) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });

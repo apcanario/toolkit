@@ -16,7 +16,7 @@ const CSS = `#box { height: 330px; width: 520px } th, td { box-sizing: border-bo
 const APP = `const { putRows, showRows, goToRow } = lib['huge-table'], huge = one('#huge'), total = +huge.dataset.total, w = window;
 Object.assign(w, { list: Array.from({ length: total }, (_, i) => total - i), asked: [], showRows, goToRow, picksOf: lib['pick-rows'].picksOf, late: 0, anew: false, off: [], quiet: false });
 const kind = n => !!one('#lead') && n, cells = (n, off) => (one('#lead') ? '<td data-tick><input type="checkbox" value="' + n + '" aria-label="Tick ' + n + '"' + (off ? ' disabled' : '') + '></td>' : '') + '<th scope="row">Customer ' + n + '</th><td data-number>' + n + '</td><td>' + 'word '.repeat(n > 9900 ? 1 : 1 + n % 30) + '</td>' + (one('#menu') ? '<td data-act><button type="button" value="' + n + '" aria-label="Acts of ' + n + '"></button></td>' : '');
-w.make = at => { const tr = document.createElement('tr'), n = w.list[at]; if (!w.late) tr.innerHTML = cells(n, w.off.includes(n)); else { tr.setAttribute('aria-busy', 'true'); tr.innerHTML = cells(n).replace(/<input[^>]*>|<button.*?button>/g, ''); setTimeout(() => { tr.innerHTML = cells(n); tr.removeAttribute('aria-busy'); }, w.late); } return tr; };
+w.make = at => { const tr = document.createElement('tr'), n = w.list[at]; if (!w.late) tr.innerHTML = cells(n, w.off.includes(n)); else { tr.setAttribute('aria-busy', 'true'); tr.innerHTML = cells(n).replace(/<input[^>]*>|<button.*?button>/g, ''); setTimeout(() => { tr.innerHTML = cells(n, w.off.includes(n)); tr.removeAttribute('aria-busy'); }, w.late); } return tr; };
 huge.addEventListener('partchange', ({ detail: d }) => {
   if (d.rows) { w.asked.push(d); if (w.quiet) return; if (w.anew) one('#rows').innerHTML = d.rows.map(at => { const tr = w.make(at); tr.dataset.at = at; return tr.outerHTML; }).join(''); else putRows(huge, d, w.make); }
   if (d.order) w.list.sort((a, b) => (a - b) * (d.order === 'ascending' ? 1 : -1));
@@ -126,6 +126,21 @@ test('rows on their way: they are there at once with no words, and a key waits f
   await start(page); await tick(page, 9998).focus(); await run(page, 'window.late = 150;'); await page.keyboard.press('End'); expect(await has(page)).toBe('Tick 9998'); await page.keyboard.press('ArrowUp'); await expect.poll(() => has(page)).toBe('Tick 2'); expect(await inView(page)).toBe(true);
   // who scrolls away meanwhile is not called back
   await page.keyboard.press('Home'); await page.locator('#box').hover(); await page.mouse.wheel(0, 90000); await page.waitForTimeout(350); expect(await has(page)).toBe('Tick 2'); expect((await seen(page)).top).toBeGreaterThan(1000); await page.mouse.wheel(0, -200000); await page.waitForTimeout(350); expect((await seen(page)).first).toBe(10000); expect(await has(page)).toBe('Tick 2');
+});
+test('who goes elsewhere while a row is on its way is not called back: a head, a place outside, nowhere', async ({ page }) => {
+  await start(page); await run(page, 'window.late = 120;');
+  for (const away of ['thead button', '#after', '']) { await tick(page, 9998).focus(); await page.keyboard.press('End'); if (away) await page.locator(away).first().focus(); else await run(page, 'root.activeElement.blur();'); const was = await has(page); await page.waitForTimeout(250); expect(await has(page), away).toBe(was); await to(page, 0); await page.waitForTimeout(200); }
+});
+test('rows on their way: a row that is off is passed when it is there, and one that went gives the focus to the next when that is there', async ({ page }) => {
+  await start(page, { acts: true }); await tick(page, 9998).focus(); await run(page, 'window.late = 120; window.off = [1];'); await page.keyboard.press('End'); await expect.poll(() => has(page)).toBe('Tick 2'); expect(await inView(page)).toBe(true);
+  await page.keyboard.press('Home'); await expect.poll(() => has(page)).toBe('Tick 10000'); await key(page, 'Tab', 'Acts of 10000'); await run(page, "window.list = window.list.slice(1); window.showRows(one('#huge'), 9999);"); await expect.poll(() => has(page)).toBe('Acts of 9999');
+});
+test('Shift and an arrow go past a row that is off', async ({ page }) => {
+  await start(page); await run(page, "window.off = [9997]; window.showRows(one('#huge'));"); await tick(page, 9999).focus(); await key(page, 'Shift+ArrowDown', 'Tick 9998'); await key(page, 'Shift+ArrowDown', 'Tick 9996'); await key(page, 'Shift+ArrowDown', 'Tick 9995'); expect((await picks(page)).values).toEqual([9999, 9998, 9996, 9995]);
+});
+for (const acts of [false, true]) test(`an app that writes all rows anew a moment later: one can scroll away, ${acts ? 'from a button' : 'from a tick'}`, async ({ page }) => {
+  await start(page, { acts: true }); await run(page, "window.quiet = true; one('#huge').addEventListener('partchange', ({ detail: d }) => { if (d.rows) setTimeout(() => { one('#rows').innerHTML = d.rows.map(at => { const tr = window.make(at); tr.dataset.at = at; return tr.outerHTML; }).join(''); }, 20); });");
+  const name = acts ? 'Acts of 9998' : 'Tick 9998'; await (acts ? page.getByRole('button', { name, exact: true }) : tick(page, 9998)).focus(); await page.keyboard.press('Shift'); await to(page, 60000); await page.waitForTimeout(150); expect((await seen(page)).top).toBe(60000); expect(await has(page)).toBe(name);
 });
 test('an app that writes all rows anew: the focus stays, and nothing moves', async ({ page }) => {
   await start(page); await run(page, 'window.anew = true;'); await tick(page, 9998).focus(); await to(page, 150000); expect(await has(page)).toBe('Tick 9998'); expect(await seen(page)).toMatchObject({ first: expect.any(Number), top: 150000 }); await key(page, 'ArrowDown', 'Tick 9997');

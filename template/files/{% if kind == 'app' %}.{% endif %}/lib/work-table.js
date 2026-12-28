@@ -23,6 +23,13 @@ let holder = null;
 /** Nothing in this root has the focus, and nothing outside of it. */
 export const nowhere = root => { const at = root.activeElement, out = document.activeElement; return (!at || at === document.body) && (root.nodeType === 9 || !out || out === document.body); };
 
+/** The focus goes back to what an app drew again. In a huge table that row can be out of view, and the rows stay where they are. */
+export function giveBack(el, control) {
+  const box = el.closest('[data-part="huge-table"]') && beside(el, '[data-part="table"]'), { scrollTop: top, scrollLeft: left } = box ?? {};
+  control.focus({ preventScroll: !!box });
+  if (box) { box.scrollTop = top; box.scrollLeft = left; }
+}
+
 /** One stop of the Tab key for all rows. Its row is gone: the row with the same value, for the app drew it again, or the one that has its place now. */
 function rove(el) {
   const w = worldOf(el), acts = actsOf(el), menu = menuOf(el), old = w.stop, same = old && !acts.includes(old) && acts.find(act => valueOf(act) === valueOf(old));
@@ -58,7 +65,7 @@ function show(el, root) {
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
   // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
   if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
-  if (lost && stop) return stop.focus();
+  if (lost && stop) return giveBack(el, stop);
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
 
