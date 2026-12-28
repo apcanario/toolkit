@@ -6,6 +6,8 @@
 - Backlog: a unit in the line of `number-field` (€, kg). `field-extras` has one for a typed number; the two do not stand in each other yet.
 - Backlog: a press on plus says nothing to a screen reader on a phone, for the focus is not in the number.
 - Backlog: `field-extras` in rcl, a find: when the input stands first in its line, as the weight does, the mark of the focus cuts through the first letter. The front check looks at the first field alone, which has its unit before it. `number-field` has its own answer in `desk.css`.
+- Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
+- Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
 - Backlog: `choice` sends nothing with a form. `radio` does.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 

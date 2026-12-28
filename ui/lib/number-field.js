@@ -1,7 +1,8 @@
 // Number field: a native number input in a `field`, with a button for less and one for more. The value is the browser's own, so it goes with the form, and min, max and step are judged as in any number input.
 // Here: the two buttons, Page Up and Page Down, a step for the keys that is larger than the smallest one (data-by), and a wheel that scrolls the page and not the number. Label, hint and error are those of field.js.
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/ . Home and End stay with the caret, for a person types here. The rule: parts/number-field.json.
-import { define, give, isControlled, isOff, named, partOf, redrawn, send, set } from './core.js';
+import { all, define, give, isControlled, isOff, named, partOf, redrawn, send, set } from './core.js';
+import { outside } from './entry.js';
 
 const PART = 'number-field', FAR = 10, KEYS = { ArrowUp: 1, ArrowDown: -1, PageUp: FAR, PageDown: -FAR };
 const canChange = input => !input.matches(':disabled') && !input.readOnly;
@@ -45,6 +46,9 @@ function go(el, presses, root) {
   drawn();
   (input.isConnected ? input : id && root.getElementById(id))?.dispatchEvent(new Event('change', { bubbles: true }));
 }
+// a fieldset that goes off or on says no event, and takes all that is in it along
+const MINE = `[data-part="${PART}"]`, watched = new WeakSet();
+const watch = set => { if (watched.has(set)) return; watched.add(set); new MutationObserver(() => all(set, MINE).forEach(tell)).observe(set, { attributeFilter: ['disabled'] }); };
 const partWith = e => { const el = partOf(e, PART); return el && e.target === named(el, 'input') ? el : null; };
 const buttonAt = (e, el) => el && e.target.closest('[data-el="less"], [data-el="more"]');
 
@@ -52,9 +56,12 @@ define(PART, {
   sync(el) {
     // the arrows do the same in the input, so the two are no stops of the Tab key
     for (const name of ['less', 'more']) { const button = named(el, name); if (button) give(button, 'tabindex', -1); }
+    for (let set = el.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) watch(set);
     tell(el);
   },
   on: {
+    // what is in the form, core.js brings in line itself
+    reset({ target }) { setTimeout(() => outside(target, MINE).forEach(tell)); },
     input(e) { const el = partWith(e); if (el) tell(el); },
     keydown(e, root) {
       const el = partWith(e), presses = KEYS[e.key];

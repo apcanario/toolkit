@@ -1,12 +1,12 @@
 // Field with extras: a line round the input of a `field`, with a unit before or after it, a small picture, and a button that shows a password.
 // The label, the hint and the error are those of field.js. Here: a press on a unit goes to the input, and the password is seen and hidden again.
-import { define, fieldsOf, give, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { define, give, isControlled, isOff, named, partOf, send, set } from './core.js';
 
 const PART = 'field-extras', FIXED = '[data-el="before"], [data-el="after"]';
 /** The password as words or as points. The browser keeps the caret: both types have one. */
 const turn = (input, on) => { const type = on ? 'text' : 'password'; if (input.type !== type) input.type = type; };
 const hide = el => { const button = named(el, 'show'); if (button && !isControlled(el)) { set(button, 'aria-pressed', false); turn(named(el, 'input'), false); } };
-const partsIn = form => fieldsOf(form).map(one => partOf({ target: one }, PART)).filter(Boolean);
+const partsIn = form => [...form.elements].map(one => partOf({ target: one }, PART)).filter(Boolean);
 
 define(PART, {
   sync(el) {

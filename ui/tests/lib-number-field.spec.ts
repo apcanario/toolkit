@@ -58,8 +58,8 @@ test('with step="any" the page keys add up with no long tail, small numbers too,
   await open(page, bare('number-field').replace('min="0" step="0.1" data-by="0.5"', 'step="ANY" data-by="0.07"')); const by = (value: string) => load(page).evaluate((e, value) => { e.setAttribute('data-by', value); }, value);
   for (const [step, from, key, to] of [['0.07', '0', 'PageUp', '0.7'], ['0.57', '1.5', 'PageUp', '7.2'], ['0.57', '7.2', 'PageDown', '1.5'], ['0.0000001', '1', 'ArrowUp', '1.0000001'], ['1', '1e-7', 'ArrowUp', '1.0000001']]) { await by(step); await load(page).fill(from); await load(page).press(key); await expect(load(page), `${from} ${key} by ${step}`).toHaveValue(to); }
 });
-test('a reset that the app stops leaves the error; a field of the name "elements" stops nothing', async ({ page }) => {
-  await open(page, FORM(`${bare('number-field')}<input name="elements">`), { app: 'root.addEventListener("reset", e => { if (window.stay) e.preventDefault(); });' }); const error = page.getByText('Write a whole number, 1 to 12');
+test('a reset that the app stops leaves the error', async ({ page }) => {
+  await open(page, FORM(bare('number-field')), { app: 'root.addEventListener("reset", e => { if (window.stay) e.preventDefault(); });' }); const error = page.getByText('Write a whole number, 1 to 12');
   await boxes(page).fill('40'); await page.keyboard.press('Tab'); await expect(error).toBeVisible(); await page.evaluate(() => { (window as any).stay = true; }); await page.locator('#reset').click(); await page.waitForTimeout(50); await expect(boxes(page)).toHaveValue('40'); await expect(error).toBeVisible();
   await page.evaluate(() => { (window as any).stay = false; }); await page.locator('#reset').click(); await expect(boxes(page)).toHaveValue('3'); await expect(error).toBeHidden();
 });

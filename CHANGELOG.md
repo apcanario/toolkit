@@ -7,7 +7,7 @@ AR-18.15 · 2026-12-28 · 02:02 to TIME
 - **The values of both go with the form as those of the browser's own fields do,** for they are such fields: a native number input, and a native checkbox with the role switch. A reset, a fieldset that is off and `required` work with no code of ours.
 - **A wheel over a number that has the focus** scrolls the page. In Chromium it changed the number, and nobody saw it.
 - **The part `form`** takes the error of a switch away too, when the app took its rule away.
-- **Repaired beside it, for all parts:** a field that stands outside its form (`form="..."`) loses its error when that form is reset, and a part hears that a fieldset round it goes off or on.
+- **Repaired beside it, for each field with an error:** one that stands outside its form (`form="..."`) loses its error when that form is reset, and a reset that the app stops keeps it.
 - **The front check** knows both parts. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/number-switch.html`. No version, no tag.
 
