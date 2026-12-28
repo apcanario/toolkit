@@ -551,7 +551,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.10: rows to tick, and one line to act on many
 - **Changed:** `pick-rows`, a frame round `work-table` with ticks; and `act-on-many`, the line that says how many and has the tools for all of them. Drawn in rcl alone.
 - **Decision:** what is ticked is a list of values and no state of the rows, so it stays over a sort and over pages. The line is there with nothing ticked. Lost: a bar that comes and moves the rows under the hand.
-- **Numbers:** 19 tests of the behaviour (`ui/tests/lib-pick-rows.spec.ts`), 64 planted faults in the library (`docs/plans/ar-18/faults-10.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 19 tests of the behaviour (`ui/tests/lib-pick-rows.spec.ts`), 65 planted faults in the library (`docs/plans/ar-18/faults-10.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** the red of the focus had 2.4:1 on the pale line of the dark mode, and 3:1 is the limit; the check of the look found it. When a row with a ticked box was hidden, the work table took the focus to its box before the ticks could give it on; a test found it. A class of the new line was already that of another part, and drew a second hairline: only the picture showed it.
 - **Picture:** `docs/plans/ar-18/phone-10.jpg`, `docs/plans/ar-18/ticks-10.jpg`
 
