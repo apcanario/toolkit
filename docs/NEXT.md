@@ -1,5 +1,16 @@
 # Next
 
+**Table in levels, and filter rules (2026-12-28, step AR-18.34):** the components `table-in-levels` and `filter-rules`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.34. The row "Search" is out of the menu of the armory site. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-34.jpg`, `desktop-34.jpg` and `themes-34.jpg`, and the merge.
+- Backlog: a sort in `table-in-levels` that sorts in each branch, and ticks where a parent is partly ticked.
+- Backlog: one button that opens all rows of `table-in-levels`, or closes them.
+- Backlog: a way back for a rule of `filter-rules` that was taken away.
+- Backlog: "between 10 and 20" is two rules, and a sentence in another order than thing, test, value has no form yet.
+- Backlog: when `select` and `field` come into the base (AR-21.4), the fields of `filter-rules` can take their drawing from there.
+- Backlog, a find: `node_modules` is in git since AR-21.2 (commit ebb1e9f6), as a link that points to itself. `npm ci` replaces it, and then git calls it deleted; before `npm ci` no script finds a package. `.gitignore` has `node_modules/`, which does not hold for a link. Not changed here.
+- Backlog, a find: a sign or words with `opacity: 0` that take room count as seen for the state "failed" of a row in the front check, for the row gets higher.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the first eight (2026-12-28, step AR-21.2):** one markup and a default drawing for `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`, in rcl, esc, portfolio and grv. How it works, and how a slice writes for it: `ui/lib/README.md`, "The base". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-2.jpg` and `desktop-2.jpg`, and the merge.
 - Next: AR-21.3, the 12 that open over the page.
@@ -10,7 +21,6 @@
 
 **The menu and the search of the armory site (2026-12-28, step AM-6):** open and close, one grid of lines, a field for the search. How it is made: `ui/docs/README.md`, "The grid". No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-6/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
-- Backlog: the menu still has the row "Search", so that the words are as they were. It goes to the field now. With the field always there it can go out.
 - Backlog: the controls inside "Make your kit" (`ui/make/maker.css`) have their round corners of 3 px still; the frame round them has none.
 - Backlog: the search counts each page that has the word anywhere, so a short word has a large number ("tab": 113), with "Tabs" first. The best six are right.
 - Not seen: a real phone with its keyboard open, a real Safari and Firefox, a screen reader. WebKit runs the new tests in the nightly run.

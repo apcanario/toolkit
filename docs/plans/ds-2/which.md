@@ -80,6 +80,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | takes one thing that stands under others: a street in a town in a country | pick-in-levels |
 | goes to another product of the same firm | product-menu |
 | looks for a thing in folders that are in folders | tree |
+| asks what a sum is made of, and compares across | table-in-levels |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
@@ -100,6 +101,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | compares numbers in columns | table |
 | works with some hundred records: sorts them, and does something with one | work-table |
 | looks for records in a table, and sees which filters are on | table-bar |
+| builds a filter from rules, with "and" and "or" | filter-rules |
 | reads all that is known of one record | record-facts |
 | does the same thing with many records at once | pick-rows |
 | has ticked some things, and wants to do something with all of them | act-on-many |
@@ -248,6 +250,7 @@ Ask the question. The first answer is the part at the left.
 | pick-rows, tick-row | Does a tap do its work at once? | pick-rows: no, it is collected first | tick-row: yes |
 | pick-rows, multiselect | Is it records, with facts to compare? | pick-rows | multiselect: words, in one field of a form |
 | act-on-many, toolbar | Is it for what is ticked? | act-on-many: it says how many, and waits for the first tick | toolbar: for the page, and always there |
+| filter-rules, table-bar | Does the question need an "or"? | filter-rules: each group is one way to be in the list | table-bar: all that is on is true together |
 | table-bar, search | Is there a table under it, with filters or tools? | table-bar: it has the search in it | search: a list, and words are enough |
 | table-bar, toolbar | Is there a search, or are there filters that are on? | table-bar: the tools stand in it | toolbar: tools and no more |
 | table-bar, filter-rail | Does a person see which filters are on, or pick them? | table-bar: each that is on, with a cross; a box or a panel has the choice | filter-rail: all of them stay in view beside the list |
@@ -288,6 +291,8 @@ Ask the question. The first answer is the part at the left.
 | small-question, dialog | Is one sentence enough to know what is lost? | small-question: a click beside it is a no, and the page stays in use | dialog: the page waits, with room for all that goes |
 | small-question, danger | Is it one thing of many, with its button in a line? | small-question | danger: it stands in the page, and nothing opens |
 | small-question, popover | Is it a yes or a no? | small-question | popover: settings, or anything else |
+| table-in-levels, tree | Are there columns? | table-in-levels: numbers stand under numbers | tree: names, and one is chosen |
+| table-in-levels, open-rows | Has what opens the same columns? | table-in-levels: they are rows as the others | open-rows: words, facts, a button |
 | open-rows, disclosure | Does the heading have columns? | open-rows: a row of a table | disclosure: one line of words |
 | open-rows, side-panel | Does a person look at more than one at once? | open-rows: each under its own row | side-panel: one at a time, and the table does not move |
 | open-rows, tree | Is what is below of another form than the row? | open-rows: words, facts, a button | tree: names, as many levels as there are |

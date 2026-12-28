@@ -51,6 +51,8 @@ import './upload.js';
 import './page-head.js';
 import './form-steps.js';
 import './tree.js';
+import './table-in-levels.js';
+import './filter-rules.js';
 import './two-panes.js';
 import './small-question.js';
 import './open-rows.js';

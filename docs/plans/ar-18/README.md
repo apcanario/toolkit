@@ -1567,3 +1567,48 @@ cd ui && npx playwright test front-check -g desk                # planted faults
 node docs/plans/ar-18/faults-16.mjs                             # 44 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
+
+# AR-18.34: table in levels, and filter rules
+
+To press: `levels-rules.html`, one file (`build-34.py`). The costs and the invoices of a bakery, with a switch for the four themes that the base draws. The address picks: `levels-rules.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=flour,vans&rules=none&late=fault` (what each does: the head of `build-34.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: closed, open, on its way, not come, the rules, no rule, and from right to left, light and dark. `pictures-34.mjs` stops when other rows or invoices are in view than it should be, and when a letter is under 14 px | `phone-34.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-34.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-34.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Treegrid of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/) | The role, `aria-expanded` on the row that opens and on no other, the arrows through rows and cells, Home, End, Page Down, Ctrl with Home and End, and Tab to the buttons in the row |
+| `docs/plans/ar-17/README.md`, "Rows in levels" | The states: closed, open, nothing in it, on its way at one level. The table must have a name |
+
+No page was read for the rules: the source is the line of the short list, "with and and or".
+
+## Decided
+
+- **The rows have the focus first, and Right goes into the cells.** One hears a row whole, and can still go cell by cell. Lost: cells alone, where a row is four presses.
+- **Left on a closed row goes to the row above it,** as in `tree`. In the pattern of the W3C it does nothing there.
+- **The rows stand one after the other with `aria-level`,** in one native table, so the columns of all levels are the same ones. Lost: a table in a cell, whose columns do not meet.
+- **A promise says how the late rows are,** as in `pick-in-levels`. When they did not come the row is closed again, so the way to try again is the one that a person knows.
+- **"and" in a group, "or" between groups.** So each filter has one meaning, and the sentence has a comma before "or". The price: "A or B, and C" is two groups with C in both.
+- **A new rule is a copy of a template of the app.** The library makes no field and writes no word. For each thing one can ask about there is a template with its tests and its field.
+- **A saved filter is read as a sentence:** `say(el)` gives it, for the name of a view that somebody saves.
+- **A rule with no value does not count,** and is not in the sentence. So the list does not get empty while one types.
+- **The sentence changes 600 ms after the last letter,** or when one leaves the field. Letter by letter a screen reader would never end.
+
+## Left out, with its reason
+
+- A sort, and ticks in levels: each is work of its own, and in the backlog (`docs/NEXT.md`).
+- Moving a row or a rule by hand: no case asks for it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-table-in-levels lib-filter-rules
+cd ui && npx playwright test front-check -g "desk"
+node docs/plans/ar-18/faults-34.mjs                             # 37 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
