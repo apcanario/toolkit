@@ -390,9 +390,9 @@ test('the menu on a phone: a key opens it, the section of the page is open and t
   await head('Themes').click(); await expect(menu.getByRole('link', { name: 'Take a theme' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden(); await expect(opener).toBeFocused();
-  // the search of the menu is that of the bar
-  await opener.click(); await menu.getByRole('link', { name: 'Search' }).click();
-  await expect(menu).toBeHidden(); await expect(page.locator('#query')).toBeFocused();
+  // the search is the field in the bar, and no row of the menu
+  await opener.click(); await expect(menu.getByRole('link', { name: 'Changelog' })).toBeVisible(); await expect(menu.getByRole('link', { name: 'Search' })).toHaveCount(0);
+  await page.keyboard.press('Escape'); await expect(page.locator('#query')).toBeVisible();
 });
 test('the menu at the side: the same one, its sections open and close, and the page of a long list is in sight', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(`${SITE}parts/touch-pad.html`);
@@ -418,7 +418,7 @@ for (const path of ['index', 'make-your-kit', 'install', 'parts/tabs', 'parts/re
 });
 test('each page is reached from the home in three taps at 390 px, and the name leads home from each', async ({ page }) => {
   await page.goto(SITE);
-  const ways = await page.locator('.side').evaluate(side => [...side.querySelectorAll('a[href]:not([data-opens])')].map(a => ({ to: a.getAttribute('href')!, taps: a.closest('[data-el="body"]') ? 3 : 2 })));
+  const ways = await page.locator('.side').evaluate(side => [...side.querySelectorAll('a[href]')].map(a => ({ to: a.getAttribute('href')!, taps: a.closest('[data-el="body"]') ? 3 : 2 })));
   const all = readdirSync(OUT).filter(f => f.endsWith('.html')).concat(readdirSync(join(OUT, 'parts')).filter(f => f.endsWith('.html')).map(f => `parts/${f}`)).filter(f => f !== 'index.html');
   expect(all.filter(f => !ways.some(w => w.to === f && w.taps <= 3))).toEqual([]);
   // one of each kind, by hand
@@ -657,7 +657,7 @@ test.describe('with no script', () => {
     // the button of the menu works with no script: the browser opens it, with all sections open
     await page.getByRole('button', { name: 'Menu' }).click();
     await expect(page.locator('.side').getByRole('link', { name: 'Handpan' })).toBeVisible();
-    await page.locator('.side [data-opens]').click();
+    await page.locator('.side').getByRole('link', { name: 'Choose a component' }).click();
     await expect(page).toHaveURL(/which\.html$/);
     // the field of the search goes there too
     await page.locator('#query').fill('tabs'); await page.locator('#query').press('Enter'); await expect(page).toHaveURL(/which\.html\??$/);

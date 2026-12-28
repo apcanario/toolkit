@@ -656,9 +656,9 @@ def menu(lib: Library, path: str, blocks: list) -> str:
     places = f"places-{path.split('/')[-1][:-5]}"
     marks = f'<ul id="{places}">' + "".join(f'<li><a href="#{i}">{escape(name)}</a></li>' for i, name in own) + "</ul>" if own else ""
 
-    def entry(to, name, after="", more=""):
-        here = (' aria-current="page"' + (f' aria-expanded="true" aria-controls="{places}"' if marks else "")) if to == path and not more else ""
-        return f'<li data-el="entry"><a data-el="link" href="{to if re.match("https:", to) else up + to}"{here}{more}>{escape(name)}</a>{after}{marks if here else ""}</li>'
+    def entry(to, name, after=""):
+        here = (' aria-current="page"' + (f' aria-expanded="true" aria-controls="{places}"' if marks else "")) if to == path else ""
+        return f'<li data-el="entry"><a data-el="link" href="{to if re.match("https:", to) else up + to}"{here}>{escape(name)}</a>{after}{marks if here else ""}</li>'
 
     def section(name, pages):
         inside = f'<ul data-el="list">{"".join(entry(to, word(to)) for to in pages if has(to))}</ul>'
@@ -668,7 +668,7 @@ def menu(lib: Library, path: str, blocks: list) -> str:
         return f'<li data-el="group"><button type="button" data-el="head" aria-expanded="{str(is_open).lower()}" aria-controls="of-{slug(name)}">{name}</button><div data-el="body" id="of-{slug(name)}">{inside}</div></li>'
 
     placed = {to for pages in MENU.values() for to in pages} | {"build-with-ai.html"}
-    last = [entry("build-with-ai.html", "Build with AI"), *(entry(f"{n}.html", word(f"{n}.html")) for n in lib.pages if f"{n}.html" not in placed), entry("changes.html", "Changelog"), entry("which.html", "Search", more=' data-opens="find"'), entry(REPO, "GitHub")]
+    last = [entry("build-with-ai.html", "Build with AI"), *(entry(f"{n}.html", word(f"{n}.html")) for n in lib.pages if f"{n}.html" not in placed), entry("changes.html", "Changelog"), entry(REPO, "GitHub")]
     # it comes as a popover, so its button works with no script too. On a wide screen site.css shows it at the side at once, and the library makes it a part of the page
     wide = 1280 if path == KIT else 1000
     return (f'<nav class="side" id="menu-of-site" data-part="side-nav" data-el="side-nav" data-side="(min-width: {wide}px)" popover aria-label="Menu"><button type="button" data-el="close">Close</button>'

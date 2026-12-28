@@ -4,6 +4,8 @@ What is new for a person who uses the library, the newest version first. The for
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
 ### Added
 
 - **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
@@ -17,11 +19,17 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
-- **The site is one grid:** the menu is a field of its own at the left edge, and each component and each group in it opens and closes with a press, and stays so on the next page. The search is a field at the top of each page: it finds from the first letter, and "/" goes to it.
+- **The site is one grid:** the menu is a field of its own at the left edge, and each component and each group in it opens and closes with a press, and stays so on the next page. The search is a field at the top of each page: it finds from the first letter, and "/" goes to it. The row "Search" in the menu is gone.
 
 ### Fixed
 
 - **`message-to-close` and `app-message`:** when other words come into a message while it tries again, its button is free at once, and does not wait for the old answer.
+- **`date-range`:** when a person opens the calendar again at once, the focus is on the day that they picked last. When it closes, the focus stays where the person puts it.
+- **The picture of `toast` in `academy`** stays in its box when the box is high.
+
+### Breaks
+
+- Nothing breaks since 0.4.0. To update: `python3 take.py --tag ui-v0.5.0 --into lib`.
 
 ## [0.4.0] - 2026-12-28
 
