@@ -1,0 +1,5 @@
+/* values */
+:root { --a-ground: var(--ground); --a-ink: var(--ink); --a-quiet: var(--quiet); --a-line: var(--ink); --a-accent: var(--orange); --a-on-accent: var(--on-orange); --a-focus: var(--ink); --a-font: var(--sans); --a-font-data: var(--mono); --a-size: 17px; --a-size-head: 28px; --a-weight-strong: 700; --a-weight-head: 900; --a-hair: var(--row-rule); --a-control-line: var(--band-rule); }
+/* drawing: the wide letters of a title, the band under the head */
+[data-part="work-table"] caption { font-stretch: 125%; text-transform: uppercase; border-block-end: var(--band-rule) solid var(--ink); }
+[data-part="work-table"] thead :is(th, td) { border-block-end-width: var(--band-rule); }

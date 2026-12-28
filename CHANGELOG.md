@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — AR-21: the plan of the base (no version)
+AR-21 · 2026-12-28 · 16:09 to 16:19 UTC · 10 min
+- **One markup for each component, in each theme:** the plan is `docs/plans/ar-21/README.md`. The four themes rcl, esc, portfolio and grv have the same tree of names in all 74 components that they share; only classes, ornaments and in five the order differ. The 63 that rcl draws alone need no class.
+- **A trial with three components** (button, work-table, dial) in those four themes, light and dark, at three widths: one HTML, 201 checks, 0 red. esc, portfolio and grv needed two or three rules of their own.
+- **A page made with armory 0.4.0** keeps each pixel with the base beside it, in the four themes; tried with button, dial, slider and tabs.
+- Nothing in `ui/` changed.
+
 ## 2026-12-28 — AR-18.30: error page, and used space (no version)
 AR-18.30 · 2026-12-28 · 12:26 to 15:33 UTC · 187 min
 - **`error-page`:** what stands in the place of a page that does not open: not found, no right to see it, or a fault. It says what happened and the way on. A button tries again on the spot, and says when that was in vain. The app can bring the focus to its title.

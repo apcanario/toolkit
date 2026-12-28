@@ -1,0 +1,11 @@
+/* values */
+:root { --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--fg); --a-line: var(--line); --a-soft: var(--soft); --a-accent: var(--red); --a-on-accent: #101014; --a-control: none; --a-focus: var(--red); --a-font: var(--sans); --a-font-control: var(--mono); --a-font-data: var(--mono); --a-size-head: var(--t-row); --a-weight-strong: 400; --a-track-control: .08em; --a-case-control: uppercase; }
+/* drawing: the main button is the full ink; the table has no box, a full hairline closes it; a dial is a globe of points */
+[data-part="button"] { font-size: var(--t-mono); }
+[data-part="button"][data-kind="main"] { --fill: var(--fg); --on-fill: var(--bg); border-color: var(--fg); }
+[data-part="work-table"] [data-part="table"] { border-width: 0 0 var(--hair); border-color: var(--fg); }
+[data-part="work-table"] thead :is(th, td) { border-block: var(--hair) solid var(--fg); }
+[data-part="work-table"] thead button { letter-spacing: normal; text-transform: none; }
+[data-part="work-table"] :is([data-el="foot"], [data-part="menu"]) button { font: var(--w-text) var(--t-text) / 1.2 var(--sans); letter-spacing: normal; text-transform: none; }
+[data-part="dial"] > [data-el="surface"]::before { background: radial-gradient(circle, var(--fg) 1px, transparent 1.6px) 50% / 9px 9px; mask: conic-gradient(from 225deg, #000 calc(270deg * var(--at, 0)), #0004 0); }
+[data-part="dial"] > [data-el="surface"]::after { inset: 0; border-color: var(--fg); background: linear-gradient(var(--red) 0 0) 50% 0 / 2px 50% no-repeat; }

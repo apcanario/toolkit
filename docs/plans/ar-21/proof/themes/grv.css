@@ -1,0 +1,5 @@
+/* values. A table is a window: dark in both modes */
+:root { --a-ground: var(--body); --a-over: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: var(--key); --a-accent: var(--orange); --a-on-accent: #2b2a27; --a-picked: var(--teal); --a-on-picked: #2b2a27; --a-focus: var(--ink); --a-font: var(--sans); --a-hit: 48px; --a-size: 15px; --a-size-head: 19px; --a-weight-strong: 600; --a-corner: var(--r); }
+[data-part="work-table"] [data-part="table"] { --a-over: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-line: var(--wline); --row: var(--win); color: var(--wtx); }
+/* drawing: the dial is a flat cap */
+[data-part="dial"] > [data-el="surface"]::after { border: 0; background: linear-gradient(var(--orange) 0 0) 50% 6px / 6px 24% no-repeat, var(--cap); }

@@ -1,5 +1,10 @@
 # Next
 
+**The plan of the base (2026-12-28, step AR-21):** one markup for each component, and a theme that is one folder: `docs/plans/ar-21/README.md`, with a trial to run in `proof/`. No version.
+- **Waits for the planner:** a word on the plan. The build (AR-21.2 to AR-21.8, section 4) does not begin before it.
+- After it, a row of its own: the 74 components that the themes share.
+- Not tried yet: a `draw.js` that comes with the one line of the theme, the dense size by names, ten themes from values alone, WebKit.
+
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-30.jpg` and `desktop-30.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost `error-page`; both are "in progress" now.
