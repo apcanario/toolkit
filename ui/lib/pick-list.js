@@ -74,7 +74,8 @@ export function openList(el) {
   if (isOpen(box)) return true;
   ask(el);
   filter(el);
-  if (!show(box, input)) return false;
+  // with tags in the field the list hangs on all of it, and not on the piece that is left for the letters
+  if (!show(box, named(el, 'tag-field') ?? input)) return false;
   // it stays at the side that it took, also when it gets lower while a person types
   if (box.dataset.hangs === 'over' && !box.hasAttribute('data-side')) { w.side = true; set(box, 'data-side', 'over'); }
   const picked = pickedOf(el);

@@ -1,5 +1,14 @@
 # Next
 
+**Choice in a form, and tags in a field (2026-12-28, step AR-18.16):** `choice` sends its value, in all looks; the part `tag-field` is drawn in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.16. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-16.jpg` and `desktop-16.jpg`, and the merge.
+- Backlog: "+3" for the rest of the tags. A field with twenty of them fills half a phone.
+- Backlog: a `choice` that must have an answer (`required`) with its own error. `radio` has it.
+- Backlog: the entries of `choice` and `multiselect` stand after those of the other fields in what a form sends, for the browser can only add at the end. The order among one name is right.
+- Backlog: a `combobox` outside its form (`form="..."`) keeps the words that it had when that form is reset. `multiselect` has its repair since this step.
+- Backlog: the eight lines that send one entry for each value stand in `choice.js` and in `multiselect.js`. One file for both would bring every app with a `choice` a second file.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Number, and switch in a form (2026-12-28, step AR-18.15):** the parts `number-field` and `switch-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.15. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-15.jpg` and `desktop-15.jpg`, and the merge.
 - **The rules (a) to (g) of AR-18** and a line for AR-18.15 are named by the row, and stand in no file of this repo. The two lines "Number with minus and plus" and "Switch" of `docs/plans/ar-17/README.md` and the rules in `plan.md` there were followed.
@@ -8,7 +17,6 @@
 - Backlog: `field-extras` in rcl, a find: when the input stands first in its line, as the weight does, the mark of the focus cuts through the first letter. The front check looks at the first field alone, which has its unit before it. `number-field` has its own answer in `desk.css`.
 - Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
 - Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
-- Backlog: `choice` sends nothing with a form. `radio` does.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.

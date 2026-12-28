@@ -21,6 +21,9 @@ What is new for a person who uses the library, the newest version first. The for
 - **`field-extras`,** a field with a unit beside what one types, or a button that shows the password. `rcl` draws it; the other looks do not yet.
 - **`number-field`,** a number that a person types, or changes with minus and plus. It stays between its least and its most, and goes with the form like any number input. `rcl` draws it; the other looks do not yet.
 - **`switch-field`,** a setting in a form that is on or off, and is saved with the rest. For one that acts at once there is `switch`. `rcl` draws it; the other looks do not yet.
+- **`tag-field`,** the things that a person picked as tags in the field itself, each with a cross. All of it works by key. `rcl` draws it; the other looks do not yet.
+- **`choice` goes out with a form** when it holds a hidden textarea with a name. This works in all looks. A choice without one sends nothing, as before.
+- Repaired: a `combobox` in a shadow root no longer throws an error when its form is reset.
 - **`work-table`,** `table` for up to 500 rows that a person works with. It says when the rows are on their way, did not come, or are none. One menu serves all rows, a second column can stay at its side, and one button shows long words whole. `rcl` draws it; the other looks do not yet.
 - **`table-bar`,** what stands over a table: the search, the tools, how many rows there are, and each filter that is on with a cross. One button takes them all away, and your app hears it one time. It has a place for the actions of ticked rows, so nothing moves when they come. `rcl` draws it; the other looks do not yet.
 - **`record-facts`,** all that is known of one customer or one order, in as many columns as have room. What is not there says so in words. `rcl` draws it; the other looks do not yet.

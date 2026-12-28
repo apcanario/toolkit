@@ -23,7 +23,6 @@ What stands between this version and version 1.
 
 ## Parts
 
-- `choice` with a value that goes out with a form. For a switch that does: `switch-field`.
 - `slider` with two thumbs, for a range from this to that.
 - `meter` that lies flat, and with a mark for "too loud".
 - One heading for "Answer" in `questions`: in a list of buttons each of them sounds the same.

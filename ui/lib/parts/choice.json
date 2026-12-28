@@ -2,12 +2,14 @@
   "part": "choice",
   "group": "inputs",
   "elements": {"choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items", "item": "a button, 2 or more; its value is `value`, data-value, id or its words"},
+  "takes": {"data-el=\"value\"": "optional: a textarea in the part, with a name and with hidden: what is chosen then goes out with the form. One value on each line, the same as the state at the start; when it is empty the library writes the state into it. A value has no line break. With no name, or with none of it, the part sends nothing"},
   "states": {"rest": "", "hover": "item:hover", "focus": "item:focus-visible", "pressed": "item:active", "chosen": "item[aria-checked=\"true\"], with data-many item[aria-pressed=\"true\"]", "disabled": "item:disabled, item[aria-disabled=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "order": {"item": "left to right: low before high. What does not fit goes on in the next line"},
-  "events": {"partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app"},
+  "events": {"partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app", "change": "native, at the textarea, when the value is there: after a tap or a key", "formdata": "native, at the form: the library puts one entry for each value in the place of the lines, so get(name) gives the one of many, and getAll(name) all of them. With nothing chosen there is no entry, as with native radios and checkboxes"},
+  "rule": "the value and the state say the same. After a reset, or when the app wrote the value and called sync(el), the items follow the value; when the app wrote the state, the value follows the items. A value that no item has is taken away; while there are no items at all it waits for them, and is sent. An item that is off and chosen is sent, for one sees it chosen; a part that sends nothing has `disabled` on the textarea, or on the fieldset round it",
   "keys": {"arrows": "the next item, round the end; they pass over an item that is off. One of many: the item is chosen too", "Home, End": "the first and the last item", "Tab": "one stop for one of many; each item for many"},
-  "sets": ["role radiogroup or group", "role radio on the items", "aria-checked or aria-pressed", "tabindex on the items, one of many only"],
-  "controlled": "the app writes the roles, aria-checked or aria-pressed, and tabindex; the library sends partchange and moves the focus",
+  "sets": ["role radiogroup or group", "role radio on the items", "aria-checked or aria-pressed", "tabindex on the items, one of many only", "the value, and autocomplete=\"off\" on the textarea"],
+  "controlled": "the app writes the roles, aria-checked or aria-pressed, tabindex and the value; the library sends partchange, moves the focus, and puts one entry for each value into the form",
   "front_draws": ["each state above in each mode; chosen differs in more than its colour", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
   "library_never": ["moves or makes a thumb: a front end draws it from aria-checked", "tells a segmented look from chips: that is the front end's class"]
 }

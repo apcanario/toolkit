@@ -5,7 +5,7 @@
     { "say": "a person picks one of a few answers in a form, and each needs some words", "seen": "WAI-ARIA pattern radio" }
   ],
   "not_when": [
-    { "say": "the values are short, stand beside each other and act at once", "instead": "choice", "why": "it is the same group with less place, and it acts now; radios are sent with a form" },
+    { "say": "the values are short, stand beside each other and act at once", "instead": "choice", "why": "it is the same group with less place, and a tap acts now; radios have room for words, and `required`" },
     { "say": "there are more than about seven, or the list grows", "instead": "select", "why": "a long column of circles pushes the rest of the form away" },
     { "say": "more than one can be on", "instead": "checkbox", "why": "a radio that is on goes off only when another one goes on" },
     { "say": "it is one thing that is on or off", "instead": "checkbox", "why": "two radios with yes and no are one box" }
