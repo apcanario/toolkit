@@ -478,6 +478,7 @@ What the table of AR-17 has from Carbon, Material and React Spectrum (one settin
 ## Decided
 
 - **The library presses the button of the thing, and hangs its menu at the point.** So it is the same menu in all four ways, with its name, its state and its app. Lost: a menu with a name in an attribute of each thing, which can be another one than that of the button, or one that no button opens.
+- **When the app draws the things again, an open menu stays with the button of the same value,** and closes when there is none. Before it went to the first button, so a choice was for the wrong thing.
 - **With no button in the thing nothing opens,** and the browser shows its own menu. A way that nobody sees must not be the only one.
 - **The browser keeps its menu** on a link, in a field, on words that are marked, and with Shift. Lost: one rule with no exception; a person then cannot open a link in a new window, or paste.
 - **The thing whose menu is open keeps its ground,** and its button is on the full tone: at the mouse the menu does not touch the button, and one must see what it is for.

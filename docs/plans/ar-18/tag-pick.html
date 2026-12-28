@@ -689,6 +689,7 @@ const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and t
 const hung = new WeakMap(); // box -> what ends its hold
 const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
 const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
 const open = []; // the boxes that are open, the last one on top: { box, close }
 
 /** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
@@ -754,7 +755,7 @@ function place(box, at, anew = true) {
 /** The button that opened a box, or what it was opened at. */
 const usedBy = box => pressed.get(box) ?? used.get(box);
 const press = (box, button) => { used.set(box, button); pressed.set(box, button); };
-/** The button that the app drew in the place of one that is gone: with the same id or the same value. One alone with no value is the one too. */
+/** The button that the app drew in the place of one that is gone: with the same id or the same value. */
 function drawn(old, all) {
   const value = old.getAttribute('value'), same = all.filter(button => value !== null ? button.getAttribute('value') === value : !button.hasAttribute('value'));
   return (old.id && all.find(button => button.id === old.id)) || (same.length === 1 ? same[0] : null);
@@ -776,10 +777,10 @@ function hang(box, at, close = () => hide(box)) {
     // the app drew the button again: the box is of the new one. When that one is not there, the box is of nothing
     const old = pressed.get(box);
     if (old && !old.isConnected) {
-      const now = drawn(old, openersOf(box, home)), held = used.get(box);
+      const all = openersOf(box, home), now = alone.has(box) && all.length === 1 ? all[0] : drawn(old, all), held = used.get(box);
       if (!now) return close();
       pressed.set(box, now);
-      if (held.nodeType === 1 && !held.isConnected) used.set(box, now);
+      if (!held || held.nodeType === 1 && !held.isConnected) used.set(box, now);
       if (isEl && !at.isConnected) at = now;
       tell(box, home, true);
     }
@@ -830,7 +831,15 @@ function hide(box) {
   back(box);
 }
 const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
-function hold(box, root) { const at = openerOf(box, root); if (at) hang(box, at); }
+function hold(box, root) {
+  const all = openersOf(box, root);
+  // the app opened it in code: a button of an earlier time that is gone says nothing
+  if (pressed.get(box)?.isConnected === false) pressed.delete(box);
+  const at = openerOf(box, root);
+  if (!pressed.has(box) && all.includes(at)) pressed.set(box, at);
+  if (all.length === 1) alone.add(box); else alone.delete(box);
+  if (at) hang(box, at);
+}
 /** The focus goes back to the button, unless a person took it to another place. */
 function back(box) {
   const root = box.getRootNode(), at = root.activeElement, opener = openerOf(box, root);
