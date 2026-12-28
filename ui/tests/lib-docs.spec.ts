@@ -404,6 +404,17 @@ test('the menu at the side: the same one, its sections open and close, and the p
   await page.setViewportSize({ width: 800, height: 900 }); await expect(menu).toBeHidden(); await expect(page.locator('.opener')).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 900 }); await expect(menu).toBeVisible();
 });
+for (const path of ['index', 'make-your-kit', 'install', 'parts/tabs', 'parts/reader', 'parts/gallery', 'which']) test(`the menu lives on each kind of page: ${path}`, async ({ page }) => {
+  // each kind has a script of its own
+  await page.goto(`${SITE}${path}.html`);
+  const menu = page.locator('.side'), opener = page.locator('.opener'), head = menu.getByRole('button', { name: 'Get started' }), link = menu.getByRole('link', { name: 'First component' });
+  await opener.click(); await expect(opener).toHaveAttribute('aria-expanded', 'true');
+  if (await head.getAttribute('aria-expanded') === 'false') await head.click();
+  await expect(link).toBeVisible(); await head.click(); await expect(link).toBeHidden();
+  await menu.getByRole('button', { name: 'Close' }).click(); await expect(menu).toBeHidden(); await expect(opener).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 900 }); await expect(menu).toBeVisible(); await expect(menu).not.toHaveAttribute('popover');
+  await head.click(); await expect(link).toBeVisible();
+});
 test('each page is reached from the home in three taps at 390 px, and the name leads home from each', async ({ page }) => {
   await page.goto(SITE);
   const ways = await page.locator('.side').evaluate(side => [...side.querySelectorAll('a[href]:not([data-opens])')].map(a => ({ to: a.getAttribute('href')!, taps: a.closest('[data-el="body"]') ? 3 : 2 })));

@@ -209,10 +209,10 @@ class Site(unittest.TestCase):
 
     def test_the_words_part_and_look(self):
         words = check.other_words
-        for line in ("A look draws it", "in this look.", "Parts that no kit has", "the part, and `x`", "for one look only", "a part of its own", "The look: rcl"):
+        for line in ("A look draws it", "in this look.", "Parts that no kit has", "the part, and `x`", "for one look only", "a part of its own", "The look: rcl", "the looks here"):
             self.assertTrue(words(line), line)
             self.assertFalse(words(check.changed(line)), line)
-        for line in ("a part of the page", "a person looks for one", "look at e.target", "draw(part) in it", "parts/tabs.json", "data-part", 'phase: "look"', "how it looks", "it looks like a fault"):
+        for line in ("a part of the page", "a person looks for one", "look at e.target", "draw(part) in it", "parts/tabs.json", "data-part", 'phase: "look"', "how it looks", "it looks like a fault", "part 15 of a plan", "painted again in part", "they take part in it", "this looks odd", "the text looks grey", '"look here"'):
             self.assertEqual((words(line), check.changed(line)), ((), line))
 
     def test_each_planted_fault_is_found(self):

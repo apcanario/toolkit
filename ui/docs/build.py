@@ -363,7 +363,8 @@ def switch_bar(lib: Library, part: Part | None = None) -> str:
     # a part with some forms: this one copies the form that is on the screen
     good = next((e for e in part.examples if e["good"]), None) if part and len(part.played) > 1 else None
     copy = f'<button type="button" data-part="button" class="copy form" data-of="{good["markup"]}">Copy a whole page</button>' if good else ""
-    return f'<div id="bar">{lib.kit.switches(lib.board).replace(' aria-label="Look"', ' aria-label="Theme"', 1)}</div><div class="look-foot">{copy}<p id="look-line"></p><button type="button" id="all-looks" aria-expanded="false" aria-controls="themes">All {len(lib.board.looks)} themes</button></div>'
+    bar = lib.kit.switches(lib.board).replace('aria-label="Look"', 'aria-label="Theme"', 1)
+    return f'<div id="bar">{bar}</div><div class="look-foot">{copy}<p id="look-line"></p><button type="button" id="all-looks" aria-expanded="false" aria-controls="themes">All {len(lib.board.looks)} themes</button></div>'
 
 
 def stage(lib: Library, part: Part, first, up: str = "../", name: str = "Live") -> str:
@@ -618,7 +619,7 @@ def menu(lib: Library, path: str, blocks: list) -> str:
     word = lambda to: MENU_SAYS.get(to) or BY_HAND.get(to[:-5], pretty(to[:-5]))
     has = lambda to: to != KIT or lib.kits
     own = [(i, name) for i, name in heads(blocks)] if path.startswith("parts/") or path[:-5] in lib.pages else []
-    marks = f"<ul>{''.join(f'<li><a href="#{i}">{escape(name)}</a></li>' for i, name in own)}</ul>" if own else ""
+    marks = "<ul>" + "".join(f'<li><a href="#{i}">{escape(name)}</a></li>' for i, name in own) + "</ul>" if own else ""
 
     def entry(to, name, after="", more=""):
         here = ' aria-current="page"' if to == path and not more else ""
@@ -798,7 +799,7 @@ def kit_page(lib: Library, out: Path, taken: dict | None) -> list:
     """The page of ui/make/, with its files. taken: what the lock of a kit says of a version ({repo, tag}); then the product has cleaned the looks already."""
     make = script_module(lib.ui / "make" / "build.py", "docs_make")
     told = make.data(make.Drawn(lib.commit or "0" * 40, lib.ui, clean=bool(taken)), **(taken or {}))
-    app = make.in_site(out, told, lib.kit, (*(lib.lib / f"{n}.js" for n in FRAME), HERE / "page.js"), lib.kit.small)
+    app = make.in_site(out, told, lib.kit, (HERE / "page.js",), lib.kit.small, tuple(lib.lib / f"{n}.js" for n in FRAME))
     return [Live(app, [H(1, "Make your kit"), P("On this page a person starts from one of the themes, changes its colours, corners, lines, spaces, typeface and effects, sees the components change by day and by night, and downloads a kit: the components with their lock, the theme, a page that opens, and a DESIGN.md. It needs a browser: here is what an agent can do without one.", "is"),
                        List([["Take components and a theme with ", Code("ui/take.py"), ": see ", Link("Install", "install.html"), "."], ["Draw a theme: see ", Link("Make a theme", "make-a-look.html"), "."],
                              ["Send a person to a kit: the address of the page holds it, as in ", Code("make-your-kit.html#look=ram&main=1f6feb&corner=12&shadow=hard"), "."]])])]

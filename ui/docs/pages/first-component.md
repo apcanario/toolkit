@@ -7,7 +7,7 @@ curl -fsSO https://raw.githubusercontent.com/apcanario/toolkit/ui-v0.1.0/ui/take
 python3 take.py tabs --look minimal --tag ui-v0.1.0 --into lib
 ```
 
-The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one component, `tabs`, and one theme, `minimal`. In the code a theme has the name `look`, and a component `data-part`. Is the version not found? [With a clone](install.md#with-a-clone) works too.
+The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one component, `tabs`, and one theme, `minimal`. In the code a theme has the name `look`, and a component `data-part`. Is the version not found? [Install](install.md) has another way.
 
 Write `index.html`:
 
