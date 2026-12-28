@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/table-in-levels.css">
+<style>table { border-spacing: 0; } th, td { padding: 8px 12px; background: Canvas; border-top: 1px solid; height: 44px; box-sizing: border-box; } [aria-expanded="false"] > :first-child::before { content: "+ "; margin-inline-start: -20px; } [aria-expanded="true"] > :first-child::before { content: "− "; margin-inline-start: -20px; }</style>
+
+<div data-part="table-in-levels" data-el="table-in-levels" id="costs">
+<div data-el="box">
+<table data-el="grid">
+<caption>Costs of this year</caption>
+<thead><tr><th scope="col">For what</th><th scope="col" data-number>Planned</th><th scope="col" data-number>Spent</th></tr></thead>
+<tbody>
+<tr data-el="row" data-value="kitchen" aria-level="1" aria-expanded="true"><th scope="row" data-el="name">Kitchen</th><td data-number>9,400</td><td data-number>7,150</td></tr>
+<tr data-el="row" data-value="flour" aria-level="2"><th scope="row" data-el="name">Flour</th><td data-number>6,200</td><td data-number>4,900</td></tr>
+<tr data-el="row" data-value="butter" aria-level="2"><th scope="row" data-el="name">Butter</th><td data-number>3,200</td><td data-number>2,250</td></tr>
+<tr data-el="row" data-value="vans" aria-level="1" aria-expanded="false"><th scope="row" data-el="name">Vans <span data-el="waits" hidden>On its way</span><span data-el="fault" hidden>It did not come</span></th><td data-number>4,000</td><td data-number>4,380</td></tr>
+<tr data-el="row" data-value="rent" aria-level="1"><th scope="row" data-el="name">Rent</th><td data-number>12,000</td><td data-number>9,000</td></tr>
+</tbody>
+</table>
+</div>
+<p data-el="said" role="status" data-done="The rows are there"></p>
+</div>
+<script type="module">
+import './lib/table-in-levels.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('costs').addEventListener('partchange', e => {
+  const { value, open, item, late } = e.detail;
+  // late: closed and opened again, and the rows are asked for already
+  if (value !== 'vans' || !open || late || item.dataset.here) return;
+  // your server: the rows come when somebody asks for them
+  e.detail.until = new Promise(done => setTimeout(done, 1500)).then(() => {
+    item.dataset.here = '';
+    for (const [name, planned, spent] of [['Repairs', '1,400', '1,480'], ['Fuel', '2,600', '2,900']]) {
+      const row = item.cloneNode(true);
+      for (const at of ['aria-expanded', 'aria-busy', 'data-here', 'hidden']) row.removeAttribute(at);
+      row.dataset.value = name; row.setAttribute('aria-level', '2');
+      [name, planned, spent].forEach((words, i) => { if (i) row.cells[i].textContent = words; else row.cells[0].replaceChildren(words); });
+      item.after(row);
+    }
+  });
+});
+</script>

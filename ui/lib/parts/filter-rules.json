@@ -1,0 +1,70 @@
+{
+  "part": "filter-rules",
+  "group": "lists",
+  "source": "docs/plans/ar-17/short-list.md, the line \"Filter rules\": with \"and\" and \"or\". No app has it yet",
+  "elements": {
+    "filter-rules": "any element with role=\"group\" and a name (aria-label); it is the part",
+    "sentence": "a p with role=\"status\": the whole filter in words. data-text: the sentence, with {rules} in the place of the rules. data-none: what it says with no rule. In the markup it has the words of the rules that are there",
+    "groups": "round all groups; empty when there is no rule",
+    "group": "rules that all must be true. Two groups: one of them must be",
+    "or": "in each group, first: the word between two groups. The library hides it in the first one",
+    "rule": "one line: a word, what it is about, the test and the value, and the button that takes it away",
+    "where": "the word before the first rule of a group",
+    "and": "the word before each other rule. The sentence takes it, and or, from here",
+    "what": "a native select with a name: what the rule is about. data-say on an option: how it stands in the sentence, \"the price\"",
+    "rest": "a span round test and value: the library puts those of the kind there",
+    "test": "a native select with a name. data-say on an option, as in what; data-alone: this test asks for no value, as \"has no name\"",
+    "value": "a native input or select with a name. autocomplete=\"off\" on it, on what and on test: on the way back in the history the browser would mix old values with other tests",
+    "remove": "a native button in the rule with a name: takes the rule away",
+    "more": "a native button in the group: one more rule here, joined with and",
+    "foot": "round the two buttons under the groups",
+    "other": "a native button: one more group, joined with or",
+    "first": "a native button with hidden: it stands there alone while there is no rule",
+    "new": "a template with one group and one rule in it, and an empty rest: each new one is a copy of it",
+    "kind": "a template for each option of what, with its value in data-value: the test and the value that go with it"
+  },
+  "layout": "filter-rules.css: a rule is one line in columns from 620 px on; with less room two lines: what it is about beside its word, and under them the test and the value",
+  "states": {
+    "rest": "",
+    "hover": "a field or a button: :hover",
+    "focus": ":focus-visible",
+    "pressed": "a button: :active",
+    "no rule": "groups is empty, and first is there",
+    "no value": "value has hidden: the test asks for none",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{does, rules, sentence}. does: \"change\", when the rules that count are other ones: rules is a list for each group, [[{what, test, value}]], and sentence the words. A letter that is typed counts after 600 ms, or when one leaves the field. does: \"remove\", with {group, rule} too, before one goes: rules and sentence are those without it. does: \"add\", with {group}, before an empty rule comes: it does not count until it has a value. does: \"what\", with data-controlled alone and with {group, rule, what}: the rule is about another thing now. Draw its tests; until then it does not count. preventDefault() on add and remove keeps things as they are; a value that is typed stays typed"
+  },
+  "calls": {
+    "read(el)": "the rules of now, [[{what, test, value}]]: those that are ready",
+    "say(el)": "the same as a sentence",
+    "fill(el, rules)": "puts these rules there, for a filter that was saved. No event comes. It gives back a list of the rules whose thing, test or value is not in the lists any more: they are left out, so say it to the person"
+  },
+  "keys": {
+    "Tab": "native: field after field, the cross, the buttons",
+    "Enter, Space": "native, on a button: adds a rule, or takes one away. A key that is held does it one time"
+  },
+  "rule": "in a group all rules must be true, and of the groups one: so a sentence with \"and\" and \"or\" has one meaning, and nobody chooses which goes first. A rule with no value yet does not count and is not in the sentence. After a rule went the focus is on the cross of the next one; a new one has it in its first field. A reset of the form gives the fields of the markup their first values, and the app hears the rules of then; rules that came or went stay so",
+  "sets": [
+    "hidden on or, where, and, value, other and first",
+    "role and aria-label on a rule, its own words; aria-describedby on remove and more, and an id on a rule that has none",
+    "the words of sentence",
+    "copies of the templates in groups and in rest"
+  ],
+  "controlled": "the app draws the rules from what partchange says, and writes all of these. The library sends partchange, and does not move the focus",
+  "front_draws": [
+    "the sentence as what one reads first",
+    "where one group ends and the next begins, in more than colour",
+    "fields that look as fields, with an edge of 3:1",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "filters the records: the app does",
+    "makes a field that is in no template",
+    "writes a word that the app did not give, but for the day of a date",
+    "stores the rules"
+  ]
+}

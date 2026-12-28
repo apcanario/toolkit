@@ -15,6 +15,8 @@ What is new for a person who uses the library, the newest version first. The for
 ### Added
 
 - **One markup for each theme.** The eight components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
+- **`table-in-levels`,** rows that hold other rows, with the same columns for all: a sum opens to what it is made of. It goes by finger, by mouse and by key, into the cells too. Your app can bring the rows when one is opened; the row says that they are on their way, or that they did not come. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`filter-rules`,** a filter from rules with "and" and "or". The whole of it stands there as one sentence, and a screen reader hears it after each change. Your app gets the rules as data, and can put saved ones back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 
 ## [0.5.0] - 2026-12-28
 

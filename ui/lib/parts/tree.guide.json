@@ -12,7 +12,11 @@
     }
   ],
   "not_when": [
-    { "say": "there are no levels", "instead": "list-to-select", "why": "a screen reader hears a list there, and not a tree with one level" },
+    {
+      "say": "there are no levels",
+      "instead": "list-to-select",
+      "why": "a screen reader hears a list there, and not a tree with one level"
+    },
     {
       "say": "the entries are the pages of an app",
       "instead": "side-nav",
@@ -37,6 +41,11 @@
       "say": "each thing has some columns, as a date and a sum",
       "instead": "none",
       "why": "rows in levels are a table of their own kind, and the library has none yet: put the tree beside a table, and show there what is in the chosen folder"
+    },
+    {
+      "say": "each thing has numbers or facts in columns",
+      "instead": "table-in-levels",
+      "why": "the columns stay under each other in each level"
     }
   ],
   "app_gives": [
@@ -88,7 +97,8 @@
     "side-nav",
     "grouped-list",
     "disclosure",
-    "breadcrumbs"
+    "breadcrumbs",
+    "table-in-levels"
   ],
   "status": {
     "state": "progress",

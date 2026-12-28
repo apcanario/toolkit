@@ -1,0 +1,37 @@
+<div data-part="filter-rules" data-el="filter-rules" role="group" aria-label="Filter the invoices">
+<p data-el="sentence" role="status" data-text="Invoices where {rules}" data-none="All invoices">Invoices where the price is more than 100 and the state is open, or the customer is Mill Bakery</p>
+<div data-el="groups">
+<div data-el="group">
+<p data-el="or" hidden>or</p>
+<div data-el="rule"><span data-el="where">Where</span><span data-el="and" hidden>and</span>
+<select data-el="what" autocomplete="off" aria-label="What"><option value="price" data-say="the price" selected>Price</option><option value="state" data-say="the state">State</option><option value="customer" data-say="the customer">Customer</option></select>
+<span data-el="rest"><select data-el="test" autocomplete="off" aria-label="How"><option value="more">is more than</option><option value="less">is less than</option></select><input data-el="value" autocomplete="off" type="number" min="0" step="any" aria-label="Price" value="100"></span>
+<button type="button" data-part="button" data-sign="cross" data-el="remove" aria-label="Take away"></button></div>
+<div data-el="rule"><span data-el="where" hidden>Where</span><span data-el="and">and</span>
+<select data-el="what" autocomplete="off" aria-label="What"><option value="price" data-say="the price">Price</option><option value="state" data-say="the state" selected>State</option><option value="customer" data-say="the customer">Customer</option></select>
+<span data-el="rest"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option><option value="not">is not</option></select><select data-el="value" autocomplete="off" aria-label="State"><option>open</option><option>paid</option><option>late</option></select></span>
+<button type="button" data-part="button" data-sign="cross" data-el="remove" aria-label="Take away"></button></div>
+<button type="button" data-part="button" data-el="more">And one more</button>
+</div>
+<div data-el="group">
+<p data-el="or">or</p>
+<div data-el="rule"><span data-el="where">Where</span><span data-el="and" hidden>and</span>
+<select data-el="what" autocomplete="off" aria-label="What"><option value="price" data-say="the price">Price</option><option value="state" data-say="the state">State</option><option value="customer" data-say="the customer" selected>Customer</option></select>
+<span data-el="rest"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option><option value="has">has in its name</option><option value="none" data-alone>has no name</option></select><input data-el="value" autocomplete="off" type="text" aria-label="Customer" value="Mill Bakery"></span>
+<button type="button" data-part="button" data-sign="cross" data-el="remove" aria-label="Take away"></button></div>
+<button type="button" data-part="button" data-el="more">And one more</button>
+</div>
+</div>
+<div data-el="foot"><button type="button" data-part="button" data-el="other">Or something else</button><button type="button" data-part="button" data-el="first" hidden>Add a rule</button></div>
+<template data-el="new"><div data-el="group">
+<p data-el="or">or</p>
+<div data-el="rule"><span data-el="where">Where</span><span data-el="and" hidden>and</span>
+<select data-el="what" autocomplete="off" aria-label="What"><option value="price" data-say="the price">Price</option><option value="state" data-say="the state">State</option><option value="customer" data-say="the customer">Customer</option></select>
+<span data-el="rest"></span>
+<button type="button" data-part="button" data-sign="cross" data-el="remove" aria-label="Take away"></button></div>
+<button type="button" data-part="button" data-el="more">And one more</button>
+</div></template>
+<template data-el="kind" data-value="price"><select data-el="test" autocomplete="off" aria-label="How"><option value="more">is more than</option><option value="less">is less than</option></select><input data-el="value" autocomplete="off" type="number" min="0" step="any" aria-label="Price"></template>
+<template data-el="kind" data-value="state"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option><option value="not">is not</option></select><select data-el="value" autocomplete="off" aria-label="State"><option>open</option><option>paid</option><option>late</option></select></template>
+<template data-el="kind" data-value="customer"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option><option value="has">has in its name</option><option value="none" data-alone>has no name</option></select><input data-el="value" autocomplete="off" type="text" aria-label="Customer"></template>
+</div>

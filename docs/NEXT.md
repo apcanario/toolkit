@@ -7,6 +7,16 @@
 - What came after 8ceb42af stands under "Unreleased" in `ui/product/CHANGELOG.md`. "Before the next release" in the block of AR-21.2 is about the release after 0.5.0.
 - **For a release that is not from `main`:** GitHub tests a pull request as it is after its merge, so with `main` as its base it does not test the source commit. Pull request 160 began with the base `run/AM-6`, a branch that is in the history of the source commit, and got the base `main` after the checks were green.
 
+**Table in levels, and filter rules (2026-12-28, step AR-18.34):** the components `table-in-levels` and `filter-rules`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.34. The row "Search" is out of the menu of the armory site. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-34.jpg`, `desktop-34.jpg` and `themes-34.jpg`, and the merge.
+- Backlog: a sort in `table-in-levels` that sorts in each branch, and ticks where a parent is partly ticked.
+- Backlog: one button that opens all rows of `table-in-levels`, or closes them.
+- Backlog: a way back for a rule of `filter-rules` that was taken away.
+- Backlog: "between 10 and 20" is two rules, and a sentence in another order than thing, test, value has no form yet.
+- Backlog: when `select` and `field` come into the base (AR-21.4), the fields of `filter-rules` can take their drawing from there.
+- Backlog, a find: a sign or words with `opacity: 0` that take room count as seen for the state "failed" of a row in the front check, for the row gets higher.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the first eight (2026-12-28, step AR-21.2):** one markup and a default drawing for `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`, in rcl, esc, portfolio and grv. How it works, and how a slice writes for it: `ui/lib/README.md`, "The base". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-2.jpg` and `desktop-2.jpg`, and the merge.
 - Next: AR-21.3, the 12 that open over the page.

@@ -1205,6 +1205,52 @@
    }
   },
   {
+   "part": "filter-rules",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-filter-rules.spec.ts",
+     "test": "one more rule with \"and\", one with \"or\", and one goes; the sentence and the app have each",
+     "say": "not pressed by a test: a held key takes one rule away, and not all"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-filter-rules.spec.ts",
+     "test": "axe finds nothing: with rules, with a new one, and with none",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "fit",
    "kind": "part",
    "cells": {
@@ -3507,6 +3553,57 @@
      "state": "partly",
      "by": "ui/tests/lib-table-bar.spec.ts",
      "test": "axe finds nothing: the bar with filters, with none, with the actions in its place; and the facts, which a screen reader has as names with values",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "table-in-levels",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-table-in-levels.spec.ts",
+     "test": [
+      "one stop: Tab comes in where one was, goes on to the button in that row, and then out",
+      "the rows by key: up and down, Right opens, Left closes and goes to the row above, Home and End",
+      "Enter and Space open a row, a held key does it one time, and they leave a row with nothing in it and a button alone",
+      "the cells by key: Right goes in, up and down keep the column, Left from the first cell is the row again, Ctrl with Home and End"
+     ],
+     "say": "not pressed by a test: the cells by key: Right goes in, up and down keep the column, Left from the first cell is the row again, Ctrl with Home and End; the cells by key: Right goes in, up and down keep the column, Left from the first cell is the row again, Ctrl with Home and End; the cells by key: Right goes in, up and down keep the column, Left from the first cell is the row again, Ctrl with Home and End; the cells by key: Right goes in, up and down keep the column, Left from the first cell is the row again, Ctrl with Home and End"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-table-in-levels.spec.ts",
+     "test": "axe finds nothing: at rest, all open, on its way, and in a cell",
      "say": "on the bare part, with no look"
     },
     "person": {

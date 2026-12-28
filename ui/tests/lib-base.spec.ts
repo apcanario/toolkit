@@ -58,6 +58,8 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
 
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
   const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border].join('|'); }));
+  // at rest: in a box that asks for its own width Chromium styles a button a second time as the page loads, and it fades for 140 ms
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
   await app(page, 'grv', { css: '* { margin: 0; padding: 0 } button { background: hotpink; border: 3px solid; font: 9px serif } p, h3, dt { color: hotpink }' });
   expect(await see()).toEqual(was);
