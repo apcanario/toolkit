@@ -11,6 +11,7 @@
 
 **A small question, and rows that open (2026-12-28, step AR-18.22):** the parts `small-question` and `open-rows`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.22. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-22.jpg` and `desktop-22.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.
 - **For the row "Cells to edit" and the row "Rows in levels":** the first cell with `data-tick` can hold an arrow, a tick, or both, and it stays when the columns go to the side. Rows in levels are not `open-rows`: they are rows with the same columns.
 - Backlog: a row that opens at the lower edge of a box that scrolls shows below that edge. The arrow turns, and the box does not move.
 - Backlog: a table in an open row that has its own rows that open. The arrows of the inner one would be taken for those of the outer one.

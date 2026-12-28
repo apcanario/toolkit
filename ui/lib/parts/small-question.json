@@ -1,6 +1,6 @@
 {
   "part": "small-question",
-  "group": "feedback",
+  "group": "layout",
   "source": "The line \"Small question before a delete\" of docs/plans/ar-17/README.md, and the pattern dialog of WAI-ARIA. No app has it yet",
   "elements": {
     "small-question": "a native popover with an id: the attribute popover, with no value. It is the part. One for all things of a kind: it hangs on the button that was pressed. For a button in a dialog it stands in that dialog",

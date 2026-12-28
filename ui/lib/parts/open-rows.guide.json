@@ -70,7 +70,7 @@
     "what is below a row is as wide as the window on a phone: only the columns go to the side"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "what is below all rows is in the page, open or not: with hundreds of rows bring it when it is asked for",
     "a row that opens at the lower edge of the box shows below it, and the box does not scroll by itself",
     "one level: no table that opens in one that is open",
