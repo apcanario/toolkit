@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
+TK-32 · 2026-12-28 · from 14:25 UTC, in work
+- **The cause:** the machine stalls, for a moment or for some seconds, and the tests of a change of look with a part in view took the middle of three times and never looked again. Two stalls in three rounds made a look red. The thread is the part nearest to the limit, so it was red most. No look was slow again and again.
+- **The judge (`judgeRounds` in `ui/tests/swap-judge.ts`):** when a look is over the limit, all looks are measured one time more, on a new page, in five rounds, with a measure of the runner of its own. A look that is over in both is red.
+- **As before:** 200 ms, the cap of 1.5 for a slow runner, the first measure of three rounds, all eight tests. The clock of these tests is 240 s, 120 before, so that a second measure ends in the judge.
+- **By hand:** `SWAP_PLANT=400000` makes a look slow; with `SWAP_STALL=1` too it is a stall, gone in the second measure. 250000 is too little here: it brings the look to the limit and not over it.
+
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
 AR-18.29 · 2026-12-28 · 11:43 to 12:44 UTC · 1 h 1 min
 - **`several-notes`:** short notes over the page, the newest on top, each with its own Undo. One with an Undo has no time that runs out: it stays until a person uses it or closes it. The fourth one folds the oldest under a button, and that button opens all of them. While the mouse, a finger or the focus is there, none goes and none folds. F8 goes to them and back, Escape goes back and closes nothing, and a double click closes one alone.
