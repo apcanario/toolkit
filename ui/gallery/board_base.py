@@ -53,10 +53,10 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
             out += name + ("" if body is None else f" {{{body}}}") + "\n"
         elif name.startswith("@"):
             out += f"{name} {{\n{weighed(body, theme, page, apart)}}}\n"
-        elif name == ":root":            # the names: on each box that picks a mode or a size again, for a name is worked out where it is written
-            out += f"{':where(:root, [data-mode], [data-size])' if page else ':host'} {{{body}}}\n"
+        elif name == ":root":            # the names: on each box that picks a mode or a size again, for a name is worked out where it is written. In a shadow root on the place of a part and not on the host: there each element of the board had them, and a change of look cost half as much again in styles
+            out += f"{':where(:root, [data-mode], [data-size])' if page else '[data-place]'} {{{body}}}\n"
         elif re.fullmatch(r"(?:(?:^|, )(?::root|\[data-(?:mode|size)(?:=\"\w+\")?\]))+", name):
-            out += (f":where({name})" if page else ", ".join(":host" if n == ":root" else f":host({n})" for n in name.split(", "))) + f" {{{body}}}\n"
+            out += (f":where({name})" if page else ", ".join("[data-place]" if n == ":root" else f":host({n}) [data-place]" for n in name.split(", "))) + f" {{{body}}}\n"
         else:
             each = []
             for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):

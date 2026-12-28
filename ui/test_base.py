@@ -124,10 +124,11 @@ class Base(unittest.TestCase):
         self.assertIn(':root:root:root :where([data-part="tag"]', take.weighed(css, theme=True))
         self.assertIn(":where(:root, [data-mode], [data-size]) {", take.weighed(css))
         self.assertIn(":where(:root, [data-size]) { --x: 0; }", take.weighed(":root, [data-size] { --x: 0; }"))
-        self.assertIn(":host, :host([data-size]) { --x: 0; }", take.weighed(":root, [data-size] { --x: 0; }", page=False))
+        self.assertIn("[data-place], :host([data-size]) [data-place] { --x: 0; }", take.weighed(":root, [data-size] { --x: 0; }", page=False))
         inner = take.weighed(css, page=False)
         self.assertTrue(inner.startswith('[data-place][data-place] :where([data-part="tag"]:hover)::before'), inner)
-        self.assertIn(':host([data-size="dense"]) {', inner)
+        self.assertIn(':host([data-size="dense"]) [data-place] {', inner)
+        self.assertNotRegex(inner, r"(?m)^:host(\([^)]*\))? \{", "a name on the host is a name on each element of the board")
 
 
 if __name__ == "__main__":

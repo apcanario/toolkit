@@ -9,6 +9,7 @@ AR-21.2 · 2026-12-28 · 16:20 to 17:13 UTC · 53 min (in it the wait for the ch
 - **The layout stands one time:** `ui/test_base.py` is red when a theme sets the layout of a component with no written reason. None does.
 - **`button` in the base** is for what stands in other components. Its own tile stays drawn by hand until AR-22.
 - **A page keeps its own names:** the tokens of a look are `--theme-...` there, so a `--bg` of the page is not the one of the look.
+- **A change of look costs as before:** the names of the base stand on the box of each part, and not on the root of the board. There each element had them, and a change to esc took 26 ms of styles in place of 17 (Chromium, no brake).
 - **The board needs no `take.py`:** `ui/gallery/board_base.py` has the same code, and a test holds the two equal.
 - **The template** takes the base too: a new product with one of the four looks has these eight.
 - **The front check** reads `theme.css`, and looks at the dense size of what the base draws in each theme. No limit changed. The 27 faults that a test plants in these eight stand in `theme.css` now, with the same results.
