@@ -1,0 +1,95 @@
+{
+  "part": "tree",
+  "is": "A list with levels: a person opens branches to see what is inside, and chooses one thing.",
+  "use_when": [
+    {
+      "say": "things lie in folders, and folders in folders, as many levels as a person made",
+      "seen": "docs/plans/ar-17/README.md, the line \"Tree\": a person opens branches to see what is inside and selects items"
+    },
+    {
+      "say": "a part of the page beside it shows the one that is chosen",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Tree\": folders in folders"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the entries are the pages of an app",
+      "instead": "side-nav",
+      "why": "a page has an address, so its entry is a link; here one chooses a thing and goes nowhere"
+    },
+    {
+      "say": "there is one level of groups",
+      "instead": "grouped-list",
+      "why": "the first rows of each group stay in sight, and nobody has to open anything to see them"
+    },
+    {
+      "say": "what opens is a text, a form or a picture",
+      "instead": "disclosure",
+      "why": "here each line is one name; a disclosure holds anything"
+    },
+    {
+      "say": "a person looks for one of hundreds and knows its name",
+      "instead": "combobox",
+      "why": "some letters find it wherever it lies; here one has to know the way"
+    },
+    {
+      "say": "each thing has some columns, as a date and a sum",
+      "instead": "none",
+      "why": "rows in levels are a table of their own kind, and the library has none yet: put the tree beside a table, and show there what is in the chosen folder"
+    }
+  ],
+  "app_gives": [
+    "a list in a list, with a name for all of it and a value for each thing",
+    "which branches are open at the start, and which one thing is chosen",
+    "what the page shows for the chosen one",
+    "what is in a branch that you bring later, and the words for the wait",
+    "an id on the part, when it is drawn again in your listener: else the focus is lost"
+  ],
+  "words": [
+    "a noun, as the person wrote it: the name of the folder",
+    "the names in one branch begin with different letters where you can choose them, for a letter leads there",
+    "no number of things in the name: a letter would still find it, but it is read aloud each time"
+  ],
+  "examples": [
+    {
+      "name": "the papers of a bakery",
+      "good": true,
+      "markup": "tree.papers.html",
+      "why": "one sees what is open and what is chosen, and the invoices come only when somebody opens them"
+    },
+    {
+      "name": "one thing in each folder",
+      "good": false,
+      "markup": "tree.bad-deep.html",
+      "why": "four presses lead to one paper: a folder with one thing in it only hides it"
+    }
+  ],
+  "access": [
+    "a screen reader hears the name, the level, the place among its neighbours, and if a branch is open",
+    "the keyboard stops one time at the tree, at the chosen one",
+    "to go past a thing does not choose it, so nothing else on the page changes meanwhile",
+    "a branch that closes round the focus takes it",
+    "a branch that waits says so in its name"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one thing at a time: no ticks for many, and no parent that is partly ticked",
+    "nothing is moved by a drag",
+    "no button, link or field in a line: what one does with the chosen thing stands beside the tree",
+    "all lines that are open are in the page: with thousands of them open at once it gets slow",
+    "with no script it is a list with all of it open, and nobody can choose",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "two-panes",
+    "side-nav",
+    "grouped-list",
+    "disclosure",
+    "breadcrumbs"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "c57d7799",
+    "reviewed": null
+  }
+}

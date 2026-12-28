@@ -330,6 +330,8 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
 - **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
+- **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
+- **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.

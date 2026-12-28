@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,53 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.21: tree, and two panes
+
+To press: `tree-panes.html`, one file (`build-21.py`). The papers of a baker in a tree, and beside it the one that is chosen, with a bar between the two. Under it stands what the app heard. The address picks: `tree-panes.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&way=down&at=45&shut=1&pick=quay` (what each says stands in `build-21.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the way by letter, a branch that waits, and the paper under the tree, light and dark. `pictures-21.mjs` stops when a key does not lead where it should, or something is cut | `phone-21.jpg` |
+| Before and after at 1440 px. At 1024 px: the bar held by the mouse in the dense size, the tree closed, one over the other, and from right to left with the colour taken out | `desktop-21.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Tree view of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | "When focus is on a closed node, opens the node; focus does not move"; "Moves focus to the first child node"; "Moves focus to the next node that is focusable without opening or closing a node". "Type-ahead is recommended for all trees", and letters "in rapid succession" are one word. Enter chooses. The focus comes in at the chosen one |
+| [Window splitter of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) | The arrows move it, Home and End go to the smallest and the largest size, Enter closes the pane and "restores the splitter to its previous position". The bar has the name of the first pane. Its page says that the pattern has no example yet, and that its review is not done |
+
+So the keys that the table of AR-17 has "from memory" are confirmed: the letters, Home and End of the tree, and all keys and the role of the bar.
+
+## Decided
+
+- **The arrows choose nothing.** To go past a paper must not load it beside the tree. Lost: the choice that follows the focus, which the W3C allows for a tree of one.
+- **The line is the item for a screen reader, and it owns the list after it.** So the name of a branch is its line alone. Lost: the `li` as the item; its words are then all that is in the branch, and axe calls the name wrong.
+- **A press on a line chooses, a press on its arrow opens.** Each is a place of 44 px. Lost: one press for both, with which nobody can look into a folder without choosing it.
+- **One that is off is passed by the arrows and heard,** and a branch that is off opens all the same.
+- **A closed branch that holds the chosen thing has a ring,** and the Tab key comes in there.
+- **The place of the bar is a part of the whole, in hundredths,** as the W3C has it. Lost: px, with which a window that gets smaller needs a script at each step.
+- **One press of an arrow is 2 hundredths:** 28 px at 1440, and 25 presses go through half of the page. A key that is held goes on.
+- **A press with no move does what Enter does.** So one closes and opens it with one finger and no drag. The sizes between need a drag, a key, or buttons of the app.
+- **No room for both least sizes: one under the other, and no bar.** The least sizes say it, and no width of a window. A pane that was closed is there then, for nothing would open it.
+- **The bar is as wide as a finger, and that is the margin of both panes,** so nothing of a pane lies under it.
+
+## Left out, with its reason
+
+- Ticks for many things, a drag to another branch, and a button in a line: no case asks for them yet (`docs/NEXT.md`).
+- The star that opens all branches of a level, and F6 between the panes: the W3C calls both optional, and F6 is of the browser.
+- A double press for the first size, as Ant Design has it: here a press closes.
+- Moves that close the second pane: put the one that may go first.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-tree lib-two-panes             # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-21.mjs                             # 72 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

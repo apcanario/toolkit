@@ -57,6 +57,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | adds files, and sees how far each one is | upload |
 | sees what a page is about, how it stands, and what one can do there | page-head |
 | fills in a long form, one step after the other | form-steps |
+| looks for a thing in folders that are in folders | tree |
+| works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -254,6 +256,11 @@ Ask the question. The first answer is the part at the left.
 | form-steps, ladder | Does a person type in it, now? | form-steps | ladder: a way of months, which the app marks |
 | form-steps, reader | Does a person give answers? | form-steps: holds them back until the answers are right | reader: a text, step by step |
 | form-steps, tabs | Is there an order? | form-steps | tabs: any of them first |
+| tree, side-nav | Are the levels as many as the things ask for? | tree: things of a person, and one is chosen | side-nav: pages of the app, two levels, each a link |
+| tree, grouped-list | Can a group hold a group? | tree | grouped-list: one level, with the first rows always in view |
+| tree, disclosure | Is it a list of names, to choose from? | tree | disclosure: one block with anything in it |
+| two-panes, side-panel | Are both there all the time? | two-panes: a person says how large each is | side-panel: it comes for one thing, and goes |
+| two-panes, tabs | Must a person see both at once? | two-panes | tabs: one at a time, with all of the room |
 | upload, field | Is it a file? | upload: some files, with how far each is | field: words and numbers; also round one native file input |
 | switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
 | switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |
