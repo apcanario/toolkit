@@ -61,6 +61,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks for one line in a list | row |
 | compares numbers in columns | table |
 | works with some hundred records: sorts them, and does something with one | work-table |
+| does the same thing with many records at once | pick-rows |
+| has ticked some things, and wants to do something with all of them | act-on-many |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -193,6 +195,10 @@ Ask the question. The first answer is the part at the left.
 | popover, tooltip | Is there something to press in it? | popover: it opens with a click | tooltip: it comes with the mouse or the focus |
 | work-table, table | Do the rows load, or can a person do something with each? | work-table: the wait, a menu for each row, nothing here | table: it is there from the start, and it is read |
 | work-table, pagination | Are there more than 500 rows? | work-table: it draws each row that it gets | pagination: under the table, and the server sorts |
+| pick-rows, work-table | Does a person do the same thing with many rows? | pick-rows: ticks, and one line for all of them | work-table: the menu of each row |
+| pick-rows, tick-row | Does a tap do its work at once? | pick-rows: no, it is collected first | tick-row: yes |
+| pick-rows, multiselect | Is it records, with facts to compare? | pick-rows | multiselect: words, in one field of a form |
+| act-on-many, toolbar | Is it for what is ticked? | act-on-many: it says how many, and waits for the first tick | toolbar: for the page, and always there |
 | nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |

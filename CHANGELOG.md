@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AR-18.10: rows to tick, and one line to act on many (no version)
+AR-18.10 · 2026-12-27 · 23:27 to 01:52 UTC (28 December) · 1 h 24 min, and 1 h 1 min parked
+- **`pick-rows`:** a frame round `work-table`. A person ticks one row, some with Shift, all on this page, or all of the list. What is ticked is a list of values in a hidden field, so a sort, a filter and another page keep it.
+- **`act-on-many`:** one line that is there with nothing ticked too, so nothing moves. It says how many are ticked, also aloud, and has the tools for all of them; what has no room is in its menu. The app gives the words, one form for each plural of its language.
+- **`work-table`** has room for the ticks before the names, and both stay at their side. From the tick of a row Tab goes to the button of the same row. With no ticks it is as before.
+- **Two planted faults of AR-18.9** (`docs/plans/ar-18/faults-9.mjs`, 10 and 16) name the new text of the lines that they change.
+- **The front check** knows both parts: the line has one height, with none ticked and with 1,234. Of words that end in three dots it measures the words, and not the room after the dots. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/pick-rows.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
 AR-18.7 · 2026-12-27 · 22:23 to 23:33 UTC · 70 min
 - **`dialog`:** a box in the middle. Its name and its buttons stay in view, and what is between them scrolls. As a question it begins at the button that changes nothing. Two over each other: Escape closes the one on top, and the focus goes back two times.

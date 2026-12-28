@@ -261,6 +261,7 @@ The tokens under `components` are only what the CSS of a part takes from a token
 
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 
+- **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
@@ -290,6 +291,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
+- **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **progress**: How far a longer job is, and what became of it.
 - **questions**: Questions that a person answers in their head, and then opens the answer.

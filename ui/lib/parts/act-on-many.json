@@ -1,0 +1,64 @@
+{
+  "part": "act-on-many",
+  "group": "lists",
+  "source": "The line \"Actions for the selected rows\" of docs/plans/ar-17/README.md, the pattern toolbar of WAI-ARIA and WCAG 2.2, 4.1.3. No app has it yet",
+  "elements": {
+    "act-on-many": "any element; it is the part, with data-count",
+    "said": "a p with words in it: how many are ticked, or that none is. It is the live region, so it is always there",
+    "clear": "a native button with a name: takes all ticks away",
+    "every": "optional: a native button, with hidden in the markup: takes the whole list and not this page alone. Its words say how many",
+    "toolbar": "the part `toolbar`, with a name: what can be done with all of them",
+    "tool": "in the toolbar: a native button with a value",
+    "more": "in the toolbar: the button of the menu for the rest",
+    "menu": "in the toolbar: the part `menu`",
+    "item": "in the menu: the same value as its tool"
+  },
+  "takes": {
+    "data-count": "how many are ticked. pick-rows writes it; without that part the app does",
+    "data-none": "the words for none",
+    "data-text": "the words for a number, with {count}. The digits are written as the language of the page writes them",
+    "data-one": "optional: the words for the form `one`. In English that is 1 alone; in a language where 21 has it too, write {count} in it. A language with more forms has data-two, data-few, data-many, by the names of Intl.PluralRules",
+    "data-offer": "optional: every is there. pick-rows writes it"
+  },
+  "layout": "act-on-many.css, and toolbar.css and hang.css with it. One line in each state: a look gives it one height",
+  "states": {
+    "rest": "some are ticked: data-count is 1 or more",
+    "none ticked": "[data-bare]: the words for none, and nothing to press",
+    "all of the list": "[data-offer]: every is there",
+    "hover": "clear, every, tool, more: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "off": "tool[aria-disabled=\"true\"]",
+    "menu open": "more[aria-expanded=\"true\"]",
+    "not all fits": "more:not([data-away])",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "on the part: {act, tool}: the value of the tool and the tool, also when a person chose its item in the menu. {clear: true} and {every: true}: the app writes the new number, or pick-rows does. The events of the menu come up too: look at e.target"
+  },
+  "keys": {
+    "Tab": "clear, every, and one stop for the tools",
+    "ArrowRight, ArrowLeft, Home, End": "from tool to tool, as in `toolbar`",
+    "Enter, Space": "native: does what the button says"
+  },
+  "rule": "the line is there with none ticked too, so its coming moves nothing, and the place of the tools is known. When what has the focus goes, the focus goes to clear, or to the words",
+  "sets": [
+    "the words in said, from data-none, data-one, data-text and so on",
+    "role status on said, and tabindex -1 when it takes the focus",
+    "hidden on clear, every and the toolbar",
+    "data-bare on the part"
+  ],
+  "controlled": "the app writes the words and hidden; the library says what was pressed",
+  "front_draws": [
+    "one height, with none ticked and with some",
+    "how many, as the loud part of the line",
+    "the sign on clear, when it has no words",
+    "the tools, and the menu on the ground of the page",
+    "what `toolbar` and `menu` ask for"
+  ],
+  "library_never": [
+    "makes a node",
+    "knows how many a list has",
+    "asks before it takes something away for good: that is the app's"
+  ]
+}

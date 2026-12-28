@@ -62,6 +62,8 @@ const TEN_KEYS = 'by key: one stop, an arrow goes to all ten and round, and the 
 const TWO_OVER = 'two over each other: Escape closes the one on top, and the focus goes back two times', HOLDS = 'the one on top holds the focus, and nothing under it can be pressed; a button closes the top one alone', PANEL_BACK = 'a dialog over it: Escape closes the one on top, and the focus goes back two times, beside the page and over it', PANEL_TAB = 'the page stays in use: nothing of it is covered, it scrolls, a press and a letter reach it, and Escape there is its own', PANEL_ROW = 'another row takes it over, and the focus goes back to that one; the same row closes it';
 // the parts of step AR-18.9
 const ROWS_KEYS = 'by key: the buttons of the rows are one stop, the arrows go from row to row, and Enter opens the menu', ROWS_AXE = 'axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone';
+// the parts of step AR-18.10
+const MANY_ROWS_KEYS = 'by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none', MANY_ROWS_AXE = 'axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -92,6 +94,8 @@ export const HELD = {
   dialog: { ...fits('lib-dialog', 'axe finds nothing in the bare markup: closed, a form, a question, and long words'), keys: { Tab: HOLDS, Escape: TWO_OVER, 'Enter, Space': [TWO_OVER, 'Enter'] }, file: 'lib-dialog' },
   'side-panel': { ...fits('lib-side-panel', 'axe finds nothing in the bare markup: closed, beside the page, and over it'), keys: { Tab: PANEL_TAB, Escape: PANEL_BACK, 'Enter, Space': [PANEL_BACK, 'Enter'] }, file: 'lib-side-panel' },
   'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': { ...fits('lib-work-table', ROWS_AXE), keys: away('it has no key of its own: its step is a native button or a link') },
+  'pick-rows': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: Object.fromEntries(['Tab', 'Space', 'Shift+Space', 'ArrowDown, ArrowUp', 'Shift+ArrowDown, Shift+ArrowUp', 'PageDown, PageUp', 'Home, End', 'Control+A', 'Escape'].map(k => [k, MANY_ROWS_KEYS])), file: 'lib-pick-rows' },
+  'act-on-many': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: { Tab: MANY_ROWS_KEYS, 'ArrowRight, ArrowLeft, Home, End': [MANY_ROWS_KEYS, 'ArrowRight'], 'Enter, Space': [MANY_ROWS_KEYS, 'Enter'] }, file: 'lib-pick-rows' },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 
