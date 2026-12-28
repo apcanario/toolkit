@@ -63,6 +63,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types in the cells of a table, one after the other | cells-to-edit |
 | goes through thousands of rows with no pages, and ticks some of them | huge-table |
 | chooses one row of a list, and sees beside it what it is about | list-to-select |
+| puts the rows of a list in an order of their own | move-by-hand |
+| sees on a button or a link how many are new there | count |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -281,6 +283,10 @@ Ask the question. The first answer is the part at the left.
 | cells-to-edit, side-panel | Does a change ask for one value alone? | cells-to-edit | side-panel: a form with room for all of a record |
 | huge-table, work-table | Are there more than 500 rows? | huge-table: only the rows that one sees are drawn, all of one height | work-table: all of them are in the page, and long words can stand whole |
 | huge-table, pagination | Does a person go through all of it by eye? | huge-table: one long scroll | pagination: a page has a number, and one comes back to it |
+| move-by-hand, edit-list | Does a person change the words of the rows too? | edit-list: a field in each row, and two buttons | move-by-hand: the order alone, by drag, by press or by key |
+| move-by-hand, work-table | Does the order follow from a value? | work-table: a press on a head sorts | move-by-hand: a person decides it |
+| count, large-number | Is the number what one came for? | large-number | count: a small number on a thing that one opens |
+| count, state | Is it a number? | count: "3 new" | state: a word, "Late" |
 | list-to-select, tree | Are there levels? | tree | list-to-select: one column |
 | list-to-select, choice | Is it a list beside what it is about? | list-to-select: each row has room for a second line | choice: two to seven short values |
 | list-to-select, row | Does one of them stay chosen? | list-to-select | row: read, or a link to a page |

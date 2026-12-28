@@ -84,7 +84,8 @@
     "record-facts",
     "table",
     "progress",
-    "state"
+    "state",
+    "count"
   ],
   "status": {
     "state": "progress",

@@ -77,7 +77,8 @@
     "work-table",
     "cells-to-edit",
     "table-bar",
-    "popover"
+    "popover",
+    "move-by-hand"
   ],
   "status": {
     "state": "progress",

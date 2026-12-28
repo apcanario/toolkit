@@ -73,7 +73,7 @@ def release_files():
 
 def libraries():
     lib = ROOT / "ui" / "lib"
-    parts = ["core.js", *sorted(p.name for p in lib.glob("*.js") if p.name != "core.js"), "act-on-many.css", "breadcrumbs.css", "cells-to-edit.css", "combobox.css", "date-range.css", "edit-in-place.css", "dialog.css", "field-extras.css", "form.css", "form-steps.css", "hang.css", "history.css", "huge-table.css", "large-number.css", "lib.css", "list-to-select.css", "many-tabs.css", "multiselect.css", "number-field.css", "open-rows.css", "own-columns.css", "page-head.css", "pagination.css", "range-slider.css", "record-facts.css", "right-click.css", "side-nav.css", "side-panel.css", "split-button.css", "table-bar.css", "tag-field.css", "toolbar.css", "top-bar.css", "tree.css", "two-panes.css", "upload.css", "waiting.css", "work-table.css"]
+    parts = ["core.js", *sorted(p.name for p in lib.glob("*.js") if p.name != "core.js"), "act-on-many.css", "breadcrumbs.css", "cells-to-edit.css", "combobox.css", "count.css", "date-range.css", "edit-in-place.css", "dialog.css", "field-extras.css", "form.css", "form-steps.css", "hang.css", "history.css", "huge-table.css", "large-number.css", "lib.css", "list-to-select.css", "many-tabs.css", "move-by-hand.css", "multiselect.css", "number-field.css", "open-rows.css", "own-columns.css", "page-head.css", "pagination.css", "range-slider.css", "record-facts.css", "right-click.css", "side-nav.css", "side-panel.css", "split-button.css", "table-bar.css", "tag-field.css", "toolbar.css", "top-bar.css", "tree.css", "two-panes.css", "upload.css", "waiting.css", "work-table.css"]
     out = {}
     for folder, names in ((APP, parts), (SITE, ["core.js", "disclosure.js", "lib.css"])):
         got = {n: body(lib / n) for n in names}

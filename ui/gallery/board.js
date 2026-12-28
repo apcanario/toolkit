@@ -58,6 +58,8 @@ import './own-columns.js';
 import './cells-to-edit.js';
 import './huge-table.js';
 import './list-to-select.js';
+import './move-by-hand.js';
+import './count.js';
 
 import './history.js';
 import { mount } from './core.js';

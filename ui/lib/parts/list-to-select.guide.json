@@ -92,7 +92,8 @@
     "two-panes",
     "side-panel",
     "row",
-    "choice"
+    "choice",
+    "move-by-hand"
   ],
   "status": {
     "state": "progress",
