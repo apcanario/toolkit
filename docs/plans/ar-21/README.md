@@ -62,7 +62,7 @@ This library had one structure with 93 names before (G6), and G9 took it back be
 2. It gives a name another value inside one component: in grv a table is a dark window, with one rule.
 3. It writes CSS on the names of the elements: `[data-part="dial"] > [data-el="surface"]::after { ... }`.
 
-A rule of the base has the weight `:root :where(...)`, and one of a theme `:root:root :where(...)`. So the theme wins, and each writes plain selectors; `take.py` adds the weight. A state changes a name (`--fill`), so a theme that draws another rest keeps hover and press. `@layer` lost: with it a page that has `* { padding: 0 }` or `button { background }` stripped the buttons (`make.mjs --layers`: red in both themes that were tried).
+A rule of the base has the weight `:root:root :where(...)`, and one of a theme one `:root` more: `button:focus-visible` of a page weighs more than a single one, as the build of AR-21.2 found. So the theme wins, and each writes plain selectors; `take.py` adds the weight. A state changes a name (`--fill`), so a theme that draws another rest keeps hover and press. `@layer` lost: with it a page that has `* { padding: 0 }` or `button { background }` stripped the buttons (`make.mjs --layers`: red in both themes that were tried).
 
 **The check of the layout.** Red when a theme sets `display`, `position`, a grid, a flex, a size, a margin, a padding or an overflow on an element of a component. `/* layout: <reason> */` on the rule lets it pass, and the check prints the count. `::before` and `::after` are drawing and are free.
 
@@ -71,7 +71,7 @@ A rule of the base has the weight `:root :where(...)`, and one of a theme `:root
 - **A page made with 0.4.0 stays as it is.** `take.py` puts old markup in a `[data-cell]`, and no rule of the base reaches into one. Tried with button, dial, slider and tabs: the same pixels with and without the base beside them, in the four themes. Without that guard all four were red.
 - **They move one component at a time:** delete the cell, put the one markup in its place. Old and new stand on one page.
 - **What breaks, when they move:** a class of a theme in their own CSS finds nothing; the ornaments inside the old markup go; a main button needs `data-kind="main"`, and a button with a sign needs `data-sign`. Old markup taken out of its cell and left as it is works, but shows its ornaments raw and black (tried). So the changelog says: copy it new.
-- **`take.py`:** a theme with a `theme.css` gives the new form. `--old` gives the form of 0.4.0 for one more version, and `VERSIONS.md` already calls new markup a break. An update of an old copy says so before it writes.
+- **`take.py`:** a theme with a `theme.css` gives the new form. The form of 0.4.0 is at its tag (`--tag ui-v0.4.0`), and `VERSIONS.md` already calls new markup a break. An update of an old copy says so before it writes.
 - **The other 11 themes** keep their old drawing of the shared components. For the 63 they get the base with their values. No hand draws there.
 
 ## 4. The order of the work
@@ -101,15 +101,22 @@ The first condition is true for all components only after AR-22. The six compone
 
 ## For a slice
 
-*For a new component that is built beside this row.* Write the one markup in `ui/lib/parts/<name>.html`, with `data-part` and `data-el` and no class; an element that only carries a drawing does not come in. Put the layout in `ui/lib/<name>.css`, as today. Put the default drawing in `ui/lib/draw/<name>.css`: only names `--a-...`, no colour, no `px` for letters, each state too. What only rcl has goes to `ui/fronts/rcl/theme.css`. One name with two drawings gets an attribute (`data-kind="main"`), never a class. Until AR-21.2 is merged these folders have no reader: build your slice as before, and keep the rules for layout, drawing and rcl in three blocks, so that the move is a cut and a paste. The names are in `proof/themes/names.css`.
+*For a new component that is built beside this row.* The rules in full: `ui/lib/README.md`, "The base", when AR-21.2 is merged.
+
+- **Markup,** one for all: `ui/lib/parts/<name>.html`, with `data-part` and `data-el` and no class. No element that only carries a drawing. One name with two drawings gets an attribute (`data-kind="main"`), never a class.
+- **Layout,** where things stand: `ui/lib/<name>.css`, in `:where()`, as today.
+- **Default drawing,** with each state: `ui/lib/draw/<name>.css`, in plain selectors. Only names `--a-...` (`ui/lib/draw/names.css`), no colour, no letters in px. A space is a number times `--a-unit`, and the dense size is a number less: `calc((16 - 6 * var(--a-dense)) * var(--a-unit))` is 16 and 10.
+- **What only rcl has:** `ui/fronts/rcl/theme.css`. No layout there. No file in `ui/fronts/rcl/markup/`.
+- **Before AR-21.2 is merged** nothing reads `draw/`: build the slice as before, and it moves later.
 
 ```css
 /* ui/lib/count.css: layout */
-[data-part="count"] { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; }
+:where([data-part="count"]) { display: inline-grid; place-items: center; flex: none; white-space: nowrap; }
 /* ui/lib/draw/count.css: the default drawing */
-[data-part="count"] { background: var(--a-ink); color: var(--a-over); font: var(--a-weight) var(--a-size-small) / 1 var(--a-font-data); border-radius: var(--a-corner); }
-[data-part="count"][data-quiet] { background: none; color: inherit; box-shadow: inset 0 0 0 var(--a-hair) currentColor; }
-[data-part="count"]:not(:has([data-el="number"])) { background: var(--a-accent); border-radius: 50%; }
+[data-part="count"] { min-width: var(--high); height: var(--high); padding: 0 5px; background: var(--a-full); color: var(--a-on-full); font: 400 var(--a-size-small)/var(--high) var(--a-font-data); --high: calc(20px - 2px * var(--a-dense)); }
+[data-part="count"][data-quiet] { background: none; color: inherit; border: var(--a-hair) solid currentColor; }
+[data-part="count"]:not(:has(> [data-el="number"])) { border-radius: 50%; background: var(--a-mark); }
 @media (forced-colors: active) { [data-part="count"] { forced-color-adjust: none; background: CanvasText; color: Canvas; } }
-/* ui/fronts/rcl/theme.css: only what rcl has and no name can say. Here: nothing */
+/* ui/fronts/portfolio/theme.css: what no name can say */
+[data-part="count"]:not([data-quiet]) { background: var(--orange); color: var(--on-orange); font-weight: 700; }
 ```
