@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/number-field.css">
+
+<form>
+<div data-part="field" data-el="field">
+<label data-el="label" for="chairs">Chairs</label>
+<div data-part="number-field" data-el="number-field">
+<input data-el="input" id="chairs" name="chairs" type="number" min="1" max="40" required value="4" autocomplete="off">
+<button type="button" data-el="less" tabindex="-1" aria-label="One chair less">−</button>
+<button type="button" data-el="more" tabindex="-1" aria-label="One chair more">+</button>
+</div>
+<p data-el="hint">1 to 40</p>
+<p data-el="error" hidden>Write a whole number, 1 to 40</p>
+</div>
+<div data-part="field" data-el="field">
+<label data-el="label" for="price">Most for one, in euros</label>
+<div data-part="number-field" data-el="number-field">
+<input data-el="input" id="price" name="price" type="number" inputmode="decimal" min="0" step="0.01" data-by="5" value="60" autocomplete="off">
+<button type="button" data-el="less" tabindex="-1" aria-label="5 euros less">−</button>
+<button type="button" data-el="more" tabindex="-1" aria-label="5 euros more">+</button>
+</div>
+<p data-el="error" hidden>Write a price, 0 or more</p>
+</div>
+<button>Ask for a price</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import './lib/number-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const sent = new FormData(e.target);
+  document.querySelector('[role="status"]').textContent = `Asked for ${sent.get('chairs')} chairs, up to ${sent.get('price') || 'any number of'} euros each`;
+});
+</script>

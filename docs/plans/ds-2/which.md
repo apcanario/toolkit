@@ -47,6 +47,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | hears that something is done, and can take it back | toast |
 | types words | field |
 | types a number with a unit, or a password that one can look at | field-extras |
+| types how many, or goes one more or one less | number-field |
+| turns a setting on or off in a form, and saves it with the rest | switch-field |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -204,6 +206,11 @@ Ask the question. The first answer is the part at the left.
 | right-click, menu | Are there many things, and a mouse? | right-click: round them, and the menu opens at the mouse too | menu: its button alone |
 | right-click, long-press | Does it open the menu of a button? | right-click | long-press: the app hears a hold and does one thing |
 | field-extras, field | Does a unit or a button stand beside what one types? | field-extras: in the field, round its input | field |
+| number-field, field | Is one more or one less a likely answer? | number-field: "Guests, 4" | field: a phone, a post code, a year of birth |
+| number-field, field-extras | Does a person press to get the number? | number-field: a minus and a plus | field-extras: typed, with its unit in the line |
+| number-field, slider | Does the exact number matter? | number-field | slider: about the right amount |
+| switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
+| switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it

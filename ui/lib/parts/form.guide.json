@@ -47,6 +47,6 @@
     "with no script the browser stops a wrong form and shows its own bubble at the first field",
     "no person has tested it with a screen reader"
   ],
-  "related": ["field", "select", "checkbox", "radio", "alert"],
+  "related": ["field", "number-field", "select", "checkbox", "switch-field", "radio", "alert"],
   "status": { "state": "trial", "since": "5c58c9dd", "reviewed": null }
 }

@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Dark page</span><input data-el="input" type="checkbox" role="switch" name="dark"></label>
+<p data-el="hint">Works after you save</p>
+</div>
+<button type="button">Save</button>
+
+<script type="module">
+import './lib/switch-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('button').addEventListener('click', () => { document.documentElement.style.colorScheme = document.querySelector('input').checked ? 'dark' : 'light'; });
+</script>
