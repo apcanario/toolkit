@@ -17,8 +17,8 @@ export const boxOf = (button, name, root) => { const box = button && root.getEle
 export const isOpen = box => box.matches(OPEN);
 
 const PAIR = '[data-part="split-button"]';
-/** What the box hangs on: the button, or both buttons of a split button, for they are one thing. A button in a box of that pair stands alone: a level below hangs on its item. */
-const holderOf = at => { const pair = at.nodeType === 1 && at.closest(PAIR), box = pair && at.closest('[popover]'); return pair && !(box && pair.contains(box)) ? pair : at; };
+/** What the box hangs on: the button; for the menu of a split button both of its buttons, for they are one thing. Another box at the arrow, as a tooltip, is of the arrow alone. */
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 /** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
 function inView(at) {
@@ -50,7 +50,7 @@ function measure(box, put) {
 /** data-from="end" on the box: under or over, it ends where its button ends, and does not begin where that begins. For a button at the end of a line.
     Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
 function place(box, at, anew = true) {
-  const r = holderOf(at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
@@ -87,7 +87,7 @@ export function hang(box, at, close = () => hide(box)) {
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);

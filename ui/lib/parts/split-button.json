@@ -28,8 +28,8 @@
     "ArrowDown, ArrowUp": "on the arrow: opens the menu, the focus on the first item or on the last. On the main button nothing. In the menu as the part menu says",
     "Escape": "closes the menu; the focus goes back to the arrow"
   },
-  "rule": "the main button never changes: what a person chose in the menu is done one time, and does not become the main action. While the main action is busy the arrow is off, and an open menu closes; the app turns the main button off itself. An arrow that the app turned off stays off",
-  "sets": ["aria-disabled on the arrow, while the main button is busy", "all that the part menu sets: roles, tabindex, names, aria-haspopup, aria-expanded, the place"],
+  "rule": "the main button never changes: what a person chose in the menu is done one time, and does not become the main action. While the main action is busy the arrow is off, and an open menu closes; the app turns the main button off itself. An arrow that the app turned off before stays off; one that it turns off while the main button is busy comes on at the end, so turn that one off after it",
+  "sets": ["aria-disabled and data-waits on the arrow, while the main button is busy", "all that the part menu sets: roles, tabindex, names, aria-haspopup, aria-expanded, the place"],
   "controlled": "the app writes aria-disabled on the arrow. The menu has a data-controlled of its own",
   "front_draws": ["the two as one thing, and a line or a gap that tells them apart", "a sign on the arrow", "each state above in each mode, for each of the two", "the menu, as for the part menu", "a hit area of 44 by 44 px or more for each, 24 or more when dense", "a focus mark with 3:1 against the ground, whole at each of the two", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
   "library_never": ["makes a node, or writes a word", "changes what the main button does or says", "does what an item says: the app does it"]

@@ -459,9 +459,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-field > .d-help { grid-area: 2 / 1; place-self: end; z-index: 3; } .d-field > .d-help > .d-ask { padding-inline-start: calc(var(--hit) - var(--ring)); } .d-field > .d-help > .d-ask::before { inset-inline-end: 0; } .d-field:has(> .d-help) > .d-in { grid-area: 2 / 1; padding-inline-end: var(--hit); }
 .d-note > .d-more-of { justify-self: start; margin-block: -6px -12px; } 
 .d-duo > .btn { line-height: 1.2; } .d-duo > .btn:first-child { padding-block: 6px; white-space: normal; overflow-wrap: anywhere; }
-.d-duo > .d-arm { width: var(--hit); padding: 0; } .d-duo > .btn + .btn { margin-inline-start: -1px; } .d-duo > .pri + .pri { margin-inline-start: 1px; }
+.d-duo > .d-arm { width: var(--hit); padding: 0; } .d-duo > .btn + .btn { margin-inline-start: -1px; } .d-loud > .btn + .btn { margin-inline-start: 1px; }
 .d-arm::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); } .d-arm[aria-expanded="true"]::after { rotate: 180deg; }
-.d-arm[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-arm.pri[aria-expanded="true"] { background: none; color: var(--fg); }
+.d-arm[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-loud > .d-arm[aria-expanded="true"] { background: none; color: var(--fg); }
 @media (forced-colors: active) { .d-arm::after { forced-color-adjust: none; background: ButtonText; } }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
@@ -491,7 +491,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 <div data-part="field" data-el="field" class="d-field"><label data-el="label" class="k" for="ref">Order</label><input data-el="input" class="q d-in" id="ref" name="ref" type="text" autocomplete="off" value=""><div data-part="help-button" data-el="help-button" class="d-help"><button type="button" data-el="opener" class="d-ask" id="ref-sign" popovertarget="ref-help" aria-label="Help: Order">?</button><div data-el="box" class="d-box d-note" id="ref-help" popover data-from="end"><p data-el="text">The number that the customer gave to this order. Their books look for it.</p><a data-el="link" class="d-to d-more-of" href="#ref">What an order is</a></div></div><p class="k d-hint old">The number that the customer gave to this order. Their books look for it.</p></div>
 <div data-part="field" data-el="field" class="d-field"><label data-el="label" class="k" for="days">Days to pay</label><input data-el="input" class="q d-in" id="days" name="days" type="text" autocomplete="off" value="30"><div data-part="help-button" data-el="help-button" class="d-help"><button type="button" data-el="opener" class="d-ask" id="days-sign" popovertarget="days-help" aria-label="Help: Days to pay">?</button><div data-el="box" class="d-box d-note" id="days-help" popover data-from="end"><p data-el="text">The days run from the date of the invoice, and Sundays count.</p><a data-el="link" class="d-to d-more-of" href="#days">How days are counted</a></div></div><p class="k d-hint old">The days run from the date of the invoice, and Sundays count.</p></div>
 </div></form>
-<div class="acts"><div data-part="split-button" data-el="split-button" class="d-duo" id="send"><button type="button" data-part="button" data-el="main" class="btn pri">Send</button><button type="button" data-part="button" data-el="more" class="btn pri d-arm" popovertarget="send-ways" aria-label="Other ways to send"></button><div data-part="menu" data-el="menu" class="d-box d-menu" id="send-ways" popover><button type="button" data-el="item" class="d-item" value="Send tomorrow">Send tomorrow</button><button type="button" data-el="item" class="d-item" value="Send with a copy to me">Send with a copy to me</button><hr data-el="line" class="d-line"><button type="button" data-el="item" class="d-item" value="Keep as a draft">Keep as a draft</button></div></div><button type="button" class="btn old">Send tomorrow</button><button type="button" class="btn old">Send with a copy to me</button><button type="button" class="btn old">Keep as a draft</button><div data-part="split-button" data-el="split-button" class="d-duo" id="get"><button type="button" data-part="button" data-el="main" class="btn">Print</button><button type="button" data-part="button" data-el="more" class="btn d-arm" popovertarget="get-ways" aria-label="Other ways to print"></button><div data-part="menu" data-el="menu" class="d-box d-menu" id="get-ways" popover><button type="button" data-el="item" class="d-item" value="Print two copies">Print two copies</button><button type="button" data-el="item" class="d-item" value="Save as a file">Save as a file</button></div></div><button type="button" class="btn old">Print two copies</button><button type="button" class="btn old">Save as a file</button></div>
+<div class="acts"><div data-part="split-button" data-el="split-button" class="d-duo d-loud" id="send"><button type="button" data-part="button" data-el="main" class="btn pri">Send</button><button type="button" data-part="button" data-el="more" class="btn pri d-arm" popovertarget="send-ways" aria-label="Other ways to send"></button><div data-part="menu" data-el="menu" class="d-box d-menu" id="send-ways" popover><button type="button" data-el="item" class="d-item" value="Send tomorrow">Send tomorrow</button><button type="button" data-el="item" class="d-item" value="Send with a copy to me">Send with a copy to me</button><hr data-el="line" class="d-line"><button type="button" data-el="item" class="d-item" value="Keep as a draft">Keep as a draft</button></div></div><button type="button" class="btn old">Send tomorrow</button><button type="button" class="btn old">Send with a copy to me</button><button type="button" class="btn old">Keep as a draft</button><div data-part="split-button" data-el="split-button" class="d-duo" id="get"><button type="button" data-part="button" data-el="main" class="btn">Print</button><button type="button" data-part="button" data-el="more" class="btn d-arm" popovertarget="get-ways" aria-label="Other ways to print"></button><div data-part="menu" data-el="menu" class="d-box d-menu" id="get-ways" popover><button type="button" data-el="item" class="d-item" value="Print two copies">Print two copies</button><button type="button" data-el="item" class="d-item" value="Save as a file">Save as a file</button></div></div><button type="button" class="btn old">Print two copies</button><button type="button" class="btn old">Save as a file</button></div>
 <p id="told" class="told" role="status"></p>
 </main></template></div>
 <script>
@@ -680,8 +680,8 @@ const boxOf = (button, name, root) => { const box = button && root.getElementByI
 const isOpen = box => box.matches(OPEN);
 
 const PAIR = '[data-part="split-button"]';
-/** What the box hangs on: the button, or both buttons of a split button, for they are one thing. A button in a box of that pair stands alone: a level below hangs on its item. */
-const holderOf = at => { const pair = at.nodeType === 1 && at.closest(PAIR), box = pair && at.closest('[popover]'); return pair && !(box && pair.contains(box)) ? pair : at; };
+/** What the box hangs on: the button; for the menu of a split button both of its buttons, for they are one thing. Another box at the arrow, as a tooltip, is of the arrow alone. */
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 /** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
 function inView(at) {
@@ -713,7 +713,7 @@ function measure(box, put) {
 /** data-from="end" on the box: under or over, it ends where its button ends, and does not begin where that begins. For a button at the end of a line.
     Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
 function place(box, at, anew = true) {
-  const r = holderOf(at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
@@ -750,7 +750,7 @@ function hang(box, at, close = () => hide(box)) {
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
@@ -1048,6 +1048,8 @@ define(PART, {
   on: {
     ...shared,
     focusout(e, root) {
+      // a press on the words: the focus goes to the dialog or to the place that holds all of it, and nobody went on
+      if (e.relatedTarget?.contains(partOf(e, PART))) return;
       shared.focusout(e, root);
       // from the button on to the next thing: words with nothing to press in them would stay, and lie over it
       const button = partOf(e, PART) && e.target.closest('[data-el="opener"]'), box = boxOf(button, BOX, root), to = e.relatedTarget;
@@ -1064,13 +1066,13 @@ const $split_button = (() => {
 const { define, isOff, named, set } = $core;
 const { boxOf, hide, isOpen } = $hang;
 
-const held = new WeakSet(); // the arrows that this file turned off: the app's own "off" stays
+const WAITS = 'data-waits'; // on an arrow that this file turned off: the app's own "off" stays. In the markup, so it is there too when the app draws the part again
 
 define('split-button', {
   sync(el, root) {
     const more = named(el, 'more'), menu = boxOf(more, 'menu', root), busy = named(el, 'main')?.getAttribute('aria-busy') === 'true';
     if (!more) return;
-    if (busy && !isOff(more)) { held.add(more); set(more, 'aria-disabled', true); } else if (!busy && held.delete(more)) more.removeAttribute('aria-disabled');
+    if (busy && !isOff(more)) { set(more, WAITS, ''); set(more, 'aria-disabled', true); } else if (!busy && more.hasAttribute(WAITS)) for (const name of [WAITS, 'aria-disabled']) more.removeAttribute(name);
     if (busy && menu && isOpen(menu)) hide(menu);
   },
 });

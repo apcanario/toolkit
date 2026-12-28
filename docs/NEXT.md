@@ -2,8 +2,9 @@
 
 **Help button, and split button (2026-12-28, step AR-18.13):** the parts `help-button` and `split-button`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.13. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-13.jpg` and `desk-13.jpg` (two more stand beside them), and the merge.
-- **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. Their contracts do not name it yet; the first case for it brings the line.
+- **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. The contracts of all four name it.
 - Open: a screen reader does not read the words of the help by itself. The pattern of the W3C has it so; a person with a screen reader has to say if that is enough.
+- Open, a find of the review: `popover` in a dialog closes when a person clicks its words after its link or button had the focus, for the dialog takes the focus (`focusout` in `hang.js`). `help-button` has its own answer; the shared one was not changed here.
 - Open: the main button of a split button does not remember the last way. No case asks for it.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader.
 

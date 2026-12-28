@@ -5,13 +5,13 @@ import { define, isOff, named, set } from './core.js';
 import { boxOf, hide, isOpen } from './hang.js';
 import './menu.js';
 
-const held = new WeakSet(); // the arrows that this file turned off: the app's own "off" stays
+const WAITS = 'data-waits'; // on an arrow that this file turned off: the app's own "off" stays. In the markup, so it is there too when the app draws the part again
 
 define('split-button', {
   sync(el, root) {
     const more = named(el, 'more'), menu = boxOf(more, 'menu', root), busy = named(el, 'main')?.getAttribute('aria-busy') === 'true';
     if (!more) return;
-    if (busy && !isOff(more)) { held.add(more); set(more, 'aria-disabled', true); } else if (!busy && held.delete(more)) more.removeAttribute('aria-disabled');
+    if (busy && !isOff(more)) { set(more, WAITS, ''); set(more, 'aria-disabled', true); } else if (!busy && more.hasAttribute(WAITS)) for (const name of [WAITS, 'aria-disabled']) more.removeAttribute(name);
     if (busy && menu && isOpen(menu)) hide(menu);
   },
 });

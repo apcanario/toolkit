@@ -8,7 +8,7 @@
     "item": "a native button in the menu, with a value. aria-checked: it has a tick, on or off. aria-disabled=\"true\": it is off. popovertarget=\"<id>\": it opens the level below",
     "line": "optional: a native hr between two groups"
   },
-  "takes": { "data-side": "optional: \"over\" or \"beside\". With none the menu is under its button, and a level below stands beside its item" },
+  "takes": { "data-side": "optional: \"over\" or \"beside\". With none the menu is under its button, and a level below stands beside its item", "data-from": "optional: \"end\". Under or over, the menu ends where its button ends" },
   "calls": ["openMenu(el, at, end): open it in code, at a button or at anything with getBoundingClientRect(), as a point; the focus goes to the first item, or to the last"],
   "layout": "hang.css: the box is fixed, as high as its room at the most, and scrolls when it is higher",
   "states": {

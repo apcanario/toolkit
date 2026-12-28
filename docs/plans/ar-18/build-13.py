@@ -32,7 +32,7 @@ def field(name, words, value="", help_=None) -> str:
 def split(name, kind, main, more, *items) -> str:
     ways = "".join('<hr data-el="line" class="d-line">' if not i else f'<button type="button" data-el="item" class="d-item" value="{i}">{i}</button>' for i in items)
     olds = "".join(f'<button type="button" class="btn old">{i}</button>' for i in items if i)
-    return f'<div data-part="split-button" data-el="split-button" class="d-duo" id="{name}"><button type="button" data-part="button" data-el="main" class="btn{kind}">{main}</button><button type="button" data-part="button" data-el="more" class="btn{kind} d-arm" popovertarget="{name}-ways" aria-label="{more}"></button><div data-part="menu" data-el="menu" class="d-box d-menu" id="{name}-ways" popover>{ways}</div></div>{olds}'
+    return f'<div data-part="split-button" data-el="split-button" class="d-duo{" d-loud" if kind else ""}" id="{name}"><button type="button" data-part="button" data-el="main" class="btn{kind}">{main}</button><button type="button" data-part="button" data-el="more" class="btn{kind} d-arm" popovertarget="{name}-ways" aria-label="{more}"></button><div data-part="menu" data-el="menu" class="d-box d-menu" id="{name}-ways" popover>{ways}</div></div>{olds}'
 
 
 BODY = f"""

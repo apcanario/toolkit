@@ -41,9 +41,14 @@ test('a level below hangs on its item and not on the pair; the menu goes along w
   await page.keyboard.press('Escape'); await page.evaluate(() => { const p = (window as any).one('[data-part="split-button"]'); Object.assign(p.style, { left: 'auto', right: '100px' }); }); await drawnAfter(page, 40); await page.evaluate(() => { (window as any).one('[data-el="main"]').style.width = '300px'; }); await drawnAfter(page, 40);
   const pair = await place(page, PAIR), menu = await place(page, '#ways'); expect(Math.abs(menu.left - pair.left), 'the arrow did not move, and the pair began earlier').toBeLessThan(1.1); expect(Math.round(menu.wide)).toBe(Math.round(pair.wide));
 });
+test('another box at the arrow, as a tooltip, hangs on the arrow alone', async ({ page }) => {
+  await open(page, bare('split-button').replace('aria-label="Other ways to send"', 'aria-labelledby="tip"').replace('<hr data-el="line">', '').replace(/<\/div>\s*$/, '<div data-part="tooltip" id="tip" popover="manual">Other ways</div></div>'), { css: CSS }); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(page.locator('#tip')).toBeVisible(); await drawn(page); const tip = await place(page, '#tip'), arrow = await place(page, MORE); expect(Math.abs(tip.left - arrow.left)).toBeLessThan(1.1);
+});
 test('while the main action is busy the arrow is off and an open menu closes; then it is on again, but not one that the app turned off', async ({ page }) => {
   await open(page, HTML, { css: CSS }); const more = page.locator(MORE), menu = page.locator('#ways'); await page.click(MORE); await expect(menu).toBeVisible(); await set(page, MAIN, 'aria-busy', 'true'); await expect(menu).toBeHidden(); await expect(more).toHaveAttribute('aria-disabled', 'true'); expect(await at(page), 'the focus is not lost').toBe('Other ways to send');
   await more.click({ force: true }); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowDown'); await drawn(page); await expect(menu).toBeHidden(); await set(page, MAIN, 'aria-busy', 'false'); await expect(more).not.toHaveAttribute('aria-disabled'); await more.click(); await expect(menu).toBeVisible(); await page.keyboard.press('Escape');
+  // the app draws the part again from what stands there while it is busy
+  await set(page, MAIN, 'aria-busy', 'true'); await expect(more).toHaveAttribute('aria-disabled', 'true'); await page.evaluate(s => { const p = (window as any).one(s); p.outerHTML = p.outerHTML; }, PAIR); await drawn(page); await set(page, MAIN, 'aria-busy', null); await expect(more).not.toHaveAttribute('aria-disabled');
   await set(page, MORE, 'aria-disabled', 'true'); await set(page, MAIN, 'aria-busy', 'true'); await drawn(page); await set(page, MAIN, 'aria-busy', null); await drawn(page); await expect(more).toHaveAttribute('aria-disabled', 'true');
 });
 test('data-controlled: the library writes nothing on the arrow', async ({ page }) => {

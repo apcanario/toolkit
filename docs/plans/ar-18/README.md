@@ -367,8 +367,8 @@ To press: `help-split.html`, one file (`build-13.py`). An invented invoice with 
 |---|---|
 | Both parts open at 390 px, light and dark. `pictures-13.mjs` stops when something is cut, or does not show what its title says | `phone-13.jpg` |
 | Both parts open at 1440 px, for a finger and dense | `desk-13.jpg` |
-| At 1024 px, with no room under it; busy; dense; from right to left | `sizes-13.jpg` |
-| The same page with a hint under each field and a button for each way | `before-after-13.jpg` |
+| At 1024 px; busy; dense; from right to left | `sizes-13.jpg` |
+| The same page with a hint under each field and a button for each way, at 390, 1024 and 1440 px | `before-after-13.jpg` |
 
 ## What was read, on 2026-12-28
 
@@ -402,7 +402,7 @@ What the table of AR-17 has from Fluent (the main action is not in the menu agai
 ```
 cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-13.mjs                             # 25 planted faults of the library, each is found
+node docs/plans/ar-18/faults-13.mjs                             # 27 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

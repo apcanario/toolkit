@@ -52,6 +52,12 @@ test('data-from="end": it ends where its sign ends, and from right to left it be
 test('in a dialog the first Escape closes the help, and the second the dialog', async ({ page }) => {
   await open(page, `<dialog id="d" aria-label="Customer">${help('tax')}</dialog>`, { css: CSS }); await page.evaluate(() => (window as any).one('#d').showModal()); await page.click('#tax-sign'); await page.keyboard.press('Escape'); await expect(page.locator('#tax')).toBeHidden(); await expect(page.locator('#d')).toBeVisible(); expect(await at(page)).toBe('tax-sign'); await page.keyboard.press('Escape'); await expect(page.locator('#d')).toBeHidden();
 });
+test('a click on the words keeps them, also where a dialog or the main place of the page takes the focus', async ({ page }) => {
+  for (const [name, html] of [['a page', help('tax', '<a data-el="link" id="more" href="#more">More</a>')], ['a main place', `<main tabindex="-1">${help('tax', '<a data-el="link" id="more" href="#more">More</a>')}</main>`], ['a dialog', `<dialog id="d" aria-label="Customer">${help('tax', '<a data-el="link" id="more" href="#more">More</a>')}</dialog>`]]) {
+    await open(page, html, { css: CSS }); await page.evaluate(() => (window as any).one('#d')?.showModal());
+    for (const link of [false, true]) { await page.locator('#tax-sign').click(); if (link) await page.locator('#more').focus(); await page.locator('#tax [data-el="text"]').click(); await drawnAfter(page, 30); await expect(page.locator('#tax'), `${name}, from the ${link ? 'link' : 'sign'}`).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('#tax')).toBeHidden(); }
+  }
+});
 test('at a field the names stay apart, and a click on the label goes to the field', async ({ page }) => {
   await open(page, bare('help-button'), { css: CSS }); await expect(page.getByRole('textbox', { name: 'VAT number', exact: true })).toHaveCount(1); await expect(page.getByRole('button', { name: 'Help: VAT number' })).toHaveCount(1); await page.locator('label').click(); expect(await at(page)).toBe('vat'); await expect(page.locator('#vat-help')).toBeHidden();
 });

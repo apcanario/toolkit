@@ -17,6 +17,8 @@ define(PART, {
   on: {
     ...shared,
     focusout(e, root) {
+      // a press on the words: the focus goes to the dialog or to the place that holds all of it, and nobody went on
+      if (e.relatedTarget?.contains(partOf(e, PART))) return;
       shared.focusout(e, root);
       // from the button on to the next thing: words with nothing to press in them would stay, and lie over it
       const button = partOf(e, PART) && e.target.closest('[data-el="opener"]'), box = boxOf(button, BOX, root), to = e.relatedTarget;

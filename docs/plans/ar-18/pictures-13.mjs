@@ -33,7 +33,7 @@ const HELP = { press: '#vat-sign', shows: 'vat-help' }, WAYS = { press: '#send >
 await Promise.all([
   sheet('phone-13', 800, [['Help at a field', at(390, 580, HELP)], ['Send, and the other ways', at(390, 740, WAYS)]], 'finger', 1),
   sheet('desk-13', 1500, [['At 1440 px, help is open', at(1440, 400, HELP), true], ['At 1440 px, dense, the other ways are open', at(1440, 400, { ...WAYS, size: 'dense' }), true]], 'finger', 1),
-  sheet('sizes-13', 1500, [['At 1024 px', at(1024, 460, WAYS), true], ['While it sends, the arrow is off', at(390, 620, { busy: true })], ['Dense, at 390 px', at(390, 620, { ...HELP, size: 'dense' })], ['From right to left', at(390, 620, { ...HELP, ask: 'dir=rtl' })], ['From right to left, the other ways', at(390, 740, { ...WAYS, ask: 'dir=rtl' })]], 'finger', 2),
-  sheet('before-after-13', 1500, [['Before: the hint is always there, and one button for each way', at(390, 960, { ask: 'old=1' })], ['After', at(390, 960)]], 'finger', 2),
+  sheet('sizes-13', 1500, [['At 1024 px, help is open', at(1024, 460, HELP), true], ['At 1024 px, the other ways, with no room under them', at(1024, 460, WAYS), true], ['While it sends, the arrow is off', at(390, 620, { busy: true })], ['Dense, at 390 px', at(390, 620, { ...HELP, size: 'dense' })], ['From right to left', at(390, 620, { ...HELP, ask: 'dir=rtl' })], ['From right to left, the other ways', at(390, 740, { ...WAYS, ask: 'dir=rtl' })]], 'finger', 2),
+  sheet('before-after-13', 1500, [['Before: the hint is always there, and one button for each way', at(390, 960, { ask: 'old=1' })], ['After', at(390, 960)], ...[1024, 1440].flatMap(w => [[`Before, at ${w} px`, at(w, 520, { ask: 'old=1' }), true], [`After, at ${w} px`, at(w, 520), true]])], 'finger', 2),
 ]);
 await browser.close();
