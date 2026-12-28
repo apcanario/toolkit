@@ -741,7 +741,7 @@ def bare(js: str) -> str:
 
 
 def scripts(lib: Library, out: Path) -> None:
-    """js/page.js: the library's own parts for the frame. js/which.js: with the list of needs. js/part.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
+    """js/page.js: the library's own parts for the frame. js/find.js: the search, when a person opens it. js/which.js: with both, and the list of needs. js/part.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
     (out / "js").mkdir()
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
@@ -763,7 +763,8 @@ def scripts(lib: Library, out: Path) -> None:
     grid_alone = replace(board, form={n: f for n, f in board.form.items() if n in FRAME})
     small_frame = replace(grid_alone, bare={n: b for n, b in board.bare.items() if n in ("button", "disclosure", "field", "sheet", "tabs")})
     (out / "js" / "page.js").write_text(bare(kit.script(small_frame, (page,)) + "\n"), "utf-8")
-    (out / "js" / "which.js").write_text(bare(kit.script(small_frame, (page, "../docs/which.js")) + "\n"), "utf-8")
+    (out / "js" / "find.js").write_text(bare("'use strict';\n{\n" + kit.joined([HERE / "find.js"]) + "\n}\n"), "utf-8")
+    (out / "js" / "which.js").write_text(bare(kit.script(small_frame, ("../docs/find.js", page, "../docs/which.js")) + "\n"), "utf-8")
     (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(grid_alone, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
         more = replace(grid_alone, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})

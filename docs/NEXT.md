@@ -8,7 +8,7 @@
 - **The next row, AM-2:** the page Build with AI in full, and the proof that an AI builds from the address. Today the page has the line, the copy key and four files.
 - Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
 - Backlog: `ui/take.py` and the front check still answer with "part" and "look".
-- Backlog: the menu has all components in each page, some 3 kB with gzip. With many more of them it could load by itself.
+- Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit: with many more components the menu could load by itself.
 - Not seen: a real phone, a person with a screen reader.
 
 **Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.

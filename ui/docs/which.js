@@ -1,5 +1,5 @@
 // The page "Choose a component" alone has this: the list of needs gets shorter while a person types.
-import { asked, has, make, rank, read, rows, setOf } from './page.js';
+import { asked, has, make, rank, read, rows, setOf } from './find.js';
 
 const need = document.getElementById('need');
 if (need) {

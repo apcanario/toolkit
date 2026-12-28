@@ -37,7 +37,7 @@ A new part needs its contract, with its `group`, and its state in the guide. Wit
 ## The files
 
 - `build.py`: reads, makes the pages, writes. `blocks.py`: a page as blocks, with one printer for HTML and one for Markdown, so a page and its twin cannot differ.
-- `live.js` (before the board: its data, and where a look comes from), `page.js` (copy, search, the examples), `which.js` (the list of needs), `words.py` (the words of a reader), `try.js` (in the page of an example), `site.css` (the frame).
+- `live.js` (before the board: its data, and where a look comes from), `page.js` (copy, the examples), `find.js` (the search: it comes when a person opens it), `which.js` (the list of needs), `words.py` (the words of a reader), `try.js` (in the page of an example), `site.css` (the frame).
 - **Make your kit** is the page of `ui/make/` in this frame: `kit_page()` writes it, `make/` (one file for each look) and `js/make.js`. Its own checks: `ui/make/README.md`. A pinned copy has it when `ui/make/`, `ui/product/` and `ui/take.py` are in the copy.
 - `check.py`: links, places, twins, `parts.json`, each line of each contract and guide. It reads the sources itself.
 
