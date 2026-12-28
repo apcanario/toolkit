@@ -103,7 +103,7 @@ def looks():
     out = {}
     for front in sorted(p.parent for p in (ROOT / "ui" / "fronts").glob("*/app.toml")):
         name = front.name
-        files = tasks.look_files(name, {p.relative_to(front).as_posix(): body(p) for p in sorted(front.rglob("*")) if p.is_file()})
+        files = tasks.look_files(name, {p.relative_to(front).as_posix(): body(p) for p in sorted(front.rglob("*")) if p.is_file()}, lambda n: body(ROOT / n).decode(), [p.relative_to(ROOT).as_posix() for p in (ROOT / "ui/lib").rglob("*")])
         out |= {LOOKED % name + n: b for n, b in files.items()}
         out[LOOKED % name + "lock.json.jinja"] = lock_json(f"ui/fronts/{name}", {n: take.sha(b) for n, b in sorted(files.items())})
         roles = json.loads((front / "roles.json").read_text(encoding="utf-8"))

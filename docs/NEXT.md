@@ -1,5 +1,13 @@
 # Next
 
+**The base, the first eight (2026-12-28, step AR-21.2):** one markup and a default drawing for `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`, in rcl, esc, portfolio and grv. How it works, and how a slice writes for it: `ui/lib/README.md`, "The base". No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-2.jpg` and `desktop-2.jpg`, and the merge.
+- Next: AR-21.3, the 12 that open over the page.
+- **Before the next release,** the public pages must say what is new for the eight: `first-component.md` and `steps.md` say that each piece begins with `<div data-cell>`, that the theme draws only what is in one, and that `[data-cell] { --paper: ... }` changes a colour; `themes.md` and the README say that the markup must be copied again. True for the other components. Planned with AR-21.8.
+- The portfolio takes the board again: `board_base.py` and `board_places.css` are new, and a look can have a `theme.css`.
+- No `--old` in `take.py`, as the plan had it: the tag `ui-v0.4.0` gives the old form.
+- Backlog: the other themes get the base with their values alone, in AR-21.8.
+
 **The menu and the search of the armory site (2026-12-28, step AM-6):** open and close, one grid of lines, a field for the search. How it is made: `ui/docs/README.md`, "The grid". No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-6/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
 - Backlog: the menu still has the row "Search", so that the words are as they were. It goes to the field now. With the field always there it can go out.

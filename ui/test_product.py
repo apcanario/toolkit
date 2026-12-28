@@ -166,6 +166,11 @@ class Product(unittest.TestCase):
         self.assertEqual(self.take("--engines", "random", "--into", self.tmp / "page/engines").returncode, 0)
         self.assertIn("--at is for a clone", self.take("tabs", "--at", "HEAD", "--into", lib).stderr)
 
+    def test_a_look_with_a_theme_is_read_in_the_folder(self):
+        """The base of ui/lib/draw/ and all that the check needs for it are in the folder."""
+        done = subprocess.run([sys.executable, "-c", "import sys; from pathlib import Path; sys.path.insert(0, 'ui/gallery'); import board_build; markup, css = board_build.based(Path('ui/fronts/rcl')); print(len(markup), '[data-place]' in css)"], cwd=self.tree, capture_output=True, text=True)
+        self.assertRegex(done.stdout, r"^[1-9]\d* True", done.stderr[-400:])
+
     def test_a_folder_that_was_changed_gives_nothing(self):
         tree, lib = self.tmp / "changed", self.tmp / "none"
         shutil.copytree(self.tree / "ui", tree / "ui")

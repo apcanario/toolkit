@@ -265,6 +265,8 @@ class Look:
         why = [f"{w[0].upper()}{w[1:]}." for w in self.app.get("same_on_purpose", {}).values()]
         guides = {g["part"]: g for f in sorted((UI / "lib").glob("*/*.guide.json")) if (g := json.loads(f.read_text("utf-8")))}
         drawn = {kind: [n for n in guides if (self.front / kind / f"{n}.html").exists()] for kind in ("markup", "instruments")}
+        based = {f.stem for f in (UI / "lib" / "draw").glob("*.css")} if (self.front / "theme.css").exists() else set()      # drawn by the base, with one markup for all looks
+        drawn["markup"] = [n for n in guides if n in drawn["markup"] or n in based]
         said = lambda names: listed(f"**{n}**: {guides[n]['is']}" for n in names)
 
         sections = {

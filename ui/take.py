@@ -222,18 +222,72 @@ CELL = """/* The box of a part. Your own CSS says another height, and data-mode=
 """
 
 
+# ---- the base: one markup for each part, a default drawing made of names (ui/lib/draw/), and a look that is a file of values (theme.css) ----
+
+DRAW = f"{PATH}/draw"
+# a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
+APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
+BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
+
+
+def based(there) -> list[str]:
+    """The parts that the base draws, in a look that has a theme.css."""
+    return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
+
+
+def stamp(part: str, bare: str) -> str:
+    """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them."""
+    return f'<div data-place="{part}">' + "".join(f'<i data-el="{n[1]["data-el"]}"></i>' for n in Tree(bare).top[2] if not isinstance(n, str)) + "</div>"
+
+
+def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART) -> str:
+    """One weight for each rule of the base, and one more for each of a look: so the later line wins in each of the two, a look wins over the base, and no `* { padding: 0 }` or `button { ... }` of a page wins over them.
+    page=False: for a shadow root, as the board and the front check have it."""
+    before = (":root" if page else "[data-place]") * (3 if theme else 2) + (" " if page else "")      # two, for `button:focus-visible { ... }` of a page weighs more than one
+    out = ""
+    for head, body in rules(css):
+        name = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
+        if body is None or name.startswith(("@font-face", "@property", "@keyframes")):
+            out += name + ("" if body is None else f" {{{body}}}") + "\n"
+        elif name.startswith("@"):
+            out += f"{name} {{\n{weighed(body, theme, page, apart)}}}\n"
+        elif name == ":root":            # the names: on each box that picks a mode or a size again, for a name is worked out where it is written. In a shadow root on the place of a part and not on the host: there each element of the board had them, and a change of look cost half as much again in styles
+            out += f"{':where(:root, [data-mode], [data-size])' if page else '[data-place]'} {{{body}}}\n"
+        elif re.fullmatch(r"(?:(?:^|, )(?::root|\[data-(?:mode|size)(?:=\"\w+\")?\]))+", name):
+            out += (f":where({name})" if page else ", ".join("[data-place]" if n == ":root" else f":host({n}) [data-place]" for n in name.split(", "))) + f" {{{body}}}\n"
+        else:
+            each = []
+            for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):
+                sel, tail = re.fullmatch(r"(.*?)(::[\w-]+)?", one.strip(), re.S).groups()
+                # in a shadow root the place itself can be meant, and what is in it
+                each += [f"{before}:where({sel}){apart}{tail or ''}"] if page else [f"{before} :where({sel}){tail or ''}", *([f"{before}:where({sel}){tail or ''}"] if "[data-place" in sel else [])]
+            out += f"{', '.join(each)} {{{body}}}\n"
+    return out
+
+
+def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
+    """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *dict.fromkeys(parts)]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
+
+
 def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/design/tokens\.css", p)}      # a folder with no tokens.css is a starter: a new look begins from it
     if look not in homes:
         stop(f"no look {look} at {source.name}. There: {', '.join(sorted(homes)) or 'none'}")
     home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
-    out, sheets, words = {}, [], ""
+    out, sheets, words, new = {}, [], "", []
+    moved = set(based(source.there)) if f"{home}/theme.css" in source.there else set()
     for name in sorted(source.there):
         kind = re.fullmatch(rf"{PATH}/(parts|instruments)/([\w-]+)\.html", name)
         if not kind:
             continue
         played, form = kind[1] == "instruments", kind[2]
         drawn = f"{home}/{'instruments' if played else 'markup'}/{form}.html"
+        if not played and form in moved and drawn not in source.there:
+            if form in parts:                                          # the one markup: that of the library, with no class and no box round it
+                out[f"look/markup/{form}.html"] = (text(name).strip() + "\n").encode()
+                new += [form, *(p for p in re.findall(r'data-part="([\w-]+)"', text(name)) if p in based(source.there))]
+            continue
         if drawn not in source.there:
             continue
         bare = text(name)
@@ -266,7 +320,18 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     # `div` gives each rule the weight of one element more, so `button { ... }` of the page does not win over the look
     # what the look stands on comes with it: a page has one style sheet to link
     under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"{folder}{p}.css" for folder in ("", "instruments/") for p in parts)]
-    css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
+    tokens = text(f"{home}/design/tokens.css")
+    css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there)
+    if new:
+        # the tokens of the look stand on the page now, and a page has a --bg of its own: theirs are --theme-bg. What a page changes is a name of the base: :root, [data-mode], [data-size] { --a-accent: ... }, for each such box begins again
+        own = "|".join(sorted(set(re.findall(r"--([\w-]+):", tokens)), key=len, reverse=True))
+        its = re.compile(rf"--({own})(?![\w-])")
+        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/theme.css" else text(name)
+        css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine)
+    if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
+        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()
+        return out | fonts_of(home, source)
+    css += CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(tokens))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
     for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app. They come only with one of their parts
         if f"{home}/{sheet}" not in source.there or sheet != "components.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
@@ -277,9 +342,12 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
     out["look/look.css"] = css.encode()
+    return out | fonts_of(home, source)
+
+
+def fonts_of(home: str, source) -> dict[str, bytes]:
     # front.js draws what CSS cannot (the posters of rstr), and imports the other two. The markup has one drawing already, so a page works without it
-    out.update({f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")}})
-    return out
+    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")}}
 
 
 def in_page(css: str) -> str:

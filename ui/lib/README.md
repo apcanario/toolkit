@@ -240,6 +240,35 @@ Two more forms of `design/gallery.json`:
 - An app that has both modes: `"other": {"$set": "<its set>"}` takes the app's own second mode; a name beside `$set` is the gallery's. Nobody copies the mode by hand.
 - An app with no token file: `source.file` is its CSS. `app.tokens.json` is then what `tokens/extract.py` makes of it, and each value that the CSS writes as a literal is in `add`, its reason beginning with the file that holds it.
 
+**The base: one markup for each part, and a look that is one file.** Since AR-21.2. A part that has a file in `draw/` is drawn in each look that has a `theme.css`: rcl, esc, portfolio and grv today. The plan: `docs/plans/ar-21/README.md`.
+
+| What | Where | Rule |
+|---|---|---|
+| the markup | `parts/<part>.html` | names alone (`data-part`, `data-el`), no class, no element that only carries a drawing. An app copies this one, in each look |
+| the layout | `<part>.css` | where things stand, in `:where()`, as before |
+| the default drawing and each state | `draw/<part>.css` | made of the names `--a-...`: no colour, no letters in px. Spaces too, for they are numbers times `--a-unit` |
+| the names | `draw/names.css` | each with a value for a look that says nothing. `ui/test_base.py`: each name is used |
+| a look | `<look>/theme.css` | `:root { --a-ink: var(--fg); ... }`, and rules only for what no name can say. No layout: `/* layout: why */` before a rule that must |
+| the place on the board | `ui/gallery/board_places.css` | the box round a part there. An app does not get it |
+
+- **Write plain selectors.** `weighed()` in `ui/take.py` gives each rule of the base the weight of `:root:root :where(...)`, and one of a look `:root:root:root :where(...)`. So in one file the later line wins, a look wins over the base, and `* { padding: 0 }` or `button:focus-visible { ... }` of a page wins over neither.
+- **A look that wants a part in other colours gives it other names:** `[data-part="button"][data-kind="main"] { --a-accent: ... }`. A property that it writes over stays that way in each state, for its rule is stronger than the states of the base.
+- **Dense** is a number: `calc((16 - 6 * var(--a-dense)) * var(--a-unit))` is 16 and 10. No rule for it.
+- **One name with two drawings** gets an attribute that says what it is (`data-kind="main"`, `data-sign="play"`), never a class.
+- **Old markup beside it.** `take.py` puts a part that a look draws by hand in a `[data-cell]`, and no rule of the base reaches into one, but for what is a `[data-place]` or stands in one. So the board marks a part of the base, and so does an app that puts a new part in an old one.
+- **Names of the page.** `take.py` writes the tokens of a look as `--theme-...` for these parts. An app changes the `--a-...` names, on `:root, [data-mode], [data-size]`: a box that picks a mode or a size begins them again. On any other box it is that box alone.
+- **`button`** is in the base for what stands in other parts. Its own tile on the board is still drawn by hand in each look, until AR-22.
+- **To move a part:** write `draw/<part>.css`, delete its markup in rcl, `python3 docs/plans/ar-21/dead.py ui/fronts/rcl desk.css`, a line in `board_places.css` when it does not stand in the middle, a line in `WENT` of `ui/test_undrawn.py`, its name out of `undrawn.json` for esc, portfolio and grv. Then `docs/plans/ar-21/same.mjs` compares rcl with `main`, pixel by pixel, and `node ui/front-check.mjs ui/fronts/{rcl,esc,portfolio,grv} --part <part>`.
+
+```css
+/* draw/count.css, a piece of it */
+[data-part="count"] { background: var(--a-full); color: var(--a-on-full); border-radius: min(var(--a-corner), 10px); --high: calc(20px - 2px * var(--a-dense)); height: var(--high); }
+[data-part="count"][data-quiet] { background: none; color: inherit; border: var(--a-hair) solid currentColor; }
+[data-part="count"]:not(:has(> [data-el="number"])) { border-radius: 50%; background: var(--a-mark); }
+/* ui/fronts/portfolio/theme.css: what no name can say */
+[data-part="count"]:not([data-quiet]):has(> [data-el="number"]) { background: var(--orange); color: var(--on-orange); font-weight: 700; }
+```
+
 **A look of your own, also outside this repo:** `ui/docs/pages/make-a-look.md`. It begins with a copy of `ui/concepts/starter/`, a plain look that is on no switch (`"starters"` in `ui/gallery/board.json`). `ui/front-check.mjs <folder> --all` says if it is complete, `ui/front-check-live.py <folder>` shows it live.
 
 **A look that throws by chance.** A look may have a `front.js`, for what CSS cannot draw. rstr is the first: a seed deals its posters.
