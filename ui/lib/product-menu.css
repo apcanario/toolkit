@@ -1,0 +1,5 @@
+/* The layout of a product menu, one for all looks: the products stand in so many columns as --products says, one when it is missing. hang.css has the place of the box. No colour, no gap: a look gives them. */
+:where([data-part="product-menu"]) { display: flex; flex: none; }
+:where([data-part="product-menu"]) :where([data-el="list"], [data-el="rest"]) { display: grid; grid-template-columns: repeat(var(--products, 1), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+:where([data-part="product-menu"]) :where([data-el="link"]) { box-sizing: border-box; display: grid; align-content: center; min-width: 0; height: 100%; overflow-wrap: anywhere; }
+[data-part="product-menu"] :is([data-el="rest"], [data-el="more"])[hidden] { display: none; }

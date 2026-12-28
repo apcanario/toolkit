@@ -420,6 +420,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['times that are too low for a finger', ['time-field'], [['desk.css', null, '.d-slot.d-slot { min-height: 30px; }']], ['hit size / time-field / open', 'state / time-field / dense, open']],
   ['a clock that shows no focus', ['time-field'], [['desk.css', null, '.d-clock.d-clock:focus-visible { outline: none; }']], ['focus / time-field / dense, focus', 'focus / time-field / focus']],
   ['times that are too weak', ['time-field'], [['desk.css', null, '.d-slot.d-slot { color: var(--line); }']], ['contrast / time-field / chosen', 'contrast / time-field / chosen, hover', 'contrast / time-field / open']],
+  ['a pick in levels, and a menu of products', ['pick-in-levels', 'product-menu'], [], []],
+  ['the open branch looks as the others', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[aria-expanded="true"]:not(:active) { background: none; color: var(--fg); }']], ['state / pick-in-levels / branch open']],
+  ['the chosen end looks as the others', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[aria-selected="true"]:not(:active) { background: none; color: var(--fg); } .d-tread-in.d-tread-in[aria-selected="true"]::before { content: none; }']], ['state / pick-in-levels / chosen']],
+  ['no sign that a branch holds the chosen one', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[data-holds]::before { content: none !important; }']], ['state / pick-in-levels / holds the chosen']],
+  ['one that cannot be taken looks as the others', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[aria-disabled="true"] { color: var(--fg); }']], ['state / pick-in-levels / off']],
+  ['options that are too low for a finger', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in { min-height: 30px; padding-block: 2px; }']], ['hit size / pick-in-levels / open', 'state / pick-in-levels / dense, open']],
+  ['nothing says that a level is on its way or did not come', ['pick-in-levels'], [['desk.css', null, '.d-stairs .d-told { display: none; }']], ['state / pick-in-levels / did not come', 'state / pick-in-levels / on its way']],
+  ['a way back that is too weak', ['pick-in-levels'], [['desk.css', null, '.d-ascend.d-ascend { color: var(--line); }']], ['contrast / pick-in-levels / one level']],
+  ['the product of now looks as the others', ['product-menu'], [['desk.css', null, '.d-ware.d-ware[aria-current]:not(:hover, :active) { background: none; } .d-ware.d-ware[aria-current]::after { content: none; } .d-ware.d-ware[aria-current] > .d-ware-for { color: var(--mut); }']], ['state / product-menu / current']],
+  ['the button of the products looks the same while they are open', ['product-menu'], [['desk.css', null, '.d-nine.d-nine[aria-expanded="true"]:not(:hover, :active) { background: none; color: var(--fg); } .d-nine.d-nine[aria-expanded="true"]::before { clip-path: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); }']], ['state / product-menu / open']],
+  ['a product that shows no focus', ['product-menu'], [['desk.css', null, '.d-ware.d-ware:focus-visible { outline: none; }']], ['focus / product-menu / focus']],
   ['a message to close, and a strip over the app', ['message-to-close', 'app-message'], [], []],
   ['what went well with the sign of news', ['message-to-close'], [['desk.css', null, '.d-notice.d-notice[data-kind="success"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }']], ['state / message-to-close / success']],
   ['a message with no sign', ['message-to-close', 'app-message'], [['desk.css', null, '.d-notice.d-notice > .d-seal::before { content: none; }']], ['missing / app-message / fault', 'missing / app-message / information', 'missing / app-message / success', 'missing / app-message / warning', 'missing / message-to-close / fault', 'missing / message-to-close / information', 'missing / message-to-close / success', 'missing / message-to-close / warning']],
@@ -574,14 +585,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 99 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 101 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 99]);
+  expect([said.faults, said.parts.length]).toEqual([[], 101]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

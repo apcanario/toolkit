@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.32: pick in levels, and product menu
+- **Changed:** `pick-in-levels`, one field for a street in a town in a country; and `product-menu`, the way to the other products of a firm. Drawn in rcl alone.
+- **Decision:** the open branches are the full tone, so the way reads as one dark track through the columns, and the chosen end has the red bar. Lost: a soft ground, which one has to look for. On a phone one level has the whole box. Lost: narrow columns that one pushes sideways. The products are words in a grid of hairlines. Lost: a coloured sign for each product.
+- **Numbers:** 59 planted faults in the code (`docs/plans/ar-18/faults-32.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found. No letter is smaller than 14 px, and `pictures-32.mjs` stops when one is.
+- **Went wrong:** the list of products forgot too late that a person had asked for all of them: opened again at once, it still showed all. The browser tells of a close later, and of a quick close and opening not at all. So it is folded when it opens. In the first pictures the squares had a grey ground: the mouse of the test lay over them.
+- **Picture:** `docs/plans/ar-18/phone-32.jpg`, `docs/plans/ar-18/desktop-32.jpg`
+
 ### AR-18.31: button group, and time
 - **Changed:** `button-group`, two or three buttons that answer one question; and `time-field`, a time that is typed or taken from those that are free. Drawn in rcl alone.
 - **Decision:** the buttons are one block cut by hairlines, and while one works no other can be pressed. Lost: loose buttons, where one can press yes after no. The times stand four in a line on a grid, the full hours in the full ink and the others quiet, so one finds the hour first. Lost: one long column that scrolls. The input stays that of the browser, so a phone keeps its wheel. Lost: a text field that guesses.

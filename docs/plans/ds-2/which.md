@@ -75,6 +75,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | gives a time of the day, typed or taken from those that are free | time-field |
 | comes to a page that is not there, or that they may not see, and wants to go on | error-page |
 | sees how full a place is, before nothing more goes in | used-space |
+| takes one thing that stands under others: a street in a town in a country | pick-in-levels |
+| goes to another product of the same firm | product-menu |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -308,6 +310,11 @@ Ask the question. The first answer is the part at the left.
 | time-field, field | Are there times that are offered, and others that are not? | time-field: they stand in a box | field: a native time input alone, for any minute |
 | time-field, number-field | Is it how long, and not when? | number-field: 45 minutes | time-field: at 14:30 |
 | time-field, choice | Are there more than seven times? | time-field | choice: all of them in one row |
+| pick-in-levels, combobox | Does the person know its name? | combobox: they type three letters | pick-in-levels: they know the way to it |
+| pick-in-levels, tree | Does it stay on the page while one works? | tree | pick-in-levels: it closes, and the value goes with a form |
+| pick-in-levels, select | Is there more than one level? | pick-in-levels | select |
+| product-menu, top-bar | Do the links stay in this app? | top-bar: its pages are always in view | product-menu |
+| product-menu, menu | Do the entries lead to another place? | product-menu: links, by Tab | menu: actions, by the arrows |
 | grey-forms, waiting | Is the place empty, and is the form of what comes known? | grey-forms | waiting: a sign and a line |
 | grey-forms, progress | Is it known how much is done? | progress | grey-forms: only that it comes |
 | cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |
