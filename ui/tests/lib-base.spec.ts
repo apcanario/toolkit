@@ -92,7 +92,7 @@ test('what stands in a box that opens can be read: each kind of button, a field 
       const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
       const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
       return [...document.querySelectorAll<HTMLElement>('main :is(button, h3, p, label, input)')].flatMap(e => {
-        const under: string[] = []; for (let n: HTMLElement | null = e; n; n = n.parentElement) { const s = getComputedStyle(n); if (s.backgroundImage !== 'none') return []; under.unshift(s.backgroundColor); if (n.matches('[popover]')) break; } // a gradient is not measured here: the front check does it in the pixels
+        const under: string[] = [], on = e.matches('[data-part="field"] [data-el="opener"]') ? e.closest('[data-part="field"]')!.querySelector('input')! : e; for (let n: HTMLElement | null = on; n; n = n.parentElement) { const s = getComputedStyle(n); if (/gradient|url/.test(s.backgroundImage)) return []; under.unshift(s.backgroundColor); if (n.matches('[popover]')) break; } // the ? lies on the input. A gradient is not measured here: the front check does it in the pixels
         const s = getComputedStyle(e), [x, y] = [light(lay(under)), light(lay([...under, s.color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); return ratio < 4.5 ? [`${e.textContent || 'the value'}: ${ratio.toFixed(2)}`] : []; });
     });
     expect(weak, `${theme} ${mode}`).toEqual([]); await page.unrouteAll();

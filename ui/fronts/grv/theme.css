@@ -27,6 +27,8 @@
 /* a menu is a plate with its keys on it; one that is on has its colour, and one that is off is a hole in the plate */
 [data-part="menu"] > [data-el="item"] { background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
 [data-part="menu"] > [data-el="item"][aria-expanded="true"] { background: linear-gradient(var(--a-soft) 0 0), var(--key); } [data-part="menu"] > [data-el="item"][aria-checked="true"]:not([aria-disabled="true"]) { background: var(--teal); color: var(--on); --a-focus: var(--on); }
+/* inside the edge, which has the colour of the plate */
+[data-part="menu"] > [data-el="item"]:focus-visible { outline-offset: -5px; }
 @media (hover: hover) { [data-part="menu"] > [data-el="item"]:hover { background: linear-gradient(var(--a-soft) 0 0), var(--key); } [data-part="menu"] > [data-el="item"][aria-checked="true"]:not([aria-disabled="true"]):hover { background: linear-gradient(var(--a-soft) 0 0), var(--teal); } }
 [data-part="menu"] > [data-el="item"][aria-disabled="true"] { background: none; box-shadow: inset 0 0 0 1.5px var(--body), inset 0 0 0 3px var(--track); }
 [data-part="menu"] > [data-el="item"]:active:not([aria-disabled="true"]) { background: var(--win); color: var(--wtx); }
