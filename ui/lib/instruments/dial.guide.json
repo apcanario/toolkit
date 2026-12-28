@@ -45,7 +45,7 @@
     "a finger that covers the value sees it beside the finger"
   ],
   "limits": [
-    "little use yet: one public app has it, with code of its own. So it is a trial",
+    "little use yet: one public app has it, with code of its own",
     "it does not turn with a circle: up is more, and a person who draws a circle gets nothing useful. Say it in the first help",
     "a finger on it does not scroll the page: leave room beside it on a phone",
     "one finger for each dial; a second one on the same dial is not heard",
@@ -54,5 +54,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["slider", "touch-pad", "meter"],
-  "status": { "state": "trial", "since": "f35c960", "reviewed": null }
+  "status": { "state": "done", "since": "f35c960", "reviewed": null }
 }

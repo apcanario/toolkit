@@ -20,5 +20,5 @@
   "access": ["the rail says how many groups are on, and the browser says if the list is open", "each row says its name, its count and if it is on", "the focus is back on the rail when the list goes", "not tested: a person who uses it with a screen reader"],
   "limits": ["12 groups on a phone; with more the marks are cut", "it needs a browser with popover: Safari 17, Chrome 114, Firefox 125", "a count is a text of the app: it does not change by itself when another section filters"],
   "related": ["choice", "sphere", "field"],
-  "status": { "state": "trial", "since": "0b616dc", "reviewed": null }
+  "status": { "state": "done", "since": "0b616dc", "reviewed": null }
 }

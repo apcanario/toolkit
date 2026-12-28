@@ -72,7 +72,7 @@
     "a branch that waits says so in its name"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one thing at a time: no ticks for many, and no parent that is partly ticked",
     "nothing is moved by a drag",
     "no button, link or field in a line: what one does with the chosen thing stands beside the tree",
@@ -88,7 +88,7 @@
     "breadcrumbs"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "c57d7799",
     "reviewed": null
   }

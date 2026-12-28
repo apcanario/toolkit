@@ -16,7 +16,7 @@ UI, LOOK = ROOT / "ui", ROOT / "ui" / "fronts" / "rcl"
 sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
-PARTS = ("button", "choice", "table", "menu", "popover", "waiting", "work-table", "toolbar", "act-on-many", "pick-rows", "own-columns", "edit-cells")
+PARTS = ("button", "choice", "table", "menu", "popover", "waiting", "work-table", "toolbar", "act-on-many", "pick-rows", "own-columns", "cells-to-edit")
 SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
 SIZE = '<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div>'
 SHELVES = (("window", "Window"), ("counter", "Counter"), ("back", "Back"))
@@ -56,11 +56,11 @@ def line(column, name):
 OPTIONS = "".join(f'<option value="{value}">{words}</option>' for value, words in SHELVES)
 FIELDS = f"""<div data-el="fields" hidden><div data-field="what"><input type="text" autocomplete="off" required data-wrong="Write what is in it"></div><div data-field="shelf"><select autocomplete="off">{OPTIONS}</select></div>
 <div data-field="price"><input type="text" inputmode="decimal" autocomplete="off" required pattern="[0-9]+[.][0-9][0-9]" data-wrong="Write the price as 5.40"></div><div data-field="sold"><input type="text" inputmode="numeric" autocomplete="off" required pattern="[0-9]+" data-wrong="Write how many, as 40"></div></div>"""
-CELLS = f"""<div data-part="edit-cells" data-el="edit-cells" class="d-types" id="cells">{table(True)}
+CELLS = f"""<div data-part="cells-to-edit" data-el="cells-to-edit" class="d-types" id="cells">{table(True)}
 <div data-el="outcome" class="d-became"><p data-el="said" class="d-went" role="status"><span data-el="start" hidden>Saving</span><span data-el="done" class="d-kept" hidden>Saved</span><span data-el="failed" class="d-bad" hidden>Not saved. What you typed is still in its cell</span></p></div>
 <p data-el="error" class="d-box d-amiss" role="alert" popover="manual"></p>{FIELDS}</div>"""
 BOX = f"""<div data-part="popover" data-el="box" class="d-box d-cols" id="columns" data-from="end" popover><h2 data-el="heading" class="d-name d-cols-of">Columns</h2><ul data-el="list" class="d-lines">{"".join(line(*one) for one in COLUMNS)}</ul>
-<p data-el="said" class="d-heard" role="status" data-moved="{{name}} is column {{at}} of {{of}}" data-wide="{{name}} is {{wide}} px wide"></p><button type="button" data-el="reset" class="d-tool d-as-was">As it was</button></div>"""
+<p data-el="said" class="d-heard" role="status" data-moved="{{name}} is column {{at}} of {{of}}" data-sized="{{name}} is {{wide}} px wide"></p><button type="button" data-el="reset" class="d-tool d-as-was">As it was</button></div>"""
 TOLD = '<section class="goes" aria-labelledby="goes"><h2 class="also" id="goes">What the app heard</h2><ol id="told"></ol></section>'
 BODY = f"""<div class="tools">{SIZE}</div><main class="page"><h1 class="h">Breads</h1>
 <div data-part="own-columns" data-el="own-columns" class="d-own" id="own"><div data-el="top" class="d-atop"><button type="button" data-el="open" class="d-tool d-more" popovertarget="columns">Columns</button></div>{CELLS}{BOX}</div>{TOLD}</main>"""
@@ -75,7 +75,7 @@ OWN = """.root { min-height: 100vh; background: var(--bg); color: var(--fg); } .
 def page() -> str:
     css = lambda f: board_build.for_document((LOOK / f).read_text("utf-8"))
     faces = re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode((LOOK / m[1]).read_bytes()).decode(), "".join(css(f)[0] for f in SHEETS))
-    lib = "\n".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "hang.css", "table.css", "waiting.css", "toolbar.css", "act-on-many.css", "work-table.css", "own-columns.css", "edit-cells.css"))
+    lib = "\n".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "hang.css", "table.css", "waiting.css", "toolbar.css", "act-on-many.css", "work-table.css", "own-columns.css", "cells-to-edit.css"))
     look = "\n".join([(LOOK / "design" / "tokens.css").read_text("utf-8"), *(css(f)[1] for f in SHEETS)])
     joined = board_build.joined([UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in PARTS)])
     return f"""<!doctype html>

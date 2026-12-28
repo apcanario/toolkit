@@ -37,7 +37,7 @@
     "a screen reader is not told which step plays now: it would never stop. For a mark that stays, such as today, write aria-current=\"date\" too"
   ],
   "limits": [
-    "little use yet: one public app has it, with code of its own. A plan of a week is drawn in this repo only. So it is a trial",
+    "little use yet: one public app has it, with code of its own. A plan of a week is drawn in this repo only",
     "a step turns when the finger comes down, so a finger on the grid does not scroll the page: leave room beside it on a phone",
     "a stroke goes over into the next row when the finger shakes, and the way back repairs nothing in the same stroke",
     "sixteen steps and more take two or four lines on a phone",
@@ -46,5 +46,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["choice", "queued-switch", "handpan"],
-  "status": { "state": "trial", "since": "0390c7e", "reviewed": null }
+  "status": { "state": "done", "since": "0390c7e", "reviewed": null }
 }

@@ -65,6 +65,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | tree | a list in a list: branches that open, one thing chosen; one stop of the Tab key, the arrows, Home, End and the first letters (`tree.css`: its layout) | `aria-expanded`, `aria-selected`, `data-holds` on a closed branch that holds the chosen one |
 | small-question | a small box beside the button that was pressed: "Delete invoice 1042?"; one box for all things of a kind, the focus on the button that changes nothing, a write that takes time (`hang.css`: its layout) | `:popover-open`, `aria-expanded` on its buttons, `data-is` |
 | open-rows | round `work-table`: an arrow before the name opens what is below the row; one stop for all arrows, one button for all rows (`open-rows.css`: its layout) | `aria-expanded` on the arrows, `hidden` on what is below |
+| own-columns | round `work-table`: a person makes a column wider, moves it, or takes it away, in one box with a line for each, or with a bar at the end of a head (`own-columns.css`: its layout) | `hidden`, `data-wide` and the order of the heads |
+| cells-to-edit | round `work-table`: one types in the cells as in a sheet; the arrows go from cell to cell, one field for each column, a write that takes time or fails (`cells-to-edit.css`: its layout) | `aria-readonly`, `aria-busy` and `aria-invalid` on the cells, `data-is` |
 | two-panes | two panes and a bar between them that goes by finger, mouse and key, and closes the first one; with no room they stand under each other (`two-panes.css`: its layout) | `aria-valuenow` on the bar, `--at`, `data-folded`, `data-under` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |

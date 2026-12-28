@@ -1,0 +1,86 @@
+{
+  "part": "own-columns",
+  "is": "The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.",
+  "use_when": [
+    {
+      "say": "a table has more columns than one person needs, and each person needs others",
+      "seen": "docs/plans/ar-17/README.md, the line \"Columns: width, order, away\": lets a person make the table fit the task: width, order, groups and which columns are visible"
+    },
+    {
+      "say": "people come back to the same table each day and want it as they left it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Columns: width, order, away\": save the widths for the next visit"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "all people do the same work in it",
+      "instead": "work-table",
+      "why": "choose the right columns yourself, and nobody has to"
+    },
+    {
+      "say": "a person wants to see fewer rows",
+      "instead": "table-bar",
+      "why": "a search and filters take rows away, and not columns"
+    },
+    {
+      "say": "only the words of one column are cut",
+      "instead": "work-table",
+      "why": "it has one button that shows all long words whole"
+    },
+    {
+      "say": "there are three or four columns",
+      "instead": "table",
+      "why": "all of them fit, and the box would be larger than the table"
+    }
+  ],
+  "app_gives": [
+    "the name of its column on each head and on each cell",
+    "one line in the box for each column, with a name for each button that says the column",
+    "a place where the columns are kept for this person, and they put back at the next visit",
+    "the same columns in a file that one takes out of the table, if there is one"
+  ],
+  "words": [
+    "the button says \"Columns\", and not \"Settings\"",
+    "a line has the same word as the head",
+    "the way back says \"As it was\""
+  ],
+  "examples": [
+    {
+      "name": "kept for the next visit",
+      "good": true,
+      "markup": "own-columns.kept.html",
+      "why": "the columns are there again when the page is loaded once more"
+    },
+    {
+      "name": "the names can go away",
+      "good": false,
+      "markup": "own-columns.bad-names.html",
+      "why": "no head says that it stays, so a person can take the names away and does not know any more whose price it is"
+    }
+  ],
+  "access": [
+    "all that a drag does is done by one press and by key too",
+    "a screen reader hears where a column is after a move, and how wide it is",
+    "a line that moves keeps the focus, so one can press again",
+    "a column that is away is away for a screen reader too"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one row of heads, and no cell over two columns",
+    "a column is moved in the box, and not by a drag of its head",
+    "it does not say that a filter or a sort belongs to a column that is away",
+    "with no script all columns are there, and the box does nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "work-table",
+    "cells-to-edit",
+    "table-bar",
+    "popover"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "51b916c6",
+    "reviewed": null
+  }
+}

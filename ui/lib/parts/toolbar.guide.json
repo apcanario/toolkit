@@ -37,7 +37,7 @@
     "when the row gets narrower under a person, the focus stays in it"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one row, from side to side: no row that stands upright",
     "no field and no set of radios in it: the arrows are of the row",
     "the last tools go first; the app says what is important by the order alone",
@@ -46,5 +46,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["button", "menu", "tooltip", "choice", "act-on-many", "table-bar", "split-button"],
-  "status": { "state": "trial", "since": "5c58c9dd", "reviewed": null }
+  "status": { "state": "progress", "since": "5c58c9dd", "reviewed": null }
 }

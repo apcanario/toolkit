@@ -126,7 +126,7 @@ function resize(el, column, wide) {
   const got = widthOf(headOf(now, column)), { least, most } = worldOf(now);
   if (wide < before) { most.delete(column); if (got > wide + 1) least.set(column, got); } else { least.delete(column); if (got < wide - 1) most.set(column, got); }
   if (Math.abs(got - wide) > 1) write(now, but(now, column, { wide: got }));
-  tell(now, column, 'wide', { wide: got });
+  tell(now, column, 'sized', { wide: got });
 }
 const ACTS = {
   narrower: (el, column) => { resize(el, column, Math.max(LEAST, widthOf(headOf(el, column)) - STEP)); },

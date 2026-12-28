@@ -38,7 +38,7 @@
     "a button that has nowhere to go says that it is off, and keeps its place"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "a point or a comma for the parts of one: the browser decides it by its own language, and not by that of the page",
     "a unit does not stand in the line; the label says it",
     "a button that is held goes one step, and not on and on",
@@ -47,5 +47,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["field", "field-extras", "slider", "form"],
-  "status": { "state": "trial", "since": "d352d31a", "reviewed": null }
+  "status": { "state": "progress", "since": "d352d31a", "reviewed": null }
 }

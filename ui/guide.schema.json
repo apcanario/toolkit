@@ -30,9 +30,9 @@
     "limits": { "description": "the known holes of the part", "$ref": "#/$defs/lines" },
     "related": { "description": "names of other parts", "type": "array", "items": { "$ref": "#/$defs/line" } },
     "status": {
-      "description": "since: the commit it came in. reviewed: the date when a person tested it with a screen reader, or null",
+      "description": "state: how far the part is; what each one means is in lib/states.json. plan: with update, the file of the source repo that has the fault or the change. since: the commit it came in. reviewed: the date when a person tested it with a screen reader, or null",
       "type": "object", "additionalProperties": false, "required": ["state", "since", "reviewed"],
-      "properties": { "state": { "enum": ["trial", "stable", "leaving"] }, "since": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }, "reviewed": { "type": ["string", "null"], "pattern": "^20\\d\\d-\\d\\d-\\d\\d$" } }
+      "properties": { "state": { "enum": ["done", "update", "progress"] }, "plan": { "$ref": "#/$defs/line" }, "since": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }, "reviewed": { "type": ["string", "null"], "pattern": "^20\\d\\d-\\d\\d-\\d\\d$" } }
     }
   },
   "$defs": {

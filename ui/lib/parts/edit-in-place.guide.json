@@ -77,7 +77,7 @@
     "an error is that of `field`: said as it comes, and tied to the input"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "to leave the field is to save it. A person who does not know that finds it out one time: the lines say it",
     "for words, numbers and a textarea. A date or a select in it was not tried",
     "not for a form that is sent: a wrong value that is closed cannot get the focus",
@@ -88,13 +88,14 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "cells-to-edit",
     "field",
     "edit-list",
     "form",
     "waiting"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "b9924ba7",
     "reviewed": null
   }

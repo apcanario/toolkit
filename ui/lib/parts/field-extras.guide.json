@@ -38,7 +38,7 @@
     "a password that can be seen and pasted helps a person who types with difficulty"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "no counter of letters and no button that empties the field: a counter has a fault and words of its own, and `search` has the button",
     "it puts no commas between thousands and rounds nothing",
     "before the script runs the button does nothing",
@@ -46,5 +46,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["field", "number-field", "form", "search", "select"],
-  "status": { "state": "trial", "since": "f454e9a1", "reviewed": null }
+  "status": { "state": "progress", "since": "f454e9a1", "reviewed": null }
 }

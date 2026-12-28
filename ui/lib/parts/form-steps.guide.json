@@ -75,7 +75,7 @@
     "before the script runs one sees the first step; with no script all fields and the button that sends"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "the back button of the browser leaves the page: an app that wants it to go one step back writes the address itself",
     "it keeps no draft: with the page the answers are gone",
     "the title of the window stays: write the step into it in the listener, as the W3C asks",
@@ -92,7 +92,7 @@
     "work-steps"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "a1f91368",
     "reviewed": null
   }

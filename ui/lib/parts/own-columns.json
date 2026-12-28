@@ -1,0 +1,83 @@
+{
+  "part": "own-columns",
+  "group": "lists",
+  "source": "The line \"Columns: width, order, away\" of docs/plans/ar-17/README.md, the pattern window splitter of WAI-ARIA for what a width is, and 2.5.7 of WCAG 2.2: what a drag does, one press does too. No app has it yet",
+  "elements": {
+    "own-columns": "any element; it is the part, round one `work-table`. Round `pick-rows`, `open-rows` or `cells-to-edit` when the table has one of them",
+    "top": "optional: what holds the button. The button can stand anywhere in the part, or in a `table-bar` round the table",
+    "open": "a native button with popovertarget: it opens the box",
+    "work-table": "the part `work-table`, with all of its contract",
+    "table": "in work-table: the part `table`",
+    "grid": "the native table, with one row of heads",
+    "foot": "in work-table: its line",
+    "box": "the part `popover`, in this part and beside the table; its place, its Escape and the way back of the focus are of that part",
+    "heading": "in the box: its name",
+    "list": "in the box: a list with one line for each column",
+    "said": "optional, in the box: one line that says where the column is now. It is heard too",
+    "reset": "optional, in the box: a native button that brings the columns back as the markup had them"
+  },
+  "inside": {
+    "th[data-column]": "a head with the name of its column. The heads with a name stand beside each other, after a tick and before the button of a row",
+    "th[data-stays]": "on the first head, that of the names: it can get another width, and it cannot go away or move",
+    "tbody [data-column]": "each cell has the name of its column too, so that rows that come later find their place",
+    "[data-bar]": "optional, the last thing in a head: a span with aria-hidden=\"true\" that one drags. It is for a mouse and a finger alone: what it does the box does by key",
+    "[data-line]": "in list: one li for each column, with its name",
+    "[data-line] input[type=\"checkbox\"]": "in a label with the name of the column: is it there?",
+    "[data-line] button[value]": "native buttons with a name that says the column: narrower, wider, earlier, later"
+  },
+  "takes": {
+    "data-wide": "on a head, optional: the width in px that it has from the start",
+    "data-moved": "on said: the words after a move, with {name}, {at} and {of}",
+    "data-sized": "on said: the words after another width, with {name} and {wide}"
+  },
+  "layout": "own-columns.css, and work-table.css, table.css and hang.css with it. A column has the width of its head, and one column with no width of its own takes the room that is left",
+  "states": {
+    "rest": "",
+    "hover": "open, reset, a tick, a button of a line, a bar: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active; a bar while one drags it",
+    "box open": "open: [aria-expanded=\"true\"]",
+    "away": "the head and its cells: [hidden]; its tick is empty",
+    "at an end": "a button of a line: [aria-disabled=\"true\"]: it can go no further, or the column is away",
+    "stays": "the tick: :disabled",
+    "another width": "the head: [data-wide]; its cells: [data-cut]",
+    "dragging": "[data-drags]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{column, wide}, {column, hidden}, {column, to} or {reset: true}, before it changes, and each with columns: all of them as they will be, [{column, hidden, wide}] in their order. That list is what to keep for the next visit. wide null: as wide as its words. While one drags nothing comes; it comes one time, at the end. preventDefault() leaves the columns as they are. The events of the table come up too: look at e.target"
+  },
+  "calls": {
+    "setColumns(el, columns)": "puts the columns as they were kept. A column that is not there any more is left out, a new one stands at the end. No event comes",
+    "columnsOf(el)": "how they stand now, the same list"
+  },
+  "keys": {
+    "Enter, Space": "native: opens the box, ticks, presses a button",
+    "Tab": "in the box: the tick and the buttons of one line, then reset",
+    "ArrowDown, ArrowUp": "in a line: the same tick or button of the next line, of the one before",
+    "Home, End": "in a line: the same one of the first line, of the last one",
+    "Escape": "closes the box; while one drags, the width of before is back"
+  },
+  "rule": "the heads are the truth: their order, hidden and data-wide, and the cells follow. A press moves a column by one place, or by 24 px. No column is narrower than its head, for a head is never cut; a number is never cut either, for a cut number is another one. Words are cut with three dots, and the button for whole words of `work-table` shows them. The name takes a second line, and at most half of the box. A line that moves keeps the focus. Two presses on a bar take the width away again",
+  "sets": [
+    "the order of the heads, the cells and the lines",
+    "hidden on heads and cells, data-wide and --wide on heads, data-loose on the one that takes the room that is left, data-cut on cells",
+    "checked and disabled on the ticks, aria-disabled and tabindex on what is in the lines",
+    "colspan on the td below a row of `open-rows`",
+    "the text of said"
+  ],
+  "controlled": "the app draws the columns and the lines. The library sends partchange, and moves the focus",
+  "front_draws": [
+    "a tick and four signs in a line, each 44 by 44 px, 24 or more when dense, one under the other",
+    "a sign that can go no further",
+    "a bar at the end of a head: quiet, clear under the mouse, and loud while one holds it",
+    "a place for said, so that nothing moves",
+    "what `work-table` and `popover` ask for"
+  ],
+  "library_never": [
+    "keeps the columns: that is the listener's",
+    "makes a node or writes a word of its own",
+    "takes the names away",
+    "cuts a head or a number"
+  ]
+}

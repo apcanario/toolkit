@@ -59,6 +59,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | fills in a long form, one step after the other | form-steps |
 | is asked one time if a thing may go, beside the button that was pressed | small-question |
 | sees more of one record under its row, and stays in the table | open-rows |
+| makes the columns of a table wider, moves them, or takes some away | own-columns |
+| types in the cells of a table, one after the other | cells-to-edit |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -264,6 +266,10 @@ Ask the question. The first answer is the part at the left.
 | open-rows, disclosure | Does the heading have columns? | open-rows: a row of a table | disclosure: one line of words |
 | open-rows, side-panel | Does a person look at more than one at once? | open-rows: each under its own row | side-panel: one at a time, and the table does not move |
 | open-rows, tree | Is what is below of another form than the row? | open-rows: words, facts, a button | tree: names, as many levels as there are |
+| own-columns, work-table | Do people use the table for different work? | own-columns: each one keeps its own columns | work-table: the app knows which columns are right |
+| own-columns, table-bar | What does a person want less of? | own-columns: columns | table-bar: rows, with a search or a filter |
+| cells-to-edit, edit-in-place | Is it one value, or a column of them? | cells-to-edit: Enter goes on to the next row | edit-in-place: one value on a page, with its label over it |
+| cells-to-edit, side-panel | Does a change ask for one value alone? | cells-to-edit | side-panel: a form with room for all of a record |
 | tree, side-nav | Are the levels as many as the things ask for? | tree: things of a person, and one is chosen | side-nav: pages of the app, two levels, each a link |
 | tree, grouped-list | Can a group hold a group? | tree | grouped-list: one level, with the first rows always in view |
 | tree, disclosure | Is it a list of names, to choose from? | tree | disclosure: one block with anything in it |

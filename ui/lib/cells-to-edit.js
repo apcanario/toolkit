@@ -1,13 +1,13 @@
 // Cells to edit: a frame round `work-table`, in which a person types as in a sheet. The arrows go from cell to cell, a letter or Enter opens the field in its place, Enter saves and goes one down.
 // There is one field for each column, and not one for each cell: it stands beside the table, and the library puts it into the cell that is open and takes it back. It makes no node.
 // The app writes: the listener of partchange sets e.detail.until to the promise of its write. A person types on meanwhile, and what could not be saved stays in its cell and says so.
-// The keys and the role are those of https://www.w3.org/WAI/ARIA/apg/patterns/grid/, read on 2026-12-28. The rule: parts/edit-cells.json.
+// The keys and the role are those of https://www.w3.org/WAI/ARIA/apg/patterns/grid/, read on 2026-12-28. The rule: parts/cells-to-edit.json.
 import { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set } from './core.js';
 import { hang } from './hang.js';
 import { say } from './said.js';
 import { beside, nowhere } from './work-table.js';
 
-const PART = 'edit-cells', MINE = `[data-part="${PART}"]`, PAGE = 10, SHORT = 400; // rows for one PageDown, as in work-table; ms: a write that is quicker is not told as one that is on its way
+const PART = 'cells-to-edit', MINE = `[data-part="${PART}"]`, PAGE = 10, SHORT = 400; // rows for one PageDown, as in work-table; ms: a write that is quicker is not told as one that is on its way
 const WIDGET = 'button, a[href], input, select, textarea';
 const gridOf = el => beside(el, '[data-el="grid"]');
 const rowsOf = el => [...gridOf(el)?.tBodies ?? []].flatMap(body => [...body.rows]).filter(row => !row.hidden && !row.hasAttribute('data-more'));
@@ -130,17 +130,15 @@ function save(el, focus = holds(el)) {
 }
 const settle = (el, cell) => { if (nowhere(el.getRootNode())) go(el, cell); };
 function wait(el, row, column, was, until) {
-  const w = worldOf(el), key = keyOf(row, column), turn = {}, now = () => find(el, row, column);
+  const w = worldOf(el), key = keyOf(row, column), turn = {};
   w.busy.set(key, turn); w.done = false;
-  if (now()) set(now(), 'aria-busy', true);
-  outcome(el);
+  // the words of the cell have changed, so the part is looked at next, and that says the rest
   const done = kept => {
     if (w.busy.get(key) !== turn) return;
     w.busy.delete(key); w.done = kept;
-    const cell = now();
-    cell?.removeAttribute('aria-busy');
-    if (!kept) { w.failed.set(key, { was }); if (cell) set(cell, 'aria-invalid', true); }
-    outcome(el);
+    find(el, row, column)?.removeAttribute('aria-busy');
+    if (!kept) w.failed.set(key, { was });
+    if (el.isConnected) draw(el, el.getRootNode());
   };
   Promise.resolve(until).then(kept => done(kept !== false), () => done(false));
 }
@@ -196,7 +194,7 @@ define(PART, {
       const el = partOf(e, PART);
       if (!e.relatedTarget && el && el === holder) setTimeout(() => { if (nowhere(root)) holder = null; });
       const mark = el && worldOf(el).open;
-      if (!mark || mark.cell.contains(e.relatedTarget)) return;
+      if (!mark || !mark.field.contains(e.target) || mark.cell.contains(e.relatedTarget)) return;
       // the whole window can lose the focus, and then the field has it still
       setTimeout(() => { if (el.isConnected && worldOf(el).open === mark && !holds(el)) save(el, false); });
     },

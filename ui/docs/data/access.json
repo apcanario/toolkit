@@ -224,6 +224,56 @@
    }
   },
   {
+   "part": "cells-to-edit",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-cells-to-edit.spec.ts",
+     "test": [
+      "from cell to cell by key: one stop, the arrows to the edges, Home and End, and out again",
+      "type as in a sheet: a digit opens the cell and takes the place of what stood there, Enter saves and goes one down",
+      "Escape gives the old value back and is for the field alone; Delete opens a cell empty and loses nothing"
+     ],
+     "say": "not pressed by a test: Tab in a field goes on to the next cell that one can change, and is open there; from the last one out of the table"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-cells-to-edit.spec.ts",
+     "test": "axe finds nothing: at rest, open, wrong, on its way and after a bad end",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "checkbox",
    "kind": "part",
    "cells": {
@@ -1524,6 +1574,52 @@
      "state": "partly",
      "by": "ui/tests/lib-open-rows.spec.ts",
      "test": "axe finds nothing: closed, open, on its way and after a bad end",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "own-columns",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-own-columns.spec.ts",
+     "test": "all by key: Tab goes through one line, the arrows go from line to line, and a column that moves keeps the focus",
+     "say": "not pressed by a test: a drag in a dialog: Escape is for the drag, and not for the dialog"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-own-columns.spec.ts",
+     "test": "axe finds nothing: closed, open, with one away and one wider; at 390 px nothing goes over the edge",
      "say": "on the bare part, with no look"
     },
     "person": {

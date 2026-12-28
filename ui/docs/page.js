@@ -22,7 +22,7 @@ async function copy(text) {
 document.addEventListener('click', async e => {
   const button = e.target.closest('.copy');
   if (!button) return;
-  // the button under the part copies the first example, which is further down
+  // the button at the part copies its example with a whole page round it; the one under the looks, the example of the form that is on the screen
   const { of } = button.dataset, here = (of ? document.querySelector(`.example iframe[src$="/${of}"]`)?.closest('.example') : button.closest('figure'))?.querySelector('pre code');
   // the example of a form can stand on the page of another part
   const code = here?.textContent ?? await fetch(`${button.dataset.from}.json`).then(r => r.json()).then(part => part.examples.find(e => e.page.endsWith(`/${of}`)).code, () => '');
@@ -48,7 +48,7 @@ allLooks?.addEventListener('click', () => { const open = allLooks.getAttribute('
 if (themes) { const edges = () => { themes.toggleAttribute('data-before', themes.scrollLeft > 2); themes.toggleAttribute('data-after', themes.scrollLeft + themes.clientWidth < themes.scrollWidth - 2); }; themes.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(themes); }
 const forms = document.querySelector('.forms'), tiles = document.getElementById('played');
 if (forms) {
-  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.first');
+  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.form');
   // the button copies what is on the screen
   const follow = () => { const on = forms.querySelector('[aria-checked="true"]'); if (!first) return; first.hidden = !on?.dataset.of; if (on?.dataset.of) Object.assign(first.dataset, { of: on.dataset.of, from: on.dataset.from }); };
   new MutationObserver(follow).observe(forms, { subtree: true, attributeFilter: ['aria-checked'] });

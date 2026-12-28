@@ -1,4 +1,12 @@
-<div data-part="edit-cells" data-el="edit-cells">
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/cells-to-edit.css">
+<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } td[aria-busy] { font-style: italic; } td[aria-invalid] { outline: 2px solid; outline-offset: -2px; } [data-el="error"] { padding: 8px 12px; }</style>
+
+<div data-part="cells-to-edit" data-el="cells-to-edit" id="prices">
 <div data-part="work-table" data-el="work-table">
 <div data-part="table" data-el="table">
 <table data-el="grid">
@@ -21,3 +29,17 @@
 <div data-field="price"><input type="text" inputmode="decimal" required pattern="[0-9]+[.][0-9][0-9]" autocomplete="off" data-wrong="Write the price as 5.40"></div>
 </div>
 </div>
+<script type="module">
+import { isUnsaved } from './lib/cells-to-edit.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const prices = document.getElementById('prices');
+/** Here your app writes. A promise that fails keeps what was typed in its cell. */
+const write = (row, column, value) => new Promise(done => setTimeout(done, 600, { row, column, value }));
+prices.addEventListener('partchange', e => {
+  const { row, column, value } = e.detail;
+  if (e.target === prices && value !== undefined) e.detail.until = write(row, column, value);
+});
+addEventListener('beforeunload', e => { if (isUnsaved(prices)) e.preventDefault(); });
+</script>
