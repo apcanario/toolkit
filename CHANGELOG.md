@@ -10,6 +10,11 @@ AR-18.34 · 2026-12-28 · 21:12 to TIME
 - **The armory site:** the row "Search" is out of the menu, for the field at the top is always there. With no script the menu leads to the same page with "Choose a component".
 - To press, with a switch for the four themes: `docs/plans/ar-18/levels-rules.html`. No version, no tag.
 
+## 2026-12-28 — AR-21.2, repair: a link named `node_modules` is out of the repo (no version)
+AR-21.2 · 2026-12-28 · 21:12 to 21:14 UTC · 2 min
+- **What was wrong:** the last merge into AR-21.2 took a link of the builder's machine with it, `node_modules`, which leads nowhere elsewhere. A checkout of `main` put it in the place of the installed modules. If yours are gone: `npm ci`.
+- **Why it got in:** `.gitignore` had `node_modules/`, and that is for a folder and not for a link. Now it is `node_modules`, for both.
+
 ## 2026-12-28 — AR-21.2: the base, and the first eight components (no version)
 AR-21.2 · 2026-12-28 · 16:20 to 18:20 UTC · 2 h 0 min (in it about 60 min of wait for checks)
 - **One markup, four themes:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words` have a default drawing in `ui/lib/draw/`, made of names. rcl, esc, portfolio and grv each have a `theme.css`, and the markup is that of the library in each. Until now rcl alone drew them.
