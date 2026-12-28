@@ -1,4 +1,4 @@
-/* The layout of a slider with two thumbs, one for all looks: both inputs lie on one track, and the track hears the finger (range-slider.js). --thumb on the part: how wide a thumb of the look is. 16 px is that of the browser. */
+/* The layout of a slider with two thumbs, one for all looks: both inputs lie on one track, and the track hears the finger (range-slider.js). --thumb on the part: how wide a thumb of the look is, in px. 16 px is that of the browser. */
 :where([data-part="range-slider"]) { --thumb: 16px; }
 :where([data-part="range-slider"]) :where([data-el="track"]) { display: grid; align-items: center; cursor: pointer; }
 :where([data-part="range-slider"]) :where([data-el="low"], [data-el="high"]) { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; }

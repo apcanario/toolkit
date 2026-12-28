@@ -4,7 +4,7 @@
 import { define, give, idOf, isControlled, named, partOf, set, within, write } from './core.js';
 import { outside } from './entry.js';
 
-const PART = 'range-slider', TWO = ['low', 'high'], heard = new WeakSet(), last = new WeakMap(), drags = new Map(); // last: an input -> the value that the app knows; drags: a finger -> what it does
+const PART = 'range-slider', TWO = ['low', 'high'], heard = new WeakSet(), moved = new WeakSet(), last = new WeakMap(), drags = new Map(); // last: an input -> the value that the app knows; moved: an input whose change is not told yet; drags: a finger -> what it does
 const can = input => input && !input.matches(':disabled');
 const other = (el, input) => named(el, input.dataset.el === 'low' ? 'high' : 'low');
 /** Would it lie past the other one? */
@@ -30,8 +30,9 @@ function draw(el) {
 const listen = el => { if (heard.has(el)) return; heard.add(el); el.addEventListener('input', e => {
   if (!TWO.includes(e.target.dataset?.el) || !other(el, e.target)) return;
   hold(el, e.target);
-  if (last.get(e.target) === e.target.value) e.stopImmediatePropagation(); else draw(el);
-}, true); };
+  if (last.get(e.target) === e.target.value) e.stopImmediatePropagation(); else { moved.add(e.target); draw(el); }
+}, true);
+  el.addEventListener('change', e => { if (TWO.includes(e.target.dataset?.el) && !moved.delete(e.target)) e.stopImmediatePropagation(); }, true); };
 const line = (el, root) => {
   const [low, high] = TWO.map(name => named(el, name)), head = named(el, 'name');
   if (!low || !high) return;
@@ -48,10 +49,11 @@ const line = (el, root) => {
 /** The place of the middle of a thumb, and the value under a place. The thumb goes from edge to edge, so its middle does not. */
 const wayOf = el => { const r = named(el, 'track').getBoundingClientRect(), wide = parseFloat(getComputedStyle(el).getPropertyValue('--thumb')) || 16; return { from: r.left + wide / 2, long: Math.max(1, r.width - wide), wide, back: getComputedStyle(el).direction === 'rtl' }; };
 const placeOf = (input, way) => way.from + way.long * (way.back ? 1 - share(input) : share(input));
-function move(el, input, x) {
+function valueAt(el, input, x) {
   const way = wayOf(el), at = Math.max(0, Math.min(1, (x - way.from) / way.long)), min = +(input.min || 0), max = +(input.max || 100);
-  tell(el, input, min + (way.back ? 1 - at : at) * (max - min));
+  return min + (way.back ? 1 - at : at) * (max - min);
 }
+const move = (el, input, x) => tell(el, input, valueAt(el, input, x));
 function tell(el, input, value) {
   const was = input.value;
   input.value = value; // the browser puts it on a step
@@ -59,7 +61,7 @@ function tell(el, input, value) {
   // the same event as for a key. The browser says nothing of what a script writes
   if (input.value !== was) input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
 }
-/** Which thumb a finger takes: the nearer one. Two that lie on each other: the one on the side of the finger, and on top of both the first move says it. */
+/** Which thumb a finger takes: the nearer one. Two that lie on each other: the one on the side of the finger, and on top of both the first move that changes a value says it. */
 function take(el, x, way) {
   const two = TWO.map(name => named(el, name)).filter(can);
   if (two.length < 2) return two[0] ?? null;
@@ -74,7 +76,8 @@ function end(e, keep) {
   drags.delete(e.pointerId);
   drag.el.removeAttribute('data-held');
   const { el, input, was } = drag;
-  if (!input) return;
+  // on both and no move: the focus goes to the one that has a way to go
+  if (!input) { if (keep) named(el, share(named(el, 'low')) > 0 ? 'low' : 'high').focus({ preventScroll: true }); return; }
   if (!keep) tell(el, input, was); else if (drag.jump) move(el, input, e.clientX);
   if (input.value !== was) input.dispatchEvent(new Event('change', { bubbles: true }));
 }
@@ -92,7 +95,7 @@ define(PART, {
       e.preventDefault(); // the focus goes to the thumb, and not to the page
       drags.set(e.pointerId, drag);
       try { track.setPointerCapture(e.pointerId); } catch { /* the finger is gone already */ }
-      if (!input) return;
+      if (!input) { drag.off = e.clientX - placeOf(named(el, 'low'), way); return; }
       begin(drag, input);
       const off = e.clientX - placeOf(input, way);
       // on the thumb itself it is held where it is. On the track it comes to the finger; a touch can still be a scroll of the page, so it comes with the first move or at the end
@@ -101,7 +104,13 @@ define(PART, {
     pointermove(e) {
       const drag = drags.get(e.pointerId);
       if (!drag || e.clientX === drag.x) return;
-      if (!drag.input) { const back = getComputedStyle(drag.el).direction === 'rtl'; begin(drag, named(drag.el, (e.clientX > drag.x) !== back ? 'high' : 'low')); }
+      if (!drag.input) {
+        // a finger that trembles, or goes on past the end of the line, has said nothing yet
+        const low = named(drag.el, 'low'), would = low.cloneNode();
+        would.value = valueAt(drag.el, low, e.clientX - drag.off);
+        if (+would.value === +low.value) return;
+        begin(drag, +would.value > +low.value ? named(drag.el, 'high') : low);
+      }
       if (!can(drag.input)) return;
       drag.jump = false;
       move(drag.el, drag.input, e.clientX - drag.off);

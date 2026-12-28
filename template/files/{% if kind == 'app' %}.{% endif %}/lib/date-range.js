@@ -8,6 +8,7 @@ import { hide, isOpen, listens, show } from './hang.js';
 
 const PART = 'date-range', BOX = `[data-part="${PART}"] [data-el="box"]`, STEPS = { ArrowDown: 'Alt', F4: '', ' ': '' };
 const open = new WeakMap(); // part -> what its open calendar knows: the day with the focus, the first one that was picked, the one under the mouse
+const came = new WeakMap(); // part -> the field whose key opened the box
 const heard = new WeakSet(), ours = new WeakMap(); // ours: the last day -> the words of the error that was written here
 const inputOf = (el, name) => { const field = named(el, name); return field && named(field, 'input'); };
 const can = input => !!input && !input.matches(':disabled') && !input.readOnly;
@@ -42,7 +43,7 @@ function begin(el) {
   draw(el);
 }
 /** One press is the first day, the next one the last. Who presses them the other way round has picked the same days. */
-function pick(el, day) {
+function pick(el, day, root) {
   const state = open.get(el);
   if (!state.first) { state.first = day; return go(el, day); }
   const [from, to] = [state.first, day].sort(), two = both(el), does = send(el, { from, to });
@@ -52,7 +53,13 @@ function pick(el, day) {
   // both are there before the app hears of one
   for (const [input, value] of changed) input.value = value;
   order(el);
-  for (const [input] of changed) { input.dispatchEvent(new Event('input', { bubbles: true, composed: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }
+  for (const [input, value] of changed) for (const type of ['input', 'change']) {
+    // an app that drew the part again when it heard the first day has the old last day in it
+    const now = input.isConnected ? input : input.id && root.getElementById(input.id);
+    if (!now) continue;
+    if (now.value !== value) now.value = value;
+    now.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+  }
 }
 const fieldOf = (el, input) => ['from', 'to'].find(name => inputOf(el, name) === input);
 /** Before the field looks at it: is the pair right? */
@@ -78,6 +85,8 @@ define(PART, {
     give(box, 'role', 'dialog');
     if (said) { give(said, 'role', 'status'); give(box, 'aria-describedby', idOf(said, root)); }
     draw(el);
+    // the app drew the days again, and the one with the focus went
+    if (open.get(el)?.on && isOpen(box) && (!root.activeElement || root.activeElement === document.body)) focus(el);
   },
   // with data-controlled too: a wrong pair does not go out
   opens(el) { for (const part of within(el, `[data-part="${PART}"]`)) { listen(part); order(part); } },
@@ -98,16 +107,18 @@ define(PART, {
       const table = named(el, 'days');
       if (table) calendar.buttonOf(table, open.get(el).at)?.setAttribute('autofocus', '');
     },
+    focusin(e) { const el = partOf(e, PART), state = el && open.get(el); if (state) state.on = !!e.target.closest('[data-el="day"]'); },
     toggle(e, root) {
       shared.toggle(e, root);
-      const el = partOfBox(e.target);
+      const el = partOfBox(e.target), field = el && came.get(el);
+      if (field && e.newState === 'closed') { came.delete(el); if (root.activeElement === named(el, 'opener')) field.focus({ preventScroll: true }); }
       if (el) for (const button of all(el, '[data-el="day"][autofocus]')) button.removeAttribute('autofocus');
     },
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), button = el && open.has(el) && !e.defaultPrevented && e.target.closest('[data-el="before"], [data-el="after"], [data-el="day"]');
       if (!button || button.getAttribute('aria-disabled') === 'true') return;
-      if (button.dataset.el === 'day') return pick(el, button.value);
+      if (button.dataset.el === 'day') return pick(el, button.value, root);
       go(el, calendar.plusMonths(open.get(el).at, button.dataset.el === 'after' ? 1 : -1));
     },
     keydown(e) {
@@ -119,7 +130,7 @@ define(PART, {
       } else if (fieldOf(el, e.target) && e.key in STEPS && e.altKey === (STEPS[e.key] === 'Alt') && !e.ctrlKey && !e.metaKey && !e.shiftKey && named(el, 'opener') && free(el)) {
         // the keys that open the calendar of the browser open this one
         e.preventDefault();
-        show(named(el, 'box'), named(el, 'opener'));
+        if (show(named(el, 'box'), named(el, 'opener'))) came.set(el, e.target);
       }
     },
     // the days up to the mouse show what the second press would take
@@ -130,5 +141,5 @@ define(PART, {
       if (day !== state.over) { state.over = day; draw(el); }
     },
   },
-  gone(el) { open.delete(el); },
+  gone(el) { open.delete(el); came.delete(el); },
 });
