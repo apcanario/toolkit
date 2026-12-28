@@ -17,6 +17,8 @@
     { "say": "a person reads page after page, and the list behind it must stay in use", "instead": "trail-reader", "why": "the reader holds nobody, and knows the way back" },
     { "say": "it is the way through a site with many pages", "instead": "drawer", "why": "a person goes on from it and answers nothing; on a wide screen it is a list in the page" },
     { "say": "a small box beside its button is enough, and the page stays in use", "instead": "popover", "why": "a click beside it closes it, and nothing of the page waits" },
+    { "say": "it is an app for a wide window, and the box asks or takes a few fields", "instead": "dialog", "why": "it stands in the middle, its buttons stay in view, and a click beside it never loses what was typed" },
+    { "say": "a person looks at one row of a list after the other", "instead": "side-panel", "why": "it stands beside the list, and the list stays in use" },
     { "say": "it is a short list of what one can do with one thing, on a screen with a mouse", "instead": "menu", "why": "the menu opens at its button and goes away with the choice; on a phone the sheet has more room" }
   ],
   "app_gives": [
@@ -42,7 +44,7 @@
     "each opener is heard as one that opens a dialog"
   ],
   "limits": [
-    "one sheet over another one is not tested, and is a sign that the first one is two tasks",
+    "one sheet over another one works, and is a sign that the first one is two tasks",
     "the browser puts a sheet that scrolls back at its top each time it opens",
     "in a shadow root the page behind can still scroll: write the rule of lib.css for the page yourself",
     "Chrome 126 to 133 does not know closedby: there the way back closes a sheet also when you wrote closedby=\"none\"",

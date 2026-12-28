@@ -1,0 +1,44 @@
+{
+  "part": "record-facts",
+  "group": "lists",
+  "source": "The line \"The facts of one record\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "record-facts": "any element; it is the part. A section with aria-labelledby, or a div",
+    "head": "optional: holds title and act",
+    "title": "optional: a native heading of the level that the place has",
+    "act": "optional: one native button or link, for what a person does with the record",
+    "facts": "a native dl",
+    "fact": "a div in it, one for each fact. data-wide: it takes the whole width, for a long value",
+    "name": "a native dt",
+    "value": "a native dd: words, a number, a time, a link. data-none: there is no value, and it says so in words"
+  },
+  "takes": {
+    "data-names": "optional: \"side\": the names stand at the side of the values and not over them"
+  },
+  "layout": "record-facts.css: as many columns as have room, four at most (three with the names at the side)",
+  "states": {
+    "rest": "",
+    "no value": "value[data-none]",
+    "names at the side": "[data-names=\"side\"]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": {
+    "name, value": "as one reads: the name is over the value or at its start",
+    "fact": "as one reads, line after line"
+  },
+  "events": {},
+  "roles": "those of dl, dt and dd: a name and its value are heard together",
+  "sets": [],
+  "front_draws": [
+    "the name so that it is told from the value in more than its colour",
+    "which value is of which name, also with a value of three lines",
+    "a gap between two columns of 4 % of the width at most",
+    "no value: told from a value, and still 4.5:1",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file and its layout",
+    "cuts a value",
+    "writes a word for a value that is not there"
+  ]
+}

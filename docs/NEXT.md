@@ -7,9 +7,47 @@
 - Open: a print with no grounds shows the words and no signs.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**A bar over a table, and the facts of a record (2026-12-27, step AR-18.11):** the parts `table-bar` and `record-facts`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.11. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-11.jpg` and `desktop-11.jpg`, and the merge, after AR-18.7 and AR-18.10.
+- **The ticked rows in the bar:** `act-on-many` can stand in `instead` of `table-bar`, with both in `pick-rows`. The app takes `hidden` away when its number is above 0. Tested with both parts, and nothing moves. As AR-18.10 has it, the line stands under the table and is always there: both ways are right.
+- **The example page of the last slice** can begin from `docs/plans/ar-18/table-facts.html`. The facts there stand under the table; in the panel of AR-18.7 they have as many columns as the panel has room for.
+- Backlog: filters on a phone take more lines, from the second one. A "+3" that opens the rest is not made.
+- Backlog, older than this step: `python3 docs/plans/ds-2/build.py` stops, because it asks the look esc for a part that it does not draw yet.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Rows to tick, and one line to act on many (2026-12-28, step AR-18.10):** the parts `pick-rows` and `act-on-many`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.10. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-10.jpg` (the others stand beside it), and the merge, after AR-18.7.
+- **Slice 12 (the bar over the table)** stands on both: after a new filter the app says what counts, or takes the ticks away with `pick(el)`.
+- **Backlog:** the line does not say how many of the ticked rows are on another page or hidden by a filter.
+- **Backlog:** Escape takes all ticks away, and there is no way back in the library. An app can keep the last list from the event.
+- **Backlog:** one row only, as with radios, is not built: no case asks for it yet.
+- Open: a stroke with a finger over some ticks is not built. A finger has no Shift: it ticks one by one, or the whole page.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.
+- **A later box over the page** takes `modal()` of `sheet.js`: two over each other, one Escape for the one on top, the focus back.
+- **The table of a later slice** opens `side-panel` with each of its rows: `partchange` has `{open, item}`, and the app writes there what is in it.
+- **The next version of the plan:** line 5 of `docs/plans/ar-17/plan.md` still says that both are states of `sheet`. It was not changed.
+- Open: while the focus is in the page nothing says aloud that the words in the panel changed. No case asks for it yet: a press on a row brings the focus into the panel.
+- Open: in a shadow root an app writes the rule that holds the page still by itself, for `sheet` too.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops at the first part that a look does not draw (`breadcrumbs` in esc), so `ds-2/guides.html` is not built again.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
+- **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter itself is looked at in "the starter: each ...", in Chromium, light and dark; a short test asks that no drawing of it is left out there.
+- **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired:
+  - `ui/tests/front-check-outside.spec.ts`, "a tint is named a tint" and "a tint that says so is no fault": 66 and 72 s of 120. Each checks all parts of a copy of the starter and reads all parts of `starter`, `minimal` and `esc`. They grow when one of these draws a new part. They say "of 21 parts" in words, so they are red when the starter draws one more. The next ones to go over the limit.
+  - The same file, "an empty look is no look": 8 s of 120. It reads all parts of the starter to compare with nothing.
+  - The same file, "the starter: each part, the first half" and "the second half": 72 and 51 s of 120. They must look at all parts, so more parts want more pieces: pieces of a fixed size, and not two halves.
+  - `ui/tests/lib-install.spec.ts:41`, "each part alone has the styles of the gallery": 10 to 18 s of 90, for each part and instrument that the look draws.
+  - `ui/tests/lib-docs.spec.ts:383`, "each page at ... px": 6 to 7 s of 90, and `:240`, "the search finds each part": 6 s of 30; and `:222`, "on the first screen of a phone", in four pieces of about 2 s. These grow with each new part of the library, also when rcl alone draws it.
+  - With the parts of the switchboard, which are 12 and did not change in AR-18: `ui/tests/board.spec.ts:352`, 31 s of 120; `ui/tests/board-text.spec.ts:72` and `:86`, 9 to 15 s of 30.
+  - `ui/tests/front-check.spec.ts`, "the command: a clean look, all ... parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
+  - The rule pack on `/gallery/compare.html` (`ui/gallery.config.ts`): 37 s of 120. It grows with the parts of the old kit, and not with `ui/lib/`.
+
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
-- **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.
 - **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
 - **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
 - Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.

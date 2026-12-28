@@ -541,6 +541,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** five planted faults were missed at first. One of them took the chosen tab out of the row, which is the promise of the part: the test had compared the row with itself. The pictures showed what no check did: the words of the open button were gone while the mouse was on it, and the first sign did not stand on the margin of the page. A fresh reviewer found what 22 green tests had not: an app that draws the part again in its listener got an error, five places stayed five in a page that was wide again, a number in a hidden field stopped the form round it, and with the forced colours of Windows the arrows and the red points were gone. The first repair of the five places pushed the part out of a page with a margin; the reviewer's second look found that.
 - **Picture:** `docs/plans/ar-18/phone-6.jpg`, `docs/plans/ar-18/pages-6.jpg`
 
+### AR-18.7: dialog, and a panel beside the page
+- **Changed:** `dialog`, a box in the middle that stops the page; and `side-panel`, more about one row beside a list that stays in use, or over the page where there is no room. Drawn in rcl alone.
+- **Decision:** both stand on the code of `sheet`, and all three are the native dialog. A click beside a dialog closes it only when nothing is lost by that. Lost: a click beside it always closes, as in the sheet.
+- **Numbers:** 62 planted faults in the library (`docs/plans/ar-18/faults-7.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** four planted faults were missed at first. One of them was a true fault: a dialog that the app's own code opens for a button gave the focus back to another place. The tests found one more before that: after a second row took the panel over and the window got narrower, the focus went back to the first row. A fresh reviewer found what 32 green tests had not: a tablet that is turned while a question is open put the panel over the question, and the other way round Escape did nothing. It also found that an app that draws the box again got nothing, that a press on Escape closed the panel under an open native menu, and that the focus was lost behind a menu. And a test of the board had been green by chance since the step before: it pressed a tab that does not move, and saw the motion of a tile near it.
+- **Picture:** `docs/plans/ar-18/phone-7.jpg`, `docs/plans/ar-18/before-after-7.jpg`
+
 ### AR-18.8: progress bar, and waiting
 - **Changed:** `progress`, how far a longer job is, with a known or an unknown amount; and `waiting`, a sign and a line of words when nobody knows how long. A screen reader hears the start and the end, and not each step. Drawn in rcl alone.
 - **Decision:** flat squares and no ring that turns; the one red square says where the work is. Lost: the ring that most systems have. A wait of less than a second shows nothing, and its end is said all the same. A full bar is not the end: the app says it.
@@ -548,12 +555,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a bar that an app set back to 0 after a good end was filled again; a test found it. The script of the planted faults said "each is found" when no browser had started, so it asks for that now. Two faults were then missed, and their tests were made stronger. In the large form the sign stood beside the words and broke their line: the picture showed it. A fresh reviewer found an error that the tests had not: a framework that takes the part out left the loaded list marked as busy, so a screen reader could keep still about it for ever. The same reader found that in the high contrast of the system the bar and the sign were not there. On GitHub the tile of Waiting was 2 px too low for two lines of large words, at four widths.
 - **Picture:** `docs/plans/ar-18/phone-8.jpg`, `docs/plans/ar-18/before-after-8.jpg`
 
-### AR-18.12: state
-- **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
-- **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
-- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike (fault and information) differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
-- **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
-- **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
+### AR-18.10: rows to tick, and one line to act on many
+- **Changed:** `pick-rows`, a frame round `work-table` with ticks; and `act-on-many`, the line that says how many and has the tools for all of them. Drawn in rcl alone.
+- **Decision:** what is ticked is a list of values and no state of the rows, so it stays over a sort and over pages. The line is there with nothing ticked. Lost: a bar that comes and moves the rows under the hand.
+- **Numbers:** 20 tests of the behaviour (`ui/tests/lib-pick-rows.spec.ts`), 70 planted faults in the library (`docs/plans/ar-18/faults-10.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the red of the focus had 2.4:1 on the pale line of the dark mode, and 3:1 is the limit; the check of the look found it. When a row with a ticked box was hidden, the work table took the focus to its box before the ticks could give it on; a test found it. A class of the new line was already that of another part, and drew a second hairline: only the picture showed it. A fresh reviewer found three errors that 19 tests had not: all of the list but one row, and then a list with no number, made that one row the ticked one; a missing hidden box let "all" take the ticks away; and the focus of the tick in the head was lost with its table.
+- **Picture:** `docs/plans/ar-18/phone-10.jpg`, `docs/plans/ar-18/ticks-10.jpg`
 
 ### AR-18.9: nothing here, and a table for work
 - **Changed:** `work-table`, a frame round `table` that loads, fails, is empty, and has a menu for each row; and `nothing-here`, words in the place of a thing that is not there. Drawn in rcl alone.
@@ -561,6 +568,20 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 500 rows of 20 columns: the rows come in 0.2 to 0.4 s, a sort takes 0.2 to 0.3 s, the menu opens in 0.03 s; on a processor 4 times slower 1.0 to 1.7, 0.8 to 1.6 and 0.07 to 0.14 s (`docs/plans/ar-18/measure-9.mjs`). 16 tests of the behaviour, 51 planted faults in the library (`docs/plans/ar-18/faults-9.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** the review found that the focus was lost when a row was drawn again under its open menu, or moved by the app. Before that: the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
 - **Picture:** `docs/plans/ar-18/phone-9.jpg`, `docs/plans/ar-18/table-9.jpg`
+
+### AR-18.11: a bar over a table, and the facts of a record
+- **Changed:** `table-bar`, the search, the tools, the number of rows and the filters that are on in one bar; and `record-facts`, one record as names with values. Drawn in rcl alone.
+- **Decision:** the filters that are on stand as words under the search. Lost: a number on the button "Filters", which takes less room and does not say which. The actions for ticked rows get the place of the search and the tools. Lost: a line of their own, which moves the table under the hand.
+- **Numbers:** 16 tests of the behaviour (`ui/tests/lib-table-bar.spec.ts`), 42 planted faults in the library (`docs/plans/ar-18/faults-11.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** a fresh reviewer found that "Take all away" took the tags of another list in the bar too, that the focus was lost when the app took a filter away later, and that with the names at the side a long value stood under no column. A test found that the bar took the number of the ticked rows for its own. The documentation could not say how to take a part that has a layout and no code: this is the first one.
+- **Picture:** `docs/plans/ar-18/phone-11.jpg`, `docs/plans/ar-18/desktop-11.jpg`
+
+### AR-18.12: state
+- **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
+- **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
+- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike (fault and information) differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
+- **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
 
 ### TK-28: a test of the menu at the side that was red now and then
 - **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
@@ -580,3 +601,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** no number changed. Lost: a wider cap, for the correction would then be trusted where only one run has measured it. Lost: a second try of the job, which hides the cause.
 - **Numbers:** the logs of 76 runs of the job `ui` on GitHub, 25 to 27 December, read again with the new rule: 6 tests in two runs (52180289352 and 51875810513, the first try of each) were red for the runner alone and are green, with 66 to 141 ms where 200 is the limit; the 5 that were red for a slow look, in the two tries of run 51863720150, stay red. On the machine of the step (`SWAP_RATE=10`, `SWAP_PLANT=250000` and `400000`, `ui/tests/swap.spec.ts`), with the brake at 10 in place of 6, the runner was 1.6 times slower: red before, green now, the slowest look 185 ms. With a slow look planted it is red, 209 ms, and at the normal brake too, 227 ms.
 - **Went wrong:** the red in `swap.spec.ts:318` looked like the same slow machine and was not: a tab that is put away cannot be pressed.
+
+### TK-29: a test of two tints that was over its time
+- **Changed:** one test, `ui/tests/front-check-outside.spec.ts`: two tints of one look, with four parts and not with all. A new short test asks that every drawing of the starter is in one of the tests that look at all of them.
+- **Decision:** the look that the two are tints of is a copy with the same four parts. Lost: the starter of the repo, for it brings all its parts to each comparison; and a higher limit, for the time would have come again.
+- **Numbers:** 57 s to more than 120 s on GitHub before (49 runs of 27 December 2026), 13.9 s after, on a slow runner (run 52192192420). Here 30 s and 4 s. With three more parts drawn by the starter: 4 s still.
+- **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.
