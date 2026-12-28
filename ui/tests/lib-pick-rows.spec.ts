@@ -90,6 +90,17 @@ test('all of the list: offered after all of the page, and a row that is taken ou
   // all but all of it is nothing
   await open(page, list(lines(1, 3), { more: ' data-total="3"' }), { css: CSS, app }); await run(page, "mod.pick(one('#pick'), ['1', '2'], { all: true });"); expect((await is(page)).says).toBe('1 order ticked'); await tick(page, 3).click(); expect(await picks(page)).toEqual({ all: false, values: [], except: [], count: 0 });
 });
+test('all of the list but one, and the number of the list goes to none or is not known: the row that was taken out is never the ticked one', async ({ page }) => {
+  await open(page, list(lines(1, 5)), { css: CSS, app }); await page.locator('#lead').click(); await page.locator('#every').click(); await tick(page, 3).click(); expect(await picks(page)).toEqual({ all: true, values: [], except: [3], count: 3999 });
+  for (const f of ['one("#pick").dataset.total = 0', 'delete one("#pick").dataset.total']) { await run(page, `${f}; sync(one('#pick'));`); expect(await picks(page), f).toEqual({ all: true, values: [], except: [3], count: 0 }); expect((await is(page)).says).toBe('Nothing is ticked'); }
+  await run(page, "one('#pick').dataset.total = 4000; sync(one('#pick'));"); expect(await is(page)).toEqual({ on: [1, 2, 4, 5], lead: 'some', says: '3,999 orders ticked' });
+  // rows and no number: a person can still take all away
+  await run(page, "delete one('#pick').dataset.total; sync(one('#pick'));"); await tick(page, 1).focus(); await page.keyboard.press('Escape'); expect(await is(page)).toEqual({ on: [], lead: 'none', says: 'Nothing is ticked' }); expect(await picks(page)).toEqual({ all: false, values: [], except: [], count: 0 });
+  // with nothing that carries "all of the list" it is not on offer, and takes no tick away
+  await open(page, list(lines(1, 5)).replace(/<input type="checkbox" data-el="entire"[^>]*>/, ''), { css: CSS, app }); await page.locator('#lead').click(); await expect(page.locator('#every')).toBeHidden(); await page.evaluate(() => (window as any).one('#every').click()); await run(page, "mod.pick(one('#pick'), ['1'], { all: true });"); expect(await is(page)).toEqual({ on: [1, 2, 3, 4, 5], lead: 'all', says: '5 orders ticked' });
+  // the number of the list is that of the rows that can be ticked
+  await open(page, list(lines(1, 2) + line(3, ' disabled') + lines(4, 5), { more: ' data-total="4"' }), { css: CSS, app }); await page.locator('#lead').click(); expect((await is(page)).says).toBe('4 orders ticked'); await expect(page.locator('#every')).toBeHidden();
+});
 test('a row that is off is ticked by nothing', async ({ page }) => {
   await open(page, list(lines(1, 2) + line(3, ' disabled') + lines(4, 5)), { css: CSS, app }); await page.locator('#lead').click(); expect(await is(page)).toEqual({ on: [1, 2, 4, 5], lead: 'all', says: '4 orders ticked' }); await page.locator('#every').click(); expect((await is(page)).on).toEqual([1, 2, 4, 5]);
   await page.locator('#clear').click(); await tick(page, 1).click(); await tick(page, 5).click({ modifiers: ['Shift'] }); expect((await is(page)).on).toEqual([1, 2, 4, 5]); await tick(page, 2).focus(); await key(page, 'ArrowDown', 'Tick 4');
@@ -113,6 +124,8 @@ test('the focus stays with the ticks: a row goes, is drawn again, hidden or off,
   await run(page, `one('#rows').innerHTML = '${lines(2, 5)}';`); expect(await has(page)).toBe('Tick 3'); await run(page, "one('#rows [value=\"3\"]').closest('tr').remove();"); expect(await has(page)).toBe('Tick 4');
   await run(page, "one('#rows [value=\"4\"]').closest('tr').hidden = true;"); expect(await has(page)).toBe('Tick 5'); await run(page, "one('#rows [value=\"5\"]').disabled = true;"); expect(await has(page)).toBe('Tick 2');
   await run(page, "one('#rows').replaceChildren();"); expect(await has(page)).toBe('none');
+  // the tick in the head goes with its table
+  await run(page, `one('#rows').innerHTML = '${lines(1, 2)}';`); await page.locator('#lead').focus(); await run(page, "one('#rows').replaceChildren();"); expect(await has(page)).toBe('none');
   // a person who went on is not called back
   await run(page, `one('#rows').innerHTML = '${lines(1, 5)}';`); await tick(page, 1).focus(); await page.evaluate(() => (document.activeElement as HTMLElement).blur()); await drawnAfter(page, 30); await run(page, "one('#rows [value=\"1\"]').closest('tr').remove();"); expect(await has(page)).toBe('');
 });

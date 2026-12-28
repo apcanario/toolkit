@@ -12,7 +12,7 @@
     "waiting": "in the foot: the part `waiting`",
     "whole": "optional, in the foot: long words whole",
     "value": "a native textarea with hidden and autocomplete=\"off\": what is ticked, one value on each line. With a name it goes out with the form",
-    "entire": "optional: a native checkbox with hidden: on when all of the list is ticked. Then the lines of value are those that are not. With a name it goes out with the form",
+    "entire": "optional, and with none the whole list is not on offer: a native checkbox with hidden: on when all of the list is ticked. Then the lines of value are those that are not. With a name it goes out with the form",
     "acts": "the part `act-on-many`, after the table"
   },
   "inside": {
@@ -21,7 +21,7 @@
     "thead [data-tick] input": "a native checkbox: all on this page"
   },
   "takes": {
-    "data-total": "how many the whole list has. With it, and with all on this page ticked, a person is offered the whole list. After a new number: sync(el)"
+    "data-total": "how many rows of the whole list can be ticked, so without those that are off. With it, with entire, and with all on this page ticked, a person is offered the whole list. After a new number: sync(el). While entire is on and rows are in the page it stays a number above 0, or the line says none"
   },
   "layout": "work-table.css: the ticks stay at their side, and the names beside them; and act-on-many.css",
   "states": {

@@ -24,7 +24,7 @@ export const FAULTS = [
   { name: "End goes nowhere", file: "work-table.js", from: ", End: acts.length - 1", to: "", test: "by key" },
   { name: "over the end it is lost", file: "work-table.js", from: "acts[Math.max(0, Math.min(to, acts.length - 1))]?.focus();", to: "acts[to]?.focus();", test: "by key" },
   { name: "rows drawn again: the place and not the row", file: "work-table.js", from: "acts.find(act => valueOf(act) === valueOf(old))", to: "null", test: "never lost" },
-  { name: "the focus stays at what is hidden", file: "work-table.js", from: "!(held && !isSeen(at) && !at.closest('[data-tick]'))", to: "true", test: "never lost" },
+  { name: "the focus stays at what is hidden", file: "work-table.js", from: "!(held && !isSeen(at) && !at.closest('tbody [data-tick]'))", to: "true", test: "never lost" },
   { name: "nothing here cannot take the focus", file: "work-table.js", from: "give(none, 'tabindex', -1);", to: "", test: "never lost" },
   { name: "the menu has no name", file: "work-table.js", from: "set(menu, 'aria-labelledby', idOf(act, root));", to: "", test: "one menu" },
   { name: "the row is not said", file: "work-table.js", from: "send(el, { row: valueOf(act), value, on, act, item });", to: ";", test: "one menu" },

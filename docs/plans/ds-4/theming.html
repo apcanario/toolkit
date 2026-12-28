@@ -3338,8 +3338,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine &amp;&amp; (nowhere(root) || held &amp;&amp; at.matches(ACT) &amp;&amp; !acts.includes(at) || held &amp;&amp; !!menu?.contains(at) &amp;&amp; !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick is of pick-rows, which gives the focus on
-  if (!lost &amp;&amp; !(held &amp;&amp; !isSeen(at) &amp;&amp; !at.closest(&#x27;[data-tick]&#x27;))) return;
+  // a tick of a row is of pick-rows, which gives the focus on
+  if (!lost &amp;&amp; !(held &amp;&amp; !isSeen(at) &amp;&amp; !at.closest(&#x27;tbody [data-tick]&#x27;))) return;
   if (lost &amp;&amp; stop) return stop.focus();
   if (empty &amp;&amp; none) { give(none, &#x27;tabindex&#x27;, -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
@@ -3431,9 +3431,9 @@ const worlds = new WeakMap(), worldOf = el =&gt; { if (!worlds.has(el)) worlds.s
 /** The part with the focus on a tick. */
 let holder = null;
 
-/** The state: all of the list but these, or these. */
-const stateOf = el =&gt; ({ all: !!named(el, &#x27;entire&#x27;)?.checked &amp;&amp; Number(el.dataset.total) &gt; 0, listed: new Set(named(el, &#x27;value&#x27;).value.split(&#x27;\n&#x27;).filter(Boolean)) });
-const told = (el, { all, listed }) =&gt; ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, Number(el.dataset.total) - listed.size) : listed.size });
+/** The state: all of the list but these, or these. It is no question of how many the list has: what was taken out is never read as ticked. */
+const stateOf = el =&gt; ({ all: !!named(el, &#x27;entire&#x27;)?.checked, listed: new Set(named(el, &#x27;value&#x27;).value.split(&#x27;\n&#x27;).filter(Boolean)) });
+const told = (el, { all, listed }) =&gt; ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, (Number(el.dataset.total) || 0) - listed.size) : listed.size });
 /** What is ticked: {all, values, except, count}. all: the whole list but `except`, also what is not in the page. */
 const picksOf = el =&gt; told(el, stateOf(el));
 
@@ -3464,13 +3464,14 @@ function draw(el, root) {
   if (!bar) return;
   // the line has nothing to press any more: the focus goes back to the rows
   if (!count &amp;&amp; bar.contains(root.activeElement)) worldOf(el).stop?.focus();
-  const more = page &amp;&amp; Number(el.dataset.total) &gt; count;
+  const more = page &amp;&amp; !!named(el, &#x27;entire&#x27;) &amp;&amp; Number(el.dataset.total) &gt; count;
   if (bar.hasAttribute(&#x27;data-offer&#x27;) !== more) bar.toggleAttribute(&#x27;data-offer&#x27;, more);
   set(bar, &#x27;data-count&#x27;, count);
   sync(bar);
 }
 function write(el, { all, listed }) {
   const entire = named(el, &#x27;entire&#x27;);
+  if (all &amp;&amp; !entire) return; // nothing carries it
   if (entire) entire.checked = all;
   named(el, &#x27;value&#x27;).value = [...listed].join(&#x27;\n&#x27;);
   draw(el, el.getRootNode());
@@ -3488,7 +3489,9 @@ function take(el, ticks, on, row = null) {
   for (const { value } of ticks) if (on !== all) listed.add(value); else listed.delete(value);
   if (listed.size !== was) change(el, { all, listed }, { on, row });
 }
-const none = el =&gt; { if (picksOf(el).count) change(el, { all: false, listed: new Set() }, { on: false, row: null }); };
+/** Is there a wish? Also one for all of a list whose number the app does not say now. */
+const some = el =&gt; { const { all, listed } = stateOf(el); return all || listed.size &gt; 0; };
+const none = el =&gt; { if (some(el)) change(el, { all: false, listed: new Set() }, { on: false, row: null }); };
 
 define(PART, {
   sync: draw,
@@ -3512,7 +3515,7 @@ define(PART, {
       else if ((e.ctrlKey || e.metaKey) &amp;&amp; !shiftKey &amp;&amp; key.toLowerCase() === &#x27;a&#x27;) { e.preventDefault(); take(el, ticks, true); }
       else if (e.ctrlKey || e.metaKey) return;
       // with nothing ticked the key is that of the dialog round it
-      else if (key === &#x27;Escape&#x27;) { if (picksOf(el).count) { e.preventDefault(); none(el); } }
+      else if (key === &#x27;Escape&#x27;) { if (some(el)) { e.preventDefault(); none(el); } }
       else {
         const to = { ArrowDown: at + 1, ArrowUp: at - 1, ...!shiftKey &amp;&amp; { PageDown: at + PAGE, PageUp: at - PAGE, Home: 0, End: ticks.length - 1 } }[key];
         if (to === undefined || at &lt; 0) return;
@@ -3540,7 +3543,7 @@ define(PART, {
       const el = partOf(e, PART), { clear, every, act, tool } = e.detail ?? {};
       if (!el || e.defaultPrevented || e.target !== barOf(el)) return;
       if (clear) none(el);
-      else if (every) change(el, { all: true, listed: new Set() }, { on: true, row: null });
+      else if (every &amp;&amp; named(el, &#x27;entire&#x27;)) change(el, { all: true, listed: new Set() }, { on: true, row: null });
       else if (tool) send(el, { act, tool, ...picksOf(el) });
     },
   },

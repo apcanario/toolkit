@@ -14,9 +14,9 @@ const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(
 /** The part with the focus on a tick. */
 let holder = null;
 
-/** The state: all of the list but these, or these. */
-const stateOf = el => ({ all: !!named(el, 'entire')?.checked && Number(el.dataset.total) > 0, listed: new Set(named(el, 'value').value.split('\n').filter(Boolean)) });
-const told = (el, { all, listed }) => ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, Number(el.dataset.total) - listed.size) : listed.size });
+/** The state: all of the list but these, or these. It is no question of how many the list has: what was taken out is never read as ticked. */
+const stateOf = el => ({ all: !!named(el, 'entire')?.checked, listed: new Set(named(el, 'value').value.split('\n').filter(Boolean)) });
+const told = (el, { all, listed }) => ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, (Number(el.dataset.total) || 0) - listed.size) : listed.size });
 /** What is ticked: {all, values, except, count}. all: the whole list but `except`, also what is not in the page. */
 export const picksOf = el => told(el, stateOf(el));
 
@@ -47,13 +47,14 @@ function draw(el, root) {
   if (!bar) return;
   // the line has nothing to press any more: the focus goes back to the rows
   if (!count && bar.contains(root.activeElement)) worldOf(el).stop?.focus();
-  const more = page && Number(el.dataset.total) > count;
+  const more = page && !!named(el, 'entire') && Number(el.dataset.total) > count;
   if (bar.hasAttribute('data-offer') !== more) bar.toggleAttribute('data-offer', more);
   set(bar, 'data-count', count);
   sync(bar);
 }
 function write(el, { all, listed }) {
   const entire = named(el, 'entire');
+  if (all && !entire) return; // nothing carries it
   if (entire) entire.checked = all;
   named(el, 'value').value = [...listed].join('\n');
   draw(el, el.getRootNode());
@@ -71,7 +72,9 @@ function take(el, ticks, on, row = null) {
   for (const { value } of ticks) if (on !== all) listed.add(value); else listed.delete(value);
   if (listed.size !== was) change(el, { all, listed }, { on, row });
 }
-const none = el => { if (picksOf(el).count) change(el, { all: false, listed: new Set() }, { on: false, row: null }); };
+/** Is there a wish? Also one for all of a list whose number the app does not say now. */
+const some = el => { const { all, listed } = stateOf(el); return all || listed.size > 0; };
+const none = el => { if (some(el)) change(el, { all: false, listed: new Set() }, { on: false, row: null }); };
 
 define(PART, {
   sync: draw,
@@ -95,7 +98,7 @@ define(PART, {
       else if ((e.ctrlKey || e.metaKey) && !shiftKey && key.toLowerCase() === 'a') { e.preventDefault(); take(el, ticks, true); }
       else if (e.ctrlKey || e.metaKey) return;
       // with nothing ticked the key is that of the dialog round it
-      else if (key === 'Escape') { if (picksOf(el).count) { e.preventDefault(); none(el); } }
+      else if (key === 'Escape') { if (some(el)) { e.preventDefault(); none(el); } }
       else {
         const to = { ArrowDown: at + 1, ArrowUp: at - 1, ...!shiftKey && { PageDown: at + PAGE, PageUp: at - PAGE, Home: 0, End: ticks.length - 1 } }[key];
         if (to === undefined || at < 0) return;
@@ -123,7 +126,7 @@ define(PART, {
       const el = partOf(e, PART), { clear, every, act, tool } = e.detail ?? {};
       if (!el || e.defaultPrevented || e.target !== barOf(el)) return;
       if (clear) none(el);
-      else if (every) change(el, { all: true, listed: new Set() }, { on: true, row: null });
+      else if (every && named(el, 'entire')) change(el, { all: true, listed: new Set() }, { on: true, row: null });
       else if (tool) send(el, { act, tool, ...picksOf(el) });
     },
   },

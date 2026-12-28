@@ -397,7 +397,7 @@ What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken
 ```
 cd ui && npx playwright test lib-pick-rows               # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-10.mjs                      # 65 planted faults of the library, each is found
+node docs/plans/ar-18/faults-10.mjs                      # 70 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

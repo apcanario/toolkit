@@ -17,7 +17,7 @@
     "data-count": "how many are ticked. pick-rows writes it; without that part the app does",
     "data-none": "the words for none",
     "data-text": "the words for a number, with {count}. The digits are written as the language of the page writes them",
-    "data-one": "optional: the words for one. A language with more forms has data-two, data-few, data-many, by the names of Intl.PluralRules",
+    "data-one": "optional: the words for the form `one`. In English that is 1 alone; in a language where 21 has it too, write {count} in it. A language with more forms has data-two, data-few, data-many, by the names of Intl.PluralRules",
     "data-offer": "optional: every is there. pick-rows writes it"
   },
   "layout": "act-on-many.css, and toolbar.css and hang.css with it. One line in each state: a look gives it one height",

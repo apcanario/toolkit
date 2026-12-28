@@ -1074,8 +1074,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick is of pick-rows, which gives the focus on
-  if (!lost && !(held && !isSeen(at) && !at.closest('[data-tick]'))) return;
+  // a tick of a row is of pick-rows, which gives the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
