@@ -318,9 +318,9 @@ def moved(site):
 def leads_on(site, old, thing):
     to = html.escape(relative(old, thing.address))
     title = html.escape(thing.title)
-    return (f'<!doctype html>\n<html lang="{html.escape(site.language)}">\n<meta charset="utf-8">\n<title>{title}</title>\n<link rel="canonical" href="{to}">\n'
+    return (f'<!doctype html>\n<html lang="{html.escape(site.language)}">\n<head>\n<meta charset="utf-8">\n<meta name="tdm-reservation" content="1">\n<title>{title}</title>\n<link rel="canonical" href="{to}">\n'
             f'<script>location.replace({json.dumps(relative(old, thing.address))} + location.search + location.hash)</script>\n'
-            f'<meta http-equiv="refresh" content="0; url={to}">\n<p><a href="{to}">{title}</a></p>\n')
+            f'<meta http-equiv="refresh" content="0; url={to}">\n</head>\n<p><a href="{to}">{title}</a></p>\n')
 
 
 def under(folder, skip=lambda name: False):

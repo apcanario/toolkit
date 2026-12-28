@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
-AR-18.25 · 2026-12-28 · 07:19 to 07:56 UTC · 37 min
+AR-18.25 · 2026-12-28 · 07:19 to 08:04 UTC · 45 min
 - **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
 - **Some beside each other:** the names, the numbers and the trends of a line stand at one height each, also when one of them needs two lines.
 - **`history`:** who did what, and when, with a heading for each day. What went wrong and what still goes on have marks of their own form. "Show earlier" is busy until the app has the next ones; then the focus is on the first that came. When they do not come, a line says so and the button works again.
@@ -18,6 +18,14 @@ AR-18.22 · 2026-12-28 · 06:38 to 07:42 UTC · 64 min
 - **With no script** all rows are open.
 - **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
+
+## 2026-12-28 — PV-12: a new product begins with its page about privacy (no version)
+PV-12 · 2026-12-28 · 03:55 to 07:29 UTC · 41 min, and 2 h 53 min parked
+- **The template:** a new page, app or site has the page about privacy with the approved words, a link to it, and `<meta name="tdm-reservation" content="1">` in the head of each published page, also of an old address that leads on. An engine has no page.
+- **Red when one is missing:** a changed sentence, the link, the mark, and each place that says `TO FILL IN` (the date, the contact, and in a page or an app what it keeps on the phone). So a new product is red until a person has given these.
+- **Before it is published** a person checks that each sentence is true there: accounts, analytics, crash reports, what a server sees. `template/README.md` (point 9), the last words of `copier copy`, and `README.md` and `docs/NEXT.md` of the product say so.
+- **An update** brings no page to an older product and does not make its check red. In an older site the old addresses that lead on get the mark.
+- **The licence** of the toolkit does not change. No version, no tag.
 
 ## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
 AM-3 · 2026-12-28 · 01:45 to 07:24 UTC · 2 h 36 min, and 3 h 3 min parked

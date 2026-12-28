@@ -199,7 +199,9 @@ _message_after_copy: |
   {% endif %}{% if 'android' in targets and kind in ['page', 'app'] %}  npx cap add android
   {% endif %}  git add -A && git commit -m "First commit"
     sh scripts/guard/verify.sh
-  The whole way to a green repo on GitHub: template/README.md of apcanario/toolkit, "From go to a green repo".
+  {% if kind != 'engine' %}Before the first commit, fill in the page about privacy: each place in {{ {'page': 'www/privacy.html', 'app': 'src/privacy.html', 'site': 'src/draw.py'}[kind] }} that says TO FILL IN. The check is red until then.
+  Before it is published, a person checks that each sentence there is true here: accounts, analytics, crash reports, what a server sees.
+  {% endif %}The whole way to a green repo on GitHub: template/README.md of apcanario/toolkit, "From go to a green repo".
   {% endif %}
 
 # When an update has put the product's own lines back: the files that have their source elsewhere, the changelog line, the lock
