@@ -19,7 +19,7 @@ import board_build  # noqa: E402
 PARTS = ("button", "choice", "toast", "waiting", "several-notes", "grey-forms")
 SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
 CROSS = '<svg class="shut" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>'
-NOTE = f'<li data-el="note" class="d-notice" hidden><span data-el="text" class="d-news"></span><button type="button" data-el="action" class="d-undo">Undo</button><button type="button" data-el="close" class="d-dismiss" aria-label="Close">{CROSS}</button></li>'
+NOTE = f'<li data-el="note" class="d-remark" hidden><span data-el="text" class="d-news"></span><button type="button" data-el="action" class="d-undo">Undo</button><button type="button" data-el="close" class="d-dismiss" aria-label="Close">{CROSS}</button></li>'
 GHOST = '<div data-el="shape" class="d-ghost"><span data-el="block" class="d-slab"></span><span data-el="lines"><span data-el="line" class="d-streak"></span><span data-el="line" class="d-streak"></span></span></div>'
 SAID = '<span data-el="start" hidden>The orders are on their way</span><span data-el="done" hidden>6 orders are there</span><span data-el="failed" class="d-bad" hidden>The orders did not come. Load them again</span>'
 sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in (("finger", "For a finger"), ("dense", "Dense")))
