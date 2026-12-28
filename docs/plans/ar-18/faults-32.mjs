@@ -34,7 +34,7 @@ export const FAULTS = [
   { name: "from the way back no arrow goes back", in: LEVELS, file: "pick-in-levels.js", from: ": wayOf(el);\n      if (key", to: ": [];\n      if (key", test: "on a phone one level" },
   { name: "another width changes nothing", in: LEVELS, file: "pick-in-levels.js", from: "addEventListener('resize', room);\n      // the", to: "// the", test: "the window gets another width" },
   { name: "room is asked for the open levels alone", in: LEVELS, file: "pick-in-levels.js", from: "[...parents.keys()].map(deep)", to: "levelsOf(el).length", test: "the window gets another width" },
-  { name: "a level that is on its way is asked for again", in: LEVELS, file: "pick-in-levels.js", from: "  if (late && level.getAttribute('aria-busy') === 'true' && state.way.at(-1) === into) return;\n", to: "", test: "a level that comes later: words" },
+  { name: "a level that is on its way is asked for again", in: LEVELS, file: "pick-in-levels.js", from: "  if (late && level.getAttribute('aria-busy') === 'true' && state.way.at(-1) === into) return;\n", to: "", test: "a level that comes later while" },
   { name: "the focus does not go in when the level came", in: LEVELS, file: "pick-in-levels.js", from: "return land(el); }\n    // the app", to: "return; }\n    // the app", test: "a level that comes later: words" },
   { name: "the focus is taken from a person who went on", in: LEVELS, file: "pick-in-levels.js", from: "(at === named(el, 'back') || at?.value === wait || nowhere(root))", to: "true", test: "a level that comes later while" },
   { name: "it waits for ever", in: LEVELS, file: "pick-in-levels.js", from: "set(level, 'aria-busy', false); if", to: "if", test: "a level that comes later while" },
