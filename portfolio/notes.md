@@ -548,6 +548,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a bar that an app set back to 0 after a good end was filled again; a test found it. The script of the planted faults said "each is found" when no browser had started, so it asks for that now. Two faults were then missed, and their tests were made stronger. In the large form the sign stood beside the words and broke their line: the picture showed it. A fresh reviewer found an error that the tests had not: a framework that takes the part out left the loaded list marked as busy, so a screen reader could keep still about it for ever. The same reader found that in the high contrast of the system the bar and the sign were not there. On GitHub the tile of Waiting was 2 px too low for two lines of large words, at four widths.
 - **Picture:** `docs/plans/ar-18/phone-8.jpg`, `docs/plans/ar-18/before-after-8.jpg`
 
+### AR-18.15: number, and switch in a form
+- **Changed:** `number-field`, a number with a minus and a plus; and `switch-field`, a setting that is saved with its form. Drawn in rcl alone.
+- **Decision:** both are the browser's own fields with something round them, so their values go with the form by themselves. Lost: a hidden input beside the button of `switch`, which a script must keep in step, and which knows no reset and no fieldset that is off. Lost too: a new state of `switch`, for that part acts at once, and one name for both would leave a person to ask what is saved already.
+- **Numbers:** 27 planted faults in the code (`docs/plans/ar-18/faults-15.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found. `switch-field.js` has 20 lines.
+- **Went wrong:** in Chromium a wheel over a number that has the focus changed it from 5 to 4, and the page did not scroll. The front check read the name `number-field` as a tile of the group "Form", for its rule was "ends in -field"; it has the three names now. The mark of the focus cut through the number, and the check found it.
+- **Picture:** `docs/plans/ar-18/phone-15.jpg`, `docs/plans/ar-18/desktop-15.jpg`
+
 ### AR-18.14: right click, and a field with extras
 - **Changed:** `right-click`, the menu of a line at the mouse, by key and under a finger; and `field-extras`, a unit or a button that shows the password in the line of a field. Drawn in rcl alone.
 - **Decision:** the library presses the button that stands in the line, and hangs its menu at the point. So four ways lead to one menu, and a line with no button has none. Lost: a menu that only a right click opens, for nobody sees it, and no key comes to it. The browser keeps its own menu on a link and in a field.

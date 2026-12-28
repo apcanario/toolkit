@@ -43,5 +43,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["switch", "checkbox", "form", "field"],
-  "status": { "state": "trial", "since": "a43cab11", "reviewed": null }
+  "status": { "state": "trial", "since": "d352d31a", "reviewed": null }
 }

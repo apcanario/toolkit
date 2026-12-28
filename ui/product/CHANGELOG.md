@@ -19,6 +19,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`breadcrumbs`,** where a page stands and the way back up, in one line. With no room the steps in the middle fold into one button. `rcl` draws it; the other looks do not yet.
 - **`right-click`,** the menu of a thing at the mouse, with the right button, by key, or under a finger that holds. It is the menu that a button in the thing opens, and your app hears which thing it was. `rcl` draws it; the other looks do not yet.
 - **`field-extras`,** a field with a unit beside what one types, or a button that shows the password. `rcl` draws it; the other looks do not yet.
+- **`number-field`,** a number that a person types, or changes with minus and plus. It stays between its least and its most, and goes with the form like any number input. `rcl` draws it; the other looks do not yet.
+- **`switch-field`,** a setting in a form that is on or off, and is saved with the rest. For one that acts at once there is `switch`. `rcl` draws it; the other looks do not yet.
 - **`work-table`,** `table` for up to 500 rows that a person works with. It says when the rows are on their way, did not come, or are none. One menu serves all rows, a second column can stay at its side, and one button shows long words whole. `rcl` draws it; the other looks do not yet.
 - **`nothing-here`,** words in the place of a thing that is not there, with one step to do. `rcl` draws it; the other looks do not yet.
 - **`help-button`,** a small sign beside a name that opens a few words about it on a click, for a finger too. They stay until a person closes them or goes on. `rcl` draws it; the other looks do not yet.
