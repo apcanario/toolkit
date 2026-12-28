@@ -91,7 +91,7 @@ define(PART, {
     for (let set = el.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) watch(set);
     // drawn again or moved while it was open: the browser closes it and says nothing
     const last = open.get(el);
-    if (last && (last.box !== box || last.up && !isOpen(box))) open.delete(el);
+    if (last && (last.box !== box || last.up && !isOpen(box))) { open.delete(el); came.delete(el); }
     shut(el);
     // and not isOpen(): this can run between the word that it opens and the opening
     set(button, 'aria-expanded', open.has(el));

@@ -5,7 +5,7 @@
 - What it explains of the reds of `ui/tests/lib-time-field.spec.ts` (their lines before this step): 34, 98 and 107 are the fault of the part. 118 is not: the test measured the box before the first picture, and waits for it now.
 - Files made from `ui/lib`: after a change there, `python3 template/carry.py` and the `build-*.py` of `docs/plans/ar-18/` that have the part.
 - Looked at, and right as they are: `small-question` (its one button always has the focus first), `dialog` and `side-panel` (they only read `autofocus`).
-- Backlog, a find: planted fault 40 of `docs/plans/ar-18/faults-18.mjs` ("the calendar does not hang at its button from right to left") is not found by its test, on `main` too. No check on GitHub runs these files.
+- Backlog, a find: planted fault 40 of `docs/plans/ar-18/faults-18.mjs` ("the calendar does not hang at its button from right to left") plants nothing, on `main` too: the text that it looks for is no longer in `ui/lib/hang.css`. No check on GitHub runs these files.
 - Not seen: WebKit and Firefox. WebKit runs the new tests in the nightly run.
 
 **A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.
