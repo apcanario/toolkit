@@ -1,0 +1,88 @@
+{
+  "part": "page-head",
+  "is": "The top of one page: its name, how the thing on it stands, and what one can do with it.",
+  "use_when": [
+    {
+      "say": "a page is about one thing, as an invoice, that has a state and some actions",
+      "seen": "docs/plans/ar-17/README.md, the line \"Head of a page: title, state, actions\": title, path, state and the main actions of that page"
+    },
+    {
+      "say": "an app changes its pages itself, and a person who does not see the screen must hear that another one is there",
+      "seen": "docs/plans/ar-17/README.md, the line \"Head of a page: title, state, actions\": code can move focus to the title"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is for the whole app: its name, its pages, the search",
+      "instead": "top-bar",
+      "why": "that one is the same on each page, and stays in view"
+    },
+    {
+      "say": "it is the head of a box over the page or beside it",
+      "instead": "dialog",
+      "why": "a dialog and a side panel have a name and buttons of their own; a page has one head"
+    },
+    {
+      "say": "there are many tools that a person uses again and again",
+      "instead": "toolbar",
+      "why": "it is one stop of the keyboard, and only what has no room leaves the row"
+    },
+    {
+      "say": "there is a name and nothing else",
+      "instead": "none",
+      "why": "a native h1 is enough: with no state and no action there is nothing to put in order"
+    }
+  ],
+  "app_gives": [
+    "one native h1, with the name that the title of the window has too",
+    "the actions, the one that most people come for first",
+    "a word for the button that holds the others",
+    "the focus to the name after it changed the page: title.focus()",
+    "the way back up without the page itself: the name stands right under it"
+  ],
+  "words": [
+    "the name says which one: \"Invoice 1042\", and not \"Invoice details\"",
+    "an action begins with a verb: \"Record payment\"",
+    "one line under the name, with what one must know first: the sum and the day"
+  ],
+  "examples": [
+    {
+      "name": "an invoice that is late",
+      "good": true,
+      "markup": "page-head.invoice.html",
+      "why": "one sees that it is late, and the loud button is the answer to that; the others are quiet, and on a phone behind one button"
+    },
+    {
+      "name": "four loud buttons",
+      "good": false,
+      "markup": "page-head.bad-loud.html",
+      "why": "nothing says what one does here most, and with no button for the rest four of them fill half of a phone"
+    }
+  ],
+  "access": [
+    "the name is the heading of the page, and takes the focus from code; a person who goes on by key does not stop at it",
+    "the state is read after the name, in words",
+    "each action stands in the page one time, also when it is behind the button",
+    "in the open box one goes from action to action, and the focus goes back to the button when it closes"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "it goes away with the page: nothing of it stays at the top while one scrolls",
+    "all actions but the main one fold together; it does not keep two of them because two would fit",
+    "the box is no menu for a screen reader: its actions are buttons, and the arrows do nothing",
+    "with no script all actions stand in as many lines as they need",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "breadcrumbs",
+    "state",
+    "toolbar",
+    "top-bar",
+    "split-button"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "a1f91368",
+    "reviewed": null
+  }
+}

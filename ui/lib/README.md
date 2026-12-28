@@ -60,6 +60,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | range-slider | two thumbs on one track that do not cross; a finger takes the nearer one; the words of each (`range-slider.css`: its layout) | native `value` of two ranges, `--low`, `--high`, `data-held` |
 | edit-in-place | round a `field`: a value as words, and a field after a press; Enter and leaving save, Escape gives the old value back; a write that takes time or fails (`edit-in-place.css`: its layout) | native `value`, `hidden`, `data-is` |
 | upload | round a `field` with a native file input: files are picked or dropped, checked, kept together and sent by the app, with a `progress` in a row for each (`upload.css`: its layout) | native `files` of the input, `data-is` of each `progress`, `data-refused`, `data-over` |
+| page-head | the name of a page as its h1, its `state`, one line under it and its actions; where they have no room, all but the first go behind one button (`page-head.css`: its layout) | `popover` on the fold, `data-away` on its button |
+| form-steps | round a `form`: its groups one after the other, with a line that says which steps are done; each step is checked when one goes on, and the app hears one submit (`form-steps.css`: its layout) | `aria-current="step"`, `data-is` on the steps, `hidden` on the pages |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

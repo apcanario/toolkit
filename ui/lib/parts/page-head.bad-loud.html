@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/page-head.css">
+<style>
+[data-el="actions"], [data-el="fold"] { gap: 8px; }
+button { min-height: 44px; background: CanvasText; color: Canvas; font-weight: 700; }
+</style>
+
+<header data-part="page-head" data-el="page-head">
+<div data-el="words"><h1 data-el="title" tabindex="-1">Invoice details</h1></div>
+<div data-el="actions">
+<button type="button" data-part="button" data-el="main">PAYMENT</button>
+<div data-el="fold" id="l-more"><button type="button" data-part="button" data-el="action">EDIT</button><button type="button" data-part="button" data-el="action">REMINDER</button><button type="button" data-part="button" data-el="action">DELETE</button></div>
+</div>
+</header>
+
+<script type="module">
+import './lib/button.js';
+import './lib/page-head.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

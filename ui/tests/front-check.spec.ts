@@ -337,6 +337,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a place for files that looks the same with a file over it', ['upload'], [['desk.css', null, '.d-land.d-land.d-land[data-over] { background: none; color: var(--fg); border-style: dashed; }']], ['state / upload / dragging over']],
   ['a place for files that shows no focus', ['upload'], [['desk.css', null, '.d-land.d-land:has(> :focus-visible) { outline: none; }']], ['focus / upload / dense, focus', 'focus / upload / focus']],
   ['a button of a file that is too small', ['upload'], [['desk.css', null, '.d-file.d-file > .d-bin { width: 30px; height: 30px; }']], ['hit size / upload']],
+  ['the head of a page, and a form in steps', ['page-head', 'form-steps'], [], []],
+  ['a name of a page that shows no focus', ['page-head'], [['desk.css', null, '.d-big.d-big:focus-visible { outline: none; }']], ['focus / page-head / dense, all fits, focus', 'focus / page-head / dense, focus', 'focus / page-head / focus']],
+  ['an action in the box that is too low', ['page-head'], [['desk.css', null, '.d-spare[popover] > .d-deed.d-deed { min-height: 20px; line-height: 1; padding-block: 0; }']], ['hit size / page-head / dense, open', 'hit size / page-head / open']],
+  ['a step that is off and looks as one that is open', ['form-steps'], [['desk.css', null, '.d-tread.d-tread.d-tread:disabled { color: var(--fg); }']], ['state / form-steps / off']],
+  ['steps that show no focus', ['form-steps'], [['desk.css', null, '.d-tread.d-tread:focus-visible { outline: none; }']], ['focus / form-steps / dense, all fits, focus', 'focus / form-steps / dense, open, focus', 'focus / form-steps / focus']],
   ['tags in a field, for a finger and dense', ['tag-field'], [], []],
   ['a cross in the field that is too small', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged .d-cut { width: 36px; }']], ['hit size / tag-field']],
   ['a field with tags whose wrong state is not seen', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged:has(> [aria-invalid="true"]) { border-color: var(--fg); box-shadow: none; } .d-foot.d-foot.d-foot { display: none; } .d-hint.d-hint.d-hint.d-hint { display: block; }']], ['state / tag-field / not valid']],
@@ -459,14 +464,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 75 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 77 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 75]);
+  expect([said.faults, said.parts.length]).toEqual([[], 77]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
