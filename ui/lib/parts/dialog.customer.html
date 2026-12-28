@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/dialog.css">
+
+<button type="button" data-part="button" data-el="opener" data-opens="customer">Mill Bakery</button>
+<dialog data-part="dialog" data-el="dialog" id="customer">
+<div data-el="head"><h2 data-el="heading">Mill Bakery</h2><button type="button" data-el="close" aria-label="Close">✕</button></div>
+<div data-el="body">
+<p data-el="text">A customer since 2019. 41 invoices, 2 not paid.</p>
+<label for="note">Note</label> <input id="note" type="text" value="Ring before you come" autocomplete="off">
+</div>
+<div data-el="foot"><button type="button" data-part="button" data-el="opener" data-opens="sure">Delete</button><button type="button" data-part="button" data-el="act">Save</button></div>
+</dialog>
+<dialog data-part="dialog" data-el="dialog" id="sure" role="alertdialog" data-wide="small">
+<div data-el="head"><h2 data-el="heading">Delete Mill Bakery?</h2></div>
+<div data-el="body"><p data-el="text">Its 41 invoices go away too, and nobody can bring them back.</p></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="close">Keep it</button><button type="button" data-part="button" data-el="act">Delete it</button></div>
+</dialog>
+<p id="said" role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/dialog.js';
+import { mount } from './lib/core.js';
+
+const customer = document.querySelector('#customer'), sure = document.querySelector('#sure'), said = document.querySelector('#said'), row = document.querySelector('[data-opens="customer"]');
+customer.querySelector('[data-el="act"]').addEventListener('click', () => { said.textContent = 'The note is kept.'; customer.close(); });
+// the customer is gone, so both boxes close: the one on top first
+sure.querySelector('[data-el="act"]').addEventListener('click', () => { sure.close(); customer.close(); row.textContent = 'No customer'; row.disabled = true; said.textContent = 'Mill Bakery is deleted.'; });
+mount(document);
+</script>

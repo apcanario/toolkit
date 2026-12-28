@@ -1,0 +1,61 @@
+{
+  "part": "table-bar",
+  "group": "lists",
+  "source": "The line \"Bar over the table\" of docs/plans/ar-17/README.md; the actions that take the place of the tools are of Carbon (data table, batch actions). No app has it yet",
+  "elements": {
+    "table-bar": "any element; it is the part, with a name (aria-label) that says of what",
+    "upper": "the first line: the search, the tools, instead. It can lack each of them",
+    "search": "optional: the part `search`. Its input can have its name in aria-label",
+    "toolbar": "optional: the part `toolbar`: the filters, the columns, the main action. Five at most in the row, the rest in its menu",
+    "instead": "optional: any element with a name (aria-label) and with hidden in the markup: what can be done with the ticked rows, no higher than the search and the tools, or the table moves. With no hidden it stands in the place of the search and the tools",
+    "lower": "the second line, always there: count, tags, all-off",
+    "count": "how many rows there are, in words: the app writes it",
+    "tags": "optional: a ul with a name (aria-label), for one part `tag` for each filter that is on, with a data-value",
+    "all-off": "optional: a native button that takes away each filter that can go. It shows from two of them on"
+  },
+  "layout": "table-bar.css, and toolbar.css and hang.css with it. 600 px or wider: the search and the tools beside each other; less: one under the other",
+  "states": {
+    "rest": "",
+    "hover": "clear, all-off, a tool, the button of a tag: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "no filter or one": "all-off[hidden]",
+    "rows are ticked": "instead:not([hidden])",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more. As dense as the table under it"
+  },
+  "order": {
+    "upper, lower": "as one reads: one under the other"
+  },
+  "events": {
+    "partchange": "{clear: true, values, item} on the part, before all filters go; preventDefault() leaves them. One filter that goes is told by its tag ({value, on: false, item}), an emptied search by `search` ({value: \"\"}): look at e.target",
+    "input, submit": "native, of the search",
+    "click": "native, of a tool"
+  },
+  "keys": {
+    "Tab": "the search, its button, the tools as one stop, each filter that can go, all-off",
+    "Escape": "in the search: empties it, as `search` says",
+    "ArrowRight, ArrowLeft": "from tool to tool, as `toolbar` says",
+    "Enter, Space": "a button (native)",
+    "Delete, Backspace": "on the button of a filter: takes it away, as `tag` says"
+  },
+  "rule": "a filter that goes gives the focus to the one in its place, also when the app takes it out later or draws all of them again. What else goes with the focus on it gives it to count, which says what is there now: the last filter, all-off, and instead when it goes. When instead comes while the focus is in the search or on a tool, instead takes it. The app that moved the focus itself keeps it",
+  "sets": [
+    "role group on the part, role status on count",
+    "hidden on all-off",
+    "tabindex -1 on count and on instead, when they take the focus"
+  ],
+  "controlled": "the app writes hidden on all-off, takes the filters out and moves the focus. The parts in the bar have their own data-controlled",
+  "front_draws": [
+    "the search, the tools, the count and the filters so that each is told from the others",
+    "the room between them; the lower line as high with no filter as with one",
+    "a ground of its own for instead when it needs one: what it stands over is not seen",
+    "a focus mark with 3:1 on count too",
+    "text at 4.5:1; 44 by 44 px or more for each control, 24 or more when dense",
+    "what `search`, `toolbar`, `menu` and `tag` ask for"
+  ],
+  "library_never": [
+    "searches, filters or counts",
+    "makes a tag or writes a word",
+    "shows or hides instead: the app does, or the part for the ticked rows"
+  ]
+}

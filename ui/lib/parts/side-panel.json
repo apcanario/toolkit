@@ -1,0 +1,66 @@
+{
+  "part": "side-panel",
+  "group": "layout",
+  "source": "The line \"Panel at the right that leaves the page in use\" of docs/plans/ar-17/README.md. WAI-ARIA has no pattern for it. No app has it yet. It stands on the part sheet",
+  "elements": {
+    "frame": "any element with the page and the panel in it, and nothing else: it puts them in one row. Not in the part",
+    "page": "what stays in use: an element of the frame, before the panel. Not in the part",
+    "side-panel": "a native dialog with an id, after the page; it is the part",
+    "head": "holds the heading and a close button. It stays in view",
+    "heading": "h2 or h3: it names the panel, and the focus goes there",
+    "body": "what it says: it scrolls when there is no room",
+    "text": "optional: a p in the body",
+    "foot": "optional: the buttons. It stays in view",
+    "close": "a native button, 1 or more, with aria-label when it is a cross",
+    "act": "optional: a native button in the foot"
+  },
+  "opener": "any button with data-opens=\"<id>\": one for each row of a list, each with an id when the app draws the list again. From your own code: show(panel, opener) and hide(panel) of side-panel.js",
+  "takes": {
+    "data-side": "optional: a media query, \"(min-width: 900px)\". Where it is true the panel stands beside the page; else it lies over the page, and then it holds the focus. With none it always stands beside the page",
+    "autofocus": "optional, on one element in it: the focus goes there and not to the heading"
+  },
+  "layout": "side-panel.css: beside the page 360 px (--wide), and never more than 62 % of the frame; the page gets the rest. It stays in view while the page scrolls, under --side-panel-top. Over the page it is as high as the window, at the side where a line ends, and as wide as a phone",
+  "states": {
+    "closed": ":not([open])",
+    "open": "[open]",
+    "beside the page": "[open]:not(:modal)",
+    "over the page": ":modal",
+    "opening": "@starting-style, over the page",
+    "backdrop": "::backdrop, over the page",
+    "of this row": "opener[aria-expanded=\"true\"]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open: true, item: the opener} before it opens, and when another opener takes it over: write there what is in it. {open: false} before it closes. preventDefault() stops it",
+    "close": "native, a moment after it closed. A change of its place sends none"
+  },
+  "keys": {
+    "Tab": "native: the panel comes after the page. Over the page it goes round in the panel",
+    "Escape": "closes it when the focus is in it; in the page Escape is of the page. A dialog, a menu or a list over it closes first",
+    "Enter, Space": "native, on an opener: opens it; on the same one again: closes it"
+  },
+  "rule": "it opens with the focus on its heading. When it closes, the focus goes back to the opener that was pressed last, but only when it was in the panel. When the width of the window changes its place it stays open, with what was typed, how far it was scrolled and the focus; while a dialog is over it, it waits with that until the dialog is closed",
+  "sets": [
+    "aria-labelledby on the part, tabindex=\"-1\" on the heading",
+    "closedby",
+    "aria-haspopup and aria-expanded on the openers"
+  ],
+  "controlled": "the app opens, closes and moves it, and writes aria-expanded. The library sends partchange and, over the page, keeps the focus inside",
+  "front_draws": [
+    "the panel: a ground, and an edge to the page",
+    "over the page: a ground that nothing shines through, and the ::backdrop",
+    "a line, or room, between the head, the body and the foot",
+    "the cross in the head: the button is empty",
+    "which row it is open for: opener[aria-expanded=\"true\"], in more than its colour",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground, also on the heading",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "covers the page where there is room",
+    "says what is in it",
+    "keeps it open from one visit to the next",
+    "adds a scrim element"
+  ]
+}

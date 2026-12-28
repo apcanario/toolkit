@@ -41,6 +41,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["radio", "switch", "switch-field", "choice", "multiselect"],
+  "related": ["radio", "switch", "switch-field", "choice", "multiselect", "pick-rows"],
   "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
 }
