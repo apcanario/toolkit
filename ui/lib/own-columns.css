@@ -1,0 +1,12 @@
+/* The layout of own columns, one for all looks; the table is that of work-table.css. The head says how wide its column is (--wide) and the cells take no room of their own (data-cut), so the browser lays 500 rows out from one number. A head and a number are never cut, a name goes on in the next line. No colour: a look draws the bar at the end of a head and the lines of the box. :where() has no weight, so one class of a look wins. */
+:where([data-part="own-columns"]) { min-width: 0; }
+:where([data-part="own-columns"]) :where(thead th[data-wide]) { box-sizing: border-box; width: min(var(--wide), 80cqi); min-width: min(var(--wide), 80cqi); }
+:where([data-part="own-columns"]) :where(thead th[data-wide][data-stays]) { width: min(var(--wide), 50cqi); min-width: min(var(--wide), 50cqi); }
+:where([data-part="own-columns"]) :where(thead th[data-wide][data-loose]) { width: auto; }
+[data-part="own-columns"] tbody [data-cut][data-column] { min-width: 0; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+[data-part="own-columns"] [data-whole] tbody [data-cut][data-column] { overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+:where([data-part="own-columns"]) :where([data-bar]) { position: absolute; inset-block: 0; inset-inline-end: 0; width: 16px; cursor: col-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+:where([data-part="own-columns"][data-drags]) { cursor: col-resize; }
+:where([data-part="own-columns"]) :where([data-el="list"]) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="own-columns"]) :where([data-line]) { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); align-items: center; }
+:where([data-part="own-columns"]) :where([data-line] label) { display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }

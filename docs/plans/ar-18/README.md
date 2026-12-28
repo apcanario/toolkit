@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -725,6 +725,15 @@ node docs/plans/ar-18/faults-15.mjs                             # 34 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
+# AR-18.23: own columns, and cells to edit
+
+To press: `cells-columns.html`, one file (`build-23.py`). The breads of a bakery in a table whose cells one edits and whose columns one makes one's own. Under it stands what the app heard. The address picks: `cells-columns.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&box=1&cols=price:120,-shelf&ticks=1&slow=1` (what each says stands in `build-23.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the box of the columns, a wrong price, and one that was not saved, light and dark. `pictures-23.mjs` stops when nobody sees what a title says, or something is cut | `phone-23.jpg` |
+| Before and after at 1440 px. At 1024 px: the box, a bar that is held, two prices on their way, and from right to left with the colour taken out | `desktop-23.jpg` |
+
 # AR-18.25: large number, and history
 
 To press: `numbers-history.html`, one file (`build-25.py`). Six numbers of an invented December, and what happened to one invoice; "Show earlier" brings the first days after a second. The address picks: `numbers-history.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&late=1&bad=1` (what each says stands in `build-25.py`; old: before this step).
@@ -738,6 +747,39 @@ To press: `numbers-history.html`, one file (`build-25.py`). Six numbers of an in
 
 | Page | What it decided |
 |---|---|
+| [Grid of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | The arrows and their edges, Home, End, with Ctrl too, Page Up and Down. "If the cell contains editable content, places focus in an input field": Enter, F2, and a letter. "Escape: restores grid navigation" |
+| [Window splitter of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) | A bar between two things moves with the arrows. Not taken: a table of 20 columns would have 20 more stops |
+| [2.5.7 of WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | What a drag does "can be achieved by a single pointer without dragging": so the box has a button for each width and place |
+| [React Spectrum, TableView](https://react-spectrum.adobe.com/TableView) | A least and a most width; the edit is named "Edit Apples in Fruits", with the value and the column |
+| [Ant Design, table](https://ant.design/components/table/) | "ellipsis" for a column that is too narrow; a hidden column; moving columns by drag needs another library |
+| [Atlassian, inline edit](https://atlassian.design/components/inline-edit/usage) | "use return to save and esc to cancel"; leaving saves |
+| [Carbon, data table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines) | Not "a replacement for a spreadsheet application" |
+
+So what the table of AR-17 has "from memory" is confirmed for the cells. For the columns no page has keys: those of the box are native buttons and ticks.
+
+## Decided
+
+- **One box for all columns, with a line for each.** Lost: a menu in each head, for the head sorts already, and a phone shows two heads at a time.
+- **The bar in a head is for a mouse and a finger alone.** The box does the same by key and by one press.
+- **The heads are the truth,** and each cell has the name of its column. So a row that comes later finds its place, in the old order or in the new one.
+- **A width is one number at the head,** and the browser lays the rows out from it. Lost: `table-layout: fixed`, which wants a width for each column as soon as one has it.
+- **One column takes the room that is left:** the last one with no width of its own. If all have one, the last that the person did not just change.
+- **A head and a number are never cut.** A cut number is another number.
+- **What has the focus does not move:** the others go round it, for an element that moves loses the focus.
+- **`cells-to-edit` is a grid, and `work-table` stays a table.** The role comes with the keys that it promises.
+- **One field for each column, and not one for each cell.** The library puts it into the cell and takes it back; it makes no node.
+- **One press opens a cell.** Lost: a first press that picks and a second that opens, which on a phone nobody would find.
+- **Enter goes down, Tab goes to the next cell that one can change and opens it,** so a row is filled in with no other key. Escape and then Tab leave the table.
+- **A write is waited for in its cell and not in the field:** the person types on. What failed stays in its cell.
+- **Delete opens the cell empty** and takes nothing away before it is saved.
+- **What is wrong hangs over the page,** for the box of the table would cut it.
+
+## Left out, with its reason
+
+- To move a column by a drag of its head: the box does it, and on a phone such a drag is a scroll. In the backlog (`docs/NEXT.md`), with copy and paste of many cells, and a way back after a save.
+- Heads over more than one column: no table of ours has them.
+- A tick in a cell: `pick-rows` has the ticks of the rows, and `switch-field` is for a form.
+
 | [H48 of WCAG](https://www.w3.org/WAI/WCAG22/Techniques/html/H48) | Native lists; for what has an order, `ol` |
 | [WCAG 2.2, 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Bad is told by the form of the sign and by the words, and not by the red alone |
 | [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | That more are on their way, or did not come, is heard with no focus |
@@ -767,6 +809,10 @@ What the table of AR-17 has "from memory" for the two parts could not be confirm
 ## Checks
 
 ```
+cd ui && npx playwright test lib-own-columns lib-cells-to-edit   # what the parts do
+cd ui && npx playwright test front-check -g desk                 # planted faults of a look
+node docs/plans/ar-18/faults-23.mjs                              # 112 planted faults of the library, each is found
+
 cd ui && npx playwright test lib-large-number lib-history       # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-25.mjs                             # 40 planted faults of the library, each is found

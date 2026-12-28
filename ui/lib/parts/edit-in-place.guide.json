@@ -88,6 +88,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "cells-to-edit",
     "field",
     "edit-list",
     "form",

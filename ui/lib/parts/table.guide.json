@@ -7,7 +7,7 @@
   "not_when": [
     { "say": "there is one fact for each thing", "instead": "row", "why": "a list is read faster, and it fits on a phone" },
     { "say": "each thing needs a sentence or a picture", "instead": "card", "why": "a sentence makes a column that nobody can read" },
-    { "say": "a person changes the values in it", "instead": "none", "why": "no part is a sheet of cells to write in. A field in a row does it for one value" },
+    { "say": "a person changes the values in it", "instead": "cells-to-edit", "why": "one types in the cells there, and the arrows go from one to the next" },
     { "say": "it is only there to put things beside each other", "instead": "none", "why": "that is a layout: a screen reader counts its rows and columns" },
     { "say": "it is a drawing and has no rows and columns", "instead": "wide", "why": "a drawing has no head that must stay in view" }
   ],
@@ -43,6 +43,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["row", "card", "work-table", "record-facts"],
+  "related": ["cells-to-edit", "row", "card", "work-table", "record-facts"],
   "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

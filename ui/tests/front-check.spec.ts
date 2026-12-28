@@ -352,6 +352,19 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['an arrow of a row that is too small', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells[data-el] [data-tick] > button { width: 30px; height: 30px; }']], ['hit size / open-rows', 'hit size / open-rows / all fits', 'hit size / open-rows / failed', 'hit size / open-rows / on its way']],
   ['an arrow that is off looks as before', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells[data-el] [data-tick] > button:disabled { color: inherit; }']], ['state / open-rows / disabled']],
   ['nobody sees the wait below a row', ['open-rows'], [['desk.css', null, '.d-cells.d-cells [data-more] [data-el="waiting"] { display: none; }']], ['state / open-rows / failed', 'state / open-rows / on its way']],
+  ['own columns, and cells to edit', ['own-columns', 'cells-to-edit'], [], []],
+  ['a sign in the box of the columns that is too small', ['own-columns'], [['desk.css', null, '.d-lines.d-lines button { width: 36px; height: 36px; }']], ['hit size / own-columns / open']],
+  ['a tick of a column that shows no focus', ['own-columns'], [['desk.css', null, '.d-lines.d-lines.d-lines input:focus-visible { outline: none; }']], ['focus / own-columns / dense, open, focus', 'focus / own-columns / focus', 'focus / own-columns / on, focus']],
+  ['a sign that can go no further looks as before', ['own-columns'], [['desk.css', null, '.d-lines.d-lines button[aria-disabled="true"] { color: inherit; }']], ['state / own-columns / off']],
+  ['the names look as if they could go away', ['own-columns'], [['desk.css', null, '.d-lines.d-lines input:disabled { color: inherit; } .d-lines.d-lines input:disabled::before { border-style: solid; }']], ['state / own-columns / stays']],
+  ['a bar of a head that is quiet under the mouse', ['own-columns'], [['desk.css', null, '.d-cells.d-cells [data-bar]:hover:not(:active)::after { inset-block: calc(50% - 8px); width: var(--hair); }']], ['state / own-columns / hover']],
+  ['a tick that nobody sees', ['own-columns'], [['desk.css', null, '.d-lines.d-lines input::before { border-color: var(--line); }']], ['contrast / own-columns / pressed', 'contrast / own-columns / rest']],
+  ['a cell that shows no focus', ['cells-to-edit'], [['desk.css', null, '.d-types.d-types tbody :is(td, th):focus-visible { outline: none; }']], ['focus / cells-to-edit / dense, all fits, focus', 'focus / cells-to-edit / dense, editing, focus', 'focus / cells-to-edit / dense, focus', 'focus / cells-to-edit / focus']],
+  ['no sign in the head of a column in which one writes', ['cells-to-edit'], [['desk.css', null, '.d-cells.d-cells.d-cells thead [data-edits]::after, .d-cells.d-cells.d-cells thead [data-edits] > button::before { content: none; }']], ['state / cells-to-edit / rest']],
+  ['the words show through the field', ['cells-to-edit'], [['desk.css', null, '.d-types.d-types tbody [data-field], .d-types.d-types tbody [data-field] > * { background: none; }']], ['state / cells-to-edit / editing']],
+  ['nobody sees what is wrong in a cell', ['cells-to-edit'], [['desk.css', null, '.d-amiss.d-amiss { display: none; }']], ['state / cells-to-edit / not valid']],
+  ['a cell that is on its way looks as before', ['cells-to-edit'], [['desk.css', null, '.d-types.d-types tbody [aria-busy="true"] { color: inherit; background-image: none; }']], ['state / cells-to-edit / saving']],
+  ['nobody sees that a cell was not saved', ['cells-to-edit'], [['desk.css', null, '.d-became.d-became > .d-went > .d-bad { display: none; }']], ['state / cells-to-edit / failed']],
   ['a tree, and two panes', ['tree', 'two-panes'], [], []],
   ['a line of a tree that shows no focus', ['tree'], [['desk.css', null, '.d-entry.d-entry:focus-visible { outline: none; }']], ['focus / tree / chosen, focus', 'focus / tree / dense, focus', 'focus / tree / focus']],
   ['the chosen one looks as all others', ['tree'], [['desk.css', null, '.d-entry.d-entry.d-entry[aria-selected="true"] { background: none; } .d-entry.d-entry.d-entry::after { content: none; }']], ['state / tree / chosen', 'state / tree / holds the chosen']],
@@ -493,14 +506,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 83 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 85 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 83]);
+  expect([said.faults, said.parts.length]).toEqual([[], 85]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

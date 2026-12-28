@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/cells-to-edit.css">
+<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } td[aria-busy] { font-style: italic; } td[aria-invalid] { outline: 2px solid; outline-offset: -2px; } [data-el="error"] { padding: 8px 12px; }</style>
+
+<div data-part="cells-to-edit" data-el="cells-to-edit">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Letters to customers</caption>
+<thead><tr><th scope="col" data-column="who">To</th><th scope="col" data-column="text">Letter</th></tr></thead>
+<tbody>
+<tr data-row="1"><th scope="row">Mill Bakery</th><td>Dear friends, the oven comes on Monday, and two people bring it up. Please leave the door of the yard open, and keep the cat inside.</td></tr>
+<tr data-row="2"><th scope="row">Harbour School</th><td>Dear friends, the chairs are ready. We can bring them in the holidays, or on a Saturday, when the yard is empty.</td></tr>
+</tbody>
+</table>
+</div>
+<div data-el="foot"></div>
+</div>
+<div data-el="outcome"><p data-el="said" role="status"><span data-el="start" hidden>Saving</span><span data-el="done" hidden>Saved</span><span data-el="failed" hidden>Not saved</span></p></div>
+<p data-el="error" role="alert" popover="manual"></p>
+<div data-el="fields" hidden><div data-field="text"><input type="text" autocomplete="off"></div></div>
+</div>
+<script type="module">
+import './lib/cells-to-edit.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

@@ -44,11 +44,11 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
-const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows']; // a row that is measured again where it has room for all of it
+const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel']; // a native dialog that lies over the page
-const LAYERS = [...MODALS, 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
+const LAYERS = [...MODALS, 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question', 'own-columns'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
@@ -90,6 +90,7 @@ const HANDLED = {
   'edit-in-place': 'rest hover focus pressed disabled dense|empty|editing|not valid|saving|saved|failed', upload: 'rest hover focus pressed disabled dense|dragging over|not valid|with no files|picked|on its way|there|failed|refused|full',
   'page-head': 'rest hover focus pressed disabled busy open dense|all fits|folded', 'form-steps': 'rest hover focus pressed off open dense|now|done|begun|later|wrong|sent wrong|at the last step|all fits|folded',
   'small-question': 'closed open opening closing rest hover focus pressed dense|on its way|failed', 'open-rows': 'rest hover focus pressed open disabled dense|all open|on its way|failed',
+  'own-columns': 'closed open opening closing rest hover focus pressed off away stays dragging dense|box open|at an end|another width', 'cells-to-edit': 'rest hover focus pressed editing saving saved failed dense|not valid|read only',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'large-number': 'rest hover focus pressed dense|up|down|the same|up and bad|down and bad|on its way|no value', history: 'rest hover focus pressed disabled busy dense|still going on|went wrong|done|failed',
   state: 'dense|neutral|information|at work|success|warning|fault',
@@ -248,7 +249,7 @@ const FACES = /@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*/g; // these do nothin
 const SITE = 'http://front.test';
 
 /** The layouts of the parts that a part is made of. */
-const MADE_OF = { 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
+const MADE_OF = { 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 function pageOf(front, part) {
@@ -387,7 +388,7 @@ async function look(tab, job) {
     const box = inClip(at.box, clip), words = at.text.map(t => inClip(t.full, clip));
     const need = at.icon ? [ICON_AREA, 3, 'the drawing in the button'] : at.mark ? [target.states.includes('dragging') ? SLIDER_AREA : MARK_AREA, target.name.startsWith('summary') ? 3 : 0, target.states.includes('dragging') ? 'the track, the fill and the thumb' : 'the mark'] : null;
     if (need) { const r = mark(img, box, words, need[0], need[1]); if (r < SHAPE - ROUND && worse(`${target.name} mark`, state, r)) say('contrast', `${need[2]} has ${said(r)}:1, not ${SHAPE}:1`, { state, element: target.name, box: at.box }); }
-    if (at.entry) { const r = edge(img, box); if (r < SHAPE - ROUND && worse(`${target.name} edge`, state, r)) say('contrast', `the edge of the field has ${said(r)}:1, not ${SHAPE}:1`, { state, element: target.name, box: at.box }); }
+    if (at.entry) { const r = edge(img, at.edge ? inClip(at.edge, clip) : box); if (r < SHAPE - ROUND && worse(`${target.name} edge`, state, r)) say('contrast', `the edge of the field has ${said(r)}:1, not ${SHAPE}:1`, { state, element: target.name, box: at.box }); }
   };
 
   // the frame of the focus and the words round it: both pictures have no words, so what is new in them is the frame
@@ -431,7 +432,7 @@ async function look(tab, job) {
           await cuts(state, empty, name);
         } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : part === 'link' ? 8 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
         if (['pressed', 'dragging'].includes(state)) await moved(id, places, state, name);
-        if (!['disabled', 'at an end', 'first', 'last', 'off'].includes(state)) {
+        if (!['disabled', 'at an end', 'first', 'last', 'off', 'stays'].includes(state)) {
           // a button that says other words gets wider, and the link to the content is a point until it has the focus: they are read in all of their new size
           await contrast(at.text, ['copied', 'refused'].includes(state) || name.startsWith('skip') ? grow(now.box, 12, high) : own, state);
           await shapes(at, img, own, target, state);
@@ -509,7 +510,7 @@ async function look(tab, job) {
   if (ROOMS.includes(part)) { // and with room for all of it: the pages and the search stand in the row, all tabs, and seven places for the numbers
     broad = ROOMY + 2 * AT.x; area = grow({ ...AT, w: ROOMY, h: tall }, 0);
     await tab.page.setViewportSize({ ...SCREEN, width: broad }); await tab.do('size', ROOMY, tall);
-    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'page-head': 'its actions are', 'form-steps': 'its steps are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is', 'pick-rows': 'its last tools are', 'act-on-many': 'its last tools are', 'table-bar': 'a tool is', 'open-rows': 'a column is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
+    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'page-head': 'its actions are', 'form-steps': 'its steps are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is', 'pick-rows': 'its last tools are', 'act-on-many': 'its last tools are', 'table-bar': 'a tool is', 'open-rows': 'a column is', 'own-columns': 'a column is', 'cells-to-edit': 'a column is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
     await contrast(await tab.do('words'), area, 'all fits');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'all fits', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'all fits', element: f.name, box: f.box });
@@ -556,6 +557,26 @@ async function look(tab, job) {
       await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(); await tight(`, ${state}`);
     }
     await tab.load(front, part, mode);
+  }
+  if (part === 'cells-to-edit') { // the price of the second row: open, wrong, on its way, saved, and not saved
+    const signed = await tab.shot(area);
+    await tab.do('unmarked', 'data-edits');
+    if (changed(await tab.shot(area), signed, whole(area)) < DRAWN) say('state', 'no sign in the head says that one writes in this column', { state: 'rest', element: 'head' });
+    await tab.load(front, part, mode);
+    for (const state of ['editing', 'not valid', 'saving', 'saved', 'failed']) {
+      const still = await tab.shot(area), { words, box } = await tab.do('cellIs', state), now = await tab.do('words'), clip = box;
+      if (words && !now.some(w => w.text === words && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
+      if (state !== 'saved' && changed(await tab.shot(area), still, clip) < DRAWN) say('state', 'the cell looks as before', { state, element: 'cell', box });
+      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+      await contrast(now, area, state);
+      for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+      if (state === 'editing' && await tab.do('showsThrough')) say('state', 'the words of the cell show through the field', { state, element: 'cell', box });
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); if (state === 'editing') { await states(); await tight(`, ${state}`); }
+      const mark = { saving: 'aria-busy', failed: 'aria-invalid' }[state], marked = mark && await tab.shot(area);
+      if (mark) { await tab.do('unmarked', mark); if (changed(await tab.shot(area), marked, box) < DRAWN) say('state', 'the cell looks as one that is saved', { state, element: 'cell', box }); }
+      await tab.load(front, part, mode);
+    }
   }
   if (part === 'work-table') { // on its way, failed and nothing here, with rows and with none; and the long words whole
     for (const [state, bare] of [['on its way', false], ['failed', false], ['whole words', false], ['on its way', true], ['failed', true], ['nothing here', true]]) {

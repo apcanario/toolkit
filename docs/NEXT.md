@@ -1,5 +1,14 @@
 # Next
 
+**Own columns, and cells to edit (2026-12-28, step AR-18.23):** the parts `own-columns` and `cells-to-edit`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.23. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-23.jpg` and `desktop-23.jpg`, and the merge.
+- **For the row "Huge table":** both parts go through all rows that are in the page. A table that draws only the rows in view must give each new cell its `data-column` and each row its `data-row`.
+- Backlog: a column that is moved by a drag of its head.
+- Backlog, a find: the test "desk: the ticks and the line for many, for a finger, and dense" (`ui/tests/front-check.spec.ts`) takes 26 of its 30 s in a cloud container, and as long without this step. With other tests beside it, it was red one time.
+- Backlog: copy and paste of many cells, and a way back after a save. Today the app hears `was` and can offer it.
+- Backlog: a table that is sorted by a column that is away says so nowhere.
+- Backlog: a tick or a date in a cell. A native date field opens its own calendar, and that was not tried in a cell.
+
 **Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-25.jpg` and `desktop-25.jpg`, and the merge.
 - Backlog: a small drawing of the way a number went. It belongs to the charts.
