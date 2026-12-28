@@ -1,15 +1,41 @@
 # Changelog
 
 ## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
-AR-18.11 · 2026-12-27 · 23:29 to 23:57 UTC · 27 min
+AR-18.11 · 2026-12-27 · 23:29 to 01:28 UTC · 38 min, and 80 min parked
 - **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.
-- **The place for the ticked rows** (AR-18.10) is in the bar, `instead`, and empty: what the app puts there stands over the search and the tools, and the table does not move.
+- **The place for the ticked rows:** `instead`, in the bar and empty. The part `act-on-many` of AR-18.10 can stand in it, over the search and the tools, and the table does not move.
 - **`record-facts`:** names with their values, in as many columns as have room, four at most, or with the names at the side. It has no code, only a layout.
 - **The documentation** can say how an app takes a part that has a layout and no code.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/table-facts.html`. No version, no tag.
 
+## 2026-12-28 — AR-18.10: rows to tick, and one line to act on many (no version)
+AR-18.10 · 2026-12-27 · 23:27 to 01:20 UTC (28 December) · 75 min, and 38 min parked
+- **`pick-rows`:** a frame round `work-table`. A person ticks one row, some with Shift, all on this page, or all of the list. What is ticked is a list of values in a hidden field, so a sort, a filter and another page keep it.
+- **`act-on-many`:** one line that is there with nothing ticked too, so nothing moves. It says how many are ticked, also aloud, and has the tools for all of them; what has no room is in its menu. The app gives the words, one form for each plural of its language.
+- **`work-table`** has room for the ticks before the names, and both stay at their side. From the tick of a row Tab goes to the button of the same row. With no ticks it is as before.
+- **Two planted faults of AR-18.9** (`docs/plans/ar-18/faults-9.mjs`, 10 and 16) name the new text of the lines that they change.
+- **The front check** knows both parts: the line has one height, with none ticked and with 1,234. Of words that end in three dots it measures the words, and not the room after the dots. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/pick-rows.html`. No version, no tag.
+
+## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
+AR-18.7 · 2026-12-27 · 22:23 to 23:33 UTC · 70 min
+- **`dialog`:** a box in the middle. Its name and its buttons stay in view, and what is between them scrolls. As a question it begins at the button that changes nothing. Two over each other: Escape closes the one on top, and the focus goes back two times.
+- **`side-panel`:** beside the page, which gets narrower and stays in use. Each row of a list opens it, and the focus goes back to that row. Where there is no room it lies over the page and holds the focus.
+- **`sheet`:** its code is now for all three (`modal()` in `sheet.js`). New for it: when its opener is gone and another sheet lies under it, the focus goes there.
+- **Other than the plan of AR-17:** it wanted both as states of `sheet`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.7.
+- **The front check** knows both parts. What lies over the page as a native dialog is no longer read as cut by the tile round it. No limit changed. In the search of the documentation "dialog" and "modal" now lead to `dialog` and no longer to `sheet`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/dialog-panel.html`. No version, no tag.
+
+## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
+TK-29 · 2026-12-27 · 23:54 to 00:54 UTC (28 December) · 18 min, and 42 min parked
+- **The cause:** "two tints of one look" in `ui/tests/front-check-outside.spec.ts` made the whole check of 21 parts in each of two looks, and read 37 parts of the starter beside them. On GitHub that took from 57 s to more than its 120 s, with the runner.
+- **The new parts were not the cause yet:** the starter does not draw the parts of AR-18, so the test had the same 21 parts before them and after, and the same times. It would have grown with the first of them that the starter draws.
+- **The test** has four parts now, `card`, `disclosure`, `pager` and `row`, in the two tints and in the look they are tints of. It asks more than before: each tint is named a tint of that look, and each pair of the three was compared, in these four parts and no other. On GitHub it took 13.9 s on a slow runner and 9.6 s on a faster one. Its limit went from 120 to 60 s.
+- **Each part of the starter itself is looked at** in the tests "the starter: each ..." in the same file, light and dark. A new short test asks that each drawing in its folder is in one of them, one time.
+- **Other tests that grow with the parts** are named in `docs/NEXT.md`. None was changed. No version, no tag.
+
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
-AR-18.9 · 2026-12-27 · 22:23 to 23:48 UTC · 85 min
+AR-18.9 · 2026-12-27 · 22:23 to 00:30 UTC · 86 min, and 41 min parked
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.
 - **`nothing-here`:** words in the place of a thing that is not there, and the one step that a person can do. It has no code.
 - **The limit stands in the contract,** 500 rows of 20 columns: a sort takes 0.2 to 0.3 s here, and 0.8 to 1.6 s on a processor that is 4 times slower. To measure: `docs/plans/ar-18/measure-9.mjs`.
@@ -18,12 +44,19 @@ AR-18.9 · 2026-12-27 · 22:23 to 23:48 UTC · 85 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/work-table.html`. No version, no tag.
 
 ## 2026-12-27 — AR-18.6: many tabs, and the pages of a list (no version)
-AR-18.6 · 2026-12-27 · 21:37 to 23:30 UTC · 81 min, and 32 min parked
+AR-18.6 · 2026-12-27 · 21:37 to 00:09 UTC (28 December) · 1 h 22 min, and 1 h 10 min parked
 - **`many-tabs`:** a frame round the part `tabs`. What has no room is in a menu at the end of the row; the chosen tab, and the one with the focus, always stand in the row. An arrow goes to each tab, and a screen reader counts all of them. `tabs` did not change.
 - **`pagination`:** one on, one back, the numbers with a first and a last one, a field for a page that is far, and how many rows a page has. 1 page, 7, 400, and a list whose end nobody knows. Seven places, or five on a phone; the steps stand before them and never move.
 - **Other than the plan of AR-17:** it wanted the menu in `tabs`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.6.
 - **The front check** knows both parts, and looks at them in a wide place too. No limit changed. In the search of the documentation the word "pagination" now leads to `pagination` and no longer to `pager`.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tabs-pages.html`. No version, no tag.
+
+## 2026-12-27 — TK-27: the change of look on a slow runner is judged (no version)
+TK-27 · 2026-12-27 · 23:04 to 23:39 UTC · 35 min
+- **The cause:** the tests "CPU 6x" of `ui/tests/swap.spec.ts` measure the runner and correct their times by it, 1.5 times at the most. Beyond 1.5 they were red with "runner too slow to judge" before they looked at the times. In the red run of pull request 117 the runner was 1.4 to 1.7 times slower than normal, and each time was under the limit with a correction of 1.5 alone.
+- **Now** the correction stops at 1.5 and the limit is asked of what comes out. A time that is under the limit so is under it with a larger correction too, so nothing passes that the full correction would call slow. Over the limit on such a runner is red as before, and the sentence says that nobody can tell which of the two it is.
+- **No limit changed:** 200 ms, 1.5 times, 52 ms for the normal runner, 3 second looks. The two searches at CPU 6x did it this way already.
+- **`swap.spec.ts:318`** (reduced motion) has another cause, in pull request 118 and not in the machine: see `docs/NEXT.md`.
 
 ## 2026-12-27 — AR-20: letters of rcl that one can read (no version)
 AR-20 · 2026-12-27 · 19:24 to 20:49 UTC · 85 min

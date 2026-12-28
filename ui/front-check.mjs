@@ -44,10 +44,11 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'table-bar': 260, 'record-facts': 484 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
-const ROOMS = ['top-bar', 'breadcrumbs', 'many-tabs', 'pagination', 'work-table', 'table-bar']; // a row that is measured again where it has room for all of it
-const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
+const ROOMS = ['top-bar', 'breadcrumbs', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar']; // a row that is measured again where it has room for all of it
+const MODALS = ['sheet', 'dialog', 'side-panel']; // a native dialog that lies over the page
+const LAYERS = [...MODALS, 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
@@ -78,9 +79,11 @@ const HANDLED = {
   tag: 'rest hover focus pressed disabled dense|only words|can go', combobox: 'closed open rest hover focus empty disabled pressed marked chosen off dense|not valid|waits|none found',
   multiselect: 'closed open rest hover focus disabled pressed marked chosen off dense|not valid|waits|none found|none picked|some picked', 'top-bar': 'rest hover focus pressed current open dense|all fits|folded', breadcrumbs: 'rest hover focus pressed open dense|current|all fits|folded|cut', 'side-nav': 'rest hover focus pressed current dense|in full|rail|over the page|group open|group closed',
   'many-tabs': 'rest hover focus pressed chosen disabled dense|panel off|menu open|all fits|not all fits|cut', pagination: 'rest hover focus pressed current dense|at an end|seven places|five places|one page|no known end',
+  dialog: 'closed open opening closing backdrop dense|question|long|busy', 'side-panel': 'closed open opening backdrop dense|beside the page|over the page|of this row',
   progress: 'dense|not begun|at work|no known end|done|failed', waiting: 'dense|not begun|just begun|at work|done|failed|in an area',
   'nothing-here': 'rest dense|with no next step', 'work-table': 'rest hover focus pressed dense|menu open|on its way|nothing here|failed|whole words|two columns stay',
   'table-bar': 'rest hover focus pressed dense|no filter or one|rows are ticked', 'record-facts': 'rest dense|no value|names at the side',
+  'pick-rows': 'rest hover focus pressed on disabled dense|some of them|none ticked', 'act-on-many': 'rest hover focus pressed off dense|none ticked|all of the list|menu open|not all fits',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
@@ -235,6 +238,8 @@ const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'te
 const FACES = /@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*/g; // these do nothing in a shadow tree
 const SITE = 'http://front.test';
 
+/** The layouts of the parts that a part is made of. */
+const MADE_OF = { 'work-table': ['table.css', 'waiting.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 function pageOf(front, part) {
@@ -242,7 +247,7 @@ function pageOf(front, part) {
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
   const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets['desk.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
-    lib: ['lib.css', ...part === 'work-table' ? ['table.css', 'waiting.css'] : part === 'table-bar' ? ['toolbar.css', 'hang.css'] : [], `${part}.css`, ...hangs(part) ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
+    lib: ['lib.css', ...MADE_OF[part] ?? [], `${part}.css`, ...hangs(part) || part in MADE_OF ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(LIB, `${p}.js`)));
   if (own) data.played = { lib: own.lib, css: own.css, draws: own.js ? `/front/instruments/${part}.js` : null };
@@ -495,7 +500,7 @@ async function look(tab, job) {
   if (ROOMS.includes(part)) { // and with room for all of it: the pages and the search stand in the row, all tabs, and seven places for the numbers
     broad = ROOMY + 2 * AT.x; area = grow({ ...AT, w: ROOMY, h: tall }, 0);
     await tab.page.setViewportSize({ ...SCREEN, width: broad }); await tab.do('size', ROOMY, tall);
-    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is', 'table-bar': 'a tool is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
+    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is', 'pick-rows': 'its last tools are', 'act-on-many': 'its last tools are', 'table-bar': 'a tool is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
     await contrast(await tab.do('words'), area, 'all fits');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'all fits', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'all fits', element: f.name, box: f.box });
@@ -517,8 +522,18 @@ async function look(tab, job) {
     await snap(); await states(); await tight(', over the page');
     await tab.load(front, part, mode); area = tileClip;
   }
-  if (part === 'work-table') { // what stays, in a place that is too low and too narrow for all of it
-    await tab.do('size', wide, 260); await under(tab, [['the head', 0, 60], ['the first column', 60, 0], ['the button of a row', 60, 0]], (state, reason) => say('fit', reason, { state, element: 'grid' }));
+  // the panel beside the page, where there is room for both; and the second dialog, the question: the first of each is opened below
+  for (const [ask, state] of { 'side-panel': [['beside', 'beside the page']], dialog: [['question', 'question']] }[part] ?? []) {
+    if (part === 'side-panel') { broad = ROOMY + 2 * AT.x; await tab.page.setViewportSize({ ...SCREEN, width: broad }); await tab.do('size', ROOMY, tall); area = grow({ ...AT, w: ROOMY, h: tall }, 0); } else area = { x: 0, y: 0, ...SCREEN };
+    if (!await tab.do(ask)) say('state', 'it is not there', { state, element: part });
+    await contrast(await tab.do('words'), area, state);
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+    if (first) for (const f of await tab.do('bothFit')) say('fit', f.reason, { state, element: f.name, box: f.box });
+    await snap(); await states(); await tight(`, ${state}`);
+    await tab.load(front, part, mode); await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); area = tileClip; broad = SCREEN.width;
+  }
+  if (['work-table', 'pick-rows'].includes(part)) { // what stays, in a place that is too low and too narrow for all of it
+    await tab.do('size', wide, part === 'pick-rows' ? 350 : 260); await under(tab, [['the head', 0, 60], ['the first column', 60, 0], part === 'work-table' ? ['the button of a row', 60, 0] : ['the names beside the ticks', 60, 0]], (state, reason) => say('fit', reason, { state, element: 'grid' }));
     await tab.do('scroll', 0, 0); await tab.do('size', wide, tall);
   }
   if (part === 'work-table') { // on its way, failed and nothing here, with rows and with none; and the long words whole
@@ -533,6 +548,21 @@ async function look(tab, job) {
       if (bare) { await states(); await tight(`, ${name}`); }
     }
     await tab.load(front, part, mode);
+  }
+  // the line for many: with nothing ticked, with a number of four digits and the whole list on offer, and with the page that has none
+  if (['pick-rows', 'act-on-many'].includes(part)) {
+    for (const [state, count] of [['none ticked', 0], ['all of the list', 1234]]) {
+      const was = await tab.do('lineHigh'), words = await tab.do('many', count), now = await tab.do('lineHigh');
+      if (Math.abs(was - now) > .5) say('fit', `the line is ${now} px high, and ${was} with some ticked: what is round it moves`, { state, element: 'said' });
+      if (!(await tab.do('words')).some(w => w.text === words && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
+      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+      await contrast(await tab.do('words'), area, state);
+      for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
+      await states(); await tight(`, ${state}`);
+      await tab.load(front, part, mode);
+    }
   }
   if (['progress', 'waiting'].includes(part)) await ends(tab, part, tileClip, say, contrast, first);
   if (part === 'wide') await edges(tab, tileClip, say);
@@ -553,7 +583,7 @@ async function look(tab, job) {
     const { name, box, shown } = await tab.do('layer'), after = await tab.shot(all);
     pictures.push(after);
     if (!shown || changed(after, before, box) < DRAWN) say('state', 'it is open, and nothing is seen', { state: 'open', element: name });
-    if (part === 'sheet' || part === 'drawer') {
+    if (MODALS.includes(part) || part === 'drawer') {
       const covers = box.x <= 0 && box.y <= 0 && box.w >= SCREEN.width && box.h >= SCREEN.height;
       const beside = [{ x: 0, y: 0, w: SCREEN.width, h: Math.max(box.y, 0) }, { x: 0, y: box.y + box.h, w: SCREEN.width, h: Math.max(0, SCREEN.height - box.y - box.h) }, // over it, under it, and for a drawer at a side: left and right
         { x: 0, y: 0, w: Math.max(box.x, 0), h: SCREEN.height }, { x: box.x + box.w, y: 0, w: Math.max(0, SCREEN.width - box.x - box.w), h: SCREEN.height }];

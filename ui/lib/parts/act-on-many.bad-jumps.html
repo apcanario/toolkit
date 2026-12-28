@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/act-on-many.css">
+<style>[data-part="act-on-many"] { min-height: 44px; gap: 8px; } label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-inline-end: 16px; }</style>
+
+<div data-part="act-on-many" data-el="act-on-many" data-count="0" hidden data-none="Tick pictures to act on them" data-one="1 picture ticked" data-text="{count} pictures ticked">
+<p data-el="said" role="status">Tick pictures to act on them</p>
+<button type="button" data-el="clear" hidden>Take all ticks away</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked pictures" hidden>
+<button type="button" data-el="tool" value="send">Send a sender</button>
+<button type="button" data-el="tool" value="album">Put in an album</button>
+<button type="button" data-el="more" popovertarget="bad-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="bad-rest" popover>
+<button type="button" data-el="item" value="send">Send a sender</button>
+<button type="button" data-el="item" value="album">Put in an album</button>
+</div>
+</div>
+</div>
+<div id="photos">
+<label><input type="checkbox" value="gate"> The gate</label>
+<label><input type="checkbox" value="mill"> The mill</label>
+<label><input type="checkbox" value="quay"> The quay</label>
+</div>
+
+<script type="module">
+import './lib/act-on-many.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const line = document.querySelector('[data-part="act-on-many"]');
+document.getElementById('photos').addEventListener('change', () => { line.dataset.count = document.querySelectorAll('#photos input:checked').length; line.hidden = line.dataset.count === '0'; });
+</script>

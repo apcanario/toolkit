@@ -8,7 +8,7 @@ import { drawn } from './drawn';
 /** The bar of parts/table-bar.html, with the place for the actions of the ticked rows, and a line under it that must not move. */
 const INSTEAD = '<div data-el="instead" id="instead" aria-label="With 2 invoices" role="group" hidden><p data-el="count">2 ticked</p><button type="button" id="away">Away</button></div>';
 const bar = ({ instead = false } = {}) => `<button type="button" id="before">Before</button>${instead ? bare('table-bar').replace('</form>', `</form>${INSTEAD}`) : bare('table-bar')}<div id="under">The table</div><button type="button" id="after">After</button>`;
-const CSS = '[data-el="upper"] { gap: 8px 16px } [data-el="lower"] { gap: 0 8px; min-height: 40px } input { width: 100%; box-sizing: border-box } [data-part="search"] { display: flex; margin: 0 } ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none } #instead { display: flex } #instead p { margin: 0 }';
+const CSS = '[data-el="upper"] { gap: 8px 16px } [data-el="lower"] { gap: 0 8px; min-height: 40px } input { width: 100%; box-sizing: border-box } [data-part="search"] { display: flex; margin: 0 } ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none } #instead { display: flex } #instead p { margin: 0 } #acts { flex: 1 }';
 /** What has the focus, in one word. */
 const has = (page: Page) => page.evaluate(() => { const e = (window as any).root.activeElement; return !e || e === document.body ? '' : e.closest('[data-part="tag"]')?.dataset.value ?? (e.id === 'instead' ? 'instead' : e.dataset.el === 'tool' || e.dataset.el === 'more' ? e.textContent.trim() : e.dataset.el ?? e.id); });
 const key = async (page: Page, name: string, want: string) => { await page.keyboard.press(name); await drawn(page); expect(await has(page), name).toBe(want); };
@@ -50,7 +50,7 @@ test('the actions of the ticked rows take the place of the search and the tools:
   for (const width of [390, 1000]) {
     await page.setViewportSize({ width, height: 700 }); await drawn(page); const [was, room] = [await at(), await upper()];
     await page.locator('input').focus(); await run(page, "one('#instead').hidden = false;"); expect(await has(page), `${width}`).toBe('instead'); expect(await at()).toBe(was);
-    const box = await place.boundingBox(); expect([box!.x, box!.width]).toEqual([room!.x, room!.width]); for (const s of ['input', '[data-el="tool"]']) await expect(page.locator(s).first()).toBeHidden(); await expect(count(page)).toHaveText('12 of 500 invoices');
+    const box = await place.boundingBox(); expect([box!.x, box!.width]).toEqual([room!.x, room!.width]); expect(Math.abs(box!.y + box!.height / 2 - room!.y - room!.height / 2), 'in the middle of the room of both').toBeLessThan(1); for (const s of ['input', '[data-el="tool"]']) await expect(page.locator(s).first()).toBeHidden(); await expect(count(page)).toHaveText('12 of 500 invoices');
     await page.locator('#away').focus(); await run(page, "one('#instead').hidden = true;"); expect(await has(page)).toBe('count'); expect(await at()).toBe(was); await expect(page.locator('input')).toBeVisible(); await expect(place).toBeHidden();
     // the app that gives the focus itself keeps it, and a focus that stands elsewhere stays
     await run(page, "one('#instead').hidden = false; one('#after').focus();"); await page.locator('#away').focus(); await run(page, "one('#instead').hidden = true; one('#before').focus();"); expect(await has(page)).toBe('before');
@@ -58,6 +58,18 @@ test('the actions of the ticked rows take the place of the search and the tools:
   }
   // the actions have a count of their own: the one that is said is that of the bar
   await expect(place.locator('[data-el="count"]')).not.toHaveAttribute('role');
+});
+test('with the parts that tick rows: the first tick brings their line into the bar and nothing moves; taking all ticks away gives the bar back', async ({ page }) => {
+  const line = '<div data-part="act-on-many" data-el="acts" id="acts" data-count="0" data-none="None ticked" data-text="{count} ticked"><p data-el="said">None ticked</p><button type="button" data-el="clear" aria-label="Take all ticks away">x</button><div data-part="toolbar" data-el="toolbar" aria-label="For the ticked rows"><button type="button" data-el="tool" value="paid">Paid</button><button type="button" data-el="tool" value="void">Void</button></div></div>';
+  const rows = `<div data-part="work-table" data-el="work-table"><div data-part="table" data-el="table" id="under"><table data-el="grid"><caption>Orders</caption><thead><tr><td data-tick><input type="checkbox" aria-label="All"></td><th scope="col">Name</th></tr></thead><tbody>${[1, 2, 3].map(n => `<tr><td data-tick><input type="checkbox" value="${n}" aria-label="Tick ${n}"></td><th scope="row">Order ${n}</th></tr>`).join('')}</tbody></table></div><div data-part="nothing-here" data-el="none" hidden><h2 data-el="title">None</h2></div><div data-el="foot"></div></div>`;
+  const all = bare('table-bar').replace('</form>', `</form><div data-el="instead" id="instead" role="group" aria-label="With the ticked rows" hidden>${line}</div>`);
+  for (const width of [390, 1000]) {
+    await page.setViewportSize({ width, height: 700 }); await open(page, `<div data-part="pick-rows" data-el="pick-rows" id="pick">${all}${rows}<textarea data-el="value" hidden autocomplete="off"></textarea></div>`, { css: CSS, app: "new MutationObserver(() => { root.querySelector('#instead').hidden = !+root.querySelector('#acts').dataset.count; }).observe(root.querySelector('#acts'), { attributeFilter: ['data-count'] });" }); await drawn(page);
+    const at = () => page.evaluate(() => (window as any).one('#under').getBoundingClientRect().top), was = await at(), two = page.getByRole('checkbox', { name: 'Tick 2' }), place = page.locator('#instead');
+    await expect(place).toBeHidden(); await two.focus(); await page.keyboard.press('Space'); await drawn(page); await expect(place).toBeVisible(); await expect(place.locator('[data-el="said"]')).toHaveText('1 ticked'); await expect(page.locator('input[type="search"]')).toBeHidden(); expect(await at()).toBe(was); await expect(two).toBeFocused();
+    await told(page); await place.getByRole('button', { name: 'Void' }).click(); expect((await told(page)).filter(e => e.act).map(e => [e.of, e.act])).toEqual([['acts', 'void'], ['pick', 'void']]); await expect(count(page)).toHaveText('12 of 500 invoices');
+    await place.getByRole('button', { name: 'Take all ticks away' }).focus(); await page.keyboard.press('Enter'); await drawn(page); await expect(two).not.toBeChecked(); await expect(place).toBeHidden(); await expect(page.locator('input[type="search"]')).toBeVisible(); expect(await at()).toBe(was); await expect(two, 'pick-rows gives it back to its row').toBeFocused();
+  }
 });
 test('the layout: beside each other or one under the other, the first filter moves nothing, no part of it stands out, and from right to left it is turned round', async ({ page }) => {
   for (const dir of ['', 'rtl']) {
@@ -89,6 +101,11 @@ test('the app takes a filter away itself, later, or draws all of them again: the
   // a person who let go is not called back, and an app that gives the focus elsewhere keeps it
   await go(`one('ul').innerHTML = '${tag('a')}';`); await page.locator('[data-value="a"] button').focus(); await page.evaluate(() => (document.activeElement as HTMLElement).blur()); await drawn(page); await go("one('ul').replaceChildren();"); expect(await has(page)).toBe('');
   await go(`one('ul').innerHTML = '${tag('a')}';`); await page.locator('[data-value="a"] button').focus(); await go("one('ul').replaceChildren(); one('#after').focus();"); expect(await has(page)).toBe('after');
+});
+test('in a shadow root: the app takes the last filter away and gives the focus to a place outside: it stays there; with no count the empty set has it', async ({ page }) => {
+  await open(page, bar(), { css: CSS, shadow: true }); await run(page, `one('ul').innerHTML = '${tag('a')}';`); await page.locator('[data-value="a"] button').focus();
+  await page.evaluate(() => { const out = document.createElement('button'); out.id = 'out'; document.body.append(out); (window as any).one('ul').replaceChildren(); out.focus(); }); await drawn(page); expect(await page.evaluate(() => document.activeElement!.id)).toBe('out');
+  await run(page, `one('[data-el="count"]').remove(); one('ul').innerHTML = '${tag('a')}';`); await page.locator('[data-value="a"] button').focus(); await run(page, "one('ul').replaceChildren();"); expect(await has(page)).toBe('tags');
 });
 test('data-controlled: the library writes nothing, and the app hears all of it', async ({ page }) => {
   await open(page, bar().replace('data-el="table-bar"', 'data-el="table-bar" data-controlled'), { css: CSS }); await expect(count(page)).not.toHaveAttribute('role'); await all(page).click(); await drawn(page);

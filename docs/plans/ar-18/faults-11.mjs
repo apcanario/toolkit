@@ -26,7 +26,7 @@ export const FAULTS = [
   { name: "the focus stays under the actions", file: "table-bar.js", from: "isSeen(at)))", to: "true))", test: "take the place" },
   { name: "the focus goes past the actions", file: "table-bar.js", from: "take(instead && !instead.hidden && own(el, 'upper')?.contains(at) ? instead : count ?? tags);", to: "take(count ?? tags);", test: "take the place" },
   { name: "the count of the actions is taken for that of the bar", file: "table-bar.js", from: "closest('[data-part], [data-el=\"instead\"]') === el", to: "closest('[data-part]') === el", test: "take the place" },
-  { name: "with no count the focus is lost", file: "table-bar.js", from: "count ?? tags", to: "count", test: "no tools" },
+  { name: "with no count the focus is lost", file: "table-bar.js", from: "instead : count ?? tags", to: "instead : count", test: "no tools" },
   { name: "the tools are seen under the actions", file: "table-bar.css", from: "{ visibility: hidden; }", to: "{ }", test: "take the place" },
   { name: "the actions stand in a line of their own", file: "table-bar.css", from: ":where([data-part=\"table-bar\"]) :where([data-el=\"upper\"] > *) { grid-area: 1 / 1; min-width: 0; }", to: "", test: "take the place" },
   { name: "on a phone the actions have the first line only", file: "table-bar.css", from: "grid-row: 1 / span 2; }", to: "grid-row: 1; }", test: "take the place" },
@@ -48,7 +48,8 @@ export const FAULTS = [
   { name: "a filter that the app takes out loses the focus", file: "table-bar.js", from: "!held.tag.isConnected && nowhere(root)", to: "false", test: "takes a filter away itself" },
   { name: "drawn again: the place and not the filter", file: "table-bar.js", from: "left.find(tag => valueOf(tag) === value) ??", to: "", test: "takes a filter away itself" },
   { name: "a person who let go is called back", file: "table-bar.js", from: "if (held?.tag.isConnected && nowhere(root)) held = null;", to: "", test: "takes a filter away itself" },
-  { name: "the focus is taken from the app", file: "table-bar.js", from: "!held.tag.isConnected && nowhere(root)", to: "!held.tag.isConnected", test: "takes a filter away itself" },
+  { name: "the focus is taken from the app", file: "table-bar.js", from: "!held.tag.isConnected && nowhere(root)", to: "!held.tag.isConnected", test: "in a shadow root: the app" },
+  { name: "the app takes the last filter, and with no count the focus is lost", file: "table-bar.js", from: "take(count ?? tags)", to: "take(count)", test: "in a shadow root: the app" },
   { name: "the value of a wide fact stands beside the others", file: "record-facts.css", from: "{ grid-column: 2 / -1; }", to: "{ grid-column: 3 / -1; }", test: "at the side" },
 ];
 
