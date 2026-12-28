@@ -1,0 +1,6 @@
+/* The layout of a mark on what a machine made, one for all looks: the mark stands under it, or in the line of a value. No colour: a look gives it. The place of the box: hang.css. :where() has no weight, so one class of a look wins. */
+:where([data-part="machine-mark"]) { display: inline-block; vertical-align: middle; }
+:where([data-el="made"]:has([data-part="machine-mark"]:not([hidden]))) { position: relative; min-width: 0; overflow-wrap: anywhere; }
+:where([data-el="line"]:has(> [data-part="machine-mark"])) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
+:where([data-part="machine-mark"] [data-el="fact"]) { display: grid; grid-template-columns: 7em minmax(0, 1fr); }
+:where([data-part="machine-mark"] [data-el="value"]) { min-width: 0; margin: 0; overflow-wrap: anywhere; }

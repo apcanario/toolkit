@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/machine-mark.css">
+<style>button { min-width: 44px; min-height: 44px; font: inherit; } [popover] { width: 260px; padding: 12px; }</style>
+
+<p data-el="words">Flour costs 12 percent more than last year.</p>
+<div data-part="machine-mark" data-el="machine-mark">
+<button type="button" data-el="opener" popovertarget="empty-mark">Clever</button>
+<div data-el="box" id="empty-mark" popover>
+<p data-el="text">Made with a clever machine.</p>
+</div>
+</div>
+
+<script type="module">
+import './lib/machine-mark.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

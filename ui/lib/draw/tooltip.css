@@ -1,0 +1,6 @@
+/* The default drawing of a tooltip: the words stand on the full tone, so nobody takes them for a box to press. */
+[data-part="tooltip"] { box-sizing: border-box; border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); opacity: 0; transition: opacity var(--a-fade) var(--a-ease), display var(--a-fade) allow-discrete, overlay var(--a-fade) allow-discrete; max-width: min(260px, var(--hang-wide, 100vw)); padding: calc((6 - 2 * var(--a-dense)) * var(--a-unit)) calc((10 - 2 * var(--a-dense)) * var(--a-unit)); }
+[data-part="tooltip"]:popover-open { opacity: 1; } @starting-style { [data-part="tooltip"]:popover-open { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-part="tooltip"] { transition: none; } }
+[data-part="tooltip"] { border: 0; border-radius: min(var(--a-corner), 12px); background: var(--a-full); color: var(--a-on-full); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+@media (forced-colors: active) { [data-part="tooltip"] { border: 1px solid; } }

@@ -1,8 +1,13 @@
-<div class="tile d-seek"><div data-el="right-click">
-  <ul data-el="things" class="d-things">
-    <li data-el="thing" class="d-thing"><span data-el="name" class="d-called"></span><button data-el="opener" class="d-dots"></button></li>
-    <li data-el="thing" class="d-thing"><span data-el="name" class="d-called"></span><button data-el="opener" class="d-dots"></button></li>
-    <li data-el="thing" class="d-thing"><span data-el="name" class="d-called"></span><button data-el="opener" class="d-dots"></button></li>
-  </ul>
-  <div data-el="menu" class="d-box d-menu"><button data-el="item" class="d-item"></button><button data-el="item" class="d-item"></button><hr data-el="line" class="d-line"><button data-el="item" class="d-item"></button></div>
-</div></div>
+<div data-part="right-click" data-el="right-click">
+<ul data-el="things" aria-label="Files">
+<li data-el="thing"><span data-el="name">Letter to the bank</span><button type="button" data-el="opener" value="letter" popovertarget="file-actions" aria-label="Actions for Letter to the bank"></button></li>
+<li data-el="thing"><span data-el="name">Plan of the garden</span><button type="button" data-el="opener" value="plan" popovertarget="file-actions" aria-label="Actions for Plan of the garden"></button></li>
+<li data-el="thing"><span data-el="name">Rent for March</span><button type="button" data-el="opener" value="rent" popovertarget="file-actions" aria-label="Actions for Rent for March"></button></li>
+</ul>
+<div data-part="menu" data-el="menu" id="file-actions" popover>
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="copy">Make a copy</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="bin">Put in the bin</button>
+</div>
+</div>

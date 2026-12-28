@@ -1,0 +1,9 @@
+/* The default drawing of a group of buttons: one block with the outer corners alone, as wide as a phone, so its edges stand under those of a field. */
+[data-part="button-group"] { min-width: min(100%, 400px); border-radius: var(--a-corner-group); box-shadow: var(--a-raise); }
+[data-part="button-group"] > [data-el="button"] { padding-inline: calc((14 - 4 * var(--a-dense)) * var(--a-unit)); border-radius: 0; box-shadow: none; line-height: 1.2; }
+[data-part="button-group"] > [data-el="button"] + [data-el="button"] { margin-inline-start: calc(-1 * var(--a-control-line)); }
+[data-part="button-group"] > [data-el="button"]:first-child { border-start-start-radius: var(--a-corner-group); border-end-start-radius: var(--a-corner-group); } [data-part="button-group"] > [data-el="button"]:last-child { border-start-end-radius: var(--a-corner-group); border-end-end-radius: var(--a-corner-group); }
+[data-part="button-group"]:is([data-under], [data-upright]) > [data-el="button"] { justify-content: flex-start; padding-block: calc((8 - 4 * var(--a-dense)) * var(--a-unit)); border-radius: 0; text-align: start; white-space: normal; }
+[data-part="button-group"]:is([data-under], [data-upright]) > [data-el="button"] + [data-el="button"] { margin: calc(-1 * var(--a-control-line)) 0 0; }
+[data-part="button-group"]:is([data-under], [data-upright]) > [data-el="button"]:first-child { border-start-start-radius: var(--a-corner-group); border-start-end-radius: var(--a-corner-group); } [data-part="button-group"]:is([data-under], [data-upright]) > [data-el="button"]:last-child { border-end-start-radius: var(--a-corner-group); border-end-end-radius: var(--a-corner-group); }
+[data-part="button-group"] > [data-el="button"]:focus-visible { z-index: 1; position: relative; outline-offset: 2px; } [data-part="button-group"] > [data-el="button"][aria-busy="true"] { z-index: 1; position: relative; }

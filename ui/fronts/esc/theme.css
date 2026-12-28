@@ -2,13 +2,18 @@
    New here, for the app has neither: an opaque ground (--a-over), and a quiet ink that is a colour (the app uses opacity). */
 :root {
   --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), linear-gradient(var(--b1), var(--b2));
-  --a-ink: var(--fg); --a-quiet: color-mix(in srgb, var(--fg) 88%, var(--b1)); --a-line: var(--line-sunk); --a-edge: var(--line); --a-control: var(--surface-calm);
+  --a-ink: var(--fg); --a-quiet: color-mix(in srgb, var(--fg) 88%, var(--b1)); --a-line: var(--line-sunk); --a-edge: var(--line); --a-control: var(--surface-calm); --a-soft: color-mix(in srgb, var(--fg) 5%, transparent);
   --a-accent: var(--lit); --a-on-accent: var(--on-lit); --a-full: var(--lit); --a-on-full: var(--on-lit); --a-picked: var(--chip-on-bg); --a-on-picked: var(--accent); --a-mark: var(--accent); --a-focus: var(--focus); --a-bad: var(--alert);
   --a-font: var(--font); --a-font-head: var(--font-display); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(28px - 5px * var(--a-dense)); --a-size-number: calc(44px - 12px * var(--a-dense)); --a-weight-control: var(--control-weight); --a-weight-head: var(--display-weight); --a-weight-number: var(--display-weight);
-  --a-inset: 14px; --a-corner: var(--radius-pill); --a-raise: var(--shadow); --a-off: var(--disabled-opacity); --a-fast: var(--time-release);
+  --a-inset: 14px; --a-corner: var(--radius-pill); --a-corner-box: var(--more-radius); --a-corner-field: var(--radius); --a-field: var(--surface-sunk); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense)); --a-raise: var(--shadow); --a-raise-over: var(--shadow); --a-off: var(--disabled-opacity); --a-fast: var(--time-release);
 }
 [data-part="button"]:is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
 /* the frame of the focus stays clear of the last line */
 [data-part="cut-words"] { line-height: 1.5; }
 /* AR-18.35: the full button has the tone of the ink, so a hand on it gives it a line of its light words, and no shade */
 @media (hover: hover) { [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"], :active) { --tint: none; box-shadow: inset 0 0 0 2px var(--on-lit); } }
+/* what lies over the page is the glass of the app's sheet */
+[data-part="menu"], [data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="dialog"], [data-part="side-panel"], [data-part="several-notes"] > [data-el="box"] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
+[data-part="several-notes"] :is([data-el="action"], [data-el="rest"]) { font-weight: var(--control-weight); }
+/* three words beside each other also in a narrow box: with 15 px the row is a little too wide for 312 px, and the script puts them under each other after the page is there */
+[data-part="button-group"] { --a-size-control: 14px; }

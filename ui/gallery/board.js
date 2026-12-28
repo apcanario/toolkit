@@ -55,6 +55,8 @@ import './table-in-levels.js';
 import './filter-rules.js';
 import './comments.js';
 import './large-picture.js';
+import './machine-mark.js';
+import './old-notes.js';
 import './two-panes.js';
 import './small-question.js';
 import './open-rows.js';
@@ -388,7 +390,8 @@ async function warm(list) {
   for (const name of list) {
     away.dataset.mode = modeOf(name);
     root.adoptedStyleSheets = [...sheets(name, whole), CUT];
-    for (const one of copies) if (draws(name, one.part)) dress(one, name);
+    // a part that this look does not draw is not there: it would stand with no CSS, and the browser counts each thing that moves, also one that nobody sees
+    for (const one of copies) { const has = draws(name, one.part); one.cell.toggleAttribute('data-board-waits', !has); if (has) dress(one, name); }
     await drawn();
     await drawn();
   }
