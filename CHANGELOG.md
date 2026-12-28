@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AM-7: armory 0.5.0 (the library; no version of the toolkit)
-AM-7 · 2026-12-28 · 22:27 to @@
+AM-7 · 2026-12-28 · 22:27 to 23:01 UTC · 34 min (18 min of them a wait for the checks of the source commit)
 - **The version:** `ui/product/VERSION` is 0.5.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.5.0]`. Eight new components, the site in one grid with its search in the bar, and three repairs. The text for the release: `docs/plans/ds-5/release-0.5.0.md`.
 - **The source is commit 3c6c6203eb1b8f294484b96d4009a5f4d1ba2206, and not `main`:** the base (AR-21) is on `main` for eight components only, and does not go out in halves.
 - **One thing breaks since 0.4.0:** an app that writes progress into the title or the text of `message-to-close` or `app-message` while the button works. The button is free at once now, and a second press calls the app again. The review found it; the changelog of the library says what to do.
