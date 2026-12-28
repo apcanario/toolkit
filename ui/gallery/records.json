@@ -1,7 +1,7 @@
 {
  "looks": 15,
- "shown": 112,
- "parts": 85,
+ "shown": 114,
+ "parts": 87,
  "libraries": 1,
  "library": {
   "lines": 548,
@@ -9,7 +9,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 73.7,
+   "kB": 74.0,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -37,7 +37,7 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 79.6,
+   "kB": 79.9,
    "fonts_kB": 36.9
   },
   "portfolio": {
@@ -45,7 +45,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 293.0,
+   "kB": 293.9,
    "fonts_kB": 60.1
   },
   "minimal": {

@@ -4,3 +4,4 @@
 [data-place="tag"] { place-content: center; gap: 12px; padding: 12px; }
 [data-place="person"], [data-place="cut-words"] { align-content: start; justify-items: start; gap: calc(16px - 6px * var(--a-dense)); }
 [data-place="cut-words"] > [data-part] { width: 100%; }
+[data-place="comments"], [data-place="large-picture"] { align-content: start; }

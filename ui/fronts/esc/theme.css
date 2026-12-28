@@ -10,3 +10,5 @@
 [data-part="button"]:is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
 /* the frame of the focus stays clear of the last line */
 [data-part="cut-words"] { line-height: 1.5; }
+/* AR-18.35: the full button has the tone of the ink, so a hand on it gives it a line of its light words, and no shade */
+@media (hover: hover) { [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"], :active) { --tint: none; box-shadow: inset 0 0 0 2px var(--on-lit); } }

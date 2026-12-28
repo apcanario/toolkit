@@ -6,3 +6,5 @@
 }
 /* an empty place has the edge of a key that waits */
 [data-part="person"][data-nobody] > [data-el="face"], [data-el="group"]:has([data-part="person"]) [data-el="rest"] { border-color: var(--ink); }
+/* AR-18.35: the orange key under a hand gets a line and no tint, for with one its words are too weak */
+@media (hover: hover) { [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"], :active) { --tint: none; box-shadow: inset 0 0 0 2px var(--on); } }

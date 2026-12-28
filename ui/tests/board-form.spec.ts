@@ -56,6 +56,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-el="entire"][hidden], [data-el="every"][hidden]')) continue;
           // the button for a first rule comes when there is none, and a test that asks for no value has no field
           if (e.matches('[data-part="filter-rules"] [hidden]')) continue;
+          // what is said about a write that is on its way or failed, and a list with nothing in it
+          if (e.closest('[data-part="comments"] [hidden]')) continue;
           // the strip over the app shows one message at a time: the others wait
           if (e.closest('[data-part="app-message"] [data-el="message"][hidden]')) continue;
           // the button that closes the menu is there when it lies over the page

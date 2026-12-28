@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/large-picture.css">
+<style>[data-el="pictures"] { gap: 12px; } [data-el="view"] { border: 0; padding: 0; background: #fff; color: #111; } [data-el="head"], [data-el="foot"] { gap: 12px; padding: 12px 16px; } button { min-width: 44px; min-height: 44px; font: inherit; } button[data-sign]::before { content: var(--sign); } [data-sign="cross"] { --sign: "×"; } [data-sign="before"] { --sign: "←"; } [data-sign="after"] { --sign: "→"; } [data-sign="minus"] { --sign: "−"; } [data-sign="plus"] { --sign: "+"; } [data-sign="turn"] { --sign: "↻"; } [data-el="map"] { border: 1px solid; background: #fff; } [data-el="seen"] { border: 2px solid #c00; }</style>
+
+<div data-part="large-picture" data-el="large-picture" id="pictures">
+<ul data-el="pictures" role="list" aria-label="Pictures of this order"><li><a data-el="enlarge" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 4 3'%3E%3Cpath fill='%23b98a55' d='M0 0h4v3H0z'/%3E%3Cpath fill='%23fff' d='M1 .5h2v2H1z'/%3E%3C/svg%3E"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 4 3'%3E%3Cpath fill='%23b98a55' d='M0 0h4v3H0z'/%3E%3Cpath fill='%23fff' d='M1 .5h2v2H1z'/%3E%3C/svg%3E" alt="The label on the crate" width="48" height="36"></a></li></ul>
+<dialog data-part="sheet" data-el="view">
+<div data-el="head"><h2 data-el="heading">The tent on a field, closed</h2><p data-el="at" data-text="{n} of {all}">1 of 4</p><button type="button" data-el="close" data-sign="cross" aria-label="Close"></button></div>
+<div data-el="stage"><img data-el="picture" alt="" draggable="false"><p data-el="said" role="status"><span data-el="start" hidden>The picture is on its way</span><span data-el="failed" hidden>The large picture did not come. This is the small one</span></p><div data-el="map" aria-hidden="true" hidden><span data-el="seen"></span></div></div>
+<div data-el="foot"><div><button type="button" data-el="before" data-sign="before" aria-label="The one before"></button><button type="button" data-el="after" data-sign="after" aria-label="The next one"></button></div><div><button type="button" data-el="less" data-sign="minus" aria-label="Smaller"></button><span data-el="size" data-text="{n} %">100 %</span><button type="button" data-el="more" data-sign="plus" aria-label="Larger"></button></div><div><button type="button" data-el="turn" data-sign="turn" aria-label="Turn to the right"></button></div></div>
+<p data-el="told" role="status" data-picture="{name}, {n} of {all}" data-size="{n} per cent" data-turned="Turned by {n} degrees"></p>
+</dialog>
+</div>
+<script type="module">
+import './lib/large-picture.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

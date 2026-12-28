@@ -21,3 +21,11 @@
 [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { border-color: transparent transparent var(--red); }
 [data-part="cut-words"] > [data-el="all"]:focus-visible { outline-offset: 2px; }
 [data-place], [data-part] { -webkit-font-smoothing: antialiased; }
+/* AR-18.35. Comments: a field is a line at its foot, as in the rules of a filter */
+[data-part="comments"] [data-el="field"] { border-color: transparent transparent var(--fg); background: transparent; }
+@media (hover: hover) { [data-part="comments"] [data-el="field"]:hover { box-shadow: 0 1px 0 var(--fg); } }
+[data-part="comments"] [data-el="field"]:focus-visible { border-color: transparent transparent var(--red); }
+/* its buttons are words here: a hand makes the line under them thick, and only a press fills them */
+@media (hover: hover) { [data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"], :active) { --fill: transparent; --on-fill: var(--fg); } }
+/* and the large picture: thin words over one line, and the frame of what one sees is the red of the point */
+[data-part="large-picture"] [data-el="seen"] { background: transparent; }

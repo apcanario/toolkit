@@ -274,6 +274,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
+- **comments**: What people said about one thing, with the answers under it, and a field to say something.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
@@ -301,6 +302,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **history**: What happened to one thing, in the order of time: who did what, and when.
 - **huge-table**: A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.
 - **large-number**: One number that matters, large, with its name and how it changed.
+- **large-picture**: A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
