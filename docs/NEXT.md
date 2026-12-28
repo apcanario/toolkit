@@ -1,5 +1,15 @@
 # Next
 
+**Edit in place, and upload (2026-12-28, step AR-18.19):** the parts `edit-in-place` and `upload`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.19. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-19.jpg` and `desktop-19.jpg`, and the merge.
+- **For the row "Cells to edit":** `edit-in-place` has the way in, Escape, the write that takes time and its bad end. Missing for a table: a layout with no label over the value, and the way from cell to cell. It was not tried in a cell.
+- Backlog: a small picture of a file that is a picture. The library makes no node, so the row needs an empty `img` in the markup.
+- Backlog: a file that failed and is picked again could take its old row.
+- Backlog: a folder that is dropped is refused; its files could be taken.
+- Backlog: a form that holds back while a file is on its way. The app does it today.
+- Backlog: a date or a select in `edit-in-place`. Each closes its own box with Escape, and that was not tried.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
 - **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.

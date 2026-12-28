@@ -1,6 +1,6 @@
 {
   "part": "edit-in-place",
-  "is": "A value that stands in the page as words: a press makes a field of it, and Escape gives the old value back.",
+  "is": "A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.",
   "use_when": [
     {
       "say": "a person reads a record most of the time, and changes one value of it now and then",
@@ -72,7 +72,7 @@
   ],
   "access": [
     "the words are a native button, read with the label, the value and what a press does",
-    "the focus goes into the field, and back to the words after it: also after Escape",
+    "the focus goes into the field, and back to the words after it: also when the old value comes back",
     "on its way and saved are said by a live region. The field is read only for that time and not off, so the focus stays",
     "an error is that of `field`: said as it comes, and tied to the input"
   ],
@@ -95,7 +95,7 @@
   ],
   "status": {
     "state": "trial",
-    "since": "SHA",
+    "since": "b9924ba7",
     "reviewed": null
   }
 }

@@ -41,7 +41,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await words(page).click(); await input(page).fill('South Mill'); await cancel(page).click(); await says(page, 'North Mill'); expect((await heard(page)).filter(e => 'value' in e)).toEqual([]);
   });
   test('Escape is for the field, and not for the dialog or the box round it', async ({ page }) => {
-    await open(page, `<dialog id="d">${PART}</dialog><button popovertarget="b" id="opener">Box</button><div data-part="popover" id="b" popover aria-label="Box"></div>`, { shadow, app: 'root.getElementById("d").showModal();' });
+    await open(page, `<dialog id="d">${PART}</dialog><button popovertarget="b" id="opener">Box</button><div data-part="popover" id="b" popover aria-label="Box"></div>`, { shadow, app: 'await import("./popover.js"); root.getElementById("d").showModal();' });
     await words(page).click(); await input(page).fill('South Mill'); await page.keyboard.press('Escape'); await says(page, 'North Mill'); await expect(page.locator('#d')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('#d')).toBeHidden();
     // in a box that hangs
     await page.evaluate(() => { const { root } = window as any; root.getElementById('b').append(root.querySelector('[data-part="edit-in-place"]')); }); await page.locator('#opener').click(); await words(page).click(); await input(page).fill('East Mill'); await told(page);
@@ -83,7 +83,7 @@ test('a textarea: Enter is a new line, Ctrl and Enter saves, and the caret begin
   await open(page, AREA); await words(page).click(); await page.keyboard.type(' and'); await page.keyboard.press('Enter'); await page.keyboard.type('Sons'); await expect(input(page)).toHaveValue('North Mill and\nSons'); await page.keyboard.press('Control+Enter'); await expect(input(page)).toBeHidden(); expect(await line(page, 'words').textContent()).toBe('North Mill and\nSons');
 });
 test('in a form Enter saves and sends nothing; a key that is held does not open and close it; words that an input method makes are not saved', async ({ page }) => {
-  await open(page, `<form id="f">${PAGE}</form>`, { app: 'window.sent = 0; root.addEventListener("submit", e => { e.preventDefault(); sent++; });' }); await words(page).focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await expect(input(page)).toBeFocused(); await page.keyboard.up('Enter');
+  await open(page, `<form id="f">${PAGE}</form>`, { app: 'window.sent = 0; root.addEventListener("submit", e => { e.preventDefault(); sent++; });' }); await words(page).focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await expect(input(page)).toBeFocused(); await page.keyboard.up('Enter'); expect(await heard(page)).toEqual([{ open: true }]);
   await input(page).fill('D'); await input(page).evaluate(e => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true }))); await input(page).evaluate(e => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true, composed: true }))); await expect(input(page)).toHaveValue('D');
   await page.keyboard.press('Enter'); await says(page, 'D'); expect(await page.evaluate(() => (window as any).sent)).toBe(0);
 });
@@ -115,6 +115,12 @@ test('the app draws the state: it opens, closes and writes, and the library move
 test('an app that draws the part again when it hears the value: the focus is on the new words', async ({ page }) => {
   await open(page, PAGE.replace('data-el="edit-in-place"', 'data-el="edit-in-place" id="part"'), { app: 'root.addEventListener("partchange", ({ detail: d }) => { if (!("value" in d)) return; const old = one("#part"), next = old.cloneNode(true); next.querySelector("[data-el=edit]").hidden = true; next.querySelector("[data-el=show]").hidden = false; next.querySelector("#company").value = d.value; old.replaceWith(next); });' });
   await words(page).click(); await input(page).fill('New'); await page.keyboard.press('Enter'); await says(page, 'New'); await expect(words(page)).toBeFocused();
+});
+test('the field takes the room that its two buttons leave, in the row of the words, from right to left too', async ({ page }) => {
+  for (const dir of ['', 'rtl']) {
+    await open(page, PAGE, { dir, css: '#host { width: 280px } input { box-sizing: border-box; height: 44px } button { box-sizing: border-box; min-width: 44px; height: 44px; margin: 0; border: 0; padding: 0 }' }); const top = (await words(page).boundingBox())!; await words(page).click();
+    const [i, s, c] = await Promise.all([input(page), save(page), cancel(page)].map(async one => (await one.boundingBox())!)); expect([i.y, s.y, c.y, i.width + s.width + c.width]).toEqual([top.y, top.y, top.y, top.width]); expect(dir ? c.x < s.x && s.x < i.x : i.x < s.x && s.x < c.x).toBe(true);
+  }
 });
 test('axe finds nothing: at rest, open, wrong, on its way and failed', async ({ page }) => {
   await open(page, `<main>${PAGE}</main>`, { app: LATE }); const clean = async () => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => v.id)).toEqual([]);

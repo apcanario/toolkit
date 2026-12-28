@@ -64,7 +64,7 @@
   ],
   "access": [
     "the place is a native file input with the label and what one can do as its name: by key, by voice and by finger",
-    "a drop is never the only way: Enter opens the window of the device",
+    "a drop is never the only way: by key the window of the device opens",
     "each button of a row is read with the name of its file: \"Remove may.pdf\"",
     "a file that did not get in, one that arrived and one that failed are said with their name. The steps between are not said",
     "after a file is taken away the focus is on the next one"
@@ -89,7 +89,7 @@
   ],
   "status": {
     "state": "trial",
-    "since": "SHA",
+    "since": "b9924ba7",
     "reviewed": null
   }
 }
