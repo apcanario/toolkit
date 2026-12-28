@@ -107,6 +107,13 @@ test('opened again for the thing that is still being written: it says so, and no
 test('the app draws the row of the thing again and it is still there: the focus is on its new button', async ({ page }) => {
   await open(page, LIST, { app: APP(`const row = root.getElementById('row-a'); row.outerHTML = row.outerHTML;`) }); await page.locator('#a').click(); await act(page).click(); await drawnAfter(page, 50); expect(await at(page)).toBe('a');
 });
+test('the button is off, or drawn again, during the write: the focus stays in the box, also after a bad end; after a good one it is on the button, or on the next one that is not off', async ({ page }) => {
+  for (const [does, want] of [["one('#b').disabled = true", 'c'], ["one('#row-b').outerHTML += ''", 'b'], ["one('#list').innerHTML += ''", 'b']]) for (const later of [false, true]) {
+    await open(page, LIST, { app: SLOW + `window.busy = () => { ${does}; };` + (later ? '' : `root.addEventListener('partchange', e => { if (e.detail.yes) window.busy(); });`) }); await page.locator('#b').click(); await act(page).click(); await drawnAfter(page, 50); if (later) await page.evaluate(() => (window as any).busy()); await drawnAfter(page, 50);
+    expect(await at(page), does).toBe('act'); await page.evaluate(() => (window as any).yes(false)); await expect(sure(page)).toHaveAttribute('data-is', 'failed'); await drawnAfter(page, 50); expect(await at(page), does).toBe('act');
+    await act(page).click(); await page.evaluate(() => (window as any).yes()); await expect(sure(page)).toBeHidden(); await expect.poll(() => at(page), does).toBe(want);
+  }
+});
 test('axe finds nothing: open, on its way and after a bad end', async ({ page }) => {
   await open(page, `<main><h1>Page</h1>${LIST}</main>`, { app: APP(`d.until = new Promise((yes, no) => Object.assign(window, { yes, fail: no }));`), css: 'button { min-height: 28px }' });
   const clean = async (state: string) => expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id), state).toEqual([]);

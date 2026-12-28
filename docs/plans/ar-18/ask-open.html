@@ -1850,25 +1850,29 @@ function heirs(box, at, root) {
       ?? from(rows, j).filter(one => one.isConnected).flatMap(one => within(one, 'button, a[href], input')).find(can) ?? null;
   };
 }
-let minded = null; // {at, stop}: there is one focus, so there is one
+let minded = null; // {of, look, stop}: there is one focus, so there is one
 /** From a yes on: the app takes the thing away, at once, during its write or later, and the focus that is on its button or in the box goes to its heir. It ends when a person goes on. */
 function mind(box, at, heir, root) {
   minded?.stop();
   if (at?.nodeType !== 1) return;
-  const off = new AbortController(), { signal } = off, mine = minded = { at, stop() { off.abort(); eye.disconnect(); if (minded === mine) minded = null; } };
-  const look = () => {
+  const off = new AbortController(), { signal } = off, value = valueOf(at), same = one => value !== null && valueOf(one) === value, mine = minded = { of: value ?? at, look: () => look(true), stop() { off.abort(); eye.disconnect(); if (minded === mine) minded = null; } };
+  const look = last => { // last: the box closes now
     if (can(at)) return;
+    // the button is only off, or drawn again, while the box asks or says how it went: a person stays in the box, for the end is said there
+    if (!last && isOpen(box) && box.contains(root.activeElement) && (at.isConnected && isSeen(at) || [...openersOf(box, root), ...all(root, '[data-act] button')].some(one => same(one) && isSeen(one)))) return;
     mine.stop();
     // before the box closes, or it would give the focus to the first of its buttons
     if (nowhere(root) || root.activeElement === at || box.contains(root.activeElement)) heir()?.focus({ preventScroll: true });
   };
-  const eye = new MutationObserver(look);
+  const eye = new MutationObserver(() => look(false));
   eye.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
-  root.addEventListener('focusin', e => { if (e.target !== at && !box.contains(e.target)) mine.stop(); }, { signal });
+  root.addEventListener('focusin', e => { if (same(e.target)) at = e.target; else if (e.target !== at && !box.contains(e.target)) mine.stop(); }, { signal });
   // a person let go of it. When the thing goes the browser says the same, and the button is gone then
   root.addEventListener('focusout', e => { if (e.target === at && !e.relatedTarget) setTimeout(() => { if (can(at)) mine.stop(); }); }, { signal });
-  look();
+  look(false);
 }
+/** It is done: the focus goes on before the box closes, when its button is no longer the one. */
+const end = box => { minded?.look(); hide(box); };
 
 const writes = new WeakMap(); // box -> the things that are being written now, by their value: one is not done twice, also when the box was closed meanwhile
 const keyOf = box => { const { value, at } = about(box); return value ?? at; };
@@ -1878,16 +1882,16 @@ function draw(box, is) { for (const one of ['keep', 'act']) if (named(box, one))
 function answer(box, root) {
   const { value, at } = about(box), key = keyOf(box), heir = heirs(box, at, root), detail = { yes: true, value, at };
   if (!send(box, detail)) return;
+  if (detail.until) { if (!writes.has(box)) writes.set(box, new Set()); writes.get(box).add(key); }
   mind(box, at, heir, root);
-  if (!detail.until) return hide(box);
-  if (!writes.has(box)) writes.set(box, new Set());
-  writes.get(box).add(key); draw(box, 'work');
+  if (!detail.until) return end(box);
+  draw(box, 'work');
   const done = kept => {
     writes.get(box).delete(key);
     // it is closed, or asks about another thing: the focus is where the person took it
     if (!isOpen(box) || keyOf(box) !== key) return;
     draw(box, kept ? '' : 'failed');
-    if (kept) hide(box);
+    if (kept) end(box);
   };
   Promise.resolve(detail.until).then(kept => done(kept !== false), () => done(false));
 }
@@ -1910,7 +1914,7 @@ define(PART, {
       const box = e.target, on = e.newState === 'open';
       if (box.dataset?.part !== PART || on && isOpen(box)) return shared.beforetoggle(e, root);
       if (on) {
-        if (minded && minded.at !== usedBy(box)) minded.stop();
+        if (minded && minded.of !== keyOf(box)) minded.stop();
         if (!isControlled(box)) { anew(box); draw(box, isBusy(box) ? 'work' : ''); name(box); }
         // the browser gives the focus to it as it opens
         named(box, 'keep')?.setAttribute('autofocus', '');
@@ -1918,7 +1922,7 @@ define(PART, {
       shared.beforetoggle(e, root);
       if (on && e.defaultPrevented) named(box, 'keep')?.removeAttribute('autofocus');
     },
-    toggle(e, root) { shared.toggle(e, root); if (e.target.dataset?.part === PART) named(e.target, 'keep')?.removeAttribute('autofocus'); },
+    toggle(e, root) { shared.toggle(e, root); if (e.target.dataset?.part !== PART) return; named(e.target, 'keep')?.removeAttribute('autofocus'); if (e.newState === 'closed') minded?.look(); },
     // a key that is held since it opened the box answers nothing
     keydown(e) { if (e.repeat && e.key === 'Enter' && partOf(e, PART)) e.preventDefault(); },
     click(e, root) {
