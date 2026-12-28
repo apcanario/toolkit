@@ -39,7 +39,7 @@ export const FAULTS = [
   { name: "the same time again is a change", in: TIME, file: "time-field.js", from: "does = !same && send", to: "does = send", test: "by mouse and finger" },
   { name: "the app says no and it is taken", in: TIME, file: "time-field.js", from: "  if (!does) return;\n", to: "", test: "the app says no" },
   { name: "the part that was drawn again hears no change", in: TIME, file: "time-field.js", from: "input.isConnected ? input : id && root.getElementById(id)", to: "input", test: "draws the part again" },
-  { name: "a held Enter takes a time", in: TIME, file: "time-field.js", from: "if (e.repeat) e.preventDefault(); return;", to: "return;", test: "a key that is held" },
+  { name: "a held Enter takes a time", in: TIME, file: "time-field.js", from: "if (e.repeat) e.preventDefault(); else held", to: "held", test: "a key that is held" },
   { name: "09:00 is not found by 9", in: TIME, file: "time-field.js", from: ".replace(/^0/, '')", to: "", test: "digits find" },
   { name: "08:30 is not found by 08", in: TIME, file: "time-field.js", from: "state.zero ? one.textContent : ", to: "", test: "digits find" },
   { name: "09:00:00 is another time", in: TIME, file: "time-field.js", from: ".replace(/^(\\d\\d:\\d\\d):00(\\.0+)?$/, '$1')", to: "", test: "step, a night" },
@@ -48,7 +48,7 @@ export const FAULTS = [
   { name: "the time of the browser is of its zone", in: TIME, file: "time-field.js", from: ", timeZone: 'UTC'", to: ", timeZone: 'Asia/Tokyo'", test: "de-DE" },
   { name: "the browser opens its own beside it", in: TIME, file: "time-field.js", from: "        // the keys that open the clock of the browser open this one\n        e.preventDefault();\n", to: "", test: "in the input Space" },
   { name: "the focus goes to the button and not back to the input", in: TIME, file: "time-field.js", from: "came.set(el, e.target);", to: ";", test: "in the input Space" },
-  { name: "one comes in at the first time", in: TIME, file: "time-field.js", from: "  return same ?? (value", to: "  return (value", test: "all by key" },
+  { name: "one comes in at the first time", in: TIME, file: "time-field.js", from: "return same ?? earlier.find(option => ", to: "return earlier.find(option => false && ", test: "all by key" },
   { name: "one comes in at the first and not at the last before", in: TIME, file: "time-field.js", from: "value ? list.filter(option => at(option.value) < at(value)) : []", to: "[]", test: "what is typed" },
   { name: "what is typed does not show in the box", in: TIME, file: "time-field.js", from: "{ draw(el); if (!open.has(el))", to: "{ if (!open.has(el))", test: "what is typed" },
   { name: "new times take the focus away", in: TIME, file: "time-field.js", from: "if (state.on && now !== state.at && isOpen(box) && nowhere(root)) now?.focus();", to: "", test: "new times" },
@@ -68,6 +68,7 @@ export const FAULTS = [
   { name: "a new box, and the button opens nothing", in: TIME, file: "time-field.js", from: "if (!root.getElementById(button.getAttribute('popovertarget'))) set(", to: "give(", test: "drawn again or moved" },
   { name: "a fieldset goes off, and the box stays", in: TIME, file: "time-field.js", from: "all(set, MINE).forEach(shut)", to: "0", test: "a fieldset that goes off" },
   { name: "drawn again, and the focus is nowhere", in: TIME, file: "time-field.js", from: "  if (nowhere(root) && now())", to: "  if (false)", test: "draws the part again" },
+  { name: "moved, and the focus goes back to the way of before", in: TIME, file: "time-field.js", from: "open.delete(el); came.delete(el); }", to: "open.delete(el); }", test: "drawn again or moved" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

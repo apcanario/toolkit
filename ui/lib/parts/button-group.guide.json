@@ -79,6 +79,7 @@
   "limits": [
     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "before the script runs the buttons stand in one line, also where there is no room",
+    "when only a neighbour in the same line gets smaller, the group does not hear of the new room: call sync(group) after it",
     "it does not say aloud that something is on its way: put `waiting` or a line with role=\"status\" beside it",
     "no person has tested it with a screen reader"
   ],

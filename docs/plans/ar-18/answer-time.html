@@ -1426,7 +1426,7 @@ const $time_field = (() => {
 // Time field: a native time input in a `field`, and beside it a box with the times that the app offers. The value, min, max and step are the browser's own, so it goes with the form, and a time can be typed that is not in the box.
 // Here: the box. One press takes a time; one that the rule of the input does not allow is off. The place of the box is of hang.js, first letters are of letters.js, label, hint and error of field.js.
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/ . Home, End and the first letters are of it; that up and down go a row, and left and right one time, is of the calendar. The rule: parts/time-field.json.
-const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } = $core;
+const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync } = $core;
 const { outside } = $entry;
 const { hide, isOpen, listens, show } = $hang;
 const { find, isTyping } = $letters;
@@ -1516,7 +1516,7 @@ define(PART, {
     for (let set = el.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) watch(set);
     // drawn again or moved while it was open: the browser closes it and says nothing
     const last = open.get(el);
-    if (last && (last.box !== box || last.up && !isOpen(box))) open.delete(el);
+    if (last && (last.box !== box || last.up && !isOpen(box))) { open.delete(el); came.delete(el); }
     shut(el);
     // and not isOpen(): this can run between the word that it opens and the opening
     set(button, 'aria-expanded', open.has(el));
@@ -1540,7 +1540,10 @@ define(PART, {
       if (e.newState !== 'open') return void open.delete(el);
       if (isOpen(e.target)) return;
       const first = door(el);
-      open.set(el, { box: e.target, up: false, on: false, at: first, zero: false });
+      const state = { box: e.target, up: false, on: false, at: first, zero: false };
+      open.set(el, state);
+      // the browser opens it right after this. Is it closed by then, the part was moved in the same moment
+      setTimeout(() => { state.up = true; if (open.get(el) === state && !isOpen(state.box)) sync(el); });
       stopAt(el, first);
       // the browser gives the focus to it as it opens
       first.setAttribute('autofocus', '');
@@ -1550,7 +1553,6 @@ define(PART, {
       const el = partOfBox(e.target), input = el && came.get(el);
       if (!el) return;
       for (const option of all(el, `${OPTION}[autofocus]`)) option.removeAttribute('autofocus');
-      if (e.newState === 'open' && open.has(el)) open.get(el).up = true;
       if (e.newState === 'closed') { came.delete(el); if (input && root.activeElement === named(el, 'opener')) input.focus({ preventScroll: true }); }
       // with its place the box can be lower than its times
       else { const box = e.target; requestAnimationFrame(() => { const at = root.activeElement; if (at && box.contains(at)) at.scrollIntoView({ block: 'nearest' }); }); }

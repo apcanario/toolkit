@@ -102,10 +102,11 @@ test('Enter that is held after it took a time sends no form, and opens the box n
 });
 test('in a night one comes in at the last time before it', async ({ page }) => {
   await open(page, HTML, { css: CSS }); const night = (value: string, ...times: string[]) => part(page, `list.innerHTML = ${JSON.stringify(times)}.map(v => '<button type="button" data-el="option" value="' + v + '"></button>').join(''); input.min = '22:00'; input.max = '06:00'; input.value = '${value}'; sync(el)`), all = ['22:00', '23:00', '00:00', '01:00', '06:00'];
-  await night('23:30', ...all); await begin(page, '23:00'); await page.keyboard.press('Escape'); await night('00:30', ...all); await begin(page, '00:00');
+  await night('23:30', ...all); await begin(page, '23:00'); await page.keyboard.press('Escape'); await night('00:30', ...all); await begin(page, '00:00'); await page.keyboard.press('Escape'); await night('00:30', '22:00', '23:00', '06:00'); await begin(page, '23:00');
 });
 test('drawn again or moved while it is open: the button says that it is closed, and opens it', async ({ page }) => {
   await open(page, `${HTML}<div id="other"></div>`, { css: CSS }); await begin(page); await page.evaluate("one('#other').append(one('[data-part=\"field\"]'))"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await page.evaluate("sync(one('[data-part=\"time-field\"]'))"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await begin(page);
+  await page.keyboard.press('Escape'); await input(page).focus(); await page.keyboard.press('F4'); await expect(option(page, '09:30')).toBeFocused(); await page.evaluate("host.append(one('[data-part=\"field\"]'))"); await begin(page); await page.keyboard.press('Escape'); await expect(opener(page), 'the way back is that of now').toBeFocused(); await begin(page);
   await part(page, "const old = one('[data-el=\"box\"]'), now = old.cloneNode(true); now.removeAttribute('id'); old.replaceWith(now);"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await begin(page);
 });
 test('a fieldset that goes off closes it', async ({ page }) => {

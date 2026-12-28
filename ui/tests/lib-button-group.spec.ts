@@ -47,7 +47,7 @@ test('in a line with other things it goes under, and comes back when there is ro
   await expect.poll(() => lines(page)).toBe(3); await page.evaluate("one('#row').style.width = '600px'"); await expect.poll(() => lines(page)).toBe(1); await page.evaluate("one('#row').style.width = '320px'"); await expect.poll(() => lines(page)).toBe(3);
 });
 for (const place of ['align-self: flex-end', 'width: fit-content', 'display: inline-block']) test(`a place that is as wide as the group: it hears that there is room again, ${place}`, async ({ page }) => {
-  await open(page, `<div id="row" style="display: flex; flex-direction: column; width: 260px"><div style="${place}">${HTML}</div></div>`, { css: CSS }); await expect.poll(() => lines(page)).toBe(3); await page.evaluate("one('#row').style.width = '800px'"); await expect.poll(() => lines(page)).toBe(1);
+  await open(page, `<div id="row" style="display: flex; flex-direction: column; width: 260px"><div style="${place}">${HTML.replace(/<div [^>]*id="late".*<\/div>\n/, '')}</div></div>`, { css: CSS }); await expect.poll(() => lines(page)).toBe(3); await page.evaluate("one('#row').style.width = '800px'"); await expect.poll(() => lines(page)).toBe(1);
 });
 test('a button that is hidden counts for nothing', async ({ page }) => {
   await open(page, HTML, { css: CSS }); await run(page, 'no.hidden = true; sync(el)'); expect(await lines(page)).toBeLessThanOrEqual(2); expect(await run(page, 'return el.hasAttribute("data-under")')).toBe(false); await run(page, 'no.hidden = false; sync(el)'); expect(await lines(page)).toBe(1);
