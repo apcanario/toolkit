@@ -42,6 +42,13 @@ AR-18.15 · 2026-12-28 · 02:02 to 04:24 UTC · 1 h 6 min, and 1 h 16 min parked
 - **The front check** knows both parts. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/number-switch.html`. No version, no tag.
 
+## 2026-12-28 — TK-30: a test of a finger in the trail reader was red now and then (no version)
+TK-30 · 2026-12-28 · 01:36 to 06:08 UTC · 26 min, and 4 h 6 min parked
+- **The cause:** "a finger on the text" in `ui/tests/lib-trail.spec.ts` brought the text to its end by script. A script stops at a whole pixel, and the end of this text is 0.23 px further. Chromium then gives all of the next stroke to that rest, and the page does not move.
+- **Why only now and then:** mostly the text still rolled after the first stroke, and that carried it over the rest. When a slow machine sent the strokes late, nothing rolled.
+- **The test** comes to the end with a finger now, as a person does, and each stroke rests before the finger goes up, so nothing rolls by chance. It also asks that the stroke which comes to the end leaves the page where it is. No limit changed, and no part.
+- **A find in the part, not repaired:** after Back to a page that was left at its end, the first stroke is lost in the same way. It stands in `ui/product/BACKLOG.md`.
+
 ## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
 AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked
 - **`right-click`:** the menu that a button in a line opens comes at the mouse too: with the right button, with Shift+F10 or the key for a menu, and with a finger that holds. It is the same menu, and the app hears which thing it was for. Round a `work-table` it needs one word on each row. The browser keeps its own menu on a link, in a field, on marked words and with Shift.
