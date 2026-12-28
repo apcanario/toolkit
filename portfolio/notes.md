@@ -576,6 +576,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a fresh reviewer found that "Take all away" took the tags of another list in the bar too, that the focus was lost when the app took a filter away later, and that with the names at the side a long value stood under no column. A test found that the bar took the number of the ticked rows for its own. The documentation could not say how to take a part that has a layout and no code: this is the first one.
 - **Picture:** `docs/plans/ar-18/phone-11.jpg`, `docs/plans/ar-18/desktop-11.jpg`
 
+### AR-18.12: state
+- **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
+- **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
+- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike (fault and information) differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
+- **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
+
 ### AR-18.13: help button, and split button
 - **Changed:** `help-button`, a sign that opens a few words on a click; and `split-button`, a main action with the other ways behind an arrow. Drawn in rcl alone.
 - **Decision:** the focus stays at the sign of the help, as the disclosure of the W3C and Carbon have it. Lost: the focus goes into the box, so a screen reader reads it at once, but the second press then closes nothing. In rcl the sign stands at the end of the line of the field, where a select has its own. Lost: beside the label, where 44 px for a finger make that row higher than its neighbour.

@@ -57,6 +57,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees how far a longer job is | progress |
 | waits, and nobody knows how long | waiting |
 | comes to a place with nothing in it, and wants to know what to do | nothing-here |
+| sees how a thing stands: open, late, done | state |
 | looks for words in a list or a site | search |
 | reads that it worked, or that it failed, and it stays there | alert |
 | sees one thing, with a title and some words | card |
@@ -217,6 +218,8 @@ Ask the question. The first answer is the part at the left.
 | table-bar, act-on-many | Is something ticked? | act-on-many: what one can do with the ticked rows. It can stand in the place that the bar has for it | table-bar: it is for all rows |
 | nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
+| state, tag | Does it say how the thing stands? | state: a sign says good or bad with it | tag: it sorts the thing, or it can be taken away |
+| state, alert | Is one word enough? | state: in a row, or beside a name | alert: what happened, and what to do |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it

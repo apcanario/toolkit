@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -581,5 +581,49 @@ The page of HTML itself was not open from here, so a `div` round each `dt` and `
 cd ui && npx playwright test lib-table-bar               # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
 node docs/plans/ar-18/faults-11.mjs                      # 42 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.12: state
+
+To press: `state.html`, one file (`build-12.py`). Ten invented invoices and one record; "Mark as paid" in the menu of a row changes its state, and the line at the foot is what a screen reader hears. The address picks: `state.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: the word alone).
+
+| | |
+|---|---|
+| Before, after, and after with the colour taken out, at 390 px, and the six kinds, light and dark. `pictures-12.mjs` stops when a state is cut or has no sign | `phone-12.jpg` |
+| 1440 px, and dense at 1024 px | `desktop-12.jpg` |
+| The word alone and the new part at 1440 px | `before-after-12.jpg` |
+| One that was changed, and from right to left | `more-12.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page of the W3C | What it decided |
+|---|---|
+| [WCAG 2.2, 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Another thing that one sees stands beside the colour: here the word, and the form of the sign |
+| [WCAG 2.2, 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | A sign has 3:1, and no thin lines: the ring is 2 px |
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | A change that comes with no focus is told from a line with a role |
+
+What the table of AR-17 has from Carbon, Atlassian and React Spectrum (two of three signs at least, no focus, never colour alone) was taken from there and not read again.
+
+## Decided
+
+- **A word and a sign, with no ground and no line.** Lost: the filled label of Atlassian. In a table of 500 rows it is 500 coloured boxes, and it looks like a tag.
+- **Six kinds: none, `info`, `work`, `success`, `warning`, `fault`.** Four have the names that `alert` has, and the forms of its signs, so a person learns them once.
+- **The red is for a fault alone.** The other five have the full ink and differ in form.
+- **No role on the part.** The table of AR-17 has one for a state that changes. "Paid" alone does not say what is paid, so the line of the app says "Invoice 1042: paid".
+- **The sign is 16 px, also when dense.** The words are 14 px there, and a smaller sign loses its form.
+- **No code.** The sign is drawn from the attribute; the app writes no picture.
+- **A word is never broken into letters** in a narrow column: the column gets the width of the longest word.
+
+## Left out, with its reason
+
+- A state that one can press to change it: a menu of the row does that.
+- A sign with no word: nobody hears it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-state                   # how it is read
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
