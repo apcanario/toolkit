@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — AR-21: the plan of the base (no version)
+AR-21 · 2026-12-28 · 16:09 to 16:19 UTC · 10 min
+- **One markup for each component, in each theme:** the plan is `docs/plans/ar-21/README.md`. The four themes rcl, esc, portfolio and grv have the same tree of names in all 74 components that they share; only classes, ornaments and in five the order differ. The 63 that rcl draws alone need no class.
+- **A trial with three components** (button, work-table, dial) in those four themes, light and dark, at three widths: one HTML, 201 checks, 0 red. esc, portfolio and grv needed two or three rules of their own.
+- **A page made with armory 0.4.0** keeps each pixel with the base beside it, in the four themes; tried with button, dial, slider and tabs.
+- Nothing in `ui/` changed.
+
 ## 2026-12-28 — AR-18.33: commands, and a tour (no version)
 AR-18.33 · 2026-12-28 · 13:14 to 15:41 UTC · 147 min (of them 42 min waited for AR-18.31 and AR-18.32)
 - **`commands`:** Ctrl K opens one field from anywhere, on a Mac the command key with K. A few letters find each command and each page, and Enter runs the marked one. The list is closed and the focus is back, with the place in the text, before the command runs, so a command can open a dialog. A button does the same for a finger.

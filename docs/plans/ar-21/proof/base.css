@@ -1,0 +1,50 @@
+/* The default drawing of three components, made of names only. Trial of AR-21, not the library. A selector is written plain; make.mjs gives every rule of the base one weight and every rule of a theme one more.
+   A state changes a name (--fill), not a property: so a theme that gives another rest keeps the states. */
+[data-part] { --fill: transparent; --on-fill: var(--a-ink); }
+[data-part="button"], [data-part="work-table"] button { box-sizing: border-box; margin: 0; border: 0; background: var(--fill); color: var(--on-fill); font: var(--a-weight-strong) var(--a-size) / 1.2 var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast), color var(--a-fast); }
+[data-part="button"] { display: inline-flex; align-items: center; justify-content: center; gap: calc(2 * var(--a-step)); min-width: var(--a-hit); min-height: var(--a-hit); padding: var(--a-step) calc(4 * var(--a-step)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner); box-shadow: var(--a-raise); --fill: var(--a-control); }
+[data-part="button"][data-kind="main"] { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-accent); }
+[data-part="button"][aria-pressed="true"] { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
+[data-part="button"]:hover:not(:disabled, [aria-disabled="true"]) { text-decoration: underline 1px; text-underline-offset: .3em; }
+[data-part="button"]:active:not(:disabled, [aria-disabled="true"]) { --fill: var(--a-ink); --on-fill: var(--a-over); }
+[data-part="button"]:is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
+[data-part="button"][data-sign]::before { content: ""; width: 1.1em; height: 1.1em; background: currentColor; mask: var(--sign) 50% / contain no-repeat; }
+[data-sign="play"] { --sign: var(--a-sign-play); }
+[data-sign="play"][aria-pressed="true"] { --sign: var(--a-sign-pause); }
+:is([data-part="button"], [data-part="work-table"] button, [data-part="table"]):focus-visible, [data-part="dial"]:has(:focus-visible) > [data-el="surface"] { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+
+[data-part="work-table"] { color: var(--a-ink); font: var(--a-weight) var(--a-size) / 1.3 var(--a-font); --row: var(--a-over); }
+[data-part="work-table"] table { border-collapse: separate; border-spacing: 0; }
+[data-part="work-table"] [data-part="table"] { background: var(--a-over); border: var(--a-hair) solid var(--a-line); border-radius: var(--a-corner-box); }
+[data-part="work-table"] caption { padding: calc(3 * var(--a-step)); font: var(--a-weight-head) var(--a-size-head) / 1.2 var(--a-font-head); text-align: start; }
+[data-part="work-table"] :is(th, td) { height: var(--a-hit); padding: 0 calc(3 * var(--a-step)); border-block-end: var(--a-hair) solid var(--a-line); background: var(--row); font-weight: inherit; text-align: start; white-space: nowrap; }
+[data-part="work-table"] thead :is(th, td) { color: var(--a-quiet); font: var(--a-weight-strong) var(--a-size-small) / 1.2 var(--a-font-data); }
+[data-part="work-table"] [data-number] { text-align: end; font-variant-numeric: tabular-nums; }
+[data-part="work-table"] tbody tr:last-child > * { border-block-end: 0; }
+[data-part="work-table"] tbody tr:is(:hover, :has([aria-expanded="true"])) { --row: linear-gradient(var(--a-soft) 0 0), var(--a-over); }
+[data-part="work-table"] thead th:has(> button) { padding: 0; }
+[data-part="work-table"] button { min-width: var(--a-hit); min-height: var(--a-hit); border-radius: var(--a-corner); --on-fill: inherit; }
+[data-part="work-table"] thead button { display: flex; align-items: center; gap: 6px; width: 100%; padding: 0 calc(3 * var(--a-step)); font: inherit; }
+[data-part="work-table"] thead [data-number] button { flex-direction: row-reverse; }
+[data-part="work-table"] thead button::after { content: ""; width: .8em; height: .8em; background: currentColor; mask: var(--a-sign-sort) 50% / contain no-repeat; opacity: .6; }
+[data-part="work-table"] thead [aria-sort] button { --on-fill: var(--a-ink); }
+[data-part="work-table"] thead [aria-sort] button::after { mask-image: var(--a-sign-down); opacity: 1; }
+[data-part="work-table"] thead [aria-sort="ascending"] button::after { rotate: 180deg; }
+[data-part="work-table"] [data-act] { padding: 0; }
+[data-part="work-table"] [data-act] button { display: grid; place-items: center; width: var(--a-hit); }
+[data-part="work-table"] [data-act] button::before { content: ""; width: 18px; height: 18px; background: currentColor; mask: var(--a-sign-more) 50% / contain no-repeat; }
+[data-part="work-table"] button:hover { --fill: var(--a-soft); }
+[data-part="work-table"] button:is(:active, [aria-expanded="true"]) { --fill: var(--a-ink); --on-fill: var(--a-over); }
+[data-part="work-table"] [data-el="foot"] { min-height: var(--a-hit); gap: calc(2 * var(--a-step)); }
+[data-part="work-table"] [data-el="foot"] button { padding: 0 calc(3 * var(--a-step)); --on-fill: var(--a-ink); margin-inline-start: auto; }
+[data-part="work-table"] [data-el="whole"][aria-pressed="true"] { text-decoration: underline 2px; text-underline-offset: .35em; }
+[data-part="menu"] { box-sizing: border-box; margin: 0; padding: var(--a-step); min-width: 176px; border: var(--a-hair) solid var(--a-edge); border-radius: var(--a-corner-box); background: var(--a-over); color: var(--a-ink); box-shadow: var(--a-raise-over); }
+[data-part="menu"] [data-el="item"] { display: flex; align-items: center; width: 100%; padding: var(--a-step) calc(3 * var(--a-step)); text-align: start; --on-fill: var(--a-ink); }
+[data-part="menu"] [data-el="line"] { height: 1px; margin: var(--a-step) 0; border: 0; background: var(--a-line); }
+
+[data-part="dial"] { color: var(--a-ink); font: var(--a-weight) var(--a-size) / 1 var(--a-font); }
+[data-part="dial"] > [data-el="label"] { color: var(--a-quiet); font: var(--a-weight) var(--a-size-small) / 16px var(--a-font-data); }
+[data-part="dial"] > [data-el="value"] { font: var(--a-weight-strong) var(--a-size-head) / 24px var(--a-font-data); }
+[data-part="dial"] > [data-el="surface"]::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 225deg, var(--a-accent) calc(270deg * var(--at, 0)), var(--a-line) 0 270deg, transparent 0); mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
+[data-part="dial"] > [data-el="surface"]::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: var(--a-control-line) solid var(--a-edge); background: linear-gradient(var(--a-accent) 0 0) 50% 6px / 4px 24% no-repeat, var(--a-control); box-shadow: var(--a-raise); rotate: var(--angle); }
+[data-part="dial"][data-down] > [data-el="surface"]::after { border-color: var(--a-accent); }
