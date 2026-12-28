@@ -305,6 +305,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **side-panel**: More about one thing at the side, while the page beside it stays in use.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
+- **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table-bar**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
 - **table**: Facts about some things in columns, so that a person can compare them.

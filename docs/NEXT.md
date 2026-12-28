@@ -8,6 +8,13 @@
 - Backlog, older than this step: a new app with `look=esc` is red on its first page. The rule `clipped` finds the words of the button, the slider and the disclosure outside their tile (`/`, light and dark). The same on `main` without this step.
 - Not seen: a real phone, the page inside an Android app.
 
+**State (2026-12-28, step AR-18.12):** the part `state`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.12. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-12.jpg` and `desktop-12.jpg` (the others stand beside them), and the merge.
+- **The example page of slice 12** takes `state` in the column "State" of `work-table` and beside the title of a record. The pages of the older steps still have the word alone.
+- **A column of states that sorts** needs `data-value` on its cells: the order is of the app.
+- Open: a print with no grounds shows the words and no signs.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A bar over a table, and the facts of a record (2026-12-27, step AR-18.11):** the parts `table-bar` and `record-facts`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.11. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-11.jpg` and `desktop-11.jpg`, and the merge, after AR-18.7 and AR-18.10.
 - **The ticked rows in the bar:** `act-on-many` can stand in `instead` of `table-bar`, with both in `pick-rows`. The app takes `hidden` away when its number is above 0. Tested with both parts, and nothing moves. As AR-18.10 has it, the line stands under the table and is always there: both ways are right.
@@ -340,8 +347,6 @@
 - Tube: its names have no ground, so beside a chosen point about 4 of them have room, and 9 in the other looks. A ground in `ui/concepts/tube/instruments/sphere.css` (`.sp-names > *`) gives them back; Pedro approved the look, so ask him first. The thin lines of the globe still go under the words.
 - The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
 - In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
-
-
 
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).

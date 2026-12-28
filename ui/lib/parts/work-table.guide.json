@@ -92,7 +92,8 @@
     "pagination",
     "menu",
     "table-bar",
-    "record-facts"
+    "record-facts",
+    "state"
   ],
   "status": {
     "state": "trial",

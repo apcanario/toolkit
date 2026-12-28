@@ -48,6 +48,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | act-on-many | one line: how many are ticked, said aloud, and the tools for all of them (`act-on-many.css`: its layout) | `hidden`, `data-bare`, `data-count` (by `pick-rows`) |
 | table-bar | the search, the tools, how many there are and the filters that are on, in one bar: one word to the app when all filters go, and the focus of what went; a place for the actions of the ticked rows, which moves nothing (`table-bar.css`: its layout) | `hidden` on the button for all filters and on the place |
 | record-facts | no code: the facts of one record in as many columns as have room (`record-facts.css`: its layout) | - |
+| state | no code: a word that says how a thing stands, and its kind | - |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

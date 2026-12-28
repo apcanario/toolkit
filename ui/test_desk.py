@@ -1,4 +1,4 @@
-"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts, lib-toolbar.spec.ts, lib-long-form.spec.ts, lib-combobox.spec.ts, lib-tag.spec.ts, lib-multiselect.spec.ts, lib-top-bar.spec.ts, lib-side-nav.spec.ts, lib-breadcrumbs.spec.ts, lib-many-tabs.spec.ts, lib-pagination.spec.ts, lib-dialog.spec.ts, lib-side-panel.spec.ts, lib-waiting.spec.ts, lib-work-table.spec.ts, lib-pick-rows.spec.ts, lib-table-bar.spec.ts. What a look does not draw yet: test_undrawn.py."""
+"""The parts of a desktop app (step AR-18.1 and after): what each look that draws them must hold in its files. What they do: tests/lib-hang.spec.ts, lib-toolbar.spec.ts, lib-long-form.spec.ts, lib-combobox.spec.ts, lib-tag.spec.ts, lib-multiselect.spec.ts, lib-top-bar.spec.ts, lib-side-nav.spec.ts, lib-breadcrumbs.spec.ts, lib-many-tabs.spec.ts, lib-pagination.spec.ts, lib-dialog.spec.ts, lib-side-panel.spec.ts, lib-waiting.spec.ts, lib-work-table.spec.ts, lib-pick-rows.spec.ts, lib-table-bar.spec.ts, lib-state.spec.ts. What a look does not draw yet: test_undrawn.py."""
 import json
 import re
 import subprocess
@@ -16,7 +16,7 @@ code = lambda name: re.sub(r"^\s*//.*$|\s//.*$|/\*\*.*?\*/", "", (UI / "lib" / n
 
 class Desk(unittest.TestCase):
     def test_the_page_is_current_and_asks_for_nothing(self):
-        for build, name in (("build.py", "desk.html"), ("build-2.py", "tools-form.html"), ("build-3.py", "tag-pick.html"), ("build-4.py", "many-bar.html"), ("build-5.py", "side-crumbs.html"), ("build-6.py", "tabs-pages.html"), ("build-7.py", "dialog-panel.html"), ("build-8.py", "waiting.html"), ("build-9.py", "work-table.html"), ("build-10.py", "pick-rows.html"), ("build-11.py", "table-facts.html")):
+        for build, name in (("build.py", "desk.html"), ("build-2.py", "tools-form.html"), ("build-3.py", "tag-pick.html"), ("build-4.py", "many-bar.html"), ("build-5.py", "side-crumbs.html"), ("build-6.py", "tabs-pages.html"), ("build-7.py", "dialog-panel.html"), ("build-8.py", "waiting.html"), ("build-9.py", "work-table.html"), ("build-10.py", "pick-rows.html"), ("build-11.py", "table-facts.html"), ("build-12.py", "state.html")):
             done = subprocess.run([sys.executable, str(PLAN / build), "--check"], capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stderr)
             page = (PLAN / name).read_text("utf-8")
@@ -42,7 +42,7 @@ class Desk(unittest.TestCase):
                 self.assertNotRegex(rule, r"(?:^|[\s;])(?:position|inset|left|top|right|bottom|max-height|overflow|margin)\s*:", look)
 
     def test_the_library_makes_no_node_writes_no_word_and_stores_nothing(self):
-        for name in ("hang.js", *(f"{p}.js" for p in PARTS if p not in ("nothing-here", "record-facts"))):
+        for name in ("hang.js", *(f"{p}.js" for p in PARTS if p not in ("nothing-here", "record-facts", "state"))):
             for word in ("createElement", "className", "classList", "innerHTML", "Storage", "setInterval", "history."):
                 self.assertNotIn(word, code(name), name)
 

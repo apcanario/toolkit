@@ -99,6 +99,7 @@ export const HELD = {
   'pick-rows': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: Object.fromEntries(['Tab', 'Space', 'Shift+Space', 'ArrowDown, ArrowUp', 'Shift+ArrowDown, Shift+ArrowUp', 'PageDown, PageUp', 'Home, End', 'Control+A', 'Escape'].map(k => [k, MANY_ROWS_KEYS])), file: 'lib-pick-rows' },
   'act-on-many': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: { Tab: MANY_ROWS_KEYS, 'ArrowRight, ArrowLeft, Home, End': [MANY_ROWS_KEYS, 'ArrowRight'], 'Enter, Space': [MANY_ROWS_KEYS, 'Enter'] }, file: 'lib-pick-rows' },
   'table-bar': { ...fits('lib-table-bar', FACTS_AXE), keys: { Tab: SIFT_KEYS, Escape: SIFT_KEYS, 'ArrowRight, ArrowLeft': SIFT_KEYS, 'Enter, Space': [SIFT_KEYS, 'Space'], 'Delete, Backspace': [SIFT_KEYS, 'Backspace'] }, file: 'lib-table-bar' }, 'record-facts': { ...fits('lib-table-bar', FACTS_AXE), keys: away('it has no key of its own: its action is a native button or a link') },
+  state: { ...fits('lib-state', 'axe finds nothing: the six kinds, in a table and beside a title'), keys: away('nobody can press it: it takes no focus') },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 
