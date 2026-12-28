@@ -25,7 +25,7 @@ def field(name, words, value="", help_=None) -> str:
     more = ""
     if help_:
         text, link = help_
-        more = f'<div data-part="help-button" data-el="help-button" class="d-help"><button type="button" data-el="opener" class="d-ask" id="{name}-sign" popovertarget="{name}-help" aria-label="Help: {words}">?</button><div data-el="box" class="d-box d-note" id="{name}-help" popover data-from="end"><p data-el="text">{text}</p><a data-el="link" class="d-to d-more-of" href="#{name}">{link}</a></div></div><p class="k d-hint old">{text}</p>'
+        more = f'<div data-part="help-button" data-el="help-button" class="d-help"><button type="button" data-el="opener" class="d-query" id="{name}-sign" popovertarget="{name}-help" aria-label="Help: {words}">?</button><div data-el="box" class="d-box d-note" id="{name}-help" popover data-from="end"><p data-el="text">{text}</p><a data-el="link" class="d-to d-more-of" href="#{name}">{link}</a></div></div><p class="k d-hint old">{text}</p>'
     return f'<div data-part="field" data-el="field" class="d-field"><label data-el="label" class="k" for="{name}">{words}</label><input data-el="input" class="q d-in" id="{name}" name="{name}" type="text" autocomplete="off" value="{value}">{more}</div>'
 
 

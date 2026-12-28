@@ -1,0 +1,75 @@
+{
+  "part": "pick-rows",
+  "group": "lists",
+  "source": "The line \"Rows that one selects\" of docs/plans/ar-17/README.md, and the patterns checkbox, listbox and grid of WAI-ARIA. No app has it yet",
+  "elements": {
+    "pick-rows": "any element; it is the part, with data-total",
+    "work-table": "the part `work-table`, with all of its contract: table, grid, none, foot, waiting, whole, and a menu when a row has one",
+    "table": "in work-table: the part `table`",
+    "grid": "the native table",
+    "none": "in work-table: the part `nothing-here`",
+    "foot": "in work-table: its line",
+    "waiting": "in the foot: the part `waiting`",
+    "whole": "optional, in the foot: long words whole",
+    "value": "a native textarea with hidden and autocomplete=\"off\": what is ticked, one value on each line. With a name it goes out with the form",
+    "entire": "optional, and with none the whole list is not on offer: a native checkbox with hidden: on when all of the list is ticked. Then the lines of value are those that are not. With a name it goes out with the form",
+    "acts": "the part `act-on-many`, after the table"
+  },
+  "inside": {
+    "[data-tick]": "on the first cell of each row, a td, and on the first one of the head",
+    "tbody [data-tick] input": "a native checkbox with the value of the row and a name that says the row: \"Tick invoice 1042\". disabled: this row cannot be ticked",
+    "thead [data-tick] input": "a native checkbox: all on this page"
+  },
+  "takes": {
+    "data-total": "how many rows of the whole list can be ticked, so without those that are off. With it, with entire, and with all on this page ticked, a person is offered the whole list. After a new number: sync(el). While entire is on and rows are in the page it stays a number above 0, or the line says none"
+  },
+  "layout": "work-table.css: the ticks stay at their side, and the names beside them; and act-on-many.css",
+  "states": {
+    "rest": "",
+    "hover": "a tick: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "on": "tick:checked; the row: tr:has([data-tick] :checked)",
+    "some of them": "the one in the head: :indeterminate",
+    "disabled": "tick:disabled",
+    "none ticked": "act-on-many[data-bare]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "on the part, before the state changes: {all, values, except, count, on, row}: what is ticked then. row: the value of the row that was pressed, or null for many at once. preventDefault() leaves all as it is. And {act, tool, all, values, except, count}: what a person wants to do with them. The events of the table, the menu and the line come up too: look at e.target"
+  },
+  "calls": {
+    "picksOf(el)": "{all, values, except, count}. all: the whole list but `except`, so also what is not in the page",
+    "pick(el, values, {all})": "ticks these and no others, with no event. pick(el) takes all away: call it when the work is done, for a value whose row is gone stays in the list"
+  },
+  "keys": {
+    "Tab": "the tick in the head, then one stop for all ticks of the rows",
+    "Space": "native: ticks the row",
+    "Shift+Space": "all from the last one that was pressed to this one, as Shift with a click",
+    "ArrowDown, ArrowUp": "the next tick, the one before",
+    "Shift+ArrowDown, Shift+ArrowUp": "ticks this row and the next, or the one before, and goes there",
+    "PageDown, PageUp": "ten rows on, ten rows back",
+    "Home, End": "the first row, the last one",
+    "Control+A": "on a tick: all on this page; Command on a Mac",
+    "Escape": "on a tick: takes all ticks away. With none ticked the key is that of the dialog round it"
+  },
+  "rule": "what is ticked is a list of values and not a state of the rows, so a sort, a filter and another page keep it, also for a row that is not in the page. The tick in the head is for this page: a row that is hidden or off is not in it. All of the list is a wish of its own, after all of the page",
+  "sets": [
+    "checked on the ticks, and indeterminate on the one in the head",
+    "the lines of value, and checked on entire",
+    "tabindex on the ticks of the rows",
+    "data-count and data-offer on act-on-many",
+    "tabindex -1 on none, when it takes the focus"
+  ],
+  "controlled": "the app writes checked, value and tabindex. The library says what a person pressed, and moves the focus",
+  "front_draws": [
+    "a tick, on, off and some of them, with a place of 44 px, 24 px or more when dense",
+    "a ground for a ticked row that is not that of the mouse alone",
+    "what `work-table` and `act-on-many` ask for"
+  ],
+  "library_never": [
+    "makes a node or writes a word of its own",
+    "loads the rest of the list: with all it says `all`, and the server does the work",
+    "does anything with what is ticked"
+  ]
+}

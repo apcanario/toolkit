@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.13: help button and split button, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -359,6 +359,46 @@ node docs/plans/ar-18/faults-9.mjs                       # 51 planted faults of 
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
+# AR-18.7: dialog, and a panel beside the page
+
+To press: `dialog-panel.html`, one file (`build-7.py`). An invented list of customers: a row opens the panel, "Change" a dialog, "Delete" a question over it. The address picks: `dialog-panel.html?size=dense&mode=dark&dir=rtl&open=panel,change,question`.
+
+| | |
+|---|---|
+| Both parts at 1440 and 390 px on one picture for a phone, light and dark. `pictures-7.mjs` stops when something is cut, or does not show what its title says | `phone-7.jpg` |
+| The panel at 1440, 1024 and 390 px | `panel-7.jpg` |
+| Two over each other, a few fields, long words | `dialog-7.jpg`, on a phone `dialog-7-390.jpg` |
+| Both, dense, at 1440, 1024 and 390 px | `dense-7.jpg` |
+| The same page with the part `sheet`, which was there before | `before-after-7.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | Tab goes round, Escape closes, the focus goes back to the opener or to what follows from the work. The first focus depends on what is in it: for a step that nobody takes back, the button that costs least; with long words, so that their beginning stays in view |
+| [Alert dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) | A question has this role, and its text is read with its name |
+
+The W3C has no pattern for a panel that leaves the page in use, and the table of AR-17 found no page that says what Escape does there.
+
+## Decided
+
+- **Two parts, one code.** `modal()` in `sheet.js` has what the three do in one way. The plan wanted a place and a size as states of `sheet`. Lost, for one reason: 14 looks draw `sheet`, so "not drawn yet" would stand at a state and not at a part.
+- **Where the focus goes first.** The systems do not agree. Here: the first field; in a question the way out; with long words the text itself, so the arrows scroll it. Lost: always the cross.
+- **A click beside it closes a dialog only when nothing is lost by that.** With a field in it, or as a question, it stays. Lost: always, as `sheet` does.
+- **The app can say no to each way out** in `partchange`, for words that were typed and not kept.
+- **The panel is the native dialog in both places:** `show()` beside the page, `showModal()` over it. A window that gets narrower moves it, and it keeps the words, the place and the focus. Lost: to close it, for a task would be gone when a tablet is turned.
+- **While a dialog is over the panel, it waits with its new place** until that one is closed: opened anew it would lie over the dialog.
+- **Escape is for the panel only while the focus is in it.** In the page it belongs to the page.
+- **Another row takes the panel over,** and the focus goes back to that row. The same row closes it.
+- **The focus goes to the heading of the panel,** which says what it is about. The table of AR-17 has "the first item": here that would be the cross.
+- **The page gets narrower and nothing is covered.** The app says from which width there is room, as with the menu at the side.
+- **The buttons fill the foot from edge to edge,** each as wide as the next. What costs something has the thick line of `danger`; red stays the sign for what is picked.
+
+## Left out, with its reason
+
+- A width that a person drags: no case asks for it yet.
+- Many steps in one dialog: the app writes the next one into it and brings the focus to its heading.
+- A state "busy" of the whole box: the button that works says it.
 # AR-18.13: help button, and split button
 
 To press: `help-split.html`, one file (`build-13.py`). An invented invoice with help at three fields and two split buttons, for a finger and dense, light and dark. The address picks: `help-split.html?size=dense&mode=dark&dir=rtl`.
@@ -400,6 +440,52 @@ What the table of AR-17 has from Fluent (the main action is not in the menu agai
 ## Checks
 
 ```
+cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-7.mjs                        # 62 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.10: rows to tick, and one line to act on many
+
+To press: `pick-rows.html`, one file (`build-10.py`). 214 invented invoices on pages of 25. The address picks: `pick-rows.html?size=dense&mode=dark&dir=rtl&ticked=page` (or `ticked=all`, or numbers: `ticked=1213,1211`).
+
+| | |
+|---|---|
+| Two ticked, none, the whole page with the menu open, at 390 px; and at 1440 px; light and dark. `pictures-10.mjs` stops when something is cut, or the line does not say what the title says | `phone-10.jpg` |
+| At 1440 and 1024 px | `ticks-10.jpg`, dense `dense-10.jpg` |
+| The work table with no ticks, as it was | `before-after-10.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | Space ticks; the box in the head is mixed when some are on. A native box says it by itself |
+| [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | Shift with Space takes all from the last one to this one; Shift with an arrow; Control and A |
+| [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | "Extends selection" for Shift with an arrow: so it only adds, and does not turn a tick off |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | The tools are one stop |
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | How many are ticked is told without the focus: a status |
+
+What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken from there and not read again. Escape that takes the ticks away is from React Spectrum.
+
+## Decided
+
+- **What is ticked is a list of values** in a hidden field, and not a state of the rows. So page 3 knows page 1, and it can go out with a form. Its price: a value whose row the app took away stays until the app says `pick(el)`.
+- **The line is always there.** Lost: a bar that comes over the head of the table, or pushes the rows down. It costs 46 px.
+- **All of the list is a second wish,** after all of this page. The library then says `all` and what is not in it; it does not load 4,000 rows.
+- **The words are the app's,** one for each plural (`Intl.PluralRules`). The line says each change one time, also for 500 rows.
+- **The ticks are a column of their own,** before the names. Lost: a tick in the cell of the name, which saves 44 px on a phone and puts "checkbox" into the name of each row for a screen reader.
+- **All ticks are one stop of the Tab key,** as the buttons of the rows are.
+- **The menu of a row stays on** while rows are ticked. Carbon turns it off; its name says which row it is for.
+- **`act-on-many` stands in the group "Lists and data",** beside `pick-rows`, for it works with a list alone. Lost: "Actions", where the alphabet makes it the first tile of the board, and 14 looks do not draw it yet.
+- **`pick-rows` and not `tick-rows`:** `tick-row` is another part.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-pick-rows               # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-10.mjs                      # 70 planted faults of the library, each is found
 cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-13.mjs                             # 28 planted faults of the library, each is found
@@ -448,5 +534,52 @@ What the table of AR-17 has from Atlassian (a second before it shows) and Carbon
 cd ui && npx playwright test lib-waiting                  # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
 node docs/plans/ar-18/faults-8.mjs                        # 26 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.11: a bar over a table, and the facts of a record
+
+To press: `table-facts.html`, one file (`build-11.py`). 240 invented invoices: the search and the filters work, and "Open" in the menu of a row shows its facts. The address picks: `table-facts.html?size=dense&mode=dark&dir=rtl&on=late&q=mill&open=1230&names=side`.
+
+| | |
+|---|---|
+| The bar, the table and one invoice at 390 px, the filters, nothing is like this, and the page at 1440 px, light and dark. `pictures-11.mjs` stops when something is cut, or does not show what its title says | `phone-11.jpg` |
+| 1440 and 1024 px | `desktop-11.jpg`, dense `dense-11.jpg` |
+| The same page with the parts that were there before, `search` and `row` | `before-after-11.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page | What it decided |
+|---|---|
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | How many rows are left is a status: heard, with no focus |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | One stop for the tools. A text field takes the arrows for itself, so the search stands beside the toolbar and not in it |
+| [Search landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html) | The search is a form with the role search, as the part `search` has it |
+| [H40 of WCAG](https://www.w3.org/WAI/WCAG22/Techniques/html/H40) | `dl`, `dt` and `dd` for a name with its value |
+| [Carbon, data table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/usage) | The bar is as dense as its table; five tools at most, the rest in a menu; the actions for ticked rows come at the top of the table |
+
+The page of HTML itself was not open from here, so a `div` round each `dt` and `dd` was tried and not read: axe finds nothing, and Chromium tells the pairs.
+
+## Decided
+
+- **The bar ties parts together that were there:** `search`, `toolbar`, `tag`. It adds the number of rows, one press for all filters, and the focus.
+- **Two lines, and the second is always there:** with no filter it says how many rows there are. So on a desktop the first filter moves nothing.
+- **"Take all away" shows from two filters on.** For one its own cross is enough.
+- **What goes gives the focus to the number of rows.** Lost: the search, which opens the keyboard of a phone.
+- **`instead` is a place and not a part.** The search and the tools keep their room under it, so nothing moves. The part `act-on-many` of AR-18.10 fits in it, and is tested there.
+- **The search has no words over it,** as in `top-bar`: the lens, words in the field, and a name for a screen reader.
+- **`record-facts` has no code, and asks its own room and not the window:** so it is right in a panel too. Lost: an app that says how many columns.
+- **What is not there says so in words.** A dash is not heard.
+
+## Left out, with its reason
+
+- Rows that one ticks and the actions for them: AR-18.10. A "+3" for many filters: no case asks for it yet.
+- Facts to change in their place: another line of the plan.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-table-bar               # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-11.mjs                      # 42 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

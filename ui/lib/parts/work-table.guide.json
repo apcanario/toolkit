@@ -13,6 +13,11 @@
   ],
   "not_when": [
     {
+      "say": "a person does the same thing with many rows at once",
+      "instead": "pick-rows",
+      "why": "it is this part with ticks, and one line for all of the ticked rows"
+    },
+    {
       "say": "it is a small table that is only read, and it is there from the start",
       "instead": "table",
       "why": "no menu, no wait: less code for the same picture"
@@ -72,7 +77,7 @@
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "500 rows of 20 columns: it draws each row that it gets, and more rows are slower",
-    "no rows to select, no filter: those are later parts",
+    "no filter: those stand over it, in `table-bar`. Rows that one ticks are `pick-rows`, a frame round this one",
     "the pattern of the W3C has a stop for each button in a table. Here a person must know that the arrows go from row to row",
     "rows that go with no wait are not said aloud: the app has a line for it",
     "on a phone two columns stay only when they are narrow",
@@ -81,10 +86,13 @@
   ],
   "related": [
     "table",
+    "pick-rows",
     "nothing-here",
     "waiting",
     "pagination",
-    "menu"
+    "menu",
+    "table-bar",
+    "record-facts"
   ],
   "status": {
     "state": "trial",
