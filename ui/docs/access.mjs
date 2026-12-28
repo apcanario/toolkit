@@ -60,6 +60,8 @@ const SIDE_KEYS = 'by key: Tab goes through all rows, Enter and Space open a gro
 const TEN_KEYS = 'by key: one stop, an arrow goes to all ten and round, and the one with the focus is always seen', TURN_KEYS = 'by key: Tab goes through all of it, and a step at its end is reached and heard as off', NUMBER_KEYS = 'a press on a number, on a step, and the field: the app hears the page, and the focus goes with its number';
 // the parts of step AR-18.9
 const ROWS_KEYS = 'by key: the buttons of the rows are one stop, the arrows go from row to row, and Enter opens the menu', ROWS_AXE = 'axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone';
+// the parts of step AR-18.14
+const HERE_KEYS = 'by key: Shift and F10, or the key for a menu, on what has the focus in a thing; the focus goes back to there';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -89,6 +91,8 @@ export const HELD = {
   pagination: { ...fits('lib-pagination', 'axe finds nothing: 1 page, 400, no known end, and narrow'), keys: { Tab: TURN_KEYS, 'Enter, Space': NUMBER_KEYS, Enter: NUMBER_KEYS }, file: 'lib-pagination' },
   'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': { ...fits('lib-work-table', ROWS_AXE), keys: away('it has no key of its own: its step is a native button or a link') },
   state: { ...fits('lib-state', 'axe finds nothing: the six kinds, in a table and beside a title'), keys: away('nobody can press it: it takes no focus') },
+  'right-click': { ...fits('lib-right-click', 'axe finds nothing: at rest, and with the menu open at the mouse'), keys: { 'Shift+F10, ContextMenu': HERE_KEYS, 'Enter, Space': ['a right click opens the menu of that thing at the mouse, and it is the one that its button opens', 'native: a press on the button is what the test does'], Escape: HERE_KEYS }, file: 'lib-right-click' },
+  'field-extras': { ...fits('lib-field-extras', 'axe finds nothing: a unit, an error and a password that is seen'), keys: { Tab: 'a unit is no part of the value and no stop of the keyboard; a press on it goes to the input', 'Enter, Space': 'the password is seen and hidden again, by mouse and by key; the caret, the focus and the name stay' }, file: 'lib-field-extras' },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

@@ -293,6 +293,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a sign of a state that is too weak', ['state'], [['desk.css', null, '.d-state.d-state:not([data-kind])::before { background: var(--line); }']], ['contrast / state / neutral']],
   ['a state whose words break into letters in a narrow column', ['state'], [['desk.css', null, '.d-state.d-state { overflow-wrap: anywhere; }']], ['fit / state / narrow']],
   ['words of a state that are cut', ['state'], [['desk.css', null, '.d-state.d-state { width: 60px; overflow: hidden; white-space: nowrap; }']], ['fit / state / at 320, 360, 390, 1000, 1920 px', 'fit / state / dense']],
+  ['a list with a menu for each line, and a field with extras', ['right-click', 'field-extras'], [], []],
+  ['no sign which line the menu is for', ['right-click'], [['desk.css', null, '.d-dots.d-dots[aria-expanded="true"] { background: none; color: var(--fg); } .d-thing.d-thing.d-thing { background: none; }']], ['state / right-click / menu open']],
+  ['a button of a line that is too small', ['right-click'], [['desk.css', null, '.d-dots.d-dots { width: 20px; height: 20px; }']], ['hit size / right-click', 'hit size / right-click / dense', 'state / right-click / dense']],
+  ['a unit that is too weak', ['field-extras'], [['desk.css', null, '.d-unit.d-unit { color: #aaa; }']], ['contrast / field-extras / as it opens']],
+  ['an eye that looks the same when it is on', ['field-extras'], [['desk.css', null, '.d-eye.d-eye[aria-pressed="true"] { background: none; } .d-eye.d-eye.d-eye::after { display: none; }']], ['state / field-extras / shown']],
+  ['a unit that lies on the value', ['field-extras'], [['desk.css', null, '.d-unit.d-unit { width: 0; margin-inline-end: -30px; overflow: visible; }']], ['fit / field-extras / at 320, 360, 390, 1000, 1920 px', 'fit / field-extras / dense']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -407,14 +413,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 58 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 60 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 58]);
+  expect([said.faults, said.parts.length]).toEqual([[], 60]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

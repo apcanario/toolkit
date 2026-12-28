@@ -1,6 +1,6 @@
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
 // The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
-//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too. `of` on a point: the element that it lies on, and what cuts that one cuts the point
 import { all, isControlled, send, set } from './core.js';
 
 const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
@@ -23,8 +23,8 @@ function inView(at) {
   const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
   const { clientWidth, clientHeight } = document.documentElement;
   cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
-  if (at.nodeType !== 1) return right >= left && bottom >= top; // a point
-  for (let el = at, on = true, out = false; on && el; el = above(el)) {
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
     const s = getComputedStyle(el);
     // an element that is placed by one farther up is not cut by what stands between them
     if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
@@ -32,7 +32,7 @@ function inView(at) {
     if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
     on = s.position !== 'fixed'; // what is over the page is fixed too
   }
-  return right > left && bottom > top;
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
 }
 
 const own = new WeakMap(); // box -> its own size, with no limit but the window
@@ -64,8 +64,10 @@ function place(box, at, anew = true) {
   set(box, 'data-hangs', side);
 }
 
-/** What the buttons of a box say: is it open? */
-const tell = (box, root, on) => { if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, 'aria-expanded', on); };
+/** The button that opened a box, or what it was opened at. */
+export const usedBy = box => used.get(box);
+/** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = used.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
 /** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 export function hang(box, at, close = () => hide(box)) {
   hung.get(box)?.();

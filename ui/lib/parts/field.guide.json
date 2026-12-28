@@ -14,6 +14,7 @@
     { "say": "there are many of them that go out together, and a wrong one can be out of view", "instead": "form", "why": "it puts the fields in groups, and has a list of what is wrong with a way to each field" },
     { "say": "it is about the whole form and about no single value", "instead": "alert", "why": "an error at one input says that this one is wrong" },
     { "say": "the words look for something and are not kept", "instead": "search", "why": "it has a button that empties it, and says how much was found" },
+    { "say": "a unit or a button that shows the password stands beside the input", "instead": "field-extras", "why": "it stands in this part, round the input, and the rest is the same" },
     { "say": "it is a date", "instead": "native:input[type=date]", "why": "the browser has the calendar and the order of day and month of the person" },
     { "say": "a number is found by ear or by eye, and not known before", "instead": "dial:number", "why": "a drag tries many values in one move" },
     { "say": "more or less of something, with no exact number", "instead": "slider", "why": "nobody knows that a sound is at 43" },
@@ -47,12 +48,12 @@
   "limits": [
     "none of the nine public apps has a rule in a field yet (required, pattern, setCustomValidity): the error is tried in tests only",
     "one input with one label: groups of fields and the errors of a whole form are the part form",
-    "no list under it: that is the combobox; no mask, no button that shows a password",
+    "no list under it: that is the combobox; no mask. A unit, or a button that shows a password: `field-extras`",
     "text of 16 px or more, or iOS zooms into the page: lib.css holds it",
     "before the script runs the hint is not tied to the input",
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "slider", "sheet", "form"],
+  "related": ["choice", "slider", "sheet", "form", "field-extras"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
 }
