@@ -68,7 +68,7 @@ export function drop(el, value) { if (!isControlled(el)) out(el, notesOf(el).fil
 /** A toast, or several-notes, said something: it is kept. When a person took it back, it goes from here too. */
 function takes(from, { open, text, value, why, note }, root) {
   const words = (text ?? named(note ?? from, 'text')?.textContent)?.trim();
-  if (!from.id || !words || !(open === true || open === false && why === 'action')) return;
+  if (!from.id || open && !words || !(open === true || open === false && why === 'action')) return;
   for (const el of all(root, `${MINE}[data-takes~="${CSS.escape(from.id)}"]`)) {
     if (open) {
       const detail = { came: true, text: words, value }, one = send(el, detail) ? add(el, words, { value: detail.value }) : null; // the app can give it a value of its own

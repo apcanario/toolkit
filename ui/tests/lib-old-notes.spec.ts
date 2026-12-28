@@ -101,6 +101,9 @@ test('the Undo of a toast takes its own note out: with spaces round its words, a
   await open(page, `${HTML}${TOAST.replace('Saved to Friday"', ' Saved to Friday "')}`, { css: CSS }); const undo = page.locator('#said [data-el="action"]'); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await undo.click(); await expect(notes(page)).toHaveCount(4);
   await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await page.evaluate(() => { (window as any).no = (d: any) => d.came; }); await page.locator('#save').click(); await drawnAfter(page, 30); await undo.click(); await drawnAfter(page, 30); await expect(notes(page), 'the one of before stays').toHaveCount(5);
 });
+test('a toast whose words are empty in the markup: its note goes with its Undo too', async ({ page }) => {
+  await open(page, `${HTML}${TOAST.replace('>Saved<', '><')}`, { css: CSS }); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await page.locator('#said [data-el="action"]').click(); await expect(notes(page)).toHaveCount(4);
+});
 test('a note of a toast has the value that the app gives it, and one with none is not told', async ({ page }) => {
   await open(page, `${HTML}${TOAST}`, { css: CSS, app: "root.addEventListener('partchange', e => { if (e.detail.came && window.gives) e.detail.value = 'friday'; });" }); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(5); await page.evaluate(() => { (window as any).gives = true; }); await page.locator('#save').click(); await expect(notes(page)).toHaveCount(6); await page.locator('#said [data-el="close"]').click();
   await button(page).click(); await drawn(page); await page.keyboard.press('Escape'); expect((await told(page)).at(-1).seen).toEqual(['friday', '1042', 'backup']);
