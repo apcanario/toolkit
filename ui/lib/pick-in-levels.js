@@ -93,13 +93,14 @@ function land(el, value) {
 function go(el, way, root, value) {
   const into = way.at(-1) ?? '', level = levelOf(el, into), item = optionOf(el, into) ?? null, late = !value && level && !all(level, OPTION).length, state = open.get(el);
   if (late && level.getAttribute('aria-busy') === 'true' && state.way.at(-1) === into) return;
-  const detail = { into, way, item }, yes = send(el, detail);
+  // closed and opened again while it is on its way: the app is asked already
+  const detail = { into, way, item }, yes = late && tries.get(level)?.ends || send(el, detail);
   if (!open.has(el)) return; // the app closed it
   if (!yes) { if (isControlled(el)) requestAnimationFrame(() => { if (open.has(el)) land(el, value); }); return; }
   state.way = way; state.waits = late ? into : null;
   // the app brought it at once, or it is asked for already
   if (late && !all(level, OPTION).length && level.getAttribute('aria-busy') !== 'true') {
-    const now = {};
+    const now = { ends: !!detail.until };
     tries.set(level, now);
     set(level, 'aria-busy', true);
     const end = () => { if (tries.get(level) !== now) return; tries.delete(level); set(level, 'aria-busy', false); if (el.isConnected && open.has(el)) draw(el, root); };
@@ -135,7 +136,16 @@ function watch(el, input) {
   see(input, ['aria-invalid', 'aria-describedby', 'required', 'disabled', 'readonly']);
   for (let set = el.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) see(set, ['disabled']);
 }
-const room = () => { for (const [el] of open) if (el.isConnected && !isControlled(el)) draw(el, el.getRootNode()); };
+const room = () => {
+  for (const [el, state] of open) {
+    if (!el.isConnected || isControlled(el)) continue;
+    const root = el.getRootNode(), had = state.on;
+    draw(el, root);
+    // the level with the focus is away now
+    const at = root.activeElement;
+    if (had && (nowhere(root) || at?.closest?.('[hidden]') && el.contains(at))) land(el);
+  }
+};
 
 define(PART, {
   sync(el, root) {

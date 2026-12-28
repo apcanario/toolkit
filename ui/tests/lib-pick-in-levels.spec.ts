@@ -87,6 +87,16 @@ test('a level that comes later while a person is elsewhere takes no focus; one t
 test('on a phone the focus waits on the way back while a level is on its way', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 }); await open(page, LATE, { css: CSS }); await begin(page, 'pt'); await keys(page, ['Enter', 'lis'], ['Enter', 'back']); await expect(page.getByText('One moment')).toBeVisible(); await page.evaluate(GIVE('lis', 'x')); await is(page, 'x');
 });
+test('closed and opened again while a level is on its way: the app is asked one time, and the focus goes in when it is there', async ({ page }) => {
+  await open(page, LATE, { css: CSS, app: 'window.asked = []; root.addEventListener("partchange", e => { if (e.detail.into === "lis") { asked.push("lis"); e.detail.until = new Promise(done => { window.bring = done; }); } });' }); for (let i = 0; i < 2; i++) { await begin(page, 'pt'); await keys(page, ['Enter', 'lis'], ['Enter', 'lis']); await expect(page.getByText('One moment')).toBeVisible(); if (!i) { await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden(); } }
+  expect(await page.evaluate('asked')).toEqual(['lis']); await page.evaluate(`${GIVE('lis', 'x')}; bring()`); await is(page, 'x');
+});
+test('the window gets narrow while a level is on its way, or did not come: the focus is on the way back', async ({ page }) => {
+  for (const bad of [false, true]) { await page.setViewportSize({ width: 1024, height: 700 }); await open(page, LATE, { css: CSS, app: 'root.addEventListener("partchange", e => { if (e.detail.into === "lis") e.detail.until = new Promise((done, no) => { window.fail = no; }); });' }); await begin(page, 'pt'); await keys(page, ['Enter', 'lis'], ['Enter', 'lis']); if (bad) { await page.evaluate('fail()'); await expect(page.getByText('They did not come')).toBeVisible(); } await page.setViewportSize({ width: 390, height: 700 }); await is(page, 'back'); await keys(page, ['ArrowLeft', 'lis']); }
+});
+test('on a phone a small field has a box in which one can read', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 }); await open(page, `<div style="width: 120px">${HTML}</div>`, { css: CSS }); await begin(page); expect((await box(page).boundingBox())!.width).toBeGreaterThanOrEqual(220);
+});
 test('a value whose level is not there yet keeps the words of the app, also after another one and a reset', async ({ page }) => {
   await open(page, FORM(LATE.replace('name="street"', 'name="street" value="far"').replace('last"><', 'last">Far Street<').replace('way"><', 'way">Spain, Madrid,<')), { css: CSS }); expect(await words(page)).toBe('Spain, Madrid, Far Street'); await begin(page, 'pt'); await keys(page, ['ArrowDown', 'es'], ['ArrowDown', 'fr'], ['Enter', 'par'], ['Enter', 'rivoli']); await page.keyboard.press('Enter'); expect(await words(page)).toBe('France, Paris, Rue de Rivoli'); await page.locator('#reset').click(); await expect.poll(() => words(page)).toBe('Spain, Madrid, Far Street');
 });

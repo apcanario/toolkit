@@ -593,8 +593,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.32: pick in levels, and product menu
 - **Changed:** `pick-in-levels`, one field for a street in a town in a country; and `product-menu`, the way to the other products of a firm. Drawn in rcl alone.
 - **Decision:** the open branches are the full tone, so the way reads as one dark track through the columns, and the chosen end has the red bar. Lost: a soft ground, which one has to look for. On a phone one level has the whole box. Lost: narrow columns that one pushes sideways. The products are words in a grid of hairlines. Lost: a coloured sign for each product.
-- **Numbers:** 59 planted faults in the code (`docs/plans/ar-18/faults-32.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found. No letter is smaller than 14 px, and `pictures-32.mjs` stops when one is.
-- **Went wrong:** the list of products forgot too late that a person had asked for all of them: opened again at once, it still showed all. The browser tells of a close later, and of a quick close and opening not at all. So it is folded when it opens. In the first pictures the squares had a grey ground: the mouse of the test lay over them.
+- **Numbers:** 62 planted faults in the code (`docs/plans/ar-18/faults-32.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found. No letter is smaller than 14 px, and `pictures-32.mjs` stops when one is.
+- **Went wrong:** the list of products forgot too late that a person had asked for all of them: opened again at once, it still showed all. The browser tells of a close later, and of a quick close and opening not at all. So it is folded when it opens. A fresh reviewer found three more: closed and opened again, a level was asked for twice and its streets came double; a window that got narrow took the focus away; and a small field had a box of its own small width. In the first pictures the squares had a grey ground: the mouse of the test lay over them.
 - **Picture:** `docs/plans/ar-18/phone-32.jpg`, `docs/plans/ar-18/desktop-32.jpg`
 
 ### AR-18.31: button group, and time

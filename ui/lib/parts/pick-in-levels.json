@@ -51,7 +51,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "{value, way, item}, before a new value is written: way has the values of the branches above it. preventDefault() leaves the field as it is. {into, way, item}, before a branch opens or one goes back: into is the value of the branch, \"\" for the first level; preventDefault() leaves the levels as they are. For an empty level the app brings the options, and can give its promise in detail.until: when it ends and nothing came, the words of fault show. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+    "partchange": "{value, way, item}, before a new value is written: way has the values of the branches above it. preventDefault() leaves the field as it is. {into, way, item}, before a branch opens or one goes back: into is the value of the branch, \"\" for the first level; preventDefault() leaves the levels as they are. For an empty level the app brings the options, and can give its promise in detail.until: when it ends and nothing came, the words of fault show, and until then the app is not asked again. With no promise it is asked each time that a person opens the empty level. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
     "input, change": "native, and the same two after an option was taken",
     "sync(part)": "the app calls it after it writes value or readOnly in code"
   },
