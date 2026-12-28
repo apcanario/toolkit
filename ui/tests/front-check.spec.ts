@@ -402,7 +402,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['open, the words are still cut', ['cut-words'], [['desk.css', null, '.d-clip.d-clip .d-prose { max-height: 45px; overflow: hidden; }']], ['contrast / cut-words / open', 'fit / cut-words / open, at 320, 360 px', 'fit / cut-words / open, at 320, 360, 390, 1000 px', 'fit / cut-words / open, at 320, 360, 390, 1000, 1920 px']],
   ['several notes, and grey forms', ['several-notes', 'grey-forms'], [], []],
   ['the newest note looks as the others', ['several-notes'], [['desk.css', null, '.d-remark.d-remark:first-child::before { content: none; }']], ['state / several-notes / newest']],
-  ['weak words of a note', ['several-notes'], [['desk.css', null, '.d-news.d-news { color: var(--line); }']], ['contrast / several-notes / open']],
+  ['weak words of a note', ['several-notes'], [['desk.css', null, '.d-happened.d-happened { color: var(--line); }']], ['contrast / several-notes / open']],
   ['notes over the foot of the page', ['several-notes'], [['desk.css', null, '.d-notes.d-notes { bottom: 0; }']], ['fit / several-notes / all open', 'fit / several-notes / open']],
   ['an Undo that is too small for a finger', ['several-notes'], [['desk.css', null, '.d-remark.d-remark > .d-undo { align-self: center; height: 24px; min-height: 0; }']], ['hit size / several-notes / all open', 'hit size / several-notes / open']],
   ['an Undo that shows no focus', ['several-notes'], [['desk.css', null, '.d-remark.d-remark > .d-undo.d-undo:focus-visible { outline: none; }']], ['focus / several-notes / dense, open, focus', 'focus / several-notes / focus']],
