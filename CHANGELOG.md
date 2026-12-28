@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — AR-18.32: pick in levels, and product menu (no version)
+AR-18.32 · 2026-12-28 · 13:14 to 15:39 UTC · 2 h 25 min (with the wait for GitHub and for the release)
+- **`pick-in-levels`:** a street in a town in a country, in one field. The levels stand side by side, and where they have no room there is one at a time with a way back. All of it goes by key, and the focus is on the button again when the box closes. A level can come from the server when it is opened: the box says that it is on its way, or that it did not come.
+- **`product-menu`:** nine small squares in the head of an app that open the links to the other products of the firm, with the one of now marked. The seldom ones come after a press. A link closes the box, and the focus is on the button.
+- **The front check** knows both: the levels side by side, one alone, on its way and not come, and all products. In its small window it makes the levels narrow for one look, so that the branches are seen too. No limit changed. The board test leaves out one input that nobody sees, as it does that of `combobox`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/levels-products.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.31: button group, and time (no version)
 AR-18.31 · 2026-12-28 · 12:26 to 15:37 UTC · 3 h 11 min
 - **`button-group`:** two or three buttons that answer one question. While one is busy the others wait, and no press comes through, so nobody approves and declines the same order. All have one width. With no room in one line all of them stand under each other, the main one on top.

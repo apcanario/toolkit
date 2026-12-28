@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/product-menu.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+header { display: flex; align-items: center; gap: 8px; }
+[data-el="opener"] { width: 44px; height: 44px; }
+[data-el="link"] { min-height: 44px; padding: 6px 12px; }
+[data-el="link"][aria-current] { font-weight: 700; }
+[data-el="more"] { width: 100%; min-height: 44px; }
+</style>
+
+<header>
+<div data-part="product-menu" data-el="product-menu">
+<button type="button" data-el="opener" aria-label="Products">&#8759;</button>
+<nav data-el="box" popover>
+<ul data-el="list">
+<li data-el="entry"><a data-el="link" href="#tern" aria-current="true"><span data-el="name">Tern</span> <span data-el="about">Invoices and payments</span></a></li>
+<li data-el="entry"><a data-el="link" href="#kite"><span data-el="name">Kite</span> <span data-el="about">Orders of the shop</span></a></li>
+<li data-el="entry"><a data-el="link" href="#heron"><span data-el="name">Heron</span> <span data-el="about">Goods in the store</span></a></li>
+<li data-el="entry"><a data-el="link" href="#wren"><span data-el="name">Wren</span> <span data-el="about">Pay and holidays</span></a></li>
+</ul>
+<button type="button" data-el="more">All 6 products</button>
+<ul data-el="rest" hidden>
+<li data-el="entry"><a data-el="link" href="#plover"><span data-el="name">Plover</span> <span data-el="about">Letters to customers</span></a></li>
+<li data-el="entry"><a data-el="link" href="#swift"><span data-el="name">Swift</span> <span data-el="about">Trips and receipts</span></a></li>
+</ul>
+</nav>
+</div>
+<strong>Tern</strong>
+</header>
+<main id="tern"><p>Invoices and payments</p></main>
+
+<script type="module">
+import './lib/product-menu.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>

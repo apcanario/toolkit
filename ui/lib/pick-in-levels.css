@@ -1,0 +1,16 @@
+/* The layout of a pick in levels, one for all looks: the levels stand side by side, each as wide as --level-wide (a number of px) and as high as --level-high at the most, and each scrolls by itself. With no room for all of them (data-one) one level has the whole box, as wide as the field, and 220 px at the least. hang.css has the place of the box. No colour, no gap: a look gives them. */
+:where([data-part="pick-in-levels"]) { position: relative; min-width: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="opener"]) { box-sizing: border-box; width: 100%; text-align: start; }
+/* the way reads in the direction of the page, whatever letters the names have */
+:where([data-part="pick-in-levels"]) :where([data-el="way"], [data-el="last"]) { unicode-bidi: isolate; }
+/* the value of the form. It is there for the browser, which brings the focus to it, and it has no room */
+[data-part="pick-in-levels"] > [data-el="input"] { position: absolute; bottom: 0; inset-inline-start: 0; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+[data-part="pick-in-levels"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
+:where([data-part="pick-in-levels"]) :where([data-el="list"]) { display: flex; min-height: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="level"]) { box-sizing: border-box; flex: none; width: calc(var(--level-wide, 220) * 1px); max-height: var(--level-high, 20em); overflow: auto; overscroll-behavior: contain; }
+:where([data-part="pick-in-levels"]) :where([data-el="box"][data-one]) { width: max(var(--hang-at, 100%), min(220px, var(--hang-wide, 100vw))); }
+:where([data-part="pick-in-levels"]) :where([data-el="box"][data-one] [data-el="level"]) { flex: 1; width: auto; min-width: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="head"]) { position: sticky; z-index: 1; top: 0; margin: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="option"], [data-el="back"]) { box-sizing: border-box; width: 100%; text-align: start; }
+:where([data-part="pick-in-levels"]) :where([data-el="back"], [data-el="said"]) { flex: none; }
+[data-part="pick-in-levels"] :is([data-el="level"], [data-el="back"])[hidden] { display: none; }
