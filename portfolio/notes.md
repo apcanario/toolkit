@@ -555,7 +555,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** `docs/plans/ar-20/phone.jpg`, `docs/plans/ar-20/wide.jpg`
 
 ### TK-29: a test of two tints that was over its time
-- **Changed:** one test, `ui/tests/front-check-outside.spec.ts`: two tints of one look, with four parts and not with all. The tests that look at every part of the starter now ask that none was left out.
+- **Changed:** one test, `ui/tests/front-check-outside.spec.ts`: two tints of one look, with four parts and not with all. A new short test asks that every drawing of the starter is in one of the tests that look at all of them.
 - **Decision:** the look that the two are tints of is a copy with the same four parts. Lost: the starter of the repo, for it brings all its parts to each comparison; and a higher limit, for the time would have come again.
 - **Numbers:** 57 s to more than 120 s on GitHub before (49 runs of 27 December 2026), GHTIME after. Here 30 s and 4 s. With three more parts drawn by the starter: 4 s still.
-- **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, was red at first for 21 instruments that the starter does not draw; it asks for what is drawn now.
+- **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.

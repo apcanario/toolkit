@@ -183,12 +183,16 @@ test('the starter has a drawing for each standard part', () => {
 // four tests, for all of it in one was near its time, and the standard parts in one were too: 1.7 of 2 minutes on GitHub
 const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));
 const PARTS = DRAWN.filter(p => !OF_FORM.includes(p)), HALF = Math.ceil(PARTS.length / 2);
-for (const [what, parts] of [['part, the first half', PARTS.slice(0, HALF)], ['part, the second half', PARTS.slice(HALF)], ['part of a form', OF_FORM], ['instrument that the board has', PLAYED]] as const) test(`the starter: each ${what}, with no fault`, async () => {
+const EACH = [['part, the first half', PARTS.slice(0, HALF)], ['part, the second half', PARTS.slice(HALF)], ['part of a form', OF_FORM], ['instrument that the board has', PLAYED]] as const;
+test('each drawing of the starter is in one of the tests under this one, one time', () => {
+  // the other tests take a few parts, so what is left out here is looked at by nobody
+  const drawings = ['markup', 'instruments'].flatMap(f => readdirSync(join(STARTER, f)).filter(n => n.endsWith('.html')).map(n => n.replace(/\.html$/, ''))), asked = EACH.flatMap(([, parts]) => [...parts]);
+  expect(asked.filter(p => drawings.includes(p)).sort()).toEqual(drawings.sort());
+});
+for (const [what, parts] of EACH) test(`the starter: each ${what}, with no fault`, async () => {
   test.setTimeout(120_000);
-  const { faults, notes, parts: seen } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
+  const { faults, notes } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
   expect(faults.map(lineFor)).toEqual([]);
-  // this is the one place that looks at all that the starter draws: none is left out without a word
-  expect([...seen].sort()).toEqual(parts.filter(p => ['markup', 'instruments'].some(f => existsSync(join(STARTER, f, `${p}.html`)))).sort());
   // a part that came after the starter is told, and is no fault
   expect(notes.filter(n => !/does not draw/.test(n))).toEqual([]);
 });
