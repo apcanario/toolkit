@@ -122,7 +122,7 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
   const said = `swap with the ${seen} in view, the middle of three; ${line(one)}${two ? `; over the limit, corrected: ${one.slow.map(i => `${LOOKS[i]} ${one.rounds[i].map(t => (t / one.by).toFixed(0)).join(' ')}`).join(', ')}; so all of it again on a new page, the middle of five; ${line(two)}` : ''}`;
   console.log(said);
   // the limit is asked first of the corrected times: a runner beyond the cap is red only when it matters
-  expect(red.map(i => LOOKS[i]), tooSlow ? `over the limit in the second measure too, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit in the second measure too. ${said}`).toEqual([]);
+  expect(red.map(i => LOOKS[i]), tooSlow ? `over the limit in both measures, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit in both measures. ${said}`).toEqual([]);
 });
 
 test('the judge: a slow runner is corrected up to the cap, a stall is forgiven, a slow look and many stalls are not', () => {
@@ -156,7 +156,8 @@ test('the judge of the tests with a part in view: a stall is forgiven when it is
   expect((await judgeRounds(all(52, [199.5, 199.5, 199.5]), then(52, five(199.5)))).slow, 'the time is rounded').toEqual([14]);
   expect((await judgeRounds(all(52, [199.4, 199.4, 199.4]), then(52, five(999)))).slow).toEqual([]);
   expect((await judgeRounds(all(52, [210, 210, 210]), then(52, [150, 150, 200, 201, 201]))).slow, 'the middle of the five').toEqual([14]);
-  expect((await judgeRounds(all(52, [210, 210, 210]), then(52, five(150), 210))).slow, 'a look that was under the limit is judged again too').toHaveLength(14);
+  expect((await judgeRounds(all(52, [210, 210, 210]), then(52, five(150), 210))).slow, 'a look is slow when it is over in both: another one in the second measure is another stall').toEqual([]);
+  expect((await judgeRounds(all(52, [210, 210, 210], 220), then(52, five(210), 220))).slow, 'all looks are slow').toHaveLength(15);
   expect((await judgeRounds(all(80, [320, 320, 320]), then(52, five(210)))).slow, 'the second measure has a runner of its own').toEqual([14]);
   expect(await judgeRounds(all(52, [310, 310, 310]), then(90, five(310))), 'over the limit with the cap').toMatchObject({ two: { by: 1.5 }, slow: [14], tooSlow: true });
 });
