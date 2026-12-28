@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.13: help button, and split button (no version)
-AR-18.13 · 2026-12-28 · 00:53 to READY UTC · MIN min
+AR-18.13 · 2026-12-28 · 00:53 to 01:15 UTC · 22 min
 - **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
 - **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
 - **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.

@@ -558,7 +558,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.13: help button, and split button
 - **Changed:** `help-button`, a sign that opens a few words on a click; and `split-button`, a main action with the other ways behind an arrow. Drawn in rcl alone.
 - **Decision:** the focus stays at the sign of the help, as the disclosure of the W3C and Carbon have it. Lost: the focus goes into the box, so a screen reader reads it at once, but the second press then closes nothing. In rcl the sign stands at the end of the line of the field, where a select has its own. Lost: beside the label, where 44 px for a finger make that row higher than its neighbour.
-- **Numbers:** 22 tests of the behaviour, 27 planted faults in the library (`docs/plans/ar-18/faults-13.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 23 tests of the behaviour, 28 planted faults in the library (`docs/plans/ar-18/faults-13.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 

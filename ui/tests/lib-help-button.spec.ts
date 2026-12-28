@@ -58,6 +58,9 @@ test('a click on the words keeps them, also where a dialog or the main place of 
     for (const link of [false, true]) { await page.locator('#tax-sign').click(); if (link) await page.locator('#more').focus(); await page.locator('#tax [data-el="text"]').click(); await drawnAfter(page, 30); await expect(page.locator('#tax'), `${name}, from the ${link ? 'link' : 'sign'}`).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('#tax')).toBeHidden(); }
   }
 });
+test('a click on the words keeps them, in a shadow root whose place outside takes the focus', async ({ page }) => {
+  await open(page, help('tax'), { css: CSS, shadow: true }); await page.evaluate(() => { document.getElementById('host')!.parentElement!.tabIndex = -1; }); await page.locator('#tax-sign').click(); await page.locator('#tax [data-el="text"]').click(); await drawnAfter(page, 30); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); await expect(page.locator('#tax')).toBeVisible();
+});
 test('at a field the names stay apart, and a click on the label goes to the field', async ({ page }) => {
   await open(page, bare('help-button'), { css: CSS }); await expect(page.getByRole('textbox', { name: 'VAT number', exact: true })).toHaveCount(1); await expect(page.getByRole('button', { name: 'Help: VAT number' })).toHaveCount(1); await page.locator('label').click(); expect(await at(page)).toBe('vat'); await expect(page.locator('#vat-help')).toBeHidden();
 });
