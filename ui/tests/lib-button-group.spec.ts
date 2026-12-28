@@ -5,7 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { at, bare, open } from './desk-page';
 
 const CSS = '[data-el="button"] { min-height: 44px; padding: 0 16px; font: 16px/1.2 sans-serif } [data-el="button"][aria-disabled="true"] { color: #555 }';
-const HTML = bare('button-group'), HEARS = 'window.heard = []; root.addEventListener("click", e => heard.push(e.target.value)); root.addEventListener("submit", e => { e.preventDefault(); heard.push("sent"); });';
+/** The group, and a second one that always stands under each other. */
+const LATE = '<div data-part="button-group" data-el="button-group" id="late" aria-label="The late van" data-upright><button type="button" data-part="button" data-el="button" value="wait">Wait for the van</button><button type="button" data-part="button" data-el="button" value="other">Take another van</button></div>\n', HTML = `<div data-el="group">\n${bare('button-group')}${LATE}</div>\n`, HEARS = 'window.heard = []; root.addEventListener("click", e => heard.push(e.target.value)); root.addEventListener("submit", e => { e.preventDefault(); heard.push("sent"); });';
 const heard = (page: Page) => page.evaluate(() => (window as any).heard.splice(0).join(' '));
 const button = (page: Page, value: string) => page.locator(`[data-el="button"][value="${value}"]`);
 const run = (page: Page, f: string) => page.evaluate(`(() => { const el = one('#answer'), yes = el.children[0], back = el.children[1], no = el.children[2]; ${f} })()`);

@@ -1,17 +1,18 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.31: button group, and time (no version)
-AR-18.31 · 2026-12-28 · 12:26 to 13:12 UTC · 46 min
+AR-18.31 · 2026-12-28 · 12:26 to 13:44 UTC · 1 h 18 min
 - **`button-group`:** two or three buttons that answer one question. While one is busy the others wait, and no press comes through, so nobody approves and declines the same order. All have one width. With no room in one line all of them stand under each other, the main one on top.
 - **`time-field`:** a native time input, and a box beside it with the times that the app offers, four in a line. One press takes a time. A taken one is struck out, and what min, max or step do not allow is off by itself. Any other right time can be typed.
 - **The front check** knows both. It reads the words of a native time input as it reads those of a date input. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/answer-time.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.30: error page, and used space (no version)
-AR-18.30 · 2026-12-28 · 12:26 to 13:03 UTC · 37 min
+AR-18.30 · 2026-12-28 · 12:26 to 13:29 UTC · 63 min
 - **`error-page`:** what stands in the place of a page that does not open: not found, no right to see it, or a fault. It says what happened and the way on. A button tries again on the spot, and says when that was in vain. The app can bring the focus to its title.
 - **`used-space`:** how much of a place is full, "8 of 10 GB", with the native `meter`. Nearly full, full and over the limit each bring a line that is heard one time. A small one stands in a cell of a table.
 - **`message.js`:** the second try of a message is that of the error page too. For the two parts that had it one thing is new: other words that come while it tries end that try, and the button is free.
+- **`toast` in academy:** its picture has a limit in width. On the board it stands beside the tall tile of `used-space` now, and it went out of its own. At the size of before not one pixel changed.
 - **The guide of `meter`** sent "how full a disk is" to the native element; it sends to `used-space` now, and so does `progress`.
 - **The front check** knows both. The page is looked at in each kind, the space large and small in each way that it stands, with no colour. New, for this part alone: the name and the line of a small used space are heard and not seen, so the check does not look for them, nor the text check of the board for the name. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/no-page-space.html`. No version, no tag.

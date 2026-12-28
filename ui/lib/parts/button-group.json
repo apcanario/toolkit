@@ -4,8 +4,7 @@
   "source": "The line \"Group of buttons\" of docs/plans/ar-17/README.md, and the button groups of Carbon and of React Spectrum. No app has it yet",
   "elements": {
     "button-group": "any element with aria-label or aria-labelledby: what the buttons are about. It is the part. Optional: data-upright, for buttons that always stand under each other",
-    "button": "the part `button`, two or three of them, the main one first. They stand right in the group. In a form the app gives each its type",
-    "group": "optional: what holds some of these groups"
+    "button": "the part `button`, two or three of them, the main one first. They stand right in the group. In a form the app gives each its type"
   },
   "layout": "button-group.css: all buttons as wide as the widest, in one line. When their words have no room there, all of them stand under each other, and the main one is on top",
   "states": {
