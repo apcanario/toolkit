@@ -52,6 +52,8 @@ import './page-head.js';
 import './form-steps.js';
 import './tree.js';
 import './two-panes.js';
+import './small-question.js';
+import './open-rows.js';
 import './history.js';
 import { mount } from './core.js';
 

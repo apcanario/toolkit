@@ -57,6 +57,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | adds files, and sees how far each one is | upload |
 | sees what a page is about, how it stands, and what one can do there | page-head |
 | fills in a long form, one step after the other | form-steps |
+| is asked one time if a thing may go, beside the button that was pressed | small-question |
+| sees more of one record under its row, and stays in the table | open-rows |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -263,6 +265,12 @@ Ask the question. The first answer is the part at the left.
 | form-steps, ladder | Does a person type in it, now? | form-steps | ladder: a way of months, which the app marks |
 | form-steps, reader | Does a person give answers? | form-steps: holds them back until the answers are right | reader: a text, step by step |
 | form-steps, tabs | Is there an order? | form-steps | tabs: any of them first |
+| small-question, dialog | Is one sentence enough to know what is lost? | small-question: a click beside it is a no, and the page stays in use | dialog: the page waits, with room for all that goes |
+| small-question, danger | Is it one thing of many, with its button in a line? | small-question | danger: it stands in the page, and nothing opens |
+| small-question, popover | Is it a yes or a no? | small-question | popover: settings, or anything else |
+| open-rows, disclosure | Does the heading have columns? | open-rows: a row of a table | disclosure: one line of words |
+| open-rows, side-panel | Does a person look at more than one at once? | open-rows: each under its own row | side-panel: one at a time, and the table does not move |
+| open-rows, tree | Is what is below of another form than the row? | open-rows: words, facts, a button | tree: names, as many levels as there are |
 | tree, side-nav | Are the levels as many as the things ask for? | tree: things of a person, and one is chosen | side-nav: pages of the app, two levels, each a link |
 | tree, grouped-list | Can a group hold a group? | tree | grouped-list: one level, with the first rows always in view |
 | tree, disclosure | Is it a list of names, to choose from? | tree | disclosure: one block with anything in it |

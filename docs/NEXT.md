@@ -7,6 +7,15 @@
 - Backlog: a press with the mouse in Safari gives a button no focus, so no event takes it after "Show earlier". `grouped-list` has the same.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**A small question, and rows that open (2026-12-28, step AR-18.22):** the parts `small-question` and `open-rows`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.22. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-22.jpg` and `desktop-22.jpg`, and the merge.
+- **For the row "Cells to edit" and the row "Rows in levels":** the first cell with `data-tick` can hold an arrow, a tick, or both, and it stays when the columns go to the side. Rows in levels are not `open-rows`: they are rows with the same columns.
+- Backlog: a row that opens at the lower edge of a box that scrolls shows below that edge. The arrow turns, and the box does not move.
+- Backlog: a table in an open row that has its own rows that open. The arrows of the inner one would be taken for those of the outer one.
+- Backlog: many ticked rows and one small question for all of them. Today `dialog` does that, for it has room to say which.
+- Backlog: a bad end when a person has closed the question meanwhile. The app must say it, as with a `toast`.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-21.jpg` and `desktop-21.jpg`, and the merge.
 - **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a tree is not planned. It was not changed.

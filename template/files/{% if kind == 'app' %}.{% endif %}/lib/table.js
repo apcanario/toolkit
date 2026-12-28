@@ -8,6 +8,8 @@ function compare(a, b, number, down) {
   if (none(x) || none(y)) return none(x) - none(y);
   return (number ? x - y : x.localeCompare(y, undefined, { numeric: true })) * (down ? -1 : 1);
 }
+/** A row with more about the one before it (open-rows) goes where that one goes. */
+const together = rows => { const out = []; for (const row of rows) if (row.hasAttribute('data-more') && out.length) out.at(-1).push(row); else out.push([row]); return out; };
 
 define('table', {
   sync(el, root) {
@@ -22,9 +24,9 @@ define('table', {
       if (!el || !head) return;
       const at = head.cellIndex, order = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
       if (!send(el, { column: at, order })) return;
-      for (const th of all(el, 'thead th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
+      for (const th of all(head.closest('thead'), 'th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
       const number = head.hasAttribute('data-number');
-      for (const body of head.closest('table').tBodies) body.append(...[...body.rows].sort((a, b) => compare(word(a, at), word(b, at), number, order === 'descending')));
+      for (const body of head.closest('table').tBodies) body.append(...together(body.rows).sort(([a], [b]) => compare(word(a, at), word(b, at), number, order === 'descending')).flat());
     },
   },
 });

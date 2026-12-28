@@ -166,15 +166,15 @@ function back(box) {
 
 /** Is it in the box, or in another one that a button in it has opened? */
 const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
-/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
-export const listens = (name, refuses = () => false) => ({
+/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. more(box): what else the app hears with {open}. */
+export const listens = (name, refuses = () => false, more = _ => ({})) => ({
   // the button that a person used: the box hangs on that one
   click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
     if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
     if (on && refuses(box)) return e.preventDefault();
-    const go = send(box, { open: on });
+    const go = send(box, { open: on, ...more(box) });
     if (on && !go && !isControlled(box)) return e.preventDefault();
     tell(box, root, on);
     // the browser opens it after this: Escape is for it at once, and before the next picture it has its place
