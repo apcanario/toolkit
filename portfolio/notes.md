@@ -583,6 +583,20 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
 - **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
 
+### AR-18.13: help button, and split button
+- **Changed:** `help-button`, a sign that opens a few words on a click; and `split-button`, a main action with the other ways behind an arrow. Drawn in rcl alone.
+- **Decision:** the focus stays at the sign of the help, as the disclosure of the W3C and Carbon have it. Lost: the focus goes into the box, so a screen reader reads it at once, but the second press then closes nothing. In rcl the sign stands at the end of the line of the field, where a select has its own. Lost: beside the label, where 44 px for a finger make that row higher than its neighbour.
+- **Numbers:** 23 tests of the behaviour, 28 planted faults in the library (`docs/plans/ar-18/faults-13.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
+- **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
+
+### AR-18.14: right click, and a field with extras
+- **Changed:** `right-click`, the menu of a line at the mouse, by key and under a finger; and `field-extras`, a unit or a button that shows the password in the line of a field. Drawn in rcl alone.
+- **Decision:** the library presses the button that stands in the line, and hangs its menu at the point. So four ways lead to one menu, and a line with no button has none. Lost: a menu that only a right click opens, for nobody sees it, and no key comes to it. The browser keeps its own menu on a link and in a field.
+- **Numbers:** 39 planted faults in the code (`docs/plans/ar-18/faults-14.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. Four ways, one listener in the app.
+- **Went wrong:** under a finger the menu closed at the end of the hold: the browser makes a press of a mouse out of it, and that took the focus away. In a table the focus was lost after a choice, for a right click had put it on the box that scrolls. Tests found both. One menu for many lines had the name of the first one, and each button said that it was open: `menu` was made for one button. A fresh reviewer found an error that the tests had not: when the app drew the lines again under an open menu, the menu went to the first line, so "Put in the bin" was for the wrong file. It stays with its line now, or closes. A piece that put the caret back was taken out: a planted fault showed that the browser does it.
+- **Picture:** `docs/plans/ar-18/phone-14.jpg`, `docs/plans/ar-18/before-after-14.jpg`
+
 ### TK-28: a test of the menu at the side that was red now and then
 - **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
 - **Decision:** the part stays as it is, for in Chromium the first picture that a person sees has the box in its place. WebKit was not looked at. Lost: a wait for the attribute `data-hangs`, for a place that comes too late for the eye would then be green.

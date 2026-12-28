@@ -8,6 +8,23 @@ PV-12 · 2026-12-28 · 03:55 to 04:25 UTC · 30 min
 - **An update** brings no page to an older product and does not make its check red. In an older site the old addresses that lead on get the mark.
 - **The licence** of the toolkit does not change. No version, no tag.
 
+## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
+AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked
+- **`right-click`:** the menu that a button in a line opens comes at the mouse too: with the right button, with Shift+F10 or the key for a menu, and with a finger that holds. It is the same menu, and the app hears which thing it was for. Round a `work-table` it needs one word on each row. The browser keeps its own menu on a link, in a field, on marked words and with Shift.
+- **`field-extras`:** a unit before or after what one types (€, kg), and a button that shows the password. A password that is seen is hidden again before its form is sent.
+- **`menu`:** one menu can serve many buttons: it has the name of the button that opens it, and that button alone says that it is open. With one button nothing changes.
+- **The code that finds the place of a box (`hang.js`)** closes a menu at the mouse when the thing under it scrolls out of its box. When the app draws the buttons again, an open box stays with the one of the same id or value, and closes when there is none.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/right-field.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.13: help button, and split button (no version)
+AR-18.13 · 2026-12-28 · 00:53 to 04:02 UTC · 49 min, and 2 h 20 min parked
+- **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
+- **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
+- **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.
+- **The front check** knows both parts. No limit changed. On the board the group "Actions" has a sixth tile, so at 1920 px its first row is full: the test asks for 6 there, and asked for 5.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/help-split.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.12: state (no version)
 AR-18.12 · 2026-12-28 · 00:52 to 01:05 UTC · 12 min, and 1 h 32 min parked
 - **`state`:** how a thing stands, in one or two words with a sign: open, late, done. Six kinds, written as `data-kind`: none, `info`, `work`, `success`, `warning`, `fault`. It has no code and takes no focus.

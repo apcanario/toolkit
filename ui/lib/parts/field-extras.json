@@ -1,0 +1,48 @@
+{
+  "part": "field-extras",
+  "group": "inputs",
+  "source": "The line \"Field with unit, icon, eye or counter\" of docs/plans/ar-17/README.md, and the pattern button of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+    "field-extras": "any element in the field, round the input and what stands beside it; it is the part",
+    "input": "in it: the native input of the field",
+    "before": "optional: a unit or a picture that is always there, before the input: €",
+    "after": "optional: the same after it: kg",
+    "show": "optional, for type=\"password\": a native button with a name and aria-pressed=\"false\""
+  },
+  "layout": "field-extras.css: one row, and the input takes the room that is left",
+  "states": {
+    "rest": "",
+    "hover": "input:hover, and the button :hover",
+    "focus": "input:focus-visible, and the button :focus-visible",
+    "pressed": "the button: :active",
+    "empty": "input:placeholder-shown",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled",
+    "shown": "the button: [aria-pressed=\"true\"]; the input has the type text",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "before, input": "as one reads: the unit is over the input or before it", "input, after": "as one reads: the unit is after the input or under it", "input, show": "as one reads: the button is after the input or under it" },
+  "events": { "partchange": "{shown}, before the password is seen or hidden. preventDefault() leaves it as it is. Not when it is hidden because its form is sent. {valid} comes from the field" },
+  "keys": { "Tab": "to the input, then to the button (native). A unit is no stop", "Enter, Space": "on the button: the password is seen, or hidden (native)" },
+  "rule": "the unit is no part of the value. The label or the hint says it in words, for a screen reader gets it from there. The name of the button stays the same: on or off says the rest. When the form is sent or reset the password is hidden first",
+  "sets": [
+    "type on the input: text or password, with the caret in its place",
+    "aria-pressed on show",
+    "aria-hidden on before and after, when it is missing",
+    "spellcheck=\"false\" and autocapitalize=\"none\" on a password that can be shown, when they are missing"
+  ],
+  "controlled": "the app writes type and aria-pressed",
+  "front_draws": [
+    "one line or one frame round all of it, so the unit reads as part of the field",
+    "the unit quieter than the value, at 4.5:1",
+    "a mark for the button that is on, in more than its colour",
+    "a button of 44 px, 24 px or more when dense",
+    "what `field` asks for"
+  ],
+  "library_never": [
+    "writes a unit, a point or a comma into the value",
+    "changes a number from one unit to another",
+    "keeps or sends a password"
+  ]
+}

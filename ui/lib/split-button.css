@@ -1,0 +1,7 @@
+/* The layout of a split button, one for all looks: two buttons with one height, side by side, and never wider than their place. The menu is as wide as both or wider (hang.js says how wide they are).
+   No colour, no gap, no line between the two: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="split-button"]) { display: inline-flex; align-items: stretch; max-width: 100%; box-sizing: border-box; }
+:where([data-part="split-button"]) > :where([data-el="main"]) { flex: 1 1 auto; min-width: 0; }
+:where([data-part="split-button"]) > :where([data-el="more"]) { flex: none; }
+/* with its weight: the least width that a look gives to each menu would win else */
+[data-part="split-button"] > [data-part="menu"] { min-width: min(var(--hang-at, 0px), var(--hang-wide, 100vw)); }

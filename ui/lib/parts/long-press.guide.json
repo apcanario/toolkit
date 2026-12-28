@@ -7,6 +7,7 @@
   ],
   "not_when": [
     {"say": "it is the only way to something that a person needs", "instead": "button", "why": "nobody sees that a thing can be held"},
+    {"say": "the hold opens a menu that a button opens too", "instead": "right-click", "why": "it opens that menu at the finger, at the mouse and by key, with no code of the app"},
     {"say": "there is room for a button in the row", "instead": "disclosure", "why": "a row that opens shows what can be done"},
     {"say": "a sound or a move goes on while the finger is down", "instead": "none", "why": "a hold here is one moment, at its end nothing is sent"}
   ],

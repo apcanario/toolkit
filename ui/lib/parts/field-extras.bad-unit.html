@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/field-extras.css">
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="weight">Weight</label>
+<div data-part="field-extras" data-el="field-extras">
+<input data-el="input" id="weight" type="text" inputmode="decimal" autocomplete="off">
+<span data-el="after" aria-hidden="true">lb</span>
+</div>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import './lib/field-extras.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

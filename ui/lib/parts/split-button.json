@@ -1,0 +1,36 @@
+{
+  "part": "split-button",
+  "group": "actions",
+  "source": "The line \"Split button\" of docs/plans/ar-17/README.md, and the pattern menu-button of WAI-ARIA. No app has it yet",
+  "elements": {
+    "split-button": "any element; it is the part",
+    "main": "a native button, first: what most people want. It says what it does, and it is not in the menu again",
+    "more": "a native button after it, with popovertarget=\"<id>\" of the menu and a name of its own: \"Other ways to send\"",
+    "menu": "the part menu, in the split button: the other ways to do the same thing",
+    "item": "an item of that menu, with a value"
+  },
+  "takes": { "data-side": "optional, on the menu: \"over\". With none it is under the two buttons", "data-from": "optional, on the menu: \"end\". It ends where the arrow ends, for a split button at the end of a line" },
+  "layout": "split-button.css: two buttons side by side, with one height, and never wider than their place. With a width from the page the main one grows. The menu begins where the main button begins, and is as wide as both or wider",
+  "states": {
+    "rest": "", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]; each of the two has its own",
+    "busy": "main[aria-busy=\"true\"]; the arrow has aria-disabled=\"true\" for that time",
+    "menu open": "more[aria-expanded=\"true\"]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "main, more": "left to right, on one line" },
+  "events": {
+    "click": "native, at the main button",
+    "partchange": "of the part menu: {value, on, item} for the way that a person chose, and {open}; the split button has none of its own"
+  },
+  "keys": {
+    "Tab": "native: two stops, the main button and then the arrow",
+    "Enter, Space": "on the main button: does it. On the arrow: opens the menu, the focus on the first item",
+    "ArrowDown, ArrowUp": "on the arrow: opens the menu, the focus on the first item or on the last. On the main button nothing. In the menu as the part menu says",
+    "Escape": "closes the menu; the focus goes back to the arrow"
+  },
+  "rule": "the main button never changes: what a person chose in the menu is done one time, and does not become the main action. While the main action is busy the arrow is off, and an open menu closes; the app turns the main button off itself. An arrow that the app turned off before stays off; one that it turns off while the main button is busy comes on at the end, so turn that one off after it",
+  "sets": ["aria-disabled and data-waits on the arrow, while the main button is busy", "all that the part menu sets: roles, tabindex, names, aria-haspopup, aria-expanded, the place"],
+  "controlled": "the app writes aria-disabled on the arrow. The menu has a data-controlled of its own",
+  "front_draws": ["the two as one thing, and a line or a gap that tells them apart", "a sign on the arrow", "each state above in each mode, for each of the two", "the menu, as for the part menu", "a hit area of 44 by 44 px or more for each, 24 or more when dense", "a focus mark with 3:1 against the ground, whole at each of the two", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node, or writes a word", "changes what the main button does or says", "does what an item says: the app does it"]
+}

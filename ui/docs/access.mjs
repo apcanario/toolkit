@@ -66,6 +66,10 @@ const ROWS_KEYS = 'by key: the buttons of the rows are one stop, the arrows go f
 const MANY_ROWS_KEYS = 'by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none', MANY_ROWS_AXE = 'axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone';
 // the parts of step AR-18.11
 const SIFT_KEYS = 'by key: the search, the tools as one stop, each filter, all of them; one filter after the other goes, and the last one gives the focus to the count', FACTS_AXE = 'axe finds nothing: the bar with filters, with none, with the actions in its place; and the facts, which a screen reader has as names with values';
+// the parts of step AR-18.13
+const HELP_KEYS = 'by key: Enter and Space open and close it, the focus stays, Tab goes through what is in it and closes it, Escape gives the focus back', SPLIT_KEYS = 'by key: two stops; Enter on the main one does it and opens nothing; the arrow opens the menu, a way is chosen, Escape and Tab close it';
+// the parts of step AR-18.14
+const HERE_KEYS = 'by key: Shift and F10, or the key for a menu, on what has the focus in a thing; the focus goes back to there';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -100,6 +104,10 @@ export const HELD = {
   'act-on-many': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: { Tab: MANY_ROWS_KEYS, 'ArrowRight, ArrowLeft, Home, End': [MANY_ROWS_KEYS, 'ArrowRight'], 'Enter, Space': [MANY_ROWS_KEYS, 'Enter'] }, file: 'lib-pick-rows' },
   'table-bar': { ...fits('lib-table-bar', FACTS_AXE), keys: { Tab: SIFT_KEYS, Escape: SIFT_KEYS, 'ArrowRight, ArrowLeft': SIFT_KEYS, 'Enter, Space': [SIFT_KEYS, 'Space'], 'Delete, Backspace': [SIFT_KEYS, 'Backspace'] }, file: 'lib-table-bar' }, 'record-facts': { ...fits('lib-table-bar', FACTS_AXE), keys: away('it has no key of its own: its action is a native button or a link') },
   state: { ...fits('lib-state', 'axe finds nothing: the six kinds, in a table and beside a title'), keys: away('nobody can press it: it takes no focus') },
+  'help-button': { ...fits('lib-help-button', 'axe finds nothing: closed, and open'), keys: { 'Enter, Space': HELP_KEYS, Tab: HELP_KEYS, Escape: HELP_KEYS }, file: 'lib-help-button' },
+  'split-button': { ...fits('lib-split-button', 'axe finds nothing: closed, open, and busy'), keys: { Tab: SPLIT_KEYS, 'Enter, Space': SPLIT_KEYS, 'ArrowDown, ArrowUp': SPLIT_KEYS, Escape: SPLIT_KEYS }, file: 'lib-split-button' },
+  'right-click': { ...fits('lib-right-click', 'axe finds nothing: at rest, and with the menu open at the mouse'), keys: { 'Shift+F10, ContextMenu': HERE_KEYS, 'Enter, Space': ['a right click opens the menu of that thing at the mouse, and it is the one that its button opens', 'native: a press on the button is what the test does'], Escape: HERE_KEYS }, file: 'lib-right-click' },
+  'field-extras': { ...fits('lib-field-extras', 'axe finds nothing: a unit, an error and a password that is seen'), keys: { Tab: 'a unit is no part of the value and no stop of the keyboard; a press on it goes to the input', 'Enter, Space': 'the password is seen and hidden again, by mouse and by key; the caret, the focus and the name stay' }, file: 'lib-field-extras' },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

@@ -8,6 +8,22 @@
 - Backlog, older than this step: a new app with `look=esc` is red on its first page. The rule `clipped` finds the words of the button, the slider and the disclosure outside their tile (`/`, light and dark). The same on `main` without this step.
 - Not seen: a real phone, the page inside an Android app.
 
+**Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.
+- **Rows to tick (AR-18.10) and a right click:** the menu is of the one row under the mouse, also when others have a tick. A menu for all of them needs a word in the contract, and an app that asks for it.
+- **The example page of slice 12** puts `right-click` round its `work-table` and writes `data-el="thing"` on each row; nothing else changes.
+- Backlog: a counter of letters in a field. It has an error of its own, and a voice that must not speak at each letter, so it is a step of its own.
+- Backlog: `long-press` stops the menu of the browser on a link and in a field too. `right-click` leaves it there.
+- Not seen: a real Safari, Firefox, a Mac (there the menu comes while the button is still down; that was tried in Chromium on Linux, which does the same), a real phone, a screen reader. WebKit runs the new tests in the nightly run, all but the finger.
+
+**Help button, and split button (2026-12-28, step AR-18.13):** the parts `help-button` and `split-button`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.13. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-13.jpg` and `desk-13.jpg` (two more stand beside them), and the merge.
+- **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. The contracts of all four name it.
+- Open: a screen reader does not read the words of the help by itself. The pattern of the W3C has it so; a person with a screen reader has to say if that is enough.
+- Open, a find of the review: `popover` in a dialog closes when a person clicks its words after its link or button had the focus, for the dialog takes the focus (`focusout` in `hang.js`). `help-button` has its own answer; the shared one was not changed here.
+- Open: the main button of a split button does not remember the last way. No case asks for it.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader.
+
 **State (2026-12-28, step AR-18.12):** the part `state`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.12. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-12.jpg` and `desktop-12.jpg` (the others stand beside them), and the merge.
 - **The example page of slice 12** takes `state` in the column "State" of `work-table` and beside the title of a record. The pages of the older steps still have the word alone.

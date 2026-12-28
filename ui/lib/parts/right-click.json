@@ -1,0 +1,47 @@
+{
+  "part": "right-click",
+  "group": "actions",
+  "source": "The line \"Menu on right click\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern menubar (\"a command, such as Shift + F10, that opens a context specific menu\"). No app has it yet",
+  "elements": {
+    "right-click": "any element round the things and their menu; it is the part",
+    "thing": "what a person points at: a line of a list, a card, the tr of a work table. With a value of its own in data-value, or in the button",
+    "opener": "in each thing: a native button with popovertarget=\"<id>\" and a name that says which thing. In a work table it is the button of the row, as it is there",
+    "menu": "the part `menu`. One for all things, or one for each: it is the one that the button opens",
+    "item": "in the menu: what can be done with the thing"
+  },
+  "layout": "right-click.css, and hang.css for the menu",
+  "states": {
+    "rest": "",
+    "hover": "the thing: :hover. The button: :hover",
+    "focus": "the button: :focus-visible",
+    "pressed": "the button: :active",
+    "menu open": "the thing: :has([aria-expanded=\"true\"]). The button: [aria-expanded=\"true\"]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{thing, open, act} before the menu of a thing opens: act is its button. Now the app can turn items off for this thing; preventDefault() opens nothing. {thing, value, on, item, act} after a person chose: the menu is closed. Both come on the part, for a press on the button too. The events of the menu come up as well: look at e.target. In a work table that part says it, with {row}"
+  },
+  "keys": {
+    "Shift+F10, ContextMenu": "on what has the focus in a thing: opens its menu there",
+    "Enter, Space": "on the button: opens the menu at the button (native)",
+    "Escape": "closes the menu; the focus goes back to where it was"
+  },
+  "gestures": { "right button of the mouse": "opens the menu of the thing at the mouse", "a hold of half a second": "the same at the finger, which moves less than 10 px" },
+  "rule": "the same menu as the button, never a second one. The browser keeps its own menu on a link, in a field, on words that are marked, with Shift, and where the button is missing or off. The menu begins at the point, goes along when the page scrolls, and closes when its thing is out of view. When the app draws the things again, the menu stays with the one whose button has the same value, and closes when there is none",
+  "sets": [
+    "nothing of its own: the menu and its button are those of `menu`, or of `work-table`",
+    "it holds back the menu of the browser, and the click at the end of a hold"
+  ],
+  "controlled": "no difference: there is no state. What `menu` says of it is true here",
+  "front_draws": [
+    "the button in each thing, in sight at all times: 44 px, 24 px or more when dense",
+    "the thing whose menu is open, so a person sees what the menu is for",
+    "what `menu` asks for"
+  ],
+  "library_never": [
+    "makes a node or writes a word",
+    "opens a menu that no button opens",
+    "takes the menu of the browser from a link or a field",
+    "says that a thing can be held"
+  ]
+}
