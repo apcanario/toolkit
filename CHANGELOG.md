@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — AR-18.27: person, and cut words (no version)
+TIMELINE
+- **`person`:** a small picture of a person or a firm. With no picture, with one that does not load, and until it is there, one sees the letters of the name in the same square. A face can stand alone, large, or for nobody yet; a row of them ends in a button for the list of all.
+- **`cut-words`:** a text that is cut after 1 to 6 lines, and a button that shows all of it. It is there only when something is cut, in this width and this face. The name of a file can keep its end. A link in the cut piece opens it, and on paper all of it stands.
+- **The core** hears that a picture came (`load`, on the way down), and that its address changed (`src`).
+- **The front check** knows both parts. Words that are cut on purpose are asked when they are open; a cut text must have as many lines as were asked for, and a button that one sees.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/people-notes.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.26: move by hand, and count (no version)
 AR-18.26 · 2026-12-28 · 10:00 to 10:39 UTC · 39 min
 - **`move-by-hand`:** a list whose order a person makes. A handle to drag, by mouse and by finger; one press on it and two buttons in the row do the same; by key Enter takes the row, the arrows, Home and End move it, Enter puts it down and Escape puts it back. Alt with an arrow moves it one place at once. Each move is said. The app hears the new order one time, and a write that fails puts the row back.

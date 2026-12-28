@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.27: person, and cut words
+- **Changed:** `person`, a small picture or the letters of a name; and `cut-words`, a long text with a button for the rest. Drawn in rcl alone.
+- **Decision:** the letters stand in the full square of the look, black on light and light on black. Lost: a colour for each name, which says nothing about a person. The one with nobody has the red point, for that is the one that somebody must take. Lost: a grey head. The words open in their place, by the same press for a finger, a mouse and a key. Lost: a tooltip, which a finger never sees.
+- **Numbers:** 42 planted faults in the code (`docs/plans/ar-18/faults-27.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** a fresh reviewer put one text that is cut into another, and the page froze: both took the first button that they found and wrote on it in turn. In the same way it took the second line of a person for its own words. Both parts pass the tests alone, so there is a test with the two together now. The gap before a button that was not there made a text in one line look too long. The first drawing of the picture was a square head, and looked like a toy.
+- **Picture:** `docs/plans/ar-18/phone-27.jpg`, `docs/plans/ar-18/desktop-27.jpg`
+
 ### AR-18.26: move by hand, and count
 - **Changed:** `move-by-hand`, a list that a person puts in order by drag, by press or by key; and `count`, how many are new on a thing. Drawn in rcl alone.
 - **Decision:** the other rows step aside while one moves, so what one sees is what one gets. Lost: a line that shows where the row would land, which a person who does not see never meets. The two buttons come only in the row that is in the hand. Lost: two buttons in each row, which on a phone take a quarter of it. The row in the hand is filled, as all that is pressed in this look. Lost: a shadow. The count is black and the point is red: words on the red have too little contrast. Lost: a red number.

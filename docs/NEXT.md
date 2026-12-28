@@ -1,5 +1,13 @@
 # Next
 
+**Person, and cut words (2026-12-28, step AR-18.27):** the parts `person` and `cut-words`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.27. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-27.jpg` and `desktop-27.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.
+- Backlog: who is there now, as a point at the face. It needs its word too, and no app knows it yet.
+- Backlog: a `person` in the rows of `history`, `work-table` and `list-to-select`. It was not tried there.
+- Backlog: `cut-words` in a cell of a `work-table`, which has one button for all its long words.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Move by hand, and count (2026-12-28, step AR-18.26):** the parts `move-by-hand` and `count`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.26. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-26.jpg` and `desktop-26.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost `count`; both are "in progress" now.

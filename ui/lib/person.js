@@ -8,18 +8,18 @@ let cutter;
 const first = word => { if (!Intl.Segmenter) return [...word][0]; cutter ??= new Intl.Segmenter(); return cutter.segment(word)[Symbol.iterator]().next().value.segment; };
 /** The first letter of the first word and that of the last one; of one word one letter. A bracket or a dash is no word. */
 export function lettersOf(name, lang) {
-  const words = name.split(/\s+/).map(word => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean), text = (words.length > 1 ? [words[0], words.at(-1)] : words).map(first).join('');
-  try { return text.toLocaleUpperCase(lang); } catch { return text.toUpperCase(); } // a language that the browser cannot read
+  const words = name.split(/\s+/).map(word => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean), up = text => { try { return text.toLocaleUpperCase(lang); } catch { return text.toUpperCase(); } }; // a language that the browser cannot read
+  return (words.length > 1 ? [words[0], words.at(-1)] : words).map(word => first(up(first(word)))).join(''); // a large ß is two letters
 }
 /** Is the picture there? One that is on its way is not, also when the one of before still stands in its place. */
 const isThere = picture => !!picture && picture.complete && picture.naturalWidth > 0;
 
 function sync(el) {
-  const letters = named(el, 'letters'), own = el.dataset.letters, name = named(el, 'name')?.textContent ?? '';
+  const letters = named(el, 'letters'), own = el.dataset.letters, name = named(el, 'name');
   if (!letters) return; // nobody is there yet: the face has no letters
-  const text = own ?? lettersOf(name, el.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined);
-  if (text && letters.textContent !== text) letters.textContent = text;
+  const text = own ?? lettersOf(name?.textContent ?? '', el.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined);
+  if ((name || own) && letters.textContent !== text) letters.textContent = text;
   set(el, 'data-is', isThere(named(el, 'picture')) ? 'picture' : 'letters');
 }
 const came = e => { const el = e.target.dataset?.el === 'picture' && partOf(e, PART); if (el && !isControlled(el)) sync(el); };
-define(PART, { sync, on: { load: came, error: came } });
+define(PART, { sync, on: { load: came } });

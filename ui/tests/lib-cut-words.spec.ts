@@ -43,8 +43,8 @@ test('one line: the button does not make its own need, and does not come and go'
 });
 test('cut in the middle: the end stands whole, and open one reads one name', async ({ page }) => {
   for (const dir of ['', 'rtl']) {
-    await open(page, bare('cut-words'), { css: 'body { width: 340px } p { font: 16px/20px sans-serif }', dir }); const name = page.locator('[data-part="cut-words"]').nth(1), end = (await name.locator('[data-el="end"]').boundingBox())!, start = (await name.locator('[data-el="start"]').boundingBox())!, all = (await name.locator('[data-el="words"]').boundingBox())!;
-    expect(start.height).toBe(20); expect(end.x).toBeGreaterThanOrEqual(start.x + start.width - 1); expect(end.x + end.width).toBeLessThanOrEqual(all.x + all.width + 1); await name.getByRole('button').click(); expect(await name.locator('[data-el="words"]').evaluate(e => (e as HTMLElement).innerText)).toBe('Quotation for the kitchen of the school by the river, second version, 2026-1104.pdf');
+    await open(page, bare('cut-words').replaceAll('<p ', '<p dir="auto" '), { css: 'body { width: 340px } p { font: 16px/20px sans-serif }', dir }); const name = page.locator('[data-part="cut-words"]').nth(1), end = (await name.locator('[data-el="end"]').boundingBox())!, start = (await name.locator('[data-el="start"]').boundingBox())!, all = (await name.locator('[data-el="words"]').boundingBox())!;
+    expect(start.height).toBe(20); expect(await name.locator('[data-el="end"]').evaluate(e => e.scrollWidth - e.clientWidth), 'nothing of the end is cut').toBeLessThanOrEqual(0); expect(end.x).toBeGreaterThanOrEqual(start.x + start.width - 1); expect(end.x + end.width).toBeLessThanOrEqual(all.x + all.width + 1); await name.getByRole('button').click(); expect(await name.locator('[data-el="words"]').evaluate(e => (e as HTMLElement).innerText)).toBe('Quotation for the kitchen of the school by the river, second version, 2026-1104.pdf');
   }
 });
 test('a link in what is cut takes the focus: all of it is shown', async ({ page }) => {
@@ -64,6 +64,17 @@ test('cut again far down, the button is in view', async ({ page }) => {
 test('all the words are heard while they are cut, and on paper all of them stand with no button', async ({ page }) => {
   // the app draws it: on paper no script has the time to
   await open(page, cut(LONG, { more: ' data-controlled' }), { css: CSS }); await expect(page.getByRole('paragraph')).toHaveText(LONG); await page.emulateMedia({ media: 'print' }); expect(await high(page)).toBeGreaterThan(60); await expect(button(page)).toBeHidden();
+});
+test('one in another, and a person in the words: each has its own button and its own words', async ({ page }) => {
+  const inner = cut('Short.').replaceAll('id="', 'id="in-').replace('<button type="button" id="in-after">After</button>', ''), who = '<span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters"></span></span><span data-el="text"><span data-el="name">Mill Bakery</span><span data-el="more" id="does">Customer</span></span></span>';
+  await open(page, cut(`${who} ${LONG}`).replaceAll('<p data-el="words" id="words">', '<div data-el="words" id="words">').replace('</p>', `${inner}</div>`), { css: CSS });
+  await page.evaluate(() => new Promise(done => setTimeout(done, 200))); // it answers: the two do not write on one button in turn
+  await expect(page.locator('#in-all')).toBeHidden(); await button(page).click(); await expect(button(page)).toHaveAccessibleName('Show less'); await expect(page.locator('#does')).toBeVisible(); expect(await told(page)).toEqual([{ of: 'cut', open: true }]);
+});
+test('cut in the middle and open, the button goes when there is room; in a narrow place nothing lies over it', async ({ page }) => {
+  const two = '<span data-el="start">Quotation for the kitchen of the school, </span><span data-el="end">2026-1104-second.pdf</span>';
+  await open(page, cut(two, { lines: 1, width: 300, more: ' data-open' }), { css: CSS }); await expect(button(page)).toBeVisible(); await run(page, "one('#place').style.width = '2000px'"); await expect(button(page)).toBeHidden();
+  await open(page, cut(two, { lines: 1, width: 120 }), { css: CSS }); await expect(button(page)).toBeVisible(); const end = (await page.locator('[data-el="end"]').boundingBox())!; expect(end.x + end.width).toBeLessThanOrEqual((await button(page).boundingBox())!.x + 1);
 });
 test('axe finds nothing: cut, open, and with nothing to cut', async ({ page }) => {
   await open(page, `<main><h1>Note</h1>${cut(LONG)}</main>`, { css: CSS }); const faults = async () => (await new AxeBuilder({ page }).analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html}`);

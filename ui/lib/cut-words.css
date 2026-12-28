@@ -10,7 +10,7 @@
   /* cut in the middle: the end stands whole, and the start gives way */
   [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="words"]:has(> [data-el="start"]) { display: flex; }
   [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="start"] { min-width: 0; -webkit-line-clamp: 1; word-break: break-all; }
-  [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="end"] { flex: none; white-space: pre; }
+  [data-part="cut-words"]:is(:not([data-open]), [data-measure]) [data-el="end"] { flex: none; box-sizing: border-box; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
   [data-part="cut-words"][data-measure] [data-el="all"] { position: absolute; }
 }
 /* with no button there is no room for one, and no gap before it */

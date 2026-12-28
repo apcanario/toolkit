@@ -49,7 +49,7 @@
       "name": "six on one order",
       "good": true,
       "markup": "person.order.html",
-      "why": "three faces have room, and the button opens all six with their names. Two have no picture, and the letters stand in its place"
+      "why": "three faces have room, and the button opens all six with their names. Those with no picture have letters. With the part popover the list hangs at the button; here the browser puts it in the middle"
     },
     {
       "name": "letters alone",
@@ -69,7 +69,6 @@
     "before the script runs the letters are what the server wrote",
     "in a script that joins its letters, and in a firm with a word in brackets at the end, write data-letters yourself",
     "an svg as a picture needs its own width and height, or the browser says that it is not there",
-    "to take a picture away take the img out: a src that is only removed tells nobody",
     "no person has tested it with a screen reader"
   ],
   "related": [

@@ -19,6 +19,7 @@ for (const shadow of [false, true]) test(`with no picture there are letters, ${s
   await open(page, who('Mill Bakery'), { shadow, css: CSS }); expect(await face(page)).toBe('MB');
   await run(page, `one('#one [data-el="face"]').insertAdjacentHTML('beforeend', \`<img data-el="picture" alt="" src="${DOT}">\`)`); await expect.poll(() => face(page), 'a picture that comes later').toBe('+picture');
   await run(page, "one('img').src = 'http://desk.test/none.png'"); await expect.poll(() => face(page), 'one that did not come').toBe('MB');
+  await run(page, `one('img').src = "${DOT}"`); await expect.poll(() => face(page)).toBe('+picture'); await run(page, "one('img').removeAttribute('src')"); expect(await face(page), 'one with no address any more').toBe('MB');
   await run(page, "one('img').remove()"); expect(await face(page)).toBe('MB');
 });
 test('until the picture is there one sees the letters, and nothing moves when it comes', async ({ page }) => {
@@ -35,8 +36,8 @@ test('another person in the same place: the picture of the one before is not the
 });
 test('the letters: the first word and the last one, one word, signs, accents, other scripts, and those of the app', async ({ page }) => {
   await open(page, who('River and Sea Transport'), { css: CSS }); expect(await face(page)).toBe('RT');
-  for (const [name, letters] of [['Bakery', 'B'], ['  night   shift ', 'NS'], ['"Mill" Bakery -', 'MB'], ['élan école', 'ÉÉ'], ['e\u0301lan Mill', 'E\u0301M'], ['7 Seas', '7S'], ['製粉所', '製'], ['Οδός Ήλιος', 'ΟΉ']]) { await run(page, `one('[data-el="name"]').textContent = ${JSON.stringify(name)}`); expect(await face(page), name).toBe(letters); }
-  await run(page, "one('[data-el=\"name\"]').textContent = ''"); expect(await face(page), 'with no name the last ones stay').toBe('ΟΉ');
+  for (const [name, letters] of [['Bakery', 'B'], ['  night   shift ', 'NS'], ['"Mill" Bakery -', 'MB'], ['élan école', 'ÉÉ'], ['e\u0301lan Mill', 'E\u0301M'], ['7 Seas', '7S'], ['ßen mill', 'SM'], ['製粉所', '製'], ['Οδός Ήλιος', 'ΟΉ']]) { await run(page, `one('[data-el="name"]').textContent = ${JSON.stringify(name)}`); expect(await face(page), name).toBe(letters); }
+  await run(page, "one('[data-el=\"name\"]').textContent = ''"); expect(await face(page), 'with no name no letters of the one before').toBe('');
   await run(page, "one('#one').dataset.letters = 'X2'; sync(one('#one'))"); expect(await face(page)).toBe('X2');
 });
 test('the letters are large in the way of the language, and a language that nobody knows breaks nothing', async ({ page }) => {

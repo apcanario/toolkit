@@ -112,6 +112,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **Large number and history** are drawn there too. The five ways of a trend and the three marks of an event are looked at as the signs of a state are: one sees each of them, and no two have one form with no colour. An event that takes the focus shows it, and the words for events that did not come are there.
 
+**A person, and words that are cut** are drawn there too. The face of nobody is told from that of somebody with no colour, and the letters are read also in the large size. A text is looked at cut (it has as many lines as were asked for, and one sees its button) and open, where each word must be whole.
+
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
 
 **Not drawn yet.** `lib/undrawn.json` says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.

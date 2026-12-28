@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,52 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.27: person, and cut words
+
+To press: `people-notes.html`, one file (`build-27.py`). One order of a bakery: who has it, who is on it, a long note, two files. The address picks: `people-notes.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&none=1&open=1` (none: no picture comes; the others stand in `build-27.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, with no picture, the list of all, the words open, and with the colour taken out, light and dark. `pictures-27.mjs` stops when a thing goes out of the window, or when a face has not what its title says | `phone-27.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense with no picture, and from right to left | `desktop-27.jpg` |
+
+The picture of Pedro is a drawing made for this page, and shows nobody.
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Decorative images of the W3C](https://www.w3.org/WAI/tutorials/images/decorative/) | An image that the words beside it describe has an empty alt: the name is always text, and the picture says nothing |
+| [Atlassian, avatar](https://atlassian.design/components/avatar/usage) | No tooltip on a face that nobody can press: a keyboard does not get there |
+| [Atlassian, avatar group](https://atlassian.design/components/avatar-group/usage) | "+N" for the rest, a press opens the list with the names, and the group has a name of its own |
+| [Fluent 2, avatar](https://fluent2.microsoft.design/components/web/react/core/avatar/usage) | A status needs its words too |
+| [Disclosure of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Enter and Space, `aria-expanded`, `aria-controls` |
+| [Carbon, overflow](https://www.carbondesignsystem.com/building-blocks/core/patterns/overflow-content) | Titles, labels and errors are never cut; "Show more" is a button; cut in the middle where the ends differ |
+
+## Decided
+
+- **Letters until the picture is there.** Lost: an empty square, or the sign of the browser for a broken picture.
+- **The letters are of the first word and the last one.** One word gives one letter. The app can write others.
+- **A new name with the picture of the one before shows letters** until the new picture is there.
+- **The words open in their place.** Lost: a tooltip, which a finger does not get, and a box over the page.
+- **It is measured and not counted.** The button is there only when something is cut, in this width and this face.
+- **The end of the name of a file is a piece of its own,** which the app gives. Lost: the library cuts it, for it makes no node.
+
+## Left out, with its reason
+
+- A point for who is there now: no app knows it yet. In the backlog (`docs/NEXT.md`).
+- A round face: in this look what is round is a point.
+- A cut at the start: no case asks for it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-person lib-cut-words           # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-27.mjs                             # 42 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
