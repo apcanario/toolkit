@@ -30,7 +30,7 @@ SITE = "https://apcanario.github.io/portfolio/systems/library/"  # where it is p
 TITLE, CLAIM = "armory", "Free components for your website or app."
 # the first words of the home, approved by the owner of the library: not to be changed here
 IS = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
-ASK = f"Read {SITE}llms.txt and use armory to build: [what you want]"
+GIVE, ASK = "Give your AI this address and tell it what you want.", f"Read {SITE}llms.txt and use armory to build: [what you want]"
 FOLDERS = ("instruments", "parts")  # of ui/lib/. Where a part stands is its `group`, a field of its contract; ui/lib/groups.json has the groups, their names and their order
 BY_HAND = {"install": "Install", "first-component": "Your first component", "frameworks": "Use in a framework", "themes": "Themes", "make-a-look": "Make a theme", "foundations": "Foundations", "build-with-ai": "Build with AI"}  # pages/<name>.md; one that is missing says so
 ALL = "components.html"          # the list of all components
@@ -46,7 +46,7 @@ FRAME = ("tooltip", "side-nav", "top-bar")  # the components of the library that
 NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "order": "Order", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A theme draws", "library_never": "The library never", "also": "It is also"}
 # what other kits and people call a part, for the search alone: no page shows it
-ALSO = {"act-on-many": "bulk actions batch actions selection bar contextual action bar action bar for selected", "alert": "banner callout notice", "breadcrumbs": "breadcrumb trail path you are here", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "combobox": "autocomplete typeahead searchable select dropdown with search lookup suggestions", "count": "badge notification dot counter unread bubble indicator number of new", "person": "avatar initials profile picture user photo persona face pile avatar group", "several-notes": "toast stack snackbar queue notifications flags notification stack multiple toasts undo sonner toaster", "grey-forms": "skeleton skeleton screen placeholder shimmer loading placeholder ghost content loader", "message-to-close": "inline message inline alert notification dismissible closable callout message bar retry error message", "app-message": "banner system message global alert offline no network connection lost maintenance announcement strip", "cut-words": "truncate truncation ellipsis show more show less read more line clamp overflow text expandable", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dialog": "modal popup window confirm alert dialog overlay", "date-range": "date range picker daterange calendar start end from to period datepicker", "dial": "knob rotary volume", "edit-in-place": "inline edit editable text click to edit rename quick edit",
+ALSO = {"act-on-many": "bulk actions batch actions selection bar contextual action bar action bar for selected", "alert": "banner callout notice", "breadcrumbs": "breadcrumb trail path you are here", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "combobox": "autocomplete typeahead searchable select dropdown with search lookup suggestions", "count": "badge notification dot counter unread bubble indicator number of new", "person": "avatar initials profile picture user photo persona face pile avatar group", "several-notes": "toast stack snackbar queue notifications flags notification stack multiple toasts undo sonner toaster", "grey-forms": "skeleton skeleton screen placeholder shimmer loading placeholder ghost content loader", "message-to-close": "inline message inline alert notification dismissible closable callout message bar retry error message", "error-page": "404 not found 403 forbidden access denied no permission unauthorized 500 server error result page something went wrong oops exception fallback error boundary", "used-space": "storage quota usage meter gauge disk space capacity limit plan usage bar allowance", "app-message": "banner system message global alert offline no network connection lost maintenance announcement strip", "cut-words": "truncate truncation ellipsis show more show less read more line clamp overflow text expandable", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dialog": "modal popup window confirm alert dialog overlay", "date-range": "date range picker daterange calendar start end from to period datepicker", "dial": "knob rotary volume", "edit-in-place": "inline edit editable text click to edit rename quick edit",
         "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "field-extras": "input group addon prefix suffix affix unit currency show password reveal eye", "form-steps": "wizard stepper steps multi step form multi-step progress tracker progress indicator checkout onboarding", "page-head": "page header title bar heading actions subheader hero", "small-question": "popconfirm popover confirm confirmation bubble are you sure delete confirm", "open-rows": "expandable rows row expansion row details nested row master detail accordion table collapsible", "own-columns": "column resize resizing reorder columns show hide columns column picker column chooser visibility table settings customize view", "cells-to-edit": "editable cells editable table inline edit grid spreadsheet data entry excel edit cell datagrid", "huge-table": "virtual table virtualized virtualised virtual scroll infinite scroll windowing large data big table thousands of rows data grid", "list-to-select": "listbox list box selectable list master detail list view inbox single select sidebar list", "move-by-hand": "drag and drop reorder sortable list sort by hand rearrange rank drag handle", "tree": "tree view treeview file explorer folders hierarchy nested list outline", "large-number": "statistic stat kpi metric figure number card big number trend dashboard tile", "history": "timeline activity log audit log audit trail activity feed changes events", "two-panes": "splitter split pane resizable panels resizer divider master detail", "form": "long form fieldset validation error summary two columns required", "glossary": "terms definitions vocabulary description list", "help-button": "toggletip infotip info button contextual help question mark more information", "ladder": "stepper wizard progress tracker steps of a process", "gallery": "lightbox carousel slideshow", "many-tabs": "overflow tabs scrollable tabs tab bar more tabs", "menu": "dropdown actions kebab", "multiselect": "multi select picker checkbox list pick many", "number-field": "stepper spinner spinbutton spin button quantity numeric input counter plus minus increment", "nothing-here": "empty state blank slate no results no data placeholder", "pager": "previous next", "pagination": "page numbers paging paginator pages of a table rows per page", "pick-rows": "row selection selectable rows select all bulk select multi select table checkbox column", "popover": "popup flyout dropdown panel hovercard", "progress": "loading bar progressbar percent upload determinate indeterminate", "questions": "faq quiz", "record-facts": "description list key value pairs descriptions details labeled value properties", "range-slider": "dual slider two thumbs double slider min max price range multi thumb", "right-click": "context menu contextmenu secondary click shortcut menu", "search": "searchbox", "select": "dropdown listbox",
         "side-nav": "side navigation side menu sidebar navigation rail app menu left nav", "sheet": "bottom sheet action sheet", "side-panel": "side sheet details pane inspector master detail aside split view", "slider": "range volume", "state": "status label lozenge status light status indicator health badge", "split-button": "combo button button with menu main action", "switch": "toggle", "switch-field": "toggle in a form checkbox boolean setting", "table": "comparison table", "table-bar": "table toolbar filter bar search bar active filters applied filters", "tag": "chip label pill badge token removable filter", "tag-field": "tag picker tags input chips input token field multi select with chips tokenizer", "theme": "dark mode light mode", "toast": "snackbar notification", "toolbar": "action bar command bar button group overflow", "tooltip": "hint hover bubble title", "upload": "file uploader dropzone drop zone drag and drop attachment attach files file input", "top-bar": "app bar header navbar navigation bar masthead", "waiting": "spinner loader loading indicator activity busy throbber", "work-table": "data grid data table datagrid row actions sticky columns fixed columns frozen columns sortable", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
@@ -206,8 +206,9 @@ class Library:
         self.changes = changelog(ui)
         by_hand = next(f for f in (ui / "docs" / "pages", HERE / "pages") if f.is_dir())
         pages = {f.stem: f.read_text("utf-8") for f in sorted(by_hand.glob("*.md"))}
-        self.skill = pages.pop("skill")
+        self.skill, self.steps = pages.pop("skill"), pages.pop("steps")
         self.pages = {n: pages.pop(n, None) for n in BY_HAND} | pages
+        self.ready = (ui / "take.py").is_file()
         # a pinned copy without ui/make or ui/product has no such page: a kit goes out, and only the product knows what may not go with it
         self.kits = (ui / "make" / "build.py").is_file() and (ui / "product" / "looks.json").is_file() and (ui / "take.py").is_file()
         # who sends a person to a part: { part: [(from, the line of not_when)] }
@@ -297,6 +298,11 @@ def example_id(e: dict) -> str:
     return slug(said(begin(e["name"])))
 
 
+def ask(word: str = "") -> Box:
+    """The sentence that a person gives to an AI; on the page of a component with its name."""
+    return Box("ask-ai", [Pre(ASK.replace("use armory", f"use {word} from armory") if word else ASK, "", "")])
+
+
 def example(part: Part, e: dict, up: str, first: bool = False) -> list:
     """first: the part at the head of its page, with the button that copies the whole page round it."""
     tall = 380 if part.instrument else 170  # until the example says how high it is (try.js)
@@ -331,7 +337,7 @@ def take_line(lib: Library, part: Part | None = None) -> list:
         return [P(["This component has no script: it is markup, and a theme draws it. It needs one file, ", Link("lib.css", "../try/lib/lib.css"), "."]),
                 *([P(["Then put an example into an empty page beside ", Code("lib/"), ".", *copied]), Pre(EMPTY, "index.html", "html")] if copied else [])]
     also = [lib.by[n].word if n in lib.by else pretty(n) for n in names if part and n != part.name]
-    out = [P(["In the folder of your app, with Git and Python 3.11. The files come into ", Code("lib/"), " with a lock that names their commit."]
+    out = [P(["In the folder of your app, with Git and Python 3.9 or newer. The files come into ", Code("lib/"), " with a lock that names their commit."]
              + ([f" {' and '.join(also)} {'comes' if len(also) == 1 else 'come'} too: the examples have {'it' if len(also) == 1 else 'them'}."] if also else []) + [" Name all components of your app in one call. With ", Code("--look minimal"), ", or another theme to take, its drawing comes too, into ", Code("lib/look/"), "."]),
            Pre(f"git clone {REPO} ../toolkit\npython3 ../toolkit/ui/take.py {' '.join(names)} --into lib", "Install", "sh")]
     if part is None:
@@ -406,7 +412,7 @@ def part_page(lib: Library, part: Part, first) -> list:
         out += [H(2, "The component", "the-part"), *example(part, good[0], up, True)]
     elif part.bare:
         out += [H(2, "The markup"), P("The bare markup of the component. It does nothing until its script is there: see “Install”."), bare]
-    out += [H(2, "Install"), *take_line(lib, part)]
+    out += [H(2, "Build with AI"), P(GIVE), ask(part.word), H(2, "Install"), *take_line(lib, part)]
 
     sent = lib.sent.get(part.name)
     out += made("Why use it",
@@ -482,7 +488,7 @@ def home(lib: Library, first) -> list:
     hero = [Box("", [H(1, CLAIM, "armory"), P(IS, "is"), P([Link("Browse components", ALL), " ", Link("Get started", "install.html"), " ", Link("Build with AI", "build-with-ai.html")], "keys")]),
             *([Live(stage(lib, part, first, "", f'<a href="{part.page}">{part.word}</a>'), [])] if part else [])]
     return [Box("hero", hero),
-            H(2, "Build with AI", "for-agents"), P("Give your AI this address and tell it what you want."), Box("ask-ai", [Pre(ASK, "", "")]),
+            H(2, "Build with AI", "for-agents"), P(GIVE), ask(),
             H(2, "Components", "parts"), Live(f'<ul class="groups">{"".join(way(*g) for g in groups)}</ul><a id="states" href="{ALL}#states" data-moved hidden></a>', [List([[Link(name, to)] for _, to, name in groups])]),
             P(["Not sure which one? ", Link("Choose a component", "which.html"), " starts from what the person does."]),
             H(2, "Themes", "looks"), List(themes),
@@ -549,7 +555,7 @@ def by_hand(lib: Library, name: str, text: str | None) -> list:
             b.id = name if name != "themes" else "all"  # the name of the file: the words of a title can change. "themes" is the switch of the live component
     fix = lambda t: t if re.match(r"\w+:|#|//", t) else re.sub(r"\.md(?=$|#)", ".html", t) if re.fullmatch(r"(?:parts/)?[\w-]+\.(?:md|html)(?:#[\w-]*)?|(?:llms\.txt|parts\.json|SKILL\.md)", t) and t != "SKILL.md" else t if t == "SKILL.md" else f"{REPO}/blob/main/{place(t)}"
     links(blocks, fix)
-    blocks = [Box("ask-ai", [b]) if isinstance(b, Pre) and b.code == ASK else b for b in blocks]
+    blocks = [ask() if isinstance(b, Pre) and b.code == ASK else b for b in blocks]
     return blocks if any(isinstance(b, H) and b.level == 1 for b in blocks) else [H(1, BY_HAND.get(name, pretty(name))), *blocks]
 
 
@@ -577,6 +583,17 @@ def links(value, fix) -> None:
             links(v, fix)
 
 
+def to_take(lib: Library) -> list:
+    """The names of the looks that a person can take. ui/product/build.py writes over this line: there all of them."""
+    return sorted(k.name for k in lib.board.looks.values() if k.invented)
+
+
+def steps(lib: Library) -> str:
+    """pages/steps.md: what an agent does, first in llms.txt and in SKILL.md. A pinned copy without ui/take.py has no ready/, and does not speak of it."""
+    text = lib.steps if lib.ready else re.sub(r"^<!-- ready -->$.*?^<!-- /ready -->$\n", "", lib.steps, flags=re.M | re.S)
+    return filled(lib, re.sub(r"^<!-- /?ready -->\n", "", text, flags=re.M)).strip()
+
+
 def filled(lib: Library, text: str) -> str:
     """What a page by hand takes from the data: {{names}}, {{engines}}, {{choose}}, {{take}}, {{themes}}, {{kit}}. {{stage}} is of by_hand()."""
     def choose():
@@ -593,8 +610,20 @@ def filled(lib: Library, text: str) -> str:
         code = lambda list_: [x for n in list_ for x in (Code(n), ", ")][:-1]
         still = code(sorted(p.name for p in lib.parts if not script_of(lib.lib, p.name)))
         return [List([[Strong(name), ": ", *code(p.name for p in lib.of(g)), "."] for g, name in lib.groups.items()]), P([*still[:-2], " and ", still[-1], " have no script."]),
-                P(["Themes to take: ", *code(sorted(k.name for k in lib.board.looks.values() if k.invented)), "."])]
-    fill = {"names": names, "engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
+                P(["Themes to take: ", *code(to_take(lib)), "."])]
+    def colours():
+        rows = [lib.board.looks[n] for n in to_take(lib)]
+        faces = lambda k: list(dict.fromkeys(re.findall(rf'"{k.name}/[^"]+"', (k.folder / "design" / "tokens.css").read_text("utf-8"))))
+        return [Table(["Theme", "What it is", "Dark: ground, text", "Light: ground, text", "`font-family`"], [[[Code(k.name)], changed(k.app.get("line", "")), *([Code(k.dots[m][0]), " ", Code(k.dots[m][1])] for m in ("dark", "light")), [x for f in faces(k) for x in (Code(f), " ")][:-1]] for k in rows])]
+    def undrawn():
+        """Which parts not all of these looks draw: the parts with the same looks in one line."""
+        groups = {}
+        for p in lib.parts:
+            groups.setdefault(tuple(n for n in to_take(lib) if p.name not in lib.board.undrawn.get(n, [])), []).append(p.name)
+        groups.pop(tuple(to_take(lib)), None)
+        code = lambda list_: [x for n in list_ for x in (Code(n), ", ")][:-1]
+        return [P("Each of these themes draws all components, but for these:"), List([[*(["Drawn in ", *code(of), " alone: "] if of else ["Drawn in none of them, so take them with no theme and write their CSS yourself: "]), *code(names), "."] for of, names in groups.items()])] if groups else []
+    fill = {"names": names, "looks": colours, "undrawn": undrawn, "engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
             "choose": choose, "take": lambda: take_line(lib), "themes": lambda: drawn_in(lib),
             "kit": lambda: [P(["To change the colours, the corners or the typeface of a theme before you take it: ", Link("Make your kit", KIT), "."])] if lib.kits else []}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: markdown(fill[m[1]]()).strip() if m[1] in fill else m[0], text)
@@ -701,14 +730,13 @@ def parts_json(lib: Library) -> dict:
 
 def llms(lib: Library, titles: dict) -> str:
     row = lambda p: [Link(p.word, p.page), " ", lib.sign(p.state), ": ", *(said(p.one) if p.guide else ["its guide is in work; its contract is there"]), *([" Forms: ", ", ".join(f["name"] for f in p.guide["forms"]), "."] if p.guide and p.guide.get("forms") else [])]
-    blocks = [H(1, TITLE), P([CLAIM, " Each component is behaviour on native HTML. A theme draws it, and your app gives the words, the values and the sound."], "note"),
-              P(["Begin with the need: “Choose a component”. Then open the page of the component. Its first good example works in an empty page when the files under “Install” are beside it, in ", Code("lib/"), "."]),
-              H(2, "Start"), List([[Link("Choose a component", "which.html"), ": from what a person does to the component, with the cases where a component is wrong"], *([Link(t, n), ": ", about] for n, (t, about) in titles.items()),
+    blocks = [H(1, TITLE), P([CLAIM, " Each component is behaviour on native HTML. A theme draws it, and your app gives the words, the values and the sound."], "note"), P("{{steps}}"),
+              H(2, "The pages"), List([[Link("Choose a component", "which.html"), ": from what a person does to the component, with the cases where a component is wrong"], *([Link(t, n), ": ", about] for n, (t, about) in titles.items()),
                                    *([[Link("Make your kit", KIT), ": a page for a person; what an agent does in its place"]] if lib.kits else []), [Link("SKILL.md", "SKILL.md"), ": how to choose, take, draw and check, in one file"], [Link("parts.json", "parts.json"), f": all contracts, guides and examples as data, {(len(json.dumps(parts_json(lib), ensure_ascii=False, indent=1)) + 999) // 1000} kB. One component alone is ", Code("parts/<part>.json")]])]
     for g, name in lib.groups.items():
         blocks += [H(2, name), List([row(p) for p in lib.of(g)])]
     blocks += [H(2, "Optional"), List([[Link("Changelog", "changes.html"), ": what came into the library, the newest first"], [Link("The code", REPO), ": the repository"]])]
-    return markdown(blocks).replace(f"\n{CLAIM}", f"\n> {CLAIM}", 1)
+    return markdown(blocks).replace(f"\n{CLAIM}", f"\n> {CLAIM}", 1).replace("{{steps}}", steps(lib), 1)
 
 
 def index_of(lib: Library, pages: dict) -> list:
@@ -814,6 +842,45 @@ def kit_page(lib: Library, out: Path, taken: dict | None) -> list:
                              ["Send a person to a kit: the address of the page holds it, as in ", Code("make-your-kit.html#look=ram&main=1f6feb&corner=12&shadow=hard"), "."]])])]
 
 
+class Files:
+    """The files of this copy of ui/, as ui/take.py reads them."""
+    name = "this copy"
+
+    def __init__(self, ui: Path):
+        self.ui = ui
+        self.there = {f"ui/{p.relative_to(ui).as_posix()}" for folder in ("lib", "concepts", "fronts") for p in (ui / folder).rglob("*") if p.is_file()}
+
+    def read(self, name: str) -> bytes:
+        return (self.ui / name[3:]).read_bytes()
+
+
+def ready(lib: Library, out: Path) -> None:
+    """ready/<look>/: each look to take, for an agent with no Python: what take.py writes into lib/look/ for all parts, in one style sheet that has the layouts in it. ready/files.json: which files go with which part."""
+    take, source = script_module(lib.ui / "take.py", "docs_take"), Files(lib.ui)
+    names = sorted(p.name for p in lib.parts)
+    files = {"about": "For each component: `lib`, from try/lib/ to lib/; `look`, from ready/<theme>/ to lib/look/, when it is there; `markup`, ready/<theme>/markup/<name>.txt, for your page. For each theme: `files`, from ready/<theme>/ to lib/look/; `not_drawn`, the components that it does not draw.",
+             "components": {n: {"lib": [f for f in files_of(lib.lib, [n]) if f.endswith(".js")], "look": [], "markup": []} for n in names}, "themes": {}}
+    for look in to_take(lib):
+        drawn = {n.removeprefix("look/"): body for n, body in take.look_of(look, names, source).items()}
+        flat = re.sub(r'^@import "\.\./([^"]+)";$', lambda m: (lib.lib / m[1]).read_text("utf-8"), drawn["look.css"].decode("utf-8"), flags=re.M)
+        drawn["look.css"] = f"{lib.kit.small(flat)}\n".encode()
+        own = []
+        for name, body in drawn.items():
+            to = out / "ready" / look / re.sub(r"^(markup/.+)\.html$", r"\1.txt", name)  # as a text: what fetches a page for an agent often gives it the words of an HTML file alone
+            to.parent.mkdir(parents=True, exist_ok=True)
+            to.write_bytes(body)
+            form = Path(name).stem
+            of = [form] if form in names else list(dict.fromkeys(re.findall(r'data-part="([\w-]+)"', drawn[f"markup/{form}.html"].decode()))) if f"markup/{form}.html" in drawn else []
+            for part in (p for p in of if p in names):  # a form of a part stands with the part, and a fader with the dial and the meter
+                has = files["components"][part]["markup" if name.startswith("markup/") else "look"]
+                has += [x for x in [form if name.startswith("markup/") else name] if x not in has]
+            own += [name] if not of else []
+        files["themes"][look] = {"files": sorted(own, key=lambda n: (n != "look.css", n)), "not_drawn": [n for n in names if n in lib.board.undrawn.get(look, [])]}
+    (out / "ready" / "files.json").write_text(json.dumps(files, ensure_ascii=False, separators=(",", ":")).replace('},"', '},\n"') + "\n", "utf-8")
+    if (licence := next((f for f in (lib.ui / "LICENSE", lib.ui.parent / "LICENSE") if f.is_file()), None)):
+        shutil.copyfile(licence, out / "ready" / "LICENSE")
+
+
 def script_module(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
     made = importlib.util.module_from_spec(spec)
@@ -838,6 +905,8 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
             (out / "try" / "lib" / f.relative_to(lib.lib)).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, out / "try" / "lib" / f.relative_to(lib.lib))
 
+    if lib.ready:
+        ready(lib, out)
     pages = {"index.html": (TITLE, home(lib, first)), ALL: ("Components", components(lib)), "which.html": ("Choose a component", which(lib))}
     for name, text in lib.pages.items():
         blocks = by_hand(lib, name, text)
@@ -878,7 +947,7 @@ def first_line(blocks: list) -> str:
 
 
 def by_skill(lib: Library) -> str:
-    return filled(lib, lib.skill)
+    return filled(lib, lib.skill.replace("{{steps}}", steps(lib), 1))
 
 
 def main() -> None:

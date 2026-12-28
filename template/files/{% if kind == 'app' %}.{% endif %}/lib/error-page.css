@@ -1,0 +1,7 @@
+/* The layout of an error page, one for all looks: the sign, the words, and the ways on beside each other, or under each other where there is no room. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="error-page"]) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="error-page"] [data-el="ways"]) { display: flex; flex-wrap: wrap; }
+:where([data-part="error-page"] [data-el="ways"] > *) { max-width: 100%; }
+:where([data-part="error-page"]) :where([data-el="title"], [data-el="text"], [data-el="again"], [data-el="trace"]) { margin: 0; }
+/* the number of a fault is sent to somebody: one press marks all of it */
+:where([data-part="error-page"] [data-el="number"]) { user-select: all; -webkit-user-select: all; }

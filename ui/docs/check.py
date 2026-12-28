@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 from words import changed, faults as other_words  # noqa: E402
 
 # the sections of a page of a part, in this order. A page can be without some of them
-ORDER = ("The component", "The markup", "Install", "Why use it", "How to use it", "Get the most out of it", "Keys and access", "What it is made of", "Themes")
+ORDER = ("The component", "The markup", "Build with AI", "Install", "Why use it", "How to use it", "Get the most out of it", "Keys and access", "What it is made of", "Themes")
 INLINE = {"a", "small", "strong", "em", "mark", "span", "code"}
 VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr", "path", "circle"}
 
@@ -268,6 +268,23 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
             copy = out / "try" / "lib" / f.relative_to(ui / "lib")
             if not copy.is_file() or copy.read_bytes() != f.read_bytes():
                 say(f"try/lib/{f.relative_to(ui / 'lib').as_posix()}", "is not the file of the library")
+    if (out / "ready").is_dir():  # what an agent copies that has no Python
+        ready = json.loads((out / "ready" / "files.json").read_text("utf-8"))
+        if set(ready["components"]) != set(parts):
+            say("ready/files.json", "has not the components of the library")
+        for look, of in ready["themes"].items():
+            wanted = [*(f"ready/{look}/{f}" for f in of["files"]), *(f"ready/{look}/{f}" for part, one in ready["components"].items() if part not in of["not_drawn"] for f in [*one["look"], *(f"markup/{m}.txt" for m in one["markup"])])]
+            for file in [*wanted, *(f"try/lib/{f}" for one in ready["components"].values() for f in one["lib"])]:
+                if not (out / file).is_file():
+                    say(file, "is not there, and ready/files.json names it")
+            sheet = text.get(f"ready/{look}/look.css", "")
+            if "@import" in sheet:
+                say(f"ready/{look}/look.css", "asks for a file that nobody copies")
+            for file in set(re.findall(r"url\([\"']?((?!data:)[^)\"'#]+)", sheet)) - set(of["files"]):
+                say(f"ready/{look}/look.css", f"needs {file}, and ready/files.json does not name it")
+        for file in ("llms.txt", "SKILL.md"):
+            if missing := [n for n in ready["themes"] if f"`{n}`" not in text.get(file, "")]:
+                say(file, f"does not name the theme {', '.join(missing)}")
     starters = json.loads((ui / "gallery" / "board.json").read_text("utf-8")).get("starters", [])  # what a new look begins from: no switch has it
     for look in [p.parent for folder in ("fronts", "concepts") for p in (ui / folder).glob("*/app.toml") if p.parent.name not in starters]:
         for file in ("look.css", "page.css", "tabs.json"):

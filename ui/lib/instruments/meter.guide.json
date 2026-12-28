@@ -9,7 +9,7 @@
     { "say": "a person sets it and sees it sound", "instead": "dial:fader", "why": "the fader has a place for this meter beside its track" },
     { "say": "a person sets the value", "instead": "slider", "why": "a meter takes no finger and no key" },
     { "say": "it shows how far the work is", "instead": "progress", "why": "work goes one way, to its end; a meter goes up and falls many times in a second" },
-    { "say": "it is a fact that seldom changes: how full a disk is", "instead": "native:meter", "why": "the element of the browser needs no script, and it is said when a person comes there" },
+    { "say": "it is a fact that seldom changes: how full a disk is", "instead": "used-space", "why": "it has the number in words and says when it gets tight; a meter is never said aloud" },
     { "say": "a person reads the exact number", "instead": "none", "why": "write the number in words: nobody reads a number from a column that moves" },
     { "say": "it is some notes on one scale", "instead": "strip", "why": "a meter has one level, and a strip has a place for each note" },
     { "say": "a person follows a pace: in, hold, out", "instead": "breath-ring", "why": "a meter shows how loud it is and is never said aloud; a ring shows where a breath is, with its word" }
@@ -43,6 +43,6 @@
     "the themes draw it beside a fader. Alone it has the drawing, and the app gives the size",
     "no person has tested it with a screen reader"
   ],
-  "related": ["dial", "slider"],
+  "related": ["dial", "slider", "used-space"],
   "status": { "state": "update", "plan": "docs/plans/ar-17/README.md", "since": "f35c960", "reviewed": null }
 }

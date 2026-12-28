@@ -6,6 +6,17 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
+- **`used-space`,** how much of a place is full: "8 of 10 GB". It says when it is nearly full, full or over the limit, to the eye and to a screen reader. A small one goes into a table. `rcl` draws it; the other looks do not yet.
+
+### Fixed
+
+- **`message-to-close` and `app-message`:** when other words come into a message while it tries again, its button is free at once, and does not wait for the old answer.
+
+## [0.4.0] - 2026-12-28
+
+### Added
+
 - **`menu`,** a few actions behind one button: the arrows, a first letter, an item that is off, one with a tick, a line between groups, and one level below. `rcl` draws it; the other looks do not yet.
 - **`popover`,** a small box that hangs on its button while the page stays in use. It finds its place: under, over or beside the button, and never outside the window. `rcl` draws it; the other looks do not yet.
 - **`tooltip`,** a few words about a control, for the mouse and for the keyboard. `rcl` draws it; the other looks do not yet.
@@ -66,6 +77,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **`waiting`,** a sign and a line of words while your app works and nobody knows how long. It shows after a second, and its end is always said. `rcl` draws it; the other looks do not yet.
 - **A dense size, for a mouse:** `data-size="dense"` on the page or on a box, and the controls in it are lower. With no such word nothing changes. `rcl` draws it; the other looks show the size for a finger.
 - **`lib/undrawn.json`** says which look does not draw which part yet. The board, the documentation and the check of a look name it too, and `take.py --look` says it when you take such a part.
+- **An AI builds from one address:** each component has the sentence to copy, with its name.
 
 ### Changed
 
@@ -79,6 +91,10 @@ What is new for a person who uses the library, the newest version first. The for
 ### Fixed
 
 - **The danger button of `eightbit`** grows with its words. When they took two lines they lay on the inner frame of the button; now 6 px are clear on each side.
+
+### Breaks
+
+- Only if a button with `data-opens` opens a `<dialog>` that has no `data-part`: it does not open any more. Write `data-part="sheet"` on the `<dialog>`.
 
 ## [0.3.0] - 2026-12-26
 

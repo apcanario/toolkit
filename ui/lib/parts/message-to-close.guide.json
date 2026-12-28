@@ -79,6 +79,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "error-page",
     "alert",
     "app-message",
     "toast",

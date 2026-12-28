@@ -247,7 +247,7 @@ test('on a small phone too; the copy is a whole page, all looks at once, and the
 test('the part comes first and the looks last, and a person who jumps to the looks stays there', async ({ page }) => {
   for (const part of ['tabs', 'handpan']) {
     await page.goto(`${SITE}parts/${part}.html`);
-    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
+    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Build with AI', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
     expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
   }
   await page.goto(`${SITE}parts/tabs.html`);
@@ -444,6 +444,55 @@ test('the home: a component to touch, a theme to change, and the line for an AI 
     await page.locator('main .copy').first().click();
     await expect.poll(() => page.evaluate(() => (window as any).copied)).toBe(line);
   }
+});
+test('the sentence on a component has its name, and is copied by touch and by key', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), page = await context.newPage();
+  for (const [part, word] of [['tabs', 'Tabs'], ['own-columns', 'Own columns']]) {
+    await page.goto(`${SITE}parts/${part}.html`);
+    await page.evaluate(() => { (window as any).copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied.push(t); } } }); });
+    const key = page.locator('.ask-ai .copy'), line = `Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use ${word} from armory to build: [what you want]`;
+    await key.tap(); await expect(key).toHaveText('Copied'); await expect(key).toHaveText('Copy');
+    await key.focus(); await page.keyboard.press('Enter'); await expect(key).toHaveText('Copied');
+    expect(await page.evaluate(() => (window as any).copied)).toEqual([line, line]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await context.close();
+});
+// what an agent with no Python does: the steps of llms.txt, with the files of ready/ and the page of step 4 as it stands there
+for (const theme of ['minimal', 'eightbit', 'fantasy', 'scifi', 'tube']) test(`the steps for an agent make a page that works, ${theme}`, async ({ page }) => {
+  const steps = readFileSync(join(OUT, 'llms.txt'), 'utf8'), files = json(join(OUT, 'ready/files.json')), text = (f: string) => readFileSync(join(OUT, f), 'utf8');
+  const shell = /```html\n(<!doctype html>[\s\S]*?)```/.exec(steps)![1], markup = (n: string) => text(`ready/${theme}/markup/${n}.txt`);
+  // the row of tabs alone: in some themes the panels stand before it
+  const row = await page.evaluate(html => { const box = document.createElement('div'); box.innerHTML = html; box.querySelectorAll('[data-el="panel"]').forEach(p => p.remove()); return box.innerHTML; }, markup('tabs'));
+  const body = `${row}<section data-el="panel" id="view-day" class="box">${markup('switch')}${markup('slider-ticks')}</section><section data-el="panel" id="view-week" class="box" hidden>${markup('button')}</section><section data-el="panel" id="view-year" class="box" hidden><p class="words">Year</p></section>`;
+  const index = shell.replace(/<!-- the markup of your components[\s\S]*?-->/, () => body).replace("import './lib/button.js';", "import './lib/button.js'; import './lib/switch.js'; import './lib/slider.js';");
+  const mine = new Map([['index.html', index]]);
+  for (const part of ['tabs', 'switch', 'slider', 'button']) for (const f of files.components[part].lib) mine.set(`lib/${f}`, `try/lib/${f}`);
+  for (const f of files.themes[theme].files) mine.set(`lib/look/${f}`, `ready/${theme}/${f}`);
+  // only what the steps name is there: a file that they forget is an error in the console
+  await page.route('**/built/**', route => { const f = new URL(route.request().url()).pathname.split('/built/')[1], from = mine.get(f); return from === undefined ? route.fulfill({ status: 404 }) : route.fulfill({ contentType: TYPES[extname(f)], body: f === 'index.html' ? from : readFileSync(join(OUT, from)) }); });
+  await page.goto(`${SITE}built/index.html`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('tab', { name: 'Week' }).click(); await expect(page.locator('#view-week')).toBeVisible(); await expect(page.locator('#view-day')).toBeHidden();
+  await page.keyboard.press('ArrowLeft'); await expect(page.locator('#view-day')).toBeVisible();
+  const one = page.getByRole('switch', { name: 'Haptics' }); await one.click(); await expect(one).toHaveAttribute('aria-checked', 'false'); await page.keyboard.press('Space'); await expect(one).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('slider').focus(); await page.keyboard.press('ArrowRight'); await expect(page.locator('output')).toHaveText('71 %');
+  // each tab and its word are whole in the low box
+  expect(await page.evaluate(() => { const box = document.querySelector('[data-cell="tabs"]')!.getBoundingClientRect(); return [...document.querySelectorAll('[role="tab"]')].every(t => { const r = t.getBoundingClientRect(); return r.height >= 44 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }); })).toBe(true);
+});
+// the script lines are those of the steps too: with one of them missing the pan sends its event and draws no hit
+test('the steps for an agent draw an instrument that answers', async ({ page }) => {
+  const steps = readFileSync(join(OUT, 'llms.txt'), 'utf8'), files = json(join(OUT, 'ready/files.json')), text = (f: string) => readFileSync(join(OUT, f), 'utf8');
+  const script = /```js\n([\s\S]*?)```/.exec(steps)?.[1] ?? '', shell = /```html\n(<!doctype html>[\s\S]*?)```/.exec(steps)![1];
+  const index = shell.replace(/<!-- the markup of your components[\s\S]*?-->/, () => text('ready/scifi/markup/handpan.txt')).replace(/<script type="module">[\s\S]*<\/script>/, () => `<script type="module">${script}</script>`);
+  const mine = new Map([['index.html', index], ...files.components.handpan.lib.map((f: string) => [`lib/${f}`, `try/lib/${f}`]), ...[...files.themes.scifi.files, ...files.components.handpan.look].map((f: string) => [`lib/look/${f}`, `ready/scifi/${f}`])] as [string, string][]);
+  await page.route('**/built/**', route => { const f = new URL(route.request().url()).pathname.split('/built/')[1], from = mine.get(f); return from === undefined ? route.fulfill({ status: 404 }) : route.fulfill({ contentType: TYPES[extname(f)], body: f === 'index.html' ? from : readFileSync(join(OUT, from)) }); });
+  await page.goto(`${SITE}built/index.html`);
+  const field = page.locator('[data-part="handpan"] [data-el="field"]').nth(2);
+  await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' });
+  await expect(field).toHaveAttribute('data-hit');
+  // in this theme the script draws on a canvas: with no wear() it is blank
+  await expect.poll(() => page.locator('[data-part="handpan"] canvas').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some(v => v > 0))).toBe(true);
 });
 test('an old address with a place goes on to where that stands now', async ({ page }) => {
   for (const [old, now] of [['index.html#music', 'components.html#music'], ['index.html#states', 'components.html#states'], ['index.html#parts', ''], ['install.html#make-it-yours', 'first-component.html#make-it-yours'], ['install.html#which-parts-there-are', 'install.html#which-components-there-are'], ['install.html#in-an-app-that-draws-its-own-state-react-preact', 'frameworks.html#react-and-preact'], ['parts/tabs.html#looks', '']]) {

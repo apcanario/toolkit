@@ -256,7 +256,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .then { flex: none; align-self: center; width: 9px; height: 20px; margin: 2px 0; background: var(--muted); clip-path: polygon(3.7px 0, 5.3px 0, 5.3px 13px, 9px 13px, 4.5px 20px, 0 13px, 3.7px 13px); }
 .end { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; background: var(--bg); border: 1.5px dashed var(--muted); border-radius: 12px; transition: border-color .3s, background-color .3s; }
 .end::after { content: ""; position: absolute; inset: 3px; border: 1.25px solid var(--c); border-radius: 8px; opacity: 0; transition: opacity .3s .15s; }
-.end .relief { height: calc(100cqh - 39px - max(52px, min(27cqh, 76px)) - 4px); }
+.end .relief { height: calc(100cqh - 39px - max(52px, min(27cqh, 76px)) - 4px); max-width: calc(100% - 16px); }
 .end path { opacity: 0; transform: scale(calc(1 - var(--d) * .25)); transition: transform .6s, opacity .3s; } .end path:nth-child(3) { opacity: 1; stroke: var(--muted); stroke-width: 1.6; transform: none; }
 [data-el="toast"]:has(:popover-open) ~ .states .end { border: 1.5px solid var(--c); background: var(--tint); }
 [data-el="toast"]:has(:popover-open) ~ .states .end::after { opacity: 1; }

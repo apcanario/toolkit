@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/error-page.css">
+<style>main { max-width: 560px; font: 16px/1.4 sans-serif; } [data-part="error-page"] { gap: 12px; }</style>
+<main>
+<section data-part="error-page" data-el="error-page" data-kind="missing">
+<h1 data-el="title" tabindex="-1">Error 404</h1>
+<div data-el="said" role="status"><p data-el="text">Bad request. The address that you entered is not valid.</p></div>
+<div data-el="ways"></div>
+</section>
+</main>
+<script type="module">
+import './lib/error-page.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

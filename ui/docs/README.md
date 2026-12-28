@@ -25,12 +25,14 @@ python3 -m unittest discover -s ui -p test_docs.py; cd ui && npx playwright test
 | the files under "Install" | the imports of the script |
 | Changelog, "What is new" on the home, "In the changelog" | `ui/CHANGELOG.md` when it is there, else `CHANGELOG.md`: the entries that name a folder of the library |
 | engines | `engines/*/*.json` |
+| the steps of an agent, first in `llms.txt` and in `SKILL.md` | `pages/steps.md`, written by hand; no page of its own |
+| `ready/`: each theme to take for an agent with no Python, and `ready/files.json` | `look_of()` of `take.py`, by `ready()` in `build.py` |
 | Install, Your first component, Use in a framework, Themes, Make a theme, Foundations, Build with AI | `pages/<name>.md`, written by hand |
 | the menu | `MENU` in `build.py`: the sections and their pages. Under "Components" all parts stand by themselves |
-| the first words of the home, and the line for an AI | `CLAIM`, `IS` and `ASK` in `build.py`: approved, `test_docs.py` holds each letter |
+| the first words of the home, and the line for an AI | `CLAIM`, `IS`, `GIVE` and `ASK` in `build.py`: approved, `test_docs.py` holds each letter |
 | an old address that moved | `MOVED` in `build.py`; `data/addresses.json` has the old ones, and a test holds that none is dead |
 
-Each page of a part has one order: the component with no theme, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, Themes. `part_page()` in `build.py` has it, and `check.py` holds it.
+Each page of a part has one order: the component with no theme, Build with AI, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, Themes. `part_page()` in `build.py` has it, and `check.py` holds it.
 
 A new part needs its contract, with its `group`, and its state in the guide. With no guide its page says that the guide is in work. It is live when `ui/gallery/board.json` has it. A new look, engine or guide comes in with no change here.
 
@@ -48,8 +50,9 @@ A new part needs its contract, with its `group`, and its state in the guide. Wit
 - One `#` heading, then `##` and `###`; paragraphs, lists, tables, code between ``` fences, `code`, **strong**, a line with `>` as a note. No HTML, no pictures.
 - A link to a page of the site: `foundations.md`, `parts/tabs.md`, `parts/tabs.md#how-to-use-it`. A link to a file of the repo: from this folder, `../../lib/README.md`. It becomes a link to the code.
 - `{{names}}`, `{{engines}}`, `{{choose}}`, `{{take}}`, `{{themes}}`, `{{kit}}` and `{{stage}}` on a line of their own: the names of all parts and looks, the engines, all parts with their "not when", how to take a part, all looks, the way to "Make your kit", and the live component of that page (`shown_here()`).
-- `pages/skill.md` is `SKILL.md`, for an agent.
+- `pages/skill.md` is `SKILL.md`, for an agent. `pages/steps.md` stands first in it, at `{{steps}}`, and in `llms.txt`. In the steps `{{looks}}` are the themes to take with their colours, and `{{undrawn}}` the components that not all of them draw. What stands between `<!-- ready -->` and `<!-- /ready -->` goes out when the copy has no `take.py`.
+- **The proof of the steps is an agent that knows nothing else:** serve the site, give it the sentence with that address and a wish, and press what it built. How it went the first time: `docs/plans/am-2/README.md`.
 
 ## A site that takes it
 
-`build.write_site(ui, out)` writes one folder, and each address in it is relative: it can stand anywhere. A pinned copy needs `ui/{lib,fronts,concepts,docs,gallery/board*,gallery/frame.css}`, `engines/*/*.json` (in `ui/engines` or beside `ui/`), `CHANGELOG.md` (the same) and `tokens/{showcase,contrast,extract}.py` beside `ui/`. The frame is its own and follows light and dark of the system.
+`build.write_site(ui, out)` writes one folder, and each address in it is relative: it can stand anywhere. Only the sentence for an AI has the whole address, `SITE`. A pinned copy needs `ui/{lib,fronts,concepts,docs,gallery/board*,gallery/frame.css}`, `engines/*/*.json` (in `ui/engines` or beside `ui/`), `CHANGELOG.md` (the same) and `tokens/{showcase,contrast,extract}.py` beside `ui/`. The frame is its own and follows light and dark of the system.

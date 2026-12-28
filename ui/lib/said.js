@@ -1,4 +1,4 @@
-// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way. No part of its own: ui/take.py brings it with each of them.
+// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way, and hideIt() of others. No part of its own: ui/take.py brings it with each of them.
 // One live region with a line for the start, one for a good end and one for a bad end. The library shows one of them, and that is what a screen reader hears: no step between.
 import { give, isControlled, named } from './core.js';
 

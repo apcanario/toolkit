@@ -8,7 +8,8 @@
   "not_when": [
     { "say": "a list or a page loads, and nobody ever knows how much of it is there", "instead": "waiting", "why": "a bar that never fills promises an amount that nobody has" },
     { "say": "a button does its work in a moment", "instead": "button", "why": "the button itself can say that it is busy" },
-    { "say": "it shows how loud a thing is, or how full", "instead": "meter", "why": "a job goes one way, to its end; a level goes up and falls" },
+    { "say": "it shows how loud a thing is", "instead": "meter", "why": "a job goes one way, to its end; a level goes up and falls" },
+    { "say": "it shows how full a place is", "instead": "used-space", "why": "a full bar here says that all is done; there it says that nothing more goes in" },
     { "say": "a person sees where they stand on a way of stages", "instead": "ladder", "why": "there the person does the work, and each stage has its words" },
     { "say": "an answer is made in steps that have words", "instead": "work-steps", "why": "it tells which step it is, and not how many are left" }
   ],
@@ -44,6 +45,6 @@
     "it does not know how long the rest takes",
     "no person has tested it with a screen reader"
   ],
-  "related": ["upload", "waiting", "work-steps", "alert", "state"],
+  "related": ["upload", "waiting", "work-steps", "alert", "state", "used-space"],
   "status": { "state": "progress", "since": "d51db8a0", "reviewed": null }
 }
