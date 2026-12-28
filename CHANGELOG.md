@@ -7,7 +7,7 @@ AM-4 · 2026-12-28 · 13:46 to 13:57 UTC · 11 min
 - **The text of the release:** `docs/plans/ds-5/release-0.4.0.md`, each line out of the changelog.
 
 ## 2026-12-28 — AM-2: an AI builds from the address (no version)
-AM-2 · 2026-12-28 · 11:00 to 12:56 UTC · 80 min, and 36 min parked
+AM-2 · 2026-12-28 · 11:00 to 14:01 UTC · 1 h 36 min, and 36 min parked (and 49 min of wait for Pedro's words, 12:56 to 13:45)
 - **The sentence on each component:** "Build with AI" stands before "Install", with the line to copy and the name of the component in it.
 - **`llms.txt` and `SKILL.md` begin with what to do,** in seven steps: choose, a theme, take, the page, the box, the events, try it. They stand one time, in `ui/docs/pages/steps.md`. The themes come with their colours and their typeface, and with the components that they do not draw.
 - **With no Python:** `ready/` has each theme to take as `take.py` would give it, in one style sheet with the layouts in it. The markup is there as `.txt`, for what fetches a page for an agent often gives it only the words of an HTML file. `ready/files.json` says which files go with which component.
