@@ -1,4 +1,4 @@
-// node press.js <folder of a page> <picture>: tabs, switch and slider of a page that an agent built, by touch and by key. Exit 1 at a fault
+// node docs/plans/am-2/press.cjs <folder of a page> <picture>: tabs, switch and slider of a page that an agent built, by touch and by key. Exit 1 at a fault
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const [dir,pic]=process.argv.slice(2),T={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2'};
 (async()=>{

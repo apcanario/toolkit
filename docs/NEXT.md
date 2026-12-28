@@ -1,13 +1,15 @@
 # Next
 
 **An AI builds from the address (2026-12-28, step AM-2):** the sentence on each component, the steps first in `llms.txt` and `SKILL.md`, and `ready/` for an agent with no Python. How it was proved: `docs/plans/am-2/README.md`. No version.
-- **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, two short drafts in the pull request, and the merge. It is live after the next release.
+- **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, the drafts in the pull request, and the merge. It is live after the next release.
 - **After the release, one time more:** a fresh agent with the public address. The proof was with the built site on this machine.
 - **A new theme or component comes into the steps and into `ready/` by itself.** The heights in step 5 are measured by eye in all 15 themes, and `ui/tests/lib-docs.spec.ts` presses the page of the steps in the themes to take.
 - Backlog: `ready/<theme>/look.css` has all components, 340 kB for `minimal` before gzip; `take.py` gives 22 kB for four. One sheet for each component needs a proof that the order of the rules does not count.
+- Backlog, older than this step: "An instrument" on the page Your first component says that `handpan` and `touch-pad` need `wear`. `radar`, `bloom`, `strip` and `sphere` need it too. New words there wait for Pedro.
 - Backlog: no agent took the way with `take.py`, though all but one could: the copy lines use the address that they were given. So none has a lock, and an update means to copy again.
 - Backlog: the themes to take draw ten ticks on a slider, whatever `data-ticks` says; the contract asks for a mark for each step.
 - Backlog, older than this step: 45 components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take.
+- Backlog, a find: the test "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then on a loaded machine: 6 of 10 times on `main` (184bfdcf) and 4 of 10 on this branch, side by side in a cloud container. The panel is not in view after 5 s. The cause was not looked for.
 - Not seen: an agent of another maker, a chat that can write no files, a real phone.
 
 **The site of armory has a home and one menu (2026-12-28, step AM-1):** how it is made: `ui/docs/README.md`. No version.

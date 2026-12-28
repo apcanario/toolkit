@@ -480,6 +480,20 @@ for (const theme of ['minimal', 'eightbit', 'fantasy', 'scifi', 'tube']) test(`t
   // each tab and its word are whole in the low box
   expect(await page.evaluate(() => { const box = document.querySelector('[data-cell="tabs"]')!.getBoundingClientRect(); return [...document.querySelectorAll('[role="tab"]')].every(t => { const r = t.getBoundingClientRect(); return r.height >= 44 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }); })).toBe(true);
 });
+// the script lines are those of the steps too: with one of them missing the pan sends its event and draws no hit
+test('the steps for an agent draw an instrument that answers', async ({ page }) => {
+  const steps = readFileSync(join(OUT, 'llms.txt'), 'utf8'), files = json(join(OUT, 'ready/files.json')), text = (f: string) => readFileSync(join(OUT, f), 'utf8');
+  const script = /```js\n([\s\S]*?)```/.exec(steps)?.[1] ?? '', shell = /```html\n(<!doctype html>[\s\S]*?)```/.exec(steps)![1];
+  const index = shell.replace(/<!-- the markup of your components[\s\S]*?-->/, () => text('ready/scifi/markup/handpan.txt')).replace(/<script type="module">[\s\S]*<\/script>/, () => `<script type="module">${script}</script>`);
+  const mine = new Map([['index.html', index], ...files.components.handpan.lib.map((f: string) => [`lib/${f}`, `try/lib/${f}`]), ...[...files.themes.scifi.files, ...files.components.handpan.look].map((f: string) => [`lib/look/${f}`, `ready/scifi/${f}`])] as [string, string][]);
+  await page.route('**/built/**', route => { const f = new URL(route.request().url()).pathname.split('/built/')[1], from = mine.get(f); return from === undefined ? route.fulfill({ status: 404 }) : route.fulfill({ contentType: TYPES[extname(f)], body: f === 'index.html' ? from : readFileSync(join(OUT, from)) }); });
+  await page.goto(`${SITE}built/index.html`);
+  const field = page.locator('[data-part="handpan"] [data-el="field"]').nth(2);
+  await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' });
+  await expect(field).toHaveAttribute('data-hit');
+  // in this theme the script draws on a canvas: with no wear() it is blank
+  await expect.poll(() => page.locator('[data-part="handpan"] canvas').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some(v => v > 0))).toBe(true);
+});
 test('an old address with a place goes on to where that stands now', async ({ page }) => {
   for (const [old, now] of [['index.html#music', 'components.html#music'], ['index.html#states', 'components.html#states'], ['index.html#parts', ''], ['install.html#make-it-yours', 'first-component.html#make-it-yours'], ['install.html#which-parts-there-are', 'install.html#which-components-there-are'], ['install.html#in-an-app-that-draws-its-own-state-react-preact', 'frameworks.html#react-and-preact'], ['parts/tabs.html#looks', '']]) {
     await page.goto('about:blank'); await page.goto(SITE + old);
