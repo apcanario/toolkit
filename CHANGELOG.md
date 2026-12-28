@@ -15,7 +15,8 @@ AR-21.3 · 2026-12-28 · 18:20 to @END@
 - **esc:** what lies over the page is the glass of the sheet of its app. Before that its notes shared 81 % of their styles with grv, and the limit is 80.
 - **portfolio:** two facts of a record stand beside each other on a phone of 390 px.
 - **A busy loud button** has its point in the ink of its words. In a theme whose mark is the colour of that button the point was not seen.
-- **The front check:** @FC@ No limit changed. The faults that a test plants in the twelve stand in `theme.css` now, with the same results.
+- **The board warms up each look on a copy that nobody sees.** A part that a look does not draw stood there with no CSS, and the browser counted it as a thing that moves. It is left out now.
+- **The front check** of all looks has no fault that is not in the list of known ones. No limit changed. The faults that a test plants in the twelve stand in `theme.css` now, with the same results.
 
 ## 2026-12-28 — AR-21.2: the base, and the first eight components (no version)
 AR-21.2 · 2026-12-28 · 16:20 to 18:20 UTC · 2 h 0 min (in it about 60 min of wait for checks)
