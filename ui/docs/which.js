@@ -20,7 +20,7 @@ if (need) {
     }
     // no line has all the words: the parts that come near, as the search has them
     if (!shown) {
-      const list = await read().then(all => rank(all, text), () => []);
+      const list = await read().then(all => rank(all, text).slice(0, 6), () => []);
       if (text !== need.value) return;
       near.replaceChildren(...rows(list, text));
       for (const { box, items } of groups) { box.hidden = list.length > 0; for (const [li] of items) li.hidden = false; }

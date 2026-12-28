@@ -2,7 +2,7 @@
 // Read: www.w3.org/WAI/ARIA/apg/patterns/treeview/ and combobox/
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { bare, open, told } from './desk-page';
+import { bare, early, open, told } from './desk-page';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); });
@@ -51,6 +51,12 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
 test('the arrows open it, go in a level and stop at its ends; an end has nowhere to go in', async ({ page }) => {
   await open(page, HTML, { css: CSS }); for (const key of ['ArrowDown', 'ArrowUp']) { await opener(page).focus(); await page.keyboard.press(key); await expect(box(page), key).toBeVisible(); await is(page, 'flores'); await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden(); }
   await begin(page); await keys(page, ['Home', 'almada'], ['ArrowUp', 'almada'], ['End', 'santa-catarina'], ['ArrowDown', 'santa-catarina'], ['ArrowRight', 'santa-catarina'], ['ArrowUp', 'miragaia'], ['ArrowLeft', 'opo'], ['ArrowLeft', 'pt'], ['ArrowLeft', 'pt']); await expect(box(page)).toBeVisible();
+});
+test('taken, and opened again at once: it comes in at the one just taken, in its level', async ({ page }) => {
+  await open(page, HTML, { css: CSS });
+  expect(await early(page, 'street', `press.focus(); press.click(); one('[value="santa-catarina"]').click(); press.click();`)).toEqual(['santa-catarina', 'santa-catarina']);
+  await open(page, EMPTY, { css: CSS });
+  expect(await early(page, 'street', `press.focus(); press.click(); for (const v of ['pt', 'opo', 'almada']) one('[value="' + v + '"]').click(); press.click();`), 'the first time it came in at a country').toEqual(['almada', 'almada']);
 });
 test('one that is off is reached, heard as off, and not taken', async ({ page }) => {
   await open(page, HTML, { css: CSS, app: HEARS }); await begin(page); await keys(page, ['ArrowDown', 'miragaia']); await page.keyboard.press('Enter'); await option(page, 'miragaia').click({ force: true }); await expect(box(page)).toBeVisible(); await expect(input(page)).toHaveValue('flores');

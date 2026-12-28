@@ -39,9 +39,15 @@ A new part needs its contract, with its `group`, and its state in the guide. Wit
 ## The files
 
 - `build.py`: reads, makes the pages, writes. `blocks.py`: a page as blocks, with one printer for HTML and one for Markdown, so a page and its twin cannot differ.
-- `live.js` (before the board: its data, and where a look comes from), `page.js` (copy, the examples), `find.js` (the search: it comes when a person opens it), `which.js` (the list of needs), `words.py` (the words of a reader), `try.js` (in the page of an example), `site.css` (the frame).
+- `live.js` (before the board: its data, and where a look comes from), `page.js` (copy, the examples, the menu that stays as a person left it), `find.js` (the answers of the search: it comes when a person goes to its field), `which.js` (the list of needs), `words.py` (the words of a reader), `try.js` (in the page of an example), `site.css` (the frame).
 - **Make your kit** is the page of `ui/make/` in this frame: `kit_page()` writes it, `make/` (one file for each look) and `js/make.js`. Its own checks: `ui/make/README.md`. A pinned copy has it when `ui/make/`, `ui/product/` and `ui/take.py` are in the copy.
 - `check.py`: links, places, twins, `parts.json`, each line of each contract and guide. It reads the sources itself.
+
+## The grid
+
+The page is fields with full lines between them, and no line ends in the air: `each line of the grid meets another one` in `ui/tests/lib-docs.spec.ts` follows each one to both of its ends. A new rule in `site.css` that draws a line takes `--line` (round a field) or `--thin` (between cells), and the whole width of its field (`margin-inline: var(--out)`). The bar at the top has the columns of the page under it, so the line beside the menu and the one beside the search go through both.
+
+**The menu:** sections, groups and the page itself open and close. What a person changed is in `sessionStorage` ("library menu"), and a line of script behind the menu puts it back before the first picture. A component that a person closed stays closed when they come back to it by another way; a press on its name in the menu opens it. **The search** is a field in the bar, with a list of links under it.
 
 ## A page by hand
 

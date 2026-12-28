@@ -1576,10 +1576,12 @@ define(PART, {
       const first = door(el);
       const state = { box: e.target, up: false, on: false, at: first, zero: false };
       open.set(el, state);
+      came.delete(el);
       // the browser opens it right after this. Is it closed by then, the part was moved in the same moment
       setTimeout(() => { state.up = true; if (open.get(el) === state && !isOpen(state.box)) sync(el); });
       stopAt(el, first);
-      // the browser gives the focus to it as it opens
+      // the browser gives the focus to it as it opens, and to the first one that has the word: "toggle", which takes it away, can come after the next opening
+      for (const option of all(el, `${OPTION}[autofocus]`)) option.removeAttribute('autofocus');
       first.setAttribute('autofocus', '');
     },
     toggle(e, root) {
@@ -1591,7 +1593,8 @@ define(PART, {
       // with its place the box can be lower than its times
       else { const box = e.target; requestAnimationFrame(() => { const at = root.activeElement; if (at && box.contains(at)) at.scrollIntoView({ block: 'nearest' }); }); }
     },
-    focusin(e) { const el = partOf(e, PART), option = el && e.target.closest(OPTION); const state = el && open.get(el); if (state) { state.on = !!option; if (option) state.at = option; } if (option) stopAt(el, option); },
+    // closed, and the focus is back in the input: "toggle" comes later and gives it no second time
+    focusin(e) { const el = partOf(e, PART), option = el && e.target.closest(OPTION); const state = el && open.get(el); if (el && !state && e.target === came.get(el)) came.delete(el); if (state) { state.on = !!option; if (option) state.at = option; } if (option) stopAt(el, option); },
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), option = el && !e.defaultPrevented && e.target.closest(OPTION);
