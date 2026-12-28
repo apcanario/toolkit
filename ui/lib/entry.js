@@ -5,7 +5,8 @@ import { all, give, idOf, isControlled, named, partOf, send, set } from './core.
 export const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
 
 // One input with a label, a hint and an error: field and select
-const judge = (el, late) => {
+/** late: the person has left it, so an error may show. */
+export const judge = (el, late) => {
   const input = el && named(el, 'input'), error = el && named(el, 'error');
   if (!input || !error) return;
   const valid = input.validity.valid;

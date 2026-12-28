@@ -50,6 +50,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | field-extras | in a `field`: a unit that leads to the input, a password that is shown and hidden again before it is sent (`field-extras.css`: its layout) | `aria-pressed`, native `type` |
 | number-field | in a `field`: minus, plus and the page keys round a native number input; min, max and step are the browser's, a button at its end is off, a wheel scrolls the page (`number-field.css`: its layout) | native `value`, `aria-disabled` on the buttons |
 | switch-field | a native checkbox with the role switch, with a hint and an error as in `field`; its value goes with the form by itself | native `checked` |
+| date-range | in two `field`s: the last day is not before the first; one calendar where two presses pick both, with the words and the first day of the week of the app (`date-range.css`: its layout; `calendar.js`: the days of a month and their keys, for a later part too) | native `value` of two date inputs, `data-is` on the days |
+| range-slider | two thumbs on one track that do not cross; a finger takes the nearer one; the words of each (`range-slider.css`: its layout) | native `value` of two ranges, `--low`, `--high`, `data-held` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
