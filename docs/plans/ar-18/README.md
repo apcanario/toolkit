@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,5 +722,98 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.18: from, to, and a slider with two ends
+
+To press: `from-to.html`, one file (`build-18.py`). A form that asks for a report, with a first and a last day and a least and a most price. Beside it stands what is in the form now, read with `FormData`. The address picks: `from-to.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&words=pt&today=2026-12-28` (grey: with no colour; old: before this step; words: the calendar as an app in Portuguese writes it, with Sunday first).
+
+| | |
+|---|---|
+| Before and after at 390 px, the calendar on the way to the last day, both set by key alone, a thumb that was dragged past the other, and a wrong form, light and dark. `pictures-18.mjs` stops when the form would send something else than what was pressed, or something is cut | `phone-18.jpg` |
+| Before and after at 1440 px; at 1024 px in Portuguese, from right to left with the colour taken out, and a wrong form | `desktop-18.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Date picker dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) | All keys of the days. The focus goes to the day that is picked, or to today. The month and the year are a live region. The whole name of a weekday stands in `abbr` |
+| [Date picker combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-datepicker/) | Alt with the arrow down opens it from the field |
+| [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | The days are one stop of the Tab key |
+| [Slider with more thumbs](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/) | Each thumb is a stop, and the order of the two does not change. "The maximum value of the thumb that sets the lower end of the range is limited by the current value of the thumb that sets the upper end" |
+
+The line of AR-17 says that Home goes to the first day of the month. That is Material; the W3C has the first day of the week, and the plan says that the keys come from there.
+
+## Decided
+
+- **The two days are native date inputs.** The value, min, max, `required` and the order of day and month are the browser's. Lost: two inputs of text, which need the format of each country, and a hidden value beside them.
+- **One calendar for both,** at a button at the end of the line. Its two presses are one answer, so the fields change after the second press alone, and Escape has nothing to take back. Lost: the first press writes the first field at once.
+- **The two presses may come in any order.** What a person typed is never turned round: that is an error, for the two fields have names.
+- **The first day of the week is the first head of the table.** One place says it. Lost: a number beside the heads, which can say something else than they do.
+- **The page stays in use while the calendar is open.** The W3C has a dialog that holds the focus. Here Tab goes on out of the box and closes it, as in `popover`.
+- **One month, and the height of six weeks always,** so the button for the next month stays under the finger. The days of the months beside it are not there.
+- **Two native ranges, and the track hears the finger.** Two inputs on one place give each press to the one on top. So they hear no pointer, and the keys, the form and the screen reader are the browser's.
+- **The thumb that moves stops.** Lost: it pushes the other one, which changes a value that nobody touched. Lost: the two change places, and then "from" is in the hand as "to".
+- **`aria-valuemax` stays that of the whole line.** The W3C pattern sets it to the other thumb. On a native range HTML asks to write none, and `max` itself would move the thumb. The limits of the guide say it.
+
+## Left out, with its reason
+
+- Days that are not free, ready spans, two months: no case asks for them yet (`docs/NEXT.md`).
+- Two number fields at the ends of the slider: `number-field` two times does it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-date-range lib-range-slider    # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-18.mjs                             # 59 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.16: choice in a form, and tags in a field
+
+To press: `choice-tags.html`, one file (`build-16.py`). A form for a delivery round, with its stops as tags and two choices. Beside it stands what is in the form now, read with `FormData`. The address picks: `choice-tags.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the open list, and a wrong form, light and dark. `pictures-16.mjs` stops when the form would send something else than what was pressed, or something is cut | `phone-16.jpg` |
+| Before and after at 1440 px, dense at 1024 px, and from right to left with the colour taken out | `desktop-16.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Fluent 2, tag picker](https://fluent2.microsoft.design/components/web/react/core/tagpicker/usage) | "When TagPickerInput is focused, pressing Backspace will remove the last tag" |
+| [Combobox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | the list and its keys, which `multiselect` has already |
+| [Radio of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) | an arrow chooses, which `choice` does already; the form gets the value with it |
+
+The arrows over the tags are those that the AR-17 table names of Atlassian. The page of its examples does not say it in its text today, so this was not read a second time.
+
+## Decided
+
+- **The value of a choice stands in a hidden textarea,** one on each line, as in `multiselect`. A reset brings its first text back, and a fieldset that is off takes it out: that is the browser's. Lost: a hidden input, which knows no reset. Lost: radios in the place of the buttons, which is new markup in 15 looks.
+- **The value and the state cannot differ.** The one that changed last is right, and a value with no item is taken away.
+- **With no textarea a choice sends nothing.** An app of today sees no change.
+- **A tag field is a `multiselect` with tags in it.** The list, the ticks, the error and the slow app are the same code.
+- **The markup has the tag of each answer, and the library shows and hides them,** for it makes no node. So the tags have the order of the list and not that of the picking, and Backspace takes the last one that one sees.
+- **All tags are one stop of the Tab key.** Lost: one stop for each, which is ten presses to pass a field. The hint in the field says how one gets there.
+- **Backspace that is held stops at the empty input.** A person who empties a word does not lose tags.
+- **Delete in the empty input does nothing.** In a `multiselect` it takes all away; here, one stop further, it takes one tag, and one key with two meanings would empty the field.
+- **A press on a cross moves no focus,** so a phone brings no keyboard, and an open list stays open.
+- **The number is heard and not seen:** the tags say it to the eye.
+
+## Left out, with its reason
+
+- "+3" for the rest, and new words that are no answer: no case asks for them yet. The first is in the backlog (`docs/NEXT.md`).
+- A greatest number of its own: the app refuses the pick, as in `multiselect`.
+- `required` for a choice: `radio` has it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-choice-form lib-tag-field      # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-16.mjs                             # 44 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

@@ -3,14 +3,19 @@
 import { all, define, give, idOf, isOff, named, partOf, send, set } from './core.js';
 
 const PART = 'tag', TAG = `[data-part="${PART}"]`, BUTTON = '[data-el="remove"]';
+/** A part that has tags in it and takes them away itself (tag-field.js): its name -> { ready(el): bring its tags in line before one is judged, take(el, tag, root): what it does with one when the app said yes }. */
+export const holders = new Map();
 const setOf = tag => tag.closest('[data-el="tags"]');
 const buttonOf = tag => { const button = named(tag, 'remove'); return button && !isOff(button) && !tag.hidden ? button : null; };
 
 function remove(tag) {
   const button = named(tag, 'remove'), root = tag.getRootNode(), list = setOf(tag), held = tag.contains(root.activeElement);
   const tags = list ? all(list, TAG) : [], at = tags.indexOf(tag), others = [...tags.slice(at + 1), ...tags.slice(0, at).reverse()];
+  const [holder, does] = [...holders].map(([name, does]) => [tag.closest(`[data-part="${name}"]`), does]).find(([el]) => el) ?? [];
+  if (holder) does.ready(holder);
   if (!button || isOff(button)) return;
   const go = send(tag, { value: tag.dataset.value ?? (named(tag, 'words') ?? tag).textContent.trim(), on: false, item: tag });
+  if (go && holder) return does.take(holder, tag, root);
   if (go) tag.remove();
   // the app keeps it, or draws the set itself: then its focus is its own
   if (!held || tag.isConnected) return;

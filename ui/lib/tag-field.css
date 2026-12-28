@@ -1,0 +1,12 @@
+/* The layout of a tag field, one for all looks: the tags and the input flow in lines, and the button of the list stands at the end of the first one. :where() has no weight, so one class of a look wins.
+   No colour, no gap: a look gives them, and the place for the button as a padding at the end. */
+:where([data-part="tag-field"]) { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-width: 0; cursor: text; }
+/* the list makes no box, so the input stands after the last tag */
+[data-part="tag-field"] > [data-el="tags"] { display: contents; }
+:where([data-part="tag-field"]) :where([data-part="tag"]) { min-width: 0; max-width: 100%; cursor: default; }
+:where([data-part="tag-field"]) > :where([data-el="input"]) { flex: 1 1 var(--type-wide, 7em); width: 0; min-width: 0; }
+:where([data-part="tag-field"]) > :where([data-el="open"]) { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
+/* the number is for the ear, and one sees the tags: the input is described by it, and for that it needs no place */
+[data-part="tag-field"] > [data-el="count"] { display: none; }
+/* a live region has one, or it is not said */
+[data-part="tag-field"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

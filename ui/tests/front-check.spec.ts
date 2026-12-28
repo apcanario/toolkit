@@ -325,6 +325,15 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a unit that is too weak', ['field-extras'], [['desk.css', null, '.d-unit.d-unit { color: #aaa; }']], ['contrast / field-extras / as it opens']],
   ['an eye that looks the same when it is on', ['field-extras'], [['desk.css', null, '.d-eye.d-eye[aria-pressed="true"] { background: none; } .d-eye.d-eye.d-eye::after { display: none; }']], ['state / field-extras / shown']],
   ['a unit that lies on the value', ['field-extras'], [['desk.css', null, '.d-unit.d-unit { width: 0; margin-inline-end: -30px; overflow: visible; }']], ['fit / field-extras / at 320, 360, 390, 1000, 1920 px', 'fit / field-extras / dense']],
+  ['a first and a last day, and a slider with two ends', ['date-range', 'range-slider'], [], []],
+  ['the days between the two look as all others', ['date-range'], [['desk.css', null, '.d-day.d-day[data-is="in"] { background: none; }']], ['state / date-range / in between']],
+  ['a day that is picked looks as all others', ['date-range'], [['desk.css', null, '.d-day.d-day.d-day[data-is] { background: none; color: var(--fg); }']], ['first day', 'in between', 'last day', 'one day'].map(state => `state / date-range / ${state}`)],
+  ['days that are too small', ['date-range'], [['desk.css', null, '.d-days.d-days { --day: 22px; }']], ['hit size / date-range / open']],
+  ['a thumb that has the focus and does not show it', ['range-slider'], [['desk.css', null, '.d-thumb.d-thumb:focus-visible::-webkit-slider-thumb { outline: none; }']], ['focus / range-slider / dense, focus', 'focus / range-slider / focus']],
+  ['a track that is too low for a finger', ['range-slider'], [['desk.css', null, '.d-track.d-track, .d-track > .d-thumb.d-thumb { height: 22px; }']], ['hit size / range-slider', 'hit size / range-slider / dense', 'state / range-slider / dense']],
+  ['tags in a field, for a finger and dense', ['tag-field'], [], []],
+  ['a cross in the field that is too small', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged .d-cut { width: 36px; }']], ['hit size / tag-field']],
+  ['a field with tags whose wrong state is not seen', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged:has(> [aria-invalid="true"]) { border-color: var(--fg); box-shadow: none; } .d-foot.d-foot.d-foot { display: none; } .d-hint.d-hint.d-hint.d-hint { display: block; }']], ['state / tag-field / not valid']],
   ['a number and a switch in a form', ['number-field', 'switch-field'], [], []],
   ['a button that looks the same at its end', ['number-field'], [['desk.css', null, '.d-pm.d-pm.d-pm::before, .d-pm.d-pm.d-pm::after { opacity: 1; }']], ['state / number-field / at an end']],
   ['a minus and a plus that are too small', ['number-field'], [['desk.css', null, '.d-pm.d-pm { width: 20px; }']], ['hit size / number-field', 'hit size / number-field / dense']],
@@ -444,14 +453,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 70 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 73 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 70]);
+  expect([said.faults, said.parts.length]).toEqual([[], 73]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

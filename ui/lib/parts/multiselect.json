@@ -6,6 +6,7 @@
     "multiselect": "any element; it is the part, with an input, its list, and the values that go out",
     "input": "a native text input with an id, and with no name: what is typed looks for answers and is no value. required: one or more must be picked",
     "label": "a label",
+    "tag-field": "optional: the part `tag-field` round the input: a tag in the field for each answer that is picked",
     "count": "optional: how many are picked, in or beside the field, with hidden in the markup when nothing is picked at the start. The library writes the number when the part has data-text; else the app writes the words",
     "open": "optional: a native button with a name (aria-label) that shows the list, for a mouse and a finger",
     "value": "a textarea with a name and with hidden: one value on each line, in the order in which they were picked. A reset brings its first text back. With autocomplete=\"off\", or the browser fills it in on the way back. A value at the start needs its answer in the list, or it is taken away: nobody would see what goes out",
@@ -62,7 +63,7 @@
     "Space": "native: a letter, for names have spaces",
     "Escape": "closes the list; the focus is in the field",
     "Tab": "native: with an open list to the buttons under it, then on. It picks nothing",
-    "Delete": "with a closed list and no words in the field: picks none, but for those that are off",
+    "Delete": "with a closed list and no words in the field: picks none, but for those that are off. With tags in the field: nothing",
     "ArrowLeft, ArrowRight, Home, End": "native, in the words; no answer is marked then"
   },
   "rule": "the list stays open until the person leaves the field, closes it, or clicks beside it. Words with which something was picked go when the person leaves the field. Words with which nothing was picked stay, and are not valid; the whole words of one answer pick it, and never take it away. While the list is open no error comes. An answer of an app that comes late counts for the person who has left the field already",

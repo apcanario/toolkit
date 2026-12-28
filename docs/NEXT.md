@@ -1,11 +1,23 @@
 # Next
 
-**The test of a finger in the trail reader (2026-12-28, step TK-30):** repaired in `ui/tests/lib-trail.spec.ts`; no part changed. No version.
-- **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
-- **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
-- **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
-- **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page.
-- Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
+**From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
+- **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.
+- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a date picker is not planned. It was not changed. The line about a slider with two thumbs went out of the list of missing parts, for it is there now.
+- Backlog: days that are not free, as in a booking. The native fields do not know them, so it asks for an error of its own.
+- Backlog: spans that are ready ("last 30 days") in the box. An app can put a `choice` before the part.
+- Backlog: two months side by side on a wide window.
+- Backlog: a language whose months have another form in a date ("5 января") has one form for both here.
+- Not seen: a real Safari, Firefox (a click on a date field may open its own calendar too), a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Choice in a form, and tags in a field (2026-12-28, step AR-18.16):** `choice` sends its value, in all looks; the part `tag-field` is drawn in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.16. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-16.jpg` and `desktop-16.jpg`, and the merge.
+- Backlog: "+3" for the rest of the tags. A field with twenty of them fills half a phone.
+- Backlog: a `choice` that must have an answer (`required`) with its own error. `radio` has it.
+- Backlog: the entries of `choice` and `multiselect` stand after those of the other fields in what a form sends, for the browser can only add at the end. The order among one name is right.
+- Backlog: a `combobox` outside its form (`form="..."`) keeps the words that it had when that form is reset. `multiselect` has its repair since this step.
+- Backlog: the eight lines that send one entry for each value stand in `choice.js` and in `multiselect.js`. One file for both would bring every app with a `choice` a second file.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Number, and switch in a form (2026-12-28, step AR-18.15):** the parts `number-field` and `switch-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.15. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-15.jpg` and `desktop-15.jpg`, and the merge.
@@ -15,8 +27,14 @@
 - Backlog: `field-extras` in rcl, a find: when the input stands first in its line, as the weight does, the mark of the focus cuts through the first letter. The front check looks at the first field alone, which has its unit before it. `number-field` has its own answer in `desk.css`.
 - Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
 - Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
-- Backlog: `choice` sends nothing with a form. `radio` does.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The test of a finger in the trail reader (2026-12-28, step TK-30):** repaired in `ui/tests/lib-trail.spec.ts`; no part changed. No version.
+- **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
+- **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
+- **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
+- **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page.
+- Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
 
 **Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.

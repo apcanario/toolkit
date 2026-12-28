@@ -98,6 +98,10 @@ An instrument that a look does not draw is a note and no fault.
 
 **Right click and a field with extras** are drawn there too. The button in each thing is in sight and has its size, and the one whose menu is open looks another way. A unit has the contrast of a text and does not lie on the value, and the button of a password that is seen looks another way.
 
+**From, to, and a slider with two ends** are drawn there too. The calendar is opened, and a day is looked at as the first one, the last one, both, one in between, today, and off. The place of a day of another month is hidden by the library, so nobody asks to see it. Of the slider each thumb is looked at with the focus, held, off and at its end, and a finger at the right end must give more than one at the left.
+
+**Tags in a field** are drawn there too: the field with two tags, with none, wrong and off, and each cross. The number and the line of what is gone are for the ear, so nobody asks to see them.
+
 **Number and switch in a form** are drawn there too. The minus and the plus are pressed, and the one that has nowhere to go looks another way; a number that is wrong, off or read only does too. The switch is looked at on, off, wrong and disabled, and on differs from off with the colour out of the picture.
 
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.

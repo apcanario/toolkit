@@ -40,6 +40,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.hasAttribute('data-away')) continue;
           // a place of the numbers that a narrow row, or a short list, does not need
           if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
+          // the tag of an answer that is not picked
+          if (e.closest('[data-part="tag-field"] [data-part="tag"][hidden]')) continue;
           // nothing here, and the button after a bad end: the work table shows them in their state
           if (e.closest('[data-part="work-table"] [hidden]')) continue;
           // the box that carries "all of the list", which nobody sees, and its button, which comes when the whole page is ticked
@@ -66,7 +68,7 @@ test('the states are native, and a screen reader hears them', async ({ page }) =
   await expect(form.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Slow water');
   await expect(form.getByRole('textbox', { name: 'Place' })).toHaveAttribute('placeholder', 'Town or beach');
   await expect(form.getByRole('textbox', { name: 'Password' })).toHaveAttribute('type', 'password');
-  await expect(form.locator('[type="date"]')).toHaveValue('2026-12-24');
+  await expect(form.locator('[data-item="typed-fields"] [type="date"]')).toHaveValue('2026-12-24');
   await expect(form.getByRole('textbox', { name: 'Notes' })).toHaveJSProperty('localName', 'textarea');
   await expect(form.getByLabel('Number, read only')).not.toBeEditable();
   await expect(form.getByLabel('Code, disabled')).toBeDisabled();
@@ -180,7 +182,7 @@ test('the sign of a date follows the look and not the device: it is dark by day 
     await page.evaluate(() => { document.head.append(Object.assign(document.createElement('meta'), { name: 'color-scheme', content: 'light dark' })); });
     await page.locator('#grid [data-item="text-field"]').evaluate(e => e.scrollIntoView());
     await expect(page.locator('#grid')).toHaveAttribute('data-mode', mode);
-    expect(await page.locator('#grid [data-board-plain] [type="date"]').evaluate(e => getComputedStyle(e).colorScheme), mode).toBe(mode);
+    expect(await page.locator('#grid [data-item="typed-fields"] [type="date"]').evaluate(e => getComputedStyle(e).colorScheme), mode).toBe(mode);
   }
 });
 
@@ -212,7 +214,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-dialog', 'undrawn-field-extras', 'undrawn-form', 'undrawn-help-button', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-number-field', 'undrawn-pagination', 'undrawn-pick-rows', 'undrawn-popover', 'undrawn-progress', 'undrawn-record-facts', 'undrawn-right-click', 'undrawn-side-nav', 'undrawn-side-panel', 'undrawn-split-button', 'undrawn-state', 'undrawn-switch-field', 'undrawn-table-bar', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting', 'undrawn-work-table']);
+  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-date-range', 'undrawn-dialog', 'undrawn-field-extras', 'undrawn-form', 'undrawn-help-button', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-number-field', 'undrawn-pagination', 'undrawn-pick-rows', 'undrawn-popover', 'undrawn-progress', 'undrawn-range-slider', 'undrawn-record-facts', 'undrawn-right-click', 'undrawn-side-nav', 'undrawn-side-panel', 'undrawn-split-button', 'undrawn-state', 'undrawn-switch-field', 'undrawn-table-bar', 'undrawn-tag', 'undrawn-tag-field', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting', 'undrawn-work-table']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);

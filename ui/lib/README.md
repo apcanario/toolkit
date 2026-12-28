@@ -12,7 +12,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | Part | The library does | State is in |
 |---|---|---|
 | button | turns `aria-pressed`, when the app wrote it | `aria-pressed` |
-| choice | one of many (radios, one tab stop, arrows choose) or many (`data-many`) | `aria-checked`, `aria-pressed` |
+| choice | one of many (radios, one tab stop, arrows choose) or many (`data-many`); with a textarea in it the value goes out with a form | `aria-checked`, `aria-pressed`, a textarea with a value on each line |
 | switch | role, a tap turns it | `aria-checked` |
 | slider | `--at` for the fill, the words, also of an `<output for="id">` elsewhere | the native range |
 | tabs | roles, arrows, shows the panel | `aria-selected`, `hidden` |
@@ -33,6 +33,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | tag | a cross takes it away; the focus goes to the next one; the cross has the name of its tag | the tags that are there |
 | combobox | the list gets shorter while one types, the keys, the mark, one answer is picked and its value goes out; asks an app that is slow (`combobox.css`: its layout) | an input with the value, `aria-selected`, `data-now`, `aria-busy` |
 | multiselect | as combobox, but the list stays open, each answer has a tick, the field says how many, and the form gets one entry for each value (`multiselect.css`: its layout) | a textarea with a value on each line, `aria-selected`, `data-now`, `aria-busy` |
+| tag-field | round the input of a `multiselect`: a tag for each answer that is picked; Backspace takes the last one away, the arrows walk over them, all are one tab stop (`tag-field.css`: its layout) | `hidden` on the tags; the values are of the multiselect |
 | top-bar | folds what has no room into its button, says there which page is the current one, brings the focus to the content (`top-bar.css`: its layout) | `popover` on what is folded, `data-away`, `aria-current` |
 | side-nav | the main menu at the side: folds to a rail of pictures, where a group is a box beside it and the words of a row are its tooltip; lies over the page where the window is narrow; a closed group says that it holds the current page (`side-nav.css`: its layout) | `data-rail`, `popover`, `aria-expanded`, `aria-current` |
 | breadcrumbs | one line; folds the steps in the middle into their button when there is no room (`breadcrumbs.css`: its layout) | `popover` on what is folded, `data-away`, `data-cut` |
@@ -55,6 +56,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | field-extras | in a `field`: a unit that leads to the input, a password that is shown and hidden again before it is sent (`field-extras.css`: its layout) | `aria-pressed`, native `type` |
 | number-field | in a `field`: minus, plus and the page keys round a native number input; min, max and step are the browser's, a button at its end is off, a wheel scrolls the page (`number-field.css`: its layout) | native `value`, `aria-disabled` on the buttons |
 | switch-field | a native checkbox with the role switch, with a hint and an error as in `field`; its value goes with the form by itself | native `checked` |
+| date-range | in two `field`s: the last day is not before the first; one calendar where two presses pick both, with the words and the first day of the week of the app (`date-range.css`: its layout; `calendar.js`: the days of a month and their keys, for a later part too) | native `value` of two date inputs, `data-is` on the days |
+| range-slider | two thumbs on one track that do not cross; a finger takes the nearer one; the words of each (`range-slider.css`: its layout) | native `value` of two ranges, `--low`, `--high`, `data-held` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
@@ -179,6 +182,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - **A long form** has its lines of errors in the markup, hidden. `look(form)` shows them in code, after a server said no.
 - **Search and pick** (`combobox`) has its value in an input of its own with `hidden`, which goes out with the form, and its words in another one with no name. With `data-asks` the app finds the answers: it gets the text and a `signal`, writes the options, and takes `aria-busy` away.
 - **Pick many** (`multiselect`) has its values in a textarea with `hidden`, one on each line. The library puts one entry for each into the form, so `getAll(name)` gives them all. What it shares with `combobox` is in `pick-list.js`, which is no part.
+- **Tags in a field** (`tag-field`) stand round the input of a `multiselect`. The markup has a tag for each answer, and the library shows those that are picked: no node is made. An app whose answers come later adds the tag before the answer is picked.
+- **A choice in a form** (`choice`) has the same textarea as `multiselect`, and the same entries come out of it. With no textarea it sends nothing, as before.
 - **The bar at the top** (`top-bar`) has each link one time: `<nav data-el="fold" id="pages">` stands in the row, or it is a box that `<button data-el="open" popovertarget="pages">` opens. The library writes `popover` on it and takes it away.
 - **The menu at the side** (`side-nav`) stands in a column that the app gives it. `data-side="(min-width: 700px)"` says where it has room; under it `<button data-el="opener" popovertarget="menu" data-away>` opens it, as in a `top-bar`. The app keeps the rail: `partchange` with `{rail}`, and `data-rail` before `mount()`.
 - **Tabs that do not fit** (`many-tabs`) are the part `tabs` in a frame, with a menu beside it that has each tab a second time. A tab that is away is not seen and is still there: an arrow goes to it, and a screen reader counts it. Listen at the tabs.
