@@ -292,7 +292,9 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no sign which row has the open menu', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button[aria-expanded="true"] { background: none; color: inherit; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open']],
   ['no mark of the focus on a button of a row', ['work-table'], [['desk.css', null, '.d-cells.d-cells button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
   ['a second column that never stays', ['work-table'], [['desk.css', null, '.d-cells.d-cells tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
-  ['the ticks and the line for many, for a finger, and dense', ['pick-rows', 'act-on-many'], [], []],
+  // two tests: in one they needed 23 to 29 of its 30 s on GitHub
+  ['the ticks, for a finger, and dense', ['pick-rows'], [], []],
+  ['the line for many, for a finger, and dense', ['act-on-many'], [], []],
   ['a tick that looks as one that is off', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input:checked::before { background: none; } .d-cells.d-cells [data-tick] > input:checked::after { display: none; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / pick-rows / on']],
   ['a tick that is too small', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input { width: 30px; height: 30px; }']], ['hit size / pick-rows', 'hit size / pick-rows / all fits', 'hit size / pick-rows / all of the list', 'hit size / pick-rows / none ticked']],
   ['the names go under the ticks with no ground', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells tbody th { background: none; }']], ['fit / pick-rows / scrolled']],

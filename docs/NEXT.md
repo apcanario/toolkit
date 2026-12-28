@@ -12,6 +12,7 @@
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-30.jpg` and `desktop-30.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost `error-page`; both are "in progress" now.
+- Backlog, a find: with the thread in view the change to `eightbit` took 212 ms one time on GitHub (run 52307902505, a runner 1.34 times slower; the limit is 200). The two runs before had 144 and 148 ms with the same files of `ui/`, and the runs of other branches 106 to 158. The cause is not known.
 - Backlog: an error page as one plain file that a server can send when nothing of the app loads.
 - Backlog: `used-space` in a cell of a `work-table`. It was tried in a plain table.
 - Backlog, a find: the protocol of Chromium gives the words of a value (`aria-valuetext`) empty for each role, so no test here proves that they are heard. A person with a screen reader must.
