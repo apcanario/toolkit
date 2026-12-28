@@ -279,6 +279,14 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['numbers with no room for seven in a wide page', ['pagination'], [['desk.css', null, '@media (min-width: 700px) { .d-num.d-num { min-width: 125px; } }']], ['fit / pagination / all fits', 'fit / pagination / at 1000 px']],
   ['no mark of the focus on a step', ['pagination'], [['desk.css', null, '.d-turn.d-turn:focus-visible { outline: none; }']], ['focus / pagination / dense, all fits, focus', 'focus / pagination / dense, focus', 'focus / pagination / focus']],
   ['a step at an end looks as before', ['pagination'], [['desk.css', null, '.d-turn.d-turn[aria-disabled="true"] { color: var(--fg); }']], ['state / pagination / at an end']],
+  ['the work table and nothing here for a finger, and dense', ['work-table', 'nothing-here'], [], []],
+  ['rows with no ground at their name: the others show through', ['work-table'], [['desk.css', null, '.d-cells.d-cells :is(th, td) { background: none; }']], ['fit / work-table / scrolled']],
+  ['a wait that nobody sees in an empty table', ['work-table'], [['desk.css', null, '.d-work[data-bare] .d-wait { display: none; }']], ['state / work-table / failed, no rows', 'state / work-table / on its way, no rows']],
+  ['a button of a row that is too small', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button { width: 30px; height: 30px; }']], ['hit size / work-table', 'hit size / work-table / all fits', 'hit size / work-table / failed', 'hit size / work-table / on its way', 'hit size / work-table / whole words']],
+  ['no sign which row has the open menu', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button[aria-expanded="true"] { background: none; color: inherit; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open']],
+  ['no mark of the focus on a button of a row', ['work-table'], [['desk.css', null, '.d-cells.d-cells button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
+  ['a second column that never stays', ['work-table'], [['desk.css', null, '.d-cells.d-cells tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
+  ['weak words of nothing here', ['nothing-here'], [['desk.css', null, '.d-why { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
   ['a dialog and a panel for a finger, and dense', ['dialog', 'side-panel'], [], []],
   ['nothing behind a dialog', ['dialog'], [['desk.css', '.d-ask::backdrop, .d-beside::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }', '.d-ask::backdrop { background: none; }']], ['state / dialog / backdrop']],
   ['a cross of a dialog that is too small', ['dialog'], [['desk.css', null, '.d-x.d-x { width: 30px; }']], ['hit size / dialog / open']],
@@ -401,14 +409,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 57 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 59 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 57]);
+  expect([said.faults, said.parts.length]).toEqual([[], 59]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

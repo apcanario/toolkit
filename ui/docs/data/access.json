@@ -1104,6 +1104,50 @@
    }
   },
   {
+   "part": "nothing-here",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "it has no key of its own: its step is a native button or a link"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-work-table.spec.ts",
+     "test": "axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "pager",
    "kind": "part",
    "cells": {
@@ -2227,6 +2271,52 @@
      "state": "held",
      "by": "ui/tests/lib-learn.spec.ts",
      "test": "axe finds no fault in any look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "work-table",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-work-table.spec.ts",
+     "test": "by key: the buttons of the rows are one stop, the arrows go from row to row, and Enter opens the menu",
+     "say": "not pressed by a test: Space"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-work-table.spec.ts",
+     "test": "axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",

@@ -10,6 +10,15 @@
 - Open, older than this step: `docs/plans/ds-2/build.py` stops at the first part that a look does not draw (`breadcrumbs` in esc), so `ds-2/guides.html` is not built again.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
+- **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.
+- **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
+- **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
+- Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.
+- Open: before the script runs the menu of a row does not open.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Many tabs, and the pages of a list (2026-12-27, step AR-18.6):** the parts `many-tabs` and `pagination`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.6. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-6.jpg` (the others stand beside it), and the merge.
 - **The table of a later slice** takes `pagination` under it as it is: `partchange` has `{at}` and `{at, size}`, and the app writes `data-count` and the words in the output.

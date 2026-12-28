@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="nothing-here" data-el="nothing-here">
+<h2 data-el="title">No data</h2>
+<p data-el="text">There is nothing to display.</p>
+<button type="button" data-part="button" data-el="offer">OK</button>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

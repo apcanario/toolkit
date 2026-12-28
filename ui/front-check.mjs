@@ -44,9 +44,9 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
-const ROOMS = ['top-bar', 'breadcrumbs', 'many-tabs', 'pagination']; // a row that is measured again where it has room for all of it
+const ROOMS = ['top-bar', 'breadcrumbs', 'many-tabs', 'pagination', 'work-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel']; // a native dialog that lies over the page
 const LAYERS = [...MODALS, 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
@@ -81,6 +81,7 @@ const HANDLED = {
   'many-tabs': 'rest hover focus pressed chosen disabled dense|panel off|menu open|all fits|not all fits|cut', pagination: 'rest hover focus pressed current dense|at an end|seven places|five places|one page|no known end',
   dialog: 'closed open opening closing backdrop dense|question|long|busy', 'side-panel': 'closed open opening backdrop dense|beside the page|over the page|of this row',
   progress: 'dense|not begun|at work|no known end|done|failed', waiting: 'dense|not begun|just begun|at work|done|failed|in an area',
+  'nothing-here': 'rest dense|with no next step', 'work-table': 'rest hover focus pressed dense|menu open|on its way|nothing here|failed|whole words|two columns stay',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
@@ -242,7 +243,7 @@ function pageOf(front, part) {
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
   const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets['desk.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
-    lib: ['lib.css', `${part}.css`, ...hangs(part) ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
+    lib: ['lib.css', ...part === 'work-table' ? ['table.css', 'waiting.css'] : [], `${part}.css`, ...hangs(part) ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(LIB, `${p}.js`)));
   if (own) data.played = { lib: own.lib, css: own.css, draws: own.js ? `/front/instruments/${part}.js` : null };
@@ -495,7 +496,7 @@ async function look(tab, job) {
   if (ROOMS.includes(part)) { // and with room for all of it: the pages and the search stand in the row, all tabs, and seven places for the numbers
     broad = ROOMY + 2 * AT.x; area = grow({ ...AT, w: ROOMY, h: tall }, 0);
     await tab.page.setViewportSize({ ...SCREEN, width: broad }); await tab.do('size', ROOMY, tall);
-    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
+    if (await tab.do('folded')) say('fit', `${{ 'top-bar': 'its pages or its search are', breadcrumbs: 'its steps in the middle are', 'many-tabs': 'its last tabs are', pagination: 'two of its seven places are', 'work-table': 'its second column does not stay, and it is' }[part]} folded in ${ROOMY} px`, { state: 'all fits' });
     await contrast(await tab.do('words'), area, 'all fits');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'all fits', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'all fits', element: f.name, box: f.box });
@@ -526,6 +527,23 @@ async function look(tab, job) {
     if (first) for (const f of await tab.do('bothFit')) say('fit', f.reason, { state, element: f.name, box: f.box });
     await snap(); await states(); await tight(`, ${state}`);
     await tab.load(front, part, mode); await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); area = tileClip; broad = SCREEN.width;
+  }
+  if (part === 'work-table') { // what stays, in a place that is too low and too narrow for all of it
+    await tab.do('size', wide, 260); await under(tab, [['the head', 0, 60], ['the first column', 60, 0], ['the button of a row', 60, 0]], (state, reason) => say('fit', reason, { state, element: 'grid' }));
+    await tab.do('scroll', 0, 0); await tab.do('size', wide, tall);
+  }
+  if (part === 'work-table') { // on its way, failed and nothing here, with rows and with none; and the long words whole
+    for (const [state, bare] of [['on its way', false], ['failed', false], ['whole words', false], ['on its way', true], ['failed', true], ['nothing here', true]]) {
+      const name = `${state}${bare && state !== 'nothing here' ? ', no rows' : ''}`, words = await tab.do('tableIs', state, bare);
+      if (words && !(await tab.do('words')).some(w => w.text === words && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state: name });
+      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state: name, element, box });
+      await contrast(await tab.do('words'), area, name);
+      for (const f of await tab.do('hits')) say('hit size', f.reason, { state: name, element: f.name, box: f.box });
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${name}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
+      if (bare) { await states(); await tight(`, ${name}`); }
+    }
+    await tab.load(front, part, mode);
   }
   if (['progress', 'waiting'].includes(part)) await ends(tab, part, tileClip, say, contrast, first);
   if (part === 'wide') await edges(tab, tileClip, say);
@@ -730,6 +748,20 @@ async function edges(tab, clip, say) {
   await tab.do('more', 'r');
 }
 
+/** The cells that stay while the box of a table scrolls: they are there, they do not move, and nothing shows through. cells: [what, how far to the side, how far down]. */
+async function under(tab, cells, say) {
+  for (const [name, x, y] of cells) {
+    await tab.do('scroll', x ? 1 : 0, y ? 1 : 0);
+    const at = await tab.do('stays', name);
+    if (!at) { say('scrolled', `${name} is not there`); continue; }
+    const before = await tab.shot(grow(at, 0));
+    await tab.do('scroll', x, y);
+    const now = await tab.do('stays', name);
+    if (!now || Math.abs(now.x - at.x) > 1 || Math.abs(now.y - at.y) > 1) say('scrolled', `${name} goes away with the rows`);
+    else if (changed(before, await tab.shot(grow(at, 0)), whole(grow(at, 0))) >= DRAWN) say('scrolled', `the rows show through ${name}: give it a ground`);
+  }
+}
+
 /** What only the parts of a form have: a mark of its size, a sign for each kind, a danger that has a form of its own, a table that keeps its head and its names. */
 async function plain(tab, part, clip) {
   const faults = [], say = (rule, state, reason, name) => faults.push({ rule, state, reason, name });
@@ -751,16 +783,7 @@ async function plain(tab, part, clip) {
     for (const f of await tab.do('columns')) say('fit', 'rest', f, 'grid');
     // the rows go under the head and under the names: what is there must not change when the box scrolls
     await tab.page.setViewportSize(SCREEN); await tab.do('size', 260, 200);
-    for (const [name, x, y] of [['the head', 0, 60], ['the first column', 60, 0]]) {
-      await tab.do('scroll', x ? 1 : 0, y ? 1 : 0);
-      const at = await tab.do('stays', name === 'the head' ? 'head' : 'names');
-      if (!at) { say('fit', 'scrolled', `${name} is not there`, 'grid'); continue; }
-      const before = await tab.shot(grow(at, 0));
-      await tab.do('scroll', x, y);
-      const now = await tab.do('stays', name === 'the head' ? 'head' : 'names');
-      if (!now || Math.abs(now.x - at.x) > 1 || Math.abs(now.y - at.y) > 1) say('fit', 'scrolled', `${name} goes away with the rows`, 'grid');
-      else if (changed(before, await tab.shot(grow(at, 0)), whole(grow(at, 0))) >= DRAWN) say('fit', 'scrolled', `the rows show through ${name}: give it a ground`, 'grid');
-    }
+    await under(tab, [['the head', 0, 60], ['the first column', 60, 0]], (state, reason) => say('fit', state, reason, 'grid'));
     // the focus mark of the box is whole: on each side, over the head and the names too
     await tab.do('scroll', 0, 0);
     const box = await tab.do('scroller', false), clip = grow(box, 6), rest = await tab.shot(clip);
