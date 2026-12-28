@@ -19,6 +19,10 @@ What is new for a person who uses the library, the newest version first. The for
 - **`table-in-levels`,** rows that hold other rows, with the same columns for all: a sum opens to what it is made of. It goes by finger, by mouse and by key, into the cells too. Your app can bring the rows when one is opened; the row says that they are on their way, or that they did not come. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`filter-rules`,** a filter from rules with "and" and "or". The whole of it stands there as one sentence, and a screen reader hears it after each change. Your app gets the rules as data, and can put saved ones back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 
+### Fixed
+
+- **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added
@@ -38,7 +42,6 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
-- **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
 - **`message-to-close` and `app-message`:** when other words come into a message while it tries again, its button is free at once, and does not wait for the old answer.
 - **`date-range`:** when a person opens the calendar again at once, the focus is on the day that they picked last. When it closes, the focus stays where the person puts it.
 - **The picture of `toast` in `academy`** stays in its box when the box is high.
