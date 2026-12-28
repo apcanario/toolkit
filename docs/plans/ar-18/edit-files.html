@@ -1140,7 +1140,7 @@ define(PART, {
       if (to.dataset.el === 'save') save(el); else if (to.dataset.el === 'cancel') cancel(el); else start(el);
     },
     // a value that is on its way is not the old one again
-    reset(e) { setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, MINE)) if (open.get(el)?.busy) inputOf(el).value = open.get(el).sent; }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of all(target, MINE)) if (open.get(el)?.busy) inputOf(el).value = open.get(el).sent; }); },
     input(e) {
       const el = partOf(e, PART), state = el && open.get(el);
       if (!state || e.target !== inputOf(el)) return;
@@ -1377,7 +1377,8 @@ define(PART, {
       if (!row || isOff(button)) return;
       if (button.dataset.el === 'remove') remove(el, row); else again(el, row);
     },
-    reset(e) { setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(e.target, MINE), ...outside(e.target, MINE)]) if (!isControlled(el)) clear(el); }); },
+    // in a shadow root the event has no target any more when this runs
+    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) if (!isControlled(el)) clear(el); }); },
     dragenter(e, root) {
       if (!isOurs(e, root)) return;
       const area = areaAt(e);

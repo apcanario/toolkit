@@ -132,7 +132,7 @@ define(PART, {
       if (to.dataset.el === 'save') save(el); else if (to.dataset.el === 'cancel') cancel(el); else start(el);
     },
     // a value that is on its way is not the old one again
-    reset(e) { setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, MINE)) if (open.get(el)?.busy) inputOf(el).value = open.get(el).sent; }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of all(target, MINE)) if (open.get(el)?.busy) inputOf(el).value = open.get(el).sent; }); },
     input(e) {
       const el = partOf(e, PART), state = el && open.get(el);
       if (!state || e.target !== inputOf(el)) return;

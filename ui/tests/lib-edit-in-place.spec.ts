@@ -130,11 +130,14 @@ test('the app draws the state with new nodes: the part follows them', async ({ p
 test('what is no number is wrong also where there was no value', async ({ page }) => {
   await open(page, PAGE.replace('type="text" value="North Mill" required', 'type="number" value=""')); await page.getByText('Company', { exact: true }).click(); const field = page.locator('#company'); await expect(field).toBeFocused(); await page.keyboard.type('5e'); await page.keyboard.press('Enter'); await expect(error(page)).toBeVisible(); await expect(field).toBeFocused(); await page.keyboard.press('Escape'); await expect(field).toBeHidden(); await expect(error(page)).toBeHidden(); expect(await field.evaluate((e: HTMLInputElement) => e.validity.badInput)).toBe(false);
 });
-test('while a write runs the app takes the part out, or a form is reset: nothing breaks, and the words are those that were sent', async ({ page }) => {
-  await open(page, `<form id="f">${PAGE}</form>`, { app: LATE }); await words(page).click(); await input(page).fill('X'); await page.keyboard.press('Enter'); await page.locator('#f').evaluate((e: HTMLFormElement) => e.reset()); await page.waitForTimeout(20); await page.evaluate(() => (window as any).ends[0].yes()); await says(page, 'X');
-  for (const [i, kept] of [[1, true], [2, false]] as const) {
+for (const shadow of [false, true]) test(`while a write runs a form is reset: the words are those that were sent${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
+  await open(page, `<form id="f">${PAGE}</form>`, { shadow, app: LATE }); await words(page).click(); await input(page).fill('X'); await page.keyboard.press('Enter'); await page.locator('#f').evaluate((e: HTMLFormElement) => e.reset()); await page.waitForTimeout(20); await page.evaluate(() => (window as any).ends[0].yes()); await says(page, 'X');
+});
+test('while a write runs the app takes the part out: nothing breaks, and the words are those that were sent', async ({ page }) => {
+  await open(page, `<form id="f">${PAGE}</form>`, { app: LATE });
+  for (const [i, kept] of [[0, true], [1, false]] as const) {
     await words(page).click(); await input(page).fill(`Y${i}`); await page.keyboard.press('Enter'); await page.evaluate(([i, kept]) => { const w = window as any; w.part = w.one('[data-part="edit-in-place"]'); w.part.remove(); w.ends[i as number].yes(kept); }, [i, kept] as const); await page.waitForTimeout(20); await page.evaluate(() => { const w = window as any; w.one('#f').append(w.part); });
-    if (kept) await says(page, 'Y1'); else { await expect(input(page)).toHaveValue('Y2'); await expect(input(page)).toBeEditable(); await input(page).press('Escape'); await says(page, 'Y1'); }
+    if (kept) await says(page, 'Y0'); else { await expect(input(page)).toHaveValue('Y1'); await expect(input(page)).toBeEditable(); await input(page).press('Escape'); await says(page, 'Y0'); }
   }
   // the words for no value have no name yet, and out of the page nothing can get one
   await open(page, PAGE.replace(' required', ''), { app: LATE }); await words(page).click(); await input(page).fill(''); await page.keyboard.press('Enter'); await page.evaluate(() => { const w = window as any; w.part = w.one('[data-part="edit-in-place"]'); w.part.remove(); w.ends[0].yes(); }); await page.waitForTimeout(20); await page.evaluate(() => (window as any).root.body.append((window as any).part)); await expect(page.getByRole('button', { name: 'Company No company yet Change' })).toBeVisible();

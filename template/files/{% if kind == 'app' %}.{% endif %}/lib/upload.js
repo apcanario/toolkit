@@ -206,7 +206,8 @@ define(PART, {
       if (!row || isOff(button)) return;
       if (button.dataset.el === 'remove') remove(el, row); else again(el, row);
     },
-    reset(e) { setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(e.target, MINE), ...outside(e.target, MINE)]) if (!isControlled(el)) clear(el); }); },
+    // in a shadow root the event has no target any more when this runs
+    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) if (!isControlled(el)) clear(el); }); },
     dragenter(e, root) {
       if (!isOurs(e, root)) return;
       const area = areaAt(e);
