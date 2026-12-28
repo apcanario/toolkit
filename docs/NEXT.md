@@ -1,5 +1,9 @@
 # Next
 
+**armory 0.4.0 (2026-12-28, step AM-4):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.4.0.md`.
+- **After the merge:** `python3 ui/product/build.py <clone of apcanario/armory>`, look for private things, push to its `main`. Then the planner publishes the release with the tag `ui-v0.4.0`; the worker of this row does not.
+- After the release: the portfolio takes it.
+
 **An AI builds from the address (2026-12-28, step AM-2):** the sentence on each component, the steps first in `llms.txt` and `SKILL.md`, and `ready/` for an agent with no Python. How it was proved: `docs/plans/am-2/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, and the merge. He approved the words on 28 December, and all are in. It is live after the next release.
 - **After the release, one time more:** a fresh agent with the public address. The proof was with the built site on this machine.

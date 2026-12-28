@@ -2,7 +2,7 @@
 
 What is new for a person who uses the library, the newest version first. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with one group more: **Breaks**, which says what you must do. [VERSIONS.md](VERSIONS.md) says what the numbers mean.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-28
 
 ### Added
 
@@ -80,6 +80,10 @@ What is new for a person who uses the library, the newest version first. The for
 ### Fixed
 
 - **The danger button of `eightbit`** grows with its words. When they took two lines they lay on the inner frame of the button; now 6 px are clear on each side.
+
+### Breaks
+
+- Only if a button with `data-opens` opens a `<dialog>` that has no `data-part`: it does not open any more. Write `data-part="sheet"` on the `<dialog>`.
 
 ## [0.3.0] - 2026-12-26
 
