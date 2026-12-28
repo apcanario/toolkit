@@ -55,6 +55,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | gives a least and a most, as of a price | range-slider |
 | reads a value, and changes it in its place now and then | edit-in-place |
 | adds files, and sees how far each one is | upload |
+| sees what a page is about, how it stands, and what one can do there | page-head |
+| fills in a long form, one step after the other | form-steps |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -246,6 +248,12 @@ Ask the question. The first answer is the part at the left.
 | edit-in-place, edit-list | Is it one value with a name of its own? | edit-in-place | edit-list: a list of names, with rows that move and go |
 | edit-in-place, form | Is each value saved alone? | edit-in-place: as one leaves it | form: all of them, with one button |
 | upload, progress | Does a person pick the files? | upload: a row for each, with this part in it | progress: one job of the app |
+| page-head, top-bar | Is it another one on each page? | page-head: the name and the actions of this page | top-bar: the app, the same on each page |
+| page-head, toolbar | Are there two to five actions, for the whole page? | page-head | toolbar: tools that one uses again and again on what is under them |
+| form-steps, form | Are there three steps or more, that come in an order? | form-steps: one step at a time | form: all groups under each other |
+| form-steps, ladder | Does a person type in it, now? | form-steps | ladder: a way of months, which the app marks |
+| form-steps, reader | Does a person give answers? | form-steps: holds them back until the answers are right | reader: a text, step by step |
+| form-steps, tabs | Is there an order? | form-steps | tabs: any of them first |
 | upload, field | Is it a file? | upload: some files, with how far each is | field: words and numbers; also round one native file input |
 | switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
 | switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |

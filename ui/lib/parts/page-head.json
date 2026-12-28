@@ -1,0 +1,45 @@
+{
+  "part": "page-head",
+  "group": "layout",
+  "source": "The line \"Head of a page: title, state, actions\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "page-head": "a native header at the start of the main part of the page. It is the part. One for a page",
+    "breadcrumbs": "optional: the part breadcrumbs, first in it. The page of now is not in it: the name says it right under it",
+    "words": "what holds the name, the state and the line under them",
+    "title": "a native h1: the name of the page",
+    "state": "optional: the part state, beside the name",
+    "about": "optional: a p with one line that says what one must know first",
+    "actions": "optional: what holds the buttons",
+    "main": "optional: the part button, first in the actions: what one does here most. It never folds",
+    "fold": "optional: a div with an id, after the main action: the others. With no button (open) they stay in the line",
+    "action": "a native button, or an a, in it",
+    "open": "optional: a native button after the fold, with popovertarget=\"<id>\" of it, a word of its own, and data-away in the markup"
+  },
+  "layout": "page-head.css: the way up in its own line; the name, and the actions at the end of its line. When the name would have less than 16 times the size of its letters, the actions go under it. Before the script runs: as many lines as it needs",
+  "states": {
+    "rest": "",
+    "hover": "main:hover, action:hover, open:hover",
+    "focus": ":focus-visible, the title too",
+    "pressed": ":active",
+    "disabled": "optional: :disabled, or aria-disabled=\"true\" on an action",
+    "busy": "optional: aria-busy=\"true\" on an action",
+    "all fits": "no fold[popover]; open has data-away",
+    "folded": "fold[popover]; open has no data-away",
+    "open": "fold:popover-open; aria-expanded=\"true\" at its button",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "click": "native, at each action, in the line and in the box: it is the same button",
+    "partchange": "{open}, at the fold, before its box opens and before it closes. preventDefault() stops the opening"
+  },
+  "keys": {
+    "Tab": "native: the way up, the main action, the others or their button, and into the open box",
+    "Enter, Space": "native: does what the button says; on the button of the box: opens and closes it",
+    "Escape": "closes the box, and the focus goes back to its button"
+  },
+  "rule": "the actions fold in one go, all but the main one, when they are wider than the head. They are one element in both places. When what has the focus is folded, the focus goes to the button, and back when there is room. An action that is pressed closes the box, but one that opens a box of its own does not. The name is never cut",
+  "sets": ["tabindex -1 on the title, so that an app which changes its pages itself can bring the focus there: title.focus()", "data-row on the part", "popover on the fold when it has no room", "data-away and aria-expanded on the button", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on the open box"],
+  "controlled": "the app writes all of these, and so it decides what is folded. The library finds the place of an open box, hears Escape and gives the focus back",
+  "front_draws": ["the name, larger than each other word of the page", "one loud action, and the others quiet", "the box of the fold: fold[popover]; a ground, an edge, a padding, and no place", "that the button of the box opens something", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground, on the name too", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node, or moves one", "writes a word", "cuts the name", "stays at the top while the page scrolls"]
+}

@@ -8,7 +8,7 @@
   "not_when": [
     {"say": "the page is read in one go", "instead": "contents", "why": "a list of the places is enough; steps would cut it for nothing"},
     {"say": "the parts have no order", "instead": "tabs", "why": "a reader says next and previous"},
-    {"say": "a person fills in a form in steps", "instead": "none", "why": "a form must hold a person back at a mistake, and the library has no part for that"},
+    {"say": "a person fills in a form in steps", "instead": "form-steps", "why": "a form must hold a person back at a mistake"},
     {"say": "it turns through pictures or records", "instead": "pager", "why": "a pager counts and draws nothing"}
   ],
   "app_gives": [

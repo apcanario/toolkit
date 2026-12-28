@@ -1,0 +1,18 @@
+/* The layout of a form in steps, one for all looks: the steps in one line over the form, all of one width, and the button to go back beside the one to go on. The groups and the fields are of form.css.
+   Before the script runs one sees the first step; with no script all of them, and one button that sends. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="form-steps"] > [data-el="steps"]) { contain: inline-size; }
+:where([data-part="form-steps"] > [data-el="steps"]) > :where([data-el="fold"]) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="form-steps"] > [data-el="steps"]) > :where([data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: flex-start; }
+/* all of one width, or more where a name is longer. With their weight: in one line no name is cut and none takes a second line, so the library sees that there is no room */
+[data-part="form-steps"][data-row] > [data-el="steps"] > [data-el="fold"]:not([popover]) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); white-space: nowrap; }
+:where([data-part="form-steps"] > [data-el="steps"] > [data-el="open"]) { width: 100%; text-align: start; }
+:where([data-part="form-steps"] > form > [data-el="page"]) { min-width: 0; }
+:where([data-part="form-steps"] > form > [data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
+[data-part="form-steps"] > [data-el="steps"] > :is([data-away], [data-el="fold"][popover]:not(:popover-open)), [data-part="form-steps"] > form > [data-el="page"][hidden], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="back"][hidden] { display: none !important; }
+@media (scripting: enabled) { [data-part="form-steps"]:not(:has(> form > [data-el="page"][hidden])) > form > [data-el="page"] ~ [data-el="page"] { display: none; } }
+/* also where the markup hides the other steps, for an app that begins at a later one */
+@media (scripting: none) {
+  [data-part="form-steps"] > [data-el="steps"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="back"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="ahead"] > [data-el="onward"] { display: none !important; }
+  [data-part="form-steps"] > form > [data-el="page"][hidden] { display: block !important; }
+  [data-part="form-steps"] > form > [data-el="foot"] > [data-el="ahead"] > [data-el="last"][hidden] { display: inline !important; }
+}
