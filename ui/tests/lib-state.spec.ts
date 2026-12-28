@@ -14,7 +14,7 @@ const TABLE = '<table><caption>Invoices</caption><thead><tr><th scope="col">Cust
 test('the bare markup has each kind of the contract once, and each one says it in its own words', async ({ page }) => {
   await open(page, bare('state'));
   const all = await page.locator('[data-part="state"]').evaluateAll(list => list.map(e => [(e as HTMLElement).dataset.kind ?? '', e.textContent!.trim()]));
-  const kinds = Object.values(contract.states as Record<string, string>).map(s => s.match(/data-kind="(\w+)"/)?.[1] ?? '');
+  const kinds = Object.entries(contract.states as Record<string, string>).filter(([name]) => name !== 'dense').map(([, s]) => s.match(/data-kind="(\w+)"/)?.[1] ?? '');
   expect(all.map(a => a[0]).sort()).toEqual(kinds.sort());
   expect(new Set(all.map(a => a[1])).size).toBe(all.length); expect(all.every(a => a[1])).toBe(true);
 });

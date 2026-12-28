@@ -1,5 +1,12 @@
 # Next
 
+**State (2026-12-28, step AR-18.12):** the part `state`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.12. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-12.jpg` and `desktop-12.jpg` (the others stand beside them), and the merge.
+- **The example page of slice 12** takes `state` in the column "State" of `work-table` and beside the title of a record. The pages of the older steps still have the word alone.
+- **A column of states that sorts** needs `data-value` on its cells: the order is of the app.
+- Open: a print with no grounds shows the words and no signs.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
 - **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.

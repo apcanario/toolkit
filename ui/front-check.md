@@ -94,7 +94,7 @@ An instrument that a look does not draw is a note and no fault.
 
 **Progress and waiting** are drawn in `desk.css` too. Each is looked at at work and at both ends: its words are there, a good end of `waiting` is not seen, and with no colour the bar at work, the one with no known end and the one that failed are three different pictures.
 
-**State** is drawn there too. Each of its six kinds has a sign that one sees (3:1), and no two signs have one form when the colour is out of the picture.
+**State** is drawn there too. Each of its six kinds has a sign that one sees (3:1), and no two signs have one form when the colour is out of the picture. In the narrowest column no word breaks into letters.
 
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
 

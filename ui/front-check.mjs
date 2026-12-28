@@ -80,7 +80,7 @@ const HANDLED = {
   'many-tabs': 'rest hover focus pressed chosen disabled dense|panel off|menu open|all fits|not all fits|cut', pagination: 'rest hover focus pressed current dense|at an end|seven places|five places|one page|no known end',
   progress: 'dense|not begun|at work|no known end|done|failed', waiting: 'dense|not begun|just begun|at work|done|failed|in an area',
   'nothing-here': 'rest dense|with no next step', 'work-table': 'rest hover focus pressed dense|menu open|on its way|nothing here|failed|whole words|two columns stay',
-  state: '|neutral|information|at work|success|warning|fault',
+  state: 'dense|neutral|information|at work|success|warning|fault',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
@@ -670,7 +670,8 @@ async function ends(tab, part, clip, say, contrast, first) {
 const SIGN_AREA = 24; // pixels: so much of a sign has its contrast
 /** The six kinds of a state: each has a sign, one sees it, and no two signs have one form. The colours are out of it: a sign counts as ink on its ground. */
 async function kinds(tab, say) {
-  const signs = [];
+  const signs = [], broken = await tab.do('broken');
+  if (broken.length) say('fit', `in a narrow column these words break into letters: ${broken.join(', ')}`, { state: 'narrow', element: 'state' });
   for (const { kind, box } of await tab.do('states')) {
     const img = box.w > 4 ? await tab.shot(grow(box, 0)) : null, own = img && Array.from({ length: img.w * img.h }, (_, i) => ratio(at(img, i % img.w, Math.floor(i / img.w)), at(img, 0, 0))).sort((a, b) => b - a), strong = own?.[SIGN_AREA - 1] ?? 1;
     if (strong < 1.2) { say('missing', 'it has no sign: its words alone say it', { state: kind, element: 'state', box }); continue; }

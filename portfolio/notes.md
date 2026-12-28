@@ -548,6 +548,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a bar that an app set back to 0 after a good end was filled again; a test found it. The script of the planted faults said "each is found" when no browser had started, so it asks for that now. Two faults were then missed, and their tests were made stronger. In the large form the sign stood beside the words and broke their line: the picture showed it. A fresh reviewer found an error that the tests had not: a framework that takes the part out left the loaded list marked as busy, so a screen reader could keep still about it for ever. The same reader found that in the high contrast of the system the bar and the sign were not there. On GitHub the tile of Waiting was 2 px too low for two lines of large words, at four widths.
 - **Picture:** `docs/plans/ar-18/phone-8.jpg`, `docs/plans/ar-18/before-after-8.jpg`
 
+### AR-18.12: state
+- **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
+- **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
+- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
+- **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
+
 ### AR-18.9: nothing here, and a table for work
 - **Changed:** `work-table`, a frame round `table` that loads, fails, is empty, and has a menu for each row; and `nothing-here`, words in the place of a thing that is not there. Drawn in rcl alone.
 - **Decision:** it is a table and no grid, so a screen reader reads it in its own way. Lost: arrows from cell to cell. The buttons of 500 rows are one stop of the Tab key and share one menu. Lost: 500 stops, as the pattern of the W3C has it, and 500 menus.

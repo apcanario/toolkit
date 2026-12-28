@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — AR-18.12: state (no version)
+TIMELINE
+- **`state`:** how a thing stands, in one or two words with a sign: open, late, done. Six kinds, written as `data-kind`: none, `info`, `work`, `success`, `warning`, `fault`. It has no code and takes no focus.
+- **Told with no colour:** each kind has a sign with a form of its own, and the words say it too. The red is for a fault alone.
+- **The front check** knows the part: each kind has a sign, at 3:1, and no two signs have one form when the colour is out of the picture; in a narrow column no word breaks into letters. No limit changed.
+- **The guide of `tag`** no longer names "Draft" as a tag: that is a state, and it says so.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/state.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
 AR-18.9 · 2026-12-27 · 22:23 to 00:30 UTC · 86 min, and 41 min parked
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.
