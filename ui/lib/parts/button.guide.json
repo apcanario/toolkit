@@ -45,6 +45,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["switch", "choice", "sheet"],
+  "related": ["switch", "choice", "sheet", "split-button"],
   "status": { "state": "done", "since": "034ebda", "reviewed": null }
 }

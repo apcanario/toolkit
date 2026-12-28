@@ -1,0 +1,41 @@
+{
+  "part": "help-button",
+  "is": "A small sign beside a name that opens a few words about it on a click, and keeps them there.",
+  "use_when": [
+    { "say": "a word in a form or over a column that some people do not know, and most do", "seen": "docs/plans/ar-17/README.md, the line \"Help on a click (toggletip)\": opens a small help box when a person presses an info button, and keeps it open until closed" },
+    { "say": "a person on a phone needs the same words as one with a mouse", "seen": "docs/plans/ar-17/README.md, the line \"Help on a click (toggletip)\": text only, or with a link or button inside; on a field label" }
+  ],
+  "not_when": [
+    { "say": "each person needs the words to fill in the field: a format, a limit", "instead": "field", "why": "its hint is always there, and nobody has to look for it" },
+    { "say": "they are the name of a button with a picture, or one line about a control", "instead": "tooltip", "why": "those words come with the mouse and the focus, and need no button of their own" },
+    { "say": "there are settings or a job in the box", "instead": "popover", "why": "that one has a heading and a name, and its button says what a person does there" },
+    { "say": "it is more than three sentences", "instead": "disclosure", "why": "it pushes the page down, and one can read it beside what it is about" }
+  ],
+  "app_gives": [
+    "a button with a name that says what the help is about: \"Help: VAT number\"",
+    "a box right after the button, with an id and the native attribute popover",
+    "its place: after the name, or in a field after the input. Never in the label, or its words become the name of the field"
+  ],
+  "words": [
+    "what it is, and where one finds it: two or three sentences",
+    "the link in it says where it goes: \"Where to find it\"",
+    "nothing that a person must know to go on"
+  ],
+  "examples": [
+    { "name": "a number that not all people know", "good": true, "markup": "help-button.vat.html", "why": "the field works with no help, and who needs it finds it at the end of its line" },
+    { "name": "the format of a date in the help", "good": false, "markup": "help-button.bad-format.html", "why": "who does not open it writes the day in another way and gets an error: it is a hint of the field" }
+  ],
+  "access": [
+    "the words stand in the page right after the button: a screen reader says that it is open, and reads them next",
+    "the focus stays at the button, so the second press closes what the first one opened",
+    "it needs no hover, and stays until a person has read it"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one more stop on the way through a form, at each field that has it: a long form has three or four, and not one at each field",
+    "a screen reader does not read the words by itself when they open: they are the next thing in the page",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["tooltip", "popover", "field", "disclosure"],
+  "status": { "state": "progress", "since": "17ab22e0", "reviewed": null }
+}

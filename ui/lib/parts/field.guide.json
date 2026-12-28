@@ -53,6 +53,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "slider", "sheet", "form"],
+  "related": ["choice", "slider", "sheet", "form", "help-button"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }
