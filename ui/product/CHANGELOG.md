@@ -40,6 +40,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`nothing-here`,** words in the place of a thing that is not there, with one step to do. `rcl` draws it; the other looks do not yet.
 - **`pick-rows`,** `work-table` with ticks: one row, some with Shift, all on the page, or the whole list. What is ticked stays when the rows are sorted or another page comes. `rcl` draws it; the other looks do not yet.
 - **`act-on-many`,** one line that says how many are ticked, also aloud, with what can be done with all of them. It is there with none ticked too, so nothing moves. `rcl` draws it; the other looks do not yet.
+- **`large-number`,** one number that matters, large, with its name and how it changed. More is not always better: your page says which way is bad, and the sign shows it with no colour too. `rcl` draws it; the other looks do not yet.
+- **`history`,** what happened to one thing, in the order of time: who did what, and when. A button brings the earlier ones, and the focus goes to the first that came. `rcl` draws it; the other looks do not yet.
 - **`state`,** how a thing stands in one or two words: open, late, done. Six kinds, each with a sign of its own form, so it is told with no colour. `rcl` draws it; the other looks do not yet.
 - **`help-button`,** a small sign beside a name that opens a few words about it on a click, for a finger too. They stay until a person closes them or goes on. `rcl` draws it; the other looks do not yet.
 - **`split-button`,** one main action, and an arrow beside it with the other ways to do the same thing. While the main action is busy the arrow is off. `rcl` draws it; the other looks do not yet.

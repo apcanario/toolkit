@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AR-18.25: large number, and history (no version)
+AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min
+- **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
+- **Some beside each other:** the names, the numbers and the trends of a line stand at one height each, also when one of them needs two lines.
+- **`history`:** who did what, and when, with a heading for each day. What went wrong and what still goes on have marks of their own form. "Show earlier" is busy until the app has the next ones; then the focus is on the first that came. When they do not come, a line says so and the button works again.
+- **The front check** looks at the signs of both parts as at those of `state`. No limit changed.
+- **The guide of `thread`** leads to `history` when the hour matters.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/numbers-history.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.22: a small question, and rows that open (no version)
 AR-18.22 · 2026-12-28 · 06:38 to 08:20 UTC · 1 h 42 min
 - **`small-question`:** a small box that asks "Delete invoice 1042?" beside the button that was pressed. One box serves all things of a list. The focus is on the button that changes nothing, and a held key answers nothing. Work that takes time is said in the box, and so is a bad end. When the thing is gone the focus goes to the next one.

@@ -1,0 +1,53 @@
+{
+  "part": "large-number",
+  "group": "lists",
+  "source": "The line \"Large number with its trend\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "group": "optional: a ul with role=\"list\" and a name (aria-label), for some of them beside each other. In it one place for each",
+    "place": "optional, in group: a li with one part in it and nothing else",
+    "large-number": "any element, as a div; it is the part. One that leads to its list is a native a, all of it",
+    "name": "what the number is of, in words. It stands before the number, for it is heard first",
+    "value": "the number, or words when there is none. data-none: there is no number, and it says so",
+    "unit": "optional, in value: what stands before or after the digits: €, days, kg",
+    "trend": "optional: words that say how much it changed, and against what. data-way: the sign beside them. data-bad: the way it goes is not good"
+  },
+  "takes": {
+    "data-way": "on trend: \"up\", \"down\" or \"same\". The app writes it, for the library reads no number",
+    "data-bad": "on trend: optional. More is not always better: three more late invoices are up, and bad",
+    "data-is": "on the part, optional: \"work\", while the number is on its way. Its words stand in value: \"On its way\", and the app takes the old trend out",
+    "data-wide": "on group, optional: numbers of eight digits and more. Fewer stand beside each other"
+  },
+  "layout": "large-number.css: as many beside each other as have room, all of one width; the names, the numbers and the trends of a line stand at one height each",
+  "states": {
+    "rest": "",
+    "hover": ":hover, when it is a link",
+    "focus": ":focus-visible, when it is a link",
+    "pressed": ":active, when it is a link",
+    "up": "trend[data-way=\"up\"]",
+    "down": "trend[data-way=\"down\"]",
+    "the same": "trend[data-way=\"same\"]",
+    "up and bad": "trend[data-way=\"up\"][data-bad]",
+    "down and bad": "trend[data-way=\"down\"][data-bad]",
+    "on its way": "[data-is=\"work\"]",
+    "no value": "value[data-none]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "keys": {
+    "Enter": "on one that is a link: native. One that is no link takes no focus"
+  },
+  "roles": "none of its own: its words are read in their place, the name first. One that changes while a person looks says nothing by itself: a clock that is heard each second is noise. When a new number matters, a line with role=\"status\" that was in the page before says it one time",
+  "sets": [],
+  "front_draws": [
+    "the digits larger than all that is round them",
+    "a sign for each way, with a form of its own, also for the two that are bad, so that the five are told with no colour",
+    "the sign at 3:1 against the ground, the words at 4.5:1",
+    "no number, and a number on its way: words in the size of a text, in a place as high as a number",
+    "one that is a link: told from one that is none, a focus mark with 3:1, a hit area of 44 by 44 px or more"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file and its layout",
+    "counts, rounds or writes a number",
+    "says if more is good or bad: the app does, with data-bad and in words"
+  ]
+}

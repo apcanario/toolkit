@@ -360,6 +360,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a bar that is too narrow for a finger', ['two-panes'], [['desk.css', null, '.d-seam.d-seam { width: 24px; }']], ['hit size / two-panes', 'state / two-panes / dense']],
   ['a bar that shows no focus', ['two-panes'], [['desk.css', null, '.d-seam.d-seam:focus-visible { outline: none; }']], ['focus / two-panes / dense, focus', 'focus / two-panes / focus']],
   ['a bar that does not move and looks as one that does', ['two-panes'], [['desk.css', null, '.d-seam.d-seam[aria-disabled="true"]::after { content: ""; }']], ['state / two-panes / off']],
+  ['large numbers, and a history', ['large-number', 'history'], [], []],
+  ['a bad trend that only its red tells from a good one', ['large-number'], [['desk.css', null, '.d-moved.d-moved[data-bad]::before { clip-path: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); }']], ['state / large-number / down and bad', 'state / large-number / up and bad']],
+  ['a trend with no sign', ['large-number'], [['desk.css', null, '.d-moved.d-moved[data-way="same"]::before { display: none; }']], ['missing / large-number / the same']],
+  ['a sign of a trend that is too weak', ['large-number'], [['desk.css', null, '.d-moved.d-moved[data-way="down"]:not([data-bad])::before { background: var(--line); }']], ['contrast / large-number / down']],
+  ['a number that is a link and shows no focus', ['large-number'], [['desk.css', null, 'a.d-sum-up.d-sum-up:focus-visible { outline: none; }']], ['focus / large-number / dense, focus', 'focus / large-number / focus']],
+  ['weak words where there is no number', ['large-number'], [['desk.css', null, '.d-digits.d-digits[data-none] { opacity: .4; }']], ['contrast / large-number / as it opens']],
+  ['what went wrong has the mark of all others, in red', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="fault"] > [data-el="what"]::before { clip-path: circle(4px); }']], ['state / history / went wrong']],
+  ['an event with no mark', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="work"] > [data-el="what"]::before { display: none; }']], ['missing / history / still going on']],
+  ['an event that came and shows no focus', ['history'], [['desk.css', null, '.d-event.d-event:focus-visible::before { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
+  ['nobody sees that the earlier ones did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { display: none; }']], ['state / history / failed']],
+  ['weak words for the ones that did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { color: #999; }']], ['contrast / history / failed']],
   ['tags in a field, for a finger and dense', ['tag-field'], [], []],
   ['a cross in the field that is too small', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged .d-cut { width: 36px; }']], ['hit size / tag-field']],
   ['a field with tags whose wrong state is not seen', ['tag-field'], [['desk.css', null, '.d-tagged.d-tagged:has(> [aria-invalid="true"]) { border-color: var(--fg); box-shadow: none; } .d-foot.d-foot.d-foot { display: none; } .d-hint.d-hint.d-hint.d-hint { display: block; }']], ['state / tag-field / not valid']],
@@ -482,14 +493,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 81 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 83 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 81]);
+  expect([said.faults, said.parts.length]).toEqual([[], 83]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

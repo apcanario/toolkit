@@ -1,5 +1,13 @@
 # Next
 
+**Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-25.jpg` and `desktop-25.jpg`, and the merge.
+- Backlog: a small drawing of the way a number went. It belongs to the charts.
+- Backlog: a history with the oldest first, whose button stands on top. What comes there pushes the page down.
+- Backlog: a press with the mouse in Safari gives a button no focus, so no event takes it after "Show earlier". `grouped-list` has the same.
+- Backlog, a find: `ui/tests/lib-steps.spec.ts:489` ("a pinch across") was red one time on GitHub (job "board (chromium 4/4)" of `673fe1d5`): the browser gave a scale of 2.3936002 on one page and 2.3935997 on the other, and the test asks for the very same number. No file of this step is in that test. It was not changed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A small question, and rows that open (2026-12-28, step AR-18.22):** the parts `small-question` and `open-rows`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.22. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-22.jpg` and `desktop-22.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.
