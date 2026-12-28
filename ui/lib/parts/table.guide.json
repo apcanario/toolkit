@@ -36,7 +36,7 @@
     "the order is heard on the head: up or down"
   ],
   "limits": [
-    "no public app runs on this part yet: so it is a trial",
+    "no public app runs on this part yet",
     "on a phone it scrolls to the side: with more than about five columns a person loses the place",
     "one row of heads, and no cell over two rows or columns when it can be sorted",
     "some hundred rows: it draws all of them, and a sort of 500 rows of 20 columns takes 0.2 to 0.3 s. `work-table` is made for them",
@@ -44,5 +44,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["row", "card", "work-table", "record-facts"],
-  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+  "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

@@ -52,6 +52,8 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **How far a part is:** `status.state` in a guide is now `done`, `update` or `progress`, and no longer `trial` or `stable`. If a program of yours reads it, change the words. `lib/states.json` says what each one means, and which parts are planned. The documentation shows it in the menu, in the list and on each page.
+- **The pages of the documentation** begin with the part itself, then say how to install it, why and how to use it, and end with the looks.
 - **`sheet`:** when what opened it is gone and another sheet lies under it, the focus goes into that one. `sheet.js` has a few functions more, for the two new parts. Your markup and your code stay as they are.
 - **The letters of the look `rcl` are larger and stronger:** none under 14 px, and none under 18 px is thin, in the dense size too. If you took this look, take it again and look at your own rules: some parts are a little higher or wider.
 - The check of a look (`front-check.mjs`) opens a look that has rules for `[data-size="dense"]` a second time in that size: there a target has 24 by 24 px or more, as WCAG 2.2 asks. For a finger it is 44 by 44 px, as before.

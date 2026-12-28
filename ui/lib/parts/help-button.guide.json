@@ -31,11 +31,11 @@
     "it needs no hover, and stays until a person has read it"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one more stop on the way through a form, at each field that has it: a long form has three or four, and not one at each field",
     "a screen reader does not read the words by itself when they open: they are the next thing in the page",
     "no person has tested it with a screen reader"
   ],
   "related": ["tooltip", "popover", "field", "disclosure"],
-  "status": { "state": "trial", "since": "17ab22e0", "reviewed": null }
+  "status": { "state": "progress", "since": "17ab22e0", "reviewed": null }
 }

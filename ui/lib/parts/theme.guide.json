@@ -22,7 +22,7 @@
     {"name": "a mode that goes away", "good": false, "markup": "theme.bad-lost.html", "why": "nothing is kept, so each page begins in the other light again"}
   ],
   "access": ["it is a native button with a name", "it does not say which mode is on"],
-  "limits": ["trial: one app has it", "a choice that is made cannot be taken back to \"as the system\" with this button", "another tab of the site changes at its next load"],
+  "limits": ["one app has it", "a choice that is made cannot be taken back to \"as the system\" with this button", "another tab of the site changes at its next load"],
   "related": ["button", "switch", "choice"],
-  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "done", "since": "12b62dc", "reviewed": null}
 }

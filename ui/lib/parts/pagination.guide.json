@@ -77,7 +77,7 @@
     "a step at an end keeps the focus and is heard as off"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "with no known end a person sees the way back and one step on, and no more",
     "a number with more digits than a place has room for makes its place wider: the row gets longer, and the steps do not move",
     "numbers have no sign for the thousands",
@@ -92,7 +92,7 @@
     "select"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "082cd343",
     "reviewed": null
   }

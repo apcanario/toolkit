@@ -36,13 +36,13 @@
     "too loud must be said in words too: the part has no state for it"
   ],
   "limits": [
-    "little use yet: one public app has it, with code of its own. So it is a trial",
     "it stands up: there is no layout for one that lies flat",
+    "little use yet: one public app has it, with code of its own",
     "no scale with numbers, and no mark for \"too loud\"",
     "one column: for left and right take two",
     "the looks draw it beside a fader. Alone it has the drawing, and the app gives the size",
     "no person has tested it with a screen reader"
   ],
   "related": ["dial", "slider"],
-  "status": { "state": "trial", "since": "f35c960", "reviewed": null }
+  "status": { "state": "update", "plan": "docs/plans/ar-17/README.md", "since": "f35c960", "reviewed": null }
 }

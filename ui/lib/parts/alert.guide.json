@@ -32,12 +32,12 @@
     "one that comes later is heard only when the element that takes it was there before"
   ],
   "limits": [
-    "no public app runs on this part yet: so it is a trial",
     "no button that closes it",
+    "no public app runs on this part yet",
     "four kinds and no more",
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["toast", "field", "card", "nothing-here", "state"],
-  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+  "status": { "state": "update", "plan": "docs/plans/ar-17/README.md", "since": "ffec0da", "reviewed": null }
 }

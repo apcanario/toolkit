@@ -18,7 +18,7 @@
     { "name": "three steps of a repair", "good": false, "markup": "trail-reader.bad-steps.html", "why": "the steps have an order, and nobody sees how many there are" }
   ],
   "access": ["the focus goes to the heading of a new page, and after the way back to the link that led away", "the button for the way back keeps the focus, also when there is no page before; then the name of the page is said", "it is a region with the name of the page, and holds nobody in it", "not tested: a person who uses it with a screen reader"],
-  "limits": ["the way has 50 pages and is gone when the reader closes, or the page is loaded again", "a page is drawn again on the way back: what a person typed in it is gone", "pictures that load late move the place a little", "it needs a box with a height; under 600 px of it the reader takes three quarters"],
+  "limits": ["in Chromium, when it goes back to a page that was left at its end, the first stroke of a finger there can be lost: the page moves with the second one", "the way has 50 pages and is gone when the reader closes, or the page is loaded again", "a page is drawn again on the way back: what a person typed in it is gone", "pictures that load late move the place a little", "it needs a box with a height; under 600 px of it the reader takes three quarters"],
   "related": ["pager", "sheet", "sphere", "find-all"],
-  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+  "status": { "state": "update", "plan": "ui/product/BACKLOG.md", "since": "68a2c9f", "reviewed": null }
 }

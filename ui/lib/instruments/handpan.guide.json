@@ -38,5 +38,5 @@
     "no person has played it with a screen reader on a phone, where a tap is two taps"
   ],
   "related": ["touch-pad", "dial"],
-  "status": { "state": "trial", "since": "b9ce488", "reviewed": null }
+  "status": { "state": "done", "since": "b9ce488", "reviewed": null }
 }
