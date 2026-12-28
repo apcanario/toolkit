@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.22: a small question, and rows that open (no version)
-AR-18.22 · 2026-12-28 · 06:38 to @END@
+AR-18.22 · 2026-12-28 · 06:38 to 07:19 UTC · 41 min
 - **`small-question`:** a small box that asks "Delete invoice 1042?" beside the button that was pressed. One box serves all things of a list. The focus is on the button that changes nothing, and a held key answers nothing. Work that takes time is said in the box, and so is a bad end. When the thing is gone the focus goes to the next one.
 - **`open-rows`:** a row of `work-table` shows more below it. An arrow before the name opens it, one button opens all, and what is below can come late or be loaded again. All arrows are one stop of the keyboard.
 - **`table`:** a sort takes what is below a row along. **`work-table`:** a wait, a menu or a button that stands below a row is no longer taken for that of the table. **`pick-rows`:** from the arrow the Tab key goes to the tick of the same row, and a part below a row can have a value of its own. An app with no such rows sees no change.
