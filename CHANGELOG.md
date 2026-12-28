@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.10: rows to tick, and one line to act on many (no version)
-AR-18.10 · 2026-12-27 · 23:27 to 01:20 UTC (28 December) · 75 min, and 38 min parked
+AR-18.10 · 2026-12-27 · 23:27 to 01:52 UTC (28 December) · 1 h 24 min, and 1 h 1 min parked
 - **`pick-rows`:** a frame round `work-table`. A person ticks one row, some with Shift, all on this page, or all of the list. What is ticked is a list of values in a hidden field, so a sort, a filter and another page keep it.
 - **`act-on-many`:** one line that is there with nothing ticked too, so nothing moves. It says how many are ticked, also aloud, and has the tools for all of them; what has no room is in its menu. The app gives the words, one form for each plural of its language.
 - **`work-table`** has room for the ticks before the names, and both stay at their side. From the tick of a row Tab goes to the button of the same row. With no ticks it is as before.

@@ -440,6 +440,7 @@ What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken
 - **The ticks are a column of their own,** before the names. Lost: a tick in the cell of the name, which saves 44 px on a phone and puts "checkbox" into the name of each row for a screen reader.
 - **All ticks are one stop of the Tab key,** as the buttons of the rows are.
 - **The menu of a row stays on** while rows are ticked. Carbon turns it off; its name says which row it is for.
+- **`act-on-many` stands in the group "Lists and data",** beside `pick-rows`, for it works with a list alone. Lost: "Actions", where the alphabet makes it the first tile of the board, and 14 looks do not draw it yet.
 - **`pick-rows` and not `tick-rows`:** `tick-row` is another part.
 
 ## Checks
