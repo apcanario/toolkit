@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
-AR-18.25 · 2026-12-28 · 07:19 to 08:04 UTC · 45 min
+AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min
 - **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
 - **Some beside each other:** the names, the numbers and the trends of a line stand at one height each, also when one of them needs two lines.
 - **`history`:** who did what, and when, with a heading for each day. What went wrong and what still goes on have marks of their own form. "Show earlier" is busy until the app has the next ones; then the focus is on the first that came. When they do not come, a line says so and the button works again.
