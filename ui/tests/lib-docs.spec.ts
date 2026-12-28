@@ -275,9 +275,10 @@ test('a state has a shape, a colour and a word, and is the same in the menu, in 
 // ---- from a need to a part ---------------------------------------------------------------------------------------------------------------
 test('the search finds each part by its name and by each need of its guide', async ({ page }) => {
   await page.goto(SITE);
-  await page.locator('.top').getByText('Search').click();
   const query = page.locator('#query');
-  await expect(query).toBeFocused();
+  await query.click(); await expect(query).toBeFocused();
+  // with no word the arrow opens the list of all of them
+  await query.press('ArrowDown');
   await expect(page.locator('#results a')).toHaveCount(PARTS.length);
   const missed: string[] = [];
   const top = async (text: string, many: number) => { await query.fill(text); await expect(page.locator('#found-now')).not.toHaveText(''); return page.locator('#results a').evaluateAll((all, n) => all.slice(0, n).map(a => a.getAttribute('href')!), many); };
@@ -300,11 +301,11 @@ test('each part stands one time in the menu, under the group of its contract, an
   const want = Object.entries(names).map(([g, name]) => [name, ...PARTS.filter(p => json(join(LIB, p.folder, `${p.part}.json`)).group === g).map(p => word(p.part)).sort()]);
   const under = (of: string, head: string, item: string) => page.locator(of).evaluate((root, [head, item]) => { const out: string[][] = []; for (const e of root.querySelectorAll(`${head}, ${item}`)) if (e.matches(head)) out.push([e.textContent!]); else out.at(-1)?.push(e.textContent!); return out; }, [head, item]);
   await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(`${SITE}components.html`);
-  expect(await under('.side', 'h2', 'h2 + ul > li > a')).toEqual(want);
+  expect(await under('.side', 'h2', 'h2 + ul > li > a')).toEqual(want.map(([name, ...parts]) => [`${name} ${parts.length}`, ...parts]));
   expect(await under('.lists', 'h2', '.name a')).toEqual(want);
   // the name of a group stays at the head of the menu while its parts go by
-  expect(await page.locator('.side').evaluate(async side => { side.scrollTop = 700; await new Promise(requestAnimationFrame); const at = side.getBoundingClientRect(), e = document.elementFromPoint(at.left + 40, at.top + 20); return e?.localName; })).toBe('h2');
-  await page.locator('.top .find').click();
+  expect(await page.locator('.side').evaluate(async side => { side.scrollTop = 700; await new Promise(requestAnimationFrame); const at = side.getBoundingClientRect(), e = document.elementFromPoint(at.left + 40, at.top + 20); return e?.closest('h2')?.localName; })).toBe('h2');
+  await page.locator('#query').press('ArrowDown');
   await expect(page.locator('#results .of')).toHaveCount(want.length);
   expect(await under('#results', '.of', 'a')).toEqual(want);
   await page.locator('#query').fill('dial');
@@ -320,7 +321,7 @@ test('each part stands one time in the menu, under the group of its contract, an
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 test('the search knows the names that other kits and people have for a part', async ({ page }) => {
-  await page.goto(SITE); await page.locator('.top').getByText('Search').click();
+  await page.goto(SITE); await page.locator('#query').click();
   const missed: string[] = [];
   for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'dialog'], ['dialog', 'dialog'], ['bottom sheet', 'sheet'], ['inspector', 'side-panel'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pagination'], ['paginator', 'pagination'], ['overflow tabs', 'many-tabs'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'combobox'], ['autocomplete', 'combobox'], ['chip', 'tag'], ['multi select', 'multiselect'], ['navbar', 'top-bar'], ['app bar', 'top-bar'], ['navigation rail', 'side-nav'], ['breadcrumb trail', 'breadcrumbs'], ['segmented control', 'choice'], ['knob', 'dial'], ['steps of a process', 'ladder'], ['stepper', 'ladder'], ['wizard', 'ladder'], ['terms', 'glossary'], ['fader', 'dial'], ['volume', 'slider']]) {
     await page.locator('#query').fill(word); await expect(page.locator('#found-now')).not.toHaveText('');
@@ -504,9 +505,134 @@ test('an old address with a place goes on to where that stands now', async ({ pa
 test('what a script writes says component and theme too', async ({ page }) => {
   await page.goto(`${SITE}parts/slider.html`);
   await expect(page.locator('#look-line')).toHaveText(/theme/); await expect(page.locator('#all-looks')).toHaveText('All 15 themes');
-  await page.locator('.top .find').click(); await expect(page.locator('#found-now')).toHaveText('All components');
+  await page.locator('#query').press('ArrowDown'); await expect(page.locator('#found-now')).toHaveText('All components');
   await page.locator('#query').fill('zzzz'); await expect(page.locator('#found-now')).toContainText('Nothing has these words');
   const words = await page.evaluate(() => document.body.innerText); expect(words).not.toMatch(/\b(Parts?|Looks?)\b/);
+});
+
+// ---- the menu opens and closes, the search is a field, and the lines of the grid meet ---------------------------------------------------
+for (const width of [390, 1440]) test(`the menu at ${width} px: a press, Enter and Space open and close the component and a group, and it stays so on the next page`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 }); await page.goto(`${SITE}parts/tabs.html`);
+  const menu = page.locator('.side'), show = async () => { if (width < 1000) await page.locator('.opener').click(); };
+  const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: 'Navigation 14' }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
+  await show();
+  await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(9);
+  for (const [head, inside] of [[own, place], [group, own]] as const) {
+    let open = true;
+    for (const act of [() => head.click(), () => head.click(), () => head.press('Enter'), () => head.press('Enter'), () => head.press('Space'), () => head.press('Space')]) {
+      await act(); open = !open;
+      await expect(head).toHaveAttribute('aria-expanded', String(open)); await expect(inside).toBeVisible({ visible: open });
+    }
+  }
+  await expect(page, 'the name of the page went nowhere').toHaveURL(/parts\/tabs\.html(\?[^#]*)?$/);
+  // closed: the component, and a group that has not the page in it
+  await own.click(); await expect(place).toBeHidden(); await other.click();
+  await page.reload(); await show();
+  await expect(own).toHaveAttribute('aria-expanded', 'false'); await expect(own).toHaveAttribute('aria-current', 'page'); await expect(place).toBeHidden();
+  await menu.getByRole('link', { name: 'Side nav' }).click(); await expect(page).toHaveURL(/side-nav\.html/); await show();
+  await expect(other).toHaveAttribute('aria-expanded', 'false'); await expect(menu.getByRole('link', { name: 'Button', exact: true })).toBeHidden();
+  await expect(menu.getByRole('link', { name: 'Side nav' })).toHaveAttribute('aria-expanded', 'true'); await expect(place).toBeVisible();
+  // a press on its name opens it, also the one that was closed before
+  await own.click(); await expect(page).toHaveURL(/tabs\.html/); await show(); await expect(place).toBeVisible();
+  // the group of the page is closed: its name is marked, here and on the next page
+  await group.click(); await expect(group).toHaveAttribute('aria-current', 'true'); await expect(own).toBeHidden();
+  await page.reload(); await show(); await expect(group).toHaveAttribute('aria-current', 'true'); await expect(group).toBeInViewport();
+  expect(await group.evaluate(e => getComputedStyle(e).boxShadow)).toContain('255, 75, 31');
+  // from its beginning, as above: a row that is half under the name of its group is no small target
+  await menu.evaluate(e => { e.scrollTop = 0; }); expect(await axe(page)).toEqual([]);
+});
+test('the menu at the side is a field: from the bar to the foot of the window, at the left edge, and it scrolls alone', async ({ page }) => {
+  for (const width of [1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 }); await page.goto(`${SITE}parts/tabs.html`);
+    const at = () => page.locator('.side').evaluate(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { left: r.left, top: Math.round(r.top), foot: Math.round(r.bottom), bar: Math.round(document.querySelector('.top')!.getBoundingClientRect().bottom), line: c.borderRightWidth, end: Math.round(r.right), name: Math.round(document.querySelector('.home')!.getBoundingClientRect().right), shadow: c.boxShadow, round: c.borderRadius }; });
+    const was = await at();
+    expect(was).toEqual({ left: 0, top: was.bar, foot: 900, bar: was.bar, line: '2px', end: was.name, name: was.name, shadow: 'none', round: '0px' });
+    await page.mouse.move(100, 500); await page.mouse.wheel(0, 300);
+    await expect.poll(() => page.locator('.side').evaluate(e => e.scrollTop)).toBeGreaterThan(300);
+    expect(await page.evaluate(() => scrollY)).toBe(0); expect(await at()).toEqual(was);
+    await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' })); expect(await at(), 'at the foot of the page').toEqual(was);
+  }
+});
+test('the search by key: "/" goes to it, the first letter finds, the arrows go through the answers, Escape empties it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(`${SITE}parts/tabs.html`);
+  const query = page.locator('#query'), rows = page.locator('#results a'), said = page.locator('#found-now');
+  await expect(query).toBeVisible(); await expect(page.locator('dialog')).toHaveCount(0); await expect(said).toHaveAttribute('role', 'status');
+  await page.keyboard.press('/'); await expect(query).toBeFocused(); await expect(query).toHaveValue('');
+  await page.keyboard.type('t');
+  await expect(rows).toHaveCount(6); for (const name of await rows.allTextContents()) expect(name).toMatch(/^T/);
+  await expect(said).toHaveText(/^\d+ found, here are the best 6$/);
+  await page.keyboard.press('ArrowDown'); await expect(rows.first()).toBeFocused();
+  await page.keyboard.press('ArrowDown'); await expect(rows.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp'); await expect(query).toBeFocused();
+  // a letter goes on in the field
+  await page.keyboard.press('ArrowDown'); await page.keyboard.type('ouch/'); await expect(query).toHaveValue('touch/'); await expect(rows.first()).toHaveText('Touch pad');
+  await page.keyboard.press('ArrowDown'); await page.keyboard.press('Escape');
+  await expect(query).toBeFocused(); await expect(query).toHaveValue(''); await expect(rows).toHaveCount(0);
+  await page.keyboard.type('touch'); await expect(rows.first()).toBeVisible(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/touch-pad\.html/);
+  // Tab leaves it, and the answers are away
+  await page.locator('#query').fill('dial'); await expect(rows.first()).toBeVisible(); await page.locator('#main').focus(); await expect(rows).toHaveCount(0);
+});
+test('the arrow is heard before the script of the search is there', async ({ page }) => {
+  await page.route('**/js/find.js', async route => { await new Promise(done => setTimeout(done, 500)); await route.continue(); });
+  await page.goto(`${SITE}parts/tabs.html`); await page.locator('#query').press('ArrowDown');
+  await expect(page.locator('#found-now')).toHaveText('All components'); await expect(page.locator('#results a')).toHaveCount(PARTS.length);
+});
+test('the search by mouse and with Enter at once: Enter waits for the list, a press beside it closes it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.route('**/search.json', async route => { await new Promise(done => setTimeout(done, 400)); await route.continue(); });
+  await page.goto(SITE); await page.locator('#query').click(); await page.keyboard.type('dial'); await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/parts\/dial\.html/);
+  await page.locator('#query').click(); await page.keyboard.type('tabs'); await expect(page.locator('#results a').first()).toHaveText('Tabs');
+  await page.mouse.click(1300, 500); await expect(page.locator('#results a')).toHaveCount(0);
+  await page.locator('#query').click(); await expect(page.locator('#query')).toHaveValue('tabs'); await page.locator('.home').focus();
+  await page.locator('#query').click(); await page.locator('#results a').first().click(); await expect(page).toHaveURL(/tabs\.html/);
+});
+test.describe('the search by touch', () => {
+  test.use({ hasTouch: true });
+  test('the field stands at the top of the page: one tap, words, and a tap on an answer', async ({ page }) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 700 }); await page.goto(`${SITE}parts/button.html`);
+      await page.locator('#query').tap(); await page.keyboard.type('handp');
+      const first = page.locator('#results li').first(); await expect(first).toContainText('Handpan');
+      expect(await page.locator('.answers').evaluate(e => { const r = e.getBoundingClientRect(); return [r.left, Math.round(r.right), r.bottom <= innerHeight + 1]; })).toEqual([0, width, true]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await first.tap(); await expect(page).toHaveURL(/handpan\.html/);
+    }
+  });
+});
+/** The ends of lines that meet nothing, on what is in the window now. A line is the border of an element, and lines that go on in each other are one. Its end is on a line across it, or at the edge of the window, or of a field that scrolls. */
+const LOOSE = () => {
+  type Line = { up: boolean, at: number, from: number, to: number, of: string };
+  const bar = document.querySelector('.top')!.getBoundingClientRect().bottom, wide = document.documentElement.clientWidth, high = innerHeight, lines: Line[] = [], edges: Line[] = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (!el.checkVisibility() || el.closest('#grid, #played, #bar, #instruments, iframe, .maker, .answers:not([data-open] *), .hush, .skip')) continue;
+    const c = getComputedStyle(el), r = el.getBoundingClientRect(), of = `${el.localName}.${el.className || (el as HTMLElement).dataset.el || ''} "${el.textContent!.trim().slice(0, 20)}"`;
+    // what a field that scrolls hides, and what goes under the bar
+    let [left, top, right, foot] = [0, el.closest('.top') ? 0 : bar, wide, high];
+    for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) if (getComputedStyle(box).overflowY !== 'visible' && !box.matches('main')) { const b = box.getBoundingClientRect(); left = Math.max(left, b.left); right = Math.min(right, b.right); top = Math.max(top, b.top); foot = Math.min(foot, b.bottom); edges.push({ up: true, at: b.left, from: b.top, to: b.bottom, of }, { up: true, at: b.right, from: b.top, to: b.bottom, of }, { up: false, at: b.top, from: b.left, to: b.right, of }, { up: false, at: b.bottom, from: b.left, to: b.right, of }); }
+    for (const [side, up, at, from, to] of [['Top', false, r.top, r.left, r.right], ['Bottom', false, r.bottom, r.left, r.right], ['Left', true, r.left, r.top, r.bottom], ['Right', true, r.right, r.top, r.bottom]] as const) {
+      const [min, max, low, far] = up ? [left, right, top, foot] : [top, foot, left, right];
+      if (!parseFloat((c as any)[`border${side}Width`]) || /, 0\)|transparent/.test((c as any)[`border${side}Color`]) || at < min - 1 || at > max + 1 || Math.min(to, far) - Math.max(from, low) < 1) continue;
+      lines.push({ up, at, from: Math.max(from, low), to: Math.min(to, far), of });
+    }
+  }
+  const NEAR = 3, whole: Line[] = [];
+  for (const line of lines.sort((a, b) => a.from - b.from)) { const on = whole.find(w => w.up === line.up && Math.abs(w.at - line.at) <= 1.5 && line.from <= w.to + NEAR); if (on) on.to = Math.max(on.to, line.to); else whole.push({ ...line }); }
+  const meets = (line: Line, end: number) => end <= NEAR || end >= (line.up ? high : wide) - NEAR || line.up && Math.abs(end - bar) <= NEAR || [...whole, ...edges].some(w => w.up !== line.up && Math.abs(w.at - end) <= NEAR && w.from <= line.at + NEAR && w.to >= line.at - NEAR);
+  return { many: whole.length, loose: whole.flatMap(line => [line.from, line.to].filter(end => !meets(line, end)).map(end => `${line.up ? 'down' : 'across'} at ${Math.round(line.at)}, its end at ${Math.round(end)}: ${line.of}`)) };
+};
+for (const width of [390, 1024, 1440, 1920]) test(`each line of the grid meets another one at ${width} px, with the answers of the search too`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  for (const path of ['index', 'components', 'which', 'install', 'foundations', 'changes', 'themes', 'parts/tabs', 'parts/handpan', 'parts/side-nav']) {
+    await page.goto(`${SITE}${path}.html`); await page.evaluate(() => { for (const d of document.querySelectorAll('main details')) (d as HTMLDetailsElement).open = true; });
+    const foot = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < Math.min(foot, 9000); y += 800) { await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); const at = await page.evaluate(LOOSE); expect(at.many).toBeGreaterThan(2); expect(at.loose, `${path} at ${y}`).toEqual([]); }
+    await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' })); expect((await page.evaluate(LOOSE)).loose, `${path}, its foot`).toEqual([]);
+  }
+  for (const words of ['t', 'zzzz']) { await page.locator('#query').fill(words); await expect(page.locator('#found-now')).toHaveText(words === 't' ? /found/ : /Nothing/); expect((await page.evaluate(LOOSE)).loose, words).toEqual([]); }
+  // planted: a line that ends in the air is found
+  await page.locator('#query').fill(''); await page.evaluate(() => { scrollTo({ top: 0, behavior: 'instant' }); document.querySelector('main h1')!.setAttribute('style', 'border-top: 1px solid'); });
+  expect((await page.evaluate(LOOSE)).loose.length).toBeGreaterThan(0);
 });
 
 // ---- with no script, with keys, for all ----------------------------------------------------------------------------------------------------
@@ -523,6 +649,8 @@ test.describe('with no script', () => {
     await expect(page.locator('.side').getByRole('link', { name: 'Handpan' })).toBeVisible();
     await page.locator('.side [data-opens]').click();
     await expect(page).toHaveURL(/which\.html$/);
+    // the field of the search goes there too
+    await page.locator('#query').fill('tabs'); await page.locator('#query').press('Enter'); await expect(page).toHaveURL(/which\.html\??$/);
     await expect(page.locator('#need')).toBeHidden();
     expect(await page.locator('.needs:visible').count()).toBeGreaterThanOrEqual(PARTS.length);
     await page.goto(`${SITE}parts/handpan.html`);
@@ -541,8 +669,7 @@ test('with keys alone: to the text, a part by the search, another look, a view, 
   await expect(page.locator('#main')).toBeFocused();
   const to = async (what: string) => { for (let i = 0; i < 40 + 2 * PARTS.length; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement!.matches(s), what)) { expect(await page.evaluate(() => { const c = getComputedStyle(document.activeElement!); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), `${what} shows the focus`).toBe(true); return; } } throw new Error(`no key goes to ${what}`); };
   await page.locator('.home').focus();
-  await to('.top [data-opens]');
-  await page.keyboard.press('Enter');
+  await to('#query');
   await expect(page.locator('#query')).toBeFocused();
   await page.keyboard.type('tabs');
   await expect(page.locator('#results a').first()).toHaveText('Tabs');
@@ -592,7 +719,6 @@ for (const scheme of ['light', 'dark'] as const) test(`axe finds nothing, ${sche
   await page.emulateMedia({ colorScheme: scheme });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${SITE}parts/button.html`);
-  await page.getByRole('link', { name: 'Search' }).first().click();
   await page.locator('#query').fill('tabs');
   await expect(page.locator('#results a').first()).toBeVisible();
   expect(await axe(page), 'the search').toEqual([]);

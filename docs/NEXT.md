@@ -1,5 +1,12 @@
 # Next
 
+**The menu and the search of the armory site (2026-12-28, step AM-6):** open and close, one grid of lines, a field for the search. How it is made: `ui/docs/README.md`, "The grid". No version.
+- **Waits for Pedro:** the pictures `docs/plans/am-6/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
+- Backlog: the menu still has the row "Search", so that the words are as they were. It goes to the field now. With the field always there it can go out.
+- Backlog: the controls inside "Make your kit" (`ui/make/maker.css`) have their round corners of 3 px still; the frame round them has none.
+- Backlog: the search counts each page that has the word anywhere, so a short word has a large number ("tab": 113). The best six are right.
+- Not seen: a real phone with its keyboard open, a real Safari and Firefox, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.
 - **Red with "over the limit in both measures":** the look is slow; both lines of times are in the message. With "and the runner too slow to judge" the machine was beyond 1.5 times in both: run the job again.
 - **By hand:** `SWAP_PLANT=800000` plants a slow look (red, proved with the thread; the seven other parts with 1200000; 250000 and 400000 come only to the limit), `SWAP_PLANT=800000 SWAP_STALL=1` a stall (the planted look is forgiven; on a busy machine another look can be red), `SWAP_RATE=10` a slow machine.
