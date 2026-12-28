@@ -35,13 +35,13 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "{open: false, message} when the cross is pressed, {action: true, message} when the button is, each before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it is good the message goes, when it fails or gives false the message says so"
+    "partchange": "{open: false, message} when the cross is pressed, {action: true, message} when the button is, each before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it is good the message goes, when it fails or gives false the message says so. An app that draws the page again after the listener sets the focus itself"
   },
   "keys": {
     "Tab": "to the button and to the cross: they come first in the page",
     "Enter, Space": "on the cross: closes the message, and the focus goes on, as Tab does. On the button: tries again"
   },
-  "rule": "one at a time: fault, warning, info, success, and of two of one kind the first in the markup. When it is over, the next one comes. A network that is away for less than a second is not told",
+  "rule": "one at a time: fault, warning, info, success, and of two of one kind the first in the markup. When it is over, the next one comes. A network that is away for less than a second is not told. A try of the app that worked counts more than the browser, until the browser says something new",
   "sets": [
     "hidden on each message",
     "data-is=\"off\" on one that is closed",

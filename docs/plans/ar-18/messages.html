@@ -860,7 +860,7 @@ a.d-sum-up:active { background: var(--fg); color: var(--bg); } a.d-sum-up:active
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; } .list, .old.plain { display: grid; gap: 8px; max-width: 760px; } dl { margin: 0; border-bottom: var(--hair) solid var(--line); } dl > div { display: flex; justify-content: space-between; padding: 10px 0; border-top: var(--hair) solid var(--line); } dd { margin: 0; font: 400 var(--t-mono)/1.6 var(--mono); }
 .over { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .over > .h { flex: 1; } .sizes { display: flex; flex-wrap: wrap; } .sizes .btn { padding: 0 12px; } .sizes:not(.say) .btn + .btn { border-inline-start: 0; } .say { gap: 4px; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 .new:has(> .d-overall) { display: contents; } .root:not([data-old]) .old.old, .root[data-old] .new.new { display: none; }
-@media (max-width: 700px) { .page { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); } .sizes:not(.say) { flex: 1 1 100%; } .sizes:not(.say) .btn { flex: 1; } }</style><div class="root" id="root"><div class="new"><div data-part="app-message" data-el="app-message" class="d-overall" id="strip"><div data-el="message" class="d-notice" data-kind="fault" data-when="offline" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">No network</p><p data-el="text" class="d-detail">What you write is kept on this computer.</p><p data-el="again" class="d-detail" hidden>Still no network. What you write is kept.</p></div><button type="button" data-el="action" class="d-retry">Try again</button></div></div><div data-el="message" class="d-notice" data-kind="warning" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">Card payments do not work now</p><p data-el="text" class="d-detail">Take cash until it is repaired.</p></div><a data-el="action" class="d-retry" href="#cash">What to do</a></div></div><div data-el="message" class="d-notice" data-kind="info" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">Closed on Friday from 20:00 to 21:00</p><p data-el="text" class="d-detail">We move to a new server.</p></div></div><button type="button" data-el="shut" class="d-out" aria-label="Close"></button></div><div data-el="message" class="d-notice" data-kind="success" data-when="back" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">The network is back</p><p data-el="text" class="d-detail">All of it is saved.</p></div></div></div></div></div><main class="page">
+@media (max-width: 700px) { .page { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); } .sizes:not(.say) { flex: 1 1 100%; } .sizes:not(.say) .btn { flex: 1; } }</style><div class="root" id="root"><div class="new"><div data-part="app-message" data-el="app-message" class="d-overall" id="strip"><div data-el="message" class="d-notice" data-kind="fault" data-when="offline" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">No network</p><p data-el="text" class="d-detail">What you write is kept on this computer.</p><p data-el="again" class="d-detail" hidden>Still no network. What you write is kept.</p></div><button type="button" data-el="action" class="d-retry">Try again</button></div></div><div data-el="message" class="d-notice" data-kind="warning" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">Card payments do not work now</p><p data-el="text" class="d-detail">Take cash until it is repaired.</p></div><a data-el="action" class="d-retry" href="#cash">What to do</a></div></div><div data-el="message" class="d-notice" data-kind="info" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">Closed on Friday from 20:00 to 21:00</p><p data-el="text" class="d-detail">We move to a new server.</p></div></div><button type="button" data-el="shut" class="d-out" aria-label="Close"></button></div><div data-el="message" class="d-notice" data-kind="success" data-when="back" hidden><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">The network is back</p></div></div></div></div></div><main class="page">
 <div class="over"><h1 class="h">Order 1042</h1><div data-part="choice" data-el="choice" class="sizes " id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div></div>
 <div class="new list"><div data-part="message-to-close" data-el="message-to-close" id="not-saved"><div data-el="message" class="d-notice" data-kind="fault"><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">Order 1042 is not saved</p><p data-el="text" class="d-detail">Your changes are still here.</p><p data-el="again" class="d-detail" hidden>That did not work either. Your changes are still here.</p></div><button type="button" data-el="action" class="d-retry">Try again</button></div><button type="button" data-el="shut" class="d-out" aria-label="Close"></button></div></div><div data-part="message-to-close" data-el="message-to-close" id="price"><div data-el="message" class="d-notice" data-kind="warning"><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">The price of flour has changed</p><p data-el="text" class="d-detail">This order still has the old one.</p></div></div><button type="button" data-el="shut" class="d-out" aria-label="Close"></button></div></div><div data-part="message-to-close" data-el="message-to-close" id="closed"><div data-el="message" class="d-notice" data-kind="info"><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">Mill Bakery is closed on Monday</p></div></div><button type="button" data-el="shut" class="d-out" aria-label="Close"></button></div></div><div data-part="message-to-close" data-el="message-to-close" id="sent"><div data-el="message" class="d-notice" data-kind="success"><i class="d-seal" aria-hidden="true"></i><div data-el="body"><div data-el="words" class="d-news"><p data-el="title" class="d-headline">The invoice is on its way</p><p data-el="text" class="d-detail">A copy is in your mail.</p></div></div><button type="button" data-el="shut" class="d-out" aria-label="Close"></button></div></div></div><div class="old plain p-alerts"><div data-el="alert" data-part="alert" data-kind="fault" class="p-alert p-fault"><svg class="p-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 1 1 7.4v9.2L7.4 23h9.2l6.4-6.4V7.4L16.6 1zM8.6 6.6 12 10l3.4-3.4 2 2L14 12l3.4 3.4-2 2L12 14l-3.4 3.4-2-2L10 12 6.6 8.6z"/></svg><p data-el="title" class="p-title">Not saved</p><p data-el="text">No network. Try again.</p></div></div>
 <div class="two"><section aria-labelledby="what"><h2 class="h" id="what">What goes out</h2><dl><div><dt>Flour</dt><dd>12 bags</dd></div><div><dt>Yeast</dt><dd>4 boxes</dd></div><div><dt>Salt</dt><dd>2 bags</dd></div></dl></section>
@@ -1033,25 +1033,36 @@ const $message = (() => {
 const { all, idOf, isOff, isSeen, named, partOf, send, set } = $core;
 const { hideIt } = $said;
 
-const STOP = 'a[href], button, input, select, textarea, summary, [tabindex]', AGAIN = 150; // ms: the words of a second bad end go for so long and come back, so that they are heard again
+const STOP = 'a[href], button, input, select, textarea, summary, [contenteditable], [tabindex]', AGAIN = 150; // ms: the words of a second bad end go for so long and come back, so that they are heard again
 const messageOf = e => e.target.closest?.('[data-el="message"]');
 const wordsOf = message => ['title', 'text'].map(name => named(message, name)?.textContent.trim()).join('\n');
-const tried = new WeakMap(); // a message whose try did not work -> what it said then
+const tried = new WeakMap(), tries = new WeakMap(); // a message whose try did not work -> what it said then; one that tries now -> that try
 
 /** The cross says what it closes: "Close Not saved". And a message that is gone, or that says another thing now, has its first words again. */
 function tidy(message, root) {
   const shut = named(message, 'shut'), title = named(message, 'title');
   if (shut && title && !shut.hasAttribute('aria-labelledby')) set(shut, 'aria-labelledby', `${idOf(shut, root)} ${idOf(title, root)}`);
+  if (message.hidden && tries.delete(message)) named(message, 'action')?.removeAttribute('aria-busy'); // it is over, and an answer that comes late is about nothing
   if (!tried.has(message) || !message.hidden && tried.get(message) === wordsOf(message)) return;
   tried.delete(message);
   hideIt(named(message, 'again'), true); hideIt(named(message, 'text'), false);
 }
-/** The message is hidden now, and the focus was in it: who comes next in `el` or after it has it, or else the last one before. A person who pressed with a mouse or a finger has no mark of the focus, and nothing jumps for them. */
-function goOn(el, message, root) {
+const can = one => one.isConnected && (one.tabIndex >= 0 || one.isContentEditable && !one.hasAttribute('tabindex')) && !one.matches(':disabled') && !one.closest('[inert]') && isSeen(one);
+/** Who can have the focus after the message: what comes next in `el` or after it, or else the last one before. None when the focus is not in it. A person who pressed with a mouse or a finger has no mark of the focus, and nothing jumps for them. */
+function heirs(el, message, root) {
   const at = root.activeElement;
-  if (!at || !message.hidden || !message.contains(at) || !at.matches(':focus-visible')) return;
-  const stops = all(el.closest('dialog, [popover]') ?? root, STOP).filter(one => one.tabIndex >= 0 && !one.disabled && !one.closest('[inert]') && isSeen(one));
-  (stops.find(one => el.compareDocumentPosition(one) & Node.DOCUMENT_POSITION_FOLLOWING) ?? stops.at(-1))?.focus();
+  if (!at || !message.contains(at) || !at.matches(':focus-visible')) return [];
+  const stops = all(el.closest('dialog, [popover]') ?? root, STOP).filter(one => !message.contains(one)), next = stops.filter(one => el.compareDocumentPosition(one) & Node.DOCUMENT_POSITION_FOLLOWING);
+  return [...next, ...stops.filter(one => !next.includes(one)).reverse()];
+}
+/** The message is hidden now, and the focus was in it: it goes on. */
+function goOn(el, message, root) { if (message.hidden) heirs(el, message, root).find(can)?.focus(); }
+/** Tell the app. In its listener it can take the message out of the page: then the focus that was in it goes on too, when nobody else has it. */
+function ask(el, message, detail) {
+  const root = el.getRootNode(), next = heirs(el, message, root), go = send(el, detail);
+  if (message.isConnected) return go;
+  if (!root.activeElement || root.activeElement === document.body) next.find(can)?.focus();
+  return false;
 }
 /** It did not work this time either: other words stand where the text stood, so nothing moves. */
 function stillNot(message) {
@@ -1065,28 +1076,31 @@ function stillNot(message) {
 /** The app does it, and gives its promise in e.detail.until: the button is busy so long, and then the message goes, or says that it did not work. */
 function act(el, message, button, away) {
   const detail = { action: true, message };
-  if (!send(el, detail) || !detail.until) return;
-  const said = wordsOf(message);
+  if (!ask(el, message, detail) || !detail.until) return;
+  const said = wordsOf(message), now = {};
+  tries.set(message, now);
   set(button, 'aria-busy', true);
   const end = good => {
+    if (tries.get(message) !== now) return; // the app took it away meanwhile
+    tries.delete(message);
     button.removeAttribute('aria-busy');
-    // the app took it away meanwhile, or it speaks of another thing
-    if (!message.isConnected || message.hidden || wordsOf(message) !== said) return;
+    if (!message.isConnected || message.hidden || wordsOf(message) !== said) return; // it speaks of another thing
     if (good) away(el, message); else stillNot(message);
   };
   Promise.resolve(detail.until).then(good => end(good !== false), () => end(false));
 }
 
 let held = false; // Enter went down in a message: as long as it is held it presses nothing more, wherever the focus is now
+let heard = null; // the last Enter: each part on each root hears the same one, and outside of a shadow root nobody sees what is in it
 /** The listeners of a part. away(el, message): it takes the message away, and calls goOn(). */
 const listens = (name, away) => ({
   click(e) {
     const el = partOf(e, name), message = el && !e.defaultPrevented && messageOf(e), button = message && e.target.closest('[data-el="shut"], button[data-el="action"]');
     if (!button || isOff(button) || button.getAttribute('aria-busy') === 'true') return;
     if (button.dataset.el === 'action') return act(el, message, button, away);
-    if (send(el, { open: false, message })) away(el, message);
+    if (ask(el, message, { open: false, message })) away(el, message);
   },
-  keydown(e) { if (e.key !== 'Enter') return; if (!e.repeat) held = !!messageOf(e); else if (held) e.preventDefault(); },
+  keydown(e) { if (e.key !== 'Enter') return; if (e.repeat) { if (held) e.preventDefault(); return; } if (heard !== e) held = false; heard = e; held ||= !!messageOf(e); },
 });
 return { messageOf, tidy, goOn, listens };
 })();
@@ -1194,16 +1208,17 @@ const { goOn, listens, tidy } = $message;
 const { hideIt } = $said;
 
 const PART = 'app-message', WORST = ['fault', 'warning', 'info', 'success'], SHORT = 1000, STAYS = 6000; // ms: a network that is away for less is not told; so long one reads that it is back
-const live = new Map(), net = { away: false, back: false, timer: 0 };
+const live = new Map(), net = { away: false, back: false, denied: false, timer: 0 };
 const later = (go, ms) => { clearTimeout(net.timer); net.timer = setTimeout(go, ms); };
-const tell = (away, back) => { Object.assign(net, { away, back }); if (back) later(() => tell(false, false), STAYS); for (const el of live.keys()) if (el.isConnected && !isControlled(el)) sync(el, el.getRootNode()); };
+const tell = (away, back) => { Object.assign(net, { away, back, denied: false }); if (back) later(() => tell(false, false), STAYS); for (const el of live.keys()) if (el.isConnected && !isControlled(el)) sync(el, el.getRootNode()); };
 function changed() {
   const away = !navigator.onLine;
   if (away !== net.away) later(() => tell(away, !away), SHORT);
   else if (net.back) later(() => tell(false, false), STAYS); // it was away for a moment, and what is said is still true
   else clearTimeout(net.timer);
 }
-const isSo = one => one.dataset.is === 'on' || net[{ offline: 'away', back: 'back' }[one.dataset.when]] === true;
+// denied: a try of the app worked, or a person closed the message: that counts more than what the browser says, until it says something new
+const isSo = one => one.dataset.is === 'on' || !net.denied && net[{ offline: 'away', back: 'back' }[one.dataset.when]] === true;
 const rank = one => { const at = WORST.indexOf(one.dataset.kind); return at < 0 ? 2 : at; };
 
 /** How high it stands, for what else stays at the top of the page, and for what gets the focus: that must not be under it. Where the window is low it does not stay, and it is 0. */
@@ -1230,7 +1245,7 @@ function sync(el, root) {
 define(PART, {
   sync,
   gone(el) { live.get(el)?.style.removeProperty('--app-message'); live.delete(el); sizes?.unobserve(el); },
-  on: listens(PART, (el, message) => { set(message, 'data-is', 'off'); sync(el, el.getRootNode()); }),
+  on: listens(PART, (el, message) => { set(message, 'data-is', 'off'); if (message.dataset.when) net.denied = true; sync(el, el.getRootNode()); }),
 });
 return {  };
 })();

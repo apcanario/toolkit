@@ -34,7 +34,7 @@ STRIP = "".join((
     message("fault", "No network", "What you write is kept on this computer.", "Still no network. What you write is kept.", TRY, False, ' data-when="offline"', True),
     message("warning", "Card payments do not work now", "Take cash until it is repaired.", "", '<a data-el="action" class="d-retry" href="#cash">What to do</a>', False, "", True),
     message("info", "Closed on Friday from 20:00 to 21:00", "We move to a new server.", "", "", True, "", True),
-    message("success", "The network is back", "All of it is saved.", "", "", False, ' data-when="back"', True)))
+    message("success", "The network is back", "", "", "", False, ' data-when="back"', True)))
 HERE_NOW = "".join((
     PLACE("not-saved", message("fault", "Order 1042 is not saved", "Your changes are still here.", "That did not work either. Your changes are still here.", TRY)),
     PLACE("price", message("warning", "The price of flour has changed", "This order still has the old one.")),

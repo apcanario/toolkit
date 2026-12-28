@@ -6,16 +6,17 @@ import { goOn, listens, tidy } from './message.js';
 import { hideIt } from './said.js';
 
 const PART = 'app-message', WORST = ['fault', 'warning', 'info', 'success'], SHORT = 1000, STAYS = 6000; // ms: a network that is away for less is not told; so long one reads that it is back
-const live = new Map(), net = { away: false, back: false, timer: 0 };
+const live = new Map(), net = { away: false, back: false, denied: false, timer: 0 };
 const later = (go, ms) => { clearTimeout(net.timer); net.timer = setTimeout(go, ms); };
-const tell = (away, back) => { Object.assign(net, { away, back }); if (back) later(() => tell(false, false), STAYS); for (const el of live.keys()) if (el.isConnected && !isControlled(el)) sync(el, el.getRootNode()); };
+const tell = (away, back) => { Object.assign(net, { away, back, denied: false }); if (back) later(() => tell(false, false), STAYS); for (const el of live.keys()) if (el.isConnected && !isControlled(el)) sync(el, el.getRootNode()); };
 function changed() {
   const away = !navigator.onLine;
   if (away !== net.away) later(() => tell(away, !away), SHORT);
   else if (net.back) later(() => tell(false, false), STAYS); // it was away for a moment, and what is said is still true
   else clearTimeout(net.timer);
 }
-const isSo = one => one.dataset.is === 'on' || net[{ offline: 'away', back: 'back' }[one.dataset.when]] === true;
+// denied: a try of the app worked, or a person closed the message: that counts more than what the browser says, until it says something new
+const isSo = one => one.dataset.is === 'on' || !net.denied && net[{ offline: 'away', back: 'back' }[one.dataset.when]] === true;
 const rank = one => { const at = WORST.indexOf(one.dataset.kind); return at < 0 ? 2 : at; };
 
 /** How high it stands, for what else stays at the top of the page, and for what gets the focus: that must not be under it. Where the window is low it does not stay, and it is 0. */
@@ -42,5 +43,5 @@ function sync(el, root) {
 define(PART, {
   sync,
   gone(el) { live.get(el)?.style.removeProperty('--app-message'); live.delete(el); sizes?.unobserve(el); },
-  on: listens(PART, (el, message) => { set(message, 'data-is', 'off'); sync(el, el.getRootNode()); }),
+  on: listens(PART, (el, message) => { set(message, 'data-is', 'off'); if (message.dataset.when) net.denied = true; sync(el, el.getRootNode()); }),
 });

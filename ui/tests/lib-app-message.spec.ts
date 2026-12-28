@@ -69,6 +69,10 @@ test('a button of the strip tries again', async ({ page }) => {
   await open(page, PAGE, { app: "window.ends = []; root.addEventListener('partchange', e => { if (e.detail.action) e.detail.until = new Promise(good => ends.push(good)); });" }); await on(page, 'gone'); const button = page.locator('#gone [data-el="action"]'); await button.focus(); await page.keyboard.press('Enter'); expect(await button.getAttribute('aria-busy')).toBe('true');
   await run(page, 'ends[0](false)'); await expect(page.locator('#gone [data-el="again"]')).toBeVisible(); await page.keyboard.press('Space'); await run(page, 'ends[1](true)'); expect(await seen(page)).toBe(''); expect(await at(page)).toBe('First'); await on(page, 'gone'); await expect(page.locator('#gone [data-el="again"]')).toBeHidden();
 });
+test('with no network a try that works counts more than the browser, until that says something new', async ({ page }) => {
+  await page.clock.install(); await open(page, PAGE, { app: "root.addEventListener('partchange', e => { if (e.detail.action) e.detail.until = Promise.resolve(true); });" }); await net(page, false); await wait(page, 1100); expect(await seen(page)).toBe('gone');
+  await page.locator('#gone [data-el="action"]').click(); await expect.poll(() => seen(page)).toBe(''); await net(page, true); await wait(page, 1100); expect(await seen(page)).toBe('back'); await net(page, false); await wait(page, 1100); expect(await seen(page), 'a new loss').toBe('gone');
+});
 test('an app that draws it itself is left alone, and a strip that goes takes its height with it', async ({ page }) => {
   await page.clock.install(); await open(page, PAGE.replace('id="strip"', 'id="strip" data-controlled')); await on(page, 'news'); expect(await seen(page)).toBe(''); await net(page, false); await page.clock.runFor(2000); expect(await seen(page)).toBe('');
   await open(page, PAGE); await run(page, "one('#strip').dataset.controlled = ''"); await net(page, false); await page.clock.runFor(2000); expect(await seen(page), 'from now on it is the app').toBe('');

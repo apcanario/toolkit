@@ -29,6 +29,16 @@ test('by key: Enter closes it and the focus goes on, and an Enter that is held c
   expect((await told(page)).length, 'one press, one message').toBe(1); expect(await seen(page, 'Bread')).toBe(true);
   await press(page, 'Tab', '×'); await page.keyboard.press('Space'); expect(await at(page)).toBe('note'); expect(await seen(page, 'Bread')).toBe(false);
 });
+test('Enter that is held closes one, also in a shadow root with the document mounted too', async ({ page }) => {
+  await open(page, `${one('Milk')}${one('Bread')}`.replace(/<button type="button" data-el="action">.*?<\/button>/g, ''), { shadow: true }); await page.evaluate("import('http://desk.test/core.js').then(core => core.mount(document))");
+  await page.locator('#shut-Milk').focus(); for (let i = 0; i < 4; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect([await seen(page, 'Milk'), await seen(page, 'Bread')]).toEqual([false, true]);
+});
+test('the next thing is off with its group, or is a text that one edits', async ({ page }) => {
+  await open(page, `${one('Milk')}<fieldset disabled><input id="off"></fieldset><div contenteditable id="text">Text</div><button>After</button>`); await page.locator('#shut-Milk').focus(); await page.keyboard.press('Enter'); expect(await at(page)).toBe('Text');
+});
+test('the app takes the message, or the whole place, out of the page: the focus goes on too', async ({ page }) => {
+  for (const what of ['e.detail.message', 'e.target']) { await open(page, PAGE, { app: `root.addEventListener('partchange', e => ${what}.remove());` }); await page.locator('#shut-Milk').focus(); await page.keyboard.press('Enter'); expect(await at(page), what).toBe('Try Bread'); }
+});
 test('Enter works again after it was held', async ({ page }) => {
   await open(page, PAGE); await page.locator('#shut-Milk').focus(); await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); await page.evaluate("one('#after').addEventListener('click', () => told.push('pressed'))");
   await page.locator('#after').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect((await told(page)).filter(t => t === 'pressed').length).toBe(2);
@@ -71,6 +81,9 @@ test('a second bad end is heard too: its words go for a moment and come back, an
 test('the message speaks of another thing now: an old answer changes nothing, and its words are the new ones', async ({ page }) => {
   await open(page, PAGE, { app: TRY }); await page.locator('#Milk [data-el="action"]').click(); await run(page, "one('#Milk [data-el=\"title\"]').textContent = 'No paper'"); await run(page, 'ends[0].good()'); expect(await seen(page, 'Milk')).toBe(true); expect(await busy(page)).toBeNull();
   await page.locator('#Milk [data-el="action"]').click(); await run(page, 'ends[1].good(false)'); expect(await words(page, 'Milk')).toBe('No paper Still not saved.'); await run(page, "one('#Milk [data-el=\"title\"]').textContent = 'No ink'"); expect(await words(page, 'Milk')).toBe('No ink Your text is still here.');
+});
+test('the app hides it during a try and shows it again: the old answer changes nothing', async ({ page }) => {
+  await open(page, PAGE, { app: TRY }); await page.locator('#Milk [data-el="action"]').click(); await run(page, "one('#Milk [data-el=\"message\"]').hidden = true"); expect(await busy(page)).toBeNull(); await run(page, "one('#Milk [data-el=\"message\"]').hidden = false"); await run(page, 'ends[0].good()'); expect(await seen(page, 'Milk')).toBe(true);
 });
 test('a link is a link, and a button with no answer of the app does nothing', async ({ page }) => {
   await open(page, PAGE.replaceAll('<button type="button" data-el="action">Try Milk</button>', '<a href="#x" data-el="action">Milk</a>')); await page.locator('#Milk [data-el="action"]').click(); expect(await told(page)).toEqual([]); expect(page.url()).toContain('#x');
