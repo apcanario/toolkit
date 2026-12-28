@@ -267,6 +267,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
+- **cells-to-edit**: A table in which one types as in a sheet: go to a cell, write, and go on to the next one.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
@@ -299,6 +300,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
+- **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.

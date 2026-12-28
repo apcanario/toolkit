@@ -2,13 +2,22 @@
 
 **The site of armory has a home and one menu (2026-12-28, step AM-1):** how it is made: `ui/docs/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-1/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
-- **The home says "Many of them come in 15 themes":** 43 of the 109 components are drawn in rcl alone (`ui/lib/undrawn.json`). Pedro approved these words and the new short sentences on 28 December. `ui/test_docs.py` holds each letter.
+- **The home says "Many of them come in 15 themes":** 45 of the 111 components are drawn in rcl alone (`ui/lib/undrawn.json`). Pedro approved these words and the new short sentences on 28 December. `ui/test_docs.py` holds each letter.
 - **A new guide says "component" and "theme"** (`ui/guide.md`). One that says "part" and "look" is no fault: the page changes the words, and a contract stays as it is.
 - **The next row, AM-2:** the page Build with AI in full, and the proof that an AI builds from the address. Today the page has the line, the copy key and four files.
 - Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
 - Backlog: `ui/take.py` and the front check still answer with "part" and "look".
 - Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit (88 of 90 on GitHub; a machine with an older Chromium says 82): with many more components the menu could load by itself.
 - Not seen: a real phone, a person with a screen reader.
+
+**Own columns, and cells to edit (2026-12-28, step AR-18.23):** the parts `own-columns` and `cells-to-edit`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.23. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-23.jpg` and `desktop-23.jpg`, and the merge.
+- **For the row "Huge table":** both parts go through all rows that are in the page. A table that draws only the rows in view must give each new cell its `data-column` and each row its `data-row`.
+- Backlog: a column that is moved by a drag of its head.
+- Backlog, a find: the test "desk: the ticks and the line for many, for a finger, and dense" (`ui/tests/front-check.spec.ts`) takes 26 of its 30 s in a cloud container, and as long without this step. With other tests beside it, it was red one time.
+- Backlog: copy and paste of many cells, and a way back after a save. Today the app hears `was` and can offer it.
+- Backlog: a table that is sorted by a column that is away says so nowhere.
+- Backlog: a tick or a date in a cell. A native date field opens its own calendar, and that was not tried in a cell.
 
 **Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-25.jpg` and `desktop-25.jpg`, and the merge.

@@ -1,14 +1,23 @@
 # Changelog
 
 ## 2026-12-28 — AM-1: the site of armory has a home and one menu (no version)
-AM-1 · 2026-12-28 · 08:16 to 09:34 UTC · 1 h 18 min
+AM-1 · 2026-12-28 · 08:16 to 10:05 UTC · 1 h 49 min
 - **A home** in place of the gallery: what armory is, that it is free and that it grows, three keys, the handpan to touch in each theme, and the line that a person gives to an AI, with its copy key. The name leads there from each page.
 - **One menu:** Get started, Components, Themes, Build with AI, Changelog, Search and GitHub, with sections that open and close. It is `side-nav` in a `top-bar`, the library's own. At the side from 1000 px (on "Make your kit" from 1280), behind the key at the top on a phone; the bar at the bottom is gone. The section of the page is open, the page is marked, and its headings stand under it. It works with no script too.
 - **"Component" and "theme"** for a reader, on each page, in its twin and in `llms.txt`. In the code a part stays a part. `ui/docs/words.py` knows the difference; `ui/docs/check.py` is red for the old words. The guides are written with the new ones.
 - **New pages:** all components, your first component (with a button), use in a framework, themes, Build with AI. The long page Install gave three of its sections to them.
 - **No old address is dead:** what moved has its old name, and the page goes on to the new place. `ui/docs/data/addresses.json` has the old ones, and a test asks for each.
 - **The weight:** a page of words loads 27 kB before a scroll, one of a standard component 88 kB as GitHub counts it (89 before), the home 199 (212 before). The search comes with its script when a person opens it, a page has the script of its own component, and the style sheet of the live components lost the layouts that no page shows. No limit changed. No version, no tag.
-- **What is true:** the home says "Many of them come in 15 themes", for 43 of the 109 components are drawn in one. Foundations and the backlog no longer say that there is no tree and no date picker, and the backlog no longer says so of a menu with levels: `tree`, `date-range` and `menu` are there.
+- **What is true:** the home says "Many of them come in 15 themes", for 45 of the 111 components are drawn in one. Foundations and the backlog no longer say that there is no tree and no date picker, and the backlog no longer says so of a menu with levels: `tree`, `date-range` and `menu` are there.
+
+## 2026-12-28 — AR-18.23: own columns, and cells to edit (no version)
+AR-18.23 · 2026-12-28 · 07:54 to 09:26 UTC · 1 h 32 min
+- **`own-columns`:** a person makes a column of `work-table` wider or narrower, moves it, or takes it away. One box has a line for each column, by press and by key; a bar at the end of a head does the width by drag. The app hears all columns as they stand and can put them back at the next visit.
+- **`cells-to-edit`:** one types in the cells of `work-table` as in a sheet. The arrows go from cell to cell, a letter or Enter opens the field in its place, Enter saves and goes down, Escape gives the old value back. A person types on while a value is on its way; what could not be saved stays in its cell and says so.
+- **The front check** knows both parts. No limit changed.
+- **The documentation:** a page of a part carried the layouts of all parts of a desktop app, though it shows none of them live. They are out: 79 kB and not 90. The limit of the test stays under 90.
+- **The guides** of `table` and `work-table` send a person who writes in the cells to `cells-to-edit`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/cells-columns.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
 AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min

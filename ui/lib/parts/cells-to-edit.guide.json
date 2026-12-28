@@ -1,0 +1,90 @@
+{
+  "part": "cells-to-edit",
+  "is": "A table in which one types as in a sheet: go to a cell, write, and go on to the next one.",
+  "use_when": [
+    {
+      "say": "many values of the same kind change one after the other, as the prices of a week",
+      "seen": "docs/plans/ar-17/README.md, the line \"Cells that one edits\": lets a person change a value in its place and stay in the table"
+    },
+    {
+      "say": "a person compares a value with the rows beside it while changing it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Cells that one edits\": read, hover with edit sign, editing, changed, saving, error, read-only cell"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one value on a page changes now and then",
+      "instead": "edit-in-place",
+      "why": "it has its label over it, and a button to save"
+    },
+    {
+      "say": "a change asks for more than one value of a record",
+      "instead": "side-panel",
+      "why": "a form beside the table has room for all of them, and saves them together"
+    },
+    {
+      "say": "nobody changes anything in it",
+      "instead": "work-table",
+      "why": "a screen reader reads a table in its own way, and there are fewer keys to know"
+    },
+    {
+      "say": "people count with it, or paste whole columns",
+      "instead": "none",
+      "why": "that is a sheet of its own: give them a file to take out and to bring in"
+    }
+  ],
+  "app_gives": [
+    "which row and which column each cell is of",
+    "one field for each column in which one writes, with what is right in it",
+    "the words for what is wrong",
+    "the write, and a promise of it, so that the cell can say when it did not go through",
+    "a question before a person leaves the page with something that is not saved"
+  ],
+  "words": [
+    "what is wrong says what to write: \"Write the price as 5.40\", and not \"Not valid\"",
+    "the unit stands in the head",
+    "after a write that failed: that it is not saved, and that nothing is lost"
+  ],
+  "examples": [
+    {
+      "name": "prices of a bakery",
+      "good": true,
+      "markup": "cells-to-edit.prices.html",
+      "why": "one goes from price to price, a wrong one says how it is written, and the sum of the day cannot be changed"
+    },
+    {
+      "name": "a long text in a cell",
+      "good": false,
+      "markup": "cells-to-edit.bad-text.html",
+      "why": "a letter of ten lines does not fit into one line of a table: open it beside the table"
+    }
+  ],
+  "access": [
+    "the keyboard stops one time at the cells and goes on with the arrows, as a screen reader knows it from a sheet",
+    "the field has the name of its row and of its column",
+    "a screen reader hears which cells cannot be changed, and what is wrong",
+    "the focus is not lost when the app draws the rows again"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one cell at a time: no block of cells, no copy and paste of many",
+    "no way back after a save: keep the last value, and offer it",
+    "the field is as wide as its column: a narrow one shows the end of a long text alone",
+    "a tick or a switch in a cell is not of this part",
+    "no second table of this kind in a row that is open",
+    "with no script it is a table to read",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "work-table",
+    "own-columns",
+    "edit-in-place",
+    "side-panel",
+    "field"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "51b916c6",
+    "reviewed": null
+  }
+}

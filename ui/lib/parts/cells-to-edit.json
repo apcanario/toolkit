@@ -1,0 +1,87 @@
+{
+  "part": "cells-to-edit",
+  "group": "lists",
+  "source": "The line \"Cells that one edits\" of docs/plans/ar-17/README.md, and the pattern grid of WAI-ARIA. No app has it yet",
+  "elements": {
+    "cells-to-edit": "any element; it is the part, round one `work-table`. Round `pick-rows` or `open-rows` when the rows have ticks or open",
+    "work-table": "the part `work-table`, with all of its contract, but for the role of the table",
+    "table": "in work-table: the part `table`",
+    "grid": "the native table, with one row of heads",
+    "foot": "in work-table: its line",
+    "outcome": "optional: what holds the three lines below, under the table. Only for an app that gives `until`",
+    "said": "in it: a screen reader hears when one of the lines comes",
+    "start": "in said: \"Saving\", with hidden",
+    "done": "in said: \"Saved\", with hidden",
+    "failed": "in said: \"Not saved. What you typed is still in its cell\", with hidden",
+    "error": "beside the table: one element with popover=\"manual\", for what is wrong: it hangs at the cell",
+    "fields": "beside the table: one element with hidden: the fields stand in it while no cell is open"
+  },
+  "inside": {
+    "th[data-column]": "a head with the name of its column. The cells have it too when `own-columns` stands round the table",
+    "tr[data-row]": "on each row: which one it is",
+    "[data-field]": "in fields: one for each column in which a person writes, with the name of the column. In it stands one native input, select or textarea, with no name attribute: it is no field of a form",
+    "[data-field] [data-wrong]": "on the input: the words for a value that required, pattern, min or max refuse",
+    "td[aria-readonly=\"true\"]": "optional: this one cannot be changed, though its column has a field",
+    "td[data-value]": "the value, where the words of the cell are others: \"back\" for Back"
+  },
+  "takes": {
+    "data-text": "on [data-field], optional: the words round the value, as \"{value} €\""
+  },
+  "layout": "cells-to-edit.css, and work-table.css, table.css and hang.css with it. The field lies over its cell, so no row and no column moves",
+  "states": {
+    "rest": "",
+    "hover": "a cell that one can change, a head: :hover",
+    "focus": "a cell, the field: :focus-visible",
+    "pressed": "a head: :active",
+    "editing": "the cell that holds [data-field]",
+    "not valid": "[aria-invalid=\"true\"] on the field: error hangs at the cell",
+    "saving": "[aria-busy=\"true\"] on the cell",
+    "failed": "[aria-invalid=\"true\"] on the cell: what was typed is still in it",
+    "read only": "[aria-readonly=\"true\"] on the cell",
+    "saved": "outcome[data-is=\"done\"]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open, row, column, cell}, before a cell opens, and before it closes with the old value; preventDefault() leaves it. {row, column, value, was, words, cell}, before a new value is taken: was is the last one that was saved. preventDefault() keeps the cell open with what was typed; write why with setCustomValidity() on its field. Set e.detail.words when the cell shows other words than the value, and e.detail.until to the promise of the write: the person types on meanwhile, and when it fails, or gives false, the cell says so. The events of the table come up too: look at e.target"
+  },
+  "calls": {
+    "isUnsaved(el)": "is something typed and not saved, on its way, or refused by the server? Ask it before a person leaves the page"
+  },
+  "keys": {
+    "Tab": "one stop for all cells. In a field: saves, and opens the next cell that one can change; from the last one it goes on out of the table",
+    "ArrowRight, ArrowLeft, ArrowDown, ArrowUp": "on a cell: the next one on that side; at the edge it stays. A tick, an arrow or the button of a row is a cell too. In a field they move the caret",
+    "Home, End": "on a cell: the first one of the row, the last one",
+    "Ctrl+Home, Ctrl+End": "on a cell: the first one of the table, the last one",
+    "PageDown, PageUp": "on a cell: ten rows on, ten rows back",
+    "Enter": "on a cell: opens it, with its words picked. In a field: saves, and goes one down; with Shift one up",
+    "F2, Space": "on a cell: opens it. F2 in a field: saves, and stays at the cell",
+    "a letter, a digit": "on a cell: opens it and takes the place of what stands there",
+    "Delete, Backspace": "on a cell: opens it empty. Nothing is lost before it is saved",
+    "Escape": "in a field: the old value is back, and the focus is on the cell. What is round it hears no Escape, so a dialog stays open"
+  },
+  "rule": "it is a grid, for here a person goes from cell to cell. One press on a cell opens it, so nobody has to know that a cell can be opened. Enter, Tab and leaving the field save; only Escape throws away. A value that did not change is not sent. A wrong one is not taken: the cell stays open and says why. While a value is on its way that cell does not open, and all others do. When it could not be saved, what was typed stays in the cell: open it and press Enter to send it once more. When the window loses the focus nothing is saved. A row that the app draws again keeps the focus, and also a field that is open in it",
+  "sets": [
+    "role grid on the table, aria-readonly on the cells of a column with no field, data-edits on the head of one that has one",
+    "tabindex on the cell that the Tab key stops at",
+    "the field into the open cell and back, its value, aria-labelledby, aria-invalid and aria-describedby",
+    "the words of a cell and its data-value, after a save",
+    "aria-busy and aria-invalid on a cell, data-is on outcome, hidden on its three lines",
+    "the text of error"
+  ],
+  "controlled": "the app writes the role, the cells, tabindex, aria-busy and aria-invalid. The library opens the field, sends partchange, and moves the focus",
+  "front_draws": [
+    "a sign in the head of a column in which one writes: with no mouse nobody sees the hover",
+    "the cell of the focus, and the field in it with the letters of the cell, so that nothing jumps",
+    "a ground for the field, or the words show through",
+    "a cell that is on its way, and one that was not saved, also with no colour",
+    "error as a small box, and a place for the three lines",
+    "what `work-table` asks for"
+  ],
+  "library_never": [
+    "keeps or sends a value: that is the listener's",
+    "throws away what was typed, but for Escape",
+    "writes a number format, or a word of its own",
+    "adds a row, or counts a sum",
+    "goes into a second table of this kind in a row that is open"
+  ]
+}

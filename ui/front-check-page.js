@@ -99,7 +99,7 @@ function widthOf(s, text) {
 /** What stands in the first line of a text area. */
 const firstLine = (el, text, room, s) => { if (el.localName !== 'textarea') return text; let line = ''; for (const word of text.split(' ')) { if (line && widthOf(s, `${line} ${word}`) > room) break; line += `${line && ' '}${word}`; } return line; };
 // what scrolls in its own box: a table, a drawing, the text beside its list, the page of a reader
-const TABLES = ['table', 'work-table', 'pick-rows', 'open-rows'], MANY = ['pick-rows', 'act-on-many'].includes(part), SCROLLS = [...TABLES, 'wide', 'contents', 'reader'];
+const TABLES = ['table', 'work-table', 'pick-rows', 'open-rows', 'own-columns', 'cells-to-edit'], MANY = ['pick-rows', 'act-on-many'].includes(part), SCROLLS = [...TABLES, 'wide', 'contents', 'reader'];
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
   // the link to the content lies over the start of the bar while it has the focus: what is under it is covered
@@ -129,6 +129,7 @@ function words(from = cell) {
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     // the words of an option are in the list of the browser; what is chosen is read below
     if (!n.data.trim() || !seen(n.parentElement) || n.parentElement.closest('select')) continue;
+    if (n.parentElement.matches('td:has(> [data-field])')) continue; // the field lies over them: showsThrough() asks if its ground is whole
     const range = document.createRange();
     // the space between the last word and a link is not a word: a focus frame may stand in it
     range.setStart(n, n.data.search(/\S/)); range.setEnd(n, n.data.trimEnd().length);
@@ -162,6 +163,7 @@ const TAKES = {
   tiles: { tile: [...PRESS, 'open', 'disabled'] }, gallery: { item: [...PRESS, 'chosen', 'disabled'], full: ['focus'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
   'small-question': { keep: [...PRESS], act: [...PRESS] }, 'open-rows': { turn: [...PRESS, 'open', 'disabled'], every: PRESS, head: [...PRESS, 'sorted up', 'sorted down'], again: PRESS },
+  'own-columns': { open: [...PRESS, 'open'], head: [...PRESS, 'sorted up', 'sorted down'], bar: ['hover', 'pressed'], shown: [...PRESS, 'on', 'stays'], sign: [...PRESS, 'off'], reset: [...PRESS, 'off'] }, 'cells-to-edit': { head: [...PRESS, 'sorted up', 'sorted down'], cell: ['hover', 'focus'], entry: ['focus'] },
   tree: { line: [...PRESS, 'chosen', 'off', 'open', 'holds the chosen', 'on its way'], turn: ['hover', 'pressed'] }, 'two-panes': { bar: [...PRESS, 'off'] }, 'large-number': { 'large-number': PRESS }, history: { event: ['focus'] },
   'page-head': { title: ['focus'], link: PRESS, main: [...PRESS, 'disabled', 'busy'], action: [...PRESS, 'disabled', 'busy'], open: [...PRESS, 'open'] }, 'form-steps': { go: [...PRESS, 'off'], open: [...PRESS, 'open'], title: ['focus'], input: ['hover', 'focus'] },
   drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, menu: { item: [...PRESS, 'off', 'on', 'level below open'] }, popover: {}, tooltip: {}, toolbar: { tool: [...BUTTON, 'off'], more: [...PRESS, 'menu open'] }, form: { errors: ['focus'], to: [...PRESS, 'repaired'], input: ['hover', 'focus'] }, tag: { remove: [...PRESS, 'disabled'] }, progress: {}, waiting: {}, 'nothing-here': {}, 'help-button': { opener: [...PRESS, 'open'], link: PRESS, input: ['hover', 'focus'] }, 'split-button': { main: [...PRESS, 'disabled', 'busy'], more: [...PRESS, 'menu open', 'disabled'], item: PRESS }, state: {}, 'right-click': { opener: [...PRESS, 'menu open'] }, 'field-extras': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], show: [...PRESS, 'shown'] }, 'number-field': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], less: ['hover', 'pressed', 'at an end'], more: ['hover', 'pressed', 'at an end'] }, 'switch-field': { input: [...PRESS, 'on', 'not valid', 'disabled'] }, 'tag-field': { input: ['hover', 'focus', 'not valid', 'disabled'], remove: [...PRESS, 'disabled'], open: ['hover', 'pressed'] }, 'date-range': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], opener: [...PRESS, 'open', 'disabled'], before: [...PRESS, 'off'], after: [...PRESS, 'off'], day: [...PRESS, 'first day', 'last day', 'one day', 'in between', 'today', 'off'] }, 'range-slider': { track: ['hover'], low: ['focus', 'held', 'disabled', 'minimum'], high: ['focus', 'held', 'disabled', 'maximum'] }, 'edit-in-place': { show: [...PRESS, 'disabled'], input: ['hover', 'focus', 'not valid'], save: PRESS, cancel: PRESS }, upload: { input: [...PRESS, 'dragging over', 'not valid', 'disabled'], again: PRESS, remove: [...PRESS, 'off'] }, 'work-table': { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'], act: [...PRESS, 'menu open'], again: PRESS, whole: [...PRESS, 'on'], none: ['focus'] }, 'record-facts': {}, 'table-bar': { input: ['hover', 'focus'], clear: PRESS, tool: BUTTON, more: [...PRESS, 'menu open'], count: ['focus'], remove: PRESS, 'all-off': PRESS }, 'act-on-many': { said: ['focus'], clear: PRESS, every: PRESS, tool: [...PRESS, 'off'], more: [...PRESS, 'menu open'] }, 'pick-rows': { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'], tick: [...PRESS, 'on', 'disabled'], lead: [...PRESS, 'on', 'some of them'], whole: [...PRESS, 'on'] }, combobox: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'] }, multiselect: { input: ['hover', 'focus', 'not valid', 'disabled'], open: ['hover', 'pressed'], option: ['hover', 'pressed', 'marked', 'chosen', 'off'], all: [...PRESS, 'off'], clear: [...PRESS, 'off'] }, 'top-bar': { skip: ['focus'], name: PRESS, open: [...PRESS, 'open'], link: [...PRESS, 'current'], tool: PRESS, input: ['hover', 'focus'] }, 'side-nav': { rail: PRESS, close: PRESS, head: [...PRESS, 'current', 'group open'], link: [...PRESS, 'current'] }, breadcrumbs: { link: PRESS, open: [...PRESS, 'open'] }, 'many-tabs': { tab: [...PRESS, 'chosen', 'disabled'], more: [...PRESS, 'menu open'], item: PRESS }, pagination: { step: [...PRESS, 'at an end'], page: [...PRESS, 'current'], input: ['hover', 'focus'], take: PRESS, size: ['hover', 'focus'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
@@ -184,18 +186,19 @@ const turn = (el, on) => {
 const value = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
 const APPLY = {
   rest() {}, hover() {}, pressed() {}, dragging() {},
-  focus: el => { if (part === 'table-bar' && el.dataset.el === 'count') put(el, 'tabindex', -1); el.focus(); }, // the library gives it the focus of what went
+  focus: el => { if (part === 'table-bar' && el.dataset.el === 'count') put(el, 'tabindex', -1); if (el.matches('td')) put(el, 'tabindex', 0); el.focus(); }, // the library gives it the focus of what went
   disabled: el => { el.disabled = true; }, busy: el => put(el, 'aria-busy', true), 'at an end': el => put(el, 'aria-disabled', true),
-  on: el => turn(el, true), chosen: el => { if (part === 'tree') { for (const o of all('[aria-selected]')) put(o, 'aria-selected', o === el); } else if (PICKS) picks(el.dataset.value); else turn(el, true); }, marked: el => put(el, 'data-now', ''), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(part === 'side-nav' && el.dataset.el === 'head' ? el.parentElement.querySelector('[data-el="link"]') : el, 'aria-current', true); }, 'group open': el => put(el, 'aria-expanded', true), open: el => { if (part === 'tree' || el.dataset.el === 'tile' || FOLDS || ['side-panel', 'help-button', 'date-range', 'open-rows'].includes(part)) put(el, 'aria-expanded', true); else el.parentElement.open = true; },
+  on: el => turn(el, true), chosen: el => { if (part === 'tree') { for (const o of all('[aria-selected]')) put(o, 'aria-selected', o === el); } else if (PICKS) picks(el.dataset.value); else turn(el, true); }, marked: el => put(el, 'data-now', ''), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(part === 'side-nav' && el.dataset.el === 'head' ? el.parentElement.querySelector('[data-el="link"]') : el, 'aria-current', true); }, 'group open': el => put(el, 'aria-expanded', true), open: el => { if (part === 'tree' || el.dataset.el === 'tile' || FOLDS || ['side-panel', 'help-button', 'date-range', 'open-rows', 'own-columns'].includes(part)) put(el, 'aria-expanded', true); else el.parentElement.open = true; },
   'nothing chosen': el => { el.value = ''; }, 'nothing chosen, not valid': el => { el.value = ''; put(el, 'aria-invalid', true); }, visited: el => put(el, 'data-visited', ''), shown: el => put(el, 'aria-pressed', true), 'some of them': el => { el.checked = false; el.indeterminate = true; },
   'sorted up': el => put(el.closest('th'), 'aria-sort', 'ascending'), 'sorted down': el => put(el.closest('th'), 'aria-sort', 'descending'),
   'holds the chosen': el => { APPLY.chosen(el.nextElementSibling.querySelector('[data-el="line"]')); }, 'on its way': el => put(el, 'aria-busy', true),
+  stays: el => { put(el.closest('[data-part="own-columns"]'), 'data-controlled', ''); el.disabled = true; }, // the column that a person cannot take away: the library reads it from the head
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', part === 'range-slider' ? el.dataset.el : ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
   folded: el => put(el, 'aria-expanded', false), copied: el => told(el, 'copied', 'Copied'), refused: el => told(el, 'refused', 'Selected: copy it by hand'),
   'dragging over': el => put(el.closest('[data-el="area"]'), 'data-over', ''),
-  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (part === 'form-steps') { put(el.closest('[data-part="form-steps"]'), 'data-controlled', ''); el.disabled = true; } else if (['menu', 'toolbar', 'act-on-many', 'date-range', 'upload', 'tree', 'two-panes'].includes(part) || PICKS) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { if (part === 'form-steps') { put(el.closest('[data-part="form-steps"]'), 'data-controlled', ''); el.disabled = true; } else if (['menu', 'toolbar', 'act-on-many', 'date-range', 'upload', 'tree', 'two-panes', 'own-columns'].includes(part) || PICKS) put(el, 'aria-disabled', true); else el.disabled = true; }, 'level below open': el => put(el, 'aria-expanded', true), 'menu open': el => put(el, 'aria-expanded', true), repaired: el => put(el.parentElement, 'data-mended', ''), runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   'first day': el => days(el.value, '9999-12-31'), 'last day': el => days('0001-01-01', el.value), 'one day': el => days(el.value, el.value), 'in between': () => days('0001-01-01', '9999-12-31'), today: el => put(el, 'aria-current', 'date'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
@@ -210,10 +213,14 @@ const errorOf = el => el.closest('[data-part="field"], [data-part="combobox"], [
 // of the two values one is open and one is not, and each stays so when the focus goes
 if (part === 'edit-in-place') root.addEventListener('partchange', e => { if ('open' in e.detail) e.preventDefault(); });
 const LISTS = ['drawer', 'reader'].includes(part), FORM = ['text-field', 'typed-fields', 'fixed-fields'].includes(part), was = new Map(); // in the group "Form" a field is shown in its state, and goes back to it
+/** A cell calls the focus back when the browser takes it, and not when a person goes on: so the focus goes on first. */
+const letGo = () => { cell.querySelector('[data-el="table"]').focus(); root.activeElement.blur(); };
 const clear = el => {
+  if (part === 'cells-to-edit') letGo();
   if (root.activeElement) root.activeElement.blur();
   if (part === 'tree') { const line = el.closest('[data-el="line"]'); for (const name of ['aria-disabled', 'aria-busy']) put(line, name, null); for (const o of all('[aria-selected]')) put(o, 'aria-selected', false); if (has(line, 'aria-expanded')) put(line, 'aria-expanded', BRANCHES.has(line)); sync(cell.querySelector('[data-part="tree"]')); return; }
   if (part === 'open-rows' && el.matches('tbody [data-tick] button')) { el.disabled = false; put(el, 'aria-expanded', OPENED.has(el)); return; }
+  if (part === 'own-columns') { put(el, 'aria-disabled', null); put(el.closest('[data-part="own-columns"]'), 'data-controlled', null); if (el.dataset.el === 'open') put(el, 'aria-expanded', false); }
   if (part === 'two-panes') { put(el, 'aria-disabled', null); sync(cell.querySelector('[data-part="two-panes"]')); return; }
   if (FORM) { el.value = el.defaultValue; for (const [name, value] of was.get(el) ?? []) put(el, name, value); return; }
   if ('disabled' in el) el.disabled = false;
@@ -263,15 +270,16 @@ const inSight = el => { const r = el.getBoundingClientRect(); return [[r.left + 
 /** The controls and rows that are drawn in different ways: one of each kind, with the states that it takes. */
 function find() {
   const kinds = new Map();
-  for (const el of over().querySelectorAll('[data-el], button:not([data-el]), [data-tick] input')) {
-    const own = TAKES[part]?.[el.dataset.el ?? (el.matches('[data-tick] input') ? el.closest('thead') ? 'lead' : 'tick' : el.matches('th button') ? 'head' : el.matches('td[data-act] button') ? 'act' : el.matches('tbody [data-tick] button') ? 'turn' : el.matches('thead [data-tick] button') ? 'every' : el.matches('[data-again]') ? 'again' : PLAIN_BUTTON)], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
+  for (const el of over().querySelectorAll('[data-el], button:not([data-el]), [data-tick] input, [data-line] input, [data-bar], [data-part="cells-to-edit"] tbody td:not([aria-readonly], :has(> [data-field])), td [data-field] > *')) {
+    const own = TAKES[part]?.[el.dataset.el ?? (el.matches('[data-bar]') ? 'bar' : el.matches('td [data-field] > *') ? 'entry' : el.matches('td:not([data-tick], [data-act])') ? 'cell' : el.matches('[data-line] input') ? 'shown' : el.matches('[data-line] button') ? 'sign' : el.matches('[data-tick] input') ? el.closest('thead') ? 'lead' : 'tick' : el.matches('th button') ? 'head' : el.matches('td[data-act] button') ? 'act' : el.matches('tbody [data-tick] button') ? 'turn' : el.matches('thead [data-tick] button') ? 'every' : el.matches('[data-again]') ? 'again' : PLAIN_BUTTON)], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length || LISTS && !seen(el)) continue; // a closed drawer and a closed list have a place, and nobody sees them
     if (MANY && el.dataset.el === 'said') { if (!el.closest('[data-bare][data-part="act-on-many"]')) continue; put(el, 'tabindex', -1); } // the words take the focus with none ticked
     if (part === 'large-number' && !el.matches('a')) continue; // one that is no link takes no press
     if (part === 'history' && el.dataset.el === 'event') put(el, 'tabindex', -1); // the first one that came takes the focus
     if (part === 'date-range' && el.matches('[data-el="day"][hidden]')) continue; // the place of a day of another month: nobody sees it
-    if (['work-table', 'pick-rows', 'open-rows'].includes(part) && el.closest('table') && (el.closest('[data-bare]') || !inSight(el))) continue; // with no rows the heads are as with rows; it is under the buttons that stay, or out of the box: in a wide place it is looked at
+    if (['work-table', 'pick-rows', 'open-rows', 'own-columns', 'cells-to-edit'].includes(part) && el.closest('table') && (el.closest('[data-bare]') || !inSight(el))) continue; // with no rows the heads are as with rows; it is under the buttons that stay, or out of the box: in a wide place it is looked at
+    if (part === 'own-columns' && el.disabled) continue; // the names stay, and the library keeps it so: another line shows it
     if (LISTS && !el.closest('[data-part="contents"], [data-part="drawer"]')) states = states.filter(s => s !== 'current');
     if (part === 'open-rows' && OPENED.has(el)) states = states.filter(s => s !== 'open');
     if (part === 'tree') { const open = el.closest('[data-el="line"]').getAttribute('aria-expanded'); if (el.dataset.el === 'turn' && !open) continue; if (open !== 'false') states = states.filter(s => !['open', 'holds the chosen', 'on its way'].includes(s)); }
@@ -279,7 +287,7 @@ function find() {
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || ['button', 'toolbar', 'table-bar'].includes(part)) states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
-    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
+    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', part === 'own-columns' ? el.localName + (el.matches('[data-line] button') ? el.value : '') : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
     if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
   }
@@ -287,9 +295,11 @@ function find() {
   if (FORM) for (const { el } of targets) was.set(el, ['disabled', 'readonly', 'aria-invalid', 'placeholder'].map(name => [name, el.getAttribute(name)]));
   return targets.map(({ el, states }, id) => ({ id, states, name: nameOf(el), disabled: !!el.disabled, ...about(el) }));
 }
+/** The box that a look draws in the place of a tick, when the place is larger than the box: its edge is the one that a person must see. */
+const drawnBox = el => { const s = getComputedStyle(el, '::before'), r = box(el), [x, y, w, h] = ['left', 'top', 'width', 'height'].map(n => parseFloat(s[n])); return s.content !== 'none' && [x, y, w, h].every(Number.isFinite) && w < r.w ? { x: r.x + x, y: r.y + y, w, h } : null; };
 const about = el => {
   const text = words(el).filter(w => !el.matches('input') || w.el === el);
-  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate)), entry: el.matches('input:not([type="range"]), textarea, select') };
+  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate)), entry: el.matches('input:not([type="range"]), textarea, select'), edge: part === 'own-columns' && el.matches(TICK) ? drawnBox(el) : null };
 };
 
 /** What the browser moves now, but for what only fades or takes a colour. */
@@ -348,6 +358,7 @@ function fits(limit, where) {
   for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
     const a = list[i], b = list[j];
     if (a.el === b.el && a.text === b.text) continue;
+    if (part === 'cells-to-edit' && !a.el.closest('[data-el="error"]') !== !b.el.closest('[data-el="error"]')) continue; // what is wrong hangs over the page
     const lap = (p, s) => Math.min(a.ink[p] + a.ink[s], b.ink[p] + b.ink[s]) - Math.max(a.ink[p], b.ink[p]);
     if (lap('x', 'w') > EDGE && lap('y', 'h') > EDGE) bad(a.el, `"${a.text}" and "${b.text}" lie on each other`);
   }
@@ -459,7 +470,7 @@ function order(names, way, flat) {
 }
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
-const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question'], FITS = ['toolbar', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows'].includes(part) || FOLDS, openerOf = top => PICKS ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
+const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question', 'own-columns'], FITS = ['toolbar', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit'].includes(part) || FOLDS, openerOf = top => PICKS ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
 /** Two frames: a box that hangs has its place again, and a row has put away what does not fit. */
 const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
 /** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
@@ -528,7 +539,7 @@ async function longer(on) {
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
 const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
 
-const layerOf = () => cell.querySelector({ sheet: 'dialog', dialog: 'dialog[open]', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]', combobox: '[data-el="box"]', multiselect: '[data-el="box"]', 'top-bar': '[data-el="fold"]', breadcrumbs: '[data-el="fold"]', 'page-head': '[data-el="fold"]', 'form-steps': '[data-el="fold"]', 'side-nav': '[data-el="body"]', 'many-tabs': '[data-part="menu"]', 'help-button': '[data-el="box"]', 'date-range': '[data-el="box"]', 'split-button': '[data-part="menu"]' }[part] ?? `[data-part="${part}"]`);
+const layerOf = () => cell.querySelector({ sheet: 'dialog', dialog: 'dialog[open]', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]', combobox: '[data-el="box"]', multiselect: '[data-el="box"]', 'top-bar': '[data-el="fold"]', breadcrumbs: '[data-el="fold"]', 'page-head': '[data-el="fold"]', 'form-steps': '[data-el="fold"]', 'side-nav': '[data-el="body"]', 'many-tabs': '[data-part="menu"]', 'help-button': '[data-el="box"]', 'date-range': '[data-el="box"]', 'own-columns': '[data-el="box"]', 'split-button': '[data-part="menu"]' }[part] ?? `[data-part="${part}"]`);
 const check = window.check = {
   signs: () => ['sun', 'moon'].map(n => { const el = cell.querySelector(`[data-el="${n}"]`); return !!el.getClientRects().length && seen(el); }), more: sides => { const el = cell.querySelector('[data-el="wide"]'); put(el, 'data-more', sides); },
   order, drawings, touches,
@@ -558,6 +569,8 @@ const check = window.check = {
     // its list closes when the focus goes, and a picture wants no mark of the focus: the library does not hear of it here
     if (PICKS) cell.addEventListener('focusout', e => e.stopPropagation());
     if (part === 'side-nav') await check.rail();
+    // with the focus on a line the library brings its tick in line with the table, and that would count as the mark of the focus
+    if (part === 'own-columns') cell.addEventListener('focusin', e => e.stopPropagation());
     if (part === 'tooltip') library.tooltip.show(layerOf(), all('[data-el="opener"]')[0]); else all('[data-opens], [data-el="open"]:not([data-away]), [data-toasts], [data-drawer], [data-el="menu"] > summary, [popovertarget]:not([popover] *)')[0].click();
     root.activeElement?.blur();
     // the box gets its place before the next picture
@@ -585,6 +598,22 @@ const check = window.check = {
   tableIs: async (state, bare) => { const el = cell.querySelector('[data-part="work-table"]'), rows = el.querySelector('tbody'), is = { 'on its way': 'work', failed: 'failed' }[state]; root.activeElement?.blur(); if (bare) rows.replaceChildren(); el.querySelector('[data-el="waiting"]').dataset.after = 0; put(el, 'data-is', is ?? null); put(el.querySelector('[data-el="whole"]'), 'aria-pressed', state === 'whole words'); await settled(); if (state === 'nothing here') put(el.querySelector('[data-el="none"]'), 'tabindex', -1); return { work: el.querySelector('[data-el="start"]'), failed: el.querySelector('[data-el="failed"]'), none: el.querySelector('[data-el="title"]') }[is ?? (state === 'nothing here' ? 'none' : '')]?.textContent.trim(); },
   /** The second row, open, and what is below it in a state. Gives back the words that must say it. */
   lateRow: async state => { const turn = all('[data-part="open-rows"] tbody [data-tick] button')[1], more = turn.closest('tr').nextElementSibling; put(turn, 'aria-expanded', true); if (!more.querySelector('[data-again]')) more.querySelector('[data-body]').insertAdjacentHTML('beforebegin', '<div data-part="waiting" data-el="waiting" data-after="0"><span data-el="sign" aria-hidden="true" hidden></span><p data-el="said" role="status"><span data-el="start" hidden>The order is on its way</span><span data-el="done" hidden>The order is there</span><span data-el="failed" hidden>The order did not come</span></p></div><button type="button" data-again hidden>Load it again</button>'); more.dataset.is = { 'on its way': 'work', failed: 'failed' }[state]; sync(cell.querySelector('[data-part="open-rows"]')); await new Promise(done => setTimeout(done, 150)); await settled(); return more.querySelector(`[data-el="${state === 'failed' ? 'failed' : 'start'}"]`).textContent.trim(); },
+  /** The price of the second row, open or after a save. Gives back the words that must say it, and the cell. */
+  cellIs: async state => {
+    const el = cell.querySelector('[data-part="cells-to-edit"]'), at = all('tbody tr')[1].cells[2];
+    if (['saving', 'failed', 'saved'].includes(state)) el.addEventListener('partchange', e => { if ('value' in e.detail) e.detail.until = state === 'saving' ? new Promise(() => {}) : Promise.resolve(state === 'saved'); });
+    // a field that is left is saved: the library does not hear of it here, so it stays open for its picture
+    cell.addEventListener('focusout', e => { if (e.target.closest('[data-field]')) e.stopPropagation(); });
+    at.click(); const input = at.querySelector('input');
+    if (state !== 'editing') { value(input, state === 'not valid' ? 'cheap' : '7.20'); input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }
+    letGo();
+    await new Promise(done => setTimeout(done, state === 'saving' ? 450 : 50)); await settled();
+    return { words: { 'not valid': () => input.dataset.wrong, saving: () => el.querySelector('[data-el="start"]').textContent, saved: () => el.querySelector('[data-el="done"]').textContent, failed: () => el.querySelector('[data-el="failed"]').textContent }[state]?.().trim(), box: box(at) };
+  },
+  /** The same with a mark taken away: the part is as an app draws it now, so the library does not bring it back. */
+  unmarked: name => { put(cell.querySelector('[data-part="cells-to-edit"]'), 'data-controlled', ''); for (const el of all(`[${name}]`)) put(el, name, null); },
+  /** Is the ground of the field, or of what holds it, one that one sees through? */
+  showsThrough: () => { const field = cell.querySelector('td [data-field]'); return [field, field.firstElementChild].every(el => /^(?:transparent|rgba\(.*, 0(?:\.\d+)?\))$/.test(getComputedStyle(el).backgroundColor)); },
   /** The small question while the app does it, and after a bad end; "": as it opens. Its line comes after 0.4 s. */
   outcome: async state => { const el = layerOf(); put(el, 'data-is', { 'on its way': 'work', failed: 'failed' }[state] ?? null); for (const b of all('[data-el="keep"], [data-el="act"]')) put(b, 'aria-disabled', state === 'on its way' ? true : null); await new Promise(done => setTimeout(done, 450)); await settled(); return state && el.querySelector(`[data-el="${state === 'failed' ? 'failed' : 'start'}"]`).textContent.trim(); },
   /** The states whose words break inside a word where a column gives them the least place: that is the width of their longest word. */
