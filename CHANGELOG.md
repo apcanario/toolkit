@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.31: button group, and time (no version)
-AR-18.31 · 2026-12-28 · 12:26 to 13:44 UTC · 1 h 18 min
+AR-18.31 · 2026-12-28 · 12:26 to 13:59 UTC · 1 h 33 min
 - **`button-group`:** two or three buttons that answer one question. While one is busy the others wait, and no press comes through, so nobody approves and declines the same order. All have one width. With no room in one line all of them stand under each other, the main one on top.
 - **`time-field`:** a native time input, and a box beside it with the times that the app offers, four in a line. One press takes a time. A taken one is struck out, and what min, max or step do not allow is off by itself. Any other right time can be typed.
 - **The front check** knows both. It reads the words of a native time input as it reads those of a date input. No limit changed.

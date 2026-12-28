@@ -6,6 +6,7 @@
 - Backlog: `date-range` and `time-field` side by side, for a day and its time. The app writes the times again when the day changes; no part does it for both.
 - Backlog: the busy button of `small-question`, `dialog` and `page-head` stands beside others that do not wait. `button-group` could stand in their foot.
 - Backlog, a find: `date-range` takes the focus back to its day when the app changes something in it while the focus is nowhere (`ui/lib/date-range.js`, the end of `sync`). `time-field` does it only when the time with the focus went. Not changed here.
+- Backlog, a find: `docs/plans/ds-2/build.py` stops with an error since parts came that not each look draws: it asks for the markup of each part in esc. It is so on `main` too, and no test runs it.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
