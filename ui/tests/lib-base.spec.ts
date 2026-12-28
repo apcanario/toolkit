@@ -79,6 +79,26 @@ test('a small question on its way can be read, also with a loud act', async ({ p
   }
 });
 
+// a theme can give a box that opens a ground of its own, and names go down to all that stands in it
+test('what stands in a box that opens can be read: each kind of button, a field with its help, tools and a menu, on, off and on its way', async ({ page }) => {
+  const b = (more: string, words: string) => `<button type="button" data-part="button" ${more}>${words}</button>`, all = ['', 'data-kind="main"', 'data-kind="danger"', 'data-kind="quiet"', 'aria-pressed="true"', 'aria-busy="true"'].map((k, i) => b(k, `Word ${i}`)).join('');
+  const body = `<main><div data-part="popover" popover="manual"><h3 data-el="heading">Name</h3><p data-el="text">Text</p>${all}<div data-part="field"><label data-el="label">Label</label><input data-el="input" value="Value"><div data-part="help-button"><button type="button" data-el="opener">?</button></div></div>
+    <div data-part="toolbar">${b('data-el="tool"', 'Tool')}${b('data-el="tool" aria-pressed="true"', 'On')}</div><div data-part="menu" popover="manual"><button type="button" data-el="item">Item</button><button type="button" data-el="item" aria-checked="true">Item on</button></div></div>
+    <div data-part="small-question" popover="manual"><p data-el="ask">Ask</p><p data-el="text">Text</p><div data-el="foot">${b('aria-disabled="true"', 'Keep')}${b('aria-disabled="true" data-kind="danger"', 'Act')}${b('aria-disabled="true" data-kind="main"', 'Loud')}</div></div></main>`;
+  for (const theme of THEMES) for (const mode of ['light', 'dark']) {
+    await app(page, theme, { body, mode }); await page.evaluate(() => { for (const e of document.querySelectorAll<HTMLElement>('[popover]')) e.showPopover(); }); await page.waitForTimeout(400);
+    const weak = await page.evaluate(() => {
+      const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
+      const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      return [...document.querySelectorAll<HTMLElement>('main :is(button, h3, p, label, input)')].flatMap(e => {
+        const under: string[] = []; for (let n: HTMLElement | null = e; n; n = n.parentElement) { const s = getComputedStyle(n); if (s.backgroundImage !== 'none') return []; under.unshift(s.backgroundColor); if (n.matches('[popover]')) break; } // a gradient is not measured here: the front check does it in the pixels
+        const s = getComputedStyle(e), [x, y] = [light(lay(under)), light(lay([...under, s.color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); return ratio < 4.5 ? [`${e.textContent || 'the value'}: ${ratio.toFixed(2)}`] : []; });
+    });
+    expect(weak, `${theme} ${mode}`).toEqual([]); await page.unrouteAll();
+  }
+});
+
 test('a page that is dark, with a dense box in it: the names follow the box', async ({ page }) => {
   await app(page, 'rcl', { mode: 'dark', body: '<main id="tag"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul><div data-size="dense"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div><div data-mode="light"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div></main>' });
   const got = await page.locator('[data-part="tag"]').evaluateAll(all => all.map(e => [getComputedStyle(e).color, getComputedStyle(e).minHeight]));

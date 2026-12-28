@@ -15,3 +15,4 @@
 [data-part="menu"] > [data-el="item"][aria-disabled="true"] { color: var(--a-faint-over); cursor: default; }
 [data-part="menu"] > [data-el="item"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-part="menu"] > [data-el="line"] { height: 1px; margin: calc(4 * var(--a-unit)) 0; border: 0; background: var(--a-line); }
+@media (forced-colors: active) { [data-part="menu"] > [data-el="item"][aria-checked="true"]::before, [data-part="menu"] > [data-el="item"][popovertarget]::after { forced-color-adjust: none; background: ButtonText; } }
