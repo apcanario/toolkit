@@ -11,7 +11,7 @@ const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filt
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const made = new Map<string, string>();
 const taken = (theme: string, parts = PARTS) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
-test.afterAll(() => { for (const to of made.values()) rmSync(to, { recursive: true }); });
+test.afterAll(() => { for (const to of made.values()) rmSync(to, { recursive: true }); made.clear(); }); // a worker can come back to this file after it
 const markup = (to: string, part: string) => readFileSync(join(to, 'look/markup', `${part}.html`), 'utf8');
 
 /** The page of an app. `look` stands in one place of it, in the address of the style sheet. */

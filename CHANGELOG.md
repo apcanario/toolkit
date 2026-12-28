@@ -11,7 +11,7 @@ AR-21.2 · 2026-12-28 · 16:20 to 17:13 UTC · 53 min (in it the wait for the ch
 - **A page keeps its own names:** the tokens of a look are `--theme-...` there, so a `--bg` of the page is not the one of the look.
 - **The board needs no `take.py`:** `ui/gallery/board_base.py` has the same code, and a test holds the two equal.
 - **The template** takes the base too: a new product with one of the four looks has these eight.
-- **The front check** reads `theme.css`, and looks at the dense size of what the base draws in each theme. No limit changed.
+- **The front check** reads `theme.css`, and looks at the dense size of what the base draws in each theme. No limit changed. The 27 faults that a test plants in these eight stand in `theme.css` now, with the same results.
 
 ## 2026-12-28 — AR-21: the plan of the base (no version)
 AR-21 · 2026-12-28 · 16:09 to 16:19 UTC · 10 min
