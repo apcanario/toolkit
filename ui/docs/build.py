@@ -680,18 +680,23 @@ def bare(js: str) -> str:
     return re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
 
 
+def no_desk(lib: Library) -> str:
+    """The layouts that the board joins, without those of the parts of a desktop app: no page shows one live yet, so none carries them."""
+    board, small, css = lib.board, lib.kit.small, lib.board.lib
+    for name in ("hang", *(n for n, f in board.form.items() if f["desk"])):
+        if (sheet := lib.lib / f"{name}.css").is_file():
+            css = css.replace(small(sheet.read_text("utf-8")), "")
+    if board.form and css == board.lib:
+        raise SystemExit("ui/docs/build.py: the layouts of the parts of a desktop app are not where they were: see board.lib in ui/gallery/board_build.py")
+    return css
+
+
 def scripts(lib: Library, out: Path) -> None:
     """js/page.js: the library's own parts for the frame. js/part.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
     (out / "js").mkdir()
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
-    # no page shows a part of a desktop app live yet, so none carries their layout: only what the board joined for them goes out
-    whole = data["lib"]
-    for name in ("hang", *(n for n, f in board.form.items() if f["desk"])):
-        if (sheet := lib.lib / f"{name}.css").is_file():
-            data["lib"] = data["lib"].replace(small(sheet.read_text("utf-8")), "")
-    if board.form and data["lib"] == whole:
-        raise SystemExit("ui/docs/build.py: the layouts of the parts of a desktop app are not where they were: see board.lib in ui/gallery/board_build.py")
+    data["lib"] = no_desk(lib)
     hook = (HERE / "live.js").read_text("utf-8")
     alone = json.dumps({k: v for k, v in data.items() if k != "played"}, ensure_ascii=False, separators=(",", ":"))
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
@@ -715,7 +720,7 @@ def looks(lib: Library, out: Path) -> None:
     kit.write_files(board, out / "looks")
     for sheet in (out / "looks").glob("*/look.css"):      # no page shows the plain set of a form live, and it is a quarter of the CSS of a look
         sheet.write_text(sheet.read_text("utf-8").split(kit.FORM_FROM)[0].rstrip() + "\n", "utf-8")
-    (out / "looks" / "stage.css").write_text(f"{board.lib}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
+    (out / "looks" / "stage.css").write_text(f"{no_desk(lib)}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
     for name in ("grid.css", "board.js", "parts.js", "files.js"):
         (out / "looks" / name).unlink()
     dump = lambda file, value: file.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), "utf-8")
