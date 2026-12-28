@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AM-1: the site of armory has a home and one menu (no version)
-AM-1 · 2026-12-28 · 08:16 to @@ UTC · @@
+AM-1 · 2026-12-28 · 08:16 to 09:11 UTC · 55 min
 - **A home** in place of the gallery: what armory is, that it is free and that it grows, three keys, the handpan to touch in each theme, and the line that a person gives to an AI, with its copy key. The name leads there from each page.
 - **One menu:** Get started, Components, Themes, Build with AI, Changelog, Search and GitHub, with sections that open and close. It is `side-nav` in a `top-bar`, the library's own. At the side from 1000 px (on "Make your kit" from 1280), behind the key at the top on a phone; the bar at the bottom is gone. The section of the page is open, the page is marked, and its headings stand under it. It works with no script too.
 - **"Component" and "theme"** for a reader, on each page, in its twin and in `llms.txt`. In the code a part stays a part. `ui/docs/words.py` knows the difference; `ui/docs/check.py` is red for the old words. The guides are written with the new ones.

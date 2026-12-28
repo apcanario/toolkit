@@ -40,7 +40,7 @@ const accent = (page: Page, mode: string) => page.evaluate(m => { const cell = d
 for (const width of [360, 1280]) test(`each control is 44 px or more, at ${width} px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await go(page);
-  for (const name of ['Look', 'Colour', 'Shape', 'Effects']) { await tab(page, name); expect(await small(page), name).toEqual([]); }
+  for (const name of ['Theme', 'Colour', 'Shape', 'Effects']) { await tab(page, name); expect(await small(page), name).toEqual([]); }
   // what an effect opens too
   await page.getByRole('radio', { name: 'Raised' }).click();
   await page.getByRole('radio', { name: 'Yes' }).click();
