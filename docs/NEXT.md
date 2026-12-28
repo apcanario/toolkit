@@ -8,6 +8,7 @@
 - Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
 - Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
 - Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves.
+- Backlog, a find: the test "desk: the ticks and the line for many, for a finger, and dense" (`ui/tests/front-check.spec.ts`) stands at the edge of its 30 seconds. It took 26.4 and 28.0 s in green runs on GitHub, and once more than 30 (run 52319824767, job 161811418829); then the log says that the browser was closed. Its two parts take 23 s by hand, with this row and without it. To test each part by itself would halve it.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
