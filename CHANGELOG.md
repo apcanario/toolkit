@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.16: choice in a form, and tags in a field (no version)
-AR-18.16 · 2026-12-28 · 02:40 to 04:23 UTC · 1 h 43 min
+AR-18.16 · 2026-12-28 · 02:40 to 04:33 UTC · 1 h 53 min
 - **`choice`:** what is chosen goes out with a form, when the part has a hidden textarea with a name (`data-el="value"`). One of many is one entry, some of many are one entry each, and none is no entry: as with native radios and checkboxes, which the test holds beside it. A reset brings the first state back, and a fieldset that is off takes it out. With no textarea nothing changes. It has no new drawing, so it holds in all looks.
 - **`tag-field`:** round the input of a `multiselect`, with a tag for each answer that is picked. Backspace in the empty input takes the last one away, the arrows walk over the tags, and all of them are one stop of the Tab key. After one is gone the focus is on the next one, and a screen reader hears which one it was.
 - **The list of a field with tags** is as wide as the whole field, and goes along when the tags take one more line.
