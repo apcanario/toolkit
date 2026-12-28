@@ -13,3 +13,5 @@
 /* what lies over the page is the glass of the app's sheet */
 [data-part="menu"], [data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="dialog"], [data-part="side-panel"], [data-part="several-notes"] > [data-el="box"] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 [data-part="several-notes"] :is([data-el="action"], [data-el="rest"]) { font-weight: var(--control-weight); }
+/* three words beside each other also in a narrow box: with 15 px the row is a little too wide for 312 px, and the script puts them under each other after the page is there */
+[data-part="button-group"] { --a-size-control: 14px; }
