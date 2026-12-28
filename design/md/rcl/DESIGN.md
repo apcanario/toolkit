@@ -273,6 +273,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
+- **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -299,6 +300,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **progress**: How far a longer job is, and what became of it.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
+- **range-slider**: A least and a most on one line, each with a thumb of its own.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
 - **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
 - **right-click**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.

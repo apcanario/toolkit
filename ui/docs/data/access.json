@@ -511,6 +511,57 @@
    }
   },
   {
+   "part": "date-range",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-date-range.spec.ts",
+     "test": [
+      "one stop for the days: Tab goes from the days out of the box, which closes; the opener says if it is open",
+      "all by key: open, go to the first day, take it, go to the last one, take it; the box closes and the form has both",
+      "in a field Space, F4 and Alt with the arrow open this calendar",
+      "the keys of the days: a day, a week, the ends of the week, a month, a year",
+      "Escape closes it, also after the first of two days: nothing has changed, and it begins anew"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-date-range.spec.ts",
+     "test": "axe finds nothing: closed, open, between the two days, wrong and off",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "dialog",
    "kind": "part",
    "cells": {
@@ -1628,6 +1679,51 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "range-slider",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-range-slider.spec.ts",
+     "test": "by key: two stops, a thumb goes up to the other one and no further, and the app never hears that they crossed"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-range-slider.spec.ts",
+     "test": "axe finds nothing: at rest, on one place and off",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",

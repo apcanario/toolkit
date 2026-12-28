@@ -9,6 +9,7 @@
     { "say": "it is written with digits and is no number: a phone, a card, a post code, a year of birth", "instead": "field", "why": "one more is no answer there, and a number loses the zero at its start" },
     { "say": "a price or a weight has its unit in the line, or is typed with a comma", "instead": "field-extras", "why": "that is an input of text: it takes 12,50 and 12.50 in each browser, and shows the unit" },
     { "say": "about the right amount is enough, and one sees or hears it change", "instead": "slider", "why": "a finger finds the place faster than some presses" },
+    { "say": "a least and a most, and about right is enough", "instead": "range-slider", "why": "one sees the whole span, and two drags set it" },
     { "say": "a number in an instrument, that one drags", "instead": "dial:number", "why": "it is changed while something sounds or moves, and sends nothing with a form" },
     { "say": "there are five answers or less", "instead": "choice", "why": "all of them are in view, with one press for each" }
   ],

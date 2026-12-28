@@ -1,0 +1,100 @@
+{
+  "part": "date-range",
+  "group": "inputs",
+  "source": "The line \"From date to date\" of docs/plans/ar-17/README.md, and the date picker dialog of WAI-ARIA. No app has it yet",
+  "elements": {
+    "date-range": "any element round all of it; it is the part, and it is heard as a group",
+    "name": "optional when the part has aria-label: what the days are for",
+    "from": "the part `field` with a native input type=\"date\": its label, its hint and its error, with all of its contract",
+    "to": "the same for the last day. Its error stands for a last day that is before the first one too, so its words say both",
+    "input": "in each of the two. min, max and required as in any date input: the calendar takes min of the first one and max of the last one",
+    "opener": "optional: a native button with type=\"button\" and a name. The library ties it to the box. With no opener the two fields are typed, and the last day is still looked at",
+    "box": "a native popover (the attribute popover) in the part, with aria-label",
+    "before": "in the box: a native button with a name, for the month before",
+    "month": "in the box: the library writes the month and the year in it. aria-live=\"polite\" makes a change heard",
+    "after": "in the box: a native button with a name, for the next month",
+    "days": "in the box: a table with a name. Its attributes have the words, see `takes`",
+    "weekday": "7 th in the head of the table, in the order of the week of the app: the first one is the first day of the week. data-day: 1 is Monday, 7 is Sunday. The short word stands in it, the whole one in abbr",
+    "day": "6 rows of 7 cells, each a td with an empty native button in it",
+    "said": "optional: round the two lines below; it is heard as they change",
+    "pick-from": "in it: what to do first, \"Pick the first day\"",
+    "pick-to": "in it: what to do next, \"Pick the last day\", with hidden"
+  },
+  "takes": {
+    "data-months": "on days: the 12 names, from January on, with a comma between them",
+    "data-title": "on days: the words over a month. \"{month} {year}\" when it is missing",
+    "data-name": "on days: how a day is read aloud. \"{weekday} {day} {month} {year}\" when it is missing",
+    "data-from, data-to, data-both, data-today": "on days: what is read for the first day, the last one, one day that is both, and today, as \"{date}, first day\"",
+    "data-from=\"end\"": "on the box, with data-side: as in `popover`"
+  },
+  "layout": "date-range.css: the two fields share a line, and the button stands at its end. hang.css: the place of the box. A month always has the height of six weeks",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of each control",
+    "pressed": ":active, of a button",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "empty": "an input with no value",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled, or read only; the opener has aria-disabled",
+    "first day": "day[data-is=\"from\"]",
+    "last day": "day[data-is=\"to\"]",
+    "one day": "day[data-is=\"both\"]",
+    "in between": "day[data-is=\"in\"]: also while the last day is still looked for",
+    "today": "day[aria-current=\"date\"]",
+    "off": "day[aria-disabled=\"true\"], out of min and max; before and after when there is no such month",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "from, to": "as one reads",
+    "before, after": "as one reads"
+  },
+  "events": {
+    "partchange": "{from, to}, two days as \"2026-12-28\", before the calendar writes them. preventDefault() leaves the fields as they are. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the fields",
+    "input, change": "native, and the same two at each field that the calendar changed, when both have their value",
+    "sync(part)": "the app calls it after it writes a value, readOnly or the words in code"
+  },
+  "keys": {
+    "Tab": "native: the two fields, the opener; in the box the two buttons of the month and one stop in the days. When the focus leaves the box, it closes",
+    "Enter, Space": "on the opener: opens the calendar, with the focus on the first day, or on today. On a day: the first time it is the first day, the second time the last one, and the box closes",
+    "Space, F4, Alt+ArrowDown": "in a field: opens the calendar, where the browser would open its own",
+    "ArrowLeft, ArrowRight": "in the days: a day back or on",
+    "ArrowUp, ArrowDown": "in the days: a week back or on",
+    "Home, End": "in the days: the first or the last day of the week",
+    "PageUp, PageDown": "in the days: a month back or on. The same number, or the last day of a shorter month",
+    "Shift+PageUp, Shift+PageDown": "in the days: a year back or on",
+    "Escape": "closes the box, and the fields stay as they were, also after the first of two days. The focus goes back to the opener, or to the field when a key in it opened the box"
+  },
+  "rule": "a last day before the first one is not valid, and no form goes out with it. In the calendar the two days may be picked in any order: the earlier one is the first. From right to left the two side arrows change places. No key and no press goes out of min and max. Today is that of the clock of the person",
+  "sets": [
+    "value on the two inputs, after the second day was picked",
+    "setCustomValidity() on the last day, when it is before the first; an error that the app wrote there stays",
+    "the number, value, aria-label, aria-disabled, aria-current, tabindex, hidden and data-is on each day; aria-selected on its cell",
+    "autofocus on one day, while the box opens",
+    "the text of month",
+    "hidden on pick-from and pick-to",
+    "role group and aria-labelledby on the part, role grid and aria-multiselectable on days, role dialog and aria-describedby on the box, role status on said",
+    "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
+    "aria-disabled on before and after",
+    "what hang.js sets on the box: left, top, data-hangs"
+  ],
+  "controlled": "with data-controlled on the part the app writes the values, the roles, the names and aria-expanded, and ties the opener to the box. The library sends partchange, and draws the calendar",
+  "front_draws": [
+    "what `field` asks for, two times",
+    "a sign on the opener, on before and on after",
+    "the first and the last day in a way that differs from those between them, with no colour too",
+    "today in another way than a day that is picked",
+    "a day that is off, quieter than the others",
+    "a focus mark with 3:1 against the ground, also on a day that is picked",
+    "days of 44 by 44 px, 24 px or more when dense; on a window of 320 px they are as wide as there is room"
+  ],
+  "library_never": [
+    "makes a node, or a word: the names of months and days are those of the app",
+    "changes a day that a person typed",
+    "writes a first day with no last one",
+    "knows which days are free"
+  ]
+}

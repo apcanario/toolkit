@@ -51,6 +51,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types a number with a unit, or a password that one can look at | field-extras |
 | types how many, or goes one more or one less | number-field |
 | turns a setting on or off in a form, and saves it with the rest | switch-field |
+| gives a first and a last day | date-range |
+| gives a least and a most, as of a price | range-slider |
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
@@ -233,6 +235,11 @@ Ask the question. The first answer is the part at the left.
 | number-field, field | Is one more or one less a likely answer? | number-field: "Guests, 4" | field: a phone, a post code, a year of birth |
 | number-field, field-extras | Does a person press to get the number? | number-field: a minus and a plus | field-extras: typed, with its unit in the line |
 | number-field, slider | Does the exact number matter? | number-field | slider: about the right amount |
+| date-range, field | Are there two days, a first and a last? | date-range: one calendar for both | field: round one native date input |
+| range-slider, slider | Is there a least and a most? | range-slider: two thumbs that do not cross | slider: one amount |
+| range-slider, number-field | Is about right enough? | range-slider | number-field: two of them, for exact numbers |
+| range-slider, facets | Is it an amount, from this to that? | range-slider | facets: answers that are on or off |
+| range-slider, date-range | Are the two ends days? | date-range | range-slider: amounts |
 | switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
 | switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
