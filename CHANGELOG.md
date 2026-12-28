@@ -6,6 +6,17 @@ TK-31 · 2026-12-28 · 04:38 to 06:13 UTC · 1 h 35 min
 - **The cause is not known.** In one of the two it was not the opening of the sheet: the press never reached it.
 - **`ui/tests/stands-still.ts`:** when a test of `swap-layout.spec.ts` is red, the log says what stood still: the script of the page, its pictures, or the whole browser. It changes no result and no limit.
 
+## 2026-12-28 — AR-18.19: edit in place, and upload (no version)
+AR-18.19 · 2026-12-28 · 03:55 to 05:25 UTC · 53 min, and 37 min waited for the checks
+- **`edit-in-place`:** a value stands in the page as words, and a press makes a field of it, round the part `field`. Enter, the save button and leaving the field save. Escape gives the old value back, with the focus on it, and what is round it hears no Escape: a dialog stays open.
+- **A write that takes time or fails:** the listener gives its promise in `e.detail.until`, as with `edit-list`. The field stays open and read only until the app has the value. When the write fails, what was typed is still there, and a line says so.
+- **`upload`:** a native file input over the place where files are dropped, so by key, by voice and by finger it is the browser's own. Files that come later are added, a wrong type and a file that is too large do not get in, and each file has a row with the part `progress` in it. One that failed can be tried again in its place.
+- **The files go with the form,** without those that were refused or failed. An app that sends them itself calls `went()`, `arrived()` and `failed()`.
+- **A file that is dropped beside the place** is not opened by the browser, which would take the page away.
+- **`said.js`:** a row that gets another file is a new thing for a screen reader, so its first line comes a moment later and is heard.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/edit-files.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
 AR-18.18 · 2026-12-28 · 03:13 to 04:39 UTC · 47 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.

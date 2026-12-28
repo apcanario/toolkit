@@ -44,6 +44,6 @@
     "it does not know how long the rest takes",
     "no person has tested it with a screen reader"
   ],
-  "related": ["waiting", "work-steps", "alert", "state"],
+  "related": ["upload", "waiting", "work-steps", "alert", "state"],
   "status": { "state": "trial", "since": "d51db8a0", "reviewed": null }
 }

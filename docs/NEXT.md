@@ -10,6 +10,16 @@
 - Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question.
 - Not seen: the hang itself, a trace of it, WebKit, a real phone. The probe ran this one test alone, again and again; the two red ones came late in a job of 15 minutes, after some 500 other tests in the same browsers.
 
+**Edit in place, and upload (2026-12-28, step AR-18.19):** the parts `edit-in-place` and `upload`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.19. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-19.jpg` and `desktop-19.jpg`, and the merge.
+- **For the row "Cells to edit":** `edit-in-place` has the way in, Escape, the write that takes time and its bad end. Missing for a table: a layout with no label over the value, and the way from cell to cell. It was not tried in a cell.
+- Backlog: a small picture of a file that is a picture. The library makes no node, so the row needs an empty `img` in the markup.
+- Backlog: a file that failed and is picked again could take its old row.
+- Backlog: a folder that is dropped is refused; its files could be taken.
+- Backlog: a form that holds back while a file is on its way. The app does it today.
+- Backlog: a date or a select in `edit-in-place`. Each closes its own box with Escape, and that was not tried.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
 - **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.

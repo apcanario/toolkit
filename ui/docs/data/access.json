@@ -694,6 +694,57 @@
    }
   },
   {
+   "part": "edit-in-place",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-edit-in-place.spec.ts",
+     "test": [
+      "all by key: the words have a name, Enter opens the field with its words picked, Enter saves, and the focus is on the words",
+      "a textarea: Enter is a new line, Ctrl and Enter saves, and the caret begins at the end",
+      "Escape gives the old value back, also from a button of the field and also when what was typed is wrong",
+      "leaving saves, by key and by mouse, and a value that did not change is not sent"
+     ],
+     "say": "not pressed by a test: Meta+Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-edit-in-place.spec.ts",
+     "test": "axe finds nothing: at rest, open, wrong, on its way and failed",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "edit-list",
    "kind": "part",
    "cells": {
@@ -2844,6 +2895,51 @@
      "state": "partly",
      "by": "ui/tests/lib-top-bar.spec.ts",
      "test": "axe finds nothing: in the row, folded, and with each box open; it is the banner of the page",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "upload",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-upload.spec.ts",
+     "test": "all by key: pick files, one fails, try it again, take one away, and the focus goes on"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-upload.spec.ts",
+     "test": "axe finds nothing: empty, wrong, with files in each state",
      "say": "on the bare part, with no look"
     },
     "person": {

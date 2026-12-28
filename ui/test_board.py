@@ -122,11 +122,11 @@ class Board(unittest.TestCase):
         esc, rcl = self.board.looks["esc"], self.board.looks["rcl"]
         for look, off in ((esc, True), (rcl, False)):
             page = board_build.groups(self.board, look, "")
-            for n in ("menu", "popover", "tooltip", "toolbar", "form", "combobox", "tag", "multiselect", "top-bar", "side-nav", "breadcrumbs", "many-tabs", "pagination", "dialog", "side-panel", "progress", "waiting", "nothing-here", "work-table", "pick-rows", "act-on-many", "table-bar", "record-facts", "state", "help-button", "split-button", "right-click", "field-extras", "number-field", "switch-field", "tag-field", "date-range", "range-slider"):
+            for n in ("menu", "popover", "tooltip", "toolbar", "form", "combobox", "tag", "multiselect", "top-bar", "side-nav", "breadcrumbs", "many-tabs", "pagination", "dialog", "side-panel", "progress", "waiting", "nothing-here", "work-table", "pick-rows", "act-on-many", "table-bar", "record-facts", "state", "help-button", "split-button", "right-click", "field-extras", "number-field", "switch-field", "tag-field", "date-range", "range-slider", "edit-in-place", "upload"):
                 hidden = ' style="display:none"'
                 self.assertIn(f'<div data-item="{n}" data-board-plain><div data-board-undrawn{"" if off else hidden}><slot name="undrawn-{n}"></slot></div><div data-cell="{n}"{" data-board-waits" if off else ""}>', page)
                 self.assertIn(f'<p class="undrawn" slot="undrawn-{n}">Not drawn yet in this look.</p>', page)
-        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, breadcrumbs, combobox, date-range, dialog, field-extras, form, help-button, many-tabs, menu, multiselect, nothing-here, number-field, pagination, pick-rows, popover, progress, range-slider, record-facts, right-click, side-nav, side-panel, split-button, state, switch-field, table-bar, tag, tag-field, toolbar, tooltip, top-bar, waiting, work-table", board_build.under(self.board, esc))
+        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, breadcrumbs, combobox, date-range, dialog, edit-in-place, field-extras, form, help-button, many-tabs, menu, multiselect, nothing-here, number-field, pagination, pick-rows, popover, progress, range-slider, record-facts, right-click, side-nav, side-panel, split-button, state, switch-field, table-bar, tag, tag-field, toolbar, tooltip, top-bar, upload, waiting, work-table", board_build.under(self.board, esc))
         self.assertNotIn("Not drawn yet", board_build.under(self.board, rcl))
         self.assertNotIn('data-cell="menu"', board_build.form(self.board, rcl, ""), "a page with the old calls shows the old order")
 

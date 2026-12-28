@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,56 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.19: edit in place, and upload
+
+To press: `edit-files.html`, one file (`build-19.py`). One bill with four values and its files, and a net that is made up: "Gone" lets each value and each file fail. Beside it stands what the app heard. The address picks: `edit-files.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&net=gone&quick=1` (grey: with no colour; old: before this step; net: gone from the start; quick: no waiting, for a picture).
+
+| | |
+|---|---|
+| Before and after at 390 px, a value that is open, the same after Escape, one that was not saved, and four files picked by key with each its end, light and dark. `pictures-19.mjs` stops when Escape does not give the old value back, a file ends in another way, or something is cut | `phone-19.jpg` |
+| Before and after at 1440 px; at 1024 px a file over the place and a wrong amount, and from right to left with the colour taken out | `desktop-19.jpg` |
+
+## What was read, on 2026-12-28
+
+The W3C has no pattern for either of the two.
+
+| Page | What it decided |
+|---|---|
+| [Atlassian, inline edit](https://atlassian.design/components/inline-edit/usage) | "Use return to save and esc to cancel". The two buttons stand at the end of the field and are always seen. What is in the field is saved when a person leaves it. The words and the field have one size and one letter. Not for a form |
+| [Carbon, file uploader, accessibility](https://www.carbondesignsystem.com/building-blocks/core/components/file-uploader/accessibility) | The place is a button for the keyboard: Tab, then Enter or Space. The cross has the name of its file. Errors reach a screen reader |
+| [Carbon, file uploader, usage](https://carbondesignsystem.com/components/file-uploader/usage/) | After the window with the files the focus is where it was. The error stands in the row of its file |
+| [GOV.UK, file upload](https://design-system.service.gov.uk/components/file-upload/) | The words of the errors say what is so. A person who speaks to the page must be able to name the place: the words in it are a part of its name |
+
+React Spectrum could not be read: its host is not in the network settings of the session.
+
+## Decided
+
+- **To leave the field is to save it, also a long text.** Atlassian says for long texts: stay open. Here a wrong value and a write that fails stay open, and a right one is saved: nothing that was typed gets lost, and one rule holds for all.
+- **While it is written the field stays open.** Lost: the new value stands there at once, and goes back when the write fails. `edit-list` does that, for its fields are always open; here the words would close over what a person has to repair.
+- **Escape is heard before all else, on the window.** A box that hangs hears it on the document and would close, the field in it would lose the focus, and that would save.
+- **When the whole window loses the focus nothing is saved.** A person who looks something up in another window comes back to an open field.
+- **The file input lies over the whole place, unseen.** Lost: a button that opens a hidden one. The browser has the keys, the name, `required`, and with no script a drop too.
+- **The rows stand empty in the markup, as the days of a calendar do,** for the library makes no node. So the number of rows is the number of files. Lost: the app draws a row for each file, which is thirty lines in each app.
+- **In a row stands the part `progress`,** with its lines for the start, the end and the bad end. No step is said.
+- **The app gets an item and not a row.** A file can be taken away while it is on its way, and its row gets another file: what comes late for the first one then does nothing.
+- **A refused file has a row, and goes when the next files come.** Lost: one line for all of them, which cannot say which one is why.
+- **With one file the old one is asked about in the same question as the new one** (`replaces`). An app that says no has it back as it was. Lost: "remove" and then "add", for after a no to the second the first was gone.
+- **The input holds only what is kept.** So a form needs no code, and one with a file that failed does not send it.
+
+## Left out, with its reason
+
+- A picture of each file, the files of a folder, and a form that waits for the files: no case asks for them yet (`docs/NEXT.md`).
+- A date or a select that is edited in its place: each has its own Escape.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-edit-in-place lib-upload       # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-19.mjs                             # 103 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
