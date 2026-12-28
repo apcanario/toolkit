@@ -4,7 +4,7 @@
     python3 docs/plans/ar-18/build-21.py            writes
     python3 docs/plans/ar-18/build-21.py --check    exit 1 when the page is not what this script gives
 
-Under it stands what the app heard. The branch "2024" comes 0.9 seconds after it is opened. The address picks: tree-panes.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&way=down&at=45&shut=1&pick=quay (grey: the page with no colour; old: before this step, with what the library had: one disclosure in another, and two columns that nobody can move; way: the panes one over the other; at: where the bar stands; shut: the first pane is closed; pick: what is chosen). The pictures: node docs/plans/ar-18/pictures-21.mjs
+Under it stands what the app heard. The branch "2024" comes 0.9 seconds after it is opened. The address picks: tree-panes.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&way=down&at=45&shut=1&pick=quay&wait=9000 (grey: the page with no colour; old: before this step, with what the library had: one disclosure in another, and two columns that nobody can move; way: the panes one over the other; at: where the bar stands; shut: the first pane is closed; pick: what is chosen; wait: the milliseconds until 2024 comes). The pictures: node docs/plans/ar-18/pictures-21.mjs
 """
 import base64
 import re
@@ -96,7 +96,7 @@ root.addEventListener('partchange', e => {{
     const group = item.nextElementSibling;
     if (value !== 'y2024' || !open || group.children.length || item.ariaBusy === 'true') return;
     item.setAttribute('aria-busy', 'true');
-    setTimeout(() => {{ group.innerHTML = Object.entries(later).map(([value, name]) => `<li data-el="node"><div data-el="line" class="d-entry" data-value="${{value}}"><span data-el="turn" class="d-bend"></span><span data-el="name" class="d-its-name">${{name}}</span></div></li>`).join(''); item.removeAttribute('aria-busy'); }}, 900);
+    setTimeout(() => {{ group.innerHTML = Object.entries(later).map(([value, name]) => `<li data-el="node"><div data-el="line" class="d-entry" data-value="${{value}}"><span data-el="turn" class="d-bend"></span><span data-el="name" class="d-its-name">${{name}}</span></div></li>`).join(''); item.removeAttribute('aria-busy'); }}, Number(asked.get('wait') ?? 900));
   }} else if (e.target === panes && ends) heard(open ? `the bar at ${{Math.round(value)}}, by ${{by}}` : `the papers closed, by ${{by}}`);
 }});
 root.addEventListener('click', e => {{ const one = e.target.closest('.old-one'); if (one) {{ heard(`pressed: ${{one.value}}`); show(one.value, one.textContent); }} }});

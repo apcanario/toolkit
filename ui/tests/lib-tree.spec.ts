@@ -38,7 +38,7 @@ test('by letter: the next one in view that begins with it, round to the top; let
   await keys(page, ['m', 'mail']); await rest(page); await keys(page, ['m', 'mill']); await rest(page); await keys(page, ['b', 'bills']); await rest(page);
   await keys(page, ['m', 'mill'], ['a', 'mail']); await rest(page); await keys(page, ['e', 'elan']); await rest(page); await keys(page, ['z', 'elan']); await rest(page); await keys(page, ['Shift+M', 'mill']); await rest(page);
   await keys(page, ['o', 'old'], ['l', 'old'], ['d', 'old'], [' ', 'old'], ['o', 'old']); expect(await chosen(page), 'a space in a word chooses nothing').toBe(''); await rest(page);
-  await keys(page, ['m', 'mill'], ['m', 'mail'], ['m', 'mill']); await rest(page); await page.keyboard.press('Space'); expect(await chosen(page)).toBe('mill');
+  await keys(page, ['m', 'mill'], ['m', 'mail'], ['m', 'mill']); await rest(page); await keys(page, ['e', 'elan'], ['Space', 'elan']); expect(await chosen(page), 'no name goes on with a space: then it chooses').toBe('elan');
   expect((await told(page)).length, 'what is in a closed branch is not found, and nothing opens').toBe(1);
 });
 test('Enter and Space choose one, a press on the line too; a press on the arrow opens; the app hears each one time', async ({ page }) => {

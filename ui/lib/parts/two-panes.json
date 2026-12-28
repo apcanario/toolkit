@@ -16,7 +16,7 @@
     "data-text": "on the bar, optional: what a screen reader says of its place, with {value}: \"{value} percent\"",
     "data-shut": "on the bar, optional: what it says when the first pane is closed"
   },
-  "layout": "two-panes.css: the first pane, the bar with the width that the look gives it, and the rest for the second one. With no room for both least sizes they stand under each other and there is no bar; with no script too",
+  "layout": "two-panes.css: the first pane, the bar with the width that the look gives it, and the rest for the second one. With no room for both least sizes beside each other they stand under each other and there is no bar; with no script too. With data-way=\"down\" and too little height the part scrolls",
   "states": {
     "rest": "",
     "hover": "bar:hover",
@@ -27,11 +27,11 @@
     "under each other": "[data-under] on the part",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: a bar of 24 px or more"
   },
-  "events": { "partchange": "at the part, before it changes: {value, open, by, ends}. value: the place, in hundredths; when the pane closes, the place that it comes back to. open: is the first pane there? by: key, drag, press. ends: false while a drag goes on, true when it is over, and then the app keeps the place. preventDefault() leaves the bar where it is" },
+  "events": { "partchange": "at the part, before it changes: {value, open, by, ends}. value: the place, in hundredths; when the pane closes, the place that it comes back to. open: is the first pane there? by: key, drag, press. ends: false while a drag goes on, true when it is over, and then the app keeps the place. preventDefault() leaves the bar where it is. An app that draws the part again in its listener gives it an id, and writes value into aria-valuenow: the focus and a drag then go on" },
   "calls": {
     "place(part, value)": "moves the bar in code, and opens a closed pane. It sends no event",
     "fold(part, on)": "closes the first pane, or opens it at the size that it had. It sends no event",
-    "sync(part)": "of core.js, after the app wrote aria-valuenow, data-least or data-folded itself"
+    "sync(part)": "of core.js, after the app wrote aria-valuenow, aria-disabled, data-least or data-folded itself"
   },
   "keys": {
     "Tab": "one stop at the bar, between what is in the two panes",

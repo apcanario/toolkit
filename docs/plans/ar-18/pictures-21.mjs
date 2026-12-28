@@ -19,6 +19,7 @@ async function piece({ ask = '', wide, high, keys, waits, bar, held, down }, mod
   await page.waitForTimeout(200);
   const bad = await page.evaluate(() => [...document.getElementById('host').shadowRoot.querySelectorAll('.d-its-name, .what, .facts > *, .tells, summary, button')].filter(e => e.getClientRects().length && (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.textContent));
   must(!bad.length, `${name}: not whole: ${bad.join(', ')}`); must(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: the page goes to the side`);
+  if (waits) must(await page.locator('[data-value="y2024"] [data-el="waits"]').isVisible(), `${name}: 2024 is there already`);
   const png = await page.screenshot(); await page.close();
   return `<img src="data:image/png;base64,${png.toString('base64')}">`;
 }
@@ -32,7 +33,7 @@ async function sheet(name, wide, rows) {
 }
 const at = (wide, high, ask, more) => ({ wide, high, ask, ...more });
 await Promise.all([
-  sheet('phone-21', 800, [['Before: one disclosure in another, and each paper a button', at(390, 780, 'old=1')], ['After: one tree, and what is chosen has the ground and the point', at(390, 700, '')], ['By key: the letter R led to “Recipes”. The ring at “Ended” says that the chosen one is in it', at(390, 700, 'pick=quay', { keys: [['r', 'recipes']] })], ['2024 is open, and its papers are on their way', at(390, 700, '', { waits: true })], ['The paper stands under the tree: there is no room beside it, so there is no bar', at(390, 620, '', { down: 520 })]]),
+  sheet('phone-21', 800, [['Before: one disclosure in another, and each paper a button', at(390, 780, 'old=1')], ['After: one tree, and what is chosen has the ground and the point', at(390, 700, '')], ['By key: the letter R led to “Recipes”. The ring at “Ended” says that the chosen one is in it', at(390, 700, 'pick=quay', { keys: [['r', 'recipes']] })], ['2024 is open, and its papers are on their way', at(390, 700, 'wait=60000', { waits: true })], ['The paper stands under the tree: there is no room beside it, so there is no bar', at(390, 620, '', { down: 520 })]]),
   sheet('desktop-21', 1500, [['Before, at 1440 px: two columns that nobody can move', at(1440, 700, 'old=1'), true], ['After, at 1440 px: the bar went four steps by key', at(1440, 700, '', { bar: ['ArrowRight', 4, 38] }), true], ['At 1024 px, dense: the mouse holds the bar', at(1024, 680, 'size=dense', { held: 120 })], ['At 1024 px: the tree is closed, and the bar is the way back', at(1024, 720, 'shut=1')], ['At 1024 px: one over the other', at(1024, 720, 'way=down&at=60')], ['At 1024 px, from right to left, with the colour taken out', at(1024, 720, 'dir=rtl&grey=1&pick=quay')]]),
 ]);
 await browser.close();

@@ -33,7 +33,7 @@
     "ArrowLeft": "closes an open branch; on anything else, to the branch that it is in. From right to left it is ArrowRight",
     "Home, End": "the first one, the last one in view",
     "Enter, Space": "chooses the one with the focus",
-    "a letter": "the next one in view whose name begins with it; letters that come soon after each other are one word. An accent does not count"
+    "a letter": "the next one in view whose name begins with it; letters that come soon after each other are one word, with its spaces. An accent does not count"
   },
   "gestures": { "press": "on the arrow: opens or closes. On the rest of the line: chooses it" },
   "rule": "one thing at a time is chosen, and the arrows choose nothing: to go past a thing must not open it in the app. When a branch closes round the focus, the branch has the focus, and what was chosen stays chosen",

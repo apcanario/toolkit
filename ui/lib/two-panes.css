@@ -7,6 +7,7 @@
 [data-part="two-panes"] > [data-el="first"] { grid-area: 1 / 1; } [data-part="two-panes"] > [data-el="bar"] { grid-area: 1 / 2; } [data-part="two-panes"] > [data-el="second"] { grid-area: 1 / 3; }
 [data-part="two-panes"][data-way="down"] > [data-el="bar"] { grid-area: 2 / 1; } [data-part="two-panes"][data-way="down"] > [data-el="second"] { grid-area: 3 / 1; }
 :where([data-part="two-panes"]) > :where([data-el="first"], [data-el="second"]) { box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; }
+:where([data-part="two-panes"][data-way="down"]) { overflow: auto; } /* less height than the two least sizes: it scrolls */
 :where([data-part="two-panes"] > [data-el="bar"]) { cursor: col-resize; touch-action: none; -webkit-user-select: none; user-select: none; }
 :where([data-part="two-panes"][data-way="down"] > [data-el="bar"]) { cursor: row-resize; } :where([data-part="two-panes"] > [data-el="bar"][aria-disabled="true"]) { cursor: default; touch-action: auto; }
 [data-part="two-panes"]:has(> [data-held]) > :not([data-held]) { -webkit-user-select: none; user-select: none; }
