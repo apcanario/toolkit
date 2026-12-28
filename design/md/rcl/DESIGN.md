@@ -289,6 +289,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **error-page**: What stands in the place of a page that cannot be shown: what happened, and the way on.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
@@ -341,6 +342,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table-bar**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
+- **table-in-levels**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.

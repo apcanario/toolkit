@@ -1,0 +1,73 @@
+{
+  "part": "table-in-levels",
+  "group": "lists",
+  "source": "The line \"Rows in levels\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern treegrid. No app has it yet",
+  "elements": {
+    "table-in-levels": "any element; it is the part. With an id when the app draws it again in its listener",
+    "box": "round the table: it scrolls, and not the page",
+    "grid": "a native table with a caption, a thead and one tbody or more",
+    "row": "each tr of the tbody, in the order of the page: what is in a row comes right after it. aria-level says how deep it is, from \"1\". aria-expanded=\"true\" when it is open, \"false\" when it is closed and its rows come later. A value of its own in data-value",
+    "name": "the first cell of a row, a th scope=\"row\": its name, and the room before it for the arrow. A field in it does its own work, and stays a stop of the Tab key",
+    "waits": "optional, in the first cell of a row whose rows come later: the words for that, with hidden",
+    "fault": "optional, beside waits: the words when they did not come, with hidden",
+    "said": "optional: an empty p with role=\"status\". A screen reader hears there that rows are on their way, that they did not come, and with data-done that they are there"
+  },
+  "inside": {
+    "[data-number]": "on the head and the cells of a column of numbers: they stand at the right"
+  },
+  "layout": "table-in-levels.css: the head and the names stay while the box scrolls; a name stands further in with each level, five steps at most. With no script all rows are there",
+  "states": {
+    "rest": "",
+    "hover": "row:hover, and the first cell of a row that opens",
+    "focus": "row:focus-visible, and a cell",
+    "pressed": "the first cell of a row that opens: :active",
+    "open": "row[aria-expanded=\"true\"]",
+    "closed": "row[aria-expanded=\"false\"]",
+    "on its way": "row[aria-busy=\"true\"]",
+    "failed": "row[data-failed]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{value, open, item}, at the part, before a row opens or closes. preventDefault() keeps it as it is. To bring its rows when it opens: put the promise into detail.until and write the rows after item, each with its aria-level. While it runs the row is on its way; when it fails or gives false, the row is closed again and says so, and the next opening asks once more. late: true, when the row is closed or opened again while its rows are on their way: they are asked for already, so do not ask again"
+  },
+  "keys": {
+    "Tab": "one stop: at the row where one was, or at the first one. From a row it goes on to the buttons and links in it, and then out",
+    "ArrowDown, ArrowUp": "the next row that is in view, and the one before; from a cell, the cell under it and over it",
+    "ArrowRight": "opens a closed row; on an open one, and on one with nothing in it, into its first cell; from there to the next cell. From right to left it is ArrowLeft",
+    "ArrowLeft": "closes an open row; on any other, to the row that it is in; from a cell to the one before, and from the first cell to the row. From right to left it is ArrowRight",
+    "Enter, Space": "on a row that opens, or on its first cell: opens or closes it. On a button or a link: what the browser does",
+    "Home, End": "the first row, the last one; in a cell: the first cell of the row, the last one",
+    "Ctrl+Home, Ctrl+End": "in a cell: the same column in the first row, in the last one",
+    "PageDown, PageUp": "ten rows on, ten rows back"
+  },
+  "gestures": {
+    "press": "on the first cell of a row that opens: opens it or closes it. On another cell: the row has the focus"
+  },
+  "rule": "the rows are one native table, so the columns of all levels stand under each other. A closed row hides all that is in it, and what was open in it is open again when it opens. A row that closes round the focus has it. The pattern of the W3C does nothing with Left on a closed row; here it goes to the row above it, as in `tree`",
+  "sets": [
+    "role on the table, and its name from the caption",
+    "aria-expanded=\"false\" on a row that has rows and says nothing; aria-level where it is missing; aria-posinset and aria-setsize",
+    "hidden on the rows, on waits and fault",
+    "aria-busy and data-failed on a row, when detail.until has a promise",
+    "tabindex on rows, on the cell with the focus, and on buttons and links",
+    "the words of said"
+  ],
+  "controlled": "the app writes all of these, tabindex too. The library sends partchange and moves the focus",
+  "front_draws": [
+    "an arrow that says open or closed, and none where there is nothing to open",
+    "a step to the side for each level, and what joins the rows of a branch",
+    "that a row that opens can be pressed",
+    "that one is on its way, and that one did not come",
+    "a ground for the head and the names, or the cells show through",
+    "a focus mark with 3:1 against the ground, on a row and on a cell",
+    "a height of 44 px or more for a row that opens; 24 or more when dense",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "makes a row",
+    "adds up the numbers of a branch",
+    "sorts: a sort that knows no levels would tear the branches apart",
+    "keeps which rows were open after the page is gone"
+  ]
+}

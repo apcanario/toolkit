@@ -1,0 +1,21 @@
+/* The layout of a table in levels, one for all looks: the box scrolls and not the page, the head and the names stay, numbers stand at the right, and a name stands as far in as its row is deep. With no script all rows are there.
+   A look gives the steps: --levels-step for a level, --levels-turn for the place of the arrow, --levels-edge for the room before it; and what stays a ground, or the rows show through. :where() has no weight, so one class of a look wins. */
+:where([data-part="table-in-levels"]) { min-width: 0; container-type: inline-size; --levels-edge: 0px; --levels-step: 20px; --levels-turn: 24px; }
+:where([data-part="table-in-levels"] > [data-el="box"]) { overflow: auto; max-width: 100%; position: relative; }
+:where([data-part="table-in-levels"] [data-el="grid"]) { width: 100%; }
+:where([data-part="table-in-levels"] caption) { position: sticky; inset-inline-start: 0; width: max-content; max-width: 100cqi; text-align: start; }
+:where([data-part="table-in-levels"]) :where(th, td) { text-align: start; white-space: nowrap; }
+:where([data-part="table-in-levels"]) :where(th, td)[data-number] { text-align: end; unicode-bidi: plaintext; }
+/* plaintext keeps a minus before its number, and takes the side from the number: from right to left the end is the left */
+:where([data-part="table-in-levels"]) :where(th, td)[data-number]:dir(rtl) { text-align: left; }
+:where([data-part="table-in-levels"] thead th) { position: sticky; top: 0; z-index: 2; }
+:where([data-part="table-in-levels"] tr > :first-child) { position: sticky; inset-inline-start: 0; z-index: 1; }
+:where([data-part="table-in-levels"] thead tr > :first-child) { z-index: 3; }
+/* the names take a second line, and no word of theirs is cut in two */
+:where([data-part="table-in-levels"] tbody tr > :first-child) { white-space: normal; overflow-wrap: break-word; min-width: min(20ch, 40cqi); --levels-in: calc(var(--levels-edge) + var(--level, 0) * var(--levels-step) + var(--levels-turn)); padding-inline-start: var(--levels-in); }
+:where([data-part="table-in-levels"] [aria-expanded] > :first-child) { cursor: pointer; }
+:where([data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"])) { display: block; }
+:where([data-part="table-in-levels"] [aria-level="2"]) { --level: 1; } :where([data-part="table-in-levels"] [aria-level="3"]) { --level: 2; } :where([data-part="table-in-levels"] [aria-level="4"]) { --level: 3; } :where([data-part="table-in-levels"] [aria-level="5"]) { --level: 4; }
+:where([data-part="table-in-levels"]) :where([data-el="row"]:not([aria-level="1"], [aria-level="2"], [aria-level="3"], [aria-level="4"], [aria-level="5"], :not([aria-level]))) { --level: 5; }
+/* the line that is heard and not seen */
+:where([data-part="table-in-levels"] > [data-el="said"]) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

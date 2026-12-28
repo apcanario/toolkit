@@ -1,0 +1,17 @@
+/* The layout of filter rules, one for all looks: a line for each rule with its word, what it is about, the test, the value and the cross under each other in columns. With no room it is two lines: what it is about beside its word, and under them the test and the value.
+   No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="filter-rules"]) { container-type: inline-size; min-width: 0; }
+:where([data-part="filter-rules"] [data-el="sentence"]) { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+:where([data-part="filter-rules"] [data-el="rule"]) { display: grid; grid-template: "word what what cross" "test test value value" / 3.5em minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; }
+:where([data-part="filter-rules"] [data-el="rest"]) { display: contents; }
+:where([data-part="filter-rules"] :is([data-el="where"], [data-el="and"])) { grid-area: word; }
+:where([data-part="filter-rules"] [data-el="what"]) { grid-area: what; min-width: 0; width: 100%; }
+:where([data-part="filter-rules"] [data-el="test"]) { grid-area: test; min-width: 0; width: 100%; }
+:where([data-part="filter-rules"] [data-el="value"]) { grid-area: value; min-width: 0; width: 100%; }
+:where([data-part="filter-rules"] [data-el="remove"]) { grid-area: cross; }
+/* a test that asks for no value has the room of both */
+:where([data-part="filter-rules"] [data-el="test"]:has(~ [data-el="value"][hidden])) { grid-column: test-start / value-end; }
+:where([data-part="filter-rules"] [data-el="foot"]) { display: flex; flex-wrap: wrap; }
+@container (min-width: 620px) {
+  :where([data-part="filter-rules"] [data-el="rule"]) { grid-template: "word what test value cross" / 4.5em minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+}

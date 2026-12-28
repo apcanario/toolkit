@@ -15,6 +15,8 @@ What is new for a person who uses the library, the newest version first. The for
 ### Added
 
 - **One markup for each theme.** The eight components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
+- **`table-in-levels`,** rows that hold other rows, with the same columns for all: a sum opens to what it is made of. It goes by finger, by mouse and by key, into the cells too. Your app can bring the rows when one is opened; the row says that they are on their way, or that they did not come. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`filter-rules`,** a filter from rules with "and" and "or". The whole of it stands there as one sentence, and a screen reader hears it after each change. Your app gets the rules as data, and can put saved ones back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
 - **`used-space`,** how much of a place is full: "8 of 10 GB". It says when it is nearly full, full or over the limit, to the eye and to a screen reader. A small one goes into a table. `rcl` draws it; the other looks do not yet.
 - **`pick-in-levels`,** one thing that stands under others, such as a street in a town in a country. On a desktop the levels stand side by side; on a phone there is one at a time, with a way back. A level can come from your server when it is opened. `rcl` draws it; the other looks do not yet.
@@ -26,7 +28,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
-- **The site is one grid:** the menu is a field of its own at the left edge, and each component and each group in it opens and closes with a press, and stays so on the next page. The search is a field at the top of each page: it finds from the first letter, and "/" goes to it.
+- **The site is one grid:** the menu is a field of its own at the left edge, and each component and each group in it opens and closes with a press, and stays so on the next page. The search is a field at the top of each page: it finds from the first letter, and "/" goes to it. The row "Search" in the menu is gone.
 
 ### Fixed
 

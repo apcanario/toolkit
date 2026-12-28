@@ -19,8 +19,8 @@
     },
     {
       "say": "what opens has its own rows with the same columns",
-      "instead": "none",
-      "why": "rows in levels are a table of their own kind, and the library has none yet"
+      "instead": "table-in-levels",
+      "why": "its rows stand under each other, as deep as there are levels"
     },
     {
       "say": "there are no columns",
@@ -82,7 +82,8 @@
     "pick-rows",
     "disclosure",
     "side-panel",
-    "tree"
+    "tree",
+    "table-in-levels"
   ],
   "status": {
     "state": "progress",
