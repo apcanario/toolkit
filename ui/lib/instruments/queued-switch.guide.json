@@ -37,7 +37,7 @@
     "waiting looks different from on and from off with no colour"
   ],
   "limits": [
-    "little use yet: one public app has it, with code of its own. So it is a trial",
+    "little use yet: one public app has it, with code of its own",
     "on and off only: no named values",
     "it does not say how long it waits",
     "with many that turn at the same bar a screen reader says each of them",
@@ -46,5 +46,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["switch", "step-grid", "choice"],
-  "status": { "state": "trial", "since": "0390c7e", "reviewed": null }
+  "status": { "state": "done", "since": "0390c7e", "reviewed": null }
 }

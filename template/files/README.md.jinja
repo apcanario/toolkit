@@ -10,4 +10,6 @@ python3 -m {{ package }} examples/first.toml --out out/first.svg
 pip install -r requirements.txt && npm run serve    # http://localhost:8080
 ```
 
+{% endif %}{% if kind != 'engine' %}Before this is published, a person checks that each sentence of the page about privacy (`{{ {'page': 'www/privacy.html', 'app': 'src/privacy.html', 'site': 'src/draw.py'}[kind] }}`) is true here: accounts, analytics, crash reports, what a server sees. The same again with each change that touches one of these. A sentence that is not true: ask the owner, for the words are the owner's.
+
 {% endif %}Where it stands and what is next: `docs/NEXT.md`, or run `python3 .agent/board.py next`.

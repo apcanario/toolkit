@@ -35,7 +35,7 @@
     "with less motion the sign stands still, and the words say the rest"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "it never gives up by itself: the app ends each wait",
     "a framework that makes the element anew during a wait begins it anew: it must keep it, and change its state",
     "a wait that begins and ends in one task of the script is not seen by the part, so it is not said",
@@ -43,5 +43,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["progress", "work-steps", "button", "toast", "nothing-here", "work-table"],
-  "status": { "state": "trial", "since": "d51db8a0", "reviewed": null }
+  "status": { "state": "progress", "since": "d51db8a0", "reviewed": null }
 }

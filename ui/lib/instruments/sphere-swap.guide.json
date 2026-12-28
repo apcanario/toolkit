@@ -18,5 +18,5 @@
   "access": ["the small ball is one button that says where it goes", "nothing in the small ball is read or reached", "the new world is said one time, when it is there", "with less motion the two change at once", "not tested: a person who uses it with a screen reader"],
   "limits": ["two worlds and no more", "both worlds are in the page all the time: together 3,000 points are the most", "while the two pass each other nothing in them can be tapped", "not measured on a real phone"],
   "related": ["sphere", "tabs", "picked-card", "filter-rail"],
-  "status": { "state": "trial", "since": "0b616dc", "reviewed": null }
+  "status": { "state": "done", "since": "0b616dc", "reviewed": null }
 }

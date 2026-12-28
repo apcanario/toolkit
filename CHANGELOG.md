@@ -10,6 +10,22 @@ AR-18.22 · 2026-12-28 · 06:38 to 07:42 UTC · 64 min
 - **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
 
+## 2026-12-28 — PV-12: a new product begins with its page about privacy (no version)
+PV-12 · 2026-12-28 · 03:55 to 07:29 UTC · 41 min, and 2 h 53 min parked
+- **The template:** a new page, app or site has the page about privacy with the approved words, a link to it, and `<meta name="tdm-reservation" content="1">` in the head of each published page, also of an old address that leads on. An engine has no page.
+- **Red when one is missing:** a changed sentence, the link, the mark, and each place that says `TO FILL IN` (the date, the contact, and in a page or an app what it keeps on the phone). So a new product is red until a person has given these.
+- **Before it is published** a person checks that each sentence is true there: accounts, analytics, crash reports, what a server sees. `template/README.md` (point 9), the last words of `copier copy`, and `README.md` and `docs/NEXT.md` of the product say so.
+- **An update** brings no page to an older product and does not make its check red. In an older site the old addresses that lead on get the mark.
+- **The licence** of the toolkit does not change. No version, no tag.
+
+## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
+AM-3 · 2026-12-28 · 01:45 to 07:24 UTC · 2 h 36 min, and 3 h 3 min parked
+- **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
+- **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
+- **The parts that are planned** stand in the list too, 15 of them from AR-17, with no page. One leaves the list when its contract comes.
+- **105 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
+- **The weight:** a page of a standard part loads 83 kB before a scroll; it was 86. No limit changed. No version, no tag.
+
 ## 2026-12-28 — AR-18.21: tree, and two panes (no version)
 AR-18.21 · 2026-12-28 · 05:19 to 06:49 UTC · 1 h 30 min
 - **`tree`:** a list with levels. A person opens a branch and chooses one thing. All of it is one stop of the keyboard: the arrows go up, down, into a branch and out of it, Home and End to the ends, and the first letters of a name lead to it. The arrows choose nothing. An app can bring what is in a branch when it opens.
@@ -71,6 +87,13 @@ AR-18.15 · 2026-12-28 · 02:02 to 04:24 UTC · 1 h 6 min, and 1 h 16 min parked
 - **Repaired beside it, for each field with an error:** one that stands outside its form (`form="..."`) loses its error when that form is reset, and a reset that the app stops keeps it.
 - **The front check** knows both parts. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/number-switch.html`. No version, no tag.
+
+## 2026-12-28 — TK-30: a test of a finger in the trail reader was red now and then (no version)
+TK-30 · 2026-12-28 · 01:36 to 06:08 UTC · 26 min, and 4 h 6 min parked
+- **The cause:** "a finger on the text" in `ui/tests/lib-trail.spec.ts` brought the text to its end by script. A script stops at a whole pixel, and the end of this text is 0.23 px further. Chromium then gives all of the next stroke to that rest, and the page does not move.
+- **Why only now and then:** mostly the text still rolled after the first stroke, and that carried it over the rest. When a slow machine sent the strokes late, nothing rolled.
+- **The test** comes to the end with a finger now, as a person does, and each stroke rests before the finger goes up, so nothing rolls by chance. It also asks that the stroke which comes to the end leaves the page where it is. No limit changed, and no part.
+- **A find in the part, not repaired:** after Back to a page that was left at its end, the first stroke is lost in the same way. It stands in `ui/product/BACKLOG.md`.
 
 ## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
 AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked
@@ -413,7 +436,6 @@ Backlog item 33 of ram has the list. No name and no argument has changed: `inter
 - **WebKit gives a click for a tap only where an element listens for one,** and the listeners of the library are on the document: a tap on a radar or a bloom in a page that scrolls was lost there. The surface listens itself now, and so does the stage of the sphere.
 - The sphere measures how fast the ball goes by the clock: on a slow machine it seemed too fast, and the names stayed away.
 - `docs/plans/lib-swipe/touch-webkit.mjs`: real touches for a WebKit (WebKitGTK), for the one of Playwright has no door for a stroke.
-
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).

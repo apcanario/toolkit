@@ -6,3 +6,8 @@ h1 { font-size: 2rem; line-height: 1.15; overflow-wrap: anywhere; }
 h2 { font-size: 1.1rem; margin-bottom: 8px; }
 .lead { color: var(--ks-muted); }
 .k-more-body p + p { margin-top: 8px; }
+
+/* The page about privacy, and the way to it. A link that stands alone is as high as a finger. */
+/* 46ch is about 70 letters on a line: the rule pack wants 80 at most. */
+main > section p { max-width: 46ch; }
+.page-back a, #contact a, main > footer a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; text-underline-offset: .2em; }

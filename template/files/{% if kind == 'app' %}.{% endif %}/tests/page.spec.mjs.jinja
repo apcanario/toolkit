@@ -1,4 +1,5 @@
 // The built page in Chromium. Yours: write a test here for each thing that a person can do.
+import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { serve, verifySite } from 'toolkit/verify';
 
@@ -33,6 +34,16 @@ for (const [screen, viewport] of Object.entries(SCREENS)) for (const colorScheme
     } finally { await context.close(); site.close(); }
   });
 }
+
+test('each page has the mark that keeps its words from the training of AI, and a link to the page about privacy', () => {
+  const files = readdirSync('dist', { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.html'));
+  expect(files).toContain('privacy.html');
+  for (const file of files) {
+    const text = readFileSync(`dist/${file}`, 'utf8').replace(/<!--[^]*?-->/g, ''), [head, body] = text.split('</head>');
+    expect(head, `${file}: the mark in the head`).toContain('<meta name="tdm-reservation" content="1">');
+    if (file !== 'privacy.html') expect(body, `${file}: a link to privacy.html`).toMatch(/<a [^>]*href="(\.\.?\/)*privacy\.html"[^>]*>\s*\w/);
+  }
+});
 
 test('the level is kept', async ({ browser }) => {
   const site = await serve('dist'), page = await browser.newPage();

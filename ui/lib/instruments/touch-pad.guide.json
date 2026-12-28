@@ -41,7 +41,7 @@
     "what two fingers do at the same time, one key at a time cannot do: say it in the help"
   ],
   "limits": [
-    "little use yet: two public apps have it, each with code of its own. So it is a trial",
+    "little use yet: two public apps have it, each with code of its own",
     "a finger on the pad does not scroll the page: leave room beside it on a phone",
     "on a phone the first touch is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up",
     "no pressure of a pen or a finger",
@@ -49,5 +49,5 @@
     "no person has played it with a screen reader"
   ],
   "related": ["dial", "handpan"],
-  "status": { "state": "trial", "since": "7b3d78c", "reviewed": null }
+  "status": { "state": "done", "since": "7b3d78c", "reviewed": null }
 }
