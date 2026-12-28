@@ -2,7 +2,7 @@
 // Read: www.w3.org/WAI/ARIA/apg/patterns/listbox/
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { bare, open, told } from './desk-page';
+import { bare, early, open, told } from './desk-page';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); });
@@ -99,6 +99,18 @@ test('Enter that is held after it took a time sends no form, and opens the box n
   await open(page, FORM(HTML), { css: CSS, app: HEARS });
   for (const way of ['input', 'button']) { if (way === 'input') { await input(page).focus(); await page.keyboard.press('F4'); await expect.poll(() => at(page)).not.toBe(''); } else await begin(page, '11:30'); await page.keyboard.press('ArrowDown'); await page.keyboard.down('Enter'); await expect(box(page)).toBeHidden(); await expect(way === 'input' ? input(page) : opener(page)).toBeFocused(); for (let i = 0; i < 3; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); await expect(box(page), way).toBeHidden(); expect(await sent(page), way).toEqual([]); }
   await input(page).focus(); await page.keyboard.press('Enter'); expect((await sent(page)).length, 'a new press does').toBe(1);
+});
+test('taken, and opened again at once: it comes in at the time just taken', async ({ page }) => {
+  await open(page, HTML, { css: CSS });
+  expect(await early(page, 'pick-up', `press.focus(); press.click(); one('[value="11:30"]').click(); press.click();`)).toEqual(['11:30', '11:30']); await expect(box(page)).toBeVisible();
+});
+for (const shadow of [false, true]) test(`the way back is that of now, when it goes fast: by key from the input, then by the button${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
+  await open(page, HTML, { shadow, css: CSS });
+  expect(await early(page, 'pick-up', "field.focus(); key(field, 'F4'); key(document, 'Escape'); press.focus(); press.click(); key(document, 'Escape');"), 'the button opened it last').toEqual(['opener', 'opener']);
+});
+test('closed, and a person goes to the button at once: the focus stays there (F4 in the input)', async ({ page }) => {
+  await open(page, HTML, { css: CSS });
+  expect(await early(page, 'pick-up', "field.focus(); key(field, 'F4'); key(document, 'Escape'); press.focus();")).toEqual(['opener', 'opener']);
 });
 test('in a night one comes in at the last time before it', async ({ page }) => {
   await open(page, HTML, { css: CSS }); const night = (value: string, ...times: string[]) => part(page, `list.innerHTML = ${JSON.stringify(times)}.map(v => '<button type="button" data-el="option" value="' + v + '"></button>').join(''); input.min = '22:00'; input.max = '06:00'; input.value = '${value}'; sync(el)`), all = ['22:00', '23:00', '00:00', '01:00', '06:00'];
