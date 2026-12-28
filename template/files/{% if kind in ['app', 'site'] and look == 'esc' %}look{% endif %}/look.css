@@ -1002,6 +1002,7 @@ svg { display: block; pointer-events: none; }
 :root:root:root :where([data-part="cut-words"]):where(:not([class])) { line-height: 1.5; }
 :root:root:root :where([data-part="menu"]):where(:not([class])), :root:root:root :where([data-part="popover"]):where(:not([class])), :root:root:root :where([data-part="small-question"]):where(:not([class])), :root:root:root :where([data-part="help-button"] > [data-el="box"]):where(:not([class])), :root:root:root :where([data-part="dialog"]):where(:not([class])), :root:root:root :where([data-part="side-panel"]):where(:not([class])), :root:root:root :where([data-part="several-notes"] > [data-el="box"]):where(:not([class])) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 :root:root:root :where([data-part="several-notes"] :is([data-el="action"], [data-el="rest"])):where(:not([class])) { font-weight: var(--control-weight); }
+:root:root:root :where([data-part="button-group"]):where(:not([class])) { --a-size-control: 14px; }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
