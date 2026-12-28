@@ -14,6 +14,9 @@ AR-21.4 · 2026-12-28 · 22:30 to @END@
   - `combobox` and `multiselect` that are off: their arrow does not answer a hand any more;
   - `time-field`: the time stands under its name. It stood 8 px further in;
   - from right to left, the red point of an error has its 7 px on the side of the words;
+  - `switch-field`: a wrong one keeps its red line under the mouse. A black line came over it;
+  - `upload`: with a file over it, the place stays full under the mouse too. It turned grey there, with its words in the colour of the page, and nobody could read them;
+  - `multiselect`: one or two pixels of a letter differ by 1 of 255;
   - with forced colours the signs, the ticks, the points and the thumbs have the colours of the system;
   - the arrow "try again" of `upload` differs in 5 pixels at its edge, by at most 5 of 255.
 - **"Make your kit" has the base too:** it takes five of these. A kit of the four themes has the one markup, in the same box as its other components (`ui/test_make.py`, rule for rule as `take.py`).
