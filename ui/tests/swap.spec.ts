@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { DESK, FORM, LOOKS, MODES, PARTS, drawnNew } from './looks';
-import { CAP, LIMIT, MOST, NORMAL, correction, fixedWork, judge, type Again } from './swap-judge';
+import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, judgeRounds, type Again } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
 test.describe.configure({ timeout: 90_000 });
@@ -14,8 +14,8 @@ const theme = (page: Page, name: string) => page.locator(`#themes [value="${name
 const swapTo = (page: Page, name: string) => theme(page, name).evaluate((el: HTMLElement) => el.click());
 const now = (page: Page) => new URL(page.url()).searchParams.get('theme');
 
-/** By hand only: rlx gets slower by a fixed work. */
-const plant = (page: Page, rounds: number) => page.evaluate(n => document.querySelector('#themes [value="rlx"]')!.addEventListener('click', () => { let x = 1; for (let i = 0; i < n; i++) x = Math.sin(x + i); (window as any).planted = x; }), rounds);
+/** By hand only: rlx gets slower by a fixed work, at each tap or only at the first ones. */
+const plant = (page: Page, rounds: number, taps = 1e9) => page.evaluate(([n, taps]) => document.querySelector('#themes [value="rlx"]')!.addEventListener('click', () => { if (!taps--) return void (taps = 0); let x = 1; for (let i = 0; i < n; i++) x = Math.sin(x + i); (window as any).planted = x; }), [rounds, taps]);
 
 let noise: string[] = [];
 test.use({ viewport: { width: 390, height: 844 } });
@@ -88,29 +88,37 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
   const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
   const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('.played [data-part="sphere"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().top > innerHeight)), 'no ball in view').toBe(true); return fixedWork(page); };
   await page.waitForTimeout(1500); // the looks are drawn one time out of sight
-  const { SWAP_PLANT, SWAP_RATE = 6 } = process.env; // a proof, by hand only, as in the test above
-  if (SWAP_PLANT) await plant(page, +SWAP_PLANT);
-  await slow(+SWAP_RATE); const before = await runner(); await slow(1);
-  if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
-  else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`.played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
-  await slow(+SWAP_RATE);
-  const times = await page.evaluate(async names => {
-    // the canvas of a look is drawn in the frame after the tap: two frames
-    const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })), out: Record<string, number[]> = {};
-    for (let round = 0; round < 4; round++) for (const name of [...names.slice(1), names[0]]) {
-      const from = performance.now();
-      document.querySelector<HTMLElement>(`#themes [value="${name}"]`)!.click();
-      await frame();
-      if (round) (out[name] ??= []).push(performance.now() - from); // the first round warms the page
-      await new Promise(done => setTimeout(done, 60));
-    }
-    return out;
-  }, LOOKS);
-  const work = (before + await runner()) / 2, { runner: slower, by } = correction(work, browserName === 'chromium' ? NORMAL : null), middle = LOOKS.map(look => [look, Math.round([...times[look]].sort((a, b) => a - b)[1] / by)] as const);
-  const said = `swap with the ${seen} in view, the middle of three; the runner ${slower.toFixed(2)}x slower, fixed work ${work.toFixed(1)} ms, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`;
+  const { SWAP_PLANT, SWAP_TAPS, SWAP_RATE = 6 } = process.env; // a proof, by hand only, as in the test above; SWAP_TAPS=4 plants a stall: rlx is slow in the first look and quick in the second
+  if (SWAP_PLANT) await plant(page, +SWAP_PLANT, SWAP_TAPS ? +SWAP_TAPS : undefined);
+  const look = async () => {
+    if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
+    else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`.played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
+  };
+  /** The times of each look, in the order of LOOKS, and the runner before and after them. One round more goes first and does not count: it warms the page. */
+  const measure = async (rounds: number) => {
+    await slow(+SWAP_RATE); const before = await runner(); await slow(1);
+    await look();
+    await slow(+SWAP_RATE);
+    const times = await page.evaluate(async ({ names, rounds }) => {
+      // the canvas of a look is drawn in the frame after the tap: two frames
+      const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })), out: Record<string, number[]> = {};
+      for (let round = 0; round <= rounds; round++) for (const name of [...names.slice(1), names[0]]) {
+        const from = performance.now();
+        document.querySelector<HTMLElement>(`#themes [value="${name}"]`)!.click();
+        await frame();
+        if (round) (out[name] ??= []).push(performance.now() - from);
+        await new Promise(done => setTimeout(done, 60));
+      }
+      return out;
+    }, { names: LOOKS, rounds });
+    return { rounds: LOOKS.map(name => times[name]), work: (before + await runner()) / 2 };
+  };
+  const { one, two, slow: red, runner: slower, tooSlow } = await judgeRounds(await measure(3), () => measure(5), browserName === 'chromium' ? NORMAL : null);
+  const line = ({ runner, work, by, times }: typeof one) => `the runner ${runner.toFixed(2)}x slower, fixed work ${work.toFixed(1)} ms, ${by.toFixed(2)}x corrected: ${LOOKS.map((name, i) => `${name} ${(times[i] / by).toFixed(0)}`).join(', ')}`;
+  const said = `swap with the ${seen} in view, the middle of three; ${line(one)}${two ? `; over the limit, corrected: ${one.slow.map(i => `${LOOKS[i]} ${one.rounds[i].map(t => (t / one.by).toFixed(0)).join(' ')}`).join(', ')}; so all of it again, the middle of five; ${line(two)}` : ''}`;
   console.log(said);
   // the limit is asked first of the corrected times: a runner beyond the cap is red only when it matters
-  expect(middle.filter(([, t]) => t >= LIMIT), slower > CAP ? `over the limit, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit. ${said}`).toEqual([]);
+  expect(red.map(i => LOOKS[i]), tooSlow ? `over the limit two times, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit two times. ${said}`).toEqual([]);
 });
 
 test('the judge: a slow runner is corrected up to the cap, a stall is forgiven, a slow look and many stalls are not', () => {
@@ -128,6 +136,23 @@ test('the judge: a slow runner is corrected up to the cap, a stall is forgiven, 
   expect(judge([301], 90, { 0: five(301) }, 50), 'under the limit with 1.8 alone').toMatchObject({ tooSlow: true, slow: [0] });
   expect(judge([310, 310, 310, 310], 90, { 0: five(100), 1: five(100), 2: five(100), 3: five(100) }, 50)).toMatchObject({ tooSlow: true, slow: [], tooMany: true });
   expect(judge([301], 75, { 0: five(301) }, 50), 'at the cap the look is slow, and not the runner').toMatchObject({ tooSlow: false, slow: [0] });
+});
+
+test('the judge of the tests with a part in view: a stall is forgiven when it is gone, a slow look is not', async () => {
+  let asked = 0;
+  const all = (work: number, last: number[], others = 150) => ({ work, rounds: [...Array(14).fill(last.map(() => others)), last] }), then = (work: number, last: number[], others?: number) => async () => { asked++; return all(work, last, others); }, five = (t: number) => Array(5).fill(t);
+  // the middle and the runner of two red runs of 28 December 2026 (rstr 211 at 1.07x, scifi 200 at 1.39x); the first and the last of each three are not in their logs, and are chosen
+  expect(await judgeRounds(all(55.7, [120, 226, 230]), then(55.7, five(116)))).toMatchObject({ one: { slow: [14] }, slow: [] });
+  expect(await judgeRounds(all(72.5, [170, 279, 290]), then(55, five(180)))).toMatchObject({ one: { slow: [14] }, slow: [] });
+  expect((await judgeRounds(all(52, [310, 310, 310], 320), then(52, five(150)))).slow, 'a machine that was slow for some seconds, over all looks').toEqual([]);
+  expect(asked).toBe(3);
+  expect((await judgeRounds(all(52, [120, 199, 400]), then(52, five(999)))).slow, 'one stall of three was never red, and nobody looks again').toEqual([]);
+  expect(asked).toBe(3);
+  expect((await judgeRounds(all(55.7, [226, 226, 226]), then(55.7, five(226)))).slow, 'a slow look').toEqual([14]);
+  expect((await judgeRounds(all(52, [210, 210, 210]), then(52, [150, 150, 200, 201, 201]))).slow, 'the middle of the five').toEqual([14]);
+  expect((await judgeRounds(all(52, [210, 210, 210]), then(52, five(150), 210))).slow, 'a look that was under the limit is judged again too').toHaveLength(14);
+  expect((await judgeRounds(all(80, [320, 320, 320]), then(52, five(210)))).slow, 'the second measure has a runner of its own').toEqual([14]);
+  expect(await judgeRounds(all(52, [310, 310, 310]), then(90, five(310))), 'over the limit with the cap').toMatchObject({ two: { by: 1.5 }, slow: [14], tooSlow: true });
 });
 
 test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {

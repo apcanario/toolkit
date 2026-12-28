@@ -30,7 +30,7 @@ export const fixedWork = (page: Page, runs = 15) => page.evaluate(async runs => 
 /** The times of the five swaps that were made at once after a slow one, by the number of the slow one. */
 export type Again = Record<number, number[]>;
 export const MOST = 3;
-const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
+export const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
 
 /** runner: how much slower than normal this runner is, never under 1. by: what a time is divided by, the same number, but CAP at the most: more than that is not trusted.
     A time that is under the limit after the correction by CAP is under it with a larger one too, so a runner beyond the cap is still judged, and more strictly than with the full correction. */
@@ -43,4 +43,14 @@ export function judge(times: number[], measured: number, second: Again = {}, nor
   const { runner, by } = correction(measured, normal), over = (t: number) => t / by >= LIMIT;
   const again = times.flatMap((t, i) => over(t) ? [i] : []), slow = again.filter(i => !second[i]?.length || over(middle(second[i]))), tooMany = again.length > MOST;
   return { runner, by, tooSlow: runner > CAP && (slow.length > 0 || tooMany), again, slow, tooMany };
+}
+/** One measure of all looks with a part in view: the times of each look, one for each round, and the fixed work just before and just after them. */
+export type Rounds = { rounds: number[][]; work: number };
+/** For the tests with a part in view. The middle of three rounds is judged for each look; two stalls in three rounds put it over the limit with no slow look, and with 15 looks that is no rare thing.
+    So when one is over, `again` measures all of it one time more, in five rounds and with a runner of its own, and that measure alone decides, for each look and not only for those that were over:
+    a slow look is slow again, a stall is not. A machine can be slow for some seconds, over many looks, so their number says nothing here (MOST is for the single swaps of the first test). */
+export async function judgeRounds(first: Rounds, again: () => Promise<Rounds>, normal: number | null = NORMAL) {
+  const look = ({ rounds, work }: Rounds) => { const times = rounds.map(middle), { runner, by, slow } = judge(times, work, {}, normal); return { rounds, work, runner, by, times, slow }; };
+  const one = look(first), two = one.slow.length ? look(await again()) : null, last = two ?? one;
+  return { one, two, slow: last.slow, runner: last.runner, tooSlow: last.runner > CAP && last.slow.length > 0 };
 }
