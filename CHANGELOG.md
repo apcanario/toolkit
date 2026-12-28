@@ -12,7 +12,7 @@ AR-18.19 · 2026-12-28 · 03:55 to TIME
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/edit-files.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
-AR-18.18 · 2026-12-28 · 03:13 to TIME
+AR-18.18 · 2026-12-28 · 03:13 to 04:26 UTC · 34 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.
 - **The words of the calendar and the first day of the week are of the app:** twelve months, seven heads in the order of the week, and how a day is read aloud. The library has no name of a month in it.
 - **A last day before the first is not valid,** so no form goes out with it. The error of the last field says it, and goes when either of the two is put right. An error that the app wrote there stays.
@@ -22,7 +22,7 @@ AR-18.18 · 2026-12-28 · 03:13 to TIME
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/from-to.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.16: choice in a form, and tags in a field (no version)
-AR-18.16 · 2026-12-28 · 02:40 to TIME
+AR-18.16 · 2026-12-28 · 02:40 to 04:23 UTC · 1 h 43 min
 - **`choice`:** what is chosen goes out with a form, when the part has a hidden textarea with a name (`data-el="value"`). One of many is one entry, some of many are one entry each, and none is no entry: as with native radios and checkboxes, which the test holds beside it. A reset brings the first state back, and a fieldset that is off takes it out. With no textarea nothing changes. It has no new drawing, so it holds in all looks.
 - **`tag-field`:** round the input of a `multiselect`, with a tag for each answer that is picked. Backspace in the empty input takes the last one away, the arrows walk over the tags, and all of them are one stop of the Tab key. After one is gone the focus is on the next one, and a screen reader hears which one it was.
 - **The list of a field with tags** is as wide as the whole field, and goes along when the tags take one more line.
@@ -50,21 +50,47 @@ AR-18.14 · 2026-12-28 · 01:15 to 01:44 UTC · 29 min
 - **The front check** knows both parts. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/right-field.html`. No version, no tag.
 
+## 2026-12-28 — AR-18.13: help button, and split button (no version)
+AR-18.13 · 2026-12-28 · 00:53 to 04:02 UTC · 49 min, and 2 h 20 min parked
+- **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
+- **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
+- **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.
+- **The front check** knows both parts. No limit changed. On the board the group "Actions" has a sixth tile, so at 1920 px its first row is full: the test asks for 6 there, and asked for 5.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/help-split.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.12: state (no version)
-AR-18.12 · 2026-12-28 · 00:52 to 01:05 UTC · 12 min
+AR-18.12 · 2026-12-28 · 00:52 to 01:05 UTC · 12 min, and 1 h 32 min parked
 - **`state`:** how a thing stands, in one or two words with a sign: open, late, done. Six kinds, written as `data-kind`: none, `info`, `work`, `success`, `warning`, `fault`. It has no code and takes no focus.
 - **Told with no colour:** each kind has a sign with a form of its own, and the words say it too. The red is for a fault alone.
 - **The front check** knows the part: each kind has a sign, at 3:1, and no two signs have one form when the colour is out of the picture; in a narrow column no word breaks into letters. No limit changed.
 - **The guide of `tag`** no longer names "Draft" as a tag: that is a state, and it says so.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/state.html`. No version, no tag.
 
-## 2026-12-28 — AR-18.13: help button, and split button (no version)
-AR-18.13 · 2026-12-28 · 00:53 to 01:16 UTC · 23 min
-- **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
-- **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
-- **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.
-- **The front check** knows both parts. No limit changed.
-- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/help-split.html`. No version, no tag.
+## 2026-12-27 — AR-18.11: a bar over a table, and the facts of a record (no version)
+AR-18.11 · 2026-12-27 · 23:29 to 01:55 UTC · 40 min, and 106 min parked
+- **`table-bar`:** the search, the tools, how many rows there are, and each filter that is on with a cross. "Take all away" tells the app one time and not once for each filter. When the last filter goes, the focus is at the number of rows. It filters nothing.
+- **The place for the ticked rows:** `instead`, in the bar and empty. The part `act-on-many` of AR-18.10 can stand in it, over the search and the tools, and the table does not move.
+- **`record-facts`:** names with their values, in as many columns as have room, four at most, or with the names at the side. It has no code, only a layout.
+- **The documentation** can say how an app takes a part that has a layout and no code.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/table-facts.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.10: rows to tick, and one line to act on many (no version)
+AR-18.10 · 2026-12-27 · 23:27 to 01:52 UTC (28 December) · 1 h 24 min, and 1 h 1 min parked
+- **`pick-rows`:** a frame round `work-table`. A person ticks one row, some with Shift, all on this page, or all of the list. What is ticked is a list of values in a hidden field, so a sort, a filter and another page keep it.
+- **`act-on-many`:** one line that is there with nothing ticked too, so nothing moves. It says how many are ticked, also aloud, and has the tools for all of them; what has no room is in its menu. The app gives the words, one form for each plural of its language.
+- **`work-table`** has room for the ticks before the names, and both stay at their side. From the tick of a row Tab goes to the button of the same row. With no ticks it is as before.
+- **Two planted faults of AR-18.9** (`docs/plans/ar-18/faults-9.mjs`, 10 and 16) name the new text of the lines that they change.
+- **The front check** knows both parts: the line has one height, with none ticked and with 1,234. Of words that end in three dots it measures the words, and not the room after the dots. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/pick-rows.html`. No version, no tag.
+
+## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
+AR-18.7 · 2026-12-27 · 22:23 to 23:33 UTC · 70 min
+- **`dialog`:** a box in the middle. Its name and its buttons stay in view, and what is between them scrolls. As a question it begins at the button that changes nothing. Two over each other: Escape closes the one on top, and the focus goes back two times.
+- **`side-panel`:** beside the page, which gets narrower and stays in use. Each row of a list opens it, and the focus goes back to that row. Where there is no room it lies over the page and holds the focus.
+- **`sheet`:** its code is now for all three (`modal()` in `sheet.js`). New for it: when its opener is gone and another sheet lies under it, the focus goes there.
+- **Other than the plan of AR-17:** it wanted both as states of `sheet`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.7.
+- **The front check** knows both parts. What lies over the page as a native dialog is no longer read as cut by the tile round it. No limit changed. In the search of the documentation "dialog" and "modal" now lead to `dialog` and no longer to `sheet`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/dialog-panel.html`. No version, no tag.
 
 ## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
 TK-29 · 2026-12-27 · 23:54 to 00:54 UTC (28 December) · 18 min, and 42 min parked

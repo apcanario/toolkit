@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.13: help button and split button, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -355,7 +355,232 @@ With 1,000 rows each takes about two times as long. The library needs about 20 m
 ```
 cd ui && npx playwright test lib-work-table              # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-9.mjs                       # 59 planted faults of the library, each is found
+node docs/plans/ar-18/faults-9.mjs                       # 51 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.7: dialog, and a panel beside the page
+
+To press: `dialog-panel.html`, one file (`build-7.py`). An invented list of customers: a row opens the panel, "Change" a dialog, "Delete" a question over it. The address picks: `dialog-panel.html?size=dense&mode=dark&dir=rtl&open=panel,change,question`.
+
+| | |
+|---|---|
+| Both parts at 1440 and 390 px on one picture for a phone, light and dark. `pictures-7.mjs` stops when something is cut, or does not show what its title says | `phone-7.jpg` |
+| The panel at 1440, 1024 and 390 px | `panel-7.jpg` |
+| Two over each other, a few fields, long words | `dialog-7.jpg`, on a phone `dialog-7-390.jpg` |
+| Both, dense, at 1440, 1024 and 390 px | `dense-7.jpg` |
+| The same page with the part `sheet`, which was there before | `before-after-7.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | Tab goes round, Escape closes, the focus goes back to the opener or to what follows from the work. The first focus depends on what is in it: for a step that nobody takes back, the button that costs least; with long words, so that their beginning stays in view |
+| [Alert dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) | A question has this role, and its text is read with its name |
+
+The W3C has no pattern for a panel that leaves the page in use, and the table of AR-17 found no page that says what Escape does there.
+
+## Decided
+
+- **Two parts, one code.** `modal()` in `sheet.js` has what the three do in one way. The plan wanted a place and a size as states of `sheet`. Lost, for one reason: 14 looks draw `sheet`, so "not drawn yet" would stand at a state and not at a part.
+- **Where the focus goes first.** The systems do not agree. Here: the first field; in a question the way out; with long words the text itself, so the arrows scroll it. Lost: always the cross.
+- **A click beside it closes a dialog only when nothing is lost by that.** With a field in it, or as a question, it stays. Lost: always, as `sheet` does.
+- **The app can say no to each way out** in `partchange`, for words that were typed and not kept.
+- **The panel is the native dialog in both places:** `show()` beside the page, `showModal()` over it. A window that gets narrower moves it, and it keeps the words, the place and the focus. Lost: to close it, for a task would be gone when a tablet is turned.
+- **While a dialog is over the panel, it waits with its new place** until that one is closed: opened anew it would lie over the dialog.
+- **Escape is for the panel only while the focus is in it.** In the page it belongs to the page.
+- **Another row takes the panel over,** and the focus goes back to that row. The same row closes it.
+- **The focus goes to the heading of the panel,** which says what it is about. The table of AR-17 has "the first item": here that would be the cross.
+- **The page gets narrower and nothing is covered.** The app says from which width there is room, as with the menu at the side.
+- **The buttons fill the foot from edge to edge,** each as wide as the next. What costs something has the thick line of `danger`; red stays the sign for what is picked.
+
+## Left out, with its reason
+
+- A width that a person drags: no case asks for it yet.
+- Many steps in one dialog: the app writes the next one into it and brings the focus to its heading.
+- A state "busy" of the whole box: the button that works says it.
+# AR-18.13: help button, and split button
+
+To press: `help-split.html`, one file (`build-13.py`). An invented invoice with help at three fields and two split buttons, for a finger and dense, light and dark. The address picks: `help-split.html?size=dense&mode=dark&dir=rtl`.
+
+| | |
+|---|---|
+| Both parts open at 390 px, light and dark. `pictures-13.mjs` stops when something is cut, or does not show what its title says | `phone-13.jpg` |
+| Both parts open at 1440 px, for a finger and dense | `desk-13.jpg` |
+| At 1024 px; busy; dense; from right to left | `sizes-13.jpg` |
+| The same page with a hint under each field and a button for each way, at 390, 1024 and 1440 px | `before-after-13.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| W3C, [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | The help is one that hangs: a button with `aria-expanded` and `aria-controls`; Enter and Space open and close it. The W3C has no pattern for a toggletip |
+| W3C, [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) | A tooltip takes no focus and holds nothing to press. So help with a link is another part |
+| W3C, [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | The keys of the arrow; `menu` had them already |
+| Carbon, [Toggletip](https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/accessibility) | The focus stays at the button. Tab goes into the box when there is something to press, else it closes the box and goes on |
+| Carbon, [Menu buttons](https://www.carbondesignsystem.com/building-blocks/core/components/menu-buttons/accessibility) | Two stops of the Tab key; Escape gives the focus back to the arrow |
+
+What the table of AR-17 has from Fluent (the main action is not in the menu again) and Material 3 was taken from there and not read again.
+
+## Decided
+
+- **The help does not move the focus and is not a dialog.** Lost: the focus in the box, which is read at once, but then the second press does not close it. The words are the next thing in the page.
+- **It closes when the focus goes on, also with words alone.** `popover` stays then; here it would lie over the next field.
+- **In rcl the sign stands at the end of the line of the field,** where a select has its own. Lost: beside the label, for 44 px make that row higher than the one of its neighbour.
+- **The menu of a split button hangs on both buttons** and is as wide as both or wider. Lost: on the arrow alone, where it begins in the middle of the control.
+- **While the main action is busy the arrow is off.** Two ways to send at the same time send two times.
+- **The main button never changes.** Lost: it takes the last way, as some have it: a person then sends what another day asked for.
+- **`data-from="end"`** on a box: it ends where its button ends. The app writes it, so no box that is there today moves.
+
+## Left out, with its reason
+
+- A help with a title, a picture or two styles: no case asks for them. For settings there is `popover`.
+- A split button as a tool in `toolbar`: that row has its own menu.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-7.mjs                        # 62 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.10: rows to tick, and one line to act on many
+
+To press: `pick-rows.html`, one file (`build-10.py`). 214 invented invoices on pages of 25. The address picks: `pick-rows.html?size=dense&mode=dark&dir=rtl&ticked=page` (or `ticked=all`, or numbers: `ticked=1213,1211`).
+
+| | |
+|---|---|
+| Two ticked, none, the whole page with the menu open, at 390 px; and at 1440 px; light and dark. `pictures-10.mjs` stops when something is cut, or the line does not say what the title says | `phone-10.jpg` |
+| At 1440 and 1024 px | `ticks-10.jpg`, dense `dense-10.jpg` |
+| The work table with no ticks, as it was | `before-after-10.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | Space ticks; the box in the head is mixed when some are on. A native box says it by itself |
+| [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | Shift with Space takes all from the last one to this one; Shift with an arrow; Control and A |
+| [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | "Extends selection" for Shift with an arrow: so it only adds, and does not turn a tick off |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | The tools are one stop |
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | How many are ticked is told without the focus: a status |
+
+What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken from there and not read again. Escape that takes the ticks away is from React Spectrum.
+
+## Decided
+
+- **What is ticked is a list of values** in a hidden field, and not a state of the rows. So page 3 knows page 1, and it can go out with a form. Its price: a value whose row the app took away stays until the app says `pick(el)`.
+- **The line is always there.** Lost: a bar that comes over the head of the table, or pushes the rows down. It costs 46 px.
+- **All of the list is a second wish,** after all of this page. The library then says `all` and what is not in it; it does not load 4,000 rows.
+- **The words are the app's,** one for each plural (`Intl.PluralRules`). The line says each change one time, also for 500 rows.
+- **The ticks are a column of their own,** before the names. Lost: a tick in the cell of the name, which saves 44 px on a phone and puts "checkbox" into the name of each row for a screen reader.
+- **All ticks are one stop of the Tab key,** as the buttons of the rows are.
+- **The menu of a row stays on** while rows are ticked. Carbon turns it off; its name says which row it is for.
+- **`act-on-many` stands in the group "Lists and data",** beside `pick-rows`, for it works with a list alone. Lost: "Actions", where the alphabet makes it the first tile of the board, and 14 looks do not draw it yet.
+- **`pick-rows` and not `tick-rows`:** `tick-row` is another part.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-pick-rows               # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-10.mjs                      # 70 planted faults of the library, each is found
+cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-13.mjs                             # 28 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.8: progress bar, and waiting
+
+To press: `waiting.html`, one file (`build-8.py`). An invented app: 12 files, a report, an address, a list. "Let it fail" gives a bad end, and the line at the foot says what a screen reader hears. The address picks: `waiting.html?size=dense&mode=dark&dir=rtl&slow=3`.
+
+| | |
+|---|---|
+| The main things of both parts on one picture for a phone, light and dark, each whole. `pictures-8.mjs` stops when something is cut, or does not show what its title says | `phone-8.jpg` |
+| Each state of both parts | `waiting-390.jpg` for a finger, `waiting-dense.jpg` |
+| The same page with no drawing, and with it | `before-after-8.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page of the W3C | What it decided |
+|---|---|
+| [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), progressbar | The native element has this role. With no known amount there is no value. A bar needs a name. What loads has `aria-busy` until it is there |
+| The same, status and `aria-busy` | A status is polite and is read whole. A screen reader may keep still about what is in a busy box: so the words stand beside what loads and not in it |
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | The end of a wait must be told, also when what one sees is only that the words are gone; a line that nobody sees is enough. It warns of an app that talks too much |
+
+What the table of AR-17 has from Atlassian (a second before it shows) and Carbon (the end is told, the small one is polite) was taken from there and not read again.
+
+## Decided
+
+- **The start and the end are said, and no step.** The page of the W3C has an example where the steps are said now and then. Lost, for the row asks for this, and a person who wants to know goes to the bar and hears "3 of 12".
+- **The app says that it is done.** Lost: a full bar is the end, for after the last file there can be more to do.
+- **One word for the state, `data-is`,** as `work-steps` has it. The library shows the line of that word.
+- **The words are seen as they are heard.** Only the good end of a wait is heard alone: the thing itself is there to see.
+- **A wait of less than a second shows nothing, and its end is said.** A person who does not see the page has pressed something, and must hear that it worked.
+- **A polite line for a bad end too.** What stops a person is an `alert` of the app.
+- **No ring that turns.** rcl has squares, and the red goes from one to the next. For less motion it stands still, and is still told from a bar that is a quarter full.
+
+## Left out, with its reason
+
+- A button to try again in the part: it would go when the work begins, and take the focus with it. The app's button stays beside the part.
+- Grey forms while data comes: another line of the plan.
+- A cover over the whole page: the rest can be used meanwhile.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-waiting                  # what the parts do
+cd ui && npx playwright test front-check -g desk          # planted faults of a look
+node docs/plans/ar-18/faults-8.mjs                        # 26 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.11: a bar over a table, and the facts of a record
+
+To press: `table-facts.html`, one file (`build-11.py`). 240 invented invoices: the search and the filters work, and "Open" in the menu of a row shows its facts. The address picks: `table-facts.html?size=dense&mode=dark&dir=rtl&on=late&q=mill&open=1230&names=side`.
+
+| | |
+|---|---|
+| The bar, the table and one invoice at 390 px, the filters, nothing is like this, and the page at 1440 px, light and dark. `pictures-11.mjs` stops when something is cut, or does not show what its title says | `phone-11.jpg` |
+| 1440 and 1024 px | `desktop-11.jpg`, dense `dense-11.jpg` |
+| The same page with the parts that were there before, `search` and `row` | `before-after-11.jpg` |
+
+## What was read, on 2026-12-27
+
+| Page | What it decided |
+|---|---|
+| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | How many rows are left is a status: heard, with no focus |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | One stop for the tools. A text field takes the arrows for itself, so the search stands beside the toolbar and not in it |
+| [Search landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html) | The search is a form with the role search, as the part `search` has it |
+| [H40 of WCAG](https://www.w3.org/WAI/WCAG22/Techniques/html/H40) | `dl`, `dt` and `dd` for a name with its value |
+| [Carbon, data table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/usage) | The bar is as dense as its table; five tools at most, the rest in a menu; the actions for ticked rows come at the top of the table |
+
+The page of HTML itself was not open from here, so a `div` round each `dt` and `dd` was tried and not read: axe finds nothing, and Chromium tells the pairs.
+
+## Decided
+
+- **The bar ties parts together that were there:** `search`, `toolbar`, `tag`. It adds the number of rows, one press for all filters, and the focus.
+- **Two lines, and the second is always there:** with no filter it says how many rows there are. So on a desktop the first filter moves nothing.
+- **"Take all away" shows from two filters on.** For one its own cross is enough.
+- **What goes gives the focus to the number of rows.** Lost: the search, which opens the keyboard of a phone.
+- **`instead` is a place and not a part.** The search and the tools keep their room under it, so nothing moves. The part `act-on-many` of AR-18.10 fits in it, and is tested there.
+- **The search has no words over it,** as in `top-bar`: the lens, words in the field, and a name for a screen reader.
+- **`record-facts` has no code, and asks its own room and not the window:** so it is right in a panel too. Lost: an app that says how many columns.
+- **What is not there says so in words.** A dash is not heard.
+
+## Left out, with its reason
+
+- Rows that one ticks and the actions for them: AR-18.10. A "+3" for many filters: no case asks for it yet.
+- Facts to change in their place: another line of the plan.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-table-bar               # what the parts do
+cd ui && npx playwright test front-check -g desk         # planted faults of a look
+node docs/plans/ar-18/faults-11.mjs                      # 42 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -400,53 +625,6 @@ What the table of AR-17 has from Carbon, Atlassian and React Spectrum (two of th
 ```
 cd ui && npx playwright test lib-state                   # how it is read
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-python3 ui/test_undrawn.py; python3 ui/test_desk.py
-```
-
-# AR-18.13: help button, and split button
-
-To press: `help-split.html`, one file (`build-13.py`). An invented invoice with help at three fields and two split buttons, for a finger and dense, light and dark. The address picks: `help-split.html?size=dense&mode=dark&dir=rtl`.
-
-| | |
-|---|---|
-| Both parts open at 390 px, light and dark. `pictures-13.mjs` stops when something is cut, or does not show what its title says | `phone-13.jpg` |
-| Both parts open at 1440 px, for a finger and dense | `desk-13.jpg` |
-| At 1024 px; busy; dense; from right to left | `sizes-13.jpg` |
-| The same page with a hint under each field and a button for each way, at 390, 1024 and 1440 px | `before-after-13.jpg` |
-
-## What was read, on 2026-12-28
-
-| Page | What it decided |
-|---|---|
-| W3C, [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | The help is one that hangs: a button with `aria-expanded` and `aria-controls`; Enter and Space open and close it. The W3C has no pattern for a toggletip |
-| W3C, [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) | A tooltip takes no focus and holds nothing to press. So help with a link is another part |
-| W3C, [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | The keys of the arrow; `menu` had them already |
-| Carbon, [Toggletip](https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/accessibility) | The focus stays at the button. Tab goes into the box when there is something to press, else it closes the box and goes on |
-| Carbon, [Menu buttons](https://www.carbondesignsystem.com/building-blocks/core/components/menu-buttons/accessibility) | Two stops of the Tab key; Escape gives the focus back to the arrow |
-
-What the table of AR-17 has from Fluent (the main action is not in the menu again) and Material 3 was taken from there and not read again.
-
-## Decided
-
-- **The help does not move the focus and is not a dialog.** Lost: the focus in the box, which is read at once, but then the second press does not close it. The words are the next thing in the page.
-- **It closes when the focus goes on, also with words alone.** `popover` stays then; here it would lie over the next field.
-- **In rcl the sign stands at the end of the line of the field,** where a select has its own. Lost: beside the label, for 44 px make that row higher than the one of its neighbour.
-- **The menu of a split button hangs on both buttons** and is as wide as both or wider. Lost: on the arrow alone, where it begins in the middle of the control.
-- **While the main action is busy the arrow is off.** Two ways to send at the same time send two times.
-- **The main button never changes.** Lost: it takes the last way, as some have it: a person then sends what another day asked for.
-- **`data-from="end"`** on a box: it ends where its button ends. The app writes it, so no box that is there today moves.
-
-## Left out, with its reason
-
-- A help with a title, a picture or two styles: no case asks for them. For settings there is `popover`.
-- A split button as a tool in `toolbar`: that row has its own menu.
-
-## Checks
-
-```
-cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
-cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-13.mjs                             # 28 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -500,6 +678,50 @@ What the table of AR-17 has from Carbon, Material and React Spectrum (one settin
 cd ui && npx playwright test lib-right-click lib-field-extras   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-14.mjs                             # 39 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.15: number, and switch in a form
+
+To press: `number-switch.html`, one file (`build-15.py`). A form that sends some boxes, with two numbers and three switches. Beside it stands what is in the form now, read with `FormData`. The address picks: `number-switch.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, and a wrong form, light and dark. `pictures-15.mjs` stops when the form would send something else than what was pressed, or something is cut | `phone-15.jpg` |
+| Before and after at 1440 px, dense at 1024 px, and from right to left with the colour taken out | `desktop-15.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) | The arrows go one step, the page keys a larger one. The input is the only stop of the Tab key. "Be sure that JavaScript does not interfere with browser-provided text editing functions" |
+| [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | Space turns it; Enter is a choice. The name does not change with the state |
+| [Switch from a native checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-checkbox/) | `input type="checkbox"` with `role="switch"` uses its own `checked`, and no `aria-checked` |
+
+## Decided
+
+- **Both are the browser's own fields.** The value, the reset, `required`, a fieldset that is off: nothing of that is ours, so nothing of it can differ. The tests hold each beside a plain twin.
+- **Two new parts, and no new state of `switch`.** `switch` acts at once and is drawn in all looks; this one waits for Save, and has a hint and an error.
+- **The browser counts.** A press asks a copy of the input for its next value, so min, max and step hold, and 0.1 and 0.5 are 0.6.
+- **Home and End stay with the caret.** The pattern has both ways, and this is a field in which one types.
+- **What a person types is never changed.** 40 stays 40 and gets its error; one press on minus goes to 12.
+- **`data-by`: one press can be more than the smallest step.** A price takes cents, and nobody presses a cent.
+- **Enter sends the form from the switch,** as from each field beside it. Lost: Enter turns it, as in `switch`; a person would then have one field that is not like the others.
+- **With a mouse the focus goes to the number, with a finger it stays:** a keyboard over the page is not what a press on plus asks for.
+- **A wheel scrolls the page.** For that one turn the input is read only; to stop the wheel would stop the page too.
+
+## Left out, with its reason
+
+- A button that goes on while it is held: a number that is far is typed.
+- A unit in the line: `field-extras` has it for a typed number. It is in the backlog (`docs/NEXT.md`).
+- A word that is sent for "off": a checkbox sends none, and the server knows it by that.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -643,94 +865,5 @@ The arrows over the tags are those that the AR-17 table names of Atlassian. The 
 cd ui && npx playwright test lib-choice-form lib-tag-field      # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-16.mjs                             # 44 planted faults of the library, each is found
-python3 ui/test_undrawn.py; python3 ui/test_desk.py
-```
-
-# AR-18.15: number, and switch in a form
-
-To press: `number-switch.html`, one file (`build-15.py`). A form that sends some boxes, with two numbers and three switches. Beside it stands what is in the form now, read with `FormData`. The address picks: `number-switch.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
-
-| | |
-|---|---|
-| Before and after at 390 px, and a wrong form, light and dark. `pictures-15.mjs` stops when the form would send something else than what was pressed, or something is cut | `phone-15.jpg` |
-| Before and after at 1440 px, dense at 1024 px, and from right to left with the colour taken out | `desktop-15.jpg` |
-
-## What was read, on 2026-12-28
-
-| Page of the W3C | What it decided |
-|---|---|
-| [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) | The arrows go one step, the page keys a larger one. The input is the only stop of the Tab key. "Be sure that JavaScript does not interfere with browser-provided text editing functions" |
-| [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | Space turns it; Enter is a choice. The name does not change with the state |
-| [Switch from a native checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-checkbox/) | `input type="checkbox"` with `role="switch"` uses its own `checked`, and no `aria-checked` |
-
-## Decided
-
-- **Both are the browser's own fields.** The value, the reset, `required`, a fieldset that is off: nothing of that is ours, so nothing of it can differ. The tests hold each beside a plain twin.
-- **Two new parts, and no new state of `switch`.** `switch` acts at once and is drawn in all looks; this one waits for Save, and has a hint and an error.
-- **The browser counts.** A press asks a copy of the input for its next value, so min, max and step hold, and 0.1 and 0.5 are 0.6.
-- **Home and End stay with the caret.** The pattern has both ways, and this is a field in which one types.
-- **What a person types is never changed.** 40 stays 40 and gets its error; one press on minus goes to 12.
-- **`data-by`: one press can be more than the smallest step.** A price takes cents, and nobody presses a cent.
-- **Enter sends the form from the switch,** as from each field beside it. Lost: Enter turns it, as in `switch`; a person would then have one field that is not like the others.
-- **With a mouse the focus goes to the number, with a finger it stays:** a keyboard over the page is not what a press on plus asks for.
-- **A wheel scrolls the page.** For that one turn the input is read only; to stop the wheel would stop the page too.
-
-## Left out, with its reason
-
-- A button that goes on while it is held: a number that is far is typed.
-- A unit in the line: `field-extras` has it for a typed number. It is in the backlog (`docs/NEXT.md`).
-- A word that is sent for "off": a checkbox sends none, and the server knows it by that.
-
-## Checks
-
-```
-cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
-cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
-python3 ui/test_undrawn.py; python3 ui/test_desk.py
-```
-
-# AR-18.8: progress bar, and waiting
-
-To press: `waiting.html`, one file (`build-8.py`). An invented app: 12 files, a report, an address, a list. "Let it fail" gives a bad end, and the line at the foot says what a screen reader hears. The address picks: `waiting.html?size=dense&mode=dark&dir=rtl&slow=3`.
-
-| | |
-|---|---|
-| The main things of both parts on one picture for a phone, light and dark, each whole. `pictures-8.mjs` stops when something is cut, or does not show what its title says | `phone-8.jpg` |
-| Each state of both parts | `waiting-390.jpg` for a finger, `waiting-dense.jpg` |
-| The same page with no drawing, and with it | `before-after-8.jpg` |
-
-## What was read, on 2026-12-27
-
-| Page of the W3C | What it decided |
-|---|---|
-| [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), progressbar | The native element has this role. With no known amount there is no value. A bar needs a name. What loads has `aria-busy` until it is there |
-| The same, status and `aria-busy` | A status is polite and is read whole. A screen reader may keep still about what is in a busy box: so the words stand beside what loads and not in it |
-| [WCAG 2.2, 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | The end of a wait must be told, also when what one sees is only that the words are gone; a line that nobody sees is enough. It warns of an app that talks too much |
-
-What the table of AR-17 has from Atlassian (a second before it shows) and Carbon (the end is told, the small one is polite) was taken from there and not read again.
-
-## Decided
-
-- **The start and the end are said, and no step.** The page of the W3C has an example where the steps are said now and then. Lost, for the row asks for this, and a person who wants to know goes to the bar and hears "3 of 12".
-- **The app says that it is done.** Lost: a full bar is the end, for after the last file there can be more to do.
-- **One word for the state, `data-is`,** as `work-steps` has it. The library shows the line of that word.
-- **The words are seen as they are heard.** Only the good end of a wait is heard alone: the thing itself is there to see.
-- **A wait of less than a second shows nothing, and its end is said.** A person who does not see the page has pressed something, and must hear that it worked.
-- **A polite line for a bad end too.** What stops a person is an `alert` of the app.
-- **No ring that turns.** rcl has squares, and the red goes from one to the next. For less motion it stands still, and is still told from a bar that is a quarter full.
-
-## Left out, with its reason
-
-- A button to try again in the part: it would go when the work begins, and take the focus with it. The app's button stays beside the part.
-- Grey forms while data comes: another line of the plan.
-- A cover over the whole page: the rest can be used meanwhile.
-
-## Checks
-
-```
-cd ui && npx playwright test lib-waiting                  # what the parts do
-cd ui && npx playwright test front-check -g desk          # planted faults of a look
-node docs/plans/ar-18/faults-8.mjs                        # 26 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```

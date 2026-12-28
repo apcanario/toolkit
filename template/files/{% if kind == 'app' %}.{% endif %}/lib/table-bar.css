@@ -1,0 +1,15 @@
+/* The layout of the bar over a table, one for all looks: the search and the tools beside each other, or one under the other where the bar is narrow; then one line with how many there are and the filters that are on.
+   That line is there with no filter too, so the first one moves nothing where it has room beside the count. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="table-bar"]) { container-type: inline-size; min-width: 0; }
+:where([data-part="table-bar"]) :where([data-el="upper"]) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+:where([data-part="table-bar"]) :where([data-el="upper"] > *) { grid-area: 1 / 1; min-width: 0; }
+:where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]) > [data-part="toolbar"]) { grid-row: 2; }
+:where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"]) > [data-el="instead"]) { grid-row: 1 / span 2; }
+@container (min-width: 600px) {
+  :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"])) { grid-template-columns: minmax(0, 20em) minmax(0, 1fr); }
+  :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]) > [data-part="toolbar"]) { grid-area: 1 / 2; justify-content: end; }
+  :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"]) > [data-el="instead"]) { grid-area: 1 / 1 / 2 / -1; }
+}
+/* the actions of the ticked rows are there: the search and the tools keep their room, and nobody sees or reaches them */
+[data-part="table-bar"] [data-el="upper"]:has(> [data-el="instead"]:not([hidden])) > :not([data-el="instead"]) { visibility: hidden; }
+:where([data-part="table-bar"]) :where([data-el="lower"]) { display: flex; flex-wrap: wrap; align-items: center; }

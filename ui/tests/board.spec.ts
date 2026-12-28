@@ -397,7 +397,7 @@ test('one part in all looks: the tiles are live, one mode for all, and the board
   expect(await page.locator('.one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode))).toEqual(LOOKS.map(() => 'dark'));
   await page.keyboard.press('Escape');
   await expect(page.locator('#grid')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Slider in all looks' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Slider in all looks', exact: true })).toBeFocused();
   await expect(page.locator('#grid #level')).toHaveValue('30');
   expect(query(page)).toEqual({ theme: second, mode: 'dark' });
 });
@@ -561,6 +561,7 @@ for (const [name, wide] of [['a phone', 390], ['a wide screen', 1280]] as const)
   expect(moved).toEqual([]);
   // and the look moves when a hand is there
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto(`${SITE}rcl/`); await drawnAfter(page, 500);
-  await page.locator('#grid [role="tab"]').nth(1).click();
-  await expect.poll(() => page.evaluate(() => (window as any).seen.size)).toBeGreaterThan(0);
+  // of the part tabs: a tab of many-tabs does not move
+  await page.locator('#grid [data-cell="tabs"] [role="tab"]').nth(1).click();
+  await expect.poll(() => page.evaluate(() => [...(window as any).seen].some((one: string) => one.startsWith('tabs:')))).toBe(true);
 });
