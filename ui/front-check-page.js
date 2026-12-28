@@ -521,7 +521,9 @@ async function around(on) {
   host.dir = 'rtl';
   dispatchEvent(new Event('resize')); // a box that hangs on a button looks where that is now
   await (FITS ? settled() : new Promise(done => setTimeout(done)));
-  const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
+  // each word with itself: a table that scrolls can have other words in view now, and then the same place in the two lists is another word
+  const nth = list => { const n = {}; return list.map(s => `${s.name}|${n[s.name] = (n[s.name] ?? 0) + 1}`); }, old = new Map(nth(before.sides).map((key, i) => [key, before.sides[i]]));
+  const now = sides(), keys = nth(now), stays = now.filter((s, i) => { const was = old.get(keys[i]); return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
 /** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */

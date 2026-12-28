@@ -6,6 +6,8 @@
 :where([data-part="table-in-levels"] caption) { position: sticky; inset-inline-start: 0; width: max-content; max-width: 100cqi; text-align: start; }
 :where([data-part="table-in-levels"]) :where(th, td) { text-align: start; white-space: nowrap; }
 :where([data-part="table-in-levels"]) :where(th, td)[data-number] { text-align: end; unicode-bidi: plaintext; }
+/* plaintext keeps a minus before its number, and takes the side from the number: from right to left the end is the left */
+:where([data-part="table-in-levels"]) :where(th, td)[data-number]:dir(rtl) { text-align: left; }
 :where([data-part="table-in-levels"] thead th) { position: sticky; top: 0; z-index: 2; }
 :where([data-part="table-in-levels"] tr > :first-child) { position: sticky; inset-inline-start: 0; z-index: 1; }
 :where([data-part="table-in-levels"] thead tr > :first-child) { z-index: 3; }

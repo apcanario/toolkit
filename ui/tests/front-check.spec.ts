@@ -523,6 +523,10 @@ for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, 
   const found = await desk(browser, join(info.outputDir, 'rcl'), changes, parts, undrawn && [...undrawn]);
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual(want.sort());
 });
+test('desk: numbers of a table in levels that do not turn with the page are found, also when other words are in view then', async ({ browser }, info) => {
+  const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] [data-number] { text-align: right; }']], ['table-in-levels']);
+  expect(found.map((f: any) => f.rule)).toEqual(['right to left']); expect(found[0].reason).toContain('"9,400" stays at the right');
+});
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
   cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'markup/menu.html')); rmSync(join(dir, 'markup/tick-row.html'));

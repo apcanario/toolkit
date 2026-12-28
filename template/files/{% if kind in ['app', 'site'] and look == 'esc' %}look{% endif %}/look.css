@@ -599,7 +599,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="cut-words"] > [data-el="all"]:active):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); text-decoration-color: transparent; }
 :root:root :where([data-part="cut-words"] > [data-el="all"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 0; }
 :root:root :where([data-part="filter-rules"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); --gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); }
-:root:root :where([data-part="filter-rules"] > [data-el="sentence"]):where(:not([class])) { padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
+:root:root :where([data-part="filter-rules"] > [data-el="sentence"]):where(:not([class])) { margin: 0; color: inherit; padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
 :root:root :where([data-part="filter-rules"] [data-el="group"]):where(:not([class])) { border-top: var(--a-control-line) solid var(--a-ink); }
 :root:root :where([data-part="filter-rules"] [data-el="or"]):where(:not([class])) { box-sizing: border-box; width: max-content; margin: 0 0 var(--gap); padding: calc(4 * var(--a-unit)) calc(12 * var(--a-unit)); border-radius: 0 0 min(var(--a-corner), 10px) min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); font: var(--a-weight-control) var(--a-size-small)/1.3 var(--a-font-data); }
 :root:root :where([data-part="filter-rules"] [data-el="rule"]):where(:not([class])) { gap: var(--gap); padding: var(--gap) 0; border-bottom: var(--a-hair) solid var(--a-line); }
@@ -721,6 +721,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="table-in-levels"] [aria-expanded] > :first-child):where(:not([class]))::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
 :root:root :where([data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl)):where(:not([class]))::after { rotate: 180deg; }
 :root:root :where([data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl))):where(:not([class]))::after { rotate: 90deg; }
+:root:root :where([data-part="table-in-levels"] > [data-el="said"]):where(:not([class])) { margin: -1px; padding: 0; color: inherit; }
 :root:root :where([data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
 :root:root :where([data-part="table-in-levels"] [data-el="fault"]):where(:not([class])) { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 :root:root :where([data-part="table-in-levels"] [aria-busy="true"] > :first-child):where(:not([class]))::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }

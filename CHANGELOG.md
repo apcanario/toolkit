@@ -6,7 +6,7 @@ AR-18.34 · 2026-12-28 · 21:12 to TIME
 - **`filter-rules`:** a filter from rules. In a group all of them must be true ("and"), and one group is enough ("or"). The whole filter stands on top as one sentence, and a screen reader hears it after each change. The app gets the rules as data and can put saved ones back.
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: a field is a line at its foot, and the first level is one size larger. The 11 others and the starter say "not drawn yet".
 - **One new name for a theme,** `--a-inset`: how far words stand in from the edge of a ground that is not that of the page. esc and grv set it.
-- **The front check** knows both. The filter rules are higher than a phone, so the window of the check is as high as they are; no limit changed.
+- **The front check** knows both. The filter rules are higher than a phone, so the window of the check is as high as they are; no limit changed. From right to left it compares each word with itself, and not with the one at the same place in the list.
 - **The armory site:** the row "Search" is out of the menu, for the field at the top is always there. With no script the menu leads to the same page with "Choose a component".
 - To press, with a switch for the four themes: `docs/plans/ar-18/levels-rules.html`. No version, no tag.
 

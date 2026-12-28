@@ -25,6 +25,7 @@
 :where([data-part="table-in-levels"] caption) { position: sticky; inset-inline-start: 0; width: max-content; max-width: 100cqi; text-align: start; }
 :where([data-part="table-in-levels"]) :where(th, td) { text-align: start; white-space: nowrap; }
 :where([data-part="table-in-levels"]) :where(th, td)[data-number] { text-align: end; unicode-bidi: plaintext; }
+:where([data-part="table-in-levels"]) :where(th, td)[data-number]:dir(rtl) { text-align: left; }
 :where([data-part="table-in-levels"] thead th) { position: sticky; top: 0; z-index: 2; }
 :where([data-part="table-in-levels"] tr > :first-child) { position: sticky; inset-inline-start: 0; z-index: 1; }
 :where([data-part="table-in-levels"] thead tr > :first-child) { z-index: 3; }
@@ -149,7 +150,7 @@
 [data-place][data-place] :where([data-part="button"][data-sign])::before, [data-place][data-place] :where([data-part="button"][aria-busy="true"])::after { forced-color-adjust: none; background: ButtonText; }
 }
 [data-place][data-place] :where([data-part="filter-rules"]) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); --gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
+[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { margin: 0; color: inherit; padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="group"]) { border-top: var(--a-control-line) solid var(--a-ink); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="or"]) { box-sizing: border-box; width: max-content; margin: 0 0 var(--gap); padding: calc(4 * var(--a-unit)) calc(12 * var(--a-unit)); border-radius: 0 0 min(var(--a-corner), 10px) min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); font: var(--a-weight-control) var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="rule"]) { gap: var(--gap); padding: var(--gap) 0; border-bottom: var(--a-hair) solid var(--a-line); }
@@ -196,6 +197,7 @@
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child)::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl))::after { rotate: 180deg; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl)))::after { rotate: 90deg; }
+[data-place][data-place] :where([data-part="table-in-levels"] > [data-el="said"]) { margin: -1px; padding: 0; color: inherit; }
 [data-place][data-place] :where([data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="table-in-levels"] [data-el="fault"]) { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-busy="true"] > :first-child)::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }
@@ -413,7 +415,7 @@
 [data-place][data-place] :where([data-part="button"][data-sign])::before, [data-place][data-place] :where([data-part="button"][aria-busy="true"])::after { forced-color-adjust: none; background: ButtonText; }
 }
 [data-place][data-place] :where([data-part="filter-rules"]) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); --gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
+[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { margin: 0; color: inherit; padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="group"]) { border-top: var(--a-control-line) solid var(--a-ink); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="or"]) { box-sizing: border-box; width: max-content; margin: 0 0 var(--gap); padding: calc(4 * var(--a-unit)) calc(12 * var(--a-unit)); border-radius: 0 0 min(var(--a-corner), 10px) min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); font: var(--a-weight-control) var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="rule"]) { gap: var(--gap); padding: var(--gap) 0; border-bottom: var(--a-hair) solid var(--a-line); }
@@ -460,6 +462,7 @@
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child)::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl))::after { rotate: 180deg; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl)))::after { rotate: 90deg; }
+[data-place][data-place] :where([data-part="table-in-levels"] > [data-el="said"]) { margin: -1px; padding: 0; color: inherit; }
 [data-place][data-place] :where([data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="table-in-levels"] [data-el="fault"]) { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-busy="true"] > :first-child)::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }
@@ -595,7 +598,7 @@
 [data-place][data-place] :where([data-part="button"][data-sign])::before, [data-place][data-place] :where([data-part="button"][aria-busy="true"])::after { forced-color-adjust: none; background: ButtonText; }
 }
 [data-place][data-place] :where([data-part="filter-rules"]) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); --gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
+[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { margin: 0; color: inherit; padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="group"]) { border-top: var(--a-control-line) solid var(--a-ink); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="or"]) { box-sizing: border-box; width: max-content; margin: 0 0 var(--gap); padding: calc(4 * var(--a-unit)) calc(12 * var(--a-unit)); border-radius: 0 0 min(var(--a-corner), 10px) min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); font: var(--a-weight-control) var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="rule"]) { gap: var(--gap); padding: var(--gap) 0; border-bottom: var(--a-hair) solid var(--a-line); }
@@ -642,6 +645,7 @@
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child)::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl))::after { rotate: 180deg; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl)))::after { rotate: 90deg; }
+[data-place][data-place] :where([data-part="table-in-levels"] > [data-el="said"]) { margin: -1px; padding: 0; color: inherit; }
 [data-place][data-place] :where([data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="table-in-levels"] [data-el="fault"]) { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-busy="true"] > :first-child)::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }
@@ -801,7 +805,7 @@
 [data-place][data-place] :where([data-part="button"][data-sign])::before, [data-place][data-place] :where([data-part="button"][aria-busy="true"])::after { forced-color-adjust: none; background: ButtonText; }
 }
 [data-place][data-place] :where([data-part="filter-rules"]) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); --gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); }
-[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
+[data-place][data-place] :where([data-part="filter-rules"] > [data-el="sentence"]) { margin: 0; color: inherit; padding-bottom: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="group"]) { border-top: var(--a-control-line) solid var(--a-ink); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="or"]) { box-sizing: border-box; width: max-content; margin: 0 0 var(--gap); padding: calc(4 * var(--a-unit)) calc(12 * var(--a-unit)); border-radius: 0 0 min(var(--a-corner), 10px) min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); font: var(--a-weight-control) var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="filter-rules"] [data-el="rule"]) { gap: var(--gap); padding: var(--gap) 0; border-bottom: var(--a-hair) solid var(--a-line); }
@@ -848,6 +852,7 @@
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child)::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl))::after { rotate: 180deg; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl)))::after { rotate: 90deg; }
+[data-place][data-place] :where([data-part="table-in-levels"] > [data-el="said"]) { margin: -1px; padding: 0; color: inherit; }
 [data-place][data-place] :where([data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
 [data-place][data-place] :where([data-part="table-in-levels"] [data-el="fault"]) { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 [data-place][data-place] :where([data-part="table-in-levels"] [aria-busy="true"] > :first-child)::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }
