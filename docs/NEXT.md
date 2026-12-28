@@ -7,7 +7,6 @@
 - Backlog: a way back for a rule of `filter-rules` that was taken away.
 - Backlog: "between 10 and 20" is two rules, and a sentence in another order than thing, test, value has no form yet.
 - Backlog: when `select` and `field` come into the base (AR-21.4), the fields of `filter-rules` can take their drawing from there.
-- Backlog, a find: `node_modules` is in git since AR-21.2 (commit ebb1e9f6), as a link that points to itself. `npm ci` replaces it, and then git calls it deleted; before `npm ci` no script finds a package. `.gitignore` has `node_modules/`, which does not hold for a link. Not changed here.
 - Backlog, a find: a sign or words with `opacity: 0` that take room count as seen for the state "failed" of a row in the front check, for the row gets higher.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
