@@ -68,6 +68,7 @@ typography:
   t-head:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "26px"
+    fontWeight: 400
 spacing:
   edge: "12px"
   hit: "44px"
@@ -288,6 +289,8 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
+- **history**: What happened to one thing, in the order of time: who did what, and when.
+- **large-number**: One number that matters, large, with its name and how it changed.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
@@ -295,6 +298,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
+- **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
@@ -314,6 +318,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **side-panel**: More about one thing at the side, while the page beside it stays in use.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
+- **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.

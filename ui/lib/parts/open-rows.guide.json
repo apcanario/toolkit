@@ -1,0 +1,92 @@
+{
+  "part": "open-rows",
+  "is": "Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.",
+  "use_when": [
+    {
+      "say": "each record has more than its columns hold, and a person compares some of them",
+      "seen": "docs/plans/ar-17/README.md, the line \"Row that opens\": opens more detail under a row and keeps the person in the same table"
+    },
+    {
+      "say": "what is below a row comes from a server, when somebody asks for it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Row that opens\": closed, open, loading, disabled, expand all"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person looks at one record at a time, and works in it",
+      "instead": "side-panel",
+      "why": "the rows stay where they are, and there is room for a form"
+    },
+    {
+      "say": "what opens has its own rows with the same columns",
+      "instead": "none",
+      "why": "rows in levels are a table of their own kind, and the library has none yet"
+    },
+    {
+      "say": "there are no columns",
+      "instead": "disclosure",
+      "why": "one line of words and a text need no table"
+    },
+    {
+      "say": "each person needs what is below the row",
+      "instead": "work-table",
+      "why": "what is folded is not read: give it a column"
+    },
+    {
+      "say": "the words of one column are only long",
+      "instead": "work-table",
+      "why": "it has one button that shows all long words whole"
+    }
+  ],
+  "app_gives": [
+    "a name for each arrow that says which row it opens",
+    "a row right after it with what there is to see, as wide as all columns",
+    "what is below a row, when it comes late: say that it is on its way, that it is there, or that it did not come",
+    "the other half of a sort or a filter that you do yourself: take both rows"
+  ],
+  "words": [
+    "the arrow says the thing and its row: \"What is in the order of Quay kiosk\", and not \"Open\"",
+    "below the row stands what the columns do not say",
+    "no heading that says the name of the row again"
+  ],
+  "examples": [
+    {
+      "name": "orders of a morning",
+      "good": true,
+      "markup": "open-rows.orders.html",
+      "why": "the columns answer who and when, and what is in an order is one press away"
+    },
+    {
+      "name": "a price that is folded away",
+      "good": false,
+      "markup": "open-rows.bad-price.html",
+      "why": "each person needs it, so each row has to be opened"
+    }
+  ],
+  "access": [
+    "a screen reader hears the name of the row at the arrow and if it is open, and comes to what is below it next",
+    "the keyboard stops one time at all arrows, and goes from row to row from there",
+    "a row that closes round the focus gives it to its arrow",
+    "what is below a row is as wide as the window on a phone: only the columns go to the side"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "what is below all rows is in the page, open or not: with hundreds of rows bring it when it is asked for",
+    "a row that opens at the lower edge of the box shows below it, and the box does not scroll by itself",
+    "one level: no table that opens in one that is open",
+    "with no script all rows are open",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "work-table",
+    "pick-rows",
+    "disclosure",
+    "side-panel",
+    "tree"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "62b3b3ac",
+    "reviewed": null
+  }
+}

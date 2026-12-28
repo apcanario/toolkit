@@ -7,6 +7,7 @@ const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and t
 const hung = new WeakMap(); // box -> what ends its hold
 const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
 const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const given = new WeakSet(); // the boxes that hide() has closed: the focus is back already, and the browser tells of it later
 const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
 const open = []; // the boxes that are open, the last one on top: { box, close }
 
@@ -147,6 +148,7 @@ export function hide(box) {
   if (!isOpen(box)) return;
   box.hidePopover();
   back(box);
+  given.add(box);
 }
 const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
 function hold(box, root) {
@@ -166,23 +168,23 @@ function back(box) {
 
 /** Is it in the box, or in another one that a button in it has opened? */
 const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
-/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
-export const listens = (name, refuses = () => false) => ({
+/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. more(box): what else the app hears with {open}. */
+export const listens = (name, refuses = () => false, more = _ => ({})) => ({
   // the button that a person used: the box hangs on that one
   click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
     if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
     if (on && refuses(box)) return e.preventDefault();
-    const go = send(box, { open: on });
+    const go = send(box, { open: on, ...more(box) });
     if (on && !go && !isControlled(box)) return e.preventDefault();
     tell(box, root, on);
     // the browser opens it after this: Escape is for it at once, and before the next picture it has its place
-    if (on) enter(box, () => hide(box));
+    if (on) { given.delete(box); enter(box, () => hide(box)); }
     if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
     else { hung.get(box)?.(); leave(box); }
   },
-  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
+  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target) && !given.delete(e.target)) back(e.target); },
   // the focus goes on to the page: the box would lie over the place that has it
   focusout(e, root) {
     const to = e.relatedTarget;

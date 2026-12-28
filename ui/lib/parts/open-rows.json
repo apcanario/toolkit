@@ -1,0 +1,74 @@
+{
+  "part": "open-rows",
+  "group": "lists",
+  "source": "The line \"Row that opens\" of docs/plans/ar-17/README.md, and the pattern disclosure of WAI-ARIA. No app has it yet",
+  "elements": {
+    "open-rows": "any element; it is the part, round one `work-table`. With ticks it stands round `pick-rows`",
+    "work-table": "the part `work-table`, with all of its contract",
+    "table": "in work-table: the part `table`",
+    "grid": "the native table",
+    "foot": "in work-table: its line"
+  },
+  "inside": {
+    "[data-tick]": "on the first cell of each row and of the head, a td, as in `pick-rows`: it holds the arrow, and the tick after it when the rows have both. That cell and the name stay when the columns go to the side",
+    "tbody [data-tick] button": "a native button: the arrow. value: which row; its name says which row it opens. disabled: this one has nothing more. aria-expanded=\"true\" in the markup: it is open from the start",
+    "thead [data-tick] button": "optional: a native button that opens all rows of the page, or closes them when all are open",
+    "tr[data-more]": "a row of its own right after the row of the arrow, with one td over all columns. Not hidden in the markup",
+    "[data-inner]": "in that td: one element that holds all of it",
+    "[data-body]": "in the inner one: what there is to see. Anything can stand in it, but no second table of this kind",
+    "[data-more] [data-part=\"waiting\"]": "optional, in the inner one: the part `waiting`, when what there is to see comes late",
+    "[data-again]": "optional, in the inner one: a native button with hidden in the markup: it shows after a bad end"
+  },
+  "takes": {
+    "data-is": "optional, on tr[data-more]; the app writes it: \"work\", then \"done\" or \"failed\". While it is on its way, and after a bad end, [data-body] is hidden"
+  },
+  "layout": "open-rows.css, and work-table.css, table.css, waiting.css and hang.css with it. What is below a row is as wide as the box and not as the table",
+  "states": {
+    "rest": "",
+    "hover": "an arrow, a head, again: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "open": "the arrow: [aria-expanded=\"true\"]",
+    "all open": "the arrow in the head: [aria-expanded=\"true\"]",
+    "on its way": "[data-more][data-is=\"work\"]",
+    "failed": "[data-more][data-is=\"failed\"]",
+    "disabled": "the arrow: :disabled",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{row, open, turn, more}, before one opens or closes: row is the value of the arrow, turn the arrow and more the row below it. Bring here what is below it, and write data-is on more; when you draw the rows again here, on the new row. {all: true, open, rows}: the same for many at once, with the values of those that change. {row, again: true, turn, more}: a person wants it loaded once more. preventDefault() leaves the rows as they are. The events of the table and of the menu come up too: look at e.target"
+  },
+  "calls": {
+    "openRow(el, row, on)": "opens one row in code, or closes it with false: row is the value of its arrow. No event comes. An app that writes aria-expanded itself calls sync(el) after it"
+  },
+  "keys": {
+    "Tab": "the one in the head, then one stop for all arrows of the rows. From there to the tick and the button of the same row, and then into what is below it",
+    "Enter, Space": "native: opens the row, or closes it. The focus stays at the arrow",
+    "ArrowDown, ArrowUp": "on an arrow: the arrow of the next row, of the one before",
+    "PageDown, PageUp": "on an arrow: ten rows on, ten rows back",
+    "Home, End": "on an arrow: the first row, the last one"
+  },
+  "rule": "what is below a row is a row of the same table, right after its row: a screen reader comes to it next, and a sort takes both along. As many can be open as a person wants. A row that the app hides takes what is below it along. A row that closes round the focus gives it to its arrow; a row that goes gives it to the arrow in its place. The pattern of the W3C gives each button a stop of its own; with 500 rows that is 500, so the arrows are one group here",
+  "sets": [
+    "aria-expanded and aria-controls on the arrows, and an id on the row below, where one is missing",
+    "hidden on tr[data-more], [data-body] and [data-again]",
+    "aria-expanded and disabled on the arrow in the head",
+    "tabindex on the arrows",
+    "data-is on waiting"
+  ],
+  "controlled": "the app writes aria-expanded, aria-controls, hidden, tabindex and data-is. The library moves the focus and says what a person wants to open",
+  "front_draws": [
+    "the arrow, another one when the row is open, in a place of 44 by 44 px or more, 24 or more when dense",
+    "an arrow that is off",
+    "what is below a row: the ground of the table, a padding, and a sign to which row it belongs",
+    "no line between a row and what is below it, or the two are two things",
+    "a place for the wait and for the button that loads again",
+    "what `work-table` and `waiting` ask for"
+  ],
+  "library_never": [
+    "makes a node or writes a word",
+    "loads what is below a row",
+    "closes one row when another opens",
+    "opens a row for a press on its words: they are there to be read and copied"
+  ]
+}

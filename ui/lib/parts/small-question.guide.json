@@ -1,0 +1,90 @@
+{
+  "part": "small-question",
+  "is": "A small box beside the button that was pressed: it asks one time if a person means it.",
+  "use_when": [
+    {
+      "say": "a thing of a list goes for good, and one sentence says what is lost",
+      "seen": "docs/plans/ar-17/README.md, the line \"Small question before a delete\": small question beside the button, before a delete or a similar act is done"
+    },
+    {
+      "say": "the act needs a moment, and a person must see if it was done",
+      "seen": "docs/plans/ar-17/README.md, the line \"Small question before a delete\": closed, open, busy after OK; danger style"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the thing can come back",
+      "instead": "toast",
+      "why": "do it, and offer the way back: no question before each press"
+    },
+    {
+      "say": "much is lost, or a person must read what goes away",
+      "instead": "dialog",
+      "why": "the page waits, and a click beside it is no answer"
+    },
+    {
+      "say": "there is one such button on the page, at its end",
+      "instead": "danger",
+      "why": "the words stand in the page and nothing has to open"
+    },
+    {
+      "say": "there is something to type or to choose",
+      "instead": "popover",
+      "why": "here there is a yes and a no"
+    },
+    {
+      "say": "many ticked things go at once",
+      "instead": "dialog",
+      "why": "it has room to say which ones, and that costs a slip of the hand more"
+    }
+  ],
+  "app_gives": [
+    "the question, with the name of the thing in it",
+    "a button for each thing, with its value and its name",
+    "the work itself, when it hears a yes, and its promise when it takes time",
+    "where the focus goes when the last thing of the list is gone"
+  ],
+  "words": [
+    "the question says the verb and the thing: \"Take away invoice 1042?\", and not \"Are you sure?\"",
+    "the two buttons can be read alone: \"Keep it\" and \"Take it away\", and not \"No\" and \"Yes\"",
+    "one sentence says what is lost, or that it cannot come back"
+  ],
+  "examples": [
+    {
+      "name": "invoices that go one by one",
+      "good": true,
+      "markup": "small-question.invoices.html",
+      "why": "one box serves all of them, and its words name the one that goes"
+    },
+    {
+      "name": "are you sure",
+      "good": false,
+      "markup": "small-question.bad-sure.html",
+      "why": "nobody can see which one goes, and a yes to words that say nothing is given without reading"
+    }
+  ],
+  "access": [
+    "the focus goes to the button that changes nothing, so a second press by mistake loses nothing",
+    "a screen reader hears the question as the name of the box, and then what is lost",
+    "the focus goes back to the button, or on to the next thing when this one is gone",
+    "that it is being done, and that it was not, is said aloud"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "a click beside it is a no: a person who slips has to ask again",
+    "when a person closes it while the work goes on, a bad end is not said here",
+    "with no script it opens and closes, the focus stays at the button, and the buttons do nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "danger",
+    "dialog",
+    "popover",
+    "toast"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "62b3b3ac",
+    "reviewed": null
+  }
+}

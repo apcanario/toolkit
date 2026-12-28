@@ -9,6 +9,25 @@ AM-1 · 2026-12-28 · 08:16 to 09:11 UTC · 55 min
 - **No old address is dead:** what moved has its old name, and the page goes on to the new place. `ui/docs/data/addresses.json` has the old ones, and a test asks for each.
 - **The weight:** a page of words loads 28 kB before a scroll, one of a standard component 89 kB, the home 204. No limit changed. No version, no tag.
 
+## 2026-12-28 — AR-18.25: large number, and history (no version)
+AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min
+- **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
+- **Some beside each other:** the names, the numbers and the trends of a line stand at one height each, also when one of them needs two lines.
+- **`history`:** who did what, and when, with a heading for each day. What went wrong and what still goes on have marks of their own form. "Show earlier" is busy until the app has the next ones; then the focus is on the first that came. When they do not come, a line says so and the button works again.
+- **The front check** looks at the signs of both parts as at those of `state`. No limit changed.
+- **The guide of `thread`** leads to `history` when the hour matters.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/numbers-history.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.22: a small question, and rows that open (no version)
+AR-18.22 · 2026-12-28 · 06:38 to 08:20 UTC · 1 h 42 min
+- **`small-question`:** a small box that asks "Delete invoice 1042?" beside the button that was pressed. One box serves all things of a list. The focus is on the button that changes nothing, and a held key answers nothing. Work that takes time is said in the box, and so is a bad end. When the thing is gone the focus goes to the next one.
+- **`open-rows`:** a row of `work-table` shows more below it. An arrow before the name opens it, one button opens all, and what is below can come late or be loaded again. All arrows are one stop of the keyboard.
+- **`table`:** a sort takes what is below a row along. **`work-table`:** a wait, a menu or a button that stands below a row is no longer taken for that of the table. **`pick-rows`:** from the arrow the Tab key goes to the tick of the same row, and a part below a row can have a value of its own. An app with no such rows sees no change.
+- **All boxes that hang** (`hang.js`): the focus goes back one time. The browser tells late that a box has closed, and a person who had let go meanwhile was called back.
+- **With no script** all rows are open.
+- **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
+
 ## 2026-12-28 — TK-31: a page that stood still in a test (no version)
 TK-31 · 2026-12-28 · 04:38 to 07:59 UTC · 2 h 39 min, and 42 min parked
 - **No part changed.** In two runs on GitHub a page of the board stopped, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.

@@ -76,7 +76,9 @@
     "form",
     "card",
     "work-table",
-    "copy"
+    "copy",
+    "large-number",
+    "history"
   ],
   "status": {
     "state": "progress",
