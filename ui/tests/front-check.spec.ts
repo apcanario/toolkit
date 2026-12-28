@@ -287,6 +287,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no mark of the focus on a button of a row', ['work-table'], [['desk.css', null, '.d-cells.d-cells button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
   ['a second column that never stays', ['work-table'], [['desk.css', null, '.d-cells.d-cells tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
   ['weak words of nothing here', ['nothing-here'], [['desk.css', null, '.d-why { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
+  ['the six kinds of a state', ['state'], [], []],
+  ['two kinds of a state that only a colour tells apart', ['state'], [['desk.css', null, '.d-state.d-state[data-kind="warning"]::before { background: var(--red); clip-path: circle(8px); } .d-state.d-state[data-kind="info"]::before { background: var(--fg); clip-path: circle(8px); }']], ['state / state / warning']],
+  ['a kind of a state with no sign', ['state'], [['desk.css', null, '.d-state.d-state[data-kind="fault"]::before { display: none; }']], ['missing / state / fault']],
+  ['a sign of a state that is too weak', ['state'], [['desk.css', null, '.d-state.d-state:not([data-kind])::before { background: var(--line); }']], ['contrast / state / neutral']],
+  ['words of a state that are cut', ['state'], [['desk.css', null, '.d-state.d-state { width: 60px; overflow: hidden; white-space: nowrap; }']], ['fit / state / at 320, 360, 390, 1000, 1920 px']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -401,14 +406,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 57 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 58 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 57]);
+  expect([said.faults, said.parts.length]).toEqual([[], 58]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

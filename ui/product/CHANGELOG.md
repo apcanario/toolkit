@@ -19,6 +19,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **`breadcrumbs`,** where a page stands and the way back up, in one line. With no room the steps in the middle fold into one button. `rcl` draws it; the other looks do not yet.
 - **`work-table`,** `table` for up to 500 rows that a person works with. It says when the rows are on their way, did not come, or are none. One menu serves all rows, a second column can stay at its side, and one button shows long words whole. `rcl` draws it; the other looks do not yet.
 - **`nothing-here`,** words in the place of a thing that is not there, with one step to do. `rcl` draws it; the other looks do not yet.
+- **`state`,** how a thing stands in one or two words: open, late, done. Six kinds, each with a sign of its own form, so it is told with no colour. `rcl` draws it; the other looks do not yet.
 - **`many-tabs`,** `tabs` that are more than the row has room for. The rest is in a menu at the end of the row, and the chosen tab always stands in it. `rcl` draws it; the other looks do not yet.
 - **`pagination`,** the pages of a long list: one on, one back, the numbers, a field for a page that is far, and how many rows a page has. It works when nobody knows how many pages there are. `rcl` draws it; the other looks do not yet.
 - **`progress`,** how far a longer job is, with the native bar. A screen reader hears the start and the end, and no step between. `rcl` draws it; the other looks do not yet.

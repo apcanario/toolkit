@@ -84,7 +84,8 @@
     "nothing-here",
     "waiting",
     "pagination",
-    "menu"
+    "menu",
+    "state"
   ],
   "status": {
     "state": "trial",

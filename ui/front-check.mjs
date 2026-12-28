@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
-import { at, change, changed, greyed, crossed, decode, drawnAt, edge, light, mark, share, turned } from './front-check-pixels.mjs';
+import { at, change, changed, greyed, crossed, decode, drawnAt, edge, light, mark, ratio, share, turned } from './front-check-pixels.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -44,7 +44,7 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, state: 150 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'many-tabs', 'pagination', 'work-table']; // a row that is measured again where it has room for all of it
 const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
@@ -80,6 +80,7 @@ const HANDLED = {
   'many-tabs': 'rest hover focus pressed chosen disabled dense|panel off|menu open|all fits|not all fits|cut', pagination: 'rest hover focus pressed current dense|at an end|seven places|five places|one page|no known end',
   progress: 'dense|not begun|at work|no known end|done|failed', waiting: 'dense|not begun|just begun|at work|done|failed|in an area',
   'nothing-here': 'rest dense|with no next step', 'work-table': 'rest hover focus pressed dense|menu open|on its way|nothing here|failed|whole words|two columns stay',
+  state: '|neutral|information|at work|success|warning|fault',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
@@ -534,6 +535,7 @@ async function look(tab, job) {
     await tab.load(front, part, mode);
   }
   if (['progress', 'waiting'].includes(part)) await ends(tab, part, tileClip, say, contrast, first);
+  if (part === 'state') await kinds(tab, say);
   if (part === 'wide') await edges(tab, tileClip, say);
   if (part === 'theme') { const [a, b] = await tab.do('signs'); if (a === b) say('state', `it shows ${a} of its two signs in this mode: one says which light a tap brings`, { state: mode, element: 'theme' }); }
   if (PLAIN[part]) for (const f of await plain(tab, part, tileClip)) say(f.rule, f.reason, { state: f.state, element: f.name });
@@ -663,6 +665,20 @@ async function ends(tab, part, clip, say, contrast, first) {
     if (greyed(...bars) < DRAWN) say('state', `the bar looks as the one that is ${is === 'work' ? 'at work' : is}`, { state: other === 'unknown' ? 'no known end' : other, element: 'bar' });
   }
   await tab.do('end', 'work');
+}
+
+const SIGN_AREA = 24; // pixels: so much of a sign has its contrast
+/** The six kinds of a state: each has a sign, one sees it, and no two signs have one form. The colours are out of it: a sign counts as ink on its ground. */
+async function kinds(tab, say) {
+  const signs = [];
+  for (const { kind, box } of await tab.do('states')) {
+    const img = box.w > 4 ? await tab.shot(grow(box, 0)) : null, own = img && Array.from({ length: img.w * img.h }, (_, i) => ratio(at(img, i % img.w, Math.floor(i / img.w)), at(img, 0, 0))).sort((a, b) => b - a), strong = own?.[SIGN_AREA - 1] ?? 1;
+    if (strong < 1.2) { say('missing', 'it has no sign: its words alone say it', { state: kind, element: 'state', box }); continue; }
+    if (strong < SHAPE - ROUND) say('contrast', `its sign has ${said(strong)}:1, not ${SHAPE}:1`, { state: kind, element: 'state', box });
+    const form = shape(img), twin = signs.find(s => differs(s.form, form) < 40);
+    if (twin) say('state', `its sign has the form of ${twin.kind}: with no colour nobody can tell them apart`, { state: kind, element: 'state', box });
+    signs.push({ kind, form });
+  }
 }
 
 /** A finger near the left end of a slider, then near its right end. */

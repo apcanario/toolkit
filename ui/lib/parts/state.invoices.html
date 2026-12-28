@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<table>
+<caption>Invoices</caption>
+<thead><tr><th scope="col">Customer</th><th scope="col">State</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mill Bakery</th><td><span data-part="state" data-el="state" data-kind="fault">Late</span></td></tr>
+<tr><th scope="row">Harbour School</th><td><span data-part="state" data-el="state" data-kind="work">On its way</span></td></tr>
+<tr><th scope="row">Hill Library</th><td><span data-part="state" data-el="state">Draft</span></td></tr>
+</tbody>
+</table>
+<button type="button" data-part="button" data-el="button">Mill Bakery has paid</button>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const late = document.querySelector('[data-part="state"]');
+document.querySelector('[data-part="button"]').addEventListener('click', () => {
+  late.dataset.kind = 'success';
+  late.textContent = 'Paid';
+  document.querySelector('[role="status"]').textContent = 'The invoice of Mill Bakery is paid';
+});
+</script>
