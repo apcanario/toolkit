@@ -28,7 +28,6 @@
     {"part": "row-that-opens", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},
     {"part": "small-question", "group": "layout", "state": "todo", "is": "“Delete this?”, at the button.", "from": "confirm"},
     {"part": "split-button", "group": "actions", "state": "todo", "is": "One main action, and the others behind an arrow.", "from": "menu-button"},
-    {"part": "state", "group": "feedback", "state": "todo", "is": "Open, late or done, in one word.", "from": "status"},
     {"part": "tags-in-a-field", "group": "inputs", "state": "todo", "is": "Shows in the field what a person picked.", "from": "tag-picker"},
     {"part": "two-end-slider", "group": "inputs", "state": "todo", "is": "From this to that, such as a price from 10 to 50.", "from": "range-slider"},
     {"part": "two-panes", "group": "layout", "state": "todo", "is": "Two panes, and a bar between them that moves.", "from": "splitter"},

@@ -576,6 +576,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a fresh reviewer found that "Take all away" took the tags of another list in the bar too, that the focus was lost when the app took a filter away later, and that with the names at the side a long value stood under no column. A test found that the bar took the number of the ticked rows for its own. The documentation could not say how to take a part that has a layout and no code: this is the first one.
 - **Picture:** `docs/plans/ar-18/phone-11.jpg`, `docs/plans/ar-18/desktop-11.jpg`
 
+### AR-18.12: state
+- **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
+- **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
+- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike (fault and information) differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
+- **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
+
 ### TK-28: a test of the menu at the side that was red now and then
 - **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
 - **Decision:** the part stays as it is, for in Chromium the first picture that a person sees has the box in its place. WebKit was not looked at. Lost: a wait for the attribute `data-hangs`, for a place that comes too late for the eye would then be green.
@@ -602,8 +609,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.
 
 ### AM-3: the page of a part, and how far each part is
-- **Changed:** the order of each page of the documentation, and the word for how far a part is. Before, a page began with the part in the looks; now it begins with the part alone and ends with the looks. "Stable" and "trial" went out; done, needs an update, in progress and not done yet came in, and 26 planned parts stand in the list.
+- **Changed:** the order of each page of the documentation, and the word for how far a part is. Before, a page began with the part in the looks; now it begins with the part alone and ends with the looks. "Stable" and "trial" went out; done, needs an update, in progress and not done yet came in, and 25 planned parts stand in the list.
 - **Decision:** the state says what the library knows of the drawings and of the plans, and not how many apps run on a part; that stays a line of the limits. Lost: a state that a program finds out by itself, for "needs an update" is a judgement; a test holds only what it can know, that a part is not done while a look does not draw it. Lost: a mark with no word in the menu, for a colour or a sign alone does not say it.
-- **Numbers:** 89 parts: 54 done, 12 need an update, 23 in progress (`ui/lib/`, `status.state`). A page of a standard part loads 83 kB before a scroll, 86 before (`ui/tests/lib-docs.spec.ts`, "the weight of a page"). A fresh reader with the pages alone told the state of five parts right, 5 of 5.
+- **Numbers:** 90 parts: 54 done, 12 need an update, 24 in progress (`ui/lib/`, `status.state`). A page of a standard part loads 83 kB before a scroll, 86 before (`ui/tests/lib-docs.spec.ts`, "the weight of a page"). A fresh reader with the pages alone told the state of five parts right, 5 of 5.
 - **Went wrong:** the first yellow was brown, for one colour had to be seen on light and on dark; it is a yellow box with a dark edge now. The fresh reader could not tell which limit was the reason for "needs an update": the first limit says it now, and the line leads there. The first draft said that the files of the looks wait until a person is near; a test that the review asked for showed that the typeface did not wait, and the claim and its line of CSS went out.
 - **Picture:** `docs/plans/am-3/phone.jpg`, `docs/plans/am-3/desktop.jpg`

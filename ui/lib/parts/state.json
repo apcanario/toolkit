@@ -1,0 +1,32 @@
+{
+  "part": "state",
+  "group": "feedback",
+  "source": "The line \"State in one word\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "state": "any element that holds words, as a span or an li; it is the part. Its words say the state, and data-kind says how a person should take it",
+    "group": "optional: what holds some of them, as a ul, with a name (aria-label)"
+  },
+  "states": {
+    "neutral": "no data-kind: not begun, or it says nothing good or bad",
+    "information": "[data-kind=\"info\"]: good to know",
+    "at work": "[data-kind=\"work\"]: it goes on, and nobody must do a thing",
+    "success": "[data-kind=\"success\"]: it is done, or right",
+    "warning": "[data-kind=\"warning\"]: it needs a look soon",
+    "fault": "[data-kind=\"fault\"]: it is wrong or late, and somebody must do something",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller words"
+  },
+  "events": {},
+  "roles": "none of its own, and it takes no focus: its words are read in their place. When one changes while a person looks, a line with role=\"status\" that was in the page before says the thing and its new state: \"Invoice 1042 is paid\"",
+  "sets": [],
+  "front_draws": [
+    "a sign for each kind, with a form of its own, so that the six are told with no colour",
+    "the sign at 3:1 against the ground, the words at 4.5:1",
+    "long words in more than one line, never broken where the whole word has room, and the sign at the first one",
+    "a paint that is not that of a button: nobody can press it"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file",
+    "writes a word, or picks the kind",
+    "cuts the words"
+  ]
+}
