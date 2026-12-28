@@ -101,6 +101,52 @@
    }
   },
   {
+   "part": "app-message",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-app-message.spec.ts",
+     "test": "news can be closed, and the focus goes on into the page",
+     "say": "not pressed by a test: a button of the strip tries again"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-app-message.spec.ts",
+     "test": "axe finds nothing: with each kind, and with nothing to say",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "breadcrumbs",
    "kind": "part",
    "cells": {
@@ -1669,6 +1715,52 @@
      "state": "partly",
      "by": "ui/tests/lib-hang.spec.ts",
      "test": "axe finds nothing, with each box open",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "message-to-close",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-message-to-close.spec.ts",
+     "test": "by key: Enter closes it and the focus goes on, and an Enter that is held closes no second one",
+     "say": "not pressed by a test: the button tries again: busy, a bad end with other words, and a good end"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-message-to-close.spec.ts",
+     "test": "axe finds nothing: with four of them, after a bad end, and with an empty place",
      "say": "on the bare part, with no look"
     },
     "person": {

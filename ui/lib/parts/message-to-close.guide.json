@@ -1,0 +1,92 @@
+{
+  "part": "message-to-close",
+  "is": "A message in the page, near the thing it is about, that a person reads, acts on and closes.",
+  "use_when": [
+    {
+      "say": "something went wrong in one part of the page, and the person can try again right there",
+      "seen": "docs/plans/ar-17/README.md, the line \"Message in the page\": a message near the thing it is about, that stays until it is solved or closed"
+    },
+    {
+      "say": "a person must know something before going on with this one record, and after reading it once wants it out of the way",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Message to close\": in the page"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is true for the whole app, such as \"No network\"",
+      "instead": "app-message",
+      "why": "beside one order it looks as if only that order had the trouble"
+    },
+    {
+      "say": "something is done, and there is nothing to read twice",
+      "instead": "toast",
+      "why": "it goes away by itself. This one must be closed by hand, each time"
+    },
+    {
+      "say": "nobody may close it, for it is still so",
+      "instead": "alert",
+      "why": "it has no cross, and it stands there as long as the app says so"
+    },
+    {
+      "say": "one value in a field is wrong",
+      "instead": "field",
+      "why": "the words belong to the input, and they are read with it"
+    },
+    {
+      "say": "the person must decide before anything goes on",
+      "instead": "dialog",
+      "why": "a message can be passed by"
+    }
+  ],
+  "app_gives": [
+    "the place, in the page from the start, with the message in it and hidden",
+    "the words and the kind, written before the message is shown",
+    "what the button does, as a promise in e.detail.until",
+    "a memory: a message that was closed and comes back on the next visit is a nuisance. Listen for the event and keep it",
+    "hidden on it when it is no longer so, also when nobody closed it"
+  ],
+  "words": [
+    "the title says what is so, with the name of the thing: \"Order 1042 is not saved\"",
+    "the text says what became of the person's work, or what to do: \"Your changes are still here.\"",
+    "the button is a verb: \"Try again\"",
+    "not \"Error\", \"Attention\" or \"Oops\""
+  ],
+  "examples": [
+    {
+      "name": "an order that is not saved",
+      "good": true,
+      "markup": "message-to-close.order.html",
+      "why": "it stands over the order, says that nothing is lost, and tries again on the spot. The first try fails, and the message says so; the second one works, and it goes"
+    },
+    {
+      "name": "a place that comes with its words",
+      "good": false,
+      "markup": "message-to-close.bad-late.html",
+      "why": "the place is made in the same moment as the words, so a screen reader says nothing. And the title says only that something is wrong"
+    }
+  ],
+  "access": [
+    "it is heard when it comes, and the person stays where they are",
+    "the cross has the title in its name: with three messages one knows which one goes",
+    "after it is closed by key the focus is on the next thing in the page, so the way goes on from there",
+    "a try that did not work is said again, also the second time"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "one that is in the page from the start is read in its place, and not said",
+    "more than three in one place, and nobody reads them: join them, or show the worst",
+    "a person who closed it cannot get it back, unless the app has a place for that",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "alert",
+    "app-message",
+    "toast",
+    "nothing-here"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "b3782183",
+    "reviewed": null
+  }
+}

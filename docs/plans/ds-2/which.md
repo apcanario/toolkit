@@ -67,6 +67,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees on a button or a link how many are new there | count |
 | sees who did it or who has it, by a small picture or by letters | person |
 | reads the first lines of a long note, and all of it when it matters | cut-words |
+| reads what went wrong with one thing in the page, tries again there, and closes it | message-to-close |
+| hears that something is so for the whole app, such as "No network" | app-message |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -294,6 +296,10 @@ Ask the question. The first answer is the part at the left.
 | cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |
 | cut-words, fit | Is there room for a button? | cut-words: all of it can be read | fit: a name on a button or a tile gets smaller |
 | cut-words, work-table | Is it a cell of a table? | work-table: one button shows all the long words | cut-words: one text with its own button |
+| message-to-close, app-message | Is it true for the whole app? | app-message: one strip over all pages | message-to-close: beside the thing it is about |
+| message-to-close, alert | May a person take it away? | message-to-close | alert: it stands there as long as it is so |
+| message-to-close, toast | Must it wait until a person has read it? | message-to-close | toast: it goes away by itself |
+| app-message, toast | Is it still so? | app-message: until it is over | toast: it is done |
 | list-to-select, tree | Are there levels? | tree | list-to-select: one column |
 | list-to-select, choice | Is it a list beside what it is about? | list-to-select: each row has room for a second line | choice: two to seven short values |
 | list-to-select, row | Does one of them stay chosen? | list-to-select | row: read, or a link to a page |

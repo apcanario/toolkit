@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 — AR-18.28: message to close, and app message (no version)
+AR-18.28 · 2026-12-28 · 11:43 to 12:24 UTC · 41 min
+- **`message-to-close`:** a message in the page, near the thing it is about. It is heard when it comes, and it goes when a person closes it or when a second try works. After a try in vain other words stand in its place. Closed by key, the focus goes on to the next thing. The empty place takes no room.
+- **`app-message`:** one strip over the whole app. One message at a time, the worst one first. "No network" comes by itself after a second, and "The network is back" stays for six. It pushes the page down, stays at the top, and writes its height into `--app-message`.
+- **`top-bar`** stays under the strip when there is one. With none nothing changes.
+- **`message.js`:** what the two share. No component of its own.
+- **`alert`** is "done": what its page still promised, a way to close it and a place over the app, are these two.
+- **The front check** knows both components. The strip is looked at in each of its four kinds. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/messages.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.27: person, and cut words (no version)
 AR-18.27 · 2026-12-28 · 11:00 to 11:40 UTC · 40 min
 - **`person`:** a small picture of a person or a firm. With no picture, with one that does not load, and until it is there, one sees the letters of the name in the same square. A face can stand alone, large, or for nobody yet; a row of them ends in a button for the list of all.

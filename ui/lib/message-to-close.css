@@ -1,0 +1,11 @@
+/* The layout of a message, one for all looks: the words, the one button at their end or under them, and the cross. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="message-to-close"]) { min-width: 0; }
+/* the empty place stays in the page, or nobody hears what comes into it. It takes no room, and no gap of a grid */
+[data-part="message-to-close"]:not(:has(> [data-el="message"]:not([hidden]))) { position: absolute; }
+:where([data-part="message-to-close"] [data-el="message"]) { display: flex; }
+:where([data-part="message-to-close"] [data-el="message"]) > * { flex: none; }
+:where([data-part="message-to-close"] [data-el="message"] > [data-el="body"]) { flex: 1; display: flex; flex-wrap: wrap; min-width: 0; }
+/* the words have all of the room, and with too little of it the button goes under them */
+:where([data-part="message-to-close"] [data-el="words"]) { flex: 999 1 13em; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="message-to-close"] [data-el="action"]) { flex: 1 0 auto; max-width: 100%; }
+:where([data-part="message-to-close"]) :where([data-el="title"], [data-el="text"], [data-el="again"]) { margin: 0; }

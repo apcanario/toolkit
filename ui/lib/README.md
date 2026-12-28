@@ -73,6 +73,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | count | how many are new, on a thing: a short number that one sees, the whole one that one hears, nothing at 0 (`count.css`: its layout) | `hidden`, its two texts |
 | person | a small picture of a person or a firm, and the letters of the name when there is none (`person.css`: its layout) | the letters, `data-is` |
 | cut-words | a text that is cut after some lines, and a button that shows all of it, there only when something is cut (`cut-words.css`: its layout) | `data-open`, `aria-expanded`, `hidden` on the button and its words |
+| message-to-close | a message in the page: heard when it comes, closed by a cross or by a try that works; the focus goes on to the next thing (`message-to-close.css`: its layout; `message.js`: what it shares with `app-message`) | `hidden` on the message, `aria-busy` on its button |
+| app-message | one strip over the whole app: the worst one first and one at a time; it hears the network by itself, and says how high it stands (`app-message.css`: its layout) | `data-is` on the messages, `hidden`, `--app-message` on the page |
 | two-panes | two panes and a bar between them that goes by finger, mouse and key, and closes the first one; with no room they stand under each other (`two-panes.css`: its layout) | `aria-valuenow` on the bar, `--at`, `data-folded`, `data-under` |
 | large-number | no code: a number with its name and how it changed; the numbers of a line stand at one height (`large-number.css`: its layout) | - |
 | history | the button for more: busy until the app has them, a word when they do not come, and the focus on the first one that came (`history.css`: its layout) | `aria-busy` on the button, `data-is`, `hidden` |

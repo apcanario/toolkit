@@ -62,6 +62,8 @@ import './move-by-hand.js';
 import './count.js';
 import './person.js';
 import './cut-words.js';
+import './message-to-close.js';
+import './app-message.js';
 
 import './history.js';
 import { mount } from './core.js';
