@@ -1,6 +1,6 @@
 // Tag field: round the input of a `multiselect`, with a tag for each answer that is picked. The answers, the list, the values and the error are of multiselect.js, and each tag is a `tag`.
 // Here: which tags show, and the keys. All tags are one stop of the Tab key, the arrows walk over them and into the input, and Backspace in the empty input takes the last one away.
-// Read on 2026-12-28: Fluent 2 (tag picker) for Backspace, Atlassian (select) for the arrows. The rule: parts/tag-field.json.
+// Read on 2026-12-28: Fluent 2 (tag picker) for Backspace. The arrows are those that docs/plans/ar-17/README.md names of Atlassian. The rule: parts/tag-field.json.
 import { all, define, give, isControlled, isOff, named, partOf, set } from './core.js';
 import { heldOf, letGo, open } from './multiselect.js';
 import { hideIt, valuesOf } from './pick-list.js';

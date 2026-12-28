@@ -47,5 +47,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["multiselect", "tag", "combobox", "choice", "form"],
-  "status": { "state": "trial", "since": "0e4561b0", "reviewed": null }
+  "status": { "state": "trial", "since": "c52dec53", "reviewed": null }
 }

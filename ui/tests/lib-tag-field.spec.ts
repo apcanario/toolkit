@@ -1,5 +1,5 @@
 // Tags in a field on the bare markup: all by key, what goes out with the form, and what one hears.
-// Read: fluent2.microsoft.design (tag picker) and atlassian.design (select); the list is that of lib-multiselect.spec.ts.
+// Read: fluent2.microsoft.design (tag picker); the arrows are of docs/plans/ar-17/README.md. The list is that of lib-multiselect.spec.ts.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';

@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.13: help button and split button, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.13: help button and split button, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -500,6 +500,52 @@ What the table of AR-17 has from Carbon, Material and React Spectrum (one settin
 cd ui && npx playwright test lib-right-click lib-field-extras   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-14.mjs                             # 39 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.16: choice in a form, and tags in a field
+
+To press: `choice-tags.html`, one file (`build-16.py`). A form for a delivery round, with its stops as tags and two choices. Beside it stands what is in the form now, read with `FormData`. The address picks: `choice-tags.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the open list, and a wrong form, light and dark. `pictures-16.mjs` stops when the form would send something else than what was pressed, or something is cut | `phone-16.jpg` |
+| Before and after at 1440 px, dense at 1024 px, and from right to left with the colour taken out | `desktop-16.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Fluent 2, tag picker](https://fluent2.microsoft.design/components/web/react/core/tagpicker/usage) | "When TagPickerInput is focused, pressing Backspace will remove the last tag" |
+| [Combobox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | the list and its keys, which `multiselect` has already |
+| [Radio of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) | an arrow chooses, which `choice` does already; the form gets the value with it |
+
+The arrows over the tags are those that the AR-17 table names of Atlassian. The page of its examples does not say it in its text today, so this was not read a second time.
+
+## Decided
+
+- **The value of a choice stands in a hidden textarea,** one on each line, as in `multiselect`. A reset brings its first text back, and a fieldset that is off takes it out: that is the browser's. Lost: a hidden input, which knows no reset. Lost: radios in the place of the buttons, which is new markup in 15 looks.
+- **The value and the state cannot differ.** The one that changed last is right, and a value with no item is taken away.
+- **With no textarea a choice sends nothing.** An app of today sees no change.
+- **A tag field is a `multiselect` with tags in it.** The list, the ticks, the error and the slow app are the same code.
+- **The markup has the tag of each answer, and the library shows and hides them,** for it makes no node. So the tags have the order of the list and not that of the picking, and Backspace takes the last one that one sees.
+- **All tags are one stop of the Tab key.** Lost: one stop for each, which is ten presses to pass a field. The hint in the field says how one gets there.
+- **Backspace that is held stops at the empty input.** A person who empties a word does not lose tags.
+- **A press on a cross moves no focus,** so a phone brings no keyboard, and an open list stays open.
+- **The number is heard and not seen:** the tags say it to the eye.
+
+## Left out, with its reason
+
+- "+3" for the rest, and new words that are no answer: no case asks for them yet. The first is in the backlog (`docs/NEXT.md`).
+- A greatest number of its own: the app refuses the pick, as in `multiselect`.
+- `required` for a choice: `radio` has it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-choice-form lib-tag-field      # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-16.mjs                             # 39 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AR-18.16: choice in a form, and tags in a field (no version)
+AR-18.16 · 2026-12-28 · 02:40 to TIME
+- **`choice`:** what is chosen goes out with a form, when the part has a hidden textarea with a name (`data-el="value"`). One of many is one entry, some of many are one entry each, and none is no entry: as with native radios and checkboxes, which the test holds beside it. A reset brings the first state back, and a fieldset that is off takes it out. With no textarea nothing changes. It has no new drawing, so it holds in all looks.
+- **`tag-field`:** round the input of a `multiselect`, with a tag for each answer that is picked. Backspace in the empty input takes the last one away, the arrows walk over the tags, and all of them are one stop of the Tab key. After one is gone the focus is on the next one, and a screen reader hears which one it was.
+- **The list of a field with tags** is as wide as the whole field, and goes along when the tags take one more line.
+- **Repaired beside it:** a `combobox` in a shadow root threw an error when its form was reset, and kept its open question; a `multiselect` outside its form (`form="..."`) is reset with it.
+- **The front check** knows the part, and that two of its lines are for the ear alone. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/choice-tags.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.15: number, and switch in a form (no version)
 AR-18.15 · 2026-12-28 · 02:02 to TIME
 - **`number-field`:** a number that a person types, or changes with a minus and a plus. The arrows go one press, Page Up and Page Down ten. A button that has nowhere to go is off. One press can go further than the smallest step (`data-by`).

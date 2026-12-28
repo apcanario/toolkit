@@ -52,6 +52,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | fills in many fields, in groups, and sends them together | form |
 | picks one of hundreds by typing some letters | combobox |
 | picks some of hundreds in one field of a form | multiselect |
+| picks some, sees each one in the field, and takes one back with one press | tag-field |
 | goes between the main pages of an app, and finds the search and the account on each | top-bar |
 | goes between many main pages of an app, in groups, and wants their width back at times | side-nav |
 | sees where a record stands in an app, and goes back up | breadcrumbs |
@@ -122,7 +123,7 @@ Ask the question. The first answer is the part at the left.
 | button, switch | Is it something to do, or a tool that stays in the hand? | button | switch: a setting that has a name and is on or off |
 | checkbox, switch | Does it count only when a form is sent? | checkbox | switch: at once |
 | checkbox, radio | Can more than one be on, or none? | checkbox | radio: always one of them |
-| choice, radio | Does it act at once, with short words? | choice: beside each other | radio: a form sends it, one to a line |
+| choice, radio | Are the words short, and is one chosen at the start? | choice: beside each other; it acts at once, and a form can send it | radio: one to a line, and `required` |
 | choice, select | Are there about seven or fewer? | choice: all in sight | select: the browser opens the list |
 | radio, select | Are there about seven or fewer in a form? | radio: all in sight | select |
 | button, link | Does the address stay the same? | button | link |
@@ -174,6 +175,8 @@ Ask the question. The first answer is the part at the left.
 | toolbar, button | Are there three or more, side by side? | toolbar: one stop of the keyboard | button |
 | combobox, select | Does a person type to find it, among more than about thirty? | combobox: the list gets shorter | select: the browser shows all of them |
 | multiselect, combobox | Can more than one be right? | multiselect: a tick each, and the list stays open | combobox: the list closes, and its words stand in the field |
+| tag-field, multiselect | Must each one be seen, with a cross, while one picks? | tag-field: the field grows with the tags | multiselect: one line, and the number in it |
+| tag-field, tag | Does one type to find the next one? | tag-field | tag: the words stand alone, over a list or at a record |
 | multiselect, checkbox | Are there more than about ten? | multiselect | checkbox: all of them are in sight |
 | top-bar, drawer | Are there seven pages or less, and no groups? | top-bar: seen at once, and folded when there is no room | drawer: a list at the side, with groups that fold |
 | side-nav, top-bar | Are there more than seven main pages, or groups of them? | side-nav | top-bar: a row takes no width from the page |

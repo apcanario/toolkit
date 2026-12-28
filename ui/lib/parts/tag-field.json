@@ -1,7 +1,7 @@
 {
   "part": "tag-field",
   "group": "inputs",
-  "source": "The line \"Chosen things as tags in the field\" of docs/plans/ar-17/README.md: Backspace is of Fluent 2, the arrows over the tags of Atlassian. No app has it yet",
+  "source": "The line \"Chosen things as tags in the field\" of docs/plans/ar-17/README.md: Backspace is of Fluent 2, the arrows over the tags are named there of Atlassian. No app has it yet",
   "elements": {
     "multiselect": "the part `multiselect` round it: its label, its list, its values, its hint and its error, with all of its contract. names is not needed: the tags say it",
     "tag-field": "any element in it, round the tags, the input and the button of the list; it is the part",
