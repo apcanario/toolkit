@@ -46,6 +46,16 @@ test('in a line with other things it goes under, and comes back when there is ro
   await open(page, `<div id="row" style="display: flex; width: 320px"><p style="flex: none; width: 60px">Order</p>${HTML.replace('<div data-el="group">', '<div data-el="group" style="display: contents">').replace(/<div data-part="button-group" data-el="button-group" id="late".*<\/div>\n/, '')}</div>`, { css: CSS });
   await expect.poll(() => lines(page)).toBe(3); await page.evaluate("one('#row').style.width = '600px'"); await expect.poll(() => lines(page)).toBe(1); await page.evaluate("one('#row').style.width = '320px'"); await expect.poll(() => lines(page)).toBe(3);
 });
+for (const place of ['align-self: flex-end', 'width: fit-content', 'display: inline-block']) test(`a place that is as wide as the group: it hears that there is room again, ${place}`, async ({ page }) => {
+  await open(page, `<div id="row" style="display: flex; flex-direction: column; width: 260px"><div style="${place}">${HTML}</div></div>`, { css: CSS }); await expect.poll(() => lines(page)).toBe(3); await page.evaluate("one('#row').style.width = '800px'"); await expect.poll(() => lines(page)).toBe(1);
+});
+test('a button that is hidden counts for nothing', async ({ page }) => {
+  await open(page, HTML, { css: CSS }); await run(page, 'no.hidden = true; sync(el)'); expect(await lines(page)).toBeLessThanOrEqual(2); expect(await run(page, 'return el.hasAttribute("data-under")')).toBe(false); await run(page, 'no.hidden = false; sync(el)'); expect(await lines(page)).toBe(1);
+});
+test('to look again moves nothing of the page', async ({ page }) => {
+  await page.setViewportSize({ width: 260, height: 400 }); await open(page, `<div style="height: 900px"></div>${HTML}`, { css: `${CSS} html { overflow-anchor: none }` }); await expect.poll(() => lines(page)).toBe(3);
+  await page.evaluate(() => scrollTo(0, 9999)); const was = await page.evaluate(() => scrollY); await run(page, "yes.ariaBusy = 'true'"); await page.waitForTimeout(100); expect(await page.evaluate(() => scrollY)).toBe(was); expect(await run(page, 'return el.style.minHeight')).toBe('');
+});
 test('a longer word, and one button more: it looks again', async ({ page }) => {
   await page.setViewportSize({ width: 420, height: 600 }); await open(page, HTML, { css: CSS }); expect(await lines(page)).toBe(1);
   await run(page, "back.textContent = 'Send back to the bakery'"); await expect.poll(() => lines(page)).toBe(3); await run(page, "back.textContent = 'Back'"); await expect.poll(() => lines(page)).toBe(1);

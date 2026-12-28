@@ -19,7 +19,7 @@
 :where([data-part="time-field"]) :where([data-el="input"]) { box-sizing: border-box; flex: 1; width: 100%; min-width: 0; }
 :where([data-part="time-field"]) :where([data-el="opener"]) { flex: none; }
 :where([data-part="time-field"]) :where([data-el="list"]) { display: grid; grid-template-columns: repeat(var(--times, 4), minmax(max-content, 1fr)); }
-:where([data-part="time-field"]) :where([data-el="option"]) { font-variant-numeric: tabular-nums; unicode-bidi: plaintext; }
+:where([data-part="time-field"]) :where([data-el="option"]) { unicode-bidi: plaintext; }
 [data-part="time-field"] [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }
 :host {
 --bg: #efeee9;
@@ -1446,7 +1446,6 @@ const say = time => { hours ??= new Intl.DateTimeFormat(undefined, { timeStyle: 
 /** Is a time right for the input? A copy says it, with the rule of the browser: min, max, a night from 22:00 to 06:00, and step. */
 function rule(input) {
   const copy = input.cloneNode();
-  copy.disabled = copy.readOnly = false;
   return time => { copy.value = time; return copy.value !== '' && copy.validity.valid; };
 }
 /** Which time is the one of the input, and which ones are off. */

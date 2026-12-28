@@ -23,7 +23,7 @@
     "button": "as one reads: the main one first, at the left or on top"
   },
   "events": {
-    "click": "native, at each button. While one is busy the app hears none, and no form is sent"
+    "click": "native, at each button. While one is busy it does not reach the app, and no form is sent. Only a listener with capture: true above the group still hears it"
   },
   "keys": {
     "Tab": "native: each button is a stop",

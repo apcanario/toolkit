@@ -23,7 +23,6 @@ const say = time => { hours ??= new Intl.DateTimeFormat(undefined, { timeStyle: 
 /** Is a time right for the input? A copy says it, with the rule of the browser: min, max, a night from 22:00 to 06:00, and step. */
 function rule(input) {
   const copy = input.cloneNode();
-  copy.disabled = copy.readOnly = false;
   return time => { copy.value = time; return copy.value !== '' && copy.validity.valid; };
 }
 /** Which time is the one of the input, and which ones are off. */

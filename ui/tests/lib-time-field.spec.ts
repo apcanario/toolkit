@@ -88,12 +88,28 @@ test('new times while the box is open: the focus stays on the same time, or goes
   await write(['11:00', '11:30', '12:00']); await expect.poll(() => at(page)).toBe('11:30'); await write(['08:30', '09:00', '13:00']); await expect.poll(() => at(page)).toBe('09:00'); await expect(option(page, '13:00')).toHaveAttribute('role', 'option'); await write([]); await write(['10:00']); await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden();
 });
 test('an app that draws the part again when it hears the time gets the change too', async ({ page }) => {
-  await open(page, `<div id="place">${HTML}</div>`, { css: CSS, app: `${HEARS} root.addEventListener("input", e => { const v = e.target.value; one("#place").innerHTML = one("#place").innerHTML; one("#pick-up").value = v; });` }); await opener(page).click(); await option(page, '12:00').click(); expect(await heard(page)).toEqual(['input 12:00', 'change 12:00']); await expect(input(page)).toHaveValue('12:00');
+  await open(page, `<div id="place">${HTML}</div>`, { css: CSS, app: `${HEARS} root.addEventListener("input", e => { const v = e.target.value; one("#place").innerHTML = one("#place").innerHTML; one("#pick-up").value = v; });` }); await opener(page).click(); await option(page, '12:00').click(); expect(await heard(page)).toEqual(['input 12:00', 'change 12:00']); await expect(input(page)).toHaveValue('12:00'); await expect(opener(page), 'and the focus').toBeFocused();
 });
 test('a key that is held opens the box and takes nothing', async ({ page }) => {
   await open(page, HTML, { css: CSS, app: HEARS }); await input(page).fill('11:10'); await heard(page); await opener(page).focus(); await page.keyboard.down('Enter'); await expect.poll(() => at(page)).toBe('11:00'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); await expect(box(page)).toBeVisible(); await expect(input(page)).toHaveValue('11:10');
   await page.keyboard.press('Escape'); await input(page).focus(); await page.keyboard.down('Space'); await expect.poll(() => at(page)).toBe('11:00'); await page.keyboard.down('Space'); await page.keyboard.up('Space'); await expect(box(page)).toBeVisible(); expect(await heard(page)).toEqual([]);
   await page.keyboard.press('Space'); await expect(input(page)).toHaveValue('11:00');
+});
+test('Enter that is held after it took a time sends no form, and opens the box no second time', async ({ page }) => {
+  await open(page, FORM(HTML), { css: CSS, app: HEARS });
+  for (const way of ['input', 'button']) { if (way === 'input') { await input(page).focus(); await page.keyboard.press('F4'); await expect.poll(() => at(page)).not.toBe(''); } else await begin(page, '11:30'); await page.keyboard.press('ArrowDown'); await page.keyboard.down('Enter'); await expect(box(page)).toBeHidden(); await expect(way === 'input' ? input(page) : opener(page)).toBeFocused(); for (let i = 0; i < 3; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); await expect(box(page), way).toBeHidden(); expect(await sent(page), way).toEqual([]); }
+  await input(page).focus(); await page.keyboard.press('Enter'); expect((await sent(page)).length, 'a new press does').toBe(1);
+});
+test('in a night one comes in at the last time before it', async ({ page }) => {
+  await open(page, HTML, { css: CSS }); const night = (value: string, ...times: string[]) => part(page, `list.innerHTML = ${JSON.stringify(times)}.map(v => '<button type="button" data-el="option" value="' + v + '"></button>').join(''); input.min = '22:00'; input.max = '06:00'; input.value = '${value}'; sync(el)`), all = ['22:00', '23:00', '00:00', '01:00', '06:00'];
+  await night('23:30', ...all); await begin(page, '23:00'); await page.keyboard.press('Escape'); await night('00:30', ...all); await begin(page, '00:00');
+});
+test('drawn again or moved while it is open: the button says that it is closed, and opens it', async ({ page }) => {
+  await open(page, `${HTML}<div id="other"></div>`, { css: CSS }); await begin(page); await page.evaluate("one('#other').append(one('[data-part=\"field\"]'))"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await page.evaluate("sync(one('[data-part=\"time-field\"]'))"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await begin(page);
+  await part(page, "const old = one('[data-el=\"box\"]'), now = old.cloneNode(true); now.removeAttribute('id'); old.replaceWith(now);"); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false'); await begin(page);
+});
+test('a fieldset that goes off closes it', async ({ page }) => {
+  await open(page, `<fieldset id="set">${HTML}</fieldset>`, { css: CSS }); await begin(page); await page.evaluate("one('#set').disabled = true"); await expect(box(page)).toBeHidden(); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
 });
 test('from right to left the two side arrows change places', async ({ page }) => {
   await open(page, HTML, { css: CSS, dir: 'rtl' }); await begin(page); await keys(page, ['ArrowLeft', '10:00'], ['ArrowRight', '09:30'], ['ArrowDown', '11:30']); const a = (await option(page, '08:00').boundingBox())!, b = (await option(page, '08:30').boundingBox())!; expect(b.x).toBeLessThan(a.x);

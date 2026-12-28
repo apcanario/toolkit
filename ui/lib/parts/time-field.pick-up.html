@@ -40,7 +40,8 @@ function offer() {
   document.querySelector('[data-el="list"]').innerHTML = TIMES.map(value => `<button type="button" data-el="option" value="${value}"${TAKEN[day.value].includes(value) ? ' aria-disabled="true"' : ''}></button>`).join('');
   rule();
 }
-day.addEventListener('change', offer);
+// and the field looks again: the same time can be free on the other day
+day.addEventListener('change', () => { offer(); time.dispatchEvent(new Event('input', { bubbles: true })); });
 // on the way down: the rule is there before the field looks at it
 time.addEventListener('input', rule, true);
 offer();
