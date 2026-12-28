@@ -18,6 +18,12 @@ AR-18.22 · 2026-12-28 · 06:38 to 07:42 UTC · 64 min
 - **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
 
+## 2026-12-28 — TK-31: a page that stood still in a test (no version)
+TK-31 · 2026-12-28 · 04:38 to 07:59 UTC · 2 h 39 min, and 42 min parked
+- **No part changed.** In two runs on GitHub a page of the board stopped, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.
+- **The cause is not known.** In one of the two it was not the opening of the sheet: the press never reached it.
+- **`ui/tests/stands-still.ts`:** when a test of `swap-layout.spec.ts` is red, the log says what stood still: the script of the page, its pictures, or the whole browser. It changes no result and no limit.
+
 ## 2026-12-28 — PV-12: a new product begins with its page about privacy (no version)
 PV-12 · 2026-12-28 · 03:55 to 07:29 UTC · 41 min, and 2 h 53 min parked
 - **The template:** a new page, app or site has the page about privacy with the approved words, a link to it, and `<meta name="tdm-reservation" content="1">` in the head of each published page, also of an old address that leads on. An engine has no page.
