@@ -28,6 +28,6 @@ export const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset({ target }) { setTimeout(() => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });

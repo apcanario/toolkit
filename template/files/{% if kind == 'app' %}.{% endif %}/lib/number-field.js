@@ -6,10 +6,12 @@ import { define, give, isControlled, isOff, named, partOf, redrawn, send, set } 
 const PART = 'number-field', FAR = 10, KEYS = { ArrowUp: 1, ArrowDown: -1, PageUp: FAR, PageDown: -FAR };
 const canChange = input => !input.matches(':disabled') && !input.readOnly;
 const same = (a, b) => a === b || a !== '' && b !== '' && Number(a) === Number(b);
+/** How many places a number has after its point: "0.07" has 2, "1e-7" has 7. */
+const places = text => { const [digits, power = 0] = text.toLowerCase().split('e'); return Math.max(0, (digits.split('.')[1] ?? '').length - Number(power)); };
 /** With step="any" the browser does not count: one press adds `by`, with as many places as the two numbers have. */
-function free(input, move) {
-  const places = text => (String(text).split('.')[1] ?? '').length, now = Number(input.value), { min, max } = input;
-  let to = Number((now + move).toFixed(Math.min(20, Math.max(places(input.value), places(move)))));
+function free(input, by, presses) {
+  const now = Number(input.value), move = by * presses, { min, max } = input;
+  let to = Number((now + move).toFixed(Math.min(100, Math.max(places(input.value), places(String(by))))));
   if (max !== '') to = Math.min(to, Number(max));
   if (min !== '') to = Math.max(to, Number(min));
   // over the most there is no more, and under the least no less
@@ -18,7 +20,7 @@ function free(input, move) {
 /** The value so many presses on. A copy of the input counts, with the rule of the browser: it holds min, max and step, and 0.1 and 0.5 are 0.6. */
 function after(input, presses) {
   const step = Number(input.step) || 1, by = Number(input.dataset.by) || step;
-  if (input.step === 'any') return free(input, by * presses);
+  if (input.step.toLowerCase() === 'any') return free(input, by, presses);
   const copy = input.cloneNode(), steps = Math.max(1, Math.round(by / step)) * Math.abs(presses);
   copy.value = input.value;
   if (presses > 0) copy.stepUp(steps); else copy.stepDown(steps);

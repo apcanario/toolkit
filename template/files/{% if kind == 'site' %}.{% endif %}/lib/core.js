@@ -79,8 +79,10 @@ export function arrows(e, group, root, kind) {
 }
 
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
+/** All fields of a form, also when one of them has the name "elements". */
+export const fieldsOf = form => form.localName === 'form' ? [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)] : [];
 /** The parts of a form that stand outside it: their input has form="<id>". */
-export const outside = (form, selector = EACH) => [...form.elements ?? []].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
+export const outside = (form, selector = EACH) => fieldsOf(form).filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 export function sync(el) {
   const root = el.getRootNode();

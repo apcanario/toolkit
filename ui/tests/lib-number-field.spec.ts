@@ -54,6 +54,15 @@ test('any number may be right: with step="any" a press adds data-by, or one, to 
   await boxes(page).press('PageDown'); await expect(boxes(page)).toHaveValue('0.5'); await off(page, true, false); await boxes(page).fill(''); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('1');
   await load(page).fill('0.1'); await press(page, 'Half a kilogram more').click(); await expect(load(page)).toHaveValue('0.6'); await press(page, 'Half a kilogram less').click(); await expect(load(page)).toHaveValue('0.1');
 });
+test('with step="any" the page keys add up with no long tail, small numbers too, and the word may be in capitals', async ({ page }) => {
+  await open(page, bare('number-field').replace('min="0" step="0.1" data-by="0.5"', 'step="ANY" data-by="0.07"')); const by = (value: string) => load(page).evaluate((e, value) => { e.setAttribute('data-by', value); }, value);
+  for (const [step, from, key, to] of [['0.07', '0', 'PageUp', '0.7'], ['0.57', '1.5', 'PageUp', '7.2'], ['0.57', '7.2', 'PageDown', '1.5'], ['0.0000001', '1', 'ArrowUp', '1.0000001'], ['1', '1e-7', 'ArrowUp', '1.0000001']]) { await by(step); await load(page).fill(from); await load(page).press(key); await expect(load(page), `${from} ${key} by ${step}`).toHaveValue(to); }
+});
+test('a reset that the app stops leaves the error; a field of the name "elements" stops nothing', async ({ page }) => {
+  await open(page, FORM(`${bare('number-field')}<input name="elements">`), { app: 'root.addEventListener("reset", e => { if (window.stay) e.preventDefault(); });' }); const error = page.getByText('Write a whole number, 1 to 12');
+  await boxes(page).fill('40'); await page.keyboard.press('Tab'); await expect(error).toBeVisible(); await page.evaluate(() => { (window as any).stay = true; }); await page.locator('#reset').click(); await page.waitForTimeout(50); await expect(boxes(page)).toHaveValue('40'); await expect(error).toBeVisible();
+  await page.evaluate(() => { (window as any).stay = false; }); await page.locator('#reset').click(); await expect(boxes(page)).toHaveValue('3'); await expect(error).toBeHidden();
+});
 test('a fieldset that goes off or on takes the buttons along, and one press after it counts', async ({ page }) => {
   await open(page, `<fieldset id="set" disabled>${bare('number-field')}</fieldset>`); const set = (on: boolean) => page.locator('#set').evaluate((e: HTMLFieldSetElement, on) => { e.disabled = !on; }, on);
   await off(page, true, true); await set(true); await off(page, false, false); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('4'); await set(false); await off(page, true, true);

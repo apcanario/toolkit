@@ -18,7 +18,7 @@ export const FAULTS = [
   { name: "data-by is not read", file: "number-field.js", from: "Number(input.dataset.by) || step", to: "step", test: "data-by: one press" },
   { name: "both buttons are always on", file: "number-field.js", from: "|| same(after(input, way), input.value)", to: "", test: "a button that has nowhere to go" },
   { name: "the buttons do not follow what one types", file: "number-field.js", from: "input(e) { const el = partWith(e); if (el) tell(el); },", to: "", test: "a button that has nowhere to go" },
-  { name: "any number: the press fails", file: "number-field.js", from: "  if (input.step === 'any') return free(input, by * presses);\n", to: "", test: "any number may be right" },
+  { name: "any number: the press fails", file: "number-field.js", from: "  if (input.step.toLowerCase() === 'any') return free(input, by, presses);\n", to: "", test: "any number may be right" },
   { name: "a number that is off is changed", file: "number-field.js", from: "  if (!canChange(input)) return tell(el);\n", to: "", test: "what the app changed without" },
   { name: "a wheel changes the number", file: "number-field.js", from: "target.readOnly = true;", to: "", test: "a wheel over the number" },
   { name: "after a wheel the number is read only", file: "number-field.js", from: "requestAnimationFrame(() => { target.readOnly = false; });", to: "", test: "a wheel over the number" },
