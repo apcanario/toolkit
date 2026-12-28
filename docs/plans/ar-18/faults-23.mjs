@@ -121,6 +121,7 @@ export const FAULTS = [
   { name: 'AltGr types nothing', in: CELLS, file: 'cells-to-edit.js', from: 'e.altKey && !graph', to: 'e.altKey', test: 'AltGr types' },
   { name: 'the Enter of an input method saves', in: CELLS, file: 'cells-to-edit.js', from: ' || e.keyCode === 229', to: '', test: 'AltGr types' },
   { name: 'another error gets the words', in: CELLS, file: 'cells-to-edit.js', from: '.find(one => one.parentElement.closest(\'[data-part]\') === el)', to: '[0]', test: 'a field with an error' },
+  { name: 'after a no another column takes the room', in: OWN, file: 'own-columns.js', from: 'if (!isControlled(el)) draw(el);\n}', to: '}', test: 'the app says no' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -81,6 +81,7 @@
     "keeps or sends a value: that is the listener's",
     "throws away what was typed, but for Escape",
     "writes a number format, or a word of its own",
-    "adds a row, or counts a sum"
+    "adds a row, or counts a sum",
+    "goes into a second table of this kind in a row that is open"
   ]
 }

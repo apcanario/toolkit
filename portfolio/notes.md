@@ -593,7 +593,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.23: own columns, and cells to edit
 - **Changed:** `own-columns`, one box in which a person sets the width, the place and the presence of each column; and `cells-to-edit`, a table in which one types as in a sheet. Drawn in rcl alone.
 - **Decision:** all that a drag does, one press in the box does too. Lost: a menu in each head, which on a phone shows two columns at a time. The table to edit is a grid, with one stop and the arrows; the table to read stays a table. Lost: one part for both, which would give each reader the keys of a sheet. A write is waited for in its cell, so a person goes on typing. Lost: the field that waits, as in `edit-in-place`.
-- **Numbers:** 111 planted faults in the code (`docs/plans/ar-18/faults-23.mjs`) and 12 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 112 planted faults in the code (`docs/plans/ar-18/faults-23.mjs`) and 12 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** a width of 160 px was 176, for the padding came on top; and a column that got wider took its room from its neighbours. The tests found both. The field was at least 12 letters wide at first and lay over the cell beside it: the check of the look found it when a sign in the head was taken away. A fresh reviewer found ten faults that the tests had not. The worst: with both parts on one table, a value went into the column beside it when the app drew the rows again, for a cell was known by its place and not by its name.
 - **Picture:** `docs/plans/ar-18/phone-23.jpg`, `docs/plans/ar-18/desktop-23.jpg`
 

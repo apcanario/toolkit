@@ -55,6 +55,7 @@ test('wider and narrower: 24 px for one press; a head and a number are never cut
 test('the app hears a width that is there, and at the end of its way nothing', async ({ page }) => {
   await open(page, PAGE, { css: CSS }); await opener(page).click(); const button = act(page, 'what', 'narrower'); for (let i = 0; i < 40 && await button.getAttribute('aria-disabled') === 'false'; i++) await button.click();
   const all = await heard(page), least = all.at(-1).wide; expect(least).toBe(await wide(page, 'what')); expect(least).toBeGreaterThan(44); expect(all.at(-1).columns[1].wide).toBe(least); expect(new Set(all.map(e => e.wide)).size).toBe(all.length);
+  await page.evaluate(wide => (window as any).lib['own-columns'].setColumns((window as any).one('#own'), [{ column: 'customer' }, { column: 'what', wide }]), least); await expect(button).toHaveAttribute('aria-disabled', 'false'); await button.click(); await expect(button).toHaveAttribute('aria-disabled', 'true'); expect(await heard(page)).toEqual([]);
   // with no rows the table is hidden, and has no width that one can read
   await act(page, 'what', 'wider').click(); await told(page); await page.evaluate(() => (window as any).one('tbody').replaceChildren()); await expect(page.locator('[data-el="table"]')).toBeHidden(); await act(page, 'what', 'wider').click(); await act(page, 'day', 'wider').click(); expect((await heard(page)).map(e => [e.column, e.wide])).toEqual([['what', least + 48]]);
 });
@@ -70,7 +71,7 @@ for (const dir of ['ltr', 'rtl']) test(`a drag of the bar, ${dir}: the edge goes
   await page.mouse.up(); expect(await wide(page, 'day')).toBe(first + 60); await expect(page.locator('#own')).not.toHaveAttribute('data-drags'); expect((await told(page)).map(e => [e.column, e.wide, e.order])).toEqual([['day', first + 60, undefined]]);
   await pull(page, 'day', 40 * on, false); await page.keyboard.press('Escape'); expect(await wide(page, 'day')).toBe(first + 60); await page.mouse.up(); expect(await wide(page, 'day')).toBe(first + 60); expect(await heard(page)).toEqual([]);
   // a press that trembles is no drag, and two quick ones take the width away
-  await pull(page, 'day', 2); expect(await heard(page)).toEqual([]); await page.mouse.down();
+  await pull(page, 'day', 2); expect(await heard(page)).toEqual([]); const held = (await bar(page, 'day').boundingBox())!; await page.mouse.move(held.x + held.width / 2, held.y + held.height / 2); await page.mouse.down();
   await page.evaluate(() => { const { one, lib } = window as any; const row = one('tbody tr'); row.append(row.cells[1]); }); await page.mouse.up(); expect(await seen(page)).toBe('customer what day price'); await bar(page, 'day').dblclick(); expect(await heard(page)).toMatchObject([{ column: 'day', wide: null }]); expect(await wide(page, 'day')).toBe(first);
 });
 test('a drag in a dialog: Escape is for the drag, and not for the dialog', async ({ page }) => {
@@ -79,7 +80,10 @@ test('a drag in a dialog: Escape is for the drag, and not for the dialog', async
 test('the app says no, or draws it itself: nothing changes', async ({ page }) => {
   await open(page, PAGE, { css: CSS }); await opener(page).click(); const first = await wide(page, 'day'); await page.evaluate(() => { (window as any).no = (d: any) => 'columns' in d; });
   const all = async (times: number) => { await tick(page, 'day').click(); await act(page, 'day', 'later').click(); await act(page, 'day', 'wider').click(); await box(page).evaluate((e: any) => e.hidePopover()); await pull(page, 'day', 50); await opener(page).click(); expect(await seen(page)).toBe('customer what day price'); await expect(tick(page, 'day')).toBeChecked(); expect(await wide(page, 'day')).toBe(first); expect(await page.locator('thead [data-wide]').count()).toBe(0); expect(await heard(page)).toHaveLength(times); };
-  await all(4); await page.evaluate(() => { (window as any).no = null; (window as any).one('#own').dataset.controlled = ''; }); await all(4);
+  await all(4);
+  // also when each has a width, and one of them takes the room that is left
+  const widths = () => Promise.all(['customer', 'what', 'day', 'price'].map(c => wide(page, c))); await page.evaluate(() => (window as any).lib['own-columns'].setColumns((window as any).one('#own'), ['customer', 'what', 'day', 'price'].map(column => ({ column, wide: 120 })))); const before = await widths(); await act(page, 'price', 'wider').click(); expect(await widths()).toEqual(before); await page.evaluate(() => (window as any).lib['own-columns'].setColumns((window as any).one('#own'), ['customer', 'what', 'day', 'price'].map(column => ({ column })))); await told(page);
+  await page.evaluate(() => { (window as any).no = null; (window as any).one('#own').dataset.controlled = ''; }); await all(4);
 });
 test('rows that come later find their columns, a sort sorts by the right one, and a column that the app hides is away', async ({ page }) => {
   await open(page, PAGE, { css: CSS }); await opener(page).click(); await act(page, 'price', 'earlier').click(); await act(page, 'price', 'earlier').click(); await tick(page, 'what').click(); expect(await seen(page)).toBe('customer price day');

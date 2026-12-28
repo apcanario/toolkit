@@ -139,7 +139,10 @@ function resize(el, column, asked) {
   // it stands at its end already
   if (wide === wideOf(headOf(el, column)) && wide !== asked) return draw(el);
   const now = change(el, but(el, column, { wide }), { column, wide });
-  if (now) tell(now, column, 'sized', { wide }); else w.last = was;
+  if (now) return tell(now, column, 'sized', { wide });
+  // the app said no: the column that takes the room that is left is the one of before
+  w.last = was;
+  if (!isControlled(el)) draw(el);
 }
 const ACTS = {
   narrower: (el, column) => { resize(el, column, Math.max(LEAST, nowOf(headOf(el, column)) - STEP)); },

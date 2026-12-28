@@ -811,7 +811,7 @@ What the table of AR-17 has "from memory" for the two parts could not be confirm
 ```
 cd ui && npx playwright test lib-own-columns lib-cells-to-edit   # what the parts do
 cd ui && npx playwright test front-check -g desk                 # planted faults of a look
-node docs/plans/ar-18/faults-23.mjs                              # 111 planted faults of the library, each is found
+node docs/plans/ar-18/faults-23.mjs                              # 112 planted faults of the library, each is found
 
 cd ui && npx playwright test lib-large-number lib-history       # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
