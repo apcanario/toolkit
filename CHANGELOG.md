@@ -6,14 +6,15 @@ AR-21.3 · 2026-12-28 · 18:20 to @END@
 - **A default field** is in the base, as the button is, for the dialog and the help button have one in them. The tile of the field stays drawn by hand until AR-21.4.
 - **Three kinds of button more or less loud:** `main`, `danger` (the thick line) and `quiet`, as an attribute and not a class.
 - **rcl is the same,** pixel by pixel (`docs/plans/ar-21/same.mjs`, now with a window as narrow as a phone too), but for these, each on purpose:
-  - with forced colours the point of a busy button, the line round a tooltip and the point of a tool that is on are seen; they went away there. The three points of a line in `right-click` are three; they were one bar;
+  - with forced colours the point of a busy button, the line round a tooltip and the point of a tool that is on are seen; they went away there. The three points of a line in `right-click` are three; they were one bar. The tick and the arrow of a menu are seen;
   - "More" of a toolbar stays full under the mouse while its menu is open; it lost its sign there;
   - the thin cross of a note differs by at most 10 of 255 at its edge.
 - **A find:** the markup of `side-panel` in rcl had the panel before the page. So it stood on the left and the rows were as narrow as their words, on the board and in an app that copied it. The new markup is right.
 - **A theme with a pill for a corner:** a box that opens has at most 20 px, or it cuts its words. A test holds it.
 - **A rule of a page for each `button`** does not reach the bare buttons in a part any more with its corner, shadow, letters or least width.
 - **esc:** what lies over the page is the glass of the sheet of its app. Before that its notes shared 81 % of their styles with grv, and the limit is 80.
-- **grv has the character of its app:** labels printed in small letters, a dark window for what tells something (popover, small question, help, notes, the head of a dialog and of a panel), the items of a menu and the tools of a bar as keys on a plate, the one that is on in its colour, and the hatched frame round a key that works. Only `theme.css` changed, 35 lines now; no HTML and no layout. Before and after: `docs/plans/ar-21/grv-390.jpg`, `grv-1440.jpg`.
+- **grv has the character of its app:** the words on keys in small letters, a dark window for what tells something (popover, small question, help, notes, the head of a dialog and of a panel), the items of a menu and the tools of a bar as keys on a plate, the one that is on in its colour, and the hatched frame round a key that works. Only `theme.css` changed, 44 lines now; no HTML and no layout. Before and after: `docs/plans/ar-21/grv-390.jpg`, `grv-1440.jpg`.
+- **What stands in a box that opens can be read:** a new test measures each kind of button, a field with its help, tools and a menu there, in each theme. A theme can give such a box a ground of its own, and its names go down to all that stands in it: the first cut of grv had light words on light keys.
 - **portfolio:** two facts of a record stand beside each other on a phone of 390 px.
 - **A busy loud button** has its point in the ink of its words. In a theme whose mark is the colour of that button the point was not seen.
 - **The board warms up each look on a copy that nobody sees.** A part that a look does not draw stood there with no CSS, and the browser counted it as a thing that moves. It is left out now.
