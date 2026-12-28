@@ -54,7 +54,7 @@
     "aria-pressed on the handles, aria-disabled on up and down of the row in the hand",
     "role=\"status\" on the line that is heard, and its words"
   ],
-  "controlled": "while a row is in the hand the library moves the rows; when it is put down they stand again as the app drew them, the library sends partchange, and the app draws the new order. The focus goes to the handle of the same row",
+  "controlled": "while a row is in the hand the library moves the rows; when it is put down they stand again as the app drew them, the library sends partchange, and the app draws the new order in its listener, or before the promise in e.detail.until is done. Then the end is said, and the focus goes to the handle of the same row",
   "front_draws": [
     "the handle as something that one can take, and that is no menu",
     "the row in the hand, in more than its colour, on a ground that the others do not show through",

@@ -41,10 +41,10 @@ export const FAULTS = [
   { name: 'the other row stays in the hand when one goes back', in: MOVE, file: 'move-by-hand.js', from: 'if (hand?.el === el) end(false); home(held);', to: 'home(held);', test: 'the app says no' },
   { name: 'the focus goes with the old row', in: MOVE, file: 'move-by-hand.js', from: '    refocus(el, root);\n  },\n  gone', to: '  },\n  gone', test: 'an app that draws' },
   { name: 'the focus goes to the place and not to the row', in: MOVE, file: 'move-by-hand.js', from: 'rows.find(one => valueOf(one) === last.value) ??', to: '', test: 'an app that draws' },
-  { name: 'a row that went is still in the hand', in: MOVE, file: 'move-by-hand.js', from: 'if (hand && !hand.row.isConnected) open();', to: '', test: 'an app that draws' },
+  { name: 'a row that went is still in the hand', in: MOVE, file: 'move-by-hand.js', from: 'if (!hand.row.isConnected || !hand.el.contains(hand.row)) return open();', to: '', test: 'the new one comes later' },
   { name: 'it calls who went away', in: MOVE, file: 'move-by-hand.js', from: ': null; },\n    // a person goes on', to: ': last; },\n    // a person goes on', test: 'an app that draws' },
-  { name: 'the app finds an order that it does not know', in: MOVE, file: 'move-by-hand.js', from: '    home(held);\n    const { id } = el;', to: '    const { id } = el;', test: 'where the app draws' },
-  { name: 'a new order that did not come is said as done', in: MOVE, file: 'move-by-hand.js', from: 'now === at ? \'put\' : \'back\'', to: '\'put\'', test: 'where the app draws' },
+  { name: 'the app finds an order that it does not know', in: MOVE, file: 'move-by-hand.js', from: '    home(held);\n    send(el', to: '    send(el', test: 'where the app draws' },
+  { name: 'a new order that did not come is said as done', in: MOVE, file: 'move-by-hand.js', from: 'place === at ? \'put\' : \'back\'', to: '\'put\'', test: 'where the app draws' },
   { name: 'a row that is off is dragged', in: MOVE, file: 'move-by-hand.js', from: '!e.isPrimary || isOff(handle) ||', to: '!e.isPrimary ||', test: 'a row that is off' },
   { name: 'a hidden row counts as a place', in: MOVE, file: 'move-by-hand.js', from: '.filter(row => !row.hidden)', to: '', test: 'a row that is off' },
   { name: 'a row jumps back and forth', in: MOVE, file: 'move-by-hand.js', from: 'top < half(rows[at - 1])', to: 'top < topOf(rows[at - 1]) + rows[at - 1].offsetHeight', test: 'rows of different' },
@@ -67,6 +67,8 @@ export const FAULTS = [
   { name: 'it stands at the left', in: COUNT, file: 'count.css', from: 'inset-inline-start: 50%;', to: 'left: 50%;', test: 'the words are heard' },
   { name: 'one sees the words', in: COUNT, file: 'count.css', from: 'width: 1px; height: 1px;', to: '', test: 'the words are heard' },
   { name: 'from right to left it is +99', in: COUNT, file: 'count.css', from: 'direction: ltr; unicode-bidi: isolate;', to: '', test: 'the words are heard' },
+  { name: 'the end is said before the app has drawn', in: MOVE, file: 'move-by-hand.js', from: 'Promise.resolve(detail.until).then(look, look)', to: 'look()', test: 'the new one comes later' },
+  { name: 'a mouse that was let go outside still drags', in: MOVE, file: 'move-by-hand.js', from: 'if (!e.buttons) { drag = null; return; }', to: '', test: 'a mouse that goes out' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
