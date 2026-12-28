@@ -68,6 +68,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **`waiting`,** a sign and a line of words while your app works and nobody knows how long. It shows after a second, and its end is always said. `rcl` draws it; the other looks do not yet.
 - **A dense size, for a mouse:** `data-size="dense"` on the page or on a box, and the controls in it are lower. With no such word nothing changes. `rcl` draws it; the other looks show the size for a finger.
 - **`lib/undrawn.json`** says which look does not draw which part yet. The board, the documentation and the check of a look name it too, and `take.py --look` says it when you take such a part.
+- **An AI builds from one address:** each component has the sentence to copy, with its name.
 
 ### Changed
 

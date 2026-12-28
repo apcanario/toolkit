@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.30: error page, and used space (no version)
-AR-18.30 · 2026-12-28 · 12:26 to 14:36 UTC · 130 min
+AR-18.30 · 2026-12-28 · 12:26 to 15:23 UTC · 177 min
 - **`error-page`:** what stands in the place of a page that does not open: not found, no right to see it, or a fault. It says what happened and the way on. A button tries again on the spot, and says when that was in vain. The app can bring the focus to its title.
 - **`used-space`:** how much of a place is full, "8 of 10 GB", with the native `meter`. Nearly full, full and over the limit each bring a line that is heard one time. A small one stands in a cell of a table.
 - **`message.js`:** the second try of a message is that of the error page too. For the two parts that had it one thing is new: other words that come while it tries end that try, and the button is free.
@@ -10,6 +10,16 @@ AR-18.30 · 2026-12-28 · 12:26 to 14:36 UTC · 130 min
 - **The guide of `meter`** sent "how full a disk is" to the native element; it sends to `used-space` now, and so does `progress`.
 - **The front check** knows both. The page is looked at in each kind, the space large and small in each way that it stands, with no colour. New, for this part alone: the name and the line of a small used space are heard and not seen, so the check does not look for them, nor the text check of the board for the name. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/no-page-space.html`. No version, no tag.
+
+## 2026-12-28 — AM-2: an AI builds from the address (no version)
+AM-2 · 2026-12-28 · 11:00 to 14:01 UTC · 1 h 36 min, and 36 min parked (and 49 min of wait for Pedro's words, 12:56 to 13:45)
+- **The sentence on each component:** "Build with AI" stands before "Install", with the line to copy and the name of the component in it.
+- **`llms.txt` and `SKILL.md` begin with what to do,** in seven steps: choose, a theme, take, the page, the box, the events, try it. They stand one time, in `ui/docs/pages/steps.md`. The themes come with their colours and their typeface, and with the components that they do not draw.
+- **With no Python:** `ready/` has each theme to take as `take.py` would give it, in one style sheet with the layouts in it. The markup is there as `.txt`, for what fetches a page for an agent often gives it only the words of an HTML file. `ready/files.json` says which files go with which component.
+- **The proof:** three fresh agents with the sentence and a wish built a settings page that works, three of three, by touch and by key; so did one with no Python and no Git. What they stumbled over is repaired in the files, and three new ones built it again, three of three. A review found that the steps were too few for an instrument; with that repaired, three new ones and one with a handpan built again, four of four. `docs/plans/am-2/README.md`.
+- **Install** no longer says that a theme does not come by hand. A page of a component said "Python 3.11" where `take.py` needs 3.9.
+- **The copy key of the sentence** had a second line under it; the rule that should take it away was too weak.
+- **Pedro's words are in,** approved on 28 December: the line in the public changelog, the way to a theme by hand in Install, and the six instruments with one step more in Your first component. The public pages no longer say that there is no table for thousands of rows, for `huge-table` is there.
 
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
 AR-18.29 · 2026-12-28 · 11:43 to 12:44 UTC · 1 h 1 min

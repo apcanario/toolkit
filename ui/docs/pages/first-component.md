@@ -119,7 +119,7 @@ A component sends `partchange` before it changes. Read `e.detail`, not the eleme
 python3 take.py handpan --into lib
 ```
 
-The library makes no sound: your app hears `partchange` and plays. `handpan` and `touch-pad` have one step more than the other components: the theme has a script that draws a hit, and you give it to the component with `wear`.
+The library makes no sound: your app hears `partchange` and plays. `handpan`, `touch-pad`, `radar`, `bloom`, `strip` and `sphere` have one step more than the other components: the theme has a script that draws a hit, and you give it to the component with `wear`.
 
 ```html
 <link rel="stylesheet" href="lib/look/look.css">
