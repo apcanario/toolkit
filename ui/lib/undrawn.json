@@ -15,6 +15,6 @@
     "scifi": ["*.dense", "breadcrumbs", "combobox", "field-extras", "form", "help-button", "many-tabs", "menu", "multiselect", "nothing-here", "pagination", "popover", "progress", "right-click", "side-nav", "split-button", "state", "tag", "toolbar", "tooltip", "top-bar", "waiting", "work-table"],
     "eightbit": ["*.dense", "breadcrumbs", "combobox", "field-extras", "form", "help-button", "many-tabs", "menu", "multiselect", "nothing-here", "pagination", "popover", "progress", "right-click", "side-nav", "split-button", "state", "tag", "toolbar", "tooltip", "top-bar", "waiting", "work-table"],
     "tube": ["*.dense", "breadcrumbs", "combobox", "field-extras", "form", "help-button", "many-tabs", "menu", "multiselect", "nothing-here", "pagination", "popover", "progress", "right-click", "side-nav", "split-button", "state", "tag", "toolbar", "tooltip", "top-bar", "waiting", "work-table"],
-    "starter": ["*.dense", "breadcrumbs", "combobox", "field-extras", "form", "help-button", "many-tabs", "menu", "multiselect", "nothing-here", "pagination", "popover", "progress", "right-click", "side-nav", "state", "split-button", "tag", "toolbar", "tooltip", "top-bar", "waiting", "work-table"]
+    "starter": ["*.dense", "breadcrumbs", "combobox", "field-extras", "form", "help-button", "many-tabs", "menu", "multiselect", "nothing-here", "pagination", "popover", "progress", "right-click", "side-nav", "split-button", "state", "tag", "toolbar", "tooltip", "top-bar", "waiting", "work-table"]
   }
 }
