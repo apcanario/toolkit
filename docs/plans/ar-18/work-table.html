@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="small-question"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="table"]) { overflow: auto; max-width: 100%; }
 :where([data-part="table"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }
 :where([data-part="table"]) :where(th, td) { text-align: start; white-space: nowrap; }
@@ -649,6 +649,19 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-panes[data-folded]:not([data-under]) > .d-seam:dir(rtl)::after { rotate: 180deg; } .d-panes[data-folded][data-way="down"] > .d-seam::after { left: calc(50% - 9px); top: calc(50% - 5px); width: 18px; height: 11px; clip-path: polygon(0 0, 100% 0, 50% 100%); rotate: none; } .d-panes[data-folded][data-way="down"] > .d-seam::before { background: linear-gradient(currentColor, currentColor) 0 0 / calc(50% - 15px) 100% no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / calc(50% - 15px) 100% no-repeat; }
 .d-panes[data-under] { gap: 24px; } .d-panes[data-under] > .d-pane + .d-seam + .d-pane { padding-top: 24px; border-top: var(--hair) solid var(--mut); }
 @media (forced-colors: active) { .d-seam::before, .d-seam::after { forced-color-adjust: none; background: ButtonText; } }
+.d-sure { width: min(300px, var(--hang-wide, 100vw)); } .d-sure:popover-open { display: grid; grid-template-columns: minmax(0, 1fr); } .d-doubt { margin: 0; padding: 16px 16px 0; overflow-wrap: anywhere; } .d-loss { margin: 0; padding: 6px 16px 0; overflow-wrap: anywhere; }
+.d-outcome { margin: 0; min-height: 34px; padding: 6px 16px 8px; line-height: 20px; } .d-sure > .d-ends > .btn { min-height: 52px; } .d-sure > .d-ends > .btn[aria-disabled="true"] { opacity: 1; color: var(--mut); } .d-sure > .d-ends > .d-heavy[aria-disabled="true"] { border-color: var(--mut); }
+.d-seek > .d-opens { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); max-height: 100%; min-height: 0; } .d-opens > .d-work { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; } .d-seek:has(> .d-opens) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
+.d-cells tr > [data-tick]:has(> button) { font-size: 0; line-height: 0; } .d-cells[data-el] [data-tick] > button { position: relative; display: inline-block; width: var(--hit); min-width: 0; height: var(--hit); min-height: 0; margin: 0; padding: 0; vertical-align: top; color: inherit; } .d-cells [data-tick] > button + input { display: inline-block; vertical-align: top; }
+.d-cells[data-el] [data-tick] > button::before { left: calc(50% - 5px); top: calc(50% - 3px); width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); content: ""; position: absolute; } .d-cells[data-el] [data-tick] > button::after { content: none; }
+.d-cells[data-el] [data-tick] > button[aria-expanded="false"]::before { rotate: -90deg; } .d-cells[data-el] [data-tick] > button[aria-expanded="false"]:dir(rtl)::before { rotate: 90deg; } .d-cells[data-el] [data-tick] > button:disabled { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; }
+.d-cells[data-el] td[data-tick] > button[aria-expanded]:not(:active, :disabled) { background: none; color: inherit; } .d-cells[data-el] td[data-tick] > button:active:not(:disabled) { background: var(--fg); color: var(--bg); } @media (hover: hover) { .d-cells[data-el] td[data-tick] > button[aria-expanded]:hover:not(:active, :disabled) { background: var(--line); } } .d-cells[data-el] td[data-tick] > button:disabled:active { background: none; color: color-mix(in srgb, var(--fg) 38%, var(--bg)); }
+.d-cells[data-el] tbody tr:has(+ [data-more]:not([hidden])) > *, .d-cells[data-el] tbody tr:has(+ [data-more][hidden]:last-child) > * { border-bottom: 0; }
+.d-work .d-cells[data-el] tbody tr[data-more] > td { --on: var(--bg); height: auto; padding: 0; border-inline-end: 0; }
+.d-cells [data-inner] { padding: 2px 16px 18px; padding-inline-start: var(--held-tick, var(--hit)); font: var(--w-text) var(--t-text)/1.45 var(--sans); } .d-cells [data-inner]::before { content: ""; position: absolute; inset-block: -8px 18px; inset-inline-start: calc(var(--hit) / 2 - var(--hair) / 2); width: var(--hair); background: var(--mut); } .d-cells [data-inner] p { margin: 0; max-width: 46em; }
+.d-cells [data-more] [data-el="waiting"] { display: flex; align-items: center; gap: 12px; min-height: 24px; } .d-cells [data-more] [data-el="sign"]:not([hidden]) { --s: 8px; flex: none; width: calc(var(--s) * 4); height: var(--s); background: linear-gradient(var(--dot), var(--dot)) 0 0 / var(--s) 100% no-repeat, repeating-linear-gradient(90deg, var(--mut) 0 var(--s), transparent 0 calc(var(--s) * 1.5)); animation: d-beat 1.2s steps(3) infinite; }
+.d-cells [data-more] [data-el="waiting"]:not([data-is="work"], [data-is="failed"]) { min-height: 0; } .d-cells [data-more] [data-again] { min-width: var(--hit); min-height: var(--hit); margin-inline-start: -12px; margin-bottom: -12px; padding: 0 12px; color: inherit; font: inherit; text-decoration: underline var(--hair); text-underline-offset: 5px; }
+@media (hover: hover) { .d-cells [data-more] [data-again]:hover:not(:active) { background: var(--soft); } } .d-cells [data-more] [data-again]:active { background: var(--fg); color: var(--bg); }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
@@ -675,6 +688,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-masthead { gap: 4px 24px; padding-bottom: 10px; } :host([data-size="dense"]) .d-masthead > .d-path { margin-inline-start: -6px; margin-bottom: -4px; } :host([data-size="dense"]) .d-titled { padding-top: 0; } :host([data-size="dense"]) .d-big { font-size: 26px; } :host([data-size="dense"]) .d-deeds { gap: 4px; } :host([data-size="dense"]) .d-spare:not([popover]) { gap: 4px; } :host([data-size="dense"]) .d-spare[popover] > .d-deed { padding-block: 2px; }
 :host([data-size="dense"]) .d-staged { gap: 12px; } :host([data-size="dense"]) .d-page > .d-staged { padding: 12px; } :host([data-size="dense"]) .d-stage { padding-block: 3px; } :host([data-size="dense"]) .d-flight[popover] .d-tread.d-tread { padding-block: 2px; } :host([data-size="dense"]) .d-part { gap: 10px; } :host([data-size="dense"]) .d-topic { font-size: 20px; }
 :host([data-size="dense"]) .d-entry > .d-its-name { padding-block: 2px; } :host([data-size="dense"]) .d-shelf > .d-panes { padding: 12px; } :host([data-size="dense"]) .d-seam:focus-visible { outline-offset: -5px; } :host([data-size="dense"]) .d-panes[data-under] { gap: 16px; } :host([data-size="dense"]) .d-panes[data-under] > .d-pane + .d-seam + .d-pane { padding-top: 16px; }
+:host([data-size="dense"]) .d-doubt { padding: 10px 12px 0; } :host([data-size="dense"]) .d-loss { padding: 3px 12px 0; } :host([data-size="dense"]) .d-outcome { min-height: 26px; padding: 3px 12px 5px; line-height: 18px; } :host([data-size="dense"]) .d-sure > .d-ends > .btn { min-height: 34px; padding: 4px 8px; } :host([data-size="dense"]) .d-cells [data-inner] { padding-block: 0 10px; } :host([data-size="dense"]) .d-cells [data-inner]::before { inset-block: -4px 10px; } :host([data-size="dense"]) .d-cells [data-more] [data-again] { margin-inline-start: -8px; margin-bottom: -6px; padding: 0 8px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .d-ask, .d-ask::backdrop { transition: none; } }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); }
@@ -829,6 +843,7 @@ const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and t
 const hung = new WeakMap(); // box -> what ends its hold
 const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
 const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const given = new WeakSet(); // the boxes that hide() has closed: the focus is back already, and the browser tells of it later
 const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
 const open = []; // the boxes that are open, the last one on top: { box, close }
 
@@ -969,6 +984,7 @@ function hide(box) {
   if (!isOpen(box)) return;
   box.hidePopover();
   back(box);
+  given.add(box);
 }
 const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
 function hold(box, root) {
@@ -988,23 +1004,23 @@ function back(box) {
 
 /** Is it in the box, or in another one that a button in it has opened? */
 const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
-/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
-const listens = (name, refuses = () => false) => ({
+/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. more(box): what else the app hears with {open}. */
+const listens = (name, refuses = () => false, more = _ => ({})) => ({
   // the button that a person used: the box hangs on that one
   click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
     if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
     if (on && refuses(box)) return e.preventDefault();
-    const go = send(box, { open: on });
+    const go = send(box, { open: on, ...more(box) });
     if (on && !go && !isControlled(box)) return e.preventDefault();
     tell(box, root, on);
     // the browser opens it after this: Escape is for it at once, and before the next picture it has its place
-    if (on) enter(box, () => hide(box));
+    if (on) { given.delete(box); enter(box, () => hide(box)); }
     if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
     else { hung.get(box)?.(); leave(box); }
   },
-  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target)) back(e.target); },
+  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target) && !given.delete(e.target)) back(e.target); },
   // the focus goes on to the page: the box would lie over the place that has it
   focusout(e, root) {
     const to = e.relatedTarget;
@@ -1102,6 +1118,8 @@ function compare(a, b, number, down) {
   if (none(x) || none(y)) return none(x) - none(y);
   return (number ? x - y : x.localeCompare(y, undefined, { numeric: true })) * (down ? -1 : 1);
 }
+/** A row with more about the one before it (open-rows) goes where that one goes. */
+const together = rows => { const out = []; for (const row of rows) if (row.hasAttribute('data-more') && out.length) out.at(-1).push(row); else out.push([row]); return out; };
 
 define('table', {
   sync(el, root) {
@@ -1116,9 +1134,9 @@ define('table', {
       if (!el || !head) return;
       const at = head.cellIndex, order = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
       if (!send(el, { column: at, order })) return;
-      for (const th of all(el, 'thead th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
+      for (const th of all(head.closest('thead'), 'th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
       const number = head.hasAttribute('data-number');
-      for (const body of head.closest('table').tBodies) body.append(...[...body.rows].sort((a, b) => compare(word(a, at), word(b, at), number, order === 'descending')));
+      for (const body of head.closest('table').tBodies) body.append(...together(body.rows).sort(([a], [b]) => compare(word(a, at), word(b, at), number, order === 'descending')).flat());
     },
   },
 });
@@ -1283,13 +1301,15 @@ const $work_table = (() => {
 // Work table: a frame round the part `table`, for many rows that a person works with. On its way, there, nothing here, failed; two columns that stay; long words cut and whole; one menu for all rows.
 // The table is that of table.js: its names, its order, its layout. The words of the wait are those of waiting.js, and the menu that of menu.js. The library makes no node: 500 rows have 500 buttons and one menu.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/table/ and grid/. It is a table and no grid: the rule and why: parts/work-table.json.
-const { define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } = $core;
+const { all, define, give, idOf, isControlled, isOff, isSeen, partOf, send, set } = $core;
 const { hang, hide, isOpen, show: hold } = $hang;
 const { openMenu } = $menu;
 const { hideIt, isOf } = $said;
 
 const PART = 'work-table', ACT = 'tbody [data-act] button', PAGE = 10, MOST = .6; // PAGE: rows for one PageDown. MOST: the part of the box that columns which stay may take
-const menuOf = el => el.querySelector('[data-part="menu"]');
+/** What is of the table and not of a row: a row that is open (open-rows) can hold a wait, a menu or a button of its own. */
+const beside = (el, selector) => all(el, selector).find(one => !one.closest('tbody')) ?? null, named = (el, name) => beside(el, `[data-el="${name}"]`);
+const menuOf = el => beside(el, '[data-part="menu"]');
 const valueOf = one => one.getAttribute('value') ?? one.dataset.value ?? one.textContent.trim();
 const put = (one, name, on) => { if (one.hasAttribute(name) !== on) one.toggleAttribute(name, on); };
 const rowsOf = el => [...named(el, 'grid')?.tBodies ?? []].flatMap(body => [...body.rows]).filter(row => !row.hidden);
@@ -1322,7 +1342,7 @@ function follow(el, acts, root) {
 }
 /** What shows for the state of now, and the focus of what went. */
 function show(el, root) {
-  const box = named(el, 'table'), none = named(el, 'none'), again = named(el, 'again'), wait = el.querySelector('[data-part="waiting"]'), whole = named(el, 'whole'), is = isOf(el), bare = !rowsOf(el).length, empty = bare && !['work', 'failed'].includes(is), at = root.activeElement, mine = holder === el, held = at && el.contains(at);
+  const box = named(el, 'table'), none = named(el, 'none'), again = named(el, 'again'), wait = beside(el, '[data-part="waiting"]'), whole = named(el, 'whole'), is = isOf(el), bare = !rowsOf(el).length, empty = bare && !['work', 'failed'].includes(is), at = root.activeElement, mine = holder === el, held = at && el.contains(at);
   put(el, 'data-bare', bare);
   // the table with its heads goes too: nobody goes through the names of 20 columns to hear that there is nothing in them
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== 'failed'); hideIt(whole, bare);
@@ -1332,8 +1352,8 @@ function show(el, root) {
   follow(el, acts, root);
   // the button that had the focus is gone, off or in another place, and nobody took the focus since
   const lost = mine && (nowhere(root) || held && at.matches(ACT) && !acts.includes(at) || held && !!menu?.contains(at) && !isOpen(menu)); // a look may fade the menu out: its item is seen for that time
-  // a tick of a row is of pick-rows, which gives the focus on
-  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick]'))) return;
+  // a tick of a row is of pick-rows, and what is below a row of open-rows: they give the focus on
+  if (!lost && !(held && !isSeen(at) && !at.closest('tbody [data-tick], tbody [data-more]'))) return;
   if (lost && stop) return stop.focus();
   if (empty && none) { give(none, 'tabindex', -1); none.focus({ preventScroll: true }); } else box?.focus({ preventScroll: true });
 }
@@ -1346,7 +1366,7 @@ function measure(el) {
   if (!heads.length || !box.clientWidth) return;
   const wide = one => one?.getBoundingClientRect().width ?? 0, tick = heads[0].hasAttribute('data-tick') ? wide(heads.shift()) : 0, first = tick + wide(heads[0]), second = el.dataset.fixed === '2' ? wide(heads[1]) : 0, end = wide(heads.find(th => th.hasAttribute('data-act'))), high = grid.tHead.offsetHeight, two = second > 0 && first + second + end <= box.clientWidth * MOST;
   put(el, 'data-two', two);
-  tell('--held-tick', tick); tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high);
+  tell('--held-tick', tick); tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high); tell('--held-wide', box.clientWidth);
 }
 function watch(el) {
   // in the next frame: a new size inside this answer would be a second one, and the browser says so as an error
@@ -1378,7 +1398,7 @@ define(PART, {
     focusout(e, root) { if (!e.relatedTarget && partOf(e, PART) === holder) setTimeout(() => { if (nowhere(root)) holder = null; }); },
     pointerdown(e) { const el = partOf(e, PART), menu = el && menuOf(el), act = e.target.closest?.(ACT); if (el) worldOf(el).shut = act && menu && isOpen(menu) && worldOf(el).of === act ? act : null; },
     click(e, root) {
-      const el = partOf(e, PART), act = e.target.closest?.(ACT), whole = e.target.closest?.('[data-el="whole"]');
+      const el = partOf(e, PART), act = e.target.closest?.(ACT), whole = !e.target.closest?.('tbody') && e.target.closest?.('[data-el="whole"]');
       if (!el || e.defaultPrevented) return;
       if (whole && !isOff(whole)) { const on = whole.getAttribute('aria-pressed') !== 'true'; if (send(el, { whole: on })) set(whole, 'aria-pressed', on); }
       const menu = act && menuOf(el), w = worldOf(el), closed = w.shut === act && e.detail > 0;
@@ -1407,7 +1427,7 @@ define(PART, {
     },
   },
 });
-return { nowhere };
+return { beside, nowhere };
 })();
 const host = document.getElementById('host'), root = host.shadowRoot, asked = new URLSearchParams(location.search), $ = id => root.getElementById(id), work = $('work'), rows = $('rows'), many = +(asked.get('rows') ?? 500);
 const pick = (el, value) => { for (const item of el.children) item.setAttribute('aria-checked', item.value === value); };

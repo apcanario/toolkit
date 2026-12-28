@@ -22,7 +22,7 @@ export const FAULTS = [
   { name: "the box stays over the place that has the focus", file: "hang.js", from: "&& !openersOf(box, root).includes(to)) box.hidePopover();", to: "&& false) box.hidePopover();", test: "click outside and its own button" },
   { name: "the app cannot refuse", file: "hang.js", from: "if (on && !go && !isControlled(box)) return e.preventDefault();", to: "", test: "popover: the app says no" },
   { name: "one Escape closes all that is under it too", file: "hang.js", from: "  e.preventDefault();\n  e.stopImmediatePropagation();\n", to: "", test: "one Escape closes one thing" },
-  { name: "Escape is nobody's until the next frame", file: "hang.js", from: "    if (on) enter(box, () => hide(box));\n", to: "", test: "one Escape closes one thing" },
+  { name: "Escape is nobody's until the next frame", file: "hang.js", from: "    if (on) { given.delete(box); enter(box, () => hide(box)); }\n", to: "    if (on) given.delete(box);\n", test: "one Escape closes one thing" },
   { name: "the box has no name", file: "popover.js", from: "set(el, 'aria-labelledby', idOf(head, root));", to: "head;", test: "click outside and its own button" },
   { name: "the words of a tooltip come at once", file: "tooltip.js", from: "const WAIT = 500", to: "const WAIT = 0", test: "after a rest of the mouse" },
   { name: "the words go under the mouse", file: "tooltip.js", from: "const inWords = (e, to = e.target) => !!now && to?.nodeType === 1 && now.el.contains(to);", to: "const inWords = () => false;", test: "after a rest of the mouse" },

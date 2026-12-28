@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 — AR-18.22: a small question, and rows that open (no version)
+AR-18.22 · 2026-12-28 · 06:38 to 08:20 UTC · 1 h 42 min
+- **`small-question`:** a small box that asks "Delete invoice 1042?" beside the button that was pressed. One box serves all things of a list. The focus is on the button that changes nothing, and a held key answers nothing. Work that takes time is said in the box, and so is a bad end. When the thing is gone the focus goes to the next one.
+- **`open-rows`:** a row of `work-table` shows more below it. An arrow before the name opens it, one button opens all, and what is below can come late or be loaded again. All arrows are one stop of the keyboard.
+- **`table`:** a sort takes what is below a row along. **`work-table`:** a wait, a menu or a button that stands below a row is no longer taken for that of the table. **`pick-rows`:** from the arrow the Tab key goes to the tick of the same row, and a part below a row can have a value of its own. An app with no such rows sees no change.
+- **All boxes that hang** (`hang.js`): the focus goes back one time. The browser tells late that a box has closed, and a person who had let go meanwhile was called back.
+- **With no script** all rows are open.
+- **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
+
 ## 2026-12-28 — TK-31: a page that stood still in a test (no version)
 TK-31 · 2026-12-28 · 04:38 to 07:59 UTC · 2 h 39 min, and 42 min parked
 - **No part changed.** In two runs on GitHub a page of the board stopped, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.

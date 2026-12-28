@@ -1,0 +1,73 @@
+{
+  "part": "small-question",
+  "group": "layout",
+  "source": "The line \"Small question before a delete\" of docs/plans/ar-17/README.md, and the pattern dialog of WAI-ARIA. No app has it yet",
+  "elements": {
+    "small-question": "a native popover with an id: the attribute popover, with no value. It is the part. One for all things of a kind: it hangs on the button that was pressed. For a button in a dialog it stands in that dialog",
+    "opener": "a native button with popovertarget=\"<id>\", one for each thing. value: which thing; data-name: its name in the words of the question. It stands outside the box",
+    "ask": "the question. With data-text=\"Delete {name}?\" the library writes the name of the thing into it",
+    "text": "optional: what is lost, in one sentence. It can have data-text too",
+    "said": "optional, and needed when the write takes time: a line with role status that holds start and failed",
+    "start": "in said, with hidden: it is being done",
+    "failed": "in said, with hidden: it was not done, and what now",
+    "foot": "what holds the two buttons",
+    "keep": "a native button: nothing changes. It stands first",
+    "act": "a native button: it does it"
+  },
+  "takes": {
+    "data-side": "optional: \"over\" or \"beside\". With none it is under the button",
+    "data-from": "optional: \"end\". Under or over, it ends where its button ends: for a button at the end of a line",
+    "data-text": "optional, on ask and on text: the words with {name} in them, which is the data-name of the button"
+  },
+  "calls": [
+    "show(el, at): open it in code at the button of the thing, as after a menu",
+    "hide(el): close it; the focus goes back"
+  ],
+  "layout": "hang.css: the box is fixed, as wide and as high as its room at the most, and scrolls when it is higher",
+  "states": {
+    "rest": "",
+    "hover": "keep and act: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "closed": ":not(:popover-open)",
+    "open": ":popover-open; at the button aria-expanded=\"true\"",
+    "on its way": "[data-is=\"work\"]: keep and act are aria-disabled",
+    "failed": "[data-is=\"failed\"]",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{yes: true, value, at}: a person means it. value: that of the button; at: the button. Do it in the listener. When it takes time, set e.detail.until to the promise of it: the box stays and says so, closes when it is done, and says failed when the promise is false or fails. preventDefault() leaves the box open. And {open, value, at}, before it opens and before it closes: preventDefault() stops the opening; a close cannot be stopped"
+  },
+  "keys": {
+    "Enter, Space": "native, on the button: opens and closes it. In the box: presses the button with the focus. An Enter that is held answers nothing",
+    "Tab": "from keep to act, and out of the box to what stands after the button. Then the box closes, and nothing was done",
+    "Escape": "closes it, and nothing that is under it; nothing was done, and the focus goes back to the button"
+  },
+  "rule": "it opens with the focus on the button that changes nothing, so a second Enter by mistake loses nothing. The page stays in use: a click beside it is a no. After a yes the focus goes back to the button; when the app takes the thing away, then or later, it goes to the same button of the next thing, of the one before, or to what one can press in the row that has its place now. With nothing of these the app brings the focus on. What was begun goes on when a person closes the box meanwhile, and then the app says a bad end itself",
+  "sets": [
+    "role dialog, aria-labelledby from ask and aria-describedby from text",
+    "the words of what has data-text",
+    "aria-haspopup and aria-expanded on its buttons",
+    "data-is on the part, hidden on start and failed, aria-disabled on keep and act",
+    "autofocus on keep, while it opens",
+    "left, top, --hang-wide, --hang-high and --hang-at on the box",
+    "data-hangs: the side that it took: under, over, left or right"
+  ],
+  "controlled": "the browser has the state of open and closed. The app writes the role, the names, the words, aria-expanded, and what is on its way; it closes the box with hidePopover(). The library finds the place, hears Escape, gives the focus, and says what a person answered",
+  "front_draws": [
+    "the box: a ground, an edge that tells it from the page, a padding; no place, no greatest height and no overflow",
+    "`display` on :popover-open only, or the box always shows",
+    "the two buttons, 44 px high or more, 24 or more when dense, with room between them or a line; act is told from keep by more than its colour",
+    "that both are off while it is on its way",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "does the thing, or brings it back",
+    "holds the focus in the box: for a loss that needs that there is the dialog",
+    "makes a node, or writes a word that the app did not give"
+  ]
+}

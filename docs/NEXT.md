@@ -1,5 +1,16 @@
 # Next
 
+**A small question, and rows that open (2026-12-28, step AR-18.22):** the parts `small-question` and `open-rows`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.22. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-22.jpg` and `desktop-22.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.
+- **For the row "Cells to edit" and the row "Rows in levels":** the first cell with `data-tick` can hold an arrow, a tick, or both, and it stays when the columns go to the side. Rows in levels are not `open-rows`: they are rows with the same columns.
+- Backlog: a row that opens at the lower edge of a box that scrolls shows below that edge. The arrow turns, and the box does not move.
+- Backlog: a table in an open row that has its own rows that open. The arrows of the inner one would be taken for those of the outer one.
+- Backlog: many ticked rows and one small question for all of them. Today `dialog` does that, for it has room to say which.
+- Backlog: a bad end when a person has closed the question meanwhile. The app must say it, as with a `toast`.
+- Backlog, a find: seven planted faults of older steps find no text to change any more, for the code went on since: two of `faults-13.mjs`, two of `faults-4.mjs`, three of `faults.mjs`. A check that each planted fault still finds its text takes a second and would tell it.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A page that stood still in a test (2026-12-28, step TK-31):** `ui/tests/swap-layout.spec.ts`, axe with the toast and the sheet open, ran out of its 90 s two times on GitHub. The cause is not known. No part changed, for it could not be made to hang. No version.
 - **The numbers, with `modal()` of `ui/lib/sheet.js` and with the sheet from before AR-18.7, on pages that differ in nothing else:** the whole test 314 and 313 times in Chromium v1260 on GitHub (run 52230941757), 60 and 60 times in v1243 by hand. The toast and the press on "Open sheet" alone, 1965 and 1964 times in v1260 (run 52226312437), 377 and 378 in v1243. No hang in any. In v1243 the 60 and 60 are the test itself, and the presses are the probe; no log of them is kept.
 - **What that says:** on GitHub this test was red 2 times of 570 with `modal()` and 0 times of 1107 without: all 112 jobs with a result of it in these lines, from 25 December, 22:08, to 28 December, 05:48 UTC. If the two sheets are alike, both fall on that side one time in nine, so the hint stays a hint. At that rate 314 runs with no hang come one time in three, so they do not clear `modal()` either.

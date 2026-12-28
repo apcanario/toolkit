@@ -21,7 +21,7 @@
   },
   "inside": {
     "[data-long]": "on the cells of a column of long words: they are cut with three dots",
-    "[data-tick]": "optional: on the first cell of each row and of the head, with a native checkbox in it: the ticks of `pick-rows`. The names stand beside them, and both stay",
+    "[data-tick]": "optional: on the first cell of each row and of the head, with a native checkbox in it: the ticks of `pick-rows`; or with a button: the arrow of `open-rows`; or with both. The names stand beside them, and both stay",
     "[data-act]": "on the last cell of each row, and on an empty td at the end of the head: the column of the buttons",
     "tbody [data-act] button": "optional: a native button, with the value of the row and a name that says which row"
   },
@@ -63,7 +63,7 @@
     "tabindex and aria-haspopup on the button of each row, aria-expanded on the one of an open menu",
     "aria-labelledby on the menu: the button of the row",
     "tabindex -1 on none, when it takes the focus",
-    "--held-tick, --held-first, --held-start, --held-end and --held-top on the part: how much stays at each side"
+    "--held-tick, --held-first, --held-start, --held-end --held-top and --held-wide on the part: how much stays at each side, and how wide the box is"
   ],
   "controlled": "the app writes hidden, tabindex and data-whole. The library opens the menu, moves the focus, measures what stays, and says what a person chose",
   "front_draws": [

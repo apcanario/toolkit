@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,57 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.22: a small question, and rows that open
+
+To press: `ask-open.html`, one file (`build-22.py`). The orders of a bakery in a table whose rows open, and a question before one of them goes. Under it stands what the app heard. The address picks: `ask-open.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&open=311,313&ask=311&ticks=1&slow=1` (what each says stands in `build-22.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the question, a bad end, a row that is on its way, and one that did not come, light and dark. `pictures-22.mjs` stops when nobody sees what a title says, or something is cut | `phone-22.jpg` |
+| Before and after at 1440 px. At 1024 px: dense, with the focus on an arrow; while an order is taken away; with ticks; and from right to left with the colour taken out | `desktop-22.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Dialog of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) and [alert dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) | "When a dialog opens, focus moves to an element inside the dialog", and Escape closes it. The alert dialog "is a modal dialog that interrupts the user's workflow": this box does not stop the page, so its role is dialog |
+| [Carbon, modal](https://www.carbondesignsystem.com/building-blocks/core/components/modal/accessibility) | "For destructive interactions, the 'cancel' button takes focus" |
+| [Ant Design, popconfirm](https://ant.design/components/popconfirm/) | A title that asks, a description, two buttons. Its page names no key in the box |
+| [Disclosure of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Enter and Space open and close it, and `aria-expanded` stands on the button |
+| [Ant Design, table](https://ant.design/components/table/) | "Show an expand-all control for expandable rows on the current page"; a row that cannot open |
+| [Atlassian, table tree](https://atlassian.design/components/table-tree/usage) | "Each expandable row must give its chevron an accessible name that identifies the row" |
+
+So what the table of AR-17 has "from memory" for the small question is confirmed: the focus on the button that changes nothing, Escape, and a dialog named by its question. The way back of the focus is that of each box here.
+
+## Decided
+
+- **One question for all things of a kind.** It hangs on the button that was pressed, and `data-name` of that button stands in its words.
+- **The page stays in use.** A click beside it, Escape and the Tab key out of it are a no. Lost: a box that holds the focus; that is `dialog`.
+- **The app does the work in the listener,** and gives its promise when it takes time, as in `edit-in-place`. The line that says how it goes has its place from the start, so the buttons do not move.
+- **What is being written is known by its value,** so nobody does it twice by opening the question again.
+- **When the thing is gone the focus goes on:** to the same button of the next thing, of the one before, or to what one can press in the row in its place.
+- **An Enter that is held answers nothing:** the key that opened the box would press the button in it.
+- **The arrow has a cell of its own before the name,** and stands before the tick, as Carbon has it (the table of AR-17). The two share one cell, so the layout of the ticks is that of the arrow too. Lost: the name as the button, for its words are there to be copied.
+- **All arrows are one stop of the Tab key,** as the buttons and the ticks of the same table. The table of AR-17 has a stop for each; with 500 rows that is 500.
+- **What is below a row is as wide as the box and not as the table,** so on a phone its words are read with no move to the side.
+- **Nothing in the rows has `data-el`,** as in `work-table`: the check and the board take each named element out of the markup one time, and rows are many.
+- **More than one can be open.** Lost: one closes when another opens, which moves the rows under the hand.
+
+## Left out, with its reason
+
+- To open the question when the focus comes, as Ant Design can: a person who goes past a button asked for nothing.
+- A press on the whole row: its words are there to be read, and a row has a tick and a menu too.
+- A scroll to what has opened at the lower edge: in the backlog (`docs/NEXT.md`).
+
+## Checks
+
+```
+cd ui && npx playwright test lib-small-question lib-open-rows   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-22.mjs                             # 93 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
