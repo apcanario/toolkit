@@ -1,0 +1,92 @@
+{
+  "part": "pick-in-levels",
+  "is": "One thing that stands under others, such as a street in a town in a country: a person goes in level by level.",
+  "use_when": [
+    {
+      "say": "a person knows the way to the thing better than its name: country, town, street",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Pick in levels\": country, city, street"
+    },
+    {
+      "say": "the levels are large, and each one comes from the server when it is asked for",
+      "seen": "docs/plans/ar-17/README.md, the line \"Pick from a tree or in levels\": picks one or more things from a tree, in a drop-down or level by level in columns"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person knows the name and can type it",
+      "instead": "combobox",
+      "why": "three letters are quicker than three levels"
+    },
+    {
+      "say": "all of it is one short list",
+      "instead": "select",
+      "why": "with one level there is no way to go"
+    },
+    {
+      "say": "the tree stays on the page, and one works with what is chosen",
+      "instead": "tree",
+      "why": "it is always open, and one sees more branches at a time"
+    },
+    {
+      "say": "many things are chosen",
+      "instead": "multiselect",
+      "why": "here the box closes with the first one"
+    }
+  ],
+  "app_gives": [
+    "a value for each option that no other one has: \"lis\" for the town, and not \"1\" in each level",
+    "an empty level under each branch whose options come later, and its promise in detail.until, so the part can say that nothing came",
+    "data-levels when the levels come later: the part cannot know how deep it will be",
+    "the words of way and last for a value whose level is not in the page yet",
+    "an option \"All of Porto\" where the whole branch can be taken",
+    "a check on the server that the value is one of yours"
+  ],
+  "words": [
+    "the label names what one takes in the end: \"Street\", and not \"Place\"",
+    "the head of a level says what stands in it: \"Town\"",
+    "the words while nothing is chosen say what to do: \"Choose a street\"",
+    "the way back says from where: \"Back from Porto\""
+  ],
+  "examples": [
+    {
+      "name": "a team whose names come later",
+      "good": true,
+      "markup": "pick-in-levels.team.html",
+      "why": "the second level is asked for when it is opened, and a person hears that it is on its way"
+    },
+    {
+      "name": "four colours in two levels",
+      "good": false,
+      "markup": "pick-in-levels.bad-short.html",
+      "why": "four words fit in one list, and one press is enough. Here it takes three, and nobody sees blue before dark is open"
+    }
+  ],
+  "access": [
+    "the field is heard as a combobox with its name, and what is chosen with all of the way",
+    "the box is heard as a tree: each option says its level, and if it is open, closed or chosen",
+    "the whole of it goes by key, and the focus is back on the button when the box closes",
+    "an option that is off can be reached and is heard as off",
+    "on a phone there is one level at a time, with a button for the way back"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "one thing alone is taken, and only an end",
+    "no search in all levels: a letter looks in the level that one is in",
+    "with some thousand options in the page each step reads all of them again, and that was not measured. Let the levels come when they are asked for",
+    "with no script the button opens nothing, and nobody sees the input",
+    "Right opens a branch and goes in at once. In the pattern of the W3C that is two presses",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "tree",
+    "combobox",
+    "select",
+    "field",
+    "menu"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "196c249c",
+    "reviewed": null
+  }
+}

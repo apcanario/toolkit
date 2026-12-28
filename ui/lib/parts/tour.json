@@ -1,0 +1,79 @@
+{
+  "part": "tour",
+  "group": "layout",
+  "source": "The line \"Guided tour\" of docs/plans/ar-17/README.md, and the pattern dialog-modal of WAI-ARIA. No app has it yet",
+  "elements": {
+    "opener": "a native button outside it with data-opens=\"<id of the tour>\", with an id of its own: a person can see it again",
+    "thing": "optional: what a step speaks of, anywhere in the page, with an id",
+    "tour": "a native dialog with an id; it is the part",
+    "head": "in it: count and close",
+    "count": "which step of how many: the library writes it. data-text has {at} and {all}: \"{at} of {all}\"",
+    "close": "a native button with a name: it ends the tour at any step",
+    "steps": "what holds the steps; a screen reader hears each one that comes",
+    "step": "one step, all but the first with hidden in the markup",
+    "heading": "in a step: a heading. It is the name of the box",
+    "text": "in a step: one or two sentences",
+    "foot": "back, forward and done",
+    "back": "a native button: one step back",
+    "forward": "a native button: one step on",
+    "done": "a native button: at the last step, in the place of forward"
+  },
+  "takes": {
+    "data-about": "on a step: the id of the thing that it speaks of. A step whose thing is not in the page, or cannot be seen on this screen, is left out and not counted. A step with no data-about stands in the middle",
+    "data-side": "on a step: \"beside\" or \"over\". With none, or with no room there, under its thing, and over it when there is more room",
+    "data-value": "on a step: its name for the app. With none it is data-about"
+  },
+  "calls": [
+    "show(el): begin it in code, for a person who is here for the first time. False: there is no step to show",
+    "hide(el, done): end it in code"
+  ],
+  "layout": "tour.css and hang.css: a small box beside the thing, never out of the window. On a thing as large as the window it stands at its lower end. --wide: its width, 320px when it is missing. The hole in the ::backdrop is at --tour-x, --tour-y, with --tour-w and --tour-h",
+  "states": {
+    "closed": "not [open]",
+    "open": "[open]",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "backdrop": "::backdrop",
+    "hover": ":hover, of each button",
+    "focus": ":focus-visible, of each button",
+    "pressed": ":active, of each button",
+    "a step about a thing": "[data-lit]: the ::backdrop has a hole where the thing is",
+    "at an end": "back[aria-disabled=\"true\"], at the first step",
+    "the last step": "done:not([hidden])",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "back, forward": "as one reads: the one that goes on is last"
+  },
+  "events": {
+    "partchange": "{open: true, item} before it begins. {step, at, all} before each other step: its name, its number, and how many there are. {open: false, done: true} after the last one, and {open: false} when a person ends it before: keep that they saw it. preventDefault() leaves it as it is"
+  },
+  "keys": {
+    "Enter, Space": "presses back, forward, done or close (native). The focus is on forward at the start and stays there, and goes to done at the last step",
+    "Tab": "through the buttons of the box, and round: the focus stays in it",
+    "Escape": "ends it at any step"
+  },
+  "rule": "the page waits while it is open: what a step speaks of is seen and cannot be pressed. The thing comes into view by itself, and the box and the hole go along when it moves. At the end the focus goes back to where it was, and all that was scrolled is where it was. A press beside the box ends nothing. A key that is held goes one step. With one step there is no count and no back",
+  "sets": [
+    "what `sheet` sets on a dialog; closedby=\"closerequest\", aria-labelledby and aria-describedby on the part",
+    "hidden on the steps, on count, back, forward and done",
+    "aria-disabled on back",
+    "the words of count",
+    "aria-live on count and on steps",
+    "data-lit, data-side, --tour-x, --tour-y, --tour-w, --tour-h, and what hang.js sets on a box: left, top, --hang-wide, --hang-high, data-hangs"
+  ],
+  "controlled": "the app opens and closes it, and writes the state of the steps and of the buttons. The library sends partchange",
+  "front_draws": [
+    "the box: a ground, an edge that tells it from the page, a padding; no place and no size",
+    "the ::backdrop: a veil, and a line round the hole with 3:1 against it",
+    "the button that goes on in more than its colour",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 px for each button, 24 px or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "begins by itself, or keeps who has seen it: the app does",
+    "opens what a step speaks of",
+    "dims the page with an element of its own"
+  ]
+}

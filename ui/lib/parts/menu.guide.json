@@ -13,7 +13,7 @@
     { "say": "a person picks a value that goes out with a form", "instead": "select", "why": "a menu does something; a select has a value, a label and an error" },
     { "say": "the entries are the pages of the site", "instead": "drawer", "why": "a page is a link: one opens it in a new window, and it says which one is open" },
     { "say": "each choice needs a line that explains it", "instead": "sheet", "why": "a menu has short words; the sheet has room for them, and waits" },
-    { "say": "there are more than about twelve, or a person looks for a command by typing", "instead": "none", "why": "the library has no list of commands that one searches" }
+    { "say": "there are more than about twelve, or a person looks for a command by typing", "instead": "commands", "why": "a few letters find it among all of them, with no mouse" }
   ],
   "app_gives": [
     "the native attribute popover and an id on the menu, and popovertarget on its button",
@@ -47,6 +47,6 @@
     "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
     "no person has tested it with a screen reader"
   ],
-  "related": ["popover", "button", "toolbar", "right-click", "split-button"],
+  "related": ["product-menu", "popover", "button", "toolbar", "right-click", "split-button", "commands"],
   "status": { "state": "progress", "since": "b8bdc7be", "reviewed": null }
 }

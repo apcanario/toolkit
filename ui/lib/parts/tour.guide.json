@@ -1,0 +1,93 @@
+{
+  "part": "tour",
+  "is": "Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.",
+  "use_when": [
+    {
+      "say": "a person is in the app for the first time, and two or three things decide if they can work with it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Guided tour\": small boxes that point at parts of the screen, one after another, to teach the app"
+    },
+    {
+      "say": "something moved, and people who know the app look for it in the old place",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Tour\": shows a new person round"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the words help with one field, each time",
+      "instead": "help-button",
+      "why": "it stays there, and a person opens it when they need it"
+    },
+    {
+      "say": "a button with a picture needs its name",
+      "instead": "tooltip",
+      "why": "it is there at each visit, and a tour is seen one time"
+    },
+    {
+      "say": "nothing is there yet, and a person must begin",
+      "instead": "nothing-here",
+      "why": "the empty place itself says what to do first"
+    },
+    {
+      "say": "a person fills in one step after another",
+      "instead": "form-steps",
+      "why": "a tour takes nothing in, and is gone when it is closed"
+    },
+    {
+      "say": "it is news, or something to buy",
+      "instead": "message-to-close",
+      "why": "it stops nobody, and stays until it is closed"
+    }
+  ],
+  "app_gives": [
+    "three steps at the most, on one page. When you need more, the page itself needs work",
+    "an id on each thing, and a step with data-about for it. A first step with no thing says how long it takes",
+    "a button that begins it again, in the help or in the menu of the person",
+    "show() on the first visit, when the page is ready and before a person has begun to type",
+    "a place that keeps who has seen it, also of one who ended it early: nobody wants it twice"
+  ],
+  "words": [
+    "the heading says what the thing does for a person: \"An order begins here\", and not \"The New button\"",
+    "one or two short sentences, with no picture and no joke",
+    "the buttons: \"Back\", \"Next\", and \"Done\" at the end",
+    "the button with the cross says that it ends the tour, for it has no words that one sees"
+  ],
+  "examples": [
+    {
+      "name": "the first visit to a bakery",
+      "good": true,
+      "markup": "tour.bakery.html",
+      "why": "it begins by itself one time, takes three steps, and a button shows it again"
+    },
+    {
+      "name": "a step for each button",
+      "good": false,
+      "markup": "tour.bad-long.html",
+      "why": "seven steps that read the buttons aloud. After the third nobody reads, and the names say it already"
+    }
+  ],
+  "access": [
+    "each box is heard as a dialog with its heading as the name, and a step that comes is read",
+    "the count is in words, and is heard too",
+    "all of it goes with one key, and another one ends it at any step",
+    "at the end the focus is where it was before, and so is the page"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "a person cannot try the thing while the box is open: the page waits",
+    "it stays on one page: a step cannot lead to another one, and it opens no menu to show what is in it",
+    "a browser from before 2024 can show the page with no veil: the box is still beside its thing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "help-button",
+    "tooltip",
+    "popover",
+    "dialog",
+    "nothing-here"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "efd197ea",
+    "reviewed": null
+  }
+}

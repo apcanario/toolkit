@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/pick-in-levels.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="field"] { max-width: 420px; }
+[data-el="opener"], [data-el="option"], [data-el="back"] { min-height: 44px; }
+[data-el="option"], [data-el="back"] { padding: 0 12px; border: 1px solid transparent; background: none; color: inherit; }
+[data-el="option"][aria-expanded]::after { content: " \203A"; }
+:is([data-el="option"][aria-expanded="true"], [data-el="option"][aria-selected="true"], [data-holds]) { border-color: currentColor; }
+[data-el="option"][aria-disabled="true"] { opacity: .6; }
+[data-el="head"] { padding: 8px 12px; background: Canvas; }
+</style>
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="colour">Colour</label>
+<div data-part="pick-in-levels" data-el="pick-in-levels">
+<input data-el="input" id="colour" name="colour" type="text" required>
+<button type="button" data-el="opener"><span data-el="empty">Choose a colour</span><span data-el="way"></span> <span data-el="last"></span></button>
+<div data-el="box" popover>
+<button type="button" data-el="back" hidden>Back from <span data-el="up"></span></button>
+<div data-el="list">
+<div data-el="level"><p data-el="head">Colour</p><button type="button" data-el="option" value="dark">Dark</button><button type="button" data-el="option" value="light">Light</button></div><div data-el="level" data-of="dark" hidden><p data-el="head">Colour</p><button type="button" data-el="option" value="black">Black</button><button type="button" data-el="option" value="blue">Blue</button></div><div data-el="level" data-of="light" hidden><p data-el="head">Colour</p><button type="button" data-el="option" value="white">White</button></div>
+</div>
+<div data-el="said"><p data-el="wait" hidden>One moment</p><p data-el="fault" hidden>They did not come. Go back and open it again</p></div>
+</div>
+</div>
+<p data-el="error" hidden>Choose a colour</p>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import './lib/pick-in-levels.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>

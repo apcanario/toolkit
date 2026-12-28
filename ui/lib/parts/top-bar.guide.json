@@ -46,6 +46,6 @@
     "before the script runs the bar takes as many rows as it needs, and nothing is folded",
     "no person has tested it with a screen reader"
   ],
-  "related": ["page-head", "side-nav", "breadcrumbs", "drawer", "menu", "tooltip", "search"],
+  "related": ["product-menu", "page-head", "side-nav", "breadcrumbs", "drawer", "menu", "tooltip", "search"],
   "status": { "state": "progress", "since": "be17e397", "reviewed": null }
 }

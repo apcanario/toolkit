@@ -412,6 +412,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['nobody sees the grey', ['grey-forms'], [['desk.css', null, '.d-streak.d-streak, .d-slab.d-slab { background: none; }']], ['state / grey-forms / at work']],
   ['grey forms that move for a person who asked for less', ['grey-forms'], [['desk.css', null, '.d-ghosts.d-ghosts::before { animation: d-along 2.4s steps(8, jump-none) infinite !important; }']], ['motion / grey-forms / rest']],
   ['nothing says that they did not come', ['grey-forms'], [['desk.css', null, '.d-soon .d-bad.d-bad { display: none; }']], ['state / grey-forms / failed']],
+  ['a list of commands, and a tour', ['commands', 'tour'], [], []],
+  ['the marked command is told by its colour alone', ['commands'], [['desk.css', null, '.d-do.d-do[data-now] { background: none; color: var(--red); } .d-do.d-do[data-now]::before { content: none; } .d-do.d-do[data-now] > .d-press { color: var(--mut); }']], ['contrast / commands / counted', 'contrast / commands / marked', 'contrast / commands / open', 'state / commands / marked']],
+  ['a command that is off looks as one that is on', ['commands'], [['desk.css', null, '.d-do.d-do[aria-disabled="true"] { color: var(--fg); }']], ['state / commands / off']],
+  ['commands that are too low for a finger', ['commands'], [['desk.css', null, '.d-do.d-do { min-height: 32px; }']], ['hit size / commands / open']],
+  ['nobody sees that nothing was found', ['commands'], [['desk.css', null, '.d-sumline.d-sumline > [data-el="none"] { display: none; }']], ['state / commands / none found']],
+  ['the keys of a command are too weak', ['commands'], [['desk.css', null, '.d-do.d-do > .d-press { color: var(--line); }']], ['contrast / commands / counted', 'contrast / commands / open']],
+  ['the field of the commands shows no focus', ['commands'], [['desk.css', null, '.d-wish.d-wish:focus-visible { outline: none; }']], ['focus / commands / dense, open, focus', 'focus / commands / focus']],
+  ['no line round the thing of a step', ['tour'], [['desk.css', null, '.d-round.d-round[data-lit]::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }']], ['contrast / tour / a step about a thing', 'contrast / tour / the last step']],
+  ['the veil lies over the thing too', ['tour'], [['desk.css', null, '.d-round.d-round[data-lit]::backdrop { clip-path: none; }']], ['state / tour / a step about a thing', 'state / tour / the last step']],
+  ['the cross of a tour is too small', ['tour'], [['desk.css', null, '.d-round.d-round > .d-cap > .d-x { width: 30px; }']], ['hit size / tour / a step about a thing', 'hit size / tour / open', 'hit size / tour / the last step']],
+  ['no mark of the focus on Next', ['tour'], [['desk.css', null, '.d-round.d-round > .d-ends > .d-full:focus-visible { outline: none; }']], ['focus / tour / dense, open, focus', 'focus / tour / focus']],
   ['a button group, and a time', ['button-group', 'time-field'], [], []],
   ['the buttons that wait look as before', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn[data-waits] { opacity: 1; }']], ['state / button-group / the others wait']],
   ['words of a group that are cut', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn.btn { width: 60px; white-space: nowrap; overflow: hidden; }']], ['fit / button-group / at 320, 360, 390, 1000, 1920 px', 'fit / button-group / dense']],
@@ -422,6 +433,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['times that are too low for a finger', ['time-field'], [['desk.css', null, '.d-slot.d-slot { min-height: 30px; }']], ['hit size / time-field / open', 'state / time-field / dense, open']],
   ['a clock that shows no focus', ['time-field'], [['desk.css', null, '.d-clock.d-clock:focus-visible { outline: none; }']], ['focus / time-field / dense, focus', 'focus / time-field / focus']],
   ['times that are too weak', ['time-field'], [['desk.css', null, '.d-slot.d-slot { color: var(--line); }']], ['contrast / time-field / chosen', 'contrast / time-field / chosen, hover', 'contrast / time-field / open']],
+  ['a pick in levels, and a menu of products', ['pick-in-levels', 'product-menu'], [], []],
+  ['the open branch looks as the others', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[aria-expanded="true"]:not(:active) { background: none; color: var(--fg); }']], ['state / pick-in-levels / branch open']],
+  ['the chosen end looks as the others', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[aria-selected="true"]:not(:active) { background: none; color: var(--fg); } .d-tread-in.d-tread-in[aria-selected="true"]::before { content: none; }']], ['state / pick-in-levels / chosen']],
+  ['no sign that a branch holds the chosen one', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[data-holds]::before { content: none !important; }']], ['state / pick-in-levels / holds the chosen']],
+  ['one that cannot be taken looks as the others', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in[aria-disabled="true"] { color: var(--fg); }']], ['state / pick-in-levels / off']],
+  ['options that are too low for a finger', ['pick-in-levels'], [['desk.css', null, '.d-tread-in.d-tread-in { min-height: 30px; padding-block: 2px; }']], ['hit size / pick-in-levels / one level', 'hit size / pick-in-levels / open']],
+  ['nothing says that a level is on its way or did not come', ['pick-in-levels'], [['desk.css', null, '.d-stairs .d-told { display: none; }']], ['state / pick-in-levels / did not come', 'state / pick-in-levels / on its way']],
+  ['a way back that is too weak', ['pick-in-levels'], [['desk.css', null, '.d-ascend.d-ascend { color: var(--line); }']], ['contrast / pick-in-levels / open', 'contrast / pick-in-levels / pressed']],
+  ['the product of now looks as the others', ['product-menu'], [['desk.css', null, '.d-ware.d-ware[aria-current]:not(:hover, :active) { background: none; } .d-ware.d-ware[aria-current]::after { content: none; } .d-ware.d-ware[aria-current] > .d-ware-for { color: var(--mut); }']], ['contrast / product-menu / current, hover', 'state / product-menu / current']],
+  ['the button of the products looks the same while they are open', ['product-menu'], [['desk.css', null, '.d-nine.d-nine[aria-expanded="true"]:not(:hover, :active) { background: none; color: var(--fg); } .d-nine.d-nine[aria-expanded="true"]::before { clip-path: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); }']], ['state / product-menu / open']],
+  ['a product that shows no focus', ['product-menu'], [['desk.css', null, '.d-ware.d-ware:focus-visible { outline: none; }']], ['focus / product-menu / current, focus', 'focus / product-menu / dense, open, focus', 'focus / product-menu / focus']],
   ['a message to close, and a strip over the app', ['message-to-close', 'app-message'], [], []],
   ['what went well with the sign of news', ['message-to-close'], [['desk.css', null, '.d-notice.d-notice[data-kind="success"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }']], ['state / message-to-close / success']],
   ['a message with no sign', ['message-to-close', 'app-message'], [['desk.css', null, '.d-notice.d-notice > .d-seal::before { content: none; }']], ['missing / app-message / fault', 'missing / app-message / information', 'missing / app-message / success', 'missing / app-message / warning', 'missing / message-to-close / fault', 'missing / message-to-close / information', 'missing / message-to-close / success', 'missing / message-to-close / warning']],
@@ -576,14 +598,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 99 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 103 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 99]);
+  expect([said.faults, said.parts.length]).toEqual([[], 103]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

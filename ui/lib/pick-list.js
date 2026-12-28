@@ -25,7 +25,7 @@ export const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowe
 /** The same of an option, made one time for as long as its words are the same: there can be hundreds. */
 export function plainOf(option) { const raw = option.textContent, had = texts.get(option); if (had?.raw === raw) return had.text; const text = plain(raw); texts.set(option, { raw, text }); return text; }
 /** What the list is made shorter with. The words of the one that is picked look for nothing: then all of them are there. */
-export const queryOf = el => { const text = inputOf(el).value; return carrierOf(el).value && text === worldOf(el).words ? '' : text; };
+export const queryOf = el => { const text = inputOf(el).value; return carrierOf(el)?.value && text === worldOf(el).words ? '' : text; };
 
 /** Which answers show, and the words when there are none or when they are on their way. */
 export function filter(el) {

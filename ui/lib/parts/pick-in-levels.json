@@ -1,0 +1,97 @@
+{
+  "part": "pick-in-levels",
+  "group": "inputs",
+  "source": "The line \"Pick from a tree or in levels\" of docs/plans/ar-17/README.md, and the patterns tree view and combobox of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract. The for of the label is the id of the input",
+    "pick-in-levels": "any element in the field, round the input, the button and the box; it is the part",
+    "input": "in it: a native text input with a name. Its value is that of the option that is taken. Nobody sees it, and a focus that comes to it goes on to the button",
+    "opener": "a native button with type=\"button\". The library ties it to the box",
+    "empty": "in the opener: the words while nothing is chosen",
+    "way": "in the opener: an empty element for the names of the levels above",
+    "last": "in the opener: an empty element for the name of what is taken. For a value whose level is not in the page yet, the app writes the words of way and last",
+    "box": "a native popover (the attribute popover) in the part",
+    "back": "first in the box: a native button with type=\"button\", for a box with room for one level",
+    "up": "in back: an element for the name of the branch whose level one sees",
+    "list": "in the box: what holds all levels. It takes the name of the label, or its own aria-label",
+    "level": "in the list, one for each branch, with data-of=\"<value of that branch>\"; the first one has no data-of. An empty one says that its options come later",
+    "head": "optional, first in a level: what stands in it, such as \"Town\". It names the level",
+    "option": "in a level: a native button with type=\"button\" and a value that no other option of the part has. With a level of its own it is a branch, with none it is an end. aria-disabled=\"true\" on one that cannot be taken",
+    "said": "optional, after the list: the place of the two lines below. It is heard when they change",
+    "wait": "in it: the words while a level is on its way",
+    "fault": "in it: the words when nothing came"
+  },
+  "takes": {
+    "--level-wide": "a CSS property on the list: how wide a level is, a number of px with no unit. 220 when it is missing",
+    "--level-high": "a CSS property on the list: how high a level is at the most, and then it scrolls. 20em when it is missing",
+    "data-levels": "how many levels there can be, when the app brings them later. Else the library counts those that are there",
+    "data-between": "what stands after each name of the way. A comma when it is missing",
+    "data-side, data-from": "on the box: as in `popover`"
+  },
+  "layout": "pick-in-levels.css: the levels side by side, or one alone, and each scrolls by itself. hang.css: the place of the box",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of each control",
+    "pressed": ":active, of a button",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "empty": "no value: the element empty has no hidden",
+    "not valid": "opener[aria-invalid=\"true\"]",
+    "disabled": "opener[aria-disabled=\"true\"]: the input is off or read only, or its fieldset is off",
+    "branch open": "option[aria-expanded=\"true\"]: one sees its level",
+    "chosen": "option[aria-selected=\"true\"]: the value of the input",
+    "holds the chosen": "option[data-holds]: a branch on the way to it",
+    "off": "option[aria-disabled=\"true\"]",
+    "one level": "box[data-one]: no room for all levels side by side",
+    "on its way": "level[aria-busy=\"true\"], and wait has no hidden",
+    "did not come": "level[aria-busy=\"false\"], and fault has no hidden",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{value, way, item}, before a new value is written: way has the values of the branches above it. preventDefault() leaves the field as it is. {into, way, item}, before a branch opens or one goes back: into is the value of the branch, \"\" for the first level; preventDefault() leaves the levels as they are. For an empty level the app brings the options, and can give its promise in detail.until: when it ends and nothing came, the words of fault show, and until then the app is not asked again. With no promise it is asked each time that a person opens the empty level. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+    "input, change": "native, and the same two after an option was taken",
+    "sync(part)": "the app calls it after it writes value or readOnly in code"
+  },
+  "keys": {
+    "Tab": "native: one stop for the field. In the box one stop for all options, and one for back where it is there; when the focus leaves the box, it closes",
+    "Enter, Space": "on the button: opens the box, with the focus on what is taken, or on the first one. On a branch: opens its level and goes in. On an end: takes it, and the box closes",
+    "ArrowDown, ArrowUp": "on the button: opens the box. In a level: the next option, or the one before; at the ends it stops",
+    "ArrowRight": "on a branch: opens its level and goes in. From right to left it is ArrowLeft",
+    "ArrowLeft": "back to the branch that it is under, and its level closes. From right to left it is ArrowRight",
+    "Home, End": "the first and the last option of the level",
+    "a letter": "the next option of the level that begins with it; letters that come soon after each other are one word",
+    "Escape": "closes the box, and the value stays as it was. The focus goes back to the button"
+  },
+  "rule": "only an end can be taken. For \"all of Porto\" the app writes an option with these words, first in the level of Porto. The value is that of the native input: it goes with the form under its name, and a reset brings the first one back. When the box opens, the levels on the way to the value are open. A branch that opens closes the one that was open beside it. Whether there is room for the levels is asked for all that there can be, so nothing changes its place on the way. A key that is held presses one time",
+  "sets": [
+    "value on the input, after an option was taken",
+    "tabindex, aria-hidden and autocomplete on the input",
+    "the words of way, last and up, and hidden on empty, back, wait, fault, the levels and a list with nothing to see",
+    "role combobox, popovertarget, aria-haspopup, aria-controls, aria-expanded, aria-labelledby, aria-required, aria-invalid, aria-describedby and aria-disabled on the opener",
+    "role tree and aria-labelledby on the list; role group, tabindex, aria-busy and aria-labelledby on the levels",
+    "role treeitem, aria-level, aria-expanded, aria-owns, aria-selected, data-holds and tabindex on the options; autofocus on one, while the box opens",
+    "role status on said",
+    "data-one on the box, and what hang.js sets on it: left, top, data-hangs"
+  ],
+  "controlled": "with data-controlled on the part the app writes all of these but tabindex and autofocus: which levels show, aria-expanded on the branches that are open, the value and the words. The library sends partchange, and moves the focus into the last level that shows in the next picture",
+  "front_draws": [
+    "what `field` asks for, at the opener",
+    "a sign on the opener that says that it opens",
+    "a sign on each branch, so that it is told from an end",
+    "the open branch, the chosen end and the branch that holds it, each in more than its colour",
+    "a ground under head: options scroll under it",
+    "a line or a gap between two levels",
+    "a focus mark with 3:1 against the ground",
+    "options of 44 px or more in height, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node",
+    "opens a level because the mouse is over a branch",
+    "takes a branch",
+    "looks for words in all levels: `combobox` does it"
+  ]
+}

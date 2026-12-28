@@ -1,0 +1,98 @@
+{
+  "part": "commands",
+  "group": "navigation",
+  "source": "The line \"Command list on a key\" of docs/plans/ar-17/README.md, and the patterns combobox and dialog-modal of WAI-ARIA. No app has it yet",
+  "elements": {
+    "opener": "optional, for the app can open it in code, and needed by each person with no keyboard: a native button outside it with data-opens=\"<id of the list>\": for a finger, and for a person who does not know the key. More than one can open it",
+    "keys": "optional: a kbd in the opener or in an option: the keys as words, such as \"Ctrl K\". On a Mac the library writes ⌘ for Ctrl. It is told and not heard: the keys of a command are the app's work",
+    "commands": "a native dialog with an id; it is the part",
+    "head": "in it: label, input and close",
+    "label": "a label: what can be found. It names the dialog, the input and the list",
+    "input": "a native input with type=\"text\"",
+    "close": "a native button with a name: a phone has no Escape",
+    "list": "what holds the groups",
+    "group": "in the list: some options under one name",
+    "name": "in a group: its name",
+    "option": "in a group: one command, a native button with a value, or one page, a link with href. Its value is value, data-value, or its word. aria-disabled=\"true\" on one that is not possible now",
+    "word": "in an option: its name. It is what the letters find",
+    "why": "optional, in an option that is off: why it is off",
+    "said": "what holds the three lines below: a screen reader hears when one of them comes",
+    "wait": "optional, needed with data-asks: words for the time until the answers are there, with hidden in the markup",
+    "none": "words for no command with these letters, with hidden in the markup",
+    "found": "optional: how many there are. data-one, data-text and so on, with {count}, as in `count`"
+  },
+  "takes": {
+    "data-key": "on the part: a letter. Ctrl and this letter opens the list from anywhere in the document, on a Mac the command key and this letter; again, and it closes. Without it no key opens it. In a shadow root the key is heard while the focus is in that root: for an app that is one, listen in the page and call show()",
+    "data-words": "on an option: other words that it is found by, such as \"add create\"",
+    "data-recent": "on a group: it shows while nothing is typed. For what this person used last",
+    "data-asks": "on the part: the app finds some answers itself, as on a server",
+    "data-asked": "on a group: its options are those answers, and they show as they are"
+  },
+  "calls": [
+    "show(el): open it in code. The focus goes back to what has it now",
+    "hide(el): close it in code"
+  ],
+  "layout": "commands.css: over the page, high up, at the same height whatever is found. The head and said stay in view, the list scrolls. --wide: its width, 600px when it is missing",
+  "states": {
+    "closed": "not [open]",
+    "open": "[open]",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "backdrop": "::backdrop",
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of the opener, the input and close",
+    "pressed": ":active",
+    "typed": "[data-typed]: there are letters in the input",
+    "marked": "option[data-now]: Enter runs this one",
+    "off": "option[aria-disabled=\"true\"]",
+    "waits": "wait:not([hidden]); list[aria-busy=\"true\"]",
+    "none found": "none:not([hidden]), and the list is hidden",
+    "counted": "found with words in it",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "label, input": "as one reads: the name is over the input"
+  },
+  "events": {
+    "partchange": "{open: true, item} before it opens and {open: false} before it closes; preventDefault() keeps it as it is. When a command is chosen: first {open: false, value}, then the list closes and the focus goes back, and then {value, item}: now the app runs it. So a command can open a dialog or move the focus. For a link, preventDefault() at {value, item} keeps the browser from following it. With data-asks: {text, signal}, when it opens and 200 ms after the last letter",
+    "click": "native, at the option, after the list is closed"
+  },
+  "keys": {
+    "Ctrl+K": "with data-key=\"k\", from anywhere in the root that the library is mounted on: opens it, and closes it. On a Mac ⌘+K. A person with another alphabet presses the same key",
+    "letters": "the list gets shorter: each word that is typed must begin a word of the command, with no regard to capitals, accents and order. When no command has that, one that has it anywhere",
+    "ArrowDown, ArrowUp": "the next command, the one before, and round",
+    "Enter": "runs the marked one. One that is off does nothing",
+    "Escape": "closes it; nothing runs",
+    "Tab": "to the button that closes it, and back: the focus stays in it",
+    "ArrowLeft, ArrowRight, Home, End": "native, in the words"
+  },
+  "rule": "one is always marked, the first that can run, so a few letters and Enter are enough. The marked one stays marked when answers come in later. The focus goes back to where it was, with the place in the text, before the command runs. When nothing had the focus, the opener has it, and the page does not move. A key that is held runs one command. Under a dialog that waits for an answer the key opens nothing",
+  "answers": "with data-asks the library writes aria-busy=\"true\" on the list and sends {text, signal}. The app writes the options into the group with data-asked, and takes aria-busy away, also when it found none and when it failed. A newer question, and the end, abort the signal of the older one: give it to fetch(). The other groups are searched by the library, and are there at once",
+  "sets": [
+    "what `sheet` sets on a dialog; aria-labelledby on the part and on the list",
+    "role combobox, aria-autocomplete, aria-controls, aria-expanded, aria-activedescendant, autocomplete and enterkeyhint on the input, and its value: empty each time",
+    "role listbox, tabindex -1 and aria-busy on the list; role group and aria-labelledby on a group; role option, tabindex -1, aria-selected and data-now on an option",
+    "data-typed on the part; hidden on the options, the groups, the list, wait and none",
+    "the words of found, and of keys on a Mac",
+    "role status on said",
+    "aria-haspopup and aria-keyshortcuts on the opener"
+  ],
+  "controlled": "the app opens and closes it, and writes hidden, the mark and the lines. The library sends partchange, moves the mark by key, and presses it with Enter",
+  "browser": "a link is a link: Ctrl and a press opens it in a new tab, and the list stays",
+  "front_draws": [
+    "what `dialog` asks for: a ground, an edge, a backdrop",
+    "the marked command in more than its colour",
+    "one that is off, told from the others with no colour",
+    "the name of a group, told from a command",
+    "the keys at the end of the line, quieter than the name",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 px for a command and for close, 24 px or more when dense",
+    "text at 4.5:1; 16 px or more in the input"
+  ],
+  "library_never": [
+    "makes a command, or keeps which ones were used last: the app writes that group",
+    "listens for the keys of a command",
+    "puts them in another order"
+  ]
+}

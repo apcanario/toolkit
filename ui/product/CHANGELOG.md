@@ -8,8 +8,12 @@ What is new for a person who uses the library, the newest version first. The for
 
 - **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
 - **`used-space`,** how much of a place is full: "8 of 10 GB". It says when it is nearly full, full or over the limit, to the eye and to a screen reader. A small one goes into a table. `rcl` draws it; the other looks do not yet.
+- **`pick-in-levels`,** one thing that stands under others, such as a street in a town in a country. On a desktop the levels stand side by side; on a phone there is one at a time, with a way back. A level can come from your server when it is opened. `rcl` draws it; the other looks do not yet.
+- **`product-menu`,** a button in the head of an app that opens the other products of your firm. The ones that a person seldom needs come after a press. `rcl` draws it; the other looks do not yet.
 - **`button-group`,** two or three buttons that answer one question. While one works the others wait, so nobody approves and declines the same thing. With no room in one line all of them stand under each other. `rcl` draws it; the other looks do not yet.
 - **`time-field`,** a time that a person types or takes with one press. The box shows the times that your app offers, with the taken ones struck out, and it follows min, max and step of the input. The times are written in 12 or 24 hours, by the language of the browser. `rcl` draws it; the other looks do not yet.
+- **`commands`,** a list of all commands and pages behind one key. Ctrl K opens it from anywhere, on a Mac the command key with K, and a button does it for a finger. A few letters find, Enter runs, and the focus is back where it was before the command runs. Your app can add answers of its own server. `rcl` draws it; the other looks do not yet.
+- **`tour`,** small boxes that show a new person round. Each stands beside its thing, which stays clear while the rest of the page is under a veil. All of it goes by key, and at the end the focus and the page are where they were. A step about something that this screen does not show is left out. `rcl` draws it; the other looks do not yet.
 
 ### Fixed
 

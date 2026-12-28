@@ -1,0 +1,6 @@
+/* values. esc has no opaque ground for what stays in view and no quiet ink: the two mixes are new */
+:root { --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-ink: var(--fg); --a-line: var(--line-sunk); --a-edge: var(--line); --a-accent: var(--lit); --a-on-accent: var(--on-lit); --a-control: var(--surface-calm); --a-picked: var(--chip-on-bg); --a-on-picked: var(--fg); --a-focus: var(--focus); --a-font: var(--font); --a-font-head: var(--font-display); --a-size: 15px; --a-size-head: 24px; --a-weight-head: 400; --a-corner: 99px; --a-corner-box: 24px; --a-raise: var(--shadow); --a-raise-over: var(--shadow); --a-off: var(--disabled-opacity); }
+/* drawing: what is on is pressed into the glass */
+[data-part="button"][aria-pressed="true"] { box-shadow: var(--shadow-pressed); }
+[data-part="work-table"] [data-part="table"] { box-shadow: var(--shadow); }
+[data-part="dial"] > [data-el="surface"]::after { background: linear-gradient(var(--lit) 0 0) 50% 8px / 5px 20% no-repeat, var(--disc); box-shadow: var(--disc-shadow); }

@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/tour.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="tour"]::backdrop { background: rgb(0 0 0 / .5); }
+[data-part="tour"] > * { padding: 8px 16px; } [data-el="head"], [data-el="foot"] { display: flex; justify-content: space-between; gap: 8px; } [data-el="count"], [data-el="text"], h2 { margin: 0; } h2 { font-size: 20px; }
+button { min-width: 44px; min-height: 44px; font: inherit; } [data-el="back"][aria-disabled="true"] { opacity: .5; } [data-el="forward"], [data-el="done"] { font-weight: bold; }
+</style>
+
+<button type="button" data-part="button" data-el="opener" data-opens="round" id="show-round">Show me round</button>
+<button type="button" data-part="button" data-el="thing" id="new-order">New order</button>
+<dialog data-part="tour" data-el="tour" id="round">
+<div data-el="head"><p data-el="count" data-text="{at} of {all}"></p><button type="button" data-el="close" aria-label="End the tour">&#10005;</button></div>
+<div data-el="steps">
+<div data-el="step" data-value="welcome"><h2 data-el="heading">Three things to know</h2><p data-el="text">It takes less than a minute. Escape ends it.</p></div>
+<div data-el="step" data-about="new-order" hidden><h2 data-el="heading">An order begins here</h2><p data-el="text">It is saved as you write, so you can leave it half done.</p></div>
+<div data-el="step" data-about="show-round" hidden><h2 data-el="heading">See this again</h2><p data-el="text">The tour stays behind this button.</p></div>
+</div>
+<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward">Next</button><button type="button" data-part="button" data-el="done" hidden>Done</button></div>
+</dialog>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+import { show } from './lib/tour.js';
+
+mount(document);
+const tour = document.getElementById('round');
+// one visit is enough, also for a person who ended it early. Your server keeps it for a person with two computers
+const seen = { get: () => { try { return localStorage.getItem('round'); } catch { return 'yes'; } }, set: () => { try { localStorage.setItem('round', 'seen'); } catch { /* it is not kept */ } } };
+tour.addEventListener('partchange', e => { if (e.detail.open === false) seen.set(); });
+if (!seen.get()) show(tour);
+</script>

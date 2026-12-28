@@ -1,12 +1,34 @@
 # Changelog
 
 ## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
-TK-32 · 2026-12-28 · 14:25 to 16:17 UTC · 112 min
+TK-32 · 2026-12-28 · 14:25 to 17:38 UTC · 193 min (81 min of them a wait: for the checks, and for the merge of AR-21)
 - **The cause:** the machine stalls, for a moment or for some seconds, and the tests of a change of look with a part in view took the middle of three times and never looked again. Two stalls in three rounds made a look red. The thread is the part nearest to the limit, so it was red most. No look was slow again and again.
 - **The judge (`judgeRounds` in `ui/tests/swap-judge.ts`):** when a look is over the limit, all looks are measured one time more, on a new page, in five rounds, with a measure of the runner of its own. A look that is over in both is red.
 - **What is left:** on a busy machine these tests can still be red with no slow look. On the machine of the step that came down from 14 of 30 runs with the old rule to 4, on the same times.
 - **As before:** 200 ms, the cap of 1.5 for a slow runner, the first measure of three rounds, all eight tests. The clock of these tests is 240 s, 120 before, so that a second measure ends in the judge.
 - **By hand:** `SWAP_PLANT=800000` makes a look slow, and it was red in 12 of 12 runs; with `SWAP_STALL=1` too it is a stall, gone in the second measure: it was forgiven in 10 of 10, and 4 of these runs were red for other looks, in slow minutes of the machine. 250000 and 400000 bring the look only to the limit.
+
+## 2026-12-28 — AR-21: the plan of the base (no version)
+AR-21 · 2026-12-28 · 16:09 to 16:19 UTC · 10 min
+- **One markup for each component, in each theme:** the plan is `docs/plans/ar-21/README.md`. The four themes rcl, esc, portfolio and grv have the same tree of names in all 74 components that they share; only classes, ornaments and in five the order differ. The 63 that rcl draws alone need no class.
+- **A trial with three components** (button, work-table, dial) in those four themes, light and dark, at three widths: one HTML, 201 checks, 0 red. esc, portfolio and grv needed two or three rules of their own.
+- **A page made with armory 0.4.0** keeps each pixel with the base beside it, in the four themes; tried with button, dial, slider and tabs.
+- Nothing in `ui/` changed.
+
+## 2026-12-28 — AR-18.33: commands, and a tour (no version)
+AR-18.33 · 2026-12-28 · 13:14 to 15:41 UTC · 147 min (of them 42 min waited for AR-18.31 and AR-18.32)
+- **`commands`:** Ctrl K opens one field from anywhere, on a Mac the command key with K. A few letters find each command and each page, and Enter runs the marked one. The list is closed and the focus is back, with the place in the text, before the command runs, so a command can open a dialog. A button does the same for a finger.
+- **`tour`:** small boxes, each beside its thing. The thing stays clear, with a red line round it, and the rest of the page is under a veil and waits. Enter goes on, Escape ends it, and at the end the focus and the page are where they were. A step about a thing that this screen does not show is left out and not counted.
+- **Shared code:** `hang.js` gives out how it finds a place, `sheet.js` has one more function that the two use, and `pick-list.js` works for a list with no value of its own. No other component does anything else.
+- **The front check** knows both. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/find-round.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.32: pick in levels, and product menu (no version)
+AR-18.32 · 2026-12-28 · 13:14 to 15:39 UTC · 2 h 25 min (with the wait for GitHub and for the release)
+- **`pick-in-levels`:** a street in a town in a country, in one field. The levels stand side by side, and where they have no room there is one at a time with a way back. All of it goes by key, and the focus is on the button again when the box closes. A level can come from the server when it is opened: the box says that it is on its way, or that it did not come.
+- **`product-menu`:** nine small squares in the head of an app that open the links to the other products of the firm, with the one of now marked. The seldom ones come after a press. A link closes the box, and the focus is on the button.
+- **The front check** knows both: the levels side by side, one alone, on its way and not come, and all products. In its small window it makes the levels narrow for one look, so that the branches are seen too. No limit changed. The board test leaves out one input that nobody sees, as it does that of `combobox`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/levels-products.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.31: button group, and time (no version)
 AR-18.31 · 2026-12-28 · 12:26 to 15:37 UTC · 3 h 11 min

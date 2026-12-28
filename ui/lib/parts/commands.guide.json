@@ -1,0 +1,97 @@
+{
+  "part": "commands",
+  "is": "One field that finds each command and each page of an app and runs it, opened by a key from anywhere.",
+  "use_when": [
+    {
+      "say": "a person works in the app all day, and the hands stay on the keyboard",
+      "seen": "docs/plans/ar-17/README.md, the line \"Command list on a key\": finds and runs any command or page from one field, without the mouse"
+    },
+    {
+      "say": "there are more pages and commands than a menu can show, and a person knows the name of what they want",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Commands\": Ctrl K, type, run"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person looks for a record, and wants to compare what is found",
+      "instead": "table-bar",
+      "why": "the rows stay and get fewer, and here the list closes with the first choice"
+    },
+    {
+      "say": "a value goes into a form",
+      "instead": "combobox",
+      "why": "it stands in the form, says when it is wrong, and its value goes out"
+    },
+    {
+      "say": "the commands are all about one thing on the page",
+      "instead": "menu",
+      "why": "they hang on that thing, and there are few enough to read"
+    },
+    {
+      "say": "a person must find it with no help: the first way to a page",
+      "instead": "side-nav",
+      "why": "a menu shows what there is, and here one must know what to type"
+    },
+    {
+      "say": "an app has five commands",
+      "instead": "toolbar",
+      "why": "all of them are seen, and nobody has to learn a key"
+    }
+  ],
+  "app_gives": [
+    "each command as a button with a value, and each page as a link: the list is in the markup, in groups",
+    "what a command does, when it hears of it: the list is closed by then, and the focus is back",
+    "a button that opens it, with the key in it: nobody finds a key that is not shown, and a phone has none",
+    "a group with what this person used last, three to five of them, written anew when it changes",
+    "other words for the same thing: a person types \"bill\" and means the invoice",
+    "aria-disabled=\"true\" and the reason on what is not possible now, or leave it out",
+    "a question of its own before something is lost: the first command is marked, and one key runs it"
+  ],
+  "words": [
+    "a command begins with a verb: \"New order\", \"Send the invoice\". A page is a noun: \"Orders\"",
+    "the same words as on the button that does it elsewhere in the app",
+    "the label says what can be found: \"Find a command or a page\"",
+    "none says what to try, and not \"No results\" alone",
+    "at most two words for the name of a group"
+  ],
+  "examples": [
+    {
+      "name": "the commands of a bakery",
+      "good": true,
+      "markup": "commands.bakery.html",
+      "why": "commands and pages in groups, other words for them, one that is off with its reason, and the last ones used on top"
+    },
+    {
+      "name": "a key that nobody is told of",
+      "good": false,
+      "markup": "commands.bad-hidden.html",
+      "why": "no button opens it and no word names the key: a person on a phone never sees it"
+    }
+  ],
+  "access": [
+    "a screen reader says the name of the dialog, the field, and the command that is marked, with its group",
+    "when a person rests, the number of commands that fit is told; with none, the line for none",
+    "the keys beside a command are read with its name, and are not in a tooltip alone",
+    "one that is off can be reached, and its reason is heard"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "in a shadow root its key is heard while the focus is in that root. For an app that is one, listen in the page and call show()",
+    "the browser has a use for some keys: a page can take Ctrl+K, and not Ctrl+N or Ctrl+T",
+    "all commands are in the page: up to some hundreds. For thousands of records let the app find them",
+    "a letter that is left out or wrong finds nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "combobox",
+    "menu",
+    "search",
+    "dialog",
+    "side-nav"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "efd197ea",
+    "reviewed": null
+  }
+}

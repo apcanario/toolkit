@@ -10,7 +10,7 @@
     { "say": "the things are of one kind, and differ in several ways", "instead": "facets", "why": "a person who has no word can still choose; and each choice says how many are left" },
     { "say": "it is one short list, under about 30 lines", "instead": "field", "why": "all of it is in view: a field over the list makes it shorter" },
     { "say": "a person writes a value, and nothing is looked for", "instead": "field", "why": "nothing has to stand under it" },
-    { "say": "a person looks for a command, as in a menu", "instead": "none", "why": "a row says where a thing is. The library has no list of commands that one searches; a few of them behind a button are a menu" },
+    { "say": "a person looks for a command, as in a menu", "instead": "commands", "why": "a row says where a thing is, and a command does something" },
     { "say": "one of the found things becomes the value of a form", "instead": "combobox", "why": "a tap opens a row here and does not choose it" }
   ],
   "app_gives": ["what fits for the words: the first rows of each kind, and how many there are in all", "what opens when a person taps a row, and a call when they come back", "where a thing is in the row, and not what is in it when that is private", "two examples that find something", "the names of the kinds, with one and many: 1 plant, 2 plants"],

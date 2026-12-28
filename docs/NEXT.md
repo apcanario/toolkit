@@ -7,6 +7,31 @@
 - Open: a page that is itself slow now and then looks like a stall, also when it is at another look each time. The line in the log still shows it. Here it was the machine: an empty page with no look had the same stalls.
 - Open: a machine that is slow through both measures can still turn a look red. On the machine of the step it did so in 4 of 30 runs, all in minutes in which the host took much time from it. On GitHub it has not been seen yet.
 
+**The plan of the base (2026-12-28, step AR-21):** one markup for each component, and a theme that is one folder: `docs/plans/ar-21/README.md`, with a trial to run in `proof/`. No version.
+- The planner accepted it on 28 December. The build: AR-21.2 to AR-21.8, section 4.
+- Right after it, before more slices: AR-22, the 74 components that the themes share.
+- Not tried yet: a `draw.js` that comes with the one line of the theme, the dense size by names, ten themes from values alone, WebKit.
+
+**Commands, and a tour (2026-12-28, step AR-18.33):** the parts `commands` and `tour`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.33. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-33.jpg` and `desktop-33.jpg`, and the merge.
+- Backlog: a letter that is left out or wrong finds nothing in `commands`.
+- Backlog: the library could run the keys that stand beside a command (Ctrl O). Today the app does it.
+- Backlog: `commands` in a shadow root hears its key only while the focus is in that root. `several-notes` has the same with F8.
+- Backlog: an app that draws the whole page again while a tour is open, and not as it hears of a step: the new box is there, but the page does not wait any more. Escape closes it.
+- Backlog: a tour whose step opens a menu first, to show what is in it.
+- Backlog, a find: `docs/plans/ds-4/build.py` knows no `--check`: with that word it writes `theming.html` anew, and `docs/plans/ds-2/build.py` stops at the first look that does not draw a part. No test runs the two. Not changed here.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard open, a Mac, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Pick in levels, and product menu (2026-12-28, step AR-18.32):** the parts `pick-in-levels` and `product-menu`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.32. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-32.jpg` and `desktop-32.jpg`, and the merge.
+- Backlog: a search in all levels of `pick-in-levels`. Today a letter looks in the level that one is in.
+- Backlog: many things from many branches, with a parent that is partly ticked. It belongs to the ticks in a `tree`.
+- Backlog: some thousand options that are all in the page. Each step reads all of them again, and that was not measured.
+- Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
+- Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
+- Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-31.jpg` and `desktop-31.jpg`, and the merge.
 - Backlog: a first and a last time that belong together, as `date-range` has it for days.
