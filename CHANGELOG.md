@@ -1,12 +1,19 @@
 # Changelog
 
 ## 2026-12-28 — AM-6: the menu and the search of the armory site, in one grid of lines (no version)
-AM-6 · 2026-12-28 · 19:34 to 20:21 UTC · 47 min
+AM-6 · 2026-12-28 · 19:34 to 20:28 UTC · 54 min
 - **The menu opens and closes:** a press on the name of the open component closes its nine places, and the next press opens them; Enter and Space do the same. So do the eight groups, each with its number of components. It stays so on the next page, for as long as the tab is open. Where the current page is out of sight, the closed group or section that has it is marked.
 - **One grid:** the menu is a field from the bar to the foot of the window, at the left edge. Full lines divide the bar, the menu, the content, its sections and the cells of the lists, in two weights and in the colour of the text. The page takes the whole width, with three columns of components from 1600 px. No round corner in the frame.
 - **The search is a field in the bar,** on a phone too, and its answers stand in a list under it. No `<dialog>`, no dimmed page. It finds from the first letter; "/" goes to it, the arrows go through the answers, Enter opens, Escape empties it. It says how many it found, and shows the best six: before, it said "6 found" for any number.
 - **The checks:** `ui/docs/check.py` holds the number of each group. New in `ui/tests/lib-docs.spec.ts`: each line of ten pages, and of the frame of "Make your kit", is followed to both of its ends at 390, 1024, 1440 and 1920 px. No limit changed.
 - `ui/lib/`, `ui/fronts/` and `ui/gallery/` are as they were.
+
+## 2026-12-28 — TK-34: a box that is opened again at once comes in at the right place (no version)
+TK-34 · 2026-12-28 · 18:38 to 20:07 UTC · 89 min
+- **`time-field`, `date-range`, `pick-in-levels`:** take a value and open the box again at once, and the focus is on the value just taken. Before, on a slow machine, it was on the old one.
+- **`time-field`, `date-range`, the way back:** opened by key from the field, closed, and then the button: the focus stays at the button. Before, it could jump back to the field, and then the next Enter opened nothing.
+- **The cause:** the browser tells of an opening and a closing with `toggle`, some time later. The three cleared only then what belonged to the time before. They clear it now as the box opens, and the way back as soon as the focus is back.
+- **Tests:** nine new tests do all before `toggle` comes. The test of a low window waits for the first picture before it measures the box: until then the box is as high as the window, and nobody sees it. No test left out, no limit changed.
 
 ## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
 TK-32 · 2026-12-28 · 14:25 to 17:38 UTC · 193 min (81 min of them a wait: for the checks, and for the merge of AR-21)

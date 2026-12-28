@@ -2,7 +2,7 @@
 // Read: www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { bare, open, told } from './desk-page';
+import { bare, early, open, told } from './desk-page';
 
 let errors: string[] = [];
 test.beforeEach(async ({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); await page.clock.setFixedTime(new Date(2026, 11, 28, 23, 30)); });
@@ -47,6 +47,18 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await open(page, bare('date-range'), { shadow, app: 'window.kept = []; addEventListener("keydown", e => { if (e.key !== "Escape" && e.key !== "Alt") kept.push(e.defaultPrevented); });' }); for (const key of ['Space', 'F4', 'Alt+ArrowDown']) { await to(page).focus(); await page.keyboard.press(key); await expect(box(page), key).toBeVisible(); await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden(); await expect(to(page), 'the focus goes back to the field').toBeFocused(); }
     expect(await page.evaluate(() => (window as any).kept), 'the browser does not open its own beside it').toEqual([true, true, true]); await are(page, '2026-12-07', '2026-12-18');
   });
+});
+test('picked, and opened again at once: it comes in at the first day just picked', async ({ page }) => {
+  await open(page, bare('date-range'));
+  expect(await early(page, 'report-from', `press.focus(); press.click(); for (const d of ['23', '29']) one('[data-el="day"][value="2026-12-' + d + '"]').click(); press.click();`)).toEqual(['2026-12-23', '2026-12-23']); await expect(box(page)).toBeVisible();
+});
+for (const shadow of [false, true]) test(`the way back is that of now, when it goes fast: by key from a field, then by the button${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
+  await open(page, bare('date-range'), { shadow });
+  expect(await early(page, 'report-from', "field.focus(); key(field, 'F4'); key(document, 'Escape'); press.focus(); press.click(); key(document, 'Escape');"), 'the button opened it last').toEqual(['opener', 'opener']);
+});
+test('closed, and a person goes to the button at once: the focus stays there (F4 in a field)', async ({ page }) => {
+  await open(page, bare('date-range'));
+  expect(await early(page, 'report-from', "field.focus(); key(field, 'F4'); key(document, 'Escape'); press.focus();")).toEqual(['opener', 'opener']);
 });
 test('the first day of the week and all words are of the app', async ({ page }) => {
   const week = [['7', 'dom', 'domingo'], ['1', 'seg', 'segunda-feira'], ['2', 'ter', 'terça-feira'], ['3', 'qua', 'quarta-feira'], ['4', 'qui', 'quinta-feira'], ['5', 'sex', 'sexta-feira'], ['6', 'sáb', 'sábado']];

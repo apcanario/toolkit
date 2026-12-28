@@ -2,7 +2,7 @@
 // Read: www.w3.org/WAI/ARIA/apg/patterns/listbox/
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { bare, open, told } from './desk-page';
+import { bare, early, open, told } from './desk-page';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); });
@@ -100,6 +100,18 @@ test('Enter that is held after it took a time sends no form, and opens the box n
   for (const way of ['input', 'button']) { if (way === 'input') { await input(page).focus(); await page.keyboard.press('F4'); await expect.poll(() => at(page)).not.toBe(''); } else await begin(page, '11:30'); await page.keyboard.press('ArrowDown'); await page.keyboard.down('Enter'); await expect(box(page)).toBeHidden(); await expect(way === 'input' ? input(page) : opener(page)).toBeFocused(); for (let i = 0; i < 3; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); await expect(box(page), way).toBeHidden(); expect(await sent(page), way).toEqual([]); }
   await input(page).focus(); await page.keyboard.press('Enter'); expect((await sent(page)).length, 'a new press does').toBe(1);
 });
+test('taken, and opened again at once: it comes in at the time just taken', async ({ page }) => {
+  await open(page, HTML, { css: CSS });
+  expect(await early(page, 'pick-up', `press.focus(); press.click(); one('[value="11:30"]').click(); press.click();`)).toEqual(['11:30', '11:30']); await expect(box(page)).toBeVisible();
+});
+for (const shadow of [false, true]) test(`the way back is that of now, when it goes fast: by key from the input, then by the button${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
+  await open(page, HTML, { shadow, css: CSS });
+  expect(await early(page, 'pick-up', "field.focus(); key(field, 'F4'); key(document, 'Escape'); press.focus(); press.click(); key(document, 'Escape');"), 'the button opened it last').toEqual(['opener', 'opener']);
+});
+test('closed, and a person goes to the button at once: the focus stays there (F4 in the input)', async ({ page }) => {
+  await open(page, HTML, { css: CSS });
+  expect(await early(page, 'pick-up', "field.focus(); key(field, 'F4'); key(document, 'Escape'); press.focus();")).toEqual(['opener', 'opener']);
+});
 test('in a night one comes in at the last time before it', async ({ page }) => {
   await open(page, HTML, { css: CSS }); const night = (value: string, ...times: string[]) => part(page, `list.innerHTML = ${JSON.stringify(times)}.map(v => '<button type="button" data-el="option" value="' + v + '"></button>').join(''); input.min = '22:00'; input.max = '06:00'; input.value = '${value}'; sync(el)`), all = ['22:00', '23:00', '00:00', '01:00', '06:00'];
   await night('23:30', ...all); await begin(page, '23:00'); await page.keyboard.press('Escape'); await night('00:30', ...all); await begin(page, '00:00'); await page.keyboard.press('Escape'); await night('00:30', '22:00', '23:00', '06:00'); await begin(page, '23:00');
@@ -117,7 +129,9 @@ test('from right to left the two side arrows change places', async ({ page }) =>
 });
 test('lines of four, or as many as --times says; in a low window the box scrolls to the time', async ({ page }) => {
   const row = () => page.locator('[data-el="option"]').evaluateAll(all => all.filter(e => (e as HTMLElement).offsetTop === (all[0] as HTMLElement).offsetTop).length); await open(page, HTML, { css: CSS }); await begin(page); expect(await row()).toBe(4);
-  await page.setViewportSize({ width: 400, height: 200 }); await open(page, HTML.replace('value="09:30" required', 'value="16:30" required'), { css: `${CSS} [data-el="list"] { --times: 2 }` }); await begin(page, '16:30'); expect(await row()).toBe(2); await expect.poll(async () => { const [o, b] = [await option(page, '16:30').boundingBox(), await box(page).boundingBox()]; return o!.y >= b!.y && o!.y + o!.height <= b!.y + b!.height + 1; }).toBe(true); expect((await box(page).boundingBox())!.height).toBeLessThan(200);
+  await page.setViewportSize({ width: 400, height: 200 }); await open(page, HTML.replace('value="09:30" required', 'value="16:30" required'), { css: `${CSS} [data-el="list"] { --times: 2 }` }); await begin(page, '16:30'); expect(await row()).toBe(2);
+  // the box gets its place and its height with the first picture after it opens; before that it is as high as the window, and nobody sees it
+  await expect.poll(async () => (await box(page).boundingBox())!.height).toBeLessThan(200); await expect.poll(async () => { const [o, b] = [await option(page, '16:30').boundingBox(), await box(page).boundingBox()]; return o!.y >= b!.y && o!.y + o!.height <= b!.y + b!.height + 1; }).toBe(true);
 });
 test('an input outside its form follows a reset, and data-controlled leaves the drawing to the app', async ({ page }) => {
   await open(page, `<form id="far"><button type="reset" id="reset">Reset</button></form>${HTML.replace('id="pick-up"', 'id="pick-up" form="far"')}`, { css: CSS }); await input(page).fill('12:00'); await page.locator('#reset').click(); await expect.poll(() => chosen(page)).toBe('09:30');
