@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.27: person, and cut words (no version)
-AR-18.27 · 2026-12-28 · 11:00 to 11:27 UTC · 27 min
+AR-18.27 · 2026-12-28 · 11:00 to 11:40 UTC · 40 min
 - **`person`:** a small picture of a person or a firm. With no picture, with one that does not load, and until it is there, one sees the letters of the name in the same square. A face can stand alone, large, or for nobody yet; a row of them ends in a button for the list of all.
 - **`cut-words`:** a text that is cut after 1 to 6 lines, and a button that shows all of it. It is there only when something is cut, in this width and this face. The name of a file can keep its end. A link in the cut piece opens it, and on paper all of it stands.
 - **The core** hears that a picture came or did not come (`load` and `error`, on the way down), and that its address changed (`src`).
