@@ -522,6 +522,50 @@
    }
   },
   {
+   "part": "count",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "nobody can press it: it takes no focus"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-count.spec.ts",
+     "test": "axe finds nothing: with numbers, with a point, and at 0",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "danger",
    "kind": "part",
    "cells": {
@@ -1577,6 +1621,56 @@
      "state": "partly",
      "by": "ui/tests/lib-hang.spec.ts",
      "test": "axe finds nothing, with each box open",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "move-by-hand",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-move-by-hand.spec.ts",
+     "test": [
+      "who goes on puts it down where it is; another row in the hand too",
+      "by key: a handle takes it, the arrows move it, Enter puts it down, and each move is said",
+      "Escape puts it back, by key and in a drag, and the app hears nothing",
+      "Alt with an arrow moves one place at once, a key that is held takes it one time, and other keys do nothing"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-move-by-hand.spec.ts",
+     "test": "axe finds nothing: at rest, with a row in the hand, and after it",
      "say": "on the bare part, with no look"
     },
     "person": {

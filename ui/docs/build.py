@@ -614,7 +614,7 @@ def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: 
 <nav class="thumb" aria-label="Site, short">{link("index.html#parts", "Parts")}{link("which.html", "Which part?")}{link("which.html", "Search", ' data-opens="find"').replace(' aria-current="page"', "")}{sections(blocks) if path.startswith("parts/") else ""}</nav>
 <dialog id="find" data-part="sheet" data-el="sheet" data-from="{up}">
 <header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
-<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="found-now" role="status"></p><ul id="results" class="results"></ul></div>
 </dialog>
 </body>
 </html>

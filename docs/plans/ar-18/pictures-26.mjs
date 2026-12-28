@@ -32,8 +32,8 @@ async function sheet(name, wide, rows) {
 }
 const at = (wide, high, ask, more) => ({ wide, high, ask, ...more });
 await Promise.all([
-  sheet('phone-26', 800, [['Before, at 390 px: one press for each place, and no number', at(390, 640, 'old=1')], ['After', at(390, 780)], ['A drag: the row goes with the finger, the others step aside', at(390, 780, '', { take: 'Load the van', drag: -76, see: 'Place 2 of 6' })],
+  sheet('phone-26', 800, [['Before, at 390 px: one press for each place, and no number', at(390, 640, 'old=1')], ['After', at(390, 780)], ['A drag: the row goes with the finger, the others step aside', at(390, 780, '', { take: 'Load the van', drag: -84, see: 'Place 2 of 6' })],
     ['By key, or by press on the two buttons', at(390, 780, '', { take: 'Heat the oven', keys: ['ArrowDown', 'ArrowDown'], see: 'Place 4 of 6' })], ['It is down', at(390, 780, '', { take: 'Heat the oven', keys: ['End', 'Enter'], see: 'Heat the oven is at place 6 of 6 now, it was at 2' })], ['With the colour taken out', at(390, 780, 'grey=1', { take: 'Fold the boxes', see: 'Fold the boxes is in your hand, place 3 of 6' })]]),
-  sheet('desktop-26', 1500, [['Before, at 1440 px', at(1440, 600, 'old=1'), true], ['After, at 1440 px', at(1440, 700, '', { take: 'Load the van', drag: -76, see: 'Place 2 of 6' }), true], ['At 1024 px', at(1024, 700), true], ['At 1024 px, dense', at(1024, 560, 'size=dense', { take: 'Heat the oven', keys: ['ArrowDown'], see: 'Place 3 of 6' }), true], ['At 1024 px, from right to left', at(1024, 700, 'dir=rtl', { take: 'Heat the oven' }), true]]),
+  sheet('desktop-26', 1500, [['Before, at 1440 px', at(1440, 600, 'old=1'), true], ['After, at 1440 px', at(1440, 700, '', { take: 'Load the van', drag: -84, see: 'Place 2 of 6' }), true], ['At 1024 px', at(1024, 700)], ['At 1024 px, dense', at(1024, 560, 'size=dense', { take: 'Heat the oven', keys: ['ArrowDown'], see: 'Place 3 of 6' })], ['At 1024 px, from right to left', at(1024, 700, 'dir=rtl', { take: 'Heat the oven' })]]),
 ]);
 await browser.close();

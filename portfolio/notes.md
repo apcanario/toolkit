@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.26: move by hand, and count
+- **Changed:** `move-by-hand`, a list that a person puts in order by drag, by press or by key; and `count`, how many are new on a thing. Drawn in rcl alone.
+- **Decision:** the other rows step aside while one moves, so what one sees is what one gets. Lost: a line that shows where the row would land, which a person who does not see never meets. The two buttons come only in the row that is in the hand. Lost: two buttons in each row, which on a phone take a quarter of it. The row in the hand is filled, as all that is pressed in this look. Lost: a shadow. The count is black and the point is red: words on the red have too little contrast. Lost: a red number.
+- **Numbers:** 57 planted faults in the code (`docs/plans/ar-18/faults-26.mjs`) and 8 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** six class names of the new drawing were taken by older parts of the look, and the first picture was in pieces; a picture from right to left showed "+99" where 99+ should stand. Of the first planted faults five were missed: the tests were too weak.
+- **Picture:** `docs/plans/ar-18/phone-26.jpg`, `docs/plans/ar-18/desktop-26.jpg`
+
 ### AR-18.24: huge table, and list to select
 - **Changed:** `huge-table`, 10,000 rows that one scrolls through, of which some 60 are in the page; and `list-to-select`, a list in which one row stays marked. Drawn in rcl alone.
 - **Decision:** the app draws the rows, and the library says which. Lost: a library that makes them, for no part makes a node. The row with the focus is never taken away; the room under it holds its place. Lost: to give the focus to the box, which a screen reader would say with each scroll. The longest word of a column is named in its head, so no column moves. Lost: widths that are measured as one scrolls. In the list the arrows choose nothing, as in the tree. Lost: a choice that follows the focus, which would load each message that one goes past.

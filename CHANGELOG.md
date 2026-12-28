@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — AR-18.26: move by hand, and count (no version)
+AR-18.26 · 2026-12-28 · 10:00 to not measured
+- **`move-by-hand`:** a list whose order a person makes. A handle to drag, by mouse and by finger; one press on it and two buttons in the row do the same; by key Enter takes the row, the arrows, Home and End move it, Enter puts it down and Escape puts it back. Alt with an arrow moves it one place at once. Each move is said. The app hears the new order one time, and a write that fails puts the row back.
+- **`count`:** how many are new, on a button, a link or a picture. One sees 99+ and hears 128; at 0 there is nothing. It can be a point with no number, or a quiet number.
+- **`plural.js`:** the words of the app for a number, out of `act-on-many` and shared with `count`. `act-on-many` does what it did.
+- **The front check** knows both parts: the row in the hand and the quiet count are told with no colour, and the point is seen. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/order-count.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.24: huge table, and list to select (no version)
 AR-18.24 · 2026-12-28 · 09:18 to not measured
 - **`huge-table`:** thousands of rows in one `work-table`, with no pages. The app draws the rows that one sees, and the library asks for them, keeps the room of the others and goes through all of them by key. The row with the focus stays in the page, and a screen reader gets the number of the list and of each row.

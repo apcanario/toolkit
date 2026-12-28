@@ -35,6 +35,7 @@ test('the words are heard and not seen, and at a corner it stands at the end of 
   for (const dir of ['', 'rtl']) {
     await open(page, bare('count'), { dir, css: '[data-part="count"] { min-width: 20px; height: 20px } svg { width: 20px; height: 20px }' });
     const at = await page.locator('[data-el="mark"]').first().evaluate(e => { const r = (x: Element) => x.getBoundingClientRect(), a = r(e.querySelector('svg')!), b = r(e.querySelector('[data-part="count"]')!); return { over: a.top + a.height / 2 - b.bottom, side: getComputedStyle(e).direction === 'rtl' ? a.left + a.width / 2 - b.right : b.left - a.left - a.width / 2 }; }); expect(Math.abs(at.over)).toBeLessThan(1); expect(Math.abs(at.side)).toBeLessThan(1);
+    expect(await page.locator('[data-el="number"]').nth(1).evaluate(e => { const r = document.createRange(), text = e.firstChild!, left = (i: number) => { r.setStart(text, i); r.setEnd(text, i + 1); return r.getBoundingClientRect().left; }; return left(0) < left(2); }), '99+ and not +99').toBe(true);
     for (const w of await page.locator('[data-el="words"]').all()) expect((await w.boundingBox())!.width).toBe(1);
   }
   await expect(page.getByRole('button')).toHaveCount(5); await expect(page.getByRole('button', { name: 'Notices 7 new' })).toBeVisible(); await expect(page.getByRole('button', { name: 'Changes something new' })).toBeVisible();

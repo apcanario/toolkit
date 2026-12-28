@@ -274,6 +274,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
+- **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
@@ -298,6 +299,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
+- **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.

@@ -66,6 +66,7 @@ export const FAULTS = [
   { name: 'it stands over the picture', in: COUNT, file: 'count.css', from: 'bottom: 50%; ', to: 'top: 0; ', test: 'the words are heard' },
   { name: 'it stands at the left', in: COUNT, file: 'count.css', from: 'inset-inline-start: 50%;', to: 'left: 50%;', test: 'the words are heard' },
   { name: 'one sees the words', in: COUNT, file: 'count.css', from: 'width: 1px; height: 1px;', to: '', test: 'the words are heard' },
+  { name: 'from right to left it is +99', in: COUNT, file: 'count.css', from: 'direction: ltr; unicode-bidi: isolate;', to: '', test: 'the words are heard' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

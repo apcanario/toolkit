@@ -1,5 +1,15 @@
 # Next
 
+**Move by hand, and count (2026-12-28, step AR-18.26):** the parts `move-by-hand` and `count`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.26. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-26.jpg` and `desktop-26.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost `count`; both are "in progress" now.
+- Backlog: a row that goes to another list, or to another branch of a `tree`.
+- Backlog: rows of a table in an order of their own. `move-by-hand` has a list, and `work-table` sorts.
+- Backlog: many rows that are ticked and move together.
+- Backlog: `side-nav`, `tabs` and `top-bar` with a `count` in them. Their markup has room for it, and it was not tried in the rail of `side-nav`.
+- Backlog, a find: in `docs/plans/ar-18/README.md` the texts of AR-18.23 and AR-18.25 stand in each other since both came into main: what was read, decided and left out for `own-columns` stands under "large number, and history". Not changed here.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run, all but the finger.
+
 **Huge table, and list to select (2026-12-28, step AR-18.24):** the parts `huge-table` and `list-to-select`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.24. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-24.jpg` and `desktop-24.jpg`, and the merge.
 - **A text of his:** `ui/product/BACKLOG.md` says in public that a table for thousands of rows is not planned. It is there now; the text was not changed. The new words for it stand in `docs/plans/ar-18/README.md`, "For Pedro".

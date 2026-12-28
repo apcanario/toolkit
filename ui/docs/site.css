@@ -182,7 +182,7 @@ input[type="search"] { width: 100%; min-height: 52px; padding: 0 14px; border: 1
 #find [data-el="close"] { min-height: 48px; padding: 0 0 0 20px; border: 0; background: none; font-weight: 600; }
 .results { margin: 0; padding: 0; list-style: none; } .results li { position: relative; padding: 12px 0; border-top: 1px solid var(--edge); } .results p { margin: 0; font-size: 15px; } .results .need { color: var(--quiet); }
 .results small { margin-left: 8px; } .results .of { padding: 20px 0 6px; border: 0; font-weight: 650; }
-.results a { font-weight: 650; font-size: 18px; } .results a::after { content: ""; position: absolute; inset: 0; } #count { min-height: 24px; margin: 8px 0; font-size: 14px; color: var(--quiet); }
+.results a { font-weight: 650; font-size: 18px; } .results a::after { content: ""; position: absolute; inset: 0; } #found-now { min-height: 24px; margin: 8px 0; font-size: 14px; color: var(--quiet); }
 .needs { padding: 16px 0 8px; border-top: 1px solid var(--edge); } .needs h3 { margin-top: 0; scroll-margin-top: 120px; } .needs > p { margin-bottom: 8px; }
 
 /* on a phone the list of parts is names, to go through with a thumb: what each is for is on "Which part do I need?" */

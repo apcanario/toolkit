@@ -725,6 +725,54 @@ node docs/plans/ar-18/faults-15.mjs                             # 34 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
+# AR-18.26: move by hand, and count
+
+To press: `order-count.html`, one file (`build-26.py`). The work of a day in a workshop, and the counts of its office. Under the list stands what was said and what the app heard. The address picks: `order-count.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&bad=1` (what each says stands in `build-26.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, a drag, by key, put down, and with the colour taken out, light and dark. `pictures-26.mjs` stops when something is cut, or when the words were not said | `phone-26.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, and from right to left | `desktop-26.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [2.5.7 of WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | "A sortable list of elements may, after tapping or clicking on a list element, provide adjacent controls": so the two buttons come after a press on the handle. The keys alone are not enough |
+| [List to rearrange of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) | Alt with an arrow moves one place; a live region confirms what was done |
+| [Atlassian, accessibility of a drag](https://atlassian.design/components/pragmatic-drag-and-drop/accessibility-guidelines) | What is said has "the name of the item being moved, as well as its old and new position", "both during and after"; the focus stays at what began it |
+| [Atlassian, design of a drag](https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines) | "An always visible drag handle", and nothing is turned |
+| [4.1.3 of WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | A count that changes can be a message, said with its words and not as a bare "three" |
+| [Ant Design, badge](https://ant.design/components/badge/) and [Carbon, status](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators) | 99 and then a plus; nothing at 0; a point where no number is needed |
+
+Enter, the arrows and Escape on a handle are what AR-17 has "from memory". No page that was read has them for a handle; Alt with an arrow is of the W3C.
+
+## Decided
+
+- **The rows step aside while one moves.** Lost: a line that shows the place. The order in the page is then the order that a screen reader reads.
+- **The app hears it one time,** when the row is put down, with the whole order. Lost: an event for each step.
+- **The row in the hand never leaves the page:** the others go round it, so the focus and the finger stay.
+- **The two buttons stand where the time of the row stood,** and their place is always kept. So nothing moves but the rows.
+- **Who goes on with Tab puts the row down.** Lost: it goes back. What one sees stays.
+- **Where the app draws the rows** it finds them in its own order again before the event, for a framework goes on from what it knows.
+- **The count is a piece of the name of its thing.** So a thing with an `aria-label` hides it, and the bad example shows that.
+- **A count says no change aloud by itself.** The app knows if it matters.
+- **No red under a number:** white on the red of rcl has less than 4.5:1.
+
+## Left out, with its reason
+
+- From one list to another, and many rows at once: no case asks for it yet. In the backlog (`docs/NEXT.md`).
+- Files that are dropped: `upload` has them.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-move-by-hand lib-count          # what the parts do
+cd ui && npx playwright test front-check -g desk                 # planted faults of a look
+node docs/plans/ar-18/faults-26.mjs                              # 57 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
 # AR-18.24: huge table, and list to select
 
 To press: `huge-list.html`, one file (`build-24.py`). 10,000 orders of a shop in one table, with ticks and a menu in each row, and messages of which one is open. The address picks: `huge-list.html?size=dense&mode=dark&dir=rtl&grey=1&view=list&old=1&rows=10000&at=4000&slow=600&own=1` (what each says stands in `build-24.py`; old: before this step; old=all: with all rows in the page).
