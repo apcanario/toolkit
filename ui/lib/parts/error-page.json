@@ -1,0 +1,65 @@
+{
+  "part": "error-page",
+  "group": "feedback",
+  "source": "The line \"Not found, no right to see\" of docs/plans/ar-17/README.md: the pages \"Page not found\" and \"There is a problem with the service\" of GOV.UK, and Result of Ant Design. No app has it yet",
+  "elements": {
+    "error-page": "a section, or a div in main; it is the part, with data-kind",
+    "sign": "optional: an empty span with aria-hidden=\"true\". A look draws in it",
+    "title": "a native heading, h1 when it stands in the place of the page: what happened, in the words of the person",
+    "said": "a div round text and again: a screen reader hears when the words in it change",
+    "text": "why, or what is still safe",
+    "again": "optional, hidden, in said: other words, that stand in the place of text after a try that did not work",
+    "ways": "a div with one or two ways on, the best one first",
+    "action": "optional, in ways: one native button that tries again",
+    "offer": "optional, in ways: a native a that leads on",
+    "trace": "optional: a line for the one who helps, with number in it",
+    "number": "optional, in trace: the number of the fault. One press marks all of it"
+  },
+  "takes": {
+    "data-kind": "on the part: \"missing\", nothing is at this address; \"closed\", it is there and this person has no right to it; \"fault\", it did not work"
+  },
+  "layout": "error-page.css: one under the other, and the ways beside each other where there is room",
+  "order": {
+    "title, said, ways, trace": "as one reads"
+  },
+  "states": {
+    "not found": "[data-kind=\"missing\"]",
+    "no right": "[data-kind=\"closed\"]",
+    "fault": "[data-kind=\"fault\"]",
+    "hover": "action:hover, offer:hover",
+    "focus": ":focus-visible, the title too",
+    "pressed": ":active",
+    "busy": "action[aria-busy=\"true\"]: it tries again",
+    "tried in vain": "again:not([hidden]), and text[hidden]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{action: true} when the button is pressed, before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it fails or gives false, the words of again stand there. When it is good the app shows the page"
+  },
+  "keys": {
+    "Tab": "native: to the ways on. The title is no stop",
+    "Enter, Space": "native. On the button: tries again, one time, also when the key is held"
+  },
+  "rule": "it does not take the focus. An app that changes its pages itself writes the title of the document and calls title.focus(), as with each other page",
+  "sets": [
+    "tabindex -1 on the title, so that the app can bring the focus there",
+    "role status on said",
+    "aria-busy on the button while the app tries",
+    "hidden on text and on again"
+  ],
+  "controlled": "the app writes all of these. The library sends partchange, and one held key is one press",
+  "front_draws": [
+    "a sign for each kind with a form of its own, so that one knows it with no colour, at 3:1",
+    "the title, larger than each other word",
+    "the first way as the loud one",
+    "a hit area of 44 by 44 px or more for each way, 24 or more when dense",
+    "a focus mark with 3:1 against the ground, on the title too",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "writes a word, or the title of the document",
+    "tries again by itself",
+    "sends a person to another page",
+    "makes a node"
+  ]
+}

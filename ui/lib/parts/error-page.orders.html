@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/error-page.css">
+<style>main { max-width: 560px; font: 16px/1.4 sans-serif; } [data-part="error-page"] { gap: 12px; } [data-el="ways"] { gap: 12px; align-items: center; } [data-el="ways"] > * { min-height: 44px; padding: 0 12px; } [data-el="ways"] a { line-height: 44px; }</style>
+<main id="page">
+<section data-part="error-page" data-el="error-page" data-kind="fault">
+<span data-el="sign" aria-hidden="true"></span>
+<h1 data-el="title" tabindex="-1">The orders do not open</h1>
+<div data-el="said" role="status"><p data-el="text">The fault is ours. What you wrote is saved.</p><p data-el="again" hidden>It still does not open. We know about it. Try again in some minutes.</p></div>
+<div data-el="ways"><button type="button" data-part="button" data-el="action">Try again</button><a data-el="offer" href="#start">Go to the start</a></div>
+<p data-el="trace">When you write to us, send this number: <span data-el="number">7F3-19</span></p>
+</section>
+</main>
+<script type="module">
+import './lib/button.js';
+import './lib/error-page.js';
+import { mount } from './lib/core.js';
+
+const page = document.getElementById('page'), name = page.querySelector('[data-el="title"]').textContent;
+document.title = `${name} - Bakery`;
+let tries = 0;
+// your own code: it gets the page, and gives false when that did not work. Here the first try is in vain
+const load = () => new Promise(done => setTimeout(() => done(++tries > 1), 600));
+page.addEventListener('partchange', e => {
+  if (!e.detail.action) return;
+  e.detail.until = load().then(good => {
+    if (!good) return false;
+    page.innerHTML = '<h1 tabindex="-1">Orders</h1><p>40 loaves for Mill Bakery</p>';
+    document.title = 'Orders - Bakery';
+    page.querySelector('h1').focus();
+  });
+});
+mount(document);
+</script>

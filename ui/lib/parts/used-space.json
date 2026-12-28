@@ -1,0 +1,61 @@
+{
+  "part": "used-space",
+  "group": "feedback",
+  "source": "The line \"How much is used\" of docs/plans/ar-17/README.md, the pattern meter of WAI-ARIA, and Meter of React Spectrum. No app has it yet",
+  "elements": {
+    "used-space": "any element; it is the part",
+    "label": "what is full or empty: a label, or any other element",
+    "value": "always: how much, in the app's words: \"8 of 10 GB\". With no number: \"Not counted yet\"",
+    "bar": "a native meter with min=\"0\", max and value, and with high: from there on it is nearly full. With no value nobody knows yet how much it is",
+    "said": "optional: a p that holds the three lines below. A screen reader hears when one of them comes",
+    "near": "in said: words for nearly full, with hidden in the markup",
+    "full": "in said: words for full, and what does not work now, with hidden",
+    "over": "in said: words for more than there is room for, with hidden",
+    "offer": "optional: a native a or button that leads to what makes room"
+  },
+  "takes": {
+    "data-small": "on the part: one line for a cell of a table, the number and the bar. The label and the line are heard and not seen, and nothing speaks by itself"
+  },
+  "layout": "used-space.css: the label and the number at the ends of one line, the bar under them, then the line and what makes room",
+  "order": {
+    "label, value": "left to right",
+    "bar, said, offer": "as one reads"
+  },
+  "states": {
+    "good": "[data-is=\"good\"]: no line shows",
+    "nearly full": "[data-is=\"near\"]: value is at high or more",
+    "full": "[data-is=\"full\"]: value is max",
+    "over the limit": "[data-is=\"over\"]: value is more than max",
+    "not known": "[data-is=\"none\"]: the bar has no value",
+    "small": "[data-small]",
+    "hover": "offer:hover",
+    "focus": "offer:focus-visible",
+    "pressed": "offer:active",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "keys": {
+    "Enter": "native, on offer. The bar takes no focus"
+  },
+  "rule": "the app writes the number on the bar and the words of value in one go. Each new number is seen, also when its words are the same. A screen reader hears when it gets nearly full, full or over, and no step between. A line that is in the page from the start is not said",
+  "sets": [
+    "data-is on the part",
+    "hidden on near, full and over",
+    "role status on said, but not on a small one",
+    "for on the label, or aria-labelledby on the bar",
+    "aria-valuetext on the bar: the words of value, and on a small one those of its line too"
+  ],
+  "controlled": "the app writes all of these",
+  "front_draws": [
+    "the bar, from the side where one begins to read, at 3:1, and the room that is left",
+    "nearly full, full and over told from each other and from good with no colour, on a small one too",
+    "that nobody knows yet, told from empty",
+    "a focus mark with 3:1 on offer, and a hit area of 44 by 44 px or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "writes a word, or counts",
+    "says when it is nearly full with no high: the app knows how fast it fills",
+    "stops what comes in: the app does"
+  ]
+}

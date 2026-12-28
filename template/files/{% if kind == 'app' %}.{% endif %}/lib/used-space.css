@@ -1,0 +1,16 @@
+/* The layout of a used space, one for all looks: what it is and how much at the ends of one line, the bar under it, then what it means and what makes room. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="used-space"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-width: 0; }
+:where([data-part="used-space"]) > * { min-width: 0; }
+:where([data-part="used-space"]) > :where([data-el="bar"], [data-el="said"]) { grid-column: 1 / -1; }
+:where([data-part="used-space"]) > :where([data-el="bar"]) { display: block; width: 100%; }
+:where([data-part="used-space"]) > :where([data-el="said"]) { margin: 0; overflow-wrap: anywhere; }
+:where([data-part="used-space"]) > :where([data-el="offer"]) { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+:where([data-part="used-space"]) > :where([data-el="label"]) { overflow-wrap: anywhere; }
+/* "8 of 10 GB" stands so from right to left too, or as its own letters go */
+:where([data-part="used-space"]) > :where([data-el="value"]) { unicode-bidi: plaintext; }
+/* small, for a cell of a table: the number, and the bar after it. What it is of is heard, for the table says it to the eye */
+:where([data-part="used-space"][data-small]) { grid-template-columns: auto minmax(3em, 1fr); align-items: center; }
+:where([data-part="used-space"][data-small]) > :where([data-el="value"]) { grid-area: 1 / 1; white-space: nowrap; }
+:where([data-part="used-space"][data-small]) > :where([data-el="bar"]) { grid-area: 1 / 2; }
+[data-part="used-space"][data-small] { position: relative; } [data-part="used-space"][data-small] > [data-el="label"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="used-space"][data-small] > [data-el="said"] { display: none; }

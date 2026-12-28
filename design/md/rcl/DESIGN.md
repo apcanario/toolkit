@@ -194,7 +194,7 @@ Contrast of the pairs that the look names:
 ## Typography
 
 - `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.3`, `w-text t-text/1.4`, `400 t-text/1.2`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.2`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.4`.
 
 Weights:
 
@@ -284,6 +284,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **error-page**: What stands in the place of a page that cannot be shown: what happened, and the way on.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
@@ -350,6 +351,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
 - **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
+- **used-space**: How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
 - **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 - **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.

@@ -292,7 +292,9 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no sign which row has the open menu', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button[aria-expanded="true"] { background: none; color: inherit; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open']],
   ['no mark of the focus on a button of a row', ['work-table'], [['desk.css', null, '.d-cells.d-cells button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
   ['a second column that never stays', ['work-table'], [['desk.css', null, '.d-cells.d-cells tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
-  ['the ticks and the line for many, for a finger, and dense', ['pick-rows', 'act-on-many'], [], []],
+  // two tests: in one they needed 23 to 29 of its 30 s on GitHub
+  ['the ticks, for a finger, and dense', ['pick-rows'], [], []],
+  ['the line for many, for a finger, and dense', ['act-on-many'], [], []],
   ['a tick that looks as one that is off', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input:checked::before { background: none; } .d-cells.d-cells [data-tick] > input:checked::after { display: none; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / pick-rows / on']],
   ['a tick that is too small', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input { width: 30px; height: 30px; }']], ['hit size / pick-rows', 'hit size / pick-rows / all fits', 'hit size / pick-rows / all of the list', 'hit size / pick-rows / none ticked']],
   ['the names go under the ticks with no ground', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells tbody th { background: none; }']], ['fit / pick-rows / scrolled']],
@@ -419,6 +421,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a strip whose words are too weak', ['app-message'], [['desk.css', null, '.d-overall.d-overall .d-detail { color: color-mix(in srgb, var(--ink) 40%, var(--under)); }']], ['contrast / app-message / as it opens', 'contrast / app-message / dense, information', 'contrast / app-message / dense, warning', 'contrast / app-message / information', 'contrast / app-message / warning', 'contrast / app-message / tried in vain']],
   ['a try in vain that says nothing', ['app-message'], [['desk.css', null, '.d-overall.d-overall [data-el="again"] { display: none; }']], ['state / app-message / tried in vain']],
   ['a message that shows both of its words', ['message-to-close'], [['desk.css', null, '.d-notice.d-notice .d-detail { display: block !important; }']], ['fit / message-to-close / at 320 px', 'fit / message-to-close / tried in vain, at 320 px', 'state / message-to-close / hidden', 'state / message-to-close / tried in vain']],
+  ['an error page, and a used space', ['error-page', 'used-space'], [], []],
+  ['no right to see with the sign of not found', ['error-page'], [['desk.css', null, '.d-halt.d-halt[data-kind="closed"] > .d-wall { --on: var(--fg); margin-block: 0 24px; } .d-halt.d-halt[data-kind="closed"] > .d-wall::before { inset-inline-start: calc(var(--step) * var(--at)); width: var(--block); background: var(--bg); border: 3px solid var(--red); } .d-halt.d-halt[data-kind="closed"] > .d-wall::after { content: none; }']], ['state / error-page / no right']],
+  ['an error page with no sign', ['error-page'], [['desk.css', null, '.d-wall.d-wall.d-wall { background: none; } .d-halt.d-halt > .d-wall.d-wall::before, .d-halt.d-halt > .d-wall.d-wall::after { content: none; }']], ['missing / error-page / fault', 'missing / error-page / no right', 'missing / error-page / not found']],
+  ['a second way on in a colour that is too weak', ['error-page'], [['desk.css', null, '.d-ahead.d-ahead > .btn + .btn { color: #ddd; }']], ['contrast / error-page / as it opens']],
+  ['the title shows no focus', ['error-page'], [['desk.css', null, '.d-fact.d-fact:focus-visible { outline: none; }']], ['focus / error-page / dense, focus', 'focus / error-page / focus']],
+  ['a try in vain that nobody sees', ['error-page'], [['desk.css', null, '.d-because.d-because > [data-el="again"] { display: none; }']], ['state / error-page / tried in vain']],
+  ['nearly full with no sign', ['used-space'], [['desk.css', null, '.d-tight.d-tight:not(.d-shut-in, .d-too-much)::before { content: none; }']], ['missing / used-space / nearly full']],
+  ['small, and only its colour says how it stands', ['used-space'], [['desk.css', null, '.d-store.d-store[data-small] > .d-so-much::after { content: none; } .d-store.d-store[data-small] > .d-blocks { --edge-of: transparent; --left: var(--line); --mut: var(--fg); -webkit-mask: none; mask: none; }']], ['state / used-space / nearly full, small', 'state / used-space / over the limit, small']],
+  ['a bar that is as pale as its room', ['used-space'], [['desk.css', null, '.d-store.d-store[data-is="good"] > .d-blocks { --used: color-mix(in srgb, var(--fg) 35%, var(--bg)); }']], ['contrast / used-space / good', 'contrast / used-space / good, small']],
+  ['a bar that does not grow', ['used-space'], [['desk.css', null, '.d-blocks.d-blocks { --used: var(--left); }']], ['contrast / used-space / good', 'contrast / used-space / good, small']],
+  ['not counted looks as empty words', ['used-space'], [['desk.css', null, '.d-store.d-store[data-is="none"] > .d-so-much { color: var(--line); }']], ['contrast / used-space / as it opens', 'contrast / used-space / not known', 'contrast / used-space / not known, small']],
   ['weak digits of a count', ['count'], [['desk.css', null, '.d-mote.d-mote { background: var(--red); color: #000; } .d-mote.d-mote { color: var(--bg); }']], ['contrast / count / as it opens']],
   ['large numbers, and a history', ['large-number', 'history'], [], []],
   ['a bad trend that only its red tells from a good one', ['large-number'], [['desk.css', null, '.d-moved.d-moved[data-bad]::before { clip-path: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); }']], ['state / large-number / down and bad', 'state / large-number / up and bad']],
@@ -553,14 +566,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 95 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 97 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 95]);
+  expect([said.faults, said.parts.length]).toEqual([[], 97]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

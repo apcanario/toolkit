@@ -9,7 +9,6 @@
   "coming": [
     {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"},
     {"part": "date", "group": "inputs", "state": "todo", "is": "A day, drawn as the rest of the library.", "from": "date-picker"},
-    {"part": "error-page", "group": "feedback", "state": "todo", "is": "Not found, or no right to see it.", "from": "result-page"},
     {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"}
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "part": "used-space",
+  "is": "How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.",
+  "use_when": [
+    { "say": "files, mails or photos have only so much room, and a person must see it before it is full", "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": shows how full a thing is" },
+    { "say": "a plan has a limit: 9 of 10 people, 480 of 500 invoices in this month", "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": near the limit, over the limit" },
+    { "say": "a table shows it for many of them, one in each row", "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": small size in a table cell" }
+  ],
+  "not_when": [
+    { "say": "a job goes on to its end, as files that are sent", "instead": "progress", "why": "its bar gets full and that is good. Here full is a problem" },
+    { "say": "it shows how loud it is now", "instead": "meter", "why": "that one moves many times in a second and keeps the peak" },
+    { "say": "there is no limit", "instead": "large-number", "why": "a bar needs an end" },
+    { "say": "a person sets the amount", "instead": "slider", "why": "nobody can pull this bar" }
+  ],
+  "app_gives": [
+    "the number and the limit in words, always: the bar alone says no number",
+    "from where on it is nearly full: early enough to make room. With a place that fills fast that is sooner than 90 %",
+    "what does not work when it is full, in the words for it",
+    "a link to what makes room: the largest files first, or a larger plan",
+    "words that fit the bar: 9.96 of 10 is \"9.9 of 10 GB\", and not \"10 of 10\", as long as something still goes in"
+  ],
+  "words": [
+    "one unit for both numbers: \"0.8 of 10 GB\", and not \"800 MB of 10 GB\"",
+    "one digit after the point is enough. Intl.NumberFormat writes it as a person of that country reads it",
+    "say what happens, and not only how full it is: \"Full. No mail comes in\"",
+    "when nobody counted it yet: \"Not counted yet\", and no 0"
+  ],
+  "examples": [
+    { "name": "the files of a shop", "good": true, "markup": "used-space.files.html", "why": "add a file and see it get tight: the line comes when it is nearly full, it says what happens next, and the link leads to what makes room" },
+    { "name": "a percent alone", "good": false, "markup": "used-space.bad-percent.html", "why": "94 % of what? Nobody knows if one more photo goes in, what happens at 100, or what to do" }
+  ],
+  "access": [
+    "a person who goes to the bar hears its name and \"8 of 10 GB\"",
+    "when it gets nearly full, full or over, the line is heard one time",
+    "in a table nothing speaks by itself: the words come with the bar",
+    "with no colour a sign and the form of the bar say how it stands"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "it does not show what takes the room: make a table for that, with a small one in each row",
+    "no middle point: it goes from empty to full",
+    "a value that goes up and down at the limit makes the line come and go: count again only when a file is there",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["progress", "meter", "large-number", "upload"],
+  "status": { "state": "progress", "since": "2571ef23", "reviewed": null }
+}
