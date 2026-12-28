@@ -740,18 +740,23 @@ def bare(js: str) -> str:
     return re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
 
 
+def lib_css(lib: Library) -> str:
+    """The layout of the parts that a page shows live, for the script and for looks/stage.css. No page shows a part of a desktop app live yet, so none carries their layout: only what the board joined for them goes out."""
+    board, css = lib.board, lib.board.lib
+    for name in ("hang", *(n for n, f in board.form.items() if f["desk"])):
+        if (sheet := lib.lib / f"{name}.css").is_file():
+            css = css.replace(lib.kit.small(sheet.read_text("utf-8")), "")
+    if board.form and css == board.lib:
+        raise SystemExit("ui/docs/build.py: the layouts of the parts of a desktop app are not where they were: see board.lib in ui/gallery/board_build.py")
+    return css
+
+
 def scripts(lib: Library, out: Path) -> None:
-    """js/page.js: the library's own parts for the frame. js/find.js: the search, when a person opens it. js/which.js: with both, and the list of needs. js/part.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
+    """js/page.js: the library's own parts for the frame. js/find.js: the search, when a person opens it. js/which.js: with both, and the list of needs. js/part-<part>.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
     (out / "js").mkdir()
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
-    # no page shows a part of a desktop app live yet, so none carries their layout: only what the board joined for them goes out
-    whole = data["lib"]
-    for name in ("hang", *(n for n, f in board.form.items() if f["desk"])):
-        if (sheet := lib.lib / f"{name}.css").is_file():
-            data["lib"] = data["lib"].replace(small(sheet.read_text("utf-8")), "")
-    if board.form and data["lib"] == whole:
-        raise SystemExit("ui/docs/build.py: the layouts of the parts of a desktop app are not where they were: see board.lib in ui/gallery/board_build.py")
+    data["lib"] = lib_css(lib)
     hook = (HERE / "live.js").read_text("utf-8")
     alone = json.dumps({k: v for k, v in data.items() if k != "played"}, ensure_ascii=False, separators=(",", ":"))
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
@@ -765,7 +770,10 @@ def scripts(lib: Library, out: Path) -> None:
     (out / "js" / "page.js").write_text(bare(kit.script(small_frame, (page,)) + "\n"), "utf-8")
     (out / "js" / "find.js").write_text(bare("'use strict';\n{\n" + kit.joined([HERE / "find.js"]) + "\n}\n"), "utf-8")
     (out / "js" / "which.js").write_text(bare(kit.script(small_frame, ("../docs/find.js", page, "../docs/which.js")) + "\n"), "utf-8")
-    (out / "js" / "part.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(grid_alone, ("board.js", page)) + "\n"), "utf-8")
+    # one for each standard part: its own script, and those of the frame and of the switch of the look
+    for name in board.bare:
+        few = replace(grid_alone, bare={n: b for n, b in board.bare.items() if n in (*small_frame.bare, "choice", name)})
+        (out / "js" / f"part-{name}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(few, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
         more = replace(grid_alone, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})
         (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
@@ -780,7 +788,7 @@ def looks(lib: Library, out: Path) -> None:
     kit.write_files(board, out / "looks")
     for sheet in (out / "looks").glob("*/look.css"):      # no page shows the plain set of a form live, and it is a quarter of the CSS of a look
         sheet.write_text(sheet.read_text("utf-8").split(kit.FORM_FROM)[0].rstrip() + "\n", "utf-8")
-    (out / "looks" / "stage.css").write_text(f"{board.lib}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
+    (out / "looks" / "stage.css").write_text(f"{lib_css(lib)}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
     for name in ("grid.css", "board.js", "parts.js", "files.js"):
         (out / "looks" / name).unlink()
     dump = lambda file, value: file.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), "utf-8")
@@ -849,7 +857,7 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
         head = f'<link rel="stylesheet" href="{"../" * path.count("/")}looks/{first.name}/page.css">\n' if live else ""
         if path == KIT:
             head = '<link rel="stylesheet" href="make/maker.css">\n<script src="make/data.js" defer></script>\n'
-        script = "js/make.js" if path == KIT else "js/which.js" if path == "which.html" else "js/page.js" if not live else f"js/{part.sheet}.js" if part and part.beside else "js/part.js" if part and part.in_grid else "js/play.js"
+        script = "js/make.js" if path == KIT else "js/which.js" if path == "which.html" else "js/page.js" if not live else f"js/{part.sheet}.js" if part and part.beside else f"js/part-{part.name}.js" if part and part.in_grid else "js/play.js"
         (out / path).write_text(frame(lib, path, title if title == TITLE else f"{title} · {TITLE}", blocks, script, head, changed(part.one) if path.startswith("parts/") else ""), "utf-8")
         (out / path[:-5]).with_suffix(".md").write_text(f"{markdown(blocks)}\n{lib.stand(True)}\n", "utf-8")
     data = parts_json(lib)

@@ -1,13 +1,13 @@
 # Changelog
 
 ## 2026-12-28 — AM-1: the site of armory has a home and one menu (no version)
-AM-1 · 2026-12-28 · 08:16 to 09:13 UTC · 0 h 57 min
+AM-1 · 2026-12-28 · 08:16 to 09:34 UTC · 1 h 18 min
 - **A home** in place of the gallery: what armory is, that it is free and that it grows, three keys, the handpan to touch in each theme, and the line that a person gives to an AI, with its copy key. The name leads there from each page.
 - **One menu:** Get started, Components, Themes, Build with AI, Changelog, Search and GitHub, with sections that open and close. It is `side-nav` in a `top-bar`, the library's own. At the side from 1000 px (on "Make your kit" from 1280), behind the key at the top on a phone; the bar at the bottom is gone. The section of the page is open, the page is marked, and its headings stand under it. It works with no script too.
 - **"Component" and "theme"** for a reader, on each page, in its twin and in `llms.txt`. In the code a part stays a part. `ui/docs/words.py` knows the difference; `ui/docs/check.py` is red for the old words. The guides are written with the new ones.
 - **New pages:** all components, your first component (with a button), use in a framework, themes, Build with AI. The long page Install gave three of its sections to them.
 - **No old address is dead:** what moved has its old name, and the page goes on to the new place. `ui/docs/data/addresses.json` has the old ones, and a test asks for each.
-- **The weight:** a page of words loads 27 kB before a scroll, one of a standard component 88 kB, the home 203. The search comes with its script when a person opens it. No limit changed. No version, no tag.
+- **The weight:** a page of words loads 27 kB before a scroll, one of a standard component 88 kB as GitHub counts it (89 before), the home 199 (212 before). The search comes with its script when a person opens it, a page has the script of its own component, and the style sheet of the live components lost the layouts that no page shows. No limit changed. No version, no tag.
 
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
 AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min

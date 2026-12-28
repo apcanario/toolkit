@@ -200,6 +200,14 @@ class Site(unittest.TestCase):
         for words in (first, second, give, line):
             self.assertIn(words, readme)
 
+    def test_the_style_sheet_of_the_live_parts_has_no_layout_that_no_page_shows(self):
+        """It had those of all parts of a desktop app, and each new one made each page heavier."""
+        board = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
+        text = (self.out / "looks" / "stage.css").read_text("utf-8")
+        self.assertEqual([n for n in board["desk"] if f'[data-part="{n}"]' in text], [])
+        for script in (self.out / "js").glob("part-*.js"):
+            self.assertIn(script.stem[5:], board["parts"])
+
     def test_no_old_address_is_dead(self):
         """Each page is there, and each place in it: with its id, or with a link of that id to where it stands now (page.js goes on). That those links lead somewhere, check.py holds."""
         old = json.loads((UI / "docs" / "data" / "addresses.json").read_text("utf-8"))["pages"]
