@@ -12,7 +12,7 @@
     "last": "in the opener: an empty element for the name of what is taken. For a value whose level is not in the page yet, the app writes the words of way and last",
     "box": "a native popover (the attribute popover) in the part",
     "back": "first in the box: a native button with type=\"button\", for a box with room for one level",
-    "up": "in back: an empty element for the name of the branch whose level one sees",
+    "up": "in back: an element for the name of the branch whose level one sees",
     "list": "in the box: what holds all levels. It takes the name of the label, or its own aria-label",
     "level": "in the list, one for each branch, with data-of=\"<value of that branch>\"; the first one has no data-of. An empty one says that its options come later",
     "head": "optional, first in a level: what stands in it, such as \"Town\". It names the level",

@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.33: commands, and a tour (no version)
-AR-18.33 · 2026-12-28 · 13:14 to 14:20 UTC · 66 min
+AR-18.33 · 2026-12-28 · 13:14 to 15:41 UTC · 147 min (of them 42 min waited for AR-18.31 and AR-18.32)
 - **`commands`:** Ctrl K opens one field from anywhere, on a Mac the command key with K. A few letters find each command and each page, and Enter runs the marked one. The list is closed and the focus is back, with the place in the text, before the command runs, so a command can open a dialog. A button does the same for a finger.
 - **`tour`:** small boxes, each beside its thing. The thing stays clear, with a red line round it, and the rest of the page is under a veil and waits. Enter goes on, Escape ends it, and at the end the focus and the page are where they were. A step about a thing that this screen does not show is left out and not counted.
 - **Shared code:** `hang.js` gives out how it finds a place, `sheet.js` has one more function that the two use, and `pick-list.js` works for a list with no value of its own. No other component does anything else.
@@ -9,21 +9,21 @@ AR-18.33 · 2026-12-28 · 13:14 to 14:20 UTC · 66 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/find-round.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.32: pick in levels, and product menu (no version)
-AR-18.32 · 2026-12-28 · 13:14 to 13:52 UTC · 38 min
+AR-18.32 · 2026-12-28 · 13:14 to 15:39 UTC · 2 h 25 min (with the wait for GitHub and for the release)
 - **`pick-in-levels`:** a street in a town in a country, in one field. The levels stand side by side, and where they have no room there is one at a time with a way back. All of it goes by key, and the focus is on the button again when the box closes. A level can come from the server when it is opened: the box says that it is on its way, or that it did not come.
 - **`product-menu`:** nine small squares in the head of an app that open the links to the other products of the firm, with the one of now marked. The seldom ones come after a press. A link closes the box, and the focus is on the button.
 - **The front check** knows both: the levels side by side, one alone, on its way and not come, and all products. In its small window it makes the levels narrow for one look, so that the branches are seen too. No limit changed. The board test leaves out one input that nobody sees, as it does that of `combobox`.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/levels-products.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.31: button group, and time (no version)
-AR-18.31 · 2026-12-28 · 12:26 to 14:39 UTC · 2 h 13 min
+AR-18.31 · 2026-12-28 · 12:26 to 15:37 UTC · 3 h 11 min
 - **`button-group`:** two or three buttons that answer one question. While one is busy the others wait, and no press comes through, so nobody approves and declines the same order. All have one width. With no room in one line all of them stand under each other, the main one on top.
 - **`time-field`:** a native time input, and a box beside it with the times that the app offers, four in a line. One press takes a time. A taken one is struck out, and what min, max or step do not allow is off by itself. Any other right time can be typed.
 - **The front check** knows both. It reads the words of a native time input as it reads those of a date input. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/answer-time.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.30: error page, and used space (no version)
-AR-18.30 · 2026-12-28 · 12:26 to 14:36 UTC · 130 min
+AR-18.30 · 2026-12-28 · 12:26 to 15:33 UTC · 187 min
 - **`error-page`:** what stands in the place of a page that does not open: not found, no right to see it, or a fault. It says what happened and the way on. A button tries again on the spot, and says when that was in vain. The app can bring the focus to its title.
 - **`used-space`:** how much of a place is full, "8 of 10 GB", with the native `meter`. Nearly full, full and over the limit each bring a line that is heard one time. A small one stands in a cell of a table.
 - **`message.js`:** the second try of a message is that of the error page too. For the two parts that had it one thing is new: other words that come while it tries end that try, and the button is free.
@@ -32,6 +32,22 @@ AR-18.30 · 2026-12-28 · 12:26 to 14:36 UTC · 130 min
 - **The guide of `meter`** sent "how full a disk is" to the native element; it sends to `used-space` now, and so does `progress`.
 - **The front check** knows both. The page is looked at in each kind, the space large and small in each way that it stands, with no colour. New, for this part alone: the name and the line of a small used space are heard and not seen, so the check does not look for them, nor the text check of the board for the name. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/no-page-space.html`. No version, no tag.
+
+## 2026-12-28 — AM-4: armory 0.4.0 (no version of this repo)
+AM-4 · 2026-12-28 · 13:46 to 15:08 UTC · 82 min (63 min of them a wait: for the checks, and for the merge of AM-2)
+- **`ui/product/VERSION` is 0.4.0,** and what stood under "Unreleased" in `ui/product/CHANGELOG.md` has that number and its day. `VERSIONS.md` asks for no change: its number is filled in when the folder is built.
+- **One thing breaks for a user of 0.3.0,** and the changelog has it under "Breaks": `data-opens` opened each `<dialog>`, and now only one with `data-part`. The contract and the page Install always asked for `data-part="sheet"`. A fresh review found it, and it was tried in Chromium with both versions. All else was looked at beside the tag `ui-v0.3.0` of armory: `node ui/breaking.mjs` names no contract. All 66 parts of 0.3.0, taken in each of the 15 looks and then updated: no file went, no markup is another one, no colour name went, and 13 looks have the same style sheet byte for byte; `eightbit` and `rcl` are drawn in another way, and the changelog says so. No function that a file gave out went. Two looks of 0.3.0 pass the new check of a look. Of the 40 test files of the parts in 0.3.0, 35 are as they were (`ui/tests/lib-*.spec.ts`).
+- **The text of the release:** `docs/plans/ds-5/release-0.4.0.md`, each sentence out of the changelog.
+
+## 2026-12-28 — AM-2: an AI builds from the address (no version)
+AM-2 · 2026-12-28 · 11:00 to 14:01 UTC · 1 h 36 min, and 36 min parked (and 49 min of wait for Pedro's words, 12:56 to 13:45)
+- **The sentence on each component:** "Build with AI" stands before "Install", with the line to copy and the name of the component in it.
+- **`llms.txt` and `SKILL.md` begin with what to do,** in seven steps: choose, a theme, take, the page, the box, the events, try it. They stand one time, in `ui/docs/pages/steps.md`. The themes come with their colours and their typeface, and with the components that they do not draw.
+- **With no Python:** `ready/` has each theme to take as `take.py` would give it, in one style sheet with the layouts in it. The markup is there as `.txt`, for what fetches a page for an agent often gives it only the words of an HTML file. `ready/files.json` says which files go with which component.
+- **The proof:** three fresh agents with the sentence and a wish built a settings page that works, three of three, by touch and by key; so did one with no Python and no Git. What they stumbled over is repaired in the files, and three new ones built it again, three of three. A review found that the steps were too few for an instrument; with that repaired, three new ones and one with a handpan built again, four of four. `docs/plans/am-2/README.md`.
+- **Install** no longer says that a theme does not come by hand. A page of a component said "Python 3.11" where `take.py` needs 3.9.
+- **The copy key of the sentence** had a second line under it; the rule that should take it away was too weak.
+- **Pedro's words are in,** approved on 28 December: the line in the public changelog, the way to a theme by hand in Install, and the six instruments with one step more in Your first component. The public pages no longer say that there is no table for thousands of rows, for `huge-table` is there.
 
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
 AR-18.29 · 2026-12-28 · 11:43 to 12:44 UTC · 1 h 1 min
