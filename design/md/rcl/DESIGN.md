@@ -300,6 +300,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
+- **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
