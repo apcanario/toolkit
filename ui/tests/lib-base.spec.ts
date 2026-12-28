@@ -56,8 +56,9 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
 });
 
+// data-el="told" is heard and not seen
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"])')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
   await app(page, 'grv', { css: '* { margin: 0; padding: 0 } button, input { background: hotpink; border: 3px solid; font: 9px serif; border-radius: 9px; box-shadow: 0 0 9px; letter-spacing: 3px; text-transform: uppercase; min-width: 120px } p, h3, dt { color: hotpink }' });
   expect(await see()).toEqual(was);
