@@ -13,10 +13,10 @@
     "step": "one step, all but the first with hidden in the markup",
     "heading": "in a step: a heading. It is the name of the box",
     "text": "in a step: one or two sentences",
-    "foot": "back, next and done",
+    "foot": "back, forward and done",
     "back": "a native button: one step back",
-    "next": "a native button: one step on",
-    "done": "a native button: at the last step, in the place of next"
+    "forward": "a native button: one step on",
+    "done": "a native button: at the last step, in the place of forward"
   },
   "takes": {
     "data-about": "on a step: the id of the thing that it speaks of. A step whose thing is not in the page, or cannot be seen on this screen, is left out and not counted. A step with no data-about stands in the middle",
@@ -43,20 +43,20 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
-    "back, next": "as one reads: the one that goes on is last"
+    "back, forward": "as one reads: the one that goes on is last"
   },
   "events": {
     "partchange": "{open: true, item} before it begins. {step, at, all} before each other step: its name, its number, and how many there are. {open: false, done: true} after the last one, and {open: false} when a person ends it before: keep that they saw it. preventDefault() leaves it as it is"
   },
   "keys": {
-    "Enter, Space": "presses back, next, done or close (native). The focus is on next at the start and stays there, and goes to done at the last step",
+    "Enter, Space": "presses back, forward, done or close (native). The focus is on forward at the start and stays there, and goes to done at the last step",
     "Tab": "through the buttons of the box, and round: the focus stays in it",
     "Escape": "ends it at any step"
   },
   "rule": "the page waits while it is open: what a step speaks of is seen and cannot be pressed. The thing comes into view by itself, and the box and the hole go along when it moves. At the end the focus goes back to where it was, and all that was scrolled is where it was. A press beside the box ends nothing. A key that is held goes one step. With one step there is no count and no back",
   "sets": [
     "what `sheet` sets on a dialog; closedby=\"closerequest\", aria-labelledby and aria-describedby on the part",
-    "hidden on the steps, on count, back, next and done",
+    "hidden on the steps, on count, back, forward and done",
     "aria-disabled on back",
     "the words of count",
     "aria-live on count and on steps",

@@ -36,6 +36,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
           // the value of a combobox: an input that nobody sees
           if (e.matches('[data-el="value"][hidden]')) continue;
+          // the value of a pick in levels: an input that nobody sees and no key reaches. The button in the same field is measured
+          if (e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // a tool with no room in the row is in the menu
           if (e.hasAttribute('data-away')) continue;
           // a place of the numbers that a narrow row, or a short list, does not need

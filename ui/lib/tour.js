@@ -19,7 +19,7 @@ function renew(el, w) { if (!w.step.isConnected) w.step = fresh(stepsOf(el), w.s
 const nowhere = root => [null, document.body].includes(root.activeElement);
 
 function draw(el, w, root) {
-  const steps = stepsOf(el, w.step), at = steps.indexOf(w.step), last = at === steps.length - 1, one = steps.length === 1, count = named(el, 'count'), next = named(el, 'next'), done = named(el, 'done');
+  const steps = stepsOf(el, w.step), at = steps.indexOf(w.step), last = at === steps.length - 1, one = steps.length === 1, count = named(el, 'count'), next = named(el, 'forward'), done = named(el, 'done');
   w.at = at;
   for (const step of all(el, '[data-el="step"]')) hideIt(step, step !== w.step);
   const head = named(w.step, 'heading'), text = named(w.step, 'text');
@@ -92,7 +92,7 @@ function start(el, opener, was = null, to = null) {
   if (!isControlled(el)) draw(el, w, root);
   el.showModal();
   turnTo(el, w, w.step, root);
-  [named(el, 'next'), named(el, 'done'), named(el, 'close')].find(one => one && isSeen(one))?.focus({ preventScroll: true });
+  [named(el, 'forward'), named(el, 'done'), named(el, 'close')].find(one => one && isSeen(one))?.focus({ preventScroll: true });
   return true;
 }
 const kind = modal(PART, { open: show, tells: true });
@@ -131,11 +131,11 @@ define(PART, {
     },
     keyup(e) { if (e.key === 'Enter') held = false; },
     click(e, root) {
-      const el = partOf(e, PART), button = el && !e.defaultPrevented && e.target.closest('[data-el="back"], [data-el="next"], [data-el="done"]');
+      const el = partOf(e, PART), button = el && !e.defaultPrevented && e.target.closest('[data-el="back"], [data-el="forward"], [data-el="done"]');
       if (!button) return kind.on.click(e, root);
       if (isOff(button)) return;
       if (button.dataset.el === 'back') go(el, -1, root);
-      else if (button.dataset.el === 'next') go(el, 1, root);
+      else if (button.dataset.el === 'forward') go(el, 1, root);
       // quick presses on Next do not run over the end: the last step wants a press of its own
       else if (e.detail < 2) hide(el, true);
     },

@@ -442,7 +442,7 @@ What the table of AR-17 has from Fluent (the main action is not in the menu agai
 ```
 cd ui && npx playwright test lib-dialog lib-side-panel    # what the parts do
 cd ui && npx playwright test front-check -g desk          # planted faults of a look
-node docs/plans/ar-18/faults-7.mjs                        # 62 planted faults of the library, each is found
+node docs/plans/ar-18/faults-7.mjs                        # 63 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -817,7 +817,7 @@ To press: `levels-products.html`, one file (`build-32.py`). One visit of a van: 
 ```
 cd ui && npx playwright test lib-pick-in-levels lib-product-menu    # what the parts do
 cd ui && npx playwright test front-check -g desk                    # planted faults of a look
-node docs/plans/ar-18/faults-32.mjs                                 # 62 planted faults of the library, each is found
+node docs/plans/ar-18/faults-32.mjs                                 # 63 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

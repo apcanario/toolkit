@@ -784,6 +784,7 @@ async function look(tab, job) {
         }
         await tab.do('outcome', '');
       }
+      if (part === 'pick-in-levels') { await tab.do('levelsAre', 'side by side'); await contrast(await tab.do('words'), all, 'side by side'); await states(); } // in the small window one level stands alone, and has no branch that is open
       if (part === 'pick-in-levels' || part === 'product-menu') for (const state of part === 'product-menu' ? ['all of them'] : ['one level', 'on its way', 'did not come']) { // one level alone with its way back, one that is on its way or did not come, and all products
         const line = part === 'product-menu' ? await tab.do('allProducts') : await tab.do('levelsAre', state), now = await tab.do('words'), at = await tab.do('layer');
         if (!now.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state, element: name });

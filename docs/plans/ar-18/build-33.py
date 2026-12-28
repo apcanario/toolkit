@@ -39,7 +39,7 @@ COMMANDS = f"""<dialog data-part="commands" data-el="commands" id="commands" cla
 step = lambda head, text, about="", first=False: f'<div data-el="step"{f" data-about={chr(34)}{about}{chr(34)}" if about else ""}{"" if first else " hidden"}><h2 data-el="heading" class="d-name">{head}</h2><p data-el="text">{text}</p></div>'
 TOUR = f"""<dialog data-part="tour" data-el="tour" id="round" class="d-ask d-round"><div data-el="head" class="d-cap"><p data-el="count" class="k d-stepno" data-text="{{at}} of {{all}}"></p><button type="button" data-el="close" class="d-x" aria-label="End the tour"></button></div>
 <div data-el="steps" class="d-talk">{step("An order begins here", "It is saved as you write, so you can leave it half done.", "new-order", True)}{step("The next van", "What must be on it stands on top. Press a line to see all of it.", "first")}{step("Find anything", "A few letters are enough, for each page and each command.", "find")}</div>
-<div data-el="foot" class="d-ends"><button type="button" data-part="button" data-el="back" class="btn">Back</button><button type="button" data-part="button" data-el="next" class="btn pri d-full">Next</button><button type="button" data-part="button" data-el="done" class="btn pri d-full" hidden>Done</button></div></dialog>"""
+<div data-el="foot" class="d-ends"><button type="button" data-part="button" data-el="back" class="btn">Back</button><button type="button" data-part="button" data-el="forward" class="btn pri d-full">Next</button><button type="button" data-part="button" data-el="done" class="btn pri d-full" hidden>Done</button></div></dialog>"""
 ROWS = (("1042", "Mill Bakery", "40 loaves, 12 cakes", "9:30"), ("1043", "Quay Café", "25 rolls", "10:00"), ("1044", "Fair House", "8 loaves", "11:30"), ("1045", "North School", "120 rolls", "12:00"))
 rows = "".join(f'<li{" id=" + chr(34) + "first" + chr(34) if not i else ""}><a href="#{n}"><span class="t">{t}</span><span class="who">{who}</span><span class="what">{what}</span></a></li>' for i, (n, who, what, t) in enumerate(ROWS))
 BODY = f"""<main class="page">
@@ -93,7 +93,7 @@ $core.mount(root);
 // this page is a shadow root: with the focus nowhere its key is heard here
 document.addEventListener('keydown', e => {{ if (e.target === document.body && !asked.has('old') && e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) {{ e.preventDefault(); $('find').click(); }} }});
 if (asked.has('find')) {{ $('find').click(); if (asked.has('type')) {{ $('command').value = asked.get('type'); $('command').dispatchEvent(new Event('input', {{ bubbles: true }})); }} }}
-if (asked.has('round')) {{ $('again').click(); for (let i = 1; i < asked.get('round'); i++) round.querySelector('[data-el="next"]').click(); }}
+if (asked.has('round')) {{ $('again').click(); for (let i = 1; i < asked.get('round'); i++) round.querySelector('[data-el="forward"]').click(); }}
 setTimeout(() => {{ host.dataset.ready = ''; }}, 100);
 }}
 </script>
