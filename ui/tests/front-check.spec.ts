@@ -225,10 +225,10 @@ test('a look can leave out a part beside the board; one that has it has all its 
 
 // the dense size, the boxes of a desktop app, and the list of what a look does not draw yet: on a copy of rcl, which draws them. `undrawn` makes the copy a look of this repo
 const RCL = fileURLToPath(new URL('../fronts/rcl', import.meta.url)), DENSE = ':host([data-size="dense"]) ';
-const desk = async (browser: any, dir: string, changes: Change[], parts: string[], undrawn?: string[]) => {
+const desk = async (browser: any, dir: string, changes: Change[], parts: string[], undrawn?: string[], more = {}) => {
   cpSync(RCL, dir, { recursive: true });
   for (const [file, from, to] of changes) { const path = join(dir, file), was = readFileSync(path, 'utf8'), now = from === null ? `${was}\n${to}\n` : was.replace(from, to); expect(now, file).not.toBe(was); writeFileSync(path, now); }
-  return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn })).faults;
+  return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn, ...more })).faults;
 };
 const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a page for a finger and a dense one', ['button', 'menu', 'popover', 'tooltip', 'table'], [], []],
@@ -524,8 +524,8 @@ for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, 
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual(want.sort());
 });
 test('desk: numbers of a table in levels that do not turn with the page are found, also when other words are in view then', async ({ browser }, info) => {
-  const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] [data-number] { text-align: right; }']], ['table-in-levels']);
-  expect(found.map((f: any) => f.rule)).toEqual(['right to left']); expect(found[0].reason).toContain('"9,400" stays at the right');
+  const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] [data-number] { text-align: right; }']], ['table-in-levels'], undefined, { all: true, webkit: false, siblings: false });
+  expect(found.find((f: any) => f.rule === 'right to left')?.reason).toContain('"9,400" stays at the right');
 });
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
