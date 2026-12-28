@@ -27,6 +27,11 @@
       "why": "there may be a lot, and a person would believe that it is lost"
     },
     {
+      "say": "the whole page does not open: not found, or no right to see it",
+      "instead": "error-page",
+      "why": "here the page is there, and one place in it is empty"
+    },
+    {
       "say": "one field finds no answer",
       "instead": "combobox",
       "why": "its list has a line for it"
@@ -70,6 +75,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "error-page",
     "grey-forms",
     "waiting",
     "alert",

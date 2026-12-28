@@ -1,0 +1,51 @@
+{
+  "part": "error-page",
+  "is": "What stands in the place of a page that cannot be shown: what happened, and the way on.",
+  "use_when": [
+    { "say": "somebody comes to an address where nothing is: an old link, a deleted order, a letter that is wrong", "seen": "docs/plans/ar-17/README.md, the line \"Not found, no right to see\": not found (404)" },
+    { "say": "the page is there, and this person has no right to see it", "seen": "docs/plans/ar-17/README.md, the line \"Not found, no right to see\": no right to see (403)" },
+    { "say": "the whole page did not come, for the fault is on your side", "seen": "docs/plans/ar-17/README.md, the line \"Not found, no right to see\": server error (500)" }
+  ],
+  "not_when": [
+    { "say": "one thing in the page did not work, and the rest is there", "instead": "message-to-close", "why": "a person keeps the page, and reads the words beside the thing" },
+    { "say": "there is no network", "instead": "app-message", "why": "it is so for each page, and the one that is open can still be read" },
+    { "say": "the page is there, and nothing is in it yet", "instead": "nothing-here", "why": "nothing went wrong" },
+    { "say": "a field is filled in wrong", "instead": "form", "why": "it leads to the field, and what was written stays" },
+    { "say": "something went well", "instead": "toast", "why": "a whole page for \"saved\" takes a person away from their work" }
+  ],
+  "app_gives": [
+    "the right number from the server: 404, 403 or 500, so that a search engine and the browser know it too",
+    "the title of the document, the same as the heading, with the name of the app after it",
+    "the focus on the title, in an app that changes its pages itself: title.focus()",
+    "the way on: the list that the thing was in, the one who can give the right, a second try",
+    "the menu of the app round it: with it a person goes on by themselves",
+    "a number of the fault that you find in your own notes",
+    "that what somebody wrote is kept, and the words that say it"
+  ],
+  "words": [
+    "the title says what does not open, with its name: \"We cannot find this order\", and not \"404\"",
+    "no right to see: who can open it, and as whom one is signed in. If nobody may know that it is there, use the words for not found",
+    "a fault: say that it is yours, and what is safe: \"What you wrote is saved\"",
+    "a button says what comes: \"See all orders\", and not \"Back\"",
+    "no joke: somebody came for something and does not have it"
+  ],
+  "examples": [
+    { "name": "the orders do not open", "good": true, "markup": "error-page.orders.html", "why": "the title says it, one hears that nothing is lost, and the button tries again on the spot. The first try is in vain and says so, the second one brings the page, with the focus on its title" },
+    { "name": "Error 404", "good": false, "markup": "error-page.bad-number.html", "why": "the number says nothing to a person, it sounds as if it was their fault, and there is no way on" }
+  ],
+  "access": [
+    "the title is the heading of the page, and the app can bring the focus there",
+    "after a try in vain the new words are heard, and the focus stays on the button",
+    "the sign is hidden from a screen reader: the title says the same",
+    "with no colour each of the three has a form of its own"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "when nothing of your app loads, no script runs either: let the server send a plain page with the same words",
+    "keep the same element while it tries: one that is drawn anew does not know that the try was in vain",
+    "it does not try again by itself, and does not say when it works again",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["nothing-here", "message-to-close", "app-message", "page-head"],
+  "status": { "state": "progress", "since": "2571ef23", "reviewed": null }
+}

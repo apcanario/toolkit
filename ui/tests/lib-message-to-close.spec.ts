@@ -82,6 +82,10 @@ test('the message speaks of another thing now: an old answer changes nothing, an
   await open(page, PAGE, { app: TRY }); await page.locator('#Milk [data-el="action"]').click(); await run(page, "one('#Milk [data-el=\"title\"]').textContent = 'No paper'"); await run(page, 'ends[0].good()'); expect(await seen(page, 'Milk')).toBe(true); expect(await busy(page)).toBeNull();
   await page.locator('#Milk [data-el="action"]').click(); await run(page, 'ends[1].good(false)'); expect(await words(page, 'Milk')).toBe('No paper Still not saved.'); await run(page, "one('#Milk [data-el=\"title\"]').textContent = 'No ink'"); expect(await words(page, 'Milk')).toBe('No ink Your text is still here.');
 });
+test('the message speaks of another thing now, and the old answer comes in the same moment', async ({ page }) => {
+  await open(page, one('Milk'), { app: "root.addEventListener('partchange', e => { e.detail.until = new Promise(done => { window.end = done; }); });" }); await page.getByRole('button', { name: 'Try Milk' }).click();
+  await run(page, "end(true); one('[data-el=\"title\"]').textContent = 'Bread is not saved'"); expect(await seen(page, 'Milk')).toBe(true);
+});
 test('the app hides it during a try and shows it again: the old answer changes nothing', async ({ page }) => {
   await open(page, PAGE, { app: TRY }); await page.locator('#Milk [data-el="action"]').click(); await run(page, "one('#Milk [data-el=\"message\"]').hidden = true"); expect(await busy(page)).toBeNull(); await run(page, "one('#Milk [data-el=\"message\"]').hidden = false"); await run(page, 'ends[0].good()'); expect(await seen(page, 'Milk')).toBe(true);
 });

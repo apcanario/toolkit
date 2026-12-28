@@ -777,6 +777,36 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-overall > .d-notice { border-width: 0 0 1px; } .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) { --under: var(--fg); --ink: var(--bg); --rule: color-mix(in srgb, var(--bg) 40%, var(--fg)); border-color: var(--fg); }
 .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) :is(.d-retry, .d-out):focus-visible { outline-color: currentColor; } .d-overall > .d-notice > .d-out { width: calc(var(--hit) + 8px); }
 @media (forced-colors: active) { .d-retry { border: 1px solid; } .d-seal::before, .d-out::before { forced-color-adjust: none; background: CanvasText; } .d-notice > .d-seal.d-seal { background: Canvas; } }
+.d-halt { --under: 24px; --n: 12; --at: 8; --step: calc((100% + 4px) / var(--n)); --block: calc(var(--step) - 4px); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }
+.d-wall { position: relative; aspect-ratio: var(--n) / 1; margin-bottom: var(--under); background: linear-gradient(90deg, var(--on, var(--fg)) calc(100% - 4px), transparent 0) 0 0 / var(--step) calc(100% - 4px) repeat-x; }
+.d-wall::before, .d-wall::after { content: ""; position: absolute; top: 0; inset-inline-start: calc(var(--step) * var(--at)); box-sizing: border-box; width: var(--block); height: calc(100% - 4px); }
+.d-halt[data-kind="missing"] > .d-wall::before { background: var(--bg); border: 3px solid var(--red); }
+.d-halt[data-kind="closed"] > .d-wall { --on: color-mix(in srgb, var(--fg) 22%, var(--bg)); } .d-halt[data-kind="closed"] > .d-wall::before { inset-inline-start: 0; width: calc(var(--step) * var(--at) - 4px); background: linear-gradient(90deg, var(--fg) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--at)) 100% repeat-x; }
+.d-halt[data-kind="closed"] > .d-wall::after { top: -50%; height: calc(200% - 4px); background: linear-gradient(var(--red) 0 0), var(--bg); } .d-halt[data-kind="closed"] > .d-wall { margin-block: calc(50% / var(--n)) calc(50% / var(--n) + var(--under)); }
+.d-halt[data-kind="fault"] > .d-wall::before { width: calc(var(--block) + 4px); margin-inline-start: -2px; background: var(--bg); } .d-halt[data-kind="fault"] > .d-wall::after { top: 60%; background: linear-gradient(var(--red) 0 0), var(--bg); } .d-halt[data-kind="fault"] > .d-wall { margin-bottom: calc(60% / var(--n) + var(--under)); }
+@container (max-width: 560px) { .d-halt { --n: 6; --at: 4; } } @container (min-width: 1500px) { .d-halt { --n: 18; --at: 12; } } @container (min-width: 2300px) { .d-halt { --n: 27; --at: 18; } }
+.d-fact { font: 300 clamp(26px, 5cqw, 48px)/1.08 var(--sans); letter-spacing: -.02em; text-wrap: balance; } .d-fact:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.d-because { max-width: 52ch; padding-top: 10px; text-wrap: pretty; } .d-ahead { gap: 8px; padding-top: 20px; } .d-ahead > .btn { height: auto; padding-block: 8px; line-height: 1.2; text-align: center; text-decoration: none; white-space: normal; } .d-ahead > .btn + .btn:not(:hover, :active) { color: inherit; }
+.d-trace { margin-top: 24px; padding-top: 12px; border-top: var(--hair) solid var(--line); color: var(--mut); } .d-cipher { color: var(--fg); font: 400 var(--t-mono)/1.4 var(--mono); white-space: nowrap; }
+@media (forced-colors: active) { .d-wall, .d-wall::before, .d-wall::after { forced-color-adjust: none; --fg: CanvasText; --bg: Canvas; --red: Highlight; } }
+.d-stores { gap: 28px; }
+.d-store { gap: 6px 16px; color: var(--fg); font: var(--w-text) var(--t-text)/1.35 var(--sans); }
+.d-so-much { font: 300 var(--t-head)/1.1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; text-align: end; }
+.d-blocks { --gap: 4px; --many: 20; --used: var(--fg); --left: var(--line); height: 28px; border: 0; -webkit-appearance: none; appearance: none; --each: calc((100% + var(--gap)) / var(--many)) 100%; background: linear-gradient(90deg, var(--edge-of, transparent) 1px, transparent 0 calc(100% - var(--gap) - 1px), var(--edge-of, transparent) 0) 0 0 / var(--each) repeat-x, linear-gradient(var(--edge-of, transparent) 0 0) 0 0 / 100% 1px no-repeat, linear-gradient(var(--mut), var(--mut)) 0 100% / 100% 1px no-repeat, var(--left);
+-webkit-mask: linear-gradient(90deg, #000 calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; mask: linear-gradient(90deg, #000 calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; }
+.d-blocks::-webkit-meter-inner-element { display: block; height: 100%; }  .d-blocks::-webkit-meter-bar { position: static; height: 100%; border: 0; border-radius: 0; background: none; }
+.d-blocks::-webkit-meter-optimum-value { background: var(--used); } .d-blocks::-webkit-meter-suboptimum-value { background: var(--used); } .d-blocks::-webkit-meter-even-less-good-value { background: var(--used); } .d-blocks::-moz-meter-bar { background: var(--used); }
+.d-store[data-is="near"] > .d-blocks { --edge-of: var(--fg); --mut: var(--fg); --left: var(--bg); } .d-store:is([data-is="full"], [data-is="over"]) > .d-blocks { --used: var(--red); }
+.d-store[data-is="over"] > .d-blocks { -webkit-mask: none; mask: none; } .d-store[data-is="none"] > .d-blocks { --left: transparent; } .d-store[data-is="none"] > .d-so-much { color: var(--mut); font: var(--w-text) var(--t-text)/1.35 var(--sans); letter-spacing: 0; }
+.d-tight:not([hidden]) { position: relative; display: block; padding-inline-start: 24px; }
+.d-tight::before, .d-store[data-small] > .d-so-much::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: var(--red); }
+.d-tight:not(.d-shut-in, .d-too-much)::before, .d-store[data-small][data-is="near"] > .d-so-much::after { background: currentColor; clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
+.d-too-much::before, .d-store[data-small][data-is="over"] > .d-so-much::after { clip-path: path(evenodd, "M8 0 16 8H12V16H4V8H0z"); }
+.d-make-room { display: flex; align-items: center; min-height: var(--hit); margin: -6px -8px -10px; padding-inline: 8px; color: inherit; text-decoration: underline var(--hair); text-underline-offset: 4px; }
+.d-make-room:active { background: var(--fg); color: var(--bg); } .d-make-room:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; } @media (hover: hover) { .d-make-room:hover:not(:active) { text-decoration-thickness: 3px; } }
+.d-store[data-small] > .d-so-much { position: relative; padding-inline-end: 24px; font: var(--w-text) var(--t-text)/1.35 var(--sans); letter-spacing: 0; text-align: start; } .d-store[data-small] > .d-so-much::after { inset-inline: auto 0; } .d-store[data-small]:is([data-is="good"], [data-is="none"]) > .d-so-much::after { content: none; }
+.d-store[data-small] > .d-blocks { --many: 10; --gap: 2px; height: 12px; }
+@media (forced-colors: active) { .d-blocks, .d-tight::before, .d-store > .d-so-much::after { forced-color-adjust: none; --fg: CanvasText; --mut: GrayText; --line: Canvas; --red: Highlight; --bg: Canvas; } }
 .d-band { column-gap: 16px; }
 .d-sum-up > :first-child { padding-top: 9px; } .d-sum-up > .d-moved, .d-sum-up > .d-digits.d-digits:last-child { padding-bottom: 16px; }
 .d-sum-up { border-top: var(--hair) solid var(--line); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); text-decoration: none; }
@@ -846,6 +876,8 @@ a.d-sum-up:active { background: var(--fg); color: var(--bg); } a.d-sum-up:active
 :host([data-size="dense"]) .d-ghost { gap: 8px; padding: 8px 0; } :host([data-size="dense"]) .d-slab { width: 32px; height: 32px; } :host([data-size="dense"]) .d-soon { line-height: 1.3; } :host([data-size="dense"]) .d-streak { background-size: 100% 8px; }
 :host([data-size="dense"]) .d-notices { gap: 6px; padding: 12px; } :host([data-size="dense"]) .d-news { padding-inline: 10px; } :host([data-size="dense"]) .d-retry { padding: 0 10px; }
 :host([data-size="dense"]) .d-answers { gap: 10px; padding: 12px; } :host([data-size="dense"]) .d-joint > .btn { padding-inline: 10px; } :host([data-size="dense"]) .d-joint:is([data-under], [data-upright]) > .btn { padding-block: 4px; } :host([data-size="dense"]) .d-clock::before { transform: scale(.8); } :host([data-size="dense"]) .d-slot { padding: 0 8px; }
+:host([data-size="dense"]) .d-halt { --under: 16px; } :host([data-size="dense"]) .d-fact { font-size: clamp(22px, 4cqw, 36px); } :host([data-size="dense"]) .d-because { padding-top: 6px; } :host([data-size="dense"]) .d-ahead { padding-top: 14px; } :host([data-size="dense"]) .d-ahead > .btn { padding-block: 2px; } :host([data-size="dense"]) .d-trace { margin-top: 16px; padding-top: 8px; }
+:host([data-size="dense"]) .d-stores { gap: 18px; } :host([data-size="dense"]) .d-store { gap: 4px 12px; } :host([data-size="dense"]) .d-so-much { font-size: 20px; } :host([data-size="dense"]) .d-blocks { height: 16px; } :host([data-size="dense"]) .d-store[data-small] > .d-blocks { height: 8px; } :host([data-size="dense"]) .d-store:is([data-small], [data-is="none"]) > .d-so-much { font-size: var(--t-text); } :host([data-size="dense"]) .d-make-room { margin-block: -2px; } :host([data-size="dense"]) .d-make-room:focus-visible { outline-offset: -2px; }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); } .root[data-grey] { filter: grayscale(1); }
 .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px; font: var(--w-text) var(--t-text)/1.4 var(--sans); } .page p { margin: 0; }
 .over { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .over > .h { flex: 1; } .sizes { display: flex; } .sizes .btn { padding: 0 12px; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
@@ -1492,7 +1524,7 @@ define(PART, {
 return { openMenu };
 })();
 const $said = (() => {
-// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way. No part of its own: ui/take.py brings it with each of them.
+// Said: what progress, waiting, work-table, edit-in-place and upload do in the same way, and hideIt() of others. No part of its own: ui/take.py brings it with each of them.
 // One live region with a line for the start, one for a good end and one for a bad end. The library shows one of them, and that is what a screen reader hears: no step between.
 const { give, isControlled, named } = $core;
 

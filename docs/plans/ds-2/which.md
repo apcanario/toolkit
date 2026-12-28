@@ -73,6 +73,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | hears that something is so for the whole app, such as "No network" | app-message |
 | answers one question with one of two or three buttons | button-group |
 | gives a time of the day, typed or taken from those that are free | time-field |
+| comes to a page that is not there, or that they may not see, and wants to go on | error-page |
+| sees how full a place is, before nothing more goes in | used-space |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -315,6 +317,12 @@ Ask the question. The first answer is the part at the left.
 | message-to-close, alert | May a person take it away? | message-to-close | alert: it stands there as long as it is so |
 | message-to-close, toast | Must it wait until a person has read it? | message-to-close | toast: it goes away by itself |
 | app-message, toast | Is it still so? | app-message: until it is over | toast: it is done |
+| error-page, nothing-here | Is the page itself there? | nothing-here: it is there, and empty | error-page: it does not open |
+| error-page, message-to-close | Is the rest of the page there? | message-to-close: beside the thing that did not work | error-page: in the place of all of it |
+| error-page, app-message | Is it so for each page? | app-message: "No network" | error-page: this page alone |
+| used-space, progress | Is a full bar good? | progress: the job is done | used-space: nothing more goes in |
+| used-space, meter | Does it move many times in a second? | meter: how loud it is | used-space: how full it is |
+| used-space, large-number | Is there a limit? | used-space | large-number: a number with no end |
 | list-to-select, tree | Are there levels? | tree | list-to-select: one column |
 | list-to-select, choice | Is it a list beside what it is about? | list-to-select: each row has room for a second line | choice: two to seven short values |
 | list-to-select, row | Does one of them stay chosen? | list-to-select | row: read, or a link to a page |
