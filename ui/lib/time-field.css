@@ -1,0 +1,8 @@
+/* The layout of a time field, one for all looks: the input takes the room that the button leaves, and the times stand in lines of four, or of so many as --times says. hang.css has the place of the box. No colour, no gap: a look gives them. */
+:where([data-part="time-field"]) { display: flex; align-items: stretch; min-width: 0; }
+:where([data-part="time-field"]) :where([data-el="input"]) { box-sizing: border-box; flex: 1; width: 100%; min-width: 0; }
+:where([data-part="time-field"]) :where([data-el="opener"]) { flex: none; }
+:where([data-part="time-field"]) :where([data-el="list"]) { display: grid; grid-template-columns: repeat(var(--times, 4), minmax(max-content, 1fr)); }
+:where([data-part="time-field"]) :where([data-el="option"]) { unicode-bidi: plaintext; }
+/* the sign of the browser would open a second list */
+[data-part="time-field"] [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }

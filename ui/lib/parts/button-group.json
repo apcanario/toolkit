@@ -1,0 +1,53 @@
+{
+  "part": "button-group",
+  "group": "actions",
+  "source": "The line \"Group of buttons\" of docs/plans/ar-17/README.md, and the button groups of Carbon and of React Spectrum. No app has it yet",
+  "elements": {
+    "button-group": "any element with aria-label or aria-labelledby: what the buttons are about. It is the part. Optional: data-upright, for buttons that always stand under each other",
+    "button": "the part `button`, two or three of them, the main one first. They stand right in the group. In a form the app gives each its type"
+  },
+  "layout": "button-group.css: all buttons as wide as the widest, in one line. When their words have no room there, all of them stand under each other, and the main one is on top",
+  "states": {
+    "rest": "",
+    "hover": "button:hover",
+    "focus": "button:focus-visible",
+    "pressed": "button:active",
+    "disabled": "button:disabled, button[aria-disabled=\"true\"]",
+    "busy": "button[aria-busy=\"true\"]",
+    "the others wait": "button[data-waits], which has aria-disabled=\"true\" too",
+    "under each other": "[data-under], or [data-upright]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "button": "as one reads: the main one first, at the left or on top"
+  },
+  "events": {
+    "click": "native, at each button. While one is busy it does not reach the app, and no form is sent. Only a listener with capture: true above the group still hears it"
+  },
+  "keys": {
+    "Tab": "native: each button is a stop",
+    "Enter, Space": "native: presses the button"
+  },
+  "rule": "one thing at a time: while a button is busy the others are off, and a second press on the busy one does nothing. They come on again when it is done. A button that the app turned off before stays off; one that it turns off while another is busy comes on at the end, so turn that one off after it. The words are never cut to make room",
+  "sets": [
+    "role group on the part, when it is missing",
+    "aria-disabled and data-waits on the other buttons, while one is busy",
+    "data-under on the part"
+  ],
+  "controlled": "the app writes aria-disabled and data-under. A press while one is busy is stopped all the same",
+  "front_draws": [
+    "the buttons as one thing, and a line or a gap that tells them apart",
+    "the main one in more than its colour",
+    "each state above in each mode",
+    "a focus mark with 3:1 against the ground, whole at each button",
+    "a hit area of 44 by 44 px or more for each, 24 or more when dense",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "makes a node, or writes a word",
+    "keeps one of them chosen: choice does",
+    "puts a button away into a menu: toolbar does",
+    "turns the busy one off, or on again: the app does"
+  ]
+}

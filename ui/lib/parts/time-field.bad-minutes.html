@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/time-field.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="field"] { max-width: 320px; }
+[data-el="input"], [data-el="opener"], [data-el="option"] { min-height: 44px; }
+[data-el="opener"] { width: 44px; }
+[data-el="option"] { padding: 0 10px; border: 1px solid transparent; background: none; color: inherit; }
+[data-el="option"][aria-selected="true"] { border-color: currentColor; }
+[data-el="option"][aria-disabled="true"] { text-decoration: line-through; opacity: .6; }
+</style>
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="left">The train left</label>
+<div data-part="time-field" data-el="time-field">
+<input data-el="input" id="left" type="time">
+<button type="button" data-el="opener" aria-label="Show the times">&#9662;</button>
+<div data-el="box" popover><div data-el="list"><button type="button" data-el="option" value="09:00"></button><button type="button" data-el="option" value="09:01"></button><button type="button" data-el="option" value="09:02"></button><button type="button" data-el="option" value="09:03"></button><button type="button" data-el="option" value="09:04"></button><button type="button" data-el="option" value="09:05"></button><button type="button" data-el="option" value="09:06"></button><button type="button" data-el="option" value="09:07"></button><button type="button" data-el="option" value="09:08"></button><button type="button" data-el="option" value="09:09"></button><button type="button" data-el="option" value="09:10"></button><button type="button" data-el="option" value="09:11"></button><button type="button" data-el="option" value="09:12"></button><button type="button" data-el="option" value="09:13"></button><button type="button" data-el="option" value="09:14"></button><button type="button" data-el="option" value="09:15"></button><button type="button" data-el="option" value="09:16"></button><button type="button" data-el="option" value="09:17"></button><button type="button" data-el="option" value="09:18"></button><button type="button" data-el="option" value="09:19"></button><button type="button" data-el="option" value="09:20"></button><button type="button" data-el="option" value="09:21"></button><button type="button" data-el="option" value="09:22"></button><button type="button" data-el="option" value="09:23"></button><button type="button" data-el="option" value="09:24"></button><button type="button" data-el="option" value="09:25"></button><button type="button" data-el="option" value="09:26"></button><button type="button" data-el="option" value="09:27"></button><button type="button" data-el="option" value="09:28"></button><button type="button" data-el="option" value="09:29"></button><button type="button" data-el="option" value="09:30"></button><button type="button" data-el="option" value="09:31"></button><button type="button" data-el="option" value="09:32"></button><button type="button" data-el="option" value="09:33"></button><button type="button" data-el="option" value="09:34"></button><button type="button" data-el="option" value="09:35"></button><button type="button" data-el="option" value="09:36"></button><button type="button" data-el="option" value="09:37"></button><button type="button" data-el="option" value="09:38"></button><button type="button" data-el="option" value="09:39"></button><button type="button" data-el="option" value="09:40"></button><button type="button" data-el="option" value="09:41"></button><button type="button" data-el="option" value="09:42"></button><button type="button" data-el="option" value="09:43"></button><button type="button" data-el="option" value="09:44"></button><button type="button" data-el="option" value="09:45"></button><button type="button" data-el="option" value="09:46"></button><button type="button" data-el="option" value="09:47"></button><button type="button" data-el="option" value="09:48"></button><button type="button" data-el="option" value="09:49"></button><button type="button" data-el="option" value="09:50"></button><button type="button" data-el="option" value="09:51"></button><button type="button" data-el="option" value="09:52"></button><button type="button" data-el="option" value="09:53"></button><button type="button" data-el="option" value="09:54"></button><button type="button" data-el="option" value="09:55"></button><button type="button" data-el="option" value="09:56"></button><button type="button" data-el="option" value="09:57"></button><button type="button" data-el="option" value="09:58"></button><button type="button" data-el="option" value="09:59"></button></div></div>
+</div>
+</div>
+<script type="module">
+import './lib/field.js';
+import './lib/time-field.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>

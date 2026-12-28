@@ -17,6 +17,7 @@
     { "say": "the words of the button come from a person, and its place is fixed", "instead": "fit", "why": "a long name is cut in a button; that component makes the words smaller until they are in it" },
     { "say": "it copies a text that stands beside it", "instead": "copy", "why": "that component says that it is done, and selects the text when the browser refuses" },
     { "say": "there are three or more tools for one thing, side by side", "instead": "toolbar", "why": "the keyboard passes them in one step, and what has no room goes into a menu" },
+    { "say": "two or three buttons answer one question, such as approve and decline", "instead": "button-group", "why": "while one of them works the others wait, and with no room all of them go under each other" },
     { "say": "one button stands for five actions", "instead": "menu", "why": "each action has its word there, and the row stays short" }
   ],
   "app_gives": [
@@ -45,6 +46,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["switch", "choice", "sheet", "split-button"],
+  "related": ["switch", "choice", "sheet", "split-button", "button-group"],
   "status": { "state": "done", "since": "034ebda", "reviewed": null }
 }

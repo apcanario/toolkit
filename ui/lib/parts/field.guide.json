@@ -58,6 +58,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field"],
+  "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field", "time-field"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

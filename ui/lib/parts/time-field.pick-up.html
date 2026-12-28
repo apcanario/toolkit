@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/time-field.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="field"] { max-width: 320px; }
+[data-el="input"], [data-el="opener"], [data-el="option"] { min-height: 44px; }
+[data-el="opener"] { width: 44px; }
+[data-el="option"] { padding: 0 10px; border: 1px solid transparent; background: none; color: inherit; }
+[data-el="option"][aria-selected="true"] { border-color: currentColor; }
+[data-el="option"][aria-disabled="true"] { text-decoration: line-through; opacity: .6; }
+</style>
+
+<form>
+<p><label>Day <select id="day"><option value="mon">Monday</option><option value="tue">Tuesday</option></select></label></p>
+<div data-part="field" data-el="field">
+<label data-el="label" for="time">Pick-up</label>
+<div data-part="time-field" data-el="time-field">
+<input data-el="input" id="time" name="time" type="time" min="08:00" max="12:00" required>
+<button type="button" data-el="opener" aria-label="Show the free times">&#9662;</button>
+<div data-el="box" popover data-from="end"><div data-el="list"></div></div>
+</div>
+<p data-el="hint">The bakery is open from 8:00 to 12:00</p>
+<p data-el="error" hidden>Choose a free time from 8:00 to 12:00</p>
+</div>
+<button>Book it</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import './lib/time-field.js';
+import { mount } from './lib/core.js';
+
+const day = document.getElementById('day'), time = document.getElementById('time');
+// your server says which ones are taken
+const TIMES = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30'], TAKEN = { mon: ['08:30', '10:00'], tue: ['08:00', '09:00', '11:30'] };
+const rule = () => time.setCustomValidity(TAKEN[day.value].includes(time.value) ? 'Somebody has this time' : '');
+function offer() {
+  document.querySelector('[data-el="list"]').innerHTML = TIMES.map(value => `<button type="button" data-el="option" value="${value}"${TAKEN[day.value].includes(value) ? ' aria-disabled="true"' : ''}></button>`).join('');
+  rule();
+}
+// and the field looks again: the same time can be free on the other day
+day.addEventListener('change', () => { offer(); time.dispatchEvent(new Event('input', { bubbles: true })); });
+// on the way down: the rule is there before the field looks at it
+time.addEventListener('input', rule, true);
+offer();
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelector('form + [role="status"]').textContent = `Booked: ${day.selectedOptions[0].text}, ${time.value}`;
+});
+</script>
