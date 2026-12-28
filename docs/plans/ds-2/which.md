@@ -44,6 +44,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes through a long list page by page, and to a page that is far | pagination |
 | opens more in the place where it is | disclosure |
 | does one task over the page, then comes back | sheet |
+| answers a question, or fills in a few fields, in the middle of a wide window | dialog |
+| looks at one row after the other, beside the list | side-panel |
 | hears that something is done, and can take it back | toast |
 | types words | field |
 | types a number with a unit, or a password that one can look at | field-extras |
@@ -69,6 +71,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks for one line in a list | row |
 | compares numbers in columns | table |
 | works with some hundred records: sorts them, and does something with one | work-table |
+| looks for records in a table, and sees which filters are on | table-bar |
+| reads all that is known of one record | record-facts |
+| does the same thing with many records at once | pick-rows |
+| has ticked some things, and wants to do something with all of them | act-on-many |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -112,6 +118,10 @@ Ask the question. The first answer is the part at the left.
 |---|---|---|---|
 | choice, switch | Does each value have a name of its own? | choice: "Light, Dark" | switch: "Rain sounds", on or off |
 | choice, tabs | Is it only a value, with no panel under it? | choice | tabs: the panel changes with it |
+| dialog, sheet | Is it an app for a wide window, with a question or a few fields? | dialog: in the middle, its buttons always in view | sheet: from below on a phone, for one task |
+| side-panel, dialog | Does the page stay in use? | side-panel | dialog: a person must answer |
+| side-panel, sheet | Does a person go from row to row meanwhile? | side-panel: the list stays in use beside it | sheet: the page waits until it closes |
+| side-panel, trail-reader | Do links in it lead from page to page? | side-panel: one thing, and its buttons | trail-reader: it knows the way back |
 | disclosure, sheet | Can the rest of the page be read and used meanwhile? | disclosure: it opens in its place | sheet: the page waits until it closes |
 | sheet, toast | Must a person answer before anything goes on? | sheet | toast: it goes away by itself, and nothing is lost |
 | slider, dial | Does it stand in a list of settings, one to a line? | slider: a tap on the track goes there | dial: some of them side by side, turned while it sounds; a touch alone changes nothing |
@@ -204,6 +214,17 @@ Ask the question. The first answer is the part at the left.
 | popover, tooltip | Is there something to press in it? | popover: it opens with a click | tooltip: it comes with the mouse or the focus |
 | work-table, table | Do the rows load, or can a person do something with each? | work-table: the wait, a menu for each row, nothing here | table: it is there from the start, and it is read |
 | work-table, pagination | Are there more than 500 rows? | work-table: it draws each row that it gets | pagination: under the table, and the server sorts |
+| pick-rows, work-table | Does a person do the same thing with many rows? | pick-rows: ticks, and one line for all of them | work-table: the menu of each row |
+| pick-rows, tick-row | Does a tap do its work at once? | pick-rows: no, it is collected first | tick-row: yes |
+| pick-rows, multiselect | Is it records, with facts to compare? | pick-rows | multiselect: words, in one field of a form |
+| act-on-many, toolbar | Is it for what is ticked? | act-on-many: it says how many, and waits for the first tick | toolbar: for the page, and always there |
+| table-bar, search | Is there a table under it, with filters or tools? | table-bar: it has the search in it | search: a list, and words are enough |
+| table-bar, toolbar | Is there a search, or are there filters that are on? | table-bar: the tools stand in it | toolbar: tools and no more |
+| table-bar, filter-rail | Does a person see which filters are on, or pick them? | table-bar: each that is on, with a cross; a box or a panel has the choice | filter-rail: all of them stay in view beside the list |
+| record-facts, row | Is it one thing with many facts? | record-facts | row: many things with one fact each |
+| record-facts, table | Is it one record? | record-facts | table: more than one, and one compares them |
+| record-facts, form | Does a person write in it now? | form | record-facts: it is read, and a button opens the form |
+| table-bar, act-on-many | Is something ticked? | act-on-many: what one can do with the ticked rows. It can stand in the place that the bar has for it | table-bar: it is for all rows |
 | nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
 | nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
 | state, tag | Does it say how the thing stands? | state: a sign says good or bad with it | tag: it sorts the thing, or it can be taken away |

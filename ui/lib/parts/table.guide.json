@@ -43,6 +43,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["row", "card", "work-table"],
+  "related": ["row", "card", "work-table", "record-facts"],
   "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
 }
