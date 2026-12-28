@@ -1633,7 +1633,7 @@ The lines "Comment and answers" and "Large picture" of `docs/plans/ar-17/README.
 - **One level of answers.** An answer to an answer goes to the end of the thread. Lost: a step in for each, which has no room on a phone.
 - **After it went out the focus is on the new comment,** so one hears that it is there. A person who went on meanwhile stays where they are.
 - **One that has answers leaves a line,** "These words were taken away", or the answers would hang on nothing.
-- **Escape takes no word away.** It closes a field with nothing new in it; Cancel throws words away.
+- **Escape takes no word away.** It closes a field with nothing new in it; Cancel throws words away. And a comment does not go while somebody types under it.
 - **The buttons under a comment are words with a line,** and not boxes: what was said is what one reads.
 - **100 % is all of the picture in its place.** Lost: the size of the file, which nobody knows.
 - **The arrows bring the next picture, or go over this one when it is larger than its place.** Page Up and Page Down always bring another one.
@@ -1646,6 +1646,6 @@ The lines "Comment and answers" and "Large picture" of `docs/plans/ar-17/README.
 ```
 cd ui && npx playwright test lib-comments lib-large-picture
 cd ui && npx playwright test front-check -g "desk"
-node docs/plans/ar-18/faults-35.mjs                             # 62 planted faults of the library, each is found
+node docs/plans/ar-18/faults-35.mjs                             # 76 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```

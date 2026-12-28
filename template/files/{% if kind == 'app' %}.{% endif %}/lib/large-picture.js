@@ -1,9 +1,9 @@
 // Large picture: a press on a small picture shows the whole file over the page. There a person comes nearer, turns it, and goes to the next one, all of it by key, by mouse and by finger.
 // The place over the page is the part sheet: it opens, keeps the focus in it and closes with Escape. Each small picture is a link to its file, so with no script it opens as a page.
 // The keys + and -, 0, R and the arrows work while it is open, and the focus is in it then: www.w3.org/WAI/WCAG21/Understanding/character-key-shortcuts . The rule: parts/large-picture.json.
-import { all, define, give, isOff, named, partOf, send, set } from './core.js';
+import { all, define, give, isControlled, isOff, named, partOf, send, set } from './core.js';
 import { hideIt, say } from './said.js';
-import { begin } from './sheet.js';
+import { begin, drawnAgain } from './sheet.js';
 import { noThrow } from './strokes.js';
 
 const PART = 'large-picture', STEPS = [1, 1.5, 2, 3, 4, 6, 8], TWICE = 2.5, SHORT = 400; // the size when all of it is seen is 1; TWICE: what two taps give; ms: a file that comes quicker is not told as one that is on its way
@@ -14,6 +14,10 @@ const pictureIn = item => item.querySelector('img');
 const nameOf = item => item.dataset.name ?? pictureIn(item)?.alt ?? '';
 const between = (low, n, high) => Math.min(high, Math.max(low, n));
 const fill = (text, words) => (text ?? '').replace(/\{(\w+)\}/g, (all, name) => words[name] ?? all);
+/** The small one of now. An app that drew the list again has another one with its id, or with its file. */
+function itemOf(el) { const v = viewOf(el), was = v.item; if (was && !was.isConnected) v.item = itemsOf(el).find(one => was.id ? one.id === was.id : one.href === was.href) ?? was; return v.item; }
+/** What is said of the file. With data-controlled too: the app opens and closes, and the file is the library's. */
+function speak(el) { if (!isControlled(el)) return say(el, SHORT); const said = named(el, 'said'); if (said) for (const [name, is] of [['start', 'work'], ['failed', 'failed']]) hideIt(named(said, name), el.dataset.is !== is); }
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
 /** A screen reader hears it; the eye has the picture. */
 const tell = (el, which, words) => { const told = named(el, 'told'); if (told) told.textContent = fill(told.dataset[which], words); };
@@ -36,7 +40,7 @@ function draw(el) {
   }
   const size = named(el, 'size'), text = fill(size?.dataset.text ?? '{n} %', { n: Math.round(v.zoom * 100) });
   if (size && size.textContent !== text) size.textContent = text;
-  const items = itemsOf(el), at = items.indexOf(v.item), place = named(el, 'at'), words = fill(place?.dataset.text, { n: at + 1, all: items.length });
+  const items = itemsOf(el), at = items.indexOf(itemOf(el)), place = named(el, 'at'), words = fill(place?.dataset.text, { n: at + 1, all: items.length });
   if (place && at >= 0 && place.textContent !== words) place.textContent = words;
   for (const name of ['at', 'before', 'after']) hideIt(named(el, name), items.length < 2);
   for (const [name, off] of [['less', v.zoom <= 1], ['more', v.zoom >= STEPS.at(-1)], ['before', at <= 0], ['after', at === items.length - 1]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', off); }
@@ -67,6 +71,7 @@ function bring(el, item) {
   hideIt(picture, false);
   picture.alt = pictureIn(item)?.alt ?? '';
   set(el, 'data-is', 'work');
+  speak(el);
   picture.src = item.href;
   draw(el);
 }
@@ -77,12 +82,12 @@ export function show(el, item) {
   bring(el, item);
 }
 function goTo(el, n) {
-  const items = itemsOf(el), v = viewOf(el), to = items[between(0, n, items.length - 1)];
-  if (!to || to === v.item || !send(el, { open: true, value: to.href, item: to })) return;
+  const items = itemsOf(el), to = items[between(0, n, items.length - 1)];
+  if (!to || to === itemOf(el) || !send(el, { open: true, value: to.href, item: to })) return;
   bring(el, to);
   tell(el, 'picture', { name: nameOf(to), n: items.indexOf(to) + 1, all: items.length });
 }
-const step = (el, by) => goTo(el, itemsOf(el).indexOf(viewOf(el).item) + by);
+const step = (el, by) => goTo(el, itemsOf(el).indexOf(itemOf(el)) + by);
 
 const heard = new WeakSet(), sizes = new ResizeObserver(list => { for (const { target } of list) { const el = target.closest(`[data-part="${PART}"]`); if (el && named(el, 'view')?.open) draw(el); } });
 /** Fingers and the mouse on the stage. On the stage itself: a wheel that is heard at the document cannot be kept from the page. */
@@ -113,7 +118,7 @@ function listen(el, stage) {
     if (!down.delete(e.pointerId) || down.size || e.type !== 'pointerup' || !from.alone) return;
     const at = spot(e), x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < 8;
     // a finger that wipes over a whole picture goes to the next one
-    if (!still) { last = null; if (viewOf(el).zoom === 1 && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
+    if (!still) { last = null; if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
     // two taps at one place: nearer there, or all of it again
     if (last && e.timeStamp - last.time < 350 && Math.hypot(at.x - last.x, at.y - last.y) < 30) { last = null; zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at.x, at.y); } else last = { ...at, time: e.timeStamp };
   };
@@ -123,37 +128,41 @@ function listen(el, stage) {
 const ACTS = { less: el => nearer(el, false), more: el => nearer(el, true), turn: el => turn(el, 90), before: el => step(el, -1), after: el => step(el, 1) };
 /** What a key does while it is open. The arrows go to the next picture, or over this one when it is larger than its place. */
 function byKey(el, e) {
-  const v = viewOf(el), stage = named(el, 'stage'), next = isRtl(stage) ? -1 : 1, way = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+  const stage = named(el, 'stage'), next = isRtl(stage) ? -1 : 1, way = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
   if (way) {
-    if (v.zoom > 1) return () => move(el, -way[0] * stage.clientWidth / 6, -way[1] * stage.clientHeight / 6);
+    if ('moves' in stage.dataset) return () => move(el, -way[0] * stage.clientWidth / 6, -way[1] * stage.clientHeight / 6);
     return way[0] ? () => step(el, way[0] * next) : null;
   }
-  return { '+': () => nearer(el, true), '=': () => nearer(el, true), '-': () => nearer(el, false), 0: () => zoomTo(el, 1), r: () => turn(el, 90), R: () => turn(el, e.shiftKey ? -90 : 90), PageDown: () => step(el, 1), PageUp: () => step(el, -1), Home: () => goTo(el, 0), End: () => goTo(el, Infinity) }[e.key];
+  return { '+': () => nearer(el, true), '=': () => nearer(el, true), '-': () => nearer(el, false), 0: () => zoomTo(el, 1), r: () => turn(el, e.shiftKey ? -90 : 90), R: () => turn(el, e.shiftKey ? -90 : 90), PageDown: () => step(el, 1), PageUp: () => step(el, -1), Home: () => goTo(el, 0), End: () => goTo(el, Infinity) }[e.key];
 }
 /** The file is there, or it is not: then the small one stands in its place, and words say so. */
 function ends(e) {
   const el = e.target.dataset?.el === 'picture' && partOf(e, PART);
   if (!el || !named(el, 'view')?.open) return;
-  const v = viewOf(el), good = e.type === 'load', small = pictureIn(v.item);
+  const v = viewOf(el), good = e.type === 'load', small = pictureIn(itemOf(el));
   if (good) set(el, 'data-is', v.small ? 'failed' : 'done');
   else if (!v.small && small) { v.small = true; e.target.src = small.currentSrc || small.src; } else { set(el, 'data-is', 'failed'); hideIt(e.target, true); }
+  speak(el);
   draw(el);
 }
 
 define(PART, {
   strokes(el) { noThrow(el, '[data-el="stage"]'); },
   opens(root) { for (const el of [...root.matches?.(`[data-part="${PART}"]`) ? [root] : [], ...all(root, `[data-part="${PART}"]`)]) { const stage = named(el, 'stage'); if (stage) listen(el, stage); for (const one of itemsOf(el)) give(one, 'aria-haspopup', 'dialog'); } },
-  sync(el) { say(el, SHORT); if (named(el, 'view')?.open) draw(el); },
+  sync(el) { speak(el); if (named(el, 'view')?.open) draw(el); },
   on: {
     load: ends, error: ends,
-    click(e) {
+    click(e, root) {
       const el = partOf(e, PART), item = el && e.target.closest('[data-el="enlarge"]'), button = el && e.target.closest('button');
       if (!el || e.defaultPrevented) return;
       if (item) {
         // a key with it is the browser's: a new tab, a new window, the file on the disk
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        if (send(el, { open: true, value: item.href, item })) show(el, item);
+        if (!send(el, { open: true, value: item.href, item })) return;
+        // the app may have drawn all of it again in its listener
+        const now = drawnAgain(el, root), to = now && (item.isConnected ? item : itemsOf(now).find(one => one.href === item.href));
+        if (to) show(now, to);
       } else if (button && !isOff(button)) ACTS[button.dataset.el]?.(el);
     },
     // a press beside the buttons leaves the focus where it is, or the keys would go to the page
@@ -170,7 +179,7 @@ define(PART, {
     close(e, root) {
       const el = e.target.dataset?.el === 'view' && partOf(e, PART), at = root.activeElement;
       if (!el) return;
-      const { item } = viewOf(el);
+      const item = itemOf(el);
       if (item?.isConnected && (!at || at === document.body || el.contains(at))) item.focus();
       send(el, { open: false });
     },

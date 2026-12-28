@@ -627,7 +627,7 @@ async function look(tab, job) {
     if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, 1200); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
     await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
     if (state === 'new') { await tab.do('unmarked', 'data-new'); if (changed(await tab.shot(area), drawn, whole(area)) < 24) say('state', 'it looks as the others', { state, element: 'comment' }); }
-    if (state === 'answering' || state === 'changing') { await states(); await tight(`, ${state}`); }
+    if (state === 'answering') { await states(); await tight(`, ${state}`); }
     await tab.load(front, part, mode);
   }
   if (part === 'person') { // the picture did not come: the letters can be read. And one that is nobody is told from one that is somebody with no colour

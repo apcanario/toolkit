@@ -79,6 +79,19 @@ test('the app says no: it does not open; show() opens it with no event, and with
   await open(page, HTML); await page.evaluate(() => { (window as any).no = () => true; }); await items(page).first().click(); await expect(view(page)).toBeHidden(); await told(page); const by = () => page.evaluate(() => { const w = window as any; w.lib['large-picture'].show(w.one('#part'), w.root.querySelectorAll('[data-el="enlarge"]')[2]); }); await by(); expect(await name(page)).toBe('The tent in its bag'); expect(await told(page)).toEqual([]);
   await page.unrouteAll(); await open(page, HTML.replace('id="part"', 'id="part" data-controlled')); await items(page).first().click(); await expect(view(page)).toBeHidden(); expect((await told(page)).length).toBe(1); await by(); await keys(page, '+'); expect(await size(page)).toBe('150 %');
 });
+test('an app that draws the small ones again while it is open: the place is kept, and the focus goes back to the new one', async ({ page }) => {
+  await open(page, HTML); await show(page, 1); await page.evaluate(() => { const list = (window as any).one('[data-el="pictures"]'); list.innerHTML = list.innerHTML; }); await expect(page.getByRole('button', { name: 'The one before' })).toHaveAttribute('aria-disabled', 'false'); await keys(page, 'ArrowRight'); expect(await name(page)).toBe('The tent in its bag'); await page.evaluate(() => { const list = (window as any).one('[data-el="pictures"]'); list.innerHTML = list.innerHTML; }); await keys(page, 'Escape'); await expect.poll(() => at(page)).toBe('enlarge 3');
+});
+test('an app that draws all of it again when it hears of the opening: the new one opens', async ({ page }) => {
+  await open(page, HTML, { app: `root.addEventListener('partchange', e => { if (e.detail.open && !window.did) { window.did = true; const part = root.getElementById('part'); part.outerHTML = part.outerHTML; } });` }); await items(page).nth(1).click(); await expect(view(page)).toBeVisible(); expect(await name(page)).toBe('The tent with its door open');
+});
+test('nearer and still smaller than its place: the arrows bring the next one', async ({ page }) => {
+  await open(page, HTML.replace(/(data-el="enlarge" href=")[^"]+/, `$1data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'/%3E`)); await show(page); await keys(page, '+'); expect(await size(page)).toBe('150 %'); await keys(page, 'ArrowRight'); expect(await name(page)).toBe('The tent with its door open');
+});
+test('with data-controlled what is on its way and what did not come are said too; and Shift and R turn to the left with Caps Lock', async ({ page }) => {
+  await open(page, HTML.replace('id="part"', 'id="part" data-controlled').replace(/(data-el="enlarge" href=")[^"]+/, '$1http://desk.test/none.png')); await page.evaluate(() => { const w = window as any; w.lib['large-picture'].show(w.one('#part'), w.one('[data-el="enlarge"]')); }); await expect(page.locator('[data-el="failed"]')).toBeVisible(); await expect(page.locator('[data-el="start"]')).toBeHidden();
+  await page.evaluate(() => (window as any).root.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', shiftKey: true, bubbles: true, cancelable: true }))); expect(await heard(page)).toBe('Turned by 270 degrees');
+});
 test('axe finds nothing: closed, open, near and failed', async ({ page }) => {
   await open(page, HTML); const look = async () => expect((await new AxeBuilder({ page }).include('#part').analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`)).toEqual([]);
   await look(); await show(page); await look(); await keys(page, '+', '+'); await look(); await page.evaluate(() => { (window as any).one('#part').dataset.is = 'failed'; }); await look();

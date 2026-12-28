@@ -67,7 +67,7 @@
     "two taps": "nearer at that place, and back to all of it",
     "wipe": "one finger to the side over a whole picture: the next one"
   },
-  "rule": "each picture begins whole and not turned. At the first and at the last one it stops. When it closes, the focus is on the small picture of the one that was seen last. While the large file is on its way nothing of the old one is seen",
+  "rule": "an app that draws the links again keeps their id or their address. Each picture begins whole and not turned. At the first and at the last one it stops. When it closes, the focus is on the small picture of the one that was seen last. While the large file is on its way nothing of the old one is seen",
   "sets": [
     "hidden on at, before, after and map",
     "the words of heading, at, size and told",
@@ -76,7 +76,7 @@
     "data-is, data-side, data-moves, and the --picture-... of the picture and of the map",
     "what the part sheet sets on the dialog"
   ],
-  "controlled": "the app calls show() and closes the dialog. Size and turn stay with the library",
+  "controlled": "the app calls show() and closes the dialog. Size, turn and what is said of the file stay with the library",
   "front_draws": [
     "the small ones as something that opens, in more than a mouse over them",
     "a ground over the whole page that nothing shines through",

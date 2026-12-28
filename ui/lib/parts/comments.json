@@ -50,15 +50,15 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "{does, ...}. \"send\": {text}, a new comment. \"answer\": {text, value}, to the comment with this value. \"change\": {text, value}. \"remove\": {value}. Set e.detail.until to the promise of your write: until it ends the words stay in the field, and nothing goes away. It gives back the id of the new comment. When it breaks or gives false, the words are still there and failed says so. With no promise it counts as done. \"open\": {form, value}, before a field opens. preventDefault() stops each of them, and then your code does it"
+    "partchange": "{does, ...}. \"send\": {text}, a new comment. \"answer\": {text, value}, to the comment with this value. \"change\": {text, value}. \"remove\": {value}. Set e.detail.until to the promise of your write: until it ends the words stay in the field, and nothing goes away. It gives back the id of the new comment: without one the app cannot tell a later change of it. When it breaks or gives false, the words are still there and failed says so. With no promise it counts as done. \"open\" and \"close\": {form, value}, before a field under a comment opens or closes. preventDefault() stops each of them, and then your code does it"
   },
   "keys": {
     "Tab": "native: each button, the field",
     "Enter": "native: on a button it runs it, in the field it is a new line",
     "Ctrl+Enter, Cmd+Enter": "in the field: sends",
-    "Escape": "in a field for an answer or a change: closes it when there is nothing new in it. With new words nothing happens, also not to a dialog round it"
+    "Escape": "in a field for an answer or a change: closes it when there is nothing new in it. With new words in it, or in the field for a new comment, nothing happens, also not to a dialog round it"
   },
-  "rule": "after a comment or an answer went out, the focus is on it. After a change it is on the button that opened the field. After one went it is on the next comment, or the one before, or the one above, or in the field. A person who went on to another place meanwhile stays there. Spaces alone are not sent: the browser says so in its own words",
+  "rule": "after a comment or an answer went out, the focus is on it. After a change it is on the button that opened the field. After one went it is on the next comment, or the one before, or the one above, or in the field. A person who went on to another place meanwhile stays there. With new words in a field under a comment that one does not go: the focus is on that field. When the app drew the comments again meanwhile, they are found by data-value. Spaces alone are not sent: the browser says so in its own words",
   "sets": [
     "hidden on none, answers, edited, and on words and acts while they are changed",
     "aria-labelledby and tabindex=\"-1\" on a comment, aria-labelledby on answer, aria-describedby on change and remove, for on a label that has none, and the ids for them",
