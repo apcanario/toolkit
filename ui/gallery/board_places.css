@@ -9,3 +9,5 @@
 [data-place="several-notes"] { gap: 0; }
 [data-place="toolbar"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
 [data-place="side-panel"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 0; } [data-place="side-panel"] > [data-el="frame"] { height: 100%; }
+/* three lines of 48 px stand in a tile of 180 */
+[data-place="right-click"] { padding-block: 8px; }
