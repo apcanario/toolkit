@@ -30,8 +30,8 @@ for (const shadow of [false, true]) test(`all by key, ${shadow ? 'in a shadow ro
 });
 test('a write that takes time: the words stay, nothing is sent two times, and it is said after a moment', async ({ page }) => {
   await open(page, HTML, { app: APP }); await wait(page); await main(page).fill('Hello'); await page.keyboard.press('Control+Enter'); await expect(main(page)).toHaveValue('Hello'); await expect(main(page)).toHaveJSProperty('readOnly', true); expect(await all(page)).toHaveLength(3);
-  await page.keyboard.press('Control+Enter'); await page.getByRole('button', { name: 'Send' }).click({ force: true }); expect((await told(page)).length).toBe(1); await expect(page.locator('form > [data-el="said"]').last()).toHaveText('On its way', { useInnerText: true }); await expect(page.getByRole('button', { name: 'Send' })).toHaveAttribute('aria-busy', 'true');
-  await run(page, 'good()'); await expect.poll(() => at(page)).toBe('comment c4'); await expect(main(page)).toHaveJSProperty('readOnly', false); await expect(page.getByRole('button', { name: 'Send' })).toHaveAttribute('aria-disabled', 'false');
+  await page.keyboard.press('Control+Enter'); await page.getByRole('button', { name: 'Add comment' }).click({ force: true }); expect((await told(page)).length).toBe(1); await expect(page.locator('form > [data-el="said"]').last()).toHaveText('On its way', { useInnerText: true }); await expect(page.getByRole('button', { name: 'Add comment' })).toHaveAttribute('aria-busy', 'true');
+  await run(page, 'good()'); await expect.poll(() => at(page)).toBe('comment c4'); await expect(main(page)).toHaveJSProperty('readOnly', false); await expect(page.getByRole('button', { name: 'Add comment' })).toHaveAttribute('aria-disabled', 'false');
 });
 test('a write that fails: the words are still there, it says so, and they go out the next time', async ({ page }) => {
   await open(page, HTML, { app: APP }); await wait(page); await page.getByRole('button', { name: 'Answer Night Shift' }).click(); await page.keyboard.type('Which one?'); await page.keyboard.press('Control+Enter'); await run(page, 'bad()');
@@ -42,7 +42,7 @@ test('a person who went on to another place stays there', async ({ page }) => {
   await open(page, HTML, { app: APP }); await wait(page); await main(page).fill('Hello'); await page.keyboard.press('Control+Enter'); await page.locator('#before').focus(); await run(page, 'good()'); await expect.poll(async () => (await all(page)).length).toBe(4); expect(await at(page)).toBe('before');
 });
 test('nothing, and spaces alone, are not sent: the browser says so', async ({ page }) => {
-  await open(page, HTML, { app: APP }); await page.getByRole('button', { name: 'Send' }).click(); expect(await at(page)).toBe('field'); await page.keyboard.type('  \n '); await page.keyboard.press('Control+Enter'); await expect(main(page)).toHaveValue(''); expect(await main(page).evaluate((e: any) => e.validity.valueMissing)).toBe(true); expect(await told(page)).toEqual([]);
+  await open(page, HTML, { app: APP }); await page.getByRole('button', { name: 'Add comment' }).click(); expect(await at(page)).toBe('field'); await page.keyboard.type('  \n '); await page.keyboard.press('Control+Enter'); await expect(main(page)).toHaveValue(''); expect(await main(page).evaluate((e: any) => e.validity.valueMissing)).toBe(true); expect(await told(page)).toEqual([]);
 });
 test('Escape closes a field with nothing new in it, and takes no word away, also in a dialog', async ({ page }) => {
   await open(page, `<dialog id="box">${HTML}</dialog>`, { app: APP }); await page.evaluate(() => (window as any).one('#box').showModal());

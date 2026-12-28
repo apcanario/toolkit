@@ -19,7 +19,7 @@
 [data-part="comments"] [data-gone] :is([data-el="words"], [data-el="name"]) { color: var(--a-quiet); font-weight: var(--a-weight); } [data-part="comments"] [data-gone] [data-el="words"] { padding-block-end: var(--gap); }
 /* the names of the button: here it has no ground and no edge */
 [data-part="comments"] [data-el="acts"] { gap: 0 calc(8 * var(--a-unit)); --a-control: transparent; --a-edge: transparent; --a-raise: none; --a-corner-control: 0px; }
-[data-part="comments"] [data-el="acts"] > [data-part="button"] { padding-inline: 6px; margin-inline-start: -6px; margin-inline-end: 6px; text-decoration: underline var(--a-hair); text-underline-offset: 5px; }
+[data-part="comments"] [data-el="acts"] > [data-part="button"] { padding-inline: 9px; margin-inline-start: -9px; margin-inline-end: 9px; text-decoration: underline var(--a-hair); text-underline-offset: 5px; }
 @media (hover: hover) { [data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"]) { --tint: none; --fill: transparent; --on-fill: var(--a-ink); text-decoration-thickness: 3px; } }
 [data-part="comments"] [data-el="acts"] > [data-part="button"]:active:not([aria-disabled="true"]) { --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-part="comments"] [data-el="acts"] > [data-part="button"]:focus-visible { outline-offset: -2px; }
