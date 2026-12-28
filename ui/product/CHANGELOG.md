@@ -52,6 +52,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **The site has a home and one menu:** Get started, Components, Themes, Build with AI and Changelog. On a phone the key at the top opens it, on a wide screen it stands at the side, and the bar at the bottom is gone. The pages say "component" and "theme"; the names in the code (`data-part`, `partchange`, `--look`) and the addresses stay, so you have nothing to do.
 - **How far a part is:** `status.state` in a guide is now `done`, `update` or `progress`, and no longer `trial` or `stable`. If a program of yours reads it, change the words. `lib/states.json` says what each one means, and which parts are planned. The documentation shows it in the menu, in the list and on each page.
 - **The pages of the documentation** begin with the part itself, then say how to install it, why and how to use it, and end with the looks.
 - **`sheet`:** when what opened it is gone and another sheet lies under it, the focus goes into that one. `sheet.js` has a few functions more, for the two new parts. Your markup and your code stay as they are.

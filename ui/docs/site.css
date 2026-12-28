@@ -25,7 +25,7 @@ small { font-size: 14px; color: var(--quiet); }
 .top { display: flex; align-items: center; gap: 4px; z-index: 3; min-height: var(--bar); padding: env(safe-area-inset-top) var(--side) 0 calc(var(--side) - 12px); background: var(--ground); border-bottom: 1px solid var(--edge); }
 .top .opener { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
 .home { display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 650; text-decoration: none; } .top [data-el="end"] { margin-left: auto; }
-.top .find { display: grid; place-items: center; min-width: 88px; min-height: 44px; padding: 0 14px; font-size: 15px; text-decoration: none; }
+.top .find { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 15px; text-decoration: none; }
 main { padding: 20px var(--side) 40px; }
 .side { padding: 0 var(--side) 32px; border: 0; background: var(--ground); color: inherit; font-size: 16px; }
 .side::backdrop { background: rgb(0 0 0 / .5); }
@@ -131,7 +131,7 @@ kbd { display: none; }
 /* ---- the home: what it is, the three keys, one component in one theme */
 .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 20px 0 28px; max-width: none; } .keys a:first-child { grid-column: 1 / -1; }
 @media (min-width: 560px) { .keys { display: flex; flex-wrap: wrap; } }
-@media (min-width: 1200px) { .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } }
+@media (min-width: 1200px) { .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } .hero h1 { font-size: 46px; } }
 .keys a { display: grid; place-items: center; min-height: 52px; padding: 0 20px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--plate); font-weight: 600; text-decoration: none; } .keys a:first-child { border-color: var(--loud); background: var(--loud); color: var(--on-loud); }
 .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0 24px; margin: 0 0 16px !important; padding: 0 !important; max-width: none !important; list-style: none; } .groups li { margin: 0; } .groups a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid var(--edge); text-decoration: none; font-weight: 600; } .groups a::after { content: "→"; font-weight: 400; }
 .ask-ai code { white-space: pre-wrap; overflow-wrap: anywhere; } .ask-ai .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 760px; } .ask-ai figcaption { grid-area: 1 / 2; padding: 0; border: 0; } .ask-ai figcaption span { display: none; } .ask-ai .copy { align-self: stretch; } .ask-ai pre { padding: 14px; font-size: 14px; line-height: 22px; mask-image: none; -webkit-mask-image: none; } .ask-ai pre code { padding: 0; }
@@ -207,7 +207,7 @@ input[type="search"] { width: 100%; min-height: 52px; padding: 0 14px; border: 1
   :root { --bar: 62px; scroll-padding: 84px 0 24px; }
   .forms, .top .opener { display: none; }
   .top { padding: 0 max(var(--side), (100vw - 1360px) / 2 + var(--side)); }
-  .top .find { min-width: 96px; border: 1px solid var(--edge); border-radius: 3px; background: var(--plate); }
+  .top .find { min-width: 96px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 3px; background: var(--plate); }
   .making .top .opener { display: grid; }
   .page { display: grid; grid-template-columns: 292px minmax(0, 1fr); max-width: 1360px; margin: 0 auto; }
   /* the menu stands at the side at once, before the library takes its popover away, and with no script */

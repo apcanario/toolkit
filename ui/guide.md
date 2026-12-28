@@ -7,6 +7,8 @@ node ui/guide-check.mjs                      # exit 0: no fault, 1: faults, 2: i
 cd ui && npx playwright test lib-guides      # each example mounts; the handpan sounds
 ```
 
+**The words of a reader:** write "component" and "theme" in a guide, and not "part" and "look". The site says it so. The names in the code stay (`data-part`, `partchange`), and English keeps its own: "a part of the page", "a person looks for".
+
 1. Open the apps that use the part, and write down the file and the commit. With no source there is no case.
 2. Write the keys below. `guide.schema.json` is the form.
 3. Name the part in the guide where a person looks first, in `instead` or `related` (rule 7), and put the pair into `docs/plans/ds-2/which.md` when the two look alike. The list of known gaps in `guide-known.json` is empty and stays empty.

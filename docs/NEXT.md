@@ -1,5 +1,16 @@
 # Next
 
+**The site of armory has a home and one menu (2026-12-28, step AM-1):** how it is made: `ui/docs/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/am-1/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
+- **A sentence of the home that is not true yet:** "Each one comes in 15 themes". 39 of the 105 components are drawn in rcl alone (`ui/lib/undrawn.json`). The words are approved and were not changed.
+- **Two old sentences that are wrong now:** `ui/docs/pages/foundations.md`, "What the library does not have", says no tree and no date picker, and `ui/product/BACKLOG.md`, "Not planned", says the same. `tree` and `date-range` are there. They wait for his word.
+- **A new guide says "component" and "theme"** (`ui/guide.md`). One that says "part" and "look" is no fault: the page changes the words, and a contract stays as it is.
+- **The next row, AM-2:** the page Build with AI in full, and the proof that an AI builds from the address. Today the page has the line, the copy key and four files.
+- Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
+- Backlog: `ui/take.py` and the front check still answer with "part" and "look".
+- Backlog: the menu has all components in each page, some 3 kB with gzip. With many more of them it could load by itself.
+- Not seen: a real phone, a person with a screen reader.
+
 **A new product begins with its page about privacy (2026-12-28, step PV-12):** in the template, for a page, an app and a site. How: `template/README.md`, "From go to a green repo", point 9. The words: `template/privacy.jinja`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/pv-12/phone.jpg` and `desktop.jpg`, and the merge.
 - **Waits for Pedro:** an app that is on the web has a host, and the host gets the address of the connection. The approved words of an app have no sentence about that; those of a site have one. The start of a product says it to the person who checks.

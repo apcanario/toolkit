@@ -9,7 +9,7 @@ You need a clone of this repo (`<toolkit>` below; run `npm ci` in it one time), 
 ```
 cp -r <toolkit>/ui/concepts/starter my-look       # then change "starter" to the name of your folder: app.toml, the @font-face lines, "face" in tokens.json
 node <toolkit>/ui/front-check.mjs my-look --all   # up to a minute: is it complete? The faults, how to repair them, and my-look-check.html: a picture of each fault, and of each control in each state
-python3 <toolkit>/ui/front-check-live.py my-look  # my-look-live.html: all parts live, to press, by day and by night
+python3 <toolkit>/ui/front-check-live.py my-look  # my-look-live.html: all components live, to press, by day and by night
 ```
 
 ## Level 1: a tint
