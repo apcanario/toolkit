@@ -4,7 +4,7 @@
   color-scheme: light; --ground: #f4f4f4; --plate: #ffffff; --mat: #e4e4e4; --text: #161616; --quiet: #575757; --edge: #c9c9c9; --bad: #a3231a; --ok: #1a7f37; --loud: #ff4b1f; --on-loud: #161616;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --side: 16px; --foot: 0px; --bar: calc(56px + env(safe-area-inset-top)); --top-bar-high: var(--bar); /* a toast stays clear of --foot */
-  scroll-padding: calc(var(--bar) + 16px) 0 24px; -webkit-text-size-adjust: 100%;
+  scroll-padding: calc(var(--bar) + 16px) 0 72px; /* the end too: what a component brings into view itself stops at the edge of the window, and a finger lies there */ -webkit-text-size-adjust: 100%;
 }
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ground: #141414; --plate: #1f1f1f; --mat: #2b2b2b; --text: #f1f1f1; --quiet: #adadad; --edge: #474747; --bad: #ff9a8f; --ok: #4fc26b; } }
 :root[data-sheet-open], :root:has(#find[open]) { overflow: hidden; }
