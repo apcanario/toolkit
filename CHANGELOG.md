@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.26: move by hand, and count (no version)
-AR-18.26 · 2026-12-28 · 10:00 to not measured
+AR-18.26 · 2026-12-28 · 10:00 to 10:39 UTC · 39 min
 - **`move-by-hand`:** a list whose order a person makes. A handle to drag, by mouse and by finger; one press on it and two buttons in the row do the same; by key Enter takes the row, the arrows, Home and End move it, Enter puts it down and Escape puts it back. Alt with an arrow moves it one place at once. Each move is said. The app hears the new order one time, and a write that fails puts the row back.
 - **`count`:** how many are new, on a button, a link or a picture. One sees 99+ and hears 128; at 0 there is nothing. It can be a point with no number, or a quiet number.
 - **`plural.js`:** the words of the app for a number, out of `act-on-many` and shared with `count`. `act-on-many` does what it did.
