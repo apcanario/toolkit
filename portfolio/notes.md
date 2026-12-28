@@ -644,8 +644,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.
 
 ### TK-31: a page that stood still in a test
-- **Changed:** no part. The test of the board that hung says in the log what stood still when it runs out of its time (`ui/tests/stands-still.ts`).
+- **Changed:** no part. The test of the board that hung says in the log what stood still when it is red (`ui/tests/stands-still.ts`).
 - **Decision:** no repair, for the fault could not be made to come. Lost: a higher limit and a second try, which hide it; and a change of the sheet on suspicion.
-- **Numbers:** 0 hangs in 374 runs of the whole test with the new code of the sheet and 0 in 373 with the old one, 314 and 313 of them on GitHub (run 52230941757). In all earlier runs on GitHub 2 of 405 and 0 of 600.
-- **Went wrong:** the first probe left out most of the test, so its 3929 presses said little about it. It also asked the first dialog of the board if it was closed, and that was not the sheet. The hint, 2 of 14 runs and 0 of 31, looked stronger than it was: counted by tests it can be chance, one time in six.
+- **Numbers:** 0 hangs in 374 runs of the whole test with the new code of the sheet and 0 in 373 with the old one, 314 and 313 of them on GitHub (run 52230941757), the others by hand with the test itself and no log kept. In the ordinary runs of GitHub, 25 to 28 December, 2 of 570 and 0 of 1107. The cause is still open.
+- **Went wrong:** the first probe left out most of the test, so its 3929 presses said little about it. It also asked the first dialog of the board if it was closed, and that was not the sheet. The first count of the older runs took the last 100 runs for all of them; a fresh reviewer found the others. And the first help in the log was silent when the page stops inside a check that asks again; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.

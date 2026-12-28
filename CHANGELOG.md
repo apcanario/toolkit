@@ -1,10 +1,10 @@
 # Changelog
 
 ## 2026-12-28 — TK-31: a page that stood still in a test (no version)
-TK-31 · 2026-12-28 · 04:38 to 00:00 UTC · 0 min
-- **No part changed.** Two runs on GitHub had a page of the board that got no more pictures, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.
-- **In one of the two the sheet did not do it:** it was never opened, and the page still answered after the last thing that its code did. For the other one the cause is not known.
-- **`ui/tests/stands-still.ts`:** when a test of `swap-layout.spec.ts` runs out of its time, the log says what stood still: the script of the page, its pictures, or the whole browser. It changes no result and no limit.
+TK-31 · 2026-12-28 · 04:38 to 06:13 UTC · 1 h 35 min
+- **No part changed.** In two runs on GitHub a page of the board stopped, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.
+- **The cause is not known.** In one of the two it was not the opening of the sheet: the press never reached it.
+- **`ui/tests/stands-still.ts`:** when a test of `swap-layout.spec.ts` is red, the log says what stood still: the script of the page, its pictures, or the whole browser. It changes no result and no limit.
 
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
 AR-18.18 · 2026-12-28 · 03:13 to 04:39 UTC · 47 min, and 39 min parked
