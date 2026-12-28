@@ -32,12 +32,12 @@ The part with no look, Install, Why use it, How to use it, Get the most out of i
 | `find-all`, `glossary`, `picture-dictionary`, `facets` | an error in Safari before 17.4 | `BACKLOG.md` |
 | `drawer` | taken out while it is open, it leaves the page dead | `BACKLOG.md` |
 
-`slider` is done: the slider with two thumbs, which `BACKLOG.md` has under "Parts", is planned as a part of its own (`two-end-slider`).
+`slider` is done: the slider with two thumbs, which `BACKLOG.md` has under "Parts", is planned as a part of its own (`range-slider`).
 
 Not counted: that a change of look is slow with `sphere`, `radar` or `thread`. That is of the page that changes the look.
 
 ## What is not in the list of planned parts
 
 - "Later" and "out" of AR-17: nobody has said that they come.
-- Date, from and to, month, tree, thousands of rows: `BACKLOG.md` says in public that a date picker, a tree and such a table are not planned. From and to, and the month, need the date picker.
+- A tree, and a table of thousands of rows: `BACKLOG.md` says in public that they are not planned. It says the same of a date picker; that one is in the list, for steps AR-18.17 and AR-18.18 bring the date, the month, and from one day to another.
 - What grows in a part that is there: it is the reason of an update above.

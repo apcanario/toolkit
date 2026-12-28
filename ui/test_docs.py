@@ -14,6 +14,8 @@ import blocks  # noqa: E402
 import build  # noqa: E402
 import check  # noqa: E402
 
+PLANNED = json.loads((UI / "lib" / "states.json").read_text("utf-8"))["coming"][-1]["part"]  # any part that is only planned: the list gets shorter with each slice
+
 
 def copy_of(ui: Path) -> Path:
     """What README.md says that a pinned copy needs, and no more."""
@@ -171,15 +173,16 @@ class Site(unittest.TestCase):
 
     def test_a_planned_part_leaves_the_list_when_its_contract_comes(self):
         ui = copy_of(self.top / "comes" / "ui")
-        self.assertIn("<strong>Upload</strong>", (self.out / "index.html").read_text("utf-8"))
+        name = build.pretty(PLANNED)
+        self.assertIn(f"<strong>{name}</strong>", (self.out / "index.html").read_text("utf-8"))
         for f in (ui / "lib" / "parts").glob("fit.*"):
-            f.with_name(f.name.replace("fit", "upload", 1)).write_text(f.read_text("utf-8").replace('"fit"', '"upload"').replace("fit.", "upload."), "utf-8")
-        shutil.copyfile(ui / "lib" / "fit.js", ui / "lib" / "upload.js")
+            f.with_name(f.name.replace("fit", PLANNED, 1)).write_text(f.read_text("utf-8").replace('"fit"', f'"{PLANNED}"').replace("fit.", f"{PLANNED}."), "utf-8")
+        shutil.copyfile(ui / "lib" / "fit.js", ui / "lib" / f"{PLANNED}.js")
         out = self.top / "came"
         build.write_site(ui, out)
         text = (out / "index.html").read_text("utf-8")
-        self.assertNotIn("<strong>Upload</strong>", text)
-        self.assertRegex(text, r'parts/upload\.html">Upload</a> <span class="sign done">')
+        self.assertNotIn(f"<strong>{name}</strong>", text)
+        self.assertRegex(text, rf'parts/{PLANNED}\.html">{name}</a> <span class="sign done">')
 
     def test_each_planted_fault_is_found(self):
         def text(name, old, new):
@@ -231,7 +234,7 @@ class Site(unittest.TestCase):
             ("a part with another state in the list", text("index.html", '>Tabs</a> <span class="sign done">Done', '>Tabs</a> <span class="sign done">Stable'), "index.html: does not say that tabs is Done"),
             ("a part with no state on its page", text("parts/tabs.html", '<p><span class="sign done">Done</span></p>', ""), "parts/tabs.html: does not say that tabs is Done"),
             ("a mark that nobody explains", text("index.html", "It works, each look draws it, and no change is planned.", ""), "does not say what Done means"),
-            ("a planned part is not in the list", text("index.html", "<strong>Upload</strong>", ""), "how far upload is"),
+            ("a planned part is not in the list", text("index.html", f"<strong>{build.pretty(PLANNED)}</strong>", ""), f"how far {PLANNED} is"),
             ("the data have other states", text("parts.json", '"name": "In progress"', '"name": "Trial"'), "has other states"),
             ("the looks come before the end", text("parts/tabs.html", 'id="contract"', 'id="contract-2"><i id="looks"></i><i id="contract"'), "the looks do not come last"),
             ("another order in the twin", text("parts/tabs.md", "## Install", "## Keys and access"), "parts/tabs.md: has another order"),

@@ -58,10 +58,11 @@ class States(unittest.TestCase):
 
     def test_each_planted_fault_is_found(self):
         guide = lambda state: {"status": {"state": state}}
+        waits = next(p for p in self.guides if p in self.undrawn)  # a part that a look does not draw
         for name, got, want in [
             ("no guide", self.of(tabs=None), "tabs: write how far"), ("no state", self.of(tabs={"status": {}}), "tabs: write how far"),
             ("an old word", self.of(tabs=guide("trial")), "'trial'"), ("a part with a contract that is only planned", self.of(tabs=guide("todo")), "'todo'"),
-            ("done, and a look does not draw it", self.of(menu=guide("done")), "menu: it is done"),
+            ("done, and a look does not draw it", self.of(**{waits: guide("done")}), f"{waits}: it is done"),
             ("in progress, and each look draws it", self.of(tabs=guide("progress")), "tabs: it is in progress"),
             ("an update that nobody has planned", self.of(tabs=guide("update")), "tabs: it needs an update"),
             ("a planned part with no state", self.of({**self.far, "coming": [{k: v for k, v in self.far["coming"][0].items() if k != "state"}]}), "a planned part has"),

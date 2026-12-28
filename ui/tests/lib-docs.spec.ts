@@ -258,7 +258,8 @@ test('a state has a shape, a colour and a word, and is the same in the menu, in 
   await page.setViewportSize({ width: 1440, height: 900 });
   const states = json(join(LIB, 'states.json')).states as Record<string, { name: string }>, looks: Record<string, string> = {};
   const face = (sign: Locator) => sign.evaluate(e => { const c = getComputedStyle(e, '::before'); return [e.textContent, c.width, c.height, c.backgroundColor, c.backgroundImage, c.maskImage].join('|'); });
-  for (const [state, part] of [['done', 'tabs'], ['update', 'choice'], ['progress', 'menu']]) {
+  for (const state of ['done', 'update', 'progress']) {
+    const { part } = PARTS.find(p => guideOf(p)?.status.state === state)!;
     await page.goto(`${SITE}parts/${part}.html`);
     const own = await face(page.locator('.title .sign')), menu = await face(page.locator('.side li:has(> [aria-current]) > .sign'));
     await page.goto(SITE);
