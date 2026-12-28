@@ -66,8 +66,8 @@ export const FAULTS = [
   { name: "the whole list is not taken", file: "pick-rows.js", from: "else if (every && named(el, 'entire')) change(el, { all: true, listed: new Set() }, { on: true, row: null });", to: "", test: "all of the list" },
   { name: "the app does not hear what to do", file: "pick-rows.js", from: "else if (tool) send(el, { act, tool, ...picksOf(el) });", to: "", test: "what to do" },
   { name: "the button of the row does not follow its tick", file: "work-table.js", from: "act ?? e.target.closest('[data-tick]')?.parentElement.querySelector(ACT)", to: "act", test: "by key" },
-  { name: "the tick of the row does not follow its button", file: "pick-rows.js", from: "own ?? e.target.closest?.('[data-act]')?.parentElement.querySelector(`tbody ${TICK}`)", to: "own", test: "by key" },
-  { name: "the table takes the focus of a tick", file: "work-table.js", from: " && !at.closest('tbody [data-tick]')", to: "", test: "the focus stays" },
+  { name: "the tick of the row does not follow its button", file: "pick-rows.js", from: "own ?? e.target.closest?.('[data-act], [data-tick]')?.parentElement.querySelector(`tbody ${TICK}`)", to: "own", test: "by key" },
+  { name: "the table takes the focus of a tick", file: "work-table.js", from: " && !at.closest('tbody [data-tick], tbody [data-more]')", to: "", test: "the focus stays" },
   { name: "the names go under the ticks", file: "work-table.js", from: "tell('--held-tick', tick);", to: "", test: "stay at their side" },
   { name: "the ticks are not counted in what stays", file: "work-table.js", from: "first = tick + wide(heads[0])", to: "first = wide(heads[0])", test: "stay at their side" },
   { name: "the names go with the rows", file: "work-table.css", from: ":where([data-part=\"work-table\"]) :where(tr > [data-tick] + *) { position: sticky; inset-inline-start: var(--held-tick, 0px); }", to: "", test: "stay at their side" },
@@ -78,7 +78,7 @@ export const FAULTS = [
   { name: "the whole list is on offer, and nothing carries it", file: "pick-rows.js", from: "!!named(el, 'entire') && ", to: "", test: "never the ticked one" },
   { name: "all of the list with nothing that carries it takes the ticks away", file: "pick-rows.js", from: "  if (all && !entire) return;", to: "  ", test: "never the ticked one" },
   { name: "all of a list with no number cannot be taken away", file: "pick-rows.js", from: "return all || listed.size > 0;", to: "return listed.size > 0 && picksOf(el).count > 0;", test: "never the ticked one" },
-  { name: "the focus of the tick in the head is lost", file: "work-table.js", from: "!at.closest('tbody [data-tick]')", to: "!at.closest('[data-tick]')", test: "the focus stays" },
+  { name: "the focus of the tick in the head is lost", file: "work-table.js", from: "!at.closest('tbody [data-tick], tbody [data-more]')", to: "!at.closest('[data-tick]')", test: "the focus stays" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
