@@ -6,7 +6,7 @@
 [data-part="button"][data-kind="quiet"] { --fill: transparent; border-color: var(--a-line); box-shadow: none; }
 [data-part="button"]:has(> svg:only-child) { padding: 0; } [data-part="button"] > svg[data-own] { width: 16px; height: 16px; fill: none; stroke: currentColor; }
 [data-part="button"][aria-pressed="true"] { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
-@media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"]) { --tint: linear-gradient(var(--a-soft) 0 0); } }
+@media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"]) { --tint: linear-gradient(var(--a-soft) 0 0); } /* the opposite of the ink on it: the words get more contrast and not less */ [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"]) { --tint: linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0); } }
 [data-part="button"]:active:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-part="button"]:is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="button"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 3px; }

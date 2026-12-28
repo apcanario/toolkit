@@ -14,7 +14,7 @@ THEMES = sorted(UI.glob("*/*/theme.css"))
 PARTS = [f.stem for f in sorted(DRAW.glob("*.css")) if f.stem != "names"]
 # where a thing stands and how large it is. A sign that a look draws in ::before or ::after is a drawing and is free
 LAYOUT = re.compile(r"display|position|float|order|inset(-.+)?|top|right|bottom|left|z-index|flex(-.+)?|grid(-.+)?|gap|(row|column)-gap|(place|align|justify)-.+|(min-|max-)?(width|height|inline-size|block-size)|aspect-ratio|margin(-.+)?|padding(-.+)?|overflow(-[xy])?|box-sizing|contain(er)?(-.+)?|columns?|vertical-align|zoom|scale|translate|transform")
-COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(")
+COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!from var\(--a-)")      # one that is made from a name is no colour of its own
 bare = lambda css: re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 

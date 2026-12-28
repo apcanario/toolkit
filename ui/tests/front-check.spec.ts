@@ -284,8 +284,8 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no sign which help is open', ['help-button'], [['desk.css', null, '.d-query.d-query[aria-expanded="true"] { color: var(--fg); } .d-query.d-query[aria-expanded="true"]::before { border-color: currentColor; background: none; }']], ['state / help-button / open']],
   ['a help button that is too small', ['help-button'], [['desk.css', null, '.d-query.d-query { --hit: 30px; }']], ['hit size / help-button']],
   ['weak words of the help', ['help-button'], [['desk.css', null, '.d-help .d-note { color: #999; }']], ['contrast / help-button / open']],
-  ['no mark of the focus on the arrow', ['split-button'], [['desk.css', null, '.d-arm.d-arm:focus-visible { outline: none; }']], ['focus / split-button / dense, focus', 'focus / split-button / focus']],
-  ['no sign that the menu of the arrow is open', ['split-button'], [['desk.css', null, '.d-loud.d-loud > .d-arm[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-arm.d-arm::after { rotate: 0deg !important; }']], ['state / split-button / menu open']],
+  ['no mark of the focus on the arrow', ['split-button'], [['theme.css', null, '[data-part="split-button"] > [data-el="more"]:focus-visible { outline: none; }']], ['focus / split-button / dense, focus', 'focus / split-button / focus']],
+  ['no sign that the menu of the arrow is open', ['split-button'], [['theme.css', null, '[data-part="split-button"] > [data-kind="main"][data-el="more"][aria-expanded="true"] { --fill: var(--fg); --on-fill: var(--bg); } [data-part="split-button"] > [data-el="more"]::after { rotate: 0deg !important; }']], ['state / split-button / menu open']],
   ['rows with no ground at their name: the others show through', ['work-table'], [['desk.css', null, '.d-cells.d-cells :is(th, td) { background: none; }']], ['fit / work-table / scrolled']],
   ['a wait that nobody sees in an empty table', ['work-table'], [['desk.css', null, '.d-work[data-bare] .d-wait { display: none; }']], ['state / work-table / failed, no rows', 'state / work-table / on its way, no rows']],
   ['a button of a row that is too small', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button { width: 30px; height: 30px; }']], ['hit size / work-table', 'hit size / work-table / all fits', 'hit size / work-table / failed', 'hit size / work-table / on its way', 'hit size / work-table / whole words']],
@@ -424,10 +424,10 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['the cross of a tour is too small', ['tour'], [['desk.css', null, '.d-round.d-round > .d-cap > .d-x { width: 30px; }']], ['hit size / tour / a step about a thing', 'hit size / tour / open', 'hit size / tour / the last step']],
   ['no mark of the focus on Next', ['tour'], [['desk.css', null, '.d-round.d-round > .d-ends > .d-full:focus-visible { outline: none; }']], ['focus / tour / dense, open, focus', 'focus / tour / focus']],
   ['a button group, and a time', ['button-group', 'time-field'], [], []],
-  ['the buttons that wait look as before', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn[data-waits] { opacity: 1; }']], ['state / button-group / the others wait']],
-  ['words of a group that are cut', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn.btn { width: 60px; white-space: nowrap; overflow: hidden; }']], ['fit / button-group / at 320, 360, 390, 1000, 1920 px', 'fit / button-group / dense']],
-  ['a button of a group that shows no focus', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn:focus-visible { outline: none; }']], ['focus / button-group / dense, focus', 'focus / button-group / focus']],
-  ['a button of a group that is too low for a finger', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn { min-height: 30px; padding-block: 2px; }']], ['hit size / button-group', 'state / button-group / dense']],
+  ['the buttons that wait look as before', ['button-group'], [['theme.css', null, '[data-part="button-group"] > [data-el="button"][data-waits] { opacity: 1; }']], ['state / button-group / the others wait']],
+  ['words of a group that are cut', ['button-group'], [['theme.css', null, '[data-part="button-group"] > [data-el="button"] { width: 60px; white-space: nowrap; overflow: hidden; }']], ['fit / button-group / at 320, 360, 390, 1000, 1920 px', 'fit / button-group / dense']],
+  ['a button of a group that shows no focus', ['button-group'], [['theme.css', null, '[data-part="button-group"] > [data-el="button"]:focus-visible { outline: none; }']], ['focus / button-group / dense, focus', 'focus / button-group / focus']],
+  ['a button of a group that is too low for a finger', ['button-group'], [['theme.css', null, '[data-part="button-group"] > [data-el="button"] { min-height: 30px; padding-block: 2px; }']], ['hit size / button-group', 'state / button-group / dense']],
   ['the chosen time looks as all others', ['time-field'], [['desk.css', null, '.d-slot.d-slot[aria-selected="true"] { background: none; color: var(--fg); } .d-slot.d-slot[aria-selected="true"]::before { content: none; }']], ['state / time-field / chosen']],
   ['a taken time looks as a free one', ['time-field'], [['desk.css', null, '.d-slot.d-slot[aria-disabled="true"] { color: var(--fg); text-decoration: none; }']], ['state / time-field / off']],
   ['times that are too low for a finger', ['time-field'], [['desk.css', null, '.d-slot.d-slot { min-height: 30px; }']], ['hit size / time-field / open', 'state / time-field / dense, open']],
@@ -497,17 +497,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a target under 24 px, dense', ['button'], [css(null, `${DENSE}.keys > .btn.rep { min-height: 20px; height: 20px; }`)], ['hit size / button / dense']],
   ['a target under 24 px, dense, in a tile of the board that is no part', ['form-buttons'], [css(null, `${DENSE}.form-keys > .btn { min-height: 20px; height: 20px; }`)], ['hit size / form-buttons / dense']],
   ['a dense size that is as high as the other', ['button'], [css(null, `${DENSE}{ --hit: 44px; } ${DENSE}.planet { width: 48px; height: 48px; }`)], ['state / button / dense']],
-  ['a mark of the focus that cuts the words, dense only', ['menu'], [['desk.css', null, `${DENSE}.d-item:focus-visible { outline-offset: -11px; }`]], ['focus / menu / dense, open, focus']],
-  ['an item of a menu that is too small', ['menu'], [['desk.css', null, '.d-item { min-height: 30px; }']], ['hit size / menu / open', 'state / menu / dense, open']],
-  ['no tick', ['menu'], [['desk.css', '.d-item[aria-checked="true"]::before {', '.d-item[aria-none]::before {']], ['state / menu / on']],
-  ['no sign that an item is off', ['menu'], [['desk.css', '.d-item[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg));', '.d-item[aria-disabled="true"] {']], ['state / menu / off']],
-  ['words that keep their box while they are closed', ['tooltip'], [['desk.css', null, '.d-tip:not(:popover-open) { display: block; }']], ['state / tooltip / hidden']],
-  ['weak words in a tooltip', ['tooltip'], [['desk.css', null, '.d-tip { color: #777; }']], ['contrast / tooltip / open']],
-  ['a box that slides with less motion', ['popover'], [['desk.css', '@media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }', '.d-box { scale: .998; transition: scale .5s !important; } .d-box:popover-open { scale: 1; } @starting-style { .d-box:popover-open { scale: .998; } }']], ['motion / popover / open']],
+  ['a mark of the focus that cuts the words, dense only', ['menu'], [['theme.css', null, '[data-part="menu"] > [data-el="item"]:focus-visible { outline-offset: calc(-2px - 9px * var(--a-dense)); }']], ['focus / menu / dense, open, focus']],
+  ['an item of a menu that is too small', ['menu'], [['theme.css', null, '[data-part="menu"] > [data-el="item"] { min-height: 30px; }']], ['hit size / menu / open', 'state / menu / dense, open']],
+  ['no tick', ['menu'], [['theme.css', null, '[data-part="menu"] > [data-el="item"][aria-checked="true"]::before { display: none; }']], ['state / menu / on']],
+  ['no sign that an item is off', ['menu'], [['theme.css', null, '[data-part="menu"] > [data-el="item"][aria-disabled="true"] { color: var(--fg); }']], ['state / menu / off']],
+  ['words that keep their box while they are closed', ['tooltip'], [['theme.css', null, '[data-part="tooltip"]:not(:popover-open) { display: block; }']], ['state / tooltip / hidden']],
+  ['weak words in a tooltip', ['tooltip'], [['theme.css', null, '[data-part="tooltip"] { color: #777; }']], ['contrast / tooltip / open']],
+  ['a box that slides with less motion', ['popover'], [['theme.css', null, '[data-part="popover"] { scale: .998; transition: scale .5s !important; } [data-part="popover"]:popover-open { scale: 1; } @starting-style { [data-part="popover"]:popover-open { scale: .998; } }']], ['motion / popover / open']],
   ['the list says it, and it is drawn', ['menu'], [], ['undrawn / menu'], ['menu']],
   ['the list says that the dense size is not drawn, and it is', ['button'], [], ['undrawn'], ['*.dense']],
   ['the list says it of a state, and it is drawn', ['menu'], [], ['undrawn / menu / on'], ['menu.on']],
-  ['a state that waits is no fault', ['menu'], [['desk.css', '.d-item[aria-checked="true"]::before {', '.d-item[aria-none]::before {']], [], ['menu.on']],
+  ['a state that waits is no fault', ['menu'], [['theme.css', null, '[data-part="menu"] > [data-el="item"][aria-checked="true"]::before { display: none; }']], [], ['menu.on']],
   ['a name in the list that no part has', ['button'], [], ['undrawn'], ['megamenu']],
 ];
 for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, async ({ browser }, info) => {
@@ -516,7 +516,7 @@ for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, 
 });
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
-  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'markup/menu.html')); rmSync(join(dir, 'markup/tick-row.html'));
+  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); rmSync(join(dir, 'markup/tick-row.html'));
   const look = (undrawn?: string[]) => check([dir], { parts: ['menu', 'tick-row'], jobs: 1, browser, modes: ['light'], undrawn });
   expect((await look([])).faults.map(short)).toEqual(['missing / menu', 'missing / tick-row']);
   const said = await look(['menu', 'tick-row']); expect([said.faults, said.notes]).toEqual([[], ['rcl does not draw yet: menu; tick-row']]);
