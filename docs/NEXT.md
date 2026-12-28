@@ -27,6 +27,16 @@
 - Backlog: a list to select with groups, and one that goes out with a form.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**The site of armory has a home and one menu (2026-12-28, step AM-1):** how it is made: `ui/docs/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/am-1/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
+- **The home says "Many of them come in 15 themes":** 45 of the 111 components are drawn in rcl alone (`ui/lib/undrawn.json`). Pedro approved these words and the new short sentences on 28 December. `ui/test_docs.py` holds each letter.
+- **A new guide says "component" and "theme"** (`ui/guide.md`). One that says "part" and "look" is no fault: the page changes the words, and a contract stays as it is.
+- **The next row, AM-2:** the page Build with AI in full, and the proof that an AI builds from the address. Today the page has the line, the copy key and four files.
+- Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
+- Backlog: `ui/take.py` and the front check still answer with "part" and "look".
+- Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit (88 of 90 on GitHub; a machine with an older Chromium says 82): with many more components the menu could load by itself.
+- Not seen: a real phone, a person with a screen reader.
+
 **Own columns, and cells to edit (2026-12-28, step AR-18.23):** the parts `own-columns` and `cells-to-edit`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.23. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-23.jpg` and `desktop-23.jpg`, and the merge.
 - **For the row "Huge table":** both parts go through all rows that are in the page. A table that draws only the rows in view must give each new cell its `data-column` and each row its `data-row`.
@@ -77,7 +87,7 @@
 - **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
 - **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
 - **When the last look draws a part,** its state goes from `progress` to `done`; `ui/test_states.py` asks for it, and is red the other way round too.
-- **A question for Pedro:** a table of thousands of rows is "should" in AR-17, and `ui/product/BACKLOG.md` says in public that it is not planned. So it is not in the list of planned parts. Does it come? The same text says no to a date picker and to a tree, though `date-range` and `tree` are there: that text waits for a change.
+- **A question for Pedro:** a table of thousands of rows is "should" in AR-17, and `ui/product/BACKLOG.md` says in public that it is not planned. So it is not in the list of planned parts. Does it come?
 - **A slice that gives a planned part another name** than the line under `coming` takes that line out by hand, or both stand in the list. `date` and `month` are names of the plan and can become others.
 - **Backlog: a test of the board that hangs now and then, cause not known.** (Looked into in TK-31, above: not made to hang, the cause still open.) `ui/tests/swap-layout.spec.ts:145` (axe, with the toast and the sheet open) ran out of its 90 s two times on GitHub: `eightbit` in run 52208672361, job 161447107530, where `drawn()` at line 160 waited for two frames that did not come; `rcl` in run 52211519713, job 161456530659, where the press on "Open sheet" at line 157 waited until the button "stands still", for which Playwright needs frames too. It takes 9 to 13 s else, so the limit is not the cause.
   - **Not the branch AM-3, on which both came:** the page that the test opens (`ui/gallery/out/switchboard.html`) was byte for byte that of `main`, the test was the same, and `main` at e1ba331b was green with the bytes of the second one.
@@ -89,7 +99,6 @@
 
 **Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-21.jpg` and `desktop-21.jpg`, and the merge.
-- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a tree is not planned. It was not changed.
 - **For the row "Rows in levels":** the keys of `tree` (`inView()`, `above()`, `shown()` in `ui/lib/tree.js`) are those of a table in levels too, but its markup is another one: `treegrid` has rows and no list in a list.
 - **For the row "List to select":** a `tree` with no branch does it by key, but a screen reader hears a tree. `listbox` is the right role there.
 - Backlog: ticks for many things in a tree, with a parent that is partly ticked.
@@ -122,7 +131,6 @@
 **From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
 - **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.
-- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a date picker is not planned. It was not changed. The line about a slider with two thumbs went out of the list of missing parts, for it is there now.
 - Backlog: days that are not free, as in a booking. The native fields do not know them, so it asks for an error of its own.
 - Backlog: spans that are ready ("last 30 days") in the box. An app can put a `choice` before the part.
 - Backlog: two months side by side on a wide window.

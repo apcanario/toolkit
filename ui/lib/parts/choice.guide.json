@@ -19,7 +19,7 @@
     { "say": "a tap opens the thing or starts it", "instead": "card", "why": "nothing stays chosen then: it is a link or a button on a card" },
     { "say": "a person picks a place on a plan or in a picture: a seat, a point of a map", "instead": "none", "why": "the items stand in a row and have no place of their own" },
     { "say": "one of some named values waits for the next bar of the music", "instead": "none", "why": "the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there" },
-    { "say": "there are more than about seven, or the list grows", "instead": "select", "why": "the part shows all of them and has no way to fold or scroll" },
+    { "say": "there are more than about seven, or the list grows", "instead": "select", "why": "the component shows all of them and has no way to fold or scroll" },
     { "say": "some of them can be on, and each needs a line of words", "instead": "checkbox", "why": "a button in a row has room for one or two words" },
     { "say": "a form must have an answer, and none is chosen at the start", "instead": "radio", "why": "radios have required, and the browser stops the form; a choice has no error of its own" },
     { "say": "a long list gets short with some groups of choices at the same time", "instead": "facets", "why": "it says at each choice how many are left, before the tap" },
@@ -29,9 +29,9 @@
     "a name for the group (aria-label, or aria-labelledby with the heading over it)",
     "two or more buttons with a value and a word",
     "which one is chosen at the start: aria-checked=\"true\", or with data-many aria-pressed=\"true\" on each",
-    "data-many on the part, when more than one can be on",
+    "data-many on the component, when more than one can be on",
     "what the value does, in the listener of partchange. A tap on the one that is chosen already sends nothing",
-    "in a form: a textarea in the part with a name, with hidden, and with the value of the start. On the server read some of many with getAll()"
+    "in a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with getAll()"
   ],
   "words": [
     "one or two words for a value, of the same kind: \"Low, Mid, High\", and not \"Low, Loud, On\"",
@@ -47,16 +47,16 @@
     "one of many is heard as radio buttons with the name of the group and \"2 of 3\"",
     "for one of many the keyboard stops one time at the group, and a move to an item chooses it too: do not start slow or loud work with it",
     "with data-many each item is a stop and is heard as pressed or not",
-    "a nav cannot be the part: its own role stays, and nobody hears a group of radio buttons. Take a div"
+    "a nav cannot be the component: its own role stays, and nobody hears a group of radio buttons. Take a div"
   ],
   "limits": [
     "it sends nothing with a form when it has no textarea with a name",
     "it knows no `required` and shows no error: begin with one that is chosen, or take `radio`",
     "before the script runs, or with none, a form sends the values of the start, and those of many in one entry",
     "with one of many a person cannot take the choice back to none: write an item for it, such as \"All\" or \"None\". A row of filters where a second tap lets go needs data-many",
-    "the items stand in one row or break into rows as the look says: nothing scrolls",
+    "the items stand in one row or break into rows as the theme says: nothing scrolls",
     "before the script runs the items are plain buttons with no state that one hears",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["list-to-select", "radio", "tag", "switch", "tabs", "slider", "step-grid"],

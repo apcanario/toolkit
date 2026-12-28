@@ -44,7 +44,7 @@
     "which branches are open at the start, and which one thing is chosen",
     "what the page shows for the chosen one",
     "what is in a branch that you bring later, and the words for the wait",
-    "an id on the part, when it is drawn again in your listener: else the focus is lost"
+    "an id on the component, when it is drawn again in your listener: else the focus is lost"
   ],
   "words": [
     "a noun, as the person wrote it: the name of the folder",
@@ -73,7 +73,7 @@
     "a branch that waits says so in its name"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "one thing at a time: no ticks for many, and no parent that is partly ticked",
     "nothing is moved by a drag",
     "no button, link or field in a line: what one does with the chosen thing stands beside the tree",

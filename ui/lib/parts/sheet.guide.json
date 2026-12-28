@@ -26,7 +26,7 @@
     "what opens it: any element with data-opens=\"<id>\". Your own code calls showModal()",
     "what counts when it closes. Three ways close it: the button, a tap beside it, and the way back. So save each change at once, or treat all three as the same answer",
     "autofocus on the element that comes first, when it is not the first one",
-    "display on the open dialog only: a look that gives it to a closed one shows it always"
+    "display on the open dialog only: a theme that gives it to a closed one shows it always"
   ],
   "words": [
     "the heading says the task or the thing: \"Name of the list\"",
@@ -49,7 +49,7 @@
     "in a shadow root the page behind can still scroll: write the rule of lib.css for the page yourself",
     "Chrome 126 to 133 does not know closedby: there the way back closes a sheet also when you wrote closedby=\"none\"",
     "with no script it does not open",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["toast", "disclosure", "field"],

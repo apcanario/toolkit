@@ -7,6 +7,8 @@ import re
 from dataclasses import dataclass, field
 from html import escape
 
+from words import changed
+
 
 @dataclass
 class Code:
@@ -125,8 +127,8 @@ CODE = re.compile(rf"""`([^`]+)`|((?:[a-z][\w-]*)?\[[a-z][\w-]*(?:="[^"]*")?\]|(
 
 
 def said(text: str) -> list:
-    """A line of a guide or a contract, with its code as code."""
-    out, at = [], 0
+    """A line of a guide, a contract or the changelog, with its code as code, and in the words of a reader: a component and a theme (words.py)."""
+    text, out, at = changed(text), [], 0
     for m in CODE.finditer(text):
         out += [text[at:m.start()], Code(m[1] or m[2])]
         at = m.end()

@@ -72,7 +72,7 @@
     "the words of the values are not said a second time"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "a screen reader says the ends of the whole line and not that the other thumb stops this one: HTML asks to write no other end on a native range",
     "an exact number is slow to hit: put two fields beside it where it matters",
     "two thumbs on one place look like one; the words say it",

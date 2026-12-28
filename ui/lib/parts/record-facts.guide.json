@@ -64,7 +64,7 @@
     "the order that is heard is the order that is seen"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "it has as many columns as have room: an app cannot ask for a number of them",
     "no groups in one list: take two of it, each with its title",
     "nothing folds away: with more than about twenty facts take some of them out",

@@ -9,7 +9,7 @@
   "states": {"one step": ":not([data-whole]): the step that has data-on", "whole": "[data-whole]", "at the end": "[data-end]: the last step, the whole, or a link that went to the element end", "list open": "menu[open]", "on": "whole[aria-pressed=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active"},
   "events": {"partchange": "{at, count, by} for a move, by \"link\" or \"scroll\"; {whole, at} for all steps. Before the change. The button and the contents in it send their own, so look at e.target"},
   "keys": {"none of its own": "the links, the button and the details are native"},
-  "calls": {"reveal(element)": "shows the step that an element is in, opens each details round it and scrolls to it: for an address with a part in it. It works outside a reader too"},
+  "calls": {"reveal(element)": "shows the step that an element is in, opens each details round it and scrolls to it: for an address with a place in it. It works outside a reader too"},
   "layout": "reader.css, one for all looks: as soon as the reader has data-count, only the step with data-on is shown, and the end at the end. Before the script runs it has none, and all of the text is there; on paper all is there and the bar is not; the bar stays at the head of the page (another place: `top` of a class); progress is as wide as --at; what a link goes to stops under the bar: --reader-bar, 72 px without it",
   "sets": ["data-at", "data-count, how many steps there are", "data-on on the steps", "data-end", "--at on progress", "aria-pressed on whole", "the text of number and title", "data-at and data-follow on the contents"],
   "controlled": "the app writes data-at, data-count, data-on and data-end; the library sends partchange",

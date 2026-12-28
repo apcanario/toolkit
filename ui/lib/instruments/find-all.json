@@ -12,7 +12,7 @@
   "gestures": { "tap": "on a row: it opens. On an example, or on a word that alone finds something: it goes into the field" },
   "keys": { "ArrowDown": "from the field to the first row (when an answer is on its way, after it), from row to row, and to the button for more", "ArrowUp": "back, and from the first row to the field", "Home, End": "the first row; the button for more, or the last row when there is none", "Enter": "in the field: looks at once; on a row: opens it (native)", "Escape": "empties the field; in an empty field it closes" },
   "sets": ["role=\"search\" on the part", "a name, autocomplete and enterkeyhint on the field", "all that is in filters, say, groups and count", "aria-current on a row", "--place-room on the part"],
-  "controlled": "no. preventDefault() on look keeps the list, and seek() shows other words",
+  "controlled": "no. preventDefault() on \"look\" keeps the list, and seek() shows other words",
   "front_draws": ["the field", "the head of a group with its count, and the mark that turns", "a row: free, under a finger, opened last", "the fold of the filters, a choice that is on as another form", "the line for nothing, the examples, the progress", "the button for more", "that it is looked for, on list, and that something did not load", "a focus mark with 3:1", "words with 4.5:1"],
   "library_never": ["looks by itself, or sends anything", "marks a word in a text that the app did not give", "shows what is in a thing: a row says where it is", "has more than 100 rows in the page"]
 }

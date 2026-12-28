@@ -12,10 +12,10 @@
     {"say": "the lines are numbers of the past that a person reads", "instead": "none", "why": "a chart has axes with words, and the library does not have it yet"}
   ],
   "app_gives": [
-    "the clock and the frame: call draw(part) in it, for the part never draws by itself",
+    "the clock and the frame: call draw(part) in it, for the component never draws by itself",
     "the value of each line at any time, as a function",
-    "a name for the part, for a stage and for a line, and the word for none",
-    "what can be done with the stage that is picked: the part changes nothing",
+    "a name for the component, for a stage and for a line, and the word for none",
+    "what can be done with the stage that is picked: the component changes nothing",
     "data-swipe=\"page\" where the page scrolls under it: a swipe then scrolls, and a tap counts when the finger goes up. An app that is one screen, and where the moment of the tap counts, leaves it out"
   ],
   "words": [
@@ -28,7 +28,7 @@
   ],
   "access": [
     "what a tap picks is in two native ranges, so the keyboard and a screen reader pick the same things",
-    "the ranges are not to be seen: the look must draw what is picked, and the focus on the part",
+    "the ranges are not to be seen: the theme must draw what is picked, and the focus on the component",
     "the way of a line is for the eye alone. An app that needs it for all must say the values in words beside it",
     "not tested: a person with a screen reader on a phone"
   ],

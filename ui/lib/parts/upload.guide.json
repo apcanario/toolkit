@@ -70,7 +70,7 @@
     "after a file is taken away the focus is on the next one"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "it sends nothing itself",
     "as many files as there are rows. A file that did not get in needs a row too; where none is free one line under the place says why. For one file write two rows",
     "a folder is not opened: it is refused",

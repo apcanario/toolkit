@@ -29,7 +29,7 @@ import { mount } from './lib/core.js';
 // on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelector('[data-part="tiles"]').addEventListener('partchange', e => {
-  if (e.target !== e.currentTarget) return; // a part in a panel tells its own change
+  if (e.target !== e.currentTarget) return; // a component in a panel tells its own change
   const { open, item } = e.detail;
   if (open) queueMicrotask(() => document.getElementById(item.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
 });

@@ -14,7 +14,7 @@
     { "say": "the words beside it explain something", "instead": "field", "why": "a sentence is a hint and stands under the input" }
   ],
   "app_gives": [
-    "the part `field` round it, with its label, its hint and its error",
+    "the component `field` round it, with its label, its hint and its error",
     "the unit in the label or in the hint too, in words: \"Weight in kilograms\"",
     "aria-hidden on the unit, so that it is not heard with no place",
     "for a number with a unit: type=\"text\" with inputmode=\"decimal\", a pattern and the words of the error. The value goes out with no unit",
@@ -38,7 +38,7 @@
     "a password that can be seen and pasted helps a person who types with difficulty"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "no counter of letters and no button that empties the field: a counter has a fault and words of its own, and `search` has the button",
     "it puts no commas between thousands and rounds nothing",
     "before the script runs the button does nothing",

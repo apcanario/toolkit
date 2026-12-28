@@ -13,7 +13,7 @@
     { "say": "a person writes words that nobody knows yet", "instead": "edit-list", "why": "words that are no answer are an error here" }
   ],
   "app_gives": [
-    "the part `multiselect` round it, with its label, its list, its values and its error, and the scripts of `multiselect`, `tag` and `tag-field`",
+    "the component `multiselect` round it, with its label, its list, its values and its error, and the scripts of `multiselect`, `tag` and `tag-field`",
     "a tag in the markup for each answer, with the same value, the same words and in the same order as in the list, and with hidden when it is not picked",
     "with a server: the tag of an answer, before it is picked. A picked answer with no tag is sent, and nobody sees it",
     "a name for the set of tags, and the name \"Remove\" for each cross",
@@ -37,7 +37,7 @@
     "a tag that cannot go says that its button is off"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "the tags stand in the order of the list, not in that of the picking: by key the last one that one sees goes first",
     "a field with many tags gets higher, and what is under it goes down, the open list too. There is no \"+3\" for the rest",
     "up to about 100 answers have their tags in the markup; for more the app adds them",

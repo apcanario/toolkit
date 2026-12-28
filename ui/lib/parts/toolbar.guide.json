@@ -37,7 +37,7 @@
     "when the row gets narrower under a person, the focus stays in it"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "one row, from side to side: no row that stands upright",
     "no field and no set of radios in it: the arrows are of the row",
     "the last tools go first; the app says what is important by the order alone",

@@ -2,11 +2,11 @@
   "part": "tiles",
   "is": "A few things side by side; one tap opens the whole of one in the same page, under all of them.",
   "use_when": [
-    {"say": "a small shop shows all its products in one look, and a person reads one at a time and does not leave the page", "seen": "shomen-sports index.html: #produtos, four tiles and one .sheet under them with four products, at 0722cd5"},
+    {"say": "a small shop shows all its products at a glance, and a person reads one at a time and does not leave the page", "seen": "shomen-sports index.html: #produtos, four tiles and one .sheet under them with four products, at 0722cd5"},
     {"say": "a button shows and hides a section that does not stand next to it", "seen": "WAI-ARIA pattern disclosure"}
   ],
   "not_when": [
-    {"say": "the panel comes right under its own button", "instead": "disclosure", "why": "the browser has that part, and it works with no script"},
+    {"say": "the panel comes right under its own button", "instead": "disclosure", "why": "the browser has that component, and it works with no script"},
     {"say": "one panel must always show", "instead": "tabs", "why": "here a second tap closes it, and then nothing is open"},
     {"say": "it sets a value", "instead": "choice", "why": "an open panel is no value, and a value that a second tap takes away surprises"},
     {"say": "a person must finish something before the page goes on", "instead": "sheet", "why": "the page stays in reach here, and the focus is not held"},

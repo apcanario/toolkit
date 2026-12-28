@@ -7,8 +7,8 @@
   ],
   "not_when": [
     { "say": "it can turn at once", "instead": "switch", "why": "a wait with no reason looks like a fault" },
-    { "say": "it is one of some named values, and it can count at once", "instead": "choice", "why": "this part knows on and off only" },
-    { "say": "it is one of some named values, and it waits for the bar", "instead": "none", "why": "no part has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar" },
+    { "say": "it is one of some named values, and it can count at once", "instead": "choice", "why": "this component knows on and off only" },
+    { "say": "it is one of some named values, and it waits for the bar", "instead": "none", "why": "no component has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar" },
     { "say": "it waits for a person who taps Save", "instead": "checkbox", "why": "nobody knows when that is: a bar comes by itself, and soon" },
     { "say": "it waits for a server", "instead": "button", "why": "a button has aria-busy for work that takes a time that nobody knows" },
     { "say": "an instrument sounds on some steps of the bar only", "instead": "step-grid", "why": "a switch is for the whole instrument" }
@@ -19,7 +19,7 @@
     "the clock stands still: then call bar(part) after the event, in a microtask, or the switch waits for ever",
     "the three words, data-words=\"Off|On|Next bar\", and a name for each switch",
     "a place with a height: 56 px and more for each switch",
-    "an end: stop the clock and the sound when the part leaves the page",
+    "an end: stop the clock and the sound when the component leaves the page",
     "a sign of the clock near it, a light or a count, so that a person sees how long it takes"
   ],
   "words": [
@@ -42,7 +42,7 @@
     "it does not say how long it waits",
     "with many that turn at the same bar a screen reader says each of them",
     "the setInterval of the example is not a clock for music: engines/clock looks ahead",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["switch", "step-grid", "choice"],

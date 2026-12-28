@@ -962,7 +962,7 @@ function mount(root = document) {
   const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
-    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
@@ -1347,7 +1347,7 @@ function sync(el) {
   set(el, 'data-is', isThere(named(el, 'picture')) ? 'picture' : 'letters');
 }
 const came = e => { const el = e.target.dataset?.el === 'picture' && partOf(e, PART); if (el && !isControlled(el)) sync(el); };
-define(PART, { sync, on: { load: came } });
+define(PART, { sync, on: { load: came, error: came } });
 return { lettersOf };
 })();
 const $cut_words = (() => {

@@ -40,7 +40,7 @@
     "one region for a page",
     "six seconds are short for some people: data-time=\"0\" lets it stay, and it needs its close button then",
     "with no script it does not come",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["alert", "sheet", "field"],

@@ -36,8 +36,8 @@
     "with none left the name of the set is heard"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
-    "it cannot be picked: for that take the part choice with many",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "it cannot be picked: for that take the component choice with many",
     "long words go on in the next line: nothing is cut, and there is no \"+3\" for the rest",
     "no way back of its own",
     "no person has tested it with a screen reader"

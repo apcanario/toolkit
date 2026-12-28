@@ -79,5 +79,9 @@
 }
 
 /* ---- in the documentation: its head stays and leads away, and the page is as high as the screen. The list of parts and the foot are on the other pages */
-.making:has(> .top) { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .making > :is(footer, .thumb), .making .side { display: none; } .making > .page { display: block; max-width: none; min-height: 0; margin: 0; }
-@media (max-width: 999px) { .making > .top .home { padding: 6px 0 0; font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; } .making > .top + .page #k-head { min-height: 44px; } }
+.making:has(> .top) { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .making > footer { display: none; } .making > .page { display: block; max-width: none; min-height: 0; margin: 0; }
+@media (min-width: 1280px) {
+  .making .top .opener { display: none; } .making > .page { display: grid; grid-template-columns: 264px minmax(0, 1fr); } .making > .page .maker { grid-template-columns: 360px minmax(0, 1fr); }
+  .making .side, .making .side[popover]:not(:popover-open) { display: block !important; position: static; width: auto; height: 100%; max-height: none; margin: 0; padding: 12px 8px 40px var(--side); overflow-y: auto; border-right: 1px solid var(--edge); }
+}
+@media (max-width: 999px) { .making > .top + .page #k-head { min-height: 44px; } }

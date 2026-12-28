@@ -141,18 +141,18 @@ ${FOLLOW}
 </html>
 `;
 
-const nameOf = kit => kit.look === 'starter' ? 'the starter' : `the look ${kit.look}`;
+const nameOf = kit => kit.look === 'starter' ? 'the starter' : `the theme ${kit.look}`;
 const facesOf = (data, kit, look) => [...Object.keys(look.files).filter(f => f.endsWith('.txt') && kit.look !== 'starter').map(f => `look/${f}`), ...licenceOf(data, kit) ? [`look/fonts/${licenceOf(data, kit)[0]}`] : []];
 const licenceOf = (data, kit) => data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face]?.licence;
 const readme = (data, kit, look, parts) => `# My kit
 
-1. Open \`index.html\`: ${parts.length} parts, drawn from ${nameOf(kit)}, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
-2. A page of your own begins with \`own-page.html\`: one part, the style sheet, the modules, light and dark. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html
-3. One more part: copy its file from \`look/markup/\` whole, with the box \`data-cell\`, and import its module from \`lib/\`, or from \`lib/instruments/\`.
+1. Open \`index.html\`: ${parts.length} components, drawn from ${nameOf(kit)}, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
+2. A page of your own begins with \`own-page.html\`: one component, the style sheet, the modules, light and dark. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html
+3. One more component: copy its file from \`look/markup/\` whole, with the box \`data-cell\`, and import its module from \`lib/\`, or from \`lib/instruments/\`.
 4. The words are a demo. Change them, and keep each \`data-part\` and \`data-el\`: the script finds the elements by them.
 5. \`look/\` is yours: \`look.css\` begins with your values, and the effects are at its end.${kit.tilt ? ' `tilt.js` makes a card lean to the finger; without it all else is the same.' : ''}
 6. \`lib/\` is the library. Do not edit it. In a clone of https://github.com/${data.repo} this names each file that is not as it was: \`python3 ui/take.py --check <this folder>/lib\`
-7. A part makes no sound and stores nothing: your page listens to \`partchange\`.
+7. A component makes no sound and stores nothing: your page listens to \`partchange\`.
 8. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
 9. To change the kit, open "Make your kit" with this after the address: \`#${write(kit)}\`
 10. MIT licence, in \`lib/LICENSE\`. ${facesOf(data, kit, look).length ? `These have their own, and it stays with them: ${facesOf(data, kit, look).map(f => `\`${f}\``).join(', ')}.` : ''}${Object.values(look.forms).some(f => f.html.includes('data-credit')) ? ' Keep the attribute `data-credit` on a drawing: it names who made it.' : ''}
@@ -198,7 +198,7 @@ components:
 
 ## Overview
 
-${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} The drawing is that of the look ${kit.look}, with the values of this kit.`} All values are custom properties at the top of \`look/look.css\`.
+${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} The drawing is that of the theme ${kit.look}, with the values of this kit.`} All values are custom properties at the top of \`look/look.css\`.
 
 ## Colors
 
@@ -207,11 +207,11 @@ ${plain ? 'One drawing, that of the starter of the library, with the values abov
 - **on-surface** is \`text\`: the words.
 - **outline** is \`line\`: rules and edges.
 
-Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain ? '' : ' The look has more colours than these: they are in `look/look.css`, by their names.'}
+Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain ? '' : ' The theme has more colours than these: they are in `look/look.css`, by their names.'}
 
 ## Typography
 
-${kit.face === 'own' ? `The typeface is that of ${nameOf(kit)}.` : `${FACES[kit.face].word}.${FACES[kit.face].single && FACES[kit.face].file ? ' There is one weight: a name is larger, and what is chosen has a plate or a line.' : ''}`} ${plain ? `Three sizes: ${made.light.small}, ${made.light.normal}, ${made.light.large}.` : 'The sizes are drawn in the parts.'}${kit.size === 100 ? '' : ` All of it is ${kit.size} % of the drawing.`}
+${kit.face === 'own' ? `The typeface is that of ${nameOf(kit)}.` : `${FACES[kit.face].word}.${FACES[kit.face].single && FACES[kit.face].file ? ' There is one weight: a name is larger, and what is chosen has a plate or a line.' : ''}`} ${plain ? `Three sizes: ${made.light.small}, ${made.light.normal}, ${made.light.large}.` : 'The sizes are drawn in the components.'}${kit.size === 100 ? '' : ` All of it is ${kit.size} % of the drawing.`}
 
 ## Layout
 

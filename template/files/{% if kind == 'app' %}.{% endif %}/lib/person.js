@@ -22,4 +22,4 @@ function sync(el) {
   set(el, 'data-is', isThere(named(el, 'picture')) ? 'picture' : 'letters');
 }
 const came = e => { const el = e.target.dataset?.el === 'picture' && partOf(e, PART); if (el && !isControlled(el)) sync(el); };
-define(PART, { sync, on: { load: came } });
+define(PART, { sync, on: { load: came, error: came } });

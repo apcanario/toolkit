@@ -10,7 +10,7 @@
     { "say": "a long list of amounts, one to a line, each with its name and its value", "seen": "rdr main.js: DEF, 43 ranges on five tabs (Harmony and Bloom share one), each with a label and an output, at db0bd61" },
     { "say": "one sees or hears the change while the finger moves", "seen": "rstr src/app/App.tsx: the range in ctlRow(), which draws the poster again at each step, at 652497f" },
     { "say": "a person drags over a long range and should feel how far the value went, without a look at it (ticks)", "seen": "esc engine/main.js: bind(), at 070c8f4" },
-    { "say": "the look shows that a finger is on the slider (ticks)", "seen": "esc front/parts.css: .slider.held, at 070c8f4" }
+    { "say": "the theme shows that a finger is on the slider (ticks)", "seen": "esc front/parts.css: .slider.held, at 070c8f4" }
   ],
   "not_when": [
     { "say": "some of them stand side by side and are turned while it sounds", "instead": "dial", "why": "a dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps" },
@@ -51,7 +51,7 @@
     "it lies flat. For one that stands up take dial:fader",
     "a finger that comes down on the track sets a value at once, also when it wanted to scroll the page",
     "data-text knows no plural and no number format: in such a language the app writes the output",
-    "the keys and the fill turn from right to left with the native range; the drawing of the looks is not tested so",
+    "the keys and the fill turn from right to left with the native range; the drawing of the themes is not tested so",
     "ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves",
     "no person has tested it with a screen reader"
   ],

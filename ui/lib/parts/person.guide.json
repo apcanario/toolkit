@@ -49,7 +49,7 @@
       "name": "six on one order",
       "good": true,
       "markup": "person.order.html",
-      "why": "three faces have room, and the button opens all six with their names. Those with no picture have letters. With the part popover the list hangs at the button; here the browser puts it in the middle"
+      "why": "three faces have room, and the button opens all six with their names. Those with no picture have letters. With the component popover the list hangs at the button; here the browser puts it in the middle"
     },
     {
       "name": "letters alone",
@@ -64,7 +64,7 @@
     "the button for the rest says what it opens"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "two people can have the same letters: only the name says who it is",
     "before the script runs the letters are what the server wrote",
     "in a script that joins its letters, and in a firm with a word in brackets at the end, write data-letters yourself",

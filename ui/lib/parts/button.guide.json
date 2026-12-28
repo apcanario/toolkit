@@ -13,9 +13,9 @@
     { "say": "one of some buttons stays chosen", "instead": "choice", "why": "a person must hear how many there are and which one it is" },
     { "say": "a tap changes the panel under it", "instead": "tabs", "why": "the panel then has the name of its tab, and the keyboard stops one time at the row" },
     { "say": "it turns a thing on or off, and that waits for the next bar of the music", "instead": "queued-switch", "why": "a button has no picture for \"it waits\"" },
-    { "say": "one thing has a second, rarer action, and there is no room for another button", "instead": "long-press", "why": "a button does one thing at a tap; that part adds what a hold does" },
-    { "say": "the words of the button come from a person, and its place is fixed", "instead": "fit", "why": "a long name is cut in a button; that part makes the words smaller until they are in it" },
-    { "say": "it copies a text that stands beside it", "instead": "copy", "why": "that part says that it is done, and selects the text when the browser refuses" },
+    { "say": "one thing has a second, rarer action, and there is no room for another button", "instead": "long-press", "why": "a button does one thing at a tap; that component adds what a hold does" },
+    { "say": "the words of the button come from a person, and its place is fixed", "instead": "fit", "why": "a long name is cut in a button; that component makes the words smaller until they are in it" },
+    { "say": "it copies a text that stands beside it", "instead": "copy", "why": "that component says that it is done, and selects the text when the browser refuses" },
     { "say": "there are three or more tools for one thing, side by side", "instead": "toolbar", "why": "the keyboard passes them in one step, and what has no room goes into a menu" },
     { "say": "one button stands for five actions", "instead": "menu", "why": "each action has its word there, and the row stays short" }
   ],
@@ -40,9 +40,9 @@
     "a button that is off is passed over. When a person must hear why it is off, write aria-disabled=\"true\" with the reason beside it, and let your own click listener do nothing: the browser still sends the click"
   ],
   "limits": [
-    "main, quiet and round are classes of a look, so a button changes its weight with the look: the library has no word for it",
+    "main, quiet and round are classes of a theme, so a button changes its weight with the theme: the library has no word for it",
     "with no script a button that stays on does not turn",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["switch", "choice", "sheet", "split-button"],

@@ -64,7 +64,7 @@
     "a link in what is cut is shown when the focus comes to it"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "before the script runs the words are cut, and the button does nothing",
     "each text is measured when its place changes: for some hundred rows take a table",
     "a name that is cut in the middle can have a space at the cut when one copies it",

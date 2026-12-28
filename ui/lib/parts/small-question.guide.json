@@ -70,7 +70,7 @@
     "that it is being done, and that it was not, is said aloud"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "a click beside it is a no: a person who slips has to ask again",
     "when a person closes it while the work goes on, a bad end is not said here",
     "with no script it opens and closes, the focus stays at the button, and the buttons do nothing",

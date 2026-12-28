@@ -7,7 +7,7 @@
     { "say": "an app on a desktop, where people know the right click from other programs", "seen": "WAI-ARIA pattern menubar" }
   ],
   "not_when": [
-    { "say": "no button in the thing opens the same menu", "instead": "menu", "why": "nobody sees that a right click does something. Write the button first; then this part comes round it" },
+    { "say": "no button in the thing opens the same menu", "instead": "menu", "why": "nobody sees that a right click does something. Write the button first; then this component comes round it" },
     { "say": "a hold does one single thing, and opens no menu", "instead": "long-press", "why": "it says that a thing was held, and the app does the rest" },
     { "say": "a person marks many things first, and then acts on all of them", "instead": "toolbar", "why": "the menu here is of one thing alone" },
     { "say": "there is one action", "instead": "button", "why": "a menu with one item is a tap too many" },
@@ -16,7 +16,7 @@
   "app_gives": [
     "a menu, and in each thing a button that opens it, always in sight",
     "a value on each button, and a name that says which thing: \"Actions for Rent for March\"",
-    "one listener for partchange on the part: detail.thing and detail.value. It hears the button, the mouse, the key and the finger",
+    "one listener for partchange on the component: detail.thing and detail.value. It hears the button, the mouse, the key and the finger",
     "for an item that is not for each thing: aria-disabled on it, written when the event with open: true comes",
     "to get the most out of it: put it round a work table and write data-el=\"thing\" on each row, and nothing else changes"
   ],
@@ -36,7 +36,7 @@
     "the menu of the browser is never lost: one more key held with the right button brings it"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "one thing at a time: it does not know which others are marked",
     "a Mac has no key for it: there the button is the way by keyboard",
     "it does not open on an empty place between the things",

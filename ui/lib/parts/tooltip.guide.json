@@ -31,7 +31,7 @@
     "one key takes them away, and the focus stays where it is"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "a finger sees none",
     "a control that is off with the native disabled takes no focus and tells no mouse: write aria-disabled when its words count",
     "no person has tested it with a screen reader"

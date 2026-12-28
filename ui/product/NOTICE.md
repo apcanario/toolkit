@@ -4,9 +4,9 @@ The library is under the [MIT licence](LICENSE), Copyright (c) 2026 Pedro Canár
 
 ## Typefaces
 
-Each file is in the folder `fonts/` of its look, with its licence beside it. When you take a look, `take.py` brings both. Keep the licence with the file. The same files are in `docs/looks/`, for the documentation.
+Each file is in the folder `fonts/` of its theme, with its licence beside it. When you take a theme, `take.py` brings both. Keep the licence with the file. The same files are in `docs/looks/`, for the documentation.
 
-| Look | Typeface | By | Licence |
+| Theme | Typeface | By | Licence |
 |---|---|---|---|
 | fantasy | EB Garamond | The EB Garamond Project Authors | SIL Open Font License 1.1, `OFL-EBGaramond.txt` |
 | minimal | Inter Tight | The Inter Project Authors | SIL Open Font License 1.1, `OFL-InterTight.txt` |
@@ -25,7 +25,7 @@ Each file is in the folder `fonts/` of its look, with its licence beside it. Whe
 | rstr | DM Sans, DM Mono; and as outlines in `letters.js`: Archivo Black, Anton, Unbounded, Inter Tight, Instrument Serif, DM Mono | the Project Authors of each | the same, `OFL-DMSans.txt`, `OFL-DMMono.txt`, `OFL-ArchivoBlack.txt`, `OFL-Anton.txt`, `OFL-Unbounded.txt`, `OFL-InterTight.txt`, `OFL-InstrumentSerif.txt` |
 | wado | DM Sans, Space Mono, Noto Serif JP (24 signs) | The DM Sans, The Space Mono Project Authors; Adobe | the same, `OFL-DMSans.txt`, `OFL-SpaceMono.txt`, `OFL-NotoSerifJP.txt` |
 
-The files of the open typefaces hold the letters that a look needs, mostly the Latin ones.
+The files of the open typefaces hold the letters that a theme needs, mostly the Latin ones.
 
 ## Code and data
 
@@ -34,17 +34,17 @@ The files of the open typefaces hold the letters that a look needs, mostly the L
 
 ## Pictures
 
-There are no photos. The pictures in the looks are drawn for the library or for the apps, with two exceptions:
+There are no photos. The pictures in the themes are drawn for the library or for the apps, with two exceptions:
 
-| Look | What | By | Licence |
+| Theme | What | By | Licence |
 |---|---|---|---|
 | academy | twelve objects in contour lines | Lorc and Delapouite, [game-icons.net](https://game-icons.net); changed: each icon is drawn as contour lines | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), `LICENSE-outlines.txt` |
 | grv | the icons on keys and tabs | Material Symbols, Google | Apache License 2.0, `LICENSE-icons.txt` |
 
 **If you take `academy`, the credit must stay.** Each drawing carries it in the attribute `data-credit`. Keep that attribute, or write the credit in another place of your page.
 
-The names of the looks are those of apps. `wado` is the look of the handbook of one person. It does not speak for a style of karate or for a club.
+The names of the themes are those of apps. `wado` is the theme of the handbook of one person. It does not speak for a style of karate or for a club.
 
 ## Not in here
 
-The check of a look uses [Playwright](https://github.com/microsoft/playwright) (Apache License 2.0). `npm ci` brings it. It is not a part of this folder, and your page does not need it.
+The check of a theme uses [Playwright](https://github.com/microsoft/playwright) (Apache License 2.0). `npm ci` brings it. It is not a part of this folder, and your page does not need it.
