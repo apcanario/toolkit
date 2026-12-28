@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
 import { drawnAfter } from './drawn';
 
-const row = (value: string, level: number, more = '', last = '9') => `<tr data-el="row" data-value="${value}" id="r-${value}" aria-level="${level}" ${more}><th scope="row" data-el="name" id="${value}-0"><span data-el="turn"></span>${value} <span data-el="waits" hidden>On its way</span><span data-el="fault" hidden>It did not come</span></th><td data-number id="${value}-1">1</td><td data-number id="${value}-2">${last}</td></tr>`;
+const row = (value: string, level: number, more = '', last = '9') => `<tr data-el="row" data-value="${value}" id="r-${value}" aria-level="${level}" ${more}><th scope="row" data-el="name" id="${value}-0">${value} <span data-el="waits" hidden>On its way</span><span data-el="fault" hidden>It did not come</span></th><td data-number id="${value}-1">1</td><td data-number id="${value}-2">${last}</td></tr>`;
 const ROWS = row('kitchen', 1, 'aria-expanded="true"') + row('flour', 2) + row('rye', 3) + row('spelt', 3) + row('butter', 2, '', '<button type="button" id="see">See</button>') + row('vans', 1, 'aria-expanded="false"') + row('rent', 1);
 const table = (rows = ROWS, more = '') => `<button type="button" id="before">Before</button><div data-part="table-in-levels" data-el="table-in-levels" id="part" ${more}><div data-el="box"><table data-el="grid"><caption>Costs</caption><thead><tr><th scope="col">For what</th><th scope="col">Planned</th><th scope="col">Spent</th></tr></thead><tbody>${rows}</tbody></table></div><p data-el="said" role="status" data-done="The rows are there"></p></div><button type="button" id="after">After</button>`;
 const CSS = 'th, td { height: 44px; box-sizing: border-box; padding-block: 0; background: #fff }';
@@ -47,7 +47,7 @@ test('Enter and Space open a row, a held key does it one time, and they leave a 
   await keys(page, ['Tab', 'kitchen'], ['ArrowDown', 'flour'], ['Enter', 'flour']); expect(await seen(page)).toContain('rye'); await keys(page, ['Space', 'flour']); expect(await seen(page)).toBe(START);
   await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect(await seen(page), 'held').toContain('rye'); await told(page);
   await keys(page, ['End', 'rent'], ['Enter', 'rent'], ['ArrowUp', 'vans'], ['ArrowUp', 'butter'], ['Tab', 'see'], ['Enter', 'see']); expect(await page.evaluate(() => (window as any).clicks)).toBe(1); expect(await told(page)).toEqual([]);
-  await open(page, table(ROWS.replace('</span>kitchen', '</span><button type="button" id="go">Go</button> kitchen')), { css: CSS }); await page.locator('#go').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Space'); expect(await told(page), 'a button in a row that opens').toEqual([]); expect(await seen(page)).toBe(START);
+  await open(page, table(ROWS.replace('id="kitchen-0">kitchen', 'id="kitchen-0"><button type="button" id="go">Go</button> kitchen')), { css: CSS }); await page.locator('#go').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Space'); expect(await told(page), 'a button in a row that opens').toEqual([]); expect(await seen(page)).toBe(START);
 });
 test('a press on the name opens a row, on another cell it gives the focus alone', async ({ page }) => {
   await open(page, table(), { css: CSS }); await page.locator('#flour-0').click(); expect([await seen(page), await at(page)]).toEqual(['kitchen flour rye spelt butter vans rent', 'flour']);
@@ -57,6 +57,8 @@ test('a press on the name opens a row, on another cell it gives the focus alone'
 test('a row that closes round the focus has it, also from a cell and when the app closes it', async ({ page }) => {
   await open(page, table(), { css: CSS }); await page.locator('#butter-1').click(); await page.keyboard.press('ArrowRight'); expect(await at(page)).toBe('butter-0');
   await page.evaluate(() => (window as any).one('#r-kitchen').setAttribute('aria-expanded', 'false')); await drawnAfter(page, 20); expect([await at(page), await stops(page)]).toEqual(['kitchen', 'kitchen']);
+  // from the row itself, and not from a cell
+  await page.evaluate(() => (window as any).one('#r-kitchen').setAttribute('aria-expanded', 'true')); await drawnAfter(page, 20); await keys(page, ['ArrowDown', 'flour']); await page.evaluate(() => (window as any).one('#r-kitchen').setAttribute('aria-expanded', 'false')); await drawnAfter(page, 20); expect([await at(page), await stops(page)]).toEqual(['kitchen', 'kitchen']);
 });
 test('a row that goes gives the stop to the one in its place', async ({ page }) => {
   await open(page, table(), { css: CSS }); await page.locator('#vans-1').click(); await page.locator('#after').focus(); expect(await stops(page)).toBe('vans');
@@ -77,6 +79,23 @@ for (const [how, end] of [['fails', 'Promise.reject(new Error("no"))'], ['gives 
   await open(page, table(), { css: CSS, app: `window.asked = 0; root.addEventListener('partchange', e => { if (e.detail.value === 'vans' && e.detail.open && ++window.asked) e.detail.until = window.asked === 1 ? ${end} : new Promise(() => {}); });` });
   await page.locator('#vans-0').click(); await expect(page.locator('#r-vans [data-el="fault"]')).toBeVisible(); await expect(page.locator('#r-vans')).toHaveAttribute('aria-expanded', 'false'); expect(await page.locator('[data-el="said"]').textContent()).toBe('It did not come');
   await page.locator('#vans-0').click(); await expect(page.locator('#r-vans [data-el="fault"]')).toBeHidden(); await expect(page.locator('#r-vans [data-el="waits"]')).toBeVisible(); expect(await page.evaluate(() => (window as any).asked)).toBe(2);
+});
+const LATE = `window.asked = []; root.addEventListener('partchange', e => { const { value, open, late } = e.detail; if (value !== 'vans' || !open) return; window.asked.push(!!late); if (!late) e.detail.until = new Promise(done => { window.come = done; }); });`;
+test('closed and opened again while its rows are on their way: the app hears that it asked already, and a closed row says no good end', async ({ page }) => {
+  await open(page, table(), { css: CSS, app: LATE }); for (let i = 0; i < 3; i++) await page.locator('#vans-0').click(); expect(await page.evaluate(() => (window as any).asked)).toEqual([false, true]);
+  await page.locator('#vans-0').click(); await page.evaluate(() => (window as any).come()); await expect(page.locator('#r-vans')).not.toHaveAttribute('aria-busy'); expect(await page.locator('[data-el="said"]').textContent()).toBe('On its way');
+});
+test('the app draws the part again and gives a promise: the new row is on its way, and says that nothing came', async ({ page }) => {
+  await open(page, table(), { css: CSS, app: `const html = root.getElementById('part').outerHTML; root.addEventListener('partchange', e => { e.detail.until = new Promise((_, no) => { window.fail = no; }); e.target.outerHTML = html.replace('id="r-vans" aria-level="1" aria-expanded="false"', 'id="r-vans" aria-level="1" aria-expanded="true"'); }, { once: true });` });
+  await page.locator('#vans-0').click(); await expect(page.locator('#r-vans')).toHaveAttribute('aria-busy', 'true'); await page.evaluate(() => (window as any).fail()); await expect(page.locator('#r-vans [data-el="fault"]')).toBeVisible();
+});
+test('a branch that goes on in the next tbody is one branch', async ({ page }) => {
+  await open(page, table(ROWS.replace('<tr data-el="row" data-value="flour"', '</tbody><tbody><tr data-el="row" data-value="flour"')), { css: CSS }); await page.locator('#flour-1').click(); await keys(page, ['ArrowLeft', 'kitchen'], ['ArrowDown', 'flour']);
+  await page.evaluate(() => (window as any).one('#r-kitchen').setAttribute('aria-expanded', 'false')); await drawnAfter(page, 20); expect([await at(page), await stops(page)]).toEqual(['kitchen', 'kitchen']);
+});
+test('a field in the first cell does its own work, and the row stays as it is', async ({ page }) => {
+  await open(page, table(ROWS.replace('data-el="name" id="kitchen-0">kitchen', 'data-el="name" id="kitchen-0"><label><input type="checkbox" id="tick"> kitchen</label>')), { css: CSS });
+  await page.locator('#tick').click(); await expect(page.locator('#tick')).toBeChecked(); expect(await told(page)).toEqual([]); expect(await seen(page)).toBe(START);
 });
 test('the app says no, and nothing opens; with data-controlled the library writes nothing', async ({ page }) => {
   await open(page, table(), { css: CSS }); await page.evaluate(() => { (window as any).no = () => true; }); await page.locator('#flour-0').click(); expect(await seen(page)).toBe(START);

@@ -28,7 +28,7 @@ LATE = ' <span data-el="waits" hidden>On its way</span><span data-el="fault" hid
 
 def row(value: str, level: int, name: str, plan: int, spent: int) -> str:
     parent = value in ("kitchen", "flour", "vans", "people")
-    return f'<tr data-el="row" data-value="{value}" aria-level="{level}"{" aria-expanded=" + chr(34) + "false" + chr(34) if parent else ""}><th scope="row" data-el="name"><span data-el="turn"></span>{name}{LATE if value == "vans" else ""}</th>{cells(plan, spent)}</tr>'
+    return f'<tr data-el="row" data-value="{value}" aria-level="{level}"{" aria-expanded=" + chr(34) + "false" + chr(34) if parent else ""}><th scope="row" data-el="name">{name}{LATE if value == "vans" else ""}</th>{cells(plan, spent)}</tr>'
 
 
 TABLE = re.sub(r"<tbody>.*</tbody>", lambda _: "<tbody>" + "".join(row(*c) for c in COSTS) + "</tbody>", bare("table-in-levels"), flags=re.S).replace('data-el="table-in-levels"', 'data-el="table-in-levels" id="costs"')
@@ -83,14 +83,14 @@ look(asked.get('look') ?? 'rcl'); root.addEventListener('click', e => {{ const t
 // the rows of the vans come when somebody asks for them
 const later = {{ fault: () => Promise.reject(new Error('no')), wait: () => new Promise(() => {{}}) }}[asked.get('late')] ?? (() => new Promise(done => setTimeout(done, 900)));
 costs.addEventListener('partchange', e => {{
-  const {{ value, open, item }} = e.detail;
-  if (value !== 'vans' || !open || item.dataset.here) return;
+  const {{ value, open, item, late }} = e.detail;
+  if (value !== 'vans' || !open || late || item.dataset.here) return;
   e.detail.until = later().then(() => {{
     item.dataset.here = '';
     for (const [name, ...numbers] of [['Repairs', '1,400', '1,480', '−80'], ['Fuel', '2,600', '2,900', '−300']]) {{
       const row = item.cloneNode(true);
       for (const at of ['aria-expanded', 'aria-busy', 'data-here', 'hidden']) row.removeAttribute(at);
-      row.dataset.value = name; row.setAttribute('aria-level', '2'); row.cells[0].replaceChildren(row.cells[0].firstElementChild, name); numbers.forEach((n, i) => {{ row.cells[i + 1].textContent = n; }});
+      row.dataset.value = name; row.setAttribute('aria-level', '2'); row.cells[0].replaceChildren(name); numbers.forEach((n, i) => {{ row.cells[i + 1].textContent = n; }});
       item.after(row);
     }}
   }});

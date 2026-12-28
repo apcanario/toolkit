@@ -17,7 +17,7 @@ function said(control) {
   if (control.type === 'date' && control.value) return new Date(`${control.value}T00:00Z`).toLocaleDateString(control.closest('[lang]')?.lang || document.documentElement.lang || undefined, { dateStyle: 'long', timeZone: 'UTC' });
   return control.value.trim();
 }
-const isDone = rule => !!named(rule, 'test') && (!asks(rule) || named(rule, 'value').value.trim() !== '' && named(rule, 'value').validity.valid);
+const isDone = rule => !!named(rule, 'test')?.value && (!asks(rule) || named(rule, 'value').value.trim() !== '' && named(rule, 'value').validity.valid);
 const phrase = rule => [wordsOf(chosenOf(named(rule, 'what'))), wordsOf(chosenOf(named(rule, 'test'))), asks(rule) ? said(named(rule, 'value')) : ''].filter(Boolean).join(' ');
 const dataOf = rule => ({ what: named(rule, 'what').value, test: named(rule, 'test').value, ...asks(rule) && { value: named(rule, 'value').value.trim() } });
 /** The rules that are ready, in their groups: a rule with no value yet does not count. without: one that goes. */
@@ -34,6 +34,9 @@ export const read = el => ready(el).map(rules => rules.map(dataOf));
 export const say = el => sentence(el, ready(el));
 
 const told = new WeakMap(), timers = new WeakMap(); // part -> the rules that the app has; the time after a letter
+const kinds = new WeakMap(); // the place of test and value -> what they are about
+/** What the test and the value of a rule are about: in the markup of the app that is the option that is chosen there. */
+const kindIn = rule => kinds.get(named(rule, 'rest')) ?? ([...named(rule, 'what').options].find(one => one.defaultSelected) ?? named(rule, 'what').options[0])?.value;
 /** The words round the rules, and the sentence. */
 function draw(el, root) {
   const groups = groupsOf(el), line = named(el, 'sentence'), words = say(el);
@@ -42,7 +45,8 @@ function draw(el, root) {
     const rules = rulesIn(group);
     rules.forEach((rule, n) => {
       hideIt(named(rule, 'where'), n > 0); hideIt(named(rule, 'and'), n === 0);
-      if (!named(rule, 'test')) kindOf(el, rule);
+      // a reset, and code of the app, change what it is about with no word
+      if (!named(rule, 'test') || kindIn(rule) !== named(rule, 'what').value) kindOf(el, rule);
       const value = named(rule, 'value');
       if (value) hideIt(value, !asks(rule));
       set(rule, 'role', 'group'); set(rule, 'aria-label', phrase(rule));
@@ -59,7 +63,9 @@ function draw(el, root) {
 /** The test and the value that go with what the rule is about, from their template. */
 function kindOf(el, rule) {
   const kind = all(el, 'template[data-el="kind"]').find(one => one.dataset.value === named(rule, 'what').value);
-  if (kind) named(rule, 'rest').replaceChildren(kind.content.cloneNode(true));
+  if (!kind) return;
+  named(rule, 'rest').replaceChildren(kind.content.cloneNode(true));
+  kinds.set(named(rule, 'rest'), kind.dataset.value);
 }
 const fresh = (el, name) => { const group = named(named(el, 'new').content, 'group'); return (name === 'group' ? group : named(group, 'rule')).cloneNode(true); };
 
@@ -82,30 +88,36 @@ function add(el, group, root) {
 }
 function remove(el, rule, root) {
   const group = rule.closest(GROUP), rules = ready(el, rule).map(one => one.map(dataOf)), every = all(el, RULE), at = every.indexOf(rule), next = every[at + 1] ?? every[at - 1];
-  if (!send(el, { does: 'remove', group: groupsOf(el).indexOf(group), rule: rulesIn(group).indexOf(rule), rules, sentence: sentence(el, ready(el, rule)) })) return;
+  if (!send(el, { does: 'remove', group: groupsOf(el).indexOf(group), rule: rulesIn(group).indexOf(rule), rules, sentence: sentence(el, ready(el, rule)) })) { if (isControlled(el)) told.set(el, JSON.stringify(rules)); return; }
   told.set(el, JSON.stringify(rules));
   // before it goes: what had the focus in it would leave it to nobody
   if (rulesIn(group).length > 1) rule.remove(); else group.remove();
   draw(el, root);
   (next ? named(next, 'remove') : named(el, 'first'))?.focus();
 }
-/** Put these rules there: the filter of an address, or one that was saved. The app knows them, so no event. */
+/** Put these rules there: the filter of an address, or one that was saved. The app knows them, so no event. Gives back those that the lists of now do not have: they are left out. */
 export function fill(el, rules) {
-  const root = el.getRootNode();
+  const root = el.getRootNode(), lost = [];
   clearTimeout(timers.get(el));
-  named(el, 'groups').replaceChildren(...rules.filter(list => list.length).map(list => {
+  named(el, 'groups').replaceChildren(...rules.flatMap(list => {
     const group = fresh(el, 'group'), first = named(group, 'rule');
-    first.replaceWith(...list.map(data => {
-      const rule = fresh(el, 'rule');
-      named(rule, 'what').value = data.what; kindOf(el, rule);
-      named(rule, 'test').value = data.test;
-      if (data.value !== undefined && named(rule, 'value')) named(rule, 'value').value = data.value;
-      return rule;
-    }));
-    return group;
+    const good = list.flatMap(data => {
+      const rule = fresh(el, 'rule'), what = named(rule, 'what');
+      what.value = data.what;
+      if (what.value) kindOf(el, rule);
+      const test = what.value && named(rule, 'test'), value = named(rule, 'value');
+      if (test) { test.value = data.test; if (value && data.value !== undefined) value.value = data.value; }
+      if (test && isDone(rule)) return [rule];
+      lost.push(data);
+      return [];
+    });
+    if (!good.length) return [];
+    first.replaceWith(...good);
+    return [group];
   }));
   told.set(el, JSON.stringify(read(el)));
   draw(el, root);
+  return lost;
 }
 
 define(PART, {
@@ -128,8 +140,14 @@ define(PART, {
     change(e, root) {
       const el = partOf(e, PART), rule = el && e.target.closest(RULE);
       if (!rule) return;
-      if (e.target.matches('[data-el="what"]') && !isControlled(el)) kindOf(el, rule);
+      if (e.target.matches('[data-el="what"]')) {
+        if (!isControlled(el)) kindOf(el, rule);
+        // the app draws the tests: until then those of before are there, and they do not count
+        else { const group = rule.closest(GROUP), rules = ready(el, rule); clearTimeout(timers.get(el)); told.set(el, JSON.stringify(rules.map(one => one.map(dataOf)))); send(el, { does: 'what', group: groupsOf(el).indexOf(group), rule: rulesIn(group).indexOf(rule), what: e.target.value, rules: rules.map(one => one.map(dataOf)), sentence: sentence(el, rules) }); return; }
+      }
       commit(el, root);
     },
+    // the browser puts the first values back after this, and says no change
+    reset({ target }, root) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) { if (!isControlled(el)) draw(el, root); commit(el, root); } }); },
   },
 });

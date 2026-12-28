@@ -4,7 +4,7 @@
 import { all, define, give, idOf, isControlled, isSeen, named, partOf, redrawn, send, set, sync } from './core.js';
 import { hideIt } from './said.js';
 
-const PART = 'table-in-levels', MINE = `[data-part="${PART}"]`, ROW = '[data-el="row"]', CONTROL = 'a[href], button', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
+const PART = 'table-in-levels', MINE = `[data-part="${PART}"]`, ROW = '[data-el="row"]', CONTROL = 'a[href], button', FIELD = 'input, select, textarea, label, summary', PAGE = 10; // PAGE: rows for one PageDown, as in work-table
 const rowsOf = el => all(el, `tbody ${ROW}`);
 const levelOf = row => Math.max(1, Number.parseInt(row.getAttribute('aria-level'), 10) || 1);
 const isOpen = row => row.getAttribute('aria-expanded') === 'true';
@@ -15,7 +15,7 @@ const inView = el => rowsOf(el).filter(row => !row.hidden);
 /** What takes the focus in a cell: its one button or link, or the cell. */
 const inCell = cell => { const own = all(cell, CONTROL).filter(isSeen); return own.length === 1 ? own[0] : cell; };
 /** The row that holds this one: the last one before it that is less deep. */
-function above(row) { const level = levelOf(row); let up = row.previousElementSibling; while (up && !(up.matches(ROW) && levelOf(up) < level)) up = up.previousElementSibling; return up; }
+function above(row) { const level = levelOf(row), rows = rowsOf(row.closest(MINE)); return rows.slice(0, rows.indexOf(row)).findLast(up => levelOf(up) < level) ?? null; }
 /** The row itself, or the closed one that hides it. */
 const shown = row => { let at = row; for (let up = above(row); up; up = above(up)) if (!isOpen(up)) at = up; return at; };
 /** Of each part: the row that the Tab key comes in at, and its place in the rows. */
@@ -37,6 +37,9 @@ function draw(el, root) {
   if (!grid) return;
   give(grid, 'role', 'treegrid');
   if (grid.caption && !grid.hasAttribute('aria-label')) give(grid, 'aria-labelledby', idOf(grid.caption, root));
+  // a row that closes round the focus takes it, before what had it is hidden: the browser gives the focus of a hidden row to nobody, and the next focus() is lost with it
+  const had = root.activeElement, from = had && el.contains(had) ? had.closest(ROW) : null, to = from && shown(from);
+  if (to && to !== from) { hideIt(to, false); give(to, 'tabindex', -1); to.focus({ preventScroll: true }); }
   rows.forEach((row, i) => {
     const level = levelOf(row);
     give(row, 'aria-level', level);
@@ -50,9 +53,7 @@ function draw(el, root) {
     hideIt(named(row, 'waits'), !isBusy(row)); hideIt(named(row, 'fault'), !row.hasAttribute('data-failed'));
   });
   for (const list of sets.values()) list.forEach((row, i) => { set(row, 'aria-posinset', i + 1); set(row, 'aria-setsize', list.length); });
-  // a row that closes round the focus takes it
   const w = worldOf(el), at = root.activeElement, held = at && el.contains(at) ? at.closest(ROW) : null;
-  if (held?.hidden) { const to = shown(held); stopAt(el, to); return to.focus({ preventScroll: true }); }
   if (held) return stopAt(el, held, at);
   // the row of the Tab key went: the same one, drawn again, or the one in its place
   const view = inView(el), old = w.row;
@@ -71,25 +72,27 @@ const tell = (el, words) => { const said = named(el, 'said'); if (said && words)
 
 function turn(el, row, open, root) {
   if (!isBranch(row) || isOpen(row) === open) return;
-  const value = valueOf(row), { id } = el, focused = row === root.activeElement, detail = { value, open, item: row }, yes = send(el, detail);
-  if (redrawn(el, row, id, root, focused, now => rowsOf(now).find(one => valueOf(one) === value)) || !yes) return;
+  const value = valueOf(row), { id } = el, focused = row === root.activeElement, detail = { value, open, item: row, ...isBusy(row) && { late: true } }, yes = send(el, detail);
+  if (redrawn(el, row, id, root, focused, now => rowsOf(now).find(one => valueOf(one) === value))) { if (yes && open && detail.until) wait(el, value, detail.until, root); return; }
+  if (!yes) return;
   set(row, 'aria-expanded', open);
   if (open) row.removeAttribute('data-failed');
-  if (open && detail.until) wait(el, value, detail.until);
+  if (open && detail.until) wait(el, value, detail.until, root);
   sync(el);
 }
 /** The rows of a branch are on their way: until the promise of the app ends. One that fails, or gives false, closes the branch, so the next opening asks again. */
-function wait(el, value, until) {
-  const { id } = el, root = el.getRootNode(), now = () => el.isConnected ? el : id && root.getElementById(id), rowNow = () => { const part = now(); return part && rowsOf(part).find(row => valueOf(row) === value); }, row = rowNow();
-  if (isBusy(row)) return;
+function wait(el, value, until, root) {
+  const { id } = el, now = () => el.isConnected ? el : id && root.getElementById(id), rowNow = () => { const part = now(); return part && rowsOf(part).find(row => valueOf(row) === value); }, row = rowNow();
+  if (!row || isBusy(row)) return;
   set(row, 'aria-busy', true);
-  tell(el, named(row, 'waits')?.textContent);
+  tell(now(), named(row, 'waits')?.textContent);
   const end = good => {
     const part = now(), one = rowNow();
     if (!one) return;
     one.removeAttribute('aria-busy');
     if (!good) { set(one, 'aria-expanded', false); set(one, 'data-failed', ''); }
-    tell(part, good ? named(part, 'said')?.dataset.done : named(one, 'fault')?.textContent);
+    // closed meanwhile: nothing came into view
+    if (!good || isOpen(one)) tell(part, good ? named(part, 'said')?.dataset.done : named(one, 'fault')?.textContent);
     sync(part);
   };
   Promise.resolve(until).then(v => end(v !== false), () => end(false));
@@ -111,7 +114,7 @@ define(PART, {
   on: {
     click(e, root) {
       const el = partOf(e, PART), cell = el && !e.defaultPrevented && e.target.closest(`${ROW} > :first-child`);
-      if (cell && !e.target.closest(CONTROL)) turn(el, cell.parentElement, !isOpen(cell.parentElement), root);
+      if (cell && !e.target.closest(`${CONTROL}, ${FIELD}`)) turn(el, cell.parentElement, !isOpen(cell.parentElement), root);
     },
     keydown(e, root) {
       const el = partOf(e, PART), row = el && e.target.closest(`tbody ${ROW}`), { key } = e;

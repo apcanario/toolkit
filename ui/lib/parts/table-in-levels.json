@@ -7,8 +7,7 @@
     "box": "round the table: it scrolls, and not the page",
     "grid": "a native table with a caption, a thead and one tbody or more",
     "row": "each tr of the tbody, in the order of the page: what is in a row comes right after it. aria-level says how deep it is, from \"1\". aria-expanded=\"true\" when it is open, \"false\" when it is closed and its rows come later. A value of its own in data-value",
-    "name": "the first cell of a row, a th scope=\"row\": the place of the arrow and the name",
-    "turn": "an empty span at the beginning of the first cell: the place of the arrow. In a row with nothing in it too",
+    "name": "the first cell of a row, a th scope=\"row\": its name, and the room before it for the arrow. A field in it does its own work, and stays a stop of the Tab key",
     "waits": "optional, in the first cell of a row whose rows come later: the words for that, with hidden",
     "fault": "optional, beside waits: the words when they did not come, with hidden",
     "said": "optional: an empty p with role=\"status\". A screen reader hears there that rows are on their way, that they did not come, and with data-done that they are there"
@@ -29,7 +28,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "{value, open, item}, at the part, before a row opens or closes. preventDefault() keeps it as it is. To bring its rows when it opens: put the promise into detail.until and write the rows after item, each with its aria-level. While it runs the row is on its way; when it fails or gives false, the row is closed again and says so, and the next opening asks once more"
+    "partchange": "{value, open, item}, at the part, before a row opens or closes. preventDefault() keeps it as it is. To bring its rows when it opens: put the promise into detail.until and write the rows after item, each with its aria-level. While it runs the row is on its way; when it fails or gives false, the row is closed again and says so, and the next opening asks once more. late: true, when the row is closed or opened again while its rows are on their way: they are asked for already, so do not ask again"
   },
   "keys": {
     "Tab": "one stop: at the row where one was, or at the first one. From a row it goes on to the buttons and links in it, and then out",

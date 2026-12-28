@@ -65,6 +65,24 @@ test('fill() puts saved rules there and tells nobody; the app can say no', async
   await page.evaluate(rules => (window as any).lib['filter-rules'].fill((window as any).one('#part'), rules), saved); expect(await read(page)).toEqual(saved); expect(await sentence(page)).toBe('Invoices where the state is not paid, or the customer has no name and the price is less than 20'); expect(await told(page)).toEqual([]);
   await page.evaluate(() => { (window as any).no = (d: any) => d.does !== 'change'; }); await page.locator('[data-el="remove"]').first().click(); await page.locator('[data-el="other"]').click(); await expect(page.locator('[data-el="rule"]')).toHaveCount(3); await expect(page.locator('[data-el="group"]')).toHaveCount(2);
 });
+test('a form that is reset: each rule has the tests of what it is about, and the app hears the rules of now', async ({ page }) => {
+  await open(page, `<form id="form">${HTML}</form>`); await rule(page, 0).getByLabel('What').selectOption('state'); await told(page); await page.evaluate(() => (window as any).one('#form').reset());
+  await expect.poll(() => rule(page, 0).getByLabel('How').locator('option').allTextContents()).toEqual(['is more than', 'is less than']); const now = await told(page); expect(now.length).toBe(1); expect(now[0]).toMatchObject({ does: 'change', rules: [[{ what: 'state', test: 'is', value: 'open' }], RULES[1]] }); expect(await sentence(page)).toBe(now[0].sentence);
+});
+test('back in the history: the fields are those of the markup, and fit together', async ({ page }) => {
+  await open(page, HTML); await rule(page, 0).getByLabel('What').selectOption('state'); await page.goto('about:blank'); await page.goBack(); await page.waitForFunction(() => (window as any).ready); const [first] = (await read(page))[0]; expect(['price more', 'state is']).toContain(`${first.what} ${first.test}`);
+  await page.evaluate(() => { const w = window as any, what = w.one('[data-el="what"]'); what.value = 'customer'; w.sync(w.one('#part')); }); expect(await rule(page, 0).getByLabel('How').locator('option').count(), 'a value that code writes').toBe(3);
+});
+test('fill() leaves out what the app does not have any more, and gives it back', async ({ page }) => {
+  await open(page, HTML); const good = { what: 'price', test: 'less', value: '20' }, old = [{ what: 'colour', test: 'is', value: 'red' }, { what: 'price', test: 'about', value: '1' }, { what: 'state', test: 'is', value: 'lost' }];
+  expect(await page.evaluate(rules => (window as any).lib['filter-rules'].fill((window as any).one('#part'), rules), [[old[0], good], [old[1]], [old[2]]])).toEqual(old); expect(await read(page)).toEqual([[good]]); await expect(page.locator('[data-el="group"]')).toHaveCount(1);
+});
+test('with data-controlled the app hears what a rule is about now, and a rule that comes again', async ({ page }) => {
+  await open(page, HTML.replace('id="part"', 'id="part" data-controlled')); await rule(page, 0).getByLabel('What').selectOption('state');
+  expect(await told(page)).toEqual([{ of: 'part', does: 'what', group: 0, rule: 0, what: 'state', rules: [[RULES[0][1]], RULES[1]], sentence: 'Invoices where the state is open, or the customer is Mill Bakery' }]);
+  await page.evaluate(() => { (window as any).one('[data-el="what"]').value = 'price'; }); await page.locator('[data-el="remove"]').first().click(); await rule(page, 0).getByLabel('How').selectOption('less'); await rule(page, 0).getByLabel('How').selectOption('more'); expect((await told(page)).map(t => t.does)).toEqual(['remove', 'change', 'change']);
+  await page.locator('[data-el="remove"]').first().click(); await rule(page, 0).getByLabel('How').dispatchEvent('change'); expect((await told(page)).map(t => t.does), 'the rule is there again').toEqual(['remove', 'change']);
+});
 test('with data-controlled the library tells and writes nothing', async ({ page }) => {
   await open(page, HTML.replace('id="part"', 'id="part" data-controlled')); const was = await page.locator('#part').innerHTML(); await page.locator('[data-el="remove"]').first().click(); await page.locator('[data-el="more"]').first().click(); await rule(page, 1).getByLabel('State').selectOption('late');
   expect((await told(page)).map(t => t.does)).toEqual(['remove', 'add', 'change']); expect(await page.locator('#part').innerHTML()).toBe(was);
