@@ -1,5 +1,15 @@
 # Next
 
+**Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.
+- **A later box over the page** takes `modal()` of `sheet.js`: two over each other, one Escape for the one on top, the focus back.
+- **The table of a later slice** opens `side-panel` with each of its rows: `partchange` has `{open, item}`, and the app writes there what is in it.
+- **The next version of the plan:** line 5 of `docs/plans/ar-17/plan.md` still says that both are states of `sheet`. It was not changed.
+- Open: while the focus is in the page nothing says aloud that the words in the panel changed. No case asks for it yet: a press on a row brings the focus into the panel.
+- Open: in a shadow root an app writes the rule that holds the page still by itself, for `sheet` too.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops at the first part that a look does not draw (`breadcrumbs` in esc), so `ds-2/guides.html` is not built again.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
 - **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter itself is looked at in "the starter: each ...", in Chromium, light and dark; a short test asks that no drawing of it is left out there.
 - **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired:

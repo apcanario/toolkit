@@ -28,6 +28,8 @@ import './side-nav.js';
 import './breadcrumbs.js';
 import './many-tabs.js';
 import './pagination.js';
+import './dialog.js';
+import './side-panel.js';
 import './tag.js';
 import './progress.js';
 import './waiting.js';
@@ -212,7 +214,7 @@ export function atOnce(root) {
   requestAnimationFrame(() => setTimeout(put));
 }
 /** The page does not scroll behind an open sheet of this root. */
-export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
+export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.matches('dialog:modal'))).observe(sheet, { attributeFilter: ['open'] }); };
 
 // ---- the swap
 const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};

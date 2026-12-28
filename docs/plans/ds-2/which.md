@@ -41,6 +41,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes through a long list page by page, and to a page that is far | pagination |
 | opens more in the place where it is | disclosure |
 | does one task over the page, then comes back | sheet |
+| answers a question, or fills in a few fields, in the middle of a wide window | dialog |
+| looks at one row after the other, beside the list | side-panel |
 | hears that something is done, and can take it back | toast |
 | types words | field |
 | fills in many fields, in groups, and sends them together | form |
@@ -102,6 +104,10 @@ Ask the question. The first answer is the part at the left.
 |---|---|---|---|
 | choice, switch | Does each value have a name of its own? | choice: "Light, Dark" | switch: "Rain sounds", on or off |
 | choice, tabs | Is it only a value, with no panel under it? | choice | tabs: the panel changes with it |
+| dialog, sheet | Is it an app for a wide window, with a question or a few fields? | dialog: in the middle, its buttons always in view | sheet: from below on a phone, for one task |
+| side-panel, dialog | Does the page stay in use? | side-panel | dialog: a person must answer |
+| side-panel, sheet | Does a person go from row to row meanwhile? | side-panel: the list stays in use beside it | sheet: the page waits until it closes |
+| side-panel, trail-reader | Do links in it lead from page to page? | side-panel: one thing, and its buttons | trail-reader: it knows the way back |
 | disclosure, sheet | Can the rest of the page be read and used meanwhile? | disclosure: it opens in its place | sheet: the page waits until it closes |
 | sheet, toast | Must a person answer before anything goes on? | sheet | toast: it goes away by itself, and nothing is lost |
 | slider, dial | Does it stand in a list of settings, one to a line? | slider: a tap on the track goes there | dial: some of them side by side, turned while it sounds; a touch alone changes nothing |

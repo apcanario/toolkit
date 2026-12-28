@@ -1,0 +1,12 @@
+/* The layout of a dialog, one for all looks: in the middle, never wider or higher than the window, the head and the foot in view and the body scrolls between them. Five sizes, by data-wide.
+   A look gives a ground, a line, a padding of what is in it, and no place and no size. --dialog-air: what stays free round it. */
+[data-part="dialog"] { --wide: 560px; --dialog-air: 16px; box-sizing: border-box; position: fixed; inset: 0; margin: auto; padding: 0; width: min(var(--wide), 100vw - 2 * var(--dialog-air)); max-width: none; height: fit-content; max-height: calc(100vh - 2 * var(--dialog-air)); max-height: calc(100dvh - 2 * var(--dialog-air)); overflow: hidden; }
+[data-part="dialog"][data-wide="small"] { --wide: 400px; } [data-part="dialog"][data-wide="large"] { --wide: 800px; } [data-part="dialog"][data-wide="huge"] { --wide: 1120px; }
+[data-part="dialog"][data-wide="full"] { --dialog-air: 0px; --wide: 100vw; height: 100vh; height: 100dvh; }
+[data-part="dialog"][open] { display: flex; flex-direction: column; }
+[data-part="dialog"] > * { flex: none; }
+[data-part="dialog"] > [data-el="body"] { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; } [data-part="dialog"][data-wide="full"] > [data-el="body"] { flex-grow: 1; }
+/* a window as low as a phone on its side, or a page at 400 %: head and foot would leave no room, so all of it scrolls */
+@media (max-height: 360px) { [data-part="dialog"] { overflow: auto; } [data-part="dialog"] > [data-el="body"] { flex-shrink: 0; overflow: visible; } }
+/* the page stays where it is behind it. A page whose dialogs are in a shadow root writes this rule itself */
+:where(html:has([data-part="dialog"]:modal)) { overflow: hidden; }

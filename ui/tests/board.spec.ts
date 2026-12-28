@@ -561,6 +561,7 @@ for (const [name, wide] of [['a phone', 390], ['a wide screen', 1280]] as const)
   expect(moved).toEqual([]);
   // and the look moves when a hand is there
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto(`${SITE}rcl/`); await drawnAfter(page, 500);
-  await page.locator('#grid [role="tab"]').nth(1).click();
-  await expect.poll(() => page.evaluate(() => (window as any).seen.size)).toBeGreaterThan(0);
+  // of the part tabs: a tab of many-tabs does not move
+  await page.locator('#grid [data-cell="tabs"] [role="tab"]').nth(1).click();
+  await expect.poll(() => page.evaluate(() => [...(window as any).seen].some((one: string) => one.startsWith('tabs:')))).toBe(true);
 });

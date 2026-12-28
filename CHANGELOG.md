@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
+AR-18.7 · 2026-12-27 · 22:23 to 23:33 UTC · 70 min
+- **`dialog`:** a box in the middle. Its name and its buttons stay in view, and what is between them scrolls. As a question it begins at the button that changes nothing. Two over each other: Escape closes the one on top, and the focus goes back two times.
+- **`side-panel`:** beside the page, which gets narrower and stays in use. Each row of a list opens it, and the focus goes back to that row. Where there is no room it lies over the page and holds the focus.
+- **`sheet`:** its code is now for all three (`modal()` in `sheet.js`). New for it: when its opener is gone and another sheet lies under it, the focus goes there.
+- **Other than the plan of AR-17:** it wanted both as states of `sheet`. The reasons are in `docs/plans/ar-18/README.md`, under AR-18.7.
+- **The front check** knows both parts. What lies over the page as a native dialog is no longer read as cut by the tile round it. No limit changed. In the search of the documentation "dialog" and "modal" now lead to `dialog` and no longer to `sheet`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/dialog-panel.html`. No version, no tag.
+
 ## 2026-12-28 — TK-29: a test of two tints was over its time on a slow runner (no version)
 TK-29 · 2026-12-27 · 23:54 to 00:54 UTC (28 December) · 18 min, and 42 min parked
 - **The cause:** "two tints of one look" in `ui/tests/front-check-outside.spec.ts` made the whole check of 21 parts in each of two looks, and read 37 parts of the starter beside them. On GitHub that took from 57 s to more than its 120 s, with the runner.

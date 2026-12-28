@@ -272,6 +272,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
+- **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
@@ -299,6 +300,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **select**: One of many known answers, from a list that the browser opens.
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
+- **side-panel**: More about one thing at the side, while the page beside it stays in use.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table**: Facts about some things in columns, so that a person can compare them.
