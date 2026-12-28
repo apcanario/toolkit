@@ -74,6 +74,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "error-page",
     "message-to-close",
     "alert",
     "toast",

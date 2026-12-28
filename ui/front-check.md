@@ -118,6 +118,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **A message to close, and a strip over the app** are drawn there too. Each of the four kinds has a sign, one sees it, and no two have one form with no colour. The strip shows one message at a time, so it is looked at in each kind. After a try that did not work its other words are seen and fit, and with nothing to say nothing is there.
 
+**An error page, and a used space** are drawn there too. The page is looked at in each of its three kinds: each has a sign, and no two have one form with no colour. After a try that did not work its other words are seen. A used space is looked at large and small, always at the same number: good, nearly full, full, over the limit and not known each look different with no colour, and what is used has 3:1 against what is left.
+
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
 
 **Not drawn yet.** `lib/undrawn.json` says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.
