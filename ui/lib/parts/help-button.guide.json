@@ -37,5 +37,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["tooltip", "popover", "field", "disclosure"],
-  "status": { "state": "trial", "since": "818b7549", "reviewed": null }
+  "status": { "state": "trial", "since": "17ab22e0", "reviewed": null }
 }
