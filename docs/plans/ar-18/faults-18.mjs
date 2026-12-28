@@ -40,6 +40,7 @@ export const FAULTS = [
   { name: "the opener does not say that it is open", file: "date-range.js", from: "set(button, 'aria-expanded', open.has(el));", to: "set(button, 'aria-expanded', false);", test: "one stop for the days" },
   { name: "there are two signs of a calendar", file: "date-range.css", from: "::-webkit-calendar-picker-indicator { display: none; }", to: "::-webkit-calendar-picker-indicator { }", test: "the two fields share" },
   { name: "a short month is lower", file: "date-range.css", from: "display: block !important; visibility: hidden;", to: "", test: "each month has its days" },
+  { name: "the calendar does not hang at its button from right to left", file: "hang.css", from: ":is([data-part=\"help-button\"], [data-part=\"date-range\"]) [data-el=\"box\"]", to: "[data-part=\"help-button\"] [data-el=\"box\"]", test: "the calendar hangs at its button" },
   { name: "the two cross", file: "range-slider.js", from: "if (by && past(input, by)) input.value = by.value;", to: "", test: "by key: two stops" },
   { name: "the app hears that they crossed", file: "range-slider.js", from: "}, true); };", to: "}); };", test: "by key: two stops" },
   { name: "a move that was stopped is told", file: "range-slider.js", from: "if (last.get(e.target) === e.target.value) e.stopImmediatePropagation(); else draw(el);", to: "draw(el);", test: "by key: two stops" },

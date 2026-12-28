@@ -120,3 +120,10 @@ test('axe finds nothing: closed, open, between the two days, wrong and off', asy
   await axe(); await opener(page).click(); await axe(); await day(page, '2026-12-21').click(); await axe(); await page.keyboard.press('Escape'); await to(page).fill('2026-12-01'); await to(page).blur(); await expect(page.getByText('Write the first day or a later one')).toBeVisible(); await axe();
   await page.evaluate(() => { for (const e of (window as any).root.querySelectorAll('input')) e.disabled = true; }); await axe();
 });
+test('the calendar hangs at its button in both ways of reading, and in a low window it scrolls and is not cut', async ({ page }) => {
+  for (const dir of ['', 'rtl']) {
+    await open(page, `<div style="width: 340px; margin-inline-start: 400px">${bare('date-range')}</div>`, { dir }); await opener(page).click(); await expect(box(page)).toHaveAttribute('data-hangs', 'under');
+    const [button, hangs] = await Promise.all([opener(page), box(page)].map(one => one.evaluate(e => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right }; }))); expect(Math.abs(dir ? button.left - hangs.left : button.right - hangs.right), dir).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 390, height: 220 }); await open(page, bare('date-range')); await opener(page).click(); await expect.poll(() => box(page).evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && e.scrollHeight > e.clientHeight; })).toBe(true);
+});

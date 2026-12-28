@@ -22,6 +22,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`number-field`,** a number that a person types, or changes with minus and plus. It stays between its least and its most, and goes with the form like any number input. `rcl` draws it; the other looks do not yet.
 - **`switch-field`,** a setting in a form that is on or off, and is saved with the rest. For one that acts at once there is `switch`. `rcl` draws it; the other looks do not yet.
 - **`tag-field`,** the things that a person picked as tags in the field itself, each with a cross. All of it works by key. `rcl` draws it; the other looks do not yet.
+- **`date-range`,** a first and a last day: two native date fields, and one calendar where two presses pick both. A last day before the first stops the form. The names of the months and days and the first day of the week come from your app. `rcl` draws it; the other looks do not yet.
+- **`range-slider`,** a least and a most on one line. The two thumbs do not cross, each has a name, and both values go with the form. `rcl` draws it; the other looks do not yet.
 - **`choice` goes out with a form** when it holds a hidden textarea with a name. This works in all looks. A choice without one sends nothing, as before.
 - Repaired: a `combobox` in a shadow root no longer throws an error when its form is reset.
 - **`work-table`,** `table` for up to 500 rows that a person works with. It says when the rows are on their way, did not come, or are none. One menu serves all rows, a second column can stay at its side, and one button shows long words whole. `rcl` draws it; the other looks do not yet.

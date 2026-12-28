@@ -23,7 +23,6 @@ What stands between this version and version 1.
 
 ## Parts
 
-- `slider` with two thumbs, for a range from this to that.
 - `sheet` over another sheet: it is not tested.
 - `meter` that lies flat, and with a mark for "too loud".
 - One heading for "Answer" in `questions`: in a list of buttons each of them sounds the same.

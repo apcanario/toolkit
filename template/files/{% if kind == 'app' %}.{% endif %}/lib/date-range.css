@@ -3,7 +3,6 @@
 :where([data-part="date-range"]) > :where([data-el="name"]) { grid-column: 1 / -1; }
 :where([data-part="date-range"]) > :where([data-el="from"], [data-el="to"], [data-el="opener"]) { grid-row: 2; min-width: 0; }
 :where([data-part="date-range"]) :where([data-el="input"]) { box-sizing: border-box; width: 100%; min-width: 0; }
-:where([data-part="date-range"]) :where([data-el="days"]) { border-collapse: collapse; }
 /* the sign of the browser would open a second calendar */
 [data-part="date-range"] [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }
 /* the place of a day of another month stays free, so each month is as high as the others and the buttons do not move */
