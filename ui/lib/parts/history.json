@@ -15,8 +15,8 @@
     "note": "optional: one or two sentences more, or what it was before and what it is now",
     "more": "optional: a native button with data-part=\"button\", under all events, for the ones that are not in the page yet",
     "said": "optional: what holds the two lines below: a screen reader hears when one of them comes",
-    "start": "in it: words for a wait, with hidden: \"The earlier ones are on their way\"",
-    "failed": "in it: words for a bad end and what one can do, with hidden"
+    "start": "optional: in said, words for a wait, with hidden: \"The earlier ones are on their way\"",
+    "failed": "optional: in said, words for a bad end and what one can do, with hidden"
   },
   "takes": {
     "data-kind": "on event, optional: \"work\", it still goes on; \"fault\", it went wrong. Its words say it too"

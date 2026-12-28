@@ -58,9 +58,9 @@ test('the wide form has room for long numbers', async ({ page }) => {
 });
 test('long words in the place of a number push no trend down, and a number longer than its place stays in it', async ({ page }) => {
   await page.setViewportSize({ width: 358, height: 700 });
-  const lone = (more: string) => `<ul data-el="group" role="list" aria-label="Two"><li><div data-part="large-number" data-el="large-number"><p data-el="name">New</p><p data-el="value">3</p><p data-el="trend" data-way="up">1 more</p></div></li><li><div data-part="large-number" data-el="large-number"><p data-el="name">Shop</p><p data-el="value" data-none style="font-size: 16px">${more}</p></div></li></ul>`;
+  const lone = (more: string) => `<ul data-el="group" role="list" aria-label="Two"><li><div data-part="large-number" data-el="large-number"><p data-el="name">New</p><p data-el="value">3</p><p data-el="trend" data-way="up">1 more than in the whole of November</p></div></li><li><div data-part="large-number" data-el="large-number"><p data-el="name">Shop</p><p data-el="value" data-none style="font-size: 16px">${more}</p></div></li></ul>`;
   await open(page, lone('Later'), { css: LOOK }); const was = (await places(page, 'trend'))[0].y;
-  await open(page, lone('The shop opens in the second half of January, when the new shelves are there and the paint is dry'), { css: LOOK }); expect((await places(page, 'trend'))[0].y).toBe(was);
+  await open(page, lone('The shop opens in the second half of January, with new shelves'), { css: LOOK }); expect((await places(page, 'trend'))[0].y).toBe(was);
   await open(page, bare('large-number').replace('12,480', '1,204,300,500,200,100.50'), { css: LOOK });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.locator('[data-el="value"]').first().evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true);

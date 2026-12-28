@@ -769,7 +769,7 @@ What the table of AR-17 has "from memory" for the two parts could not be confirm
 ```
 cd ui && npx playwright test lib-large-number lib-history       # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-25.mjs                             # 39 planted faults of the library, each is found
+node docs/plans/ar-18/faults-25.mjs                             # 38 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
