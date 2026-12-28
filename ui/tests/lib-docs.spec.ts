@@ -411,6 +411,8 @@ for (const path of ['index', 'make-your-kit', 'install', 'parts/tabs', 'parts/re
   const menu = page.locator('.side'), opener = page.locator('.opener'), head = menu.getByRole('button', { name: 'Get started' }), link = menu.getByRole('link', { name: 'First component' });
   await opener.click(); await expect(opener).toHaveAttribute('aria-expanded', 'true');
   if (await head.getAttribute('aria-expanded') === 'false') await head.click();
+  // the search is the field in the bar: no row beside the sections leads to it. The component of that name stands in its group
+  await expect(menu.locator(':scope > ul > li > a').filter({ hasText: /^(Search|Changelog)$/ })).toHaveText(['Changelog']);
   await expect(link).toBeVisible(); await head.click(); await expect(link).toBeHidden();
   await menu.getByRole('button', { name: 'Close' }).click(); await expect(menu).toBeHidden(); await expect(opener).toBeFocused();
   await page.setViewportSize({ width: 1440, height: 900 }); await expect(menu).toBeVisible(); await expect(menu).not.toHaveAttribute('popover');
