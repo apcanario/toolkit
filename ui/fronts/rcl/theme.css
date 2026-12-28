@@ -17,6 +17,12 @@
 /* the cross of a tag under a hand */
 @media (hover: hover) { [data-part="tag"] > [data-el="remove"]:hover:not(:disabled, [aria-disabled="true"], :active) { background-color: color-mix(in srgb, var(--fg) 34%, var(--bg)); } }
 [data-part="record-facts"] [data-el="title"] { font-weight: var(--w-text); }
+/* the first level is not thin but one size larger, as the lines of a list are here */
+[data-part="table-in-levels"] [data-el="row"][aria-level="1"] > th { font-weight: var(--w-text); font-size: var(--t-row); }
+/* a field is a line at its foot, and it gets the red with the focus */
+[data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { border-color: transparent transparent var(--fg); }
+@media (hover: hover) { [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):hover { box-shadow: 0 1px 0 var(--fg); } }
+[data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { border-color: transparent transparent var(--red); }
 [data-part="cut-words"] > [data-el="all"]:focus-visible { outline-offset: 2px; }
 [data-place], [data-part] { -webkit-font-smoothing: antialiased; }
 /* a field is one line, and a hand makes it stronger downwards */

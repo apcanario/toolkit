@@ -248,6 +248,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
@@ -277,6 +278,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch**: One setting with a name that is on or off, and that acts at once.
+- **table-in-levels**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.

@@ -44,7 +44,7 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel', 'commands', 'tour']; // a native dialog that lies over the page
@@ -91,6 +91,7 @@ const HANDLED = {
   'page-head': 'rest hover focus pressed disabled busy open dense|all fits|folded', 'form-steps': 'rest hover focus pressed off open dense|now|done|begun|later|wrong|sent wrong|at the last step|all fits|folded',
   'small-question': 'closed open opening closing rest hover focus pressed dense|on its way|failed', 'open-rows': 'rest hover focus pressed open disabled dense|all open|on its way|failed',
   'own-columns': 'closed open opening closing rest hover focus pressed off away stays dragging dense|box open|at an end|another width', 'cells-to-edit': 'rest hover focus pressed editing saving saved failed dense|not valid|read only',
+  'table-in-levels': 'rest hover focus pressed open dense|closed|on its way|failed', 'filter-rules': 'rest hover focus pressed dense|no rule|no value',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
   'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
@@ -284,6 +285,9 @@ function pageOf(front, part) {
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script type="module" src="/check.js"></script></html>`;
 }
 
+/** The window for a part: a phone, and higher for a part that is higher than it: what is under the edge of a window is in no picture. */
+const screenOf = part => ({ ...SCREEN, height: Math.max(SCREEN.height, part in BESIDE && BESIDE[part] > SCREEN.height - 40 ? BESIDE[part] + 2 * AT.y : 0) });
+
 /** One tab that opens one part after the other. */
 class Tab {
   static async open(browser) {
@@ -309,7 +313,7 @@ class Tab {
   async load(front, part, mode) {
     this.noise.length = 0; this.forced = [];
     Object.assign(this, { front, part, mode, folder: front.folder, html: pageOf(front, part).replace('id="host"', `id="host" data-mode="${mode}"`) });
-    await this.page.setViewportSize(SCREEN);
+    await this.page.setViewportSize(screenOf(part));
     // what front.js draws moves: the pictures are taken where it stands still
     await this.page.emulateMedia({ reducedMotion: front.script ? 'reduce' : 'no-preference' });
     await this.page.goto(`${SITE}/front/page.html`);
@@ -381,6 +385,7 @@ async function otherReaders(tab, part, layer, say, snap, high) {
 
 /** All that needs a browser, for one part of one look in one mode. */
 async function look(tab, job) {
+  const SCREEN = screenOf(job.part);
   let high = SCREEN.height, broad = SCREEN.width; // of the page that is in view
   const grow = (box, by, to = SCREEN.height) => growIn(box, by, to, broad);
   const { front, part, mode, first } = job, faults = [];
@@ -600,6 +605,16 @@ async function look(tab, job) {
     const r = change(dot, await tab.shot(round), whole(round), SIGN_AREA);
     if (r < SHAPE - ROUND) say('contrast', `the point has ${said(r)}:1, not ${SHAPE}:1`, { state: 'point', element: 'count', box: point });
     for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state: 'none', element, box });
+    await tab.load(front, part, mode);
+  }
+  if (part === 'filter-rules') for (const state of ['no rule', 'no value']) { // one button and no more; and a test that asks for no value has no field for it
+    const words = await tab.do('rulesAre', state), now = await tab.do('words');
+    if (!words || !now.some(w => words.startsWith(w.text) || w.text === words)) say('state', 'nothing says it', { state });
+    for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+    await contrast(now, area, state);
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+    if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state, element: f.name, box: f.box });
+    await snap(); await states(); await tight(`, ${state}`);
     await tab.load(front, part, mode);
   }
   if (part === 'person') { // the picture did not come: the letters can be read. And one that is nobody is told from one that is somebody with no colour

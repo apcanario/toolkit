@@ -225,10 +225,10 @@ test('a look can leave out a part beside the board; one that has it has all its 
 
 // the dense size, the boxes of a desktop app, and the list of what a look does not draw yet: on a copy of rcl, which draws them. `undrawn` makes the copy a look of this repo
 const RCL = fileURLToPath(new URL('../fronts/rcl', import.meta.url)), DENSE = ':host([data-size="dense"]) ';
-const desk = async (browser: any, dir: string, changes: Change[], parts: string[], undrawn?: string[]) => {
+const desk = async (browser: any, dir: string, changes: Change[], parts: string[], undrawn?: string[], more = {}) => {
   cpSync(RCL, dir, { recursive: true });
   for (const [file, from, to] of changes) { const path = join(dir, file), was = readFileSync(path, 'utf8'), now = from === null ? `${was}\n${to}\n` : was.replace(from, to); expect(now, file).not.toBe(was); writeFileSync(path, now); }
-  return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn })).faults;
+  return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn, ...more })).faults;
 };
 const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a page for a finger and a dense one', ['button', 'menu', 'popover', 'tooltip', 'table'], [], []],
@@ -412,6 +412,15 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['nobody sees the grey', ['grey-forms'], [['desk.css', null, '.d-streak.d-streak, .d-slab.d-slab { background: none; }']], ['state / grey-forms / at work']],
   ['grey forms that move for a person who asked for less', ['grey-forms'], [['desk.css', null, '.d-ghosts.d-ghosts::before { animation: d-along 2.4s steps(8, jump-none) infinite !important; }']], ['motion / grey-forms / rest']],
   ['nothing says that they did not come', ['grey-forms'], [['desk.css', null, '.d-soon .d-bad.d-bad { display: none; }']], ['state / grey-forms / failed']],
+  ['a table in levels, and filter rules', ['table-in-levels', 'filter-rules'], [], []],
+  ['a row that opens has no sign that it is open', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] [aria-expanded] > :first-child:is(:dir(ltr), :dir(rtl))::after { rotate: 0deg; }']], ['state / table-in-levels / open']],
+  ['a row that shows no focus', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] tbody tr:focus-visible > *, [data-part="table-in-levels"] tbody tr:focus-visible > :first-child { box-shadow: none; }']], ['focus / table-in-levels / dense, focus', 'focus / table-in-levels / focus']],
+  ['weak heads of a table in levels', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] thead th { color: var(--line); }']], ['contrast / table-in-levels / as it opens']],
+  ['nobody sees that the rows did not come', ['table-in-levels'], [['theme.css', null, '[data-part="table-in-levels"] [data-el="fault"] { display: none; }']], ['state / table-in-levels / failed']],
+  ['a field of a rule that shows no focus', ['filter-rules'], [['theme.css', null, '[data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { outline: none; border-color: transparent transparent var(--fg); }']], ['focus / filter-rules / dense, focus', 'focus / filter-rules / dense, no value, focus', 'focus / filter-rules / focus']],
+  ['a cross of a rule that is too small', ['filter-rules'], [['theme.css', null, '[data-part="filter-rules"] [data-el="remove"] { width: 30px; min-width: 0; }']], ['hit size / filter-rules', 'hit size / filter-rules / no value']],
+  ['weak words between the rules', ['filter-rules'], [['theme.css', null, '[data-part="filter-rules"] [data-el="and"] { color: var(--line); }']], ['contrast / filter-rules / as it opens']],
+  ['the word that is hidden shows', ['filter-rules'], [['theme.css', null, '[data-part="filter-rules"] [data-el="rule"] > [hidden] { display: block !important; }']], ['fit / filter-rules / at 320, 360, 390, 1000, 1920 px', 'fit / filter-rules / dense', 'fit / filter-rules / dense, no value', 'fit / filter-rules / no value', 'state / filter-rules / hidden', 'state / filter-rules / no value']],
   ['a list of commands, and a tour', ['commands', 'tour'], [], []],
   ['the marked command is told by its colour alone', ['commands'], [['desk.css', null, '.d-do.d-do[data-now] { background: none; color: var(--red); } .d-do.d-do[data-now]::before { content: none; } .d-do.d-do[data-now] > .d-press { color: var(--mut); }']], ['contrast / commands / counted', 'contrast / commands / marked', 'contrast / commands / open', 'state / commands / marked']],
   ['a command that is off looks as one that is on', ['commands'], [['desk.css', null, '.d-do.d-do[aria-disabled="true"] { color: var(--fg); }']], ['state / commands / off']],
@@ -514,6 +523,10 @@ for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, 
   const found = await desk(browser, join(info.outputDir, 'rcl'), changes, parts, undrawn && [...undrawn]);
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual(want.sort());
 });
+test('desk: a name of a table in levels that does not turn with the page is found', async ({ browser }, info) => {
+  const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] caption { width: 100cqi; text-align: left; }']], ['table-in-levels'], undefined, { all: true, webkit: false, siblings: false });
+  expect(found.find((f: any) => f.rule === 'right to left')?.reason).toContain('"Costs of this year" stays at the left');
+});
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
   cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); rmSync(join(dir, 'markup/tick-row.html'));
@@ -598,14 +611,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 103 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 105 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 103]);
+  expect([said.faults, said.parts.length]).toEqual([[], 105]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

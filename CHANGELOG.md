@@ -20,6 +20,17 @@ AR-21.3 · 2026-12-28 · 18:20 to 22:44 UTC · 4 h 24 min (in it about 100 min o
 - **The board warms up each look on a copy that nobody sees.** A part that a look does not draw stood there with no CSS, and the browser counted it as a thing that moves. It is left out now.
 - **The front check** of all looks has no fault that is not in the list of known ones. No limit changed. The faults that a test plants in the twelve stand in `theme.css` now, with the same results.
 
+## 2026-12-28 — AR-18.34: table in levels, and filter rules (no version)
+AR-18.34 · 2026-12-28 · 21:12 to 22:10 UTC · 58 min
+- **`table-in-levels`:** rows that hold other rows, with the same columns for all, so a sum opens to what it is made of. All of it goes by key: the arrows go from row to row, open and close, and go into the cells and back. Rows can come when a row is opened: it says that they are on their way, or that they did not come, and then a press asks again.
+- **`filter-rules`:** a filter from rules. In a group all of them must be true ("and"), and one group is enough ("or"). The whole filter stands on top as one sentence, and a screen reader hears it after each change. The app gets the rules as data and can put saved ones back.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: a field is a line at its foot, and the first level is one size larger. The 11 others and the starter say "not drawn yet".
+- **One new name for a theme,** `--a-inset`: how far words stand in from the edge of a ground that is not that of the page. esc and grv set it.
+- **The front check** knows both. The filter rules are higher than a phone, so the window of the check is as high as they are; no limit changed. From right to left it compares each word with itself, and not with the one at the same place in the list.
+- **The board:** a change of look took the cells of the rows away, for it held them for a drawing of the look. What stands in a component of the base is the app's now (`ui/gallery/board.js`).
+- **The armory site:** the row "Search" is out of the menu, for the field at the top is always there. With no script the menu leads to the same page with "Choose a component".
+- To press, with a switch for the four themes: `docs/plans/ar-18/levels-rules.html`. No version, no tag.
+
 ## 2026-12-28 — AR-21.2, repair: a link named `node_modules` is out of the repo (no version)
 AR-21.2 · 2026-12-28 · 21:12 to 21:14 UTC · 2 min
 - **What was wrong:** the last merge into AR-21.2 took a link of the builder's machine with it, `node_modules`, which leads nowhere elsewhere. A checkout of `main` put it in the place of the installed modules. If yours are gone: `npm ci`.

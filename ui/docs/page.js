@@ -73,7 +73,6 @@ query.addEventListener('input', bring);
 // with no script it goes to the list of needs. Enter and the arrow can come before the script: find.js does then what the last one asked
 find.addEventListener('submit', e => { e.preventDefault(); if (!('ready' in find.dataset)) find.dataset.waits = 'go'; });
 query.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && !('ready' in find.dataset)) { e.preventDefault(); find.dataset.waits = 'open'; } });
-document.addEventListener('click', e => { if (e.target.closest('a[data-opens="find"]')) { e.preventDefault(); query.focus(); query.select(); } });
 document.addEventListener('keydown', e => {
   if (e.key !== '/' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.composedPath()[0].closest?.('input, textarea, select, [contenteditable], [role="textbox"], dialog[open]')) return;
   e.preventDefault();

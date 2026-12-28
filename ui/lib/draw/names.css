@@ -22,8 +22,8 @@
   --a-font: system-ui, sans-serif; --a-font-head: var(--a-font); --a-font-control: var(--a-font); --a-font-data: var(--a-font); --a-stretch-head: 100%; --a-leading-head: 1.15;
   --a-size: calc(16px - 2px * var(--a-dense)); --a-size-small: 14px; --a-size-control: var(--a-size); --a-size-head: calc(26px - 5px * var(--a-dense)); --a-size-title: calc(21px - 3px * var(--a-dense)); --a-size-number: calc(36px - 8px * var(--a-dense)); --a-size-letters: 28px;
   --a-weight: 400; --a-weight-control: 500; --a-weight-head: 600; --a-weight-number: 600; --a-case-control: none; --a-case-head: none; --a-track-control: normal; --a-leading-control: 1.2; --a-wrap-control: normal; --a-track-head: -.01em; --a-track-number: -.02em;
-  /* forms */
-  --a-hit: calc(44px - 16px * var(--a-dense)); --a-corner: 0px; --a-corner-control: var(--a-corner); --a-corner-field: min(var(--a-corner), 14px); --a-corner-box: min(var(--a-corner), 20px); --a-corner-group: min(var(--a-corner-control), 22px);
+  /* forms. --a-inset: how far words stand in from the edge of a ground that is not that of the page */
+  --a-hit: calc(44px - 16px * var(--a-dense)); --a-inset: 0px; --a-corner: 0px; --a-corner-control: var(--a-corner); --a-corner-field: min(var(--a-corner), 14px); --a-corner-box: min(var(--a-corner), 20px); --a-corner-group: min(var(--a-corner-control), 22px);
   --a-raise: none; --a-raise-over: none; --a-fade: 240ms; --a-off: .4; --a-fast: 140ms; --a-ease: ease;
   /* signs, each on a square of 16 */
   --a-sign-cross: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%);

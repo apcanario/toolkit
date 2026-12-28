@@ -1,0 +1,29 @@
+/* The default drawing of a table in levels: a full line for each row of the first level and a weak one for the others, an arrow at each row that opens, and a line down from it, so the levels stand on a grid. */
+[data-part="table-in-levels"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); --levels-turn: calc(28px - 6px * var(--a-dense)); --levels-step: calc(28px - 6px * var(--a-dense)); --levels-edge: var(--a-inset); --side: calc((14 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="table-in-levels"] > [data-el="box"] { border-bottom: var(--a-hair) solid var(--a-ink); }
+[data-part="table-in-levels"] [data-el="grid"] { border-collapse: separate; border-spacing: 0; }
+[data-part="table-in-levels"] caption { box-sizing: border-box; padding: 0 0 calc((12 - 4 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="table-in-levels"] :is(th, td) { box-sizing: border-box; height: var(--a-hit); padding-block: calc((8 - 5 * var(--a-dense)) * var(--a-unit)); padding-inline-end: var(--side); border-top: var(--a-hair) solid var(--a-line); background: linear-gradient(var(--row, transparent) 0 0), var(--a-over); color: inherit; font: inherit; }
+[data-part="table-in-levels"] td { font-variant-numeric: tabular-nums; font-family: var(--a-font-data); font-size: var(--a-size-small); }
+[data-part="table-in-levels"] thead th { border-top-color: var(--a-ink); border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); }
+[data-part="table-in-levels"] :is(th, td):not(:first-child) { padding-inline-start: var(--side); } [data-part="table-in-levels"] thead tr > :first-child { padding-inline-start: var(--a-inset); } [data-part="table-in-levels"] tr > :last-child { padding-inline-end: var(--a-inset); } [data-part="table-in-levels"] tbody tr > :first-child { min-width: min(20ch, 40cqi); padding-inline-start: var(--levels-in); }
+[data-part="table-in-levels"] tr > :first-child { border-inline-end: var(--a-hair) solid var(--a-line); }
+[data-part="table-in-levels"] tbody tr:first-child > * { border-top: 0; }
+[data-part="table-in-levels"] [data-el="row"][aria-level="1"] > * { border-top-color: var(--a-ink); }
+[data-part="table-in-levels"] [data-el="row"][aria-level="1"] > th { font-weight: var(--a-weight-head); }
+/* the lines down: one for each level that the row is in, under the middle of its arrow */
+[data-part="table-in-levels"] tbody tr > :first-child::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--a-inset) + var(--levels-turn) / 2 - 8px); width: calc(var(--level, 0) * var(--levels-step)); background: repeating-linear-gradient(to right, var(--a-line) 0 1px, transparent 1px var(--levels-step)); }
+[data-part="table-in-levels"] tbody tr > :first-child:dir(rtl)::before { background: repeating-linear-gradient(to left, var(--a-line) 0 1px, transparent 1px var(--levels-step)); }
+[data-part="table-in-levels"] [aria-expanded] > :first-child::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
+[data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl)::after { rotate: 180deg; }
+[data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl))::after { rotate: 90deg; }
+[data-part="table-in-levels"] > [data-el="said"] { margin: -1px; padding: 0; color: inherit; }
+[data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
+[data-part="table-in-levels"] [data-el="fault"] { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
+[data-part="table-in-levels"] [aria-busy="true"] > :first-child::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }
+@media (hover: hover) { [data-part="table-in-levels"] tbody tr:hover { --row: var(--a-soft); } [data-part="table-in-levels"] tbody [aria-expanded] > :first-child:hover { text-decoration: underline var(--a-hair); text-underline-offset: 5px; } }
+[data-part="table-in-levels"] tbody [aria-expanded] > :first-child:active { background: var(--a-full); color: var(--a-on-full); }
+[data-part="table-in-levels"] tbody tr:focus-visible { outline: none; } [data-part="table-in-levels"] tbody tr:focus-visible > * { box-shadow: inset 0 2px var(--a-focus), inset 0 -2px var(--a-focus); } [data-part="table-in-levels"] tbody tr:focus-visible > :first-child { box-shadow: inset 0 2px var(--a-focus), inset 0 -2px var(--a-focus), inset 3px 0 var(--a-focus); } [data-part="table-in-levels"] tbody tr:focus-visible > :first-child:dir(rtl) { box-shadow: inset 0 2px var(--a-focus), inset 0 -2px var(--a-focus), inset -3px 0 var(--a-focus); }
+[data-part="table-in-levels"] :is(td, th):focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+@media (forced-colors: active) { [data-part="table-in-levels"] tbody tr:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; } [data-part="table-in-levels"] [aria-expanded] > :first-child::after { forced-color-adjust: none; background: CanvasText; } }
+@container (max-width: 480px) { [data-part="table-in-levels"] > [data-el="box"] { --levels-step: 16px; --side: 8px; } }
