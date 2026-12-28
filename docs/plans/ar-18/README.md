@@ -1609,6 +1609,6 @@ No page was read for the rules: the source is the line of the short list, "with 
 ```
 cd ui && npx playwright test lib-table-in-levels lib-filter-rules
 cd ui && npx playwright test front-check -g "desk"
-node docs/plans/ar-18/faults-34.mjs                             # 46 planted faults of the library, each is found
+node docs/plans/ar-18/faults-34.mjs                             # 47 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```

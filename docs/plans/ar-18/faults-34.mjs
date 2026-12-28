@@ -51,11 +51,12 @@ export const FAULTS = [
   { name: "a closed row says that they are there", in: LEVELS, file: "table-in-levels.js", from: "if (!good || isOpen(one)) tell", to: "tell", test: "closed and opened again" },
   { name: "drawn again, and the promise is lost", in: LEVELS, file: "table-in-levels.js", from: "if (yes && open && detail.until) wait(el, value, detail.until, root); ", to: "", test: "and gives a promise" },
   { name: "a tick opens the row", in: LEVELS, file: "table-in-levels.js", from: "`${CONTROL}, ${FIELD}`", to: "CONTROL", test: "a field in the first cell" },
-  { name: "after a reset the tests are those of before", in: RULES, file: "filter-rules.js", from: "|| kindIn(rule) !== named(rule, 'what').value", to: "", test: "a form that is reset" },
+  { name: "after a reset the tests are those of before", in: RULES, file: "filter-rules.js", from: "if (!fits(el, rule)) kindOf(el, rule);", to: "", test: "a form that is reset" },
   { name: "nobody hears of a reset", in: RULES, file: "filter-rules.js", from: "draw(el, root); commit(el, root); } }); }", to: "draw(el, root); } }); }", test: "a form that is reset" },
   { name: "a saved rule goes and nobody knows", in: RULES, file: "filter-rules.js", from: "      lost.push(data);\n", to: "", test: "leaves out what" },
   { name: "the app that draws hears nothing of a new thing", in: RULES, file: "filter-rules.js", from: "send(el, { does: 'what',", to: "void ({ does: 'what',", test: "with data-controlled the app hears" },
   { name: "a rule that comes again is not told", in: RULES, file: "filter-rules.js", from: "if (isControlled(el)) told.set(el, JSON.stringify(rules)); ", to: "", test: "with data-controlled the app hears" },
+  { name: "what code wrote is taken away", in: RULES, file: "filter-rules.js", from: "formOf(rule) === formOf(from.content)", to: "false", test: "code of the app wrote" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

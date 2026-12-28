@@ -73,6 +73,10 @@ test('back in the history: the fields are those of the markup, and fit together'
   await open(page, HTML); await rule(page, 0).getByLabel('What').selectOption('state'); await page.goto('about:blank'); await page.goBack(); await page.waitForFunction(() => (window as any).ready); const [first] = (await read(page))[0]; expect(['price more', 'state is']).toContain(`${first.what} ${first.test}`);
   await page.evaluate(() => { const w = window as any, what = w.one('[data-el="what"]'); what.value = 'customer'; w.sync(w.one('#part')); }); expect(await rule(page, 0).getByLabel('How').locator('option').count(), 'a value that code writes').toBe(3);
 });
+test('rules that code of the app wrote, with no word of it in the markup, stay as they are', async ({ page }) => {
+  const plain = HTML.replace(/ selected(?=>)/g, ''); await open(page, plain, { app: `const all = root.querySelectorAll('[data-el="rule"]'); all[1].querySelector('[data-el="what"]').value = 'state'; all[1].querySelector('[data-el="value"]').value = 'paid'; all[2].querySelector('[data-el="what"]').value = 'customer';` });
+  expect(await read(page)).toEqual([[RULES[0][0], { what: 'state', test: 'is', value: 'paid' }], RULES[1]]);
+});
 test('fill() leaves out what the app does not have any more, and gives it back', async ({ page }) => {
   await open(page, HTML); const good = { what: 'price', test: 'less', value: '20' }, old = [{ what: 'colour', test: 'is', value: 'red' }, { what: 'price', test: 'about', value: '1' }, { what: 'state', test: 'is', value: 'lost' }];
   expect(await page.evaluate(rules => (window as any).lib['filter-rules'].fill((window as any).one('#part'), rules), [[old[0], good], [old[1]], [old[2]]])).toEqual(old); expect(await read(page)).toEqual([[good]]); await expect(page.locator('[data-el="group"]')).toHaveCount(1);

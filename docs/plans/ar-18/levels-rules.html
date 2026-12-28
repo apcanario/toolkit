@@ -1297,8 +1297,10 @@ const say = el => sentence(el, ready(el));
 
 const told = new WeakMap(), timers = new WeakMap(); // part -> the rules that the app has; the time after a letter
 const kinds = new WeakMap(); // the place of test and value -> what they are about
-/** What the test and the value of a rule are about: in the markup of the app that is the option that is chosen there. */
-const kindIn = rule => kinds.get(named(rule, 'rest')) ?? ([...named(rule, 'what').options].find(one => one.defaultSelected) ?? named(rule, 'what').options[0])?.value;
+/** Do the test and the value belong to what the rule is about? Those of the markup are known by their options and the form of the field. */
+const formOf = from => [...named(from, 'test')?.options ?? []].map(one => one.value).join() + (named(from, 'value')?.type ?? '');
+const templateOf = (el, rule) => all(el, 'template[data-el="kind"]').find(one => one.dataset.value === named(rule, 'what').value);
+function fits(el, rule) { const known = kinds.get(named(rule, 'rest')), from = templateOf(el, rule); return !from || (known === undefined ? formOf(rule) === formOf(from.content) : known === from.dataset.value); }
 /** The words round the rules, and the sentence. */
 function draw(el, root) {
   const groups = groupsOf(el), line = named(el, 'sentence'), words = say(el);
@@ -1308,7 +1310,7 @@ function draw(el, root) {
     rules.forEach((rule, n) => {
       hideIt(named(rule, 'where'), n > 0); hideIt(named(rule, 'and'), n === 0);
       // a reset, and code of the app, change what it is about with no word
-      if (!named(rule, 'test') || kindIn(rule) !== named(rule, 'what').value) kindOf(el, rule);
+      if (!fits(el, rule)) kindOf(el, rule);
       const value = named(rule, 'value');
       if (value) hideIt(value, !asks(rule));
       set(rule, 'role', 'group'); set(rule, 'aria-label', phrase(rule));
@@ -1324,7 +1326,7 @@ function draw(el, root) {
 }
 /** The test and the value that go with what the rule is about, from their template. */
 function kindOf(el, rule) {
-  const kind = all(el, 'template[data-el="kind"]').find(one => one.dataset.value === named(rule, 'what').value);
+  const kind = templateOf(el, rule);
   if (!kind) return;
   named(rule, 'rest').replaceChildren(kind.content.cloneNode(true));
   kinds.set(named(rule, 'rest'), kind.dataset.value);
