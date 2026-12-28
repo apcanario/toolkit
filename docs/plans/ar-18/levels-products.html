@@ -1677,7 +1677,8 @@ define(PART, {
       if (!isControlled(el)) draw(el, root);
       const first = door(el);
       stopAt(el, first);
-      // the browser gives the focus to it as it opens
+      // the browser gives the focus to it as it opens, and to the first one that has the word: "toggle", which takes it away, can come after the next opening
+      for (const option of all(el, `${OPTION}[autofocus]`)) option.removeAttribute('autofocus');
       first?.setAttribute('autofocus', '');
     },
     toggle(e, root) {

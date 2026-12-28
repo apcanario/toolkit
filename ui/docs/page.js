@@ -1,6 +1,6 @@
 // The frame of the site: copy, the search, the list of needs, and the examples that run in pages of their own (try.js). With no script each of them is a link or a list.
 // The parts of the frame (side-nav, top-bar, tabs, disclosure, field, sheet, button) are the library's own.
-import { mount } from './core.js';
+import { isSeen, mount } from './core.js';
 
 const KEY = Symbol.for('toolkit.lib.roots');
 if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
@@ -60,22 +60,55 @@ if (forms) {
   tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
 }
 
-// ---- the search. Its script comes when a person opens it the first time (find.js); the page "Choose a component" has it already
-const find = document.getElementById('find');
+// ---- the search. Its script comes when a person goes to the field the first time (find.js); the page "Choose a component" has it already
+const find = document.getElementById('find'), query = document.getElementById('query');
 let came = 'ready' in find.dataset;
-// the link goes to the list of needs when there is no script
-document.addEventListener('click', e => {
-  if (!e.target.closest('a[data-opens="find"]')) return;
-  e.preventDefault();
+const bring = () => {
   if (came || 'ready' in find.dataset) return;
   came = true;
-  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('found-now').textContent = 'The search did not load. Close it and open it again.'; } }));
+  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; find.dataset.open = ''; document.getElementById('found-now').textContent = 'The search did not load. Type again.'; } }));
+};
+query.addEventListener('focus', bring);
+query.addEventListener('input', bring);
+// with no script it goes to the list of needs. Enter and the arrow can come before the script: find.js does then what the last one asked
+find.addEventListener('submit', e => { e.preventDefault(); if (!('ready' in find.dataset)) find.dataset.waits = 'go'; });
+query.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && !('ready' in find.dataset)) { e.preventDefault(); find.dataset.waits = 'open'; } });
+document.addEventListener('click', e => { if (e.target.closest('a[data-opens="find"]')) { e.preventDefault(); query.focus(); query.select(); } });
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.composedPath()[0].closest?.('input, textarea, select, [contenteditable], [role="textbox"], dialog[open]')) return;
+  e.preventDefault();
+  query.focus();
+  query.select();
 });
+if (document.activeElement === query) bring();
 
-// ---- which section a person reads: in the menu, under the page
+// ---- the menu: what a person opens and closes stays so on the next page (the line after the menu in build.py puts it back)
 const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
+const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch { /* private: it stays for this page */ } };
+menu?.addEventListener('partchange', e => { if (e.target.dataset.el === 'body') keep(e.target.id, e.detail.open); });
+menu?.addEventListener('click', e => {
+  const link = e.target.closest('a[data-el="link"]');
+  if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  // the name of another page opens it there
+  if (link !== own) return keep(`places-${link.pathname.split('/').at(-1).replace('.html', '')}`, true);
+  if (!own.hasAttribute('aria-controls')) return;
+  // the name of this page opens and closes what is on it, and goes nowhere. A menu over the page stays (side-nav.js would close it)
+  e.preventDefault();
+  e.stopPropagation();
+  const open = own.getAttribute('aria-expanded') !== 'true';
+  own.setAttribute('aria-expanded', open);
+  keep(own.getAttribute('aria-controls'), open);
+});
+own?.addEventListener('keydown', e => { if (e.key === ' ' && own.hasAttribute('aria-controls')) { e.preventDefault(); if (!e.repeat) own.click(); } });
 // the page of a long list comes into view in the menu, and nothing else moves
-if (own && !menu.hasAttribute('popover')) menu.scrollTop = own.offsetTop - menu.clientHeight / 3;
+if (own && !menu.hasAttribute('popover')) {
+  // where its group is closed, the name of that
+  const now = [...menu.querySelectorAll('[data-el="head"][aria-current]'), own].findLast(isSeen);
+  if (now) menu.scrollTop += now.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 3;
+  // no row lies half under the name of its group, which stays at the head: 4 px of the 32 at most, for then each piece of a row that is left has the 24 px of WCAG 2.5.8
+  const name = menu.querySelector('h2'), foot = menu.getBoundingClientRect().top + name.offsetHeight + parseFloat(getComputedStyle(name).top), half = [...menu.querySelectorAll('a')].filter(isSeen).map(a => a.getBoundingClientRect()).find(r => r.top <= foot && r.bottom > foot);
+  if (half && menu.scrollTop) menu.scrollTop += half.top - foot + 4;
+}
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
   let wait = 0;
