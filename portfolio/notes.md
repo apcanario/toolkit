@@ -642,3 +642,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the look that the two are tints of is a copy with the same four parts. Lost: the starter of the repo, for it brings all its parts to each comparison; and a higher limit, for the time would have come again.
 - **Numbers:** 57 s to more than 120 s on GitHub before (49 runs of 27 December 2026), 13.9 s after, on a slow runner (run 52192192420). Here 30 s and 4 s. With three more parts drawn by the starter: 4 s still.
 - **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.
+
+### TK-31: a page that stood still in a test
+- **Changed:** no part. The test of the board that hung says in the log what stood still when it runs out of its time (`ui/tests/stands-still.ts`).
+- **Decision:** no repair, for the fault could not be made to come. Lost: a higher limit and a second try, which hide it; and a change of the sheet on suspicion.
+- **Numbers:** 0 hangs in 374 runs of the whole test with the new code of the sheet and 0 in 373 with the old one, 314 and 313 of them on GitHub (run 52230941757). In all earlier runs on GitHub 2 of 405 and 0 of 600.
+- **Went wrong:** the first probe left out most of the test, so its 3929 presses said little about it. It also asked the first dialog of the board if it was closed, and that was not the sheet. The hint, 2 of 14 runs and 0 of 31, looked stronger than it was: counted by tests it can be chance, one time in six.
+- **Picture:** none, for nothing that a person sees changed.

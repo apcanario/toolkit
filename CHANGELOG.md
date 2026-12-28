@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — TK-31: a page that stood still in a test (no version)
+TK-31 · 2026-12-28 · 04:38 to 00:00 UTC · 0 min
+- **No part changed.** Two runs on GitHub had a page of the board that got no more pictures, in the test that opens the toast and the sheet. It could not be made to hang: 0 of 374 runs of the whole test with `modal()` and 0 of 373 with the sheet from before it, 627 of the 747 in the Chromium of GitHub.
+- **In one of the two the sheet did not do it:** it was never opened, and the page still answered after the last thing that its code did. For the other one the cause is not known.
+- **`ui/tests/stands-still.ts`:** when a test of `swap-layout.spec.ts` runs out of its time, the log says what stood still: the script of the page, its pictures, or the whole browser. It changes no result and no limit.
+
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
 AR-18.18 · 2026-12-28 · 03:13 to 04:39 UTC · 47 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.
