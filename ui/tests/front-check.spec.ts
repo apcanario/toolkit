@@ -389,6 +389,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['the button up at the top looks as one that works', ['move-by-hand'], [['desk.css', null, '.d-nudge.d-nudge[aria-disabled="true"] { color: inherit; }']], ['state / move-by-hand / first', 'state / move-by-hand / last']],
   ['a quiet count that looks as a new one', ['count'], [['desk.css', null, '.d-mote.d-mote[data-quiet] { background: var(--fg); color: var(--bg); border: 0; line-height: 20px; }']], ['state / count / quiet']],
   ['a point that is too weak', ['count'], [['desk.css', null, '.d-mote.d-point.d-point { background: var(--line); }']], ['contrast / count / point']],
+  ['a person, and words that are cut', ['person', 'cut-words'], [], []],
+  ['letters that nobody can read', ['person'], [['desk.css', null, '.d-face.d-face { color: var(--mut); }']], ['contrast / person / as it opens']],
+  ['large letters that nobody can read', ['person'], [['desk.css', null, '.d-human.d-human[data-large] .d-init { color: #555; }']], ['contrast / person / large']],
+  ['nobody looks as somebody', ['person'], [['desk.css', null, '.d-human.d-human[data-nobody] > .d-face { background: var(--fg); } .d-human.d-human[data-nobody] > .d-face::before { content: none; }']], ['state / person / nobody']],
+  ['a rest that shows no focus', ['person'], [['desk.css', null, '.d-plus.d-plus:focus-visible { outline: none; }']], ['focus / person / dense, focus', 'focus / person / focus']],
+  ['a rest that is too small for a finger', ['person'], [['desk.css', null, '.d-plus.d-plus { height: 30px; }']], ['hit size / person', 'state / person / dense']],
+  ['large letters that do not fit in the face', ['person'], [['desk.css', null, '.d-human.d-human[data-large] .d-init { font-size: 80px; }']], ['fit / person / large, at 320, 360, 390, 1000, 1920 px']],
+  ['words that a look does not cut', ['cut-words'], [['desk.css', null, '.d-clip.d-clip .d-prose.d-prose { display: block; }']], ['fit / cut-words / at 320 px', 'fit / cut-words / at 320, 360 px', 'state / cut-words / cut']],
+  ['no button for the rest of the words', ['cut-words'], [['desk.css', null, '.d-unfold.d-unfold { visibility: hidden; }']], ['contrast / cut-words / rest', 'focus / cut-words / dense, focus', 'focus / cut-words / focus', 'state / cut-words / cut', 'state / cut-words / hover', 'state / cut-words / pressed']],
+  ['both words of the button', ['cut-words'], [['desk.css', null, '.d-unfold.d-unfold [hidden] { display: inline !important; }']], ['fit / cut-words / open, at 320 px', 'state / cut-words / hidden', 'state / cut-words / open']],
+  ['open, the words are still cut', ['cut-words'], [['desk.css', null, '.d-clip.d-clip .d-prose { max-height: 45px; overflow: hidden; }']], ['contrast / cut-words / open', 'fit / cut-words / open, at 320, 360 px', 'fit / cut-words / open, at 320, 360, 390, 1000 px', 'fit / cut-words / open, at 320, 360, 390, 1000, 1920 px']],
   ['weak digits of a count', ['count'], [['desk.css', null, '.d-mote.d-mote { background: var(--red); color: #000; } .d-mote.d-mote { color: var(--bg); }']], ['contrast / count / as it opens']],
   ['large numbers, and a history', ['large-number', 'history'], [], []],
   ['a bad trend that only its red tells from a good one', ['large-number'], [['desk.css', null, '.d-moved.d-moved[data-bad]::before { clip-path: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); }']], ['state / large-number / down and bad', 'state / large-number / up and bad']],
@@ -523,14 +534,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 89 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 91 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 89]);
+  expect([said.faults, said.parts.length]).toEqual([[], 91]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

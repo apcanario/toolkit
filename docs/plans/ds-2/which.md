@@ -65,6 +65,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | chooses one row of a list, and sees beside it what it is about | list-to-select |
 | puts the rows of a list in an order of their own | move-by-hand |
 | sees on a button or a link how many are new there | count |
+| sees who did it or who has it, by a small picture or by letters | person |
+| reads the first lines of a long note, and all of it when it matters | cut-words |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -287,6 +289,11 @@ Ask the question. The first answer is the part at the left.
 | move-by-hand, work-table | Does the order follow from a value? | work-table: a press on a head sorts | move-by-hand: a person decides it |
 | count, large-number | Is the number what one came for? | large-number | count: a small number on a thing that one opens |
 | count, state | Is it a number? | count: "3 new" | state: a word, "Late" |
+| person, tag | Can one take it away or filter by it? | tag: a word with a cross | person: a face with a name |
+| person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
+| cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |
+| cut-words, fit | Is there room for a button? | cut-words: all of it can be read | fit: a name on a button or a tile gets smaller |
+| cut-words, work-table | Is it a cell of a table? | work-table: one button shows all the long words | cut-words: one text with its own button |
 | list-to-select, tree | Are there levels? | tree | list-to-select: one column |
 | list-to-select, choice | Is it a list beside what it is about? | list-to-select: each row has room for a second line | choice: two to seven short values |
 | list-to-select, row | Does one of them stay chosen? | list-to-select | row: read, or a link to a page |

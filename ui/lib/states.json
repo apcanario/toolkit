@@ -8,11 +8,9 @@
   },
   "coming": [
     {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"},
-    {"part": "cut-words", "group": "lists", "state": "todo", "is": "Words that are cut, and a way to see all of them.", "from": "text-overflow"},
     {"part": "date", "group": "inputs", "state": "todo", "is": "A day, in the look of the library.", "from": "date-picker"},
     {"part": "error-page", "group": "feedback", "state": "todo", "is": "Not found, or no right to see it.", "from": "result-page"},
     {"part": "grey-forms", "group": "feedback", "state": "todo", "is": "Grey forms until the data comes.", "from": "skeleton"},
-    {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"},
-    {"part": "person", "group": "lists", "state": "todo", "is": "A person as a small picture, or as letters.", "from": "avatar"}
+    {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"}
   ]
 }

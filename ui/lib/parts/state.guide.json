@@ -43,6 +43,6 @@
     "printed with no grounds the signs are gone, and the words stay",
     "no person has tested it with a screen reader"
   ],
-  "related": ["tag", "alert", "progress", "work-table", "history", "large-number", "count"],
+  "related": ["tag", "alert", "progress", "work-table", "history", "large-number", "count", "person"],
   "status": { "state": "progress", "since": "e634a479", "reviewed": null }
 }

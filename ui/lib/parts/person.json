@@ -1,0 +1,58 @@
+{
+  "part": "person",
+  "group": "lists",
+  "source": "The line \"Person as a small picture\" of docs/plans/ar-17/README.md: the name as text is of Atlassian, the list for the rest of Fluent 2 and Atlassian. No app has it yet",
+  "elements": {
+    "person": "a span; it is the part. With an id when the app draws all of it again",
+    "face": "a span with aria-hidden=\"true\": the place of the picture and of the letters",
+    "letters": "in the face: a span. The library writes it from the name: the first letter of the first word and of the last one. A server can write it too. One that stands for nobody has none",
+    "picture": "optional, in the face: an img with alt=\"\", for the name is beside it, and with a width and a height. With none, with one that did not come, and until it is there, one sees the letters",
+    "text": "a span round the name and what is under it",
+    "name": "the name as text, always, also when only the face is seen",
+    "more": "optional: one short line under the name: what the person does, or since when",
+    "group": "optional: a ul round some of them, with a name (aria-label) and role=\"list\"",
+    "entry": "optional: the li of one in a group",
+    "rest": "optional: at the end of a group a button, \"+3\", that opens the list of all of them (part popover)"
+  },
+  "takes": {
+    "data-letters": "on the part: other letters than those of the name, one or two. After mount(): then call sync(part)",
+    "data-alone": "on the part: only the face is seen, and the name is heard",
+    "data-large": "on the part: the size for the head of a page",
+    "data-nobody": "on the part: nobody has it yet. The name says it: \"Nobody yet\""
+  },
+  "layout": "person.css",
+  "order": {
+    "face, text": "left to right"
+  },
+  "states": {
+    "picture": "[data-is=\"picture\"]",
+    "letters": "[data-is=\"letters\"]: there is no picture, or it is not there yet, or it did not come",
+    "alone": "[data-alone]",
+    "large": "[data-large]",
+    "nobody": "[data-nobody]",
+    "hover": "rest:hover",
+    "focus": "rest:focus-visible",
+    "pressed": "rest:active",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {},
+  "roles": "none of its own, and it takes no focus. In a link or a button it is a piece of its name. The rest is a native button whose name begins with what one sees: \"+3, show all 6\"",
+  "sets": [
+    "the text of letters",
+    "data-is on the part"
+  ],
+  "controlled": "the app writes the letters and data-is",
+  "front_draws": [
+    "a face of one size with a picture and with letters, so that nothing moves when the picture comes",
+    "the letters at 4.5:1, two wide ones in their face too",
+    "one with nobody, told with no colour",
+    "the rest as something that one can press, with 44 by 44 px or more, 24 or more when dense, and a focus mark at 3:1"
+  ],
+  "library_never": [
+    "loads a picture from another place",
+    "picks a colour from the name: a colour says nothing about a person, and two with the same one look like one",
+    "says who is there now: that is a word of the app",
+    "takes a press or the focus: the link round it does",
+    "makes a node"
+  ]
+}

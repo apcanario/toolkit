@@ -60,6 +60,8 @@ import './huge-table.js';
 import './list-to-select.js';
 import './move-by-hand.js';
 import './count.js';
+import './person.js';
+import './cut-words.js';
 
 import './history.js';
 import { mount } from './core.js';
