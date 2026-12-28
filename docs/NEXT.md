@@ -1,5 +1,15 @@
 # Next
 
+**Head of a page, and form in steps (2026-12-28, step AR-18.20):** the parts `page-head` and `form-steps`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.20. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-20.jpg` and `desktop-20.jpg`, and the merge.
+- **The example page of slice 12** takes `page-head` over its table and at the top of a record: the pages of the older steps still have a bare h1 and a row of buttons.
+- **The rules (a) to (g) of AR-18** are named by the row and stand in no file of this repo, as was found in AR-18.15. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Backlog: a head that gets smaller and stays at the top while one scrolls. On a phone it covers what has the focus, so it asks for a rule of its own.
+- Backlog: the steps down at the side of a wide form. Today they stand across, and with no room behind one button.
+- Backlog: steps that come or go with an answer.
+- Backlog: `top-bar.js` and `breadcrumbs.js` have their own copy of what `room.js` does. One file for the four would ask for the pages of all older steps to be tried again.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Edit in place, and upload (2026-12-28, step AR-18.19):** the parts `edit-in-place` and `upload`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.19. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-19.jpg` and `desktop-19.jpg`, and the merge.
 - **For the row "Cells to edit":** `edit-in-place` has the way in, Escape, the write that takes time and its bad end. Missing for a table: a layout with no label over the value, and the way from cell to cell. It was not tried in a cell.

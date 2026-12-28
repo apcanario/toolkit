@@ -17,7 +17,7 @@ const start = (page: Page, more: Parameters<typeof open>[2] = {}, html = FORM())
 const at = (page: Page) => page.evaluate(() => { const e = (window as any).root.activeElement; return !e || e === document.body ? '' : e.id || e.textContent.trim(); });
 const sent = (page: Page) => page.evaluate(() => (window as any).sent as Record<string, string>[]);
 /** What each step is, and the page that one sees. */
-const how = (page: Page) => page.evaluate(() => { const root = (window as any).root as Document; return { is: [...root.querySelectorAll<HTMLElement>('[data-el="step"]')].map(e => e.dataset.is).join(' '), page: [...root.querySelectorAll<HTMLElement>('[data-el="page"]')].filter(e => e.getClientRects().length).map(e => e.id).join(' ') }; });
+const how = (page: Page) => page.evaluate(() => { const root = (window as any).root as Document; return { is: [...root.querySelectorAll<HTMLElement>('#list > li')].map(e => e.dataset.is).join(' '), page: [...root.querySelectorAll<HTMLElement>('form > section')].filter(e => e.getClientRects().length).map(e => e.id).join(' ') }; });
 const type = async (page: Page, id: string, words: string) => { await page.locator(`#${id}`).fill(words); }, next = (page: Page) => page.locator('#next').click();
 /** On to the last step, with right answers. */
 const through = async (page: Page, steps = 3) => { for (const [id, words] of [['buyer', 'Mill'], ['street', 'Quay 7'], ['mail', 'a@b.example']].slice(0, steps)) { await type(page, id, words); await next(page); } };
@@ -72,6 +72,9 @@ for (const dir of ['', 'rtl']) test(`at 390 px one button says where one is, and
 test('a new step begins at its top, when the one before was longer than the window', async ({ page }) => {
   await start(page, { css: `${CSS} #p1 { min-height: 1600px } #p2 { min-height: 900px }` }); await type(page, 'buyer', 'Mill'); await page.locator('#next').scrollIntoViewIfNeeded(); await next(page); expect(await page.evaluate(() => Math.round((window as any).one('#steps').getBoundingClientRect().top))).toBe(0);
 });
+test('Enter in a field does what the button does: it goes on, and a wrong step stays', async ({ page }) => {
+  await start(page); await page.locator('#buyer').press('Enter'); expect(await at(page)).toBe('errors'); expect((await how(page)).page).toBe('p1'); await type(page, 'buyer', 'Mill'); await page.locator('#buyer').press('Enter'); expect((await how(page)).page).toBe('p2'); expect(await sent(page)).toEqual([]);
+});
 test('a draft: a button with formnovalidate sends the form as it is, from each step and with the answers of all', async ({ page }) => {
   await start(page, {}, FORM().replace('</div></form>', '<button id="keep" formnovalidate>Keep it</button></div></form>')); await through(page, 2); await page.locator('#g1').click(); await page.locator('#keep').click(); expect(await sent(page)).toEqual([{ buyer: 'Mill', street: 'Quay 7', mail: '' }]); expect((await how(page)).page).toBe('p1');
 });
@@ -80,12 +83,22 @@ test('an app that begins at a later step, and a reset', async ({ page }) => {
   await page.locator('#form').evaluate((f: HTMLFormElement) => f.reset()); await expect.poll(() => how(page)).toEqual({ is: 'now later later later', page: 'p1' });
   await start(page, { app: 'root.addEventListener("reset", e => e.preventDefault());' }, FORM(2)); await page.locator('#form').evaluate((f: HTMLFormElement) => f.reset()); await drawnAfter(page, 50); expect((await how(page)).page, 'a reset that the app stopped').toBe('p3');
 });
+for (const part of ['pagination', 'side-panel', 'date-range', 'breadcrumbs']) test(`another part in a step keeps its own elements: ${part}`, async ({ page }) => {
+  await start(page, {}, FORM().replace('</section>', () => `${bare(part)}</section>`)); expect(await how(page)).toEqual({ is: 'now later later later', page: 'p1' }); await expect(page.locator('#p1')).toBeVisible(); const inner = await page.locator('#p1 [data-part]').count(); expect(inner).toBeGreaterThan(1);
+  await page.locator('#p1 :is(input, select)').evaluateAll(all => { for (const e of all as HTMLInputElement[]) e.required = false; }); await type(page, 'buyer', 'Mill'); await next(page); await expect(page.locator('#p2')).toBeVisible(); await expect(page.locator('#p1')).toBeHidden(); expect(await at(page)).toBe('t2'); await page.locator('#back').click(); await expect(page.locator('#p1')).toBeVisible();
+});
+test('an app that draws the part again in its listener: the focus is on the name of the new step', async ({ page }) => {
+  await start(page, { app: `const again = ${JSON.stringify(FORM(1).replace('name="buyer" type="text"', 'name="buyer" type="text" value="Mill"'))}; root.addEventListener("partchange", e => { if (e.detail.to === "delivery") host.innerHTML = again; });` }); await type(page, 'buyer', 'Mill'); await next(page); expect(await how(page)).toEqual({ is: 'done now later later', page: 'p2' }); expect(await at(page)).toBe('t2');
+});
+test('the app does not hear that a wrong answer of a later step is right', async ({ page }) => {
+  await start(page); await through(page, 1); await next(page); await page.locator('#back').click(); await told(page); await next(page); expect((await told(page)).filter(t => t.of === 'field')).toEqual([]); await expect(page.locator('#e-street')).toBeVisible();
+});
 test('data-controlled: the library writes nothing, tells of each step, and still holds back the submit', async ({ page }) => {
   const html = FORM().replace('id="steps"', 'id="steps" data-controlled').replace('data-is="now"', 'data-is="now"').replaceAll(/data-el="page" id="p([234])"/g, 'data-el="page" id="p$1" data-later hidden');
   await start(page, {}, html); const now = () => page.locator('#steps nav, #p2').evaluateAll(all => all.map(e => e.outerHTML)), was = await now(); await type(page, 'buyer', 'Mill'); await told(page); await next(page); expect((await told(page)).filter(t => 'to' in t)).toEqual([{ of: 'steps', from: 'customer', to: 'delivery', by: 'next' }]); expect(await now()).toEqual(was); expect(await sent(page)).toEqual([]); expect((await how(page)).page).toBe('p1');
 });
 test('with no script all fields are there with the button that sends; before the script runs one sees the first step', async ({ browser }) => {
-  const off = await browser.newContext({ javaScriptEnabled: false }), page = await off.newPage(); await open(page, FORM(), { script: false, css: CSS }); for (const id of IDS) await expect(page.locator(`#${id}`)).toBeVisible(); await expect(page.locator('#open')).toBeHidden(); await expect(page.locator('#g1')).toBeHidden(); await expect(page.locator('#next')).toHaveText(/Send the order/); await expect(page.locator('#next [data-el="onward"]')).toBeHidden(); await off.close();
+  const off = await browser.newContext({ javaScriptEnabled: false }), page = await off.newPage(); await open(page, FORM(), { script: false, css: CSS }); for (const id of IDS) await expect(page.locator(`#${id}`)).toBeVisible(); await expect(page.locator('#open')).toBeHidden(); await expect(page.locator('#g1')).toBeHidden(); await expect(page.locator('#next')).toHaveText(/Send the order/); await expect(page.locator('#next [data-el="onward"]')).toBeHidden(); await open(page, bare('form-steps'), { script: false, css: CSS }); for (const id of ['buyer', 'street', 'bill-to']) await expect(page.locator(`#${id}`), 'also where the markup hides the other steps').toBeVisible(); await expect(page.locator('[data-el="last"]')).toBeVisible(); await expect(page.locator('[data-el="onward"]')).toBeHidden(); await off.close();
   const on = await browser.newContext(), early = await on.newPage(); await open(early, FORM(), { script: false, css: CSS }); await expect(early.locator('#buyer')).toBeVisible(); await expect(early.locator('#street')).toBeHidden(); await on.close();
 });
 test('axe finds nothing: at the first step, wrong, in the middle, folded and with the list open', async ({ page }) => {

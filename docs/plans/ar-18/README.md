@@ -725,6 +725,54 @@ node docs/plans/ar-18/faults-15.mjs                             # 34 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
+# AR-18.20: head of a page, and form in steps
+
+To press: `order-steps.html`, one file (`build-20.py`). An invoice with its head, and an order in four steps under it. Beside it stands what the app heard. The address picks: `order-steps.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&step=3` (grey: with no colour; old: before this step; step: the form begins there).
+
+| | |
+|---|---|
+| Before and after at 390 px, a step that is not right, the other actions, and the list of the steps, light and dark. `pictures-20.mjs` stops when the form goes on with a wrong answer, when the focus is not where it should be, or when something is cut | `phone-20.jpg` |
+| Before and after at 1440 px; at 1024 px the last step, dense, and from right to left with the colour taken out and a step to repair | `desktop-20.jpg` |
+
+## What was read, on 2026-12-28
+
+The W3C has no pattern for either of the two. Its tutorial has a page on forms in steps.
+
+| Page | What it decided |
+|---|---|
+| [W3C, multi-page forms](https://www.w3.org/WAI/tutorials/forms/multi-page/) | An ordered list of the steps; the word for a step that is done stands in it; a way back to the steps that are done, with no answer lost; each step says how far one is |
+| [Carbon, progress indicator, guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator/guidelines) | Three steps or more. The states. The answers are checked before one goes on. The arrows go from step to step. A step that is off takes no focus |
+| [Atlassian, progress tracker](https://atlassian.design/components/progress-tracker/usage) | A step that one has been in can be opened again. Not more than six |
+| [GOV.UK, question pages](https://design-system.service.gov.uk/patterns/question-pages/) | A way back on each step |
+| [Atlassian, page header](https://atlassian.design/components/page-header/usage) | One for a page, and none in a dialog. The name takes more lines and is not cut. Code can bring the focus to it |
+
+## Decided
+
+- **One native form for all steps.** So one submit, one `FormData`, one reset, and a page that works with no script. Lost: a form for each step.
+- **A step that is to come is not asked, and its fields are not off.** Lost: `disabled` on its fieldset, for then a draft that is kept on the way loses the answers of a later step that one has filled in already.
+- **To go ahead over some steps asks all of them,** and the first wrong one comes. To go back asks nothing.
+- **Three signs of what a step is are in the markup** (`aria-current`, `data-is`, `disabled`), and the library reads the first two when it starts. So an app can begin at a later step.
+- **The focus goes to the name of the new step,** and no live region says it a second time.
+- **The arrows move the focus and open nothing,** and each step stays a stop of the Tab key. They are buttons, and nothing tells a screen reader of the arrows.
+- **All actions but the first fold in one go,** as the middle of the breadcrumbs does. Lost: one after the other, as in the toolbar, which wants each of them two times in the markup.
+- **The actions are no toolbar and no menu.** AR-17 has it so: the head has no keys of its own, and the Tab key goes from button to button.
+- **The name is never cut.** With less than 16 times the size of its letters the actions go under it.
+
+## Left out, with its reason
+
+- A head that gets smaller and stays while one scrolls: on a phone it covers what has the focus. In the backlog (`docs/NEXT.md`).
+- Search and filters in the head: `table-bar` stands under it.
+- The steps down at the side, and steps that come with an answer: no case asks for them yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-page-head lib-form-steps       # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-20.mjs                             # 57 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
 # AR-18.19: edit in place, and upload
 
 To press: `edit-files.html`, one file (`build-19.py`). One bill with four values and its files, and a net that is made up: "Gone" lets each value and each file fail. Beside it stands what the app heard. The address picks: `edit-files.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&net=gone&quick=1` (grey: with no colour; old: before this step; net: gone from the start; quick: no waiting, for a picture).

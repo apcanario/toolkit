@@ -5,15 +5,15 @@ import { isOpen } from './hang.js';
 
 const AWAY = 'data-away', CAN = 'a[href], button:not(:disabled)';
 const widths = new WeakMap();
-/** The box and its button. With no button it stays in the page. */
-export const pairOf = el => { const box = named(el, 'fold'), button = box?.id && all(el, `[data-el="open"][popovertarget="${CSS.escape(box.id)}"]`)[0]; return button ? [box, button] : null; };
+/** The box and its button, in `el`: what holds the two and no other part. With no button it stays in the page. */
+const pairOf = el => { const box = el && named(el, 'fold'), button = box?.id && all(el, `[data-el="open"][popovertarget="${CSS.escape(box.id)}"]`)[0]; return button ? [box, button] : null; };
 function put(box, button, on) {
   if (box.hasAttribute('popover') !== on) { if (on) box.setAttribute('popover', ''); else box.removeAttribute('popover'); }
   if (button.hasAttribute(AWAY) === on) button.toggleAttribute(AWAY, !on);
 }
-/** Fold it or not. isOver(el): is there no room, with all of it in the page? In one go, before the browser draws: nobody sees a step of it. goal(box): what takes the focus when the box is in the page again. */
-export function fit(el, isOver, goal = box => box.querySelector(CAN)) {
-  const pair = pairOf(el), wide = el.clientWidth;
+/** Fold it or not. place: the element of the part that holds the box and its button. isOver(el): is there no room, with all of it in the page? In one go, before the browser draws: nobody sees a step of it. goal(box): what takes the focus when the box is in the page again. */
+export function fit(el, place, isOver, goal = box => box.querySelector(CAN)) {
+  const pair = pairOf(place), wide = el.clientWidth;
   if (!pair || isControlled(el) || !el.getClientRects().length) return; // with no button for it all of it stays, in as many lines as it needs
   // with the box open and the same room nothing is asked: to ask is to close it
   if (pair[0].hasAttribute('popover') && isOpen(pair[0]) && widths.get(el) === wide) return;

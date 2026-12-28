@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-28 — AR-18.20: head of a page, and form in steps (no version)
+AR-18.20 · 2026-12-28 · 04:38 to TIME
+- **`page-head`:** the way back up, the name of the page as its h1, the part `state` beside it, one line under it, and the actions. Where the actions have no room beside each other, all but the first go behind one button. Each action stands in the page one time, so the app has one listener. An app that changes its pages itself brings the focus to the name.
+- **`form-steps`:** round the part `form`. It shows one step at a time, and a line over it says which ones are done, where one is and what is to come. To go on, the answers of the step must be right; to go back asks nothing and loses nothing. The app hears one `submit`, after the last step, with all answers.
+- **A wrong answer in an earlier step** brings that step, with the list of errors, also when the server said no after the last one. A line of the list leads into its field in each step.
+- **On a phone** one button says "Step 2 of 4: Delivery" and opens the list. With no script all fields and the button that sends are there.
+- **`form`:** a field of a step that is still to come is not asked. A form with no steps is as before.
+- **`room.js`:** one element that stands in the page where there is room, and in a box behind its button where there is none. It is no part; both parts use it.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/order-steps.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.19: edit in place, and upload (no version)
 AR-18.19 · 2026-12-28 · 03:55 to 04:30 UTC · 35 min
 - **`edit-in-place`:** a value stands in the page as words, and a press makes a field of it, round the part `field`. Enter, the save button and leaving the field save. Escape gives the old value back, with the focus on it, and what is round it hears no Escape: a dialog stays open.

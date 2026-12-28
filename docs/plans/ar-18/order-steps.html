@@ -34,23 +34,27 @@
 :where([data-part="page-head"]) > :where([data-el="words"]) { flex: 1 1 16em; display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; }
 :where([data-part="page-head"]) :where([data-el="title"]) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 :where([data-part="page-head"]) :where([data-el="about"]) { flex: 1 0 100%; min-width: 0; }
-:where([data-part="page-head"]) :where([data-el="actions"], [data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="page-head"] > [data-el="actions"], [data-part="page-head"] > [data-el="actions"] > [data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="page-head"]) > :where([data-el="actions"]) { flex: 0 0 auto; max-width: 100%; }
-:where([data-part="page-head"][data-row]) :where([data-el="actions"], [data-el="fold"]:not([popover])) { flex-wrap: nowrap; }
+:where([data-part="page-head"][data-row] > [data-el="actions"], [data-part="page-head"][data-row] > [data-el="actions"] > [data-el="fold"]:not([popover])) { flex-wrap: nowrap; }
 [data-part="page-head"][data-row] > [data-el="actions"] { max-width: none; }
 :where([data-part="page-head"][data-row]) > [data-el="actions"]:has(> [data-el="fold"][popover]) { flex-wrap: wrap; max-width: 100%; }
-[data-part="page-head"][data-row] [data-el="actions"] > *, [data-part="page-head"][data-row] [data-el="fold"]:not([popover]) > * { flex: none; }
-[data-part="page-head"] [data-away], [data-part="page-head"] [data-el="fold"][popover]:not(:popover-open) { display: none !important; }
-:where([data-part="form-steps"]) :where([data-el="steps"]) { contain: inline-size; }
-:where([data-part="form-steps"]) :where([data-el="fold"]) { margin: 0; padding: 0; list-style: none; }
-:where([data-part="form-steps"]) :where([data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: flex-start; }
-[data-part="form-steps"][data-row] [data-el="fold"]:not([popover]) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); white-space: nowrap; }
-:where([data-part="form-steps"]) :where([data-el="open"]) { width: 100%; text-align: start; }
-:where([data-part="form-steps"]) :where([data-el="page"]) { min-width: 0; }
-:where([data-part="form-steps"]) :where([data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
-[data-part="form-steps"] [data-away], [data-part="form-steps"] [data-el="fold"][popover]:not(:popover-open), [data-part="form-steps"] :is([data-el="page"], [data-el="back"])[hidden] { display: none !important; }
-@media (scripting: enabled) { [data-part="form-steps"]:not(:has([data-el="page"][hidden])) [data-el="page"] ~ [data-el="page"] { display: none; } }
-@media (scripting: none) { [data-part="form-steps"] :is([data-el="steps"], [data-el="back"]) { display: none; } }
+[data-part="page-head"][data-row] > [data-el="actions"] > *, [data-part="page-head"][data-row] > [data-el="actions"] > [data-el="fold"]:not([popover]) > * { flex: none; }
+[data-part="page-head"] > [data-el="actions"] > :is([data-away], [data-el="fold"][popover]:not(:popover-open)) { display: none !important; }
+:where([data-part="form-steps"] > [data-el="steps"]) { contain: inline-size; }
+:where([data-part="form-steps"] > [data-el="steps"]) > :where([data-el="fold"]) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="form-steps"] > [data-el="steps"]) > :where([data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: flex-start; }
+[data-part="form-steps"][data-row] > [data-el="steps"] > [data-el="fold"]:not([popover]) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); white-space: nowrap; }
+:where([data-part="form-steps"] > [data-el="steps"] > [data-el="open"]) { width: 100%; text-align: start; }
+:where([data-part="form-steps"] > form > [data-el="page"]) { min-width: 0; }
+:where([data-part="form-steps"] > form > [data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
+[data-part="form-steps"] > [data-el="steps"] > :is([data-away], [data-el="fold"][popover]:not(:popover-open)), [data-part="form-steps"] > form > [data-el="page"][hidden], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="back"][hidden] { display: none !important; }
+@media (scripting: enabled) { [data-part="form-steps"]:not(:has(> form > [data-el="page"][hidden])) > form > [data-el="page"] ~ [data-el="page"] { display: none; } }
+@media (scripting: none) {
+[data-part="form-steps"] > [data-el="steps"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="back"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="next"] > [data-el="onward"] { display: none !important; }
+[data-part="form-steps"] > form > [data-el="page"][hidden] { display: block !important; }
+[data-part="form-steps"] > form > [data-el="foot"] > [data-el="next"] > [data-el="last"][hidden] { display: inline !important; }
+}
 :host {
 --bg: #efeee9;
 --fg: #101014;
@@ -1112,15 +1116,15 @@ const { isOpen } = $hang;
 
 const AWAY = 'data-away', CAN = 'a[href], button:not(:disabled)';
 const widths = new WeakMap();
-/** The box and its button. With no button it stays in the page. */
-const pairOf = el => { const box = named(el, 'fold'), button = box?.id && all(el, `[data-el="open"][popovertarget="${CSS.escape(box.id)}"]`)[0]; return button ? [box, button] : null; };
+/** The box and its button, in `el`: what holds the two and no other part. With no button it stays in the page. */
+const pairOf = el => { const box = el && named(el, 'fold'), button = box?.id && all(el, `[data-el="open"][popovertarget="${CSS.escape(box.id)}"]`)[0]; return button ? [box, button] : null; };
 function put(box, button, on) {
   if (box.hasAttribute('popover') !== on) { if (on) box.setAttribute('popover', ''); else box.removeAttribute('popover'); }
   if (button.hasAttribute(AWAY) === on) button.toggleAttribute(AWAY, !on);
 }
-/** Fold it or not. isOver(el): is there no room, with all of it in the page? In one go, before the browser draws: nobody sees a step of it. goal(box): what takes the focus when the box is in the page again. */
-function fit(el, isOver, goal = box => box.querySelector(CAN)) {
-  const pair = pairOf(el), wide = el.clientWidth;
+/** Fold it or not. place: the element of the part that holds the box and its button. isOver(el): is there no room, with all of it in the page? In one go, before the browser draws: nobody sees a step of it. goal(box): what takes the focus when the box is in the page again. */
+function fit(el, place, isOver, goal = box => box.querySelector(CAN)) {
+  const pair = pairOf(place), wide = el.clientWidth;
   if (!pair || isControlled(el) || !el.getClientRects().length) return; // with no button for it all of it stays, in as many lines as it needs
   // with the box open and the same room nothing is asked: to ask is to close it
   if (pair[0].hasAttribute('popover') && isOpen(pair[0]) && widths.get(el) === wide) return;
@@ -1148,7 +1152,7 @@ function follows(name, inner, again) {
     for (const one of [el, ...inner(el)]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
   };
 }
-return { pairOf, fit, follows };
+return { fit, follows };
 })();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -1274,7 +1278,7 @@ function look(form) {
   // each field hears that it is wrong, and shows its own error
   for (const one of wrong) one.checkValidity();
   // and one whose rule the app took away in code is right again
-  for (const one of form.elements) if (isRight(one)) {
+  for (const one of form.elements) if (isValid(one)) {
     const part = one.closest('[data-part="field"], [data-part="select"], [data-part="combobox"], [data-part="multiselect"], [data-part="switch-field"]'), error = part && named(part, 'error');
     // the part can hold more than its input: a value with no words, a button
     if (error && one === named(part, 'input') && !error.hidden && send(part, { valid: true })) error.hidden = true;
@@ -1396,17 +1400,17 @@ const $page_head = (() => {
 // Page head: where one is, the name of the page, how it stands, and what one can do here. Where the actions have no room beside each other, all but the first go behind one button.
 // Each action stands in the page one time, and the app listens to it alone. The way up is breadcrumbs.js, the state is the part state.
 // Read on 2026-12-28: https://atlassian.design/components/page-header/usage and https://www.w3.org/WAI/tutorials/page-structure/headings/. The rule: parts/page-head.json.
-const { define, give, named, partOf } = $core;
+const { define, give, isOff, named, partOf } = $core;
 const { hide, listens } = $hang;
 const { fit, follows } = $room;
 
-const PART = 'page-head', FOLD = `[data-part="${PART}"] [data-el="fold"]`, shared = listens(FOLD);
+const PART = 'page-head', FOLD = `[data-part="${PART}"] > [data-el="actions"] > [data-el="fold"]`, shared = listens(FOLD); // the breadcrumbs in it have a fold too
 /** The actions are as wide as their words. Are they wider than the head? */
 function isOver(el) {
   const acts = named(el, 'actions'), s = getComputedStyle(el);
   return acts.getBoundingClientRect().width > el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + .5;
 }
-const look = el => { if (named(el, 'actions')) fit(el, isOver); };
+const look = el => { const acts = named(el, 'actions'); if (acts) fit(el, acts, isOver); };
 const watch = follows(PART, el => [...named(el, 'actions')?.querySelectorAll('button, a') ?? []], look);
 
 define(PART, {
@@ -1423,7 +1427,7 @@ define(PART, {
       shared.click(e, root);
       // it is chosen: the box is out of its way. One that opens a box of its own keeps it
       const box = partOf(e, PART) && e.target.closest(`${FOLD}[popover]`), act = box && e.target.closest('button, a[href]');
-      if (act && box.contains(act) && !act.hasAttribute('popovertarget') && !e.target.closest('[data-part="menu"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) hide(box);
+      if (act && box.contains(act) && !isOff(act) && !act.hasAttribute('popovertarget') && !e.target.closest('[data-part="menu"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) hide(box);
     },
   },
 });
@@ -1433,13 +1437,16 @@ const $form_steps = (() => {
 // Form in steps: one long form whose groups come one after the other, with a line over it that says which steps are done, where one is, and what is still to come.
 // It is one native form, so the app gets one submit with all answers. The check, the list of errors and the way to a wrong field are of form.js; here is which step is there, and which ones a person can go to.
 // State is in the markup: aria-current="step" at the step of now, and data-is at the farthest one. Read on 2026-12-28: https://www.w3.org/WAI/tutorials/forms/multi-page/. The rule: parts/form-steps.json.
-const { all, define, give, isControlled, isOff, named, partOf, send, set, write } = $core;
+const { all, define, give, isControlled, isOff, named, partOf, send, set, sync, write } = $core;
 const { clear, go: toField, goalOf, look } = $form;
 const { hide, listens } = $hang;
 const { fit, follows } = $room;
 
-const PART = 'form-steps', STEPS = `[data-part="${PART}"]`, FOLD = `${STEPS} [data-el="fold"]`, GO = `${STEPS} [data-el="go"]`, NOW = '[aria-current="step"]', shared = listens(FOLD);
-const buttonsOf = el => all(el, '[data-el="fold"] [data-el="go"]'), pagesOf = el => all(el, '[data-el="page"]'), formOf = el => el.querySelector('form'), stepOf = button => button.closest('[data-el="step"]');
+const PART = 'form-steps', STEPS = `[data-part="${PART}"]`, STAIR = `${STEPS} > [data-el="steps"]`, FOLD = `${STAIR} > [data-el="fold"]`, GO = `${STAIR} [data-el="go"]`, NOW = '[aria-current="step"]', shared = listens(FOLD);
+// a step holds any other part, and that one can have a page, a fold or a button to go back of its own: what is of this part is a child of what is of this part
+const child = (el, name) => el && [...el.children].find(one => one.dataset.el === name) || null;
+const stairOf = el => child(el, 'steps'), formOf = el => el.querySelector(':scope > form'), pagesOf = el => [...formOf(el)?.children ?? []].filter(one => one.dataset.el === 'page'), footOf = (el, name) => child(child(formOf(el), 'foot'), name);
+const buttonsOf = el => all(el, ':scope > [data-el="steps"] [data-el="go"]'), stepOf = button => button.closest('[data-el="step"]');
 const nowOf = el => Math.max(0, buttonsOf(el).findIndex(one => one.matches(NOW)));
 /** The farthest step that a person has seen: one that was there says what it is, and one to come says "later" or nothing. */
 const farthest = el => Math.max(nowOf(el), buttonsOf(el).findLastIndex(one => ['done', 'begun', 'wrong'].includes(stepOf(one).dataset.is)));
@@ -1448,7 +1455,7 @@ const off = (one, on) => { if (one && one.hidden !== on) one.hidden = on; };
 
 /** All that one sees of it: step `now` is there, and one can go as far as step `far`. */
 function draw(el, now = nowOf(el), far = farthest(el)) {
-  const buttons = buttonsOf(el), pages = pagesOf(el), last = buttons.length - 1, next = named(el, 'next');
+  const buttons = buttonsOf(el), pages = pagesOf(el), last = buttons.length - 1, next = footOf(el, 'next');
   pages.forEach((page, i) => { off(page, i !== now); if (page.hasAttribute('data-later') !== i > now) page.toggleAttribute('data-later', i > now); });
   buttons.forEach((button, i) => {
     const step = stepOf(button), is = i === now ? 'now' : i > far ? 'later' : i === far ? 'begun' : isRight(pages[i]) ? 'done' : 'wrong';
@@ -1457,18 +1464,22 @@ function draw(el, now = nowOf(el), far = farthest(el)) {
     if (button.disabled !== (i > far)) button.disabled = i > far;
     for (const word of ['done', 'wrong']) off(named(step, word), word !== is);
   });
-  const open = named(el, 'open'), says = { at: now + 1, of: last + 1, name: buttons[now] ? named(buttons[now], 'name')?.textContent.trim() ?? '' : '' };
+  const open = child(stairOf(el), 'open'), says = { at: now + 1, of: last + 1, name: buttons[now] ? named(buttons[now], 'name')?.textContent.trim() ?? '' : '' };
   if (open?.dataset.text) write(open, open.dataset.text.replace(/\{(at|of|name)\}/g, (_, word) => says[word]));
-  off(named(el, 'back'), now === 0);
+  off(footOf(el, 'back'), now === 0);
   if (next) { off(named(next, 'onward'), now === last); off(named(next, 'last'), now !== last); }
 }
 /** The step is there, and the focus is on its name: a person who does not see the page hears where they are. */
 function show(el, to, focus = true) {
-  const form = formOf(el), page = pagesOf(el)[to], title = page && (named(page, 'title') ?? page), top = el.getBoundingClientRect().top;
-  if (!page) return;
+  const form = formOf(el);
+  if (!pagesOf(el)[to]) return;
   if (form) clear(form);
   draw(el, to, Math.max(to, farthest(el)));
-  if (!focus) return;
+  if (focus) land(el, to);
+}
+function land(el, to) {
+  const page = pagesOf(el)[to], title = page && (child(page, 'title') ?? page), top = el.getBoundingClientRect().top;
+  if (!title) return;
   give(title, 'tabindex', -1);
   title.focus({ preventScroll: true });
   // the step before was longer: the new one begins over the window
@@ -1489,7 +1500,14 @@ function passes(el, to) {
 function move(el, to, by) {
   const from = nowOf(el), buttons = buttonsOf(el);
   if (to === from || !buttons[to] || to > from && !passes(el, to)) return;
-  if (send(el, { from: valueOf(buttons[from]), to: valueOf(buttons[to]), by })) show(el, to);
+  tell(el, from, to, by);
+}
+/** The app hears it, and then the step is there. An app that drew the part again in its listener has drawn the step too: then only the focus is missing. */
+function tell(el, from, to, by) {
+  const root = el.getRootNode(), { id } = el, buttons = buttonsOf(el), go = send(el, { from: valueOf(buttons[from]), to: valueOf(buttons[to]), by });
+  if (el.isConnected) { if (go) show(el, to); return; }
+  const now = id && root.getElementById(id);
+  if (now) { sync(now); land(now, nowOf(now)); }
 }
 const valueOf = button => button.getAttribute('value') ?? '';
 /** Go to a step in code, by its value: after your server said yes, or to a place that was kept. It asks nothing and sends no event. False: there is no such step. */
@@ -1500,9 +1518,9 @@ function open(el, value, { focus = true } = {}) {
   return true;
 }
 
-const isOver = el => { const fold = named(el, 'fold'), { left, right } = fold.getBoundingClientRect(); return [...fold.children].some(one => { const r = one.getBoundingClientRect(); return r.left < left - .5 || r.right > right + .5; }); };
-const room = el => { if (named(el, 'fold')) fit(el, isOver, box => box.querySelector(NOW)); };
-const watch = follows(PART, el => all(el, '[data-el="fold"] > *'), room);
+const isOver = el => { const fold = child(stairOf(el), 'fold'), { left, right } = fold.getBoundingClientRect(); return [...fold.children].some(one => { const r = one.getBoundingClientRect(); return r.left < left - .5 || r.right > right + .5; }); };
+const room = el => { if (child(stairOf(el), 'fold')) fit(el, stairOf(el), isOver, box => box.querySelector(NOW)); };
+const watch = follows(PART, el => all(el, ':scope > [data-el="steps"] > [data-el="fold"] > *'), room);
 
 define(PART, {
   sync(el) { draw(el); room(el); watch(el); },
@@ -1514,7 +1532,7 @@ define(PART, {
       if (!el || e.submitter?.formNoValidate || now >= buttons.length - 1) return;
       // the app hears one submit, that of the last step
       e.preventDefault(); e.stopImmediatePropagation();
-      if (send(el, { from: valueOf(buttons[now]), to: valueOf(buttons[now + 1]), by: 'next' })) show(el, now + 1);
+      tell(el, now, now + 1, 'next');
     },
     // what is wrong stands in an earlier step: that one comes, before the focus goes to the list or to the field
     partchange(e) {
@@ -1527,9 +1545,9 @@ define(PART, {
     reset(e) { const el = e.target.closest?.(STEPS); if (el && e.target === formOf(el)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(el)) draw(el, 0, 0); }); },
     click(e, root) {
       shared.click(e, root);
-      const el = partOf(e, PART), button = e.target.closest('[data-el="go"], [data-el="back"]');
+      const el = partOf(e, PART), button = e.target.closest(`${GO}, ${STEPS} > form > [data-el="foot"] > [data-el="back"]`);
       if (!el) return;
-      const line = e.target.closest('[data-el="errors"] [data-el="line"]'), goal = line && goalOf(line), page = goal?.closest('[data-el="page"]');
+      const line = e.target.closest('[data-el="errors"] [data-el="line"]'), goal = line && goalOf(line), page = goal && pagesOf(el).find(one => one.contains(goal));
       // a line of the list whose field stands in another step
       if (page?.hidden && e.defaultPrevented && !isControlled(el)) { draw(el, pagesOf(el).indexOf(page)); toField(goal, formOf(el)); }
       if (!button || isOff(button) || e.defaultPrevented) return;

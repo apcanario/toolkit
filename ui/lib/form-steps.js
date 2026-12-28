@@ -1,13 +1,16 @@
 // Form in steps: one long form whose groups come one after the other, with a line over it that says which steps are done, where one is, and what is still to come.
 // It is one native form, so the app gets one submit with all answers. The check, the list of errors and the way to a wrong field are of form.js; here is which step is there, and which ones a person can go to.
 // State is in the markup: aria-current="step" at the step of now, and data-is at the farthest one. Read on 2026-12-28: https://www.w3.org/WAI/tutorials/forms/multi-page/. The rule: parts/form-steps.json.
-import { all, define, give, isControlled, isOff, named, partOf, send, set, write } from './core.js';
+import { all, define, give, isControlled, isOff, named, partOf, send, set, sync, write } from './core.js';
 import { clear, go as toField, goalOf, look } from './form.js';
 import { hide, listens } from './hang.js';
 import { fit, follows } from './room.js';
 
-const PART = 'form-steps', STEPS = `[data-part="${PART}"]`, FOLD = `${STEPS} [data-el="fold"]`, GO = `${STEPS} [data-el="go"]`, NOW = '[aria-current="step"]', shared = listens(FOLD);
-const buttonsOf = el => all(el, '[data-el="fold"] [data-el="go"]'), pagesOf = el => all(el, '[data-el="page"]'), formOf = el => el.querySelector('form'), stepOf = button => button.closest('[data-el="step"]');
+const PART = 'form-steps', STEPS = `[data-part="${PART}"]`, STAIR = `${STEPS} > [data-el="steps"]`, FOLD = `${STAIR} > [data-el="fold"]`, GO = `${STAIR} [data-el="go"]`, NOW = '[aria-current="step"]', shared = listens(FOLD);
+// a step holds any other part, and that one can have a page, a fold or a button to go back of its own: what is of this part is a child of what is of this part
+const child = (el, name) => el && [...el.children].find(one => one.dataset.el === name) || null;
+const stairOf = el => child(el, 'steps'), formOf = el => el.querySelector(':scope > form'), pagesOf = el => [...formOf(el)?.children ?? []].filter(one => one.dataset.el === 'page'), footOf = (el, name) => child(child(formOf(el), 'foot'), name);
+const buttonsOf = el => all(el, ':scope > [data-el="steps"] [data-el="go"]'), stepOf = button => button.closest('[data-el="step"]');
 const nowOf = el => Math.max(0, buttonsOf(el).findIndex(one => one.matches(NOW)));
 /** The farthest step that a person has seen: one that was there says what it is, and one to come says "later" or nothing. */
 const farthest = el => Math.max(nowOf(el), buttonsOf(el).findLastIndex(one => ['done', 'begun', 'wrong'].includes(stepOf(one).dataset.is)));
@@ -16,7 +19,7 @@ const off = (one, on) => { if (one && one.hidden !== on) one.hidden = on; };
 
 /** All that one sees of it: step `now` is there, and one can go as far as step `far`. */
 function draw(el, now = nowOf(el), far = farthest(el)) {
-  const buttons = buttonsOf(el), pages = pagesOf(el), last = buttons.length - 1, next = named(el, 'next');
+  const buttons = buttonsOf(el), pages = pagesOf(el), last = buttons.length - 1, next = footOf(el, 'next');
   pages.forEach((page, i) => { off(page, i !== now); if (page.hasAttribute('data-later') !== i > now) page.toggleAttribute('data-later', i > now); });
   buttons.forEach((button, i) => {
     const step = stepOf(button), is = i === now ? 'now' : i > far ? 'later' : i === far ? 'begun' : isRight(pages[i]) ? 'done' : 'wrong';
@@ -25,18 +28,22 @@ function draw(el, now = nowOf(el), far = farthest(el)) {
     if (button.disabled !== (i > far)) button.disabled = i > far;
     for (const word of ['done', 'wrong']) off(named(step, word), word !== is);
   });
-  const open = named(el, 'open'), says = { at: now + 1, of: last + 1, name: buttons[now] ? named(buttons[now], 'name')?.textContent.trim() ?? '' : '' };
+  const open = child(stairOf(el), 'open'), says = { at: now + 1, of: last + 1, name: buttons[now] ? named(buttons[now], 'name')?.textContent.trim() ?? '' : '' };
   if (open?.dataset.text) write(open, open.dataset.text.replace(/\{(at|of|name)\}/g, (_, word) => says[word]));
-  off(named(el, 'back'), now === 0);
+  off(footOf(el, 'back'), now === 0);
   if (next) { off(named(next, 'onward'), now === last); off(named(next, 'last'), now !== last); }
 }
 /** The step is there, and the focus is on its name: a person who does not see the page hears where they are. */
 function show(el, to, focus = true) {
-  const form = formOf(el), page = pagesOf(el)[to], title = page && (named(page, 'title') ?? page), top = el.getBoundingClientRect().top;
-  if (!page) return;
+  const form = formOf(el);
+  if (!pagesOf(el)[to]) return;
   if (form) clear(form);
   draw(el, to, Math.max(to, farthest(el)));
-  if (!focus) return;
+  if (focus) land(el, to);
+}
+function land(el, to) {
+  const page = pagesOf(el)[to], title = page && (child(page, 'title') ?? page), top = el.getBoundingClientRect().top;
+  if (!title) return;
   give(title, 'tabindex', -1);
   title.focus({ preventScroll: true });
   // the step before was longer: the new one begins over the window
@@ -57,7 +64,14 @@ function passes(el, to) {
 function move(el, to, by) {
   const from = nowOf(el), buttons = buttonsOf(el);
   if (to === from || !buttons[to] || to > from && !passes(el, to)) return;
-  if (send(el, { from: valueOf(buttons[from]), to: valueOf(buttons[to]), by })) show(el, to);
+  tell(el, from, to, by);
+}
+/** The app hears it, and then the step is there. An app that drew the part again in its listener has drawn the step too: then only the focus is missing. */
+function tell(el, from, to, by) {
+  const root = el.getRootNode(), { id } = el, buttons = buttonsOf(el), go = send(el, { from: valueOf(buttons[from]), to: valueOf(buttons[to]), by });
+  if (el.isConnected) { if (go) show(el, to); return; }
+  const now = id && root.getElementById(id);
+  if (now) { sync(now); land(now, nowOf(now)); }
 }
 const valueOf = button => button.getAttribute('value') ?? '';
 /** Go to a step in code, by its value: after your server said yes, or to a place that was kept. It asks nothing and sends no event. False: there is no such step. */
@@ -68,9 +82,9 @@ export function open(el, value, { focus = true } = {}) {
   return true;
 }
 
-const isOver = el => { const fold = named(el, 'fold'), { left, right } = fold.getBoundingClientRect(); return [...fold.children].some(one => { const r = one.getBoundingClientRect(); return r.left < left - .5 || r.right > right + .5; }); };
-const room = el => { if (named(el, 'fold')) fit(el, isOver, box => box.querySelector(NOW)); };
-const watch = follows(PART, el => all(el, '[data-el="fold"] > *'), room);
+const isOver = el => { const fold = child(stairOf(el), 'fold'), { left, right } = fold.getBoundingClientRect(); return [...fold.children].some(one => { const r = one.getBoundingClientRect(); return r.left < left - .5 || r.right > right + .5; }); };
+const room = el => { if (child(stairOf(el), 'fold')) fit(el, stairOf(el), isOver, box => box.querySelector(NOW)); };
+const watch = follows(PART, el => all(el, ':scope > [data-el="steps"] > [data-el="fold"] > *'), room);
 
 define(PART, {
   sync(el) { draw(el); room(el); watch(el); },
@@ -82,7 +96,7 @@ define(PART, {
       if (!el || e.submitter?.formNoValidate || now >= buttons.length - 1) return;
       // the app hears one submit, that of the last step
       e.preventDefault(); e.stopImmediatePropagation();
-      if (send(el, { from: valueOf(buttons[now]), to: valueOf(buttons[now + 1]), by: 'next' })) show(el, now + 1);
+      tell(el, now, now + 1, 'next');
     },
     // what is wrong stands in an earlier step: that one comes, before the focus goes to the list or to the field
     partchange(e) {
@@ -95,9 +109,9 @@ define(PART, {
     reset(e) { const el = e.target.closest?.(STEPS); if (el && e.target === formOf(el)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(el)) draw(el, 0, 0); }); },
     click(e, root) {
       shared.click(e, root);
-      const el = partOf(e, PART), button = e.target.closest('[data-el="go"], [data-el="back"]');
+      const el = partOf(e, PART), button = e.target.closest(`${GO}, ${STEPS} > form > [data-el="foot"] > [data-el="back"]`);
       if (!el) return;
-      const line = e.target.closest('[data-el="errors"] [data-el="line"]'), goal = line && goalOf(line), page = goal?.closest('[data-el="page"]');
+      const line = e.target.closest('[data-el="errors"] [data-el="line"]'), goal = line && goalOf(line), page = goal && pagesOf(el).find(one => one.contains(goal));
       // a line of the list whose field stands in another step
       if (page?.hidden && e.defaultPrevented && !isControlled(el)) { draw(el, pagesOf(el).indexOf(page)); toField(goal, formOf(el)); }
       if (!button || isOff(button) || e.defaultPrevented) return;

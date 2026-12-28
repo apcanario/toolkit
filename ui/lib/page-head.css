@@ -6,12 +6,12 @@
 :where([data-part="page-head"]) > :where([data-el="words"]) { flex: 1 1 16em; display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; }
 :where([data-part="page-head"]) :where([data-el="title"]) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 :where([data-part="page-head"]) :where([data-el="about"]) { flex: 1 0 100%; min-width: 0; }
-:where([data-part="page-head"]) :where([data-el="actions"], [data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="page-head"] > [data-el="actions"], [data-part="page-head"] > [data-el="actions"] > [data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="page-head"]) > :where([data-el="actions"]) { flex: 0 0 auto; max-width: 100%; }
-:where([data-part="page-head"][data-row]) :where([data-el="actions"], [data-el="fold"]:not([popover])) { flex-wrap: nowrap; }
+:where([data-part="page-head"][data-row] > [data-el="actions"], [data-part="page-head"][data-row] > [data-el="actions"] > [data-el="fold"]:not([popover])) { flex-wrap: nowrap; }
 /* with its weight: in one line no action is cut, so the library sees that there is no room */
 [data-part="page-head"][data-row] > [data-el="actions"] { max-width: none; }
 /* folded and still no room for two buttons: the second one goes under the first */
 :where([data-part="page-head"][data-row]) > [data-el="actions"]:has(> [data-el="fold"][popover]) { flex-wrap: wrap; max-width: 100%; }
-[data-part="page-head"][data-row] [data-el="actions"] > *, [data-part="page-head"][data-row] [data-el="fold"]:not([popover]) > * { flex: none; }
-[data-part="page-head"] [data-away], [data-part="page-head"] [data-el="fold"][popover]:not(:popover-open) { display: none !important; }
+[data-part="page-head"][data-row] > [data-el="actions"] > *, [data-part="page-head"][data-row] > [data-el="actions"] > [data-el="fold"]:not([popover]) > * { flex: none; }
+[data-part="page-head"] > [data-el="actions"] > :is([data-away], [data-el="fold"][popover]:not(:popover-open)) { display: none !important; }

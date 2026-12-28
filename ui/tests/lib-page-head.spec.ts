@@ -66,6 +66,14 @@ test('the name takes the focus from code, and not from the Tab key; what the app
   await open(page, HEAD, { css: CSS }); await expect(page.getByRole('heading', { level: 1, name: 'Invoice 1042' })).toHaveAttribute('tabindex', '-1'); await page.locator('#title').evaluate((e: HTMLElement) => e.focus()); expect(await at(page)).toBe('title');
   await open(page, HEAD.replace('id="title"', 'id="title" tabindex="0"'), { css: CSS }); await expect(page.locator('#title')).toHaveAttribute('tabindex', '0');
 });
+test('breadcrumbs that fold too: each has its own button and its own box, and the app hears each one time', async ({ page }) => {
+  await open(page, HEAD.replace(/<nav.*?<\/nav>/, () => bare('breadcrumbs').replace('Mill Bakery', 'Mill Bakery at the harbour')), { css: `${CSS} [data-part="breadcrumbs"] :is(a, span) { padding: 6px 10px }` }); await wide(page, 1440); expect((await line(page)).names).toEqual(ALL.names);
+  await wide(page, 390); expect((await line(page)).out).toBe(false); await expect(page.locator('#more')).toBeVisible(); await expect(page.locator('#edit')).toBeHidden(); await expect(page.getByRole('button', { name: '2 steps between' })).toBeVisible(); await told(page);
+  await page.getByRole('button', { name: '2 steps between' }).click(); expect(await told(page)).toEqual([{ of: 'between', open: true }]); await page.locator('#more').click(); expect((await told(page)).filter(t => t.of === 'rest')).toEqual([{ of: 'rest', open: true }]);
+});
+test('an action that is off closes nothing', async ({ page }) => {
+  await open(page, HEAD.replace('id="edit"', 'id="edit" aria-disabled="true"'), { css: CSS }); await wide(page, 390); await page.locator('#more').click(); await drawnAfter(page, 50); await page.locator('#edit').click({ force: true }); await drawnAfter(page, 50); await expect(page.locator('#rest')).toBeVisible();
+});
 test('with no actions, and with no button for the rest, nothing folds and nothing stands out', async ({ page }) => {
   await open(page, HEAD.replace(/<div data-el="actions">.*<\/div><\/header>/s, '</header>'), { css: CSS }); await wide(page, 390); expect((await line(page)).out).toBe(false);
   await open(page, HEAD.replace(/<button type="button" data-el="open".*?<\/button>/, ''), { css: CSS }); await wide(page, 390); expect((await line(page)).out).toBe(false); expect(await page.locator('#head [popover]').count()).toBe(0);
