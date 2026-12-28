@@ -52,11 +52,13 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | takes away one of some short words, or reads them | tag |
 | sees how far a longer job is | progress |
 | waits, and nobody knows how long | waiting |
+| comes to a place with nothing in it, and wants to know what to do | nothing-here |
 | looks for words in a list or a site | search |
 | reads that it worked, or that it failed, and it stays there | alert |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
 | compares numbers in columns | table |
+| works with some hundred records: sorts them, and does something with one | work-table |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -183,6 +185,10 @@ Ask the question. The first answer is the part at the left.
 | popover, sheet | Can the page be used meanwhile? | popover | sheet: a person must answer |
 | popover, disclosure | May it cover what is under it? | popover | disclosure: it pushes the rest down |
 | popover, tooltip | Is there something to press in it? | popover: it opens with a click | tooltip: it comes with the mouse or the focus |
+| work-table, table | Do the rows load, or can a person do something with each? | work-table: the wait, a menu for each row, nothing here | table: it is there from the start, and it is read |
+| work-table, pagination | Are there more than 500 rows? | work-table: it draws each row that it gets | pagination: under the table, and the server sorts |
+| nothing-here, waiting | Is it known that there is nothing? | nothing-here | waiting: it is still on its way |
+| nothing-here, alert | Did it fail? | nothing-here: all is well, and it is empty | alert: it did not work, and what to do |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it

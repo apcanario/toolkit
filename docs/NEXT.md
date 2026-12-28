@@ -9,8 +9,17 @@
   - `ui/tests/lib-install.spec.ts:41`, "each part alone has the styles of the gallery": 10 to 18 s of 90, for each part and instrument that the look draws.
   - `ui/tests/lib-docs.spec.ts:383`, "each page at ... px": 6 to 7 s of 90, and `:240`, "the search finds each part": 6 s of 30; and `:222`, "on the first screen of a phone", in four pieces of about 2 s. These grow with each new part of the library, also when rcl alone draws it.
   - With the parts of the switchboard, which are 12 and did not change in AR-18: `ui/tests/board.spec.ts:352`, 31 s of 120; `ui/tests/board-text.spec.ts:72` and `:86`, 9 to 15 s of 30.
-  - `ui/tests/front-check.spec.ts:396`, "a clean look, all 55 parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
+  - `ui/tests/front-check.spec.ts`, "the command: a clean look, all ... parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
   - The rule pack on `/gallery/compare.html` (`ui/gallery.config.ts`): 37 s of 120. It grows with the parts of the old kit, and not with `ui/lib/`.
+
+**Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
+- **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.
+- **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
+- **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
+- Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.
+- Open: before the script runs the menu of a row does not open.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Many tabs, and the pages of a list (2026-12-27, step AR-18.6):** the parts `many-tabs` and `pagination`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.6. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-6.jpg` (the others stand beside it), and the merge.

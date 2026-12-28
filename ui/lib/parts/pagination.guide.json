@@ -88,6 +88,7 @@
   "related": [
     "pager",
     "table",
+    "work-table",
     "select"
   ],
   "status": {
