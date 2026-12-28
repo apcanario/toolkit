@@ -7,6 +7,7 @@
 - Backlog: a table in an open row that has its own rows that open. The arrows of the inner one would be taken for those of the outer one.
 - Backlog: many ticked rows and one small question for all of them. Today `dialog` does that, for it has room to say which.
 - Backlog: a bad end when a person has closed the question meanwhile. The app must say it, as with a `toast`.
+- Backlog, a find: seven planted faults of older steps find no text to change any more, for the code went on since: two of `faults-13.mjs`, two of `faults-4.mjs`, three of `faults.mjs`. A check that each planted fault still finds its text takes a second and would tell it.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.

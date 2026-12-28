@@ -55,6 +55,16 @@ test('the thing goes later: the focus goes on then, but not when the person did'
   await yes('b'); await page.locator('#after').focus(); await page.mouse.click(600, 500); await take('b'); await drawnAfter(page, 50); expect(await at(page)).toBe('');
   await open(page, LIST, { app: APP('') }); await yes('a'); await page.mouse.click(600, 500); await drawnAfter(page, 50); await take('a'); await drawnAfter(page, 50); expect(await at(page)).toBe('');
 });
+test('a person who let go with no press, or went on and then let go, is not called back', async ({ page }) => {
+  for (const on of [false, true]) {
+    await open(page, LIST, { app: APP('') }); await page.locator('#b').click(); await act(page).click(); expect(await at(page)).toBe('b'); if (on) await page.locator('#after').focus(); await page.evaluate(() => (window as any).root.activeElement.blur()); await drawnAfter(page, 50); await page.evaluate(() => (window as any).take('b')); await drawnAfter(page, 50); expect(await at(page)).toBe('');
+  }
+});
+test('the browser tells late that the box is closed: a person who let go meanwhile is not called back', async ({ page }) => {
+  await open(page, LIST, { app: `{ const add = root.addEventListener.bind(root); window.held = []; root.addEventListener = (type, f, how) => add(type, type === 'toggle' ? e => { if (e.newState === 'closed') held.push(() => f(e)); else f(e); } : f, how); }` + APP('') });
+  await page.locator('#b').click(); await act(page).click(); expect(await at(page)).toBe('b'); await page.mouse.click(600, 500);
+  await page.evaluate(() => { (window as any).take('b'); for (const f of (window as any).held) f(); }); await drawnAfter(page, 50); expect(await page.evaluate(() => (window as any).held.length)).toBeGreaterThan(0); expect(await at(page)).toBe('');
+});
 test('the app draws the whole list again: the focus is at the place where the thing was', async ({ page }) => {
   await open(page, LIST, { app: APP(`const list = root.getElementById('list'), html = list.innerHTML; list.innerHTML = html; take(d.value);`) }); await page.locator('#b').click(); await act(page).click(); await expect.poll(() => at(page)).toBe('c');
 });

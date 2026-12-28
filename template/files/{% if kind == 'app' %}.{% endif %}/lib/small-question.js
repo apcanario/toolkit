@@ -55,6 +55,8 @@ function mind(box, at, heir, root) {
   const eye = new MutationObserver(() => look(false));
   eye.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
   root.addEventListener('focusin', e => { if (same(e.target)) at = e.target; else if (e.target !== at && !box.contains(e.target)) mine.stop(); }, { signal });
+  // a press on another place is told at once: the timer below can come after the thing went. While the box is open the press only closes it
+  addEventListener('pointerdown', e => { const path = e.composedPath(); if (!isOpen(box) && !path.includes(at) && !path.includes(box)) mine.stop(); }, { signal, capture: true });
   // a person let go of it. When the thing goes the browser says the same, and the button is gone then
   root.addEventListener('focusout', e => { if (e.target === at && !e.relatedTarget) setTimeout(() => { if (can(at)) mine.stop(); }); }, { signal });
   look(false);

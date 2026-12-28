@@ -772,7 +772,7 @@ So what the table of AR-17 has "from memory" for the small question is confirmed
 ```
 cd ui && npx playwright test lib-small-question lib-open-rows   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-22.mjs                             # 91 planted faults of the library, each is found
+node docs/plans/ar-18/faults-22.mjs                             # 93 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
