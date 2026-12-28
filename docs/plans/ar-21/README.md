@@ -86,14 +86,14 @@ Lines are a guess from `desk.css` (680 lines on main). Each pull request goes to
 | AR-21.5 | 10 of tables: work-table, pick-rows, act-on-many, table-bar, open-rows, own-columns, cells-to-edit, huge-table, pagination, history | 900 |
 | AR-21.6 | 13 of the frame: top-bar, side-nav, breadcrumbs, many-tabs, page-head, product-menu, commands, tree, list-to-select, move-by-hand, two-panes, pick-in-levels, tour | 1,000 |
 | AR-21.7 | 7 that say how it goes: progress, waiting, grey-forms, message-to-close, app-message, error-page, used-space | 600 |
-| AR-21.8 | the example app of 20 components, ten themes from values alone, the same tests in all 14, "Change the theme" in the public README, the report and the page of pictures | 800 |
-| later, a row of its own | the 74 shared components, the easy 22 first, then the ornaments, then the instruments | 3 or 4 pull requests |
+| AR-21.8 | the example app of 20 components, only of those that have moved; ten themes from values alone, the same tests in all 14, "Change the theme" in the public README, the report and the page of pictures | 800 |
+| AR-22, right after AR-21 and before more slices | the 74 shared components, the easy 22 first, then the ornaments, then the instruments | 3 or 4 pull requests |
 
-The last row is not in "done means", but the first condition is only true after it. Until then the example app uses shared components that moved in .2 and .4. The six components of the slices move after their merge: `time-field` in .4 and so on.
+The first condition is true for all components only after AR-22. The six components of the slices move after their merge: `time-field` in .4 and so on.
 
 ## 5. The risks
 
-1. **The largest: rcl does not stay the same.** 1,693 of the 3,343 declarations in its `desk.css` set layout by my count (the row says 1,320 of 3,177; my list has paddings and margins too). They become the base, and rcl keeps a thin rest. **The cheapest test:** before a component moves, its picture in each state, in light, dark and dense, at 390 and 1440 px; after it, the same, pixel against pixel. No tolerance: a pixel that differs is named in the pull request. The trial did not do this, and its rcl dial is a new, simpler drawing.
+1. **The largest: rcl does not stay the same.** 1,693 of the 3,343 declarations in its `desk.css` set layout by my count (the row says 1,320 of 3,177; my list has paddings and margins too). They become the base, and rcl keeps a thin rest. **The cheapest test:** before a component moves, its picture in each state, in light, dark and dense, at 390 and 1440 px; after it, the same, pixel against pixel. This is a rule for each component and each state, with no tolerance: each difference is named in the pull request. The trial did not do this, and its rcl dial is a new, simpler drawing.
 2. **All themes look like one kit.** The front check calls two looks one when more than 80 % of the styles of a component are equal. In the trial, with its way to count, the highest pair is esc and grv: 70 % for the button, 69 % for the table. That is under the limit and not far from it. The cheapest test: that number for each component before its pull request. The answer to a red one is a short drawing, not another limit.
 3. **Ten colours that nobody looked at.** A client gives an ink that cannot be read. The cheapest test: the contrast of the pairs of names, when the theme is made.
 
