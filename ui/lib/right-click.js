@@ -32,6 +32,8 @@ function openAt({ opener }, root, at) {
   const menu = all(root, MENU).find(isOpen);
   if (!menu) return null; // the app said no
   if (at.nodeType === 1) show(menu, at); // the focus goes back to there
+  // a mouse needs no mark of the keyboard on the first item. The browser hears that only with a new focus
+  else { const item = root.activeElement; if (item && menu.contains(item)) { item.blur(); item.focus({ preventScroll: true, focusVisible: false }); } }
   hang(menu, at);
   return mine = menu;
 }

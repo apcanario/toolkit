@@ -18,6 +18,7 @@ export const FAULTS = [
   { name: "the focus goes to the button and not to where it was", file: "right-click.js", from: "if (at.nodeType === 1) show(menu, at);", to: "", test: "by key: Shift" },
   { name: "the end of the press closes the menu", file: "right-click.js", from: "menu.setPointerCapture(press.id);", to: ";", test: "held for half a second" },
   { name: "the menu of the browser over that of the thing", file: "right-click.js", from: "mine.contains(e.target) || ", to: "", test: "a second right click" },
+  { name: "a mouse gets the mark of the keyboard", file: "right-click.js", from: "item.blur(); item.focus({ preventScroll: true, focusVisible: false });", to: "", test: "with a mouse the first item" },
   { name: "a link has no menu of the browser", file: "right-click.js", from: "'a[href], input", to: "'input", test: "the browser keeps its own menu" },
   { name: "a field has no menu of the browser", file: "right-click.js", from: "!target.closest(THEIRS) && ", to: "", test: "the browser keeps its own menu" },
   { name: "marked words cannot be copied", file: "right-click.js", from: " || down?.words && marked(e.target, root)", to: "", test: "the browser keeps its own menu" },

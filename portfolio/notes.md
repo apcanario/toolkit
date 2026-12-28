@@ -551,7 +551,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.14: right click, and a field with extras
 - **Changed:** `right-click`, the menu of a line at the mouse, by key and under a finger; and `field-extras`, a unit or a button that shows the password in the line of a field. Drawn in rcl alone.
 - **Decision:** the library presses the button that stands in the line, and hangs its menu at the point. So four ways lead to one menu, and a line with no button has none. Lost: a menu that only a right click opens, for nobody sees it, and no key comes to it. The browser keeps its own menu on a link and in a field.
-- **Numbers:** 33 planted faults in the code (`docs/plans/ar-18/faults-14.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. Four ways, one listener in the app.
+- **Numbers:** 34 planted faults in the code (`docs/plans/ar-18/faults-14.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. Four ways, one listener in the app.
 - **Went wrong:** under a finger the menu closed at the end of the hold: the browser makes a press of a mouse out of it, and that took the focus away. In a table the focus was lost after a choice, for a right click had put it on the box that scrolls. Tests found both. One menu for many lines had the name of the first one, and each button said that it was open: `menu` was made for one button. A piece that put the caret back was taken out: a planted fault showed that the browser does it.
 - **Picture:** `docs/plans/ar-18/phone-14.jpg`, `docs/plans/ar-18/before-after-14.jpg`
 

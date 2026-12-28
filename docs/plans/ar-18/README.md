@@ -498,7 +498,7 @@ What the table of AR-17 has from Carbon, Material and React Spectrum (one settin
 ```
 cd ui && npx playwright test lib-right-click lib-field-extras   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-14.mjs                             # 33 planted faults of the library, each is found
+node docs/plans/ar-18/faults-14.mjs                             # 34 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

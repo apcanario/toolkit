@@ -60,6 +60,11 @@ test('a button that is held down: the end of the press does not close the menu, 
   await page.mouse.move(b.x + 20, b.y + 5); await page.mouse.down({ button: 'right' }); await expect(menu(page)).toBeVisible(); await page.mouse.up({ button: 'right' }); await drawnAfter(page, 100); await expect(menu(page)).toBeVisible();
   await page.mouse.click(700, 500); await expect(menu(page)).toBeHidden();
 });
+test('with a mouse the first item has the focus and not its mark; with the key it has both', async ({ page }) => {
+  await open(page, bare('right-click'), { css: CSS }); const marked = () => page.getByRole('menuitem', { name: 'Open' }).evaluate(e => [(window as any).root.activeElement === e, e.matches(':focus-visible')]);
+  await name(page, 'Plan of the garden').click({ button: 'right' }); expect(await marked()).toEqual([true, false]); await page.keyboard.press('Escape');
+  await page.keyboard.press('Shift+F10'); expect(await marked()).toEqual([true, true]);
+});
 test('a second right click takes the menu to the other thing, and one on the menu itself shows none of the browser', async ({ page }) => {
   await open(page, bare('right-click'), { css: CSS }); await asks(page);
   await name(page, 'Letter to the bank').click({ button: 'right' }); await expect(page.getByRole('menu', { name: 'Actions for Letter to the bank' })).toBeVisible();
