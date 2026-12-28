@@ -1,0 +1,50 @@
+{
+  "part": "several-notes",
+  "is": "Short notes over the page that something is done, one over the other, each with its own way back.",
+  "use_when": [
+    { "say": "a person does the same thing some times in a row, such as taking rows off a list, and may want any of them back", "seen": "docs/plans/ar-17/README.md, the line \"Notes, more than one\": a new one takes the Undo of the old one with it" },
+    { "say": "work goes on by itself, and two ends of it can come close to each other", "seen": "docs/plans/ar-17/README.md, the line \"Notes, more than one\": info, good, warning, with one action, and more than one at a time" }
+  ],
+  "not_when": [
+    { "say": "there is never more than one at a time", "instead": "toast", "why": "it is less code, and each theme draws it" },
+    { "say": "a person picks many things and does one thing to all of them", "instead": "act-on-many", "why": "then one note with one way back is for all of them, and not twenty notes" },
+    { "say": "it went wrong and the person must do something", "instead": "alert", "why": "it must stand in the page, beside what went wrong, and stay there" },
+    { "say": "nothing goes on before the person answers", "instead": "dialog", "why": "nobody has to look at a note" },
+    { "say": "one wants to read next week what was done", "instead": "history", "why": "a note that is closed is gone" }
+  ],
+  "app_gives": [
+    "the section in the page from the start, with one or more empty notes in it",
+    "the words of each note, and a value that says which thing it is about",
+    "what the way back does: the app hears the value again and puts the thing back",
+    "the place of the focus when the row that had it goes away: at the next row",
+    "a no when the way back takes time or fails: then the note stays until the app takes it away",
+    "one line where a person reads about keys, that F8 goes to the notes"
+  ],
+  "words": [
+    "the name of the thing first, and what became of it: \"Milk is off the list\". With only \"Deleted\" three notes are the same",
+    "the way back is one verb: \"Undo\"",
+    "the button for the rest has a number: \"2 more\""
+  ],
+  "examples": [
+    { "name": "things off a list, one after the other", "good": true, "markup": "several-notes.shopping.html", "why": "the name stands in each note, so one knows which Undo brings the milk back. The focus goes to the next row, so a person with a keyboard goes on" },
+    { "name": "an error in a note that goes", "good": false, "markup": "several-notes.bad-errors.html", "why": "after six seconds nothing on the page says that the invoice is still here" }
+  ],
+  "access": [
+    "a screen reader hears the words of each new note and stays where it is. Some that come at once are said together",
+    "a note with a way back has no time that runs out",
+    "F8 goes to the newest note and back again, so one does not have to go through the page",
+    "each Undo is read with the words of its note",
+    "with less motion a note is there at once"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "one section for a page",
+    "in another page of the app the notes are gone, when that page is loaded anew: the app keeps the way back itself, if it must last",
+    "while a dialog is open nobody can press a note that stands outside it. A note with a way back waits for the end of the dialog",
+    "the notes lie over the foot of the page: a page that ends there needs room under its last row",
+    "with no script none comes",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["toast", "act-on-many", "history", "alert"],
+  "status": { "state": "progress", "since": "814d5be0", "reviewed": null }
+}

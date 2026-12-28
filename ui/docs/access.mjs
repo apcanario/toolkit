@@ -82,6 +82,8 @@ const SURE_KEYS = 'all by key: it opens with the focus on the one that changes n
 const ORDER_KEYS = 'by key: a handle takes it, the arrows move it, Enter puts it down, and each move is said';
 // the parts of step AR-18.27
 const CUT_KEYS = 'by key: Enter and Space show all of it and cut it again, and the focus stays on the button';
+// the parts of step AR-18.29
+const NOTE_KEYS = 'by key: F8 goes to the newest and back; Enter takes one back, and the focus is on the next one, then where it was';
 // the parts of step AR-18.28
 const SHUT_KEYS = 'by key: Enter closes it and the focus goes on, and an Enter that is held closes no second one', RETRY_KEYS = 'the button tries again: busy, a bad end with other words, and a good end';
 // the parts of step AR-18.24
@@ -146,6 +148,8 @@ export const HELD = {
   count: { ...fits('lib-count', 'axe finds nothing: with numbers, with a point, and at 0'), keys: away('nobody can press it: it takes no focus') },
   person: { ...fits('lib-person', 'axe finds nothing: with a picture, with letters, with nobody, and in a group'), keys: away('nobody can press it: the link round it takes the focus') },
   'cut-words': { ...fits('lib-cut-words', 'axe finds nothing: cut, open, and with nothing to cut'), keys: { Tab: 'a link in what is cut takes the focus: all of it is shown', 'Enter, Space': CUT_KEYS }, file: 'lib-cut-words' },
+  'several-notes': { ...fits('lib-several-notes', 'axe finds nothing: with no note, with some, folded and all open'), keys: { F8: NOTE_KEYS, Tab: NOTE_KEYS, 'Enter, Space': NOTE_KEYS, Escape: 'Escape goes back and closes nothing; another key, or none' }, file: 'lib-several-notes' },
+  'grey-forms': { ...fits('lib-grey-forms', 'axe finds nothing: at work, done and failed'), ...still },
   'message-to-close': { ...fits('lib-message-to-close', 'axe finds nothing: with four of them, after a bad end, and with an empty place'), keys: { Tab: SHUT_KEYS, 'Enter, Space': [SHUT_KEYS, RETRY_KEYS] }, file: 'lib-message-to-close' },
   'app-message': { ...fits('lib-app-message', 'axe finds nothing: with each kind, and with nothing to say'), keys: { Tab: 'news can be closed, and the focus goes on into the page', 'Enter, Space': ['news can be closed, and the focus goes on into the page', 'a button of the strip tries again'] }, file: 'lib-app-message' },
   'list-to-select': { ...fits('lib-list-to-select', 'axe finds nothing: with one chosen, with none, and with one that is off'), keys: { Tab: 'one stop: at the chosen one, or at the first, and back there', 'ArrowDown, ArrowUp': PICKED_KEYS, 'PageDown, PageUp': PICKED_KEYS, 'Home, End': PICKED_KEYS, 'Enter, Space': 'a press, Enter and Space choose, one time each, and not one that is off', 'a letter': 'by letter: a name, a word with a space, the same letter again, and no accent' }, file: 'lib-list-to-select' },

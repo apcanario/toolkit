@@ -15,10 +15,10 @@ export function say(el, after = 0, shown = _ => {}) {
   if (!said) return;
   worlds.set(el, w);
   if (w.region !== said) Object.assign(w, { region: said, born: performance.now() });
-  const line = () => named(el, LINE[is]);
+  const line = () => named(said, LINE[is]);
   give(said, 'role', 'status');
   if (w.is !== is) { clearTimeout(w.timer); Object.assign(w, { is, told: !is, timer: 0 }); }
-  for (const [state, name] of Object.entries(LINE)) if (state !== is) hideIt(named(el, name), true);
+  for (const [state, name] of Object.entries(LINE)) if (state !== is) hideIt(named(said, name), true);
   const show = () => { w.told = true; hideIt(line(), false); shown(is === 'work'); };
   // a line that is there already is not said again; and what an app writes in the time of a wait does not begin it anew
   if (w.told || line() && !line().hidden) return is ? show() : shown(false);

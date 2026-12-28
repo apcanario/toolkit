@@ -67,6 +67,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees on a button or a link how many are new there | count |
 | sees who did it or who has it, by a small picture or by letters | person |
 | reads the first lines of a long note, and all of it when it matters | cut-words |
+| takes back one of some things that were just done | several-notes |
+| sees where the things will stand before they are there | grey-forms |
 | reads what went wrong with one thing in the page, tries again there, and closes it | message-to-close |
 | hears that something is so for the whole app, such as "No network" | app-message |
 | looks for a thing in folders that are in folders | tree |
@@ -293,6 +295,11 @@ Ask the question. The first answer is the part at the left.
 | count, state | Is it a number? | count: "3 new" | state: a word, "Late" |
 | person, tag | Can one take it away or filter by it? | tag: a word with a cross | person: a face with a name |
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
+| several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
+| several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| several-notes, history | Must one find it next week? | history | several-notes: a note that is closed is gone |
+| grey-forms, waiting | Is the place empty, and is the form of what comes known? | grey-forms | waiting: a sign and a line |
+| grey-forms, progress | Is it known how much is done? | progress | grey-forms: only that it comes |
 | cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |
 | cut-words, fit | Is there room for a button? | cut-words: all of it can be read | fit: a name on a button or a tile gets smaller |
 | cut-words, work-table | Is it a cell of a table? | work-table: one button shows all the long words | cut-words: one text with its own button |

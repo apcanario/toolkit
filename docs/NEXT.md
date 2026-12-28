@@ -1,5 +1,14 @@
 # Next
 
+**Several notes, and grey forms (2026-12-28, step AR-18.29):** the parts `several-notes` and `grey-forms`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.29. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-29.jpg` and `desktop-29.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost `grey-forms`; both are "in progress" now. `toast` is "done": what was planned for it is `several-notes`.
+- Backlog: a note that can be pressed while a dialog is open. Today it waits for the end of the dialog.
+- Backlog: `grey-forms` in the rows of a `work-table`, whose wait has words of its own.
+- Backlog: the list of old notes (`docs/plans/ar-17/README.md`, "List of past notes") could take what `several-notes` closes.
+- Backlog, a find: the front check looks for a sign in a row of `huge-table` and in a cell of `cells-to-edit` at a place that is 24 px beside it, for the picture begins at the tile and the box at the window (`ui/front-check.mjs`, `changed(await tab.shot(area), still, box)`). `inClip(box, area)` is the way. Not changed here.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Message to close, and app message (2026-12-28, step AR-18.28):** the parts `message-to-close` and `app-message`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.28. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-28.jpg` and `desktop-28.jpg`, and the merge.
 - Backlog: the guide of `toast` still sends "no network" to `alert`; `app-message` is the better answer. Not changed here, for AR-18.29 works on the notes.

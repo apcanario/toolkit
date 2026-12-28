@@ -1,0 +1,47 @@
+{
+  "part": "grey-forms",
+  "is": "The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.",
+  "use_when": [
+    { "say": "a page or a list opens for the first time, its data comes from a server, and one knows how a row of it looks", "seen": "docs/plans/ar-17/README.md, the line \"Grey forms while data comes\": grey shapes in the place of the content while the first data loads" },
+    { "say": "something stands under the list, and it would move down under the finger when the rows come", "seen": "docs/plans/ar-17/README.md, the line \"Grey forms while data comes\": same size as the real content, so the page does not jump" }
+  ],
+  "not_when": [
+    { "say": "nobody knows what comes or how much", "instead": "waiting", "why": "a wrong shape is a wrong promise, and the page jumps all the same" },
+    { "say": "the rows are there, and only new ones come in their place", "instead": "waiting", "why": "one goes on reading the old rows until the new ones are there" },
+    { "say": "it is a table for work", "instead": "work-table", "why": "it has its own words for a wait, and its head can be read meanwhile" },
+    { "say": "it is known how much is done", "instead": "progress", "why": "a bar says how long it still takes" },
+    { "say": "a button does something", "instead": "button", "why": "it says itself that it is busy" }
+  ],
+  "app_gives": [
+    "a grey form for each thing that it awaits, with the class of the real thing. That is what gives both one size",
+    "an empty place after them for what comes",
+    "the data into that place first, and then the word that it is there",
+    "the word that it failed, or the grey stands for ever",
+    "one line for the ear in a page with some of them: the others have none"
+  ],
+  "words": [
+    "none in the grey: it is a picture",
+    "for the ear at the end what is there: \"3 orders are there\"",
+    "when it fails, what one can do: \"The orders did not come. Load them again\""
+  ],
+  "examples": [
+    { "name": "three orders", "good": true, "markup": "grey-forms.orders.html", "why": "a grey row has the class of a real one. The line about the mill stands in its place before and after" },
+    { "name": "grey lines of another size", "good": false, "markup": "grey-forms.bad-size.html", "why": "the real rows are higher, so the line under them jumps away when they come" }
+  ],
+  "access": [
+    "a screen reader hears nothing of the grey. After a second it hears that something is on its way, and at the end what is there",
+    "the place of the data says that it is busy, so nobody hears half a list",
+    "the grey comes only into an empty place: a person who reads or types there loses nothing",
+    "with less motion all of it stands still"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "when more or fewer things come than there are grey forms, what is below them moves: ask for as many as there are forms",
+    "a text that breaks into more lines than its grey form is higher than it",
+    "the content is hidden until the app says that it is there, so a focus that the app sets in it before that is lost",
+    "it never gives up by itself: the app ends each wait",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["waiting", "progress", "nothing-here", "work-table"],
+  "status": { "state": "progress", "since": "814d5be0", "reviewed": null }
+}

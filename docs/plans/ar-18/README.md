@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.29: several notes, and grey forms, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,57 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.29: several notes, and grey forms
+
+To press: `notes-grey.html`, one file (`build-29.py`). The orders of a bakery for tomorrow: they come after a moment, and each one that is taken off can come back. The address picks: `notes-grey.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&stay=1&fail=1&off=3&all=1` (what each says stands in `build-29.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px: the wait, the orders, three and five taken off, all notes open, a bad end, and with the colour taken out, light and dark. `pictures-29.mjs` stops when the line under the list moves, or when an Undo is not there | `phone-29.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, and from right to left | `desktop-29.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [WCAG 2.2, 2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) | A time that runs out is right only when the same thing can be done another way. The Undo is often the only way, so it has no time |
+| [React Spectrum, toast](https://react-spectrum.adobe.com/Toast) | One with an action does not go by itself; the time stops with the pointer or the focus in it |
+| [Atlassian, flag](https://atlassian.design/components/flag/usage) | The newest stands on top |
+| [Fluent 2, toast](https://fluent2.microsoft.design/components/web/react/core/toast/usage) | Not more than four at once |
+| [Alert of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) | A message does not take the focus |
+| [Atlassian, skeleton](https://atlassian.design/components/skeleton/usage) | The same size as what comes, and away at once |
+| [Fluent 2, skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage) | `aria-busy`, one live region and not many, and the focus is not disturbed |
+| [Carbon, loading](https://www.carbondesignsystem.com/building-blocks/core/patterns/loading) | For the first load, and not for buttons and menus |
+
+The page of Material 3 needs a script to be read, so it decided nothing here.
+
+## Decided
+
+- **A part of its own, and not a `toast` that grew.** `toast` is drawn in each look and stays as it is.
+- **An Undo has no time.** Lost: more seconds. Nobody knows how many are enough.
+- **The older ones fold, and none goes.** Lost: the fourth one waits until there is room, for then a person hears late what is done.
+- **The newest on top, at the lower edge.** What stands there does not move when one comes, so a press on Undo is for the note that one saw.
+- **Escape closes nothing.** In a `toast` it closes the note; here an Undo would go with it.
+- **F8 goes to the notes.** One key with no letter, so it is in the way of no text. The app can take another, or none.
+- **The library copies the last empty note of the markup,** and takes a closed one out of the page. Lost: a fixed number, for then one has to go; and a closed note that is used again, for an answer that comes late then takes the wrong one away.
+- **The grey stands only in an empty place.** Lost: grey over rows that one reads.
+- **The room at once, the grey after 0.3 s.** So a short wait does not flash, and nothing moves either way.
+
+## Left out, with its reason
+
+- One press that closes all: each Undo would go with it.
+- Signs for good and bad in a note: what went wrong belongs in the page (`alert`).
+- A shine that runs over the grey: a red piece on the line over it says the same, and it is flat.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-several-notes lib-grey-forms   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-29.mjs                             # 68 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

@@ -1,0 +1,45 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/grey-forms.css">
+<style>
+main { max-width: 340px; font: 16px/1.4 sans-serif; }
+/* a row of the list and a grey one have the same class, so they have the same size */
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; } .row b, .row small { display: block; } .day { width: 44px; height: 44px; display: grid; place-items: center; background: #101014; color: #fff; } ul { margin: 0; padding: 0; list-style: none; }
+/* a theme draws the grey. With no theme this line does */
+span.day { background: #ccc; } [data-el="line"] { background: linear-gradient(#ccc, #ccc) 0 50% / 100% 0.6em no-repeat; } [data-el="line"] + [data-el="line"] { font-size: smaller; }
+</style>
+<main>
+<h1 tabindex="-1">Orders</h1>
+<div data-part="grey-forms" data-el="grey-forms" data-is="work">
+<p data-el="said" role="status"><span data-el="start" hidden>The orders are on their way</span><span data-el="done" hidden>3 orders are there</span><span data-el="failed" hidden>The orders did not come. Load them again</span></p>
+<div data-el="forms" aria-hidden="true">
+<div data-el="shape" class="row"><span data-el="block" class="day"></span><span data-el="lines"><span data-el="line"></span><span data-el="line"></span></span></div>
+<div data-el="shape" class="row"><span data-el="block" class="day"></span><span data-el="lines"><span data-el="line"></span><span data-el="line"></span></span></div>
+<div data-el="shape" class="row"><span data-el="block" class="day"></span><span data-el="lines"><span data-el="line"></span><span data-el="line"></span></span></div>
+</div>
+<ul data-el="content" role="list" aria-label="Orders"></ul>
+</div>
+<button type="button" id="again" hidden>Load them again</button>
+<p>The mill closes at 18:00.</p>
+</main>
+
+<script type="module">
+import './lib/grey-forms.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="grey-forms"]'), list = part.querySelector('[data-el="content"]'), again = document.getElementById('again');
+// an app asks its server here. With ?fail in the address the first answer does not come
+let fails = location.search === '?fail';
+const ask = () => new Promise((done, no) => setTimeout(() => { if (fails) { fails = false; no(); } else done([['Mo', 'Mill bakery', '12 loaves'], ['Tu', 'North garage', '4 cakes'], ['We', 'Harbour school', '60 rolls']]); }, 2500));
+async function load() {
+  part.dataset.is = 'work';
+  try {
+    list.innerHTML = (await ask()).map(([day, who, what]) => `<li class="row"><i class="day">${day}</i><span><b>${who}</b><small>${what}</small></span></li>`).join('');
+    part.dataset.is = 'done';
+    // the button goes, so its focus goes to the title of what is there now
+    if (document.activeElement === again) document.querySelector('h1').focus();
+    again.hidden = true;
+  } catch { part.dataset.is = 'failed'; again.hidden = false; }
+}
+again.addEventListener('click', load);
+load();
+</script>
