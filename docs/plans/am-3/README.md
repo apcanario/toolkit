@@ -33,12 +33,12 @@ The part with no look, Install, Why use it, How to use it, Get the most out of i
 
 `choice` and `switch` are done: since AR-18.16 a choice goes out with a form, and `switch-field` of AR-18.15 does it for a switch.
 
-`slider` is done: the slider with two thumbs, which `BACKLOG.md` has under "Parts", is planned as a part of its own (`range-slider`).
+`slider` is done: the slider with two thumbs is a part of its own, `range-slider` of AR-18.18.
 
 Not counted: that a change of look is slow with `sphere`, `radar` or `thread`. That is of the page that changes the look.
 
 ## What is not in the list of planned parts
 
 - "Later" and "out" of AR-17: nobody has said that they come.
-- A tree, and a table of thousands of rows: `BACKLOG.md` says in public that they are not planned. It says the same of a date picker; that one is in the list, for steps AR-18.17 and AR-18.18 bring the date, the month, and from one day to another.
+- A tree, and a table of thousands of rows: `BACKLOG.md` says in public that they are not planned. It says the same of a date picker; but `date-range` is there since AR-18.18, and AR-18.17 is to bring the date and the month, so these two are in the list.
 - What grows in a part that is there: it is the reason of an update above.

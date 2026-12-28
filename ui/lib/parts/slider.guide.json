@@ -20,7 +20,7 @@
     { "say": "one finger sets two amounts at the same time", "instead": "touch-pad", "why": "two lines need two drags" },
     { "say": "it shows how loud something is, and nobody sets it", "instead": "meter", "why": "a line with a thumb asks for a finger" },
     { "say": "a person goes one on or one back, and looks at each", "instead": "pager", "why": "a drag passes over ten of them before one sees the first" },
-    { "say": "a person picks a least and a most on one line", "instead": "none", "why": "there is one thumb. Take two sliders with a name each, \"From\" and \"To\"" }
+    { "say": "a person picks a least and a most on one line", "instead": "range-slider", "why": "there is one thumb here, and two sliders with a name each can cross" }
   ],
   "app_gives": [
     "a native range with min, max, step and value",
@@ -47,7 +47,7 @@
     "a value that a key gives ticks as one that a finger gives. A tick is never the only sign: the words say the value"
   ],
   "limits": [
-    "one thumb: no range from this to that",
+    "one thumb: for a range from this to that take range-slider",
     "it lies flat. For one that stands up take dial:fader",
     "a finger that comes down on the track sets a value at once, also when it wanted to scroll the page",
     "data-text knows no plural and no number format: in such a language the app writes the output",
@@ -55,6 +55,6 @@
     "ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves",
     "no person has tested it with a screen reader"
   ],
-  "related": ["dial", "choice", "meter", "pager"],
+  "related": ["range-slider", "dial", "choice", "meter", "pager"],
   "status": { "state": "done", "since": "034ebda", "reviewed": null }
 }
