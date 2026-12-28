@@ -33,6 +33,11 @@
       "why": "take both: 50 rows on a page, and the server sorts"
     },
     {
+      "say": "a person goes through thousands of rows by eye, with no pages",
+      "instead": "huge-table",
+      "why": "it stands round this table, and draws only the rows that one sees"
+    },
+    {
       "say": "a person writes in the cells",
       "instead": "cells-to-edit",
       "why": "it stands round this table, and one types in the cells"
@@ -84,7 +89,7 @@
     "one column with buttons, and one button in a row",
     "no person has tested it with a screen reader"
   ],
-  "related": ["own-columns", "cells-to-edit", "open-rows", "right-click", 
+  "related": ["huge-table", "own-columns", "cells-to-edit", "open-rows", "right-click", 
     "table",
     "pick-rows",
     "nothing-here",

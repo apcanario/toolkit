@@ -84,7 +84,8 @@
     "record-facts",
     "state",
     "work-table",
-    "grouped-list"
+    "grouped-list",
+    "person"
   ],
   "status": {
     "state": "progress",

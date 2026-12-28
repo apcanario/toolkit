@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/count.css">
+<style>button { min-height: 44px; } [data-part="count"] { min-width: 20px; height: 20px; background: #101014; color: #fff; }</style>
+<button type="button" data-el="thing" aria-label="Messages">Messages <span data-part="count" data-el="count" data-count="3" data-one="1 new" data-text="{count} new"><span data-el="number" aria-hidden="true">3</span><span data-el="words">3 new</span></span></button>
+<script type="module">
+  import "./lib/count.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+</script>

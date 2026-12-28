@@ -1,0 +1,91 @@
+{
+  "part": "move-by-hand",
+  "is": "A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.",
+  "use_when": [
+    {
+      "say": "the order is a decision of a person, and it says what comes first: the work of a day, the stops of a van",
+      "seen": "docs/plans/ar-17/README.md, the line \"Move and order by hand\": moves or reorders things with a pointer and with another way that needs no drag"
+    },
+    {
+      "say": "a person changes the order often, and by more than one place",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Move by hand\": change an order; keys too"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person renames the rows too, takes some away and adds new ones",
+      "instead": "edit-list",
+      "why": "it has a field in each row, and two buttons are enough for a list that seldom changes its order"
+    },
+    {
+      "say": "the order follows from the rows: by name, by day, by price",
+      "instead": "work-table",
+      "why": "a press on a head sorts, and nobody does by hand what a rule can do"
+    },
+    {
+      "say": "it is the order of the columns of a table",
+      "instead": "own-columns",
+      "why": "it moves the cells with their head, and does the widths too"
+    },
+    {
+      "say": "one of the rows is picked, and the page shows it",
+      "instead": "list-to-select",
+      "why": "there a press chooses, and here it takes the row in the hand"
+    },
+    {
+      "say": "files come from outside the page",
+      "instead": "upload",
+      "why": "it takes what is dropped from another window"
+    }
+  ],
+  "app_gives": [
+    "a value for each row, and a name for each handle and each of the two buttons that says which row it is of",
+    "the four sentences that are heard, in the language of the page",
+    "the write, as a promise in e.detail.until, when it can fail",
+    "what a person sees when it did fail: the row goes back, and a toast can say why"
+  ],
+  "words": [
+    "the name of a row in one to four words: it is heard with each move",
+    "the sentence of a step is short, for it comes with each key: \"Place 2 of 6\"",
+    "the sentence at the end names the row, the new place and the old one"
+  ],
+  "examples": [
+    {
+      "name": "the work of a day",
+      "good": true,
+      "markup": "move-by-hand.day.html",
+      "why": "the first row is what one begins with, and the line under it says what the app has heard"
+    },
+    {
+      "name": "handles with one name for all",
+      "good": false,
+      "markup": "move-by-hand.bad-names.html",
+      "why": "each button is called \"Move\": who does not see the row does not know what they take"
+    }
+  ],
+  "access": [
+    "all that a drag does, two buttons do with one press each, and so do the keys",
+    "the start, each step and the end are said, with the place among all",
+    "the focus stays at the handle of the row that moved",
+    "the one in the hand is told by its state (pressed) and not by its colour alone"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "one row at a time, and up and down alone",
+    "within one list: a row does not go to another one",
+    "a row that is taken by key and left with the keyboard is put down where it is, and not back",
+    "with no script the rows stand in their order, and nobody can move them",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "edit-list",
+    "own-columns",
+    "list-to-select",
+    "work-table"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "87e78f85",
+    "reviewed": null
+  }
+}

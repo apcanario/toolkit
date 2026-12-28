@@ -1,0 +1,7 @@
+/* The layout of a list to select, one for all looks: a column of rows, each with a name, a second line, and one thing at its end. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="list-to-select"]) { margin: 0; padding: 0; list-style: none; overflow: auto; }
+:where([data-part="list-to-select"] [data-el="item"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; cursor: default; -webkit-user-select: none; user-select: none; }
+:where([data-part="list-to-select"] [data-el="item"][hidden]) { display: none; }
+:where([data-part="list-to-select"] [data-el="name"]) { min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="list-to-select"] [data-el="end"]) { white-space: nowrap; }
+:where([data-part="list-to-select"] [data-el="about"]) { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }

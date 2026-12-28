@@ -1,0 +1,88 @@
+{
+  "part": "huge-table",
+  "is": "A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.",
+  "use_when": [
+    {
+      "say": "a person goes through thousands of records by eye, sorts them, and looks from one end to the other",
+      "seen": "docs/plans/ar-17/README.md, the line \"Thousands of rows\": keeps a table with thousands of rows fast: it draws only the rows in view and loads more on scroll"
+    },
+    {
+      "say": "rows are ticked all over a long list, and something is done with all of them",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Huge table\": thousands of rows, no wait"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are up to 500 rows",
+      "instead": "work-table",
+      "why": "it draws all of them, so the browser finds words in it, and a row can be as high as its words"
+    },
+    {
+      "say": "a person comes back to the same place, or sends somebody the address of it",
+      "instead": "pagination",
+      "why": "a page has a number, and a place in a long scroll has none"
+    },
+    {
+      "say": "a person looks for one record and knows its name",
+      "instead": "find-all",
+      "why": "some letters are faster than a scroll through thousands"
+    },
+    {
+      "say": "nobody knows how many rows there are",
+      "instead": "pagination",
+      "why": "it can say that there is a next page and no more; here the bar at the side needs the number"
+    }
+  ],
+  "app_gives": [
+    "how many rows there are, and the rows that the event asks for, each with its place in the list",
+    "the list in its new order when a head is pressed, or when a filter is on",
+    "the longest word or number of each column",
+    "with ticks: the values between two rows, when a person ticks all from the one to the other",
+    "a search over it: that of the browser finds only the rows that are drawn"
+  ],
+  "words": [
+    "the caption says what the rows are: \"Orders of 2026\"",
+    "the place is numbers with two small words: \"401 to 420 of 10,000\"",
+    "short words in the cells: a long one is cut, and stands whole where one opens the record"
+  ],
+  "examples": [
+    {
+      "name": "10,000 orders with ticks",
+      "good": true,
+      "markup": "huge-table.orders.html",
+      "why": "scroll to the end and back: a row that was ticked still is, and the arrows go on from where one was"
+    },
+    {
+      "name": "columns that move",
+      "good": false,
+      "markup": "huge-table.bad-widths.html",
+      "why": "no head says how long its longest number is, so a column gets wider while one scrolls, and all others go to the side"
+    }
+  ],
+  "access": [
+    "a screen reader hears how many rows the list has, and the number of each row, also when 70 of them are in the page",
+    "the row with the focus is never taken out of the page",
+    "all rows are reached by key, and one stop is enough for them",
+    "nobody ticks a row that is out of view: it comes back into view first"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "the search of the browser, a print and a copy of all have only the rows that are drawn: give a search, and a file to take out",
+    "all rows are of one height, so long words are cut and no row opens under itself: not for `open-rows`",
+    "a screen reader that goes through the cells with its own keys comes to the end of the drawn rows, and new ones come only when the box scrolls with it. No person has tried that: for people who need all of it, offer pages",
+    "not tried with `cells-to-edit`",
+    "with no script one sees the rows that the page came with"
+  ],
+  "related": [
+    "work-table",
+    "pagination",
+    "pick-rows",
+    "own-columns",
+    "find-all"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "39de7e09",
+    "reviewed": null
+  }
+}

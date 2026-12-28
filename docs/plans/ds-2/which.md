@@ -61,6 +61,12 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees more of one record under its row, and stays in the table | open-rows |
 | makes the columns of a table wider, moves them, or takes some away | own-columns |
 | types in the cells of a table, one after the other | cells-to-edit |
+| goes through thousands of rows with no pages, and ticks some of them | huge-table |
+| chooses one row of a list, and sees beside it what it is about | list-to-select |
+| puts the rows of a list in an order of their own | move-by-hand |
+| sees on a button or a link how many are new there | count |
+| sees who did it or who has it, by a small picture or by letters | person |
+| reads the first lines of a long note, and all of it when it matters | cut-words |
 | looks for a thing in folders that are in folders | tree |
 | works in two parts of a page side by side, and gives one of them more room | two-panes |
 | fills in many fields, in groups, and sends them together | form |
@@ -277,6 +283,20 @@ Ask the question. The first answer is the part at the left.
 | own-columns, table-bar | What does a person want less of? | own-columns: columns | table-bar: rows, with a search or a filter |
 | cells-to-edit, edit-in-place | Is it one value, or a column of them? | cells-to-edit: Enter goes on to the next row | edit-in-place: one value on a page, with its label over it |
 | cells-to-edit, side-panel | Does a change ask for one value alone? | cells-to-edit | side-panel: a form with room for all of a record |
+| huge-table, work-table | Are there more than 500 rows? | huge-table: only the rows that one sees are drawn, all of one height | work-table: all of them are in the page, and long words can stand whole |
+| huge-table, pagination | Does a person go through all of it by eye? | huge-table: one long scroll | pagination: a page has a number, and one comes back to it |
+| move-by-hand, edit-list | Does a person change the words of the rows too? | edit-list: a field in each row, and two buttons | move-by-hand: the order alone, by drag, by press or by key |
+| move-by-hand, work-table | Does the order follow from a value? | work-table: a press on a head sorts | move-by-hand: a person decides it |
+| count, large-number | Is the number what one came for? | large-number | count: a small number on a thing that one opens |
+| count, state | Is it a number? | count: "3 new" | state: a word, "Late" |
+| person, tag | Can one take it away or filter by it? | tag: a word with a cross | person: a face with a name |
+| person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
+| cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |
+| cut-words, fit | Is there room for a button? | cut-words: all of it can be read | fit: a name on a button or a tile gets smaller |
+| cut-words, work-table | Is it a cell of a table? | work-table: one button shows all the long words | cut-words: one text with its own button |
+| list-to-select, tree | Are there levels? | tree | list-to-select: one column |
+| list-to-select, choice | Is it a list beside what it is about? | list-to-select: each row has room for a second line | choice: two to seven short values |
+| list-to-select, row | Does one of them stay chosen? | list-to-select | row: read, or a link to a page |
 | tree, side-nav | Are the levels as many as the things ask for? | tree: things of a person, and one is chosen | side-nav: pages of the app, two levels, each a link |
 | tree, grouped-list | Can a group hold a group? | tree | grouped-list: one level, with the first rows always in view |
 | tree, disclosure | Is it a list of names, to choose from? | tree | disclosure: one block with anything in it |

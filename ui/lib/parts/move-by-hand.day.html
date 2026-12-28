@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/move-by-hand.css">
+<style>[data-el="handle"], [data-el="up"], [data-el="down"] { width: 44px; height: 44px; } [data-el="handle"]::before { content: "="; } [data-el="up"]::before { content: "\2191"; } [data-el="down"]::before { content: "\2193"; } [data-held] { background: Highlight; color: HighlightText; } [data-part="move-by-hand"] { max-width: 420px; }</style>
+<h2 id="day">Work of today</h2>
+<div data-part="move-by-hand" data-el="move-by-hand">
+<ol data-el="list" role="list" aria-labelledby="day">
+<li data-el="row" data-value="glaze"><button type="button" data-el="handle" aria-label="Move Glaze the bowls"></button><span data-el="name">Glaze the bowls</span><span data-el="end">2 h</span><button type="button" data-el="up" aria-label="Glaze the bowls: up"></button><button type="button" data-el="down" aria-label="Glaze the bowls: down"></button></li>
+<li data-el="row" data-value="oven"><button type="button" data-el="handle" aria-label="Move Heat the oven"></button><span data-el="name">Heat the oven</span><span data-el="end">40 min</span><button type="button" data-el="up" aria-label="Heat the oven: up"></button><button type="button" data-el="down" aria-label="Heat the oven: down"></button></li>
+<li data-el="row" data-value="boxes"><button type="button" data-el="handle" aria-label="Move Fold the boxes"></button><span data-el="name">Fold the boxes</span><span data-el="end">1 h</span><button type="button" data-el="up" aria-label="Fold the boxes: up"></button><button type="button" data-el="down" aria-label="Fold the boxes: down"></button></li>
+<li data-el="row" data-value="van"><button type="button" data-el="handle" aria-label="Move Load the van"></button><span data-el="name">Load the van</span><span data-el="end">20 min</span><button type="button" data-el="up" aria-label="Load the van: up"></button><button type="button" data-el="down" aria-label="Load the van: down"></button></li>
+</ol>
+<p data-el="told" data-taken="{name} is in your hand, place {at} of {total}" data-text="Place {at} of {total}" data-put="{name} is at place {at} of {total} now, it was at {from}" data-back="{name} is back at place {at}"></p>
+</div>
+<p id="first">First: Glaze the bowls</p>
+<script type="module">
+  import "./lib/move-by-hand.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+  // your app writes the new order here, and says no with a promise that fails
+  document.addEventListener('partchange', e => { e.detail.until = Promise.resolve().then(() => { document.getElementById('first').textContent = `First: ${document.querySelector('[data-el="name"]').textContent}`; }); });
+</script>

@@ -1,0 +1,54 @@
+{
+  "part": "cut-words",
+  "group": "lists",
+  "source": "The line \"Long words that are cut\" of docs/plans/ar-17/README.md, the pattern disclosure of WAI-ARIA, and \"Show more\" of Carbon. No app has it yet",
+  "elements": {
+    "cut-words": "any block; it is the part",
+    "words": "the text, in a p or a div. All of it is in the page",
+    "start": "optional, in words: the piece that is cut, when the end must be seen: the name of a file, a long number. For one line. On a page from right to left give words dir=\"auto\", and a name in Latin letters is read as it is written",
+    "end": "optional, with start: the piece that always stands whole, 20 letters or less",
+    "all": "a native button, after the words. It is there only when something is cut. In a list it says what it belongs to: aria-describedby with the id of the title",
+    "more": "in the button: a span with its words when the text is cut",
+    "less": "in the button: a span with its words when all of it is there; hidden in the markup"
+  },
+  "takes": {
+    "data-lines": "on the part: how many lines stand, 1 to 6. With none it is 3"
+  },
+  "layout": "cut-words.css",
+  "states": {
+    "cut": ":not([data-open])",
+    "open": "[data-open], with aria-expanded=\"true\" on the button",
+    "whole": "all[hidden]: nothing is cut, and there is no button",
+    "hover": "all:hover",
+    "focus": "all:focus-visible",
+    "pressed": "all:active",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open}, before all of it is shown or cut again. preventDefault() stops it"
+  },
+  "keys": {
+    "Tab": "to the button, and to a link in the words: when that link is in what is cut, all of it is shown",
+    "Enter, Space": "on the button: shows all of it, and cuts it again"
+  },
+  "rule": "nothing is cut with no way to read it, and there is no button that does nothing: in another width and another face it is measured again. On paper all of it stands. A button that has the focus stays until one goes on",
+  "sets": [
+    "data-open on the part, aria-expanded and aria-controls on the button",
+    "hidden on the button, on more and on less",
+    "an id on the words when they have none"
+  ],
+  "controlled": "the app writes data-open, aria-expanded and hidden. The library sends partchange and measures nothing",
+  "front_draws": [
+    "the button in a paint that is not that of the words",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1",
+    "the button near the words that it opens"
+  ],
+  "library_never": [
+    "takes a word out of the page",
+    "cuts by a number of letters",
+    "writes a title: a finger and a keyboard get nothing from it",
+    "makes a node"
+  ]
+}

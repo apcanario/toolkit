@@ -193,8 +193,8 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.6`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.3`, `w-text t-text/1.4`, `400 t-text/1.2`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.4`.
 
 Weights:
 
@@ -274,6 +274,8 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
+- **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
+- **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
@@ -291,11 +293,14 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - **history**: What happened to one thing, in the order of time: who did what, and when.
+- **huge-table**: A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.
 - **large-number**: One number that matters, large, with its name and how it changed.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
+- **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
+- **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
@@ -304,6 +309,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
+- **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **progress**: How far a longer job is, and what became of it.

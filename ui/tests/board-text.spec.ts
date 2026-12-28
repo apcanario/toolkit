@@ -27,8 +27,12 @@ const read = ({ look: board, room, more, view }: { look: string; room: number; m
       for (let node; (node = walk.nextNode() as Text | null);) {
         const el = node.parentElement!;
         if (!node.data.trim() || el.closest('dialog, [popover], style, table') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
-        // the name of a file in the line of its row: it is for the ear, and stands over it for the eye
-        if (el.matches('[data-part="upload"] [data-el="of"]')) continue;
+        // the name of a file in the line of its row, the words of a count, the name of a thing that shows a picture alone: they are for the ear, and for the eye something stands in their place
+        if (el.matches('[data-part="upload"] [data-el="of"], [data-part="count"] > [data-el="words"], [data-el="mark"]:has(> [data-part="count"]) > [data-el="name"]')) continue;
+        // the name of a face that stands alone is for the ear too
+        if (el.closest('[data-part="person"][data-alone] [data-el="text"]')) continue;
+        // a text that is cut on purpose, with a button for the rest: the front check opens it and asks for each word. The end of a name that is cut in the middle must be whole here too
+        if (el.closest('[data-part="cut-words"]:not([data-open]) :is([data-el="start"], [data-el="words"]:not(:has(> [data-el="start"])))')) continue;
         const range = document.createRange(), at = node.data.search(/\S/);
         range.setStart(node, at); range.setEnd(node, node.data.trimEnd().length);
         out.push({ node, el, cell, control: el.closest('button, summary'), lines: [...range.getClientRects()].filter(r => r.width > 0) });

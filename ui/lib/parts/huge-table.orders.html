@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/act-on-many.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/huge-table.css">
+<style>th, td { box-sizing: border-box; height: 44px; padding: 0 12px; background: Canvas; } [data-part="table"] { height: 420px; } [data-tick] input { width: 24px; height: 24px; } button { min-width: 44px; min-height: 44px; } [data-part="act-on-many"] { display: flex; align-items: center; gap: 12px; min-height: 48px; }</style>
+
+<div data-part="huge-table" data-el="huge-table" id="orders" data-total="10000">
+<div data-part="pick-rows" data-el="pick-rows">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Orders of 2026</caption>
+<thead><tr><td data-tick><input type="checkbox" aria-label="Tick all orders"></td><th scope="col" data-names data-longest="Harbour School"><button type="button">Customer</button></th><th scope="col" data-number data-longest="10,000"><button type="button">Order</button></th><th scope="col" data-number data-longest="1,019.75"><button type="button">Price</button></th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div data-el="foot"><p data-el="place" data-text="{from} to {to} of {total}"></p></div>
+</div>
+<textarea data-el="value" name="orders" autocomplete="off" hidden></textarea><input type="checkbox" data-el="entire" name="all-orders" autocomplete="off" hidden>
+<div data-part="act-on-many" data-el="acts" data-none="Nothing is ticked" data-one="1 ticked" data-text="{count} ticked">
+<p data-el="said" role="status">Nothing is ticked</p><button type="button" data-el="clear">Take all ticks away</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked orders"><button type="button" data-el="tool" value="send">Send</button></div>
+</div>
+</div>
+</div>
+<script type="module">
+import { putRows } from './lib/huge-table.js';
+import { mount } from './lib/core.js';
+
+const table = document.getElementById('orders'), NAMES = ['Mill Bakery', 'Harbour School', 'North Garage', 'West Clinic'];
+const orders = Array.from({ length: 10000 }, (_, i) => ({ number: 10000 - i, name: NAMES[i * 7 % 4], price: 20 + i * 37 % 4000 / 4 }));
+const digits = (n, places = 0) => n.toLocaleString('en', { minimumFractionDigits: places });
+const by = [null, (a, b) => a.name.localeCompare(b.name), (a, b) => a.number - b.number, (a, b) => a.price - b.price];
+
+function row(at) {
+  const { number, name, price } = orders[at], tr = document.createElement('tr');
+  tr.innerHTML = `<td data-tick><input type="checkbox" value="${number}" aria-label="Tick order ${number}"></td><th scope="row"></th><td data-number>${digits(number)}</td><td data-number>${digits(price, 2)}</td>`;
+  tr.querySelector('th').textContent = name; // words of a person are no markup
+  return tr;
+}
+table.addEventListener('partchange', ({ detail }) => {
+  if (detail.rows) putRows(table, detail, row);
+  // a head was pressed: the list gets its order here
+  if (detail.order) orders.sort((a, b) => by[detail.column](a, b) * (detail.order === 'ascending' ? 1 : -1));
+  // a tick with Shift: all from the one to the other
+  if (detail.span) {
+    const [from, to] = detail.span.map(value => orders.findIndex(order => String(order.number) === value)).sort((a, b) => a - b);
+    detail.values = orders.slice(from, to + 1).map(order => order.number);
+  }
+});
+mount(document);
+</script>

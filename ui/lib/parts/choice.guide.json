@@ -9,6 +9,7 @@
     { "say": "a form asks for one of a few short values, or for some of them, and sends them", "seen": "docs/plans/ar-17/README.md, the line \"Choice in a row (segmented control)\": its value does not go out with a form" }
   ],
   "not_when": [
+    { "say": "they stand in a column beside what they are about, and each has a second line", "instead": "list-to-select", "why": "a button of a choice has room for one or two words, and an arrow chooses at once" },
     { "say": "it is only on or off", "instead": "switch", "why": "\"On\" and \"Off\" as two buttons take two places to say one thing" },
     { "say": "a panel under it changes with it", "instead": "tabs", "why": "with tabs a screen reader hears that there is a panel, and its name" },
     { "say": "the values are steps of one amount, from less to more, and there are more than five", "instead": "slider", "why": "a person drags to a place and does not read ten words" },
@@ -58,6 +59,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["radio", "tag", "switch", "tabs", "slider", "step-grid"],
+  "related": ["list-to-select", "radio", "tag", "switch", "tabs", "slider", "step-grid"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

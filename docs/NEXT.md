@@ -1,5 +1,32 @@
 # Next
 
+**Person, and cut words (2026-12-28, step AR-18.27):** the parts `person` and `cut-words`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.27. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-27.jpg` and `desktop-27.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.
+- Backlog: who is there now, as a point at the face. It needs its word too, and no app knows it yet.
+- Backlog: a `person` in the rows of `history`, `work-table` and `list-to-select`. It was not tried there.
+- Backlog: `cut-words` in a cell of a `work-table`, which has one button for all its long words.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Move by hand, and count (2026-12-28, step AR-18.26):** the parts `move-by-hand` and `count`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.26. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-26.jpg` and `desktop-26.jpg`, and the merge.
+- The parts that are planned (`ui/lib/states.json`) lost `count`; both are "in progress" now.
+- Backlog: a row that goes to another list, or to another branch of a `tree`.
+- Backlog: rows of a table in an order of their own. `move-by-hand` has a list, and `work-table` sorts.
+- Backlog: many rows that are ticked and move together.
+- Backlog: `side-nav`, `tabs` and `top-bar` with a `count` in them. Their markup has room for it, and it was not tried in the rail of `side-nav`.
+- Backlog, a find: in `docs/plans/ar-18/README.md` the texts of AR-18.23 and AR-18.25 stand in each other since both came into main: what was read, decided and left out for `own-columns` stands under "large number, and history". Not changed here.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run, all but the finger.
+
+**Huge table, and list to select (2026-12-28, step AR-18.24):** the parts `huge-table` and `list-to-select`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.24. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-24.jpg` and `desktop-24.jpg`, and the merge.
+- **A text of his:** `ui/product/BACKLOG.md` says in public that a table for thousands of rows is not planned. It is there now; the text was not changed. The new words for it stand in `docs/plans/ar-18/README.md`, "For Pedro".
+- Backlog: a huge table with `cells-to-edit`, whose keys go through the rows that are in the page. It was not tried.
+- Backlog: a screen reader that goes through the cells with its own keys comes to the end of the drawn rows. A person must try it; a switch to pages could be the way out.
+- Backlog: rows of different heights in a huge table, so that long words and `open-rows` work there.
+- Backlog: a list to select with groups, and one that goes out with a form.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The site of armory has a home and one menu (2026-12-28, step AM-1):** how it is made: `ui/docs/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-1/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
 - **The home says "Many of them come in 15 themes":** 45 of the 111 components are drawn in rcl alone (`ui/lib/undrawn.json`). Pedro approved these words and the new short sentences on 28 December. `ui/test_docs.py` holds each letter.

@@ -1,0 +1,8 @@
+/* The layout of a count, one for all looks: after the words of its thing, or at the upper corner of its picture. No colour, no size: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="count"]) { display: inline-grid; place-items: center; flex: none; white-space: nowrap; vertical-align: middle; }
+:where([data-el="mark"]:has(> [data-part="count"])) { position: relative; display: inline-grid; flex: none; }
+:where([data-el="mark"] > [data-part="count"]) { position: absolute; bottom: 50%; inset-inline-start: 50%; }
+/* 99+ is 99+ from right to left too */
+:where([data-part="count"] [data-el="number"]) { direction: ltr; unicode-bidi: isolate; }
+/* heard and not seen: the whole number with its words, and the name of a thing that shows a picture alone */
+[data-part="count"] [data-el="words"], [data-el="mark"] > [data-el="name"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

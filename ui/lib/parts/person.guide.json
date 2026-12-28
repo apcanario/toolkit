@@ -1,0 +1,86 @@
+{
+  "part": "person",
+  "is": "A person or a firm as a small picture, or as the letters of the name when there is no picture.",
+  "use_when": [
+    {
+      "say": "a list or a record says who did it or who has it, and one looks for the same face again",
+      "seen": "docs/plans/ar-17/README.md, the line \"Person as a small picture\": stands for a person or a thing with a small picture, letters or an icon"
+    },
+    {
+      "say": "some people are on one thing, and there is no room for all the names",
+      "seen": "docs/plans/ar-17/README.md, the line \"Person as a small picture\": a group, and +n for the rest that opens a list"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the name alone is enough, as in a table with one name in each row",
+      "instead": "none",
+      "why": "write the name: letters beside it say it a second time"
+    },
+    {
+      "say": "the picture is what one came for",
+      "instead": "gallery",
+      "why": "here it is as small as a button"
+    },
+    {
+      "say": "it says how a thing stands",
+      "instead": "state",
+      "why": "that is a word with a sign, and nobody's face"
+    },
+    {
+      "say": "one can take it away or filter by it",
+      "instead": "tag",
+      "why": "a tag has a button for that"
+    }
+  ],
+  "app_gives": [
+    "the name as text, also where only the face is seen",
+    "the picture, small and square, with an empty alt",
+    "a list with all the names where a group shows only faces",
+    "the link round it, when it leads to the person"
+  ],
+  "words": [
+    "the name as the person writes it",
+    "under it one short line: \"Customer\", \"Answers the phone\"",
+    "for nobody a word and no empty place: \"Nobody yet\""
+  ],
+  "examples": [
+    {
+      "name": "six on one order",
+      "good": true,
+      "markup": "person.order.html",
+      "why": "three faces have room, and the button opens all six with their names. Those with no picture have letters. With the component popover the list hangs at the button; here the browser puts it in the middle"
+    },
+    {
+      "name": "letters alone",
+      "good": false,
+      "markup": "person.bad-alone.html",
+      "why": "nobody knows who NS is: the title comes for a mouse alone. Write the name beside it, or give a list that has it"
+    }
+  ],
+  "access": [
+    "the name is heard one time: the picture and the letters are hidden from a screen reader",
+    "a group is heard as a list with its name and how many are in it",
+    "the button for the rest says what it opens"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "two people can have the same letters: only the name says who it is",
+    "before the script runs the letters are what the server wrote",
+    "in a script that joins its letters, and in a firm with a word in brackets at the end, write data-letters yourself",
+    "an svg as a picture needs its own width and height, or the browser says that it is not there",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "popover",
+    "tag",
+    "state",
+    "history",
+    "list-to-select"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "3b02da72",
+    "reviewed": null
+  }
+}

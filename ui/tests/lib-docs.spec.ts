@@ -280,14 +280,14 @@ test('the search finds each part by its name and by each need of its guide', asy
   await expect(query).toBeFocused();
   await expect(page.locator('#results a')).toHaveCount(PARTS.length);
   const missed: string[] = [];
-  const top = async (text: string, many: number) => { await query.fill(text); await expect(page.locator('#count')).not.toHaveText(''); return page.locator('#results a').evaluateAll((all, n) => all.slice(0, n).map(a => a.getAttribute('href')!), many); };
+  const top = async (text: string, many: number) => { await query.fill(text); await expect(page.locator('#found-now')).not.toHaveText(''); return page.locator('#results a').evaluateAll((all, n) => all.slice(0, n).map(a => a.getAttribute('href')!), many); };
   for (const one of PARTS) {
     if (!(await top(one.part.replaceAll('-', ' '), 1))[0]?.startsWith(`parts/${one.part}.html`)) missed.push(one.part);
     for (const { say } of guideOf(one)?.use_when ?? []) if (!(await top(say, 3)).includes(`parts/${one.part}.html`)) missed.push(`${one.part}: ${say}`);
   }
   expect(missed).toEqual([]);
   await query.fill('zzzz');
-  await expect(page.locator('#count')).toContainText('Nothing has these words');
+  await expect(page.locator('#found-now')).toContainText('Nothing has these words');
   for (const g of PARTS.map(guideOf)) for (const n of g?.not_when ?? []) if (n.instead.startsWith('native:') && !(await top(n.say, 3)).some(to => to.startsWith('which.html#native'))) missed.push(n.say);
   expect(missed, 'what the browser has').toEqual([]);
   await query.fill('scale');
@@ -323,7 +323,7 @@ test('the search knows the names that other kits and people have for a part', as
   await page.goto(SITE); await page.locator('.top').getByText('Search').click();
   const missed: string[] = [];
   for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'dialog'], ['dialog', 'dialog'], ['bottom sheet', 'sheet'], ['inspector', 'side-panel'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pagination'], ['paginator', 'pagination'], ['overflow tabs', 'many-tabs'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'combobox'], ['autocomplete', 'combobox'], ['chip', 'tag'], ['multi select', 'multiselect'], ['navbar', 'top-bar'], ['app bar', 'top-bar'], ['navigation rail', 'side-nav'], ['breadcrumb trail', 'breadcrumbs'], ['segmented control', 'choice'], ['knob', 'dial'], ['steps of a process', 'ladder'], ['stepper', 'ladder'], ['wizard', 'ladder'], ['terms', 'glossary'], ['fader', 'dial'], ['volume', 'slider']]) {
-    await page.locator('#query').fill(word); await expect(page.locator('#count')).not.toHaveText('');
+    await page.locator('#query').fill(word); await expect(page.locator('#found-now')).not.toHaveText('');
     if (!(await page.locator('#results a').evaluateAll(all => all.slice(0, 3).map(a => a.getAttribute('href')))).some(to => to?.endsWith(`parts/${part}.html`))) missed.push(`${word}: ${part}`);
   }
   expect(missed).toEqual([]);
@@ -455,8 +455,8 @@ test('an old address with a place goes on to where that stands now', async ({ pa
 test('what a script writes says component and theme too', async ({ page }) => {
   await page.goto(`${SITE}parts/slider.html`);
   await expect(page.locator('#look-line')).toHaveText(/theme/); await expect(page.locator('#all-looks')).toHaveText('All 15 themes');
-  await page.locator('.top .find').click(); await expect(page.locator('#count')).toHaveText('All components');
-  await page.locator('#query').fill('zzzz'); await expect(page.locator('#count')).toContainText('Nothing has these words');
+  await page.locator('.top .find').click(); await expect(page.locator('#found-now')).toHaveText('All components');
+  await page.locator('#query').fill('zzzz'); await expect(page.locator('#found-now')).toContainText('Nothing has these words');
   const words = await page.evaluate(() => document.body.innerText); expect(words).not.toMatch(/\b(Parts?|Looks?)\b/);
 });
 
