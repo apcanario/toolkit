@@ -90,6 +90,8 @@ By hand you have the components with no theme, and you draw them yourself. In th
 [data-el="tab"]:focus-visible { outline: 3px solid }
 ```
 
+A theme comes by hand too: [SKILL.md](SKILL.md) says which files.
+
 ## With a clone
 
 ```sh

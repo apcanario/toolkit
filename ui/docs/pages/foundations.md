@@ -50,7 +50,7 @@ The keyboard stops one time at a group, and moves in it from there. The mark of 
 
 ## What the library does not have
 
-It has no menu with more than one level below, no table for thousands of rows, and no words in any language. When you need these, take Carbon, Primer or React Aria. The components that each kit has are here so that the others have a page to live in.
+It has no menu with more than one level below, and no words in any language. When you need these, take Carbon, Primer or React Aria. The components that each kit has are here so that the others have a page to live in.
 
 ## Engines
 

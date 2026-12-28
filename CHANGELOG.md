@@ -8,6 +8,7 @@ AM-2 · 2026-12-28 · 11:00 to 12:56 UTC · 80 min, and 36 min parked
 - **The proof:** three fresh agents with the sentence and a wish built a settings page that works, three of three, by touch and by key; so did one with no Python and no Git. What they stumbled over is repaired in the files, and three new ones built it again, three of three. A review found that the steps were too few for an instrument; with that repaired, three new ones and one with a handpan built again, four of four. `docs/plans/am-2/README.md`.
 - **Install** no longer says that a theme does not come by hand. A page of a component said "Python 3.11" where `take.py` needs 3.9.
 - **The copy key of the sentence** had a second line under it; the rule that should take it away was too weak.
+- **Pedro's words are in,** approved on 28 December: the line in the public changelog, the way to a theme by hand in Install, and the six instruments with one step more in Your first component. The public pages no longer say that there is no table for thousands of rows, for `huge-table` is there.
 
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
 AR-18.29 · 2026-12-28 · 11:43 to 12:44 UTC · 1 h 1 min
