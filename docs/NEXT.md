@@ -1,5 +1,12 @@
 # Next
 
+**Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-25.jpg` and `desktop-25.jpg`, and the merge.
+- Backlog: a small drawing of the way a number went. It belongs to the charts.
+- Backlog: a history with the oldest first, whose button stands on top. What comes there pushes the page down.
+- Backlog: a press with the mouse in Safari gives a button no focus, so no event takes it after "Show earlier". `grouped-list` has the same.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-21.jpg` and `desktop-21.jpg`, and the merge.
 - **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a tree is not planned. It was not changed.

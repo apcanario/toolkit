@@ -1,0 +1,92 @@
+{
+  "part": "large-number",
+  "is": "One number that matters, large, with its name and how it changed.",
+  "use_when": [
+    {
+      "say": "a person opens a page to see how things stand, before they look at a list",
+      "seen": "docs/plans/ar-17/README.md, the line \"Large number with its trend\": shows one important number large, with its name and how it changed"
+    },
+    {
+      "say": "the number leads to its list: seven late invoices, and a press shows them",
+      "seen": "docs/plans/ar-17/README.md, the line \"Large number with its trend\": in a card that opens a detail"
+    },
+    {
+      "say": "some numbers come later than the page, or there is none yet",
+      "seen": "docs/plans/ar-17/README.md, the line \"Large number with its trend\": loading, no data"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are many numbers, and a person compares them",
+      "instead": "table",
+      "why": "there the digits stand under each other, and seven large numbers are none"
+    },
+    {
+      "say": "the number is one of the facts of a record",
+      "instead": "record-facts",
+      "why": "a price is read beside the day and the customer, and none of them is louder"
+    },
+    {
+      "say": "it says how much of a job is done",
+      "instead": "progress",
+      "why": "a job has an end, and a bar shows how far it is"
+    },
+    {
+      "say": "how it went over a year is the point",
+      "instead": "none",
+      "why": "one trend has two points in time. A chart does it, and the library has none yet"
+    }
+  ],
+  "app_gives": [
+    "the number as a person of that country reads it: Intl.NumberFormat",
+    "the words of the trend, with what it is compared to, and its sign",
+    "the mark for bad, for more is not always better",
+    "words when there is no number, or when it did not come",
+    "a line that a screen reader hears, when one changes while a person looks and it matters"
+  ],
+  "words": [
+    "a name of one to three words: \"Late invoices\"",
+    "a trend that stands alone: \"3 more than in November\", and not \"+3\"",
+    "a number with as few digits as one needs: \"12,480 €\", and not \"12,480.37 €\"",
+    "why there is none: \"The shop opens in January\", and no 0 and no dash"
+  ],
+  "examples": [
+    {
+      "name": "how December went",
+      "good": true,
+      "markup": "large-number.month.html",
+      "why": "each trend says against what, more late invoices are bad and say so, and the late ones lead to their list"
+    },
+    {
+      "name": "signs with no words",
+      "good": false,
+      "markup": "large-number.bad-signs.html",
+      "why": "\"+8 %\" does not say since when, and that three more late invoices are bad hangs on the red alone"
+    }
+  ],
+  "access": [
+    "the name, the number, its unit and its trend are heard in this order",
+    "the sign is drawn and is not heard: the words say it",
+    "with no colour one still sees which way is bad: that sign is a full one",
+    "one that is a link is one stop of the keyboard, and all of it is its name",
+    "a number that changes says nothing aloud by itself: the line of the app does"
+  ],
+  "limits": [
+    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "a number that is longer than its place breaks: give the group its wide form, or write \"1.2 million\"",
+    "three to six in one band: with more of them none is important",
+    "no drawing of the way it went, and no digits that count up",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "record-facts",
+    "table",
+    "progress",
+    "state"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "0000000",
+    "reviewed": null
+  }
+}

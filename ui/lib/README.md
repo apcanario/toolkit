@@ -64,6 +64,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | form-steps | round a `form`: its groups one after the other, with a line that says which steps are done; each step is checked when one goes on, and the app hears one submit (`form-steps.css`: its layout) | `aria-current="step"`, `data-is` on the steps, `hidden` on the pages |
 | tree | a list in a list: branches that open, one thing chosen; one stop of the Tab key, the arrows, Home, End and the first letters (`tree.css`: its layout) | `aria-expanded`, `aria-selected`, `data-holds` on a closed branch that holds the chosen one |
 | two-panes | two panes and a bar between them that goes by finger, mouse and key, and closes the first one; with no room they stand under each other (`two-panes.css`: its layout) | `aria-valuenow` on the bar, `--at`, `data-folded`, `data-under` |
+| large-number | no code: a number with its name and how it changed; the numbers of a line stand at one height (`large-number.css`: its layout) | - |
+| history | the button for more: busy until the app has them, a word when they do not come, and the focus on the first one that came (`history.css`: its layout) | `aria-busy` on the button, `data-is`, `hidden` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

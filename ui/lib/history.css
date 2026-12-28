@@ -1,0 +1,8 @@
+/* The layout of what happened, one for all looks: the time, a small column for the line and its marks (--history-line, 28px), and what it was. The times of one day are as wide as the widest, a third of the room at most.
+   No colour, no gap: a look gives them, and it draws the line. :where() has no weight, so one class of a look wins. */
+:where([data-part="history"]) { min-width: 0; }
+:where([data-part="history"]) :where([data-el="events"]) { display: grid; grid-template-columns: fit-content(34%) var(--history-line, 28px) minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+:where([data-part="history"]) :where([data-el="event"]) { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+:where([data-part="history"]) :where([data-el="when"]) { grid-column: 1; box-sizing: border-box; min-width: 3.4em; overflow-wrap: anywhere; }
+:where([data-part="history"]) :where([data-el="what"]) { grid-column: 3; min-width: 0; }
+:where([data-part="history"]) :where([data-el="title"], [data-el="day"], [data-el="line"], [data-el="note"], [data-el="said"]) { min-width: 0; margin: 0; overflow-wrap: anywhere; }

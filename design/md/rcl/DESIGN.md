@@ -68,6 +68,7 @@ typography:
   t-head:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "26px"
+    fontWeight: 400
 spacing:
   edge: "12px"
   hit: "44px"
@@ -288,6 +289,8 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
+- **history**: What happened to one thing, in the order of time: who did what, and when.
+- **large-number**: One number that matters, large, with its name and how it changed.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.

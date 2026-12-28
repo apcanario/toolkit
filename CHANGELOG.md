@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AR-18.25: large number, and history (no version)
+AR-18.25 · 2026-12-28 · 07:19 to 00:00 UTC · TIME
+- **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
+- **Some beside each other:** the names, the numbers and the trends of a line stand at one height each, also when one of them needs two lines.
+- **`history`:** who did what, and when, with a heading for each day. What went wrong and what still goes on have marks of their own form. "Show earlier" is busy until the app has the next ones; then the focus is on the first that came. When they do not come, a line says so and the button works again.
+- **The front check** looks at the signs of both parts as at those of `state`. No limit changed.
+- **The guide of `thread`** leads to `history` when the hour matters.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/numbers-history.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.21: tree, and two panes (no version)
 AR-18.21 · 2026-12-28 · 05:19 to 06:49 UTC · 1 h 30 min
 - **`tree`:** a list with levels. A person opens a branch and chooses one thing. All of it is one stop of the keyboard: the arrows go up, down, into a branch and out of it, Home and End to the ends, and the first letters of a name lead to it. The arrows choose nothing. An app can bring what is in a branch when it opens.

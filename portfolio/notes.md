@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.25: large number, and history
+- **Changed:** `large-number`, one number that matters with its name and how it changed; and `history`, who did what and when. Drawn in rcl alone.
+- **Decision:** the app says if a change is bad, and the sign for it has another form and the one red. Lost: red for down and green for up, for three more late invoices are up. In the history the focus goes to the first event that a press brought. Lost: it stays on the button, which then stands under all that is new.
+- **Numbers:** 39 planted faults in the code and the layout (`docs/plans/ar-18/faults-25.mjs`) and 10 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** four of the first planted faults were missed. Two tests were too weak, one had words that were too short to show the fault, and one fault showed a guard in the code that did nothing, so it went out. With longer words that same test then found a real fault: long words in the place of a number pushed the trend beside them down. Two of the first pictures showed the wrong part of the page, for the press had scrolled it.
+- **Picture:** `docs/plans/ar-18/phone-25.jpg`, `docs/plans/ar-18/desktop-25.jpg`
+
 ### AR-18.21: tree, and two panes
 - **Changed:** `tree`, a list with levels in which one thing is chosen; and `two-panes`, two parts of a page with a bar between them that a person moves. Drawn in rcl alone.
 - **Decision:** the arrows of the tree move and choose nothing, so to go past a thing does not change the page beside it. Lost: the choice that follows the focus, which the W3C allows. The bar has one number, the part of the whole in hundredths, and the browser lays the panes out from it; so nothing jumps while the window changes. Lost: a width in px, which needs a script at each size. Where there is no room the panes stand under each other and the bar goes: on a phone there is nothing to share out.
