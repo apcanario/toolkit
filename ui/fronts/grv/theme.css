@@ -3,7 +3,33 @@
 :root {
   --a-ground: var(--body); --a-over: var(--body); --a-control: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: transparent; --a-edge-box: var(--ink); --a-hair: var(--stroke-hair);
   --a-accent: var(--orange); --a-on-accent: var(--on); --a-full: var(--win); --a-on-full: var(--wtx); --a-picked: var(--teal); --a-on-picked: var(--on); --a-mark: var(--ink);
-  --a-font: var(--sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--weight-semibold); --a-weight-head: var(--weight-semibold); --a-weight-number: var(--weight-semibold); --a-hit: calc(var(--hit) - 20px * var(--a-dense)); --a-corner: var(--r); --a-field: var(--key); --a-field-edge: var(--mut); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense));
+  --a-font: var(--sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--weight-semibold); --a-weight-head: var(--weight-bold); --a-track-head: -.02em; --a-case-control: lowercase; --a-case-label: lowercase; --a-weight-number: var(--weight-semibold); --a-hit: calc(var(--hit) - 20px * var(--a-dense)); --a-corner: var(--r); --a-field: var(--key); --a-field-edge: var(--mut); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense));
 }
 /* an empty place has the edge of a key that waits */
 [data-part="person"][data-nobody] > [data-el="face"], [data-el="group"]:has([data-part="person"]) [data-el="rest"] { border-color: var(--ink); }
+/* the words on the plate are printed: small letters. What a person or an app wrote stays as it is */
+[data-part="menu"] > [data-el="item"], [data-part="toolbar"] > [data-part="button"], [data-part="cut-words"] > [data-el="all"], [data-part="help-button"] [data-el="link"], [data-part="several-notes"] :is([data-el="action"], [data-el="rest"]), [data-part="record-facts"] [data-el="name"], [data-part="large-number"] [data-el="name"] { text-transform: lowercase; }
+/* a window tells something: dark, with light words, and what is new in it is orange */
+[data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] {
+  --a-over: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-line: var(--wmut); --a-edge-box: var(--win); --a-mark: var(--orange); --a-bad: var(--orange); --a-focus: var(--wtx); --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); background: var(--win); color: var(--wtx);
+}
+/* a key in a window is the same key */
+[data-part="button"] { --a-ink: var(--ink); --a-line: var(--led); --a-full: var(--win); --a-on-full: var(--wtx); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); }
+/* at the foot of a small question the mark of the focus stands on the key, and not on the window */
+[data-part="small-question"] > [data-el="foot"] > [data-part="button"] { --a-focus: var(--ink); }
+/* a menu is a plate with its keys on it; one that is on has its colour, and one that is off is a hole in the plate */
+[data-part="menu"] > [data-el="item"] { background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
+[data-part="menu"] > [data-el="item"][aria-expanded="true"] { background: linear-gradient(var(--a-soft) 0 0), var(--key); } [data-part="menu"] > [data-el="item"][aria-checked="true"] { background: var(--teal); color: var(--on); }
+@media (hover: hover) { [data-part="menu"] > [data-el="item"]:hover { background: linear-gradient(var(--a-soft) 0 0), var(--key); } [data-part="menu"] > [data-el="item"][aria-checked="true"]:hover { background: linear-gradient(var(--a-soft) 0 0), var(--teal); } }
+[data-part="menu"] > [data-el="item"][aria-disabled="true"] { background: none; box-shadow: inset 0 0 0 1.5px var(--body), inset 0 0 0 3px var(--track); }
+[data-part="menu"] > [data-el="item"]:active:not([aria-disabled="true"]) { background: var(--win); color: var(--wtx); }
+/* a tool is a key too, and the one that is on has its colour */
+[data-part="toolbar"] > [data-part="button"]:not(:disabled, [aria-disabled="true"], [aria-expanded="true"], :active) { --fill: var(--key); }
+[data-part="toolbar"] > [data-part="button"][aria-pressed="true"]:not(:active) { --fill: var(--teal); --on-fill: var(--on); --a-mark: var(--on); --a-focus: var(--on); }
+@media (hover: hover) { [data-part="toolbar"] > [data-part="button"]:hover:not(:disabled, [aria-disabled="true"], :active) { --tint: linear-gradient(var(--a-soft) 0 0); } }
+/* a key that works has the hatched frame, and it runs */
+[data-part="button"][aria-busy="true"]:not([data-part="toolbar"] > *)::after { inset: 0; width: auto; height: auto; margin: 0; padding: 5px; border-radius: inherit; background: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 10px) 0 0 / 14.142px 14.142px; -webkit-mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0); mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0); animation: a-march var(--step) linear infinite; }
+@keyframes a-march { to { background-position: 14.142px 0; } }
+@media (prefers-reduced-motion: reduce) { [data-part="button"][aria-busy="true"]::after { animation: none !important; } }
+/* the tile of the board has the corner of the plate */
+[data-cell] > [data-place] { border-radius: var(--r); } [data-cell] > [data-place]::before { border-color: transparent; }
