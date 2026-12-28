@@ -30,7 +30,7 @@ EARLIER = (("Friday, 4 December", "2026-12-04", (("16:40", "", "The office", " c
 def number(name, value, unit, way, bad, words) -> str:
     tag, more = ("a", ' href="#late"') if name == "Late invoices" else ("div", "")
     shown = f'<p data-el="value" class="d-digits" data-none>{words}</p>' if not value else f'<p data-el="value" class="d-digits">{value}{f" <span data-el=\"unit\" class=\"d-measure\">{unit}</span>" if unit else ""}</p><p data-el="trend" class="d-moved" data-way="{way}"{" data-bad" if bad else ""}>{words}</p>'
-    return f'<li><{tag}{more} data-part="large-number" data-el="large-number" class="d-sum-up"><p data-el="name" class="d-number-of">{name}</p>{shown}</{tag}></li>'
+    return f'<li data-el="place"><{tag}{more} data-part="large-number" data-el="large-number" class="d-sum-up"><p data-el="name" class="d-number-of">{name}</p>{shown}</{tag}></li>'
 
 
 def day(name, date, events) -> str:

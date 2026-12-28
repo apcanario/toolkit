@@ -381,7 +381,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['weak words where there is no number', ['large-number'], [['desk.css', null, '.d-digits.d-digits[data-none] { opacity: .4; }']], ['contrast / large-number / as it opens']],
   ['what went wrong has the mark of all others, in red', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="fault"] > [data-el="what"]::before { clip-path: circle(4px); }']], ['state / history / went wrong']],
   ['an event with no mark', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="work"] > [data-el="what"]::before { display: none; }']], ['missing / history / still going on']],
-  ['an event that came and shows no focus', ['history'], [['desk.css', null, '.d-event.d-event:focus-visible { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
+  ['an event that came and shows no focus', ['history'], [['desk.css', null, '.d-event.d-event:focus-visible::before { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
   ['nobody sees that the earlier ones did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { display: none; }']], ['state / history / failed']],
   ['weak words for the ones that did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { color: #999; }']], ['contrast / history / failed']],
   ['tags in a field, for a finger and dense', ['tag-field'], [], []],

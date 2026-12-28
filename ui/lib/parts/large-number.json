@@ -3,7 +3,8 @@
   "group": "lists",
   "source": "The line \"Large number with its trend\" of docs/plans/ar-17/README.md. No app has it yet",
   "elements": {
-    "group": "optional: a ul with role=\"list\" and a name (aria-label), for some of them beside each other. Each li holds one part and nothing else",
+    "group": "optional: a ul with role=\"list\" and a name (aria-label), for some of them beside each other. In it one place for each",
+    "place": "optional, in group: a li with one part in it and nothing else",
     "large-number": "any element, as a div; it is the part. One that leads to its list is a native a, all of it",
     "name": "what the number is of, in words. It stands before the number, for it is heard first",
     "value": "the number, or words when there is none. data-none: there is no number, and it says so",

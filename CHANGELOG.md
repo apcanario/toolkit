@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.23: own columns, and cells to edit (no version)
-AR-18.23 · 2026-12-28 · 07:54 to TIME
+AR-18.23 · 2026-12-28 · 07:54 to 09:02 UTC · 1 h 8 min
 - **`own-columns`:** a person makes a column of `work-table` wider or narrower, moves it, or takes it away. One box has a line for each column, by press and by key; a bar at the end of a head does the width by drag. The app hears all columns as they stand and can put them back at the next visit.
 - **`cells-to-edit`:** one types in the cells of `work-table` as in a sheet. The arrows go from cell to cell, a letter or Enter opens the field in its place, Enter saves and goes down, Escape gives the old value back. A person types on while a value is on its way; what could not be saved stays in its cell and says so.
 - **The front check** knows both parts. No limit changed.
@@ -9,7 +9,7 @@ AR-18.23 · 2026-12-28 · 07:54 to TIME
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/cells-columns.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
-AR-18.25 · 2026-12-28 · 07:19 to 08:04 UTC · 45 min
+AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min
 - **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
 - **Some beside each other:** the names, the numbers and the trends of a line stand at one height each, also when one of them needs two lines.
 - **`history`:** who did what, and when, with a heading for each day. What went wrong and what still goes on have marks of their own form. "Show earlier" is busy until the app has the next ones; then the focus is on the first that came. When they do not come, a line says so and the button works again.

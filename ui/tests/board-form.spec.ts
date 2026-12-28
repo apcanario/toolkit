@@ -42,6 +42,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
           // the tag of an answer that is not picked
           if (e.closest('[data-part="tag-field"] [data-part="tag"][hidden]')) continue;
+          // the field of a column stands in its cell while that is open, and else it waits beside the table
+          if (e.closest('[data-part="cells-to-edit"] > [data-el="fields"][hidden]')) continue;
           // a value that is edited, or is not: the other half has no place; and a file that did not fail has no button to try it again
           if (e.closest('[data-part="edit-in-place"] [hidden], [data-part="upload"] [data-el="row"][hidden]') || e.matches('[data-part="upload"] [data-el="again"][hidden]')) continue;
           // the fields of the steps where one is not: one step is there at a time
