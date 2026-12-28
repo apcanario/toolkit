@@ -7,7 +7,7 @@
   ],
   "not_when": [
     {"say": "it is a table", "instead": "table", "why": "there the head and the names stay in view while the rows go under them; a frame moves all of it away"},
-    {"say": "the picture can be made smaller and is still read", "instead": "none", "why": "max-width: 100% does that, with no part"},
+    {"say": "the picture can be made smaller and is still read", "instead": "none", "why": "max-width: 100% does that, with no component"},
     {"say": "it holds many equal things that one turns through", "instead": "pager", "why": "a frame does not say how many there are"},
     {"say": "the text itself is wider than the screen", "instead": "none", "why": "text must break into lines; a frame would hide the fault"}
   ],

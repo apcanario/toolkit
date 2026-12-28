@@ -10,10 +10,10 @@
     { "say": "there are a few things, and each needs a sentence", "instead": "card", "why": "a row has place for a name and one fact" },
     { "say": "there are two facts or more for each, and a person compares them", "instead": "table", "why": "a table says which number is what, and a screen reader reads the head of the column" },
     { "say": "a line opens and shows more under it", "instead": "disclosure", "why": "a row has no body and does not say that it is open" },
-    { "say": "a person drags the lines into another order", "instead": "edit-list", "why": "no part moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard" },
+    { "say": "a person drags the lines into another order", "instead": "edit-list", "why": "no component moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard" },
     { "say": "one of the lines is chosen, as a setting", "instead": "choice", "why": "aria-current says where a person is, and not what they picked" },
-    { "say": "a tap on the line says that it is done", "instead": "tick-row", "why": "a row is read; that part is a button that changes at once, and goes back when the app cannot write it" },
-    { "say": "the list is long, and only the newest lines of each group matter", "instead": "grouped-list", "why": "rows alone are all in sight; that part shows the first of them and a button for the rest" },
+    { "say": "a tap on the line says that it is done", "instead": "tick-row", "why": "a row is read; that component is a button that changes at once, and goes back when the app cannot write it" },
+    { "say": "the list is long, and only the newest lines of each group matter", "instead": "grouped-list", "why": "rows alone are all in sight; that component shows the first of them and a button for the rest" },
     { "say": "a person changes the names, the order or the number of the lines", "instead": "edit-list", "why": "a row is read, and nothing in it can be written" }
   ],
   "app_gives": [
@@ -34,13 +34,13 @@
   "access": [
     "it is a native list: a screen reader says how many lines it has",
     "the line that is now is heard as current",
-    "Safari does not say that a ul is a list when a look takes its bullets away: write role=\"list\" on it if the number of lines counts"
+    "Safari does not say that a ul is a list when a theme takes its bullets away: write role=\"list\" on it if the number of lines counts"
   ],
   "limits": [
     "no code: no line that is chosen, moved or swiped",
-    "a long name breaks or is cut as the look says; two long words at both sides are not tried in each look",
-    "a list of some hundred lines is not tried: nothing here draws only the part that one sees",
-    "the looks are not tested from right to left",
+    "a long name breaks or is cut as the theme says; two long words at both sides are not tried in each theme",
+    "a list of some hundred lines is not tried: nothing here draws only the rows that one sees",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["card", "disclosure", "record-facts"],

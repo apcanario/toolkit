@@ -18,7 +18,7 @@
     "aria-current=\"page\" on the link of the page that is open, and on no other",
     "an id on what may fold, and a button for it: with no button it stays in the row and can stand out of the page",
     "one form for the search, and what is found: the bar finds nothing",
-    "the height of the bar as --top-bar-high on html, when the look draws it higher or lower than 4.5em"
+    "the height of the bar as --top-bar-high on html, when the theme draws it higher or lower than 4.5em"
   ],
   "words": [
     "one word for a page, a noun: \"Invoices\"",
@@ -38,7 +38,7 @@
     "what has the focus on the page does not stand under the bar"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "one level of pages: no page opens a list of more pages",
     "the name and the tools at the end never fold: with a long name and five tools a phone has no room",
     "the last thing that can fold goes first; the app says by the order what stays longer",

@@ -8,7 +8,7 @@
 import { scenes } from './lib/instruments/scenes.js';
 import { mount } from './lib/core.js';
 
-// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the component
 const stage = (canvas, { draw }) => { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () => { asked ||= requestAnimationFrame(t => { asked = 0; draw(g, t, !on); if (on) poke(); }); };
   return g && { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
 // the sales of four months as bars on a canvas: a screen reader gets no number of them

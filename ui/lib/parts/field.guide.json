@@ -14,7 +14,7 @@
     { "say": "there are many of them that go out together, and a wrong one can be out of view", "instead": "form", "why": "it puts the fields in groups, and has a list of what is wrong with a way to each field" },
     { "say": "it is about the whole form and about no single value", "instead": "alert", "why": "an error at one input says that this one is wrong" },
     { "say": "the words look for something and are not kept", "instead": "search", "why": "it has a button that empties it, and says how much was found" },
-    { "say": "a unit or a button that shows the password stands beside the input", "instead": "field-extras", "why": "it stands in this part, round the input, and the rest is the same" },
+    { "say": "a unit or a button that shows the password stands beside the input", "instead": "field-extras", "why": "it stands in this component, round the input, and the rest is the same" },
     { "say": "the value is read most of the time, and changed now and then", "instead": "edit-in-place", "why": "it stands there as words, and a press makes this part of it" },
     { "say": "it is a file, and more than one can come", "instead": "upload", "why": "it has a row for each, and says how far it is" },
     { "say": "it is how many of a thing, and one more or one less is a likely answer", "instead": "number-field", "why": "it has a minus and a plus, and stays between the least and the most" },
@@ -30,7 +30,7 @@
     "the rule: required, pattern, type, or setCustomValidity() for a rule of your own",
     "the words of the hint and of the error, with hidden on the error",
     "type, inputmode and autocomplete: they decide which keyboard a phone shows and what it fills in",
-    "place under the input for the error, so that nothing moves: the look has it, a page of your own must"
+    "place under the input for the error, so that nothing moves: the theme has it, a page of your own must"
   ],
   "words": [
     "the label is a noun: \"Locker\"",
@@ -47,15 +47,15 @@
     "the label is the name of the input, and a tap on it goes there",
     "the hint and the error are read with the input",
     "the error is said when it comes, and the input is heard as not valid",
-    "the look shows an error in more than its colour: the front check asks for it"
+    "the theme shows an error in more than its colour: the front check asks for it"
   ],
   "limits": [
     "none of the nine public apps has a rule in a field yet (required, pattern, setCustomValidity): the error is tried in tests only",
-    "one input with one label: groups of fields and the errors of a whole form are the part form",
+    "one input with one label: groups of fields and the errors of a whole form are the component form",
     "no list under it: that is the combobox; no mask. A unit, or a button that shows a password: `field-extras`",
     "text of 16 px or more, or iOS zooms into the page: lib.css holds it",
     "before the script runs the hint is not tied to the input",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field"],

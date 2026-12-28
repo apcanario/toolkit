@@ -236,11 +236,11 @@ def text_of(value) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
-def script(told: dict, board, more: tuple = ()) -> str:
-    """The library, the model and the page as one classic script. `board` is ui/gallery/board_build.py, `more` what the frame of a site brings."""
+def script(told: dict, board, more: tuple = (), frame: tuple = ()) -> str:
+    """The library, the model and the page as one classic script. `board` is ui/gallery/board_build.py, `more` what the frame of a site brings, and `frame` the parts that it is made of: they come before maker.js, which mounts all."""
     lib = UI / "lib"
     used = sorted({q for p in SHOWN for q in told["parts"][p]["made"]} | {"field"})
-    code = [lib / "core.js", *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), next(f for f in (UI / "engines/random/random.js", ROOT / "engines/random/random.js") if f.is_file()), *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "maker")), *more]
+    code = [lib / "core.js", *frame, *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), next(f for f in (UI / "engines/random/random.js", ROOT / "engines/random/random.js") if f.is_file()), *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "maker")), *more]
     return "'use strict';\n{\n" + board.joined(code) + "\n}"
 
 
@@ -254,7 +254,7 @@ def page(told: dict) -> str:
     return re.sub(r"/\*(SITE|STYLE|APP|DATA|TILT|SCRIPT)\*/", lambda m: fill[m[1]], (HERE / "page.html").read_text("utf-8"))
 
 
-def in_site(out: Path, told: dict, board, more: tuple, small) -> str:
+def in_site(out: Path, told: dict, board, more: tuple, small, frame: tuple = ()) -> str:
     """The files of the page in the documentation: make/data.js, make/<look>.json, make/maker.css and js/make.js. Gives back what goes between <main> and </main>."""
     (out / "make").mkdir()
     write = lambda name, text: (out / name).write_text(text, "utf-8")
@@ -262,7 +262,7 @@ def in_site(out: Path, told: dict, board, more: tuple, small) -> str:
         write(f"make/{name}.json", text_of(look) + "\n")
     write("make/data.js", f"window.kitData = {text_of(told | {'looks': {n: listed(l) for n, l in told['looks'].items()}})};\n")
     write("make/maker.css", small((HERE / "maker.css").read_text("utf-8")) + "\n")
-    write("js/make.js", f"{told['tilt']}\n{script(told, board, more)}\n")
+    write("js/make.js", f"{told['tilt']}\n{script(told, board, more, frame)}\n")
     return (HERE / "app.html").read_text("utf-8").strip()
 
 

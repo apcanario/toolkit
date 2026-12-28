@@ -3,7 +3,7 @@
   "is": "Hold a thing for half a second to get what else can be done with it; a key does the same.",
   "use_when": [
     {"say": "a tap has its meaning already, and a second, rarer one is needed on the same thing", "seen": "ram www/js/app.js: longPress(), for Edit and Delete of an item that a tap ticks, at 95a79eb"},
-    {"say": "small screens with no room for a button in each row", "seen": "docs/plans/2026-12-23-components.md, part 1, \"Behaviour with no look of its own\": grv, ram and rstr have it"}
+    {"say": "small screens with no room for a button in each row", "seen": "docs/plans/2026-12-23-components.md, section 1, the behaviour that has no drawing of its own: grv, ram and rstr have it"}
   ],
   "not_when": [
     {"say": "it is the only way to something that a person needs", "instead": "button", "why": "nobody sees that a thing can be held"},

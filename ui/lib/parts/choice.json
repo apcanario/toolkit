@@ -11,5 +11,5 @@
   "sets": ["role radiogroup or group", "role radio on the items", "aria-checked or aria-pressed", "tabindex on the items, one of many only", "the value, and autocomplete=\"off\" on the textarea"],
   "controlled": "the app writes the roles, aria-checked or aria-pressed, tabindex and the value; the library sends partchange, moves the focus, and puts one entry for each value into the form",
   "front_draws": ["each state above in each mode; chosen differs in more than its colour", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
-  "library_never": ["moves or makes a thumb: a front end draws it from aria-checked", "tells a segmented look from chips: that is the front end's class"]
+  "library_never": ["moves or makes a thumb: a front end draws it from aria-checked", "tells a segmented drawing from chips: that is the front end's class"]
 }

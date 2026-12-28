@@ -107,7 +107,7 @@ import { wear } from './lib/instruments/sphere.js';
 import { mount } from './lib/core.js';
 
 mount(document);
-// the library says where each point is, and a look draws it: here an edge, the links and a dot for each point
+// the library says where each point is, and a theme draws it: here an edge, the links and a dot for each point
 wear(document.querySelector('[data-part="sphere"]'), { frame(part, ball) {
   const { g } = ball;
   g.strokeStyle = g.fillStyle = getComputedStyle(part).color;

@@ -155,11 +155,11 @@ export function said(kit, made) {
       if (other(light) && other(dark)) out.push(`So that one can read it, your colour is ${light.accent} by day and ${dark.accent} by night.`);
       else if (other(light)) out.push(`By day your colour is ${light.accent}, so that one can read it.`);
       else if (other(dark)) out.push(`By night your colour is ${dark.accent}, so that one can read it.`);
-    } else if (kit.look === 'minimal') out.push(`This look shows the main colour only under a hand: ${light.accent} by day, ${dark.accent} by night.`);
-    else out.push(`Your colour is as light as this look needs it: ${light.accent} by day, ${dark.accent} by night.`);
+    } else if (kit.look === 'minimal') out.push(`This theme shows the main colour only under a hand: ${light.accent} by day, ${dark.accent} by night.`);
+    else out.push(`Your colour is as light as this theme needs it: ${light.accent} by day, ${dark.accent} by night.`);
   }
   const only = FACES[kit.face].only;
   if (only) out.push(`${FACES[kit.face].word} is drawn for ${only} px, so its words are ${only} px.`);
-  if (made.four.held) out.push('This look has little contrast to give, so the ground takes less colour than you asked.');
+  if (made.four.held) out.push('This theme has little contrast to give, so the ground takes less colour than you asked.');
   return out;
 }

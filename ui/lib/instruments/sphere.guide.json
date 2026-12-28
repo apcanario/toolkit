@@ -3,7 +3,7 @@
   "is": "A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.",
   "use_when": [
     { "say": "a person looks round with no question in mind, and goes from a thing to what is linked to it", "seen": "docs/plans/i7/cases.md, sphere 1: from a point to what is linked to it" },
-    { "say": "the groups, and how full each is, must be seen at one look", "seen": "docs/plans/i7/cases.md, sphere 2: the groups at one look, and one put away" },
+    { "say": "the groups, and how full each is, must be seen at a glance", "seen": "docs/plans/i7/cases.md, sphere 2: the groups at a glance, and one put away" },
     { "say": "what a link says matters, and not only that there is one: each has a word on its arc", "seen": "docs/plans/i8/cases.md, arcs 1: the words of the links of a chosen point" },
     { "say": "some things are there and some are only planned, and one must see it with no colour", "seen": "docs/plans/i8/cases.md, arcs 2: a state is a form" }
   ],

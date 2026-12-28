@@ -23,7 +23,7 @@
     "data-at, from 1, and data-count, when there is a last one",
     "two buttons with data-step and a name each: \"Day before\", \"Day after\"",
     "the place in words: data-text=\"{at} of {count}\", or the app writes the output",
-    "the page itself, in the listener of partchange: the part only counts"
+    "the page itself, in the listener of partchange: the component only counts"
   ],
   "words": [
     "the names of the buttons say what comes: \"Day after\", and not \"Next\"",
@@ -43,7 +43,7 @@
     "no way to go far at once: no first, no last and no list of numbers",
     "the output with data-text knows no plural and no number format",
     "with no script the buttons do nothing",
-    "the pictures on the buttons are of the look, and are not tested from right to left",
+    "the pictures on the buttons are of the theme, and are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["tabs", "slider", "pagination"],

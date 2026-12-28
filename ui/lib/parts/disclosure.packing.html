@@ -15,7 +15,7 @@ import { mount } from './lib/core.js';
 
 // the two have the same name, so one closes the other. Take the name away, and both can be open
 for (const list of document.querySelectorAll('[data-part="disclosure"]')) {
-  // only the words of the summary change: a look can have a mark beside them
+  // only the words of the summary change: a theme can have a mark beside them
   const words = [...list.querySelector('summary').childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.data.trim());
   const count = () => { words.data = `${list.dataset.name}, ${list.querySelectorAll('[type="checkbox"]:not(:checked)').length || 'nothing'} to pack`; };
   list.addEventListener('change', count);

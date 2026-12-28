@@ -16,7 +16,7 @@ const LIB = fileURLToPath(new URL('../lib/', import.meta.url));
 const json = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 const PARTS = ['instruments', 'parts'].flatMap(folder => readdirSync(join(LIB, folder)).filter(f => /^[\w-]+\.json$/.test(f)).map(f => ({ part: f.slice(0, -5), folder })));
 const guideOf = ({ part, folder }: { part: string; folder: string }) => { try { return json(join(LIB, folder, `${part}.guide.json`)); } catch { return null; } };
-const PAGES = ['index', 'which', 'foundations', 'install', 'make-a-look', 'changes'];
+const PAGES = ['index', 'components', 'which', 'install', 'first-component', 'frameworks', 'themes', 'make-a-look', 'foundations', 'build-with-ai', 'changes'];
 
 let server: Server, OUT = '', SITE = '', noise: string[] = [], hosts: string[] = [];
 test.beforeAll(async ({}, info) => {
@@ -198,7 +198,7 @@ test('an example that leaves its page does not take the reader with it, and says
 
 test('a look that a person picks changes the part and not the page, keeps the state, and goes with them', async ({ page }) => {
   await page.goto(`${SITE}parts/slider.html`);
-  const frame = () => page.evaluate(() => ['body', 'h1', '.top', '.thumb', '#bar', 'main p', '.here > summary'].map(s => { const c = getComputedStyle(document.querySelector(s)!); return [s, c.color, c.backgroundColor, c.fontFamily, c.fontSize].join(' '); }));
+  const frame = () => page.evaluate(() => ['body', 'h1', '.top', '.side', '#bar', 'main p', '.side [data-el="head"]'].map(s => { const c = getComputedStyle(document.querySelector(s)!); return [s, c.color, c.backgroundColor, c.fontFamily, c.fontSize].join(' '); }));
   const was = await frame(), range = page.locator('#grid input[type="range"]');
   await range.fill('30');
   await chip(page, 'fantasy').click();
@@ -220,7 +220,7 @@ const FIRST_SCREEN = async (page: Page, list: (readonly [number, number, string]
     if (!guideOf(PARTS.find(p => p.part === part)!)) continue;
     // the part itself has begun: its frame, which is not empty
     await expect(page.frameLocator('.example iframe >> nth=0').locator(`[data-part="${part}"]`).first()).toBeAttached();
-    const foot = await page.locator('.thumb').evaluate(e => e.getBoundingClientRect().top);
+    const foot = height; // no bar stands over the end of the page
     for (const what of ['.title .sign', '.means', ...height > 600 ? ['.copy.first'] : []]) expect(await page.locator(what).evaluate(e => e.getBoundingClientRect().bottom), `${part}: ${what} is over the foot`).toBeLessThanOrEqual(foot);
     if (height > 600) expect(foot - await page.locator('.example iframe').first().evaluate(e => e.getBoundingClientRect().top), `${part}: the part is seen`).toBeGreaterThan(100);
   }
@@ -236,23 +236,24 @@ test('on a small phone too; the copy is a whole page, all looks at once, and the
   await expect(page.locator('.copy.first')).toHaveText('Copy a whole page');
   await page.locator('#all-looks').click();
   expect(await page.locator('#themes').evaluate(e => e.scrollWidth - e.clientWidth), 'all looks at once').toBe(0);
-  await page.locator('.here > summary').click();
-  await page.locator('.here').getByText('Keys and access').click();
+  // what is on this page: in the menu, under its name
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.locator('.side').getByText('Keys and access').click();
   await expect(page.getByRole('heading', { name: 'Keys and access' })).toBeInViewport();
-  await expect(page.locator('.here')).not.toHaveAttribute('open');
-  await expect(page.locator('.here a[data-now]')).toHaveText('Keys and access');
+  await expect(page.locator('.side')).toBeHidden();
+  await expect(page.locator('.side a[data-now]')).toHaveText('Keys and access');
 });
 
 test('the part comes first and the looks last, and a person who jumps to the looks stays there', async ({ page }) => {
   for (const part of ['tabs', 'handpan']) {
     await page.goto(`${SITE}parts/${part}.html`);
-    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The part', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Looks']);
+    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
     expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
   }
   await page.goto(`${SITE}parts/tabs.html`);
-  await page.locator('.here > summary').click(); await page.locator('.here').getByText('Looks').click();
+  await page.getByRole('button', { name: 'Menu' }).click(); await page.locator('.side [aria-current="page"] ~ ul').getByText('Themes').click();
   // the examples over them have got their height on the way: the person is still there
-  await drawnAfter(page, 800); await expect(page.getByRole('heading', { name: 'Looks' })).toBeInViewport();
+  await drawnAfter(page, 800); await expect(page.getByRole('heading', { name: 'Themes' })).toBeInViewport();
 });
 test('a state has a shape, a colour and a word, and is the same in the menu, in the list and on the page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -262,7 +263,7 @@ test('a state has a shape, a colour and a word, and is the same in the menu, in 
     const { part } = PARTS.find(p => guideOf(p)?.status.state === state)!;
     await page.goto(`${SITE}parts/${part}.html`);
     const own = await face(page.locator('.title .sign')), menu = await face(page.locator('.side li:has(> [aria-current]) > .sign'));
-    await page.goto(SITE);
+    await page.goto(`${SITE}components.html`);
     const list = await face(page.locator(`.lists .name:has(a[href="parts/${part}.html"]) .sign`));
     expect([menu, list], state).toEqual([own, own]); expect(own).toContain(states[state].name); looks[state] = own;
   }
@@ -274,7 +275,7 @@ test('a state has a shape, a colour and a word, and is the same in the menu, in 
 // ---- from a need to a part ---------------------------------------------------------------------------------------------------------------
 test('the search finds each part by its name and by each need of its guide', async ({ page }) => {
   await page.goto(SITE);
-  await page.locator('.thumb').getByText('Search').click();
+  await page.locator('.top').getByText('Search').click();
   const query = page.locator('#query');
   await expect(query).toBeFocused();
   await expect(page.locator('#results a')).toHaveCount(PARTS.length);
@@ -294,12 +295,12 @@ test('the search finds each part by its name and by each need of its guide', asy
   await expect(page).toHaveURL(/parts\/handpan\.html/);
 });
 
-test('each part stands one time in the menu, under the group of its contract, and in the same order on the first page, in the needs and in the search', async ({ page }) => {
+test('each part stands one time in the menu, under the group of its contract, and in the same order in the list, in the needs and in the search', async ({ page }) => {
   const names = json(fileURLToPath(new URL('../lib/groups.json', import.meta.url))) as Record<string, string>, word = (n: string) => n[0].toUpperCase() + n.slice(1).replaceAll('-', ' ');
   const want = Object.entries(names).map(([g, name]) => [name, ...PARTS.filter(p => json(join(LIB, p.folder, `${p.part}.json`)).group === g).map(p => word(p.part)).sort()]);
   const under = (of: string, head: string, item: string) => page.locator(of).evaluate((root, [head, item]) => { const out: string[][] = []; for (const e of root.querySelectorAll(`${head}, ${item}`)) if (e.matches(head)) out.push([e.textContent!]); else out.at(-1)?.push(e.textContent!); return out; }, [head, item]);
-  await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(SITE);
-  expect(await under('.side', 'h2', ':scope > ul > li > a')).toEqual(want);
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(`${SITE}components.html`);
+  expect(await under('.side', 'h2', 'h2 + ul > li > a')).toEqual(want);
   expect(await under('.lists', 'h2', '.name a')).toEqual(want);
   // the name of a group stays at the head of the menu while its parts go by
   expect(await page.locator('.side').evaluate(async side => { side.scrollTop = 700; await new Promise(requestAnimationFrame); const at = side.getBoundingClientRect(), e = document.elementFromPoint(at.left + 40, at.top + 20); return e?.localName; })).toBe('h2');
@@ -319,7 +320,7 @@ test('each part stands one time in the menu, under the group of its contract, an
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 test('the search knows the names that other kits and people have for a part', async ({ page }) => {
-  await page.goto(SITE); await page.locator('.thumb').getByText('Search').click();
+  await page.goto(SITE); await page.locator('.top').getByText('Search').click();
   const missed: string[] = [];
   for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'dialog'], ['dialog', 'dialog'], ['bottom sheet', 'sheet'], ['inspector', 'side-panel'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pagination'], ['paginator', 'pagination'], ['overflow tabs', 'many-tabs'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'combobox'], ['autocomplete', 'combobox'], ['chip', 'tag'], ['multi select', 'multiselect'], ['navbar', 'top-bar'], ['app bar', 'top-bar'], ['navigation rail', 'side-nav'], ['breadcrumb trail', 'breadcrumbs'], ['segmented control', 'choice'], ['knob', 'dial'], ['steps of a process', 'ladder'], ['stepper', 'ladder'], ['wizard', 'ladder'], ['terms', 'glossary'], ['fader', 'dial'], ['volume', 'slider']]) {
     await page.locator('#query').fill(word); await expect(page.locator('#count')).not.toHaveText('');
@@ -368,6 +369,97 @@ test('the list of needs gets shorter with the words of a person', async ({ page 
   expect(await seen()).toEqual(all);
 });
 
+// ---- the menu, the home, the addresses ----------------------------------------------------------------------------------------------------
+test('the menu on a phone: a key opens it, the section of the page is open and the page is marked, Escape and a link close it', async ({ page }) => {
+  await page.goto(`${SITE}parts/handpan.html`);
+  const menu = page.getByRole('navigation', { name: 'Menu' }), opener = page.getByRole('button', { name: 'Menu' }), head = (name: string) => menu.getByRole('button', { name, exact: true });
+  await expect(menu).toBeHidden();
+  await expect(opener).toHaveAttribute('aria-expanded', 'false');
+  await opener.focus(); await page.keyboard.press('Enter');
+  await expect(menu).toBeVisible(); await expect(opener).toHaveAttribute('aria-expanded', 'true');
+  // the focus is on this page, and it is in sight
+  const own = menu.getByRole('link', { name: 'Handpan' });
+  await expect(own).toBeFocused(); await expect(own).toBeInViewport(); await expect(own).toHaveAttribute('aria-current', 'page');
+  await expect(head('Components')).toHaveAttribute('aria-expanded', 'true');
+  for (const name of ['Get started', 'Themes']) await expect(head(name)).toHaveAttribute('aria-expanded', 'false');
+  // from its beginning: a row that is half under the name of its group is no small target
+  await menu.evaluate(e => { e.scrollTop = 0; }); expect(await axe(page), 'the open menu').toEqual([]); await own.scrollIntoViewIfNeeded();
+  await head('Components').focus(); await page.keyboard.press('Space');
+  await expect(own).toBeHidden(); await expect(head('Components')).toHaveAttribute('aria-current', 'true');
+  await head('Themes').click(); await expect(menu.getByRole('link', { name: 'Take a theme' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden(); await expect(opener).toBeFocused();
+  // the search of the menu is that of the bar
+  await opener.click(); await menu.getByRole('link', { name: 'Search' }).click();
+  await expect(menu).toBeHidden(); await expect(page.locator('#query')).toBeFocused();
+});
+test('the menu at the side: the same one, its sections open and close, and the page of a long list is in sight', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(`${SITE}parts/touch-pad.html`);
+  const menu = page.getByRole('navigation', { name: 'Menu' }), head = menu.getByRole('button', { name: 'Get started' });
+  await expect(menu).toBeVisible(); await expect(page.locator('.opener')).toBeHidden();
+  await expect(menu.getByRole('link', { name: 'Touch pad' })).toBeInViewport(); expect(await page.evaluate(() => scrollY)).toBe(0);
+  await head.click(); await expect(menu.getByRole('link', { name: 'Install', exact: true }).first()).toBeVisible();
+  await head.click(); await expect(head).toHaveAttribute('aria-expanded', 'false');
+  // the window gets narrow: it goes behind its key, and comes back
+  await page.setViewportSize({ width: 800, height: 900 }); await expect(menu).toBeHidden(); await expect(page.locator('.opener')).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 900 }); await expect(menu).toBeVisible();
+});
+for (const path of ['index', 'make-your-kit', 'install', 'parts/tabs', 'parts/reader', 'parts/gallery', 'which']) test(`the menu lives on each kind of page: ${path}`, async ({ page }) => {
+  // each kind has a script of its own
+  await page.goto(`${SITE}${path}.html`);
+  const menu = page.locator('.side'), opener = page.locator('.opener'), head = menu.getByRole('button', { name: 'Get started' }), link = menu.getByRole('link', { name: 'First component' });
+  await opener.click(); await expect(opener).toHaveAttribute('aria-expanded', 'true');
+  if (await head.getAttribute('aria-expanded') === 'false') await head.click();
+  await expect(link).toBeVisible(); await head.click(); await expect(link).toBeHidden();
+  await menu.getByRole('button', { name: 'Close' }).click(); await expect(menu).toBeHidden(); await expect(opener).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 900 }); await expect(menu).toBeVisible(); await expect(menu).not.toHaveAttribute('popover');
+  await head.click(); await expect(link).toBeVisible();
+});
+test('each page is reached from the home in three taps at 390 px, and the name leads home from each', async ({ page }) => {
+  await page.goto(SITE);
+  const ways = await page.locator('.side').evaluate(side => [...side.querySelectorAll('a[href]:not([data-opens])')].map(a => ({ to: a.getAttribute('href')!, taps: a.closest('[data-el="body"]') ? 3 : 2 })));
+  const all = readdirSync(OUT).filter(f => f.endsWith('.html')).concat(readdirSync(join(OUT, 'parts')).filter(f => f.endsWith('.html')).map(f => `parts/${f}`)).filter(f => f !== 'index.html');
+  expect(all.filter(f => !ways.some(w => w.to === f && w.taps <= 3))).toEqual([]);
+  // one of each kind, by hand
+  for (const [section, name, file] of [['Components', 'Dial', 'parts/dial'], ['Themes', 'Foundations', 'foundations'], ['', 'Changelog', 'changes']]) {
+    await page.locator('.opener').click();
+    if (section) await page.locator('.side').getByRole('button', { name: section, exact: true }).click();
+    await page.locator('.side').getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${file}\\.html`));
+    await page.getByRole('link', { name: 'armory', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Free components for your website or app.' })).toBeVisible();
+  }
+});
+test('the home: a component to touch, a theme to change, and the line for an AI is copied', async ({ page }) => {
+  await page.goto(SITE);
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); });
+  await toLive(page);
+  await expect.poll(() => live(page).then(all => all.length === 1 && all.every(c => c.part && c.dressed && c.box))).toBe(true);
+  const field = page.locator('#played [data-part="handpan"] [data-el="field"]').first();
+  await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' }); await expect(field).toHaveAttribute('data-hit');
+  await chip(page, 'tube').click(); await expect(chip(page, 'tube')).toHaveAttribute('aria-checked', 'true');
+  const line = 'Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]';
+  for (const file of ['', 'build-with-ai.html']) {
+    if (file) { await page.goto(`${SITE}${file}`); await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); }); }
+    await page.locator('main .copy').first().click();
+    await expect.poll(() => page.evaluate(() => (window as any).copied)).toBe(line);
+  }
+});
+test('an old address with a place goes on to where that stands now', async ({ page }) => {
+  for (const [old, now] of [['index.html#music', 'components.html#music'], ['index.html#states', 'components.html#states'], ['index.html#parts', ''], ['install.html#make-it-yours', 'first-component.html#make-it-yours'], ['install.html#which-parts-there-are', 'install.html#which-components-there-are'], ['install.html#in-an-app-that-draws-its-own-state-react-preact', 'frameworks.html#react-and-preact'], ['parts/tabs.html#looks', '']]) {
+    await page.goto('about:blank'); await page.goto(SITE + old);
+    await expect(page).toHaveURL(url => (url.pathname + url.hash).endsWith(now || old));
+    await expect(page.locator(new URL(page.url()).hash).first()).toBeInViewport();
+  }
+});
+test('what a script writes says component and theme too', async ({ page }) => {
+  await page.goto(`${SITE}parts/slider.html`);
+  await expect(page.locator('#look-line')).toHaveText(/theme/); await expect(page.locator('#all-looks')).toHaveText('All 15 themes');
+  await page.locator('.top .find').click(); await expect(page.locator('#count')).toHaveText('All components');
+  await page.locator('#query').fill('zzzz'); await expect(page.locator('#count')).toContainText('Nothing has these words');
+  const words = await page.evaluate(() => document.body.innerText); expect(words).not.toMatch(/\b(Parts?|Looks?)\b/);
+});
+
 // ---- with no script, with keys, for all ----------------------------------------------------------------------------------------------------
 test.describe('with no script', () => {
   test.use({ javaScriptEnabled: false });
@@ -377,13 +469,16 @@ test.describe('with no script', () => {
     for (const name of ['Elements', 'States', 'Events', 'Rules']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     await expect(page.getByText('loads the content of a panel')).toBeVisible();
     await expect(page.locator('.copy').first()).toBeHidden();
-    await page.locator('.thumb').getByText('Search').click();
+    // the button of the menu works with no script: the browser opens it, with all sections open
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await expect(page.locator('.side').getByRole('link', { name: 'Handpan' })).toBeVisible();
+    await page.locator('.side [data-opens]').click();
     await expect(page).toHaveURL(/which\.html$/);
     await expect(page.locator('#need')).toBeHidden();
     expect(await page.locator('.needs:visible').count()).toBeGreaterThanOrEqual(PARTS.length);
     await page.goto(`${SITE}parts/handpan.html`);
-    await expect(page.getByText('This part plays with JavaScript only')).toBeVisible();
-    await page.goto(SITE);
+    await expect(page.getByText('This component plays with JavaScript only')).toBeVisible();
+    await page.goto(`${SITE}components.html`);
     for (const { part } of PARTS) await expect(page.locator(`.listed a[href="parts/${part}.html"]`)).toBeVisible();
   });
 });
@@ -396,7 +491,8 @@ test('with keys alone: to the text, a part by the search, another look, a view, 
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
   const to = async (what: string) => { for (let i = 0; i < 40 + 2 * PARTS.length; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement!.matches(s), what)) { expect(await page.evaluate(() => { const c = getComputedStyle(document.activeElement!); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), `${what} shows the focus`).toBe(true); return; } } throw new Error(`no key goes to ${what}`); };
-  await to('.thumb [data-opens]');
+  await page.locator('.home').focus();
+  await to('.top [data-opens]');
   await page.keyboard.press('Enter');
   await expect(page.locator('#query')).toBeFocused();
   await page.keyboard.type('tabs');
@@ -426,11 +522,11 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]
       return {
         page: document.documentElement.scrollWidth,
         over: [...main.querySelectorAll('*')].filter(e => e.checkVisibility() && e.getBoundingClientRect().right > wide + 1 && !scrolls(e)).map(e => e.outerHTML.slice(0, 80)),
-        small: [...document.querySelectorAll('button, summary, .thumb a, input')].filter(e => e.checkVisibility() && Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height) < 44).map(e => e.outerHTML.slice(0, 80)),
-        thumb: document.querySelector('.thumb')!.checkVisibility(), side: document.querySelector('.side')!.checkVisibility(),
+        small: [...document.querySelectorAll('button, summary, .top a:not(.skip), .keys a, input')].filter(e => e.checkVisibility() && Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height) < 44).map(e => e.outerHTML.slice(0, 80)),
+        opener: document.querySelector('.opener')!.checkVisibility(), side: document.querySelector('.side')!.checkVisibility(),
       };
     });
-    expect(at, path).toEqual({ page: width, over: [], small: [], thumb: width < 1000, side: width >= 1000 });
+    expect(at, path).toEqual({ page: width, over: [], small: [], opener: width < 1000, side: width >= 1000 });
   }
 });
 

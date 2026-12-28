@@ -64,7 +64,7 @@
     "it says nothing aloud by itself"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "no place for a picture",
     "in a very small place write the title alone",
     "no person has tested it with a screen reader"

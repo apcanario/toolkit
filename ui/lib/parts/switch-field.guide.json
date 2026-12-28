@@ -32,10 +32,10 @@
     "it is heard as a switch with its name, on or off",
     "all of the line can be pressed, so it is easy to hit",
     "the hint and the error are heard with it",
-    "the look shows on and off with no colour: the front check asks for it"
+    "the theme shows on and off with no colour: the front check asks for it"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "off sends nothing with the form, as a checkbox does",
     "a drag of the thumb does nothing: it is a press",
     "it cannot be read only, for a checkbox cannot: write its state as words",

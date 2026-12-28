@@ -8,7 +8,7 @@
   ],
   "not_when": [
     { "say": "the two values have names of their own", "instead": "choice", "why": "\"Light\" and \"Dark\": nobody can say which of them is \"on\"" },
-    { "say": "it changes at the next bar of the music and not now", "instead": "queued-switch", "why": "a switch that is on and does not sound yet is a lie; that part shows \"it waits\"" },
+    { "say": "it changes at the next bar of the music and not now", "instead": "queued-switch", "why": "a switch that is on and does not sound yet is a lie; that component shows \"it waits\"" },
     { "say": "it is a tool in a row of tools, and a person puts it away after the work", "instead": "button", "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow" },
     { "say": "it is a setting that counts only after a tap on Save, or a form sends it", "instead": "switch-field", "why": "a switch acts at once and sends nothing with a form; that one is saved with the rest" },
     { "say": "a person agrees to something in a form, or ticks what is true", "instead": "checkbox", "why": "\"I have read it\" is ticked, and not turned on" },
@@ -33,14 +33,14 @@
   "access": [
     "it is heard as a switch with its name, on or off",
     "each one is a stop of the keyboard",
-    "the look shows on and off with no colour: the front check asks for it"
+    "the theme shows on and off with no colour: the front check asks for it"
   ],
   "limits": [
-    "little use yet: two public apps have the case, and none of them runs on this part",
+    "little use yet: two public apps have the case, and none of them runs on this component",
     "it sends nothing with a form: `switch-field` does",
     "a drag of the thumb does nothing: it is a tap",
     "before the script runs it is a plain button, and nobody hears that it is a switch",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["switch-field", "choice", "button", "queued-switch"],

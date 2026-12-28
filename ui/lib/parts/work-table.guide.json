@@ -15,7 +15,7 @@
     {
       "say": "a person does the same thing with many rows at once",
       "instead": "pick-rows",
-      "why": "it is this part with ticks, and one line for all of the ticked rows"
+      "why": "it is this component with ticks, and one line for all of the ticked rows"
     },
     {
       "say": "it is a small table that is only read, and it is there from the start",
@@ -75,7 +75,7 @@
     "when a row goes, the focus is at the row that has its place"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "500 rows of 20 columns: it draws each row that it gets, and more rows are slower",
     "no filter: those stand over it, in `table-bar`. Rows that one ticks are `pick-rows`, a frame round this one",
     "the pattern of the W3C has a stop for each button in a table. Here a person must know that the arrows go from row to row",

@@ -39,11 +39,11 @@
     "the same is there for the keyboard alone, the mouse and the finger"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "one level below, and no more: a menu in three levels is lost under a hand",
     "no item that is one of some, as in a set of radios: take a choice in the box of a popover",
     "no key of its own beside an item (\"Ctrl D\")",
-    "a menu from a button in a popover: write it into that popover. When it stands elsewhere, an older browser closes the popover; only a new Chromium was tried", "with the CSS property zoom on the page it stands beside its place; the zoom of the browser changes nothing", "with the right button of the mouse it opens only inside the part right-click",
+    "a menu from a button in a popover: write it into that popover. When it stands elsewhere, an older browser closes the popover; only a new Chromium was tried", "with the CSS property zoom on the page it stands beside its place; the zoom of the browser changes nothing", "with the right button of the mouse it opens only inside the component right-click",
     "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
     "no person has tested it with a screen reader"
   ],

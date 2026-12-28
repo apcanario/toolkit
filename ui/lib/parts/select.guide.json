@@ -34,10 +34,10 @@
     "an error is said when it comes, and the list is heard as not valid"
   ],
   "limits": [
-    "no public app runs on this part yet",
-    "the open list is the browser's: on a phone it is the wheel or the sheet of the phone, and no look reaches it",
+    "no public app runs on this component yet",
+    "the open list is the browser's: on a phone it is the wheel or the sheet of the phone, and no theme reaches it",
     "one line for an option: no picture and no second line",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["choice", "radio", "field", "combobox"],
