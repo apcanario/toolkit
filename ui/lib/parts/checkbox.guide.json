@@ -34,7 +34,7 @@
     "each box is a stop of the keyboard"
   ],
   "limits": [
-    "no public app runs on this part yet: so it is a trial",
+    "no public app runs on this part yet",
     "the leader is off until the script runs: the page cannot say \"some of them\" in its markup",
     "no error of its own: with required the browser shows one, in its own words",
     "one level: a leader does not lead another one",
@@ -42,5 +42,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["radio", "switch", "switch-field", "choice", "multiselect", "pick-rows"],
-  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+  "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

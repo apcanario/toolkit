@@ -50,25 +50,27 @@ const axe = async (page: Page) => {
   return page.evaluate(async () => (await (window as any).axe.run({ exclude: [['#grid'], ['#played'], ['iframe']] }, { iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
 };
 
+/** The looks stand last on a page. The end of the live part at the foot of the screen: there is room to scroll on. */
+const toLive = (page: Page) => page.locator('#live').evaluate(e => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
 // ---- a finger on the live part: the page of a radar and of a bloom goes on under it ----
 test.describe('a phone', () => {
   test.use({ hasTouch: true });
   test('thread: the day of an open year has its sign, its date and its name in one line, each beside the other', async ({ page }) => {
-    await page.goto(`${SITE}parts/thread.html`);
+    await page.goto(`${SITE}parts/thread.html`); await toLive(page);
     const year = page.locator('#played [data-year="2025"]'); await year.locator('[data-open]').click(); await expect(year.locator('[data-item]').nth(4)).toBeAttached(); await drawnAfter(page, 1500);
     const rows = await year.locator('[data-item]').evaluateAll(all => all.map(row => { const r = row.getBoundingClientRect(), mid = (e: Element) => { const b = e.getBoundingClientRect(); return b.y + b.height / 2 - r.y - r.height / 2; }, [sign, day, name] = [...row.children], d = day.getBoundingClientRect(), n = name.getBoundingClientRect(); return { off: Math.max(...[sign, name].map(e => Math.abs(mid(e)))), apart: n.x - d.right, high: r.height }; }));
     expect(rows.length).toBeGreaterThan(4);
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); expect(row.high).toBeGreaterThanOrEqual(44); }
   });
   test('filter rail: in the open list the sign, the word and the number of a row stand in one line, each beside the other', async ({ page }) => {
-    await page.goto(`${SITE}parts/filter-rail.html`);
+    await page.goto(`${SITE}parts/filter-rail.html`); await toLive(page);
     const part = page.locator('#played [data-part="filter-rail"]'); await part.locator('[data-el="rail"]').click(); await expect(part.locator('[data-el="list"]')).toBeVisible();
     const rows = await part.locator('[data-items="many"] > [data-item]').evaluateAll(all => all.map(row => { const [sign, word, number] = [...row.children].map(e => e.getBoundingClientRect()), mid = (b: DOMRect) => b.y + b.height / 2; return { off: Math.max(Math.abs(mid(sign) - mid(word)), Math.abs(mid(number) - mid(word))), apart: Math.min(word.left - sign.right, number.left - word.right) }; }));
     expect(rows.length).toBeGreaterThan(5);
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); }
   });
   for (const part of ['radar', 'bloom']) test(`${part}: a swipe that begins on the live part scrolls the page, and a tap still acts`, async ({ page }) => {
-    await page.goto(`${SITE}parts/${part}.html`);
+    await page.goto(`${SITE}parts/${part}.html`); await toLive(page);
     const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
     await expect.poll(async () => (await at()).wide).toBeGreaterThan(200);
     // the part has its size before its sheet has come
@@ -118,14 +120,17 @@ for (const one of PARTS) {
       await expect(form).toHaveAttribute('aria-checked', 'true');
       // the button copies the example of this form, or it is away
       const of = await form.getAttribute('data-of');
-      if (!of) await expect(page.locator('.copy.first:visible')).toHaveCount(0);
+      if (!of) await expect(page.locator('.copy.form:visible')).toHaveCount(0);
       else {
         await page.evaluate(() => { (window as any).copied = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); });
-        await page.locator('.copy.first').click();
+        await page.locator('.copy.form').click();
         await expect.poll(() => page.evaluate(() => (window as any).copied)).toContain(readFileSync(['instruments', 'parts'].map(f => join(LIB, f, of)).find(f => existsSync(f))!, 'utf8').trim());
       }
     }
-    const place = () => page.evaluate(() => { const r = (s: string) => { const b = document.querySelector(s)!.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); }; return [r('#bar'), r('h1'), r('#use-it-when, #the-markup')]; });
+    const place = () => page.evaluate(() => { const r = (s: string) => { const b = document.querySelector(s)!.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); }; return [r('#bar'), r('#looks'), r('#live'), r('footer')]; });
+    // the examples over it have their height: the page is as long as it stays
+    for (const frame of await page.locator('.example iframe').all()) await frame.scrollIntoViewIfNeeded();
+    await page.locator('#live').scrollIntoViewIfNeeded(); await drawnAfter(page, 300);
     let was: number[][] | undefined;
     // the words and the pictures are of the app: no look takes one away
     const app = () => page.evaluate(() => { const cell = document.querySelector('#grid:not([hidden])')?.shadowRoot!.querySelector('[data-cell]'); return cell ? [...cell.querySelectorAll('[data-own]')].map(el => el.localName === 'img' ? 'img' : el.textContent) : []; }), had = await app();
@@ -163,8 +168,8 @@ for (const one of PARTS) {
       // the page gives it the height that it needs: nothing scrolls in it
       await expect.poll(() => frame.locator('html').evaluate(html => html.scrollHeight - html.clientHeight), { message: `${e.markup} is seen whole` }).toBeLessThanOrEqual(0);
       if (!e.good) await box.getByText('Show the code').click();
-      await box.locator('.copy').click();
-      await expect(box.locator('.copy')).toHaveText('Copied');
+      await box.locator('.code .copy').click();
+      await expect(box.locator('.code .copy')).toHaveText('Copied');
       if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(readFileSync(join(LIB, one.folder, e.markup), 'utf8').trim());
     }
   });
@@ -212,14 +217,16 @@ const FIRST_SCREEN = async (page: Page, list: (readonly [number, number, string]
   for (const [width, height, part] of list) {
     await page.setViewportSize({ width, height });
     await page.goto(`${SITE}parts/${part}.html`);
-    if (!await page.locator('#live').count()) continue;
-    await expect(chip(page, 'minimal')).toHaveAttribute('aria-checked', 'true');
+    if (!guideOf(PARTS.find(p => p.part === part)!)) continue;
+    // the part itself has begun: its frame, which is not empty
+    await expect(page.frameLocator('.example iframe >> nth=0').locator(`[data-part="${part}"]`).first()).toBeAttached();
     const foot = await page.locator('.thumb').evaluate(e => e.getBoundingClientRect().top);
-    for (const what of ['#bar', ...height > 600 && guideOf(PARTS.find(p => p.part === part)!) ? ['.copy.first'] : []]) expect(await page.locator(what).evaluate(e => e.getBoundingClientRect().bottom), `${part}: ${what} is over the foot`).toBeLessThanOrEqual(foot);
+    for (const what of ['.title .sign', '.means', ...height > 600 ? ['.copy.first'] : []]) expect(await page.locator(what).evaluate(e => e.getBoundingClientRect().bottom), `${part}: ${what} is over the foot`).toBeLessThanOrEqual(foot);
+    if (height > 600) expect(foot - await page.locator('.example iframe').first().evaluate(e => e.getBoundingClientRect().top), `${part}: the part is seen`).toBeGreaterThan(100);
   }
 };
 // some parts for each test: all of them in one were near its time, and each new part makes it longer
-for (const n of [0, 1, 2, 3]) test(`on the first screen of a phone: the part, its switches, and a copy of the example, ${n + 1} of 4`, async ({ page }) => { await FIRST_SCREEN(page, PARTS.filter((_, i) => i % 4 === n).map(p => [390, 844, p.part] as const)); });
+for (const n of [0, 1, 2, 3]) test(`on the first screen of a phone: the state, the part, and a copy of it, ${n + 1} of 4`, async ({ page }) => { await FIRST_SCREEN(page, PARTS.filter((_, i) => i % 4 === n).map(p => [390, 844, p.part] as const)); });
 test('on a small phone too; the copy is a whole page, all looks at once, and the list of what is here', async ({ page, context, browserName }) => {
   if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await FIRST_SCREEN(page, [[320, 568, 'tabs']]);
@@ -230,10 +237,38 @@ test('on a small phone too; the copy is a whole page, all looks at once, and the
   await page.locator('#all-looks').click();
   expect(await page.locator('#themes').evaluate(e => e.scrollWidth - e.clientWidth), 'all looks at once').toBe(0);
   await page.locator('.here > summary').click();
-  await page.locator('.here').getByText('Limits').click();
-  await expect(page.getByRole('heading', { name: 'Limits' })).toBeInViewport();
+  await page.locator('.here').getByText('Keys and access').click();
+  await expect(page.getByRole('heading', { name: 'Keys and access' })).toBeInViewport();
   await expect(page.locator('.here')).not.toHaveAttribute('open');
-  await expect(page.locator('.here a[data-now]')).toHaveText('Limits');
+  await expect(page.locator('.here a[data-now]')).toHaveText('Keys and access');
+});
+
+test('the part comes first and the looks last, and a person who jumps to the looks stays there', async ({ page }) => {
+  for (const part of ['tabs', 'handpan']) {
+    await page.goto(`${SITE}parts/${part}.html`);
+    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The part', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Looks']);
+    expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
+  }
+  await page.goto(`${SITE}parts/tabs.html`);
+  await page.locator('.here > summary').click(); await page.locator('.here').getByText('Looks').click();
+  // the examples over them have got their height on the way: the person is still there
+  await drawnAfter(page, 800); await expect(page.getByRole('heading', { name: 'Looks' })).toBeInViewport();
+});
+test('a state has a shape, a colour and a word, and is the same in the menu, in the list and on the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const states = json(join(LIB, 'states.json')).states as Record<string, { name: string }>, looks: Record<string, string> = {};
+  const face = (sign: Locator) => sign.evaluate(e => { const c = getComputedStyle(e, '::before'); return [e.textContent, c.width, c.height, c.backgroundColor, c.backgroundImage, c.maskImage].join('|'); });
+  for (const state of ['done', 'update', 'progress']) {
+    const { part } = PARTS.find(p => guideOf(p)?.status.state === state)!;
+    await page.goto(`${SITE}parts/${part}.html`);
+    const own = await face(page.locator('.title .sign')), menu = await face(page.locator('.side li:has(> [aria-current]) > .sign'));
+    await page.goto(SITE);
+    const list = await face(page.locator(`.lists .name:has(a[href="parts/${part}.html"]) .sign`));
+    expect([menu, list], state).toEqual([own, own]); expect(own).toContain(states[state].name); looks[state] = own;
+  }
+  looks.todo = await face(page.locator('.lists .name:not(:has(a)) .sign').first());
+  expect(looks.todo).toContain(states.todo.name);
+  expect(new Set(Object.values(looks).map(l => l.split('|').slice(4).join())).size, 'each has a shape of its own').toBe(4);
 });
 
 // ---- from a need to a part ---------------------------------------------------------------------------------------------------------------
@@ -375,9 +410,9 @@ test('with keys alone: to the text, a part by the search, another look, a view, 
   await to('[data-el="tab"]');
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tabpanel', { name: 'States' })).toBeVisible();
-  await page.locator('.example .copy').first().focus();
+  await page.locator('.example .code .copy').first().focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.example .copy').first()).toHaveText('Copied');
+  await expect(page.locator('.example .code .copy').first()).toHaveText('Copied');
 });
 
 for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) test(`each page at ${width} px: nothing goes over the side, and a finger hits each control`, async ({ page }) => {

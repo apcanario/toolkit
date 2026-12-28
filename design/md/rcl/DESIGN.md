@@ -193,7 +193,7 @@ Contrast of the pairs that the look names:
 ## Typography
 
 - `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.6`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.6`.
 
 Weights:
 
@@ -277,10 +277,12 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
+- **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
@@ -293,6 +295,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
+- **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
@@ -327,6 +330,9 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
 - **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
+- **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
+- **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
+- **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 - **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.

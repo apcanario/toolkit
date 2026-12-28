@@ -1,0 +1,73 @@
+{
+  "part": "edit-in-place",
+  "group": "inputs",
+  "source": "The line \"Edit in place\" of docs/plans/ar-17/short-list.md, and the line \"Cells that one edits\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "edit-in-place": "any element round all of it; it is the part",
+    "field": "in it: the part `field`, with its label, its hint and its error, and with all of its contract",
+    "label": "the label of the field. A press on it opens the field too",
+    "show": "in the field: a native button with type=\"button\". It holds the value while nobody edits it. The library gives it its name: the label, the value and the sign",
+    "words": "in it: the value as one reads it, the same as in the input",
+    "none": "optional, in it: what stands there while there is no value, \"No company yet\"",
+    "sign": "optional, in it: a picture with role=\"img\" and aria-label=\"Change\"",
+    "edit": "in the field: round the input and its two buttons, with hidden",
+    "input": "in it: a native input for words or for a number, or a textarea",
+    "save": "optional: a native button with type=\"button\" and a name",
+    "cancel": "optional: the same, for the way back",
+    "said": "optional: what holds the three lines below: a screen reader hears when one of them comes. Only for an app that gives `until`",
+    "start": "in it: \"Saving\", with hidden",
+    "done": "in it: \"Saved\", with hidden",
+    "failed": "in it: \"Not saved. Your words are still here\", with hidden"
+  },
+  "takes": { "data-text": "on the part, optional: the words round the value, as \"{value} €\"" },
+  "layout": "edit-in-place.css: the words, or the field with its buttons at the end of the row",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of show, the input and the two buttons",
+    "focus": ":focus-visible, of the same",
+    "pressed": ":active, of a button",
+    "empty": "none:not([hidden])",
+    "editing": "edit:not([hidden]), and show has hidden",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "saving": "[data-is=\"work\"] on the part: the input is read only, and the two buttons have aria-disabled",
+    "saved": "[data-is=\"done\"], until it is opened again",
+    "failed": "[data-is=\"failed\"]: it stays open with what was typed, until one types on",
+    "disabled": "show:disabled",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "input, save, cancel": "as one reads" },
+  "events": {
+    "partchange": "{open}, before it opens, and before it closes with the old value. {value, was}, before a new value is taken; preventDefault() keeps it open with what was typed. The listener can set e.detail.until to the promise of its write: until then it is open and read only, and when that fails, or gives false, it stays open. {valid} comes from the field",
+    "sync(part)": "the app calls it after it writes the value in code"
+  },
+  "keys": {
+    "Enter, Space": "on the words: the field opens, with its words picked, or with the caret at the end of a textarea. On a button: native",
+    "Enter": "in the input: saves. In a textarea it is a new line",
+    "Ctrl+Enter, Meta+Enter": "in a textarea: saves",
+    "Escape": "anywhere in it while it is open: the old value is back, and the focus is on it. What is round it hears no Escape, so a dialog stays open. While a value is on its way it does nothing",
+    "Tab": "native: the input, save, cancel; one step further leaves the field, which saves"
+  },
+  "rule": "the value of the input is the truth, and the words follow it. Enter, save and leaving the field save; only Escape and cancel throw away. A value that did not change is not sent. A wrong one is not taken: the field stays open with its error, also when one leaves it. When the window loses the focus nothing is saved. An error that the app wrote with setCustomValidity() when it said no shows at once, and goes while one types",
+  "sets": [
+    "hidden on show, edit and none",
+    "the text of words",
+    "aria-labelledby on show, when it has no aria-label",
+    "the old value in the input, after Escape or cancel",
+    "data-is on the part, readonly on the input and aria-disabled on the two buttons, for `until`",
+    "role status and aria-atomic on said, hidden on its three lines"
+  ],
+  "controlled": "the app opens and closes it: it writes hidden, the words, the name and the value. The library sends partchange, and moves the focus after it",
+  "front_draws": [
+    "the words as something that one can press, also with no mouse over them: a line, a sign or a frame",
+    "the words and the field at the same height and with the same letters, so that nothing jumps",
+    "a mark on save and on cancel",
+    "what `field` asks for",
+    "a place for the three lines, so that nothing moves"
+  ],
+  "library_never": [
+    "keeps or sends the value: that is the listener's",
+    "throws away what was typed, but for Escape and cancel",
+    "asks before it saves",
+    "writes a word, or a number format"
+  ]
+}

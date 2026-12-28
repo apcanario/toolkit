@@ -8,6 +8,52 @@
 - Backlog, older than this step: a new app with `look=esc` is red on its first page. The rule `clipped` finds the words of the button, the slider and the disclosure outside their tile (`/`, light and dark). The same on `main` without this step.
 - Not seen: a real phone, the page inside an Android app.
 
+**The page of a part, and how far each part is (2026-12-28, step AM-3):** one order for all pages of the site, the looks last; one state for each part. What was decided and why: `docs/plans/am-3/README.md`. No version.
+- **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
+- **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
+- **When the last look draws a part,** its state goes from `progress` to `done`; `ui/test_states.py` asks for it, and is red the other way round too.
+- **A question for Pedro:** a table of thousands of rows is "should" in AR-17, and `ui/product/BACKLOG.md` says in public that it is not planned. So it is not in the list of planned parts. Does it come? The same text says no to a date picker and to a tree, though `date-range` and `tree` are there: that text waits for a change.
+- **A slice that gives a planned part another name** than the line under `coming` takes that line out by hand, or both stand in the list. `date` and `month` are names of the plan and can become others.
+- **Backlog: a test of the board that hangs now and then, cause not known.** `ui/tests/swap-layout.spec.ts:145` (axe, with the toast and the sheet open) ran out of its 90 s two times on GitHub: `eightbit` in run 52208672361, job 161447107530, where `drawn()` at line 160 waited for two frames that did not come; `rcl` in run 52211519713, job 161456530659, where the press on "Open sheet" at line 157 waited until the button "stands still", for which Playwright needs frames too. It takes 9 to 13 s else, so the limit is not the cause.
+  - **Not the branch AM-3, on which both came:** the page that the test opens (`ui/gallery/out/switchboard.html`) was byte for byte that of `main`, the test was the same, and `main` at e1ba331b was green with the bytes of the second one.
+  - **What to look at first:** of the 45 runs since 27 December, 14:00 UTC, that have this test, 31 are without the new `modal()` of `ui/lib/sheet.js` (AR-18.7) and none is red; 14 have it and two are red. That is a hint and no proof. GitHub has Chromium v1260; the runs by hand were in v1243 and never hung. Next step: keep the trace of a red run.
+- **Backlog: a press that makes no sound, one time.** `ui/tests/board-instruments.spec.ts:157`, "sound: off until a person turns it on", was red on GitHub in run 52220647116, job 161485528846: after a press on the touch pad 12 tones were counted and not 20. 51 other runs of these days were green, and 52 here, 12 of them with late frames. The board was byte for byte that of `main`. Likely and not proved: a tile has its size before its first picture, and until then no press reaches what is in it; `press()` in that test does not wait for the surface under the mouse, as `ui/tests/lib-docs.spec.ts` does for the radar.
+- Open: the search and "Which part?" do not find a part that is only planned.
+- Open: the files of a look load with the page, though the looks stand last now. To let them wait, the board (`ui/gallery/board.js`) must not ask for its typeface at the start: `content-visibility` alone was tried and saved nothing.
+- Not seen: a jump to "Looks" in Safari, while the examples over it still get their height. In Chromium a test holds it.
+
+**Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-21.jpg` and `desktop-21.jpg`, and the merge.
+- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a tree is not planned. It was not changed.
+- **For the row "Rows in levels":** the keys of `tree` (`inView()`, `above()`, `shown()` in `ui/lib/tree.js`) are those of a table in levels too, but its markup is another one: `treegrid` has rows and no list in a list.
+- **For the row "List to select":** a `tree` with no branch does it by key, but a screen reader hears a tree. `listbox` is the right role there.
+- Backlog: ticks for many things in a tree, with a parent that is partly ticked.
+- Backlog: a thing that is moved to another branch, by key and by drag.
+- Backlog: a button in a line of the tree, as the three points of `work-table`. Today what one does with the chosen thing stands beside the tree.
+- Backlog: thousands of lines that are open at once. An arrow takes 2 ms with 3,000 lines in Chromium on a desktop; to open a branch reads all of them again, and that was not measured, nor was a phone.
+- Backlog: buttons that give the bar two or three sizes, for a person who cannot drag and has no keyboard. An app makes them with `place()` today.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Head of a page, and form in steps (2026-12-28, step AR-18.20):** the parts `page-head` and `form-steps`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.20. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-20.jpg` and `desktop-20.jpg`, and the merge.
+- **The example page of slice 12** takes `page-head` over its table and at the top of a record: the pages of the older steps still have a bare h1 and a row of buttons.
+- **The rules (a) to (g) of AR-18** are named by the row and stand in no file of this repo, as was found in AR-18.15. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Backlog: a head that gets smaller and stays at the top while one scrolls. On a phone it covers what has the focus, so it asks for a rule of its own.
+- Backlog: the steps down at the side of a wide form. Today they stand across, and with no room behind one button.
+- Backlog: steps that come or go with an answer.
+- Backlog: `top-bar.js` and `breadcrumbs.js` have their own copy of what `room.js` does. One file for the four would ask for the pages of all older steps to be tried again.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Edit in place, and upload (2026-12-28, step AR-18.19):** the parts `edit-in-place` and `upload`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.19. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-19.jpg` and `desktop-19.jpg`, and the merge.
+- **For the row "Cells to edit":** `edit-in-place` has the way in, Escape, the write that takes time and its bad end. Missing for a table: a layout with no label over the value, and the way from cell to cell. It was not tried in a cell.
+- Backlog: a small picture of a file that is a picture. The library makes no node, so the row needs an empty `img` in the markup.
+- Backlog: a file that failed and is picked again could take its old row.
+- Backlog: a folder that is dropped is refused; its files could be taken.
+- Backlog: a form that holds back while a file is on its way. The app does it today.
+- Backlog: a date or a select in `edit-in-place`. Each closes its own box with Escape, and that was not tried.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
 - **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.
@@ -36,6 +82,13 @@
 - Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
 - Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The test of a finger in the trail reader (2026-12-28, step TK-30):** repaired in `ui/tests/lib-trail.spec.ts`; no part changed. No version.
+- **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
+- **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
+- **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
+- **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page.
+- Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
 
 **Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.

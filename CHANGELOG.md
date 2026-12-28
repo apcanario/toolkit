@@ -8,6 +8,45 @@ PV-12 · 2026-12-28 · 03:55 to 06:01 UTC · 38 min, and 1 h 28 min parked
 - **An update** brings no page to an older product and does not make its check red. In an older site the old addresses that lead on get the mark.
 - **The licence** of the toolkit does not change. No version, no tag.
 
+## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
+AM-3 · 2026-12-28 · 01:45 to 07:24 UTC · 2 h 36 min, and 3 h 3 min parked
+- **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
+- **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
+- **The parts that are planned** stand in the list too, 15 of them from AR-17, with no page. One leaves the list when its contract comes.
+- **105 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
+- **The weight:** a page of a standard part loads 83 kB before a scroll; it was 86. No limit changed. No version, no tag.
+
+## 2026-12-28 — AR-18.21: tree, and two panes (no version)
+AR-18.21 · 2026-12-28 · 05:19 to 06:49 UTC · 1 h 30 min
+- **`tree`:** a list with levels. A person opens a branch and chooses one thing. All of it is one stop of the keyboard: the arrows go up, down, into a branch and out of it, Home and End to the ends, and the first letters of a name lead to it. The arrows choose nothing. An app can bring what is in a branch when it opens.
+- **A closed branch** that holds the chosen thing says so, and a branch that closes round the focus takes it.
+- **`two-panes`:** a bar between two parts of a page goes by finger, by mouse and by key, never past the least size of each part. Enter or a press closes the first part and brings it back with the size that it had. Where the two have no room they stand under each other, and there is no bar.
+- **With no script** all branches are open, and both parts are there.
+- **The front check** knows both parts: a line of a tree, its arrow, and the bar are targets now. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tree-panes.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.20: head of a page, and form in steps (no version)
+AR-18.20 · 2026-12-28 · 04:38 to 06:17 UTC · 1 h 39 min
+- **`page-head`:** the way back up, the name of the page as its h1, the part `state` beside it, one line under it, and the actions. Where the actions have no room beside each other, all but the first go behind one button. Each action stands in the page one time, so the app has one listener. An app that changes its pages itself brings the focus to the name.
+- **`form-steps`:** round the part `form`. It shows one step at a time, and a line over it says which ones are done, where one is and what is to come. To go on, the answers of the step must be right; to go back asks nothing and loses nothing. The app hears one `submit`, after the last step, with all answers.
+- **A wrong answer in an earlier step** brings that step, with the list of errors, also when the server said no after the last one. A line of the list leads into its field in each step.
+- **On a phone** one button says "Step 2 of 4: Delivery" and opens the list. With no script all fields and the button that sends are there.
+- **`form`:** a field of a step that is still to come is not asked. A form with no steps is as before.
+- **`room.js`:** one element that stands in the page where there is room, and in a box behind its button where there is none. It is no part; both parts use it.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/order-steps.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.19: edit in place, and upload (no version)
+AR-18.19 · 2026-12-28 · 03:55 to 05:25 UTC · 53 min, and 37 min waited for the checks
+- **`edit-in-place`:** a value stands in the page as words, and a press makes a field of it, round the part `field`. Enter, the save button and leaving the field save. Escape gives the old value back, with the focus on it, and what is round it hears no Escape: a dialog stays open.
+- **A write that takes time or fails:** the listener gives its promise in `e.detail.until`, as with `edit-list`. The field stays open and read only until the app has the value. When the write fails, what was typed is still there, and a line says so.
+- **`upload`:** a native file input over the place where files are dropped, so by key, by voice and by finger it is the browser's own. Files that come later are added, a wrong type and a file that is too large do not get in, and each file has a row with the part `progress` in it. One that failed can be tried again in its place.
+- **The files go with the form,** without those that were refused or failed. An app that sends them itself calls `went()`, `arrived()` and `failed()`.
+- **A file that is dropped beside the place** is not opened by the browser, which would take the page away.
+- **`said.js`:** a row that gets another file is a new thing for a screen reader, so its first line comes a moment later and is heard.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/edit-files.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
 AR-18.18 · 2026-12-28 · 03:13 to 04:39 UTC · 47 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.
@@ -38,6 +77,13 @@ AR-18.15 · 2026-12-28 · 02:02 to 04:24 UTC · 1 h 6 min, and 1 h 16 min parked
 - **Repaired beside it, for each field with an error:** one that stands outside its form (`form="..."`) loses its error when that form is reset, and a reset that the app stops keeps it.
 - **The front check** knows both parts. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/number-switch.html`. No version, no tag.
+
+## 2026-12-28 — TK-30: a test of a finger in the trail reader was red now and then (no version)
+TK-30 · 2026-12-28 · 01:36 to 06:08 UTC · 26 min, and 4 h 6 min parked
+- **The cause:** "a finger on the text" in `ui/tests/lib-trail.spec.ts` brought the text to its end by script. A script stops at a whole pixel, and the end of this text is 0.23 px further. Chromium then gives all of the next stroke to that rest, and the page does not move.
+- **Why only now and then:** mostly the text still rolled after the first stroke, and that carried it over the rest. When a slow machine sent the strokes late, nothing rolled.
+- **The test** comes to the end with a finger now, as a person does, and each stroke rests before the finger goes up, so nothing rolls by chance. It also asks that the stroke which comes to the end leaves the page where it is. No limit changed, and no part.
+- **A find in the part, not repaired:** after Back to a page that was left at its end, the first stroke is lost in the same way. It stands in `ui/product/BACKLOG.md`.
 
 ## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
 AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked
@@ -380,7 +426,6 @@ Backlog item 33 of ram has the list. No name and no argument has changed: `inter
 - **WebKit gives a click for a tap only where an element listens for one,** and the listeners of the library are on the document: a tap on a radar or a bloom in a page that scrolls was lost there. The surface listens itself now, and so does the stage of the sphere.
 - The sphere measures how fast the ball goes by the clock: on a slow machine it seemed too fast, and the names stayed away.
 - `docs/plans/lib-swipe/touch-webkit.mjs`: real touches for a WebKit (WebKitGTK), for the one of Playwright has no door for a stroke.
-
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
 - **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).

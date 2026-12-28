@@ -20,7 +20,7 @@
     { "name": "three things and one group", "good": false, "markup": "facets.bad-three.html", "why": "one sees three things at one look: there is nothing to filter" }
   ],
   "access": ["how many are left is said each time that it changes, and not for each letter of a search", "a choice says its number, and one that leads to nothing says so and cannot be tapped", "a chip says what it takes away: Take away Level: Easy. The focus goes to the next one", "in a narrow place the groups are a dialog with its name; the focus goes in, and back to the button", "not tested: a person who uses it with a screen reader"],
-  "limits": ["2 to 8 groups, 2 to 20 choices in a group", "up to 5,000 things when the part counts; for more the app counts", "a group has no choices in choices", "the state is not in the address until the app writes it"],
+  "limits": ["in Safari before 17.4 it stops with an error", "2 to 8 groups, 2 to 20 choices in a group", "up to 5,000 things when the part counts; for more the app counts", "a group has no choices in choices", "the state is not in the address until the app writes it"],
   "related": ["task-cards", "choice", "sheet", "field"],
-  "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
+  "status": { "state": "update", "plan": "ui/product/BACKLOG.md", "since": "143d9bb", "reviewed": null }
 }

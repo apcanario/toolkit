@@ -1,0 +1,94 @@
+{
+  "part": "upload",
+  "group": "inputs",
+  "source": "The line \"File upload\" of docs/plans/ar-17/README.md, and the file uploader of Carbon. No app has it yet",
+  "elements": {
+    "upload": "any element round all of it; it is the part",
+    "field": "in it: the part `field`, with its label, its hint and its error, and with all of its contract",
+    "area": "in the field: the place for the files, round the input and the words",
+    "input": "in it: a native input type=\"file\". accept, multiple, required and name as in any other. One that the app sends itself has no name",
+    "call": "in it, after the input: a second label of the input, with what one can do here: \"Choose files, or drop them here\". The name of the input is that of both",
+    "full": "optional: an empty p. The library writes in it how many files did not fit, and why one was refused that found no row",
+    "rows": "a list with a name and with hidden",
+    "row": "one for each file that there can be, empty and with hidden. As many as there are, so many files fit",
+    "progress": "in each row: the part `progress` with no data-is, with all of its contract",
+    "label": "in it: the library writes the name of the file",
+    "value": "in it: the library writes how far it is, in percent",
+    "bar": "in it: a native progress",
+    "said": "in it: the three lines",
+    "start": "\"On its way\"",
+    "done": "\"Is here\"",
+    "failed": "round `why`",
+    "of": "in each of the three: an empty span. The library writes the name of the file in it, for the ear alone",
+    "why": "in failed: an empty span. The library writes in it why",
+    "size": "optional, in the row: the library writes how large the file is",
+    "again": "optional, in the row: a native button with aria-label: \"Try again\". It is there after a file failed on its way",
+    "remove": "in the row: a native button with aria-label: \"Remove\". One reads it with the name of its file"
+  },
+  "takes": {
+    "data-most": "on the part, optional: how large a file can be, in bytes",
+    "data-wrong-type": "on the part: the words at a file that `accept` does not take",
+    "data-too-large": "on the part: the words at a file that is larger than data-most",
+    "data-failed": "on the part: the words at a file that did not arrive",
+    "data-text": "on full: \"There is room for 3 files. Left out: {count}\""
+  },
+  "layout": "upload.css: the input lies over the whole area, and nobody sees it",
+  "states": {
+    "rest": "",
+    "hover": "area:hover, and the buttons :hover",
+    "focus": "input:focus-visible, to be drawn at the area; the buttons :focus-visible",
+    "pressed": "area:active, and the buttons :active",
+    "dragging over": "area[data-over]",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled, and remove[aria-disabled=\"true\"]",
+    "with no files": "rows[hidden]",
+    "picked": "a row whose progress has no data-is: nothing is sent yet, and there is no bar",
+    "on its way": "progress[data-is=\"work\"]",
+    "there": "progress[data-is=\"done\"]",
+    "failed": "progress[data-is=\"failed\"]: again is there",
+    "refused": "row[data-refused]: a wrong type, or too large. There is no bar and no again, and it goes when the next files come",
+    "full": "full:not(:empty)",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "progress, remove": "as one reads" },
+  "events": {
+    "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
+    "input, change": "native, at the input, when it has all files that are kept"
+  },
+  "calls": {
+    "went(item, share)": "so much of it is sent, 0 to 1; with no share nobody knows how much there is",
+    "arrived(item)": "it is there",
+    "failed(item, why)": "it did not arrive. why: words for this one, or those of data-failed. All three give false when the file is not in the list any more",
+    "itemsOf(part)": "the items of the rows, in the order of the page",
+    "sync(part)": "the app calls it after it writes the files of the input in code"
+  },
+  "keys": {
+    "Tab": "native: the place for the files, then the buttons of each row",
+    "Enter, Space": "on the place: opens the window with the files of the device (native). On a button of a row: tries the file again, or takes it away; then the focus is on the same button of the next file, of the one before, or on the place"
+  },
+  "rule": "files that come later are added to those that are there; one that is there already is not added twice. With no multiple a new file takes the place of the old one. The input has the files that are kept, so they go with the form: not one that was refused, and not one that failed. A file that is dropped beside the place is not opened by the browser. A refused file with no free row is told in full. After a reset the picked files are gone, and those that stood in the page stay",
+  "sets": [
+    "the files of the input",
+    "hidden on rows, on each row, on its bar and on again; data-refused on a row",
+    "the order of the rows: an empty one goes to the end",
+    "the text of label, value, of, why, size and full",
+    "data-is, and the value of the bar",
+    "data-over on the area",
+    "aria-labelledby on again and remove, aria-disabled on both"
+  ],
+  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone; replaces is empty, and left does not know which rows the app has filled",
+  "front_draws": [
+    "a place that one sees as one: at least as high as two lines of words, and larger than the button of a form",
+    "a file that is over it, in more than its colour",
+    "the focus of the input, at the place",
+    "what `field` and `progress` ask for",
+    "a refused and a failed file told from the others with no colour",
+    "a mark on again and on remove"
+  ],
+  "library_never": [
+    "sends a file, or reads what is in it",
+    "makes a row",
+    "writes a word: percent and size are written by the browser, in the language of the page",
+    "says how far a file is at each step"
+  ]
+}

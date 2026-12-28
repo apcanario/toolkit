@@ -39,7 +39,7 @@
     "the same is there for the keyboard alone, the mouse and the finger"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one level below, and no more: a menu in three levels is lost under a hand",
     "no item that is one of some, as in a set of radios: take a choice in the box of a popover",
     "no key of its own beside an item (\"Ctrl D\")",
@@ -48,5 +48,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["popover", "button", "toolbar", "right-click", "split-button"],
-  "status": { "state": "trial", "since": "b8bdc7be", "reviewed": null }
+  "status": { "state": "progress", "since": "b8bdc7be", "reviewed": null }
 }

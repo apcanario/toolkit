@@ -68,7 +68,7 @@
     "all tools are one stop"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "it filters nothing",
     "filters with no room take more lines, and the table goes down: on a phone from the second one. There is no \"+3\"",
     "the actions for ticked rows are not in it, only their place",
@@ -83,7 +83,7 @@
     "table"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "13ff370b",
     "reviewed": null
   }

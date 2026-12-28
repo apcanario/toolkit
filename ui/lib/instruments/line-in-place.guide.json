@@ -19,5 +19,5 @@
   "access": ["the found line is marked for a screen reader as the one of now", "new lines are not read out: one sentence says how many came on each side", "when all of it is there the button goes, and the focus goes to the found line", "not tested: a person who uses it with a screen reader"],
   "limits": ["the lines are kept in the page: after some hundred of them a browser gets slow", "a line that changes in the record is not drawn again until the part is filled again", "the height is kept to one dot of the screen", "in Safari on a phone it was not tried while the page still rolls"],
   "related": ["find-all", "pager", "disclosure"],
-  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+  "status": { "state": "done", "since": "68a2c9f", "reviewed": null }
 }

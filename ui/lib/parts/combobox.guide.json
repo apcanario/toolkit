@@ -40,7 +40,7 @@
     "the button that opens the list is no stop of the keyboard: the keys of the field do the same"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "up to about 500 answers in the page were tried; for more let the app find them",
     "one line of words for an answer: no picture, no groups, no words of its own that become a new answer",
     "the number of answers that are left is not said by the library",
@@ -49,5 +49,5 @@
     "no person has tested it with a screen reader, and this part needs it most"
   ],
   "related": ["multiselect", "select", "field", "search", "form"],
-  "status": { "state": "trial", "since": "10cf5060", "reviewed": null }
+  "status": { "state": "progress", "since": "10cf5060", "reviewed": null }
 }
