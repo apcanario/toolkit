@@ -33,7 +33,7 @@ CALENDAR = f"""<button type="button" data-el="opener" class="d-cal" aria-label="
 RANGE = f'<div data-part="date-range" data-el="date-range" class="d-span"><p data-el="name" class="d-head">Days</p>{DAYS}{CALENDAR}</div>'
 thumb = lambda name, value: f'<input data-el="{name}" class="d-thumb" id="price-{name}" name="price-{name}" type="range" min="0" max="100" value="{value}" autocomplete="off">'
 says = lambda name, word, value: f'<label data-el="{name}-label" for="price-{name}">{word}</label><output data-el="{name}-says" class="d-much" for="price-{name}" data-text="{{value}} €">{value} €</output>'
-SLIDER = f'<div data-part="range-slider" data-el="range-slider" class="d-reach"><span data-el="name" class="k">Price</span><span data-el="words" class="d-amount">{says("low", "from", 10)}{says("high", "to", 50)}</span><div data-el="track" class="d-track">{thumb("low", 10)}{thumb("high", 50)}</div></div>'
+SLIDER = f'<div data-part="range-slider" data-el="range-slider" class="d-reach"><span data-el="name" class="k d-of">Price</span><span data-el="words" class="d-amount">{says("low", "from", 10)}{says("high", "to", 50)}</span><div data-el="track" class="d-track">{thumb("low", 10)}{thumb("high", 50)}</div></div>'
 line = lambda name, words: f'<li data-el="line" hidden><a data-el="to" class="d-to" href="#{name}">{words}</a></li>'
 BODY = f"""<main class="page">
 <div class="over"><h1 class="h">Ask for a report</h1><div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls">{sizes}</div></div>

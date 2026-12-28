@@ -66,7 +66,7 @@
     "Home, End": "in the days: the first or the last day of the week",
     "PageUp, PageDown": "in the days: a month back or on. The same number, or the last day of a shorter month",
     "Shift+PageUp, Shift+PageDown": "in the days: a year back or on",
-    "Escape": "closes the box, and the fields stay as they were, also after the first of two days. The focus goes back to the opener"
+    "Escape": "closes the box, and the fields stay as they were, also after the first of two days. The focus goes back to the opener, or to the field when a key in it opened the box"
   },
   "rule": "a last day before the first one is not valid, and no form goes out with it. In the calendar the two days may be picked in any order: the earlier one is the first. From right to left the two side arrows change places. No key and no press goes out of min and max. Today is that of the clock of the person",
   "sets": [
@@ -76,7 +76,7 @@
     "autofocus on one day, while the box opens",
     "the text of month",
     "hidden on pick-from and pick-to",
-    "role group and aria-labelledby on the part, role grid on days, role dialog and aria-describedby on the box, role status on said",
+    "role group and aria-labelledby on the part, role grid and aria-multiselectable on days, role dialog and aria-describedby on the box, role status on said",
     "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
     "aria-disabled on before and after",
     "what hang.js sets on the box: left, top, data-hangs"

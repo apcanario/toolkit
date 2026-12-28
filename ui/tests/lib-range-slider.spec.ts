@@ -18,7 +18,7 @@ const heard = (page: Page) => page.evaluate(() => (window as any).heard.splice(0
 /** The place of a value on the track, in px. */
 const place = (page: Page, value: number, back = false) => page.evaluate(([value, back]) => { const r = (window as any).one('[data-el="track"]').getBoundingClientRect(), at = (value as number) / 100; return { x: r.left + 8 + (r.width - 16) * (back ? 1 - at : at), y: r.top + r.height / 2 }; }, [value, back] as const);
 const drag = async (page: Page, a: number, b: number, back = false) => { const p = await place(page, a, back), q = await place(page, b, back); await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move((p.x + q.x) / 2, p.y); await page.mouse.move(q.x, q.y); await page.mouse.up(); };
-const CSS = '[data-el="track"] { width: 416px; height: 44px }';
+const CSS = '[data-el="track"] { width: 416px; height: 44px } [data-el="low"], [data-el="high"] { height: 44px }';
 
 for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 'in the document', () => {
   test('each thumb has a name and the words of its value, and both are in a group with a name', async ({ page }) => {
@@ -31,7 +31,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('by key: two stops, a thumb goes up to the other one and no further, and the app never hears that they crossed', async ({ page }) => {
     await open(page, FORM(bare('range-slider')), { shadow, app: HEARS }); await page.keyboard.press('Tab'); await expect(from(page)).toBeFocused();
     await page.keyboard.press('ArrowUp'); await are(page, '11', '50'); await page.keyboard.press('PageUp'); await are(page, '21', '50'); await page.keyboard.press('End'); await are(page, '50', '50'); await heard(page);
-    await page.keyboard.press('ArrowRight'); await are(page, '50', '50'); expect((await heard(page)).filter(e => /^input/.test(e))).toEqual([]);
+    await page.keyboard.press('ArrowRight'); await are(page, '50', '50'); await page.keyboard.press('ArrowRight'); expect(await heard(page)).toEqual([]);
     await page.keyboard.press('Tab'); await expect(to(page)).toBeFocused(); await page.keyboard.press('ArrowLeft'); await are(page, '50', '50'); await page.keyboard.press('End'); await are(page, '50', '100'); await page.keyboard.press('Home'); await are(page, '50', '50');
     await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Home'); await are(page, '0', '50');
     for (const line of await heard(page)) { const [a, b] = line.split(' ')[2].split('-').map(Number); expect(a, line).toBeLessThanOrEqual(b); }
@@ -58,6 +58,13 @@ test('both on one place, also at an end: the first move says which one goes', as
     await open(page, bare('range-slider').replace('value="10"', `value="${at}"`).replace('value="50"', `value="${at}"`), { css: CSS, dir }); await drag(page, at, to, !!dir); await are(page, want[0], want[1]);
   }
   await open(page, bare('range-slider').replace('value="10"', 'value="40"').replace('value="50"', 'value="40"'), { css: CSS }); const p = await place(page, 60); await page.mouse.click(p.x, p.y); await are(page, '40', '60');
+});
+test('both on one place: a finger that trembles first still takes the one that can go, and a press with no move gives the focus', async ({ page }) => {
+  for (const [at, by, to, want] of [[0, -2, 60, ['0', '60']], [100, 2, 40, ['40', '100']], [40, -1, 70, ['40', '70']]] as const) {
+    await open(page, bare('range-slider').replace('value="10"', `value="${at}"`).replace('value="50"', `value="${at}"`), { css: CSS }); const p = await place(page, at), q = await place(page, to);
+    await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + by, p.y); await page.mouse.move(q.x, q.y); await page.mouse.up(); await are(page, want[0], want[1]);
+  }
+  await open(page, bare('range-slider').replace('value="10"', 'value="0"').replace('value="50"', 'value="0"'), { css: CSS }); const p = await place(page, 0); await page.mouse.click(p.x, p.y); await expect(to(page)).toBeFocused(); await page.keyboard.press('ArrowRight'); await are(page, '0', '1');
 });
 test('from right to left the track turns, with the keys', async ({ page }) => {
   await open(page, bare('range-slider'), { css: CSS, dir: 'rtl' }); await drag(page, 50, 80, true); await are(page, '10', '80'); await from(page).press('ArrowLeft'); await are(page, '11', '80');
@@ -88,6 +95,6 @@ test('the app draws the state: the library holds the two apart and writes no wor
   await expect(low).not.toHaveAttribute('aria-valuetext'); await expect(page.locator('[data-el="low-says"]')).toHaveText('10 €'); expect(await page.locator('[data-part]').evaluate(e => (e as HTMLElement).style.cssText)).toBe('');
 });
 test('axe finds nothing: at rest, on one place and off', async ({ page }) => {
-  await open(page, `<main><h1>Lamps</h1>${bare('range-slider')}</main>`); const axe = async () => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).disableRules('target-size').analyze()).violations.map(v => v.id)).toEqual([]);
+  await open(page, `<main><h1>Lamps</h1>${bare('range-slider')}</main>`, { css: CSS }); const axe = async () => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => v.id)).toEqual([]);
   await axe(); await from(page).press('End'); await axe(); await page.evaluate(() => { for (const e of (window as any).root.querySelectorAll('input')) e.disabled = true; }); await axe();
 });

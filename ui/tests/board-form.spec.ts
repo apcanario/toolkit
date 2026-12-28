@@ -66,7 +66,7 @@ test('the states are native, and a screen reader hears them', async ({ page }) =
   await expect(form.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Slow water');
   await expect(form.getByRole('textbox', { name: 'Place' })).toHaveAttribute('placeholder', 'Town or beach');
   await expect(form.getByRole('textbox', { name: 'Password' })).toHaveAttribute('type', 'password');
-  await expect(form.locator('[type="date"]')).toHaveValue('2026-12-24');
+  await expect(form.locator('[data-item="typed-fields"] [type="date"]')).toHaveValue('2026-12-24');
   await expect(form.getByRole('textbox', { name: 'Notes' })).toHaveJSProperty('localName', 'textarea');
   await expect(form.getByLabel('Number, read only')).not.toBeEditable();
   await expect(form.getByLabel('Code, disabled')).toBeDisabled();
@@ -180,7 +180,7 @@ test('the sign of a date follows the look and not the device: it is dark by day 
     await page.evaluate(() => { document.head.append(Object.assign(document.createElement('meta'), { name: 'color-scheme', content: 'light dark' })); });
     await page.locator('#grid [data-item="text-field"]').evaluate(e => e.scrollIntoView());
     await expect(page.locator('#grid')).toHaveAttribute('data-mode', mode);
-    expect(await page.locator('#grid [data-board-plain] [type="date"]').evaluate(e => getComputedStyle(e).colorScheme), mode).toBe(mode);
+    expect(await page.locator('#grid [data-item="typed-fields"] [type="date"]').evaluate(e => getComputedStyle(e).colorScheme), mode).toBe(mode);
   }
 });
 

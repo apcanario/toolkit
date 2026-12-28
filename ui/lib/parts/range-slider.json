@@ -17,7 +17,7 @@
   "takes": {
     "data-text": "on low-says and high-says: the words with \"{value}\", as \"{value} €\". With none the app writes the output"
   },
-  "layout": "range-slider.css: both inputs lie on one track. --thumb on the part says how wide a thumb of the look is (16px)",
+  "layout": "range-slider.css: both inputs lie on one track. --thumb on the part says how wide a thumb of the look is, in px (16px)",
   "states": {
     "rest": "",
     "hover": "track:hover",
@@ -44,7 +44,7 @@
     "PageUp, PageDown": "native: a larger step",
     "Home, End": "native: to the end, or to the other thumb when that comes first"
   },
-  "rule": "the two do not cross: the one that moves stops at the other one, and both can have the same value. A press on the track takes the thumb that is nearer. When both lie on each other, the first move says which one goes. A touch that becomes a scroll of the page changes nothing. The values go with the form as those of two native ranges",
+  "rule": "the two do not cross: the one that moves stops at the other one, and both can have the same value. A press on the track takes the thumb that is nearer. When both lie on each other, the first move that changes a value says which one goes. A touch that becomes a scroll of the page changes nothing. The values go with the form as those of two native ranges",
   "sets": [
     "value on the input that a finger moves, and on one that would lie past the other",
     "--low and --high on the part, 0 to 1",

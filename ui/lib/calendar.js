@@ -41,6 +41,7 @@ export function draw(table, title, { at, from = '', to = '', least = '', most = 
   const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
   const week = heads(table).map(th => th.getAttribute('abbr') || th.textContent.trim());
   give(table, 'role', 'grid');
+  give(table, 'aria-multiselectable', true);
   say(title, fill(head, { month, year }));
   all(table, '[data-el="day"]').forEach((button, i) => {
     const day = plusDays(start, i - before), out = day.slice(0, 7) !== at.slice(0, 7), cell = button.closest('td');

@@ -581,8 +581,8 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-day[aria-disabled="true"] { color: color-mix(in srgb, var(--fg) 38%, var(--bg)); cursor: default; } @media (hover: hover) { .d-day:hover:not(:active, [aria-disabled="true"], [data-is="from"], [data-is="to"], [data-is="both"]) { background: var(--line); } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]):hover { text-decoration: underline var(--hair); text-underline-offset: 4px; } } .d-day:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); }
 .d-flick:focus-visible, .d-day:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]):focus-visible { box-shadow: inset 0 0 0 4px var(--bg); }
 .d-hear { padding: 10px 14px; border-top: var(--hair) solid var(--line); } .d-hear > p { margin: 0; }
-@media (forced-colors: active) { .d-cal::before, .d-flick::before { forced-color-adjust: none; background: ButtonText; } .d-day[data-is] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
-.d-reach { --thumb: 22px; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--fg); } .d-reach > .k { text-transform: uppercase; letter-spacing: .12em; }
+@media (forced-colors: active) { .d-cal::before, .d-flick::before { forced-color-adjust: none; background: ButtonText; } .d-day:is([data-is="from"], [data-is="to"], [data-is="both"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; } .d-day[data-is="in"] { text-decoration: underline 2px; text-underline-offset: 4px; } .d-day[aria-current]::after { forced-color-adjust: none; background: currentColor; } }
+.d-reach { --thumb: 22px; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--fg); } .d-of { text-transform: uppercase; letter-spacing: .12em; }
 .d-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding-top: 4px; color: var(--mut); font: 400 var(--t-text)/1.3 var(--sans); } .d-much { color: var(--fg); font: 300 21px/1.3 var(--sans); }
 .d-track { height: var(--hit); background: linear-gradient(var(--fg), var(--fg)) 0 50% / 100% 1px no-repeat; } .d-track::before { content: ""; grid-area: 1 / 1; height: 4px; margin-inline: calc(11px + var(--low, 0) * (100% - 22px)) calc(11px + (1 - var(--high, 1)) * (100% - 22px)); background: var(--fg); }
 .d-thumb { -webkit-appearance: none; appearance: none; height: var(--hit); background: none; } .d-thumb::-webkit-slider-runnable-track { height: 22px; } .d-thumb::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border: 1px solid var(--fg); border-radius: 50%; background: radial-gradient(circle, var(--dot) 5px, var(--bg) 5.6px); } .d-thumb::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 1px solid var(--fg); border-radius: 50%; background: radial-gradient(circle, var(--dot) 5px, var(--bg) 5.6px); }
@@ -623,7 +623,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 <div data-el="box" class="d-box d-days" popover data-from="end" aria-label="Days of the report"><div data-el="top" class="d-moon"><button type="button" data-el="before" class="d-flick d-back" aria-label="Month before"></button><p data-el="month" class="d-name" aria-live="polite"></p><button type="button" data-el="after" class="d-flick" aria-label="Next month"></button></div>
 <table data-el="days" class="d-grid" aria-label="Days" data-months="January, February, March, April, May, June, July, August, September, October, November, December" data-title="{month} {year}" data-name="{weekday}, {day} {month} {year}" data-from="{date}, first day" data-to="{date}, last day" data-both="{date}, first and last day" data-today="{date}, today"><thead><tr><th scope="col" data-el="weekday" class="d-week" data-day="1" abbr="Monday">Mo</th><th scope="col" data-el="weekday" class="d-week" data-day="2" abbr="Tuesday">Tu</th><th scope="col" data-el="weekday" class="d-week" data-day="3" abbr="Wednesday">We</th><th scope="col" data-el="weekday" class="d-week" data-day="4" abbr="Thursday">Th</th><th scope="col" data-el="weekday" class="d-week" data-day="5" abbr="Friday">Fr</th><th scope="col" data-el="weekday" class="d-week" data-day="6" abbr="Saturday">Sa</th><th scope="col" data-el="weekday" class="d-week" data-day="7" abbr="Sunday">Su</th></tr></thead><tbody><tr><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td></tr><tr><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td></tr><tr><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td></tr><tr><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td></tr><tr><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td></tr><tr><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td><td><button type="button" data-el="day" class="d-day"></button></td></tr></tbody></table>
 <div data-el="said" class="d-hear" role="status"><p data-el="pick-from">Pick the first day</p><p data-el="pick-to" hidden>Pick the last day</p></div></div></div>
-<div data-part="range-slider" data-el="range-slider" class="d-reach"><span data-el="name" class="k">Price</span><span data-el="words" class="d-amount"><label data-el="low-label" for="price-low">from</label><output data-el="low-says" class="d-much" for="price-low" data-text="{value} €">10 €</output><label data-el="high-label" for="price-high">to</label><output data-el="high-says" class="d-much" for="price-high" data-text="{value} €">50 €</output></span><div data-el="track" class="d-track"><input data-el="low" class="d-thumb" id="price-low" name="price-low" type="range" min="0" max="100" value="10" autocomplete="off"><input data-el="high" class="d-thumb" id="price-high" name="price-high" type="range" min="0" max="100" value="50" autocomplete="off"></div></div>
+<div data-part="range-slider" data-el="range-slider" class="d-reach"><span data-el="name" class="k d-of">Price</span><span data-el="words" class="d-amount"><label data-el="low-label" for="price-low">from</label><output data-el="low-says" class="d-much" for="price-low" data-text="{value} €">10 €</output><label data-el="high-label" for="price-high">to</label><output data-el="high-says" class="d-much" for="price-high" data-text="{value} €">50 €</output></span><div data-el="track" class="d-track"><input data-el="low" class="d-thumb" id="price-low" name="price-low" type="range" min="0" max="100" value="10" autocomplete="off"><input data-el="high" class="d-thumb" id="price-high" name="price-high" type="range" min="0" max="100" value="50" autocomplete="off"></div></div>
 <div class="ends"><button class="btn pri d-send" data-el="send">Make the report</button><button type="reset" class="btn">As it was</button></div></form>
 <section class="goes" aria-labelledby="goes"><h2 class="also" id="goes">What is in the form now</h2><dl id="told"></dl><p id="done" role="status"></p></section></div>
 </main></div><template id="old"><main class="page">
@@ -1048,6 +1048,7 @@ function draw(table, title, { at, from = '', to = '', least = '', most = '' }) {
   const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
   const week = heads(table).map(th => th.getAttribute('abbr') || th.textContent.trim());
   give(table, 'role', 'grid');
+  give(table, 'aria-multiselectable', true);
   say(title, fill(head, { month, year }));
   all(table, '[data-el="day"]').forEach((button, i) => {
     const day = plusDays(start, i - before), out = day.slice(0, 7) !== at.slice(0, 7), cell = button.closest('td');
@@ -1295,6 +1296,7 @@ const { hide, isOpen, listens, show } = $hang;
 
 const PART = 'date-range', BOX = `[data-part="${PART}"] [data-el="box"]`, STEPS = { ArrowDown: 'Alt', F4: '', ' ': '' };
 const open = new WeakMap(); // part -> what its open calendar knows: the day with the focus, the first one that was picked, the one under the mouse
+const came = new WeakMap(); // part -> the field whose key opened the box
 const heard = new WeakSet(), ours = new WeakMap(); // ours: the last day -> the words of the error that was written here
 const inputOf = (el, name) => { const field = named(el, name); return field && named(field, 'input'); };
 const can = input => !!input && !input.matches(':disabled') && !input.readOnly;
@@ -1329,7 +1331,7 @@ function begin(el) {
   draw(el);
 }
 /** One press is the first day, the next one the last. Who presses them the other way round has picked the same days. */
-function pick(el, day) {
+function pick(el, day, root) {
   const state = open.get(el);
   if (!state.first) { state.first = day; return go(el, day); }
   const [from, to] = [state.first, day].sort(), two = both(el), does = send(el, { from, to });
@@ -1339,7 +1341,13 @@ function pick(el, day) {
   // both are there before the app hears of one
   for (const [input, value] of changed) input.value = value;
   order(el);
-  for (const [input] of changed) { input.dispatchEvent(new Event('input', { bubbles: true, composed: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }
+  for (const [input, value] of changed) for (const type of ['input', 'change']) {
+    // an app that drew the part again when it heard the first day has the old last day in it
+    const now = input.isConnected ? input : input.id && root.getElementById(input.id);
+    if (!now) continue;
+    if (now.value !== value) now.value = value;
+    now.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+  }
 }
 const fieldOf = (el, input) => ['from', 'to'].find(name => inputOf(el, name) === input);
 /** Before the field looks at it: is the pair right? */
@@ -1365,6 +1373,8 @@ define(PART, {
     give(box, 'role', 'dialog');
     if (said) { give(said, 'role', 'status'); give(box, 'aria-describedby', idOf(said, root)); }
     draw(el);
+    // the app drew the days again, and the one with the focus went
+    if (open.get(el)?.on && isOpen(box) && (!root.activeElement || root.activeElement === document.body)) focus(el);
   },
   // with data-controlled too: a wrong pair does not go out
   opens(el) { for (const part of within(el, `[data-part="${PART}"]`)) { listen(part); order(part); } },
@@ -1385,16 +1395,18 @@ define(PART, {
       const table = named(el, 'days');
       if (table) calendar.buttonOf(table, open.get(el).at)?.setAttribute('autofocus', '');
     },
+    focusin(e) { const el = partOf(e, PART), state = el && open.get(el); if (state) state.on = !!e.target.closest('[data-el="day"]'); },
     toggle(e, root) {
       shared.toggle(e, root);
-      const el = partOfBox(e.target);
+      const el = partOfBox(e.target), field = el && came.get(el);
+      if (field && e.newState === 'closed') { came.delete(el); if (root.activeElement === named(el, 'opener')) field.focus({ preventScroll: true }); }
       if (el) for (const button of all(el, '[data-el="day"][autofocus]')) button.removeAttribute('autofocus');
     },
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), button = el && open.has(el) && !e.defaultPrevented && e.target.closest('[data-el="before"], [data-el="after"], [data-el="day"]');
       if (!button || button.getAttribute('aria-disabled') === 'true') return;
-      if (button.dataset.el === 'day') return pick(el, button.value);
+      if (button.dataset.el === 'day') return pick(el, button.value, root);
       go(el, calendar.plusMonths(open.get(el).at, button.dataset.el === 'after' ? 1 : -1));
     },
     keydown(e) {
@@ -1406,7 +1418,7 @@ define(PART, {
       } else if (fieldOf(el, e.target) && e.key in STEPS && e.altKey === (STEPS[e.key] === 'Alt') && !e.ctrlKey && !e.metaKey && !e.shiftKey && named(el, 'opener') && free(el)) {
         // the keys that open the calendar of the browser open this one
         e.preventDefault();
-        show(named(el, 'box'), named(el, 'opener'));
+        if (show(named(el, 'box'), named(el, 'opener'))) came.set(el, e.target);
       }
     },
     // the days up to the mouse show what the second press would take
@@ -1417,7 +1429,7 @@ define(PART, {
       if (day !== state.over) { state.over = day; draw(el); }
     },
   },
-  gone(el) { open.delete(el); },
+  gone(el) { open.delete(el); came.delete(el); },
 });
 return {  };
 })();
@@ -1428,7 +1440,7 @@ const $range_slider = (() => {
 const { define, give, idOf, isControlled, named, partOf, set, within, write } = $core;
 const { outside } = $entry;
 
-const PART = 'range-slider', TWO = ['low', 'high'], heard = new WeakSet(), last = new WeakMap(), drags = new Map(); // last: an input -> the value that the app knows; drags: a finger -> what it does
+const PART = 'range-slider', TWO = ['low', 'high'], heard = new WeakSet(), moved = new WeakSet(), last = new WeakMap(), drags = new Map(); // last: an input -> the value that the app knows; moved: an input whose change is not told yet; drags: a finger -> what it does
 const can = input => input && !input.matches(':disabled');
 const other = (el, input) => named(el, input.dataset.el === 'low' ? 'high' : 'low');
 /** Would it lie past the other one? */
@@ -1454,8 +1466,9 @@ function draw(el) {
 const listen = el => { if (heard.has(el)) return; heard.add(el); el.addEventListener('input', e => {
   if (!TWO.includes(e.target.dataset?.el) || !other(el, e.target)) return;
   hold(el, e.target);
-  if (last.get(e.target) === e.target.value) e.stopImmediatePropagation(); else draw(el);
-}, true); };
+  if (last.get(e.target) === e.target.value) e.stopImmediatePropagation(); else { moved.add(e.target); draw(el); }
+}, true);
+  el.addEventListener('change', e => { if (TWO.includes(e.target.dataset?.el) && !moved.delete(e.target)) e.stopImmediatePropagation(); }, true); };
 const line = (el, root) => {
   const [low, high] = TWO.map(name => named(el, name)), head = named(el, 'name');
   if (!low || !high) return;
@@ -1472,10 +1485,11 @@ const line = (el, root) => {
 /** The place of the middle of a thumb, and the value under a place. The thumb goes from edge to edge, so its middle does not. */
 const wayOf = el => { const r = named(el, 'track').getBoundingClientRect(), wide = parseFloat(getComputedStyle(el).getPropertyValue('--thumb')) || 16; return { from: r.left + wide / 2, long: Math.max(1, r.width - wide), wide, back: getComputedStyle(el).direction === 'rtl' }; };
 const placeOf = (input, way) => way.from + way.long * (way.back ? 1 - share(input) : share(input));
-function move(el, input, x) {
+function valueAt(el, input, x) {
   const way = wayOf(el), at = Math.max(0, Math.min(1, (x - way.from) / way.long)), min = +(input.min || 0), max = +(input.max || 100);
-  tell(el, input, min + (way.back ? 1 - at : at) * (max - min));
+  return min + (way.back ? 1 - at : at) * (max - min);
 }
+const move = (el, input, x) => tell(el, input, valueAt(el, input, x));
 function tell(el, input, value) {
   const was = input.value;
   input.value = value; // the browser puts it on a step
@@ -1483,7 +1497,7 @@ function tell(el, input, value) {
   // the same event as for a key. The browser says nothing of what a script writes
   if (input.value !== was) input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
 }
-/** Which thumb a finger takes: the nearer one. Two that lie on each other: the one on the side of the finger, and on top of both the first move says it. */
+/** Which thumb a finger takes: the nearer one. Two that lie on each other: the one on the side of the finger, and on top of both the first move that changes a value says it. */
 function take(el, x, way) {
   const two = TWO.map(name => named(el, name)).filter(can);
   if (two.length < 2) return two[0] ?? null;
@@ -1498,7 +1512,8 @@ function end(e, keep) {
   drags.delete(e.pointerId);
   drag.el.removeAttribute('data-held');
   const { el, input, was } = drag;
-  if (!input) return;
+  // on both and no move: the focus goes to the one that has a way to go
+  if (!input) { if (keep) named(el, share(named(el, 'low')) > 0 ? 'low' : 'high').focus({ preventScroll: true }); return; }
   if (!keep) tell(el, input, was); else if (drag.jump) move(el, input, e.clientX);
   if (input.value !== was) input.dispatchEvent(new Event('change', { bubbles: true }));
 }
@@ -1516,7 +1531,7 @@ define(PART, {
       e.preventDefault(); // the focus goes to the thumb, and not to the page
       drags.set(e.pointerId, drag);
       try { track.setPointerCapture(e.pointerId); } catch { /* the finger is gone already */ }
-      if (!input) return;
+      if (!input) { drag.off = e.clientX - placeOf(named(el, 'low'), way); return; }
       begin(drag, input);
       const off = e.clientX - placeOf(input, way);
       // on the thumb itself it is held where it is. On the track it comes to the finger; a touch can still be a scroll of the page, so it comes with the first move or at the end
@@ -1525,7 +1540,13 @@ define(PART, {
     pointermove(e) {
       const drag = drags.get(e.pointerId);
       if (!drag || e.clientX === drag.x) return;
-      if (!drag.input) { const back = getComputedStyle(drag.el).direction === 'rtl'; begin(drag, named(drag.el, (e.clientX > drag.x) !== back ? 'high' : 'low')); }
+      if (!drag.input) {
+        // a finger that trembles, or goes on past the end of the line, has said nothing yet
+        const low = named(drag.el, 'low'), would = low.cloneNode();
+        would.value = valueAt(drag.el, low, e.clientX - drag.off);
+        if (+would.value === +low.value) return;
+        begin(drag, +would.value > +low.value ? named(drag.el, 'high') : low);
+      }
       if (!can(drag.input)) return;
       drag.jump = false;
       move(drag.el, drag.input, e.clientX - drag.off);

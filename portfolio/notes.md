@@ -551,7 +551,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.18: from, to, and a slider with two ends
 - **Changed:** `date-range`, a first and a last day with one calendar; and `range-slider`, a least and a most on one track. Drawn in rcl alone.
 - **Decision:** both stand on the browser's own fields, two date inputs and two ranges, so the values, the form and the keys are not ours. The words of the calendar and the first day of the week stand in the markup of the app. Lost: the names of months that the browser knows, for then the page has two authors of its words. Lost too: thumbs that push each other, for a value changes that nobody touched.
-- **Numbers:** 51 planted faults in the code (`docs/plans/ar-18/faults-18.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 58 planted faults in the code (`docs/plans/ar-18/faults-18.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** in the picture from right to left the calendar stood at the edge of the window and not at its button. `hang.css` names each kind of box, and this one was not in it; left to right hid it. A test holds both ways now. With `data-controlled` the two thumbs could cross and a wrong pair could go out, for the library then calls less code: two tests found it. Two of the first 50 planted faults were missed, and their tests were made stronger.
 - **Picture:** `docs/plans/ar-18/phone-18.jpg`, `docs/plans/ar-18/desktop-18.jpg`
 
@@ -586,7 +586,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.9: nothing here, and a table for work
 - **Changed:** `work-table`, a frame round `table` that loads, fails, is empty, and has a menu for each row; and `nothing-here`, words in the place of a thing that is not there. Drawn in rcl alone.
 - **Decision:** it is a table and no grid, so a screen reader reads it in its own way. Lost: arrows from cell to cell. The buttons of 500 rows are one stop of the Tab key and share one menu. Lost: 500 stops, as the pattern of the W3C has it, and 500 menus.
-- **Numbers:** 500 rows of 20 columns: the rows come in 0.2 to 0.4 s, a sort takes 0.2 to 0.3 s, the menu opens in 0.03 s; on a processor 4 times slower 1.0 to 1.7, 0.8 to 1.6 and 0.07 to 0.14 s (`docs/plans/ar-18/measure-9.mjs`). 16 tests of the behaviour, 51 planted faults in the library (`docs/plans/ar-18/faults-9.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** 500 rows of 20 columns: the rows come in 0.2 to 0.4 s, a sort takes 0.2 to 0.3 s, the menu opens in 0.03 s; on a processor 4 times slower 1.0 to 1.7, 0.8 to 1.6 and 0.07 to 0.14 s (`docs/plans/ar-18/measure-9.mjs`). 16 tests of the behaviour, 58 planted faults in the library (`docs/plans/ar-18/faults-9.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** the review found that the focus was lost when a row was drawn again under its open menu, or moved by the app. Before that: the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
 - **Picture:** `docs/plans/ar-18/phone-9.jpg`, `docs/plans/ar-18/table-9.jpg`
 

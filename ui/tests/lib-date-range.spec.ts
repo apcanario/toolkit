@@ -44,7 +44,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.keyboard.press('Tab'); await expect(page.locator('#next')).toBeFocused(); await expect(box(page)).toBeHidden(); await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
   });
   test('in a field Space, F4 and Alt with the arrow open this calendar', async ({ page }) => {
-    await open(page, bare('date-range'), { shadow, app: 'window.kept = []; addEventListener("keydown", e => { if (e.key !== "Escape" && e.key !== "Alt") kept.push(e.defaultPrevented); });' }); for (const key of ['Space', 'F4', 'Alt+ArrowDown']) { await to(page).focus(); await page.keyboard.press(key); await expect(box(page), key).toBeVisible(); await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden(); }
+    await open(page, bare('date-range'), { shadow, app: 'window.kept = []; addEventListener("keydown", e => { if (e.key !== "Escape" && e.key !== "Alt") kept.push(e.defaultPrevented); });' }); for (const key of ['Space', 'F4', 'Alt+ArrowDown']) { await to(page).focus(); await page.keyboard.press(key); await expect(box(page), key).toBeVisible(); await page.keyboard.press('Escape'); await expect(box(page)).toBeHidden(); await expect(to(page), 'the focus goes back to the field').toBeFocused(); }
     expect(await page.evaluate(() => (window as any).kept), 'the browser does not open its own beside it').toEqual([true, true, true]); await are(page, '2026-12-07', '2026-12-18');
   });
 });
@@ -59,7 +59,7 @@ test('the first day of the week and all words are of the app', async ({ page }) 
 });
 test('by mouse: two presses in any order, and the days between them show before the second', async ({ page }) => {
   await open(page, bare('date-range'), { app: HEARS }); await opener(page).click(); await day(page, '2026-12-23').click(); await day(page, '2026-12-21').hover(); await expect(day(page, '2026-12-22')).toHaveAttribute('data-is', 'in'); await expect(day(page, '2026-12-21')).toHaveAttribute('data-is', 'from'); await expect(day(page, '2026-12-23')).toHaveAttribute('data-is', 'to'); await expect(day(page, '2026-12-10')).not.toHaveAttribute('data-is');
-  await day(page, '2026-12-21').click(); await are(page, '2026-12-21', '2026-12-23'); await opener(page).click(); await expect(day(page, '2026-12-22').locator('xpath=..')).toHaveAttribute('aria-selected', 'true'); await expect(day(page, '2026-12-24').locator('xpath=..')).toHaveAttribute('aria-selected', 'false');
+  await day(page, '2026-12-21').click(); await are(page, '2026-12-21', '2026-12-23'); await opener(page).click(); await expect(day(page, '2026-12-22').locator('xpath=..')).toHaveAttribute('aria-selected', 'true'); await expect(day(page, '2026-12-24').locator('xpath=..')).toHaveAttribute('aria-selected', 'false'); await expect(page.locator('[data-el="days"]')).toHaveAttribute('aria-multiselectable', 'true');
   await day(page, '2026-12-24').click(); await day(page, '2026-12-24').click(); await are(page, '2026-12-24', '2026-12-24'); await opener(page).click(); await expect(day(page, '2026-12-24')).toHaveAccessibleName('Thursday, 24 December 2026, first and last day');
 });
 test('a last day before the first is wrong at once when one leaves the field, stops the form, and is right again when the first one goes back', async ({ page }) => {
@@ -102,6 +102,15 @@ test('off and read only: no calendar; a fieldset that goes on brings it back', a
 test('the app says no: the fields stay; the app draws the state: the library writes none', async ({ page }) => {
   await open(page, bare('date-range'), { app: 'window.no = d => "from" in d;' }); const pick = async () => { await opener(page).click(); await day(page, '2026-12-21').click(); await day(page, '2026-12-22').click(); await expect(box(page)).toBeHidden(); }; await pick(); await are(page, '2026-12-07', '2026-12-18');
   await open(page, bare('date-range').replace('data-part="date-range"', 'data-part="date-range" data-controlled').replace('data-el="opener"', 'data-el="opener" popovertarget="b"').replace('data-el="box" popover', 'data-el="box" id="b" popover role="dialog"')); await pick(); await are(page, '2026-12-07', '2026-12-18'); expect((await told(page)).filter(e => 'from' in e)).toEqual([{ of: 'date-range', from: '2026-12-21', to: '2026-12-22' }]);
+});
+test('an app that draws the part again at each event ends with the two days that were picked', async ({ page }) => {
+  await open(page, `<div id="app">${bare('date-range')}</div>`, { app: `const html = root.getElementById('app').innerHTML; window.state = { from: '2026-12-07', to: '2026-12-18' };
+    root.addEventListener('input', e => { state[e.target.name] = e.target.value; root.getElementById('app').innerHTML = html.replace('2026-12-07', state.from).replace('2026-12-18', state.to); });` });
+  await opener(page).click(); await day(page, '2026-12-21').click(); await day(page, '2026-12-24').click(); await are(page, '2026-12-21', '2026-12-24'); expect(await page.evaluate(() => (window as any).state)).toEqual({ from: '2026-12-21', to: '2026-12-24' });
+});
+test('an app that draws the days again while one has the focus: the arrows go on from there', async ({ page }) => {
+  await open(page, bare('date-range')); await opener(page).click(); await expect.poll(() => at(page)).toBe('2026-12-07'); await keys(page, ['ArrowRight', '2026-12-08'], ['Enter', '2026-12-08']);
+  await page.evaluate(() => { const body = (window as any).one('[data-el="days"] tbody'); body.innerHTML = body.innerHTML; }); await expect.poll(() => at(page)).toBe('2026-12-08'); await keys(page, ['ArrowRight', '2026-12-09']); await expect(page.getByText('Pick the last day')).toBeVisible();
 });
 test('two of them on a page do not mix', async ({ page }) => {
   await open(page, bare('date-range') + bare('date-range').replaceAll('report-', 'other-').replace('Days of the report', 'Other days').replace('Show the calendar', 'Show the other calendar')); await page.getByRole('button', { name: 'Show the other calendar' }).click(); await expect(page.getByRole('dialog', { name: 'Other days' })).toBeVisible();
