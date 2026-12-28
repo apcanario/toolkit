@@ -485,7 +485,7 @@ What the table of AR-17 has from Carbon, React Spectrum and Ant Design was taken
 ```
 cd ui && npx playwright test lib-pick-rows               # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
-node docs/plans/ar-18/faults-10.mjs                      # 70 planted faults of the library, each is found
+node docs/plans/ar-18/faults-10.mjs                      # 74 planted faults of the library, each is found
 cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-13.mjs                             # 28 planted faults of the library, each is found
@@ -769,7 +769,7 @@ Enter, the arrows and Escape on a handle are what AR-17 has "from memory". No pa
 ```
 cd ui && npx playwright test lib-move-by-hand lib-count          # what the parts do
 cd ui && npx playwright test front-check -g desk                 # planted faults of a look
-node docs/plans/ar-18/faults-26.mjs                              # 57 planted faults of the library, each is found
+node docs/plans/ar-18/faults-26.mjs                              # 59 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -798,15 +798,15 @@ The keys of the W3C for a list are what AR-17 has "from memory". For a table of 
 
 | | As it is | 4 times slower | 6 times slower | All rows in the page (`all`), as it is |
 |---|---|---|---|---|
-| The page is there | 136 | 511 | 703 | 8,376 |
-| To the middle | 35 | 163 | 212 | |
-| A screen on | 21 | 36 | 49 | |
-| The arrow to the next row | 19 | 26 | 27 | 74 |
-| End, and Home | 22 | 84 | 147 | |
-| A tick | 20 | 45 | 86 | 560 |
-| All ticked, and none | 22 | 68 | 95 | |
-| A sort by a number | 45 | 161 | 239 | 7,028 |
-| The slow pictures of a scroll | 36 | 119 | 179 | 290 |
+| The page is there | 168 | 468 | 709 | 8,376 |
+| To the middle | 37 | 170 | 237 | |
+| A screen on | 24 | 37 | 46 | |
+| The arrow to the next row | 20 | 28 | 31 | 74 |
+| End, and Home | 24 | 95 | 144 | |
+| A tick | 20 | 43 | 64 | 560 |
+| All ticked, and none | 21 | 68 | 108 | |
+| A sort by a number | 32 | 185 | 257 | 7,028 |
+| The slow pictures of a scroll | 44 | 123 | 203 | 290 |
 | Elements in the page | 958 | 958 | 958 | 130,086 |
 
 In 80 steps of 180 px no place was without its row.
@@ -817,6 +817,7 @@ In 80 steps of 180 px no place was without its row.
 - **The place of a row stands on the row** (`data-at`). An app that is late, or draws more than it was asked for, is right all the same.
 - **The row with the focus stays in the page,** and the room up to the next row is its own height. So nothing in the way of a screen reader changes while one scrolls.
 - **A key on a row that is out of view brings it back first.** Nobody ticks what they do not see.
+- **A key can go to a row whose words are still on their way.** The focus follows when it is there, and not when the person went elsewhere meanwhile.
 - **The tick in the head is for the whole list.** "On this page" has no meaning here.
 - **All rows are of one height.** Lost: rows that are measured, for then the bar at the side jumps.
 - **The head names the longest word of its column.** Lost: widths from the rows that are there, for then the columns move.
@@ -839,7 +840,7 @@ The line says "A table for thousands of rows, a menu with levels, a tree. Other 
 ```
 cd ui && npx playwright test lib-huge-table lib-list-to-select   # what the parts do
 cd ui && npx playwright test front-check -g desk                 # planted faults of a look
-node docs/plans/ar-18/faults-24.mjs                              # 70 planted faults of the library, each is found
+node docs/plans/ar-18/faults-24.mjs                              # 74 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

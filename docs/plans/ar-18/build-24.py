@@ -115,7 +115,7 @@ if (old) {{ // before this step: the work table, with 50 rows of many, or with a
     if (detail.rows) $huge_table.putRows(huge, detail, make);
     if (detail.order) {{ const sort = by[$('grid').tHead.rows[0].cells[detail.column].dataset.column]; orders.sort((a, b) => sort(a, b) * (detail.order === 'ascending' ? 1 : -1)); }}
     if (detail.span) {{ const [from, to] = detail.span.map(v => orders.findIndex(o => String(o.number) === v)).sort((a, b) => a - b); detail.values = orders.slice(from, to + 1).map(o => o.number); }}
-    if (['void'].includes(detail.value) && detail.row) {{ orders = orders.filter(o => String(o.number) !== detail.row); $huge_table.showRows(huge, orders.length); }}
+    if (['void'].includes(detail.value) && detail.row) {{ const now = $pick_rows.picksOf($('pick')); $pick_rows.pick($('pick'), (now.all ? now.except : now.values).filter(v => v !== detail.row), {{ all: now.all }}); orders = orders.filter(o => String(o.number) !== detail.row); $huge_table.showRows(huge, orders.length); }}
   }});
   if (asked.has('own')) {{
     const BAR = '{BAR}', line = th => {{ const c = th.dataset.column, name = th.textContent; return `<li data-line="${{c}}"><label><input type="checkbox" checked autocomplete="off">${{name}}</label>${{['narrower', 'wider', 'earlier', 'later'].map(v => `<button type="button" value="${{v}}" aria-label="${{name}}: ${{v}}"></button>`).join('')}}</li>`; }}, heads = [...root.querySelectorAll('thead [data-column]')], own = Object.assign(document.createElement('div'), {{ className: 'd-own', id: 'own' }});

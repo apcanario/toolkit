@@ -377,10 +377,10 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a row that is on its way looks empty', ['huge-table'], [['desk.css', null, '.d-cells.d-cells.d-cells tbody [aria-busy="true"] > * { background-image: none !important; }']], ['state / huge-table / on its way']],
   ['a row that is on its way is higher than the others', ['huge-table'], [['desk.css', null, '.d-cells.d-cells.d-cells tbody [aria-busy="true"] > * { height: 60px !important; }']], ['fit / huge-table / on its way']],
   ['weak words for which rows one sees', ['huge-table'], [['desk.css', null, '.d-spot.d-spot { color: #999; }']], ['contrast / huge-table / as it opens']],
-  ['the chosen row looks as all others', ['list-to-select'], [['desk.css', null, '.d-each.d-each.d-each[aria-selected="true"] { background: none; } .d-each.d-each.d-each::before { content: none; } .d-each.d-each.d-each > .d-who { font-weight: 400; } .d-each.d-each.d-each > :is(.d-tail, .d-nth) { color: var(--mut); }']], ['state / list-to-select / chosen']],
+  ['the chosen row looks as all others', ['list-to-select'], [['desk.css', null, '.d-each.d-each.d-each[aria-selected="true"] { background: none; } .d-each.d-each.d-each::before { content: none; } .d-each.d-each.d-each > .d-who { font-weight: 400; } .d-each.d-each.d-each[aria-selected="true"]:not(:hover, :active) > :is(.d-tail, .d-nth) { color: var(--mut); }']], ['state / list-to-select / chosen']],
   ['a row to select that shows no focus', ['list-to-select'], [['desk.css', null, '.d-each.d-each:focus-visible { outline: none; }']], ['focus / list-to-select / chosen, focus', 'focus / list-to-select / dense, focus', 'focus / list-to-select / focus']],
   ['a row to select that is off and looks as the others', ['list-to-select'], [['desk.css', null, '.d-each.d-each[aria-disabled="true"] > .d-who { color: inherit; }']], ['state / list-to-select / off']],
-  ['rows to select that are too low', ['list-to-select'], [['desk.css', null, '.d-each.d-each { min-height: 0; padding-block: 0; line-height: 1; }']], ['hit size / list-to-select']],
+  ['rows to select that are too low', ['list-to-select'], [['desk.css', null, '.d-each.d-each { min-height: 0; padding-block: 0; line-height: 1; }']], ['hit size / list-to-select', 'state / list-to-select / dense']],
   ['a list to put in order, and a count', ['move-by-hand', 'count'], [], []],
   ['a row in the hand that looks as the others', ['move-by-hand'], [['desk.css', null, '.d-rank.d-rank[data-held] { background: var(--bg); color: var(--fg); }']], ['contrast / move-by-hand / hover', 'state / move-by-hand / held', 'state / move-by-hand / pressed']],
   ['a handle that is too narrow for a finger', ['move-by-hand'], [['desk.css', null, '.d-grip.d-grip { width: 30px; }']], ['hit size / move-by-hand', 'hit size / move-by-hand / held']],
@@ -523,14 +523,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 85 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 89 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 85]);
+  expect([said.faults, said.parts.length]).toEqual([[], 89]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

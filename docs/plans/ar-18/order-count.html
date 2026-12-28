@@ -732,7 +732,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (forced-colors: active) { .d-cells thead [data-edits]::after, .d-cells thead [data-edits] > button::before, .d-types [data-field]::after, .d-types tbody [aria-invalid="true"]::before, .d-amiss::before { forced-color-adjust: none; background: CanvasText; } }
 .d-huge { color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-huge > .d-work, .d-huge > .d-ticks > .d-work { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; } .d-huge > .d-ticks { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; }
 .d-seek > .d-huge { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); max-height: 100%; min-height: 0; } .d-seek:has(> .d-huge) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
-.d-huge .d-cells[data-el] tbody tr > * { border-bottom: var(--hair) solid var(--line); padding-block: 0; } .d-huge .d-cells[data-el] thead [data-longest]::before { padding-inline: var(--side); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-huge .d-cells[data-el] thead tr > :first-child::before, .d-huge .d-cells[data-el] thead tr > [data-tick] + *::before { padding-inline-start: 0; }
+.d-huge .d-cells[data-el] tbody tr > * { height: calc(var(--hit) + var(--hair)); border-bottom: var(--hair) solid var(--line); padding-block: 0; } .d-huge .d-cells[data-el] thead [data-longest]::before { padding-inline: var(--side); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-huge .d-cells[data-el] thead tr > :first-child::before, .d-huge .d-cells[data-el] thead tr > [data-tick] + *::before { padding-inline-start: 0; }
 .d-huge .d-cells[data-el] tr > :is([data-tick], [data-act]) { min-width: var(--hit); } .d-spot { margin: 0; font: 400 var(--t-mono)/1.3 var(--mono); }
 .d-cells tbody [aria-busy="true"] > :not([data-tick], [data-act]) { background-image: linear-gradient(var(--line), var(--line)); background-origin: content-box; background-position: 0 50%; background-size: min(100%, 72px) 8px; background-repeat: no-repeat; } .d-cells tbody [aria-busy="true"] > [data-number], .d-cells tbody [aria-busy="true"] > :dir(rtl):not([data-number]) { background-position: 100% 50%; } .d-cells tbody [aria-busy="true"] > [data-number]:dir(rtl) { background-position: 0 50%; }
 .d-ones { color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); border-block: var(--hair) solid var(--fg); } .d-shelf > .d-ones { margin: 16px; }
@@ -757,7 +757,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-posts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0; padding: 0; list-style: none; } .d-post { display: inline-flex; align-items: center; gap: 8px; min-width: var(--hit); min-height: var(--hit); padding: 0 12px; color: var(--fg); background: none; border: 0; font: 400 var(--t-text)/1.2 var(--sans); }
 .d-mote { box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px; background: var(--fg); color: var(--bg); font: 400 var(--t-mono)/20px var(--mono); }
 .d-mote[data-quiet] { background: none; color: inherit; border: var(--hair) solid currentColor; line-height: 18px; }
-.d-sight > svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; } .d-sight { margin-inline-end: 12px; } .d-sight > .d-mote { margin-bottom: -5px; margin-inline-start: 4px; }
+.d-sight > svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; } .d-sight { margin-inline-end: 16px; } .d-sight > .d-mote { margin-bottom: -4px; margin-inline-start: 8px; }
 .d-sight > .d-point, .d-point { min-width: 10px; width: 10px; height: 10px; padding: 0; border-radius: 50%; background: var(--red); margin: 0; }
 .d-post:active { background: var(--fg); color: var(--bg); } .d-post:active .d-mote:not([data-quiet], .d-point) { background: var(--bg); color: var(--fg); } .d-post:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 @media (hover: hover) { .d-post:hover:not(:active) { background: var(--soft); } } @media (forced-colors: active) { .d-mote { forced-color-adjust: none; background: CanvasText; color: Canvas; } .d-mote[data-quiet] { background: none; color: CanvasText; } }
@@ -819,7 +819,7 @@ a.d-sum-up:active { background: var(--fg); color: var(--bg); } a.d-sum-up:active
 :host([data-size="dense"]) .d-doubt { padding: 10px 12px 0; } :host([data-size="dense"]) .d-loss { padding: 3px 12px 0; } :host([data-size="dense"]) .d-outcome { min-height: 26px; padding: 3px 12px 5px; line-height: 18px; } :host([data-size="dense"]) .d-sure > .d-ends > .btn { min-height: 34px; padding: 4px 8px; } :host([data-size="dense"]) .d-cells [data-inner] { padding-block: 0 10px; } :host([data-size="dense"]) .d-cells [data-inner]::before { inset-block: -4px 10px; } :host([data-size="dense"]) .d-cells [data-more] [data-again] { margin-inline-start: -8px; margin-bottom: -6px; padding: 0 8px; }
 :host([data-size="dense"]) .d-atop > .d-tool { margin-inline-end: -8px; } :host([data-size="dense"]) .d-cols { width: min(300px, var(--hang-wide, 100vw)); padding-top: 8px; } :host([data-size="dense"]) .d-headed { padding: 0 12px 6px; } :host([data-size="dense"]) .d-lines input::before { left: calc(50% - 8px); top: calc(50% - 8px); width: 16px; height: 16px; } :host([data-size="dense"]) .d-lines input:checked::after { left: calc(50% - 6px); top: calc(50% - 6px); width: 12px; height: 12px; } :host([data-size="dense"]) .d-lines button::before { transform: scale(.85); } :host([data-size="dense"]) .d-where { min-height: 28px; padding: 5px 12px; } :host([data-size="dense"]) .d-types > .d-became { padding-top: 5px; }
 :host([data-size="dense"]) .d-each { min-height: 44px; padding: 4px 12px; } :host([data-size="dense"]) .d-shelf > .d-ones { margin: 12px; }
-:host([data-size="dense"]) .d-shelf > .d-order { padding: 12px; } :host([data-size="dense"]) .d-rank { min-height: 34px; padding-inline-end: 8px; } :host([data-size="dense"]) .d-task { padding-block: 5px; } :host([data-size="dense"]) .d-grip { padding-inline-start: 8px; } :host([data-size="dense"]) .d-nudge.d-sinks { margin-inline-end: -8px; } :host([data-size="dense"]) .d-rank > .d-grip:focus-visible { outline-offset: -2px; } :host([data-size="dense"]) .d-rank > .d-nudge:focus-visible { outline-offset: -2px; }
+:host([data-size="dense"]) .d-shelf > .d-order { padding: 12px; } :host([data-size="dense"]) .d-rank { min-height: 34px; padding-inline-end: 8px; } :host([data-size="dense"]) .d-task { padding-block: 5px; padding-inline-start: 4px; } :host([data-size="dense"]) .d-grip { padding-inline-start: 8px; } :host([data-size="dense"]) .d-nudge.d-sinks { margin-inline-end: -8px; } :host([data-size="dense"]) .d-rank > .d-grip:focus-visible { outline-offset: -2px; } :host([data-size="dense"]) .d-rank > .d-nudge:focus-visible { outline-offset: -2px; } :host([data-size="dense"]) .d-rank[data-held] > .d-grip:focus-visible { outline-offset: -4px; }
 :host([data-size="dense"]) .d-post { padding: 0 8px; gap: 6px; } :host([data-size="dense"]) .d-mote { min-width: 18px; height: 18px; line-height: 18px; } :host([data-size="dense"]) .d-mote[data-quiet] { line-height: 16px; } :host([data-size="dense"]) .d-mote.d-point { min-width: 8px; width: 8px; height: 8px; } :host([data-size="dense"]) .d-sight > svg { width: 20px; height: 20px; }
 :host([data-size="dense"]) .d-sum-up > :first-child { padding-top: 5px; } :host([data-size="dense"]) .d-sum-up > .d-moved, :host([data-size="dense"]) .d-sum-up > .d-digits.d-digits:last-child { padding-bottom: 9px; } :host([data-size="dense"]) .d-digits { min-height: 34px; padding: 1px 0 2px; font-size: 28px; } :host([data-size="dense"]) .d-digits[data-none], :host([data-size="dense"]) .d-sum-up[data-is="work"] > .d-digits { padding: 9px 0 5px; font-size: var(--t-text); }
 :host([data-size="dense"]) .d-date { padding: 12px 0 6px; } :host([data-size="dense"]) .d-earlier { margin-top: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) { --after: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) > [data-el="what"]::after { top: calc(.7em + 10px); bottom: calc(10px - .7em - var(--after)); }
@@ -1353,6 +1353,7 @@ function open() {
 /** It is put down where it is (keep), or goes back to its place. */
 function end(keep) {
   if (!hand) return;
+  if (!hand.row.isConnected || !hand.el.contains(hand.row)) return open(); // the app drew it again: the new one is in nobody's hand
   const held = hand, { el, row, root, from } = held, at = rowsOf(el).indexOf(row), handle = named(row, 'handle');
   // the two buttons go, and what had the focus in the row stays in it
   if (row.contains(root.activeElement) && root.activeElement !== handle) handle.focus({ preventScroll: true });
@@ -1360,13 +1361,20 @@ function end(keep) {
   const back = () => { if (!row.isConnected || !el.contains(row)) return; if (hand?.el === el) end(false); home(held); say(el, 'back', row); };
   if (!keep || at === from) return back();
   const detail = { value: valueOf(row), from, to: at, order: rowsOf(el).map(valueOf), item: row };
-  if (isControlled(el)) { // the app finds the order that it knows, and draws the new one, now or a moment later
+  const { id } = el, now = () => el.isConnected ? el : id && root.getElementById(id); // the app can draw all of the part again
+  if (isControlled(el)) { // the app finds the order that it knows, and draws the new one in its answer, or by the end of its write
     home(held);
-    const { id } = el;
     send(el, detail);
-    return void setTimeout(() => { last ??= { el, id, value: detail.value, at }; refocus(el, root); const now = rowsOf(el).findIndex(one => valueOf(one) === detail.value); if (now >= 0) say(el, now === at ? 'put' : 'back', row, from, now); });
+    const look = () => setTimeout(() => {
+      const here = now(), place = here ? rowsOf(here).findIndex(one => valueOf(one) === detail.value) : -1;
+      if (place < 0) return;
+      last ??= { el: here, id, value: detail.value, at };
+      refocus(here, root);
+      say(here, place === at ? 'put' : 'back', rowsOf(here)[place], from, place);
+    });
+    return void Promise.resolve(detail.until).then(look, look);
   }
-  const { id } = el, go = send(el, detail), here = el.isConnected ? el : id && root.getElementById(id);
+  const go = send(el, detail), here = now();
   if (!go) return back();
   if (here) say(here, 'put', row, from, at); // the app can have drawn all of it again in its answer
   if (detail.until) Promise.resolve(detail.until).then(kept => { if (kept === false) back(); }, back);
@@ -1456,6 +1464,7 @@ define(PART, {
       const { handle } = drag, row = rowOf(handle), el = handle.closest(`[data-part="${PART}"]`);
       drag.y = e.clientY;
       if (!drag.on) {
+        if (!e.buttons) { drag = null; return; } // it was let go where nobody here could hear it
         if (Math.abs(drag.y - drag.from) <= STILL) return;
         if (!el || !row) { drag = null; return; }
         const now = drag;

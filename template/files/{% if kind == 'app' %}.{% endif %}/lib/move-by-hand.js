@@ -64,6 +64,7 @@ function open() {
 /** It is put down where it is (keep), or goes back to its place. */
 function end(keep) {
   if (!hand) return;
+  if (!hand.row.isConnected || !hand.el.contains(hand.row)) return open(); // the app drew it again: the new one is in nobody's hand
   const held = hand, { el, row, root, from } = held, at = rowsOf(el).indexOf(row), handle = named(row, 'handle');
   // the two buttons go, and what had the focus in the row stays in it
   if (row.contains(root.activeElement) && root.activeElement !== handle) handle.focus({ preventScroll: true });
@@ -71,13 +72,20 @@ function end(keep) {
   const back = () => { if (!row.isConnected || !el.contains(row)) return; if (hand?.el === el) end(false); home(held); say(el, 'back', row); };
   if (!keep || at === from) return back();
   const detail = { value: valueOf(row), from, to: at, order: rowsOf(el).map(valueOf), item: row };
-  if (isControlled(el)) { // the app finds the order that it knows, and draws the new one, now or a moment later
+  const { id } = el, now = () => el.isConnected ? el : id && root.getElementById(id); // the app can draw all of the part again
+  if (isControlled(el)) { // the app finds the order that it knows, and draws the new one in its answer, or by the end of its write
     home(held);
-    const { id } = el;
     send(el, detail);
-    return void setTimeout(() => { last ??= { el, id, value: detail.value, at }; refocus(el, root); const now = rowsOf(el).findIndex(one => valueOf(one) === detail.value); if (now >= 0) say(el, now === at ? 'put' : 'back', row, from, now); });
+    const look = () => setTimeout(() => {
+      const here = now(), place = here ? rowsOf(here).findIndex(one => valueOf(one) === detail.value) : -1;
+      if (place < 0) return;
+      last ??= { el: here, id, value: detail.value, at };
+      refocus(here, root);
+      say(here, place === at ? 'put' : 'back', rowsOf(here)[place], from, place);
+    });
+    return void Promise.resolve(detail.until).then(look, look);
   }
-  const { id } = el, go = send(el, detail), here = el.isConnected ? el : id && root.getElementById(id);
+  const go = send(el, detail), here = now();
   if (!go) return back();
   if (here) say(here, 'put', row, from, at); // the app can have drawn all of it again in its answer
   if (detail.until) Promise.resolve(detail.until).then(kept => { if (kept === false) back(); }, back);
@@ -167,6 +175,7 @@ define(PART, {
       const { handle } = drag, row = rowOf(handle), el = handle.closest(`[data-part="${PART}"]`);
       drag.y = e.clientY;
       if (!drag.on) {
+        if (!e.buttons) { drag = null; return; } // it was let go where nobody here could hear it
         if (Math.abs(drag.y - drag.from) <= STILL) return;
         if (!el || !row) { drag = null; return; }
         const now = drag;
