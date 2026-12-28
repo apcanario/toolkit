@@ -531,6 +531,7 @@ The arrows over the tags are those that the AR-17 table names of Atlassian. The 
 - **The markup has the tag of each answer, and the library shows and hides them,** for it makes no node. So the tags have the order of the list and not that of the picking, and Backspace takes the last one that one sees.
 - **All tags are one stop of the Tab key.** Lost: one stop for each, which is ten presses to pass a field. The hint in the field says how one gets there.
 - **Backspace that is held stops at the empty input.** A person who empties a word does not lose tags.
+- **Delete in the empty input does nothing.** In a `multiselect` it takes all away; here, one stop further, it takes one tag, and one key with two meanings would empty the field.
 - **A press on a cross moves no focus,** so a phone brings no keyboard, and an open list stays open.
 - **The number is heard and not seen:** the tags say it to the eye.
 
@@ -545,7 +546,7 @@ The arrows over the tags are those that the AR-17 table names of Atlassian. The 
 ```
 cd ui && npx playwright test lib-choice-form lib-tag-field      # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-16.mjs                             # 39 planted faults of the library, each is found
+node docs/plans/ar-18/faults-16.mjs                             # 44 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
