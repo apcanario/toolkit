@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AR-18.22: a small question, and rows that open (no version)
+AR-18.22 · 2026-12-28 · 06:38 to @END@
+- **`small-question`:** a small box that asks "Delete invoice 1042?" beside the button that was pressed. One box serves all things of a list. The focus is on the button that changes nothing, and a held key answers nothing. Work that takes time is said in the box, and so is a bad end. When the thing is gone the focus goes to the next one.
+- **`open-rows`:** a row of `work-table` shows more below it. An arrow before the name opens it, one button opens all, and what is below can come late or be loaded again. All arrows are one stop of the keyboard.
+- **`table`:** a sort takes what is below a row along. **`work-table`:** a wait, a menu or a button that stands below a row is no longer taken for that of the table. **`pick-rows`:** from the arrow the Tab key goes to the tick of the same row. An app with no such rows sees no change.
+- **With no script** all rows are open.
+- **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.21: tree, and two panes (no version)
 AR-18.21 · 2026-12-28 · 05:19 to 06:18 UTC · 59 min
 - **`tree`:** a list with levels. A person opens a branch and chooses one thing. All of it is one stop of the keyboard: the arrows go up, down, into a branch and out of it, Home and End to the ends, and the first letters of a name lead to it. The arrows choose nothing. An app can bring what is in a branch when it opens.

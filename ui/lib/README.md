@@ -63,6 +63,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | page-head | the name of a page as its h1, its `state`, one line under it and its actions; where they have no room, all but the first go behind one button (`page-head.css`: its layout) | `popover` on the fold, `data-away` on its button |
 | form-steps | round a `form`: its groups one after the other, with a line that says which steps are done; each step is checked when one goes on, and the app hears one submit (`form-steps.css`: its layout) | `aria-current="step"`, `data-is` on the steps, `hidden` on the pages |
 | tree | a list in a list: branches that open, one thing chosen; one stop of the Tab key, the arrows, Home, End and the first letters (`tree.css`: its layout) | `aria-expanded`, `aria-selected`, `data-holds` on a closed branch that holds the chosen one |
+| small-question | a small box beside the button that was pressed: "Delete invoice 1042?"; one box for all things of a kind, the focus on the button that changes nothing, a write that takes time (`hang.css`: its layout) | `:popover-open`, `aria-expanded` on its buttons, `data-is` |
+| open-rows | round `work-table`: an arrow before the name opens what is below the row; one stop for all arrows, one button for all rows (`open-rows.css`: its layout) | `aria-expanded` on the arrows, `hidden` on what is below |
 | two-panes | two panes and a bar between them that goes by finger, mouse and key, and closes the first one; with no room they stand under each other (`two-panes.css`: its layout) | `aria-valuenow` on the bar, `--at`, `data-folded`, `data-under` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |

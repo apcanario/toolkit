@@ -80,9 +80,9 @@ define(PART, {
   sync: draw,
   on: {
     focusin(e) {
-      const el = partOf(e, PART), own = e.target.closest?.(`tbody ${TICK}`), tick = own ?? e.target.closest?.('[data-act]')?.parentElement.querySelector(`tbody ${TICK}`), w = el && worldOf(el);
+      const el = partOf(e, PART), own = e.target.closest?.(`tbody ${TICK}`), tick = own ?? e.target.closest?.('[data-act], [data-tick]')?.parentElement.querySelector(`tbody ${TICK}`), w = el && worldOf(el);
       holder = el && own ? el : null;
-      // from the button of a row Shift and Tab go to the tick of the same row
+      // from the button of a row Shift and Tab go to the tick of the same row, and from the arrow of open-rows Tab does
       if (!el || !tick || tick.disabled || tick === w.stop || isControlled(el)) return;
       if (w.stop) set(w.stop, 'tabindex', -1);
       set(tick, 'tabindex', 0);

@@ -84,7 +84,7 @@
     "one column with buttons, and one button in a row",
     "no person has tested it with a screen reader"
   ],
-  "related": ["right-click", 
+  "related": ["open-rows", "right-click", 
     "table",
     "pick-rows",
     "nothing-here",

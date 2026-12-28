@@ -342,6 +342,16 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['an action in the box that is too low', ['page-head'], [['desk.css', null, '.d-spare[popover] > .d-deed.d-deed { min-height: 20px; line-height: 1; padding-block: 0; }']], ['hit size / page-head / open', 'state / page-head / dense, open']],
   ['a step that is off and looks as one that is open', ['form-steps'], [['desk.css', null, '.d-tread.d-tread.d-tread:disabled { color: var(--fg); }']], ['state / form-steps / off']],
   ['steps that show no focus', ['form-steps'], [['desk.css', null, '.d-tread.d-tread:focus-visible { outline: none; }']], ['focus / form-steps / dense, all fits, focus', 'focus / form-steps / dense, open, focus', 'focus / form-steps / focus']],
+  ['a small question, and rows that open', ['small-question', 'open-rows'], [], []],
+  ['the act looks as the way back', ['small-question'], [['desk.css', null, '.d-sure.d-sure > .d-ends > .d-heavy.d-heavy { border-width: 0; border-inline-start: var(--hair) solid var(--line); } .d-sure.d-sure > .d-ends > .btn { border-inline-start: var(--hair) solid var(--line); }']], ['state / small-question / open']],
+  ['a line that moves the buttons when it comes', ['small-question'], [['desk.css', null, '.d-outcome.d-outcome { min-height: 0; padding: 0 16px; }']], ['fit / small-question / on its way']],
+  ['nobody sees that it was not done', ['small-question'], [['desk.css', null, '.d-outcome.d-outcome > .d-bad { display: none; }']], ['state / small-question / failed']],
+  ['buttons of a question that are too low', ['small-question'], [['desk.css', null, '.d-sure.d-sure.d-sure > .d-ends > .btn { min-height: 34px; height: 34px; }']], ['hit size / small-question / failed', 'hit size / small-question / on its way', 'hit size / small-question / open', 'state / small-question / dense, open']],
+  ['an arrow of a row that is the same, open and closed', ['open-rows'], [['desk.css', null, '.d-cells.d-cells[data-el] [data-tick] > button::before { rotate: none !important; }']], ['state / open-rows / open']],
+  ['an arrow of a row that shows no focus', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells [data-tick] > button:focus-visible { outline: none; }']], ['focus / open-rows / focus']],
+  ['an arrow of a row that is too small', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells[data-el] [data-tick] > button { width: 30px; height: 30px; }']], ['hit size / open-rows']],
+  ['an arrow that is off looks as before', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells[data-el] [data-tick] > button:disabled { color: inherit; }']], ['state / open-rows / disabled']],
+  ['nobody sees the wait below a row', ['open-rows'], [['desk.css', null, '.d-cells.d-cells [data-more] [data-el="waiting"] { display: none; }']], ['state / open-rows / failed', 'state / open-rows / on its way']],
   ['a tree, and two panes', ['tree', 'two-panes'], [], []],
   ['a line of a tree that shows no focus', ['tree'], [['desk.css', null, '.d-entry.d-entry:focus-visible { outline: none; }']], ['focus / tree / chosen, focus', 'focus / tree / dense, focus', 'focus / tree / focus']],
   ['the chosen one looks as all others', ['tree'], [['desk.css', null, '.d-entry.d-entry.d-entry[aria-selected="true"] { background: none; } .d-entry.d-entry.d-entry::after { content: none; }']], ['state / tree / chosen', 'state / tree / holds the chosen']],
@@ -472,14 +482,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 79 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 81 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 79]);
+  expect([said.faults, said.parts.length]).toEqual([[], 81]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

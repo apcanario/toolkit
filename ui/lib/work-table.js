@@ -1,7 +1,7 @@
 // Work table: a frame round the part `table`, for many rows that a person works with. On its way, there, nothing here, failed; two columns that stay; long words cut and whole; one menu for all rows.
 // The table is that of table.js: its names, its order, its layout. The words of the wait are those of waiting.js, and the menu that of menu.js. The library makes no node: 500 rows have 500 buttons and one menu.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/table/ and grid/. It is a table and no grid: the rule and why: parts/work-table.json.
-import { define, give, idOf, isControlled, isOff, isSeen, named, partOf, send, set } from './core.js';
+import { all, define, give, idOf, isControlled, isOff, isSeen, partOf, send, set } from './core.js';
 import { hang, hide, isOpen, show as hold } from './hang.js';
 import { openMenu } from './menu.js';
 import { hideIt, isOf } from './said.js';
@@ -9,7 +9,9 @@ import './table.js';
 import './waiting.js';
 
 const PART = 'work-table', ACT = 'tbody [data-act] button', PAGE = 10, MOST = .6; // PAGE: rows for one PageDown. MOST: the part of the box that columns which stay may take
-const menuOf = el => el.querySelector('[data-part="menu"]');
+/** What is of the table and not of a row: a row that is open (open-rows) can hold a wait, a menu or a button of its own. */
+const beside = (el, selector) => all(el, selector).find(one => !one.closest('tbody')) ?? null, named = (el, name) => beside(el, `[data-el="${name}"]`);
+const menuOf = el => beside(el, '[data-part="menu"]');
 const valueOf = one => one.getAttribute('value') ?? one.dataset.value ?? one.textContent.trim();
 const put = (one, name, on) => { if (one.hasAttribute(name) !== on) one.toggleAttribute(name, on); };
 const rowsOf = el => [...named(el, 'grid')?.tBodies ?? []].flatMap(body => [...body.rows]).filter(row => !row.hidden);
@@ -42,7 +44,7 @@ function follow(el, acts, root) {
 }
 /** What shows for the state of now, and the focus of what went. */
 function show(el, root) {
-  const box = named(el, 'table'), none = named(el, 'none'), again = named(el, 'again'), wait = el.querySelector('[data-part="waiting"]'), whole = named(el, 'whole'), is = isOf(el), bare = !rowsOf(el).length, empty = bare && !['work', 'failed'].includes(is), at = root.activeElement, mine = holder === el, held = at && el.contains(at);
+  const box = named(el, 'table'), none = named(el, 'none'), again = named(el, 'again'), wait = beside(el, '[data-part="waiting"]'), whole = named(el, 'whole'), is = isOf(el), bare = !rowsOf(el).length, empty = bare && !['work', 'failed'].includes(is), at = root.activeElement, mine = holder === el, held = at && el.contains(at);
   put(el, 'data-bare', bare);
   // the table with its heads goes too: nobody goes through the names of 20 columns to hear that there is nothing in them
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== 'failed'); hideIt(whole, bare);
@@ -66,7 +68,7 @@ function measure(el) {
   if (!heads.length || !box.clientWidth) return;
   const wide = one => one?.getBoundingClientRect().width ?? 0, tick = heads[0].hasAttribute('data-tick') ? wide(heads.shift()) : 0, first = tick + wide(heads[0]), second = el.dataset.fixed === '2' ? wide(heads[1]) : 0, end = wide(heads.find(th => th.hasAttribute('data-act'))), high = grid.tHead.offsetHeight, two = second > 0 && first + second + end <= box.clientWidth * MOST;
   put(el, 'data-two', two);
-  tell('--held-tick', tick); tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high);
+  tell('--held-tick', tick); tell('--held-first', first); tell('--held-start', first + (two ? second : 0)); tell('--held-end', end); tell('--held-top', high); tell('--held-wide', box.clientWidth);
 }
 function watch(el) {
   // in the next frame: a new size inside this answer would be a second one, and the browser says so as an error
@@ -98,7 +100,7 @@ define(PART, {
     focusout(e, root) { if (!e.relatedTarget && partOf(e, PART) === holder) setTimeout(() => { if (nowhere(root)) holder = null; }); },
     pointerdown(e) { const el = partOf(e, PART), menu = el && menuOf(el), act = e.target.closest?.(ACT); if (el) worldOf(el).shut = act && menu && isOpen(menu) && worldOf(el).of === act ? act : null; },
     click(e, root) {
-      const el = partOf(e, PART), act = e.target.closest?.(ACT), whole = e.target.closest?.('[data-el="whole"]');
+      const el = partOf(e, PART), act = e.target.closest?.(ACT), whole = !e.target.closest?.('tbody') && e.target.closest?.('[data-el="whole"]');
       if (!el || e.defaultPrevented) return;
       if (whole && !isOff(whole)) { const on = whole.getAttribute('aria-pressed') !== 'true'; if (send(el, { whole: on })) set(whole, 'aria-pressed', on); }
       const menu = act && menuOf(el), w = worldOf(el), closed = w.shut === act && e.detail > 0;
