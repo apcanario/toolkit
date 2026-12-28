@@ -194,7 +194,7 @@ Contrast of the pairs that the look names:
 ## Typography
 
 - `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.3`, `w-text t-text/1.4`, `400 t-text/1.2`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.6`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.4`.
 
 Weights:
 
@@ -275,6 +275,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
 - **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
+- **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
@@ -308,6 +309,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
+- **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **progress**: How far a longer job is, and what became of it.
