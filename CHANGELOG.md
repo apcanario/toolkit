@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.34: table in levels, and filter rules (no version)
-AR-18.34 · 2026-12-28 · 21:12 to TIME
+AR-18.34 · 2026-12-28 · 21:12 to 21:48 UTC · 36 min
 - **`table-in-levels`:** rows that hold other rows, with the same columns for all, so a sum opens to what it is made of. All of it goes by key: the arrows go from row to row, open and close, and go into the cells and back. Rows can come when a row is opened: it says that they are on their way, or that they did not come, and then a press asks again.
 - **`filter-rules`:** a filter from rules. In a group all of them must be true ("and"), and one group is enough ("or"). The whole filter stands on top as one sentence, and a screen reader hears it after each change. The app gets the rules as data and can put saved ones back.
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: a field is a line at its foot, and the first level is one size larger. The 11 others and the starter say "not drawn yet".
