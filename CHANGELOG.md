@@ -1,6 +1,5 @@
 # Changelog
 
-<<<<<<< HEAD
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
 AR-18.25 · 2026-12-28 · 07:19 to 07:56 UTC · 37 min
 - **`large-number`:** one number that matters, large, with its name and how it changed against what. The app says if the way it goes is bad, for more late invoices are up and not good. A number that is on its way, or that is not there, says so in words. One that leads to its list is a link, all of it.
@@ -19,7 +18,7 @@ AR-18.22 · 2026-12-28 · 06:38 to 07:42 UTC · 64 min
 - **With no script** all rows are open.
 - **The front check** knows both parts, also while something is on its way and after a bad end. No limit changed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/ask-open.html`. No version, no tag.
-=======
+
 ## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
 AM-3 · 2026-12-28 · 01:45 to 07:24 UTC · 2 h 36 min, and 3 h 3 min parked
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
@@ -27,7 +26,6 @@ AM-3 · 2026-12-28 · 01:45 to 07:24 UTC · 2 h 36 min, and 3 h 3 min parked
 - **The parts that are planned** stand in the list too, 15 of them from AR-17, with no page. One leaves the list when its contract comes.
 - **105 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
 - **The weight:** a page of a standard part loads 83 kB before a scroll; it was 86. No limit changed. No version, no tag.
->>>>>>> origin/main
 
 ## 2026-12-28 — AR-18.21: tree, and two panes (no version)
 AR-18.21 · 2026-12-28 · 05:19 to 06:49 UTC · 1 h 30 min

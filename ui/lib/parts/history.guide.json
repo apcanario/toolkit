@@ -71,7 +71,7 @@
     "after a press on the button the first event that came has the focus, and it is read"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "the button stands under the events, so the newest first: with the oldest first the new ones of today would come under it",
     "a press with the mouse in Safari gives a button no focus, and then no event takes it",
     "all of it stays in the page: after some hundred events take a table with pages",
@@ -87,7 +87,7 @@
     "grouped-list"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "ec672f65",
     "reviewed": null
   }

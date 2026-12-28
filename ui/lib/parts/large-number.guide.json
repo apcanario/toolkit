@@ -72,7 +72,7 @@
     "a number that changes says nothing aloud by itself: the line of the app does"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "the words where there is no number have two or three lines: longer ones push the trends of that line down",
     "a number that is longer than its place breaks: give the group its wide form, or write \"1.2 million\"",
     "three to six in one band: with more of them none is important",
@@ -87,7 +87,7 @@
     "state"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "ec672f65",
     "reviewed": null
   }

@@ -1,6 +1,5 @@
 # Next
 
-<<<<<<< HEAD
 **Large number, and history (2026-12-28, step AR-18.25):** the parts `large-number` and `history`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.25. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-25.jpg` and `desktop-25.jpg`, and the merge.
 - Backlog: a small drawing of the way a number went. It belongs to the charts.
@@ -17,7 +16,7 @@
 - Backlog: a bad end when a person has closed the question meanwhile. The app must say it, as with a `toast`.
 - Backlog, a find: seven planted faults of older steps find no text to change any more, for the code went on since: two of `faults-13.mjs`, two of `faults-4.mjs`, three of `faults.mjs`. A check that each planted fault still finds its text takes a second and would tell it.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
-=======
+
 **The page of a part, and how far each part is (2026-12-28, step AM-3):** one order for all pages of the site, the looks last; one state for each part. What was decided and why: `docs/plans/am-3/README.md`. No version.
 - **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
 - **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
@@ -31,7 +30,6 @@
 - Open: the search and "Which part?" do not find a part that is only planned.
 - Open: the files of a look load with the page, though the looks stand last now. To let them wait, the board (`ui/gallery/board.js`) must not ask for its typeface at the start: `content-visibility` alone was tried and saved nothing.
 - Not seen: a jump to "Looks" in Safari, while the examples over it still get their height. In Chromium a test holds it.
->>>>>>> origin/main
 
 **Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-21.jpg` and `desktop-21.jpg`, and the merge.
