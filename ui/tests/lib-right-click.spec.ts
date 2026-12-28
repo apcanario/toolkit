@@ -18,7 +18,7 @@ const own = (page: Page) => page.evaluate(() => (window as any).own.splice(0));
 async function finger(page: Page, x: number, y: number) {
   const cdp = await page.context().newCDPSession(page), send = (type: string, points: object[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points } as any);
   await send('touchStart', [{ x, y }]);
-  return { move: (x: number, y: number) => send('touchMove', [{ x, y }]), up: () => send('touchEnd', []) };
+  return { move: (x: number, y: number) => send('touchMove', [{ x, y }]), two: (a: number, b: number) => send('touchStart', [{ x, y, id: 0 }, { x: a, y: b, id: 1 }]), up: () => send('touchEnd', []) };
 }
 /** The menu begins at the point: under it, and to its right. */
 const atPoint = async (page: Page, x: number, y: number) => { await expect(menu(page)).toBeVisible(); await drawn(page); const b = (await menu(page).boundingBox())!; expect(Math.abs(b.x - x), 'beside the point').toBeLessThanOrEqual(1); expect(b.y - y, 'under the point').toBeGreaterThanOrEqual(0); expect(b.y - y).toBeLessThan(8); };
@@ -99,6 +99,25 @@ test('in the corner of the window all of the menu is in view, and from right to 
   let b = (await menu(page).boundingBox())!; expect([b.x >= 0, b.y >= 0, b.x + b.width <= 900, b.y + b.height <= 600]).toEqual([true, true, true, true]);
   await open(page, bare('right-click'), { css: CSS, dir: 'rtl' }); await page.mouse.click(700, 30, { button: 'right' }); await expect(menu(page)).toBeVisible(); await drawn(page); b = (await menu(page).boundingBox())!; expect(Math.abs(b.x + b.width - 700)).toBeLessThanOrEqual(1);
 });
+for (const way of ['the button', 'the key', 'the mouse', 'the key on a checkbox']) test(`the app draws the lines again while the menu is open, from ${way}: it stays with its thing, or closes when that is gone`, async ({ page }) => {
+  const ROWS = `list => { const ul = one('[data-el="things"]'), html = ul.innerHTML0 ??= ul.innerHTML; const t = document.createElement('ul'); t.innerHTML = html; for (const li of [...t.children]) if (!list.includes(li.querySelector('[data-el="opener"]').value)) li.remove(); ul.replaceChildren(...t.children); }`;
+  await open(page, bare('right-click').replace('<span data-el="name">Rent', '<input type="checkbox" aria-label="Pick the rent"><span data-el="name">Rent'), { css: CSS }); await page.evaluate(`window.html = one('[data-el="things"]').innerHTML; window.rows = ${ROWS.replace('ul.innerHTML0 ??= ul.innerHTML', 'window.html')}`);
+  const rows = async (...list: string[]) => { await page.evaluate(list => (window as any).rows(list), list); await drawn(page); }, says = () => page.locator('[data-el="opener"]').evaluateAll(all => all.filter(e => e.ariaExpanded === 'true').map(e => (e as HTMLButtonElement).value));
+  const opens = async () => { if (way === 'the button') await act(page, 'Rent for March').click(); else if (way === 'the mouse') await name(page, 'Rent for March').click({ button: 'right' }); else { await (way === 'the key' ? act(page, 'Rent for March') : page.getByLabel('Pick the rent')).focus(); await page.keyboard.press('Shift+F10'); } await expect(menu(page)).toBeVisible(); await drawn(page); };
+  await opens(); expect(await says()).toEqual(['rent']);
+  await page.evaluate(() => { const first = (window as any).one('[data-el="thing"]'), more = first.cloneNode(true); more.querySelector('button').value = 'new'; first.parentElement.append(more); }); await drawn(page); expect(await says(), 'a line that comes says nothing').toEqual(['rent']);
+  await rows('letter', 'plan', 'rent'); await expect(menu(page)).toBeVisible(); expect(await says(), 'one says that it is open').toEqual(['rent']);
+  await told(page); await page.getByRole('menuitem', { name: 'Put in the bin' }).click(); expect((await told(page)).filter(e => e.of === 'right-click').map(e => [e.thing, e.value]), 'the thing that it was opened for').toEqual([['rent', 'bin']]);
+  await opens(); await rows('letter'); await expect(menu(page), 'its thing is gone').toBeHidden(); expect(await says()).toEqual([]);
+});
+test('a menu that hangs at the end of its button begins at the mouse all the same', async ({ page }) => {
+  await open(page, bare('right-click').replace('data-part="menu"', 'data-part="menu" data-from="end"'), { css: CSS }); await page.mouse.click(300, 40, { button: 'right' }); await atPoint(page, 300, 40);
+});
+test('a thing with two menus: the app hears the button that was used', async ({ page }) => {
+  await open(page, bare('right-click').replace('</li>', '<button type="button" id="tag" value="letter" popovertarget="tags">Tag</button></li>') + '<div data-part="menu" id="tags" popover><button type="button" data-el="item">Red</button></div>', { css: CSS, app: 'window.acts = []; root.addEventListener("partchange", e => { if (e.detail.thing && e.detail.value) acts.push([e.detail.act.ariaLabel ?? e.detail.act.id, e.detail.value]); });' });
+  await page.locator('#tag').click(); await page.getByRole('menuitem', { name: 'Red' }).click(); await name(page, 'Letter to the bank').click({ button: 'right' }); await page.getByRole('menuitem', { name: 'Open' }).click();
+  expect(await page.evaluate(() => (window as any).acts)).toEqual([['tag', 'Red'], ['Actions for Letter to the bank', 'open']]);
+});
 test.describe('with a finger', () => {
   test.use({ hasTouch: true, isMobile: true });
   test.skip(({ browserName }) => browserName !== 'chromium', 'the finger of this test is that of Chromium');
@@ -112,6 +131,7 @@ test.describe('with a finger', () => {
     // here nothing scrolls, so the browser does not end the press itself
     await page.addStyleTag({ content: '* { touch-action: none }' });
     hand = await finger(page, x, y); await hand.move(x, y + 30); await drawnAfter(page, 700); await expect(menu(page), 'a finger that moves scrolls').toBeHidden(); await hand.up();
+    hand = await finger(page, x, y); await hand.two(x + 60, y + 60); await drawnAfter(page, 700); await expect(menu(page), 'two fingers are no hold').toBeHidden(); await hand.up();
   });
 });
 test('in a work table: the menu of the row at the mouse and by key, and the table says which row', async ({ page }) => {

@@ -20,7 +20,7 @@
     "a listener for partchange on the menu: detail.value says which item. The same event with no value says that it opens or closes",
     "aria-checked on each item that has a tick, and aria-disabled on one that is off",
     "for a menu in a dialog: its place in that dialog",
-    "one menu for many buttons is fine: it takes the name of the button that opens it, and `right-click` says which one it was"
+    "one menu for many buttons is fine, each with a value of its own: it takes the name of the button that opens it, and `right-click` says which one it was"
   ],
   "words": [
     "a verb, or a verb and a noun, in one to three words: \"Make a copy\"",

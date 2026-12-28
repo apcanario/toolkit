@@ -39,6 +39,11 @@ test('a password that is seen is not corrected, and is sent and reset as a passw
   await show(page).click(); await page.locator('#send').click(); expect(await page.evaluate(() => (window as any).types)).toEqual(['password']); await expect(show(page)).toHaveAttribute('aria-pressed', 'false');
   await show(page).click(); await page.locator('#reset').click(); await expect(secret).toHaveAttribute('type', 'password'); await expect(show(page)).toHaveAttribute('aria-pressed', 'false');
 });
+test('a form that is wrong is stopped and nothing is sent: the password stays as it is', async ({ page }) => {
+  await open(page, `<form data-part="form" id="f"><div data-el="errors" hidden><h2 data-el="heading">Repair</h2><ul data-el="list"></ul></div>${bare('field-extras')}<button id="send">Send</button></form>`, { app: 'root.addEventListener("submit", e => e.preventDefault());' });
+  await show(page).click(); await input(page, 'cost').fill('x'); await page.locator('#send').click(); await expect(input(page, 'secret')).toHaveAttribute('type', 'text');
+  await input(page, 'cost').fill('12'); await page.locator('#send').click(); await expect(input(page, 'secret')).toHaveAttribute('type', 'password');
+});
 test('the app says no; it writes the state itself; with data-controlled the library writes nothing', async ({ page }) => {
   await open(page, bare('field-extras')); const secret = input(page, 'secret'), part = page.locator('[data-part="field-extras"]').last();
   await page.evaluate(() => { (window as any).no = (d: any) => 'shown' in d; }); await show(page).click(); await expect(secret).toHaveAttribute('type', 'password'); await expect(show(page)).toHaveAttribute('aria-pressed', 'false'); await page.evaluate(() => { (window as any).no = null; });

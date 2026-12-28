@@ -39,10 +39,13 @@ function openAt({ opener }, root, at) {
 }
 /** At the mouse or the finger. The point goes along with its thing when the page scrolls. */
 function openHere(what, root, x, y) {
-  const { thing } = what, from = thing.getBoundingClientRect();
-  let last = from;
-  const point = { of: thing, getBoundingClientRect() { if (thing.isConnected) last = thing.getBoundingClientRect(); return new DOMRect(last.x + x - from.x, last.y + y - from.y, 0, 0); } };
-  const press = down && !down.up ? down : null, menu = openAt(what, root, point);
+  let { thing } = what, last = thing.getBoundingClientRect();
+  const from = last;
+  // the app drew the thing again: it is the one of the button that hang.js has found
+  const point = { get of() { if (!thing.isConnected) thing = (menu && thingOf(usedBy(menu))) ?? thing; return thing; }, getBoundingClientRect() { if (this.of.isConnected) last = thing.getBoundingClientRect(); return new DOMRect(last.x + x - from.x, last.y + y - from.y, 0, 0); } };
+  const press = down && !down.up ? down : null;
+  let menu = null;
+  menu = openAt(what, root, point);
   if (!press) return;
   clearTimeout(press.timer);
   press.done = true;
@@ -54,8 +57,8 @@ function openHere(what, root, x, y) {
 define(PART, {
   on: {
     pointerdown(e, root) {
+      clearTimeout(down?.timer); // for a second finger too: two are no hold
       if (!e.isPrimary) return;
-      clearTimeout(down?.timer);
       const { target, clientX: x, clientY: y } = e, finger = e.pointerType !== 'mouse', words = marked(target, root); // now: some systems mark a word with the right click itself
       down = { id: e.pointerId, x, y, words, finger };
       if (finger && !words && asked(target, root)) down.timer = setTimeout(() => { const what = target.isConnected && asked(target, root); if (what) openHere(what, root, x, y); }, WAIT);
@@ -87,9 +90,9 @@ define(PART, {
       let menu = e.target.closest?.(MENU);
       if (menu !== e.target) return;
       for (let up = menu; up; up = up.parentElement?.closest(MENU)) menu = up;
-      const { value, on, item, open } = e.detail, by = usedBy(menu), thing = by?.nodeType === 1 && thingOf(by), act = thing && openerOf(thing, thing.getRootNode());
-      if (!act?.hasAttribute('popovertarget') || !item && !(open && menu === e.target)) return;
-      const which = { thing: act.getAttribute('value') ?? thing.dataset.value ?? '', act };
+      const { value, on, item, open } = e.detail, by = usedBy(menu), thing = by?.nodeType === 1 && by.hasAttribute('popovertarget') && thingOf(by);
+      if (!thing || !item && !(open && menu === e.target)) return;
+      const which = { thing: by.getAttribute('value') ?? thing.dataset.value ?? '', act: by };
       if (item) send(partOf({ target: thing }, PART), { ...which, value, on, item });
       else if (!partOf({ target: thing }, PART).dispatchEvent(new CustomEvent('partchange', { bubbles: true, cancelable: true, detail: { ...which, open } }))) e.preventDefault();
     },

@@ -819,7 +819,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-thing:has([aria-expanded="true"]) { background: var(--soft); } @media (hover: hover) { .d-thing:hover { background: var(--soft); } .d-dots:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
 .d-dots:active, .d-dots[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-dots:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
 @media (forced-colors: active) { .d-dots::before { forced-color-adjust: none; background: ButtonText; } }
-.d-asks { display: grid; gap: 10px; }
+.d-asks { display: grid; gap: 12px; }
 .d-with { border-bottom: 1px solid var(--fg); color: var(--fg); } .d-field .d-with > .d-in { border-bottom: 0; box-shadow: none; } .d-field .d-with > .d-in:focus-visible { outline-offset: -2px; } .d-with > .d-in:not(:first-child) { padding-inline-start: 8px; }
 .d-unit { color: var(--mut); font: 400 18px/1 var(--sans); } .d-unit:last-child { padding-inline-start: 8px; }
 .d-with:has(> [aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-with:has(> :disabled) { opacity: .36; } .d-with > .d-in:disabled { opacity: 1; } @media (hover: hover) { .d-with:not(:has(> :disabled, > [aria-invalid="true"])):hover { box-shadow: 0 1px 0 var(--fg); } }

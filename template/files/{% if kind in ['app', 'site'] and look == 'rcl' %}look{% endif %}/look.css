@@ -584,7 +584,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (forced-colors: active) { .d-dots::before { forced-color-adjust: none; background: ButtonText; } }
 
 /* ---- Field with extras: the line of the field runs under all of it, so the unit reads as a part of what one types. The unit is quiet, the value has the full ink. The eye is that of the password: open, with the red point in it, when the words are seen, and struck out when they are not ---- */
-.d-asks { display: grid; gap: 10px; }
+.d-asks { display: grid; gap: 12px; }
 .d-with { border-bottom: 1px solid var(--fg); color: var(--fg); } .d-field .d-with > .d-in { border-bottom: 0; box-shadow: none; } .d-field .d-with > .d-in:focus-visible { outline-offset: -2px; } .d-with > .d-in:not(:first-child) { padding-inline-start: 8px; }
 .d-unit { color: var(--mut); font: 400 18px/1 var(--sans); } .d-unit:last-child { padding-inline-start: 8px; }
 .d-with:has(> [aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-with:has(> :disabled) { opacity: .36; } .d-with > .d-in:disabled { opacity: 1; } @media (hover: hover) { .d-with:not(:has(> :disabled, > [aria-invalid="true"])):hover { box-shadow: 0 1px 0 var(--fg); } }

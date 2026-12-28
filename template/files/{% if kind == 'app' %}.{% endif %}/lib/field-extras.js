@@ -31,7 +31,7 @@ define(PART, {
       if (send(el, { shown: on })) { set(button, 'aria-pressed', on); turn(input, on); }
     },
     // sent as a password: the browser offers to keep it, and does not write it down among the words that one typed before
-    submit(e) { partsIn(e.target).forEach(hide); },
+    submit(e) { if (e.submitter?.formNoValidate || !e.target.matches('[data-part="form"]:invalid')) partsIn(e.target).forEach(hide); }, // the part form stops a wrong one
     reset(e) { partsIn(e.target).forEach(hide); },
   },
 });

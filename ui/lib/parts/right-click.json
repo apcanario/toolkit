@@ -26,8 +26,8 @@
     "Enter, Space": "on the button: opens the menu at the button (native)",
     "Escape": "closes the menu; the focus goes back to where it was"
   },
-  "gestures": "the right button of the mouse, or a finger that holds the thing for half a second and moves less than 10 px",
-  "rule": "the same menu as the button, never a second one. The browser keeps its own menu on a link, in a field, on words that are marked, with Shift, and where the button is missing or off. The menu begins at the point, goes along when the page scrolls, and closes when its thing is out of view",
+  "gestures": { "right button of the mouse": "opens the menu of the thing at the mouse", "a hold of half a second": "the same at the finger, which moves less than 10 px" },
+  "rule": "the same menu as the button, never a second one. The browser keeps its own menu on a link, in a field, on words that are marked, with Shift, and where the button is missing or off. The menu begins at the point, goes along when the page scrolls, and closes when its thing is out of view. When the app draws the things again, the menu stays with the one whose button has the same value, and closes when there is none",
   "sets": [
     "nothing of its own: the menu and its button are those of `menu`, or of `work-table`",
     "it holds back the menu of the browser, and the click at the end of a hold"

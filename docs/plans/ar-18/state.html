@@ -494,7 +494,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-thing:has([aria-expanded="true"]) { background: var(--soft); } @media (hover: hover) { .d-thing:hover { background: var(--soft); } .d-dots:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
 .d-dots:active, .d-dots[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-dots:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
 @media (forced-colors: active) { .d-dots::before { forced-color-adjust: none; background: ButtonText; } }
-.d-asks { display: grid; gap: 10px; }
+.d-asks { display: grid; gap: 12px; }
 .d-with { border-bottom: 1px solid var(--fg); color: var(--fg); } .d-field .d-with > .d-in { border-bottom: 0; box-shadow: none; } .d-field .d-with > .d-in:focus-visible { outline-offset: -2px; } .d-with > .d-in:not(:first-child) { padding-inline-start: 8px; }
 .d-unit { color: var(--mut); font: 400 18px/1 var(--sans); } .d-unit:last-child { padding-inline-start: 8px; }
 .d-with:has(> [aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-with:has(> :disabled) { opacity: .36; } .d-with > .d-in:disabled { opacity: 1; } @media (hover: hover) { .d-with:not(:has(> :disabled, > [aria-invalid="true"])):hover { box-shadow: 0 1px 0 var(--fg); } }
@@ -670,7 +670,8 @@ const { all, isControlled, send, set } = $core;
 
 const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
 const hung = new WeakMap(); // box -> what ends its hold
-const used = new WeakMap(); // box -> the button that opened it
+const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
+const pressed = new WeakMap(); // box -> the one of its buttons that opened it
 const open = []; // the boxes that are open, the last one on top: { box, close }
 
 /** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
@@ -727,16 +728,22 @@ function place(box, at, anew = true) {
   const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
   const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
   put('--hang-high', `${Math.floor(most)}px`);
-  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (at.nodeType === 1 && box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
   restore?.();
   set(box, 'data-hangs', side);
 }
 
 /** The button that opened a box, or what it was opened at. */
-const usedBy = box => used.get(box);
+const usedBy = box => pressed.get(box) ?? used.get(box);
+const press = (box, button) => { used.set(box, button); pressed.set(box, button); };
+/** The button that the app drew in the place of one that is gone: with the same id or the same value. One alone with no value is the one too. */
+function drawn(old, all) {
+  const value = old.getAttribute('value'), same = all.filter(button => value !== null ? button.getAttribute('value') === value : !button.hasAttribute('value'));
+  return (old.id && all.find(button => button.id === old.id)) || (same.length === 1 ? same[0] : null);
+}
 /** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
-const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = used.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = pressed.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
 /** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 function hang(box, at, close = () => hide(box)) {
   hung.get(box)?.();
@@ -749,12 +756,20 @@ function hang(box, at, close = () => hide(box)) {
     // the app took it out of the page, and the browser said nothing
     if (!box.isConnected) { tell(box, home, false); return stop(); }
     if (!isOpen(box)) return stop();
-    // the app drew the button again: the box is of the new one
-    if (isEl && !at.isConnected) { const now = openersOf(box, home)[0]; if (now) { used.set(box, at = now); tell(box, home, true); } }
+    // the app drew the button again: the box is of the new one. When that one is not there, the box is of nothing
+    const old = pressed.get(box);
+    if (old && !old.isConnected) {
+      const now = drawn(old, openersOf(box, home)), held = used.get(box);
+      if (!now) return close();
+      pressed.set(box, now);
+      if (held.nodeType === 1 && !held.isConnected) used.set(box, now);
+      if (isEl && !at.isConnected) at = now;
+      tell(box, home, true);
+    }
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, pressed.get(box)?.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
@@ -783,6 +798,8 @@ function escape(e) {
 /** Open a box at a button, or at what is given. False: the app said no. */
 function show(box, at) {
   if (at) used.set(box, at);
+  // opened anew: at one of its buttons, or at another thing. In an open one only the focus gets another way back
+  if (at && !isOpen(box)) { if (at.nodeType === 1 && openersOf(box, box.getRootNode()).includes(at)) pressed.set(box, at); else pressed.delete(box); }
   // from which button: then the browser knows that a box which a button in another box opens is of that one, and leaves both open
   if (!isOpen(box)) box.showPopover(at?.nodeType === 1 ? { source: at } : {});
   if (!isOpen(box)) return false;
@@ -808,7 +825,7 @@ const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box 
 /** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. */
 const listens = (name, refuses = () => false) => ({
   // the button that a person used: the box hangs on that one
-  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) used.set(box, button); },
+  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
   beforetoggle(e, root) {
     const box = e.target, on = e.newState === 'open';
     if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
