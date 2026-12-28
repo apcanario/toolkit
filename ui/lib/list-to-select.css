@@ -3,5 +3,5 @@
 :where([data-part="list-to-select"] [data-el="item"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; cursor: default; -webkit-user-select: none; user-select: none; }
 :where([data-part="list-to-select"] [data-el="item"][hidden]) { display: none; }
 :where([data-part="list-to-select"] [data-el="name"]) { min-width: 0; overflow-wrap: anywhere; }
-:where([data-part="list-to-select"] [data-el="end"]) { font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-part="list-to-select"] [data-el="about"]) { grid-column: 1 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where([data-part="list-to-select"] [data-el="end"]) { white-space: nowrap; }
+:where([data-part="list-to-select"] [data-el="about"]) { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }

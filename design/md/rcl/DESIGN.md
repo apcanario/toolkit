@@ -193,7 +193,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.3`, `w-text t-text/1.4`, `400 t-text/1.2`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.6`.
 
 Weights:
@@ -291,8 +291,10 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - **history**: What happened to one thing, in the order of time: who did what, and when.
+- **huge-table**: A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.
 - **large-number**: One number that matters, large, with its name and how it changed.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
+- **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.

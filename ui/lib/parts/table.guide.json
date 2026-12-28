@@ -43,6 +43,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["cells-to-edit", "row", "card", "work-table", "record-facts"],
+  "related": ["cells-to-edit", "huge-table", "row", "card", "work-table", "record-facts"],
   "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

@@ -12,6 +12,7 @@
     }
   ],
   "not_when": [
+    { "say": "there are no levels", "instead": "list-to-select", "why": "a screen reader hears a list there, and not a tree with one level" },
     {
       "say": "the entries are the pages of an app",
       "instead": "side-nav",
@@ -81,6 +82,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "list-to-select",
     "two-panes",
     "side-nav",
     "grouped-list",

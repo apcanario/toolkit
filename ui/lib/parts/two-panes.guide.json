@@ -71,6 +71,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "list-to-select",
     "tree",
     "side-panel",
     "side-nav",

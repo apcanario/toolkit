@@ -64,7 +64,7 @@
       "name": "messages, and the one that is open",
       "good": true,
       "markup": "list-to-select.messages.html",
-      "why": "one goes through the list with the arrows, and only Enter opens a message"
+      "why": "one goes past a message with no harm, and opens it when one wants to"
     },
     {
       "name": "names that begin the same",
@@ -96,7 +96,7 @@
   ],
   "status": {
     "state": "progress",
-    "since": "TODO",
+    "since": "39de7e09",
     "reviewed": null
   }
 }

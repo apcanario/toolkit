@@ -12,6 +12,7 @@
     }
   ],
   "not_when": [
+    { "say": "a person wants to go from one end of the list to the other with no stop", "instead": "huge-table", "why": "it is one list that one scrolls through, with the rows drawn as they come into view" },
     {
       "say": "the parts of the list have names, as the letters or the months",
       "instead": "many-tabs",
@@ -86,6 +87,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "huge-table",
     "pager",
     "table",
     "work-table",

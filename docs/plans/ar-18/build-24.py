@@ -4,7 +4,7 @@
     python3 docs/plans/ar-18/build-24.py            writes
     python3 docs/plans/ar-18/build-24.py --check    exit 1 when the page is not what this script gives
 
-The address picks: huge-list.html?size=dense&mode=dark&dir=rtl&grey=1&view=list&old=1&rows=10000&at=4000&slow=1&is=work&own=1 (grey: the page with no colour; view: list, the messages alone, or table; old: before this step; old=all: before this step, with all rows in the page; rows: how many; at: the row that stands in the middle; slow: the words of the rows come 0.6 seconds after them; is: work, the first wait goes on; own: the columns can be moved too). The pictures: node docs/plans/ar-18/pictures-24.mjs. How long it takes: node docs/plans/ar-18/measure-24.mjs
+The address picks: huge-list.html?size=dense&mode=dark&dir=rtl&grey=1&view=list&old=1&rows=10000&at=4000&slow=600&is=work&own=1 (grey: the page with no colour; view: list, the messages alone, or table; old: before this step; old=all: before this step, with all rows in the page; rows: how many; at: the row that stands in the middle; slow: the words of the rows come so many ms after them; is: work, the first wait goes on; own: the columns can be moved too). The pictures: node docs/plans/ar-18/pictures-24.mjs. How long it takes: node docs/plans/ar-18/measure-24.mjs
 """
 import base64
 import json
@@ -21,7 +21,7 @@ PARTS = ("button", "choice", "table", "menu", "popover", "waiting", "work-table"
 SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
 SIZE = '<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div>'
 # column, its words, the longest thing in it, and is it a number?
-COLUMNS = (("customer", "Customer", "East Kitchens", False), ("order", "Order", "10,000", True), ("what", "For what", "Lamps for the hall and the stairs", False), ("day", "Day", "24 Dec", False), ("state", "State", "In part", False), ("town", "Town", "Harbourtown", False), ("price", "Price", "1,019.75", True), ("open", "Open", "1,019.75", True))
+COLUMNS = (("customer", "Customer", "Harbour School", False), ("order", "Order", "10,000", True), ("what", "For what", "Lamps for the hall and the stairs", False), ("day", "Day", "24 Dec", False), ("state", "State", "In part", False), ("town", "Town", "Harbourtown", False), ("price", "Price", "1,019.75", True), ("open", "Open", "1,019.75", True))
 BAR = '<span data-bar aria-hidden="true"></span>'
 
 
@@ -102,7 +102,7 @@ const EMPTY = `<td data-tick></td><th scope="row" data-column="customer"></th>${
 const make = at => {{
   const row = document.createElement('tr'), slow = asked.has('slow');
   row.innerHTML = slow ? EMPTY : cells(orders[at]);
-  if (slow) {{ row.setAttribute('aria-busy', 'true'); const order = orders[at]; setTimeout(() => {{ row.innerHTML = cells(order); row.removeAttribute('aria-busy'); }}, 600); }}
+  if (slow) {{ row.setAttribute('aria-busy', 'true'); const order = orders[at]; setTimeout(() => {{ row.innerHTML = cells(order); row.removeAttribute('aria-busy'); }}, +asked.get('slow') || 600); }}
   return row;
 }};
 const huge = $('huge'), old = asked.get('old');

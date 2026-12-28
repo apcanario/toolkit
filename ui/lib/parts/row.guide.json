@@ -7,6 +7,7 @@
     { "say": "a word and what it means, in a long list", "seen": "wado-ryu site/index.html: GlossaryView(), a term over its meaning, at 5b5b03a" }
   ],
   "not_when": [
+    { "say": "one of the lines is chosen, and the page beside it is about that one", "instead": "list-to-select", "why": "it holds which one is chosen, and one goes through it with the arrows" },
     { "say": "there are a few things, and each needs a sentence", "instead": "card", "why": "a row has place for a name and one fact" },
     { "say": "there are two facts or more for each, and a person compares them", "instead": "table", "why": "a table says which number is what, and a screen reader reads the head of the column" },
     { "say": "a line opens and shows more under it", "instead": "disclosure", "why": "a row has no body and does not say that it is open" },
@@ -43,6 +44,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["card", "disclosure", "record-facts"],
+  "related": ["list-to-select", "card", "disclosure", "record-facts"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

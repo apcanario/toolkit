@@ -529,13 +529,17 @@ const kept = new Map();
 const atLast = f => FOLDS && kept.size > 0 && all('[data-el="now"], [data-el="path"] > [data-el="step"] > :is([data-el="here"], [data-el="link"])').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && getComputedStyle(el).textOverflow === 'ellipsis' && (part === 'top-bar' || box(el).w >= 2 * parseFloat(getComputedStyle(el).fontSize)));
 /** Fitted words that are at their smallest size are cut with three dots: the contract of `fit` calls that a state (cut). Only the longer words may come to it. */
 const atFloor = f => part === 'fit' && kept.size > 0 && all('[data-el="words"]').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && parseFloat(getComputedStyle(el).fontSize) <= (+el.dataset.fit || 12) && getComputedStyle(el).textOverflow === 'ellipsis');
+/** A name in a huge table is cut with three dots when it asks for more than half of the box: its contract says so, for all rows are of one height. Only the longer words may come to it. */
+const atHalf = f => part === 'huge-table' && kept.size > 0 && all('tbody th').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is wider than its column`) && getComputedStyle(el).textOverflow === 'ellipsis' && box(el).w >= .45 * cell.querySelector('[data-el="table"]').clientWidth);
 /** Each word 40 % longer, as other languages have it; a number stays. */
 async function longer(on) {
-  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); refit(root); if (FITS) await settled(); return []; }
-  const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
-  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/\p{L}{2}/u.test(n.data)) { kept.set(n, n.data); n.data = n.data.replace(/\p{L}{2,}/gu, w => w + (w + w).slice(1, 1 + Math.ceil(w.length * .4)).toLowerCase()); }
+  const longs = part === 'huge-table' ? all('[data-longest]') : []; // what the app says of the longest one gets longer too
+  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); for (const el of longs) put(el, 'data-longest', el.dataset.was); refit(root); if (FITS) await settled(); return []; }
+  const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), more = text => text.replace(/\p{L}{2,}/gu, w => w + (w + w).slice(1, 1 + Math.ceil(w.length * .4)).toLowerCase());
+  for (const el of longs) { el.dataset.was = el.dataset.longest; el.dataset.longest = more(el.dataset.longest); }
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/\p{L}{2}/u.test(n.data)) { kept.set(n, n.data); n.data = more(n.data); }
   refit(root); if (FITS) await settled();
-  return over() === cell ? fits(cell, cell).filter(f => !atFloor(f) && !atLast(f)) : fits(over(), over());
+  return over() === cell ? fits(cell, cell).filter(f => !atFloor(f) && !atLast(f) && !atHalf(f)) : fits(over(), over());
 }
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
 const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };

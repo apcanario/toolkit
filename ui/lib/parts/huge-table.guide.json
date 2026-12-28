@@ -37,7 +37,7 @@
     "how many rows there are, and the rows that the event asks for, each with its place in the list",
     "the list in its new order when a head is pressed, or when a filter is on",
     "the longest word or number of each column",
-    "with ticks: the values between two rows, for Shift",
+    "with ticks: the values between two rows, when a person ticks all from the one to the other",
     "a search over it: that of the browser finds only the rows that are drawn"
   ],
   "words": [
@@ -82,7 +82,7 @@
   ],
   "status": {
     "state": "progress",
-    "since": "TODO",
+    "since": "39de7e09",
     "reviewed": null
   }
 }

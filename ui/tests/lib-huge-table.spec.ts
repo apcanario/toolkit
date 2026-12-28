@@ -15,7 +15,7 @@ const CSS = `#box { height: 330px; width: 520px } th, td { box-sizing: border-bo
 /** An app: a list of numbers, 10000 down to 1. window.late: ms until the words of a row are there; window.anew: all rows are written again, as with innerHTML; window.gone: rows that cannot be ticked. */
 const APP = `const { putRows, showRows, goToRow } = lib['huge-table'], huge = one('#huge'), total = +huge.dataset.total, w = window;
 Object.assign(w, { list: Array.from({ length: total }, (_, i) => total - i), asked: [], showRows, goToRow, picksOf: lib['pick-rows'].picksOf, late: 0, anew: false, off: [], quiet: false });
-const kind = n => !!one('#lead') && n, cells = (n, off) => (one('#lead') ? '<td data-tick><input type="checkbox" value="' + n + '" aria-label="Tick ' + n + '"' + (off ? ' disabled' : '') + '></td>' : '') + '<th scope="row">Customer ' + n + '</th><td data-number>' + n + '</td><td>' + 'word '.repeat(1 + n % 30) + '</td>' + (one('#menu') ? '<td data-act><button type="button" value="' + n + '" aria-label="Acts of ' + n + '"></button></td>' : '');
+const kind = n => !!one('#lead') && n, cells = (n, off) => (one('#lead') ? '<td data-tick><input type="checkbox" value="' + n + '" aria-label="Tick ' + n + '"' + (off ? ' disabled' : '') + '></td>' : '') + '<th scope="row">Customer ' + n + '</th><td data-number>' + n + '</td><td>' + 'word '.repeat(n > 9900 ? 1 : 1 + n % 30) + '</td>' + (one('#menu') ? '<td data-act><button type="button" value="' + n + '" aria-label="Acts of ' + n + '"></button></td>' : '');
 w.make = at => { const tr = document.createElement('tr'), n = w.list[at]; if (!w.late) tr.innerHTML = cells(n, w.off.includes(n)); else { tr.setAttribute('aria-busy', 'true'); tr.innerHTML = cells(n).replace(/<input[^>]*>|<button.*?button>/g, ''); setTimeout(() => { tr.innerHTML = cells(n); tr.removeAttribute('aria-busy'); }, w.late); } return tr; };
 huge.addEventListener('partchange', ({ detail: d }) => {
   if (d.rows) { w.asked.push(d); if (w.quiet) return; if (w.anew) one('#rows').innerHTML = d.rows.map(at => { const tr = w.make(at); tr.dataset.at = at; return tr.outerHTML; }).join(''); else putRows(huge, d, w.make); }
@@ -66,14 +66,12 @@ test('a screen reader gets the number of the list and of each row, with the head
   await run(page, "window.list = window.list.slice(0, 40); window.showRows(one('#huge'), 40);"); expect((await is()).count).toBe('41'); expect((await seen(page)).last).toBe(9961);
 });
 test('no column moves while one scrolls, a number is never cut, and all rows are of one height', async ({ page }) => {
-  await start(page, { acts: true }); const wide = () => page.locator('thead tr > *').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().width))), was = await wide();
-  for (const at of [5000, 280000, 299999]) { await to(page, at); expect(await wide()).toEqual(was); expect(await page.evaluate(() => [...(window as any).root.querySelectorAll('#rows tr:not([data-gap])')].filter((e: any) => Math.abs(e.getBoundingClientRect().height - 30) > .1 || [...e.querySelectorAll('[data-number]')].some((c: any) => c.scrollWidth > c.clientWidth + 1)).length)).toBe(0); }
+  await start(page, { acts: true }, { css: '#box { width: 300px !important }' }); const wide = () => page.locator('thead tr > *').evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().width))), was = await wide();
+  for (const at of [5000, 280000, 299999]) { await to(page, at); expect(await wide()).toEqual(was); expect(await page.evaluate(() => [...(window as any).root.querySelectorAll('#rows tr:not([data-gap])')].filter((e: any) => Math.abs(e.getBoundingClientRect().height - 30) > .1 || [...e.querySelectorAll('[data-number]')].some((c: any) => c.scrollWidth > c.clientWidth + 1) || e.querySelector('th').scrollWidth > e.querySelector('th').clientWidth + 1).length)).toBe(0); }
 });
 test('what is ticked stays after a scroll, and is there again', async ({ page }) => {
-  await start(page); await tick(page, 9998).click(); await to(page, 150000); await tick(page, 4990).click(); await run(page, 'root.activeElement.blur();'); await to(page, 290000); expect(await page.locator('[value="9998"], [value="4990"]').count()).toBe(0); expect(await picks(page)).toMatchObject({ values: [9998, 4990], count: 2 }); await expect(page.locator('#said')).toHaveText('2 ticked');
+  await start(page); await tick(page, 9998).click(); await to(page, 150000); await tick(page, 4990).click(); await run(page, 'root.activeElement.blur();'); await to(page, 290000); expect(await page.locator('[value="9998"], [value="4990"]').count()).toBe(0); expect(await page.locator('#lead').evaluate((e: any) => [e.checked, e.indeterminate]), 'of the list, and not of the rows that are here').toEqual([false, true]); expect(await picks(page)).toMatchObject({ values: [9998, 4990], count: 2 }); await expect(page.locator('#said')).toHaveText('2 ticked');
   await to(page, 0); await expect(tick(page, 9998)).toBeChecked(); await expect(tick(page, 9997)).not.toBeChecked(); await to(page, 150000); await expect(tick(page, 4990)).toBeChecked();
-  // the box in the head is of the list, and not of the rows that are here
-  expect(await page.locator('#lead').evaluate((e: any) => [e.checked, e.indeterminate])).toEqual([false, true]);
 });
 test('the tick in the head and Control+A are for all of the list', async ({ page }) => {
   await start(page); await page.locator('#lead').click(); expect(await picks(page)).toEqual({ all: true, values: [], except: [], count: 10000 }); await expect(page.locator('#said')).toHaveText('10,000 ticked'); await to(page, 200000); await expect(tick(page, 3330)).toBeChecked();
@@ -92,18 +90,20 @@ test('the row with the focus stays in the page when one scrolls away, and the ar
   await key(page, 'ArrowDown', 'Tick 9997'); expect((await seen(page)).first).toBeGreaterThan(9980);
   // from below, over the room under the last row
   await key(page, 'End', 'Tick 1'); await to(page, 0); expect((await seen(page)).first).toBe(10000); expect(await has(page)).toBe('Tick 1'); await key(page, 'ArrowUp', 'Tick 2');
-  // a row that is out of view comes back before the key does what it does
-  await to(page, 0); await page.keyboard.press('Space'); expect(await inView(page)).toBe(true); expect((await picks(page)).values).toEqual([2]);
+});
+test('a key on a row that is out of view brings it back first', async ({ page }) => {
+  await start(page, { acts: true }); await tick(page, 9998).focus(); await to(page, 150000); await page.keyboard.press('Space'); expect(await inView(page)).toBe(true); expect((await picks(page)).values).toEqual([9998]);
+  await page.keyboard.press('Tab'); expect(await has(page)).toBe('Acts of 9998'); await to(page, 150000); await page.keyboard.press('Enter'); await expect(page.getByRole('menuitem', { name: 'Void' })).toBeVisible(); expect((await seen(page)).first).toBeGreaterThan(9980);
 });
 test('by key through 10,000 rows: one on, a page on, to the end and back, and the row is always there', async ({ page }) => {
   await start(page); await tick(page, 10000).focus(); await key(page, 'ArrowUp', 'Tick 10000'); await key(page, 'ArrowDown', 'Tick 9999'); for (let i = 0; i < 40; i++) await page.keyboard.press('ArrowDown'); expect(await has(page)).toBe('Tick 9959'); expect(await inView(page)).toBe(true);
   await key(page, 'PageDown', 'Tick 9950'); await key(page, 'PageUp', 'Tick 9959'); await key(page, 'End', 'Tick 1'); await key(page, 'ArrowDown', 'Tick 1'); await key(page, 'PageUp', 'Tick 10'); await key(page, 'Home', 'Tick 10000'); await key(page, 'ArrowDown', 'Tick 9999'); await key(page, 'PageDown', 'Tick 9990'); await key(page, 'ArrowUp', 'Tick 9991'); await key(page, 'ArrowUp', 'Tick 9992');
   await key(page, 'Shift+ArrowDown', 'Tick 9991'); expect((await picks(page)).values).toEqual([9992, 9991]); await to(page, 100000); await key(page, 'Shift+ArrowDown', 'Tick 9990'); expect((await picks(page)).values).toEqual([9992, 9991, 9990]);
   // one that is off is passed, and at the end one goes back to the last that is not
-  await run(page, "window.off = [9988, 1, 2]; window.showRows(one('#huge'));"); expect(await has(page)).toBe('Tick 9990'); await key(page, 'ArrowDown', 'Tick 9989'); await key(page, 'ArrowDown', 'Tick 9987'); await key(page, 'End', 'Tick 3');
+  await run(page, "window.off = [9988, 1, 2]; window.showRows(one('#huge'));"); expect(await has(page)).toBe('Tick 9990'); await key(page, 'ArrowDown', 'Tick 9989'); await key(page, 'ArrowDown', 'Tick 9987'); await key(page, 'End', 'Tick 3'); await key(page, 'ArrowUp', 'Tick 4'); await key(page, 'PageDown', 'Tick 3');
 });
 test('the Tab key comes in at a row that one sees, and goes back to the one of before', async ({ page }) => {
-  await start(page, { acts: true }); await tick(page, 9998).focus(); await page.locator('#after').focus(); await key(page, 'Shift+Tab', 'Acts of 9998'); await key(page, 'Shift+Tab', 'Tick 9998'); await page.locator('#before').focus(); await to(page, 150015);
+  await start(page, { acts: true }); await tick(page, 9998).focus(); await page.locator('#after').focus(); await to(page, 25); await key(page, 'Shift+Tab', 'Acts of 9998'); await key(page, 'Shift+Tab', 'Tick 9998'); await page.locator('#before').focus(); await to(page, 150015);
   const { first } = await seen(page), stops = await page.locator('#rows [tabindex="0"]').evaluateAll(all => all.map(e => (e as any).value)); expect(new Set(stops).size, stops.join()).toBe(1); expect(stops.length).toBe(2); expect(first - +stops[0]).toBeGreaterThanOrEqual(0); expect(first - +stops[0]).toBeLessThan(2);
   const top = (await seen(page)).top; await page.locator('thead button').last().focus(); expect((await seen(page)).top, 'the head has the focus').toBe(top); await key(page, 'Tab', `Tick ${stops[0]}`); expect((await seen(page)).top, 'nothing moves').toBe(top); await key(page, 'Tab', `Acts of ${stops[0]}`); await key(page, 'ArrowDown', `Acts of ${+stops[0] - 1}`); await key(page, 'End', 'Acts of 1');
 });
@@ -125,7 +125,7 @@ test('rows that are higher now: the one at the top stays there', async ({ page }
 test('rows on their way: they are there at once with no words, and a key waits for its row', async ({ page }) => {
   await start(page); await tick(page, 9998).focus(); await run(page, 'window.late = 150;'); await page.keyboard.press('End'); expect(await has(page)).toBe('Tick 9998'); await page.keyboard.press('ArrowUp'); await expect.poll(() => has(page)).toBe('Tick 2'); expect(await inView(page)).toBe(true);
   // who scrolls away meanwhile is not called back
-  await page.keyboard.press('Home'); await page.locator('#box').hover(); await page.mouse.wheel(0, 90000); await page.waitForTimeout(350); expect(await has(page)).toBe('Tick 2'); expect((await seen(page)).top).toBeGreaterThan(1000);
+  await page.keyboard.press('Home'); await page.locator('#box').hover(); await page.mouse.wheel(0, 90000); await page.waitForTimeout(350); expect(await has(page)).toBe('Tick 2'); expect((await seen(page)).top).toBeGreaterThan(1000); await page.mouse.wheel(0, -200000); await page.waitForTimeout(350); expect((await seen(page)).first).toBe(10000); expect(await has(page)).toBe('Tick 2');
 });
 test('an app that writes all rows anew: the focus stays, and nothing moves', async ({ page }) => {
   await start(page); await run(page, 'window.anew = true;'); await tick(page, 9998).focus(); await to(page, 150000); expect(await has(page)).toBe('Tick 9998'); expect(await seen(page)).toMatchObject({ first: expect.any(Number), top: 150000 }); await key(page, 'ArrowDown', 'Tick 9997');

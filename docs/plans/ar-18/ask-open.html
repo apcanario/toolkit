@@ -36,6 +36,7 @@
 :where([data-part="work-table"]) :where([data-part="table"]):dir(rtl) { scroll-padding: var(--held-top, 0px) var(--held-start, 0px) 0 var(--held-end, 0px); }
 :where([data-part="work-table"]) :where([data-act] button) { scroll-margin-inline: var(--held-end, 0px) calc(-1 * var(--held-end, 0px)); }
 :where([data-part="work-table"]) :where(thead tr > :first-child button), :where([data-part="work-table"][data-two]) :where(thead tr > :nth-child(2) button) { scroll-margin-inline: calc(-1 * var(--held-start, 0px)) var(--held-start, 0px); }
+:where([data-part="work-table"]) :where(thead button, thead input) { scroll-margin-block-start: calc(-1 * var(--held-top, 0px)); }
 :where([data-part="work-table"][data-two]) :where(tr > :nth-child(2)) { position: sticky; inset-inline-start: var(--held-first); }
 :where([data-part="work-table"][data-two]) :where(thead tr > :nth-child(2)) { z-index: 2; }
 :where([data-part="work-table"]) :where(tr > [data-tick]) { width: 1px; }
@@ -758,6 +759,19 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-types tbody :is(td, th)[aria-invalid="true"] { box-shadow: inset 0 -2px var(--red); } .d-types tbody :is(td, th)[aria-invalid="true"]:not(:has(> [data-field]))::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 7px; border-radius: 50%; background: var(--red); }
 .d-amiss { max-width: min(260px, var(--hang-wide, 100vw)); padding: 8px 12px; } .d-amiss:popover-open { display: flex; align-items: baseline; gap: 8px; } .d-amiss::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
 @media (forced-colors: active) { .d-cells thead [data-edits]::after, .d-cells thead [data-edits] > button::before, .d-types [data-field]::after, .d-types tbody [aria-invalid="true"]::before, .d-amiss::before { forced-color-adjust: none; background: CanvasText; } }
+.d-huge { color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-huge > .d-work, .d-huge > .d-ticks > .d-work { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; } .d-huge > .d-ticks { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; }
+.d-seek > .d-huge { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); max-height: 100%; min-height: 0; } .d-seek:has(> .d-huge) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
+.d-huge .d-cells[data-el] tbody tr > * { border-bottom: var(--hair) solid var(--line); padding-block: 0; } .d-huge .d-cells[data-el] thead [data-longest]::before { padding-inline: var(--side); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-huge .d-cells[data-el] thead tr > :first-child::before, .d-huge .d-cells[data-el] thead tr > [data-tick] + *::before { padding-inline-start: 0; }
+.d-huge .d-cells[data-el] tr > :is([data-tick], [data-act]) { min-width: var(--hit); } .d-spot { margin: 0; font: 400 var(--t-mono)/1.3 var(--mono); }
+.d-cells tbody [aria-busy="true"] > :not([data-tick], [data-act]) { background-image: linear-gradient(var(--line), var(--line)); background-origin: content-box; background-position: 0 50%; background-size: min(100%, 72px) 8px; background-repeat: no-repeat; } .d-cells tbody [aria-busy="true"] > [data-number], .d-cells tbody [aria-busy="true"] > :dir(rtl):not([data-number]) { background-position: 100% 50%; } .d-cells tbody [aria-busy="true"] > [data-number]:dir(rtl) { background-position: 0 50%; }
+.d-ones { color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); border-block: var(--hair) solid var(--fg); } .d-shelf > .d-ones { margin: 16px; }
+.d-each { position: relative; column-gap: 12px; min-height: 60px; padding: 8px 16px; border-bottom: var(--hair) solid var(--line); } .d-each:last-child { border-bottom: 0; }
+.d-tail { font: 400 var(--t-mono)/1.3 var(--mono); color: var(--mut); } .d-nth { color: var(--mut); }
+.d-each[aria-selected="true"] { background: var(--soft); } .d-each[aria-selected="true"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--red); } .d-each[aria-selected="true"] > .d-who { font-weight: 500; } .d-each[aria-selected="true"] > :is(.d-tail, .d-nth) { color: color-mix(in srgb, var(--fg) 68%, var(--bg)); }
+.d-each[aria-disabled="true"] > .d-who { color: var(--mut); } .d-each:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.d-each:active:not([aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .d-each:active:not([aria-disabled="true"]) > * { color: inherit; }
+@media (hover: hover) { .d-each:hover:not(:active, [aria-disabled="true"]) { background: var(--soft); } .d-each:hover:not(:active, [aria-disabled="true"]) > .d-who { text-decoration: underline var(--hair); text-underline-offset: 5px; } .d-each:hover:not(:active) > :is(.d-tail, .d-nth) { color: color-mix(in srgb, var(--fg) 68%, var(--bg)); } }
+@media (forced-colors: active) { .d-each[aria-selected="true"]::before { forced-color-adjust: none; background: CanvasText; } .d-each[aria-selected="true"] { outline: 1px solid; outline-offset: -1px; } }
 .d-band { column-gap: 16px; }
 .d-sum-up > :first-child { padding-top: 9px; } .d-sum-up > .d-moved, .d-sum-up > .d-digits.d-digits:last-child { padding-bottom: 16px; }
 .d-sum-up { border-top: var(--hair) solid var(--line); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); text-decoration: none; }
@@ -815,6 +829,7 @@ a.d-sum-up:active { background: var(--fg); color: var(--bg); } a.d-sum-up:active
 :host([data-size="dense"]) .d-entry > .d-its-name { padding-block: 2px; } :host([data-size="dense"]) .d-shelf > .d-panes { padding: 12px; } :host([data-size="dense"]) .d-seam:focus-visible { outline-offset: -5px; } :host([data-size="dense"]) .d-panes[data-under] { gap: 16px; } :host([data-size="dense"]) .d-panes[data-under] > .d-pane + .d-seam + .d-pane { padding-top: 16px; }
 :host([data-size="dense"]) .d-doubt { padding: 10px 12px 0; } :host([data-size="dense"]) .d-loss { padding: 3px 12px 0; } :host([data-size="dense"]) .d-outcome { min-height: 26px; padding: 3px 12px 5px; line-height: 18px; } :host([data-size="dense"]) .d-sure > .d-ends > .btn { min-height: 34px; padding: 4px 8px; } :host([data-size="dense"]) .d-cells [data-inner] { padding-block: 0 10px; } :host([data-size="dense"]) .d-cells [data-inner]::before { inset-block: -4px 10px; } :host([data-size="dense"]) .d-cells [data-more] [data-again] { margin-inline-start: -8px; margin-bottom: -6px; padding: 0 8px; }
 :host([data-size="dense"]) .d-atop > .d-tool { margin-inline-end: -8px; } :host([data-size="dense"]) .d-cols { width: min(300px, var(--hang-wide, 100vw)); padding-top: 8px; } :host([data-size="dense"]) .d-headed { padding: 0 12px 6px; } :host([data-size="dense"]) .d-lines input::before { left: calc(50% - 8px); top: calc(50% - 8px); width: 16px; height: 16px; } :host([data-size="dense"]) .d-lines input:checked::after { left: calc(50% - 6px); top: calc(50% - 6px); width: 12px; height: 12px; } :host([data-size="dense"]) .d-lines button::before { transform: scale(.85); } :host([data-size="dense"]) .d-where { min-height: 28px; padding: 5px 12px; } :host([data-size="dense"]) .d-types > .d-became { padding-top: 5px; }
+:host([data-size="dense"]) .d-each { min-height: 44px; padding: 4px 12px; } :host([data-size="dense"]) .d-shelf > .d-ones { margin: 12px; }
 :host([data-size="dense"]) .d-sum-up > :first-child { padding-top: 5px; } :host([data-size="dense"]) .d-sum-up > .d-moved, :host([data-size="dense"]) .d-sum-up > .d-digits.d-digits:last-child { padding-bottom: 9px; } :host([data-size="dense"]) .d-digits { min-height: 34px; padding: 1px 0 2px; font-size: 28px; } :host([data-size="dense"]) .d-digits[data-none], :host([data-size="dense"]) .d-sum-up[data-is="work"] > .d-digits { padding: 9px 0 5px; font-size: var(--t-text); }
 :host([data-size="dense"]) .d-date { padding: 12px 0 6px; } :host([data-size="dense"]) .d-earlier { margin-top: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) { --after: 12px; } :host([data-size="dense"]) .d-event:not(:last-child) > [data-el="what"]::after { top: calc(.7em + 10px); bottom: calc(10px - .7em - var(--after)); }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
@@ -1458,6 +1473,8 @@ function rove(el) {
   for (const act of acts) { set(act, 'tabindex', act === w.stop ? 0 : -1); if (menu) give(act, 'aria-haspopup', 'menu'); }
   return acts;
 }
+/** From now on the Tab key comes in at this row: huge-table says it, when the row of before is out of view. */
+function comeIn(el, row) { const act = row.querySelector(ACT); if (act && !act.disabled) { worldOf(el).stop = act; rove(el); } }
 /** The menu is of this button now. */
 function own(el, menu, act, root) { worldOf(el).of = act; set(menu, 'aria-labelledby', idOf(act, root)); }
 /** The button of an open menu went: the menu goes to the one with the same value, or closes. */
@@ -1556,7 +1573,7 @@ define(PART, {
     },
   },
 });
-return { beside, nowhere };
+return { beside, nowhere, comeIn };
 })();
 const $toolbar = (() => {
 // Toolbar: the tools that a person needs often, in one row and with one stop of the Tab key. What does not fit goes into the menu at its end, and comes back when there is room.
@@ -1750,15 +1767,19 @@ const worlds = new WeakMap(), worldOf = el => { if (!worlds.has(el)) worlds.set(
 /** The part with the focus on a tick. */
 let holder = null;
 
+/** Round it stands huge-table: what is in the page is some rows of a long list, so "all" is the list, and between two rows there can be some that are not here. */
+const hugeOf = el => el.closest('[data-part="huge-table"]');
+/** How many can be ticked: the number of the app, or of the long list. */
+const totalOf = el => Number(el.dataset.total ?? hugeOf(el)?.dataset.total) || 0;
 /** The state: all of the list but these, or these. It is no question of how many the list has: what was taken out is never read as ticked. */
 const stateOf = el => ({ all: !!named(el, 'entire')?.checked, listed: new Set(named(el, 'value').value.split('\n').filter(Boolean)) });
-const told = (el, { all, listed }) => ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, (Number(el.dataset.total) || 0) - listed.size) : listed.size });
+const told = (el, { all, listed }) => ({ all, values: all ? [] : [...listed], except: all ? [...listed] : [], count: all ? Math.max(0, totalOf(el) - listed.size) : listed.size });
 /** What is ticked: {all, values, except, count}. all: the whole list but `except`, also what is not in the page. */
 const picksOf = el => told(el, stateOf(el));
 
-/** The box in the head: all on this page, some, none. */
+/** The box in the head: all on this page (of a huge table: all of the list), some, none. */
 function lead(el) {
-  const ticks = ticksOf(el), on = ticks.filter(tick => tick.checked).length;
+  const huge = hugeOf(el), ticks = huge ? { length: totalOf(el) } : ticksOf(el), on = huge ? told(el, stateOf(el)).count : ticks.filter(tick => tick.checked).length;
   for (const one of all(el, `thead ${TICK}`)) { one.checked = on > 0 && on === ticks.length; one.indeterminate = on > 0 && on < ticks.length; }
   return on > 0 && on === ticks.length;
 }
@@ -1783,7 +1804,7 @@ function draw(el, root) {
   if (!bar) return;
   // the line has nothing to press any more: the focus goes back to the rows
   if (!count && bar.contains(root.activeElement)) worldOf(el).stop?.focus();
-  const more = page && !!named(el, 'entire') && Number(el.dataset.total) > count;
+  const more = page && !!named(el, 'entire') && totalOf(el) > count;
   if (bar.hasAttribute('data-offer') !== more) bar.toggleAttribute('data-offer', more);
   set(bar, 'data-count', count);
   sync(bar);
@@ -1800,7 +1821,7 @@ function pick(el, values = [], { all = false } = {}) { write(el, { all, listed: 
 /** The app is asked first. */
 function change(el, next, detail) {
   // all of it but all of it is nothing
-  if (next.all && next.listed.size >= Number(el.dataset.total)) next = { all: false, listed: new Set() };
+  if (next.all && next.listed.size >= totalOf(el)) next = { all: false, listed: new Set() };
   if (send(el, { ...told(el, next), ...detail })) write(el, next);
 }
 function take(el, ticks, on, row = null) {
@@ -1808,6 +1829,22 @@ function take(el, ticks, on, row = null) {
   for (const { value } of ticks) if (on !== all) listed.add(value); else listed.delete(value);
   if (listed.size !== was) change(el, { all, listed }, { on, row });
 }
+/** All that one sees with the tick in the head or Control+A: this page, or all of a huge table. */
+function whole(el, on) {
+  if (!hugeOf(el)) return take(el, ticksOf(el), on);
+  const { all, listed } = stateOf(el);
+  if (all !== on || listed.size) change(el, { all: on, listed: new Set() }, { on, row: null });
+}
+/** From the row that was pressed last to this one. Of a huge table the app has the values: some of the rows are not here. */
+function between(el, ticks, last, tick) {
+  const from = ticks.findIndex(one => one.value === last), at = ticks.indexOf(tick);
+  if (!hugeOf(el)) return from < 0 ? [tick] : ticks.slice(Math.min(from, at), Math.max(from, at) + 1);
+  const detail = { span: [last, tick.value], values: [] };
+  send(el, detail);
+  return detail.values.length ? detail.values.map(value => ({ value: String(value) })) : [tick];
+}
+/** From now on the Tab key comes in at this row, as in work-table. */
+function comeIn(el, row) { const tick = row.querySelector(TICK); if (tick && !tick.disabled) { worldOf(el).stop = tick; rove(el, el.getRootNode()); } }
 /** Is there a wish? Also one for all of a list whose number the app does not say now. */
 const some = el => { const { all, listed } = stateOf(el); return all || listed.size > 0; };
 const none = el => { if (some(el)) change(el, { all: false, listed: new Set() }, { on: false, row: null }); };
@@ -1831,7 +1868,7 @@ define(PART, {
       if (!el || !tick || e.defaultPrevented || e.altKey) return;
       const w = worldOf(el), ticks = ticksOf(el), at = ticks.indexOf(tick);
       if (key === ' ') w.shift = shiftKey;
-      else if ((e.ctrlKey || e.metaKey) && !shiftKey && key.toLowerCase() === 'a') { e.preventDefault(); take(el, ticks, true); }
+      else if ((e.ctrlKey || e.metaKey) && !shiftKey && key.toLowerCase() === 'a') { e.preventDefault(); whole(el, true); }
       else if (e.ctrlKey || e.metaKey) return;
       // with nothing ticked the key is that of the dialog round it
       else if (key === 'Escape') { if (some(el)) { e.preventDefault(); none(el); } }
@@ -1849,13 +1886,13 @@ define(PART, {
     change(e) {
       const el = partOf(e, PART), tick = e.target.closest?.(TICK);
       if (!el || !tick) return;
-      const w = worldOf(el), ticks = ticksOf(el), on = tick.checked, from = w.shift ? ticks.findIndex(one => one.value === w.last) : -1, at = ticks.indexOf(tick);
+      const w = worldOf(el), ticks = ticksOf(el), on = tick.checked, { shift, last } = w;
       w.shift = false;
       // back to what it was: the app may keep the state for itself
       tick.checked = !on; lead(el);
-      if (at < 0) return take(el, ticks, on);
+      if (!ticks.includes(tick)) return whole(el, on);
       w.last = tick.value;
-      take(el, from < 0 ? [tick] : ticks.slice(Math.min(from, at), Math.max(from, at) + 1), on, tick.value);
+      take(el, shift && last !== null ? between(el, ticks, last, tick) : [tick], on, tick.value);
     },
     // of the line: take all away, all of the list, or something to do with what is ticked
     partchange(e) {
@@ -1867,7 +1904,7 @@ define(PART, {
     },
   },
 });
-return { picksOf, pick };
+return { picksOf, pick, comeIn };
 })();
 const $small_question = (() => {
 // Small question: a small box beside the button that was pressed. It asks if a person means it, says what is lost, and has two buttons: one that changes nothing, and one that does it.

@@ -144,7 +144,7 @@ function arrive(el) {
 export function showRows(el, total = totalOf(el), { top = false } = {}) {
   const w = worldOf(el);
   set(el, 'data-total', total);
-  w.asked = ''; w.want = null;
+  w.want = null;
   if (top) { w.top = 0; if (boxOf(el)) boxOf(el).scrollTop = 0; }
   lay(el);
   ask(el, true);

@@ -78,6 +78,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "huge-table",
     "act-on-many",
     "work-table",
     "checkbox",

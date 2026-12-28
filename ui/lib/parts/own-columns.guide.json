@@ -73,6 +73,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "huge-table",
     "work-table",
     "cells-to-edit",
     "table-bar",

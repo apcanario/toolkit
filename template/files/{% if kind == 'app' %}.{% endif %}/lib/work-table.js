@@ -31,6 +31,8 @@ function rove(el) {
   for (const act of acts) { set(act, 'tabindex', act === w.stop ? 0 : -1); if (menu) give(act, 'aria-haspopup', 'menu'); }
   return acts;
 }
+/** From now on the Tab key comes in at this row: huge-table says it, when the row of before is out of view. */
+export function comeIn(el, row) { const act = row.querySelector(ACT); if (act && !act.disabled) { worldOf(el).stop = act; rove(el); } }
 /** The menu is of this button now. */
 function own(el, menu, act, root) { worldOf(el).of = act; set(menu, 'aria-labelledby', idOf(act, root)); }
 /** The button of an open menu went: the menu goes to the one with the same value, or closes. */
