@@ -551,7 +551,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.12: state
 - **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
 - **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
-- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Numbers:** six signs of 16 px. Of the 576 places of a sign that the check compares with no colour, the two that are most alike (fault and information) differ in 66; it asks for 40. 5 planted faults in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** in a narrow plain table "Late" stood as four letters, one under the other, for the drawing let the column shrink to one letter. The pages did not show it, for `work-table` keeps its words in one line. A fresh reviewer found it; the check of the look asks for it now.
 - **Picture:** `docs/plans/ar-18/phone-12.jpg`, `docs/plans/ar-18/before-after-12.jpg`
 

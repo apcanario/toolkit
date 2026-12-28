@@ -292,7 +292,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a kind of a state with no sign', ['state'], [['desk.css', null, '.d-state.d-state[data-kind="fault"]::before { display: none; }']], ['missing / state / fault']],
   ['a sign of a state that is too weak', ['state'], [['desk.css', null, '.d-state.d-state:not([data-kind])::before { background: var(--line); }']], ['contrast / state / neutral']],
   ['a state whose words break into letters in a narrow column', ['state'], [['desk.css', null, '.d-state.d-state { overflow-wrap: anywhere; }']], ['fit / state / narrow']],
-  ['words of a state that are cut', ['state'], [['desk.css', null, '.d-state.d-state { width: 60px; overflow: hidden; white-space: nowrap; }']], ['fit / state / at 320, 360, 390, 1000, 1920 px']],
+  ['words of a state that are cut', ['state'], [['desk.css', null, '.d-state.d-state { width: 60px; overflow: hidden; white-space: nowrap; }']], ['fit / state / at 320, 360, 390, 1000, 1920 px', 'fit / state / dense']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
