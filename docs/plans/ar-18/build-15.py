@@ -22,7 +22,7 @@ sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{
 under = lambda hint, error: (f'<p data-el="hint" class="k d-hint">{hint}</p>' if hint else "") + (f'<p data-el="error" class="k wrong d-foot" hidden>{error}</p>' if error else "")
 field = lambda name, label, inside, hint="", error="": f'<div data-part="field" data-el="field" class="d-field"><label data-el="label" class="k" for="{name}">{label}</label>{inside}{under(hint, error)}</div>'
 number = lambda name, value, less, more, rest: f'<div data-part="number-field" data-el="number-field" class="d-with"><input data-el="input" class="q p-in d-in" type="number" id="{name}" name="{name}" value="{value}" autocomplete="off" {rest}><button type="button" data-el="less" class="d-pm" tabindex="-1" aria-label="{less}"></button><button type="button" data-el="more" class="d-pm d-up-one" tabindex="-1" aria-label="{more}"></button></div>'
-switch = lambda name, words, hint="", error="", rest="": f'<div data-part="switch-field" data-el="switch-field" class="d-field"><label data-el="item" class="d-flip"><span data-el="words">{words}</span><input data-el="input" class="d-way" type="checkbox" role="switch" id="{name}" name="{name}" value="yes" {rest}></label>{under(hint, error)}</div>'
+switch = lambda name, words, hint="", error="", rest="": f'<div data-part="switch-field" data-el="switch-field" class="d-field"><label data-el="item" class="d-flip"><span data-el="words">{words}</span><input data-el="input" class="d-roll" type="checkbox" role="switch" id="{name}" name="{name}" value="yes" {rest}></label>{under(hint, error)}</div>'
 line = lambda name, words: f'<li data-el="line" hidden><a data-el="to" class="d-to" href="#{name}">{words}</a></li>'
 group = lambda name, inside: f'<fieldset data-el="group" class="d-group"><legend data-el="name" class="d-head">{name}</legend><div data-el="fields" data-columns="2" class="d-fields">{inside}</div></fieldset>'
 BODY = f"""<main class="page">
@@ -32,7 +32,7 @@ BODY = f"""<main class="page">
 {group("What", field("boxes", "Boxes", number("boxes", 3, "One box less", "One box more", 'min="1" max="12" required'), "1 to 12", "Write a whole number, 1 to 12") + field("load", "Weight of one in kilograms", number("load", "2.5", "Half a kilogram less", "Half a kilogram more", 'inputmode="decimal" min="0" max="30" step="0.1" data-by="0.5" required'), "Up to 30", "Write a weight, up to 30") + field("ref", "Your reference", '<input data-el="input" class="q p-in d-in" id="ref" name="ref" value="Mill Bakery" autocomplete="off">'))}
 {group("On the day", switch("home", "Someone is at home", "The driver rings one time", "Someone must be there to sign", "required checked") + switch("message", "Send me a message", "One hour before") + switch("insure", "Insure it", "From 5 boxes on", rest="disabled"))}
 <div class="ends"><button class="btn pri d-send" data-el="send">Send the boxes</button><button type="reset" class="btn">As it was</button></div></form>
-<section class="goes" aria-labelledby="goes"><h2 class="also" id="goes">What the form sends</h2><dl id="told"></dl><p id="done" role="status"></p></section></div>
+<section class="goes" aria-labelledby="goes"><h2 class="also" id="goes">What is in the form now</h2><dl id="told"></dl><p id="done" role="status"></p></section></div>
 </main>"""
 OWN = """.root { min-height: 100vh; background: var(--bg); color: var(--fg); } .root[data-grey] { filter: grayscale(1); }
 .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px; font: var(--w-text) var(--t-text)/1.4 var(--sans); } .page p { margin: 0; }
@@ -43,7 +43,7 @@ OWN = """.root { min-height: 100vh; background: var(--bg); color: var(--fg); } .
 .root[data-old] .d-pm { display: none; } .root[data-old] .d-field > .p-row { font: var(--w-text) var(--t-text)/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
 @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 700px) { .page { padding: 16px; } .sizes { flex: 1 1 100%; } .sizes .btn { flex: 1; } }"""
 # before this step a setting in a form was a checkbox, and a number a plain field
-OLD = re.sub(r'<label data-el="item" class="d-flip"><span data-el="words">(.*?)</span><input data-el="input" class="d-way"(.*?) role="switch"(.*?)></label>', r'<label data-el="item" class="p-row"><input data-el="input" class="p-mark"\2\3><span data-el="words" class="p-words">\1</span></label>', BODY)
+OLD = re.sub(r'<label data-el="item" class="d-flip"><span data-el="words">(.*?)</span><input data-el="input" class="d-roll"(.*?) role="switch"(.*?)></label>', r'<label data-el="item" class="p-row"><input data-el="input" class="p-mark"\2\3><span data-el="words" class="p-words">\1</span></label>', BODY)
 
 
 def page() -> str:

@@ -308,7 +308,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a number and a switch in a form', ['number-field', 'switch-field'], [], []],
   ['a button that looks the same at its end', ['number-field'], [['desk.css', null, '.d-pm.d-pm.d-pm::before, .d-pm.d-pm.d-pm::after { opacity: 1; }']], ['state / number-field / at an end']],
   ['a minus and a plus that are too small', ['number-field'], [['desk.css', null, '.d-pm.d-pm { width: 20px; }']], ['hit size / number-field', 'hit size / number-field / dense']],
-  ['a switch that looks the same when it is on', ['switch-field'], [['desk.css', null, '.d-way.d-way:checked::before { translate: none; rotate: none; background-position: 100% 0; }']], ['state / switch-field / on']],
+  ['a switch that looks the same when it is on', ['switch-field'], [['desk.css', null, '.d-roll.d-roll:checked::before { translate: none; rotate: none; background-position: 100% 0; }']], ['state / switch-field / on']],
   ['a switch whose wrong state is not seen', ['switch-field'], [['desk.css', null, '.d-flip.d-flip.d-flip { border-color: var(--fg); box-shadow: none; } .d-foot.d-foot.d-foot { display: none; }']], ['state / switch-field / not valid']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],

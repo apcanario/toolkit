@@ -49,9 +49,32 @@ test('a button that has nowhere to go is off, also while one types and when the 
   await boxes(page).evaluate(e => e.setAttribute('max', '1')); await off(page, true, true); await boxes(page).evaluate(e => e.setAttribute('min', '0')); await off(page, false, true);
   await boxes(page).evaluate((e: HTMLInputElement) => { e.value = '0'; (window as any).sync(e.closest('[data-part="number-field"]')); }); await off(page, true, false);
 });
-test('any number may be right: with step="any" a press goes to the next whole one', async ({ page }) => {
-  await open(page, bare('number-field').replace('min="1" max="12"', 'step="any"')); await boxes(page).fill('2.3'); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('3'); await expect(boxes(page)).toHaveAttribute('step', 'any');
-  await boxes(page).fill('2.3'); await boxes(page).press('ArrowDown'); await expect(boxes(page)).toHaveValue('2');
+test('any number may be right: with step="any" a press adds data-by, or one, to what is there', async ({ page }) => {
+  await open(page, bare('number-field').replace('min="1" max="12"', 'min="0.5" max="12" step="any"').replace('step="0.1"', 'step="any"')); await boxes(page).fill('2.3'); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('3.3'); await expect(boxes(page)).toHaveAttribute('step', 'any');
+  await boxes(page).press('PageDown'); await expect(boxes(page)).toHaveValue('0.5'); await off(page, true, false); await boxes(page).fill(''); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('1');
+  await load(page).fill('0.1'); await press(page, 'Half a kilogram more').click(); await expect(load(page)).toHaveValue('0.6'); await press(page, 'Half a kilogram less').click(); await expect(load(page)).toHaveValue('0.1');
+});
+test('a fieldset that goes off or on takes the buttons along, and one press after it counts', async ({ page }) => {
+  await open(page, `<fieldset id="set" disabled>${bare('number-field')}</fieldset>`); const set = (on: boolean) => page.locator('#set').evaluate((e: HTMLFieldSetElement, on) => { e.disabled = !on; }, on);
+  await off(page, true, true); await set(true); await off(page, false, false); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('4'); await set(false); await off(page, true, true);
+});
+test('what the app changed without a word: a press looks again, so a stale sign neither stops nor changes a number', async ({ page }) => {
+  await open(page, bare('number-field')); await boxes(page).evaluate((e: HTMLInputElement) => { e.readOnly = true; }); await press(page, MORE).click(); await expect(boxes(page)).toHaveValue('3'); await boxes(page).evaluate((e: HTMLInputElement) => { e.readOnly = false; e.value = '12'; });
+  await press(page, LESS).click({ force: true }); await expect(boxes(page)).toHaveValue('11'); await boxes(page).fill('12'); await off(page, false, true); await boxes(page).evaluate((e: HTMLInputElement) => { e.value = '5'; }); await press(page, MORE).click({ force: true }); await expect(boxes(page)).toHaveValue('6');
+});
+test('a number outside its form is reset with it, and its error goes', async ({ page }) => {
+  await open(page, `<form id="f"><button type="reset" id="reset">Reset</button></form>${bare('number-field').replace('id="boxes"', 'id="boxes" form="f"')}`); const error = page.getByText('Write a whole number, 1 to 12');
+  await boxes(page).fill('40'); await page.keyboard.press('Tab'); await expect(error).toBeVisible(); await off(page, false, true); await page.locator('#reset').click(); await expect(boxes(page)).toHaveValue('3'); await expect(error).toBeHidden(); await off(page, false, false);
+});
+test('an app that draws the part again when it hears the number keeps the focus, and hears the change', async ({ page }) => {
+  for (const type of ['partchange', 'input']) {
+    await open(page, `<div id="box">${bare('number-field')}</div>`, { app: `window.changes = []; root.addEventListener('change', e => changes.push(e.target.value)); root.addEventListener('${type}', e => { const value = e.detail?.value ?? (e.type === 'input' && e.target.value); if (!value) return; const box = one('#box'), text = box.innerHTML; box.innerHTML = text; one('#boxes').value = value; });` });
+    await boxes(page).focus(); for (const value of ['4', '5', '6']) { await page.keyboard.press('ArrowUp'); await expect(boxes(page), type).toHaveValue(value); expect(await at(page), type).toBe('boxes'); }
+    if (type === 'input') expect(await page.evaluate(() => (window as any).changes)).toEqual(['4', '5', '6']);
+  }
+});
+test('12.0 is 12: at its end a button is off, and nobody writes it another way', async ({ page }) => {
+  await open(page, bare('number-field')); await boxes(page).fill('12.0'); await off(page, false, true); await boxes(page).press('ArrowUp'); await expect(boxes(page)).toHaveValue('12.0');
 });
 test('it goes with the form as the browser\'s own number does: pressed, typed, empty, wrong, off, in a fieldset that is off, and after a reset', async ({ page }) => {
   const twin = '<label>Twin<input id="twin" name="twin" type="number" min="1" max="12" required value="3"></label>';
@@ -74,8 +97,8 @@ test('it is a field: a wrong number shows its error, nobody changes what was typ
   await press(page, LESS).click(); await expect(boxes(page)).toHaveValue('12'); await expect(error).toBeHidden(); await expect(boxes(page)).toHaveAttribute('aria-invalid', 'false');
 });
 test('a wheel over the number that has the focus scrolls the page and leaves the number', async ({ page }) => {
-  await open(page, `${bare('number-field')}<div style="height: 3000px"></div>`); await boxes(page).focus(); await boxes(page).hover(); await page.mouse.wheel(0, 60);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20); await expect(boxes(page)).toHaveValue('3'); await expect(boxes(page)).toBeEditable(); expect(await at(page)).toBe('boxes');
+  await open(page, `${bare('number-field')}<div style="height: 3000px"></div>`); await boxes(page).focus(); await boxes(page).hover(); await page.evaluate(() => { const w = window as any, seen = new Set<string>(); const look = () => { const c = new MessageChannel(); c.port1.onmessage = () => { seen.add(String(w.one('#boxes').readOnly)); w.drawn = [...seen]; }; c.port2.postMessage(0); requestAnimationFrame(look); }; requestAnimationFrame(look); }); for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 5);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20); await expect(boxes(page)).toHaveValue('3'); await expect(boxes(page)).toBeEditable(); expect(await page.evaluate(() => (window as any).drawn), 'no picture is drawn with it read only').toEqual(['false']); expect(await at(page)).toBe('boxes');
 });
 test('with a mouse the focus goes to the number; with a finger it stays where it was, so no keyboard comes up', async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true }), page = await context.newPage(); await open(page, bare('number-field'));

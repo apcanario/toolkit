@@ -551,8 +551,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.15: number, and switch in a form
 - **Changed:** `number-field`, a number with a minus and a plus; and `switch-field`, a setting that is saved with its form. Drawn in rcl alone.
 - **Decision:** both are the browser's own fields with something round them, so their values go with the form by themselves. Lost: a hidden input beside the button of `switch`, which a script must keep in step, and which knows no reset and no fieldset that is off. Lost too: a new state of `switch`, for that part acts at once, and one name for both would leave a person to ask what is saved already.
-- **Numbers:** 27 planted faults in the code (`docs/plans/ar-18/faults-15.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found. `switch-field.js` has 20 lines.
-- **Went wrong:** in Chromium a wheel over a number that has the focus changed it from 5 to 4, and the page did not scroll. The front check read the name `number-field` as a tile of the group "Form", for its rule was "ends in -field"; it has the three names now. The mark of the focus cut through the number, and the check found it.
+- **Numbers:** 34 planted faults in the code (`docs/plans/ar-18/faults-15.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found. `switch-field.js` has 16 lines.
+- **Went wrong:** in Chromium a wheel over a number that has the focus changed it from 5 to 4, and the page did not scroll. The front check read the name `number-field` as a tile of the group "Form", for its rule was "ends in -field"; it has the three names now. The mark of the focus cut through the number, and the check found it. A fresh reviewer found three errors that the tests had not: the switch had taken the class of the box of `progress`, so each bar had a circle; the two buttons stayed off when a fieldset went on again; and a number or a switch outside its form was reset and kept its error. A test asks now that no class is drawn in two sections of `desk.css`.
 - **Picture:** `docs/plans/ar-18/phone-15.jpg`, `docs/plans/ar-18/desktop-15.jpg`
 
 ### AR-18.14: right click, and a field with extras

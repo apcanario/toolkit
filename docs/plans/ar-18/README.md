@@ -505,7 +505,7 @@ python3 ui/test_undrawn.py; python3 ui/test_desk.py
 
 # AR-18.15: number, and switch in a form
 
-To press: `number-switch.html`, one file (`build-15.py`). A form that sends some boxes, with two numbers and three switches. Beside it stands what the form would send now, read with `FormData`. The address picks: `number-switch.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+To press: `number-switch.html`, one file (`build-15.py`). A form that sends some boxes, with two numbers and three switches. Beside it stands what is in the form now, read with `FormData`. The address picks: `number-switch.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
 
 | | |
 |---|---|
@@ -543,7 +543,7 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 ```
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-15.mjs                             # 27 planted faults of the library, each is found
+node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

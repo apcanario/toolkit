@@ -36,6 +36,10 @@ test('one that must be on: its error shows when it is turned off, is heard with 
   await home.click(); await expect(error).toBeVisible(); await expect(home).toHaveAttribute('aria-invalid', 'true'); await expect(home).toHaveAccessibleDescription(`The driver rings one time ${ERROR}`); expect((await told(page)).filter(e => 'valid' in e)).toEqual([{ of: 'switch-field', valid: false }]);
   await home.click(); await expect(error).toBeHidden(); await expect(home).toHaveAttribute('aria-invalid', 'false'); await home.click(); await page.locator('#reset').click(); await expect(error).toBeHidden(); await expect(home).toBeChecked();
 });
+test('outside its form it is reset with it, and its error goes', async ({ page }) => {
+  await open(page, `<form id="f"><button type="reset" id="reset">Reset</button></form>${bare('switch-field').replace('name="home"', 'name="home" form="f"')}`); await one(page, HOME).click(); await expect(page.getByText(ERROR)).toBeVisible();
+  await page.locator('#reset').click(); await expect(one(page, HOME)).toBeChecked(); await expect(page.getByText(ERROR)).toBeHidden(); await expect(one(page, HOME)).toHaveAttribute('aria-invalid', 'false');
+});
 test('in the part form: a wrong one stops it, its line leads to it, and the error goes when the app takes its rule away', async ({ page }) => {
   await open(page, FORM(`<div data-el="errors" hidden><h2 data-el="heading">Repair</h2><ul data-el="list"><li data-el="line"><a href="#home">${HOME}</a></li></ul></div>${bare('switch-field').replace('name="home"', 'id="home" name="home"').replace(' checked>', '>')}`, ' data-part="form"'), { app: HEARS });
   await page.locator('#send').click(); expect(await page.evaluate(() => (window as any).sent)).toEqual([]); await expect(page.getByText(ERROR)).toBeVisible(); await page.getByRole('link', { name: HOME }).click(); expect(await at(page)).toBe('home');

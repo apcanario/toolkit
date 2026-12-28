@@ -195,6 +195,8 @@ function arrows(e, group, root, kind) {
 }
 
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
+/** The parts of a form that stand outside it: their input has form="<id>". */
+const outside = (form, selector = EACH) => [...form.elements ?? []].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
   const root = el.getRootNode();
@@ -214,7 +216,7 @@ function mount(root = document) {
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
-  root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
+  root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) { sync(target); outside(target).forEach(el => look(el, root)); } }), { signal });
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
@@ -226,6 +228,8 @@ function mount(root = document) {
     for (const r of records) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
+      // a fieldset that is off takes all that is in it along
+      if (r.attributeName === 'disabled' && at.localName === 'fieldset') for (const el of all(at, EACH)) changed.add(el);
       spoken(at?.closest('output[for]'));
       for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) PARTS.get(el.dataset.part)?.gone?.(el);
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
@@ -238,7 +242,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, outside, sync, mount };
 })();
 const $strokes = (() => {
 // Strokes: for a part that a finger draws on, and for a canvas of an app. No part of its own: ui/take.py brings it with each part that imports it, or by its name.
