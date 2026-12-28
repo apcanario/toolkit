@@ -9,10 +9,10 @@ from functools import lru_cache
 # a name in code is no word: `draw(part)`, data-part, "look" as a value, tabs.part.html, --look, <part>
 CODE = r"""`[^`]*`|\b\w+\([^()]*\)|"[\w-]+"|<[^<>]*>|--[\w-]+|\w+(?:[-/_.]+\w+)+|[\w-]+=(?=\S)|[\w-]+:(?=[\w"'])"""
 # "look" as something that one does
-VERB_AFTER = r"(?:at|for|like|up|through|round|into|ahead|alike|as|back|away|out|the same|different|right|good|once|soon|broken)\b"
+VERB_AFTER = r"(?:at|for|like|up|through|round|into|ahead|alike|as|back|away|out|the same|different|right|good|once|soon|broken|disabled|grey|odd)\b"
 VERB = r"\b(?:(?:it|one|app|he|she|person|who|nobody|somebody|ear|this|that|text|page|which|what|everything|nothing) looks|look here|(?:to|not|cannot|can|must|they|you|we|I|people|words|buttons) look)\b"
 # "part 3" is a chapter; "in part" and "take part" are English
-PART = r"(?<!\bin )(?<!\btake )(?<!\btakes )(?P<part>\bparts?\b)(?! \d)(?! of (?!the library|armory|a look|a theme|the kit|its own|their own)| did not load)"
+PART = r"(?<!\bin )(?<!\btake )(?<!\btakes )(?<!\bmost )(?P<part>\bparts?\b)(?! \d)(?! of (?!the library|armory|a look|a theme|the kit|its own|their own)| did not load)"
 LOOK = rf"(?P<look>\blooks?\b)(?! {VERB_AFTER})"
 WORD = re.compile(rf"(?P<code>{CODE})|(?P<verb>{VERB})|{PART}|{LOOK}", re.I)
 SAY = {"part": "component", "parts": "components", "look": "theme", "looks": "themes"}
