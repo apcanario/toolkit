@@ -38,8 +38,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
   test('what one hears: the number and the hint with the input, the name of each cross, and what is gone', async ({ page }) => {
     await open(page, FORM(), { shadow }); await expect(field(page)).toHaveAccessibleDescription('2 picked An arrow key goes to the tags'); await expect(page.getByRole('list', { name: 'Stops that are picked' })).toBeVisible(); await expect(cross(page, 'Porto')).toBeVisible(); const line = page.locator('[data-el="told"]'); await expect(line).toHaveRole('status'); await expect(line).toHaveText('');
-    await field(page).focus(); await keys(page, 'Backspace'); await expect(line).toHaveText('Porto is gone'); await expect(field(page)).toHaveAccessibleDescription(/^1 picked/); await page.keyboard.type('po'); await keys(page, 'ArrowDown', 'Enter'); await expect(line, 'so the same words are said again').toHaveText('');
-    expect(await line.evaluate(e => e.getBoundingClientRect().width), 'nobody sees it').toBeLessThanOrEqual(1); expect(await page.locator('[data-el="count"]').evaluate(e => e.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
+    await field(page).focus(); await keys(page, 'Backspace'); await expect(line).toHaveText('Porto is gone'); expect(await line.evaluate(e => e.getBoundingClientRect().width), 'nobody sees it').toBeLessThanOrEqual(1); await expect(field(page)).toHaveAccessibleDescription(/^1 picked/); await page.keyboard.type('po'); await keys(page, 'ArrowDown', 'Enter'); await expect(line, 'so the same words are said again').toHaveText('');
+    expect(await page.locator('[data-el="count"]').evaluate(e => e.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
   });
 });
 test('Backspace with words in the input is of the words; one that is held stops when they are gone; with Ctrl it is of the browser', async ({ page }) => {
