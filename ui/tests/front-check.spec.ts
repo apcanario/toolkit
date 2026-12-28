@@ -412,6 +412,17 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['nobody sees the grey', ['grey-forms'], [['desk.css', null, '.d-streak.d-streak, .d-slab.d-slab { background: none; }']], ['state / grey-forms / at work']],
   ['grey forms that move for a person who asked for less', ['grey-forms'], [['desk.css', null, '.d-ghosts.d-ghosts::before { animation: d-along 2.4s steps(8, jump-none) infinite !important; }']], ['motion / grey-forms / rest']],
   ['nothing says that they did not come', ['grey-forms'], [['desk.css', null, '.d-soon .d-bad.d-bad { display: none; }']], ['state / grey-forms / failed']],
+  ['a list of commands, and a tour', ['commands', 'tour'], [], []],
+  ['the marked command is told by its colour alone', ['commands'], [['desk.css', null, '.d-do.d-do[data-now] { background: none; color: var(--red); } .d-do.d-do[data-now]::before { content: none; } .d-do.d-do[data-now] > .d-press { color: var(--mut); }']], ['contrast / commands / counted', 'contrast / commands / marked', 'contrast / commands / open', 'state / commands / marked']],
+  ['a command that is off looks as one that is on', ['commands'], [['desk.css', null, '.d-do.d-do[aria-disabled="true"] { color: var(--fg); }']], ['state / commands / off']],
+  ['commands that are too low for a finger', ['commands'], [['desk.css', null, '.d-do.d-do { min-height: 32px; }']], ['hit size / commands / open']],
+  ['nobody sees that nothing was found', ['commands'], [['desk.css', null, '.d-sumline.d-sumline > [data-el="none"] { display: none; }']], ['state / commands / none found']],
+  ['the keys of a command are too weak', ['commands'], [['desk.css', null, '.d-do.d-do > .d-press { color: var(--line); }']], ['contrast / commands / counted', 'contrast / commands / open']],
+  ['the field of the commands shows no focus', ['commands'], [['desk.css', null, '.d-wish.d-wish:focus-visible { outline: none; }']], ['focus / commands / dense, open, focus', 'focus / commands / focus']],
+  ['no line round the thing of a step', ['tour'], [['desk.css', null, '.d-round.d-round[data-lit]::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }']], ['contrast / tour / a step about a thing', 'contrast / tour / the last step']],
+  ['the veil lies over the thing too', ['tour'], [['desk.css', null, '.d-round.d-round[data-lit]::backdrop { clip-path: none; }']], ['state / tour / a step about a thing', 'state / tour / the last step']],
+  ['the cross of a tour is too small', ['tour'], [['desk.css', null, '.d-round.d-round > .d-cap > .d-x { width: 30px; }']], ['hit size / tour / a step about a thing', 'hit size / tour / open', 'hit size / tour / the last step']],
+  ['no mark of the focus on Next', ['tour'], [['desk.css', null, '.d-round.d-round > .d-ends > .d-full:focus-visible { outline: none; }']], ['focus / tour / dense, open, focus', 'focus / tour / focus']],
   ['a button group, and a time', ['button-group', 'time-field'], [], []],
   ['the buttons that wait look as before', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn[data-waits] { opacity: 1; }']], ['state / button-group / the others wait']],
   ['words of a group that are cut', ['button-group'], [['desk.css', null, '.d-joint.d-joint > .btn.btn { width: 60px; white-space: nowrap; overflow: hidden; }']], ['fit / button-group / at 320, 360, 390, 1000, 1920 px', 'fit / button-group / dense']],
@@ -587,14 +598,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 101 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 103 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 101]);
+  expect([said.faults, said.parts.length]).toEqual([[], 103]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

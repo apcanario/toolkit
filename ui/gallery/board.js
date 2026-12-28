@@ -70,6 +70,8 @@ import './button-group.js';
 import './time-field.js';
 import './pick-in-levels.js';
 import './product-menu.js';
+import './commands.js';
+import './tour.js';
 import './error-page.js';
 import './used-space.js';
 

@@ -32,6 +32,11 @@ export function begin(el, opener) {
   const root = el.getRootNode(), at = openerOf(el, root);
   if (root.activeElement !== at) at?.focus({ preventScroll: true });
 }
+/** The place in words that one edits in the page. The browser gives the focus back to them, and not the place: this one does, when they have the focus again. */
+export function placeIn(root) {
+  const at = root.activeElement, marks = at?.isContentEditable && (root.getSelection?.() ?? document.getSelection()), range = marks?.rangeCount ? marks.getRangeAt(0).cloneRange() : null;
+  return () => { if (range && root.activeElement === at && at.contains(range.startContainer)) { marks.removeAllRanges(); marks.addRange(range); } };
+}
 /** The focus goes back: to the opener that a person used, or the button of the closed menu that it stands in, or another opener; when none can take it, into the dialog that is on top now, or into a panel that is open beside the page. What cannot be reached takes no focus, so the first one that has it is right. */
 export function back(el, root) {
   const takes = to => { to?.focus(); return !!to && root.activeElement === to; };

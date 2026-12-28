@@ -1,0 +1,13 @@
+/* The layout of the list of commands, one for all looks: over the page, high up and always at the same height, so the field does not move when the list gets shorter. The field and the foot stay in view, and the list between them scrolls.
+   On a phone it leaves room for the keyboard of the phone. A look gives a ground, a line and a padding, and no place and no size. */
+[data-part="commands"] { --commands-top: min(14vh, 140px); --commands-air: 16px; box-sizing: border-box; position: fixed; inset: var(--commands-top) 0 auto; margin: 0 auto; padding: 0; width: min(var(--wide, 600px), 100vw - 2 * var(--commands-air)); max-width: none; height: fit-content; max-height: min(480px, 100vh - var(--commands-top) - var(--commands-air)); max-height: min(480px, 100dvh - var(--commands-top) - var(--commands-air)); overflow: hidden; }
+[data-part="commands"][open] { display: flex; flex-direction: column; }
+[data-part="commands"] > * { flex: none; }
+[data-part="commands"] > [data-el="list"] { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+:where([data-part="commands"]) :where([data-el="option"]) { box-sizing: border-box; width: 100%; text-align: start; }
+@media (max-width: 700px) { [data-part="commands"] { --commands-top: 8px; --commands-air: 8px; } }
+@media (max-width: 700px) and (pointer: coarse) { [data-part="commands"] { max-height: min(480px, 56vh); max-height: min(480px, 56dvh); } }
+/* a window as low as a phone on its side: all of it scrolls */
+@media (max-height: 360px) { [data-part="commands"] { --commands-top: 8px; --commands-air: 8px; overflow: auto; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); } [data-part="commands"] > [data-el="list"] { flex-shrink: 0; overflow: visible; } }
+/* the page stays where it is behind it. A page that has it in a shadow root writes this rule itself */
+:where(html:has([data-part="commands"]:modal)) { overflow: hidden; }

@@ -73,6 +73,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | hears that something is so for the whole app, such as "No network" | app-message |
 | answers one question with one of two or three buttons | button-group |
 | gives a time of the day, typed or taken from those that are free | time-field |
+| finds a command or a page by typing, from anywhere, with no mouse | commands |
+| is here for the first time, and is shown round | tour |
 | comes to a page that is not there, or that they may not see, and wants to go on | error-page |
 | sees how full a place is, before nothing more goes in | used-space |
 | takes one thing that stands under others: a street in a town in a country | pick-in-levels |
@@ -315,6 +317,11 @@ Ask the question. The first answer is the part at the left.
 | pick-in-levels, select | Is there more than one level? | pick-in-levels | select |
 | product-menu, top-bar | Do the links stay in this app? | top-bar: its pages are always in view | product-menu |
 | product-menu, menu | Do the entries lead to another place? | product-menu: links, by Tab | menu: actions, by the arrows |
+| commands, combobox | Is something done, or is a value given to a form? | commands: it is done, and the list is gone | combobox: the value stands in its field |
+| commands, menu | Is it about the whole app? | commands | menu: about the thing that it hangs on |
+| commands, side-nav | Does a person know the name of what they want? | commands: a few letters are enough | side-nav: it shows what there is |
+| tour, help-button | Is it said one time? | tour | help-button: it stays beside its field |
+| tour, dialog | Must a person answer? | dialog | tour: one reads, and goes on |
 | grey-forms, waiting | Is the place empty, and is the form of what comes known? | grey-forms | waiting: a sign and a line |
 | grey-forms, progress | Is it known how much is done? | progress | grey-forms: only that it comes |
 | cut-words, disclosure | Has what is away a title of its own? | disclosure: the title is the button | cut-words: one sees how the text begins |

@@ -44,10 +44,10 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
-const MODALS = ['sheet', 'dialog', 'side-panel']; // a native dialog that lies over the page
+const MODALS = ['sheet', 'dialog', 'side-panel', 'commands', 'tour']; // a native dialog that lies over the page
 const LAYERS = [...MODALS, 'toast', 'several-notes', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question', 'own-columns', 'time-field', 'pick-in-levels', 'product-menu'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
@@ -97,7 +97,7 @@ const HANDLED = {
   'several-notes': 'closed open opening closing rest hover focus pressed dense|newest|with no way back|folded|all open', 'grey-forms': 'dense|not begun|just begun|at work|new data|done|failed',
   'message-to-close': 'rest hover focus pressed busy dense|information|success|warning|fault|tried in vain|closed', 'app-message': 'rest hover focus pressed busy dense|information|success|warning|fault|tried in vain|none',
   'pick-in-levels': 'closed open opening closing rest hover focus pressed empty disabled chosen off dense|not valid|branch open|holds the chosen|one level|on its way|did not come', 'product-menu': 'closed open opening closing rest hover focus pressed current dense|all of them',
-  'button-group': 'rest hover focus pressed disabled busy dense|the others wait|under each other', 'time-field': 'closed open opening closing rest hover focus pressed empty disabled chosen off dense|not valid|read only',
+  'button-group': 'rest hover focus pressed disabled busy dense|the others wait|under each other', 'time-field': 'closed open opening closing rest hover focus pressed empty disabled chosen off dense|not valid|read only', commands: 'closed open opening closing backdrop rest hover focus pressed marked off dense|typed|waits|none found|counted', tour: 'closed open opening closing backdrop hover focus pressed dense|at an end|a step about a thing|the last step',
   'error-page': 'rest hover focus pressed busy dense|not found|no right|fault|tried in vain', 'used-space': 'rest hover focus pressed dense|good|nearly full|full|over the limit|not known|small',
   'large-number': 'rest hover focus pressed dense|up|down|the same|up and bad|down and bad|on its way|no value', history: 'rest hover focus pressed disabled busy dense|still going on|went wrong|done|failed',
   state: 'dense|neutral|information|at work|success|warning|fault',
@@ -793,6 +793,31 @@ async function look(tab, job) {
         for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
         if (first) for (const f of await tab.do('layerFits')) say('fit', f.reason, { state, element: f.name, box: f.box });
         await snap();
+      }
+      if (part === 'commands') { // the lines under the list, and the marked command told from the others with no colour
+        const box = await tab.do('firstCommand'), one = grow(box, 0), was = await tab.shot(one); await tab.do('markNext');
+        if (greyed(await tab.shot(one), was) < one.width * one.height / 20) say('state', 'with no colour it looks as the others', { state: 'marked', element: 'option', box });
+        for (const state of ['waits', 'none found', 'counted']) {
+          const line = await tab.do('commandsAre', state), now = await tab.do('words'), at = await tab.do('layer');
+          if (!line || !now.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state, element: name });
+          for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+          await contrast(now, grow(at.box, 0), state);
+          if (first) for (const f of await tab.do('layerFits')) say('fit', f.reason, { state, element: f.name, box: f.box });
+          await snap();
+        }
+      }
+      if (part === 'tour') { // the thing of a step is seen as it is, with a line round it; at the last step there is another button
+        for (const [n, state] of [[2, 'a step about a thing'], [3, 'the last step']]) {
+          await tab.do('closeTour'); const still = await tab.shot(all), thing = await tab.do('tourAt', n), now = await tab.shot(all), at = await tab.do('layer');
+          if (changed(now, still, { x: Math.ceil(thing.x) + 1, y: Math.ceil(thing.y) + 1, w: Math.floor(thing.w) - 2, h: Math.floor(thing.h) - 2 }) > DRAWN) say('state', 'the thing that it speaks of does not look as before', { state, element: 'thing', box: thing });
+          const line = change(now, still, { x: thing.x - 8, y: thing.y - 8, w: thing.w + 16, h: 4 }, SIGN_AREA);
+          if (line < SHAPE - ROUND) say('contrast', `the line round the thing has ${said(line)}:1, not ${SHAPE}:1`, { state, element: 'thing', box: thing });
+          for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+          await contrast(await tab.do('words'), grow(at.box, 0), state);
+          for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+          if (first) for (const f of await tab.do('layerFits')) say('fit', f.reason, { state, element: f.name, box: f.box });
+          await snap();
+        }
       }
       if (PICKS.includes(part)) for (const [ask, state] of [['wait', 'waits'], ['none', 'none found']]) { // the words under the list
         await tab.do(ask, true);

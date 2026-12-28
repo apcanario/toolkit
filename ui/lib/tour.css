@@ -1,0 +1,5 @@
+/* The layout of a tour, one for all looks: a small box beside the thing that it speaks of, and a veil with a hole where that thing is. The script writes the hole into --tour-x, --tour-y, --tour-w and --tour-h; hang.css has the greatest size of the box.
+   A look gives the box a ground, a line and a padding, and the ::backdrop its colour and the frame round the hole. It gives no place. */
+[data-part="tour"] { box-sizing: border-box; width: min(var(--wide, 320px), 100vw - 16px); height: fit-content; padding: 0; }
+/* the hole: what the step speaks of is seen as it is */
+[data-part="tour"][data-lit]::backdrop { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--tour-x) var(--tour-y), var(--tour-x) calc(var(--tour-y) + var(--tour-h)), calc(var(--tour-x) + var(--tour-w)) calc(var(--tour-y) + var(--tour-h)), calc(var(--tour-x) + var(--tour-w)) var(--tour-y), var(--tour-x) var(--tour-y)); }

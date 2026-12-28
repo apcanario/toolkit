@@ -39,6 +39,6 @@
     "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
     "no person has tested it with a screen reader"
   ],
-  "related": ["small-question", "menu", "tooltip", "sheet", "disclosure", "help-button"],
+  "related": ["small-question", "menu", "tooltip", "sheet", "disclosure", "help-button", "tour"],
   "status": { "state": "progress", "since": "b8bdc7be", "reviewed": null }
 }

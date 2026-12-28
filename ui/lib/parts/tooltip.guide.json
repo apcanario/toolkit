@@ -36,6 +36,6 @@
     "a control that is off with the native disabled takes no focus and tells no mouse: write aria-disabled when its words count",
     "no person has tested it with a screen reader"
   ],
-  "related": ["button", "popover", "help-button"],
+  "related": ["button", "popover", "help-button", "tour"],
   "status": { "state": "progress", "since": "b8bdc7be", "reviewed": null }
 }
