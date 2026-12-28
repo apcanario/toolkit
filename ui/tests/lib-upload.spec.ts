@@ -125,8 +125,8 @@ test('size and percent are written as in the language of the page', async ({ pag
   await open(page, PAGE.replace('<form ', '<form lang="de" '), { app: APP }); await input(page).setInputFiles([file('a.pdf', 2_400_000), file('b.pdf', 81_500), file('c.pdf', 12)]); const size = (name: string) => line(page, name, 'size').evaluate(e => e.textContent!.replace(/\s/g, ' ')); expect([await size('a.pdf'), await size('b.pdf'), await size('c.pdf')]).toEqual(['2,4 MB', '82 kB', '12 Byte']);
   await call(page, 'went', 'a.pdf', .5); expect((await line(page, 'a.pdf', 'value').textContent())!.replace(/\s/g, ' ')).toBe('50 %');
 });
-test('a reset empties the list; files that the app puts in get their rows', async ({ page }) => {
-  await open(page, PAGE); await input(page).setInputFiles([file('a.pdf'), file('x.txt', 5, 'text/plain')]); await page.locator('#reset').click(); await expect(rows(page)).toHaveCount(0); await expect(page.locator('[data-el="rows"]')).toBeHidden(); expect(await sent(page)).toEqual(['']);
+for (const shadow of [false, true]) test(`a reset empties the list; files that the app puts in get their rows${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
+  await open(page, PAGE, { shadow }); await input(page).setInputFiles([file('a.pdf'), file('x.txt', 5, 'text/plain')]); await page.locator('#reset').click(); await expect(rows(page)).toHaveCount(0); await expect(page.locator('[data-el="rows"]')).toBeHidden(); expect(await sent(page)).toEqual(['']);
   await page.evaluate(() => { const w = window as any, d = new DataTransfer(); d.items.add(new File(['x'], 'old.pdf', { type: 'application/pdf' })); w.one('#bills').files = d.files; w.sync(w.one('[data-part="upload"]')); }); expect(await names(page)).toEqual(['old.pdf']); expect(await sent(page)).toEqual(['old.pdf']);
   await page.evaluate(() => { const w = window as any; w.one('#bills').value = ''; w.sync(w.one('[data-part="upload"]')); }); await expect(rows(page)).toHaveCount(0);
 });
