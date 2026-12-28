@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. AR-18.24: huge table and a list to select, in rcl alone; its part is further down. AR-18.27: person, and cut words, in rcl alone; its part is further down. AR-18.28: message to close, and app message, in rcl alone; its part is further down. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is further down. AR-18.18: from, to, and a slider with two ends, in rcl alone; its part is further down. AR-18.25: large number, and history, in rcl alone; its part is further down. AR-18.23: own columns, and cells to edit, in rcl alone; its part is further down. AR-18.22: a small question, and rows that open, in rcl alone; its part is further down. AR-18.21: tree, and two panes, in rcl alone; its part is further down. AR-18.19: edit in place, and upload, in rcl alone; its part is further down. AR-18.16: choice in a form, and tags in a field, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -722,6 +722,53 @@ To press: `number-switch.html`, one file (`build-15.py`). A form that sends some
 cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.28: message to close, and app message
+
+To press: `messages.html`, one file (`build-28.py`). One order of a bakery that was not saved, and the strip over the whole app. The address picks: `messages.html?size=dense&mode=dark&dir=rtl&grey=1&old=1&say=warning&vain=1` (say: what the strip says; the others stand in `build-28.py`; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, after a second try, with the network back, with news, and with the colour taken out, light and dark. `pictures-28.mjs` stops when a thing goes out of the window, or when the strip does not say what the title says | `phone-28.jpg` |
+| Before and after at 1440 px, and at 1024 px for a finger, dense, and from right to left | `desktop-28.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Alert of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) | It does not take the focus, it does not go away by itself, and one that is there from the start is not said |
+| [Status messages of the W3C](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | `role="status"` for how things stand, heard with no focus; `alert` for an error |
+| [Atlassian, banner](https://atlassian.design/components/banner/usage) | At the top, it pushes the page down, one at a time, and a person cannot close what is still so |
+| [Carbon, notification](https://www.carbondesignsystem.com/building-blocks/core/components/notification/usage) | One button at most, under the words on a phone; the cross at the end; it stays until it is closed or solved |
+
+Not read, for this session could not reach them: the pages of MDN and of the HTML standard about `navigator.onLine`. What stands here about it (that "online" can lead nowhere, and the two events) is from memory.
+
+## Decided
+
+- **The place is the component, and the message is in it.** The place is there from the start, or a screen reader says nothing. Empty, it takes no room and no gap.
+- **Two new components, and `alert` stays as it is.** Lost: a cross in `alert`, which would need a drawing in 15 looks and code for each app that has one.
+- **Polite, for all kinds.** The app writes `role="alert"` when a fault stops the person.
+- **A try in vain gets other words in the same place.** Lost: a second message under the first one.
+- **`shut` and not `close`:** a dialog closes on a button with that name.
+- **By key the focus goes to the next thing in the page.** With a mouse or a finger nothing jumps, and no keyboard comes up on a phone.
+- **A loss of less than a second is not told,** nor is its end.
+- **The strip stays at the top,** but not in a window of 420 px or lower: there it would take the page away.
+
+## Left out, with its reason
+
+- A time after which a message goes: `toast` does that.
+- A question to the server if it is there: only the app knows its server.
+- Escape: in a dialog it would close both.
+- A memory of what was closed: the library stores nothing.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-message-to-close lib-app-message   # what the parts do
+cd ui && npx playwright test front-check -g desk                    # planted faults of a look
+node docs/plans/ar-18/faults-28.mjs                                 # 50 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

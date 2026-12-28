@@ -400,6 +400,15 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['no button for the rest of the words', ['cut-words'], [['desk.css', null, '.d-unfold.d-unfold { visibility: hidden; }']], ['contrast / cut-words / rest', 'focus / cut-words / dense, focus', 'focus / cut-words / focus', 'state / cut-words / cut', 'state / cut-words / hover', 'state / cut-words / pressed']],
   ['both words of the button', ['cut-words'], [['desk.css', null, '.d-unfold.d-unfold [hidden] { display: inline !important; }']], ['fit / cut-words / open, at 320 px', 'state / cut-words / hidden', 'state / cut-words / open']],
   ['open, the words are still cut', ['cut-words'], [['desk.css', null, '.d-clip.d-clip .d-prose { max-height: 45px; overflow: hidden; }']], ['contrast / cut-words / open', 'fit / cut-words / open, at 320, 360 px', 'fit / cut-words / open, at 320, 360, 390, 1000 px', 'fit / cut-words / open, at 320, 360, 390, 1000, 1920 px']],
+  ['a message to close, and a strip over the app', ['message-to-close', 'app-message'], [], []],
+  ['what went well with the sign of news', ['message-to-close'], [['desk.css', null, '.d-notice.d-notice[data-kind="success"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }']], ['state / message-to-close / success']],
+  ['a message with no sign', ['message-to-close', 'app-message'], [['desk.css', null, '.d-notice.d-notice > .d-seal::before { content: none; }']], ['missing / app-message / fault', 'missing / app-message / information', 'missing / app-message / success', 'missing / app-message / warning', 'missing / message-to-close / fault', 'missing / message-to-close / information', 'missing / message-to-close / success', 'missing / message-to-close / warning']],
+  ['a cross that is too small for a finger', ['message-to-close'], [['desk.css', null, '.d-out.d-out { width: 30px; }']], ['hit size / message-to-close', 'hit size / message-to-close / tried in vain']],
+  ['a cross that shows no focus', ['message-to-close'], [['desk.css', null, '.d-notice .d-out.d-out:focus-visible { outline: none; }']], ['focus / message-to-close / dense, focus', 'focus / message-to-close / focus']],
+  ['a button that tries again and looks as before', ['message-to-close'], [['desk.css', null, '.d-retry.d-retry[aria-busy="true"] { background: none; }']], ['state / message-to-close / busy']],
+  ['a strip whose words are too weak', ['app-message'], [['desk.css', null, '.d-overall.d-overall .d-detail { color: color-mix(in srgb, var(--ink) 40%, var(--under)); }']], ['contrast / app-message / as it opens', 'contrast / app-message / dense, information', 'contrast / app-message / dense, success', 'contrast / app-message / dense, warning', 'contrast / app-message / information', 'contrast / app-message / success', 'contrast / app-message / warning', 'contrast / app-message / tried in vain']],
+  ['a try in vain that says nothing', ['app-message'], [['desk.css', null, '.d-overall.d-overall [data-el="again"] { display: none; }']], ['state / app-message / tried in vain']],
+  ['a message that shows both of its words', ['message-to-close'], [['desk.css', null, '.d-notice.d-notice .d-detail { display: block !important; }']], ['fit / message-to-close / at 320 px', 'fit / message-to-close / tried in vain, at 320 px', 'state / message-to-close / hidden', 'state / message-to-close / tried in vain']],
   ['weak digits of a count', ['count'], [['desk.css', null, '.d-mote.d-mote { background: var(--red); color: #000; } .d-mote.d-mote { color: var(--bg); }']], ['contrast / count / as it opens']],
   ['large numbers, and a history', ['large-number', 'history'], [], []],
   ['a bad trend that only its red tells from a good one', ['large-number'], [['desk.css', null, '.d-moved.d-moved[data-bad]::before { clip-path: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); }']], ['state / large-number / down and bad', 'state / large-number / up and bad']],
@@ -534,14 +543,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 91 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 93 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 91]);
+  expect([said.faults, said.parts.length]).toEqual([[], 93]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

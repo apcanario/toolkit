@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.28: message to close, and app message
+- **Changed:** `message-to-close`, a message in the page with a cross and a button that tries again; and `app-message`, one strip over the whole app that hears the network by itself. Drawn in rcl alone.
+- **Decision:** a message is a strip of squares on one grid: the sign, the words, the button, the cross. Red fills one square, the one of a fault. Lost: a soft red ground, which makes the words weak and says nothing with no colour. The strip shows one message, the worst. Lost: a pile of them, which pushes the page out of the window. When a message is closed by key the focus goes to the next thing. Lost: to leave it to the browser, which forgets it.
+- **Numbers:** 50 planted faults in the code (`docs/plans/ar-18/faults-28.mjs`) and 8 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** Enter that was held closed the next message too. The repair worked with one part in the page and failed with two, for each of them wrote on the same note. The name `close` for the cross would have closed the dialog that a message stands in, so it is `shut`.
+- **Picture:** `docs/plans/ar-18/phone-28.jpg`, `docs/plans/ar-18/desktop-28.jpg`
+
 ### AR-18.27: person, and cut words
 - **Changed:** `person`, a small picture or the letters of a name; and `cut-words`, a long text with a button for the rest. Drawn in rcl alone.
 - **Decision:** the letters stand in the full square of the look, black on light and light on black. Lost: a colour for each name, which says nothing about a person. The one with nobody has the red point, for that is the one that somebody must take. Lost: a grey head. The words open in their place, by the same press for a finger, a mouse and a key. Lost: a tooltip, which a finger never sees.
