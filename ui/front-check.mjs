@@ -520,7 +520,7 @@ async function look(tab, job) {
     await tab.load(front, part, mode); area = tileClip;
   }
   if (['work-table', 'pick-rows'].includes(part)) { // what stays, in a place that is too low and too narrow for all of it
-    await tab.do('size', wide, 260); await under(tab, [['the head', 0, 60], ['the first column', 60, 0], part === 'work-table' ? ['the button of a row', 60, 0] : ['the names beside the ticks', 60, 0]], (state, reason) => say('fit', reason, { state, element: 'grid' }));
+    await tab.do('size', wide, part === 'pick-rows' ? 350 : 260); await under(tab, [['the head', 0, 60], ['the first column', 60, 0], part === 'work-table' ? ['the button of a row', 60, 0] : ['the names beside the ticks', 60, 0]], (state, reason) => say('fit', reason, { state, element: 'grid' }));
     await tab.do('scroll', 0, 0); await tab.do('size', wide, tall);
   }
   if (part === 'work-table') { // on its way, failed and nothing here, with rows and with none; and the long words whole

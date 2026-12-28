@@ -55,24 +55,24 @@
       "why": "a person ticks some, says once that they are paid, and hears how many; then the ticks are gone and the focus is at the rows"
     },
     {
-      "name": "four boxes with one name",
+      "name": "boxes with one name, and no number",
       "good": false,
       "markup": "pick-rows.bad-names.html",
-      "why": "a screen reader hears \"Tick\" four times, nobody hears how many are ticked, and Delete is there with none"
+      "why": "a screen reader hears \"Tick\" for each row and knows none of them, and nobody hears how many are ticked"
     }
   ],
   "access": [
     "each tick is heard with the name of its row, and the one in the head as partly on when some are",
     "how many are ticked is said aloud after each change, one time for many at once",
-    "all ticks are one stop of the Tab key; from the tick of a row Tab goes to the button of that row",
-    "Shift takes some with the mouse and by key, and nothing needs a drag",
+    "a person goes past all ticks in one step, and from the tick of a row to the button of that row",
+    "some rows in a line are taken in one go with the mouse or by key, and nothing needs a drag",
     "when a row goes, the focus is at the row that has its place"
   ],
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
-    "Escape on a tick takes all of them away, and there is no way back: an app that wants one keeps the last list",
+    "one key takes all ticks away, and there is no way back: an app that wants one keeps the last list",
     "a value whose row the app took away stays in the list until the app says pick(el)",
-    "a person must know that the arrows go from tick to tick, and what Shift does: nothing on the page says it",
+    "a person must know the keys that go from tick to tick and take some: nothing on the page says them",
     "ticks of rows that the filter hides count too, and the line does not say how many of them nobody sees",
     "one row only, as with radios, is not built",
     "no person has tested it with a screen reader"
@@ -87,7 +87,7 @@
   ],
   "status": {
     "state": "trial",
-    "since": "SINCE",
+    "since": "08f80ef8",
     "reviewed": null
   }
 }

@@ -42,6 +42,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
           // nothing here, and the button after a bad end: the work table shows them in their state
           if (e.closest('[data-part="work-table"] [hidden]')) continue;
+          // the box that carries "all of the list", which nobody sees, and its button, which comes when the whole page is ticked
+          if (e.matches('[data-el="entire"][hidden], [data-el="every"][hidden]')) continue;
           // the button that closes the menu is there when it lies over the page
           if (e.matches('[data-part="side-nav"]:not([popover]) [data-el="close"]')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);

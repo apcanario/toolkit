@@ -52,7 +52,7 @@
   ],
   "access": [
     "how many is said aloud after each change, and the line is in the page before the first one",
-    "the tools are one stop of the Tab key",
+    "a person goes past all tools in one step",
     "when the buttons go, the focus stays in the line, or goes back to the rows in `pick-rows`"
   ],
   "limits": [
@@ -69,7 +69,7 @@
   ],
   "status": {
     "state": "trial",
-    "since": "SINCE",
+    "since": "08f80ef8",
     "reviewed": null
   }
 }

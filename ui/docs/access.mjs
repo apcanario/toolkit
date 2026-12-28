@@ -61,7 +61,7 @@ const TEN_KEYS = 'by key: one stop, an arrow goes to all ten and round, and the 
 // the parts of step AR-18.9
 const ROWS_KEYS = 'by key: the buttons of the rows are one stop, the arrows go from row to row, and Enter opens the menu', ROWS_AXE = 'axe finds nothing: with rows, on their way, failed, with none, with the menu open; and nothing here alone';
 // the parts of step AR-18.10
-const TICK_KEYS = 'by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none', TICK_AXE = 'axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone';
+const MANY_ROWS_KEYS = 'by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none', MANY_ROWS_AXE = 'axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -90,8 +90,8 @@ export const HELD = {
   'many-tabs': { ...fits('lib-many-tabs', 'axe finds nothing: all in the row, some in the menu, and with the menu open; a screen reader counts all ten'), keys: { Tab: TEN_KEYS, 'ArrowRight, ArrowLeft': TEN_KEYS, 'Home, End': TEN_KEYS, 'ArrowDown, ArrowUp': [TEN_KEYS, 'ArrowDown'] }, file: 'lib-many-tabs' },
   pagination: { ...fits('lib-pagination', 'axe finds nothing: 1 page, 400, no known end, and narrow'), keys: { Tab: TURN_KEYS, 'Enter, Space': NUMBER_KEYS, Enter: NUMBER_KEYS }, file: 'lib-pagination' },
   'work-table': { ...fits('lib-work-table', ROWS_AXE), keys: { Tab: ROWS_KEYS, 'ArrowDown, ArrowUp': ROWS_KEYS, 'PageDown, PageUp': ROWS_KEYS, 'Home, End': ROWS_KEYS, 'Enter, Space': [ROWS_KEYS, 'Space'], Escape: ROWS_KEYS }, file: 'lib-work-table' }, 'nothing-here': { ...fits('lib-work-table', ROWS_AXE), keys: away('it has no key of its own: its step is a native button or a link') },
-  'pick-rows': { ...fits('lib-pick-rows', TICK_AXE), keys: Object.fromEntries(['Tab', 'Space', 'Shift+Space', 'ArrowDown, ArrowUp', 'Shift+ArrowDown, Shift+ArrowUp', 'PageDown, PageUp', 'Home, End', 'Control+A', 'Escape'].map(k => [k, TICK_KEYS])), file: 'lib-pick-rows' },
-  'act-on-many': { ...fits('lib-pick-rows', TICK_AXE), keys: { Tab: TICK_KEYS, 'ArrowRight, ArrowLeft, Home, End': [TICK_KEYS, 'ArrowRight'], 'Enter, Space': [TICK_KEYS, 'Enter'] }, file: 'lib-pick-rows' },
+  'pick-rows': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: Object.fromEntries(['Tab', 'Space', 'Shift+Space', 'ArrowDown, ArrowUp', 'Shift+ArrowDown, Shift+ArrowUp', 'PageDown, PageUp', 'Home, End', 'Control+A', 'Escape'].map(k => [k, MANY_ROWS_KEYS])), file: 'lib-pick-rows' },
+  'act-on-many': { ...fits('lib-pick-rows', MANY_ROWS_AXE), keys: { Tab: MANY_ROWS_KEYS, 'ArrowRight, ArrowLeft, Home, End': [MANY_ROWS_KEYS, 'ArrowRight'], 'Enter, Space': [MANY_ROWS_KEYS, 'Enter'] }, file: 'lib-pick-rows' },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

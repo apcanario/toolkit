@@ -18,6 +18,52 @@
  ],
  "parts": [
   {
+   "part": "act-on-many",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-pick-rows.spec.ts",
+     "test": "by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none",
+     "say": "not pressed by a test: ArrowRight; Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-pick-rows.spec.ts",
+     "test": "axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "alert",
    "kind": "part",
    "cells": {
@@ -1179,6 +1225,51 @@
      "state": "partly",
      "by": "ui/tests/lib-pagination.spec.ts",
      "test": "axe finds nothing: 1 page, 400, no known end, and narrow",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "pick-rows",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-pick-rows.spec.ts",
+     "test": "by key: one stop for all ticks, the arrows go, Space ticks, Shift takes some, Control+A all, Escape none"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-pick-rows.spec.ts",
+     "test": "axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone",
      "say": "on the bare part, with no look"
     },
     "person": {
