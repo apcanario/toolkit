@@ -23,7 +23,7 @@ const PAGE = `<form id="f"><button type="button" id="before">Before</button>${EM
 const sent = (page: Page) => page.evaluate(() => [...new FormData((window as any).root.getElementById('f'))].map(([, v]) => (v as File).name));
 /** window.log: what the app hears; window.job[name]: the item of a file. It says no when window.not is the word. */
 const APP = `Object.assign(window, { log: [], job: {} }); const nameOf = i => i.file?.name ?? 'one of the page';
-  root.addEventListener('partchange', e => { const d = e.detail; if (!d.what) return; for (const i of d.items ?? []) job[nameOf(i)] = i; log.push(d.what === 'add' ? 'add ' + d.items.map(nameOf).join('+') + (d.refused.length ? ' refused ' + d.refused.map(i => nameOf(i) + ':' + i.why).join('+') : '') + (d.left ? ' left ' + d.left : '') : d.what + ' ' + nameOf(d.item)); if (window.not === d.what) e.preventDefault(); });
+  root.addEventListener('partchange', e => { const d = e.detail; if (!d.what) return; for (const i of d.items ?? []) job[nameOf(i)] = i; log.push(d.what === 'add' ? 'add ' + d.items.map(nameOf).join('+') + (d.refused.length ? ' refused ' + d.refused.map(i => nameOf(i) + ':' + i.why).join('+') : '') + (d.left ? ' left ' + d.left : '') + (d.replaces.length ? ' for ' + d.replaces.map(nameOf) : '') : d.what + ' ' + nameOf(d.item)); if (window.not === d.what) e.preventDefault(); });
   for (const t of ['input', 'change']) root.getElementById('bills').addEventListener(t, e => { const words = [...e.target.files].map(f => f.name).join('+'); if (t === 'input') window.first = words; else log.push(words === first ? 'change ' + words : 'the two events differ'); });`;
 const heard = (page: Page) => page.evaluate(() => (window as any).log.splice(0) as string[]);
 const call = (page: Page, what: 'went' | 'arrived' | 'failed', name: string, ...rest: unknown[]) => page.evaluate(([what, name, rest]) => (window as any).lib.upload[what as string]((window as any).job[name as string], ...rest as unknown[]) as boolean, [what, name, rest]);
@@ -71,7 +71,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await open(page, PAGE, { shadow, app: APP }); await input(page).setInputFiles(['a', 'b', 'c', 'd', 'e'].map(n => file(`${n}.pdf`))); expect(await names(page)).toEqual(['a.pdf', 'b.pdf', 'c.pdf']); await expect(page.getByText('There is room for 3 files. Left out: 2')).toBeVisible(); expect(await heard(page)).toEqual(['add a.pdf+b.pdf+c.pdf left 2', 'change a.pdf+b.pdf+c.pdf']);
     await page.getByRole('button', { name: 'Remove a.pdf' }).click(); await expect(page.locator('[data-el="full"]')).toHaveText(''); await input(page).setInputFiles([file('d.pdf')]); expect(await names(page)).toEqual(['b.pdf', 'c.pdf', 'd.pdf']);
     // a wrong one takes no place from a right one
-    await page.getByRole('button', { name: 'Remove b.pdf' }).click(); await input(page).setInputFiles([file('x.txt', 5, 'text/plain'), file('e.pdf')]); expect(await names(page)).toEqual(['c.pdf', 'd.pdf', 'e.pdf']); await expect(page.locator('[data-el="full"]')).toContainText('Left out: 1');
+    await page.getByRole('button', { name: 'Remove b.pdf' }).click(); await input(page).setInputFiles([file('x.txt', 5, 'text/plain'), file('e.pdf')]); expect(await names(page)).toEqual(['c.pdf', 'd.pdf', 'e.pdf']); await expect(page.locator('[data-el="full"]')).toHaveText('x.txt: This is no PDF and no picture');
   });
 });
 
@@ -87,9 +87,20 @@ test('a file that is there already is not added twice; a file that is picked ane
   await call(page, 'failed', 'b.pdf', 'No space'); await expect(line(page, 'b.pdf', 'why')).toHaveText('No space'); await input(page).setInputFiles([may]); expect(await names(page)).toEqual(['a.pdf', 'b.pdf', 'may.pdf']); expect(await sent(page)).toEqual(['a.pdf', 'may.pdf']);
 });
 test('one file: a new one takes the place of the old one, and a wrong one does not', async ({ page }) => {
-  await open(page, ONE, { app: APP }); await input(page).setInputFiles([file('may.pdf')]); await heard(page); await input(page).setInputFiles([file('june.pdf')]); expect(await names(page)).toEqual(['june.pdf']); expect(await heard(page)).toEqual(['remove may.pdf', 'add june.pdf', 'change june.pdf']); expect(await sent(page)).toEqual(['june.pdf']);
+  await open(page, ONE, { app: APP }); await input(page).setInputFiles([file('may.pdf')]); await heard(page); await input(page).setInputFiles([file('june.pdf')]); expect(await names(page)).toEqual(['june.pdf']); expect(await heard(page)).toEqual(['add june.pdf for may.pdf', 'change june.pdf']); expect(await sent(page)).toEqual(['june.pdf']);
   await input(page).setInputFiles([file('x.txt', 5, 'text/plain')]); expect(await names(page)).toEqual(['june.pdf', 'x.txt']); expect(await sent(page)).toEqual(['june.pdf']);
   await drag(page, '#bills', [{ name: 'a.pdf' }, { name: 'b.pdf' }]); expect(await names(page)).toEqual(['a.pdf']); await expect(page.locator('[data-el="full"]')).toContainText('Left out: 1');
+});
+test('one file: the app says no to the new one, and the old one is there as it was; with one row a wrong one says why', async ({ page }) => {
+  await open(page, single(ONE), { app: APP }); await input(page).setInputFiles([file('may.pdf')]); await call(page, 'went', 'may.pdf', .4); await page.evaluate(() => { (window as any).not = 'add'; }); await input(page).setInputFiles([file('june.pdf')]);
+  expect(await names(page)).toEqual(['may.pdf']); expect(await sent(page)).toEqual(['may.pdf']); await expect(line(page, 'may.pdf', 'value')).toHaveText('40%'); await expect(line(page, 'may.pdf', 'start')).toBeVisible(); expect(await line(page, 'may.pdf', 'bar').evaluate((e: HTMLProgressElement) => e.position)).toBeCloseTo(.4); expect(await call(page, 'arrived', 'may.pdf')).toBe(true); await heard(page);
+  await input(page).setInputFiles([file('x.txt', 5, 'text/plain')]); expect(await names(page)).toEqual(['may.pdf']); await expect(page.locator('[data-el="full"]')).toHaveText('x.txt: This is no PDF and no picture'); expect((await heard(page))[0]).toBe('add  refused x.txt:type');
+  // the row with the focus goes: the focus is on the place
+  await page.evaluate(() => { (window as any).not = ''; }); await page.getByRole('button', { name: 'Remove may.pdf' }).focus(); await drag(page, '#bills', [{ name: 'a.pdf' }]); expect(await names(page)).toEqual(['a.pdf']); await expect(input(page)).toBeFocused();
+});
+test('the error goes when a file that failed arrives after all; a listener can call sync(); a row that the app took out is no more', async ({ page }) => {
+  await open(page, PAGE, { app: `${APP} root.addEventListener('partchange', () => sync(root));` }); const error = page.getByText('Add at least one bill'); await input(page).setInputFiles([file('a.pdf')]); await call(page, 'failed', 'a.pdf'); await input(page).evaluate((e: HTMLInputElement) => e.checkValidity()); await expect(error).toBeVisible(); await call(page, 'arrived', 'a.pdf'); await expect(error).toBeHidden();
+  await input(page).setInputFiles([file('b.pdf')]); expect(await names(page)).toEqual(['a.pdf', 'b.pdf']); await row(page, 'b.pdf').evaluate(e => e.remove()); expect([await call(page, 'went', 'b.pdf', .5), await call(page, 'arrived', 'b.pdf'), await call(page, 'failed', 'b.pdf')]).toEqual([false, false, false]);
 });
 test('the field hears it: a missing file is an error, and it goes when one is there', async ({ page }) => {
   await open(page, PAGE); const error = page.getByText('Add at least one bill'); await expect(error).toBeHidden(); await input(page).evaluate((e: HTMLInputElement) => e.checkValidity()); await expect(error).toBeVisible();
@@ -133,7 +144,10 @@ test('from right to left a size and a name are read in their own way', async ({ 
   expect(await line(page, 'a.pdf', 'size').evaluate(e => { const at = (from: number, to: number) => { const r = document.createRange(); r.setStart(e.firstChild!, from); r.setEnd(e.firstChild!, to); return r.getBoundingClientRect().x; }; return at(0, 3) < at(4, 6); })).toBe(true);
 });
 test('the app draws the state: it hears what was picked, and the library writes no row', async ({ page }) => {
-  await open(page, PAGE.replace('data-el="upload"', 'data-el="upload" data-controlled'), { app: APP }); await input(page).setInputFiles([file('a.pdf'), file('x.txt', 5, 'text/plain')]); expect((await heard(page))[0]).toBe('add a.pdf refused x.txt:type'); await expect(rows(page)).toHaveCount(0); await drag(page, '#bills', [{ name: 'b.pdf' }]); expect(await heard(page)).toEqual(['add b.pdf']);
+  await open(page, PAGE.replace('data-el="upload"', 'data-el="upload" data-controlled'), { app: APP }); await input(page).setInputFiles([file('a.pdf'), file('x.txt', 5, 'text/plain')]); expect(await heard(page)).toEqual(['add a.pdf refused x.txt:type', 'change a.pdf+x.txt']); await expect(rows(page)).toHaveCount(0); await drag(page, '#bills', [{ name: 'b.pdf' }]); expect(await heard(page)).toEqual(['add b.pdf']);
+  // the rows are of the app, and so are their buttons
+  await page.evaluate(() => { const w = window as any, row = w.one('[data-el="row"]'); w.one('[data-el="rows"]').hidden = row.hidden = false; row.querySelector('[data-el="again"]').hidden = false; row.querySelector('[data-el="again"]').click(); row.querySelector('[data-el="remove"]').click(); });
+  expect(await heard(page)).toEqual(['again one of the page', 'remove one of the page']); await expect(rows(page)).toHaveCount(1);
 });
 test('files that are there already stand in the page: they are counted and can be taken away, and they do not go with the form', async ({ page }) => {
   await open(page, `<form id="f">${bare('upload')}</form>`, { app: APP }); expect(await names(page)).toEqual(['may.pdf', 'june.pdf', 'july.png']); await expect(line(page, 'july.png', 'again')).toBeVisible(); expect(await sent(page)).toEqual(['']);

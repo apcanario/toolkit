@@ -3,7 +3,7 @@
 // The app sends the files, when it does not leave that to the form: it hears { what: 'add', items } and calls went(), arrived() and failed() with an item.
 // Read on 2026-12-28: https://carbondesignsystem.com/components/file-uploader/accessibility/ and .../usage/, https://design-system.service.gov.uk/components/file-upload/ . The rule: parts/upload.json.
 import { all, define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
-import { outside } from './entry.js';
+import { judge, outside } from './entry.js';
 import { anew } from './said.js';
 
 const PART = 'upload', MINE = `[data-part="${PART}"]`;
@@ -14,8 +14,8 @@ const can = input => !!input && !input.matches(':disabled');
 const hide = (el, off) => { if (el && el.hidden !== off) el.hidden = off; };
 const write = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
 const same = (a, b) => !!a && a.name === b.name && a.size === b.size && a.lastModified === b.lastModified && a.type === b.type;
-const mine = item => held.get(item.row) === item;
 const partFor = item => item.row.closest(MINE);
+const mine = item => held.get(item.row) === item && !!partFor(item);
 
 /** The files of a part, in the order of the page: { file, row, why }. */
 export const itemsOf = el => rowsOf(el).map(row => held.get(row)).filter(Boolean);
@@ -56,6 +56,7 @@ function far(item, share) {
 }
 /** The name stands over a line for the eye; one that is heard has it too. */
 const call = (job, name) => { for (const one of all(job, '[data-el="of"]')) write(one, name); };
+const reason = (el, why) => (why === 'size' ? el.dataset.tooLarge : el.dataset.wrongType) ?? '';
 /** Puts a file into a row. */
 function fill(el, item) {
   const { file, row, why } = item, job = jobOf(row);
@@ -67,7 +68,7 @@ function fill(el, item) {
   write(named(job, 'value'), '');
   named(job, 'bar').value = 0;
   row.toggleAttribute('data-refused', !!why);
-  if (why) write(named(row, 'why'), (why === 'size' ? el.dataset.tooLarge : el.dataset.wrongType) ?? '');
+  if (why) write(named(row, 'why'), reason(el, why));
   state(item, why ? 'failed' : '');
 }
 /** An empty row goes to the end, so a new file comes under the others. */
@@ -79,13 +80,19 @@ function empty(row) {
   if (item) state(item, '');
   row.parentElement.append(row);
 }
+/** Takes a row as it is now. Gives back what puts all of it there again. */
+function lift(item) {
+  const { row } = item, job = jobOf(row), { is = '' } = job.dataset, bar = named(job, 'bar'), at = bar.getAttribute('value'), texts = ['label', 'value', 'of', 'why', 'size'].flatMap(name => all(row, `[data-el="${name}"]`)).map(one => [one, one.textContent]);
+  return () => { held.set(row, item); for (const [one, text] of texts) write(one, text); if (at === null) bar.removeAttribute('value'); else bar.setAttribute('value', at); state(item, is); hide(row, false); };
+}
 const list = el => hide(named(el, 'rows'), !itemsOf(el).length);
 /** The input has the files that are kept, whatever the browser put in it. */
 function keep(el) {
   const input = inputOf(el), kept = keptOf(el), box = new DataTransfer();
-  if (input.files.length === kept.length && kept.every((file, i) => file === input.files[i])) return;
+  if (input.files.length === kept.length && kept.every((file, i) => file === input.files[i])) return false;
   for (const file of kept) box.items.add(file);
   input.files = box.files;
+  return true;
 }
 /** The browser says nothing of what a script writes: the field, the form and the app hear it as if it was picked. */
 const tell = el => { for (const type of ['input', 'change']) inputOf(el)?.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' })); };
@@ -97,29 +104,35 @@ function add(el, coming, quiet = false) {
   const old = itemsOf(el).filter(({ why }) => why);
   const all = coming.filter(({ file }, i) => !keptOf(el).some(one => same(one, file)) && coming.findIndex(one => same(one.file, file)) === i)
     .map(({ file, folder }) => ({ file, row: null, why: folder ? 'folder' : !fits(file, input.accept) ? 'type' : file.size > most ? 'size' : '', tried: false }));
-  if (!all.length) return keep(el);
+  if (!all.length) return void keep(el);
   const good = all.filter(({ why }) => !why), bad = all.filter(({ why }) => why), there = itemsOf(el).filter(({ why }) => !why);
   // one file: the new one takes the place of the old one
   const swap = !input.multiple && good.length ? there : [], room = rows.length - there.length + swap.length;
-  const inside = good.slice(0, Math.min(room, input.multiple ? Infinity : 1)), refused = bad.slice(0, room - inside.length), left = all.length - inside.length - refused.length;
-  if (isControlled(el)) return void send(el, { what: 'add', items: inside, refused: bad, left });
-  for (const { row } of old) empty(row);
-  if (swap.some(({ row }) => !remove(el, row, false))) return keep(el);
-  const free = rowsOf(el).filter(row => !held.has(row)), items = all.filter(item => inside.includes(item) || refused.includes(item));
+  const inside = good.slice(0, Math.min(room, input.multiple ? Infinity : 1)), shown = bad.slice(0, room - inside.length), left = good.length - inside.length, detail = { what: 'add', items: inside, refused: bad, left, replaces: swap };
+  if (isControlled(el)) return void send(el, detail);
+  const focus = [...old, ...swap].some(({ row }) => row.contains(el.getRootNode().activeElement)), back = swap.map(lift);
+  for (const { row } of [...old, ...swap]) empty(row);
+  const free = rowsOf(el).filter(row => !held.has(row)), items = all.filter(item => inside.includes(item) || shown.includes(item));
   // they are in their rows before the app hears of them, and nobody sees them yet: it can call went() at once
   items.forEach((item, i) => { item.row = free[i]; fill(el, item); });
-  if (!quiet && !send(el, { what: 'add', items: inside, refused, left })) for (const { row } of inside) empty(row);
+  // and they are in the input: a listener can call sync() too
+  keep(el);
+  // the app says no: the old one is back in its row
+  if (!quiet && !send(el, detail)) { for (const { row } of inside) empty(row); for (const put of back) put(); }
   for (const item of items) if (mine(item)) hide(item.row, false);
-  if (full) write(full, left ? (full.dataset.text ?? '').replace('{count}', String(left)) : '');
+  // a refused one with no row to say why says it here
+  if (full) write(full, [...bad.filter(item => !shown.includes(item)).map(item => `${item.file.name}: ${reason(el, item.why)}`), ...left ? [(full.dataset.text ?? '').replace('{count}', String(left))] : []].join('. '));
   list(el);
   keep(el);
+  if (focus && !items.some(({ row }) => row.contains(el.getRootNode().activeElement))) input.focus({ preventScroll: true });
 }
+/** With data-controlled the rows are the app's: it knows its file by the row. */
+const itemAt = (el, row) => held.get(row) ?? (isControlled(el) ? { file: null, row, why: '' } : null);
 /** Takes a file away. False: the app said no. */
-function remove(el, row, last = true) {
-  const item = held.get(row), at = itemsOf(el).indexOf(item), focus = row.contains(el.getRootNode().activeElement);
+function remove(el, row) {
+  const item = itemAt(el, row), at = itemsOf(el).indexOf(item), focus = row.contains(el.getRootNode().activeElement);
   if (!item || !send(el, { what: 'remove', item })) return false;
   empty(row);
-  if (!last) return true;
   const full = named(el, 'full'), next = itemsOf(el);
   if (full) write(full, '');
   list(el);
@@ -130,16 +143,18 @@ function remove(el, row, last = true) {
   return true;
 }
 function again(el, row) {
-  const item = held.get(row);
+  const item = itemAt(el, row);
   if (!item || !send(el, { what: 'again', item })) return;
   item.tried = true;
   went(item, 0);
 }
 
+/** One that failed is in the form again, so the field can be right again. */
+const settle = item => { const el = partFor(item); if (keep(el)) judge(named(el, 'field'), false); };
 /** So much of it is sent, 0 to 1. With no number nobody knows how much there is. False, here and below: the file is not in the list any more. */
-export function went(item, share) { if (!mine(item)) return false; far(item, share); state(item, 'work'); keep(partFor(item)); return true; }
+export function went(item, share) { if (!mine(item)) return false; far(item, share); state(item, 'work'); settle(item); return true; }
 /** It is there. */
-export function arrived(item) { if (!mine(item)) return false; far(item, 1); state(item, 'done'); keep(partFor(item)); return true; }
+export function arrived(item) { if (!mine(item)) return false; far(item, 1); state(item, 'done'); settle(item); return true; }
 /** It did not arrive. why: the words for this one; with none those of data-failed. */
 export function failed(item, why) { if (!mine(item)) return false; const el = partFor(item); write(named(item.row, 'why'), why ?? el.dataset.failed ?? ''); state(item, 'failed'); keep(el); return true; }
 
@@ -148,7 +163,8 @@ const listen = el => {
   if (heard.has(el)) return;
   heard.add(el);
   for (const type of ['input', 'change']) el.addEventListener(type, ({ target }) => {
-    if (target !== inputOf(el)) return;
+    // with data-controlled the input keeps the pick, and both events of it have the same files
+    if (target !== inputOf(el) || isControlled(el) && type === 'input') return;
     const files = [...target.files], kept = keptOf(el);
     // what the library put in it, or the second event of one pick
     if (files.length !== kept.length || !files.every((file, i) => same(file, kept[i]))) add(el, files.map(file => ({ file })));

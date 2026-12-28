@@ -8,7 +8,7 @@
     "area": "in the field: the place for the files, round the input and the words",
     "input": "in it: a native input type=\"file\". accept, multiple, required and name as in any other. One that the app sends itself has no name",
     "call": "in it, after the input: a second label of the input, with what one can do here: \"Choose files, or drop them here\". The name of the input is that of both",
-    "full": "optional: an empty p. The library writes in it how many files did not fit",
+    "full": "optional: an empty p. The library writes in it how many files did not fit, and why one was refused that found no row",
     "rows": "a list with a name and with hidden",
     "row": "one for each file that there can be, empty and with hidden. As many as there are, so many files fit",
     "progress": "in each row: the part `progress` with no data-is, with all of its contract",
@@ -52,7 +52,7 @@
   },
   "order": { "progress, remove": "as one reads" },
   "events": {
-    "partchange": "{what: \"add\", items, refused, left}, before the files are there: items are those that get in, refused those that do not, left is how many had no place. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
+    "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is the old one when only one can be there. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
     "input, change": "native, at the input, when it has all files that are kept"
   },
   "calls": {
@@ -66,7 +66,7 @@
     "Tab": "native: the place for the files, then the buttons of each row",
     "Enter, Space": "on the place: opens the window with the files of the device (native). On a button of a row: tries the file again, or takes it away; then the focus is on the same button of the next file, of the one before, or on the place"
   },
-  "rule": "files that come later are added to those that are there; one that is there already is not added twice. With no multiple a new file takes the place of the old one. The input has the files that are kept, so they go with the form: not one that was refused, and not one that failed. A file that is dropped beside the place is not opened by the browser. After a reset the list is empty",
+  "rule": "files that come later are added to those that are there; one that is there already is not added twice. With no multiple a new file takes the place of the old one. The input has the files that are kept, so they go with the form: not one that was refused, and not one that failed. A file that is dropped beside the place is not opened by the browser. A refused file with no free row is told in full. After a reset the picked files are gone, and those that stood in the page stay",
   "sets": [
     "the files of the input",
     "hidden on rows, on each row, on its bar and on again; data-refused on a row",
@@ -76,7 +76,7 @@
     "data-over on the area",
     "aria-labelledby on again and remove, aria-disabled on both"
   ],
-  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over",
+  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone",
   "front_draws": [
     "a place that one sees as one: at least as high as two lines of words, and larger than the button of a form",
     "a file that is over it, in more than its colour",

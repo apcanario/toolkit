@@ -72,7 +72,7 @@
   "limits": [
     "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "it sends nothing itself",
-    "as many files as there are rows. A file that did not get in needs a row too; where none is free it is counted as left out",
+    "as many files as there are rows. A file that did not get in needs a row too; where none is free one line under the place says why. For one file write two rows",
     "a folder is not opened: it is refused",
     "a file that failed and is picked again has two rows until one is taken away",
     "the form can be sent while a file is on its way: an app that sends the files itself holds it back",

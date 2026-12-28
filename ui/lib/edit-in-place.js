@@ -1,12 +1,12 @@
 // Edit in place: a value stands in the page as words, a press makes a field of it, and then it is words again. The field, its label, its hint and its error are those of `field`.
 // Enter, the save button and leaving the field save; Escape gives the old value back. The app writes: the listener of partchange sets e.detail.until to the promise of its write, and what was typed stays in the field until that is done.
 // Read on 2026-12-28: https://atlassian.design/components/inline-edit/usage . The rule: parts/edit-in-place.json.
-import { define, give, idOf, isControlled, isOff, named, partOf, redrawn, send, set } from './core.js';
+import { all, define, give, idOf, isControlled, isOff, named, partOf, redrawn, send, set, within } from './core.js';
 import { judge } from './entry.js';
 import { say } from './said.js';
 
 const PART = 'edit-in-place', MINE = `[data-part="${PART}"]`, SHORT = 400; // ms: a write that is quicker is not told as one that is on its way
-const open = new WeakMap(); // part -> { value: what it was when it opened, wrong: the app had an error of its own then, busy: it is being written }
+const open = new WeakMap(); // part -> { value: what it was when it opened, wrong: the app had an error of its own then, busy: it is being written, sent: the value that the app heard last }
 const inputOf = el => named(el, 'input'), can = input => !input.matches(':disabled') && !input.readOnly;
 const hide = (el, off) => { if (el && el.hidden !== off) el.hidden = off; };
 const holds = el => el.contains(el.getRootNode().activeElement);
@@ -31,20 +31,27 @@ function turn(el, on, focus) {
   }
   if (!isControlled(el)) hide(on ? button : edit, true);
 }
-const begin = el => { const input = inputOf(el); open.set(el, { value: input.value, wrong: input.validity.customError, busy: false }); };
+const begin = el => { const input = inputOf(el); open.set(el, { value: input.value, wrong: input.validity.customError, busy: false, sent: null }); };
 
-/** With data-controlled the app draws it after this. What it did not open or close stays as it was. */
-const follow = (el, on, focus) => setTimeout(() => {
-  if (!el.isConnected || named(el, 'edit').hidden === on) return;
+const wants = new WeakMap(); // with data-controlled: part -> { on, focus }: what the library asked of the app
+const seen = new WeakSet();
+/** With data-controlled the app opens and closes it, at once or after its write: the markup is the truth, and the focus follows when it changes. */
+function follow(el) {
+  const on = !named(el, 'edit')?.hidden, want = wants.get(el), at = el.getRootNode().activeElement;
+  if (on === open.has(el)) return;
   if (on) begin(el); else open.delete(el);
-  if (focus) turn(el, on, focus);
-});
+  wants.delete(el);
+  // a person who went on to another place stays there
+  if (want?.on === on && want.focus && (!at || at === document.body || el.contains(at))) turn(el, on, true);
+}
+const watch = el => { if (!seen.has(el)) { seen.add(el); new MutationObserver(() => { if (isControlled(el)) follow(el); }).observe(el, { subtree: true, attributeFilter: ['hidden'] }); } follow(el); };
+const ask = (el, on, focus) => { wants.set(el, { on, focus }); follow(el); };
 
 function start(el) {
   const button = named(el, 'show');
   if (open.has(el) || !button || isOff(button) || !can(inputOf(el))) return;
   const go = send(el, { open: true });
-  if (isControlled(el)) return void follow(el, true, true);
+  if (isControlled(el)) return void ask(el, true, true);
   if (!go) return;
   now(el, '');
   begin(el);
@@ -64,7 +71,7 @@ function cancel(el) {
   const state = open.get(el), focus = holds(el);
   if (!state || state.busy) return;
   const go = send(el, { open: false });
-  if (isControlled(el)) return void follow(el, false, focus);
+  if (isControlled(el)) return void ask(el, false, focus);
   if (!go) return;
   inputOf(el).value = state.value;
   now(el, '');
@@ -75,12 +82,14 @@ const refuse = el => inputOf(el).checkValidity();
 function save(el) {
   const state = open.get(el), input = inputOf(el), root = el.getRootNode(), focus = holds(el), { value } = input;
   if (!state || state.busy) return;
-  if (value === state.value) return cancel(el);
+  // "5e" in a number field is no value, and it is wrong all the same
+  if (value === state.value && !input.validity.badInput) return cancel(el);
   // the field hears that it is wrong, and shows its error
   if (!input.checkValidity()) return;
   const detail = { value, was: state.value }, go = send(el, detail);
   if (redrawn(el, input, el.id, root, focus, again => named(again, 'show'))) return;
-  if (isControlled(el)) return void follow(el, false, focus);
+  state.sent = value;
+  if (isControlled(el)) return void ask(el, false, focus);
   if (!go) return void refuse(el);
   if (!detail.until) return end(el, focus);
   // read only and not off: the focus stays where it is
@@ -88,6 +97,8 @@ function save(el) {
   const done = kept => {
     if (open.get(el) !== state) return;
     state.busy = false; input.readOnly = false;
+    // the app took it out of the page meanwhile: it is closed when it comes back, and what was not saved is still open
+    if (!el.isConnected) { now(el, ''); if (kept) { open.delete(el); hide(named(el, 'show'), false); hide(named(el, 'edit'), true); } return; }
     if (kept) { now(el, 'done'); end(el, holds(el)); } else now(el, refuse(el) ? 'failed' : '');
   };
   Promise.resolve(detail.until).then(kept => done(kept !== false), () => done(false));
@@ -110,8 +121,7 @@ define(PART, {
     for (const name of ['save', 'cancel']) { const button = named(el, name); if (button) set(button, 'aria-disabled', busy); }
     if (said) { say(el, SHORT); give(said, 'aria-atomic', true); }
   },
-  // with data-controlled too: it is open in the markup
-  opens(el) { for (const part of [...el.matches?.(MINE) ? [el] : [], ...el.querySelectorAll(MINE)]) if (isControlled(part) && !open.has(part) && !named(part, 'edit')?.hidden) begin(part); },
+  opens(el) { for (const part of within(el, MINE)) if (isControlled(part)) watch(part); },
   on: {
     // the focus stays in the field: a press on a button, or beside it, does not leave it
     mousedown(e) { const el = partOf(e, PART); if (el && open.has(el) && e.target !== inputOf(el)) e.preventDefault(); },
@@ -120,6 +130,8 @@ define(PART, {
       if (!to) return;
       if (to.dataset.el === 'save') save(el); else if (to.dataset.el === 'cancel') cancel(el); else start(el);
     },
+    // a value that is on its way is not the old one again
+    reset(e) { setTimeout(() => { if (!e.defaultPrevented) for (const el of all(e.target, MINE)) if (open.get(el)?.busy) inputOf(el).value = open.get(el).sent; }); },
     input(e) {
       const el = partOf(e, PART), state = el && open.get(el);
       if (!state || e.target !== inputOf(el)) return;
@@ -138,7 +150,7 @@ define(PART, {
       const el = partOf(e, PART);
       if (!el || !open.has(el) || el.contains(e.relatedTarget)) return;
       // the whole window can lose the focus, and then the field has it still
-      setTimeout(() => { if (el.isConnected && !el.contains(root.activeElement)) save(el); });
+      setTimeout(() => { if (el.isConnected && !el.contains(root.activeElement) && !(isControlled(el) && open.get(el)?.sent === inputOf(el).value)) save(el); });
     },
   },
 });

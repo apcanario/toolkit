@@ -536,6 +536,7 @@ React Spectrum could not be read: its host is not in the network settings of the
 - **In a row stands the part `progress`,** with its lines for the start, the end and the bad end. No step is said.
 - **The app gets an item and not a row.** A file can be taken away while it is on its way, and its row gets another file: what comes late for the first one then does nothing.
 - **A refused file has a row, and goes when the next files come.** Lost: one line for all of them, which cannot say which one is why.
+- **With one file the old one is asked about in the same question as the new one** (`replaces`). An app that says no has it back as it was. Lost: "remove" and then "add", for after a no to the second the first was gone.
 - **The input holds only what is kept.** So a form needs no code, and one with a file that failed does not send it.
 
 ## Left out, with its reason
@@ -548,7 +549,7 @@ React Spectrum could not be read: its host is not in the network settings of the
 ```
 cd ui && npx playwright test lib-edit-in-place lib-upload       # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-19.mjs                             # 86 planted faults of the library, each is found
+node docs/plans/ar-18/faults-19.mjs                             # 100 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

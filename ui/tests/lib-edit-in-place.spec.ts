@@ -112,6 +112,23 @@ test('the app draws the state: it opens, closes and writes, and the library move
   await words(page).click(); await expect(input(page)).toBeFocused(); await input(page).fill('Y'); await page.keyboard.press('Escape'); await expect(words(page)).toBeFocused(); await expect(line(page, 'words')).toHaveText('North Mill');
   await page.keyboard.press('Enter'); await input(page).fill('Z'); await page.evaluate(() => { (window as any).keeps = true; }); await page.keyboard.press('Enter'); await page.waitForTimeout(30); await expect(input(page)).toBeFocused(); await page.evaluate(() => { (window as any).keeps = false; }); await page.keyboard.press('Enter'); await expect(words(page)).toBeFocused(); await expect(line(page, 'words')).toHaveText('Z');
 });
+test('the app draws the state, and late: after its write it closes, the focus follows, and it can be opened again', async ({ page }) => {
+  await open(page, PAGE.replace('data-el="edit-in-place"', 'data-el="edit-in-place" data-controlled').replace('data-el="show"', 'data-el="show" aria-label="Company North Mill Change"'), { app: 'root.addEventListener("partchange", ({ detail: d }) => { if ("valid" in d) return; const on = d.open === true, draw = () => { if ("value" in d) one("[data-el=words]").textContent = d.value; one("[data-el=edit]").hidden = !on; one("[data-el=show]").hidden = on; }; setTimeout(draw, 80); });' });
+  await words(page).click(); await expect(input(page)).toBeFocused(); await input(page).fill('Y'); await page.keyboard.press('Enter'); await expect(input(page)).toBeHidden(); await expect(words(page)).toBeFocused(); expect(await heard(page)).toEqual([{ open: true }, { value: 'Y', was: 'North Mill' }]);
+  // left by mouse: the focus stays where the person went
+  await words(page).click(); await input(page).fill('Z'); await page.locator('#after').click(); await expect(input(page)).toBeHidden(); await expect(page.locator('#after')).toBeFocused(); expect(await heard(page)).toEqual([{ open: true }, { value: 'Z', was: 'Y' }]);
+  await words(page).click(); await expect(input(page)).toBeFocused();
+});
+test('what is no number is wrong also where there was no value', async ({ page }) => {
+  await open(page, PAGE.replace('type="text" value="North Mill" required', 'type="number" value=""')); await page.getByText('Company', { exact: true }).click(); const field = page.locator('#company'); await expect(field).toBeFocused(); await page.keyboard.type('5e'); await page.keyboard.press('Enter'); await expect(error(page)).toBeVisible(); await expect(field).toBeFocused(); await page.keyboard.press('Escape'); await expect(field).toBeHidden(); await expect(error(page)).toBeHidden(); expect(await field.evaluate((e: HTMLInputElement) => e.validity.badInput)).toBe(false);
+});
+test('while a write runs the app takes the part out, or a form is reset: nothing breaks, and the words are those that were sent', async ({ page }) => {
+  await open(page, `<form id="f">${PAGE}</form>`, { app: LATE }); await words(page).click(); await input(page).fill('X'); await page.keyboard.press('Enter'); await page.locator('#f').evaluate((e: HTMLFormElement) => e.reset()); await page.waitForTimeout(20); await page.evaluate(() => (window as any).ends[0].yes()); await says(page, 'X');
+  for (const [i, kept] of [[1, true], [2, false]] as const) {
+    await words(page).click(); await input(page).fill(`Y${i}`); await page.keyboard.press('Enter'); await page.evaluate(([i, kept]) => { const w = window as any; w.part = w.one('[data-part="edit-in-place"]'); w.part.remove(); w.ends[i as number].yes(kept); }, [i, kept] as const); await page.waitForTimeout(20); await page.evaluate(() => { const w = window as any; w.one('#f').append(w.part); });
+    if (kept) await says(page, 'Y1'); else { await expect(input(page)).toHaveValue('Y2'); await expect(input(page)).toBeEditable(); await input(page).press('Escape'); await says(page, 'Y1'); }
+  }
+});
 test('an app that draws the part again when it hears the value: the focus is on the new words', async ({ page }) => {
   await open(page, PAGE.replace('data-el="edit-in-place"', 'data-el="edit-in-place" id="part"'), { app: 'root.addEventListener("partchange", ({ detail: d }) => { if (!("value" in d)) return; const old = one("#part"), next = old.cloneNode(true); next.querySelector("[data-el=edit]").hidden = true; next.querySelector("[data-el=show]").hidden = false; next.querySelector("#company").value = d.value; old.replaceWith(next); });' });
   await words(page).click(); await input(page).fill('New'); await page.keyboard.press('Enter'); await says(page, 'New'); await expect(words(page)).toBeFocused();
