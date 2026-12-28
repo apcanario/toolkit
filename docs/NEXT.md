@@ -4,6 +4,7 @@
 - **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
 - **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
 - **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
+- **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page.
 - Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
 
 **Number, and switch in a form (2026-12-28, step AR-18.15):** the parts `number-field` and `switch-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.15. No version.
