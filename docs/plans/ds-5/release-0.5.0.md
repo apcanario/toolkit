@@ -27,7 +27,8 @@ Each sentence stands in `ui/product/CHANGELOG.md`, word for word. The text begin
 
 ### Breaks
 
-- Nothing breaks since 0.4.0. To update: `python3 take.py --tag ui-v0.5.0 --into lib`.
+- Only if your app writes other words into the title or the text of a `message-to-close` or an `app-message` while its button works, such as "Sending 1 of 2": the button is free at once, and a second press calls your app again. Show how far it is outside these two, or let your app take no second press.
+- Nothing else breaks since 0.4.0. To update: `python3 take.py --tag ui-v0.5.0 --into lib`.
 
 ### Known limits
 
