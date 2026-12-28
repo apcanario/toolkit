@@ -4,6 +4,18 @@ What is new for a person who uses the library, the newest version first. The for
 
 ## [Unreleased]
 
+### Breaks
+
+- **`rcl`: the markup of eight components has no classes any more:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`. After an update copy them into your page again; `take.py` names the files. They look as before. Four more things for these eight:
+  - They stand in no `<div data-cell>`. One inside the box of another component, as a person in a cell of a table, needs `data-place` on itself or on a box round it.
+  - A colour is changed with a name that begins with `--a-`: `:root, [data-mode], [data-size] { --a-accent: teal }`. `[data-cell] { --red: teal }` does not reach them.
+  - `record-facts` and `nothing-here` bring the drawing of a button, for each `data-part="button"` outside a `data-cell`. A rule of your own for such a button wins with names, `.mine { --a-control: gold; --a-corner-control: 8px }`, and not with `background`.
+  - A class of the theme, as `.d-tag`, is not there any more, if your CSS used one.
+
+### Added
+
+- **One markup for each theme.** The eight components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added

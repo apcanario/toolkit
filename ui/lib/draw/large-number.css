@@ -1,0 +1,20 @@
+/* The default drawing of a large number: under a weak line, with the sign of its trend. A bad one has another form, and not another colour alone. One that leads to a page has a line under its name. */
+[data-el="group"]:has(> li > [data-part="large-number"]) { font: var(--a-weight) var(--a-size)/1.4 var(--a-font); column-gap: calc(16 * var(--a-unit)); }
+[data-part="large-number"] { border-top: var(--a-hair) solid var(--a-line); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+[data-part="large-number"] > [data-el] { margin: 0; color: inherit; }
+[data-part="large-number"] > :first-child { padding-top: calc((9 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="large-number"] > [data-el="name"] { color: var(--a-quiet); }
+a[data-part="large-number"] > [data-el="name"] { color: var(--a-ink); text-decoration: underline 1px; text-underline-offset: 5px; }
+[data-part="large-number"] > [data-el="value"] { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 0 5px; min-height: calc(48px - 14px * var(--a-dense)); padding: calc(3px - 2px * var(--a-dense)) 0 calc(5px - 3px * var(--a-dense)); font-family: var(--a-font-head); font-weight: var(--a-weight-number); font-size: var(--a-size-number); font-stretch: var(--a-stretch-head); line-height: 1.1; letter-spacing: var(--a-track-number); }
+[data-part="large-number"] [data-el="unit"] { font: var(--a-weight) var(--a-size)/1.2 var(--a-font); letter-spacing: 0; }
+[data-part="large-number"] > [data-el="value"][data-none], [data-part="large-number"][data-is="work"] > [data-el="value"] { padding: calc((14 - 5 * var(--a-dense)) * var(--a-unit)) 0 calc((9 - 4 * var(--a-dense)) * var(--a-unit)); color: var(--a-quiet); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); letter-spacing: 0; }
+[data-part="large-number"] > [data-el="trend"] { position: relative; padding-inline-start: 20px; --sign: var(--a-sign-up); }
+[data-part="large-number"] > [data-el="trend"]::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 7px); width: 14px; height: 14px; background: currentColor; clip-path: var(--sign); }
+[data-part="large-number"] > [data-el="trend"], [data-part="large-number"] > [data-el="value"]:last-child { padding-bottom: calc((16 - 7 * var(--a-dense)) * var(--a-unit)); }
+[data-part="large-number"] > [data-way="down"] { --sign: var(--a-sign-down); } [data-part="large-number"] > [data-way="same"] { --sign: var(--a-sign-same); }
+[data-part="large-number"] > [data-bad] { --sign: var(--a-sign-up-bad); } [data-part="large-number"] > [data-bad][data-way="down"] { --sign: var(--a-sign-down-bad); }
+[data-part="large-number"] > [data-bad]::before { background: var(--a-bad); }
+@media (forced-colors: active) { [data-part="large-number"] > [data-el="trend"]::before { forced-color-adjust: none; background: CanvasText; } }
+a[data-part="large-number"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 3px; }
+@media (hover: hover) { a[data-part="large-number"]:hover { border-top-color: var(--a-ink); } a[data-part="large-number"]:hover > [data-el="name"] { text-decoration-thickness: 2px; } }
+a[data-part="large-number"]:active { border-top-color: var(--a-line); background: var(--a-full); color: var(--a-on-full); } a[data-part="large-number"]:active > [data-el] { color: inherit; } a[data-part="large-number"]:active > [data-el="name"] { text-decoration-thickness: 1px; } a[data-part="large-number"]:active > [data-el="trend"]::before { background: currentColor; }

@@ -292,6 +292,8 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
+- **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
+- **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -301,20 +303,26 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
+- **large-number**: One number that matters, large, with its name and how it changed.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
+- **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
+- **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
 - **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
 - **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
 - **select**: One of many known answers, from a list that the browser opens.
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
+- **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
+- **tag**: A short word about a thing, or a set of them; some can be taken away.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.

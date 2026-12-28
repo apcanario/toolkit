@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-28 — AM-7: armory 0.5.0 (the library; no version of the toolkit)
+AM-7 · 2026-12-28 · 22:27 to @@
+- **The version:** `ui/product/VERSION` is 0.5.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.5.0]`. Eight new components, the site in one grid with its search in the bar, and three repairs. The text for the release: `docs/plans/ds-5/release-0.5.0.md`.
+- **The source is commit 3c6c6203eb1b8f294484b96d4009a5f4d1ba2206, and not `main`:** the base (AR-21) is on `main` for eight components only, and does not go out in halves.
+- **One thing breaks since 0.4.0:** an app that writes progress into the title or the text of `message-to-close` or `app-message` while the button works. The button is free at once now, and a second press calls the app again. The review found it; the changelog of the library says what to do.
+- **Nothing else does:** 121 components in 15 looks, taken with 0.4.0 and updated: no file gone, no markup changed, no colour name gone, and the style sheets of `academy` and `rcl` alone are other ones. No contract changed (`node ui/breaking.mjs --since dbb97a77`). The new check of a look finds 0 faults in two looks of 0.4.0.
+- **The row "Search" is out of the menu of the site:** the field in the bar is on each page.
+- **Two repairs had no line in the changelog of the library** and have one now: `date-range` (TK-34) and the picture of `toast` in `academy` (AR-18.30).
+
+## 2026-12-28 — AR-21.2, repair: a link named `node_modules` is out of the repo (no version)
+AR-21.2 · 2026-12-28 · 21:12 to 21:14 UTC · 2 min
+- **What was wrong:** the last merge into AR-21.2 took a link of the builder's machine with it, `node_modules`, which leads nowhere elsewhere. A checkout of `main` put it in the place of the installed modules. If yours are gone: `npm ci`.
+- **Why it got in:** `.gitignore` had `node_modules/`, and that is for a folder and not for a link. Now it is `node_modules`, for both.
+
+## 2026-12-28 — AR-21.2: the base, and the first eight components (no version)
+AR-21.2 · 2026-12-28 · 16:20 to 18:20 UTC · 2 h 0 min (in it about 60 min of wait for checks)
+- **One markup, four themes:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words` have a default drawing in `ui/lib/draw/`, made of names. rcl, esc, portfolio and grv each have a `theme.css`, and the markup is that of the library in each. Until now rcl alone drew them.
+- **An app changes one line:** `take.py` gives the same markup for each theme, with no class and no box round it. Old and new parts stand on one page.
+- **rcl is the same:** 998 pairs of pictures, before and after, with each state of the eight contracts, light, dark, dense, right to left and with forced colours (`docs/plans/ar-21/same.mjs`). 0 pixels differ but in 35 pictures with forced colours, and those are a repair: the cross of a tag and the point of a busy button went away there, and are seen now; a count and its point have the colours of the system.
+- **Not compared:** a button that is pressed on, or has a sign. rcl drew these only in the button's own tile.
+- **The layout stands one time:** `ui/test_base.py` is red when a theme sets the layout of a component with no written reason. None does.
+- **`button` in the base** is for what stands in other components. Its own tile stays drawn by hand until AR-22.
+- **A page keeps its own names:** the tokens of a look are `--theme-...` there, so a `--bg` of the page is not the one of the look.
+- **A change of look costs as before:** the names of the base stand on the box of each part, and not on the root of the board. There each element had them, and a change to esc took 26 ms of styles in place of 17 (Chromium, no brake).
+- **The board needs no `take.py`:** `ui/gallery/board_base.py` has the same code, and a test holds the two equal.
+- **The template** takes the base too: a new product with one of the four looks has these eight.
+- **The front check** reads `theme.css`, and looks at the dense size of what the base draws in each theme. No limit changed. The 27 faults that a test plants in these eight stand in `theme.css` now, with the same results.
+
 ## 2026-12-28 — AM-6: the menu and the search of the armory site, in one grid of lines (no version)
 AM-6 · 2026-12-28 · 19:34 to 20:28 UTC · 54 min
 - **The menu opens and closes:** a press on the name of the open component closes its nine places, and the next press opens them; Enter and Space do the same. So do the eight groups, each with its number of components. It stays so on the next page, for as long as the tab is open. Where the current page is out of sight, the closed group or section that has it is marked.
