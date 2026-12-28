@@ -5,7 +5,7 @@ AM-6 · 2026-12-28 · 19:34 to READY UTC · MINUTES min
 - **The menu opens and closes:** a press on the name of the open component closes its nine places, and the next press opens them; Enter and Space do the same. So do the eight groups, each with its number of components. It stays so on the next page, for as long as the tab is open. Where the current page is out of sight, the closed group or section that has it is marked.
 - **One grid:** the menu is a field from the bar to the foot of the window, at the left edge. Full lines divide the bar, the menu, the content, its sections and the cells of the lists, in two weights and in the colour of the text. The page takes the whole width, with three columns of components from 1600 px. No round corner in the frame.
 - **The search is a field in the bar,** on a phone too, and its answers stand in a list under it. No `<dialog>`, no dimmed page. It finds from the first letter; "/" goes to it, the arrows go through the answers, Enter opens, Escape empties it. It says how many it found, and shows the best six: before, it said "6 found" for any number.
-- **The checks:** `ui/docs/check.py` holds the number of each group. New in `ui/tests/lib-docs.spec.ts`: each line of ten pages is followed to both of its ends at 390, 1024, 1440 and 1920 px. No limit changed.
+- **The checks:** `ui/docs/check.py` holds the number of each group. New in `ui/tests/lib-docs.spec.ts`: each line of ten pages, and of the frame of "Make your kit", is followed to both of its ends at 390, 1024, 1440 and 1920 px. No limit changed.
 - `ui/lib/`, `ui/fronts/` and `ui/gallery/` are as they were.
 
 ## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)

@@ -33,11 +33,12 @@ export function rank(list, text) {
       // of two that are equal, the one that says the word in more places, and then the one with the shorter line (sort)
       score += (best + new Set(all).size / 100) * worth[i];
     });
-    // from the first letter on: a name that begins so, and then one with a word that begins so
-    const name = wordsOf(page.name).join(' '), begins = name.startsWith(typed) ? 50 : wordsOf(name).some(w => w.startsWith(typed)) ? 25 : 0;
+    // from the first letter on: a name that begins so, the shortest first, and then one with a word that begins so
+    const name = wordsOf(page.name).join(' '), begins = name.startsWith(typed) ? 2 : wordsOf(name).some(w => w.startsWith(typed)) ? 1 : 0;
     // half of the words, or it is there by chance
     if (hit * 2 < want.length && !begins) return { score: 0 };
-    return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (name === typed ? 100 : begins) };
+    const all = score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3;
+    return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: begins === 2 ? 5000 - 50 * name.length + Math.min(all, 49) : all + 25 * begins };
   }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || a.need.length - b.need.length);
 }
 export const rows = (list, text) => {

@@ -47,7 +47,7 @@ A new part needs its contract, with its `group`, and its state in the guide. Wit
 
 The page is fields with full lines between them, and no line ends in the air: `each line of the grid meets another one` in `ui/tests/lib-docs.spec.ts` follows each one to both of its ends. A new rule in `site.css` that draws a line takes `--line` (round a field) or `--thin` (between cells), and the whole width of its field (`margin-inline: var(--out)`). The bar at the top has the columns of the page under it, so the line beside the menu and the one beside the search go through both.
 
-**The menu:** sections, groups and the page itself open and close. What a person changed is in `sessionStorage` ("library menu"), and a line of script behind the menu puts it back before the first picture. **The search** is a field in the bar, with a list of links under it.
+**The menu:** sections, groups and the page itself open and close. What a person changed is in `sessionStorage` ("library menu"), and a line of script behind the menu puts it back before the first picture. A component that a person closed stays closed when they come back to it by another way; a press on its name in the menu opens it. **The search** is a field in the bar, with a list of links under it.
 
 ## A page by hand
 

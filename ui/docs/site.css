@@ -29,13 +29,13 @@ small { font-size: 14px; color: var(--quiet); }
 .home { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 18px; font-weight: 650; text-decoration: none; }
 .top :focus-visible { outline-offset: -5px; }
 /* the search: a field in a cell of its own, and its answers in a field under it, over the page */
-.find { position: relative; } .top .find { border-right: 0; }
-.find [data-part="field"] { height: 100%; }
+.top .find { border-right: 0; }
+.find [data-part="field"] { position: relative; height: 100%; }
 .find label { position: absolute; inset: 0 auto 0 14px; display: grid; place-items: center; pointer-events: none; } .find label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .find input[type="search"] { display: block; height: 100%; min-height: 44px; padding: 0 10px 0 44px; border: 0; background: none; font-size: 16px; text-overflow: ellipsis; } .find input::placeholder { color: var(--quiet); opacity: 1; }
-.answers { position: absolute; z-index: 1; top: calc(100% + 2px); right: 0; width: 100vw; background: var(--ground); }
+.answers { position: absolute; z-index: 1; top: calc(100% + 2px); left: 0; right: 0; background: var(--ground); }
 /* the line for a screen reader is always there, so that it hears the first number too */
-#find:not([data-open]) .answers { height: 0; overflow: hidden; } #find[data-open] .answers { max-height: calc(100vh - var(--bar)); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; border-bottom: var(--line); }
+#find:not([data-open]) .answers { height: 0; border: 0; overflow: hidden; } #find[data-open] .answers { max-height: calc(100vh - var(--bar)); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; border-bottom: var(--line); }
 #found-now { margin: 0; padding: 10px var(--side); max-width: none; font-size: 14px; color: var(--quiet); }
 .answers .results li { padding-inline: var(--side); } .answers .results .of { position: sticky; z-index: 1; top: 0; padding-block: 10px; background: var(--ground); font-size: 14px; }
 /* the one that Enter takes, while a person types */
@@ -72,7 +72,7 @@ footer { padding: 16px var(--side); border-top: var(--line); color: var(--quiet)
 h1 { margin: 0 0 12px; font-size: clamp(34px, 9vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
 h2 { margin: 48px 0 12px; font-size: 24px; line-height: 1.2; font-weight: 680; letter-spacing: -.015em; }
 /* a section is a field: the line over it goes from side to side */
-:is(main, .listed) > h2 { margin: 40px var(--out) 12px; padding: 24px var(--side) 0; border-top: var(--line); }
+:is(main, .listed) > h2 { margin: 40px var(--out) 12px; padding: 24px var(--side) 0; border-top: var(--line); scroll-margin-top: -18px; /* a jump to a section: its line lies on that of the bar */ }
 h3 { margin: 28px 0 8px; font-size: 18px; line-height: 1.3; font-weight: 650; }
 h4 { margin: 20px 0 4px; font-size: 15px; font-weight: 650; }
 p { margin: 0 0 12px; max-width: 68ch; }
@@ -234,7 +234,6 @@ main .results { margin: 0 var(--out); padding: 0; max-width: none; } .results { 
   .top { grid-template-columns: var(--wide) repeat(2, minmax(0, 1fr)); } .home { padding: 0 24px; font-size: 20px; } .top .find { border-right: var(--line); }
   .making .top { grid-template-columns: 56px auto minmax(0, 1fr); } .making .top .find { border-right: 0; } .making .top .opener { display: grid; }
   .find label { left: var(--side); } .find label svg { display: none; } .find label span { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .find input[type="search"] { padding: 0 20px 0 108px; }
-  .answers { left: 0; right: -2px; width: auto; } #find[data-open] .answers { border-right: var(--line); }
   .page { display: grid; grid-template: minmax(0, 1fr) auto / var(--wide) minmax(0, 1fr); min-height: calc(100vh - var(--bar)); min-height: calc(100dvh - var(--bar)); }
   main, footer { grid-column: 2; } footer { min-width: 0; }
   /* the menu stands at the side at once, before the library takes its popover away, and with no script */
@@ -243,7 +242,7 @@ main .results { margin: 0 var(--out); padding: 0; max-width: none; } .results { 
   .side [data-el="close"] { display: none; } .side a { min-height: 32px; } .side > ul > li > a, .side [data-el="head"] { min-height: 48px; } .side ul ul ul { font-size: 14px; } .side ul ul ul a { min-height: 28px; } .side .sign { font-size: 12px; } .side h2 { top: -1px; font-size: 14px; }
   @media (hover: hover) { .side a:hover { text-decoration: underline; text-underline-offset: 3px; } }
   main { padding-top: 32px; } main > :last-child:not(#live, .lists) { margin-bottom: 64px; }
-  :is(main, .listed) > h2 { margin-block: 56px 16px; padding-top: 32px; }
+  :is(main, .listed) > h2 { margin-block: 56px 16px; padding-top: 32px; scroll-margin-top: -24px; }
   #live { padding: 24px var(--side) 12px; } .title + .is { margin-top: 12px; } h2 { font-size: 30px; } .is { font-size: 21px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 24px var(--out) 0; border-block: var(--thin); } :is(.two, .example.bad) + :is(h2, details, .example.bad) { margin-top: -1px !important; } .two > * { padding: 24px var(--side); } .two > :first-child { border-right: var(--thin); } .two h3 { margin-top: 0; }
   dl > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; } .two dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } th:first-child, td:first-child { width: 264px; }
@@ -251,6 +250,9 @@ main .results { margin: 0 var(--out); padding: 0; max-width: none; } .results { 
   .files a { padding: 0; } .files li { margin-bottom: 4px; } .ask { top: 60px; }
   :is(.listed, main) > .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .parts > li:nth-child(odd) { border-right: var(--thin); }
 }
+/* the search has a cell after it: the answers are as wide as the cell of the search, between its two lines. Else they go from edge to edge */
+@media (min-width: 1000px) { body:not(.making) .find { position: relative; } body:not(.making) .answers { right: -2px; border-right: var(--line); } }
+@media (min-width: 1280px) { .making .find { position: relative; } .making .answers { right: -2px; border-right: var(--line); } }
 @media (min-width: 1200px) { :is(.jumps, main .groups) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .jumps a:not(:nth-child(4n)), .groups li:not(:nth-child(4n)) { border-right: var(--thin); } }
 @media (min-width: 1280px) { .making { --wide: 264px; } .making .top { grid-template-columns: var(--wide) repeat(2, minmax(0, 1fr)); } .making .top .opener { display: none; } .making .top .find { border-right: var(--line); } .making .side { grid-area: 1 / 1 / 3 / 2; } }
 @media (min-width: 1600px) {

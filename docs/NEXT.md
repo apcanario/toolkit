@@ -4,7 +4,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/am-6/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
 - Backlog: the menu still has the row "Search", so that the words are as they were. It goes to the field now. With the field always there it can go out.
 - Backlog: the controls inside "Make your kit" (`ui/make/maker.css`) have their round corners of 3 px still; the frame round them has none.
-- Backlog: the search counts each page that has the word anywhere, so a short word has a large number ("tab": 113). The best six are right.
+- Backlog: the search counts each page that has the word anywhere, so a short word has a large number ("tab": 113), with "Tabs" first. The best six are right.
 - Not seen: a real phone with its keyboard open, a real Safari and Firefox, a screen reader. WebKit runs the new tests in the nightly run.
 
 **A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.

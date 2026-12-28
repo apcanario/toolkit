@@ -105,6 +105,9 @@ if (own && !menu.hasAttribute('popover')) {
   // where its group is closed, the name of that
   const now = [...menu.querySelectorAll('[data-el="head"][aria-current]'), own].findLast(isSeen);
   if (now) menu.scrollTop += now.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 3;
+  // no row lies half under the name of its group, which stays at the head: 4 px of the 32 at most, for then each piece of a row that is left has the 24 px of WCAG 2.5.8
+  const name = menu.querySelector('h2'), foot = menu.getBoundingClientRect().top + name.offsetHeight + parseFloat(getComputedStyle(name).top), half = [...menu.querySelectorAll('a')].filter(isSeen).map(a => a.getBoundingClientRect()).find(r => r.top <= foot && r.bottom > foot);
+  if (half && menu.scrollTop) menu.scrollTop += half.top - foot + 4;
 }
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));

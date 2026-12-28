@@ -564,6 +564,8 @@ test('the search by key: "/" goes to it, the first letter finds, the arrows go t
   await page.keyboard.press('ArrowDown'); await expect(rows.first()).toBeFocused();
   await page.keyboard.press('ArrowDown'); await expect(rows.nth(1)).toBeFocused();
   await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp'); await expect(query).toBeFocused();
+  // half a word: the shortest name that begins so is the first
+  await query.fill('tab'); await expect(rows.first()).toHaveText('Tabs'); await query.fill('t'); await expect(said).toHaveText(/found/);
   // a letter goes on in the field
   await page.keyboard.press('ArrowDown'); await page.keyboard.type('ouch/'); await expect(query).toHaveValue('touch/'); await expect(rows.first()).toHaveText('Touch pad');
   await page.keyboard.press('ArrowDown'); await page.keyboard.press('Escape');
@@ -633,6 +635,14 @@ for (const width of [390, 1024, 1440, 1920]) test(`each line of the grid meets a
   // planted: a line that ends in the air is found
   await page.locator('#query').fill(''); await page.evaluate(() => { scrollTo({ top: 0, behavior: 'instant' }); document.querySelector('main h1')!.setAttribute('style', 'border-top: 1px solid'); });
   expect((await page.evaluate(LOOSE)).loose.length).toBeGreaterThan(0);
+});
+
+// the frame of "Make your kit" has columns of its own. What is in .maker is not followed: its controls are of ui/make/, with tests of their own
+for (const width of [390, 800, 1024, 1279, 1280, 1440, 1920]) test(`Make your kit at ${width} px: the lines of its frame meet, and the answers of the search make it no wider`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 }); await page.goto(`${SITE}make-your-kit.html`);
+  expect((await page.evaluate(LOOSE)).loose).toEqual([]);
+  await page.locator('#query').fill('tab'); await expect(page.locator('#found-now')).toHaveText(/found/);
+  expect((await page.evaluate(LOOSE)).loose, 'the answers').toEqual([]); expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 });
 
 // ---- with no script, with keys, for all ----------------------------------------------------------------------------------------------------
