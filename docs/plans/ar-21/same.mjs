@@ -59,7 +59,7 @@ async function one([part, name, act]) {
     if (act) await both(t => t.evaluate(new Function('const root = window.root;' + act)));
     await both(t => t.evaluate(async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 400)); })); const at = `${name} ${wide} ${mode} ${more}`.trim(); await compare(at);
     // by name and not by place: the markup by hand can have a box before its button
-    const n = await both(t => t.evaluate(() => [...window.root.querySelectorAll('button:not([hidden]), a, input')].map(e => [`${e.dataset.el} ${e.getAttribute('value')} ${e.getAttribute('aria-label')} ${e.textContent}`, e]).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0).map(([, e], i) => { e.dataset.nth = i; }).length)).then(l => l[0]);
+    const n = await both(t => t.evaluate(() => [...window.root.querySelectorAll('button:not([hidden]), a, input')].map(e => [`${e.dataset.el} ${e.getAttribute('value')} ${e.getAttribute('aria-label')} ${e.textContent}`.replace(/\s+/g, ''), e]).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0).map(([, e], i) => { e.dataset.nth = i; }).length)).then(l => l[0]);
     for (let i = 0; i < Math.min(n, 8); i++) {
       const it = t => t.locator(`#host [data-nth="${i}"]`);
       if (part in OPENS) await both(t => t.waitForTimeout(OPENS[part]));
