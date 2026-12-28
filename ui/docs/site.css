@@ -87,8 +87,6 @@ main :is(.ways, .parts) { padding: 0; list-style: none; max-width: none; }
 
 /* ---- the part, live */
 #live { margin: 0 calc(var(--side) * -1); padding: var(--side) var(--side) 8px; background: var(--mat); }
-/* it stands last, and the files of its look come when a person is near it */
-#live:not(.row) { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 #live h2, #live .alone h2 { margin: 0; font-size: 15px; }
 #grid { height: 250px; max-width: 560px; margin: 0 auto; }
 #instruments > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }

@@ -6,7 +6,8 @@
 - **When the last look draws a part,** its state goes from `progress` to `done`; `ui/test_states.py` asks for it, and is red the other way round too.
 - **A question for Pedro:** five things of AR-17 are not in the list of planned parts: a date in our own look, from and to, the month, a tree, thousands of rows. `ui/product/BACKLOG.md` says in public that a date picker, a tree and such a table are not planned. Do they come? Then that text changes, and each gets a line under `coming`. What AR-17 has as "later" or "out" is not in the list either.
 - Open: the search and "Which part?" do not find a part that is only planned.
-- Open: a page is long when a person jumps to "Looks"; in Safari the examples over it can still get their height and move it. Not seen in a real Safari.
+- Open: the files of a look load with the page, though the looks stand last now. To let them wait, the board (`ui/gallery/board.js`) must not ask for its typeface at the start: `content-visibility` alone was tried and saved nothing.
+- Not seen: a jump to "Looks" in Safari, while the examples over it still get their height. In Chromium a test holds it.
 
 **Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.

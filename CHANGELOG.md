@@ -3,10 +3,10 @@
 ## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
 TIMELINE
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
-- **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, and for a part that is "done" while a look does not draw it.
+- **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
 - **The parts that are planned** stand in the list too, 30 of them from AR-17, with no page. One leaves the list when its contract comes.
 - **85 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
-- **The files of the looks come when a person is near them:** a page of a standard part loads 81 kB before a scroll, and loaded 86. No limit changed. No version, no tag.
+- **The weight:** a page of a standard part loads 81 kB before a scroll; it was 86. No limit changed. No version, no tag.
 
 ## 2026-12-27 — AR-18.7: dialog, and a panel beside the page (no version)
 AR-18.7 · 2026-12-27 · 22:23 to 23:33 UTC · 70 min

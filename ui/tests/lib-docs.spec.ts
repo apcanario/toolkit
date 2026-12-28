@@ -50,7 +50,7 @@ const axe = async (page: Page) => {
   return page.evaluate(async () => (await (window as any).axe.run({ exclude: [['#grid'], ['#played'], ['iframe']] }, { iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
 };
 
-/** The looks stand last on a page, and get dressed when a person comes near them. The end of the live part at the foot of the screen: there is room to scroll on. */
+/** The looks stand last on a page. The end of the live part at the foot of the screen: there is room to scroll on. */
 const toLive = (page: Page) => page.locator('#live').evaluate(e => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
 // ---- a finger on the live part: the page of a radar and of a bloom goes on under it ----
 test.describe('a phone', () => {
@@ -243,18 +243,14 @@ test('on a small phone too; the copy is a whole page, all looks at once, and the
   await expect(page.locator('.here a[data-now]')).toHaveText('Keys and access');
 });
 
-test('the part comes first and the looks last, and their files wait until a person is near them', async ({ page }) => {
+test('the part comes first and the looks last, and a person who jumps to the looks stays there', async ({ page }) => {
   for (const part of ['tabs', 'handpan']) {
     await page.goto(`${SITE}parts/${part}.html`);
     expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The part', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Looks']);
     expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
   }
-  // the letters of a look are the heaviest of its files
-  const letters: string[] = []; page.on('request', r => { if (r.url().endsWith('.woff2')) letters.push(r.url()); });
-  await page.goto(`${SITE}parts/tabs.html`, { waitUntil: 'networkidle' });
-  expect(letters, 'before a scroll').toEqual([]);
+  await page.goto(`${SITE}parts/tabs.html`);
   await page.locator('.here > summary').click(); await page.locator('.here').getByText('Looks').click();
-  await expect.poll(() => letters.length, 'near the looks').toBeGreaterThan(0);
   // the examples over them have got their height on the way: the person is still there
   await drawnAfter(page, 800); await expect(page.getByRole('heading', { name: 'Looks' })).toBeInViewport();
 });
