@@ -66,3 +66,14 @@ export const told = (page: Page) => page.evaluate(() => (window as any).told.spl
 /** The words, or the id, of what has the focus. */
 export const at = (page: Page) => page.evaluate(() => { const e = (window as any).root.activeElement; return e && e !== document.body ? (e.matches('input, select, textarea') ? e.id : e.dataset.el === 'errors' ? 'the list of errors' : e.textContent.trim() || e.id) : ''; });
 export const press = async (page: Page, key: string, want: string) => { await page.keyboard.press(key); expect(await at(page), key).toBe(want); };
+/** Code that is all done before the browser tells of an opening or a closing with "toggle", which comes later, on a slow machine much later. press: the button of the box, field: the input `id`. What has the focus right after the code, and what has it when "toggle" has come. */
+export const early = (page: Page, id: string, code: string) => page.evaluate(`(async () => {
+  const key = (e, key) => e.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true })), press = one('[data-el="opener"]'), field = one('#${id}'), at = () => { const e = root.activeElement; return e?.value || e?.dataset.el; };
+  let told = 0; root.addEventListener('toggle', () => told++, true);
+  ${code}
+  const now = at(); if (told) throw new Error('toggle came too early');
+  for (let i = 0; !told && i < 100; i++) await new Promise(done => setTimeout(done, 20));
+  if (!told) throw new Error('toggle did not come');
+  await new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+  return [now, at()];
+})()`);

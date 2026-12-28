@@ -68,7 +68,7 @@ export const FAULTS = [
   { name: "a new box, and the button opens nothing", in: TIME, file: "time-field.js", from: "if (!root.getElementById(button.getAttribute('popovertarget'))) set(", to: "give(", test: "drawn again or moved" },
   { name: "a fieldset goes off, and the box stays", in: TIME, file: "time-field.js", from: "all(set, MINE).forEach(shut)", to: "0", test: "a fieldset that goes off" },
   { name: "drawn again, and the focus is nowhere", in: TIME, file: "time-field.js", from: "  if (nowhere(root) && now())", to: "  if (false)", test: "draws the part again" },
-  { name: "moved, and the focus goes back to the way of before", in: TIME, file: "time-field.js", from: "open.delete(el); came.delete(el); }", to: "open.delete(el); }", test: "drawn again or moved" },
+  { name: "opened again at once, and the focus goes back to the way of before", in: TIME, file: "time-field.js", from: "open.set(el, state);\n      came.delete(el);", to: "open.set(el, state);", test: "goes fast" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — TK-34: a box that is opened again at once comes in at the right place (no version)
+TK-34 · 2026-12-28 · 18:38 to 20:07 UTC · 89 min
+- **`time-field`, `date-range`, `pick-in-levels`:** take a value and open the box again at once, and the focus is on the value just taken. Before, on a slow machine, it was on the old one.
+- **`time-field`, `date-range`, the way back:** opened by key from the field, closed, and then the button: the focus stays at the button. Before, it could jump back to the field, and then the next Enter opened nothing.
+- **The cause:** the browser tells of an opening and a closing with `toggle`, some time later. The three cleared only then what belonged to the time before. They clear it now as the box opens, and the way back as soon as the focus is back.
+- **Tests:** nine new tests do all before `toggle` comes. The test of a low window waits for the first picture before it measures the box: until then the box is as high as the window, and nobody sees it. No test left out, no limit changed.
+
 ## 2026-12-28 — TK-32: a slow runner is told from a slow look with a part in view (no version)
 TK-32 · 2026-12-28 · 14:25 to 17:38 UTC · 193 min (81 min of them a wait: for the checks, and for the merge of AR-21)
 - **The cause:** the machine stalls, for a moment or for some seconds, and the tests of a change of look with a part in view took the middle of three times and never looked again. Two stalls in three rounds made a look red. The thread is the part nearest to the limit, so it was red most. No look was slow again and again.

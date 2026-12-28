@@ -1,5 +1,13 @@
 # Next
 
+**A box opened again before `toggle` (2026-12-28, step TK-34):** `time-field`, `date-range` and `pick-in-levels` clear what belongs to the time before as they open, and not only in `toggle`. No version.
+- For a new part with a box: `toggle` comes late, and an opening and a closing before it are told as one. What the next opening must not find goes in `beforetoggle`. `early()` in `ui/tests/desk-page.ts` tests it.
+- What it explains of the reds of `ui/tests/lib-time-field.spec.ts` (their lines before this step): 34, 98 and 107 are the fault of the part. 118 is not: the test measured the box before the first picture, and waits for it now.
+- Files made from `ui/lib`: after a change there, `python3 template/carry.py` and the `build-*.py` of `docs/plans/ar-18/` that have the part.
+- Looked at, and right as they are: `small-question` (its one button always has the focus first), `dialog` and `side-panel` (they only read `autofocus`).
+- Backlog, a find: planted fault 40 of `docs/plans/ar-18/faults-18.mjs` ("the calendar does not hang at its button from right to left") plants nothing, on `main` too: the text that it looks for is no longer in `ui/lib/hang.css`. No check on GitHub runs these files.
+- Not seen: WebKit and Firefox. WebKit runs the new tests in the nightly run.
+
 **A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.
 - **Red with "over the limit in both measures":** the look is slow; both lines of times are in the message. With "and the runner too slow to judge" the machine was beyond 1.5 times in both: run the job again.
 - **By hand:** `SWAP_PLANT=800000` plants a slow look (red, proved with the thread; the seven other parts with 1200000; 250000 and 400000 come only to the limit), `SWAP_PLANT=800000 SWAP_STALL=1` a stall (the planted look is forgiven; on a busy machine another look can be red), `SWAP_RATE=10` a slow machine.
