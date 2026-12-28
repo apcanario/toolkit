@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.21: tree, and two panes (no version)
-AR-18.21 · 2026-12-28 · 05:19 to 06:18 UTC · 59 min
+AR-18.21 · 2026-12-28 · 05:19 to 06:49 UTC · 1 h 30 min
 - **`tree`:** a list with levels. A person opens a branch and chooses one thing. All of it is one stop of the keyboard: the arrows go up, down, into a branch and out of it, Home and End to the ends, and the first letters of a name lead to it. The arrows choose nothing. An app can bring what is in a branch when it opens.
 - **A closed branch** that holds the chosen thing says so, and a branch that closes round the focus takes it.
 - **`two-panes`:** a bar between two parts of a page goes by finger, by mouse and by key, never past the least size of each part. Enter or a press closes the first part and brings it back with the size that it had. Where the two have no room they stand under each other, and there is no bar.
