@@ -1,6 +1,5 @@
 # Next
 
-<<<<<<< HEAD
 **Pick in levels, and product menu (2026-12-28, step AR-18.32):** the parts `pick-in-levels` and `product-menu`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.32. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-32.jpg` and `desktop-32.jpg`, and the merge.
 - Backlog: a search in all levels of `pick-in-levels`. Today a letter looks in the level that one is in.
@@ -9,7 +8,6 @@
 - Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
 - Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
 - Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves.
-- Backlog, a find: the test "desk: the ticks and the line for many, for a finger, and dense" (`ui/tests/front-check.spec.ts`) stands at the edge of its 30 seconds. It took 26.4 and 28.0 s in green runs on GitHub, and once more than 30 (run 52319824767, job 161811418829); then the log says that the browser was closed. Its two parts take 23 s by hand, with this row and without it. To test each part by itself would halve it.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
@@ -29,7 +27,7 @@
 - Backlog: `used-space` in a cell of a `work-table`. It was tried in a plain table.
 - Backlog, a find: the protocol of Chromium gives the words of a value (`aria-valuetext`) empty for each role, so no test here proves that they are heard. A person with a screen reader must.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
-=======
+
 **An AI builds from the address (2026-12-28, step AM-2):** the sentence on each component, the steps first in `llms.txt` and `SKILL.md`, and `ready/` for an agent with no Python. How it was proved: `docs/plans/am-2/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, and the merge. He approved the words on 28 December, and all are in. It is live after the next release.
 - **After the release, one time more:** a fresh agent with the public address. The proof was with the built site on this machine.
@@ -40,7 +38,6 @@
 - Backlog, older than this step: many components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take.
 - Backlog, a find: the test "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then on a loaded machine: 6 of 10 times on `main` (184bfdcf) and 4 of 10 on this branch, side by side in a cloud container. The panel is not in view after 5 s. The cause was not looked for.
 - Not seen: an agent of another maker, a chat that can write no files, a real phone.
->>>>>>> origin/main
 
 **Several notes, and grey forms (2026-12-28, step AR-18.29):** the parts `several-notes` and `grey-forms`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.29. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-29.jpg` and `desktop-29.jpg`, and the merge.
