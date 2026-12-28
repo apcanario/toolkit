@@ -6,7 +6,7 @@ AR-21.3 · 2026-12-28 · 18:20 to @END@
 - **A default field** is in the base, as the button is, for the dialog and the help button have one in them. The tile of the field stays drawn by hand until AR-21.4.
 - **Three kinds of button more or less loud:** `main`, `danger` (the thick line) and `quiet`, as an attribute and not a class.
 - **rcl is the same,** pixel by pixel (`docs/plans/ar-21/same.mjs`, now with a window as narrow as a phone too), but for these, each on purpose:
-  - with forced colours the point of a busy button, the line round a tooltip and the point of a tool that is on are seen; they went away there;
+  - with forced colours the point of a busy button, the line round a tooltip and the point of a tool that is on are seen; they went away there. The three points of a line in `right-click` are three; they were one bar;
   - "More" of a toolbar stays full under the mouse while its menu is open; it lost its sign there;
   - the thin cross of a note differs by at most 10 of 255 at its edge.
 - **A find:** the markup of `side-panel` in rcl had the panel before the page. So it stood on the left and the rows were as narrow as their words, on the board and in an app that copied it. The new markup is right.
