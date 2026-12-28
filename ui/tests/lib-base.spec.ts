@@ -97,13 +97,18 @@ test('with forced colours each sign is seen', async ({ page }) => {
   }
 });
 
-test('old and new on one page: a part in a cell keeps each pixel, and one outside is drawn by the base', async ({ page }) => {
-  const parts = ['slider', 'tabs', 'tag'], to = taken('esc', parts), css = readFileSync(join(to, 'look/look.css'), 'utf8');
+// not pixels: Chromium paints the gradients of esc in two ways, also with one and the same sheet
+test('old and new on one page: no rule of the base reaches into a cell, and a part outside is drawn by the base', async ({ page }) => {
+  const parts = ['button', 'slider', 'tabs', 'nothing-here', 'tag'], to = taken('esc', parts), css = readFileSync(join(to, 'look/look.css'), 'utf8');
   expect(markup(to, 'slider')).toContain('data-cell="slider"'); expect(markup(to, 'tag')).not.toContain('data-cell');
   // the same sheet with every rule of the base taken out: what the cells looked like without it
   const from = css.indexOf(':where(:root, [data-mode]'), end = css.indexOf('/* The box of a part'); expect(from).toBeGreaterThan(0); expect(end).toBeGreaterThan(from);
-  const shot = async (sheet: string) => {
-    await page.route('http://old.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>old</title><link rel="stylesheet" href="/look/look.css"><style>* { transition: none !important; animation: none !important }</style><div id="old">${markup(to, 'slider')}${markup(to, 'tabs')}</div>` }); if (path === '/look/look.css') return r.fulfill({ contentType: 'text/css', body: sheet }); const f = join(to, path); return r.fulfill(existsSync(f) ? { contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) } : { status: 404 }); });
-    await page.goto('http://old.test/'); await page.evaluate(() => document.fonts.ready.then(() => null)); const png = await page.locator('#old').screenshot(); await page.unrouteAll(); return png; };
-  expect((await shot(css)).equals(await shot(css.slice(0, from) + css.slice(end)))).toBe(true);
+  const seen = async (sheet: string) => {
+    await page.route('http://old.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>old</title><link rel="stylesheet" href="/look/look.css"><style>*, *::before, *::after { transition: none !important; animation: none !important }</style><div id="old">${markup(to, 'button')}${markup(to, 'slider')}${markup(to, 'tabs')}</div>` }); if (path === '/look/look.css') return r.fulfill({ contentType: 'text/css', body: sheet }); const f = join(to, path); return r.fulfill(existsSync(f) ? { contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) } : { status: 404 }); });
+    await page.goto('http://old.test/'); await page.evaluate(() => document.fonts.ready.then(() => null)); // the names of the base are inherited from the page, and nothing in a cell reads them
+    const styles = await page.evaluate(() => [...document.querySelectorAll('#old, #old *')].flatMap(e => [undefined, '::before', '::after'].map(p => { const s = getComputedStyle(e, p); return [...s].filter(n => !/^--(a|theme)-/.test(n)).sort().map(n => `${n}: ${s.getPropertyValue(n)}`).join('; '); })));
+    await page.unrouteAll(); return styles; };
+  const both = await seen(css); expect(both.length).toBeGreaterThan(60); expect(both).toEqual(await seen(css.slice(0, from) + css.slice(end)));
+  // and the measure is a sharp one: with no guard the base does reach the buttons
+  const open = css.replaceAll(':where(:not([data-cell] *), [data-place] *, [data-place])', ''); expect(open).not.toBe(css); expect((await seen(open)).join() === both.join(), 'with no guard').toBe(false);
 });
