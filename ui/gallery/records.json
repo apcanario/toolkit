@@ -9,7 +9,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 73.7,
+   "kB": 74.8,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -37,15 +37,15 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 79.6,
+   "kB": 86.5,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 88.7,
+   "kB": 88.9,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 293.2,
+   "kB": 276.0,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -70,13 +70,13 @@
   }
  },
  "swap": {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "cpu": 6,
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 129,
-  "worst": 318,
+  "median": 87,
+  "worst": 408,
   "limit": 200
  }
 }

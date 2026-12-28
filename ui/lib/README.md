@@ -261,7 +261,9 @@ Two more forms of `design/gallery.json`:
 - **One name with two drawings** gets an attribute that says what it is (`data-kind="main"`, `data-sign="play"`), never a class.
 - **Old markup beside it.** `take.py` puts a part that a look draws by hand in a `[data-cell]`, and no rule of the base reaches into one, but for what is a `[data-place]` or stands in one. So the board marks a part of the base, and so does an app that puts a new part in an old one.
 - **Names of the page.** `take.py` writes the tokens of a look as `--theme-...` for these parts. An app changes the `--a-...` names, on `:root, [data-mode], [data-size]`: a box that picks a mode or a size begins them again. On any other box it is that box alone.
-- **`button`** is in the base for what stands in other parts. Its own tile on the board is still drawn by hand in each look, until AR-22.
+- **`button` and `field`** are in the base for what stands in other parts. Their own tiles on the board are still drawn by hand in each look: the button until AR-22, the field until AR-21.4. The two come first in the CSS, so the part round them has the last word (`base_of()`).
+- **A button says what it is:** `data-kind="main"` goes on, `"danger"` costs something and has the thick line, `"quiet"` is less than the rest.
+- **A rule of a look for each button** is stronger than the base, also in a toolbar or at the foot of a dialog. So give it a name where there is one (`--a-leading-control`, `--a-edge-main`), or leave those out: `:not([data-part="toolbar"] > *)`.
 - **To move a part:** write `draw/<part>.css`, delete its markup in rcl, `python3 docs/plans/ar-21/dead.py ui/fronts/rcl desk.css`, a line in `board_places.css` when it does not stand in the middle, a line in `WENT` of `ui/test_undrawn.py`, its name out of `undrawn.json` for esc, portfolio and grv. Then `docs/plans/ar-21/same.mjs` compares rcl with `main`, pixel by pixel, and `node ui/front-check.mjs ui/fronts/{rcl,esc,portfolio,grv} --part <part>`.
 
 ```css

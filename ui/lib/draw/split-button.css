@@ -1,0 +1,9 @@
+/* The default drawing of a split button: two buttons that touch, with the outer corners alone. The arrow turns while its menu is open. */
+[data-part="split-button"] { border-radius: var(--a-corner-control); box-shadow: var(--a-raise); } [data-part="split-button"] > [data-part="button"] { box-shadow: none; }
+[data-part="split-button"] > [data-el="main"] { padding-block: calc((6 - 4 * var(--a-dense)) * var(--a-unit)); border-start-end-radius: 0; border-end-end-radius: 0; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+[data-part="split-button"] > [data-el="more"] { width: var(--a-hit); margin-inline-start: calc(-1 * var(--a-control-line)); padding: 0; border-start-start-radius: 0; border-end-start-radius: 0; }
+/* two loud ones have the ground of the page between them */
+[data-part="split-button"] > [data-kind="main"][data-el="more"] { margin-inline-start: 1px; }
+[data-part="split-button"] > [data-el="more"]::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+[data-part="split-button"] > [data-el="more"][aria-expanded="true"] { --fill: var(--a-full); --on-fill: var(--a-on-full); } [data-part="split-button"] > [data-el="more"][aria-expanded="true"]::after { rotate: 180deg; }
+@media (forced-colors: active) { [data-part="split-button"] > [data-el="more"]::after { forced-color-adjust: none; background: ButtonText; } }

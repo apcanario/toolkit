@@ -1,6 +1,13 @@
 /* The place of a part that the base draws, on the board and in the front check: the ground of the theme, and where the part stands. Not in the library: an app has its own page. [data-place] is what `stamp` of ui/take.py puts round the part. */
 [data-place] { box-sizing: border-box; container-type: size; position: relative; overflow: hidden; min-width: 0; min-height: 0; display: grid; align-content: center; padding: calc(16px - 4px * var(--a-dense)); background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 [data-place]::before { content: ""; position: absolute; z-index: 4; inset: 0; box-sizing: border-box; border: var(--a-hair) solid var(--a-line); pointer-events: none; }
+[data-place="menu"], [data-place="popover"], [data-place="tooltip"], [data-place="split-button"], [data-place="dialog"], [data-place="small-question"], [data-place="several-notes"] { place-content: center; grid-auto-flow: column; gap: 12px; padding: 0; }
 [data-place="tag"] { place-content: center; gap: 12px; padding: 12px; }
 [data-place="person"], [data-place="cut-words"] { align-content: start; justify-items: start; gap: calc(16px - 6px * var(--a-dense)); }
 [data-place="cut-words"] > [data-part] { width: 100%; }
+[data-place="button-group"] { align-content: start; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+[data-place="several-notes"] { gap: 0; }
+[data-place="toolbar"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+[data-place="side-panel"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 0; } [data-place="side-panel"] > [data-el="frame"] { height: 100%; }
+/* three lines of 48 px stand in a tile of 180 */
+[data-place="right-click"] { padding-block: 8px; }

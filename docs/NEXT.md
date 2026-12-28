@@ -5,10 +5,23 @@
 - Backlog: groups in `old-notes`, by source or by weight, and a search. No case has so many notes yet.
 - Backlog: `old-notes` does not hear of a note over the page that the app takes away in code (`away()` of `several-notes`). The app calls `drop()` today.
 - Backlog: a value that a person wrote over, and the way back to that of the machine. Today the app takes the mark away.
+- Backlog: AR-21.3 gives boxes that tell something a dark window in grv, and the glass of the sheet in esc. The boxes of `machine-mark` and `old-notes` have the ground of the base there, for this row draws by hand in rcl alone. When Pedro likes it, their names go into the lists of the two `theme.css`.
 - Backlog: `machine-mark` in a cell and in the head of a `work-table`. It was not tried there.
 - Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table.
 - Backlog, a find: a toast whose `text` element is empty in the markup shows no words: `write()` of `ui/lib/core.js` changes a text that is there and makes none.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-3.jpg` and `desktop-3.jpg`, and the merge.
+- Next: AR-21.4, the 13 of a form, and with them the tile of `field`.
+- The public pages named under AR-21.2 are not changed yet. What they must say is true of 20 components now, and not of eight.
+
+**armory 0.5.0 (2026-12-28, step AM-7):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.5.0.md`.
+- **It is built from the source commit 3c6c6203eb1b8f294484b96d4009a5f4d1ba2206, and not from `main`:** the base (AR-21) is on `main` for eight components, and goes out when it is whole. In a checkout of that commit: `python3 ui/product/build.py <clone of apcanario/armory>`, look for private things, push to its `main`.
+- **Waits for Pedro:** Publish, with the tag `ui-v0.5.0`.
+- Backlog, a find of the review: since AR-18.30 other words in the title or the text of `message-to-close` and `app-message` end the try that runs (`tidy()` in `ui/lib/message.js`), and an app that shows progress there can send two times. The changelog names it under "Breaks"; the contracts of the two do not say it yet, for with them the made pages and the template change too.
+- What came after 8ceb42af stands under "Unreleased" in `ui/product/CHANGELOG.md`. "Before the next release" in the block of AR-21.2 is about the release after 0.5.0.
+- **For a release that is not from `main`:** GitHub tests a pull request as it is after its merge, so with `main` as its base it does not test the source commit. Pull request 160 began with the base `run/AM-6`, a branch that is in the history of the source commit, and got the base `main` after the checks were green.
 
 **Table in levels, and filter rules (2026-12-28, step AR-18.34):** the components `table-in-levels` and `filter-rules`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.34. The row "Search" is out of the menu of the armory site. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-34.jpg`, `desktop-34.jpg` and `themes-34.jpg`, and the merge.
@@ -22,7 +35,6 @@
 
 **The base, the first eight (2026-12-28, step AR-21.2):** one markup and a default drawing for `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`, in rcl, esc, portfolio and grv. How it works, and how a slice writes for it: `ui/lib/README.md`, "The base". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-2.jpg` and `desktop-2.jpg`, and the merge.
-- Next: AR-21.3, the 12 that open over the page.
 - **Before the next release,** the public pages must say what is new for the eight: `first-component.md` and `steps.md` say that each piece begins with `<div data-cell>`, that the theme draws only what is in one, and that `[data-cell] { --paper: ... }` changes a colour; `themes.md` and the README say that the markup must be copied again. True for the other components. Planned with AR-21.8.
 - The portfolio takes the board again: `board_base.py` and `board_places.css` are new, and a look can have a `theme.css`.
 - No `--old` in `take.py`, as the plan had it: the tag `ui-v0.4.0` gives the old form.
