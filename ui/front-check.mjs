@@ -44,10 +44,10 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'help-button': 130, 'split-button': 96 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'many-tabs', 'pagination', 'work-table']; // a row that is measured again where it has room for all of it
-const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
+const LAYERS = ['sheet', 'toast', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'help-button', 'split-button'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
@@ -80,6 +80,7 @@ const HANDLED = {
   'many-tabs': 'rest hover focus pressed chosen disabled dense|panel off|menu open|all fits|not all fits|cut', pagination: 'rest hover focus pressed current dense|at an end|seven places|five places|one page|no known end',
   progress: 'dense|not begun|at work|no known end|done|failed', waiting: 'dense|not begun|just begun|at work|done|failed|in an area',
   'nothing-here': 'rest dense|with no next step', 'work-table': 'rest hover focus pressed dense|menu open|on its way|nothing here|failed|whole words|two columns stay',
+  'help-button': 'closed open opening closing rest hover focus pressed dense', 'split-button': 'rest hover focus pressed disabled busy dense|menu open',
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };

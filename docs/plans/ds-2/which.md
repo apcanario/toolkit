@@ -10,8 +10,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes to another page or another address | link |
 | does what cannot be taken back | danger |
 | picks one of some actions behind one button | menu |
+| does the usual thing with one press, and sees that there are other ways | split-button |
 | opens a small box beside its button, and goes on with the page | popover |
 | wants to know what a picture on a button means | tooltip |
+| does not know a word at a field, and wants it explained | help-button |
 | takes one of some tools again and again | toolbar |
 | turns one thing on or off, and it acts at once | switch |
 | turns one thing on or off, and it acts at the next bar | queued-switch |
@@ -184,6 +186,11 @@ Ask the question. The first answer is the part at the left.
 | menu, sheet | Is there a mouse, and are the words short? | menu | sheet: on a phone, and when an action needs a line |
 | popover, sheet | Can the page be used meanwhile? | popover | sheet: a person must answer |
 | popover, disclosure | May it cover what is under it? | popover | disclosure: it pushes the rest down |
+| help-button, tooltip | Does a finger need it too, or is there a link in it? | help-button: it opens with a click and stays | tooltip: it comes with the mouse or the focus |
+| help-button, popover | Are there words alone, about one name? | help-button | popover: settings, or something to do |
+| help-button, field | Can a person fill in the field without it? | help-button | field: its hint is always there |
+| split-button, menu | Do most people want the same one? | split-button: one press for it | menu: all of them are equal |
+| split-button, button | Are there three ways or more to do the one thing? | split-button | button: two of them, side by side |
 | popover, tooltip | Is there something to press in it? | popover: it opens with a click | tooltip: it comes with the mouse or the focus |
 | work-table, table | Do the rows load, or can a person do something with each? | work-table: the wait, a menu for each row, nothing here | table: it is there from the start, and it is read |
 | work-table, pagination | Are there more than 500 rows? | work-table: it draws each row that it gets | pagination: under the table, and the server sorts |

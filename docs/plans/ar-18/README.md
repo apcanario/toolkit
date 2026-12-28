@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.13: help button and split button, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -356,6 +356,53 @@ With 1,000 rows each takes about two times as long. The library needs about 20 m
 cd ui && npx playwright test lib-work-table              # what the parts do
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
 node docs/plans/ar-18/faults-9.mjs                       # 51 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.13: help button, and split button
+
+To press: `help-split.html`, one file (`build-13.py`). An invented invoice with help at three fields and two split buttons, for a finger and dense, light and dark. The address picks: `help-split.html?size=dense&mode=dark&dir=rtl`.
+
+| | |
+|---|---|
+| Both parts open at 390 px, light and dark. `pictures-13.mjs` stops when something is cut, or does not show what its title says | `phone-13.jpg` |
+| Both parts open at 1440 px, for a finger and dense | `desk-13.jpg` |
+| At 1024 px, with no room under it; busy; dense; from right to left | `sizes-13.jpg` |
+| The same page with a hint under each field and a button for each way | `before-after-13.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| W3C, [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | The help is one that hangs: a button with `aria-expanded` and `aria-controls`; Enter and Space open and close it. The W3C has no pattern for a toggletip |
+| W3C, [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) | A tooltip takes no focus and holds nothing to press. So help with a link is another part |
+| W3C, [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | The keys of the arrow; `menu` had them already |
+| Carbon, [Toggletip](https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/accessibility) | The focus stays at the button. Tab goes into the box when there is something to press, else it closes the box and goes on |
+| Carbon, [Menu buttons](https://www.carbondesignsystem.com/building-blocks/core/components/menu-buttons/accessibility) | Two stops of the Tab key; Escape gives the focus back to the arrow |
+
+What the table of AR-17 has from Fluent (the main action is not in the menu again) and Material 3 was taken from there and not read again.
+
+## Decided
+
+- **The help does not move the focus and is not a dialog.** Lost: the focus in the box, which is read at once, but then the second press does not close it. The words are the next thing in the page.
+- **It closes when the focus goes on, also with words alone.** `popover` stays then; here it would lie over the next field.
+- **In rcl the sign stands at the end of the line of the field,** where a select has its own. Lost: beside the label, for 44 px make that row higher than the one of its neighbour.
+- **The menu of a split button hangs on both buttons** and is as wide as both or wider. Lost: on the arrow alone, where it begins in the middle of the control.
+- **While the main action is busy the arrow is off.** Two ways to send at the same time send two times.
+- **The main button never changes.** Lost: it takes the last way, as some have it: a person then sends what another day asked for.
+- **`data-from="end"`** on a box: it ends where its button ends. The app writes it, so no box that is there today moves.
+
+## Left out, with its reason
+
+- A help with a title, a picture or two styles: no case asks for them. For settings there is `popover`.
+- A split button as a tool in `toolbar`: that row has its own menu.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-13.mjs                             # 25 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

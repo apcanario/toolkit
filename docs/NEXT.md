@@ -1,5 +1,12 @@
 # Next
 
+**Help button, and split button (2026-12-28, step AR-18.13):** the parts `help-button` and `split-button`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.13. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-13.jpg` and `desk-13.jpg` (two more stand beside them), and the merge.
+- **A box at the end of a line** takes `data-from="end"`: it is in `hang.js`, so `popover` and `menu` hear it too. Their contracts do not name it yet; the first case for it brings the line.
+- Open: a screen reader does not read the words of the help by itself. The pattern of the W3C has it so; a person with a screen reader has to say if that is enough.
+- Open: the main button of a split button does not remember the last way. No case asks for it.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader.
+
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
 - **Slice 11 (rows that one selects)** stands on `work-table`: its foot is always there, so a bar with actions moves nothing. The first column is the name of the row; a column of ticks before it needs a word in `table.css`, which holds the first column.

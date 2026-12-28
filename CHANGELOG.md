@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — AR-18.13: help button, and split button (no version)
+AR-18.13 · 2026-12-28 · 00:53 to READY UTC · MIN min
+- **`help-button`:** a small sign beside a name that opens a few words about it on a click. They stay until a person closes them or goes on, so a finger has them too. At a field it stands at the end of the line.
+- **`split-button`:** one main action, and an arrow with the other ways to do the same thing. The menu hangs on both buttons. While the main action is busy the arrow is off.
+- **The code that finds the place of a box (`hang.js`)** knows a split button as one thing, and hears `data-from="end"`: the box ends where its button ends. A box with no such word stands where it stood.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/help-split.html`. No version, no tag.
+
 ## 2026-12-27 — AR-18.9: nothing here, and a table for work (no version)
 AR-18.9 · 2026-12-27 · 22:23 to 00:30 UTC · 86 min, and 41 min parked
 - **`work-table`:** a frame round the part `table`, for 500 rows of 20 columns. It says that the rows are on their way, that they did not come, or that there are none. One menu for all rows, and the arrows go from row to row. A second column and the buttons of the rows stay at their side. Long words are cut, and one button shows them whole. `table` did not change.

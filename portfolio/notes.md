@@ -555,6 +555,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the review found that the focus was lost when a row was drawn again under its open menu, or moved by the app. Before that: the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
 - **Picture:** `docs/plans/ar-18/phone-9.jpg`, `docs/plans/ar-18/table-9.jpg`
 
+### AR-18.13: help button, and split button
+- **Changed:** `help-button`, a sign that opens a few words on a click; and `split-button`, a main action with the other ways behind an arrow. Drawn in rcl alone.
+- **Decision:** the focus stays at the sign of the help, as the disclosure of the W3C and Carbon have it. Lost: the focus goes into the box, so a screen reader reads it at once, but the second press then closes nothing. In rcl the sign stands at the end of the line of the field, where a select has its own. Lost: beside the label, where 44 px for a finger make that row higher than its neighbour.
+- **Numbers:** 20 tests of the behaviour, 25 planted faults in the library (`docs/plans/ar-18/faults-13.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends.
+- **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
+
 ### TK-28: a test of the menu at the side that was red now and then
 - **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
 - **Decision:** the part stays as it is, for in Chromium the first picture that a person sees has the box in its place. WebKit was not looked at. Lost: a wait for the attribute `data-hangs`, for a place that comes too late for the eye would then be green.
