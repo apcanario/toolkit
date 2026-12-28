@@ -642,22 +642,28 @@ def commit_of(ui: Path) -> str:
     return got.stdout.strip() if not got.returncode else ""
 
 
+# what a person opened and closed in the menu stays so on the next page (page.js keeps it). Here and not in page.js, so that nothing moves after the first picture
+KEPT = "<script>try { for (const [id, open] of Object.entries(JSON.parse(sessionStorage.getItem('library menu')) ?? {})) document.querySelector(`.side [aria-controls=\"${id}\"]`)?.setAttribute('aria-expanded', open); } catch { /* private: all is as it comes */ }</script>"
+
+
 def menu(lib: Library, path: str, blocks: list) -> str:
-    """The one menu of the site, a side-nav of the library: at the side of a wide screen, over the page on a phone. The section of the page is open, and under the page stand its headings."""
+    """The one menu of the site, a side-nav of the library: at the side of a wide screen, over the page on a phone. The section of the page is open, and under the page stand its headings. Sections, groups and the page itself open and close."""
     up = "../" * path.count("/")
     word = lambda to: MENU_SAYS.get(to) or BY_HAND.get(to[:-5], pretty(to[:-5]))
     has = lambda to: to != KIT or lib.kits
     own = [(i, name) for i, name in heads(blocks)] if path.startswith("parts/") or path[:-5] in lib.pages else []
-    marks = "<ul>" + "".join(f'<li><a href="#{i}">{escape(name)}</a></li>' for i, name in own) + "</ul>" if own else ""
+    # what is on this page. The name of the page opens and closes it (page.js); with no script it is open
+    places = f"places-{path.split('/')[-1][:-5]}"
+    marks = f'<ul id="{places}">' + "".join(f'<li><a href="#{i}">{escape(name)}</a></li>' for i, name in own) + "</ul>" if own else ""
 
     def entry(to, name, after="", more=""):
-        here = ' aria-current="page"' if to == path and not more else ""
+        here = (' aria-current="page"' + (f' aria-expanded="true" aria-controls="{places}"' if marks else "")) if to == path and not more else ""
         return f'<li data-el="entry"><a data-el="link" href="{to if re.match("https:", to) else up + to}"{here}{more}>{escape(name)}</a>{after}{marks if here else ""}</li>'
 
     def section(name, pages):
         inside = f'<ul data-el="list">{"".join(entry(to, word(to)) for to in pages if has(to))}</ul>'
         if name == "Components":
-            inside += "".join(f'<h2>{title}</h2><ul data-el="list">{"".join(entry(p.page, p.word, inline([lib.sign(p.state)])) for p in lib.of(g))}</ul>' for g, title in lib.groups.items())
+            inside += "".join(f'<section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-{g}">{title} <small>{len(lib.of(g))}</small></button></h2><ul data-el="body" id="of-{g}">{"".join(entry(p.page, p.word, inline([lib.sign(p.state)])) for p in lib.of(g))}</ul></section>' for g, title in lib.groups.items())
         is_open = path in pages or name == "Components" and path.startswith("parts/")
         return f'<li data-el="group"><button type="button" data-el="head" aria-expanded="{str(is_open).lower()}" aria-controls="of-{slug(name)}">{name}</button><div data-el="body" id="of-{slug(name)}">{inside}</div></li>'
 
@@ -666,7 +672,7 @@ def menu(lib: Library, path: str, blocks: list) -> str:
     # it comes as a popover, so its button works with no script too. On a wide screen site.css shows it at the side at once, and the library makes it a part of the page
     wide = 1280 if path == KIT else 1000
     return (f'<nav class="side" id="menu-of-site" data-part="side-nav" data-el="side-nav" data-side="(min-width: {wide}px)" popover aria-label="Menu"><button type="button" data-el="close">Close</button>'
-            f'<ul data-el="list">{"".join(section(name, pages) for name, pages in MENU.items())}{"".join(last)}</ul></nav>')
+            f'<ul data-el="list">{"".join(section(name, pages) for name, pages in MENU.items())}{"".join(last)}</ul></nav>{KEPT}')
 
 
 def moved(path: str, blocks: list) -> str:
@@ -693,18 +699,14 @@ def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: 
 {head}<script src="{up}{script}" defer></script>
 </head>
 <body{' class="first"' if path == "index.html" else ' class="making"' if path == KIT else ""}>
-<header class="top" data-part="top-bar" data-el="top-bar"><a class="skip" data-el="skip" href="#main">To the text</a><button type="button" class="opener" data-el="opener" popovertarget="menu-of-site" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 4.5h16M2 10h16M2 15.5h16" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><a class="home" data-el="name" href="{up}index.html"{here("index.html")}>{TITLE}</a><div data-el="end"><a class="find" data-el="tool" href="{up}which.html" data-opens="find">Search</a></div></header>
+<header class="top" data-part="top-bar" data-el="top-bar"><a class="skip" data-el="skip" href="#main">To the text</a><button type="button" class="opener" data-el="opener" popovertarget="menu-of-site" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 4.5h16M2 10h16M2 15.5h16" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><a class="home" data-el="name" href="{up}index.html"{here("index.html")}>{TITLE}</a><form class="find" id="find" role="search" action="{up}which.html" data-from="{up}"><div data-part="field" data-el="field"><label data-el="label" for="query"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 13l5 5M2.5 8.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></label><input data-el="input" id="query" type="search" placeholder="A name, a need or a word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-keyshortcuts="/"></div><div class="answers"><p id="found-now" role="status"></p><ul id="results" class="results"></ul></div></form></header>
 <div class="page">
 {menu(lib, path, blocks)}
 <main id="main" tabindex="-1">
 {moved(path, blocks)}{html(blocks)}
 </main>
-</div>
 <footer><nav aria-label="Foot">{"".join(f'<a href="{up}{to}"{here(to)}>{name}</a>' for to, name in foot)}</nav><p>{lib.stand()}</p><p>MIT licence. <a href="{REPO}">The code</a>. <a href="{path.split('/')[-1][:-5]}.md">This page as Markdown</a>.</p></footer>
-<dialog id="find" data-part="sheet" data-el="sheet" data-from="{up}">
-<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
-<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="found-now" role="status"></p><ul id="results" class="results"></ul></div>
-</dialog>
+</div>
 </body>
 </html>
 """
@@ -780,7 +782,7 @@ def no_desk(lib: Library) -> str:
 
 
 def scripts(lib: Library, out: Path) -> None:
-    """js/page.js: the library's own parts for the frame. js/find.js: the search, when a person opens it. js/which.js: with both, and the list of needs. js/part-<part>.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
+    """js/page.js: the library's own parts for the frame. js/find.js: the search, when a person goes to its field. js/which.js: with both, and the list of needs. js/part-<part>.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
     (out / "js").mkdir()
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
@@ -794,7 +796,7 @@ def scripts(lib: Library, out: Path) -> None:
     words_alone = replace(board, form={n: f for n, f in board.form.items() if not f["desk"] or n in FRAME})
     # a page with one standard part has no part of the group "Form" live, and a page with nothing live has the frame alone, and what its words use: tabs, disclosures, the search
     grid_alone = replace(board, form={n: f for n, f in board.form.items() if n in FRAME})
-    small_frame = replace(grid_alone, bare={n: b for n, b in board.bare.items() if n in ("button", "disclosure", "field", "sheet", "tabs")})
+    small_frame = replace(grid_alone, bare={n: b for n, b in board.bare.items() if n in ("button", "disclosure", "field", "tabs")})
     (out / "js" / "page.js").write_text(bare(kit.script(small_frame, (page,)) + "\n"), "utf-8")
     (out / "js" / "find.js").write_text(bare("'use strict';\n{\n" + kit.joined([HERE / "find.js"]) + "\n}\n"), "utf-8")
     (out / "js" / "which.js").write_text(bare(kit.script(small_frame, ("../docs/find.js", page, "../docs/which.js")) + "\n"), "utf-8")

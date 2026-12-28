@@ -15,6 +15,10 @@ What is new for a person who uses the library, the newest version first. The for
 - **`commands`,** a list of all commands and pages behind one key. Ctrl K opens it from anywhere, on a Mac the command key with K, and a button does it for a finger. A few letters find, Enter runs, and the focus is back where it was before the command runs. Your app can add answers of its own server. `rcl` draws it; the other looks do not yet.
 - **`tour`,** small boxes that show a new person round. Each stands beside its thing, which stays clear while the rest of the page is under a veil. All of it goes by key, and at the end the focus and the page are where they were. A step about something that this screen does not show is left out. `rcl` draws it; the other looks do not yet.
 
+### Changed
+
+- **The site is one grid:** the menu is a field of its own at the left edge, and each component and each group in it opens and closes with a press, and stays so on the next page. The search is a field at the top of each page: it finds from the first letter, and "/" goes to it.
+
 ### Fixed
 
 - **`message-to-close` and `app-message`:** when other words come into a message while it tries again, its button is free at once, and does not wait for the old answer.

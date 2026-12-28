@@ -203,7 +203,11 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
     if [(g["group"], g["name"]) for g in data.get("groups", [])] != list(groups.items()):
         say("parts.json", "has other groups than groups.json")
     menus = {name: m[0] if (m := re.search(r'<nav class="side".*?</nav>', text[name], flags=re.S)) else "" for name in ours}
-    groups_in = {name: re.findall(r"<h2>(.*?)</h2>(.*?)(?=<h2>|</div>)", menu, flags=re.S) for name, menu in menus.items()}
+    groups_in = {name: [(h, piece) for h, _, piece in re.findall(r"<h2><button[^>]*>([^<]*) <small>(\d+)</small></button></h2>(.*?)</section>", menu, flags=re.S)] for name, menu in menus.items()}
+    many = {name: sum(contract.get("group") == g for _, contract, _ in parts.values()) for g, name in groups.items()}
+    for name, menu in menus.items():
+        if (said := re.findall(r"<h2><button[^>]*>([^<]*) <small>(\d+)</small>", menu)) != [(g, str(n)) for g, n in many.items()]:
+            say(name, f"its menu does not say how many components each group has: {said}")
     for part, (folder, contract, guide) in parts.items():
         page, twin = f"parts/{part}.html", f"parts/{part}.md"
         if page not in ours or twin not in text:
