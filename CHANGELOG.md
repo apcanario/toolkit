@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — PV-12: a new product begins with its page about privacy (no version)
-PV-12 · 2026-12-28 · 03:55 to 04:25 UTC · 29 min
+PV-12 · 2026-12-28 · 03:55 to 04:25 UTC · 30 min
 - **The template:** a new page, app or site has the page about privacy with the approved words, a link to it, and `<meta name="tdm-reservation" content="1">` in the head of each published page, also of an old address that leads on. An engine has no page.
 - **Red when one is missing:** a changed sentence, the link, the mark, and each place that says `TO FILL IN` (the date, the contact, and in a page or an app what it keeps on the phone). So a new product is red until a person has given these.
 - **Before it is published** a person checks that each sentence is true there: accounts, analytics, crash reports, what a server sees. `template/README.md` (point 9), the last words of `copier copy`, and `README.md` and `docs/NEXT.md` of the product say so.
