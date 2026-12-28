@@ -1792,6 +1792,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="note"] > [data-el="action"]) { padding: 0 calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="note"] > [data-el="close"]) { display: grid; place-items: center; width: calc((56 - 16 * var(--a-dense)) * var(--a-unit)); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="note"] > [data-el="close"])::before { content: ""; width: 14px; height: 14px; margin-inline-start: 1px; background: currentColor; clip-path: var(--a-sign-cross); }
+[data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="note"] + [data-el="note"] > [data-el="close"])::before { margin-top: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="rest"]) { width: 100%; padding: 0 calc((20 - 4 * var(--a-dense)) * var(--a-unit)); border-top: var(--a-hair) solid var(--a-edge-box); text-align: start; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="note"] > :is([data-el="action"], [data-el="close"]):hover), [data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="rest"]:hover) { background: var(--a-soft); box-shadow: inset 0 -3px var(--a-ink); }
@@ -8435,7 +8436,8 @@ async function warm(list) {
   for (const name of list) {
     away.dataset.mode = modeOf(name);
     root.adoptedStyleSheets = [...sheets(name, whole), CUT];
-    for (const one of copies) if (draws(name, one.part)) dress(one, name);
+    // a part that this look does not draw is not there: it would stand with no CSS, and the browser counts each thing that moves, also one that nobody sees
+    for (const one of copies) { const has = draws(name, one.part); one.cell.toggleAttribute('data-board-waits', !has); if (has) dress(one, name); }
     await drawn();
     await drawn();
   }

@@ -839,6 +839,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="several-notes"] [data-el="note"] > [data-el="action"]):where(:not([class])) { padding: 0 calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="several-notes"] [data-el="note"] > [data-el="close"]):where(:not([class])) { display: grid; place-items: center; width: calc((56 - 16 * var(--a-dense)) * var(--a-unit)); padding: 0; }
 :root:root :where([data-part="several-notes"] [data-el="note"] > [data-el="close"]):where(:not([class]))::before { content: ""; width: 14px; height: 14px; margin-inline-start: 1px; background: currentColor; clip-path: var(--a-sign-cross); }
+:root:root :where([data-part="several-notes"] [data-el="note"] + [data-el="note"] > [data-el="close"]):where(:not([class]))::before { margin-top: 1px; }
 :root:root :where([data-part="several-notes"] [data-el="rest"]):where(:not([class])) { width: 100%; padding: 0 calc((20 - 4 * var(--a-dense)) * var(--a-unit)); border-top: var(--a-hair) solid var(--a-edge-box); text-align: start; }
 @media (hover: hover) {
 :root:root :where([data-part="several-notes"] [data-el="note"] > :is([data-el="action"], [data-el="close"]):hover):where(:not([class])), :root:root :where([data-part="several-notes"] [data-el="rest"]:hover):where(:not([class])) { background: var(--a-soft); box-shadow: inset 0 -3px var(--a-ink); }
