@@ -1,0 +1,20 @@
+/* The layout of two panes, one for all looks: the first one as large as the bar says, the second one the rest, and none smaller than its least size. The browser holds these ends itself, so nothing jumps while the window changes.
+   Where the two have no room beside each other they stand under each other, each as high as what is in it. With no script the same, and there is no bar. No colour, no gap: a look gives them, and the bar its width. */
+[data-part="two-panes"] { display: grid; grid-template: minmax(0, auto) / minmax(var(--low, 0px), calc(var(--at, 30) * 1%)) auto minmax(var(--high, 0px), 1fr); }
+[data-part="two-panes"][data-way="down"] { grid-template: minmax(var(--low, 0px), calc(var(--at, 30) * 1%)) auto minmax(var(--high, 0px), 1fr) / minmax(0, 1fr); }
+[data-part="two-panes"][data-folded] { grid-template-columns: 0 auto minmax(0, 1fr); }
+[data-part="two-panes"][data-folded][data-way="down"] { grid-template: 0 auto minmax(0, 1fr) / minmax(0, 1fr); }
+[data-part="two-panes"] > [data-el="first"] { grid-area: 1 / 1; } [data-part="two-panes"] > [data-el="bar"] { grid-area: 1 / 2; } [data-part="two-panes"] > [data-el="second"] { grid-area: 1 / 3; }
+[data-part="two-panes"][data-way="down"] > [data-el="bar"] { grid-area: 2 / 1; } [data-part="two-panes"][data-way="down"] > [data-el="second"] { grid-area: 3 / 1; }
+:where([data-part="two-panes"]) > :where([data-el="first"], [data-el="second"]) { box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; }
+:where([data-part="two-panes"][data-way="down"]) { overflow: auto; } /* less height than the two least sizes: it scrolls */
+:where([data-part="two-panes"] > [data-el="bar"]) { cursor: col-resize; touch-action: none; -webkit-user-select: none; user-select: none; }
+:where([data-part="two-panes"][data-way="down"] > [data-el="bar"]) { cursor: row-resize; } :where([data-part="two-panes"] > [data-el="bar"][aria-disabled="true"]) { cursor: default; touch-action: auto; }
+[data-part="two-panes"]:has(> [data-held]) > :not([data-held]) { -webkit-user-select: none; user-select: none; }
+[data-part="two-panes"][data-under] { display: flex; flex-direction: column; } [data-part="two-panes"][data-under] > :where([data-el="first"], [data-el="second"]) { overflow: visible; }
+/* nobody sees it and no key comes to it, but it has its width: by that the library knows when there is room again */
+[data-part="two-panes"][data-under] > [data-el="bar"] { position: absolute !important; height: 0 !important; min-height: 0 !important; overflow: hidden !important; visibility: hidden !important; }
+@media (scripting: none) {
+  [data-part="two-panes"] { display: flex; flex-wrap: wrap; } [data-part="two-panes"] > [data-el="bar"] { display: none !important; }
+  [data-part="two-panes"] > [data-el="first"] { flex: 1 1 240px; } [data-part="two-panes"] > [data-el="second"] { flex: 3 1 320px; } [data-part="two-panes"] > [data-el="first"][hidden] { display: block !important; }
+}

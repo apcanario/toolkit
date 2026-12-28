@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — AR-18.21: tree, and two panes (no version)
+AR-18.21 · 2026-12-28 · 05:19 to 06:49 UTC · 1 h 30 min
+- **`tree`:** a list with levels. A person opens a branch and chooses one thing. All of it is one stop of the keyboard: the arrows go up, down, into a branch and out of it, Home and End to the ends, and the first letters of a name lead to it. The arrows choose nothing. An app can bring what is in a branch when it opens.
+- **A closed branch** that holds the chosen thing says so, and a branch that closes round the focus takes it.
+- **`two-panes`:** a bar between two parts of a page goes by finger, by mouse and by key, never past the least size of each part. Enter or a press closes the first part and brings it back with the size that it had. Where the two have no room they stand under each other, and there is no bar.
+- **With no script** all branches are open, and both parts are there.
+- **The front check** knows both parts: a line of a tree, its arrow, and the bar are targets now. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tree-panes.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.20: head of a page, and form in steps (no version)
 AR-18.20 · 2026-12-28 · 04:38 to 06:17 UTC · 1 h 39 min
 - **`page-head`:** the way back up, the name of the page as its h1, the part `state` beside it, one line under it, and the actions. Where the actions have no room beside each other, all but the first go behind one button. Each action stands in the page one time, so the app has one listener. An app that changes its pages itself brings the focus to the name.

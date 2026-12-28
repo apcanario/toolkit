@@ -1,5 +1,17 @@
 # Next
 
+**Tree, and two panes (2026-12-28, step AR-18.21):** the parts `tree` and `two-panes`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.21. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-21.jpg` and `desktop-21.jpg`, and the merge.
+- **Text that waits for Pedro:** `ui/product/BACKLOG.md`, "Not planned", still says that a tree is not planned. It was not changed.
+- **For the row "Rows in levels":** the keys of `tree` (`inView()`, `above()`, `shown()` in `ui/lib/tree.js`) are those of a table in levels too, but its markup is another one: `treegrid` has rows and no list in a list.
+- **For the row "List to select":** a `tree` with no branch does it by key, but a screen reader hears a tree. `listbox` is the right role there.
+- Backlog: ticks for many things in a tree, with a parent that is partly ticked.
+- Backlog: a thing that is moved to another branch, by key and by drag.
+- Backlog: a button in a line of the tree, as the three points of `work-table`. Today what one does with the chosen thing stands beside the tree.
+- Backlog: thousands of lines that are open at once. An arrow takes 2 ms with 3,000 lines in Chromium on a desktop; to open a branch reads all of them again, and that was not measured, nor was a phone.
+- Backlog: buttons that give the bar two or three sizes, for a person who cannot drag and has no keyboard. An app makes them with `place()` today.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Head of a page, and form in steps (2026-12-28, step AR-18.20):** the parts `page-head` and `form-steps`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.20. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-20.jpg` and `desktop-20.jpg`, and the merge.
 - **The example page of slice 12** takes `page-head` over its table and at the top of a record: the pages of the older steps still have a bare h1 and a row of buttons.

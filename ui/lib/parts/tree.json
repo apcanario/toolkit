@@ -1,0 +1,44 @@
+{
+  "part": "tree",
+  "group": "lists",
+  "source": "The line \"Tree\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern treeview. No app has it yet",
+  "elements": {
+    "tree": "a ul with a name (aria-label). It is the part. With an id when the app draws it again in its listener",
+    "node": "an li: the place of one thing, and of all that is in it",
+    "line": "a div, the first child of the node: the thing itself, what one sees and presses. Its value in data-value. aria-expanded=\"true\" on a branch that is open, aria-selected=\"true\" on the one that is chosen, aria-disabled=\"true\" on one that cannot be chosen. No button and no link in it",
+    "turn": "an empty span in it: the place of the arrow. It stands in a line with nothing under it too, so that all names begin in one line",
+    "name": "its name",
+    "waits": "optional, on a branch whose things come later: the words for that, with hidden. They are there while the line has aria-busy=\"true\"",
+    "group": "in a branch: a ul after the line, with the nodes that are in it. With nothing in it yet, it is a branch all the same"
+  },
+  "layout": "tree.css: a list in a list; what is in a closed branch is not there. With no script all of it is open",
+  "states": {
+    "rest": "",
+    "hover": "line:hover, and turn:hover for the arrow alone",
+    "focus": "line:focus-visible",
+    "pressed": "line:active",
+    "open": "line[aria-expanded=\"true\"]",
+    "closed": "line[aria-expanded=\"false\"]",
+    "chosen": "line[aria-selected=\"true\"]",
+    "holds the chosen": "line[data-holds]: a closed branch, and the chosen one is in it",
+    "off": "line[aria-disabled=\"true\"]: it is not chosen; a branch opens all the same",
+    "on its way": "line[aria-busy=\"true\"]: what is in it comes",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": { "partchange": "at the part, before it changes. {value, open, item}: a branch opens or closes. {value, on: true, item}: one is chosen; not when it was chosen already. preventDefault() keeps it as it is. To bring what is in a branch when it opens: set aria-busy=\"true\" on item, write the nodes into its group, which comes after item, and take aria-busy away" },
+  "keys": {
+    "Tab": "one stop: at the chosen one, or at the closed branch that holds it, or at the first one",
+    "ArrowDown, ArrowUp": "to the next one that is in view, and to the one before; at the ends it stops",
+    "ArrowRight": "opens a closed branch; on an open one, to the first thing in it. From right to left it is ArrowLeft",
+    "ArrowLeft": "closes an open branch; on anything else, to the branch that it is in. From right to left it is ArrowRight",
+    "Home, End": "the first one, the last one in view",
+    "Enter, Space": "chooses the one with the focus",
+    "a letter": "the next one in view whose name begins with it; letters that come soon after each other are one word, with its spaces. An accent does not count"
+  },
+  "gestures": { "press": "on the arrow: opens or closes. On the rest of the line: chooses it" },
+  "rule": "one thing at a time is chosen, and the arrows choose nothing: to go past a thing must not open it in the app. When a branch closes round the focus, the branch has the focus, and what was chosen stays chosen",
+  "sets": ["role on the part, on nodes, lines and groups, and aria-owns on the line of a branch", "aria-expanded=\"false\" on a branch that says nothing; none on a line with no group", "aria-selected, data-holds and tabindex on lines", "hidden on waits", "an id on a group that has none"],
+  "controlled": "the app writes all of these, tabindex too. The library sends partchange and moves the focus",
+  "front_draws": ["an arrow that says open or closed, and none where there is nothing to open", "a step to the side for each level", "that the line under the mouse can be pressed", "the chosen one, in more than its colour, and another sign at a closed branch that holds it", "that one is off, and that one is on its way", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more, for the arrow too; 24 or more when dense", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node", "loads what is in a branch", "chooses more than one", "moves a thing to another branch", "keeps which branches were open after the page is gone"]
+}
