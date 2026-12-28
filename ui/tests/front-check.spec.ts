@@ -368,7 +368,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['weak words where there is no number', ['large-number'], [['desk.css', null, '.d-digits.d-digits[data-none] { opacity: .4; }']], ['contrast / large-number / as it opens']],
   ['what went wrong has the mark of all others, in red', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="fault"] > [data-el="what"]::before { clip-path: circle(4px); }']], ['state / history / went wrong']],
   ['an event with no mark', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="work"] > [data-el="what"]::before { display: none; }']], ['missing / history / still going on']],
-  ['an event that came and shows no focus', ['history'], [['desk.css', null, '.d-event.d-event:focus-visible { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
+  ['an event that came and shows no focus', ['history'], [['desk.css', null, '.d-event.d-event:focus-visible::before { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
   ['nobody sees that the earlier ones did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { display: none; }']], ['state / history / failed']],
   ['weak words for the ones that did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { color: #999; }']], ['contrast / history / failed']],
   ['tags in a field, for a finger and dense', ['tag-field'], [], []],
@@ -493,14 +493,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 81 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 83 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 81]);
+  expect([said.faults, said.parts.length]).toEqual([[], 83]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
