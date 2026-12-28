@@ -31,7 +31,7 @@ REST = (("Plover", "Letters to customers", False), ("Swift", "Trips and receipts
 option = lambda w: f'<button type="button" data-el="option" class="d-tread-in" value="{w}"{" aria-disabled=" + chr(34) + "true" + chr(34) if w in OFF else ""}>{w}</button>'
 level = lambda name, of, words: f'<div data-el="level" class="d-tier"{f" data-of={chr(34)}{of}{chr(34)}" if of else ""}><p data-el="head" class="d-tier-name">{name}</p>{"".join(map(option, words))}</div>'
 LEVELS = level("Country", "", PLACES) + "".join(level("Town", c, towns) + "".join(level("Street", t, streets) for t, streets in towns.items()) for c, towns in PLACES.items())
-ware = lambda n, about, now: f'<li><a data-el="link" class="d-ware" href="#{n.lower()}"{" aria-current=" + chr(34) + "true" + chr(34) if now else ""}><span data-el="name" class="d-ware-name">{n}</span><span data-el="about" class="d-ware-for">{about}</span></a></li>'
+ware = lambda n, about, now: f'<li data-el="entry"><a data-el="link" class="d-ware" href="#{n.lower()}"{" aria-current=" + chr(34) + "true" + chr(34) if now else ""}><span data-el="name" class="d-ware-name">{n}</span><span data-el="about" class="d-ware-for">{about}</span></a></li>'
 sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in (("finger", "For a finger"), ("dense", "Dense")))
 picked = lambda w, on: f"<option{' selected' if w == on else ''}>{w}</option>"
 old = lambda name, words, on: f'<label class="k">{name}<select class="q p-in">{"".join(picked(w, on) for w in words)}</select></label>'
