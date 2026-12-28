@@ -17,6 +17,7 @@
 [data-part="table-in-levels"] [aria-expanded] > :first-child::after { content: ""; position: absolute; inset-inline-start: calc(var(--levels-in) - var(--levels-turn) / 2 - 13px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
 [data-part="table-in-levels"] [aria-expanded] > :first-child:dir(rtl)::after { rotate: 180deg; }
 [data-part="table-in-levels"] [aria-expanded="true"] > :first-child:is(:dir(ltr), :dir(rtl))::after { rotate: 90deg; }
+[data-part="table-in-levels"] > [data-el="said"] { margin: -1px; padding: 0; color: inherit; }
 [data-part="table-in-levels"] :is([data-el="waits"], [data-el="fault"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
 [data-part="table-in-levels"] [data-el="fault"] { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 [data-part="table-in-levels"] [aria-busy="true"] > :first-child::after { border-radius: 50%; background: var(--a-mark); clip-path: none; }
