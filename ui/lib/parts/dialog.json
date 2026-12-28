@@ -1,0 +1,70 @@
+{
+  "part": "dialog",
+  "group": "layout",
+  "source": "The line \"Dialog in the middle\" of docs/plans/ar-17/README.md, and the patterns dialog (modal) and alertdialog of WAI-ARIA. No app has it yet. It stands on the part sheet",
+  "elements": {
+    "dialog": "a native dialog with an id; it is the part. role=\"alertdialog\" makes it a question that must be answered",
+    "head": "holds the heading, and best a close button. It stays in view",
+    "heading": "h2 or h3: it names the dialog",
+    "body": "what it is about: it scrolls when there is no room. A form stands whole in it",
+    "text": "optional: a p in the body",
+    "foot": "optional: the buttons. It stays in view. A button here sends a form of the body with form=\"<id>\"",
+    "close": "a native button, 1 or more: the cross in the head (with aria-label), and the way out in the foot. Its value becomes returnValue",
+    "act": "optional: a native button in the foot that does it. The app hears its click and closes the dialog"
+  },
+  "opener": "any button with data-opens=\"<id>\", also one in another dialog. From your own code: show(dialog, opener) of dialog.js",
+  "takes": {
+    "data-wide": "optional: \"small\" (400 px), \"large\" (800), \"huge\" (1120) or \"full\" (the whole window). With none 560 px. Never wider or higher than the window",
+    "autofocus": "optional, on one element in it: the focus goes there first",
+    "closedby": "optional: \"any\", or \"closerequest\": a click beside it does not close it. What the app writes stays"
+  },
+  "layout": "dialog.css: in the middle, 16 px free round it (--dialog-air), the head and the foot in view and the body scrolls. In a window under 360 px high all of it scrolls",
+  "states": {
+    "closed": ":not([open])",
+    "open": ":modal",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "backdrop": "::backdrop",
+    "question": "[role=\"alertdialog\"]",
+    "long": "body[tabindex=\"0\"]: it scrolls, and the arrows scroll it",
+    "busy": "aria-busy=\"true\" on the act, as button",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "close, act": "as one reads: the way out first, the act last"
+  },
+  "events": {
+    "partchange": "{open: true, item: the opener} before it opens, {open: false} before it closes, by a button, Escape or a click beside it. preventDefault() stops it. Chrome closes at a second Escape with no other press between",
+    "cancel, close": "native. close comes a moment later, and has returnValue"
+  },
+  "keys": {
+    "Tab": "the next stop in the dialog, and round its end; Shift and Tab the one before",
+    "Escape": "closes the one on top, and no other",
+    "Enter, Space": "native, on a button"
+  },
+  "rule": "the focus goes first to what has autofocus; in a question to the way out in the foot; else to the first field or button of the body that is in view, to a body that scrolls, or to the first button of the foot. When it closes, the focus goes back to the opener; when that is gone, to another opener or into the dialog under it. A click beside it closes it only when it is no question and has no field",
+  "sets": [
+    "aria-labelledby, and in a question aria-describedby",
+    "aria-haspopup on the opener",
+    "closedby, when the app wrote none",
+    "tabindex, role=\"region\" and aria-labelledby on a body that scrolls"
+  ],
+  "controlled": "the app opens and closes the dialog. The library sends partchange and keeps the focus inside. It still writes one thing outside it: aria-haspopup on the opener",
+  "front_draws": [
+    "the dialog: a ground that nothing shines through, an edge, and the ::backdrop",
+    "a line, or room, between the head, the body and the foot, so that one sees that the body scrolls",
+    "the cross in the head: the button is empty",
+    "the act of a question in the form of danger of the look",
+    "one over the other: the one on top is seen as such",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "a focus mark with 3:1 against the ground, also on the act",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+    "asks if a person is sure",
+    "adds a scrim element",
+    "animates",
+    "locks the scroll in JS (the rule is in dialog.css)"
+  ]
+}

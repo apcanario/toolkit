@@ -294,6 +294,14 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['how many in weak letters', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing:not([data-bare]) > .d-sum { color: #777; }']], ['contrast / act-on-many / all of the list', 'contrast / act-on-many / as it opens', 'contrast / act-on-many / dense, all of the list']],
   ['no mark of the focus in the line for many', ['act-on-many'], [['desk.css', null, '.d-doing .d-tool.d-tool:focus-visible { outline: none; }']], ['focus / act-on-many / dense, all fits, focus', 'focus / act-on-many / dense, all of the list, focus', 'focus / act-on-many / dense, focus', 'focus / act-on-many / focus']],
   ['weak words of nothing here', ['nothing-here'], [['desk.css', null, '.d-why { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
+  ['a dialog and a panel for a finger, and dense', ['dialog', 'side-panel'], [], []],
+  ['nothing behind a dialog', ['dialog'], [['desk.css', '.d-ask::backdrop, .d-beside::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }', '.d-ask::backdrop { background: none; }']], ['state / dialog / backdrop']],
+  ['a cross of a dialog that is too small', ['dialog'], [['desk.css', null, '.d-x.d-x { width: 30px; }']], ['hit size / dialog / open']],
+  ['weak words in a question alone', ['dialog'], [['desk.css', null, '[role="alertdialog"] .d-said { color: #999; }']], ['contrast / dialog / dense, question', 'contrast / dialog / question']],
+  ['no mark of the focus on the filled button', ['dialog'], [['desk.css', null, '.d-ends.d-ends > .d-full:focus-visible { outline: none; }']], ['focus / dialog / dense, open, focus', 'focus / dialog / focus']],
+  ['no sign for which row the panel is open', ['side-panel'], [['desk.css', null, '.d-row.d-row[aria-expanded="true"]:not(:active) { background: none; } .d-row.d-row[aria-expanded="true"]::after { content: none; }']], ['state / side-panel / open']],
+  ['a row that is too small', ['side-panel'], [['desk.css', null, '.d-row.d-row { min-height: 30px; }']], ['hit size / side-panel']],
+  ['weak words beside the page alone', ['side-panel'], [['desk.css', null, '.d-beside:not(:modal) .d-said { color: #999; }']], ['contrast / side-panel / beside the page', 'contrast / side-panel / dense, beside the page']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -408,14 +416,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 59 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 61 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 59]);
+  expect([said.faults, said.parts.length]).toEqual([[], 61]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

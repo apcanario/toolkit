@@ -511,6 +511,55 @@
    }
   },
   {
+   "part": "dialog",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-dialog.spec.ts",
+     "test": [
+      "the one on top holds the focus, and nothing under it can be pressed; a button closes the top one alone",
+      "two over each other: Escape closes the one on top, and the focus goes back two times"
+     ],
+     "say": "not pressed by a test: Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-dialog.spec.ts",
+     "test": "axe finds nothing in the bare markup: closed, a form, a question, and long words",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "disclosure",
    "kind": "part",
    "cells": {
@@ -1681,6 +1730,55 @@
      "state": "partly",
      "by": "ui/tests/lib-side-nav.spec.ts",
      "test": "axe finds nothing: in full, as a rail with a box, a tooltip, and over the page; the library changes nothing of the bare markup in full",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "side-panel",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-side-panel.spec.ts",
+     "test": [
+      "the page stays in use: nothing of it is covered, it scrolls, a press and a letter reach it, and Escape there is its own",
+      "a dialog over it: Escape closes the one on top, and the focus goes back two times, beside the page and over it"
+     ],
+     "say": "not pressed by a test: Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-side-panel.spec.ts",
+     "test": "axe finds nothing in the bare markup: closed, beside the page, and over it",
      "say": "on the bare part, with no look"
     },
     "person": {

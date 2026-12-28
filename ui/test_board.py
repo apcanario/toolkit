@@ -122,11 +122,11 @@ class Board(unittest.TestCase):
         esc, rcl = self.board.looks["esc"], self.board.looks["rcl"]
         for look, off in ((esc, True), (rcl, False)):
             page = board_build.groups(self.board, look, "")
-            for n in ("menu", "popover", "tooltip", "toolbar", "form", "combobox", "tag", "multiselect", "top-bar", "side-nav", "breadcrumbs", "many-tabs", "pagination", "progress", "waiting", "nothing-here", "work-table", "pick-rows", "act-on-many"):
+            for n in ("menu", "popover", "tooltip", "toolbar", "form", "combobox", "tag", "multiselect", "top-bar", "side-nav", "breadcrumbs", "many-tabs", "pagination", "dialog", "side-panel", "progress", "waiting", "nothing-here", "work-table", "pick-rows", "act-on-many"):
                 hidden = ' style="display:none"'
                 self.assertIn(f'<div data-item="{n}" data-board-plain><div data-board-undrawn{"" if off else hidden}><slot name="undrawn-{n}"></slot></div><div data-cell="{n}"{" data-board-waits" if off else ""}>', page)
                 self.assertIn(f'<p class="undrawn" slot="undrawn-{n}">Not drawn yet in this look.</p>', page)
-        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, breadcrumbs, combobox, form, many-tabs, menu, multiselect, nothing-here, pagination, pick-rows, popover, progress, side-nav, tag, toolbar, tooltip, top-bar, waiting, work-table", board_build.under(self.board, esc))
+        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, breadcrumbs, combobox, dialog, form, many-tabs, menu, multiselect, nothing-here, pagination, pick-rows, popover, progress, side-nav, side-panel, tag, toolbar, tooltip, top-bar, waiting, work-table", board_build.under(self.board, esc))
         self.assertNotIn("Not drawn yet", board_build.under(self.board, rcl))
         self.assertNotIn('data-cell="menu"', board_build.form(self.board, rcl, ""), "a page with the old calls shows the old order")
 

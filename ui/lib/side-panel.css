@@ -1,0 +1,15 @@
+/* The layout of a panel beside the page, one for all looks: the page and the panel stand in one row (data-el="frame"), and the page gets what the panel leaves. The panel stays in view while the page scrolls. Over the page it stands at the side where a line ends.
+   A look gives a ground, a line and a padding. --wide: how wide it is. --side-panel-top: what stands over it, as the bar at the top. */
+[data-el="frame"]:has(> [data-part="side-panel"]) { display: flex; }
+[data-el="frame"] > [data-el="page"]:has(~ [data-part="side-panel"]) { flex: 1 1 0; min-width: 0; }
+[data-part="side-panel"] { --wide: 360px; box-sizing: border-box; margin: 0; padding: 0; max-width: none; overflow: hidden; }
+[data-part="side-panel"][open] { display: flex; flex-direction: column; }
+[data-part="side-panel"]:not(:modal) { position: sticky; inset: var(--side-panel-top, 0px) auto auto; flex: none; width: min(var(--wide), 62%); height: auto; max-height: calc(100vh - var(--side-panel-top, 0px)); max-height: calc(100dvh - var(--side-panel-top, 0px)); }
+[data-part="side-panel"]:modal { position: fixed; inset: 0; inset-inline: auto 0; width: min(var(--wide), 100vw); height: 100vh; height: 100dvh; max-height: none; }
+@media (max-width: 480px) { [data-part="side-panel"]:modal { width: 100vw; } }
+[data-part="side-panel"] > * { flex: none; }
+[data-part="side-panel"] > [data-el="body"] { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+/* a window as low as a phone on its side, or a page at 400 %: head and foot would leave no room, so all of it scrolls */
+@media (max-height: 360px) { [data-part="side-panel"] { overflow: auto; } [data-part="side-panel"] > [data-el="body"] { flex-shrink: 0; overflow: visible; } }
+/* the page stays where it is behind it. A page whose panel is in a shadow root writes this rule itself */
+:where(html:has([data-part="side-panel"]:modal)) { overflow: hidden; }

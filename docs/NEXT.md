@@ -1,13 +1,35 @@
 # Next
 
 **Rows to tick, and one line to act on many (2026-12-28, step AR-18.10):** the parts `pick-rows` and `act-on-many`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.10. No version.
-- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-10.jpg` (the others stand beside it), and the merge, after 116, 118, 119 and AR-18.7.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-10.jpg` (the others stand beside it), and the merge, after AR-18.7.
 - **Slice 12 (the bar over the table)** stands on both: after a new filter the app says what counts, or takes the ticks away with `pick(el)`.
 - **Backlog:** the line does not say how many of the ticked rows are on another page or hidden by a filter.
 - **Backlog:** Escape takes all ticks away, and there is no way back in the library. An app can keep the last list from the event.
 - **Backlog:** one row only, as with radios, is not built: no case asks for it yet.
 - Open: a stroke with a finger over some ticks is not built. A finger has no Shift: it ticks one by one, or the whole page.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
+- **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.
+- **A later box over the page** takes `modal()` of `sheet.js`: two over each other, one Escape for the one on top, the focus back.
+- **The table of a later slice** opens `side-panel` with each of its rows: `partchange` has `{open, item}`, and the app writes there what is in it.
+- **The next version of the plan:** line 5 of `docs/plans/ar-17/plan.md` still says that both are states of `sheet`. It was not changed.
+- Open: while the focus is in the page nothing says aloud that the words in the panel changed. No case asks for it yet: a press on a row brings the focus into the panel.
+- Open: in a shadow root an app writes the rule that holds the page still by itself, for `sheet` too.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops at the first part that a look does not draw (`breadcrumbs` in esc), so `ds-2/guides.html` is not built again.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
+- **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter itself is looked at in "the starter: each ...", in Chromium, light and dark; a short test asks that no drawing of it is left out there.
+- **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired:
+  - `ui/tests/front-check-outside.spec.ts`, "a tint is named a tint" and "a tint that says so is no fault": 66 and 72 s of 120. Each checks all parts of a copy of the starter and reads all parts of `starter`, `minimal` and `esc`. They grow when one of these draws a new part. They say "of 21 parts" in words, so they are red when the starter draws one more. The next ones to go over the limit.
+  - The same file, "an empty look is no look": 8 s of 120. It reads all parts of the starter to compare with nothing.
+  - The same file, "the starter: each part, the first half" and "the second half": 72 and 51 s of 120. They must look at all parts, so more parts want more pieces: pieces of a fixed size, and not two halves.
+  - `ui/tests/lib-install.spec.ts:41`, "each part alone has the styles of the gallery": 10 to 18 s of 90, for each part and instrument that the look draws.
+  - `ui/tests/lib-docs.spec.ts:383`, "each page at ... px": 6 to 7 s of 90, and `:240`, "the search finds each part": 6 s of 30; and `:222`, "on the first screen of a phone", in four pieces of about 2 s. These grow with each new part of the library, also when rcl alone draws it.
+  - With the parts of the switchboard, which are 12 and did not change in AR-18: `ui/tests/board.spec.ts:352`, 31 s of 120; `ui/tests/board-text.spec.ts:72` and `:86`, 9 to 15 s of 30.
+  - `ui/tests/front-check.spec.ts`, "the command: a clean look, all ... parts": 21 s of 60. It grows only when the planted look `tidy` draws more; its number is written by hand.
+  - The rule pack on `/gallery/compare.html` (`ui/gallery.config.ts`): 37 s of 120. It grows with the parts of the old kit, and not with `ui/lib/`.
 
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
@@ -26,11 +48,17 @@
 - Open: the words of the browser for a wrong page number have its own look.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**The change of look on a slow runner (2026-12-27, step TK-27):** the tests "CPU 6x" of `ui/tests/swap.spec.ts` judge a runner beyond 1.5 times too, with a correction of 1.5 (`correction` in `swap-judge.ts`). No part and no limit changed. No version.
+- **Red with "over the limit, and the runner too slow to judge":** run the job again. Red with "over the limit" alone, or "slow at the second look too" with a runner under 1.5: the look is slow.
+- **By hand, on any machine:** `SWAP_RATE=10` makes the runner slower, `SWAP_PLANT=250000` makes one look (rlx) slower. Both serve the tests with a part in view too now.
+- Open: a runner can still be too slow. With the slowest times of 27 December the thread is red from about 1.7 times and the sphere from about 1.8; the slowest runner seen in 76 runs was 1.65 (about 86 ms of fixed work). The row spoke of 89 to 92 ms, 1.71 to 1.77 times: that is in no log of these runs, so it is not known where it was measured. At 1.77 the slowest sphere of that day comes to 198 ms and the slowest thread to 204, so a red is still possible there.
+- Backlog: the fixed work has steps. It ends with a frame, so it holds a wait for the screen (at CPU 6x here 11 of 52 ms), and on GitHub it comes out near 36, 52, 69 or 85 ms, one frame of 60 Hz apart. A runner that is a little slower can count as a third slower. To measure the work without the wait needs a new `NORMAL`, from runs on GitHub.
+- Backlog: `swap.spec.ts:318` (reduced motion: no slide, no spring, no fade of the palette) ran into its 90 s in pull request 118 at e669279. Not a slow machine: the test wanted to press the tab "Facts", which `many-tabs` had put away for want of room, and the log says 175 times "element is not visible". It is on that branch alone; its next commit, d1692f4, passes over such a tab. To do: nothing when 118 is merged. A new part that puts something away in its tile on the board brings the same red again.
+
 **Letters of rcl that one can read (2026-12-27, step AR-20):** no text under 14 px, none lighter than 400 under 18 px. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
 - **A new part of rcl** takes `--t-mono`, `--t-text`, `--t-row` or `--t-read`, with `--w-text`, and no size of its own. The text of `card` and `tabs`, a hint and some titles still say 14 to 17 px themselves: `ui/tests/board-rcl.spec.ts` is red under 14 px.
 - **An app that took rcl by copy** keeps the old letters until it takes the files again, and its own rules may need room.
-- **Backlog, older than this step: `ui/tests/lib-side-nav.spec.ts:34` is red now and then,** on `main` too (31e746f2, job "board 4/4"). It measures the box of a group as soon as it is seen, and `hang.js` gives it its place one frame later. To do: the test waits for `data-hangs` on the box before it measures.
 - Open: the grey of the quiet words (`--mut`) is as before, 4.58:1 by day. Only size and weight were asked for.
 - Open: the older pictures of rcl (`docs/plans/ar-18/`, `docs/plans/s15/`) show the letters of before.
 - Not seen: a real Safari, Firefox, a real phone.
@@ -643,7 +671,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Pedro's rule for the words of the page: it does not say what is missing or new ("new for the gallery", "no app has it"), and no word says that a part comes from the app where it does not.
 - Pictures: `docs/plans/s14c/`.
 - The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.PUSHED` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
-- The swap test (`ui/tests/swap-judge.ts`), limit 200 ms. Before it had a judge, 6 of 11 CI runs were red, for two reasons that no look causes. Runners differ by a factor of two on one commit: a fixed work measures the runner and corrects for a slow one, 1.5x at most, over that the run is red. And a shared machine stalls for a moment: a swap over the limit is made again at once, five times; it counts when the middle of the five is over too, and more than 3 such swaps of the 91 are red in any case. Each second look is in the line of the test.
+- The swap test (`ui/tests/swap-judge.ts`), limit 200 ms. Before it had a judge, 6 of 11 CI runs were red, for two reasons that no look causes. Runners differ by a factor of two on one commit: a fixed work measures the runner and corrects for a slow one, 1.5x at most, over that the run is red (until TK-27: now red only over the limit). And a shared machine stalls for a moment: a swap over the limit is made again at once, five times; it counts when the middle of the five is over too, and more than 3 such swaps of the 91 are red in any case. Each second look is in the line of the test.
 - The page is not slower: only the nine apps, pages in turn on one machine: `main` 111 ms, with the new bar 112, with 13 looks 108. In CI the swap to an app was slower in this step than in nine runs before it; the reason is not known.
 - The proof that a slow look is found, by hand: `SWAP_PLANT=<rounds>` gives rlx a fixed work more, `SWAP_RATE=7` makes the machine slower. With 240000 rounds rlx has about 155 ms after the correction: under the limit, so green. 360000 (about 180 ms) and 480000 (about 190 ms): red, too many second looks. 480000 at rate 7 (about 225 ms): red, all seven swaps to rlx are slow at the second look too.
 - Not seen: a real phone, a screen reader.

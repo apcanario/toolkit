@@ -33,7 +33,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           const r = (e.closest('label') ?? e).getBoundingClientRect();
           if (e.closest('table')) continue;
           // what is in a closed box has no place, and so has a part that waits for its drawing in this look
-          if (e.closest('[popover]:not(:popover-open)') || cell.hasAttribute('data-board-waits')) continue;
+          if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
           // the value of a combobox: an input that nobody sees
           if (e.matches('[data-el="value"][hidden]')) continue;
           // a tool with no room in the row is in the menu
@@ -212,7 +212,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-form', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-pagination', 'undrawn-pick-rows', 'undrawn-popover', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting', 'undrawn-work-table']);
+  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-breadcrumbs', 'undrawn-combobox', 'undrawn-dialog', 'undrawn-form', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-multiselect', 'undrawn-nothing-here', 'undrawn-pagination', 'undrawn-pick-rows', 'undrawn-popover', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-side-panel', 'undrawn-tag', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-waiting', 'undrawn-work-table']);
   await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
