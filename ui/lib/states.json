@@ -1,0 +1,26 @@
+{
+  "about": "How far a part is, in one of four states: their names, and what each one means. The state of a part is `status.state` in its guide. `coming`: the parts that are planned and have no contract, each with the line that it comes from, in docs/plans/ar-17/README.md of the source repo. When a contract with that name is there, the line counts no more. How to choose a state: ui/guide.md.",
+  "states": {
+    "done": {"name": "Done", "means": "It works, each look draws it, and no change is planned."},
+    "update": {"name": "Needs an update", "means": "It works, and it has a known fault or a planned change: the first of its limits says it."},
+    "progress": {"name": "In progress", "means": "It works, but not each look draws it yet."},
+    "todo": {"name": "Not done yet", "means": "It is planned. There is no page yet."}
+  },
+  "coming": [
+    {"part": "cells-to-edit", "group": "lists", "state": "todo", "is": "Type in a table as in a sheet.", "from": "table-edit"},
+    {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"},
+    {"part": "count", "group": "feedback", "state": "todo", "is": "How many are new, on a thing.", "from": "badge"},
+    {"part": "cut-words", "group": "lists", "state": "todo", "is": "Words that are cut, and a way to see all of them.", "from": "text-overflow"},
+    {"part": "date", "group": "inputs", "state": "todo", "is": "A day, in the look of the library.", "from": "date-picker"},
+    {"part": "error-page", "group": "feedback", "state": "todo", "is": "Not found, or no right to see it.", "from": "result-page"},
+    {"part": "grey-forms", "group": "feedback", "state": "todo", "is": "Grey forms until the data comes.", "from": "skeleton"},
+    {"part": "history", "group": "lists", "state": "todo", "is": "Who did what, and when.", "from": "timeline"},
+    {"part": "large-number", "group": "lists", "state": "todo", "is": "One number, such as sales, and if it goes up or down.", "from": "statistic"},
+    {"part": "list-to-select", "group": "lists", "state": "todo", "is": "A list in which one row is chosen.", "from": "list-view"},
+    {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"},
+    {"part": "own-columns", "group": "lists", "state": "todo", "is": "Columns that a person makes wider, moves or hides.", "from": "table-columns"},
+    {"part": "person", "group": "lists", "state": "todo", "is": "A person as a small picture, or as letters.", "from": "avatar"},
+    {"part": "open-rows", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},
+    {"part": "small-question", "group": "layout", "state": "todo", "is": "“Delete this?”, at the button.", "from": "confirm"}
+  ]
+}

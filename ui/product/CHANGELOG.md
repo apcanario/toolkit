@@ -26,6 +26,10 @@ What is new for a person who uses the library, the newest version first. The for
 - **`range-slider`,** a least and a most on one line. The two thumbs do not cross, each has a name, and both values go with the form. `rcl` draws it; the other looks do not yet.
 - **`edit-in-place`,** a value that a person reads, and changes with one press. Enter, a button and leaving the field save it, and Escape gives the old value back. What was typed stays until your app has written it. `rcl` draws it; the other looks do not yet.
 - **`upload`,** a place where files are picked or dropped, with a row for each one: how far it is, that it is there, or why not. All of it works by key, and a file that failed can be tried again. Your app sends the files, or the form does. `rcl` draws it; the other looks do not yet.
+- **`page-head`,** the top of a page: the way back up, its name, how the thing stands, and what one can do with it. On a phone all actions but the first go behind one button. `rcl` draws it; the other looks do not yet.
+- **`form-steps`,** a long form in steps. It checks a step before the next one comes, keeps each answer when a person goes back, and shows the step again in which something is wrong. Your app hears one submit with all answers. `rcl` draws it; the other looks do not yet.
+- **`tree`,** a list with levels: folders in folders. A person opens a branch and chooses one thing, by finger, by mouse, with the arrows and with the first letters of its name. Your app can bring what is in a branch when it opens. `rcl` draws it; the other looks do not yet.
+- **`two-panes`,** two parts of a page with a bar between them that a person moves, also by key. A press closes the first one and brings it back. On a phone the two stand under each other. `rcl` draws it; the other looks do not yet.
 - **`choice` goes out with a form** when it holds a hidden textarea with a name. This works in all looks. A choice without one sends nothing, as before.
 - Repaired: a `combobox` in a shadow root no longer throws an error when its form is reset.
 - **`work-table`,** `table` for up to 500 rows that a person works with. It says when the rows are on their way, did not come, or are none. One menu serves all rows, a second column can stay at its side, and one button shows long words whole. `rcl` draws it; the other looks do not yet.
@@ -48,6 +52,8 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **How far a part is:** `status.state` in a guide is now `done`, `update` or `progress`, and no longer `trial` or `stable`. If a program of yours reads it, change the words. `lib/states.json` says what each one means, and which parts are planned. The documentation shows it in the menu, in the list and on each page.
+- **The pages of the documentation** begin with the part itself, then say how to install it, why and how to use it, and end with the looks.
 - **`sheet`:** when what opened it is gone and another sheet lies under it, the focus goes into that one. `sheet.js` has a few functions more, for the two new parts. Your markup and your code stay as they are.
 - **The letters of the look `rcl` are larger and stronger:** none under 14 px, and none under 18 px is thin, in the dense size too. If you took this look, take it again and look at your own rules: some parts are a little higher or wider.
 - The check of a look (`front-check.mjs`) opens a look that has rules for `[data-size="dense"]` a second time in that size: there a target has 24 by 24 px or more, as WCAG 2.2 asks. For a finger it is 44 by 44 px, as before.

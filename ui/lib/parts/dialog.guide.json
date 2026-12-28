@@ -86,7 +86,7 @@
     "a click beside it never loses what was typed, and never answers a question"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "an app that changes what is in it from step to step brings the focus to the new heading itself",
     "the browser puts the body back at its top each time it opens",
     "a second try to leave right after a refused one closes it in Chrome: the browser does not let an app hold a person",
@@ -101,7 +101,7 @@
     "form"
   ],
   "status": {
-    "state": "trial",
+    "state": "progress",
     "since": "99e57a7a",
     "reviewed": null
   }

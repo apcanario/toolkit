@@ -35,7 +35,7 @@
     "the look shows on and off with no colour: the front check asks for it"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "off sends nothing with the form, as a checkbox does",
     "a drag of the thumb does nothing: it is a press",
     "it cannot be read only, for a checkbox cannot: write its state as words",
@@ -43,5 +43,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["switch", "checkbox", "form", "field"],
-  "status": { "state": "trial", "since": "d352d31a", "reviewed": null }
+  "status": { "state": "progress", "since": "d352d31a", "reviewed": null }
 }

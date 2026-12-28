@@ -1,0 +1,63 @@
+{
+  "part": "form-steps",
+  "group": "inputs",
+  "source": "The line \"Form in steps (wizard)\" of docs/plans/ar-17/README.md, and the page on multi-page forms of the W3C. No app has it yet",
+  "elements": {
+    "form-steps": "a div round the steps and the form. It is the part. With an id when the app draws it again in its listener: by that the library finds the new one and brings the focus to its step",
+    "steps": "a native nav with a name (aria-label), a child of the part, before the form",
+    "open": "optional: a native button with popovertarget=\"<id>\" of the fold, and data-away in the markup. It says where one is when the steps have no room: \"Step 2 of 4: Delivery\", from its data-text",
+    "fold": "an ol with an id: the steps in their order",
+    "step": "an li, one for each page, 3 or more",
+    "go": "a native button in it, with a value. aria-current=\"step\" at the one of now; disabled at each that is still to come",
+    "name": "its name, one or two words",
+    "done": "the word that says it is done, with hidden where it is not",
+    "wrong": "the word that says something in it must be repaired, with hidden where nothing must",
+    "form": "the part form, with its list of errors before the pages. One native form for all steps, a child of the part",
+    "page": "a section, a child of the form, one for each step and in the same order: the fields of the step, and any other part. hidden on each that is not there now",
+    "title": "its heading; it takes the focus when the step comes",
+    "foot": "what holds the two buttons, a child of the form, after the pages",
+    "back": "a button with type=\"button\": to the step before",
+    "ahead": "the button that sends the form, and the first one of its kind in it, so that Enter in a field does the same. It holds two words",
+    "onward": "its word on each step but the last one",
+    "last": "its word on the last step: what is done then"
+  },
+  "takes": { "data-text": "on open: its words, with {at} for the number of the step, {of} for how many there are and {name} for its name: \"Step {at} of {of}: {name}\"" },
+  "layout": "form-steps.css: the steps in one line over the form, all of one width, or more where a name is longer; with no room for all of them the one button. Before the script runs one sees the first step; with no script all fields, and the button that sends",
+  "states": {
+    "rest": "",
+    "hover": "go:hover, open:hover",
+    "focus": ":focus-visible, the title too",
+    "pressed": ":active",
+    "off": "go:disabled: a step that is still to come",
+    "now": "step[data-is=\"now\"]",
+    "done": "step[data-is=\"done\"]: one went on from it, and its answers are right",
+    "begun": "step[data-is=\"begun\"]: the farthest one that was open, while one is at an earlier one",
+    "later": "step[data-is=\"later\"]",
+    "wrong": "step[data-is=\"wrong\"]: one went on from it, and an answer in it is not right any more",
+    "sent wrong": "of the part form, for the steps up to the one of now",
+    "at the last step": "last:not([hidden])",
+    "all fits": "no fold[popover]; open has data-away",
+    "folded": "fold[popover]; open has no data-away",
+    "open": "fold:popover-open; aria-expanded=\"true\" at its button",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "at the part: {from, to, by}, the values of the two steps, before the step changes. by: next, back, step. preventDefault() stays where one is: call open() when your server has said yes. At the fold: {open}",
+    "submit": "native, one time: on the last step, when all answers are right. A button with formnovalidate sends the form from each step, as it is"
+  },
+  "calls": { "open(part, value, {focus})": "go to a step in code. It asks nothing and sends no event. focus: false leaves the focus where it is. False: there is no such step" },
+  "keys": {
+    "Tab": "native: each step that one can go to, then the form",
+    "Enter, Space": "native, on a step: goes there; on the button: opens and closes the box",
+    "Enter": "native, in a field: as the button to go on",
+    "ArrowRight, ArrowLeft": "on a step: the focus to the next one that can be opened, and to the one before; from right to left the other way round",
+    "ArrowDown, ArrowUp": "the same, in the open box",
+    "Home, End": "on a step: the first one, the farthest one",
+    "Escape": "closes the box, and the focus goes back to its button"
+  },
+  "rule": "to go on, the answers of the step must be right, and those of each step before it. To go back asks nothing, and no answer is lost. A step that was open once can be opened again; to go ahead over some steps asks all of them. When something is wrong in an earlier step, that step comes, with the list of errors. A new step puts the focus on its name. With a reset it begins at the first step",
+  "sets": ["hidden and data-later on the pages", "data-is on the steps, aria-current and disabled on their buttons", "hidden on the words done and wrong, on back, onward and last", "the words of open", "tabindex -1 on the title of a page", "data-row on the part, popover on the fold, data-away and aria-expanded on its button", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on the open box"],
+  "controlled": "the app writes all of these. The library sends partchange, stops the submit of each step but the last one, and moves the focus on the arrows",
+  "front_draws": ["a sign for each of now, done, begun, later and wrong, with a form of its own", "the way that is done and the way to come, in more than their colour", "that a step can be pressed, and one that is off cannot", "the one button with a sign that it opens, and the box of the fold: a ground, an edge, a padding, and no place", "the name of a step, larger than the names of its fields", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground, on the name too", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node", "writes a word: it puts two numbers and the name of a step into the words of the app", "keeps an answer after the page is gone", "changes the address of the page, or its title", "sends the form before the last step"]
+}

@@ -14,6 +14,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
+# the sections of a page of a part, in this order. A page can be without some of them
+ORDER = ("The part", "The markup", "Install", "Why use it", "How to use it", "Get the most out of it", "Keys and access", "What it is made of", "Looks")
 VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr", "path", "circle"}
 
 
@@ -157,6 +159,18 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
     listed = {p["part"]: p for p in data.get("parts", [])}
     search = json.loads(text.get("search.json", "[]"))
     groups = json.loads((ui / "lib" / "groups.json").read_text("utf-8"))
+    far_as = json.loads((ui / "lib" / "states.json").read_text("utf-8"))
+    signs, coming = {s: f'<span class="sign {s}">{one["name"]}</span>' for s, one in far_as["states"].items()}, [c for c in far_as["coming"] if c["part"] not in parts]
+    for s, one in far_as["states"].items():
+        for file, line in (("index.html", f'{signs[s]} {one["means"]}'), ("index.md", f'({one["name"]}) {one["means"]}')):
+            if line not in text.get(file, ""):
+                say(file, f"does not say what {one['name']} means")
+    if data.get("states") != far_as["states"] or data.get("coming") != coming:
+        say("parts.json", "has other states than states.json")
+    for c in coming:
+        word = c["part"].replace("-", " ").capitalize()
+        if f'<strong>{word}</strong> {signs.get(c["state"])}</p>' not in text.get("index.html", "") or c["is"] not in text.get("index.md", ""):
+            say("index.html", f"does not say how far {c['part']} is, which is planned")
     under = lambda t, part, name: any(re.search(rf"^- (?:\*\*)?\[[^\]]+\]\(parts/{part}\.md\)", piece, flags=re.M) for piece in re.split(r"^#+ ", t, flags=re.M) if piece.split("\n", 1)[0] == name)
     if [(g["group"], g["name"]) for g in data.get("groups", [])] != list(groups.items()):
         say("parts.json", "has other groups than groups.json")
@@ -172,6 +186,19 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
                         say(name, f'the line of the {of} is not there: "{line}"')
         if part not in listed or listed[part]["contract"] != contract or listed[part]["guide"] != guide:
             say("parts.json", f"{part} is not what the contract and the guide say")
+        state = guide["status"].get("state") if guide else "progress"
+        if state not in signs:
+            say(page, f"has no state: `status.state` in {part}.guide.json is {state!r}, and not one of {', '.join(signs)} (ui/lib/states.json)")
+        else:
+            for name, at in [("index.html", rf'parts/{part}\.html">[^<]*</a> SIGN</p>'), (page, r"<h1[^>]*>[^<]*</h1>\s*<p>SIGN</p>"), *((n, rf'parts/{part}\.html"[^>]*>[^<]*</a>SIGN') for n in ours)]:
+                if not re.search(at.replace("SIGN", re.escape(signs[state])), text[name]):
+                    say(name, f"does not say that {part} is {far_as['states'][state]['name']}")
+        above = text[page].split('<main', 1)[1].split('</main>')[0].split('<section id="live"')[0]  # in a live part a heading is of the part
+        for name, order in ((page, re.findall(r"<h2\b[^>]*>(.*?)</h2>", above, flags=re.S)), (twin, re.findall(r"^## (.*)$", re.sub(r"^(`{3,}).*?^\1$", "", text[twin], flags=re.M | re.S), flags=re.M))):
+            if order != [h for h in ORDER if h in order] or not {"Install", "What it is made of", "Looks"} <= set(order):
+                say(name, f"has another order than the other pages: {', '.join(order)}")
+        if '<section id="live"' in text[page] and not text[page].index('id="contract"') < text[page].index('id="looks"') < text[page].index('<section id="live"'):
+            say(page, "the looks do not come last")
         for file in ("index.html", "which.html", "index.md", "which.md", "llms.txt", "SKILL.md"):
             if f"parts/{part}.{'html' if file.endswith('.html') else 'md'}" not in text.get(file, ""):
                 say(file, f"does not name {part}")
@@ -197,12 +224,12 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
             if code not in [c.rstrip("\n") for c in ours[page].codes] or code not in text[twin] or code not in [x["code"] for x in listed.get(part, {}).get("examples", [])]:
                 say(page, f"the code of {e['markup']} is another one")
             if (lost := set(re.findall(r"""["'](\./lib/[^"']+)["']""", code)) - have):
-                say(page, f"“Take it” does not bring {', '.join(sorted(lost))}, and {e['markup']} needs it")
+                say(page, f"“Install” does not bring {', '.join(sorted(lost))}, and {e['markup']} needs it")
             box = re.search(rf'<section class="example( bad)?">(?:(?!<section).)*?try/{re.escape(e["markup"])}"', text[page], flags=re.S)
             if not box or bool(box[1]) == e["good"] or f"<strong>{'Good.' if e['good'] else 'Not so.'}" not in box[0]:
                 say(page, f"{e['markup']} is not marked as {'good' if e['good'] else 'bad'}")
         if not all(f'../try/lib/{f}"' in text[page] for f in listed.get(part, {}).get("files", [])):
-            say(page, "“Take it” does not name all files")
+            say(page, "“Install” does not name all files")
         for line in (guide or {}).get("not_when", []):
             to = line["instead"].split(":")[0]
             if to in parts and f'href="../parts/{to}.html' not in text[page]:

@@ -32,11 +32,11 @@
     "the arrow keeps the focus while it is off, so the place is not lost"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "the last way is not remembered: the main button is always the same",
     "before the script runs the menu opens, and its place is that of the browser",
     "no person has tested it with a screen reader"
   ],
   "related": ["button", "menu", "toolbar"],
-  "status": { "state": "trial", "since": "17ab22e0", "reviewed": null }
+  "status": { "state": "progress", "since": "17ab22e0", "reviewed": null }
 }

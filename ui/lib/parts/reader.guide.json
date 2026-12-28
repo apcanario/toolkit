@@ -8,7 +8,7 @@
   "not_when": [
     {"say": "the page is read in one go", "instead": "contents", "why": "a list of the places is enough; steps would cut it for nothing"},
     {"say": "the parts have no order", "instead": "tabs", "why": "a reader says next and previous"},
-    {"say": "a person fills in a form in steps", "instead": "none", "why": "a form must hold a person back at a mistake, and the library has no part for that"},
+    {"say": "a person fills in a form in steps", "instead": "form-steps", "why": "a form must hold a person back at a mistake"},
     {"say": "it turns through pictures or records", "instead": "pager", "why": "a pager counts and draws nothing"}
   ],
   "app_gives": [
@@ -31,11 +31,11 @@
     "on paper all of it is there"
   ],
   "limits": [
-    "trial: one app has it",
+    "one app has it",
     "with no tabindex on the headings the focus is lost with the link that went away",
     "one reader on a page scrolls the page; two are not tested",
     "before the script runs all steps are shown"
   ],
   "related": ["contents", "pager", "tabs", "continue"],
-  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "done", "since": "12b62dc", "reviewed": null}
 }

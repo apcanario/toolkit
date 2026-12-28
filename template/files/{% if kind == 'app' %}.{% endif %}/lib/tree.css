@@ -1,0 +1,8 @@
+/* The layout of a tree, one for all looks: a list in a list, each branch closed until its line says that it is open. With no script all of it is open, and one reads it as a list.
+   No colour, no gap, no step to the side: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="tree"], [data-part="tree"] [data-el="group"]) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="tree"] [data-el="line"]) { display: flex; align-items: center; cursor: default; -webkit-user-select: none; user-select: none; }
+:where([data-part="tree"] [data-el="turn"]) { flex: none; }
+:where([data-part="tree"] [data-el="name"]) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+[data-part="tree"] [data-el="line"]:not([aria-expanded="true"]) ~ [data-el="group"] { display: none !important; }
+@media (scripting: none) { [data-part="tree"] [data-el="line"]:not([aria-expanded="true"]) ~ [data-el="group"] { display: block !important; } }

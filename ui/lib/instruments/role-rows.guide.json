@@ -20,5 +20,5 @@
   "access": ["a step is heard as words: 4 of 5, hard. The marks alone are not read", "full and empty marks differ in form, so the scale works in grey", "the key is one stop for the keyboard, and stands under the rows", "not tested: a person who uses it with a screen reader"],
   "limits": ["2 to 7 steps: more cannot be told apart at a glance", "2 to 8 roles; with more a person does not find their own", "one scale for all rows of a part", "nothing says that two roles change places"],
   "related": ["task-cards", "row", "slider"],
-  "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
+  "status": { "state": "done", "since": "143d9bb", "reviewed": null }
 }

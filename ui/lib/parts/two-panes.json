@@ -1,0 +1,49 @@
+{
+  "part": "two-panes",
+  "group": "layout",
+  "source": "The line \"Two panes with a bar to move\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern window splitter. No app has it yet",
+  "elements": {
+    "two-panes": "a div round the two panes and their bar. It is the part. With a height that the app gives when each pane is to scroll by itself, and with data-way=\"down\" always",
+    "first": "a child of it: the pane whose size the bar says. With a name (aria-label or aria-labelledby): the bar takes it",
+    "bar": "an empty div between the two. aria-valuenow is where it stands at the start: the part of the whole that the first pane has, in hundredths. aria-disabled=\"true\" when it does not move",
+    "second": "a child of it: the other pane, which has the rest"
+  },
+  "takes": {
+    "data-way": "on the part: down, when the panes stand under each other and the bar goes up and down",
+    "data-least": "on each pane: its least size in px. With the bar the two say when there is no room for both",
+    "data-stays": "on the part: the first pane never closes",
+    "data-folded": "on the part: the first pane is closed. The library writes it too",
+    "data-text": "on the bar, optional: what a screen reader says of its place, with {value}: \"{value} percent\"",
+    "data-shut": "on the bar, optional: what it says when the first pane is closed"
+  },
+  "layout": "two-panes.css: the first pane, the bar with the width that the look gives it, and the rest for the second one. With no room for both least sizes beside each other they stand under each other and there is no bar; with no script too. With data-way=\"down\" and too little height the part scrolls",
+  "states": {
+    "rest": "",
+    "hover": "bar:hover",
+    "focus": "bar:focus-visible",
+    "pressed": "bar:active, and bar[data-held] as long as a finger or the mouse holds it",
+    "folded": "[data-folded] on the part, and hidden on the first pane",
+    "off": "bar[aria-disabled=\"true\"]: it does not move",
+    "under each other": "[data-under] on the part",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: a bar of 24 px or more"
+  },
+  "events": { "partchange": "at the part, before it changes: {value, open, by, ends}. value: the place, in hundredths; when the pane closes, the place that it comes back to. open: is the first pane there? by: key, drag, press. ends: false while a drag goes on, true when it is over, and then the app keeps the place. preventDefault() leaves the bar where it is. An app that draws the part again in its listener gives it an id, and writes value into aria-valuenow: the focus and a drag then go on" },
+  "calls": {
+    "place(part, value)": "moves the bar in code, and opens a closed pane. It sends no event",
+    "fold(part, on)": "closes the first pane, or opens it at the size that it had. It sends no event",
+    "sync(part)": "of core.js, after the app wrote aria-valuenow, aria-disabled, data-least or data-folded itself"
+  },
+  "keys": {
+    "Tab": "one stop at the bar, between what is in the two panes",
+    "ArrowLeft, ArrowRight": "the bar goes 2 hundredths to that side; with data-way=\"down\" they do nothing. A closed pane opens at its least size",
+    "ArrowUp, ArrowDown": "the same, with data-way=\"down\" alone",
+    "Home, End": "the first pane as small as it can be, as large as it can be",
+    "Enter": "closes the first pane; the next time it is back, with the size that it had"
+  },
+  "gestures": { "drag": "the bar goes with the finger. Under half of its least size the first pane closes, and the same drag opens it again", "press": "with no move: as Enter" },
+  "rule": "no pane is smaller than its least size, also when the window changes. The place that a person chose stays in mind: a window that gets smaller and then larger brings it back. What is in a closed pane cannot be reached, and a focus in it goes to the bar",
+  "sets": ["role, tabindex, aria-orientation, aria-controls and the name of the bar", "aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext", "--at, --low and --high on the part", "data-folded and data-under on the part, hidden on the first pane", "data-held on the bar", "an id on the first pane when it has none"],
+  "controlled": "the app writes all of these. The library sends partchange",
+  "front_draws": ["a bar that says it can be moved, and its width: 44 px or more, 24 or more when dense", "that it is held, and that it is off", "another sign when the first pane is closed, for the bar is then the way back to it", "a focus mark with 3:1 against the ground", "the space between the panes when they stand under each other"],
+  "library_never": ["makes a node", "keeps the place after the page is gone: the app does, with the event", "moves by itself: the bar is where the finger is", "closes the second pane"]
+}

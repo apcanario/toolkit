@@ -36,7 +36,7 @@
     "the menu of the browser is never lost: one more key held with the right button brings it"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one thing at a time: it does not know which others are marked",
     "a Mac has no key for it: there the button is the way by keyboard",
     "it does not open on an empty place between the things",
@@ -45,5 +45,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["menu", "work-table", "long-press"],
-  "status": { "state": "trial", "since": "f454e9a1", "reviewed": null }
+  "status": { "state": "progress", "since": "f454e9a1", "reviewed": null }
 }
