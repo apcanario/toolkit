@@ -56,5 +56,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["dial", "choice", "meter", "pager"],
-  "status": { "state": "stable", "since": "034ebda", "reviewed": null }
+  "status": { "state": "done", "since": "034ebda", "reviewed": null }
 }

@@ -38,7 +38,7 @@
     "a field that must be filled in is heard so: that is of the browser"
   ],
   "limits": [
-    "trial: no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "the words of a line do not follow the rule that is broken: an app with two errors for one field writes the line itself",
     "a set of radios or boxes has no error beside it: the list has the only words",
     "a line that is repaired is struck out for the eye alone; a screen reader hears it as before until the form is sent again",
@@ -48,5 +48,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["field", "select", "checkbox", "radio", "alert"],
-  "status": { "state": "trial", "since": "5c58c9dd", "reviewed": null }
+  "status": { "state": "progress", "since": "5c58c9dd", "reviewed": null }
 }

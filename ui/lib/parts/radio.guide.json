@@ -31,12 +31,12 @@
     "the set is one stop of the keyboard"
   ],
   "limits": [
-    "no public app runs on this part yet: so it is a trial",
+    "no public app runs on this part yet",
     "nobody can go back to none of them",
     "no error of its own: with required the browser shows one, in its own words",
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["choice", "checkbox", "select"],
-  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+  "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

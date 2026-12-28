@@ -54,5 +54,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["choice", "slider", "sheet", "form"],
-  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+  "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

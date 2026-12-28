@@ -18,10 +18,10 @@
   ],
   "access": ["a screen reader hears which link is the place, and is not told while the page scrolls", "the links are native, so each way to go to a place works"],
   "limits": [
-    "trial: one app has it",
+    "one app has it",
     "in a shadow root it follows a pane that scrolls, and not the page itself",
     "a last place that is too short never gets to the head of the page, so the one before it stays marked"
   ],
   "related": ["reader", "drawer", "tabs"],
-  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "done", "since": "12b62dc", "reviewed": null}
 }

@@ -30,12 +30,12 @@
     "the button is out of the way when there is nothing to take away, and the focus goes back to the words after it"
   ],
   "limits": [
-    "no public app runs on this part yet: so it is a trial",
+    "no public app runs on this part yet",
     "no list under it to pick from: that is the combobox",
     "each letter changes the number: an app with a slow search waits a moment before it writes it",
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["field", "select", "row"],
-  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+  "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

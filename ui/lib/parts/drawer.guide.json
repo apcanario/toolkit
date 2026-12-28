@@ -32,11 +32,11 @@
     "the page behind an open drawer can still be reached by the keyboard: it is no dialog"
   ],
   "limits": [
-    "trial: one app has it",
-    "in a shadow root the keyboard closes it only while the focus is in that root, and the page itself keeps what is behind it still",
-    "stop() does not end the listener of the media query", "an open drawer that is taken out of the page leaves its scrim until the next tap, and with data-behind the page dead: call shut() first", "an element of data-behind that the app draws anew while the drawer is open is inert after sync(drawer)",
+    "an open drawer that is taken out of the page leaves its scrim until the next tap, and with data-behind the page dead: call shut() first",
+    "one app has it",
+    "in a shadow root the keyboard closes it only while the focus is in that root, and the page itself keeps what is behind it still", "stop() does not end the listener of the media query", "an element of data-behind that the app draws anew while the drawer is open is inert after sync(drawer)",
     "no person has tested it with a screen reader"
   ],
   "related": ["sheet", "disclosure", "contents", "top-bar", "side-nav"],
-  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "update", "since": "12b62dc", "reviewed": null}
 }

@@ -1,5 +1,13 @@
 # Next
 
+**The page of a part, and how far each part is (2026-12-28, step AM-3):** one order for all pages of the site, the looks last; one state for each part. What was decided and why: `docs/plans/am-3/README.md`. No version.
+- **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
+- **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
+- **When the last look draws a part,** its state goes from `progress` to `done` by hand. The other way round is red: a part that a look does not draw is not `done`.
+- Not in the list: the five things that `ui/product/BACKLOG.md` calls "Not planned" or that need one of them (date, from and to, month, tree, thousands of rows), and what AR-17 has as "later" or "out". If that text changes, a line for each goes under `coming`.
+- Open: the search and "Which part?" do not find a part that is only planned.
+- Open: a page is long when a person jumps to "Looks"; in Safari the examples over it can still get their height and move it. Not seen in a real Safari.
+
 **Dialog, and a panel beside the page (2026-12-27, step AR-18.7):** the parts `dialog` and `side-panel`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.7. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-7.jpg` (the others stand beside it), and the merge.
 - **A later box over the page** takes `modal()` of `sheet.js`: two over each other, one Escape for the one on top, the focus back.

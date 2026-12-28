@@ -29,9 +29,15 @@ cd ui && npx playwright test lib-guides      # each example mounts; the handpan 
 | `access` | "the panel has the name of its tab" | "fully accessible"; or the name of a key: the contract has the keys |
 | `limits` | "before the script runs the tabs are buttons with no role" | an empty promise: "none". Each part has a limit |
 | `related` | `["choice", "pager"]` | the part itself, or all parts |
-| `status` | `{ "state": "trial", "since": "b9ce488", "reviewed": null }` | a date in `reviewed` for a test by a machine: it is for a person with a screen reader |
+| `status` | `{ "state": "progress", "since": "b9ce488", "reviewed": null }` | a date in `reviewed` for a test by a machine: it is for a person with a screen reader |
 
-`state` is `trial`, `stable` or `leaving`. A standard part is `stable` when a public app runs on it, or when three public apps have its case; else it stays `trial`, and the first line of `limits` says why. An instrument is `trial` until version 1 (part 6 of the plan).
+`state` says how far the part is. The site shows it in the menu, in the list and on the page, with the names and the lines of `lib/states.json`:
+
+- `done`: each look draws it, and no change is planned. A part that `lib/undrawn.json` names is not `done` (`test_states.py`).
+- `update`: it works, and it has a known fault or a planned change. The first line of `limits` says it, for the page sends a person there; the plan is in `product/BACKLOG.md` or in a file of `docs/plans/`.
+- `progress`: it works, but not each look draws it yet. A new part begins here.
+
+A part that is planned has no guide. It is a line under `coming` in `lib/states.json`, with the state `todo`, and it goes out of the list of the site when a contract with that name is there: then take the line out too. If no app runs on a part yet, a line in `limits` says that.
 
 ## What `seen` can be
 

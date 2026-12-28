@@ -54,5 +54,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["tag", "switch", "tabs", "slider", "step-grid"],
-  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+  "status": { "state": "update", "since": "361cd11", "reviewed": null }
 }

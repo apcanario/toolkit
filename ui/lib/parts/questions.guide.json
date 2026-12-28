@@ -17,10 +17,10 @@
   ],
   "access": ["the number says which question it is, and the native block says if its answer is open"],
   "limits": [
-    "trial: one app has it",
     "each \"Answer\" sounds the same in a list of buttons: the question before it says which one",
+    "one app has it",
     "nothing is counted: an app that counts puts the part disclosure on the answers and listens to it"
   ],
   "related": ["disclosure"],
-  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "update", "since": "12b62dc", "reviewed": null}
 }

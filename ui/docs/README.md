@@ -16,15 +16,18 @@ python3 -m unittest discover -s ui -p test_docs.py; cd ui && npx playwright test
 | what it is, when, when not, what the app gives, words, limits, status | `<part>.guide.json` |
 | "Other parts send you here when" | `not_when` of the other guides |
 | elements, states, events, keys, what the library never does | `<part>.json` |
+| the state of a part, in the menu, the list, the page and the data | `status.state` in `<part>.guide.json`; the names, what each one means, and the parts that are planned: `lib/states.json` |
 | the group of a part, in the menu, the lists, the search and the data | `group` in `<part>.json`; the names and the order of the groups: `lib/groups.json`. In a group: the alphabet |
 | the live part and its switches | `board_build.py` with one part in it, the looks, `board.js` as it is |
 | an example, live and as code | `<part>.<name>.html`, byte for byte, in a page of its own with `lib/` beside it (`try/`) |
-| the files under "Take it" | the imports of the script |
+| the files under "Install" | the imports of the script |
 | Changes, "In the changelog" | `ui/CHANGELOG.md` when it is there, else `CHANGELOG.md`: the entries that name a folder of the library |
 | engines | `engines/*/*.json` |
 | Foundations, Install, Make a look | `pages/<name>.md`, written by hand |
 
-A new part needs its contract, with its `group`. With no guide its page says that the guide is in work. It is live when `ui/gallery/board.json` has it. A new look, engine or guide comes in with no change here.
+Each page of a part has one order: the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, Looks. `part_page()` in `build.py` has it, and `check.py` holds it.
+
+A new part needs its contract, with its `group`, and its state in the guide. With no guide its page says that the guide is in work. It is live when `ui/gallery/board.json` has it. A new look, engine or guide comes in with no change here.
 
 ## The files
 

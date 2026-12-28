@@ -1,0 +1,41 @@
+{
+  "about": "How far a part is, in one of four states: their names, and what each one means. The state of a part is `status.state` in its guide. `coming`: the parts that are planned and have no contract, each with the line of docs/plans/ar-17/README.md that it comes from. When a contract with that name is there, the line counts no more. How to choose a state: ui/guide.md.",
+  "states": {
+    "done": {"name": "Done", "means": "It works, each look draws it, and no change is planned."},
+    "update": {"name": "Needs an update", "means": "It works, and it has a known fault or a planned change: the first of its limits says it."},
+    "progress": {"name": "In progress", "means": "It works, but not each look draws it yet."},
+    "todo": {"name": "Not done yet", "means": "It is planned. There is no page yet."}
+  },
+  "coming": [
+    {"part": "act-on-many", "group": "actions", "state": "todo", "is": "One action for all ticked rows.", "from": "bulk-actions"},
+    {"part": "cells-to-edit", "group": "lists", "state": "todo", "is": "Type in a table as in a sheet.", "from": "table-edit"},
+    {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"},
+    {"part": "count", "group": "feedback", "state": "todo", "is": "How many are new, on a thing.", "from": "badge"},
+    {"part": "cut-words", "group": "lists", "state": "todo", "is": "Words that are cut, and a way to see all of them.", "from": "text-overflow"},
+    {"part": "edit-in-place", "group": "inputs", "state": "todo", "is": "Click a value, and change it.", "from": "inline-edit"},
+    {"part": "error-page", "group": "feedback", "state": "todo", "is": "Not found, or no right to see it.", "from": "result-page"},
+    {"part": "field-extras", "group": "inputs", "state": "todo", "is": "A field with €, kg, or a button that shows the password.", "from": "text-affix"},
+    {"part": "form-in-steps", "group": "inputs", "state": "todo", "is": "A long task in parts.", "from": "steps"},
+    {"part": "grey-forms", "group": "feedback", "state": "todo", "is": "Grey forms until the data comes.", "from": "skeleton"},
+    {"part": "help-button", "group": "layout", "state": "todo", "is": "Explains a field on a click.", "from": "toggletip"},
+    {"part": "history", "group": "lists", "state": "todo", "is": "Who did what, and when.", "from": "timeline"},
+    {"part": "large-number", "group": "lists", "state": "todo", "is": "One number, such as sales, and if it goes up or down.", "from": "statistic"},
+    {"part": "list-to-select", "group": "lists", "state": "todo", "is": "A list in which one row is chosen.", "from": "list-view"},
+    {"part": "number", "group": "inputs", "state": "todo", "is": "A number with minus and plus.", "from": "number-field"},
+    {"part": "own-columns", "group": "lists", "state": "todo", "is": "Columns that a person makes wider, moves or hides.", "from": "table-columns"},
+    {"part": "page-head", "group": "navigation", "state": "todo", "is": "The title of a page, its state and its actions.", "from": "page-header"},
+    {"part": "person", "group": "lists", "state": "todo", "is": "A person as a small picture, or as letters.", "from": "avatar"},
+    {"part": "pick-rows", "group": "lists", "state": "todo", "is": "Some rows ticked, or all.", "from": "table-selection"},
+    {"part": "record-facts", "group": "lists", "state": "todo", "is": "The facts of one customer or one order.", "from": "description-list"},
+    {"part": "right-click", "group": "actions", "state": "todo", "is": "The same menu, at the mouse.", "from": "context-menu"},
+    {"part": "row-that-opens", "group": "lists", "state": "todo", "is": "More about one row of a table.", "from": "table-expand"},
+    {"part": "small-question", "group": "layout", "state": "todo", "is": "“Delete this?”, at the button.", "from": "confirm"},
+    {"part": "split-button", "group": "actions", "state": "todo", "is": "One main action, and the others behind an arrow.", "from": "menu-button"},
+    {"part": "state", "group": "feedback", "state": "todo", "is": "Open, late or done, in one word.", "from": "status"},
+    {"part": "table-bar", "group": "lists", "state": "todo", "is": "Search over a table, and which filters are on.", "from": "table-toolbar"},
+    {"part": "tags-in-a-field", "group": "inputs", "state": "todo", "is": "Shows in the field what a person picked.", "from": "tag-picker"},
+    {"part": "two-end-slider", "group": "inputs", "state": "todo", "is": "From this to that, such as a price from 10 to 50.", "from": "range-slider"},
+    {"part": "two-panes", "group": "layout", "state": "todo", "is": "Two panes, and a bar between them that moves.", "from": "splitter"},
+    {"part": "upload", "group": "inputs", "state": "todo", "is": "Drop files, and see how far they are.", "from": "file-upload"}
+  ]
+}

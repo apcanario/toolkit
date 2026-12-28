@@ -35,8 +35,8 @@
     "the note does not take the focus. A person with a keyboard finds it at its place in the page: put the region soon after what opens it"
   ],
   "limits": [
-    "little use yet: one public app has the case, with code of its own. So it is a trial",
     "one at a time: a new note takes the place of the old one, and its Undo with it",
+    "little use yet: one public app has the case, with code of its own",
     "one region for a page",
     "six seconds are short for some people: data-time=\"0\" lets it stay, and it needs its close button then",
     "with no script it does not come",
@@ -44,5 +44,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["alert", "sheet", "field"],
-  "status": { "state": "trial", "since": "361cd11", "reviewed": null }
+  "status": { "state": "update", "since": "361cd11", "reviewed": null }
 }

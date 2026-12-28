@@ -80,7 +80,7 @@ class Site(unittest.TestCase):
         shutil.copytree(ui / "fronts" / "ram", ui / "concepts" / "plainer")
         (ui / "engines" / "echo").mkdir()
         (ui / "engines" / "echo" / "echo.json").write_text(json.dumps({"name": "echo", "what": "Says it again."}), "utf-8")
-        (ui / "docs" / "pages" / "install.md").write_text("# Install it\n\nSee [tabs](parts/tabs.md#examples) and [the guide](../../guide.md).\n\n```sh\nls\n```\n", "utf-8")
+        (ui / "docs" / "pages" / "install.md").write_text("# Install it\n\nSee [tabs](parts/tabs.md#how-to-use-it) and [the guide](../../guide.md).\n\n```sh\nls\n```\n", "utf-8")
         out = self.top / "grown"
         build.write_site(ui, out)
         self.assertEqual(check.faults(out, ui), [])
@@ -93,9 +93,9 @@ class Site(unittest.TestCase):
         self.assertNotIn('id="live"', read("parts/gong.html"), "no board has it: all words are there, and no picture")
         self.assertTrue('value="plainer"' in read("index.html"))
         self.assertIn("Says it again.", read("foundations.md"))
-        self.assertIn('href="parts/tabs.html#examples"', read("install.html"))
+        self.assertIn('href="parts/tabs.html#how-to-use-it"', read("install.html"))
         self.assertIn(f'href="{build.REPO}/blob/main/ui/guide.md"', read("install.html"))
-        self.assertIn("(parts/tabs.md#examples)", read("install.md"))
+        self.assertIn("(parts/tabs.md#how-to-use-it)", read("install.md"))
 
     def test_a_look_that_does_not_draw_a_part_of_the_reading_takes_it_from_no_page(self):
         ui = copy_of(self.top / "new" / "ui")
@@ -109,7 +109,7 @@ class Site(unittest.TestCase):
     def test_take_it_names_the_button_only_where_it_is(self):
         for page in (self.out / "parts").glob("*.html"):
             text = page.read_text("utf-8")
-            self.assertEqual("“Copy a whole page”" in text, 'class="copy first"' in text, page.name)
+            self.assertEqual("“Copy a whole page”, over" in text, 'class="copy first"' in text, page.name)
             self.assertLessEqual('class="copy first"' in text, "&lt;!-- the example --&gt;" in text, f"{page.name}: the button has the empty page that it copies")
 
     def test_the_name_is_that_of_the_product(self):
@@ -156,6 +156,31 @@ class Site(unittest.TestCase):
             self.assertIn("in work", (out / page).read_text("utf-8"), page)
         self.assertIn(build.NOT_WRITTEN, (out / "parts" / "tabs.html").read_text("utf-8"))
 
+    def test_a_part_with_no_state_is_named_and_the_site_is_built(self):
+        """A guide that says "trial", as they did before AM-3, or nothing: the check says which field, and the other pages stand."""
+        ui = copy_of(self.top / "stateless" / "ui")
+        for part, new in (("tabs", '"state": "trial"'), ("card", '"was": "done"')):
+            guide = ui / "lib" / "parts" / f"{part}.guide.json"
+            guide.write_text(guide.read_text("utf-8").replace('"state": "done"', new), "utf-8")
+        out = self.top / "no-state"
+        build.write_site(ui, out)
+        said = [f for f in check.faults(out, ui)]
+        self.assertEqual(len(said), 2, said)
+        for part in ("tabs", "card"):
+            self.assertTrue(any(f.startswith(f"parts/{part}.html: has no state: `status.state` in {part}.guide.json") for f in said), said)
+
+    def test_a_planned_part_leaves_the_list_when_its_contract_comes(self):
+        ui = copy_of(self.top / "comes" / "ui")
+        self.assertIn("<strong>Upload</strong>", (self.out / "index.html").read_text("utf-8"))
+        for f in (ui / "lib" / "parts").glob("fit.*"):
+            f.with_name(f.name.replace("fit", "upload", 1)).write_text(f.read_text("utf-8").replace('"fit"', '"upload"').replace("fit.", "upload."), "utf-8")
+        shutil.copyfile(ui / "lib" / "fit.js", ui / "lib" / "upload.js")
+        out = self.top / "came"
+        build.write_site(ui, out)
+        text = (out / "index.html").read_text("utf-8")
+        self.assertNotIn("<strong>Upload</strong>", text)
+        self.assertRegex(text, r'parts/upload\.html">Upload</a> <span class="sign done">')
+
     def test_each_planted_fault_is_found(self):
         def text(name, old, new):
             def plant(at):
@@ -178,11 +203,11 @@ class Site(unittest.TestCase):
             ("a file that the example needs is not brought", data(lambda p: p["tabs"]["files"].remove("tabs.js")), "needs it"),
             ("the data of one part are other ones", text("parts/tabs.json", "library_never", "library_seldom"), "is not what parts.json says"),
             ("a link to nowhere", text("index.html", 'href="which.html"', 'href="wich.html"'), "is not there"),
-            ("a place that is not in the page", text("parts/tabs.html", 'href="#examples"', 'href="#example"'), "names a place"),
+            ("a place that is not in the page", text("parts/tabs.html", 'href="#how-to-use-it"', 'href="#how-to-use"'), "names a place"),
             ("an address from the root", text("index.html", 'href="site.css"', 'href="/site.css"'), "begins at the root"),
             ("a script of another host", text("foundations.html", 'src="js/page.js"', 'src="https://cdn.test/page.js"'), "of another host"),
             ("a style that asks another host", text("site.css", "body {", "@import 'https://cdn.test/a.css'; body {"), "asks another host"),
-            ("two times one id", text("parts/tabs.html", 'id="examples"', 'id="live"'), "two times"),
+            ("two times one id", text("parts/tabs.html", 'id="how-to-use-it"', 'id="live"'), "two times"),
             ("a tag that is not closed", text("which.html", "</section>", ""), "closes"),
             ("no twin", lambda at: (at / "which.md").unlink(), "no twin"),
             ("a line of the guide is lost in the twin", text("parts/tabs.md", "One block opens and closes", ""), "the line of the guide is not there"),
@@ -202,6 +227,14 @@ class Site(unittest.TestCase):
             ("a bad example looks good", text("parts/tabs.html", 'class="example bad"', 'class="example"'), "is not marked as bad"),
             ("a file of the library is another one", text("try/lib/core.js", "core 1", "core 2"), "is not the file of the library"),
             ("a code with no copy", text("parts/tabs.html", 'class="copy"', 'class="cop"'), "no button to copy"),
+            ("a part with another state in the menu", text("which.html", '>Tabs</a><span class="sign done">Done', '>Tabs</a><span class="sign todo">Done'), "which.html: does not say that tabs is Done"),
+            ("a part with another state in the list", text("index.html", '>Tabs</a> <span class="sign done">Done', '>Tabs</a> <span class="sign done">Stable'), "index.html: does not say that tabs is Done"),
+            ("a part with no state on its page", text("parts/tabs.html", '<p><span class="sign done">Done</span></p>', ""), "parts/tabs.html: does not say that tabs is Done"),
+            ("a mark that nobody explains", text("index.html", "It works, each look draws it, and no change is planned.", ""), "does not say what Done means"),
+            ("a planned part is not in the list", text("index.html", "<strong>Upload</strong>", ""), "how far upload is"),
+            ("the data have other states", text("parts.json", '"name": "In progress"', '"name": "Trial"'), "has other states"),
+            ("the looks come before the end", text("parts/tabs.html", 'id="contract"', 'id="contract-2"><i id="looks"></i><i id="contract"'), "the looks do not come last"),
+            ("another order", text("parts/tabs.md", "## Install", "## Keys and access"), "another order"),
             ("a look is lost", lambda at: (at / "looks" / "esc" / "look.css").unlink(), "looks/esc/look.css"),
             ("nobody filled a place", text("foundations.md", "## Engines", "## Engines\n\n{{engine}}"), "nobody filled"),
         ]:
