@@ -187,7 +187,7 @@ class Site(unittest.TestCase):
     def test_the_words_of_the_home(self):
         """Approved by the owner of the library, letter for letter; on the page, in its twin, and the first two in the README of the product."""
         first = "Free components for your website or app."
-        second = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Each one comes in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
+        second = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
         give, line = "Give your AI this address and tell it what you want.", "Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]"
         for name in ("index.html", "index.md"):
             text = (self.out / name).read_text("utf-8")

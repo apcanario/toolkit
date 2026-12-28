@@ -43,6 +43,5 @@ What stands between this version and version 1.
 
 ## Not planned
 
-- A date picker: the native `<input type="date">` is the better one.
-- A table for thousands of rows, a menu with levels, a tree. Other kits have good ones.
+- A table for thousands of rows. Other kits have good ones.
 - Sound. A component says what a person played, and your page makes the sound.

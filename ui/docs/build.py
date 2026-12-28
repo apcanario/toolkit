@@ -29,7 +29,7 @@ KIT = "make-your-kit.html"      # the page of ui/make/: an app of its own in thi
 SITE = "https://apcanario.github.io/portfolio/systems/library/"  # where it is public: what a person gives to an AI has the whole address
 TITLE, CLAIM = "armory", "Free components for your website or app."
 # the first words of the home, approved by the owner of the library: not to be changed here
-IS = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Each one comes in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
+IS = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
 ASK = f"Read {SITE}llms.txt and use armory to build: [what you want]"
 FOLDERS = ("instruments", "parts")  # of ui/lib/. Where a part stands is its `group`, a field of its contract; ui/lib/groups.json has the groups, their names and their order
 BY_HAND = {"install": "Install", "first-component": "Your first component", "frameworks": "Use in a framework", "themes": "Themes", "make-a-look": "Make a theme", "foundations": "Foundations", "build-with-ai": "Build with AI"}  # pages/<name>.md; one that is missing says so

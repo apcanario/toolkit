@@ -8,6 +8,7 @@ AM-1 · 2026-12-28 · 08:16 to 09:34 UTC · 1 h 18 min
 - **New pages:** all components, your first component (with a button), use in a framework, themes, Build with AI. The long page Install gave three of its sections to them.
 - **No old address is dead:** what moved has its old name, and the page goes on to the new place. `ui/docs/data/addresses.json` has the old ones, and a test asks for each.
 - **The weight:** a page of words loads 27 kB before a scroll, one of a standard component 88 kB as GitHub counts it (89 before), the home 199 (212 before). The search comes with its script when a person opens it, a page has the script of its own component, and the style sheet of the live components lost the layouts that no page shows. No limit changed. No version, no tag.
+- **What is true:** the home says "Many of them come in 15 themes", for 43 of the 109 components are drawn in one. Foundations and the backlog no longer say that there is no tree and no date picker, and the backlog no longer says so of a menu with levels: `tree`, `date-range` and `menu` are there.
 
 ## 2026-12-28 — AR-18.25: large number, and history (no version)
 AR-18.25 · 2026-12-28 · 07:19 to 08:28 UTC · 1 h 9 min

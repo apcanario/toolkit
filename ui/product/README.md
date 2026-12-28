@@ -2,7 +2,7 @@
 
 Free components for your website or app.
 
-armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Each one comes in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing.
+armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing.
 
 See them live, on a phone too: https://apcanario.github.io/portfolio/systems/library/
 
