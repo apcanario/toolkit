@@ -1342,10 +1342,10 @@ function pick(el, day, root) {
   for (const [input, value] of changed) input.value = value;
   order(el);
   for (const [input, value] of changed) for (const type of ['input', 'change']) {
-    // an app that drew the part again when it heard the first day has the old last day in it
     const now = input.isConnected ? input : input.id && root.getElementById(input.id);
     if (!now) continue;
-    if (now.value !== value) now.value = value;
+    // an app that drew the part again when it heard the first day has the old last day in it. In an input that is the same, another day is one that the app wrote
+    if (type === 'input' && now !== input) now.value = value;
     now.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
   }
 }
@@ -1541,11 +1541,9 @@ define(PART, {
       const drag = drags.get(e.pointerId);
       if (!drag || e.clientX === drag.x) return;
       if (!drag.input) {
-        // a finger that trembles, or goes on past the end of the line, has said nothing yet
-        const low = named(drag.el, 'low'), would = low.cloneNode();
-        would.value = valueAt(drag.el, low, e.clientX - drag.off);
-        if (+would.value === +low.value) return;
-        begin(drag, +would.value > +low.value ? named(drag.el, 'high') : low);
+        // a finger that trembles, or goes on past the end of the line, has said nothing yet: the one that goes is one that can
+        const [low, high] = TWO.map(name => named(drag.el, name)), would = input => { const copy = input.cloneNode(); copy.value = valueAt(drag.el, input, e.clientX - drag.off); return +copy.value; };
+        if (would(high) > +high.value) begin(drag, high); else if (would(low) < +low.value) begin(drag, low); else return;
       }
       if (!can(drag.input)) return;
       drag.jump = false;

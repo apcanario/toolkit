@@ -54,10 +54,10 @@ function pick(el, day, root) {
   for (const [input, value] of changed) input.value = value;
   order(el);
   for (const [input, value] of changed) for (const type of ['input', 'change']) {
-    // an app that drew the part again when it heard the first day has the old last day in it
     const now = input.isConnected ? input : input.id && root.getElementById(input.id);
     if (!now) continue;
-    if (now.value !== value) now.value = value;
+    // an app that drew the part again when it heard the first day has the old last day in it. In an input that is the same, another day is one that the app wrote
+    if (type === 'input' && now !== input) now.value = value;
     now.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
   }
 }
