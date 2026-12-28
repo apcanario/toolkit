@@ -32,7 +32,7 @@ export const FAULTS = [
   { name: "what was taken back stays", in: NOTES, file: "old-notes.js", from: "if (one?.isConnected && !isControlled(el)) out(el, [one]);", to: "", test: "what several notes say" },
   { name: "the wrong one goes: the words alone count", in: NOTES, file: "old-notes.js", from: "k?.from === from.id && k.value === value && k.text === words", to: "named(li, 'text').textContent === words && !k", test: "what several notes say" },
   { name: "a closed one goes too", in: NOTES, file: "old-notes.js", from: " && why === 'action'", to: "", test: "what several notes say" },
-  { name: "a toast with words of its own is not kept", in: NOTES, file: "old-notes.js", from: "(text ?? named(note ?? from, 'text')?.textContent)?.trim()", to: "text", test: "what a toast says" },
+  { name: "a toast with words of its own is not kept", in: NOTES, file: "old-notes.js", from: "(text ?? named(note ?? from, 'text')?.textContent)?.trim()", to: "text", test: "whose opener has no words" },
   { name: "the no of the app comes too late", in: NOTES, file: "old-notes.js", from: "queueMicrotask(() => { if (!e.defaultPrevented) takes(target, detail, root); })", to: "takes(target, detail, root)", test: "the app says no" },
   { name: "the app cannot refuse one", in: NOTES, file: "old-notes.js", from: "one = send(el, detail) ? add(", to: "one = (send(el, detail), true) ? add(", test: "the app says no" },
   { name: "the box lies over what a link opens", in: NOTES, file: "old-notes.js", from: "&& !e.shiftKey) hide(box);", to: "&& !e.shiftKey) ;", test: "a link in it" },
