@@ -101,6 +101,14 @@ test('a key that is held closes one note, and takes one back', async ({ page }) 
   await open(page, HTML, { css: CSS }); for (const name of ['A', 'B', 'C', 'D']) await add(page, name); await rest(page).click(); await told(page);
   for (const kind of ['close', 'action']) { const top = (await seen(page))[0]; await button(page, top, kind).focus(); for (let i = 0; i < 4; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect((await told(page)).map(t => [t.why, t.value]), kind).toEqual([[kind, top]]); }
 });
+test('a key that is held on the last note does not press the button of the page that gets the focus', async ({ page }) => {
+  await open(page, HTML, { css: CSS }); await page.evaluate("void (window.presses = 0, one('#first').addEventListener('click', () => { presses++; }))"); await add(page, 'A'); await page.locator('#first').focus(); await page.keyboard.press('F8'); for (let i = 0; i < 4; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+  expect([await focus(page), await page.evaluate('presses')]).toEqual(['first', 0]); await page.keyboard.press('Enter'); expect(await page.evaluate('presses'), 'a new press is of the page').toBe(1);
+});
+test('a list that a finger scrolled stays where it is when a note comes', async ({ browser }) => {
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 400 } }); await open(page, HTML, { css: CSS }); for (let i = 10; i < 30; i++) await add(page, `Thing ${i}`); await rest(page).tap(); await page.evaluate("root.activeElement.blur(); one('[data-el=\"list\"]').scrollTop = 300"); await page.waitForTimeout(500);
+  const was = (await button(page, 'Thing 20', 'action').boundingBox())!.y; await add(page, 'More'); expect((await button(page, 'Thing 20', 'action').boundingBox())!.y).toBeCloseTo(was, 0); await page.close();
+});
 test('a long list that is open: a note that comes does not move those under the mouse', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 400 }); await open(page, HTML, { css: CSS }); for (let i = 10; i < 22; i++) await add(page, `Thing ${i}`); await rest(page).click();
   for (const name of ['Thing 20', 'Thing 14']) { await button(page, name, 'action').hover(); const was = (await button(page, name, 'action').boundingBox())!.y; await add(page, 'More'); expect((await button(page, name, 'action').boundingBox())!.y, name).toBeCloseTo(was, 0); }
@@ -112,6 +120,7 @@ test('the app takes the last note from under a finger: the next one has its time
 test('a section that is out of the page takes no note, and a key that is a letter is a letter in a field', async ({ page }) => {
   await open(page, `<input id="words">${HTML.replace('id="news"', 'id="news" data-key="n"')}`, { css: CSS }); await add(page, 'A'); await page.locator('#words').pressSequentially('an'); await expect(page.locator('#words')).toHaveValue('an'); await page.locator('#last').focus(); await page.keyboard.press('n'); expect(await focus(page)).toBe('A: action'); await told(page);
   expect(await page.evaluate("(() => { const el = one('#news'); el.remove(); return lib['several-notes'].note(el, 'B'); })()")).toBeNull(); expect(await told(page)).toEqual([]);
+  await open(page, HTML, { css: CSS }); await add(page, 'A'); await add(page, 'B'); await page.evaluate("void (() => { const el = one('#news'), a = el.querySelectorAll('[data-el=\"note\"]')[1]; el.remove(); lib['several-notes'].away(a); root.body.append(el); })()"); expect(await seen(page), 'an answer that comes late, when the person is elsewhere').toEqual(['B']);
 });
 test('data-most, data-plain, an opener that is off, and an app that draws it itself', async ({ page }) => {
   await open(page, `<button id="plain" data-notes="news" data-plain data-text="Saved">Save</button><button id="off" aria-disabled="true" data-notes="news" data-text="No">Off</button>${HTML.replace('id="news"', 'id="news" data-most="1"')}`, { css: CSS });

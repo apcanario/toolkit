@@ -772,7 +772,7 @@ The page of Material 3 needs a script to be read, so it decided nothing here.
 ```
 cd ui && npx playwright test lib-several-notes lib-grey-forms   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-29.mjs                             # 65 planted faults of the library, each is found
+node docs/plans/ar-18/faults-29.mjs                             # 68 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

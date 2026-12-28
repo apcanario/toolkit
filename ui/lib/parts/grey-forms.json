@@ -10,7 +10,7 @@
     "failed": "words for a bad end and what one can do, with hidden in the markup. They are seen too",
     "forms": "directly in it: a block with aria-hidden=\"true\": what is drawn in grey. Nothing in it can be pressed",
     "shape": "in it, one for each thing that comes: give it the class of that thing, and it has its size",
-    "block": "in a shape: an empty span in the place of a picture or a face",
+    "block": "optional, in a shape: an empty span in the place of a picture or a face",
     "lines": "in a shape: a span round some lines",
     "line": "an empty span, as high as one line of words in the same face. --wide says how long it is; the last of some is shorter",
     "content": "directly in it, after the forms: where the app puts what came. Empty until then"

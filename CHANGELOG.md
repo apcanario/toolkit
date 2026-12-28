@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.29: several notes, and grey forms (no version)
-TIMELINE
+AR-18.29 · 2026-12-28 · 11:43 to 12:20 UTC · 37 min
 - **`several-notes`:** short notes over the page, the newest on top, each with its own Undo. One with an Undo has no time that runs out: it stays until a person uses it or closes it. The fourth one folds the oldest under a button, and that button opens all of them. While the mouse, a finger or the focus is there, none goes and none folds. F8 goes to them and back, Escape goes back and closes nothing, and a double click closes one alone.
 - **`grey-forms`:** the shape of what comes, in grey and in its own place. When the data is there nothing on the page moves. It stands only where nothing stood before, so nobody loses the row that they read. With less motion all of it stands still.
 - **`toast`** does what it did. Its guide sends to `several-notes` where a second note can come, and it is "Done" now. What lets a finger go through a note that slides in is one function for both.

@@ -42,7 +42,7 @@
     "Enter, Space": "on a button: takes it back, or closes the note. Then the focus is on the same button of the next note, and after the last one where it was before",
     "Escape": "in the notes: back to where one was. It closes nothing"
   },
-  "rule": "a new note takes the place of none. One with a way back stays until a person uses it or closes it, and folds under the rest when more come. One with none goes after its time. A new one stands on top, so those that stand there do not move. While the pointer, a finger or the focus is at the notes no time runs and none folds. The second half of a double click does nothing: it would hit the note that came into the place of the first one. Enter that is held presses one time",
+  "rule": "a new note takes the place of none. One with a way back stays until a person uses it or closes it, and folds under the rest when more come. One with none goes after its time. A new one stands on top, so those that stand there do not move. While the pointer, a finger or the focus is at the notes no time runs and none folds. The second half of a double click does nothing: it would hit the note that came into the place of the first one. Enter that is held presses one time, and nothing of the page after it",
   "sets": [
     "the words of text, told and more", "hidden on the notes, on action and on rest", "data-folded on the notes, data-open on the part", "aria-describedby on action and close, aria-expanded and aria-controls on rest, aria-keyshortcuts on the part, role status on told", "an id on text and list when they have none",
     "a copy of the last empty note, the order of the notes, and the place of the list when it scrolls", "pointer-events on the box, while a finger is down beside it"
