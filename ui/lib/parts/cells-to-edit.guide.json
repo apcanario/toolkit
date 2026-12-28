@@ -69,7 +69,7 @@
     "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
     "one cell at a time: no block of cells, no copy and paste of many",
     "no way back after a save: keep the last value, and offer it",
-    "on a phone the field is as narrow as its column",
+    "the field is as wide as its column: a narrow one shows the end of a long text alone",
     "a tick or a switch in a cell is not of this part",
     "with no script it is a table to read",
     "no person has tested it with a screen reader"

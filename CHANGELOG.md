@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — AR-18.23: own columns, and cells to edit (no version)
+AR-18.23 · 2026-12-28 · 07:54 to TIME
+- **`own-columns`:** a person makes a column of `work-table` wider or narrower, moves it, or takes it away. One box has a line for each column, by press and by key; a bar at the end of a head does the width by drag. The app hears all columns as they stand and can put them back at the next visit.
+- **`cells-to-edit`:** one types in the cells of `work-table` as in a sheet. The arrows go from cell to cell, a letter or Enter opens the field in its place, Enter saves and goes down, Escape gives the old value back. A person types on while a value is on its way; what could not be saved stays in its cell and says so.
+- **The front check** knows both parts. No limit changed.
+- **The guides** of `table` and `work-table` send a person who writes in the cells to `cells-to-edit`.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/cells-columns.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.22: a small question, and rows that open (no version)
 AR-18.22 · 2026-12-28 · 06:38 to 07:42 UTC · 64 min
 - **`small-question`:** a small box that asks "Delete invoice 1042?" beside the button that was pressed. One box serves all things of a list. The focus is on the button that changes nothing, and a held key answers nothing. Work that takes time is said in the box, and so is a bad end. When the thing is gone the focus goes to the next one.

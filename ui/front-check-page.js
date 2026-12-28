@@ -192,7 +192,7 @@ const APPLY = {
   'nothing chosen': el => { el.value = ''; }, 'nothing chosen, not valid': el => { el.value = ''; put(el, 'aria-invalid', true); }, visited: el => put(el, 'data-visited', ''), shown: el => put(el, 'aria-pressed', true), 'some of them': el => { el.checked = false; el.indeterminate = true; },
   'sorted up': el => put(el.closest('th'), 'aria-sort', 'ascending'), 'sorted down': el => put(el.closest('th'), 'aria-sort', 'descending'),
   'holds the chosen': el => { APPLY.chosen(el.nextElementSibling.querySelector('[data-el="line"]')); }, 'on its way': el => put(el, 'aria-busy', true),
-  stays: el => mayGo(el, false), // the column that a person cannot take away
+  stays: el => { put(el.closest('[data-part="own-columns"]'), 'data-controlled', ''); el.disabled = true; }, // the column that a person cannot take away: the library reads it from the head
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', part === 'range-slider' ? el.dataset.el : ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
@@ -207,8 +207,6 @@ const APPLY = {
 const own = new Map(), told = (el, state, words) => { own.set(el, own.get(el) ?? el.lastChild.data); put(el, 'data-state', state); const text = [...el.childNodes].find(n => n.nodeType === 3); if (text) text.data = words ?? own.get(el); };
 /** The two days that are picked: the library draws them. */
 const days = (...two) => { cell.querySelectorAll('[type="date"]').forEach((el, i) => { el.value = two[i]; }); sync(cell.querySelector('[data-part="date-range"]')); };
-/** The column of a line: can it go away? The library reads it from the head. */
-const mayGo = (el, on) => { const line = el.closest('[data-line]'); if (line !== line.parentElement.firstElementChild) { put(cell.querySelector(`thead [data-column="${line.dataset.line}"]`), 'data-stays', on ? null : ''); sync(cell.querySelector('[data-part="own-columns"]')); } };
 /** The answer that is picked, by its value: the library says the rest. */
 const picks = value => { const el = cell.querySelector(`[data-part="${part}"]`); el.querySelector('[data-el="value"]').value = value; sync(el); };
 const errorOf = el => el.closest('[data-part="field"], [data-part="combobox"], [data-part="multiselect"], [data-part="switch-field"]')?.querySelector('[data-el="error"]');
@@ -222,7 +220,7 @@ const clear = el => {
   if (root.activeElement) root.activeElement.blur();
   if (part === 'tree') { const line = el.closest('[data-el="line"]'); for (const name of ['aria-disabled', 'aria-busy']) put(line, name, null); for (const o of all('[aria-selected]')) put(o, 'aria-selected', false); if (has(line, 'aria-expanded')) put(line, 'aria-expanded', BRANCHES.has(line)); sync(cell.querySelector('[data-part="tree"]')); return; }
   if (part === 'open-rows' && el.matches('tbody [data-tick] button')) { el.disabled = false; put(el, 'aria-expanded', OPENED.has(el)); return; }
-  if (part === 'own-columns') { put(el, 'aria-disabled', null); if (el.matches('[data-line] input')) mayGo(el, true); if (el.dataset.el === 'open') put(el, 'aria-expanded', false); }
+  if (part === 'own-columns') { put(el, 'aria-disabled', null); put(el.closest('[data-part="own-columns"]'), 'data-controlled', null); if (el.dataset.el === 'open') put(el, 'aria-expanded', false); }
   if (part === 'two-panes') { put(el, 'aria-disabled', null); sync(cell.querySelector('[data-part="two-panes"]')); return; }
   if (FORM) { el.value = el.defaultValue; for (const [name, value] of was.get(el) ?? []) put(el, name, value); return; }
   if ('disabled' in el) el.disabled = false;
@@ -286,7 +284,7 @@ function find() {
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || ['button', 'toolbar', 'table-bar'].includes(part)) states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
-    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
+    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), part === 'menu' && [has(el, 'aria-checked'), has(el, 'popovertarget')], has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', part === 'own-columns' ? el.localName + (el.matches('[data-line] button') ? el.value : '') : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
     if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
   }
@@ -568,6 +566,8 @@ const check = window.check = {
     // its list closes when the focus goes, and a picture wants no mark of the focus: the library does not hear of it here
     if (PICKS) cell.addEventListener('focusout', e => e.stopPropagation());
     if (part === 'side-nav') await check.rail();
+    // with the focus on a line the library brings its tick in line with the table, and that would count as the mark of the focus
+    if (part === 'own-columns') cell.addEventListener('focusin', e => e.stopPropagation());
     if (part === 'tooltip') library.tooltip.show(layerOf(), all('[data-el="opener"]')[0]); else all('[data-opens], [data-el="open"]:not([data-away]), [data-toasts], [data-drawer], [data-el="menu"] > summary, [popovertarget]:not([popover] *)')[0].click();
     root.activeElement?.blur();
     // the box gets its place before the next picture
@@ -607,6 +607,8 @@ const check = window.check = {
     await new Promise(done => setTimeout(done, state === 'saving' ? 450 : 50)); await settled();
     return { words: { 'not valid': () => input.dataset.wrong, saving: () => el.querySelector('[data-el="start"]').textContent, saved: () => el.querySelector('[data-el="done"]').textContent, failed: () => el.querySelector('[data-el="failed"]').textContent }[state]?.().trim(), box: box(at) };
   },
+  /** The same with a mark taken away: the part is as an app draws it now, so the library does not bring it back. */
+  unmarked: name => { put(cell.querySelector('[data-part="cells-to-edit"]'), 'data-controlled', ''); for (const el of all(`[${name}]`)) put(el, name, null); },
   /** Is the ground of the field, or of what holds it, one that one sees through? */
   showsThrough: () => { const field = cell.querySelector('td [data-field]'); return [field, field.firstElementChild].every(el => /^(?:transparent|rgba\(.*, 0(?:\.\d+)?\))$/.test(getComputedStyle(el).backgroundColor)); },
   /** The small question while the app does it, and after a bad end; "": as it opens. Its line comes after 0.4 s. */

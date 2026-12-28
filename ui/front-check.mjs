@@ -558,6 +558,10 @@ async function look(tab, job) {
     await tab.load(front, part, mode);
   }
   if (part === 'cells-to-edit') { // the price of the second row: open, wrong, on its way, saved, and not saved
+    const signed = await tab.shot(area);
+    await tab.do('unmarked', 'data-edits');
+    if (changed(await tab.shot(area), signed, whole(area)) < DRAWN) say('state', 'no sign in the head says that one writes in this column', { state: 'rest', element: 'head' });
+    await tab.load(front, part, mode);
     for (const state of ['editing', 'not valid', 'saving', 'saved', 'failed']) {
       const still = await tab.shot(area), { words, box } = await tab.do('cellIs', state), now = await tab.do('words'), clip = box;
       if (words && !now.some(w => w.text === words && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
@@ -568,6 +572,8 @@ async function look(tab, job) {
       if (state === 'editing' && await tab.do('showsThrough')) say('state', 'the words of the cell show through the field', { state, element: 'cell', box });
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
       await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); if (state === 'editing') { await states(); await tight(`, ${state}`); }
+      const mark = { saving: 'aria-busy', failed: 'aria-invalid' }[state], marked = mark && await tab.shot(area);
+      if (mark) { await tab.do('unmarked', mark); if (changed(await tab.shot(area), marked, box) < DRAWN) say('state', 'the cell looks as one that is saved', { state, element: 'cell', box }); }
       await tab.load(front, part, mode);
     }
   }

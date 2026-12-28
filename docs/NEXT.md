@@ -1,5 +1,14 @@
 # Next
 
+**Own columns, and cells to edit (2026-12-28, step AR-18.23):** the parts `own-columns` and `cells-to-edit`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.23. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-23.jpg` and `desktop-23.jpg`, and the merge.
+- **For the row "Huge table":** both parts go through all rows that are in the page. A table that draws only the rows in view must give each new cell its `data-column` and each row its `data-row`.
+- Backlog: a column that is moved by a drag of its head.
+- Backlog: copy and paste of many cells, and a way back after a save. Today the app hears `was` and can offer it.
+- Backlog: a table that is sorted by a column that is away says so nowhere.
+- Backlog: a tick or a date in a cell. A native date field opens its own calendar, and that was not tried in a cell.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A small question, and rows that open (2026-12-28, step AR-18.22):** the parts `small-question` and `open-rows`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.22. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-22.jpg` and `desktop-22.jpg`, and the merge.
 - **For the row "Cells to edit" and the row "Rows in levels":** the first cell with `data-tick` can hold an arrow, a tick, or both, and it stays when the columns go to the side. Rows in levels are not `open-rows`: they are rows with the same columns.

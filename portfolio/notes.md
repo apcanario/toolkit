@@ -590,6 +590,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy. When main came in, the dialog of AR-18.7 had a class of the same name in the look, and the sign was hidden: the check of the look found it.
 - **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
+### AR-18.23: own columns, and cells to edit
+- **Changed:** `own-columns`, one box in which a person sets the width, the place and the presence of each column; and `cells-to-edit`, a table in which one types as in a sheet. Drawn in rcl alone.
+- **Decision:** all that a drag does, one press in the box does too. Lost: a menu in each head, which on a phone shows two columns at a time. The table to edit is a grid, with one stop and the arrows; the table to read stays a table. Lost: one part for both, which would give each reader the keys of a sheet. A write is waited for in its cell, so a person goes on typing. Lost: the field that waits, as in `edit-in-place`.
+- **Numbers:** 99 planted faults in the code (`docs/plans/ar-18/faults-23.mjs`) and 12 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** a width of 160 px was 176, for the padding came on top; and a column that got wider took its room from its neighbours. The tests found both. The field was at least 12 letters wide at first and lay over the cell beside it: the check of the look found it when a sign in the head was taken away.
+- **Picture:** `docs/plans/ar-18/phone-23.jpg`, `docs/plans/ar-18/desktop-23.jpg`
+
 ### AR-18.22: a small question, and rows that open
 - **Changed:** `small-question`, a box beside the button that was pressed, which asks before a thing goes; and `open-rows`, an arrow in a row of the work table that shows more below it. Drawn in rcl alone.
 - **Decision:** one question for all things of a list, with the name of the thing in its words. Lost: a box for each row, 500 of them in a long table. It is a dialog that leaves the page in use, so a click beside it is a no. Lost: the alert dialog of the W3C, which stops the page; `dialog` has that for a heavy loss. What is below a row is a row of the same table. Lost: a panel under the table, which says nothing of the row that it is of.
