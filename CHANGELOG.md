@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
+AR-21.4 · 2026-12-28 · 22:30 to @END@
+- **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.
+- **`field`, `select`, `checkbox`, `radio` and `search` too:** each of the four themes drew them by hand, with boxes of its own round the elements. That markup is gone in the four, and the CSS that only it used. The 11 other themes draw them as before.
+- **What asks for something is drawn one time,** in `ui/lib/draw/field.css`: the name, the box, the line under it, and a button in the box. A select and a field beside each other have one height now.
+- **New names for a theme,** in a block of their own in `names.css`: the letters of a name over a field, the ground and the ink of a wrong value, what one has chosen, the box of a tick, the knob and the way of a slider, and the signs.
+- **The themes keep their character:** esc has its slanted small names, the sunk glass and the raised knob. portfolio fills a wrong value with its orange, and what is chosen too. grv prints its names small, a wrong value has the hatched red frame, a radio is a lamp in its window, a switch is a window with a key in it, and an answer, a day and a time are keys on a plate under a dark window with the month.
+- **What is lost, on purpose:** the tile of `field` had one large number in each theme (rcl with its line of days, grv with a window over it). It is the field of a form now, as an app has it.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`), each state of the contracts, light, dark, dense, right to left, forced colours, and a window as narrow as a phone. The same, but for:
+  - `field`, `select` and `search`: 44 px high with letters of 18 px, as each field in a form. They were 48 and 21 beside it. Their hint is in the counted letters;
+  - `combobox`, `multiselect` and `tag-field`, dense: 28 px and letters of 14, as the fields beside them. They stayed large by mistake. Their list has one line round it and not a second one inside at the top and at the foot: that came from `list-to-select`, which has the same class;
+  - `combobox` and `multiselect` that are off: their arrow does not answer a hand any more;
+  - `time-field`: the time stands under its name. It stood 8 px further in;
+  - from right to left, the red point of an error has its 7 px on the side of the words;
+  - with forced colours the signs, the ticks, the points and the thumbs have the colours of the system;
+  - the arrow "try again" of `upload` differs in 5 pixels at its edge, by at most 5 of 255.
+- **"Make your kit" has the base too:** it takes five of these. A kit of the four themes has the one markup, in the same box as its other components (`ui/test_make.py`, rule for rule as `take.py`).
+- **The board, the documentation, the template and each `DESIGN.md`** draw them from the base. Two faults came out on the way and are repaired: the view of one component in all themes, and the page of `field` on the site, had none of its drawing.
+- **The front check** looked for a sign that lies on the words of a field among the elements beside it. In the one markup the name and the hint stand there too, so it asks now if they are on the same line, and it measures a sign that is painted in `::before` or `::after`. The faults that a test plants in the eighteen stand in `theme.css` now, with the same results. No limit changed.
+- **Four tiles of the board** are 4 to 10 px higher, for the fields of esc and the keys of grv.
+- **The pages of the older rows** (`docs/plans/ar-18/`) have the markup of their day. They keep its drawing in `form-by-hand.css` there, and are the same to the pixel.
+
 ## 2026-12-28 — AR-21.3: the twelve that open over the page (no version)
 AR-21.3 · 2026-12-28 · 18:20 to 22:44 UTC · 4 h 24 min (in it about 100 min of wait for checks)
 - **Twelve more with one markup:** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. With the eight of AR-21.2 that is 20 in rcl, esc, portfolio and grv. The twelve files of markup went out of rcl, and 51 lines of its CSS.
