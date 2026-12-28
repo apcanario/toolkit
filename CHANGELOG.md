@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AM-3: the page of a part, and how far each part is (no version)
-AM-3 · 2026-12-28 · 01:45 to 04:39 UTC · 2 h 22 min, and 32 min parked
+AM-3 · 2026-12-28 · 01:45 to 04:42 UTC · 2 h 25 min, and 32 min parked
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
 - **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
 - **The parts that are planned** stand in the list too, 21 of them from AR-17, with no page. One leaves the list when its contract comes.
