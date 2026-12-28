@@ -5,33 +5,35 @@ import { all, define, give, isControlled, isOff, set, within } from './core.js';
 
 const PART = 'button-group', MINE = `[data-part="${PART}"]`, UNDER = 'data-under', UPRIGHT = 'data-upright';
 const WAITS = 'data-waits'; // on a button that this file turned off: the app's own "off" stays. In the markup, so it is there too when the app draws the part again
-const live = new Map(), heard = new WeakSet(); // live: part -> what is watched for its size
+const live = new Map(), heard = new WeakSet(), widths = new WeakMap(); // live: part -> what is watched for its width
 const buttonsOf = el => all(el, '[data-el="button"]').filter(button => button.closest(MINE) === el);
 const isBusy = button => button.getAttribute('aria-busy') === 'true';
 
 /** Side by side, or all under each other. It is asked with all of them in one line, in one go: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || el.hasAttribute(UPRIGHT) || !el.getClientRects().length) return;
-  const was = el.hasAttribute(UNDER);
+  const was = el.hasAttribute(UNDER), { minHeight } = el.style;
+  // as high as it is until it is known: a page that gets shorter for a moment would scroll
+  if (was) el.style.minHeight = `${el.offsetHeight}px`;
   el.removeAttribute(UNDER);
   // with too little room for all of one width the grid gives a short word less of it
-  const wide = buttonsOf(el).map(button => button.offsetWidth), over = el.scrollWidth > el.clientWidth + 1 || Math.max(...wide) - Math.min(...wide) > 1;
+  const wide = buttonsOf(el).filter(button => button.getClientRects().length).map(button => button.offsetWidth), over = el.scrollWidth > el.clientWidth + 1 || Math.max(...wide) - Math.min(...wide) > 1;
   if (over) el.setAttribute(UNDER, '');
+  el.style.minHeight = minHeight;
   if (over !== was && el.contains(el.getRootNode().activeElement)) el.getRootNode().activeElement.scrollIntoView({ block: 'nearest' });
 }
 let sizes, frame = 0;
-/** What it stands in: the first one with a box of its own. */
-const placeOf = el => { let one = el.parentElement ?? el; while (one.parentElement && getComputedStyle(one).display === 'contents') one = one.parentElement; return one; };
+/** All that it stands in. The nearest one can be as wide as the group, and then only one farther out knows of more room. */
+const placesOf = el => { const out = []; for (let one = el; (one = one.parentElement ?? one.getRootNode().host);) out.push(one); return out; };
 /** The place decides and not the group: under each other it is narrow, and would never hear that there is room again. */
 function watch(el) {
   // in the next frame, for a new size inside this answer would be a second one, and the browser says so as an error
   if (!sizes) {
     const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { for (const one of live.keys()) if (one.isConnected) fit(one); }); };
-    sizes = new ResizeObserver(later);
+    sizes = new ResizeObserver(records => { let on = false; for (const { target, contentRect: { width } } of records) if (widths.get(target) !== width) { widths.set(target, width); on = true; } if (on) later(); });
     document.fonts?.addEventListener('loadingdone', later);
-    sizes.observe(document.documentElement);
   }
-  const old = live.get(el) ?? [], now = [placeOf(el), ...buttonsOf(el)];
+  const old = live.get(el) ?? [], now = [...placesOf(el), ...buttonsOf(el)];
   live.set(el, now);
   for (const one of old) if (!now.includes(one)) leave(one);
   for (const one of now) if (!old.includes(one)) sizes.observe(one);
@@ -45,7 +47,7 @@ function wait(el) {
     else if ((!busy || isBusy(button)) && button.hasAttribute(WAITS)) for (const name of [WAITS, 'aria-disabled']) button.removeAttribute(name);
   }
 }
-/** A button with aria-disabled is still pressed for the browser. On the way down, so no listener of the app hears it, and no form goes out. */
+/** A button with aria-disabled is still pressed for the browser. On the way down, so no listener at a button, at the group or above it hears it, but one that listens on the way down too. And no form goes out. */
 function stop(e) {
   const el = e.currentTarget, button = e.target.closest?.('[data-el="button"]');
   if (!button || button.closest(MINE) !== el || !buttonsOf(el).some(isBusy)) return;

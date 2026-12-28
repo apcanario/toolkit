@@ -7,14 +7,15 @@ import { hide, isOpen, listens, show } from './hang.js';
 import { find, isTyping } from './letters.js';
 
 const PART = 'time-field', MINE = `[data-part="${PART}"]`, BOX = `${MINE} [data-el="box"]`, OPTION = '[data-el="option"]', OUT = 'data-out', STEPS = { ArrowDown: 'Alt', F4: '', ' ': '' };
-const open = new Map(); // part -> what its open box knows: is the focus on a time, on which one, and did a person begin with a 0
+const open = new Map(); // part -> what its open box knows: its box, is that one up, is the focus on a time, on which one, and did a person begin with a 0
 const came = new WeakMap(); // part -> the input whose key opened the box
 const partOfBox = box => box.matches?.(BOX) ? box.closest(MINE) : null;
 const can = input => !!input && !input.matches(':disabled') && !input.readOnly;
 const listOf = el => all(el, OPTION).filter(option => !option.hidden);
 /** "09:30:00" is "09:30". */
 const short = time => time.replace(/^(\d\d:\d\d):00(\.0+)?$/, '$1');
-const nowhere = root => !root.activeElement || root.activeElement === document.body;
+const nowhere = root => (!root.activeElement || root.activeElement === document.body) && [null, document.body, root.host].includes(document.activeElement);
+let held = false; // Enter took a time and is still down
 const shared = listens(BOX, box => !can(named(partOfBox(box), 'input')) || !listOf(partOfBox(box)).length);
 
 let hours;
@@ -39,23 +40,25 @@ function draw(el) {
 }
 /** Where one comes in: at the time of the input, at the last one before it, or at the first that can be taken. */
 function door(el) {
-  const value = short(named(el, 'input').value), list = listOf(el), same = list.find(option => short(option.value) === value);
-  return same ?? (value ? list.filter(option => option.value < value).at(-1) : undefined) ?? list.find(option => !isOff(option)) ?? list[0];
+  const { value: now, min, max } = named(el, 'input'), value = short(now), list = listOf(el), same = list.find(option => short(option.value) === value);
+  // a night begins at min: 23:00 is before 01:00
+  const at = time => (min && max && min > max && time < min ? 1 : 0) + time, earlier = value ? list.filter(option => at(option.value) < at(value)) : [];
+  return same ?? earlier.find(option => earlier.every(one => at(one.value) <= at(option.value))) ?? list.find(option => !isOff(option)) ?? list[0];
 }
 const stopAt = (el, stop) => { for (const option of all(el, OPTION)) set(option, 'tabindex', option === stop ? 0 : -1); };
 
 function take(el, option, root) {
   const input = named(el, 'input'), { value } = option;
   if (isOff(option) || !can(input)) return;
-  const same = short(input.value) === short(value), does = !same && send(el, { value });
+  const { id } = input, from = came.get(el), same = short(input.value) === short(value), does = !same && send(el, { value });
   hide(named(el, 'box'));
   if (!does) return;
   input.value = value;
   // the browser says nothing of what a script writes: the field, the form and the app hear it as if it was typed
-  for (const type of ['input', 'change']) {
-    const now = input.isConnected ? input : input.id && root.getElementById(input.id);
-    if (now) now.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
-  }
+  const now = () => input.isConnected ? input : id && root.getElementById(id);
+  for (const type of ['input', 'change']) now()?.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+  // the app drew the part again, and the focus went with the old one
+  if (nowhere(root) && now()) (from ? now() : named(now().closest(MINE) ?? el, 'opener'))?.focus({ preventScroll: true });
 }
 /** Where a key leads from a time, or null. */
 function goal(e, el, option, list) {
@@ -73,14 +76,23 @@ function goal(e, el, option, list) {
   return list[to] ?? (key === 'ArrowDown' && list[last].offsetTop > option.offsetTop ? list[last] : option);
 }
 
+// a fieldset that goes off says no event, and takes all that is in it along
+const shut = el => { if (open.has(el) && !can(named(el, 'input'))) hide(named(el, 'box')); }, watched = new WeakSet();
+const watch = set => { if (watched.has(set)) return; watched.add(set); new MutationObserver(() => all(set, MINE).forEach(shut)).observe(set, { attributeFilter: ['disabled'] }); };
+
 define(PART, {
   sync(el, root) {
     const input = named(el, 'input'), box = named(el, 'box'), button = named(el, 'opener'), list = named(el, 'list'), label = el.closest('[data-part="field"]')?.querySelector('[data-el="label"]');
     if (!input || !box || !button || !list) return;
     give(list, 'role', 'listbox');
     if (label && !list.hasAttribute('aria-label')) give(list, 'aria-labelledby', idOf(label, root));
-    give(button, 'popovertarget', idOf(box, root));
+    if (!root.getElementById(button.getAttribute('popovertarget'))) set(button, 'popovertarget', idOf(box, root));
     give(button, 'aria-haspopup', 'listbox');
+    for (let set = el.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) watch(set);
+    // drawn again or moved while it was open: the browser closes it and says nothing
+    const last = open.get(el);
+    if (last && (last.box !== box || last.up && !isOpen(box))) open.delete(el);
+    shut(el);
     // and not isOpen(): this can run between the word that it opens and the opening
     set(button, 'aria-expanded', open.has(el));
     set(button, 'aria-disabled', input.disabled || input.readOnly);
@@ -103,7 +115,7 @@ define(PART, {
       if (e.newState !== 'open') return void open.delete(el);
       if (isOpen(e.target)) return;
       const first = door(el);
-      open.set(el, { on: false, at: first, zero: false });
+      open.set(el, { box: e.target, up: false, on: false, at: first, zero: false });
       stopAt(el, first);
       // the browser gives the focus to it as it opens
       first.setAttribute('autofocus', '');
@@ -113,6 +125,7 @@ define(PART, {
       const el = partOfBox(e.target), input = el && came.get(el);
       if (!el) return;
       for (const option of all(el, `${OPTION}[autofocus]`)) option.removeAttribute('autofocus');
+      if (e.newState === 'open' && open.has(el)) open.get(el).up = true;
       if (e.newState === 'closed') { came.delete(el); if (input && root.activeElement === named(el, 'opener')) input.focus({ preventScroll: true }); }
       // with its place the box can be lower than its times
       else { const box = e.target; requestAnimationFrame(() => { const at = root.activeElement; if (at && box.contains(at)) at.scrollIntoView({ block: 'nearest' }); }); }
@@ -124,12 +137,14 @@ define(PART, {
       if (option) take(el, option, root);
     },
     keydown(e) {
+      // the box is closed and the focus is back, and the key is still down: it sends no form, and opens nothing
+      if (!e.repeat) held = false; else if (held && e.key === 'Enter') return e.preventDefault();
       const el = partOf(e, PART), option = el && e.target.closest(OPTION);
       if (!el || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.shiftKey && !option) return;
       if (option && !e.altKey) {
         const press = e.key === 'Enter' || e.key === ' ' && !isTyping(el, e.timeStamp);
         // the key that opened the box is still down: it does not take a time too
-        if (press) { if (e.repeat) e.preventDefault(); return; }
+        if (press) { if (e.repeat) e.preventDefault(); else held = e.key === 'Enter'; return; }
         const to = goal(e, el, option, listOf(el));
         if (to) { e.preventDefault(); to.focus(); }
       } else if (e.target === named(el, 'input') && e.key in STEPS && e.altKey === (STEPS[e.key] === 'Alt') && named(el, 'opener') && can(e.target)) {

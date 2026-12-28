@@ -797,7 +797,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-seal { box-sizing: border-box; width: var(--hit); padding-top: calc(var(--hit) / 2 - 8px); border-inline-end: var(--hair) solid var(--rule); } .d-seal::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto; background: currentColor; }
 .d-notice[data-kind="warning"] > .d-seal { background: var(--ink); color: var(--under); } .d-notice[data-kind="fault"] > .d-seal { background: var(--red); color: var(--bg); border-color: var(--red); }
 .d-notice > [data-el="body"] { overflow: hidden; } .d-news { padding: calc(var(--hit) / 2 - .675em) 14px; } .d-detail { color: color-mix(in srgb, var(--ink) 70%, var(--under)); }
-.d-retry { box-sizing: border-box; display: grid; place-items: center; min-width: var(--hit); min-height: var(--hit); margin: -1px 0 0 0; margin-inline-start: -1px; padding: 0 16px; border: 0 solid var(--rule); border-top-width: 1px; border-inline-start-width: 1px; background: none; color: inherit; font: 400 var(--t-mono)/1.2 var(--mono); text-align: center; text-decoration: none; }
+.d-retry { box-sizing: border-box; display: grid; place-items: center; min-width: var(--hit); min-height: var(--hit); padding: 0 16px; border: 0; box-shadow: 0 0 0 1px var(--rule); background: none; color: inherit; font: 400 var(--t-mono)/1.2 var(--mono); text-align: center; text-decoration: none; }
 .d-out { display: flex; justify-content: center; box-sizing: border-box; width: var(--hit); min-height: var(--hit); padding: calc(var(--hit) / 2 - 6px) 0 0; border: 0 solid var(--rule); border-inline-start-width: 1px; background: none; color: inherit; }
 .d-out::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
 .d-notice :is(.d-retry, .d-out):active { background: var(--ink); color: var(--under); } .d-notice :is(.d-retry, .d-out):focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
@@ -805,7 +805,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-retry[aria-busy="true"] { cursor: progress; text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px) 0 calc(100% - 6px) / 100% 2px no-repeat; }
 .d-overall > .d-notice { border-width: 0 0 1px; } .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) { --under: var(--fg); --ink: var(--bg); --rule: color-mix(in srgb, var(--bg) 40%, var(--fg)); border-color: var(--fg); }
 .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) :is(.d-retry, .d-out):focus-visible { outline-color: currentColor; } .d-overall > .d-notice > .d-out { width: calc(var(--hit) + 8px); }
-@media (forced-colors: active) { .d-seal::before, .d-out::before { forced-color-adjust: none; background: CanvasText; } .d-notice > .d-seal.d-seal { background: Canvas; } }
+@media (forced-colors: active) { .d-retry { border: 1px solid; } .d-seal::before, .d-out::before { forced-color-adjust: none; background: CanvasText; } .d-notice > .d-seal.d-seal { background: Canvas; } }
 .d-band { column-gap: 16px; }
 .d-sum-up > :first-child { padding-top: 9px; } .d-sum-up > .d-moved, .d-sum-up > .d-digits.d-digits:last-child { padding-bottom: 16px; }
 .d-sum-up { border-top: var(--hair) solid var(--line); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); text-decoration: none; }
@@ -1364,33 +1364,35 @@ const { all, define, give, isControlled, isOff, set, within } = $core;
 
 const PART = 'button-group', MINE = `[data-part="${PART}"]`, UNDER = 'data-under', UPRIGHT = 'data-upright';
 const WAITS = 'data-waits'; // on a button that this file turned off: the app's own "off" stays. In the markup, so it is there too when the app draws the part again
-const live = new Map(), heard = new WeakSet(); // live: part -> what is watched for its size
+const live = new Map(), heard = new WeakSet(), widths = new WeakMap(); // live: part -> what is watched for its width
 const buttonsOf = el => all(el, '[data-el="button"]').filter(button => button.closest(MINE) === el);
 const isBusy = button => button.getAttribute('aria-busy') === 'true';
 
 /** Side by side, or all under each other. It is asked with all of them in one line, in one go: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || el.hasAttribute(UPRIGHT) || !el.getClientRects().length) return;
-  const was = el.hasAttribute(UNDER);
+  const was = el.hasAttribute(UNDER), { minHeight } = el.style;
+  // as high as it is until it is known: a page that gets shorter for a moment would scroll
+  if (was) el.style.minHeight = `${el.offsetHeight}px`;
   el.removeAttribute(UNDER);
   // with too little room for all of one width the grid gives a short word less of it
-  const wide = buttonsOf(el).map(button => button.offsetWidth), over = el.scrollWidth > el.clientWidth + 1 || Math.max(...wide) - Math.min(...wide) > 1;
+  const wide = buttonsOf(el).filter(button => button.getClientRects().length).map(button => button.offsetWidth), over = el.scrollWidth > el.clientWidth + 1 || Math.max(...wide) - Math.min(...wide) > 1;
   if (over) el.setAttribute(UNDER, '');
+  el.style.minHeight = minHeight;
   if (over !== was && el.contains(el.getRootNode().activeElement)) el.getRootNode().activeElement.scrollIntoView({ block: 'nearest' });
 }
 let sizes, frame = 0;
-/** What it stands in: the first one with a box of its own. */
-const placeOf = el => { let one = el.parentElement ?? el; while (one.parentElement && getComputedStyle(one).display === 'contents') one = one.parentElement; return one; };
+/** All that it stands in. The nearest one can be as wide as the group, and then only one farther out knows of more room. */
+const placesOf = el => { const out = []; for (let one = el; (one = one.parentElement ?? one.getRootNode().host);) out.push(one); return out; };
 /** The place decides and not the group: under each other it is narrow, and would never hear that there is room again. */
 function watch(el) {
   // in the next frame, for a new size inside this answer would be a second one, and the browser says so as an error
   if (!sizes) {
     const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { for (const one of live.keys()) if (one.isConnected) fit(one); }); };
-    sizes = new ResizeObserver(later);
+    sizes = new ResizeObserver(records => { let on = false; for (const { target, contentRect: { width } } of records) if (widths.get(target) !== width) { widths.set(target, width); on = true; } if (on) later(); });
     document.fonts?.addEventListener('loadingdone', later);
-    sizes.observe(document.documentElement);
   }
-  const old = live.get(el) ?? [], now = [placeOf(el), ...buttonsOf(el)];
+  const old = live.get(el) ?? [], now = [...placesOf(el), ...buttonsOf(el)];
   live.set(el, now);
   for (const one of old) if (!now.includes(one)) leave(one);
   for (const one of now) if (!old.includes(one)) sizes.observe(one);
@@ -1404,7 +1406,7 @@ function wait(el) {
     else if ((!busy || isBusy(button)) && button.hasAttribute(WAITS)) for (const name of [WAITS, 'aria-disabled']) button.removeAttribute(name);
   }
 }
-/** A button with aria-disabled is still pressed for the browser. On the way down, so no listener of the app hears it, and no form goes out. */
+/** A button with aria-disabled is still pressed for the browser. On the way down, so no listener at a button, at the group or above it hears it, but one that listens on the way down too. And no form goes out. */
 function stop(e) {
   const el = e.currentTarget, button = e.target.closest?.('[data-el="button"]');
   if (!button || button.closest(MINE) !== el || !buttonsOf(el).some(isBusy)) return;
@@ -1430,14 +1432,15 @@ const { hide, isOpen, listens, show } = $hang;
 const { find, isTyping } = $letters;
 
 const PART = 'time-field', MINE = `[data-part="${PART}"]`, BOX = `${MINE} [data-el="box"]`, OPTION = '[data-el="option"]', OUT = 'data-out', STEPS = { ArrowDown: 'Alt', F4: '', ' ': '' };
-const open = new Map(); // part -> what its open box knows: is the focus on a time, on which one, and did a person begin with a 0
+const open = new Map(); // part -> what its open box knows: its box, is that one up, is the focus on a time, on which one, and did a person begin with a 0
 const came = new WeakMap(); // part -> the input whose key opened the box
 const partOfBox = box => box.matches?.(BOX) ? box.closest(MINE) : null;
 const can = input => !!input && !input.matches(':disabled') && !input.readOnly;
 const listOf = el => all(el, OPTION).filter(option => !option.hidden);
 /** "09:30:00" is "09:30". */
 const short = time => time.replace(/^(\d\d:\d\d):00(\.0+)?$/, '$1');
-const nowhere = root => !root.activeElement || root.activeElement === document.body;
+const nowhere = root => (!root.activeElement || root.activeElement === document.body) && [null, document.body, root.host].includes(document.activeElement);
+let held = false; // Enter took a time and is still down
 const shared = listens(BOX, box => !can(named(partOfBox(box), 'input')) || !listOf(partOfBox(box)).length);
 
 let hours;
@@ -1462,23 +1465,25 @@ function draw(el) {
 }
 /** Where one comes in: at the time of the input, at the last one before it, or at the first that can be taken. */
 function door(el) {
-  const value = short(named(el, 'input').value), list = listOf(el), same = list.find(option => short(option.value) === value);
-  return same ?? (value ? list.filter(option => option.value < value).at(-1) : undefined) ?? list.find(option => !isOff(option)) ?? list[0];
+  const { value: now, min, max } = named(el, 'input'), value = short(now), list = listOf(el), same = list.find(option => short(option.value) === value);
+  // a night begins at min: 23:00 is before 01:00
+  const at = time => (min && max && min > max && time < min ? 1 : 0) + time, earlier = value ? list.filter(option => at(option.value) < at(value)) : [];
+  return same ?? earlier.find(option => earlier.every(one => at(one.value) <= at(option.value))) ?? list.find(option => !isOff(option)) ?? list[0];
 }
 const stopAt = (el, stop) => { for (const option of all(el, OPTION)) set(option, 'tabindex', option === stop ? 0 : -1); };
 
 function take(el, option, root) {
   const input = named(el, 'input'), { value } = option;
   if (isOff(option) || !can(input)) return;
-  const same = short(input.value) === short(value), does = !same && send(el, { value });
+  const { id } = input, from = came.get(el), same = short(input.value) === short(value), does = !same && send(el, { value });
   hide(named(el, 'box'));
   if (!does) return;
   input.value = value;
   // the browser says nothing of what a script writes: the field, the form and the app hear it as if it was typed
-  for (const type of ['input', 'change']) {
-    const now = input.isConnected ? input : input.id && root.getElementById(input.id);
-    if (now) now.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
-  }
+  const now = () => input.isConnected ? input : id && root.getElementById(id);
+  for (const type of ['input', 'change']) now()?.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+  // the app drew the part again, and the focus went with the old one
+  if (nowhere(root) && now()) (from ? now() : named(now().closest(MINE) ?? el, 'opener'))?.focus({ preventScroll: true });
 }
 /** Where a key leads from a time, or null. */
 function goal(e, el, option, list) {
@@ -1496,14 +1501,23 @@ function goal(e, el, option, list) {
   return list[to] ?? (key === 'ArrowDown' && list[last].offsetTop > option.offsetTop ? list[last] : option);
 }
 
+// a fieldset that goes off says no event, and takes all that is in it along
+const shut = el => { if (open.has(el) && !can(named(el, 'input'))) hide(named(el, 'box')); }, watched = new WeakSet();
+const watch = set => { if (watched.has(set)) return; watched.add(set); new MutationObserver(() => all(set, MINE).forEach(shut)).observe(set, { attributeFilter: ['disabled'] }); };
+
 define(PART, {
   sync(el, root) {
     const input = named(el, 'input'), box = named(el, 'box'), button = named(el, 'opener'), list = named(el, 'list'), label = el.closest('[data-part="field"]')?.querySelector('[data-el="label"]');
     if (!input || !box || !button || !list) return;
     give(list, 'role', 'listbox');
     if (label && !list.hasAttribute('aria-label')) give(list, 'aria-labelledby', idOf(label, root));
-    give(button, 'popovertarget', idOf(box, root));
+    if (!root.getElementById(button.getAttribute('popovertarget'))) set(button, 'popovertarget', idOf(box, root));
     give(button, 'aria-haspopup', 'listbox');
+    for (let set = el.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) watch(set);
+    // drawn again or moved while it was open: the browser closes it and says nothing
+    const last = open.get(el);
+    if (last && (last.box !== box || last.up && !isOpen(box))) open.delete(el);
+    shut(el);
     // and not isOpen(): this can run between the word that it opens and the opening
     set(button, 'aria-expanded', open.has(el));
     set(button, 'aria-disabled', input.disabled || input.readOnly);
@@ -1526,7 +1540,7 @@ define(PART, {
       if (e.newState !== 'open') return void open.delete(el);
       if (isOpen(e.target)) return;
       const first = door(el);
-      open.set(el, { on: false, at: first, zero: false });
+      open.set(el, { box: e.target, up: false, on: false, at: first, zero: false });
       stopAt(el, first);
       // the browser gives the focus to it as it opens
       first.setAttribute('autofocus', '');
@@ -1536,6 +1550,7 @@ define(PART, {
       const el = partOfBox(e.target), input = el && came.get(el);
       if (!el) return;
       for (const option of all(el, `${OPTION}[autofocus]`)) option.removeAttribute('autofocus');
+      if (e.newState === 'open' && open.has(el)) open.get(el).up = true;
       if (e.newState === 'closed') { came.delete(el); if (input && root.activeElement === named(el, 'opener')) input.focus({ preventScroll: true }); }
       // with its place the box can be lower than its times
       else { const box = e.target; requestAnimationFrame(() => { const at = root.activeElement; if (at && box.contains(at)) at.scrollIntoView({ block: 'nearest' }); }); }
@@ -1547,12 +1562,14 @@ define(PART, {
       if (option) take(el, option, root);
     },
     keydown(e) {
+      // the box is closed and the focus is back, and the key is still down: it sends no form, and opens nothing
+      if (!e.repeat) held = false; else if (held && e.key === 'Enter') return e.preventDefault();
       const el = partOf(e, PART), option = el && e.target.closest(OPTION);
       if (!el || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.shiftKey && !option) return;
       if (option && !e.altKey) {
         const press = e.key === 'Enter' || e.key === ' ' && !isTyping(el, e.timeStamp);
         // the key that opened the box is still down: it does not take a time too
-        if (press) { if (e.repeat) e.preventDefault(); return; }
+        if (press) { if (e.repeat) e.preventDefault(); else held = e.key === 'Enter'; return; }
         const to = goal(e, el, option, listOf(el));
         if (to) { e.preventDefault(); to.focus(); }
       } else if (e.target === named(el, 'input') && e.key in STEPS && e.altKey === (STEPS[e.key] === 'Alt') && named(el, 'opener') && can(e.target)) {
