@@ -178,7 +178,8 @@ test('the starter has a drawing for each standard part', () => {
   // a standard part that came later has its drawing here too, also when it is not on the board: a new look begins from this folder
   const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
   // or it waits for it, and the one list says so. ui/test_undrawn.py holds that the list only gets shorter
-  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual(WAITS.filter(n => !n.includes('.')).map(n => `${n}.html`));
+  // by the name of the part: as files, tag-field.html stands before tag.html
+  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f))).map(f => f.replace(/\.html$/, '')).sort()).toEqual(WAITS.filter(n => !n.includes('.')).sort());
 });
 // four tests, for all of it in one was near its time, and the standard parts in one were too: 1.7 of 2 minutes on GitHub
 const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));
