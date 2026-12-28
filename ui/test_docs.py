@@ -200,6 +200,48 @@ class Site(unittest.TestCase):
         for words in (first, second, give, line):
             self.assertIn(words, readme)
 
+    def test_the_sentence_for_an_ai_on_each_component(self):
+        """The approved sentence, with the name of the component added."""
+        give = "Give your AI this address and tell it what you want."
+        for part in build.Library(UI).parts:
+            line = f"Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use {part.word} from armory to build: [what you want]"
+            page = check.Page((self.out / part.page).read_text("utf-8"))
+            self.assertIn(line, [c.strip() for c in page.codes], part.name)
+            self.assertIn(give, page.read, part.name)
+            self.assertIn(line, (self.out / part.page).with_suffix(".md").read_text("utf-8"), part.name)
+
+    def test_the_files_for_an_agent_begin_with_what_to_do(self):
+        for name in ("llms.txt", "SKILL.md"):
+            text = (self.out / name).read_text("utf-8")
+            at = [text.index(f"**{n}. ") for n in range(1, 8)]
+            self.assertEqual(at, sorted(at), name)
+            self.assertLess(text.index("## Build a page: the steps"), 1000, name)
+            self.assertLess(at[-1], text.index("](parts/button.md)"), f"{name}: the steps come before the list")
+
+    def test_what_is_ready_is_what_take_brings(self):
+        """An agent with no Python has the same markup, fonts and scripts, and in one style sheet the rules and the layouts."""
+        import take
+        files = json.loads((self.out / "ready" / "files.json").read_text("utf-8"))
+        self.assertEqual(sorted(files["themes"]), build.to_take(build.Library(UI)))
+        self.assertEqual((self.out / "ready" / "LICENSE").read_bytes(), (UI.parent / "LICENSE").read_bytes())
+        names = ["tabs", "switch", "slider", "handpan"]
+        for look, of in files["themes"].items():
+            brought = take.look_of(look, names, build.Files(UI))
+            named = {*of["files"], *(f for n in names for f in files["components"][n]["look"]), *(f"markup/{m}.html" for n in names for m in files["components"][n]["markup"])}
+            self.assertEqual({n.removeprefix("look/") for n in brought}, named, look)
+            for name, body in brought.items():
+                if name != "look/look.css":
+                    self.assertEqual((self.out / "ready" / look / re.sub(r"(markup/.+)\.html", r"\1.txt", name[5:])).read_bytes(), body, name)
+
+    def test_a_copy_with_no_take_does_not_speak_of_what_is_ready(self):
+        ui = copy_of(self.top / "no-take" / "ui")
+        (ui / "take.py").unlink(missing_ok=True)
+        out = self.top / "not-ready"
+        build.write_site(ui, out)
+        self.assertEqual(check.faults(out, ui), [])
+        self.assertFalse((out / "ready").exists())
+        self.assertNotIn("ready/", (out / "llms.txt").read_text("utf-8"))
+
     def test_the_style_sheet_of_the_live_parts_has_no_layout_that_no_page_shows(self):
         """It had those of all parts of a desktop app, and each new one made each page heavier."""
         board = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
@@ -267,6 +309,7 @@ class Site(unittest.TestCase):
             ("the code of an example is another one", text("parts/tabs.html", "Three days are free.&lt;", "Two days are free.&lt;"), "is another one"),
             ("the example that runs is another one", text("try/tabs.views.html", "Three days are free", "Two days are free"), "byte for byte"),
             ("a bad example looks good", text("parts/tabs.html", 'class="example bad"', 'class="example"'), "is not marked as bad"),
+            ("a file that an agent copies is not there", lambda at: (at / "ready" / "minimal" / "markup" / "tabs.txt").unlink(), "ready/files.json names it"),
             ("a file of the library is another one", text("try/lib/core.js", "core 1", "core 2"), "is not the file of the library"),
             ("a code with no copy", text("parts/tabs.html", 'class="copy"', 'class="cop"'), "no button to copy"),
             ("a part with another state in the menu", text("which.html", '>Tabs</a><span class="sign done">Done', '>Tabs</a><span class="sign todo">Done'), "which.html: does not say that tabs is Done"),

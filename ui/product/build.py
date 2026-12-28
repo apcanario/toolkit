@@ -145,7 +145,6 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str, ver
     text = text.replace(f"https://raw.githubusercontent.com/{SOURCE}/", f"https://raw.githubusercontent.com/{repo}/")
     text = re.sub(rf"(?<!\[{SOURCE}\]\()https://github\.com/{SOURCE}(?!\">{SOURCE}<)(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
     text = text.replace("Version 0, in work.", f"Version {version}.")
-    text = text.replace("with Git and Python 3.11.", "with Git and Python 3.9 or newer.")            # what take.py needs
     text = re.sub(r"(<|&lt;)toolkit(>|&gt;)", rf"\1{name}\2", text)
     return re.sub(r"(?<![\w/-])((?:\.\./)?)toolkit(?=/ui/| -b|\n|$)", rf"\1{name}", text, flags=re.M)
 

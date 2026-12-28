@@ -7,6 +7,7 @@
 - Backlog: the busy button of `small-question`, `dialog` and `page-head` stands beside others that do not wait. `button-group` could stand in their foot.
 - Backlog, a find: `date-range` takes the focus back to its day when the app changes something in it while the focus is nowhere (`ui/lib/date-range.js`, the end of `sync`). `time-field` does it only when the time with the focus went. Not changed here.
 - Backlog, a find: `docs/plans/ds-2/build.py` stops with an error since parts came that not each look draws: it asks for the markup of each part in esc. It is so on `main` too, and no test runs it.
+- Backlog, a find: with the sphere-swap in view the change to `ram` took 210 ms one time on GitHub (run 52317267347, a runner 1.29 times slower; the limit is 200). The run before had 149 ms with the same page. In that run all three measures were higher, also after the correction for a slow runner, so the correction does not take all of it out. AR-18.30 has the same find with `eightbit`.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
@@ -17,6 +18,17 @@
 - Backlog: `used-space` in a cell of a `work-table`. It was tried in a plain table.
 - Backlog, a find: the protocol of Chromium gives the words of a value (`aria-valuetext`) empty for each role, so no test here proves that they are heard. A person with a screen reader must.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**An AI builds from the address (2026-12-28, step AM-2):** the sentence on each component, the steps first in `llms.txt` and `SKILL.md`, and `ready/` for an agent with no Python. How it was proved: `docs/plans/am-2/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/am-2/phone.jpg` and `desktop.jpg`, and the merge. He approved the words on 28 December, and all are in. It is live after the next release.
+- **After the release, one time more:** a fresh agent with the public address. The proof was with the built site on this machine.
+- **A new theme or component comes into the steps and into `ready/` by itself.** The heights in step 5 are measured by eye in all 15 themes, and `ui/tests/lib-docs.spec.ts` presses the page of the steps in the themes to take.
+- Backlog: `ready/<theme>/look.css` has all components, 340 kB for `minimal` before gzip; `take.py` gives 22 kB for four. One sheet for each component needs a proof that the order of the rules does not count.
+- Backlog: no agent took the way with `take.py`, though all but one could: the copy lines use the address that they were given. So none has a lock, and an update means to copy again.
+- Backlog: the themes to take draw ten ticks on a slider, whatever `data-ticks` says; the contract asks for a mark for each step.
+- Backlog, older than this step: many components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take.
+- Backlog, a find: the test "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then on a loaded machine: 6 of 10 times on `main` (184bfdcf) and 4 of 10 on this branch, side by side in a cloud container. The panel is not in view after 5 s. The cause was not looked for.
+- Not seen: an agent of another maker, a chat that can write no files, a real phone.
 
 **Several notes, and grey forms (2026-12-28, step AR-18.29):** the parts `several-notes` and `grey-forms`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.29. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-29.jpg` and `desktop-29.jpg`, and the merge.
@@ -55,7 +67,7 @@
 
 **Huge table, and list to select (2026-12-28, step AR-18.24):** the parts `huge-table` and `list-to-select`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.24. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-24.jpg` and `desktop-24.jpg`, and the merge.
-- **A text of his:** `ui/product/BACKLOG.md` says in public that a table for thousands of rows is not planned. It is there now; the text was not changed. The new words for it stand in `docs/plans/ar-18/README.md`, "For Pedro".
+- **A text of his:** `ui/product/BACKLOG.md` said in public that a table for thousands of rows is not planned. That line is out since AM-2, with his yes.
 - Backlog: a huge table with `cells-to-edit`, whose keys go through the rows that are in the page. It was not tried.
 - Backlog: a screen reader that goes through the cells with its own keys comes to the end of the drawn rows. A person must try it; a switch to pages could be the way out.
 - Backlog: rows of different heights in a huge table, so that long words and `open-rows` work there.
@@ -66,7 +78,6 @@
 - **Waits for Pedro:** the pictures `docs/plans/am-1/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
 - **The home says "Many of them come in 15 themes":** 45 of the 111 components are drawn in rcl alone (`ui/lib/undrawn.json`). Pedro approved these words and the new short sentences on 28 December. `ui/test_docs.py` holds each letter.
 - **A new guide says "component" and "theme"** (`ui/guide.md`). One that says "part" and "look" is no fault: the page changes the words, and a contract stays as it is.
-- **The next row, AM-2:** the page Build with AI in full, and the proof that an AI builds from the address. Today the page has the line, the copy key and four files.
 - Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
 - Backlog: `ui/take.py` and the front check still answer with "part" and "look".
 - Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit (88 of 90 on GitHub; a machine with an older Chromium says 82): with many more components the menu could load by itself.
@@ -122,7 +133,6 @@
 - **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
 - **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
 - **When the last look draws a part,** its state goes from `progress` to `done`; `ui/test_states.py` asks for it, and is red the other way round too.
-- **A question for Pedro:** a table of thousands of rows is "should" in AR-17, and `ui/product/BACKLOG.md` says in public that it is not planned. So it is not in the list of planned parts. Does it come?
 - **A slice that gives a planned part another name** than the line under `coming` takes that line out by hand, or both stand in the list. `date` and `month` are names of the plan and can become others.
 - **Backlog: a test of the board that hangs now and then, cause not known.** (Looked into in TK-31, above: not made to hang, the cause still open.) `ui/tests/swap-layout.spec.ts:145` (axe, with the toast and the sheet open) ran out of its 90 s two times on GitHub: `eightbit` in run 52208672361, job 161447107530, where `drawn()` at line 160 waited for two frames that did not come; `rcl` in run 52211519713, job 161456530659, where the press on "Open sheet" at line 157 waited until the button "stands still", for which Playwright needs frames too. It takes 9 to 13 s else, so the limit is not the cause.
   - **Not the branch AM-3, on which both came:** the page that the test opens (`ui/gallery/out/switchboard.html`) was byte for byte that of `main`, the test was the same, and `main` at e1ba331b was green with the bytes of the second one.
@@ -262,7 +272,7 @@
 
 **Nothing here, and a table for work (2026-12-27, step AR-18.9):** the parts `nothing-here` and `work-table`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.9. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone-9.jpg` (the others stand beside it), and the merge.
-- **More than 500 rows:** `pagination` under it, and the server sorts. `ui/product/BACKLOG.md` still says "not planned" for thousands of rows; that text was not changed.
+- **More than 500 rows:** `pagination` under it, and the server sorts.
 - **The next version of the plan:** line 10 of `docs/plans/ar-17/plan.md` still says that `table` grows, in all looks. It was not changed.
 - Open: a sort of 500 rows is mostly the browser that lays out 10,000 cells. Rows of one height and a fixed layout save about a tenth and cost long names.
 - Open: before the script runs the menu of a row does not open.
