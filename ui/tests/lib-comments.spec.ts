@@ -105,6 +105,9 @@ test('a field for an answer closes, and the change beside it stays open', async 
 test('one with new words in a field under it does not go: the focus is on that field', async ({ page }) => {
   await open(page, HTML, { app: APP }); await of(page, 'c2').getByRole('button', { name: 'Answer' }).click(); await page.keyboard.type('Long'); await told(page); await of(page, 'c2').getByRole('button', { name: 'Take away' }).click(); expect(await told(page)).toEqual([]); expect(await at(page)).toBe('field c2'); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete'); await of(page, 'c2').getByRole('button', { name: 'Take away' }).click(); await expect(of(page, 'c2')).toHaveCount(0);
 });
+test('what goes takes an empty field with it before it is on its way, so nobody types into it; and one that was drawn again meanwhile says that it did not go', async ({ page }) => {
+  await open(page, HTML, { app: APP }); await wait(page); await of(page, 'c2').getByRole('button', { name: 'Answer' }).click(); await of(page, 'c2').getByRole('button', { name: 'Take away' }).click(); await expect(of(page, 'c2').locator('form')).toHaveCount(0); await again(page); await run(page, 'bad()'); await expect(of(page, 'c2').locator('[data-el="failed"]')).toBeVisible(); expect(await at(page)).toBe('comment c2');
+});
 test('Escape with new words in the first field does not close a dialog round it; with none it does', async ({ page }) => {
   await open(page, `<dialog id="box">${HTML}</dialog>`, { app: APP }); await page.evaluate(() => (window as any).one('#box').showModal()); await main(page).fill('Long text'); await page.keyboard.press('Escape'); await expect(page.locator('#box')).toBeVisible(); await expect(main(page)).toHaveValue('Long text'); await main(page).fill(''); await page.keyboard.press('Escape'); await expect(page.locator('#box')).toBeHidden();
 });

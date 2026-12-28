@@ -90,6 +90,7 @@ test('nearer and still smaller than its place: the arrows bring the next one', a
 });
 test('with data-controlled what is on its way and what did not come are said too; and Shift and R turn to the left with Caps Lock', async ({ page }) => {
   await open(page, HTML.replace('id="part"', 'id="part" data-controlled').replace(/(data-el="enlarge" href=")[^"]+/, '$1http://desk.test/none.png')); await page.evaluate(() => { const w = window as any; w.lib['large-picture'].show(w.one('#part'), w.one('[data-el="enlarge"]')); }); await expect(page.locator('[data-el="failed"]')).toBeVisible(); await expect(page.locator('[data-el="start"]')).toBeHidden();
+  expect(await page.evaluate(async () => { const w = window as any, start = w.one('[data-el="start"]'), seen: boolean[] = []; new MutationObserver(() => seen.push(start.hidden)).observe(start, { attributes: true }); w.lib['large-picture'].show(w.one('#part'), w.root.querySelectorAll('[data-el="enlarge"]')[1]); await new Promise(done => setTimeout(done, 600)); return seen; }), 'a quick file is not told as one that is on its way').toEqual([]);
   await page.evaluate(() => (window as any).root.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', shiftKey: true, bubbles: true, cancelable: true }))); expect(await heard(page)).toBe('Turned by 270 degrees');
 });
 test('axe finds nothing: closed, open, near and failed', async ({ page }) => {

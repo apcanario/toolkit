@@ -17,7 +17,13 @@ const fill = (text, words) => (text ?? '').replace(/\{(\w+)\}/g, (all, name) => 
 /** The small one of now. An app that drew the list again has another one with its id, or with its file. */
 function itemOf(el) { const v = viewOf(el), was = v.item; if (was && !was.isConnected) v.item = itemsOf(el).find(one => was.id ? one.id === was.id : one.href === was.href) ?? was; return v.item; }
 /** What is said of the file. With data-controlled too: the app opens and closes, and the file is the library's. */
-function speak(el) { if (!isControlled(el)) return say(el, SHORT); const said = named(el, 'said'); if (said) for (const [name, is] of [['start', 'work'], ['failed', 'failed']]) hideIt(named(said, name), el.dataset.is !== is); }
+function speak(el) {
+  if (!isControlled(el)) return say(el, SHORT);
+  const said = named(el, 'said'), show = () => { for (const [name, is] of [['start', 'work'], ['failed', 'failed']]) hideIt(named(said, name), el.dataset.is !== is); };
+  clearTimeout(waits.get(el));
+  if (said && el.dataset.is === 'work') waits.set(el, setTimeout(show, SHORT)); else if (said) show();
+}
+const waits = new WeakMap(); // a part with data-controlled -> the time until it is said
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
 /** A screen reader hears it; the eye has the picture. */
 const tell = (el, which, words) => { const told = named(el, 'told'); if (told) told.textContent = fill(told.dataset[which], words); };

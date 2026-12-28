@@ -151,8 +151,9 @@ function remove(el, comment, root) {
   if (open) return fieldOf(open).focus();
   const detail = { does: 'remove', value: comment.dataset.value };
   if (!send(el, detail)) return; // while it is on its way its buttons are off
+  for (const form of all(comment, FORM)) closeForm(form, false); // nobody types into a field that goes
   if (detail.until) works(comment, 'work');
-  after(detail.until, good => { const focus = holds(comment) || isLost(el), now = nowOf(el, comment, detail.value); works(comment, good ? '' : 'failed'); if (good && now) gone(el, now, root, focus); });
+  after(detail.until, good => { const focus = holds(comment) || isLost(el), now = nowOf(el, comment, detail.value); works(comment, good ? '' : 'failed'); if (good && now) gone(el, now, root, focus); else if (now && now !== comment) { set(now, 'data-is', 'failed'); if (focus) now.focus(); } });
 }
 
 // Escape closes a field for an answer or a change that has nothing new in it. With new words in a field nothing happens, also not to a dialog round it: no word is lost by one key

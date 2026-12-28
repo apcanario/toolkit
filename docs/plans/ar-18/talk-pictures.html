@@ -1682,8 +1682,9 @@ function remove(el, comment, root) {
   if (open) return fieldOf(open).focus();
   const detail = { does: 'remove', value: comment.dataset.value };
   if (!send(el, detail)) return; // while it is on its way its buttons are off
+  for (const form of all(comment, FORM)) closeForm(form, false); // nobody types into a field that goes
   if (detail.until) works(comment, 'work');
-  after(detail.until, good => { const focus = holds(comment) || isLost(el), now = nowOf(el, comment, detail.value); works(comment, good ? '' : 'failed'); if (good && now) gone(el, now, root, focus); });
+  after(detail.until, good => { const focus = holds(comment) || isLost(el), now = nowOf(el, comment, detail.value); works(comment, good ? '' : 'failed'); if (good && now) gone(el, now, root, focus); else if (now && now !== comment) { set(now, 'data-is', 'failed'); if (focus) now.focus(); } });
 }
 
 // Escape closes a field for an answer or a change that has nothing new in it. With new words in a field nothing happens, also not to a dialog round it: no word is lost by one key
@@ -1747,7 +1748,13 @@ const fill = (text, words) => (text ?? '').replace(/\{(\w+)\}/g, (all, name) => 
 /** The small one of now. An app that drew the list again has another one with its id, or with its file. */
 function itemOf(el) { const v = viewOf(el), was = v.item; if (was && !was.isConnected) v.item = itemsOf(el).find(one => was.id ? one.id === was.id : one.href === was.href) ?? was; return v.item; }
 /** What is said of the file. With data-controlled too: the app opens and closes, and the file is the library's. */
-function speak(el) { if (!isControlled(el)) return say(el, SHORT); const said = named(el, 'said'); if (said) for (const [name, is] of [['start', 'work'], ['failed', 'failed']]) hideIt(named(said, name), el.dataset.is !== is); }
+function speak(el) {
+  if (!isControlled(el)) return say(el, SHORT);
+  const said = named(el, 'said'), show = () => { for (const [name, is] of [['start', 'work'], ['failed', 'failed']]) hideIt(named(said, name), el.dataset.is !== is); };
+  clearTimeout(waits.get(el));
+  if (said && el.dataset.is === 'work') waits.set(el, setTimeout(show, SHORT)); else if (said) show();
+}
+const waits = new WeakMap(); // a part with data-controlled -> the time until it is said
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
 /** A screen reader hears it; the eye has the picture. */
 const tell = (el, which, words) => { const told = named(el, 'told'); if (told) told.textContent = fill(told.dataset[which], words); };
