@@ -1,5 +1,16 @@
 # Next
 
+**Number, and switch in a form (2026-12-28, step AR-18.15):** the parts `number-field` and `switch-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.15. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-15.jpg` and `desktop-15.jpg`, and the merge.
+- **The rules (a) to (g) of AR-18** and a line for AR-18.15 are named by the row, and stand in no file of this repo. The two lines "Number with minus and plus" and "Switch" of `docs/plans/ar-17/README.md` and the rules in `plan.md` there were followed.
+- Backlog: a unit in the line of `number-field` (€, kg). `field-extras` has one for a typed number; the two do not stand in each other yet.
+- Backlog: a press on plus says nothing to a screen reader on a phone, for the focus is not in the number.
+- Backlog: `field-extras` in rcl, a find: when the input stands first in its line, as the weight does, the mark of the focus cuts through the first letter. The front check looks at the first field alone, which has its unit before it. `number-field` has its own answer in `desk.css`.
+- Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
+- Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
+- Backlog: `choice` sends nothing with a form. `radio` does.
+- Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-14.jpg` and `desktop-14.jpg` (the others stand beside them), and the merge.
 - **Rows to tick (AR-18.10) and a right click:** the menu is of the one row under the mouse, also when others have a tick. A menu for all of them needs a word in the contract, and an app that asks for it.

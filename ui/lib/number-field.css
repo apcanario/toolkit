@@ -1,0 +1,7 @@
+/* The layout of a number field, one for all looks: the input takes the room that the two buttons leave. :where() has no weight, so one class of a look wins. */
+:where([data-part="number-field"]) { display: flex; align-items: stretch; min-width: 0; }
+:where([data-part="number-field"]) :where([data-el="input"]) { flex: 1; min-width: 0; width: 100%; }
+:where([data-part="number-field"]) :where([data-el="less"], [data-el="more"]) { flex: none; touch-action: manipulation; }
+/* the small arrows of the browser would stand beside the two buttons */
+[data-part="number-field"] [data-el="input"] { -webkit-appearance: textfield; appearance: textfield; }
+[data-part="number-field"] [data-el="input"]::-webkit-inner-spin-button, [data-part="number-field"] [data-el="input"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

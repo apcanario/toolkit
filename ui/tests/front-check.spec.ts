@@ -325,6 +325,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a unit that is too weak', ['field-extras'], [['desk.css', null, '.d-unit.d-unit { color: #aaa; }']], ['contrast / field-extras / as it opens']],
   ['an eye that looks the same when it is on', ['field-extras'], [['desk.css', null, '.d-eye.d-eye[aria-pressed="true"] { background: none; } .d-eye.d-eye.d-eye::after { display: none; }']], ['state / field-extras / shown']],
   ['a unit that lies on the value', ['field-extras'], [['desk.css', null, '.d-unit.d-unit { width: 0; margin-inline-end: -30px; overflow: visible; }']], ['fit / field-extras / at 320, 360, 390, 1000, 1920 px', 'fit / field-extras / dense']],
+  ['a number and a switch in a form', ['number-field', 'switch-field'], [], []],
+  ['a button that looks the same at its end', ['number-field'], [['desk.css', null, '.d-pm.d-pm.d-pm::before, .d-pm.d-pm.d-pm::after { opacity: 1; }']], ['state / number-field / at an end']],
+  ['a minus and a plus that are too small', ['number-field'], [['desk.css', null, '.d-pm.d-pm { width: 20px; }']], ['hit size / number-field', 'hit size / number-field / dense']],
+  ['a switch that looks the same when it is on', ['switch-field'], [['desk.css', null, '.d-roll.d-roll:checked::before { translate: none; rotate: none; background-position: 100% 0; }']], ['state / switch-field / on']],
+  ['a switch whose wrong state is not seen', ['switch-field'], [['desk.css', '.d-roll[aria-invalid="true"] {', '.d-roll[aria-none] {']], ['state / switch-field / not valid']],
   ['a way and a wait, for a finger and dense', ['progress', 'waiting'], [], []],
   ['a bad end that looks like the work', ['progress'], [['desk.css', null, '.d-way[data-is] > .d-fill::-webkit-progress-value { background: var(--fg); }']], ['state / progress / failed']],
   ['no known end looks like a full bar', ['progress'], [['desk.css', null, '.d-way > .d-fill:indeterminate { background: linear-gradient(90deg, var(--fg) 25%, transparent 0) !important; } .d-way[data-is] > .d-fill { --head: var(--fg); background: none; }']], ['state / progress / no known end']],
@@ -439,14 +444,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 68 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 70 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 68]);
+  expect([said.faults, said.parts.length]).toEqual([[], 70]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
