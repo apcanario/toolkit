@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-28 — AR-21.3: the twelve that open over the page (no version)
+AR-21.3 · 2026-12-28 · 18:20 to @END@
+- **Twelve more with one markup:** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. With the eight of AR-21.2 that is 20 in rcl, esc, portfolio and grv. The twelve files of markup and 48 lines of CSS went out of rcl.
+- **A default field** is in the base, as the button is, for the dialog and the help button have one in them. The tile of the field stays drawn by hand until AR-21.4.
+- **Three kinds of button more or less loud:** `main`, `danger` (the thick line) and `quiet`, as an attribute and not a class.
+- **rcl is the same,** pixel by pixel (`docs/plans/ar-21/same.mjs`, now with a window as narrow as a phone too), but for these, each on purpose:
+  - with forced colours the point of a busy button, the line round a tooltip and the point of a tool that is on are seen; they went away there;
+  - "More" of a toolbar stays full under the mouse while its menu is open; it lost its sign there;
+  - the thin cross of a note differs by at most 10 of 255 at its edge.
+- **A find in the old board:** it stamped the side panel before the page, so the panel stood on the left and the rows were as narrow as their words. An app never had it. It is right now.
+- **esc:** what lies over the page is the glass of the sheet of its app. Before that its notes shared 81 % of their styles with grv, and the limit is 80.
+- **portfolio:** two facts of a record stand beside each other on a phone of 390 px.
+- **A busy loud button** has its point in the ink of its words. In a theme whose mark is the colour of that button the point was not seen.
+- **The front check:** @FC@ No limit changed. The faults that a test plants in the twelve stand in `theme.css` now, with the same results.
+
 ## 2026-12-28 — AR-21.2: the base, and the first eight components (no version)
 AR-21.2 · 2026-12-28 · 16:20 to 18:20 UTC · 2 h 0 min (in it about 60 min of wait for checks)
 - **One markup, four themes:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words` have a default drawing in `ui/lib/draw/`, made of names. rcl, esc, portfolio and grv each have a `theme.css`, and the markup is that of the library in each. Until now rcl alone drew them.

@@ -6,15 +6,16 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
-- **`rcl`: the markup of eight components has no classes any more:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`. After an update copy them into your page again; `take.py` names the files. They look as before. Four more things for these eight:
+- **`rcl`: the markup of 20 components has no classes any more:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person`, `cut-words`, `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. After an update copy them into your page again; `take.py` names the files. They look as before. Five more things for these 20:
   - They stand in no `<div data-cell>`. One inside the box of another component, as a person in a cell of a table, needs `data-place` on itself or on a box round it.
   - A colour is changed with a name that begins with `--a-`: `:root, [data-mode], [data-size] { --a-accent: teal }`. `[data-cell] { --red: teal }` does not reach them.
-  - `record-facts` and `nothing-here` bring the drawing of a button, for each `data-part="button"` outside a `data-cell`. A rule of your own for such a button wins with names, `.mine { --a-control: gold; --a-corner-control: 8px }`, and not with `background`.
+  - A button says what it is: `data-kind="main"` for the one that goes on, `data-kind="danger"` for the one that costs something, `data-kind="quiet"` for less than the rest. Before, that was a class.
+  - Those with a button in them bring the drawing of a button, for each `data-part="button"` outside a `data-cell`. `help-button` and `dialog` bring the one of a field too. A rule of your own for such a button wins with names, `.mine { --a-control: gold; --a-corner-control: 8px }`, and not with `background`.
   - A class of the theme, as `.d-tag`, is not there any more, if your CSS used one.
 
 ### Added
 
-- **One markup for each theme.** The eight components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
+- **One markup for each theme.** The 20 components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
 - **`error-page`,** what a person sees when a page does not open: not found, no right to see it, or a fault. It says what happened and the way on, and a button tries again without a new load. `rcl` draws it; the other looks do not yet.
 - **`used-space`,** how much of a place is full: "8 of 10 GB". It says when it is nearly full, full or over the limit, to the eye and to a screen reader. A small one goes into a table. `rcl` draws it; the other looks do not yet.
 - **`pick-in-levels`,** one thing that stands under others, such as a street in a town in a country. On a desktop the levels stand side by side; on a phone there is one at a time, with a way back. A level can come from your server when it is opened. `rcl` draws it; the other looks do not yet.

@@ -1,8 +1,12 @@
 # Next
 
+**The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-3.jpg` and `desktop-3.jpg`, and the merge.
+- Next: AR-21.4, the 13 of a form, and with them the tile of `field`.
+- The public pages named under AR-21.2 now speak of 20 components, not of eight.
+
 **The base, the first eight (2026-12-28, step AR-21.2):** one markup and a default drawing for `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person` and `cut-words`, in rcl, esc, portfolio and grv. How it works, and how a slice writes for it: `ui/lib/README.md`, "The base". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-2.jpg` and `desktop-2.jpg`, and the merge.
-- Next: AR-21.3, the 12 that open over the page.
 - **Before the next release,** the public pages must say what is new for the eight: `first-component.md` and `steps.md` say that each piece begins with `<div data-cell>`, that the theme draws only what is in one, and that `[data-cell] { --paper: ... }` changes a colour; `themes.md` and the README say that the markup must be copied again. True for the other components. Planned with AR-21.8.
 - The portfolio takes the board again: `board_base.py` and `board_places.css` are new, and a look can have a `theme.css`.
 - No `--old` in `take.py`, as the plan had it: the tag `ui-v0.4.0` gives the old form.
