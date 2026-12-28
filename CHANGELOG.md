@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.15: number, and switch in a form (no version)
-AR-18.15 · 2026-12-28 · 02:02 to TIME
+AR-18.15 · 2026-12-28 · 02:02 to 04:24 UTC · 1 h 6 min, and 1 h 16 min parked
 - **`number-field`:** a number that a person types, or changes with a minus and a plus. The arrows go one press, Page Up and Page Down ten. A button that has nowhere to go is off. One press can go further than the smallest step (`data-by`).
 - **`switch-field`:** a setting in a form that is on or off, and is saved with the rest. `switch` stays the one that acts at once.
 - **The values of both go with the form as those of the browser's own fields do,** for they are such fields: a native number input, and a native checkbox with the role switch. A reset, a fieldset that is off and `required` work with no code of ours.
