@@ -582,7 +582,8 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="comments"] [data-el="by"]):where(:not([class])) { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 :root:root :where([data-part="comments"] [data-el="name"]):where(:not([class])) { font-weight: var(--a-weight-control); }
 :root:root :where([data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
-:root:root :where([data-part="comments"] [data-new] [data-el="when"]):where(:not([class]))::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--a-mark); }
+:root:root :where([data-part="comments"] [data-el="when"]):where(:not([class])) { gap: 0 8px; }
+:root:root :where([data-part="comments"] [data-new] [data-el="when"]):where(:not([class]))::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
 :root:root :where([data-part="comments"] [data-el="only"]):where(:not([class])) { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
 :root:root :where([data-part="comments"] [data-el="only"]):where(:not([class]))::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
 :root:root :where([data-part="comments"] [data-el="words"]):where(:not([class])) { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }

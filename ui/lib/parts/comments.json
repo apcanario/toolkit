@@ -25,7 +25,7 @@
     "field": "a native textarea. maxlength on it works as always",
     "foot": "round the buttons of a form",
     "send": "a native submit button. In form: data-answer and data-change, its words for each of the two",
-    "cancel": "in form: a native button that closes the field and throws its words away",
+    "cancel": "optional: in form, a native button that closes the field and throws its words away",
     "said": "a p with role=\"status\" and two spans with hidden: start, it is on its way, and failed. In each write, and in each comment that has remove",
     "start": "see said",
     "failed": "see said",

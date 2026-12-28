@@ -34,7 +34,7 @@
 :where([data-part="comments"] [data-el="answers"]) { position: relative; margin-inline-start: var(--comments-in); }
 :where([data-part="comments"] [data-el="head"]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 :where([data-part="comments"] [data-el="by"]) { margin: 0; min-width: 0; }
-:where([data-part="comments"] time) { white-space: nowrap; }
+:where([data-part="comments"] [data-el="when"]) { display: inline-flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="comments"] [data-el="comment"] > :not([data-el="head"])) { margin-inline-start: var(--comments-in); }
 :where([data-part="comments"] [data-el="words"]) { margin-block: 0; white-space: pre-line; overflow-wrap: anywhere; }
 :where([data-part="comments"] [data-el="acts"]) { display: flex; flex-wrap: wrap; }
@@ -179,7 +179,8 @@
 [data-place][data-place] :where([data-part="comments"] [data-el="by"]) { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 [data-place][data-place] :where([data-part="comments"] [data-el="name"]) { font-weight: var(--a-weight-control); }
 [data-place][data-place] :where([data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
-[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--a-mark); }
+[data-place][data-place] :where([data-part="comments"] [data-el="when"]) { gap: 0 8px; }
+[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"]) { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"])::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
 [data-place][data-place] :where([data-part="comments"] [data-el="words"]) { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }
@@ -501,7 +502,8 @@
 [data-place][data-place] :where([data-part="comments"] [data-el="by"]) { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 [data-place][data-place] :where([data-part="comments"] [data-el="name"]) { font-weight: var(--a-weight-control); }
 [data-place][data-place] :where([data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
-[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--a-mark); }
+[data-place][data-place] :where([data-part="comments"] [data-el="when"]) { gap: 0 8px; }
+[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"]) { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"])::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
 [data-place][data-place] :where([data-part="comments"] [data-el="words"]) { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }
@@ -735,7 +737,8 @@
 [data-place][data-place] :where([data-part="comments"] [data-el="by"]) { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 [data-place][data-place] :where([data-part="comments"] [data-el="name"]) { font-weight: var(--a-weight-control); }
 [data-place][data-place] :where([data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
-[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--a-mark); }
+[data-place][data-place] :where([data-part="comments"] [data-el="when"]) { gap: 0 8px; }
+[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"]) { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"])::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
 [data-place][data-place] :where([data-part="comments"] [data-el="words"]) { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }
@@ -990,7 +993,8 @@
 [data-place][data-place] :where([data-part="comments"] [data-el="by"]) { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 [data-place][data-place] :where([data-part="comments"] [data-el="name"]) { font-weight: var(--a-weight-control); }
 [data-place][data-place] :where([data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
-[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--a-mark); }
+[data-place][data-place] :where([data-part="comments"] [data-el="when"]) { gap: 0 8px; }
+[data-place][data-place] :where([data-part="comments"] [data-new] [data-el="when"])::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"]) { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
 [data-place][data-place] :where([data-part="comments"] [data-el="only"])::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
 [data-place][data-place] :where([data-part="comments"] [data-el="words"]) { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }
@@ -1124,20 +1128,20 @@ h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-he
 <p data-el="none" hidden>Nobody has said anything yet</p>
 <ol data-el="list" role="list">
 <li data-el="entry"><article data-el="comment" data-value="c1">
-<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">MB</span></span><span data-el="text"><span data-el="name">Mill Bakery</span><span data-el="more">Customer</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T10:12">24 December, 10:12</time><span data-el="edited" hidden>, changed</span></span></div>
+<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">MB</span></span><span data-el="text"><span data-el="name">Mill Bakery</span><span data-el="more">Customer</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T10:12">24 December, 10:12</time><span data-el="edited" hidden>changed</span></span></div>
 <p data-el="words">Can the rye come before six? The oven is full from seven on.</p>
 <div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button></div>
 </article>
 <ol data-el="answers" role="list" aria-label="Answers">
 <li data-el="entry"><article data-el="comment" data-value="c2">
-<div data-el="head"><h3 data-el="by" aria-level="4"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">P</span></span><span data-el="text"><span data-el="name">Pedro</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T10:40">24 December, 10:40</time><span data-el="edited">, changed</span></span></div>
+<div data-el="head"><h3 data-el="by" aria-level="4"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">P</span></span><span data-el="text"><span data-el="name">Pedro</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T10:40">24 December, 10:40</time><span data-el="edited">changed</span></span></div>
 <p data-el="words">Yes. It leaves here at five.</p>
 <div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button><button type="button" data-part="button" data-el="change">Change</button><button type="button" data-part="button" data-el="remove">Take away</button></div>
 <p data-el="said" role="status"><span data-el="start" hidden>It goes away</span><span data-el="failed" hidden>It is still here: that did not work</span></p>
 </article></li>
 </ol></li>
 <li data-el="entry"><article data-el="comment" data-value="c3">
-<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">NS</span></span><span data-el="text"><span data-el="name">Night Shift</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T21:05">24 December, 21:05</time><span data-el="edited" hidden>, changed</span></span></div>
+<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">NS</span></span><span data-el="text"><span data-el="name">Night Shift</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T21:05">24 December, 21:05</time><span data-el="edited" hidden>changed</span></span></div>
 <p data-el="only">Only the shop sees this</p>
 <p data-el="words">The back door is the one that opens at that hour.</p>
 <div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button></div>
@@ -1148,7 +1152,7 @@ h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-he
 <div data-el="foot"><button data-part="button" data-kind="main" data-el="send">Send</button></div>
 <p data-el="said" role="status"><span data-el="start" hidden>On its way</span><span data-el="failed" hidden>It did not go out. Your words are still here</span></p></form>
 <template data-el="new"><li data-el="entry"><article data-el="comment">
-<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">P</span></span><span data-el="text"><span data-el="name">Pedro</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time>Just now</time><span data-el="edited" hidden>, changed</span></span></div>
+<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">P</span></span><span data-el="text"><span data-el="name">Pedro</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time>Just now</time><span data-el="edited" hidden>changed</span></span></div>
 <p data-el="words"></p>
 <div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button><button type="button" data-part="button" data-el="change">Change</button><button type="button" data-part="button" data-el="remove">Take away</button></div>
 <p data-el="said" role="status"><span data-el="start" hidden>It goes away</span><span data-el="failed" hidden>It is still here: that did not work</span></p>

@@ -10,8 +10,9 @@
 [data-part="comments"] [data-el="head"] { gap: 0 calc(16 * var(--a-unit)); }
 [data-part="comments"] [data-el="by"] { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; } [data-part="comments"] [data-el="name"] { font-weight: var(--a-weight-control); }
 [data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-part="comments"] [data-el="when"] { gap: 0 8px; }
 /* the one that was written here just now has the point */
-[data-part="comments"] [data-new] [data-el="when"]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--a-mark); }
+[data-part="comments"] [data-new] [data-el="when"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
 [data-part="comments"] [data-el="only"] { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
 [data-part="comments"] [data-el="only"]::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
 [data-part="comments"] [data-el="words"] { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }

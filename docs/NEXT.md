@@ -1,5 +1,14 @@
 # Next
 
+**Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-35.jpg`, `desktop-35.jpg` and `themes-35.jpg`, and the merge.
+- Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.
+- Backlog: a file or a picture in a comment, with `upload` and `large-picture`.
+- Backlog: a turned picture that is saved turned.
+- Backlog: when `field` comes into the base (AR-21.4), the field of `comments` can take its drawing from there, and `minus` and `plus` of `number-field` the two signs.
+- Backlog, a find: `* { margin: 0 }` of a page takes away what a layout file of the library says in `:where()`. A step in or a least width that a component needs must stand in `draw/` too.
+- Not seen: a real Safari and Firefox, a real phone with two fingers, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Table in levels, and filter rules (2026-12-28, step AR-18.34):** the components `table-in-levels` and `filter-rules`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.34. The row "Search" is out of the menu of the armory site. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-34.jpg`, `desktop-34.jpg` and `themes-34.jpg`, and the merge.
 - Backlog: a sort in `table-in-levels` that sorts in each branch, and ticks where a parent is partly ticked.

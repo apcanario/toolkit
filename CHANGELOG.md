@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 — AR-18.35: comments, and a large picture (no version)
+AR-18.35 · 2026-12-28 · 22:30 to 00:00 UTC · 0 min
+- **`comments`:** what people said about a thing, with the answers under it, and a field. A person can answer, change their own words, or take them away. What was typed stays in the field until the app has it, so a write that fails loses no word. The focus is on what is new, and never lost when one goes.
+- **`large-picture`:** a small picture opens over the whole page. One comes nearer (+ and -), moves over it (the arrows), turns it (R) and goes to the next one. By mouse and by finger too. A small map with a red frame says which piece one sees. When the large file does not come, the small one stands there and words say so.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: a field is a line at its foot. The 11 others and the starter say "not drawn yet".
+- **Five new signs for a theme:** `--a-sign-plus`, `-minus`, `-next`, `-turn` and `-lock`.
+- **The full button under a hand** in esc and grv has a line now and no tint: in grv its words were too weak, and in esc nobody saw the hand.
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/talk-pictures.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.34: table in levels, and filter rules (no version)
 AR-18.34 · 2026-12-28 · 21:12 to 22:10 UTC · 58 min
 - **`table-in-levels`:** rows that hold other rows, with the same columns for all, so a sum opens to what it is made of. All of it goes by key: the arrows go from row to row, open and close, and go into the cells and back. Rows can come when a row is opened: it says that they are on their way, or that they did not come, and then a press asks again.

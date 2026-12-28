@@ -1612,3 +1612,40 @@ cd ui && npx playwright test front-check -g "desk"
 node docs/plans/ar-18/faults-34.mjs                             # 47 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
+
+# AR-18.35: comments, and a large picture
+
+To press: `talk-pictures.html`, one file (`build-35.py`). One order of a bakery, its pictures and what was said about it, with a switch for the four themes that the base draws. The address picks: `talk-pictures.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&talk=none&write=fault&file=fault` (what each does: the head of `build-35.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the page, a picture whole, nearer and turned, an answer, a write and a file that did not come, and from right to left, light and dark. `pictures-35.mjs` stops when the words or the size that a picture is about are not there, and when a letter is under 14 px | `phone-35.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-35.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-35.jpg` |
+
+## What decided it
+
+The lines "Comment and answers" and "Large picture" of `docs/plans/ar-17/README.md`, with the pages that they name. No page was read again for this step. The keys are marked "(from memory)" there: Enter, Escape, the arrows and the focus are those of the pattern dialog that `sheet` follows. The keys for the size and the turn are of no pattern: +, -, 0 and R are what viewers of pictures have.
+
+## Decided
+
+- **The words stay in the field until the app has them.** Lost: the comment that stands there at once and is taken back later, for then a fault is far from the words.
+- **One level of answers.** An answer to an answer goes to the end of the thread. Lost: a step in for each, which has no room on a phone.
+- **After it went out the focus is on the new comment,** so one hears that it is there. A person who went on meanwhile stays where they are.
+- **One that has answers leaves a line,** "These words were taken away", or the answers would hang on nothing.
+- **Escape takes no word away.** It closes a field with nothing new in it; Cancel throws words away.
+- **The buttons under a comment are words with a line,** and not boxes: what was said is what one reads.
+- **100 % is all of the picture in its place.** Lost: the size of the file, which nobody knows.
+- **The arrows bring the next picture, or go over this one when it is larger than its place.** Page Up and Page Down always bring another one.
+- **A small map says which piece one sees.** Lost: bars at the edge, which look as if the page scrolls.
+- **The small picture stands in when the large file does not come,** with words over it.
+- **It stands on `sheet`,** and each small picture is a link to its file: with no script it opens as a page.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-comments lib-large-picture
+cd ui && npx playwright test front-check -g "desk"
+node docs/plans/ar-18/faults-35.mjs                             # 62 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
