@@ -17,7 +17,7 @@
     "title": "its heading; it takes the focus when the step comes",
     "foot": "what holds the two buttons, a child of the form, after the pages",
     "back": "a button with type=\"button\": to the step before",
-    "next": "the button that sends the form, and the first one of its kind in it, so that Enter in a field does the same. It holds two words",
+    "ahead": "the button that sends the form, and the first one of its kind in it, so that Enter in a field does the same. It holds two words",
     "onward": "its word on each step but the last one",
     "last": "its word on the last step: what is done then"
   },

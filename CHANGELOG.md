@@ -10,7 +10,7 @@ AR-18.21 · 2026-12-28 · 05:19 to @END@
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/tree-panes.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.20: head of a page, and form in steps (no version)
-AR-18.20 · 2026-12-28 · 04:38 to 05:19 UTC · 41 min
+AR-18.20 · 2026-12-28 · 04:38 to 05:43 UTC · 1 h 5 min
 - **`page-head`:** the way back up, the name of the page as its h1, the part `state` beside it, one line under it, and the actions. Where the actions have no room beside each other, all but the first go behind one button. Each action stands in the page one time, so the app has one listener. An app that changes its pages itself brings the focus to the name.
 - **`form-steps`:** round the part `form`. It shows one step at a time, and a line over it says which ones are done, where one is and what is to come. To go on, the answers of the step must be right; to go back asks nothing and loses nothing. The app hears one `submit`, after the last step, with all answers.
 - **A wrong answer in an earlier step** brings that step, with the list of errors, also when the server said no after the last one. A line of the list leads into its field in each step.
@@ -21,7 +21,7 @@ AR-18.20 · 2026-12-28 · 04:38 to 05:19 UTC · 41 min
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/order-steps.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.19: edit in place, and upload (no version)
-AR-18.19 · 2026-12-28 · 03:55 to 05:00 UTC · 1 h 5 min
+AR-18.19 · 2026-12-28 · 03:55 to 05:25 UTC · 53 min, and 37 min waited for the checks
 - **`edit-in-place`:** a value stands in the page as words, and a press makes a field of it, round the part `field`. Enter, the save button and leaving the field save. Escape gives the old value back, with the focus on it, and what is round it hears no Escape: a dialog stays open.
 - **A write that takes time or fails:** the listener gives its promise in `e.detail.until`, as with `edit-list`. The field stays open and read only until the app has the value. When the write fails, what was typed is still there, and a line says so.
 - **`upload`:** a native file input over the place where files are dropped, so by key, by voice and by finger it is the browser's own. Files that come later are added, a wrong type and a file that is too large do not get in, and each file has a row with the part `progress` in it. One that failed can be tried again in its place.

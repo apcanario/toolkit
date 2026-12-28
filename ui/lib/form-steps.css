@@ -12,7 +12,7 @@
 @media (scripting: enabled) { [data-part="form-steps"]:not(:has(> form > [data-el="page"][hidden])) > form > [data-el="page"] ~ [data-el="page"] { display: none; } }
 /* also where the markup hides the other steps, for an app that begins at a later one */
 @media (scripting: none) {
-  [data-part="form-steps"] > [data-el="steps"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="back"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="next"] > [data-el="onward"] { display: none !important; }
+  [data-part="form-steps"] > [data-el="steps"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="back"], [data-part="form-steps"] > form > [data-el="foot"] > [data-el="ahead"] > [data-el="onward"] { display: none !important; }
   [data-part="form-steps"] > form > [data-el="page"][hidden] { display: block !important; }
-  [data-part="form-steps"] > form > [data-el="foot"] > [data-el="next"] > [data-el="last"][hidden] { display: inline !important; }
+  [data-part="form-steps"] > form > [data-el="foot"] > [data-el="ahead"] > [data-el="last"][hidden] { display: inline !important; }
 }

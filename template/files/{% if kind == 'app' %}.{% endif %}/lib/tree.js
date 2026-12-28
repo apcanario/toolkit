@@ -20,7 +20,7 @@ const shown = line => { let at = line; for (let up = line; up; up = above(up)) i
 const door = el => { const on = chosen(all(el, LINE), KIND.state); return on && shown(on); };
 const lineAt = (el, root) => { const at = root.activeElement; return at && el.contains(at) ? at.closest(LINE) : null; };
 /** One stop of the Tab key. One that is off can be it too: a person goes past it and hears it. */
-const stopAt = (el, line) => { const stop = line ?? inView(el)[0]; for (const one of all(el, LINE)) set(one, 'tabindex', one === stop ? 0 : -1); };
+const stopAt = (el, line, lines = all(el, `${LINE}[tabindex="0"]`)) => { const stop = line ?? inView(el)[0]; for (const one of lines) if (one !== stop) set(one, 'tabindex', -1); if (stop) set(stop, 'tabindex', 0); };
 
 function draw(el, root) {
   const lines = all(el, LINE), on = chosen(lines, KIND.state);
@@ -39,7 +39,7 @@ function draw(el, root) {
   // a branch that closes round the focus takes it
   const held = lineAt(el, root), seen = held && shown(held);
   if (held && seen !== held) seen?.focus({ preventScroll: true });
-  stopAt(el, seen ?? door(el));
+  stopAt(el, seen ?? door(el), lines);
 }
 
 const heard = new WeakSet();
@@ -84,7 +84,7 @@ define(PART, {
       const letter = key.length === 1 && (key !== ' ' || isTyping(el, e.timeStamp));
       if (e.shiftKey && !letter) return;
       const list = inView(el), at = list.indexOf(line), [ahead, back] = getComputedStyle(el).direction === 'rtl' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'], open = isOpen(line);
-      if (letter) { const to = find(el, list, at, key, e.timeStamp); if (to) to.focus(); else if (key !== ' ') return; }
+      if (letter) { const to = find(el, list, at, key, e.timeStamp); if (to) to.focus(); else if (key === ' ') pick(el, line, root, KIND); else return; }
       else if (key === ahead) { if (groupOf(line)) { if (open) inView(groupOf(line))[0]?.focus(); else turn(el, line, true, root); } }
       else if (key === back) { if (open) turn(el, line, false, root); else above(line)?.focus(); }
       else if (key === 'Enter' || key === ' ') pick(el, line, root, KIND);

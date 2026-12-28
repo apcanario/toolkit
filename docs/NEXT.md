@@ -8,7 +8,7 @@
 - Backlog: ticks for many things in a tree, with a parent that is partly ticked.
 - Backlog: a thing that is moved to another branch, by key and by drag.
 - Backlog: a button in a line of the tree, as the three points of `work-table`. Today what one does with the chosen thing stands beside the tree.
-- Backlog: thousands of lines that are open at once. Each arrow writes the stop of the Tab key on all lines; it was not measured.
+- Backlog: thousands of lines that are open at once. An arrow takes 2 ms with 3,000 lines in Chromium on a desktop; to open a branch reads all of them again, and that was not measured, nor was a phone.
 - Backlog: buttons that give the bar two or three sizes, for a person who cannot drag and has no keyboard. An app makes them with `place()` today.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 

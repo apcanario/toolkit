@@ -19,7 +19,7 @@ const off = (one, on) => { if (one && one.hidden !== on) one.hidden = on; };
 
 /** All that one sees of it: step `now` is there, and one can go as far as step `far`. */
 function draw(el, now = nowOf(el), far = farthest(el)) {
-  const buttons = buttonsOf(el), pages = pagesOf(el), last = buttons.length - 1, next = footOf(el, 'next');
+  const buttons = buttonsOf(el), pages = pagesOf(el), last = buttons.length - 1, next = footOf(el, 'ahead');
   pages.forEach((page, i) => { off(page, i !== now); if (page.hasAttribute('data-later') !== i > now) page.toggleAttribute('data-later', i > now); });
   buttons.forEach((button, i) => {
     const step = stepOf(button), is = i === now ? 'now' : i > far ? 'later' : i === far ? 'begun' : isRight(pages[i]) ? 'done' : 'wrong';

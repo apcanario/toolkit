@@ -1,10 +1,10 @@
 // Two panes, and a bar between them that a person moves: by finger, by mouse and by key. The bar is a separator with a value, the part of the whole that the first pane has, in hundredths.
 // The place is one number (--at) and two least sizes, and the browser lays it out (two-panes.css). Where the two least sizes have no room beside each other the panes stand under each other, and there is no bar.
 // The keys and the role are those of https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/, read on 2026-12-28. The rule: parts/two-panes.json.
-import { define, give, idOf, isControlled, isOff, partOf, send, set } from './core.js';
+import { define, give, idOf, isControlled, isOff, partOf, redrawn, send, set } from './core.js';
 
 const PART = 'two-panes', STEP = 2, FIRST = 30, STILL = 3, SHUT = 16; // hundredths for one press of a key, and where the bar begins when nobody says it; px that a press may tremble; px: what is smaller is closed, also with no least size
-const worlds = new WeakMap(); // part -> { wish: where a person or the app put the bar, wrote: what stands there from here }
+const worlds = new WeakMap(); // part -> { wish: where a person or the app put the bar, wrote: what stands there from here, bar: how wide it was, in px }
 let drag = null; // { id, el, bar, from, size, was, shut, moved }
 const child = (el, name) => [...el.children].find(one => one.dataset.el === name);
 const isDown = el => el.dataset.way === 'down';
@@ -15,7 +15,9 @@ const least = pane => Math.max(0, +(pane?.dataset.least ?? 0) || 0);
 const toggle = (el, name, on) => { if (el.hasAttribute(name) !== on) el.toggleAttribute(name, on); };
 /** The way that the bar goes: its length and that of the bar, in px. */
 function wayOf(el) {
-  const s = getComputedStyle(el), r = child(el, 'bar').getBoundingClientRect(), down = isDown(el);
+  const s = getComputedStyle(el), bar = child(el, 'bar'), box = bar.getBoundingClientRect(), down = isDown(el), w = worldOf(el);
+  // where there is no bar now, as wide as the look has it, or as it was. To lay the panes out beside each other for a moment would throw a page that is scrolled to its top
+  const r = { height: box.height, width: w.bar = box.width || parseFloat(getComputedStyle(bar).width) || w.bar };
   return down ? { long: el.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom), bar: r.height } : { long: el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), bar: r.width };
 }
 /** The ends of the way, in hundredths. */
@@ -26,7 +28,7 @@ function endsOf(el) {
   return { long, min, max: Math.max(min, (long - bar - least(child(el, 'second'))) / long * 100) };
 }
 const within = (value, { min, max }) => Math.min(max, Math.max(min, value));
-const worldOf = el => { let w = worlds.get(el); if (!w) worlds.set(el, w = { wish: FIRST, wrote: null }); return w; };
+const worldOf = el => { let w = worlds.get(el); if (!w) worlds.set(el, w = { wish: FIRST, wrote: null, bar: 0 }); return w; };
 
 function draw(el, root = el.getRootNode()) {
   const [first, bar, second] = ['first', 'bar', 'second'].map(name => child(el, name));
@@ -34,8 +36,7 @@ function draw(el, root = el.getRootNode()) {
   const w = worldOf(el), said = bar.getAttribute('aria-valuenow'), at = root.activeElement;
   // another number than the one from here is a word of the app
   if (said !== w.wrote && said !== null && Number.isFinite(+said)) w.wish = +said;
-  // is there room for the two beside each other? The bar has a size only when it is there
-  toggle(el, 'data-under', false);
+  // is there room for the two beside each other?
   const way = wayOf(el), under = !isDown(el) && way.long > 0 && least(first) + way.bar + least(second) > way.long, ends = endsOf(el), shut = isShut(el) && !under, value = shut ? 0 : round(within(w.wish, ends));
   toggle(el, 'data-under', under);
   give(bar, 'role', 'separator');
@@ -43,7 +44,7 @@ function draw(el, root = el.getRootNode()) {
   set(bar, 'aria-controls', idOf(first, root));
   // it has the name of the pane whose size it is
   if (!bar.hasAttribute('aria-label') && !bar.hasAttribute('aria-labelledby')) for (const name of ['aria-labelledby', 'aria-label']) if (first.hasAttribute(name)) { set(bar, name, first.getAttribute(name)); break; }
-  if (isOff(bar)) bar.removeAttribute('tabindex'); else set(bar, 'tabindex', 0);
+  set(bar, 'tabindex', isOff(bar) ? -1 : 0);
   w.wrote = String(value);
   set(bar, 'aria-valuenow', value);
   set(bar, 'aria-valuemin', shut ? 0 : round(ends.min));
@@ -72,7 +73,9 @@ function watch(el) {
 function put(el, { value, open = true }, by, ends = true) {
   const w = worldOf(el), now = +child(el, 'bar').getAttribute('aria-valuenow'), next = open ? round(within(value, endsOf(el))) : round(w.wish), was = !isShut(el);
   if (open === was && (!open || next === now) && !(ends && by === 'drag')) return;
-  if (!send(el, { value: next, open, by, ends })) return;
+  const bar = child(el, 'bar'), { id } = el, root = el.getRootNode(), focused = bar === root.activeElement, yes = send(el, { value: next, open, by, ends });
+  if (redrawn(el, bar, id, root, focused, one => child(one, 'bar'))) return follow(el, root.getElementById(id));
+  if (!yes) return;
   if (open) w.wish = next;
   toggle(el, 'data-folded', !open);
   draw(el);
@@ -81,6 +84,17 @@ function put(el, { value, open = true }, by, ends = true) {
 export function place(el, value) { worldOf(el).wish = value; toggle(el, 'data-folded', false); draw(el); }
 /** An app closes the first pane, or opens it at the size that it had. It sends no event. */
 export function fold(el, on = true) { toggle(el, 'data-folded', on); draw(el); }
+/** Where the app draws the state, the place that it wrote is the one that counts. */
+const heed = el => { const now = +child(el, 'bar').getAttribute('aria-valuenow'); if (isControlled(el) && now > 0) worldOf(el).wish = now; };
+const hold = ({ id, el, bar }) => { if (!isControlled(el)) set(bar, 'data-held', ''); try { bar.setPointerCapture(id); } catch { /* the finger is gone already */ } };
+/** The app drew the part again in the middle of a drag: the finger holds the new bar. */
+function follow(el, now) {
+  if (drag?.el !== el) return;
+  const bar = now && child(now, 'bar');
+  if (!bar) { drag = null; return; }
+  Object.assign(drag, { el: now, bar });
+  hold(drag);
+}
 const flip = (el, by) => { if (mayShut(el)) put(el, isShut(el) ? { value: worldOf(el).wish } : { open: false }, by); };
 
 const barOf = e => { const el = partOf(e, PART), bar = el && child(el, 'bar'); return bar?.contains(e.target) && !isOff(bar) ? [el, bar] : []; };
@@ -89,7 +103,7 @@ function end(e, keep) {
   if (drag?.id !== e.pointerId) return;
   const { el, bar, moved, was, shut } = drag;
   drag = null;
-  bar.removeAttribute('data-held');
+  if (!isControlled(el)) bar.removeAttribute('data-held');
   if (!el.isConnected) return;
   if (!moved) { if (keep) flip(el, 'press'); }
   // the browser took the finger away: as if nobody had moved it
@@ -103,6 +117,7 @@ define(PART, {
     keydown(e) {
       const [el, bar] = barOf(e), { key } = e;
       if (!el || e.target !== bar || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      heed(el);
       const rtl = !isDown(el) && getComputedStyle(el).direction === 'rtl', way = (isDown(el) ? { ArrowUp: -1, ArrowDown: 1 } : { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 })[key], shut = isShut(el);
       if (key === 'Enter') { if (!e.repeat) flip(el, 'key'); }
       else if (key === 'Home') put(el, { value: 0 }, 'key');
@@ -115,10 +130,10 @@ define(PART, {
     pointerdown(e) {
       const [el, bar] = barOf(e);
       if (!el || e.button || !e.isPrimary || e.defaultPrevented) return;
+      heed(el);
       const shut = isShut(el), was = shut ? worldOf(el).wish : +bar.getAttribute('aria-valuenow');
       drag = { id: e.pointerId, el, bar, from: along(e, el), size: shut ? 0 : was / 100 * endsOf(el).long, was, shut, moved: false };
-      set(bar, 'data-held', '');
-      try { bar.setPointerCapture(e.pointerId); } catch { /* the finger is gone already */ }
+      hold(drag);
     },
     pointermove(e) {
       if (drag?.id !== e.pointerId) return;
