@@ -39,8 +39,8 @@ test.afterEach(() => { expect({ noise, hosts }).toEqual({ noise: [], hosts: [] }
 /** What stands on the page of a part: for each thing that is live, does it have its part, dressed by the look? A strip is a low part, and its tile is low. */
 const live = (page: Page) => page.evaluate(() => [...document.querySelectorAll('#grid:not([hidden]), #played')].flatMap(host => {
   const roots = host.id === 'grid' ? [host.shadowRoot!] : [...host.shadowRoot!.children].map(item => item.firstElementChild!.shadowRoot!);
-  // the look gave its elements a class, and the page has rules for it
-  const styled = (root: ShadowRoot, cell: Element) => { const css = [...root.adoptedStyleSheets, ...root.styleSheets].flatMap(sheet => [...sheet.cssRules].map(rule => rule.cssText)).join(' '), names = [...cell.querySelectorAll('[data-el][class]')].flatMap(el => [...el.classList]); return names.length > 0 && names.filter(name => css.includes(`.${name}`)).length * 2 > names.length; };
+  // the look gave its elements a class, and the page has rules for it. What the base draws has a place and no class, and the page has the rules for that part
+  const styled = (root: ShadowRoot, cell: Element) => { const css = [...root.adoptedStyleSheets, ...root.styleSheets].flatMap(sheet => [...sheet.cssRules].map(rule => rule.cssText)).join(' '), names = [...cell.querySelectorAll('[data-el][class]')].flatMap(el => [...el.classList]); if (cell.querySelector(':scope > [data-place]')) return css.includes(`[data-part="${cell.querySelector('[data-part]')!.getAttribute('data-part')}"]`) && css.includes('--a-field:'); return names.length > 0 && names.filter(name => css.includes(`.${name}`)).length * 2 > names.length; };
   return roots.map(root => { const cell = root.querySelector('[data-cell]')!, part = cell.querySelector('[data-part]'); return { cell: (cell as HTMLElement).dataset.cell, part: !!part, dressed: styled(root, cell), box: cell.getBoundingClientRect().height > (part?.getAttribute('data-part') === 'strip' ? 60 : 100) }; });
 }));
 const mounted = (page: Page) => page.evaluate(() => (globalThis as any)[Symbol.for('toolkit.lib.roots')].size);

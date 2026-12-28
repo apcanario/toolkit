@@ -17,7 +17,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 
 /* ---- Type ---- */
 .display, .block, .drop, .name { font-weight: 900; font-stretch: 70%; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; }
-.label, .fig, .plate, .tab, .at { font: 700 12px/1.4 var(--mono); font-variant-ligatures: none; letter-spacing: .06em; text-transform: uppercase; }
+.label, .plate, .tab, .at { font: 700 12px/1.4 var(--mono); font-variant-ligatures: none; letter-spacing: .06em; text-transform: uppercase; }
 .reading { font-size: clamp(15px, 9cqw, 17px); line-height: 1.35; text-wrap: pretty; }
 /* a number is the one orange thing: orange on the dark ground, ink over an orange bar on the light one */
 .figure, .value { font-weight: 900; font-stretch: 66%; letter-spacing: -.03em; line-height: .86; text-transform: uppercase; white-space: nowrap; color: var(--hi-fg); }
@@ -203,16 +203,6 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .step[aria-disabled="true"] { cursor: default; background: var(--hatch); }
 .step[aria-disabled="true"] .to { visibility: hidden; }
 
-/* ---- Field, drawn for the gallery: a line of the record: its label over, its limits under, both in mono, and between them a frame with a number as large as those of the home.
-   A value that is not valid turns the frame orange. The box is one line high, and the number fills it ---- */
-.record { flex: 1; min-height: 0; display: grid; grid-template: auto 52px auto / minmax(0, 1fr); align-content: center; }
-.record .label { padding: 6px var(--s3); white-space: nowrap; }
-.quiet { color: var(--quiet); }
-.quiet:has(+ .wrong:not([hidden])) { display: none; }
-.record .wrong { grid-row: 3; background: var(--ink); color: var(--ground); letter-spacing: .02em; }
-.big { grid-row: 2; width: auto; height: 52px; min-height: 0; margin: 0 10px; padding: 0 var(--s2) 7px; font-weight: 900; font-stretch: 70%; font-size: 38px; letter-spacing: -.03em; line-height: 1; border-width: var(--band-rule); color: var(--hi-fg); text-decoration: underline .1em var(--hi-bg); text-underline-offset: .1em; text-decoration-skip-ink: none; }
-.big[aria-invalid="true"] { text-decoration: none; color: var(--on-orange); background-color: var(--orange); }
-
 /* ---- Card: a large tile of the home: name, arrow, line, fact, and the place of its picture ---- */
 .project { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .project .display { padding: var(--s3) var(--s3) 0; font-size: min(16.4cqw, 60px); white-space: nowrap; }
@@ -266,18 +256,14 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
   .project .value { align-self: end; margin-bottom: var(--s3); font-size: 48px; } .project .value .to { font-size: 40px; }
   .sight { grid-area: 1 / 2 / 4 / 3; border-top: 0; border-left: var(--row-rule) solid var(--ink); }
   .fold .reading { font-size: min(16cqh, 36px); line-height: 1.05; max-width: 15em; letter-spacing: -.01em; }
-  .record .wrong { white-space: normal; }
-  .name { font-size: min(22cqh, 56px); } .at { font-size: 18px; } .entry-row { gap: var(--s5); padding: 0 var(--s4); }
-}
+  .name { font-size: min(22cqh, 56px); } .at { font-size: 18px; } .entry-row { gap: var(--s5); padding: 0 var(--s4); } }
 @container (min-height: 340px) { .legend { min-height: 60px; font-size: 16px; } }
 @media (max-width: 379px) { .at { letter-spacing: 0; } }
 @media (prefers-reduced-motion: reduce) { .to, .inner, .half, .land g, .sheet[open], .note:popover-open { transition: none !important; } .survey .land g { scale: 1; } .terrain .land g, .map .land g { scale: 1 !important; } }
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .form { gap: 12px; padding: 14px var(--pad); }
-.form-line .label { display: block; margin-bottom: var(--s1); } .form-line > .wrong { width: fit-content; margin: var(--s1) 0 0; padding: 0 6px; letter-spacing: 0; text-transform: none; background: var(--ink); color: var(--ground); }
 .blank:not(.big)::placeholder { color: var(--quiet); opacity: 1; font-style: italic; }
 .blank:not(.big)[aria-invalid="true"] { color: var(--on-orange); background: var(--orange); border-width: var(--band-rule); } .blank:not(.big)[aria-invalid="true"]:focus-visible { outline-color: var(--on-orange); }
-.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { white-space: normal; overflow-wrap: anywhere; min-height: 48px; } .form-keys > .plate { border: var(--row-rule) solid var(--ink); } .form-keys > .block { justify-content: center; font-size: 26px; }
 .form-keys > .form-quiet { border-color: transparent; } .form-quiet { text-decoration: underline var(--row-rule); text-underline-offset: 5px; } @media (hover: hover) { .form-keys > .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 3px; } }

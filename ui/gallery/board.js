@@ -204,6 +204,8 @@ export function dress(one, name) {
 }
 /** `form`: with the sheet of the plain set (the group "Form"). */
 export const plain = part => whole && !!grid.querySelector(`[data-board-plain] > [data-cell="${part}"]`);
+/** Does the base draw this part in this look? Its CSS is in the sheet of the form, for the field is one of the parts that a root can show alone. */
+export const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
@@ -231,6 +233,7 @@ if (whole) {
 }
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name, form) {
+  form ||= cells.some(one => placed(name, one.part));
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
   root.adoptedStyleSheets = [...sheets(name, form), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
@@ -250,7 +253,7 @@ export function wear(root, cells, name, form) {
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
-export const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
+export const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form || [...root.querySelectorAll('[data-cell]')].some(cell => placed(name, cell.dataset.cell))); };
 /** The same for the mode alone. */
 export function atOnce(root) {
   const put = (...cut) => { root.adoptedStyleSheets = [...root.adoptedStyleSheets.filter(s => s !== CUT), ...cut]; };
@@ -385,7 +388,7 @@ async function warm(list) {
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);
-    root.adoptedStyleSheets = [...sheets(name, whole), CUT];
+    root.adoptedStyleSheets = [...sheets(name, whole || copies.some(one => placed(name, one.part))), CUT];
     // a part that this look does not draw is not there: it would stand with no CSS, and the browser counts each thing that moves, also one that nobody sees
     for (const one of copies) { const has = draws(name, one.part); one.cell.toggleAttribute('data-board-waits', !has); if (has) dress(one, name); }
     await drawn();
