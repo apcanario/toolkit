@@ -1,10 +1,11 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.23: own columns, and cells to edit (no version)
-AR-18.23 · 2026-12-28 · 07:54 to 09:02 UTC · 1 h 8 min
+AR-18.23 · 2026-12-28 · 07:54 to 09:26 UTC · 1 h 32 min
 - **`own-columns`:** a person makes a column of `work-table` wider or narrower, moves it, or takes it away. One box has a line for each column, by press and by key; a bar at the end of a head does the width by drag. The app hears all columns as they stand and can put them back at the next visit.
 - **`cells-to-edit`:** one types in the cells of `work-table` as in a sheet. The arrows go from cell to cell, a letter or Enter opens the field in its place, Enter saves and goes down, Escape gives the old value back. A person types on while a value is on its way; what could not be saved stays in its cell and says so.
 - **The front check** knows both parts. No limit changed.
+- **The documentation:** a page of a part carried the layouts of all parts of a desktop app, though it shows none of them live. They are out: 79 kB and not 90. The limit of the test stays under 90.
 - **The guides** of `table` and `work-table` send a person who writes in the cells to `cells-to-edit`.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/cells-columns.html`. No version, no tag.
 
