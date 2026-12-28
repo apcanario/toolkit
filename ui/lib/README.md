@@ -53,6 +53,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | split-button | the arrow is off while the main button is busy; the menu hangs on both buttons (`split-button.css`: its layout) | `aria-disabled` and `data-waits` on the arrow |
 | right-click | the menu of a thing at the mouse, at a finger that holds, or by key: it presses the button of the thing and hangs its menu at the point; says which thing (`right-click.css`: a hold marks no words) | none: that of the menu |
 | field-extras | in a `field`: a unit that leads to the input, a password that is shown and hidden again before it is sent (`field-extras.css`: its layout) | `aria-pressed`, native `type` |
+| number-field | in a `field`: minus, plus and the page keys round a native number input; min, max and step are the browser's, a button at its end is off, a wheel scrolls the page (`number-field.css`: its layout) | native `value`, `aria-disabled` on the buttons |
+| switch-field | a native checkbox with the role switch, with a hint and an error as in `field`; its value goes with the form by itself | native `checked` |
 | radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 

@@ -70,6 +70,8 @@ const SIFT_KEYS = 'by key: the search, the tools as one stop, each filter, all o
 const HELP_KEYS = 'by key: Enter and Space open and close it, the focus stays, Tab goes through what is in it and closes it, Escape gives the focus back', SPLIT_KEYS = 'by key: two stops; Enter on the main one does it and opens nothing; the arrow opens the menu, a way is chosen, Escape and Tab close it';
 // the parts of step AR-18.14
 const HERE_KEYS = 'by key: Shift and F10, or the key for a menu, on what has the focus in a thing; the focus goes back to there';
+// the parts of step AR-18.15
+const NUMBER_BY_KEY = 'by key: the arrows go one press, the page keys ten, to the end and no further; Home and End move the caret', SAVED_BY_KEY = 'by key: Tab goes to each, Space turns it, Enter sends the form and turns nothing';
 // the parts of step AR-18.8: nobody taps them
 const said = { ...fits('lib-waiting', 'axe finds nothing, in each state of both parts'), ...still };
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -108,6 +110,8 @@ export const HELD = {
   'split-button': { ...fits('lib-split-button', 'axe finds nothing: closed, open, and busy'), keys: { Tab: SPLIT_KEYS, 'Enter, Space': SPLIT_KEYS, 'ArrowDown, ArrowUp': SPLIT_KEYS, Escape: SPLIT_KEYS }, file: 'lib-split-button' },
   'right-click': { ...fits('lib-right-click', 'axe finds nothing: at rest, and with the menu open at the mouse'), keys: { 'Shift+F10, ContextMenu': HERE_KEYS, 'Enter, Space': ['a right click opens the menu of that thing at the mouse, and it is the one that its button opens', 'native: a press on the button is what the test does'], Escape: HERE_KEYS }, file: 'lib-right-click' },
   'field-extras': { ...fits('lib-field-extras', 'axe finds nothing: a unit, an error and a password that is seen'), keys: { Tab: 'a unit is no part of the value and no stop of the keyboard; a press on it goes to the input', 'Enter, Space': 'the password is seen and hidden again, by mouse and by key; the caret, the focus and the name stay' }, file: 'lib-field-extras' },
+  'number-field': { ...fits('lib-number-field', 'axe finds nothing: at rest, at an end, wrong and off'), keys: { Tab: 'one stop of the keyboard for each field, and the two buttons have names', 'ArrowUp, ArrowDown': NUMBER_BY_KEY, 'PageUp, PageDown': NUMBER_BY_KEY, 'Home, End': NUMBER_BY_KEY, Enter: 'Enter sends the form with the number, and a wrong one is stopped' }, file: 'lib-number-field' },
+  'switch-field': { ...fits('lib-switch-field', 'axe finds nothing: on, off, wrong and disabled'), keys: { Tab: SAVED_BY_KEY, Space: SAVED_BY_KEY, Enter: SAVED_BY_KEY }, file: 'lib-switch-field' },
   progress: said, waiting: said,
   toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
 

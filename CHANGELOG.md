@@ -4,9 +4,20 @@
 AM-3 · 2026-12-28 · 01:45 to 04:44 UTC · 2 h 27 min, and 32 min parked
 - **One order for each page of the site:** the part with no look, Install, Why use it, How to use it, Get the most out of it, Keys and access, What it is made of, and last the Looks. `part_page()` in `ui/docs/build.py` makes it from the contract and the guide, so a new part gets it with no work, and `ui/docs/check.py` is red for another order.
 - **One state for each part,** in place of "stable" and "trial": done, needs an update, in progress, not done yet. Each has a shape, a colour and a word, the same in the menu, in the list and on the page. The field is `status.state` of the guide; the names and what each one means are in `ui/lib/states.json`. `ui/test_states.py` is red for a part with no state, for a part that is "done" while a look does not draw it, and for an update that no file has planned (`status.plan`).
-- **The parts that are planned** stand in the list too, 24 of them from AR-17, with no page. One leaves the list when its contract comes.
-- **94 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
+- **The parts that are planned** stand in the list too, 23 of them from AR-17, with no page. One leaves the list when its contract comes.
+- **96 guides:** the new state, and "so it is a trial" is out of the limits. Where a change is planned or a fault is known, the first limit says it; four parts got the line about Safari before 17.4 that the backlog had already.
 - **The weight:** a page of a standard part loads 83 kB before a scroll; it was 86. No limit changed. No version, no tag.
+
+## 2026-12-28 — AR-18.15: number, and switch in a form (no version)
+AR-18.15 · 2026-12-28 · 02:02 to 04:24 UTC · 1 h 6 min, and 1 h 16 min parked
+- **`number-field`:** a number that a person types, or changes with a minus and a plus. The arrows go one press, Page Up and Page Down ten. A button that has nowhere to go is off. One press can go further than the smallest step (`data-by`).
+- **`switch-field`:** a setting in a form that is on or off, and is saved with the rest. `switch` stays the one that acts at once.
+- **The values of both go with the form as those of the browser's own fields do,** for they are such fields: a native number input, and a native checkbox with the role switch. A reset, a fieldset that is off and `required` work with no code of ours.
+- **A wheel over a number that has the focus** scrolls the page. In Chromium it changed the number, and nobody saw it.
+- **The part `form`** takes the error of a switch away too, when the app took its rule away.
+- **Repaired beside it, for each field with an error:** one that stands outside its form (`form="..."`) loses its error when that form is reset, and a reset that the app stops keeps it.
+- **The front check** knows both parts. No limit changed.
+- **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/number-switch.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.14: right click, and a field with extras (no version)
 AR-18.14 · 2026-12-28 · 01:15 to 04:09 UTC · 68 min, and 1 h 46 min parked

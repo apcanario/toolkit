@@ -21,7 +21,6 @@
     {"part": "large-number", "group": "lists", "state": "todo", "is": "One number, such as sales, and if it goes up or down.", "from": "statistic"},
     {"part": "list-to-select", "group": "lists", "state": "todo", "is": "A list in which one row is chosen.", "from": "list-view"},
     {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"},
-    {"part": "number-field", "group": "inputs", "state": "todo", "is": "A number with minus and plus.", "from": "number-field"},
     {"part": "own-columns", "group": "lists", "state": "todo", "is": "Columns that a person makes wider, moves or hides.", "from": "table-columns"},
     {"part": "page-head", "group": "navigation", "state": "todo", "is": "The title of a page, its state and its actions.", "from": "page-header"},
     {"part": "person", "group": "lists", "state": "todo", "is": "A person as a small picture, or as letters.", "from": "avatar"},

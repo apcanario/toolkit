@@ -1,0 +1,48 @@
+{
+  "part": "number-field",
+  "group": "inputs",
+  "source": "The line \"Number with minus and plus\" of docs/plans/ar-17/README.md, and the pattern spinbutton of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+    "number-field": "any element in the field, round the input and its two buttons; it is the part",
+    "input": "in it: a native input with type=\"number\". min, max and step as in any such input. Optional: data-by, how far one press goes, when that is more than one step: some whole steps, or any number with step=\"any\"",
+    "less": "a native button with type=\"button\", tabindex=\"-1\" and a name that says what gets less",
+    "more": "the same for more"
+  },
+  "layout": "number-field.css: one row, and the input takes the room that is left. The small arrows of the browser are away",
+  "states": {
+    "rest": "",
+    "hover": "input:hover, and the buttons :hover",
+    "focus": "input:focus-visible",
+    "pressed": "the buttons: :active",
+    "at an end": "the button that has nowhere to go: [aria-disabled=\"true\"]",
+    "empty": "input:placeholder-shown, or no value",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled; both buttons have aria-disabled",
+    "read only": "input:read-only; both buttons have aria-disabled",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "input, less": "as one reads: the buttons are after the number", "less, more": "as one reads: less is before more" },
+  "events": { "partchange": "{value}, the text that comes, before a press or a key changes it. preventDefault() leaves the number as it is. {valid} comes from the field", "input, change": "native, and the same two after a press or a key. When a person typed before the press, the browser says one more change as the focus goes, with the same value", "sync(part)": "the app calls it after it writes value, readOnly or data-by in code. With no such call the two buttons look as before, and a press counts right" },
+  "keys": { "Tab": "to the input (native). The two buttons are no stop", "ArrowUp, ArrowDown": "one press more or less", "PageUp, PageDown": "ten presses more or less", "Home, End": "the caret goes to the start or the end of what is typed (native)", "Enter": "sends the form (native)" },
+  "rule": "the value is that of the native input: it goes with the form under its name, a reset brings the first one back, and what is empty goes as empty. A press or a key stays between min and max and on a step. What a person types is never changed: it is judged, as in `field`. A wheel over the input scrolls the page",
+  "sets": [
+    "value on the input, after a press or a key",
+    "aria-disabled on less and more",
+    "tabindex=\"-1\" on less and more, when it is missing",
+    "readonly on the input for one turn of a wheel over it"
+  ],
+  "controlled": "the app writes value and aria-disabled",
+  "front_draws": [
+    "one line or one frame round all of it, so that the buttons read as part of the field",
+    "a minus and a plus that one can tell apart with no colour, at 3:1",
+    "a button that is at its end, quieter than the other one",
+    "buttons of 44 by 44 px, 24 px or more when dense",
+    "what `field` asks for"
+  ],
+  "library_never": [
+    "changes or rounds a number that a person typed",
+    "goes on while a button is held",
+    "writes a unit or a sign between thousands"
+  ]
+}

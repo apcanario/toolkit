@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.10: rows to tick and one line to act on many, in rcl alone; its part is further down. AR-18.15: number and switch in a form, in rcl alone; its part is at the end. AR-18.8: progress and waiting, in rcl alone. AR-18.11: a bar over a table and the facts of a record, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -678,5 +678,49 @@ What the table of AR-17 has from Carbon, Material and React Spectrum (one settin
 cd ui && npx playwright test lib-right-click lib-field-extras   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
 node docs/plans/ar-18/faults-14.mjs                             # 39 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.15: number, and switch in a form
+
+To press: `number-switch.html`, one file (`build-15.py`). A form that sends some boxes, with two numbers and three switches. Beside it stands what is in the form now, read with `FormData`. The address picks: `number-switch.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, and a wrong form, light and dark. `pictures-15.mjs` stops when the form would send something else than what was pressed, or something is cut | `phone-15.jpg` |
+| Before and after at 1440 px, dense at 1024 px, and from right to left with the colour taken out | `desktop-15.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) | The arrows go one step, the page keys a larger one. The input is the only stop of the Tab key. "Be sure that JavaScript does not interfere with browser-provided text editing functions" |
+| [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | Space turns it; Enter is a choice. The name does not change with the state |
+| [Switch from a native checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-checkbox/) | `input type="checkbox"` with `role="switch"` uses its own `checked`, and no `aria-checked` |
+
+## Decided
+
+- **Both are the browser's own fields.** The value, the reset, `required`, a fieldset that is off: nothing of that is ours, so nothing of it can differ. The tests hold each beside a plain twin.
+- **Two new parts, and no new state of `switch`.** `switch` acts at once and is drawn in all looks; this one waits for Save, and has a hint and an error.
+- **The browser counts.** A press asks a copy of the input for its next value, so min, max and step hold, and 0.1 and 0.5 are 0.6.
+- **Home and End stay with the caret.** The pattern has both ways, and this is a field in which one types.
+- **What a person types is never changed.** 40 stays 40 and gets its error; one press on minus goes to 12.
+- **`data-by`: one press can be more than the smallest step.** A price takes cents, and nobody presses a cent.
+- **Enter sends the form from the switch,** as from each field beside it. Lost: Enter turns it, as in `switch`; a person would then have one field that is not like the others.
+- **With a mouse the focus goes to the number, with a finger it stays:** a keyboard over the page is not what a press on plus asks for.
+- **A wheel scrolls the page.** For that one turn the input is read only; to stop the wheel would stop the page too.
+
+## Left out, with its reason
+
+- A button that goes on while it is held: a number that is far is typed.
+- A unit in the line: `field-extras` has it for a typed number. It is in the backlog (`docs/NEXT.md`).
+- A word that is sent for "off": a checkbox sends none, and the server knows it by that.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-number-field lib-switch-field  # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-15.mjs                             # 34 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
