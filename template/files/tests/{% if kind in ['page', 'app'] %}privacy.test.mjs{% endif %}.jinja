@@ -25,8 +25,8 @@ test('{{ file }} has the approved words, in their order', () => {
 });
 
 test('nothing in {{ file }} is left to fill in', () => {
-  assert.deepEqual(page.match(/TO FILL IN[^<]*/g) ?? [], []);
-  assert.match(words(page.match(/<p[^>]* id="date">([^]*?)<\/p>/)?.[1] ?? ''), /\b20\d\d\b/, 'the date of the text');
+  assert.deepEqual(page.match(/(TO FILL IN|what the app keeps on the phone, and|where a person can write, as)[^<]*/g) ?? [], []);
+  assert.match(words(page.match(/<p[^>]* id="date">([^]*?)<\/p>/)?.[1] ?? ''), /^\d{1,2}\.? (\p{L}+\.? )+20\d\d$/u, 'the date of the text: 31 January 2027');
   assert.match(part('What stays on your phone').text, /\w/, 'what the app keeps on the phone');
-  assert.match(part('Contact').html, /<a [^>]*href="[^"]+"[^>]*>\s*\w/, 'a link to write to');
+  assert.match(part('Contact').html, /<a [^>]*href="(mailto:|https:)[^"]+"[^>]*>\s*\w/, 'a link to write to');
 });

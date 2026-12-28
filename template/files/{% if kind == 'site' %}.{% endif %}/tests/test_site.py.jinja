@@ -55,9 +55,9 @@ class Privacy(unittest.TestCase):
                     self.assertEqual([words(h) for n, h in parts if n == name], [text], name)
                 order = [*APPROVED, "Contact"]
                 self.assertEqual([n for n, _ in parts if n in order], order)
-                self.assertEqual(re.findall(r"TO FILL IN[^<]*", page), [], "src/draw.py")
-                self.assertRegex(words((re.search(r'(?s)<p[^>]* id="date">(.*?)</p>', page) or ["", ""])[1]), r"\b20\d\d\b", "the date of the text")
-                self.assertRegex(dict(parts)["Contact"], r'<a [^>]*href="[^"]+"[^>]*>\s*\w', "a link to write to")
+                self.assertEqual(re.findall(r"(?:TO FILL IN|where a person can write, as)[^<]*", page), [], "src/draw.py")
+                self.assertRegex(words((re.search(r'(?s)<p[^>]* id="date">(.*?)</p>', page) or ["", ""])[1]), r"^\d{1,2}\.? ([^\W\d_]+\.? )+20\d\d$", "the date of the text: 31 January 2027")
+                self.assertRegex(dict(parts)["Contact"], r'<a [^>]*href="(mailto:|https:)[^"]+"[^>]*>\s*\w', "a link to write to")
 
 
 class Site(unittest.TestCase):

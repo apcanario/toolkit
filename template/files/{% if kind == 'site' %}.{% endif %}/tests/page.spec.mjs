@@ -8,9 +8,9 @@ const files = readdirSync('dist', { recursive: true }).map(f => f.replaceAll('\\
 const address = f => '/' + f.replace(/(^|\/)index\.html$/, '$1');
 const moved = files.filter(f => read(f).includes('http-equiv="refresh"')), real = files.filter(f => !moved.includes(f));
 
-// The rule pack looks at 8 pages at most in the row gate: the home, the pages for no network and about privacy, the first module and the
+// The rule pack looks at 9 pages at most in the row gate: the home, the pages for no network and about privacy, the first module and the
 // longest pages. The full run (GATE_TIER=full, the nightly one) looks at each page.
-const MOST = 8, long = [...real].sort((a, b) => read(b).length - read(a).length);
+const MOST = 9, long = [...real].sort((a, b) => read(b).length - read(a).length);
 const first = ['index.html', 'offline/index.html', 'privacy/index.html', real.find(f => f.split('/').length === 2 && real.some(g => g !== f && g.startsWith(f.replace('index.html', '')))), ...long];
 const some = process.env.GATE_TIER === 'full' ? real : [...new Set(first)].filter(Boolean).slice(0, MOST);
 

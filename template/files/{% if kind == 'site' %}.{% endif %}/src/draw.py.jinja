@@ -20,6 +20,7 @@ def shell(site, to, title, line, main, trail=None):
     """What is round each page. `main` is HTML; `trail` is what stands at the top: the way to the home, if you say nothing."""
     trail = up(site, to) if trail is None else trail
     name = title if title == site.title else f"{title} · {site.title}"
+    about = f'  <meta name="description" content="{escape(line)}">\n' if line else ""
     return f"""<!doctype html>
 <html lang="{escape(site.language)}">
 <head>
@@ -27,8 +28,7 @@ def shell(site, to, title, line, main, trail=None):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="tdm-reservation" content="1">
   <title>{escape(name)}</title>
-  <meta name="description" content="{escape(line)}">
-  <link rel="manifest" href="{to("manifest.webmanifest")}">
+{about}  <link rel="manifest" href="{to("manifest.webmanifest")}">
   <link rel="icon" href="{to("icon.svg")}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{to("icon-192.png")}">
   <link rel="stylesheet" href="{to("lib/lib.css")}">

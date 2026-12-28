@@ -343,6 +343,11 @@ class Scratch(unittest.TestCase):
                 self.fault(self.privacy, lambda b: b.replace(answer.encode(), left.encode()), "unit", start)
             with self.subTest(f"nothing in the place of: {start}"):
                 self.fault(self.privacy, lambda b: b.replace(answer.encode(), b""), "unit", '"passed": false')
+            with self.subTest(f"only the label is gone: {start}"):
+                hint = left.replace("TO FILL IN: ", "")
+                if "<a" in answer:
+                    hint = f'<a href="#">{hint}</a>'
+                self.fault(self.privacy, lambda b: b.replace(answer.encode(), hint.encode()), "unit", '"passed": false')
         for name, text in words.items():                                # one full stop less
             with self.subTest(name):
                 self.fault(self.privacy, lambda b: b.replace(text.encode(), text[:-1].encode()), "unit", name)
@@ -587,6 +592,15 @@ class App(Scratch):
             self.assertFalse((self.repo / "dist/privacy.html").exists())
         finally:
             (self.repo / "kept.html").rename(self.repo / "src/privacy.html")
+
+    def test_1b_an_app_for_the_web_alone_has_no_type_error_and_its_page(self):
+        """With Android the packages bring the types of Node, and a script that needs them is green there only."""
+        plain = self.top / "plain"
+        self.copy(plain, "-d", "kind=app", "-d", "name=plain")
+        self.assertFalse((plain / "node_modules/@types/node").exists())
+        self.sh(plain, "npm", "run", "types")
+        self.sh(plain, "npm", "run", "build")
+        self.assertTrue((plain / "dist/privacy.html").is_file())
 
     def test_2_the_first_script_has_no_type_error_with_any_engines(self):
         import itertools
