@@ -234,7 +234,9 @@ class Site(unittest.TestCase):
             ("a planned part is not in the list", text("index.html", "<strong>Upload</strong>", ""), "how far upload is"),
             ("the data have other states", text("parts.json", '"name": "In progress"', '"name": "Trial"'), "has other states"),
             ("the looks come before the end", text("parts/tabs.html", 'id="contract"', 'id="contract-2"><i id="looks"></i><i id="contract"'), "the looks do not come last"),
-            ("another order", text("parts/tabs.md", "## Install", "## Keys and access"), "another order"),
+            ("another order in the twin", text("parts/tabs.md", "## Install", "## Keys and access"), "parts/tabs.md: has another order"),
+            ("another order on the page", text("parts/alert.html", '<h2 id="install">Install</h2>', '<h2 id="install">Looks</h2>'), "parts/alert.html: has another order"),
+            ("a page with no word about the looks", text("parts/alert.html", '<h2 id="looks">Looks</h2>', ""), "parts/alert.html: has another order"),
             ("a look is lost", lambda at: (at / "looks" / "esc" / "look.css").unlink(), "looks/esc/look.css"),
             ("nobody filled a place", text("foundations.md", "## Engines", "## Engines\n\n{{engine}}"), "nobody filled"),
         ]:

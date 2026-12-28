@@ -21,5 +21,5 @@
   "access": ["how many are found, and that nothing is found, is said while the focus stays in the field", "a term, its reading and its meaning are a list of definitions, and each has its own language, so the voice changes with it", "the names of the sections are headings, and a jump puts the focus on one", "a section with nothing in it stays in the strip and says so", "not tested: a person who uses it with a screen reader"],
   "limits": ["in Safari before 17.4 it stops with an error", "little use yet: one public app has the case, with code of its own", "up to 500 terms: then a search takes a tenth of a second on a slow phone, and with 1,000 a third", "no word that sounds alike: Otsuka is found, Ohtsuka is not", "the letters are those of the reading, or of the term when it has none; Chinese and Japanese signs with no reading are each a letter of their own", "the looks are not tested from right to left"],
   "related": ["picture-dictionary", "row", "field", "language"],
-  "status": {"state": "update", "since": "0e99c2b", "reviewed": null}
+  "status": {"state": "update", "plan": "ui/product/BACKLOG.md", "since": "0e99c2b", "reviewed": null}
 }

@@ -9,8 +9,8 @@ LIB = UI / "lib"
 PLAN = UI.parent / "docs" / "plans" / "ar-17" / "README.md"
 
 
-def faults(far: dict, guides: dict, undrawn: set, groups: dict, plan: str) -> list:
-    """guides: { part: guide, or None when it has none }"""
+def faults(far: dict, guides: dict, undrawn: set, groups: dict, plan: str, plans: dict) -> list:
+    """guides: { part: guide, or None when it has none }; plans: { a file that status.plan can name: its text }"""
     out, own = [], [s for s in far["states"] if s != "todo"]
     for part, guide in guides.items():
         state = ((guide or {}).get("status") or {}).get("state")
@@ -18,6 +18,10 @@ def faults(far: dict, guides: dict, undrawn: set, groups: dict, plan: str) -> li
             out.append(f"{part}: write how far it is into `status.state` of {part}.guide.json: {', '.join(own)}. It is {state!r} (ui/guide.md)")
         elif state == "done" and part in undrawn:
             out.append(f"{part}: it is done, and lib/undrawn.json names a look that does not draw it")
+        elif state == "progress" and part not in undrawn:
+            out.append(f"{part}: it is in progress, and each look draws it: it is done, or it needs an update")
+        elif state == "update" and not re.search(rf"\b{re.escape(part)}\b", plans.get(guide["status"].get("plan"), "")):
+            out.append(f"{part}: it needs an update, and `status.plan` names no file that speaks of it")
     names = [c.get("part") for c in far["coming"]]
     out += [f"{n}: two times under coming" for n in sorted({n for n in names if names.count(n) > 1})]
     for c in far["coming"]:
@@ -35,10 +39,11 @@ class States(unittest.TestCase):
         cls.far, cls.groups, cls.plan = read(LIB / "states.json"), read(LIB / "groups.json"), PLAN.read_text("utf-8")
         cls.undrawn = {n for names in read(LIB / "undrawn.json")["looks"].values() for n in names}
         contracts = [f for d in ("parts", "instruments") for f in sorted((LIB / d).glob("*.json")) if not f.name.endswith(".guide.json")]
+        cls.plans = {f.relative_to(UI.parent).as_posix(): f.read_text("utf-8") for f in [UI / "product" / "BACKLOG.md", *(UI.parent / "docs" / "plans").rglob("*.md")]}
         cls.guides = {f.stem: read(g) if (g := f.with_name(f"{f.stem}.guide.json")).exists() else None for f in contracts}
 
     def of(self, far=None, **guides):
-        return faults(far or self.far, {**self.guides, **guides}, self.undrawn, self.groups, self.plan)
+        return faults(far or self.far, {**self.guides, **guides}, self.undrawn, self.groups, self.plan, self.plans)
 
     def test_each_part_has_one_state_and_each_planned_part_a_line_of_the_plan(self):
         self.assertGreater(len(self.guides), 80)
@@ -57,6 +62,8 @@ class States(unittest.TestCase):
             ("no guide", self.of(tabs=None), "tabs: write how far"), ("no state", self.of(tabs={"status": {}}), "tabs: write how far"),
             ("an old word", self.of(tabs=guide("trial")), "'trial'"), ("a part with a contract that is only planned", self.of(tabs=guide("todo")), "'todo'"),
             ("done, and a look does not draw it", self.of(menu=guide("done")), "menu: it is done"),
+            ("in progress, and each look draws it", self.of(tabs=guide("progress")), "tabs: it is in progress"),
+            ("an update that nobody has planned", self.of(tabs=guide("update")), "tabs: it needs an update"),
             ("a planned part with no state", self.of({**self.far, "coming": [{k: v for k, v in self.far["coming"][0].items() if k != "state"}]}), "a planned part has"),
             ("a planned part of no plan", self.of({**self.far, "coming": [{**self.far["coming"][0], "from": "robot"}]}), "no open line 'robot'"),
             ("a line that the library has", self.of({**self.far, "coming": [{**self.far["coming"][0], "from": "checkbox"}]}), "no open line 'checkbox'"),

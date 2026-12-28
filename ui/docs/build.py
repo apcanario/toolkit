@@ -420,9 +420,10 @@ def part_page(lib: Library, part: Part, first) -> list:
     if c.get("source"):
         out.append(Fold("Where it comes from", [P(said(c["source"]))]))
 
+    shown = part.in_grid or part.played
     waits = [k.word for n, k in lib.board.looks.items() if part.name in lib.board.undrawn.get(n, [])]
-    drawn = [Terms([("Drawn in", ", ".join(k.word for n, k in lib.board.looks.items() if part.name not in lib.board.undrawn.get(n, []))), ("Not drawn yet in", ", ".join(waits))])] if waits else []
-    return out + made("Looks", drawn, [Live(stage(lib, part, first), [])] if part.in_grid or part.played else [])
+    drawn = [Terms([("Drawn in", ", ".join(k.word for n, k in lib.board.looks.items() if part.name not in lib.board.undrawn.get(n, []))), *([("Not drawn yet in", ", ".join(waits))] if waits else [])])] if waits or not shown else []
+    return out + made("Looks", drawn, [Live(stage(lib, part, first), [])] if shown else [])
 
 
 def heads(blocks: list) -> list:

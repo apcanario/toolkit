@@ -50,25 +50,27 @@ const axe = async (page: Page) => {
   return page.evaluate(async () => (await (window as any).axe.run({ exclude: [['#grid'], ['#played'], ['iframe']] }, { iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
 };
 
+/** The looks stand last on a page, and get dressed when a person comes near them. The end of the live part at the foot of the screen: there is room to scroll on. */
+const toLive = (page: Page) => page.locator('#live').evaluate(e => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
 // ---- a finger on the live part: the page of a radar and of a bloom goes on under it ----
 test.describe('a phone', () => {
   test.use({ hasTouch: true });
   test('thread: the day of an open year has its sign, its date and its name in one line, each beside the other', async ({ page }) => {
-    await page.goto(`${SITE}parts/thread.html`);
+    await page.goto(`${SITE}parts/thread.html`); await toLive(page);
     const year = page.locator('#played [data-year="2025"]'); await year.locator('[data-open]').click(); await expect(year.locator('[data-item]').nth(4)).toBeAttached(); await drawnAfter(page, 1500);
     const rows = await year.locator('[data-item]').evaluateAll(all => all.map(row => { const r = row.getBoundingClientRect(), mid = (e: Element) => { const b = e.getBoundingClientRect(); return b.y + b.height / 2 - r.y - r.height / 2; }, [sign, day, name] = [...row.children], d = day.getBoundingClientRect(), n = name.getBoundingClientRect(); return { off: Math.max(...[sign, name].map(e => Math.abs(mid(e)))), apart: n.x - d.right, high: r.height }; }));
     expect(rows.length).toBeGreaterThan(4);
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); expect(row.high).toBeGreaterThanOrEqual(44); }
   });
   test('filter rail: in the open list the sign, the word and the number of a row stand in one line, each beside the other', async ({ page }) => {
-    await page.goto(`${SITE}parts/filter-rail.html`);
+    await page.goto(`${SITE}parts/filter-rail.html`); await toLive(page);
     const part = page.locator('#played [data-part="filter-rail"]'); await part.locator('[data-el="rail"]').click(); await expect(part.locator('[data-el="list"]')).toBeVisible();
     const rows = await part.locator('[data-items="many"] > [data-item]').evaluateAll(all => all.map(row => { const [sign, word, number] = [...row.children].map(e => e.getBoundingClientRect()), mid = (b: DOMRect) => b.y + b.height / 2; return { off: Math.max(Math.abs(mid(sign) - mid(word)), Math.abs(mid(number) - mid(word))), apart: Math.min(word.left - sign.right, number.left - word.right) }; }));
     expect(rows.length).toBeGreaterThan(5);
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); }
   });
   for (const part of ['radar', 'bloom']) test(`${part}: a swipe that begins on the live part scrolls the page, and a tap still acts`, async ({ page }) => {
-    await page.goto(`${SITE}parts/${part}.html`);
+    await page.goto(`${SITE}parts/${part}.html`); await toLive(page);
     const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
     await expect.poll(async () => (await at()).wide).toBeGreaterThan(200);
     // the part has its size before its sheet has come
@@ -247,6 +249,14 @@ test('the part comes first and the looks last, and their files wait until a pers
     expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The part', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Looks']);
     expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
   }
+  // the letters of a look are the heaviest of its files
+  const letters: string[] = []; page.on('request', r => { if (r.url().endsWith('.woff2')) letters.push(r.url()); });
+  await page.goto(`${SITE}parts/tabs.html`, { waitUntil: 'networkidle' });
+  expect(letters, 'before a scroll').toEqual([]);
+  await page.locator('.here > summary').click(); await page.locator('.here').getByText('Looks').click();
+  await expect.poll(() => letters.length, 'near the looks').toBeGreaterThan(0);
+  // the examples over them have got their height on the way: the person is still there
+  await drawnAfter(page, 800); await expect(page.getByRole('heading', { name: 'Looks' })).toBeInViewport();
 });
 test('a state has a shape, a colour and a word, and is the same in the menu, in the list and on the page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

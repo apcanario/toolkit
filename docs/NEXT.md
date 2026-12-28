@@ -3,8 +3,8 @@
 **The page of a part, and how far each part is (2026-12-28, step AM-3):** one order for all pages of the site, the looks last; one state for each part. What was decided and why: `docs/plans/am-3/README.md`. No version.
 - **A new part writes its state into one field: `status.state` in `<part>.guide.json`,** `progress` for a new one that not each look draws. The old words `trial` and `stable` are red now, in `ui/test_states.py` and `node ui/guide-check.mjs`. If the part stood under `coming` in `ui/lib/states.json`, take that line out: the site leaves it away by itself when the names are the same.
 - **Waits for Pedro:** the pictures `docs/plans/am-3/phone.jpg` and `desktop.jpg`, and the merge.
-- **When the last look draws a part,** its state goes from `progress` to `done` by hand. The other way round is red: a part that a look does not draw is not `done`.
-- Not in the list: the five things that `ui/product/BACKLOG.md` calls "Not planned" or that need one of them (date, from and to, month, tree, thousands of rows), and what AR-17 has as "later" or "out". If that text changes, a line for each goes under `coming`.
+- **When the last look draws a part,** its state goes from `progress` to `done`; `ui/test_states.py` asks for it, and is red the other way round too.
+- **A question for Pedro:** five things of AR-17 are not in the list of planned parts: a date in our own look, from and to, the month, a tree, thousands of rows. `ui/product/BACKLOG.md` says in public that a date picker, a tree and such a table are not planned. Do they come? Then that text changes, and each gets a line under `coming`. What AR-17 has as "later" or "out" is not in the list either.
 - Open: the search and "Which part?" do not find a part that is only planned.
 - Open: a page is long when a person jumps to "Looks"; in Safari the examples over it can still get their height and move it. Not seen in a real Safari.
 

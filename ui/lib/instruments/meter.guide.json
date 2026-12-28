@@ -44,5 +44,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["dial", "slider"],
-  "status": { "state": "update", "since": "f35c960", "reviewed": null }
+  "status": { "state": "update", "plan": "docs/plans/ar-17/README.md", "since": "f35c960", "reviewed": null }
 }

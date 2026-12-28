@@ -39,5 +39,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["toast", "field", "card", "nothing-here"],
-  "status": { "state": "update", "since": "ffec0da", "reviewed": null }
+  "status": { "state": "update", "plan": "docs/plans/ar-17/README.md", "since": "ffec0da", "reviewed": null }
 }

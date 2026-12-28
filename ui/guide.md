@@ -34,8 +34,8 @@ cd ui && npx playwright test lib-guides      # each example mounts; the handpan 
 `state` says how far the part is. The site shows it in the menu, in the list and on the page, with the names and the lines of `lib/states.json`:
 
 - `done`: each look draws it, and no change is planned. A part that `lib/undrawn.json` names is not `done` (`test_states.py`).
-- `update`: it works, and it has a known fault or a planned change. The first line of `limits` says it, for the page sends a person there; the plan is in `product/BACKLOG.md` or in a file of `docs/plans/`.
-- `progress`: it works, but not each look draws it yet. A new part begins here.
+- `update`: it works, and it has a known fault or a planned change. The first line of `limits` says it, for the page sends a person there; `plan`, beside `state`, names the file that has it: `ui/product/BACKLOG.md` or one of `docs/plans/`.
+- `progress`: it works, but not each look draws it yet. A new part begins here. When the last look draws it, the test asks for another state.
 
 A part that is planned has no guide. It is a line under `coming` in `lib/states.json`, with the state `todo`, and it goes out of the list of the site when a contract with that name is there: then take the line out too. If no app runs on a part yet, a line in `limits` says that.
 

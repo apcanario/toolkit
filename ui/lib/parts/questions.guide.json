@@ -22,5 +22,5 @@
     "nothing is counted: an app that counts puts the part disclosure on the answers and listens to it"
   ],
   "related": ["disclosure"],
-  "status": {"state": "update", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "update", "plan": "ui/product/BACKLOG.md", "since": "12b62dc", "reviewed": null}
 }

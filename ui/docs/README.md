@@ -41,7 +41,7 @@ A new part needs its contract, with its `group`, and its state in the guide. Wit
 `pages/<name>.md`, plain Markdown. `pages/install.md` and `pages/make-a-look.md` have their place already: until the file is there, the page says "in work". Any other name comes last in the menu.
 
 - One `#` heading, then `##` and `###`; paragraphs, lists, tables, code between ``` fences, `code`, **strong**, a line with `>` as a note. No HTML, no pictures.
-- A link to a page of the site: `foundations.md`, `parts/tabs.md`, `parts/tabs.md#examples`. A link to a file of the repo: from this folder, `../../lib/README.md`. It becomes a link to the code.
+- A link to a page of the site: `foundations.md`, `parts/tabs.md`, `parts/tabs.md#how-to-use-it`. A link to a file of the repo: from this folder, `../../lib/README.md`. It becomes a link to the code.
 - `{{names}}`, `{{engines}}`, `{{choose}}` and `{{take}}` on a line of their own: the names of all parts and looks, the engines, all parts with their "not when", and how to take a part.
 - `pages/skill.md` is `SKILL.md`, for an agent.
 

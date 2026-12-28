@@ -38,5 +38,5 @@
     "no person has tested it with a screen reader"
   ],
   "related": ["sheet", "disclosure", "contents", "top-bar", "side-nav"],
-  "status": {"state": "update", "since": "12b62dc", "reviewed": null}
+  "status": {"state": "update", "plan": "ui/product/BACKLOG.md", "since": "12b62dc", "reviewed": null}
 }

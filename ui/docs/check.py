@@ -193,9 +193,10 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
             for name, at in [("index.html", rf'parts/{part}\.html">[^<]*</a> SIGN</p>'), (page, r"<h1[^>]*>[^<]*</h1>\s*<p>SIGN</p>"), *((n, rf'parts/{part}\.html"[^>]*>[^<]*</a>SIGN') for n in ours)]:
                 if not re.search(at.replace("SIGN", re.escape(signs[state])), text[name]):
                     say(name, f"does not say that {part} is {far_as['states'][state]['name']}")
-        order = [h for h in re.findall(r"^## (.*)$", re.sub(r"^(`{3,}).*?^\1$", "", text[twin], flags=re.M | re.S), flags=re.M)]
-        if order != [h for h in ORDER if h in order] or not {"Install", "What it is made of"} < set(order):
-            say(page, f"has another order than the other pages: {', '.join(order)}")
+        above = text[page].split('<main', 1)[1].split('</main>')[0].split('<section id="live"')[0]  # in a live part a heading is of the part
+        for name, order in ((page, re.findall(r"<h2\b[^>]*>(.*?)</h2>", above, flags=re.S)), (twin, re.findall(r"^## (.*)$", re.sub(r"^(`{3,}).*?^\1$", "", text[twin], flags=re.M | re.S), flags=re.M))):
+            if order != [h for h in ORDER if h in order] or not {"Install", "What it is made of", "Looks"} <= set(order):
+                say(name, f"has another order than the other pages: {', '.join(order)}")
         if '<section id="live"' in text[page] and not text[page].index('id="contract"') < text[page].index('id="looks"') < text[page].index('<section id="live"'):
             say(page, "the looks do not come last")
         for file in ("index.html", "which.html", "index.md", "which.md", "llms.txt", "SKILL.md"):

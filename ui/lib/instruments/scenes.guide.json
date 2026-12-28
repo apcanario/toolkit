@@ -67,7 +67,7 @@
     "it never draws while it is not shown, so it costs nothing behind the controls"
   ],
   "limits": [
-    "esc alone has it",
+    "one app has it: esc",
     "the fade is in sRGB numbers, each one on its own",
     "one canvas, one drawing at a time: no fade from one drawing to the next",
     "the object of read() is written into: the app must give a new one for each frame"
