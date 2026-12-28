@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
-AR-18.18 · 2026-12-28 · 03:13 to TIME
+AR-18.18 · 2026-12-28 · 03:13 to 04:26 UTC · 34 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.
 - **The words of the calendar and the first day of the week are of the app:** twelve months, seven heads in the order of the week, and how a day is read aloud. The library has no name of a month in it.
 - **A last day before the first is not valid,** so no form goes out with it. The error of the last field says it, and goes when either of the two is put right. An error that the app wrote there stays.
