@@ -669,6 +669,13 @@ def scripts(lib: Library, out: Path) -> None:
     kit, board, small = lib.kit, lib.board, lib.kit.small
     (out / "js").mkdir()
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
+    # no page shows a part of a desktop app live yet, so none carries their layout: only what the board joined for them goes out
+    whole = data["lib"]
+    for name in ("hang", *(n for n, f in board.form.items() if f["desk"])):
+        if (sheet := lib.lib / f"{name}.css").is_file():
+            data["lib"] = data["lib"].replace(small(sheet.read_text("utf-8")), "")
+    if board.form and data["lib"] == whole:
+        raise SystemExit("ui/docs/build.py: the layouts of the parts of a desktop app are not where they were: see board.lib in ui/gallery/board_build.py")
     hook = (HERE / "live.js").read_text("utf-8")
     alone = json.dumps({k: v for k, v in data.items() if k != "played"}, ensure_ascii=False, separators=(",", ":"))
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here

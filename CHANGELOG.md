@@ -1,13 +1,14 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.18: from, to, and a slider with two ends (no version)
-AR-18.18 · 2026-12-28 · 03:13 to 04:26 UTC · 34 min, and 39 min parked
+AR-18.18 · 2026-12-28 · 03:13 to 04:39 UTC · 47 min, and 39 min parked
 - **`date-range`:** a first and a last day, each a native date input in a `field`, and one calendar at a button beside them. Two presses pick both, in any order, and then the box closes. All of it works by key: a day, a week, the ends of the week, a month, a year, as in the date picker of the W3C. Escape leaves the fields as they were, also after the first of the two days.
 - **The words of the calendar and the first day of the week are of the app:** twelve months, seven heads in the order of the week, and how a day is read aloud. The library has no name of a month in it.
 - **A last day before the first is not valid,** so no form goes out with it. The error of the last field says it, and goes when either of the two is put right. An error that the app wrote there stays.
 - **`range-slider`:** two native ranges on one track. The thumb that moves stops at the other one, and the app never hears that they crossed. Each has a name ("Price from") and the words of its value. A finger takes the nearer thumb; when both are on one place, the first move says which one goes. A touch that becomes a scroll of the page changes nothing.
 - **`calendar.js`:** the days of a month and their keys, in a file of its own that is no part, for the row AR-18.17 to take over.
 - **The front check** knows both parts. A finger at the right end of a slider is asked for a higher sum of its values: with one thumb that is the same question. No limit changed.
+- **The documentation is lighter:** its scripts carried the layouts of the parts of a desktop app, which no page of it shows live. The page of `tabs` went from 90 to 87 kB; its limit of 90 stayed.
 - **The look:** rcl alone; the 14 others and the starter say "not drawn yet". To press: `docs/plans/ar-18/from-to.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.16: choice in a form, and tags in a field (no version)
