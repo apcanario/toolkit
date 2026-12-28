@@ -1,5 +1,15 @@
 # Next
 
+**Machine mark, and old notes (2026-12-28, step AR-18.36):** the components `machine-mark` and `old-notes`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.36. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-36.jpg`, `desktop-36.jpg` and `themes-36.jpg`, and the merge.
+- Backlog: groups in `old-notes`, by source or by weight, and a search. No case has so many notes yet.
+- Backlog: `old-notes` does not hear of a note over the page that the app takes away in code (`away()` of `several-notes`). The app calls `drop()` today.
+- Backlog: a value that a person wrote over, and the way back to that of the machine. Today the app takes the mark away.
+- Backlog: `machine-mark` in a cell and in the head of a `work-table`. It was not tried there.
+- Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table.
+- Backlog, a find: a toast whose `text` element is empty in the markup shows no words: `write()` of `ui/lib/core.js` changes a text that is there and makes none.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Table in levels, and filter rules (2026-12-28, step AR-18.34):** the components `table-in-levels` and `filter-rules`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.34. The row "Search" is out of the menu of the armory site. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-34.jpg`, `desktop-34.jpg` and `themes-34.jpg`, and the merge.
 - Backlog: a sort in `table-in-levels` that sorts in each branch, and ticks where a parent is partly ticked.

@@ -53,6 +53,8 @@ import './form-steps.js';
 import './tree.js';
 import './table-in-levels.js';
 import './filter-rules.js';
+import './machine-mark.js';
+import './old-notes.js';
 import './two-panes.js';
 import './small-question.js';
 import './open-rows.js';

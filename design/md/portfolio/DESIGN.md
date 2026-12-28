@@ -254,7 +254,9 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **large-number**: One number that matters, large, with its name and how it changed.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
+- **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **questions**: Questions that a person answers in their head, and then opens the answer.

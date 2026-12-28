@@ -304,6 +304,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
 - **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
@@ -311,6 +312,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
+- **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.

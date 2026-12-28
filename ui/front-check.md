@@ -122,6 +122,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **A table in levels, and filter rules** are drawn there too, by the base in each theme with a `theme.css`. In the table one row is looked at open, on its way and not come, and its first cell under a hand and pressed. The rules are looked at with three, with none, and with a test that asks for no value. They are higher than a phone, so the window of the check is as high as they are: what is under its edge is in no picture.
 
+**A machine mark, and old notes** are drawn there too, by the base in each theme with a `theme.css`. Both are looked at closed and open. A new note must be told from one that was seen with no colour, and with no notes the words that say so must be there.
+
 **A list of commands, and a tour** are drawn there too. The list is opened: a command is looked at marked and not marked, and must be told with no colour; then with answers on their way, with none and with some found. The tour is looked at from its second step on: the thing that it speaks of must look as before, and the line round it needs 3:1.
 
 **An error page, and a used space** are drawn there too. The page is looked at in each of its three kinds: each has a sign, and no two have one form with no colour. After a try that did not work its other words are seen. A used space is looked at large and small, always at the same number: good, nearly full, full, over the limit and not known each look different with no colour, and what is used has 3:1 against what is left. The name and the line of a small one are heard and not seen, as the contract says, so the check does not look for them on the picture.

@@ -19,5 +19,7 @@
 [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { border-color: transparent transparent var(--fg); }
 @media (hover: hover) { [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):hover { box-shadow: 0 1px 0 var(--fg); } }
 [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { border-color: transparent transparent var(--red); }
+/* AR-18.36: a button that a hand fills has its number the other way round. */
+@media (hover: hover) { [data-part="old-notes"] > [data-el="opener"]:hover [data-part="count"] { background: var(--bg); color: var(--fg); } }
 [data-part="cut-words"] > [data-el="all"]:focus-visible { outline-offset: 2px; }
 [data-place], [data-part] { -webkit-font-smoothing: antialiased; }

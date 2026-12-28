@@ -123,6 +123,7 @@
 --a-sign-good: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z");
 --a-sign-warn: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z");
 --a-sign-bad: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z");
+--a-sign-machine: path(evenodd, "M0.5 0.5h2.5v2.5h-2.5zM12.5 0.5h2.5v2.5h-2.5zM0.5 3.5h2.5v2.5h-2.5zM3.5 3.5h2.5v2.5h-2.5zM9.5 3.5h2.5v2.5h-2.5zM12.5 3.5h2.5v2.5h-2.5zM0.5 6.5h2.5v2.5h-2.5zM6.5 6.5h2.5v2.5h-2.5zM12.5 6.5h2.5v2.5h-2.5zM0.5 9.5h2.5v2.5h-2.5zM12.5 9.5h2.5v2.5h-2.5zM0.5 12.5h2.5v2.5h-2.5zM12.5 12.5h2.5v2.5h-2.5z");
 --a-sign-up: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); --a-sign-down: path(evenodd, "M7 14 13 8 11.600 6.600 8 10.200V0H6V10.200L2.400 6.600 1 8z"); --a-sign-same: path(evenodd, "M0 6H14V8H0z");
 --a-sign-up-bad: path(evenodd, "M7 1 14 13H0z"); --a-sign-down-bad: path(evenodd, "M7 13 14 1H0z");
 }
@@ -242,6 +243,9 @@
 [data-place][data-place][data-place] :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):hover) { box-shadow: 0 1px 0 var(--fg); }
 }
 [data-place][data-place][data-place] :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible) { border-color: transparent transparent var(--red); }
+@media (hover: hover) {
+[data-place][data-place][data-place] :where([data-part="old-notes"] > [data-el="opener"]:hover [data-part="count"]) { background: var(--bg); color: var(--fg); }
+}
 [data-place][data-place][data-place] :where([data-part="cut-words"] > [data-el="all"]:focus-visible) { outline-offset: 2px; }
 [data-place][data-place][data-place] :where([data-place]), [data-place][data-place][data-place]:where([data-place]), [data-place][data-place][data-place] :where([data-part]) { -webkit-font-smoothing: antialiased; }</style>
 <style data-look="esc" media="not all">:host {
@@ -388,6 +392,7 @@
 --a-sign-good: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z");
 --a-sign-warn: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z");
 --a-sign-bad: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z");
+--a-sign-machine: path(evenodd, "M0.5 0.5h2.5v2.5h-2.5zM12.5 0.5h2.5v2.5h-2.5zM0.5 3.5h2.5v2.5h-2.5zM3.5 3.5h2.5v2.5h-2.5zM9.5 3.5h2.5v2.5h-2.5zM12.5 3.5h2.5v2.5h-2.5zM0.5 6.5h2.5v2.5h-2.5zM6.5 6.5h2.5v2.5h-2.5zM12.5 6.5h2.5v2.5h-2.5zM0.5 9.5h2.5v2.5h-2.5zM12.5 9.5h2.5v2.5h-2.5zM0.5 12.5h2.5v2.5h-2.5zM12.5 12.5h2.5v2.5h-2.5z");
 --a-sign-up: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); --a-sign-down: path(evenodd, "M7 14 13 8 11.600 6.600 8 10.200V0H6V10.200L2.400 6.600 1 8z"); --a-sign-same: path(evenodd, "M0 6H14V8H0z");
 --a-sign-up-bad: path(evenodd, "M7 1 14 13H0z"); --a-sign-down-bad: path(evenodd, "M7 13 14 1H0z");
 }
@@ -571,6 +576,7 @@
 --a-sign-good: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z");
 --a-sign-warn: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z");
 --a-sign-bad: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z");
+--a-sign-machine: path(evenodd, "M0.5 0.5h2.5v2.5h-2.5zM12.5 0.5h2.5v2.5h-2.5zM0.5 3.5h2.5v2.5h-2.5zM3.5 3.5h2.5v2.5h-2.5zM9.5 3.5h2.5v2.5h-2.5zM12.5 3.5h2.5v2.5h-2.5zM0.5 6.5h2.5v2.5h-2.5zM6.5 6.5h2.5v2.5h-2.5zM12.5 6.5h2.5v2.5h-2.5zM0.5 9.5h2.5v2.5h-2.5zM12.5 9.5h2.5v2.5h-2.5zM0.5 12.5h2.5v2.5h-2.5zM12.5 12.5h2.5v2.5h-2.5z");
 --a-sign-up: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); --a-sign-down: path(evenodd, "M7 14 13 8 11.600 6.600 8 10.200V0H6V10.200L2.400 6.600 1 8z"); --a-sign-same: path(evenodd, "M0 6H14V8H0z");
 --a-sign-up-bad: path(evenodd, "M7 1 14 13H0z"); --a-sign-down-bad: path(evenodd, "M7 13 14 1H0z");
 }
@@ -778,6 +784,7 @@
 --a-sign-good: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z");
 --a-sign-warn: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z");
 --a-sign-bad: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z");
+--a-sign-machine: path(evenodd, "M0.5 0.5h2.5v2.5h-2.5zM12.5 0.5h2.5v2.5h-2.5zM0.5 3.5h2.5v2.5h-2.5zM3.5 3.5h2.5v2.5h-2.5zM9.5 3.5h2.5v2.5h-2.5zM12.5 3.5h2.5v2.5h-2.5zM0.5 6.5h2.5v2.5h-2.5zM6.5 6.5h2.5v2.5h-2.5zM12.5 6.5h2.5v2.5h-2.5zM0.5 9.5h2.5v2.5h-2.5zM12.5 9.5h2.5v2.5h-2.5zM0.5 12.5h2.5v2.5h-2.5zM12.5 12.5h2.5v2.5h-2.5z");
 --a-sign-up: path(evenodd, "M7 0 13 6 11.600 7.400 8 3.800V14H6V3.800L2.400 7.400 1 6z"); --a-sign-down: path(evenodd, "M7 14 13 8 11.600 6.600 8 10.200V0H6V10.200L2.400 6.600 1 8z"); --a-sign-same: path(evenodd, "M0 6H14V8H0z");
 --a-sign-up-bad: path(evenodd, "M7 1 14 13H0z"); --a-sign-down-bad: path(evenodd, "M7 13 14 1H0z");
 }
