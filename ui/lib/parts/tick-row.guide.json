@@ -3,7 +3,7 @@
   "is": "One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.",
   "use_when": [
     {"say": "a person ticks things off through the day and must never wait", "seen": "ram www/js/app.js: ticker(), for the items and the daily chips, at 95a79eb"},
-    {"say": "the list is the work and not a setting", "seen": "docs/plans/2026-12-23-components.md, part 1, \"tick row, habit chips\""}
+    {"say": "the list is the work and not a setting", "seen": "docs/plans/2026-12-23-components.md, section 1, \"tick row, habit chips\""}
   ],
   "not_when": [
     {"say": "it turns something on that works from then on", "instead": "switch", "why": "a switch says on and off; a line through the words says that it is over"},

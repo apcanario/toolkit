@@ -2,11 +2,11 @@
   "part": "contents",
   "is": "A list of links to the places of one page, that marks the place where a person reads.",
   "use_when": [
-    {"say": "a long page has headings, and a person jumps between them", "seen": "docs/plans/2026-12-23-components.md, The page: breadcrumbs, contents: sees the place; jumps to a part"},
+    {"say": "a long page has headings, and a person jumps between them", "seen": "docs/plans/2026-12-23-components.md, The page: breadcrumbs, contents: sees the place; jumps to a heading"},
     {"say": "the list stands beside the text and goes with it", "seen": "learning kit/shell.js: inView() and barState(), the outline of a unit while the whole unit scrolls, at 9daef92"}
   ],
   "not_when": [
-    {"say": "the links go to other pages", "instead": "drawer", "why": "this part measures places of the page that is shown"},
+    {"say": "the links go to other pages", "instead": "drawer", "why": "this component measures places of the page that is shown"},
     {"say": "one place is shown at a time", "instead": "tabs", "why": "a scroll has nothing to follow then; for a text with an order take a reader"},
     {"say": "it is a way back up through the pages", "instead": "native:nav", "why": "breadcrumbs are links and need no code"}
   ],

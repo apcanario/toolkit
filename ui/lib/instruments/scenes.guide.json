@@ -19,12 +19,12 @@
     {
       "say": "the picture shows data that a person must read",
       "instead": "none",
-      "why": "a scene says nothing to a screen reader; a chart is a part with words and numbers in the page"
+      "why": "a scene says nothing to a screen reader; a chart is a component with words and numbers in the page"
     },
     {
       "say": "it is the drawing of an instrument under its fields",
       "instead": "handpan",
-      "why": "an instrument has its own loop of frames, which sleeps with its part"
+      "why": "an instrument has its own loop of frames, which sleeps with its component"
     },
     {
       "say": "it is a level that moves with the sound",
@@ -42,7 +42,7 @@
     "the drawings, each a function of one frame that keeps no memory",
     "in each frame: which drawing, the colours as numbers, and what the drawings need",
     "when it is shown and when it is live",
-    "a way to see it: the part hides nothing and shows nothing"
+    "a way to see it: the component hides nothing and shows nothing"
   ],
   "words": [
     "none: a scene has no word"
@@ -63,7 +63,7 @@
   ],
   "access": [
     "a screen reader passes it: nothing in it may be needed",
-    "less motion is a number that the app gives to its drawings; the part has none",
+    "less motion is a number that the app gives to its drawings; the component has none",
     "it never draws while it is not shown, so it costs nothing behind the controls"
   ],
   "limits": [

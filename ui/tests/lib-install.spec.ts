@@ -76,8 +76,8 @@ for (const look of LOOKS) for (const mode of ['light', 'dark']) test(`${look}, $
   }
 });
 
-// The page docs/pages/install.md: what it tells a person to write works as it stands.
-const PAGE = readFileSync(`${UI}docs/pages/install.md`, 'utf8'), blocks = (kind: string) => [...PAGE.matchAll(new RegExp(`^\`\`\`${kind}\\n([\\s\\S]*?)^\`\`\``, 'gm'))].map(m => m[1]);
+// The page docs/pages/first-component.md: what it tells a person to write works as it stands. The names and the versions stand in install.md.
+const PAGE = readFileSync(`${UI}docs/pages/first-component.md`, 'utf8'), blocks = (kind: string) => [...PAGE.matchAll(new RegExp(`^\`\`\`${kind}\\n([\\s\\S]*?)^\`\`\``, 'gm'))].map(m => m[1]);
 /** A folder as the page makes it: the parts and the look that the command names, and the page with the markup in the place of the comment. */
 let folder = ''; // of the last one
 async function follow(page: Page, parts: string[], html: string) {
@@ -98,7 +98,7 @@ async function follow(page: Page, parts: string[], html: string) {
   await page.goto('http://my.page/');
   return { said, lost };
 }
-test('install.md, the first part: the tabs stand in their look, change with a tap and with a key, and the console says which', async ({ page }) => {
+test('first-component.md, the first one: the tabs stand in their look, change with a tap and with a key, and the console says which', async ({ page }) => {
   const { said, lost } = await follow(page, ['tabs'], blocks('html')[0]);
   await page.getByRole('tab', { name: 'Week' }).click();
   await page.keyboard.press('ArrowRight');
@@ -119,10 +119,19 @@ test('install.md, the first part: the tabs stand in their look, change with a ta
   await expect(page.locator('.page')).toHaveCSS('background-color', 'rgb(1, 2, 3)');
   expect(lost).toEqual([]);
 });
-test('install.md, the instrument: a hit is heard and drawn', async ({ page }) => {
+test('first-component.md, the instrument: a hit is heard and drawn', async ({ page }) => {
   const { said, lost } = await follow(page, ['handpan'], blocks('html')[1]);
   await page.locator('[data-el="field"][value="69"]').click();
   expect(said.join()).toMatch(/^69 0?\.?\d+/);
+  expect(lost).toEqual([]);
+});
+test('first-component.md, a button: it stands beside the tabs in its look, and says that it was pressed', async ({ page }) => {
+  expect(PAGE).toContain("import './lib/button.js';");
+  const { lost } = await follow(page, ['tabs', 'button'], blocks('html')[0].replace("import './lib/tabs.js';", "import './lib/tabs.js'; import './lib/button.js';").replace('<script', '<div id="here"></div>\n<script'));
+  await page.locator('#here').evaluate((e, html) => { e.innerHTML = html; e.addEventListener('click', ({ target }) => { (target as HTMLElement).closest('button')!.dataset.heard = ''; }); for (const one of [...e.querySelectorAll('button')].slice(1)) one.remove(); }, readFileSync(join(folder, 'lib/look/markup/button.html'), 'utf8'));
+  const button = page.locator('#here').getByRole('button');
+  await expect(button).toHaveCount(1); await button.click(); await expect(button).toHaveAttribute('data-heard', '');
+  expect(await button.evaluate(e => getComputedStyle(e).fontFamily)).toContain('Inter Tight');
   expect(lost).toEqual([]);
 });
 test('install.md: each name on the page is there, and the versions of the browsers are those of the table', () => {
@@ -132,14 +141,14 @@ test('install.md: each name on the page is there, and the versions of the browse
   const parts = Object.values(JSON.parse(readFileSync(`${UI}lib/groups.json`, 'utf8')) as Record<string, string>).flatMap(names);
   expect(parts.length).toBeGreaterThan(60);
   expect(parts.filter(n => ![...has('parts', '.json'), ...has('instruments', '.json')].includes(n))).toEqual([]);
-  expect(names('Looks to take').sort()).toEqual(LOOKS.filter(l => PAGE.includes(`\`${l}\``)).sort());
+  expect(names('Themes to take').sort()).toEqual(LOOKS.filter(l => PAGE.includes(`\`${l}\``)).sort());
   const { groups } = JSON.parse(readFileSync(`${UI}docs/data/browsers.json`, 'utf8')), most = (rows: any[]) => ['chrome', 'firefox', 'safari'].map(b => String(Math.max(...rows.map(g => +g.least[b].version))));
   const row = (start: string) => PAGE.split('\n').find(l => l.startsWith(`| ${start}`))!.split('|').slice(2, 5).map(c => c.trim()), of = (...n: string[]) => groups.filter((g: any) => n.some(x => g.name.startsWith(x)));
-  expect(row('the parts, with your own look')).toEqual(most(of('standard')));
+  expect(row('the components, with your own theme')).toEqual(most(of('standard')));
   expect(row('with an instrument')).toEqual(most(of('standard', 'instruments')));
-  expect(row('with a look to take')).toEqual(most(groups));
+  expect(row('with a theme to take')).toEqual(most(groups));
 });
-test('install.md, a sheet: a button of the page opens it when its tile is deleted and its box has no height', async ({ page }) => {
+test('first-component.md, a sheet: a button of the page opens it when its tile is deleted and its box has no height', async ({ page }) => {
   const { lost } = await follow(page, ['tabs', 'sheet'], blocks('html')[0].replace("import './lib/tabs.js';", "import './lib/tabs.js'; import './lib/sheet.js';").replace('<script', '<button data-opens="settings">Mine</button><div id="here"></div>\n<script'));
   const sheet = readFileSync(join(folder, 'lib/look/markup/sheet.html'), 'utf8').replace(/(?<=<\/dialog>)[\s\S]*(?=\n<\/div>)/, '').replace('id="sheet"', 'id="settings"').replace('<div data-cell="sheet">', '<div data-cell="sheet" style="height: 0">');
   expect(sheet).not.toContain('Open sheet');

@@ -40,13 +40,13 @@
     "the button that opens the list is no stop of the keyboard: the keys of the field do the same"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "up to about 500 answers in the page were tried; for more let the app find them",
     "one line of words for an answer: no picture, no groups, no words of its own that become a new answer",
     "the number of answers that are left is not said by the library",
     "before the script runs, or with none, it is a field that sends no value",
     "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
-    "no person has tested it with a screen reader, and this part needs it most"
+    "no person has tested it with a screen reader, and this component needs it most"
   ],
   "related": ["multiselect", "select", "field", "search", "form"],
   "status": { "state": "progress", "since": "10cf5060", "reviewed": null }

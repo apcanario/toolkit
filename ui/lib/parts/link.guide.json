@@ -30,10 +30,10 @@
     "the sign of a link that leaves the site is drawn, and nobody hears it: so the name of the site is in the words"
   ],
   "limits": [
-    "no public app runs on this part yet",
-    "a look can give a visited link another colour and nothing more: browsers do not let a page find out where a person was",
-    "a new window is not opened, and the part does not warn of one",
-    "the looks are not tested from right to left",
+    "no public app runs on this component yet",
+    "a theme can give a visited link another colour and nothing more: browsers do not let a page find out where a person was",
+    "a new window is not opened, and the component does not warn of one",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["button", "row", "card"],

@@ -7,15 +7,15 @@
   ],
   "not_when": [
     {"say": "the page is read in one go", "instead": "contents", "why": "a list of the places is enough; steps would cut it for nothing"},
-    {"say": "the parts have no order", "instead": "tabs", "why": "a reader says next and previous"},
+    {"say": "the sections have no order", "instead": "tabs", "why": "a reader says next and previous"},
     {"say": "a person fills in a form in steps", "instead": "form-steps", "why": "a form must hold a person back at a mistake"},
     {"say": "it turns through pictures or records", "instead": "pager", "why": "a pager counts and draws nothing"}
   ],
   "app_gives": [
     "the text cut into steps, with links to the next and the previous one",
-    "the list of the steps (the part contents)",
+    "the list of the steps (the component contents)",
     "where the place is kept: listen to partchange, and write data-at before mount()",
-    "for an address with a part in it: reveal() after the page is there",
+    "for an address with a place in it: reveal() after the page is there",
     "the words round the number: \"Section 3 of 9\"",
     "tabindex=\"-1\" on the headings of the steps, or the focus is lost with each step"
   ],

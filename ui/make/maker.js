@@ -65,7 +65,7 @@ async function turnTo(next, done, from) {
   if (!data.looks[next.look]) {
     coming = next;
     $('k-start').setAttribute('aria-busy', 'true');
-    try { await open(next.look); } catch { delete waits[next.look]; tell(packed[next.look].pack ? 'This browser cannot unpack a look. It needs one from 2023 or newer.' : 'The look did not come. Is the network there? Then choose it again.'); return; } finally { $('k-start').removeAttribute('aria-busy'); }
+    try { await open(next.look); } catch { delete waits[next.look]; tell(packed[next.look].pack ? 'This browser cannot unpack a theme. It needs one from 2023 or newer.' : 'The theme did not come. Is the network there? Then choose it again.'); return; } finally { $('k-start').removeAttribute('aria-busy'); }
     if (turn !== asked) return;
     coming = null;
   }
@@ -198,7 +198,7 @@ for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'k-instru
 function count() {
   const list = wanted(), all = madeOf(data, list).filter(p => p in data.parts), more = all.length - list.length;
   $('k-zip').disabled = !list.length;
-  $('k-sum').textContent = list.length ? `${list.length} parts${more ? `, and ${more} that they need` : ''}` : 'Choose a part.';
+  $('k-sum').textContent = list.length ? `${list.length} components${more ? `, and ${more} that they need` : ''}` : 'Choose a component.';
 }
 $('k-take').addEventListener('change', count);
 $('k-take').addEventListener('click', e => { const which = e.target.closest('.plain[value]')?.getAttribute('value'); if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });

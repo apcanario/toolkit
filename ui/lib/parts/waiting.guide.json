@@ -16,7 +16,7 @@
     "a place for it in the page before the wait begins, beside what loads and not in it",
     "that the wait begins, and that it is over: also after a fault, or the sign stays for ever",
     "the thing itself in the page first, and then the word that it is there",
-    "a button to try again: it stands beside the part, and is there all the time"
+    "a button to try again: it stands beside the component, and is there all the time"
   ],
   "words": [
     "the wait says what comes: \"The invoices are on their way\", and not \"Loading\"",
@@ -35,10 +35,10 @@
     "with less motion the sign stands still, and the words say the rest"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "it never gives up by itself: the app ends each wait",
     "a framework that makes the element anew during a wait begins it anew: it must keep it, and change its state",
-    "a wait that begins and ends in one task of the script is not seen by the part, so it is not said",
+    "a wait that begins and ends in one task of the script is not seen by the component, so it is not said",
     "nothing says after a long time that it still waits",
     "no person has tested it with a screen reader"
   ],

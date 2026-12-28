@@ -82,7 +82,7 @@
     "where there is no room beside the page it holds the focus, so nobody is lost behind it"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "the focus goes into the panel with each row: who only wants to look goes back with one key",
     "nothing says aloud that the words in it changed while the focus is in the page",
     "a person cannot drag it wider",

@@ -14,7 +14,7 @@
     { "say": "there are five answers or less", "instead": "choice", "why": "all of them are in view, with one press for each" }
   ],
   "app_gives": [
-    "the part `field` round it, with its label, its hint and its error",
+    "the component `field` round it, with its label, its hint and its error",
     "a name for the input, and min, max and step as the server wants them",
     "a name for each button that says what changes: \"One guest more\"",
     "sync(part) after it writes a new value in code",
@@ -38,7 +38,7 @@
     "a button that has nowhere to go says that it is off, and keeps its place"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "a point or a comma for the parts of one: the browser decides it by its own language, and not by that of the page",
     "a unit does not stand in the line; the label says it",
     "a button that is held goes one step, and not on and on",

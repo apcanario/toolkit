@@ -1,15 +1,15 @@
 <div class="maker" data-show="light">
 <header id="k-head"><h1>Make your kit</h1><p id="k-seed" hidden></p><button type="button" id="k-undo" data-part="button" disabled>Undo</button></header>
 
-<section id="k-stage" aria-label="The parts in your look" tabindex="-1">
+<section id="k-stage" aria-label="The components in your theme" tabindex="-1">
 <div id="k-turn" data-part="choice" aria-label="Show"><button type="button" data-el="item" value="light" aria-checked="true">Light</button><button type="button" data-el="item" value="dark">Dark</button></div>
 <section data-of="light" aria-label="Light"><h2 class="cap">Light</h2><div class="host"></div></section>
 <section data-of="dark" aria-label="Dark"><h2 class="cap">Dark</h2><div class="host"></div></section>
 </section>
 
-<section id="k-desk" aria-label="Change the look" tabindex="-1">
+<section id="k-desk" aria-label="Change the theme" tabindex="-1">
 <div data-part="tabs" data-el="tabs" aria-label="What to change">
-<button type="button" data-el="tab" value="look" aria-controls="p-look" aria-selected="true">Look</button>
+<button type="button" data-el="tab" value="look" aria-controls="p-look" aria-selected="true">Theme</button>
 <button type="button" data-el="tab" value="colour" aria-controls="p-colour">Colour</button>
 <button type="button" data-el="tab" value="shape" aria-controls="p-shape">Shape</button>
 <button type="button" data-el="tab" value="effects" aria-controls="p-effects">Effects</button>
@@ -17,7 +17,7 @@
 <div class="panels">
 <div data-el="panel" id="p-look">
 <div class="ask-one"><span id="n-start">Start from</span><div data-part="choice" id="k-start" aria-labelledby="n-start"></div><p id="k-line"></p></div>
-<div class="with"><button type="button" class="plain" id="k-again">Back to the look as drawn</button><button type="button" class="plain" data-link>Copy the address of this kit</button></div>
+<div class="with"><button type="button" class="plain" id="k-again">Back to the theme as drawn</button><button type="button" class="plain" data-link>Copy the address of this kit</button></div>
 <form id="k-open" class="ask-one"><label for="k-text">Or open a seed or the address of a kit</label><div class="with"><input id="k-text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="k7f3q"><button type="submit" class="plain">Open</button></div></form>
 </div>
 <div data-el="panel" id="p-colour" hidden>
@@ -60,10 +60,10 @@
 <dialog id="k-take" data-part="sheet" data-el="sheet">
 <header><h2 data-el="heading">Take it</h2><button type="button" data-part="button" data-el="close">Close</button></header>
 <div data-el="body">
-<p>One zip: the parts, your look, the typeface with its licence, a page that opens, and a DESIGN.md. No account, and nothing leaves this page.</p>
+<p>One zip: the components, your theme, the typeface with its licence, a page that opens, and a DESIGN.md. No account, and nothing leaves this page.</p>
 <p class="with"><button type="button" class="plain" value="shown">Those on the page</button><button type="button" class="plain" value="all">All</button><button type="button" class="plain" value="none">None</button></p>
 <p><button type="button" class="plain" data-link>Copy the address, to send this kit</button></p>
-<fieldset id="k-standard"><legend>Standard parts</legend></fieldset>
+<fieldset id="k-standard"><legend>Standard components</legend></fieldset>
 <fieldset id="k-instruments-list"><legend>Instruments</legend></fieldset>
 </div>
 <footer class="acts"><p id="k-sum" role="status"></p><button type="button" class="full" id="k-zip">Take the zip</button></footer>

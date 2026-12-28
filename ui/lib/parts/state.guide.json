@@ -36,9 +36,9 @@
     "it says nothing aloud by itself: the line of the app does"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "six kinds and no more: two states of one kind differ in their word alone",
-    "with no look the word stands alone",
+    "with no theme the word stands alone",
     "the red sign of a fault is for the ground of the page: on another ground look at it, it needs 3:1",
     "printed with no grounds the signs are gone, and the words stay",
     "no person has tested it with a screen reader"

@@ -37,12 +37,12 @@
     "over the page the focus goes into it, and back to its button"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "one level of groups: no group in a group",
     "a finger sees no words in the rail: on a tablet it needs pictures that people know, or it begins in full",
     "before the script runs it stands in the page in full, on a phone over the content",
     "over the page it is no dialog: the page behind it can scroll",
-    "its width is of the look; no person can drag it",
+    "its width is of the theme; no person can drag it",
     "no person has tested it with a screen reader"
   ],
   "related": ["tree", "top-bar", "drawer", "breadcrumbs", "tooltip"],

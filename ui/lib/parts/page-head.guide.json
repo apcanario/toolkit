@@ -66,7 +66,7 @@
     "in the open box one goes from action to action, and the focus goes back to the button when it closes"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
     "it goes away with the page: nothing of it stays at the top while one scrolls",
     "all actions but the main one fold together; it does not keep two of them because two would fit",
     "the box is no menu for a screen reader: its actions are buttons, and the arrows do nothing",

@@ -15,7 +15,7 @@
     { "say": "a person follows a pace: in, hold, out", "instead": "breath-ring", "why": "a meter shows how loud it is and is never said aloud; a ring shows where a breath is, with its word" }
   ],
   "app_gives": [
-    "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The part listens to no sound",
+    "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The component listens to no sound",
     "a value that the ear agrees with: decibels put on 0 to 1, and not the sample itself. From -48 dB to 0 dB is a good start",
     "the words of each number, as it is then: a screen reader gets those of the loudest number of the last second, so a beat is not told as silence",
     "a last level(part, 0) when the sound stops, or the column stays up",
@@ -33,14 +33,14 @@
   "access": [
     "a screen reader finds the level and its words when a person goes there. It is never told of a change: it would never stop",
     "with less motion the column moves five times in a second, and the peak does not fall slowly",
-    "too loud must be said in words too: the part has no state for it"
+    "too loud must be said in words too: the component has no state for it"
   ],
   "limits": [
     "it stands up: there is no layout for one that lies flat",
     "little use yet: one public app has it, with code of its own",
     "no scale with numbers, and no mark for \"too loud\"",
     "one column: for left and right take two",
-    "the looks draw it beside a fader. Alone it has the drawing, and the app gives the size",
+    "the themes draw it beside a fader. Alone it has the drawing, and the app gives the size",
     "no person has tested it with a screen reader"
   ],
   "related": ["dial", "slider"],

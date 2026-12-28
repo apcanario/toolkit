@@ -118,10 +118,10 @@ class Site(unittest.TestCase):
         self.assertEqual(build.TITLE, json.loads((UI / "product" / "name.json").read_text("utf-8"))["name"])
         for page in self.out.glob("**/*.html"):
             if "try" not in page.parts:
-                self.assertIn(f'<a class="home" href="{"../" if page.parent.name == "parts" else ""}index.html">{build.TITLE}</a>', page.read_text("utf-8"), page.name)
+                self.assertRegex(page.read_text("utf-8"), f'<a class="home" data-el="name" href="{"../" if page.parent.name == "parts" else ""}index.html"[^>]*>{build.TITLE}</a>', page.name)
 
     def test_install_names_each_part_and_each_look_to_take(self):
-        text = (self.out / "install.md").read_text("utf-8").split("## Which parts there are")[1].split("\n## ")[0]
+        text = (self.out / "install.md").read_text("utf-8").split("## Which components there are")[1].split("\n## ")[0]
         named = set(re.findall(r"`([\w-]+)`", text))
         lib = build.Library(UI)
         self.assertEqual({p.name for p in lib.parts} - named, set())
@@ -174,15 +174,46 @@ class Site(unittest.TestCase):
     def test_a_planned_part_leaves_the_list_when_its_contract_comes(self):
         ui = copy_of(self.top / "comes" / "ui")
         name = build.pretty(PLANNED)
-        self.assertIn(f"<strong>{name}</strong>", (self.out / "index.html").read_text("utf-8"))
+        self.assertIn(f"<strong>{name}</strong>", (self.out / "components.html").read_text("utf-8"))
         for f in (ui / "lib" / "parts").glob("fit.*"):
             f.with_name(f.name.replace("fit", PLANNED, 1)).write_text(f.read_text("utf-8").replace('"fit"', f'"{PLANNED}"').replace("fit.", f"{PLANNED}."), "utf-8")
         shutil.copyfile(ui / "lib" / "fit.js", ui / "lib" / f"{PLANNED}.js")
         out = self.top / "came"
         build.write_site(ui, out)
-        text = (out / "index.html").read_text("utf-8")
+        text = (out / "components.html").read_text("utf-8")
         self.assertNotIn(f"<strong>{name}</strong>", text)
         self.assertRegex(text, rf'parts/{PLANNED}\.html">{name}</a> <span class="sign done">')
+
+    def test_the_words_of_the_home(self):
+        """Approved by the owner of the library, letter for letter; on the page, in its twin, and the first two in the README of the product."""
+        first = "Free components for your website or app."
+        second = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Each one comes in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
+        give, line = "Give your AI this address and tell it what you want.", "Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]"
+        for name in ("index.html", "index.md"):
+            text = (self.out / name).read_text("utf-8")
+            for words in (first, second, give, line, "Browse components", "Get started", "Build with AI"):
+                self.assertIn(words, text, name)
+        page = check.Page((self.out / "build-with-ai.html").read_text("utf-8"))
+        self.assertIn(line, [c.strip() for c in page.codes])
+        self.assertIn(give, page.read)
+        readme = (UI / "product" / "README.md").read_text("utf-8")
+        for words in (first, second, give, line):
+            self.assertIn(words, readme)
+
+    def test_no_old_address_is_dead(self):
+        """Each page is there, and each place in it: with its id, or with a link of that id to where it stands now (page.js goes on). That those links lead somewhere, check.py holds."""
+        old = json.loads((UI / "docs" / "data" / "addresses.json").read_text("utf-8"))["pages"]
+        self.assertGreater(len(old), 8)
+        for page, places in old.items():
+            self.assertEqual(set(places) - set(check.Page((self.out / page).read_text("utf-8")).ids), set(), page)
+
+    def test_the_words_part_and_look(self):
+        words = check.other_words
+        for line in ("A look draws it", "in this look.", "Parts that no kit has", "the part, and `x`", "for one look only", "a part of its own", "The look: rcl"):
+            self.assertTrue(words(line), line)
+            self.assertFalse(words(check.changed(line)), line)
+        for line in ("a part of the page", "a person looks for one", "look at e.target", "draw(part) in it", "parts/tabs.json", "data-part", 'phase: "look"', "how it looks", "it looks like a fault"):
+            self.assertEqual((words(line), check.changed(line)), ((), line))
 
     def test_each_planted_fault_is_found(self):
         def text(name, old, new):
@@ -220,7 +251,7 @@ class Site(unittest.TestCase):
             ("a part is not in llms.txt", text("llms.txt", "parts/handpan.md", "parts/tabs.md"), "does not name handpan"),
             ("a part is not in the skill", lambda at: (at / "SKILL.md").write_text((at / "SKILL.md").read_text("utf-8").replace("parts/handpan.md", "parts/tabs.md"), "utf-8"), "does not name handpan"),
             ("a part that the search does not find", text("search.json", "parts/handpan.html", "parts/tabs.html"), "does not find handpan"),
-            ("a part in another group of the first page", text("index.md", "## Music", "## Musik"), "index.md: has handpan in no group"),
+            ("a part in another group of the list", text("components.md", "## Music", "## Musik"), "components.md: has handpan in no group"),
             ("a part in another group of the menu", text("parts/tabs.html", "<h2>Music</h2>", "<h2>Musik</h2>"), "its menu has handpan in another group"),
             ("the search has a part in another group", text("search.json", '"group":"Music"', '"group":"Navigation"'), "search.json: does not find"),
             ("the data have other groups", text("parts.json", '"name": "Music"', '"name": "Musik"'), "has other groups"),
@@ -231,15 +262,21 @@ class Site(unittest.TestCase):
             ("a file of the library is another one", text("try/lib/core.js", "core 1", "core 2"), "is not the file of the library"),
             ("a code with no copy", text("parts/tabs.html", 'class="copy"', 'class="cop"'), "no button to copy"),
             ("a part with another state in the menu", text("which.html", '>Tabs</a><span class="sign done">Done', '>Tabs</a><span class="sign todo">Done'), "which.html: does not say that tabs is Done"),
-            ("a part with another state in the list", text("index.html", '>Tabs</a> <span class="sign done">Done', '>Tabs</a> <span class="sign done">Stable'), "index.html: does not say that tabs is Done"),
+            ("a part with another state in the list", text("components.html", '>Tabs</a> <span class="sign done">Done', '>Tabs</a> <span class="sign done">Stable'), "components.html: does not say that tabs is Done"),
             ("a part with no state on its page", text("parts/tabs.html", '<p><span class="sign done">Done</span></p>', ""), "parts/tabs.html: does not say that tabs is Done"),
-            ("a mark that nobody explains", text("index.html", "It works, each look draws it, and no change is planned.", ""), "does not say what Done means"),
-            ("a planned part is not in the list", text("index.html", f"<strong>{build.pretty(PLANNED)}</strong>", ""), f"how far {PLANNED} is"),
+            ("a mark that nobody explains", text("components.html", "It works, each theme draws it, and no change is planned.", ""), "does not say what Done means"),
+            ("a planned part is not in the list", text("components.html", f"<strong>{build.pretty(PLANNED)}</strong>", ""), f"how far {PLANNED} is"),
             ("the data have other states", text("parts.json", '"name": "In progress"', '"name": "Trial"'), "has other states"),
             ("the looks come before the end", text("parts/tabs.html", 'id="contract"', 'id="contract-2"><i id="looks"></i><i id="contract"'), "the looks do not come last"),
             ("another order in the twin", text("parts/tabs.md", "## Install", "## Keys and access"), "parts/tabs.md: has another order"),
-            ("another order on the page", text("parts/alert.html", '<h2 id="install">Install</h2>', '<h2 id="install">Looks</h2>'), "parts/alert.html: has another order"),
-            ("a page with no word about the looks", text("parts/alert.html", '<h2 id="looks">Looks</h2>', ""), "parts/alert.html: has another order"),
+            ("another order on the page", text("parts/alert.html", '<h2 id="install">Install</h2>', '<h2 id="install">Themes</h2>'), "parts/alert.html: has another order"),
+            ("a page with no word about the looks", text("parts/alert.html", '<h2 id="looks">Themes</h2>', ""), "parts/alert.html: has another order"),
+            ("a page says part to a reader", text("install.html", "You copy the components", "You copy the parts"), 'says "part" or "look" to a reader'),
+            ("a name that is only heard says look", text("parts/tabs.html", 'aria-label="Theme"', 'aria-label="Look"'), 'says "part" or "look" to a reader'),
+            ("the file for an agent says look", text("llms.txt", "A theme draws it", "A look draws it"), 'says "part" or "look" to a reader'),
+            ("the name leads to another page", text("which.html", 'data-el="name" href="index.html"', 'data-el="name" href="which.html"'), "its name does not lead home"),
+            ("the section of the page is closed", text("themes.html", 'aria-expanded="true" aria-controls="of-themes"', 'aria-expanded="false" aria-controls="of-themes"'), "is not the one that is open"),
+            ("the page is not marked in the menu", text("changes.html", ' aria-current="page"', ""), "is not marked in the menu"),
             ("a look is lost", lambda at: (at / "looks" / "esc" / "look.css").unlink(), "looks/esc/look.css"),
             ("nobody filled a place", text("foundations.md", "## Engines", "## Engines\n\n{{engine}}"), "nobody filled"),
         ]:

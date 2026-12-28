@@ -14,7 +14,7 @@
     "both modes in its colours",
     "a line in the head of the page that writes the stored data-theme before the first picture, or the page flashes",
     "where the choice is kept: listen to partchange",
-    "with a look of this library: data-attribute=\"data-mode\", for its looks read that one, and data-mode in that line of the head too"
+    "with a theme of this library: data-attribute=\"data-mode\", for its themes read that one, and data-mode in that line of the head too"
   ],
   "words": ["the name says what it does: \"Switch theme\"", "no word for the mode that is on, unless the app changes it with each turn"],
   "examples": [

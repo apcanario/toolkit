@@ -285,7 +285,7 @@ test('it is a page of the documentation: in the menu, a look comes when it is ch
   page.on('request', r => { if (!r.url().startsWith(at) && !/^(data|blob):/.test(r.url())) noise.push(r.url()); });
   try {
     await page.goto(`${at}index.html`);
-    await page.getByRole('link', { name: 'Make your kit' }).first().click();
+    await page.locator('main').getByRole('link', { name: 'Make your kit' }).click();
     await page.waitForSelector('html[data-ready]');
     expect(asked.filter(f => /^make\/\w+\.json$/.test(f))).toEqual(['make/starter.json']);
     await page.getByRole('radio', { name: 'Ram' }).click();
@@ -297,7 +297,7 @@ test('it is a page of the documentation: in the menu, a look comes when it is ch
     execFileSync('python3', ['-m', 'zipfile', '-e', join(tmp, 'docs.zip'), join(tmp, 'docs')]);
     execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), '--check', join(tmp, 'docs/my-kit/lib')]);
     await page.keyboard.press('Escape');
-    await page.getByRole('link', { name: 'armory' }).click();
+    await page.getByRole('link', { name: 'armory', exact: true }).click();
     await expect(page).toHaveURL(/\/index\.html(\?|$)/);
   } finally { server.close(); }
 });
@@ -333,7 +333,7 @@ test('while a look is on its way: a change goes to it, Undo stops it, and the zi
   await page.getByRole('slider', { name: 'Size' }).focus();
   await page.keyboard.press('End');
   await expect.poll(() => page.url()).toContain('#look=esc&size=125');
-  await tab(page, 'Look');
+  await tab(page, 'Theme');
   await page.getByRole('radio', { name: 'Ram' }).click();
   await page.getByRole('button', { name: 'Undo' }).click();
   await page.waitForTimeout(900);

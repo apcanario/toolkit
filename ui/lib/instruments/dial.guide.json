@@ -22,8 +22,8 @@
   "app_gives": [
     "a native input in the surface: a range, or a number for data-form=\"number\", with min, max, step and value. The value in the markup is the standard value, and two taps go back to it",
     "a name (label), and a unit for a number",
-    "a place with a height: the part fills it. 124 by 174 px is enough for a dial, and with 172 by 222 px it is larger",
-    "a drawing: with no look the surface is an empty box. The boxes data-turn, data-thumb and data-mark move with the value",
+    "a place with a height: the component fills it. 124 by 174 px is enough for a dial, and with 172 by 222 px it is larger",
+    "a drawing: with no theme the surface is an empty box. The boxes data-turn, data-thumb and data-mark move with the value",
     "what it does, in the listener of partchange, at each step of the drag. The native change comes one time, when the finger is up: save the value there",
     "the way back: a browser puts old values in after your script, and the library brings the drawing and the words in line with them. An app that keeps the value too reads it from the input in pageshow, or writes autocomplete=\"off\" on the input",
     "for a fader with a meter: the call level() of the meter, as often as the sound changes"
@@ -50,7 +50,7 @@
     "a finger on it does not scroll the page: leave room beside it on a phone",
     "one finger for each dial; a second one on the same dial is not heard",
     "on a phone the first drag is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up",
-    "the looks are not tested from right to left",
+    "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
   "related": ["slider", "touch-pad", "meter"],

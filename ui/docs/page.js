@@ -1,11 +1,16 @@
 // The frame of the site: copy, the search, the list of needs, and the examples that run in pages of their own (try.js). With no script each of them is a link or a list.
-// The parts of the frame (tabs, disclosure, field, sheet, button) are the library's own.
+// The parts of the frame (side-nav, top-bar, tabs, disclosure, field, sheet, button) are the library's own.
 import { mount } from './core.js';
 
 const KEY = Symbol.for('toolkit.lib.roots');
 if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
 
-const make = (tag, more = {}, ...inside) => { const el = Object.assign(document.createElement(tag), more); el.append(...inside); return el; };
+// an old address names a place that stands on another page now, or under another name: the page has a link with that id, and the way goes on
+const onward = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && 'moved' in to.dataset) location.replace(to.href); };
+onward();
+addEventListener('hashchange', onward);
+
+export const make = (tag, more = {}, ...inside) => { const el = Object.assign(document.createElement(tag), more); el.append(...inside); return el; };
 
 // ---- copy
 const heard = make('p', { className: 'hush', role: 'status' });
@@ -37,9 +42,6 @@ document.addEventListener('click', async e => {
 document.addEventListener('click', e => {
   const more = e.target.closest('.more');
   if (more) { const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); more.dataset.word ??= more.textContent; more.textContent = open ? 'Show less' : more.dataset.word; }
-  // the list of sections closes when it was used, or left
-  const sections = document.querySelector('.here[open]');
-  if (sections && (e.target.closest('.here a') || !e.target.closest('.here'))) sections.open = false;
 });
 
 // ---- the live part: all looks at once, and one form of the part at a time on a phone
@@ -63,17 +65,17 @@ const EMPTY = new Set('a an and are as at be by can for from i in is it its me m
 const wordsOf = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 // "slides" and "sliding" are "slide": the ends of a word count for nothing
 const root = word => word.length > 4 ? word.replace(/(?:ings?|ed|es|s|e)$/, '') : word;
-const asked = text => { const all = wordsOf(text), some = all.filter(w => !EMPTY.has(w)); return [...new Set(some.length ? some : all)]; };
-const setOf = text => { const all = [...new Set(wordsOf(text))]; return { all, roots: new Set(all.map(root)) }; };
+export const asked = text => { const all = wordsOf(text), some = all.filter(w => !EMPTY.has(w)); return [...new Set(some.length ? some : all)]; };
+export const setOf = text => { const all = [...new Set(wordsOf(text))]; return { all, roots: new Set(all.map(root)) }; };
 /** How well a text has a word: 1, or a little less when one only begins so. */
-const has = (words, word) => words.roots.has(root(word)) ? 1 : word.length > 2 && words.all.some(w => w.startsWith(word)) ? 0.7 : 0;
+export const has = (words, word) => words.roots.has(root(word)) ? 1 : word.length > 2 && words.all.some(w => w.startsWith(word)) ? 0.7 : 0;
 
 const find = document.getElementById('find'), query = document.getElementById('query'), results = document.getElementById('results'), count = document.getElementById('count');
 let pages;
-const read = () => pages ??= fetch(`${find.dataset.from}search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => list.map(page => ({
+export const read = () => pages ??= fetch(`${find.dataset.from}search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => list.map(page => ({
   ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).all.length || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.group ?? ''), 3], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
 }))).catch(e => { pages = undefined; throw e; });
-function rank(list, text) {
+export function rank(list, text) {
   const want = asked(text);
   if (!want.length) return [];
   // a word that few pages have says more
@@ -92,7 +94,7 @@ function rank(list, text) {
     return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (page.name.toLowerCase() === text.trim().toLowerCase() ? 100 : 0) };
   }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || a.need.length - b.need.length).slice(0, 6);
 }
-const rows = (list, text) => {
+export const rows = (list, text) => {
   const want = asked(text).filter(w => w.length > 3), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
   return list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.group ? [make('small', { textContent: page.group })] : [], ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : []));
 };
@@ -104,7 +106,7 @@ async function answer() {
   // with no word yet: all parts, each group under its name
   if (!text.trim()) list = (await read()).filter(page => page.to.startsWith('parts/')).map(page => ({ page: { ...page, is: '' }, need: '' }));
   results.replaceChildren(...rows(list, text).flatMap((row, i) => { const { group } = list[i].page; if (text.trim()) return [row]; row.querySelector('small')?.remove(); return group === list[i - 1]?.page.group ? [row] : [make('li', { className: 'of', textContent: group }), row]; }));
-  count.textContent = !text.trim() ? 'All parts' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
+  count.textContent = !text.trim() ? 'All components' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
   if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'see all needs' }));
 }
 // the link goes to the list of needs when there is no script
@@ -113,52 +115,20 @@ query.addEventListener('input', answer);
 query.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); results.querySelector('a')?.click(); } });
 results.addEventListener('click', e => { if (e.target.closest('a')) find.close(); });
 
-// ---- which section a person reads: in the foot of a phone, and in the list of parts
-const marks = [...document.querySelectorAll(':is(.here, .side) a[href^="#"]')];
+// ---- which section a person reads: in the menu, under the page
+const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
+// the page of a long list comes into view in the menu, and nothing else moves
+if (own && !menu.hasAttribute('popover')) menu.scrollTop = own.offsetTop - menu.clientHeight / 3;
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
   let wait = 0;
   const look = () => { wait = 0; const now = at.findLast(h => h.getBoundingClientRect().top < innerHeight / 3); for (const a of marks) a.toggleAttribute('data-now', !!now && a.hash === `#${now.id}`); };
   addEventListener('scroll', () => { wait ||= requestAnimationFrame(look); }, { passive: true });
-  const own = document.querySelector('.side [aria-current="page"]'), side = own?.closest('.side');
-  if (side) side.scrollTop = own.offsetTop - 120;
+  look();
 }
 
 // the files of the library are to be kept, and not to be read
 for (const a of document.querySelectorAll('.files a')) a.download = '';
-
-// ---- the list of needs gets shorter while a person types
-const need = document.getElementById('need');
-if (need) {
-  need.closest('[data-part]').hidden = false;
-  const found = document.getElementById('found'), hint = found.textContent, groups = [...document.querySelectorAll('.needs')].map(box => ({ box, own: setOf(box.querySelector('h3').textContent + ' ' + (box.querySelector(':scope > p')?.textContent ?? '')), items: [...box.querySelectorAll('li')].map(li => [li, setOf(li.textContent)]) }));
-  const heads = [...document.querySelectorAll('main > h2')], near = make('ul', { className: 'results' });
-  need.closest('[data-part]').after(near);
-  const filter = async () => {
-    const text = need.value, want = asked(text);
-    near.replaceChildren();
-    let shown = 0, lines = 0;
-    for (const { box, own, items } of groups) {
-      const whole = want.every(w => has(own, w));
-      let some = whole;
-      for (const [li, set] of items) { li.hidden = !whole && !want.every(w => has(set, w) || has(own, w)); some ||= !li.hidden; lines += !li.hidden; }
-      box.hidden = !some;
-      shown += some;
-    }
-    // no line has all the words: the parts that come near, as the search has them
-    if (!shown) {
-      const list = await read().then(all => rank(all, text), () => []);
-      if (text !== need.value) return;
-      near.replaceChildren(...rows(list, text));
-      for (const { box, items } of groups) { box.hidden = list.length > 0; for (const [li] of items) li.hidden = false; }
-      found.textContent = list.length ? 'No line has all these words. These come near' : 'Nothing has these words. This is the whole list';
-    }
-    for (const head of heads) { let el = head.nextElementSibling, any = false; while (el && el.localName !== 'h2') { any ||= !el.hidden; el = el.nextElementSibling; } head.hidden = !any; }
-    if (shown) found.textContent = want.length ? `${lines} ${lines === 1 ? 'need' : 'needs'}, ${shown} ${shown === 1 ? 'answer' : 'answers'}` : hint;
-  };
-  need.addEventListener('input', filter);
-  filter();
-}
 
 // ---- the examples
 const frames = [...document.querySelectorAll('.live iframe')];
@@ -175,7 +145,3 @@ for (const frame of frames) {
   let loads = 0;
   frame.addEventListener('load', () => { if ((loads += 1) % 2 === 0) { left(frame, 'It left the page'); frame.src = src; } });
 }
-
-// ---- the row of instruments on the first page is a way in: a tap goes to the page of the part, and plays there
-const row = document.querySelector('#played[data-links]');
-if (row?.shadowRoot) for (const item of row.shadowRoot.children) if (item.firstElementChild) item.firstElementChild.inert = true;
