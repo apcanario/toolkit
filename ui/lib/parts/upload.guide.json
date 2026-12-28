@@ -38,7 +38,7 @@
     "what may come in: accept, data-most, and multiple. The hint says the same in words",
     "the words for a wrong type, for one that is too large, and for one that did not arrive",
     "the sending: a listener of partchange takes the items and calls went(), arrived() and failed(). With no listener the files go with the form",
-    "a stop of its request, when it hears that a file is taken away",
+    "a stop of its request, when it hears that a file is taken away or finds it in replaces",
     "the check on the server: accept and data-most are help for a person, and no lock",
     "to get the most out of it: send at once, so that a file that fails is seen while the person is still there"
   ],

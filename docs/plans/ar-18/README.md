@@ -549,7 +549,7 @@ React Spectrum could not be read: its host is not in the network settings of the
 ```
 cd ui && npx playwright test lib-edit-in-place lib-upload       # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-19.mjs                             # 100 planted faults of the library, each is found
+node docs/plans/ar-18/faults-19.mjs                             # 102 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

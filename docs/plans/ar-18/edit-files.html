@@ -968,7 +968,7 @@ const { judge } = $entry;
 const { say } = $said;
 
 const PART = 'edit-in-place', MINE = `[data-part="${PART}"]`, SHORT = 400; // ms: a write that is quicker is not told as one that is on its way
-const open = new WeakMap(); // part -> { value: what it was when it opened, wrong: the app had an error of its own then, busy: it is being written, sent: the value that the app heard last }
+const open = new WeakMap(); // part -> { value: what it was when it opened, wrong: the app had an error of its own then, busy: it is being written, sent: that value }
 const inputOf = el => named(el, 'input'), can = input => !input.matches(':disabled') && !input.readOnly;
 const hide = (el, off) => { if (el && el.hidden !== off) el.hidden = off; };
 const holds = el => el.contains(el.getRootNode().activeElement);
@@ -999,14 +999,15 @@ const wants = new WeakMap(); // with data-controlled: part -> { on, focus }: wha
 const seen = new WeakSet();
 /** With data-controlled the app opens and closes it, at once or after its write: the markup is the truth, and the focus follows when it changes. */
 function follow(el) {
-  const on = !named(el, 'edit')?.hidden, want = wants.get(el), at = el.getRootNode().activeElement;
+  if (!named(el, 'edit')) return;
+  const on = !named(el, 'edit').hidden, want = wants.get(el), at = el.getRootNode().activeElement;
   if (on === open.has(el)) return;
   if (on) begin(el); else open.delete(el);
   wants.delete(el);
   // a person who went on to another place stays there
   if (want?.on === on && want.focus && (!at || at === document.body || el.contains(at))) turn(el, on, true);
 }
-const watch = el => { if (!seen.has(el)) { seen.add(el); new MutationObserver(() => { if (isControlled(el)) follow(el); }).observe(el, { subtree: true, attributeFilter: ['hidden'] }); } follow(el); };
+const watch = el => { if (!seen.has(el)) { seen.add(el); new MutationObserver(() => { if (isControlled(el)) follow(el); }).observe(el, { subtree: true, childList: true, attributeFilter: ['hidden'] }); } follow(el); };
 const ask = (el, on, focus) => { wants.set(el, { on, focus }); follow(el); };
 
 function start(el) {
@@ -1097,6 +1098,8 @@ define(PART, {
     input(e) {
       const el = partOf(e, PART), state = el && open.get(el);
       if (!state || e.target !== inputOf(el)) return;
+      // the app did not close it, and the person types on
+      wants.delete(el);
       if (el.dataset.is === 'failed') now(el, '');
       forgive(el, state);
       judge(named(el, 'field'), false);
@@ -1112,7 +1115,8 @@ define(PART, {
       const el = partOf(e, PART);
       if (!el || !open.has(el) || el.contains(e.relatedTarget)) return;
       // the whole window can lose the focus, and then the field has it still
-      setTimeout(() => { if (el.isConnected && !el.contains(root.activeElement) && !(isControlled(el) && open.get(el)?.sent === inputOf(el).value)) save(el); });
+      // and what is saved or thrown away already, a late app has not closed yet
+      setTimeout(() => { if (el.isConnected && !el.contains(root.activeElement) && wants.get(el)?.on !== false) save(el); });
     },
   },
 });

@@ -52,7 +52,7 @@
   },
   "order": { "progress, remove": "as one reads" },
   "events": {
-    "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is the old one when only one can be there. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
+    "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
     "input, change": "native, at the input, when it has all files that are kept"
   },
   "calls": {
@@ -76,7 +76,7 @@
     "data-over on the area",
     "aria-labelledby on again and remove, aria-disabled on both"
   ],
-  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone",
+  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone; replaces is empty, and left does not know which rows the app has filled",
   "front_draws": [
     "a place that one sees as one: at least as high as two lines of words, and larger than the button of a form",
     "a file that is over it, in more than its colour",
