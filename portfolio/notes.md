@@ -548,6 +548,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a bar that an app set back to 0 after a good end was filled again; a test found it. The script of the planted faults said "each is found" when no browser had started, so it asks for that now. Two faults were then missed, and their tests were made stronger. In the large form the sign stood beside the words and broke their line: the picture showed it. A fresh reviewer found an error that the tests had not: a framework that takes the part out left the loaded list marked as busy, so a screen reader could keep still about it for ever. The same reader found that in the high contrast of the system the bar and the sign were not there. On GitHub the tile of Waiting was 2 px too low for two lines of large words, at four widths.
 - **Picture:** `docs/plans/ar-18/phone-8.jpg`, `docs/plans/ar-18/before-after-8.jpg`
 
+### AR-18.14: right click, and a field with extras
+- **Changed:** `right-click`, the menu of a line at the mouse, by key and under a finger; and `field-extras`, a unit or a button that shows the password in the line of a field. Drawn in rcl alone.
+- **Decision:** the library presses the button that stands in the line, and hangs its menu at the point. So four ways lead to one menu, and a line with no button has none. Lost: a menu that only a right click opens, for nobody sees it, and no key comes to it. The browser keeps its own menu on a link and in a field.
+- **Numbers:** 33 planted faults in the code (`docs/plans/ar-18/faults-14.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. Four ways, one listener in the app.
+- **Went wrong:** under a finger the menu closed at the end of the hold: the browser makes a press of a mouse out of it, and that took the focus away. In a table the focus was lost after a choice, for a right click had put it on the box that scrolls. Tests found both. One menu for many lines had the name of the first one, and each button said that it was open: `menu` was made for one button. A piece that put the caret back was taken out: a planted fault showed that the browser does it.
+- **Picture:** `docs/plans/ar-18/phone-14.jpg`, `docs/plans/ar-18/before-after-14.jpg`
+
 ### AR-18.12: state
 - **Changed:** `state`, a word that says how a thing stands, with a sign for each of six kinds. Drawn in rcl alone.
 - **Decision:** the form of the sign tells the kind, and the red is kept for a fault, so one finds the late ones in a long column. Lost: a filled label in a colour for each kind, which makes a table loud, and a dot, which only its colour tells apart. The part has no code: one attribute changes the sign.
@@ -561,6 +568,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 500 rows of 20 columns: the rows come in 0.2 to 0.4 s, a sort takes 0.2 to 0.3 s, the menu opens in 0.03 s; on a processor 4 times slower 1.0 to 1.7, 0.8 to 1.6 and 0.07 to 0.14 s (`docs/plans/ar-18/measure-9.mjs`). 16 tests of the behaviour, 51 planted faults in the library (`docs/plans/ar-18/faults-9.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found.
 - **Went wrong:** the review found that the focus was lost when a row was drawn again under its open menu, or moved by the app. Before that: the browser leaves a head that has the focus half under a column that stays; and with the focus on the button of a row it moved the whole table to the side, though the button was in view. A test found the first, the check of the look the second.
 - **Picture:** `docs/plans/ar-18/phone-9.jpg`, `docs/plans/ar-18/table-9.jpg`
+
+### AR-18.13: help button, and split button
+- **Changed:** `help-button`, a sign that opens a few words on a click; and `split-button`, a main action with the other ways behind an arrow. Drawn in rcl alone.
+- **Decision:** the focus stays at the sign of the help, as the disclosure of the W3C and Carbon have it. Lost: the focus goes into the box, so a screen reader reads it at once, but the second press then closes nothing. In rcl the sign stands at the end of the line of the field, where a select has its own. Lost: beside the label, where 44 px for a finger make that row higher than its neighbour.
+- **Numbers:** 23 tests of the behaviour, 28 planted faults in the library (`docs/plans/ar-18/faults-13.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** the first box of the help ended 8 px to the right of the line of its field: a picture showed it, and the check from right to left found the same cause. So a box can now end where its button ends. A fresh reviewer found three faults that the tests had not: in a dialog a click on the words of the help closed them, a tooltip of the arrow hung under the main button, and an arrow stayed off when the app drew the part again while it was busy.
+- **Picture:** `docs/plans/ar-18/phone-13.jpg`, `docs/plans/ar-18/desk-13.jpg`
 
 ### TK-28: a test of the menu at the side that was red now and then
 - **Changed:** the test alone, `ui/tests/lib-side-nav.spec.ts`. It waits for the frame in which the box of a group gets its place, and a new test reads the first picture that the browser draws.
@@ -580,3 +594,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** no number changed. Lost: a wider cap, for the correction would then be trusted where only one run has measured it. Lost: a second try of the job, which hides the cause.
 - **Numbers:** the logs of 76 runs of the job `ui` on GitHub, 25 to 27 December, read again with the new rule: 6 tests in two runs (52180289352 and 51875810513, the first try of each) were red for the runner alone and are green, with 66 to 141 ms where 200 is the limit; the 5 that were red for a slow look, in the two tries of run 51863720150, stay red. On the machine of the step (`SWAP_RATE=10`, `SWAP_PLANT=250000` and `400000`, `ui/tests/swap.spec.ts`), with the brake at 10 in place of 6, the runner was 1.6 times slower: red before, green now, the slowest look 185 ms. With a slow look planted it is red, 209 ms, and at the normal brake too, 227 ms.
 - **Went wrong:** the red in `swap.spec.ts:318` looked like the same slow machine and was not: a tab that is put away cannot be pressed.
+
+### TK-29: a test of two tints that was over its time
+- **Changed:** one test, `ui/tests/front-check-outside.spec.ts`: two tints of one look, with four parts and not with all. A new short test asks that every drawing of the starter is in one of the tests that look at all of them.
+- **Decision:** the look that the two are tints of is a copy with the same four parts. Lost: the starter of the repo, for it brings all its parts to each comparison; and a higher limit, for the time would have come again.
+- **Numbers:** 57 s to more than 120 s on GitHub before (49 runs of 27 December 2026), 13.9 s after, on a slow runner (run 52192192420). Here 30 s and 4 s. With three more parts drawn by the starter: 4 s still.
+- **Went wrong:** the task said that each new part had made the test longer. The runs said no: it had the same 21 parts all day, and only the machines were faster or slower. A new question, that no part was left out, compared a list with itself: a fresh reviewer took three parts out, and it stayed green. It compares with the files in the folder now, and is red for that.

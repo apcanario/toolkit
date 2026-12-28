@@ -42,6 +42,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | waiting | shows its sign and its words after a second, always says the end; what loads is busy (`waiting.css`: the end is heard and not seen) | `data-is`, `hidden`, `aria-busy` |
 | nothing-here | no code: words in the place of a thing that is not there, and one step | - |
 | work-table | round `table`: on its way, there, nothing here, failed; one menu for all rows, and the arrows go from row to row; a second column that stays; long words cut or whole (`work-table.css`: its layout) | `hidden`, `data-bare`, `data-two`, `data-whole`, `tabindex` on the buttons of the rows |
+| help-button | a sign that opens a few words on a click; they stay, and go when the focus goes on | native `popover`, `aria-expanded`, `aria-controls` |
+| split-button | the arrow is off while the main button is busy; the menu hangs on both buttons (`split-button.css`: its layout) | `aria-disabled` and `data-waits` on the arrow |
 | state | no code: a word that says how a thing stands, and its kind | - |
 | right-click | the menu of a thing at the mouse, at a finger that holds, or by key: it presses the button of the thing and hangs its menu at the point; says which thing (`right-click.css`: a hold marks no words) | none: that of the menu |
 | field-extras | in a `field`: a unit that leads to the input, a password that is shown and hidden again before it is sent (`field-extras.css`: its layout) | `aria-pressed`, native `type` |

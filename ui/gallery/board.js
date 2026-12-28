@@ -32,6 +32,8 @@ import './tag.js';
 import './progress.js';
 import './waiting.js';
 import './work-table.js';
+import './help-button.js';
+import './split-button.js';
 import './right-click.js';
 import './field-extras.js';
 import { mount } from './core.js';

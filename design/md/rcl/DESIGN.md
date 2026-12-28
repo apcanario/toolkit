@@ -70,6 +70,7 @@ typography:
     fontSize: "26px"
 spacing:
   edge: "12px"
+  hit: "44px"
 motion:
   touch:
     duration: "120ms"
@@ -83,7 +84,7 @@ components:
   button:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   card-meta:
     textColor: "{colors.light.mut}"
@@ -106,7 +107,7 @@ components:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
   pager-step:
-    height: "44px"
+    height: "{spacing.hit}"
   pager-output:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
@@ -114,14 +115,14 @@ components:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
   sheet-opener:
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   sheet:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
     typography: "{typography.t-text}"
   sheet-close:
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   sheet-label:
     textColor: "{colors.light.mut}"
@@ -131,7 +132,7 @@ components:
   sheet-next:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   slider-label:
     textColor: "{colors.light.mut}"
@@ -147,7 +148,7 @@ components:
   toast-opener:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   toast-note:
     backgroundColor: "{colors.light.bg}"
@@ -156,10 +157,10 @@ components:
   toast-text:
     typography: "{typography.t-mono}"
   toast-action:
-    height: "44px"
+    height: "{spacing.hit}"
     typography: "{typography.t-mono}"
   toast-close:
-    height: "44px"
+    height: "{spacing.hit}"
 ---
 
 # rcl
@@ -207,7 +208,6 @@ A part takes the width of the place that your page gives it. The order of the pa
 Other lengths:
 
 - `hair`: `1px`
-- `hit`: `44px`
 
 ## Elevation & Depth
 
@@ -275,11 +275,13 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
+- **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
@@ -294,12 +296,14 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
+- **right-click**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.
 - **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
 - **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
 - **select**: One of many known answers, from a list that the browser opens.
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
+- **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table**: Facts about some things in columns, so that a person can compare them.

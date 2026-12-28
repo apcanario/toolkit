@@ -1,6 +1,6 @@
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
 // The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
-//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too. `of` on a point: the element that it lies on, and what cuts that one cuts the point
 import { all, isControlled, send, set } from './core.js';
 
 const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
@@ -16,6 +16,9 @@ const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
 export const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
 export const isOpen = box => box.matches(OPEN);
 
+const PAIR = '[data-part="split-button"]';
+/** What the box hangs on: the button; for the menu of a split button both of its buttons, for they are one thing. Another box at the arrow, as a tooltip, is of the arrow alone. */
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 /** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
 function inView(at) {
@@ -23,8 +26,8 @@ function inView(at) {
   const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
   const { clientWidth, clientHeight } = document.documentElement;
   cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
-  if (at.nodeType !== 1) return right >= left && bottom >= top; // a point
-  for (let el = at, on = true, out = false; on && el; el = above(el)) {
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
     const s = getComputedStyle(el);
     // an element that is placed by one farther up is not cut by what stands between them
     if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
@@ -32,7 +35,7 @@ function inView(at) {
     if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
     on = s.position !== 'fixed'; // what is over the page is fixed too
   }
-  return right > left && bottom > top;
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
 }
 
 const own = new WeakMap(); // box -> its own size, with no limit but the window
@@ -44,9 +47,10 @@ function measure(box, put) {
   own.set(box, [box.offsetWidth, box.offsetHeight]);
   return () => { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
 }
-/** Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
+/** data-from="end" on the box: under or over, it ends where its button ends, and does not begin where that begins. For a button at the end of a line.
+    Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
 function place(box, at, anew = true) {
-  const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
@@ -58,14 +62,16 @@ function place(box, at, anew = true) {
   const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
   const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
   put('--hang-high', `${Math.floor(most)}px`);
-  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl ? r.right - w : r.left, w, wide)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
   restore?.();
   set(box, 'data-hangs', side);
 }
 
-/** What the buttons of a box say: is it open? */
-const tell = (box, root, on) => { if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, 'aria-expanded', on); };
+/** The button that opened a box, or what it was opened at. */
+export const usedBy = box => used.get(box);
+/** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = used.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
 /** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 export function hang(box, at, close = () => hide(box)) {
   hung.get(box)?.();
@@ -83,7 +89,7 @@ export function hang(box, at, close = () => hide(box)) {
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);

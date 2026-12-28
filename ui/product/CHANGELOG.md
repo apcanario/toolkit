@@ -17,8 +17,12 @@ What is new for a person who uses the library, the newest version first. The for
 - **`top-bar`,** the head of an app: its name, its pages, a search and some tools in one row that stays. What has no room folds into its own button, and the button says which page is the current one. `rcl` draws it; the other looks do not yet.
 - **`side-nav`,** the main menu at the side of an app: in full, as a rail of pictures, or over the page on a phone. A closed group says that the current page is in it. `rcl` draws it; the other looks do not yet.
 - **`breadcrumbs`,** where a page stands and the way back up, in one line. With no room the steps in the middle fold into one button. `rcl` draws it; the other looks do not yet.
+- **`right-click`,** the menu of a thing at the mouse, with the right button, by key, or under a finger that holds. It is the menu that a button in the thing opens, and your app hears which thing it was. `rcl` draws it; the other looks do not yet.
+- **`field-extras`,** a field with a unit beside what one types, or a button that shows the password. `rcl` draws it; the other looks do not yet.
 - **`work-table`,** `table` for up to 500 rows that a person works with. It says when the rows are on their way, did not come, or are none. One menu serves all rows, a second column can stay at its side, and one button shows long words whole. `rcl` draws it; the other looks do not yet.
 - **`nothing-here`,** words in the place of a thing that is not there, with one step to do. `rcl` draws it; the other looks do not yet.
+- **`help-button`,** a small sign beside a name that opens a few words about it on a click, for a finger too. They stay until a person closes them or goes on. `rcl` draws it; the other looks do not yet.
+- **`split-button`,** one main action, and an arrow beside it with the other ways to do the same thing. While the main action is busy the arrow is off. `rcl` draws it; the other looks do not yet.
 - **`state`,** how a thing stands in one or two words: open, late, done. Six kinds, each with a sign of its own form, so it is told with no colour. `rcl` draws it; the other looks do not yet.
 - **`many-tabs`,** `tabs` that are more than the row has room for. The rest is in a menu at the end of the row, and the chosen tab always stands in it. `rcl` draws it; the other looks do not yet.
 - **`pagination`,** the pages of a long list: one on, one back, the numbers, a field for a page that is far, and how many rows a page has. It works when nobody knows how many pages there are. `rcl` draws it; the other looks do not yet.

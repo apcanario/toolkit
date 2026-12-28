@@ -1,6 +1,6 @@
 # AR-18: the parts of a desktop app
 
-The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
+The plan and the order: `docs/plans/ar-17/`. This folder has what each slice decided. Slice 1 (AR-18.1): dense size, "not drawn yet", hanging box, tooltip, menu, in rcl alone. Slice 2 (AR-18.2): toolbar and long form, in rcl alone; its part is further down. Slice 3 (AR-18.3): tag, and search and pick, in rcl alone. Slice 4 (AR-18.4): pick many, and the bar at the top, in rcl alone. Slice 5 (AR-18.5): the menu at the side and breadcrumbs, in rcl alone; its part is further down. AR-18.9: nothing here and a table for work, in rcl alone; its part is further down. AR-18.12: state, in rcl alone; its part is further down. AR-18.13: help button and split button, in rcl alone; its part is further down. AR-18.14: right click and a field with extras, in rcl alone; its part is further down. AR-18.8: progress and waiting, in rcl alone; its part is at the end.
 
 To press: `desk.html`, one file. An invented list of invoices, for a finger and dense, light and dark. The address picks: `desk.html?size=dense&mode=dark&dir=rtl`.
 
@@ -400,6 +400,105 @@ What the table of AR-17 has from Carbon, Atlassian and React Spectrum (two of th
 ```
 cd ui && npx playwright test lib-state                   # how it is read
 cd ui && npx playwright test front-check -g desk         # planted faults of a look
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.13: help button, and split button
+
+To press: `help-split.html`, one file (`build-13.py`). An invented invoice with help at three fields and two split buttons, for a finger and dense, light and dark. The address picks: `help-split.html?size=dense&mode=dark&dir=rtl`.
+
+| | |
+|---|---|
+| Both parts open at 390 px, light and dark. `pictures-13.mjs` stops when something is cut, or does not show what its title says | `phone-13.jpg` |
+| Both parts open at 1440 px, for a finger and dense | `desk-13.jpg` |
+| At 1024 px; busy; dense; from right to left | `sizes-13.jpg` |
+| The same page with a hint under each field and a button for each way, at 390, 1024 and 1440 px | `before-after-13.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| W3C, [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | The help is one that hangs: a button with `aria-expanded` and `aria-controls`; Enter and Space open and close it. The W3C has no pattern for a toggletip |
+| W3C, [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) | A tooltip takes no focus and holds nothing to press. So help with a link is another part |
+| W3C, [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | The keys of the arrow; `menu` had them already |
+| Carbon, [Toggletip](https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/accessibility) | The focus stays at the button. Tab goes into the box when there is something to press, else it closes the box and goes on |
+| Carbon, [Menu buttons](https://www.carbondesignsystem.com/building-blocks/core/components/menu-buttons/accessibility) | Two stops of the Tab key; Escape gives the focus back to the arrow |
+
+What the table of AR-17 has from Fluent (the main action is not in the menu again) and Material 3 was taken from there and not read again.
+
+## Decided
+
+- **The help does not move the focus and is not a dialog.** Lost: the focus in the box, which is read at once, but then the second press does not close it. The words are the next thing in the page.
+- **It closes when the focus goes on, also with words alone.** `popover` stays then; here it would lie over the next field.
+- **In rcl the sign stands at the end of the line of the field,** where a select has its own. Lost: beside the label, for 44 px make that row higher than the one of its neighbour.
+- **The menu of a split button hangs on both buttons** and is as wide as both or wider. Lost: on the arrow alone, where it begins in the middle of the control.
+- **While the main action is busy the arrow is off.** Two ways to send at the same time send two times.
+- **The main button never changes.** Lost: it takes the last way, as some have it: a person then sends what another day asked for.
+- **`data-from="end"`** on a box: it ends where its button ends. The app writes it, so no box that is there today moves.
+
+## Left out, with its reason
+
+- A help with a title, a picture or two styles: no case asks for them. For settings there is `popover`.
+- A split button as a tool in `toolbar`: that row has its own menu.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-help-button lib-split-button   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-13.mjs                             # 28 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_desk.py
+```
+
+# AR-18.14: right click, and a field with extras
+
+To press: `right-field.html`, one file (`build-14.py`). Ten invented invoices, a parcel and its files. A right click on a row or on a file, a hold of a finger, Shift+F10 on its button and the button itself open one menu; the line at the foot says what the app heard. The address picks: `right-field.html?size=dense&mode=dark&dir=rtl&grey=1&old=1` (grey: with no colour; old: before this step).
+
+| | |
+|---|---|
+| Before and after at 390 px, the fields, and the list of files, light and dark. `pictures-14.mjs` stops when a menu does not begin at the point, or something is cut | `phone-14.jpg` |
+| 1440 px, and dense at 1024 px | `desktop-14.jpg` |
+| Before and after at 1440 px | `before-after-14.jpg` |
+| Each state of the fields, the colour taken out, and from right to left | `more-14.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page of the W3C | What it decided |
+|---|---|
+| [Menu and menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) | A menu can be opened by a command "such as Shift + F10", and it is then the same pattern: its keys and roles are those of `menu` |
+| [Keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) | Shift+F10 opens it on Windows and Linux. For a Mac the table has no key: there the button is the way |
+| [Pointer Events 3](https://www.w3.org/TR/pointerevents3/) | `contextmenu` comes from the keyboard too, so the point is not always that of a mouse. The end of a press can be given to another element |
+| [WCAG 2.2, 2.5.2](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html) | Opening the menu does nothing yet, and it can be closed again; an item acts at the end of the press |
+| [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) | A button that is on or off keeps its name: "Show the password", on |
+| [WCAG 2.2, 3.3.8](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) | A button that shows the password helps a person who types with difficulty. Nothing may stop a paste |
+| [WCAG 2.2, 3.3.2](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) | A label or a hint says the format that is asked for: so the unit is in one of the two as words |
+
+What the table of AR-17 has from Carbon, Material and React Spectrum (one setting for the right click, the hold and the keys; the name of the button tells the action) was taken from there and not read again.
+
+## Decided
+
+- **The library presses the button of the thing, and hangs its menu at the point.** So it is the same menu in all four ways, with its name, its state and its app. Lost: a menu with a name in an attribute of each thing, which can be another one than that of the button, or one that no button opens.
+- **With no button in the thing nothing opens,** and the browser shows its own menu. A way that nobody sees must not be the only one.
+- **The browser keeps its menu** on a link, in a field, on words that are marked, and with Shift. Lost: one rule with no exception; a person then cannot open a link in a new window, or paste.
+- **The thing whose menu is open keeps its ground,** and its button is on the full tone: at the mouse the menu does not touch the button, and one must see what it is for.
+- **The menu begins 4 px under the point,** so the mouse is on no item yet.
+- **The unit is not heard, and the label says it.** Lost: the unit as a part of the description; a screen reader reads "kg" as two letters.
+- **The focus stays in the field** when the eye is pressed with a mouse or a finger, so the keyboard of a phone stays open.
+- **The eye has the red point when the words are seen,** as each thing that is on in this look, and it is struck out when they are not.
+
+## Left out, with its reason
+
+- A counter of letters: it has an error of its own, and must not speak at each letter. It is in the backlog (`docs/NEXT.md`).
+- A button that empties the field: `search` has it.
+- A unit that one picks: that is a `select` with a label of its own.
+- A right click for many rows with a tick: no case asks for it yet.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-right-click lib-field-extras   # what the parts do
+cd ui && npx playwright test front-check -g desk                # planted faults of a look
+node docs/plans/ar-18/faults-14.mjs                             # 33 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 

@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], [data-part="help-button"] [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="table"]) { overflow: auto; max-width: 100%; }
 :where([data-part="table"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }
 :where([data-part="table"]) :where(th, td) { text-align: start; white-space: nowrap; }
@@ -473,6 +473,17 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-work[data-bare] > .d-under-it { box-sizing: border-box; flex-direction: column; align-items: start; justify-content: center; gap: 8px; min-height: 176px; border-bottom: var(--hair) solid var(--line); } .d-work[data-bare]:not([data-is="work"], [data-is="failed"]) > .d-under-it { display: none; } .d-work > .d-void { min-height: 220px; }
 .d-work[data-bare] .d-wait { flex-direction: column; align-items: start; gap: 14px; } .d-work[data-bare] .d-beat { --s: 16px; } .d-work[data-bare] .d-tell { font-size: var(--t-head); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; } .d-work[data-bare] .d-again { margin-inline-start: -12px; }
 @media (forced-colors: active) { .d-cells button::before, .d-cells button::after { forced-color-adjust: none; background: ButtonText; } }
+.d-help { display: inline-block; vertical-align: middle; } .d-help p { margin: 0; }
+.d-ask { --ring: 24px; position: relative; isolation: isolate; display: grid; place-items: center; width: var(--hit); height: var(--hit); padding: 0; color: var(--fg); font: 400 var(--t-mono)/1 var(--mono); }
+.d-ask::before { content: ""; position: absolute; z-index: -1; inset-inline-end: calc((var(--hit) - var(--ring)) / 2); top: calc(50% - var(--ring) / 2); box-sizing: border-box; width: var(--ring); height: var(--ring); border: var(--hair) solid; border-radius: 50%; }
+@media (hover: hover) { .d-ask:hover:not(:active, [aria-expanded="true"])::before { background: var(--line); } } .d-ask:is(:active, [aria-expanded="true"]) { color: var(--bg); } .d-ask:is(:active, [aria-expanded="true"])::before { border-color: var(--fg); background: var(--fg); } .d-ask:focus-visible { outline: none; } .d-ask:focus-visible::before { outline: 2px solid var(--red); outline-offset: 2px; }
+.d-field > .d-help { grid-area: 2 / 1; place-self: end; z-index: 3; } .d-field > .d-help > .d-ask { padding-inline-start: calc(var(--hit) - var(--ring)); } .d-field > .d-help > .d-ask::before { inset-inline-end: 0; } .d-field:has(> .d-help) > .d-in { grid-area: 2 / 1; padding-inline-end: var(--hit); }
+.d-note > .d-more-of { justify-self: start; margin-block: -6px -12px; } 
+.d-duo > .btn { line-height: 1.2; } .d-duo > .btn:first-child { padding-block: 6px; white-space: normal; overflow-wrap: anywhere; }
+.d-duo > .d-arm { width: var(--hit); padding: 0; } .d-duo > .btn + .btn { margin-inline-start: -1px; } .d-loud > .btn + .btn { margin-inline-start: 1px; }
+.d-arm::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); } .d-arm[aria-expanded="true"]::after { rotate: 180deg; }
+.d-arm[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-loud > .d-arm[aria-expanded="true"] { background: none; color: var(--fg); }
+@media (forced-colors: active) { .d-arm::after { forced-color-adjust: none; background: ButtonText; } }
 .d-stands { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px 16px; margin: 0; padding: 0; list-style: none; color: var(--fg); }
 .d-state { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; padding-inline-start: 24px; color: inherit; font: var(--w-text) var(--t-text)/1.3 var(--sans); letter-spacing: normal; overflow-wrap: break-word; }
 .d-state::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 2a6 6 0 1 1 0 12 6 6 0 1 1 0-12z"); }
@@ -511,13 +522,14 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-leaf { padding: 0 9px; } :host([data-size="dense"]) .d-leaves { margin-inline-start: -9px; } :host([data-size="dense"]) .d-leaf[aria-selected="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-view { padding: 10px 0; }
 :host([data-size="dense"]) .d-turns { padding: 2px 0; } :host([data-size="dense"]) .d-turn:first-child { margin-inline-start: -10px; padding-inline-start: 10px; } :host([data-size="dense"]) .d-place { line-height: 24px; } :host([data-size="dense"]) .d-turn::before { width: 7px; height: 12px; } :host([data-size="dense"]) .d-num { min-width: 34px; } :host([data-size="dense"]) .d-left { width: 34px; } :host([data-size="dense"]) .d-num[aria-current]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-to-page { width: 48px; }
 :host([data-size="dense"]) .d-void { gap: 5px; padding-block: 14px; } :host([data-size="dense"]) .d-work { --side: 9px; } :host([data-size="dense"]) .d-cells tbody th { padding-block: 1px; } :host([data-size="dense"]) .d-cells caption { padding-bottom: 6px; font-size: var(--t-text); } :host([data-size="dense"]) .d-under-it > .d-whole { margin-inline-end: -8px; } :host([data-size="dense"]) .d-work[data-bare] .d-again { margin-inline-start: -8px; } :host([data-size="dense"]) .d-work[data-bare] .d-beat { --s: 12px; }
+:host([data-size="dense"]) .d-ask { --ring: 20px; } :host([data-size="dense"]) .d-note > .d-more-of { margin-block: -2px -4px; } :host([data-size="dense"]) .d-field:has(> .d-help) > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-duo > .btn:first-child { padding-block: 2px; } :host([data-size="dense"]) .d-duo > .d-arm { padding: 0; }
 :host([data-size="dense"]) .d-thing > .d-called { padding-block: 2px; } :host([data-size="dense"]) .d-asks { gap: 6px; } :host([data-size="dense"]) .d-field .d-with > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-unit { font-size: var(--t-text); } :host([data-size="dense"]) .d-eye::before { transform: scale(.8); } :host([data-size="dense"]) .d-eye:not([aria-pressed="true"])::after { transform: scale(.8); } :host([data-size="dense"]) .d-eye[aria-pressed="true"]::after { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); } .root[data-grey] { filter: grayscale(1); }
 .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px; font: var(--w-text) var(--t-text)/1.4 var(--sans); } .page p { margin: 0; }
 .over { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .over > .h { flex: 1; } .sizes { display: flex; } .sizes .btn { padding: 0 12px; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 48px; align-items: start; } .one-of { display: grid; gap: 32px; } #parcel { display: grid; gap: 8px; } #parcel > .d-lead { margin-bottom: 8px; } #send { justify-self: start; margin-top: 4px; } .also { margin: 0 0 8px; font: var(--w-text) var(--t-row)/1.3 var(--sans); }
-.root[data-old] :is(.d-unit, .d-eye) { display: none; } .told { min-height: 1.4em; }
+.root[data-old] :is(.d-unit, .d-eye) { display: none; } .root[data-old] .d-field .d-with > .d-in { padding-inline: 0; } .page > .told { min-height: 1.4em; padding: 0; }
 @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 700px) { .page { padding: 16px; } .sizes { flex: 1 1 100%; } .sizes .btn { flex: 1; } }</style><div class="root" id="root"><main class="page">
 <div class="over"><h1 class="h">Invoices</h1><div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div></div>
 <div class="two"><div data-part="right-click" id="rows"><div data-part="work-table" data-el="work-table" class="d-work" id="work" data-is="done"><div data-part="table" data-el="table" class="d-scroll" id="box"><table data-el="grid" class="d-cells"><caption>December and January</caption><thead><tr><th scope="col"><button type="button">Customer</button></th><th scope="col"><button type="button">Number</button></th><th scope="col"><button type="button">Due</button></th><th scope="col" data-number><button type="button">Sum</button></th><td data-act></td></tr></thead><tbody><tr data-el="thing"><th scope="row">Mill Bakery</th><td>1042</td><td data-value="1204">4 Dec</td><td data-number>820.00</td><td data-act><button type="button" value="1042" aria-label="Actions for Mill Bakery"></button></td></tr><tr data-el="thing"><th scope="row">Harbour School</th><td>1041</td><td data-value="1203">3 Dec</td><td data-number>1,460.50</td><td data-act><button type="button" value="1041" aria-label="Actions for Harbour School"></button></td></tr><tr data-el="thing"><th scope="row">North Garage</th><td>1040</td><td data-value="102">2 Jan</td><td data-number>96.00</td><td data-act><button type="button" value="1040" aria-label="Actions for North Garage"></button></td></tr><tr data-el="thing"><th scope="row">Old Mill Press</th><td>1039</td><td data-value="109">9 Jan</td><td data-number>2,310.00</td><td data-act><button type="button" value="1039" aria-label="Actions for Old Mill Press"></button></td></tr><tr data-el="thing"><th scope="row">West Clinic</th><td>1038</td><td data-value="1230">30 Dec</td><td data-number>412.75</td><td data-act><button type="button" value="1038" aria-label="Actions for West Clinic"></button></td></tr><tr data-el="thing"><th scope="row">Hill Library</th><td>1037</td><td data-value="112">12 Jan</td><td data-number>75.20</td><td data-act><button type="button" value="1037" aria-label="Actions for Hill Library"></button></td></tr><tr data-el="thing"><th scope="row">River Theatre</th><td>1036</td><td data-value="1128">28 Nov</td><td data-number>640.00</td><td data-act><button type="button" value="1036" aria-label="Actions for River Theatre"></button></td></tr><tr data-el="thing"><th scope="row">East Kitchens</th><td>1035</td><td data-value="1201">1 Dec</td><td data-number>3,005.00</td><td data-act><button type="button" value="1035" aria-label="Actions for East Kitchens"></button></td></tr><tr data-el="thing"><th scope="row">Quay Books</th><td>1034</td><td data-value="105">5 Jan</td><td data-number>58.40</td><td data-act><button type="button" value="1034" aria-label="Actions for Quay Books"></button></td></tr><tr data-el="thing"><th scope="row">Field Dairy</th><td>1033</td><td data-value="1120">20 Nov</td><td data-number>118.00</td><td data-act><button type="button" value="1033" aria-label="Actions for Field Dairy"></button></td></tr></tbody></table></div>
@@ -716,6 +728,9 @@ const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
 const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
 const isOpen = box => box.matches(OPEN);
 
+const PAIR = '[data-part="split-button"]';
+/** What the box hangs on: the button; for the menu of a split button both of its buttons, for they are one thing. Another box at the arrow, as a tooltip, is of the arrow alone. */
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 /** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
 function inView(at) {
@@ -744,9 +759,10 @@ function measure(box, put) {
   own.set(box, [box.offsetWidth, box.offsetHeight]);
   return () => { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
 }
-/** Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
+/** data-from="end" on the box: under or over, it ends where its button ends, and does not begin where that begins. For a button at the end of a line.
+    Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
 function place(box, at, anew = true) {
-  const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
@@ -758,7 +774,7 @@ function place(box, at, anew = true) {
   const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
   const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
   put('--hang-high', `${Math.floor(most)}px`);
-  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl ? r.right - w : r.left, w, wide)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
   restore?.();
   set(box, 'data-hangs', side);
@@ -785,7 +801,7 @@ function hang(box, at, close = () => hide(box)) {
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
@@ -1365,14 +1381,8 @@ const $field_extras = (() => {
 const { define, give, isControlled, isOff, named, partOf, send, set } = $core;
 
 const PART = 'field-extras', FIXED = '[data-el="before"], [data-el="after"]';
-/** The password as words or as points. The browser puts the caret at the start with a new type: it goes back to its place. */
-function turn(input, on) {
-  const type = on ? 'text' : 'password';
-  if (input.type === type) return;
-  const { selectionStart: from, selectionEnd: to, selectionDirection: way } = input;
-  input.type = type;
-  input.setSelectionRange(from, to, way);
-}
+/** The password as words or as points. The browser keeps the caret: both types have one. */
+const turn = (input, on) => { const type = on ? 'text' : 'password'; if (input.type !== type) input.type = type; };
 const hide = el => { const button = named(el, 'show'); if (button && !isControlled(el)) { set(button, 'aria-pressed', false); turn(named(el, 'input'), false); } };
 const partsIn = form => [...form.elements].map(one => partOf({ target: one }, PART)).filter(Boolean);
 

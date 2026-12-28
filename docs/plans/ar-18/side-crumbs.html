@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], [data-part="help-button"] [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="top-bar"]) { position: sticky; z-index: 2; top: 0; display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
 :where([data-part="top-bar"][data-row]) { flex-wrap: nowrap; }
 :where([data-part="top-bar"][data-row] > *) { flex: none; }
@@ -478,6 +478,17 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-work[data-bare] > .d-under-it { box-sizing: border-box; flex-direction: column; align-items: start; justify-content: center; gap: 8px; min-height: 176px; border-bottom: var(--hair) solid var(--line); } .d-work[data-bare]:not([data-is="work"], [data-is="failed"]) > .d-under-it { display: none; } .d-work > .d-void { min-height: 220px; }
 .d-work[data-bare] .d-wait { flex-direction: column; align-items: start; gap: 14px; } .d-work[data-bare] .d-beat { --s: 16px; } .d-work[data-bare] .d-tell { font-size: var(--t-head); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; } .d-work[data-bare] .d-again { margin-inline-start: -12px; }
 @media (forced-colors: active) { .d-cells button::before, .d-cells button::after { forced-color-adjust: none; background: ButtonText; } }
+.d-help { display: inline-block; vertical-align: middle; } .d-help p { margin: 0; }
+.d-ask { --ring: 24px; position: relative; isolation: isolate; display: grid; place-items: center; width: var(--hit); height: var(--hit); padding: 0; color: var(--fg); font: 400 var(--t-mono)/1 var(--mono); }
+.d-ask::before { content: ""; position: absolute; z-index: -1; inset-inline-end: calc((var(--hit) - var(--ring)) / 2); top: calc(50% - var(--ring) / 2); box-sizing: border-box; width: var(--ring); height: var(--ring); border: var(--hair) solid; border-radius: 50%; }
+@media (hover: hover) { .d-ask:hover:not(:active, [aria-expanded="true"])::before { background: var(--line); } } .d-ask:is(:active, [aria-expanded="true"]) { color: var(--bg); } .d-ask:is(:active, [aria-expanded="true"])::before { border-color: var(--fg); background: var(--fg); } .d-ask:focus-visible { outline: none; } .d-ask:focus-visible::before { outline: 2px solid var(--red); outline-offset: 2px; }
+.d-field > .d-help { grid-area: 2 / 1; place-self: end; z-index: 3; } .d-field > .d-help > .d-ask { padding-inline-start: calc(var(--hit) - var(--ring)); } .d-field > .d-help > .d-ask::before { inset-inline-end: 0; } .d-field:has(> .d-help) > .d-in { grid-area: 2 / 1; padding-inline-end: var(--hit); }
+.d-note > .d-more-of { justify-self: start; margin-block: -6px -12px; } 
+.d-duo > .btn { line-height: 1.2; } .d-duo > .btn:first-child { padding-block: 6px; white-space: normal; overflow-wrap: anywhere; }
+.d-duo > .d-arm { width: var(--hit); padding: 0; } .d-duo > .btn + .btn { margin-inline-start: -1px; } .d-loud > .btn + .btn { margin-inline-start: 1px; }
+.d-arm::after { content: ""; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); } .d-arm[aria-expanded="true"]::after { rotate: 180deg; }
+.d-arm[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-loud > .d-arm[aria-expanded="true"] { background: none; color: var(--fg); }
+@media (forced-colors: active) { .d-arm::after { forced-color-adjust: none; background: ButtonText; } }
 .d-stands { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px 16px; margin: 0; padding: 0; list-style: none; color: var(--fg); }
 .d-state { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; padding-inline-start: 24px; color: inherit; font: var(--w-text) var(--t-text)/1.3 var(--sans); letter-spacing: normal; overflow-wrap: break-word; }
 .d-state::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 2a6 6 0 1 1 0 12 6 6 0 1 1 0-12z"); }
@@ -487,6 +498,22 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .d-state[data-kind="warning"]::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
 .d-state[data-kind="fault"]::before { background: var(--red); clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
 @media (forced-colors: active) { .d-state::before, .d-state[data-kind="fault"]::before { forced-color-adjust: none; background: CanvasText; } }
+.d-things { margin: 0; padding: 0; border-block: var(--hair) solid var(--line); list-style: none; }
+.d-thing { display: flex; align-items: center; min-height: var(--hit); color: var(--fg); font: var(--w-text) var(--t-text)/1.3 var(--sans); } .d-thing + .d-thing { border-top: var(--hair) solid var(--line); } .d-thing > .d-called { flex: 1; min-width: 0; padding-block: 4px; padding-inline-end: 12px; overflow-wrap: anywhere; }
+.d-dots { position: relative; flex: none; width: var(--hit); height: var(--hit); color: var(--fg); }
+.d-dots::before { content: ""; position: absolute; left: calc(50% - 8px); top: calc(50% - 2px); width: 16px; height: 4px; background: linear-gradient(currentColor, currentColor) 0 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 50% 0 / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / 4px 4px no-repeat; }
+.d-thing:has([aria-expanded="true"]) { background: var(--soft); } @media (hover: hover) { .d-thing:hover { background: var(--soft); } .d-dots:hover:not(:active, [aria-expanded="true"]) { background: var(--line); } }
+.d-dots:active, .d-dots[aria-expanded="true"] { background: var(--fg); color: var(--bg); } .d-dots:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+@media (forced-colors: active) { .d-dots::before { forced-color-adjust: none; background: ButtonText; } }
+.d-asks { display: grid; gap: 10px; }
+.d-with { border-bottom: 1px solid var(--fg); color: var(--fg); } .d-field .d-with > .d-in { border-bottom: 0; box-shadow: none; } .d-field .d-with > .d-in:focus-visible { outline-offset: -2px; } .d-with > .d-in:not(:first-child) { padding-inline-start: 8px; }
+.d-unit { color: var(--mut); font: 400 18px/1 var(--sans); } .d-unit:last-child { padding-inline-start: 8px; }
+.d-with:has(> [aria-invalid="true"]) { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .d-with:has(> :disabled) { opacity: .36; } .d-with > .d-in:disabled { opacity: 1; } @media (hover: hover) { .d-with:not(:has(> :disabled, > [aria-invalid="true"])):hover { box-shadow: 0 1px 0 var(--fg); } }
+.d-eye { position: relative; width: var(--hit); min-height: var(--hit); color: var(--fg); }
+.d-eye::before, .d-eye::after { content: ""; position: absolute; left: calc(50% - 11px); top: calc(50% - 8px); width: 22px; height: 16px; background: currentColor; clip-path: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); }
+.d-eye::after { clip-path: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z"); } .d-eye[aria-pressed="true"]::after { left: calc(50% - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--dot); clip-path: none; } .d-eye[aria-pressed="true"] { background: var(--soft); }
+@media (hover: hover) { .d-eye:hover:not(:active) { background: var(--line); } } .d-eye:active { background: var(--fg); color: var(--bg); } .d-eye:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+@media (forced-colors: active) { .d-eye::before, .d-eye::after { forced-color-adjust: none; background: ButtonText; } }
 :host([data-size="dense"]) .d-note { padding: 10px 12px; gap: 5px; } :host([data-size="dense"]) .d-name { font-size: 18px; } :host([data-size="dense"]) .d-item { padding-block: 2px; } :host([data-size="dense"]) .d-tip { padding: 4px 8px; }
 :host([data-size="dense"]) .d-tool { padding: 0 8px; } :host([data-size="dense"]) .d-tool[aria-pressed="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-rule { height: 16px; margin: 0 3px; } :host([data-size="dense"]) .d-bar { padding: 2px 0; }
 :host([data-size="dense"]) .d-form { gap: 10px; } :host([data-size="dense"]) .d-page > .d-form { padding: 12px; } :host([data-size="dense"]) .d-group { padding-top: 6px; } :host([data-size="dense"]) .d-head, :host([data-size="dense"]) .d-stop { font-size: 14px; } :host([data-size="dense"]) .d-fields { gap: 8px 20px; } :host([data-size="dense"]) .d-form .d-field .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-foot, :host([data-size="dense"]) .d-hint { padding-top: 2px; } :host([data-size="dense"]) .d-errors { padding: 8px 12px; } :host([data-size="dense"]) .d-list { margin-top: 2px; }
@@ -500,6 +527,8 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .d-leaf { padding: 0 9px; } :host([data-size="dense"]) .d-leaves { margin-inline-start: -9px; } :host([data-size="dense"]) .d-leaf[aria-selected="true"]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-view { padding: 10px 0; }
 :host([data-size="dense"]) .d-turns { padding: 2px 0; } :host([data-size="dense"]) .d-turn:first-child { margin-inline-start: -10px; padding-inline-start: 10px; } :host([data-size="dense"]) .d-place { line-height: 24px; } :host([data-size="dense"]) .d-turn::before { width: 7px; height: 12px; } :host([data-size="dense"]) .d-num { min-width: 34px; } :host([data-size="dense"]) .d-left { width: 34px; } :host([data-size="dense"]) .d-num[aria-current]::after { bottom: 1px; width: 5px; height: 5px; } :host([data-size="dense"]) .d-to-page { width: 48px; }
 :host([data-size="dense"]) .d-void { gap: 5px; padding-block: 14px; } :host([data-size="dense"]) .d-work { --side: 9px; } :host([data-size="dense"]) .d-cells tbody th { padding-block: 1px; } :host([data-size="dense"]) .d-cells caption { padding-bottom: 6px; font-size: var(--t-text); } :host([data-size="dense"]) .d-under-it > .d-whole { margin-inline-end: -8px; } :host([data-size="dense"]) .d-work[data-bare] .d-again { margin-inline-start: -8px; } :host([data-size="dense"]) .d-work[data-bare] .d-beat { --s: 12px; }
+:host([data-size="dense"]) .d-ask { --ring: 20px; } :host([data-size="dense"]) .d-note > .d-more-of { margin-block: -2px -4px; } :host([data-size="dense"]) .d-field:has(> .d-help) > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-duo > .btn:first-child { padding-block: 2px; } :host([data-size="dense"]) .d-duo > .d-arm { padding: 0; }
+:host([data-size="dense"]) .d-thing > .d-called { padding-block: 2px; } :host([data-size="dense"]) .d-asks { gap: 6px; } :host([data-size="dense"]) .d-field .d-with > .d-in { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); } :host([data-size="dense"]) .d-unit { font-size: var(--t-text); } :host([data-size="dense"]) .d-eye::before { transform: scale(.8); } :host([data-size="dense"]) .d-eye:not([aria-pressed="true"])::after { transform: scale(.8); } :host([data-size="dense"]) .d-eye[aria-pressed="true"]::after { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; }
 @media (prefers-reduced-motion: reduce) { .d-box { transition: none; } }
 .root { min-height: 100vh; background: var(--bg); color: var(--fg); --side-nav-top: 57px; } :host([data-size="dense"]) .root { --side-nav-top: 37px; }
 .frame { display: grid; grid-template-columns: auto minmax(0, 1fr); }
@@ -655,7 +684,7 @@ return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isC
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
 // The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
-//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too. `of` on a point: the element that it lies on, and what cuts that one cuts the point
 const { all, isControlled, send, set } = $core;
 
 const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
@@ -671,6 +700,9 @@ const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
 const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
 const isOpen = box => box.matches(OPEN);
 
+const PAIR = '[data-part="split-button"]';
+/** What the box hangs on: the button; for the menu of a split button both of its buttons, for they are one thing. Another box at the arrow, as a tooltip, is of the arrow alone. */
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
 const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 /** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
 function inView(at) {
@@ -678,8 +710,8 @@ function inView(at) {
   const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
   const { clientWidth, clientHeight } = document.documentElement;
   cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
-  if (at.nodeType !== 1) return right >= left && bottom >= top; // a point
-  for (let el = at, on = true, out = false; on && el; el = above(el)) {
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
     const s = getComputedStyle(el);
     // an element that is placed by one farther up is not cut by what stands between them
     if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
@@ -687,7 +719,7 @@ function inView(at) {
     if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
     on = s.position !== 'fixed'; // what is over the page is fixed too
   }
-  return right > left && bottom > top;
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
 }
 
 const own = new WeakMap(); // box -> its own size, with no limit but the window
@@ -699,9 +731,10 @@ function measure(box, put) {
   own.set(box, [box.offsetWidth, box.offsetHeight]);
   return () => { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
 }
-/** Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
+/** data-from="end" on the box: under or over, it ends where its button ends, and does not begin where that begins. For a button at the end of a line.
+    Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
 function place(box, at, anew = true) {
-  const r = at.getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
   const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
   const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
   put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
@@ -713,14 +746,16 @@ function place(box, at, anew = true) {
   const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
   const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
   put('--hang-high', `${Math.floor(most)}px`);
-  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl ? r.right - w : r.left, w, wide)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
   put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
   restore?.();
   set(box, 'data-hangs', side);
 }
 
-/** What the buttons of a box say: is it open? */
-const tell = (box, root, on) => { if (!isControlled(box)) for (const button of openersOf(box, root)) set(button, 'aria-expanded', on); };
+/** The button that opened a box, or what it was opened at. */
+const usedBy = box => used.get(box);
+/** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = used.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
 /** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
 function hang(box, at, close = () => hide(box)) {
   hung.get(box)?.();
@@ -738,7 +773,7 @@ function hang(box, at, close = () => hide(box)) {
     if (inView(at)) place(box, at, anew); else close();
   };
   // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
-  const look = () => { looked = requestAnimationFrame(look); const r = at.getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
   // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
   const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
   hung.set(box, stop);
@@ -813,7 +848,7 @@ const listens = (name, refuses = () => false) => ({
     for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
-return { openersOf, boxOf, isOpen, hang, show, hide, listens };
+return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
 })();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -850,7 +885,7 @@ const $menu = (() => {
 // Menu: a few actions behind one button. The arrows, a first letter, Escape; an item that is off, one with a tick, a line between groups, one level below.
 // The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/menubar/ and menu-button/, read on 2026-12-27. The rule: parts/menu.json. The place comes from hang.js.
 const { all, define, give, idOf, isControlled, isOff, partOf, send, set, within } = $core;
-const { boxOf, hide, isOpen, listens, openersOf, show } = $hang;
+const { boxOf, hide, isOpen, listens, openersOf, show, usedBy } = $hang;
 
 const PART = 'menu', MENU = `[data-part="${PART}"]`, ITEM = '[data-el="item"]', REST = 200; // ms that the mouse rests on an item before the level below opens or closes: the way to it can go over other items
 const parentOf = menu => menu.parentElement?.closest(MENU) ?? null;
@@ -860,9 +895,18 @@ const wordsOf = item => (item.getAttribute('aria-label') ?? item.textContent).tr
 const rtl = el => getComputedStyle(el).direction === 'rtl';
 const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu))); // one level below, and no more
 let rest;
+const named = new WeakMap(); // menu -> the button that gave it its name
+/** The name of a menu is that of its button, or of the words that name the button (a tooltip): nobody follows two steps. One menu for many buttons has the name of the one that opens it. A name of the app stays. */
+function name(menu, button, root) {
+  if (!button || menu.hasAttribute('aria-label') || menu.hasAttribute('aria-labelledby') && named.get(menu) !== menu.getAttribute('aria-labelledby')) return;
+  const id = button.getAttribute('aria-labelledby') ?? idOf(button, root);
+  named.set(menu, id); set(menu, 'aria-labelledby', id);
+}
 
 /** Open a menu at its button, or at an element that is given; the focus goes to an item. end: to the last one. */
 function openMenu(menu, at, end = false) {
+  const root = menu.getRootNode();
+  if (!isControlled(menu) && openersOf(menu, root).includes(at)) name(menu, at, root);
   if (show(menu, at)) itemsOf(menu).at(end ? -1 : 0)?.focus({ preventScroll: true });
 }
 function choose(menu, item) {
@@ -877,12 +921,11 @@ define(PART, {
     const button = openersOf(el, root)[0];
     give(el, 'role', 'menu');
     if (parentOf(el)) give(el, 'data-side', 'beside');
-    // a button that has its name from other words (a tooltip): the menu has it from the same, for nobody follows two steps
-    if (button && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', button.getAttribute('aria-labelledby') ?? idOf(button, root));
+    if (!named.has(el)) name(el, button, root);
     for (const item of itemsOf(el)) { give(item, 'role', item.hasAttribute('aria-checked') ? 'menuitemcheckbox' : 'menuitem'); set(item, 'tabindex', -1); }
   },
   opens(el, root) {
-    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu)); } }
+    for (const button of within(el, '[popovertarget]')) { const menu = boxOf(button, PART, root), by = menu && usedBy(menu); if (menu && !isControlled(menu)) { give(button, 'aria-haspopup', 'menu'); set(button, 'aria-expanded', isOpen(menu) && (button === by || !openersOf(menu, root).includes(by))); } }
   },
   on: {
     ...shared,

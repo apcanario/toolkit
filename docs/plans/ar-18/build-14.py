@@ -48,7 +48,7 @@ OWN = """.root { min-height: 100vh; background: var(--bg); color: var(--fg); } .
 .page { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px; font: var(--w-text) var(--t-text)/1.4 var(--sans); } .page p { margin: 0; }
 .over { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .over > .h { flex: 1; } .sizes { display: flex; } .sizes .btn { padding: 0 12px; } .sizes .btn + .btn { border-inline-start: 0; } .sizes [aria-checked="true"] { background: var(--fg); color: var(--bg); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 48px; align-items: start; } .one-of { display: grid; gap: 32px; } #parcel { display: grid; gap: 8px; } #parcel > .d-lead { margin-bottom: 8px; } #send { justify-self: start; margin-top: 4px; } .also { margin: 0 0 8px; font: var(--w-text) var(--t-row)/1.3 var(--sans); }
-.root[data-old] :is(.d-unit, .d-eye) { display: none; } .told { min-height: 1.4em; }
+.root[data-old] :is(.d-unit, .d-eye) { display: none; } .root[data-old] .d-field .d-with > .d-in { padding-inline: 0; } .page > .told { min-height: 1.4em; padding: 0; }
 @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 700px) { .page { padding: 16px; } .sizes { flex: 1 1 100%; } .sizes .btn { flex: 1; } }"""
 
 
