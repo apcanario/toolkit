@@ -47,7 +47,7 @@ test('Enter and Space open a row, a held key does it one time, and they leave a 
   await keys(page, ['Tab', 'kitchen'], ['ArrowDown', 'flour'], ['Enter', 'flour']); expect(await seen(page)).toContain('rye'); await keys(page, ['Space', 'flour']); expect(await seen(page)).toBe(START);
   await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect(await seen(page), 'held').toContain('rye'); await told(page);
   await keys(page, ['End', 'rent'], ['Enter', 'rent'], ['ArrowUp', 'vans'], ['ArrowUp', 'butter'], ['Tab', 'see'], ['Enter', 'see']); expect(await page.evaluate(() => (window as any).clicks)).toBe(1); expect(await told(page)).toEqual([]);
-  await open(page, table(ROWS.replace('id="kitchen-2">9', 'id="kitchen-2"><button type="button" id="go">Go</button>')), { css: CSS }); await page.locator('#go').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Space'); expect(await told(page), 'a button in a row that opens').toEqual([]); expect(await seen(page)).toBe(START);
+  await open(page, table(ROWS.replace('</span>kitchen', '</span><button type="button" id="go">Go</button> kitchen')), { css: CSS }); await page.locator('#go').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Space'); expect(await told(page), 'a button in a row that opens').toEqual([]); expect(await seen(page)).toBe(START);
 });
 test('a press on the name opens a row, on another cell it gives the focus alone', async ({ page }) => {
   await open(page, table(), { css: CSS }); await page.locator('#flour-0').click(); expect([await seen(page), await at(page)]).toEqual(['kitchen flour rye spelt butter vans rent', 'flour']);
