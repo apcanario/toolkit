@@ -3,7 +3,7 @@
 ## 2026-12-29 — TK-52: the step that fetches the code gets a second try (no version)
 TK-52 · 2026-12-29 · 17:51 to READY UTC · MIN min
 - **`ci.yml`:** each `actions/checkout` has a limit of 2 minutes, and when it does not end with success, the same step runs one time more, with the same limit. When that one fails too, the job is red. In 3 of 308 checkouts on 29 December the step took 26 to 31 minutes, where the median is 9 s.
-- **Tried on GitHub** with a first step that must fail in each of the 11 jobs that fetch the code (run 52579909458): nine asked for a branch that is not there, and two for a server that does not answer. Those two were stopped after 2 min 0 s. The second step had the code after 4 to 12 s.
+- **Tried on GitHub** with a first step that must fail in each of the 11 jobs that fetch the code (run 52579909458): nine asked for a branch that is not there, and two for a server that does not answer. Those two were stopped after 2 min 0 s. The second step had the code after 4 to 12 s. Not tried: a stop in the middle of a fetch from GitHub itself. For that the code of the action was read: it empties the folder, or resets and cleans it when the first try had come to its end.
 
 ## 2026-12-29 — AR-23.5: page strip and signature (no version)
 AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
