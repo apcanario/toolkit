@@ -5,7 +5,7 @@ import { all, define, give, isControlled, isOff, partOf, set } from './core.js';
 import { boxOf, hide, isOpen } from './hang.js';
 import { openMenu } from './menu.js';
 
-const PART = 'menu-bar', NAME = '[data-el="name"]';
+const PART = 'menu-bar', NAME = '[data-el="opener"]';
 const namesOf = bar => all(bar, NAME).filter(name => name.closest(`[data-part="${PART}"]`) === bar && !name.hidden && !name.disabled);
 const menuOf = name => boxOf(name, 'menu', name.getRootNode());
 const openName = bar => namesOf(bar).find(name => { const menu = menuOf(name); return menu && isOpen(menu); });

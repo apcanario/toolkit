@@ -4,21 +4,21 @@
   "source": "The pattern menubar of WAI-ARIA, and the comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui has it. The menus in it are the part `menu`",
   "elements": {
     "menu-bar": "any element with a name (aria-label); it is the part",
-    "name": "a child of it: a native button with popovertarget=\"<id>\" of its menu. aria-disabled=\"true\": it is off",
+    "opener": "a child of it, one for each menu: a native button with its name in it and popovertarget=\"<id>\" of its menu. aria-disabled=\"true\": it is off",
     "menu": "the part `menu`, right after its name and in the bar, with all of its contract: items, ticks, lines, and the levels below",
     "item": "as in `menu`. popovertarget=\"<id>\" opens the level below, which stands right after it"
   },
   "layout": "menu-bar.css: the names in one line, and in more lines where there is no room. The menus: hang.css",
   "states": {
     "rest": "",
-    "hover": "name:hover",
-    "focus": "name:focus-visible",
-    "pressed": "name:active",
-    "menu open": "name[aria-expanded=\"true\"]",
-    "off": "name[aria-disabled=\"true\"]",
+    "hover": "opener:hover",
+    "focus": "opener:focus-visible",
+    "pressed": "opener:active",
+    "menu open": "opener[aria-expanded=\"true\"]",
+    "off": "opener[aria-disabled=\"true\"]. Also :disabled, and then no key reaches it",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
-  "order": { "name": "as one reads" },
+  "order": { "opener": "as one reads" },
   "events": { "partchange": "that of `menu`, and it comes through the bar: {value, on, item} for an item that a person chose, at any level, and {open} before a menu opens or closes. One listener on the bar hears all" },
   "types": { "of": ["menu"] },
   "keys": {

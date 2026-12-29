@@ -2,7 +2,7 @@
   "word": "Menu bar",
   "height": 96,
   "states": "rest hover focus pressed off dense|menu open",
-  "takes": { "name": ["PRESS", "off", "menu open"] },
+  "takes": { "opener": ["PRESS", "off", "menu open"] },
   "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
   "is": ["hangs", "layer"],
   "opens": "[data-part=\"menu\"]",

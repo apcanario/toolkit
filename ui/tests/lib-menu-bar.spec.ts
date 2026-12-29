@@ -6,11 +6,11 @@ import { at, bare, open, press, told } from './desk-page';
 import { drawn } from './drawn';
 
 const CSS = 'button { min-height: 44px }', BAR = bare('menu-bar'), OUT = `${BAR}<button type="button" id="after">After</button>`;
-const name = (page: Page, words: string) => page.locator('[data-el="name"]', { hasText: words }), item = (page: Page, words: string) => page.getByRole('menuitem', { name: words, exact: true });
+const name = (page: Page, words: string) => page.locator('[data-el="opener"]', { hasText: words }), item = (page: Page, words: string) => page.getByRole('menuitem', { name: words, exact: true });
 /** The ids of the menus that are open. */
 const openOnes = (page: Page) => page.evaluate(() => [...(window as any).root.querySelectorAll('[data-part="menu"]:popover-open')].map((m: any) => m.id).join(' '));
 const chosen = async (page: Page) => (await told(page)).filter(e => e.value !== undefined).map(({ of, value, on }) => [of, value, on]);
-const stops = (page: Page) => page.evaluate(() => [...(window as any).root.querySelectorAll('[data-el="name"]')].filter((n: any) => n.tabIndex === 0).map((n: any) => n.textContent));
+const stops = (page: Page) => page.evaluate(() => [...(window as any).root.querySelectorAll('[data-el="opener"]')].filter((n: any) => n.tabIndex === 0).map((n: any) => n.textContent));
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); });
@@ -69,21 +69,21 @@ test('the app says no to an opening: the focus is on that name, and nothing is o
   await press(page, 'ArrowRight', 'Edit'); expect(await openOnes(page)).toBe('');
 });
 test('outside of a bar a menu keeps its two levels and its arrows', async ({ page }) => {
-  await open(page, BAR.replace('data-part="menu-bar"', 'data-part="none"').replaceAll('data-el="name"', 'data-el="opener"'), { css: CSS }); await page.locator('[popovertarget="file"]').click(); await press(page, 'ArrowRight', 'Open…');
+  await open(page, BAR.replace('data-part="menu-bar"', 'data-part="none"'), { css: CSS }); await page.locator('[popovertarget="file"]').click(); await press(page, 'ArrowRight', 'Open…');
   await press(page, 'ArrowDown', 'Save as'); await press(page, 'ArrowRight', 'Picture'); await press(page, 'ArrowRight', 'Picture'); expect(await openOnes(page)).toBe('file save-as');
 });
 test('with data-controlled the app writes the roles and the stop, and the keys and the menus go on', async ({ page }) => {
   await open(page, OUT.replace('data-part="menu-bar"', 'data-part="menu-bar" data-controlled'), { css: CSS }); expect(await page.locator('[data-part="menu-bar"]').getAttribute('role')).toBe(null); await name(page, 'File').focus(); await press(page, 'ArrowRight', 'Edit'); expect(await name(page, 'Edit').getAttribute('tabindex')).toBe(null); await press(page, 'ArrowDown', 'Undo');
 });
 test('a name that the app adds, and one that it takes away with the stop', async ({ page }) => {
-  await open(page, OUT, { css: CSS }); await page.evaluate(() => { const w = window as any, bar = w.one('[data-part="menu-bar"]'); bar.querySelector('[data-el="name"]').remove(); bar.insertAdjacentHTML('beforeend', '<button type="button" data-el="name" popovertarget="help">Help</button><div data-part="menu" data-el="menu" id="help" popover><button type="button" data-el="item" value="how">How it works</button></div>'); });
+  await open(page, OUT, { css: CSS }); await page.evaluate(() => { const w = window as any, bar = w.one('[data-part="menu-bar"]'); bar.querySelector('[data-el="opener"]').remove(); bar.insertAdjacentHTML('beforeend', '<button type="button" data-el="opener" popovertarget="help">Help</button><div data-part="menu" data-el="menu" id="help" popover><button type="button" data-el="item" value="how">How it works</button></div>'); });
   await expect(name(page, 'Help')).toHaveAttribute('role', 'menuitem'); expect(await stops(page)).toEqual(['Edit']); await press(page, 'Tab', 'Edit'); await press(page, 'ArrowLeft', 'Help'); await press(page, 'Enter', 'How it works');
 });
 for (const wide of [390, 1024, 1440]) test(`at ${wide} px, with words 40 percent longer and twice the size: no name is cut, and each level is in the window`, async ({ page }) => {
   await page.setViewportSize({ width: wide, height: 700 });
   for (const css of [CSS, `${CSS} button { font-size: 200% !important }`]) {
     await open(page, OUT.replace(/>([A-Z][^<]*)</g, (_, w) => `>${w}${'n'.repeat(Math.ceil(w.length * .4))}<`), { css });
-    expect(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-el="name"]')].filter(n => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > innerWidth).length)).toBe(0);
+    expect(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-el="opener"]')].filter(n => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > innerWidth).length)).toBe(0);
     await name(page, 'File').click(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); expect(await openOnes(page)).toBe('file save-as picture');
     await drawn(page); for (const b of await page.evaluate(() => [...document.querySelectorAll(':popover-open')].map(m => { const r = m.getBoundingClientRect(); return [r.left, r.top, innerWidth - r.right, innerHeight - r.bottom]; }))) for (const free of b) expect(free).toBeGreaterThanOrEqual(0);
   }
