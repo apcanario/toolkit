@@ -181,13 +181,13 @@ const madeIn = lib => ['', 'instruments/'].flatMap(f => readdirSync(join(lib, f)
 export function codeOf(source) {
   const tree = parse(source, { ecmaVersion: 'latest', sourceType: 'module' }), exported = {}, sent = new Set(), objects = new Map(), local = new Map(), told = [];
   const arity = fn => ({ most: fn.params.some(p => p.type === 'RestElement') ? Infinity : fn.params.length });
-  const taken = {}, wordsIn = fn => { const p = fn?.params?.[0]; return p?.type === 'ObjectPattern' ? p.properties.filter(q => q.type === 'Property' && !q.computed).map(q => q.key.name ?? String(q.key.value)) : null; };
+  const taken = {}, wordsIn = fn => { const first = fn?.params?.[0], p = first?.type === 'AssignmentPattern' ? first.left : first; return p?.type === 'ObjectPattern' && !p.properties.some(q => q.type === 'RestElement') ? p.properties.filter(q => q.type === 'Property' && !q.computed).map(q => q.key.name ?? String(q.key.value)) : null; };
   const isFn = n => n && /Function/.test(n.type);
   const walk = (n, visit) => { if (!n || typeof n.type !== 'string') return; visit(n); for (const v of Object.values(n)) for (const one of Array.isArray(v) ? v : [v]) if (one && typeof one === 'object') walk(one, visit); };
   for (const n of tree.body) {
     const d = n.type === 'ExportNamedDeclaration' ? n.declaration : n;
     if (d?.type === 'FunctionDeclaration') { local.set(d.id.name, arity(d)); const got = wordsIn(d); if (got && n.type === 'ExportNamedDeclaration') taken[d.id.name] = got; }
-    if (d?.type === 'VariableDeclaration') for (const v of d.declarations) if (v.id.type === 'Identifier') local.set(v.id.name, isFn(v.init) ? arity(v.init) : null);
+    if (d?.type === 'VariableDeclaration') for (const v of d.declarations) if (v.id.type === 'Identifier') { local.set(v.id.name, isFn(v.init) ? arity(v.init) : null); const got = isFn(v.init) && wordsIn(v.init); if (got && n.type === 'ExportNamedDeclaration') taken[v.id.name] = got; }
     if (n.type !== 'ExportNamedDeclaration') continue;
     for (const s of n.specifiers) exported[s.exported.name] = local.get(s.local.name) ?? null;
     if (d) for (const name of d.type === 'VariableDeclaration' ? d.declarations.map(v => v.id.name) : [d.id.name]) exported[name] = local.get(name) ?? null;
@@ -245,8 +245,9 @@ export function check(lib = LIB) {
     for (const key of new Set([...own, ...list(types.listener)].flatMap(keysOf))) if (!said.has(key)) say(`types.partchange has ${key}, and the words of events.partchange do not name it`);
     // the functions
     const says = saysOf(contract), { exported, taken } = code[name];
+    if ('make' in exported && !given.make) say(`${name}.js has make(), and its words cannot be compared: write make({ title, text }) there, with no "...", and their shape in types.names`);
     for (const [n, got] of Object.entries(taken)) {
-      if (!given[n]) { if (n === 'make') say(`${name}.js has make(), and types.calls.make has no shape of types.names for its words`); continue; }
+      if (!given[n]) continue;
       const has = keysOf(types.names[given[n]]);
       for (const key of got) if (!has.includes(key)) say(`${n}() in ${name}.js takes ${key}, and types.names.${given[n]} does not have it`);
       for (const key of has) if (!got.includes(key)) say(`types.names.${given[n]} has ${key}, and ${n}() in ${name}.js does not take it`);

@@ -66,6 +66,11 @@ test('a long text that opens in the same moment: it can be scrolled by key and h
   await page.evaluate(`(() => { const el = lib.dialog.make({ title: 'Terms', text: 'Long words. '.repeat(3000), close: 'Close' }); root.querySelector('#here').append(el); lib.dialog.show(el); })()`); await drawn(page);
   await expect(page.getByRole('region', { name: 'Terms' })).toBeFocused();
 });
+test('an answer with no value of its own keeps each space of its words, at the start and after a pick', async ({ page }) => {
+  await open(page, EMPTY); await put(page, `lib.combobox.make({ label: 'Customer', name: 'c', options: ['Mill  Bakery', 'Tern '], none: 'None', value: 'Mill  Bakery' })`); await drawn(page);
+  const value = () => page.evaluate(`one('[data-el="value"]').value`); expect(await value()).toBe('Mill  Bakery'); await expect(page.locator('[aria-selected="true"]')).toHaveCount(1);
+  await page.getByRole('combobox').click(); await page.getByRole('option').nth(1).click(); expect(await value()).toBe('Tern '); await page.getByRole('combobox').click(); await page.getByRole('option').nth(0).click(); expect(await value()).toBe('Mill  Bakery');
+});
 test('how the steps fold: all but the first and the last two, the number in the words, and none without a name for the button', async ({ page }) => {
   await open(page, EMPTY);
   const line = (n: number, more: string) => page.evaluate(`(() => { const el = lib.breadcrumbs.make({ name: 'x', steps: Array.from({ length: ${n} }, (_, i) => ({ words: 's' + (i + 1), href: '#' + i })), ${more} }); return [[...el.firstChild.children].map(li => li.querySelector('ol') ? '(' + [...li.querySelectorAll('li')].map(x => x.textContent).join(' ') + ')' : li.textContent).join(' '), el.querySelector('button')?.ariaLabel ?? null]; })()`);
@@ -78,6 +83,9 @@ test('a word that a person needs and that is not there is an error with its name
   const says = (code: string) => page.evaluate(`(() => { try { ${code}; return ''; } catch (e) { return e.message; } })()`);
   expect(await says(`lib.dialog.make({ title: 'A', close: ' ' })`)).toContain('make() of dialog needs close'); expect(await says(`lib.dialog.make({ close: 'A' })`)).toContain('needs title'); expect(await says(`lib.combobox.make({ label: 'A', name: 'a', options: [] })`)).toContain('make() of combobox needs none');
   expect(await says(`lib.breadcrumbs.make({ steps: [] })`)).toContain('make() of breadcrumbs needs name'); expect(await says(`lib.combobox.make({ label: 'A', name: 'a', options: [], none: 'None' })`)).toBe('');
+  expect(await says(`lib.combobox.make({ label: 'A', name: 'a', options: [null], none: 'None' })`)).toContain('needs words'); expect(await says(`lib.breadcrumbs.make({ name: 'x', steps: [{ href: '/a' }] })`)).toContain('needs words');
+  // an optional word that is blank is as not there, and so is what is false in the body
+  expect(await page.evaluate(`lib.dialog.make({ title: 'A', close: 'B', act: '', text: ' ', cross: '', body: false }).querySelectorAll('button, p').length`)).toBe(1); expect(await page.evaluate(`lib.dialog.make({ title: 'A', close: 'B', body: false }).textContent`)).toBe('AB');
   // null, as JSON has it, is as not there
   expect(await page.evaluate(`[lib.dialog.make({ title: 'A', close: 'B', text: null, act: null, cross: null, wide: null, id: null, body: null }), lib.combobox.make({ label: 'A', name: 'a', options: [0, 1].map(value => ({ words: 'n' + value, value })), none: 'None', value: 0, hint: null, error: null, open: null }), lib.breadcrumbs.make({ name: 'x', steps: [], here: null, between: null })].map(e => e.outerHTML).join()`)).not.toMatch(/null|undefined/);
 });
@@ -119,12 +127,13 @@ test('axe finds nothing in the three, with the dialog open and shut', async ({ p
 
 // as an app gets it: take.py reads a commit, so a change in ui/ is here after `git commit`
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-/** The largest step between two pictures, of 255. Chromium smooths a round corner now and then by another step or so: the same page, opened two times, has that too. */
-const NOISE = 3, apart = (page: Page, ...two: Buffer[]) => page.evaluate(async two => {
+/** Where two pictures differ: the largest step, of 255, and how many pixels. Chromium smooths a round corner now and then by one step: the same page by hand, opened two times, has that too, in up to 18 pixels. A colour or an edge that is another one is more than that. */
+const apart = (page: Page, ...two: Buffer[]) => page.evaluate(async two => {
   const [a, b] = await Promise.all(two.map(async one => { const i = new Image(); i.src = `data:image/png;base64,${one}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
-  return a.length === b.length ? a.reduce((most, v, i) => Math.max(most, Math.abs(v - b[i])), 0) : 255;
+  let step = 0; const pixels = new Set<number>(); a.forEach((v, i) => { if (v !== b[i]) { step = Math.max(step, Math.abs(v - b[i])); pixels.add(i >> 2); } });
+  return { step, pixels: pixels.size };
 }, two.map(one => one.toString('base64')));
-for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with what take.py brings, the three are drawn to the pixel as the markup by hand`, async ({ page }) => {
+for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with what take.py brings, the three are drawn as the markup by hand`, async ({ page }) => {
   const to = mkdtempSync(join(tmpdir(), 'own-markup-'));
   try {
     execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), 'dialog', 'combobox', 'breadcrumbs', '--look', theme, '--into', to], { stdio: 'pipe' });
@@ -144,14 +153,16 @@ for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with wh
         for (const id of ['new-customer', 'delete-customer']) { await page.evaluate(`lib.dialog.show(document.getElementById('${id}'))`); await snap(); await page.evaluate(`document.getElementById('${id}').close()`); }
       }
     }
-    expect(seen.made.length).toBe(12); const far = await Promise.all(seen.made.map((one, i) => one.equals(seen.hand[i]) ? 0 : apart(page, one, seen.hand[i])));
-    if (process.env.APART) console.log(theme, far.join(' '));
-    expect(Math.max(...far), far.join(' ')).toBeLessThanOrEqual(NOISE);
+    expect(seen.made.length).toBe(12); for (const [i, one] of seen.made.entries()) {
+      if (one.equals(seen.hand[i])) continue;
+      const far = await apart(page, one, seen.hand[i]); if (process.env.APART) console.log(theme, i + 1, JSON.stringify(far));
+      expect(far.step, `picture ${i + 1}`).toBeLessThanOrEqual(1); expect(far.pixels, `picture ${i + 1}`).toBeLessThanOrEqual(40);
+    }
     expect(new Set(seen.made.map(String)).size, 'each picture is another one').toBe(12);
   } finally { rmSync(to, { recursive: true }); }
 });
 
-test('first-component.md, "With no markup at all": the page as it stands there opens its question, and says which button closed it', async ({ page }) => {
+test('first-component.md, "With no markup at all": the page as it stands there opens its question, and its button is heard', async ({ page }) => {
   const html = [...readFileSync(new URL('../docs/pages/first-component.md', import.meta.url), 'utf8').matchAll(/^```html\n([\s\S]*?)^```/gm)].map(m => m[1]).find(one => one.includes('make('))!, to = mkdtempSync(join(tmpdir(), 'own-page-')), said: string[] = [];
   try {
     execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), 'dialog', '--look', 'minimal', '--into', join(to, 'lib')], { stdio: 'pipe' });
@@ -160,7 +171,7 @@ test('first-component.md, "With no markup at all": the page as it stands there o
     expect(html).not.toContain('data-part'); await page.goto('http://own.test/'); await expect(page.getByRole('alertdialog', { name: 'Delete Mill Bakery?' })).toBeVisible();
     // the theme draws it: the button that destroys does not look as the other one
     const [yes, no] = await Promise.all(['Delete it', 'Keep it'].map(name => page.getByRole('button', { name }).evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderTopWidth].join(); }))); expect(yes).not.toBe(no);
-    await page.getByRole('button', { name: 'Delete it' }).click(); await expect.poll(() => said).toEqual(['gone']);
+    await page.getByRole('button', { name: 'Delete it' }).click(); await expect.poll(() => said).toEqual(['delete it']);
   } finally { rmSync(to, { recursive: true }); }
 });
 

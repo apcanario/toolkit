@@ -58,7 +58,7 @@ What it does is yours: `button.addEventListener('click', …)`. All forms of it,
 
 ## With no markup at all
 
-`dialog`, `combobox` and `breadcrumbs` write their own markup, from your words: `python3 take.py dialog --into lib`, and this is the whole page.
+`dialog`, `combobox` and `breadcrumbs` write their own markup, from your words: in the same folder `python3 take.py dialog --into lib`, and this is a whole page.
 
 ```html
 <!doctype html>
@@ -73,8 +73,7 @@ import { mount } from './lib/core.js';
 
 mount(document);
 const ask = make({ title: 'Delete Mill Bakery?', text: 'Its 41 invoices go away too.', close: 'Keep it', act: 'Delete it', question: true, danger: true });
-ask.querySelector('[data-el="act"]').addEventListener('click', () => ask.close('gone'));
-ask.addEventListener('close', () => console.log(ask.returnValue));
+ask.querySelector('[data-el="act"]').addEventListener('click', () => { console.log('delete it'); ask.close(); });
 document.body.append(ask);
 show(ask);
 </script>
