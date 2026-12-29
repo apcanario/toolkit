@@ -4,6 +4,7 @@ import { expect, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/ar-18/faults-2.mjs';
 import { FAULTS as FAULTS_3 } from '../../docs/plans/ar-18/faults-3.mjs';
+import { FAULTS as FAULTS_234 } from '../../docs/plans/ar-23/faults-4.mjs';
 import { FAULTS as FAULTS_4 } from '../../docs/plans/ar-18/faults-4.mjs';
 import { FAULTS as FAULTS_5 } from '../../docs/plans/ar-18/faults-5.mjs';
 import { FAULTS as FAULTS_6 } from '../../docs/plans/ar-18/faults-6.mjs';
@@ -51,7 +52,7 @@ import { FAULTS as FAULTS_37 } from '../../docs/plans/ar-18/faults-37.mjs';
 import { FAULTS as FAULTS_30 } from '../../docs/plans/ar-18/faults-30.mjs';
 
 type Fault = { file: string; from: string; to: string; name: string };
-const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, [file, n] = (process.env.FAULT ?? '').includes('.') ? process.env.FAULT!.split('.') : ['2', process.env.FAULT], fault = ({ 2: FAULTS, 3: FAULTS_3, 4: FAULTS_4, 5: FAULTS_5, 6: FAULTS_6, 7: FAULTS_7, 8: FAULTS_8, 9: FAULTS_9, 10: FAULTS_10, 11: FAULTS_11, 13: FAULTS_13, 14: FAULTS_14, 15: FAULTS_15, 16: FAULTS_16, 17: FAULTS_17, 18: FAULTS_18, 19: FAULTS_19, 20: FAULTS_20, 21: FAULTS_21, 22: FAULTS_22, 23: FAULTS_23, 24: FAULTS_24, 25: FAULTS_25, 26: FAULTS_26, 27: FAULTS_27, 28: FAULTS_28, 29: FAULTS_29, 31: FAULTS_31, 33: FAULTS_33, 37: FAULTS_37, 34: FAULTS_34, 35: FAULTS_35, 36: FAULTS_36, 38: FAULTS_38, 39: FAULTS_39, 41: FAULTS_41, 40: FAULTS_40, 43: FAULTS_43, 231: FAULTS_231, 232: FAULTS_232, 233: FAULTS_233, 44: FAULTS_44, 45: FAULTS_45, 46: FAULTS_46, 42: FAULTS_42,32: FAULTS_32, 30: FAULTS_30 } as Record<string, Fault[]>)[file][Number(n) - 1];
+const LIB = new URL('../lib/', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' }, [file, n] = (process.env.FAULT ?? '').includes('.') ? process.env.FAULT!.split('.') : ['2', process.env.FAULT], fault = ({ 2: FAULTS, 3: FAULTS_3, 4: FAULTS_4, 5: FAULTS_5, 6: FAULTS_6, 7: FAULTS_7, 8: FAULTS_8, 9: FAULTS_9, 10: FAULTS_10, 11: FAULTS_11, 13: FAULTS_13, 14: FAULTS_14, 15: FAULTS_15, 16: FAULTS_16, 17: FAULTS_17, 18: FAULTS_18, 19: FAULTS_19, 20: FAULTS_20, 21: FAULTS_21, 22: FAULTS_22, 23: FAULTS_23, 24: FAULTS_24, 25: FAULTS_25, 26: FAULTS_26, 27: FAULTS_27, 28: FAULTS_28, 29: FAULTS_29, 31: FAULTS_31, 33: FAULTS_33, 37: FAULTS_37, 34: FAULTS_34, 35: FAULTS_35, 36: FAULTS_36, 38: FAULTS_38, 39: FAULTS_39, 41: FAULTS_41, 40: FAULTS_40, 43: FAULTS_43, 231: FAULTS_231, 232: FAULTS_232, 233: FAULTS_233, 234: FAULTS_234, 44: FAULTS_44, 45: FAULTS_45, 46: FAULTS_46, 42: FAULTS_42,32: FAULTS_32, 30: FAULTS_30 } as Record<string, Fault[]>)[file][Number(n) - 1];
 const read = (path: string) => {
   const text = readFileSync(new URL(path, LIB), 'utf8');
   if (fault?.file !== path) return text;
