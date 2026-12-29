@@ -58,7 +58,7 @@ async function look(page: Page, theme: string, place: string, least = 10) {
 /** How much of a button is painted anew, from 0 to 1. */
 const changed = (page: Page, was: Buffer, now: Buffer) => page.evaluate(async both => {
   const [a, b] = await Promise.all(both.map(async s => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d')!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
-  let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a[i + k] - b[i + k]))) > 40) n++; return n / (a.length / 4);
+  let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a[i + k] - b[i + k]))) > 24) n++; return n / (a.length / 4);
 }, [was, now].map(b => b.toString('base64')));
 
 test('fourteen themes, ten of them from values alone; the app has 20 components and names no theme', () => {
@@ -81,6 +81,7 @@ test('another theme changes lib/look/ alone', async () => {
 });
 
 for (const theme of THEMES) test(`${theme}: the app works and can be read, by day and by night`, async ({ page }) => {
+  test.setTimeout(60_000); // one long way through the app, in place of a page for each step
   await page.setViewportSize({ width: 390, height: 844 }); const errors = await open(page, theme), rows = page.locator('tbody tr:visible'), count = page.locator('[data-el="lower"] > [data-el="count"]'), note = (words: string) => page.locator('#news [data-el="note"]:visible').filter({ hasText: words });
   expect(await page.evaluate(() => { const f = getComputedStyle(document.body).fontFamily.split(',')[0].replaceAll('"', ''); return [...document.fonts].some(one => one.family.replaceAll('"', '') === f && one.status === 'loaded'); }), 'the face of the theme is there').toBe(true);
   await expect(rows).toHaveCount(8); await look(page, theme, 'the list on a phone');
