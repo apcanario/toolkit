@@ -979,3 +979,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 9 of the 10 tests of `ui/tests/lib-reset.spec.ts` red before and all green after; the tenth holds what must not change. The test that began it and the two new ones for `at-name`: 150 of 150 green with the processor 4 times slower. The two lists of 500 answers, with other work beside them: 40 of 40 green, three of them only at the second look, and a planted slow list red in 40 of 40.
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
+
+### TK-46: the nightly run in WebKit
+- **Changed:** eleven files of the library, for Safari's engine; the letters of the test pages; the last step of the build of the board; and how the night is cut into parts.
+- **Decision:** one repair in the core for what the browser does to several parts: the arrows from right to left, and the place that Safari takes away after a focus. Lost: to leave these tests out for WebKit, for a person with an iPhone meets the same; and to write the height of a table in a dialog anew for all browsers, for only Safari has the fault.
+- **Numbers:** @NUMBERS@
+- **Went wrong:** the night stopped at six red tests in each part, so the row named seven and there were more than thirty, and 1,678 tests had not run at all. The browser of the night cannot be fetched in a session, so the tests ran in another build of the same engine, driven by Playwright. It found the same faults, and some that were its own.
+- **Picture:** none, for no drawing changed.

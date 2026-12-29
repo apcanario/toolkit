@@ -1,7 +1,7 @@
 // Work table: a frame round the part `table`, for many rows that a person works with. On its way, there, nothing here, failed; two columns that stay; long words cut and whole; one menu for all rows.
 // The table is that of table.js: its names, its order, its layout. The words of the wait are those of waiting.js, and the menu that of menu.js. The library makes no node: 500 rows have 500 buttons and one menu.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/table/ and grid/. It is a table and no grid: the rule and why: parts/work-table.json.
-import { all, define, give, idOf, isControlled, isOff, isSeen, partOf, send, set } from './core.js';
+import { all, define, give, holdTop, idOf, isControlled, isOff, isSeen, partOf, send, set } from './core.js';
 import { hang, hide, isOpen, show as hold } from './hang.js';
 import { openMenu } from './menu.js';
 import { hideIt, isOf } from './said.js';
@@ -99,6 +99,7 @@ define(PART, {
       const el = partOf(e, PART), act = e.target.closest?.(ACT);
       holder = el && (act || menuOf(el)?.contains(e.target)) ? el : null;
       if (!el) return;
+      if (e.target.matches('thead :focus-visible')) holdTop(named(el, 'table'));
       // a browser leaves what is in view in part where it is, half under a column that stays. Only by key: under a mouse that presses nothing moves
       if (e.target.closest('table') && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       // from the tick of a row Tab goes to the button of the same row

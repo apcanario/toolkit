@@ -1,5 +1,15 @@
 # Next
 
+**The nightly run in WebKit (2026-12-29, step TK-46):** each red test has its cause in `docs/plans/tk-46/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **For a new part, three things of Safari:** it scrolls to the focus after `focus()` and after `focusin`, so a part that puts something in its place there calls `holdTop()` or brings the element into view itself; it says no `focusout` when the element with the focus is taken out; and `max-height: 100%` straight in a dialog is 0.
+- **To see it here:** WebKit of Playwright cannot be fetched in a cloud session. Ubuntu has WebKitGTK, and `webkit.connectOverCDP()` of Playwright speaks to its inspector: how, and what it cannot do, is in the same file.
+- **After a slice with many tests:** `node ui/times.mjs --webkit` when the night was green.
+- Backlog, a find: **the board is slow in Safari.** It opens in 8 s on this machine, and most of that is styles: each tile is asked, also those that nobody sees. To try: in WebKit the tiles that wait with `display: none` inside, and a key for the 300 rules that have none (they end in an element with no name, as `svg`).
+- Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
+- Backlog, a find: a table in a box inside a dialog, and not straight in it, was not tried with a dialog of a fixed height in Safari.
+- Not seen: Safari itself, an iPhone, a screen reader.
+
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
 - **Backlog, a find: `thread` in view can still be red on a slow runner, in all looks.** Its tile has 414 elements and needs two rounds of styles and layout. Fewer of them on the board, or a fixed work in `swap-judge.ts` that has a second round too; then a planted slow look must be found at 1.0 and at 1.36.

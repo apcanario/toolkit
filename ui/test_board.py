@@ -195,10 +195,18 @@ class Pieces(unittest.TestCase):
         for name in ("esc", "rcl", "grv", "portfolio"):
             css = board_build.based(UI / "fronts" / name)[1]
             drawn = board_base.based([f"{board_base.DRAW}/{f.name}" for f in (UI / "lib" / "draw").glob("*.css")])
-            whole = board_base.base_of(f"ui/fronts/{name}", drawn, read, page=False) + board_base.weighed((UI / "gallery" / "board_places.css").read_text("utf-8"), page=False)
+            whole = board_build.keyed(board_base.base_of(f"ui/fronts/{name}", drawn, read, page=False) + board_base.weighed((UI / "gallery" / "board_places.css").read_text("utf-8"), page=False))
             self.assertEqual(board_build.PIECE.sub("", css), whole)
             self.assertGreater(len(board_build.PIECE.findall(css)), 70)
             self.assertEqual(board_build.PIECE.sub("", board_build.small_pieces(css)).split(), board_build.small(whole).split())
+
+    def test_a_key_outside_changes_no_weight(self):
+        """[data-cell] and its :has() weigh two. With a key outside the :has() weighs nothing, and the key one."""
+        cell, keyed = board_base.CELLED, board_build.keyed
+        self.assertEqual(keyed(f'{cell} :where([data-part="a"] > [data-el="b"]:hover)::before, {cell} :where(i) {{ }}'), f'[data-cell]:where(:has(> [data-place])) [data-el="b"]:where([data-part="a"] > [data-el="b"]:hover)::before, {cell} :where(i) {{ }}')
+        self.assertEqual(keyed(f'[data-cell]{cell} :where([data-el="b"]) {{ }}'), '[data-cell][data-cell]:where(:has(> [data-place])) [data-el="b"]:where([data-el="b"]) { }', "a look weighs one more")
+        for none in (":is([a], b)", "[a] > b", "b:not([a])", '[a]:has(> [c="d > e)"]) ~ svg'):
+            self.assertEqual(keyed(f"{cell} :where({none}) {{ }}"), f"{cell} :where({none}) {{ }}", "no name that the last element has in each case")
 
     def test_whom_a_drawing_serves(self):
         serves = board_build.serves

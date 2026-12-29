@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29 — TK-46: the nightly run in WebKit (no version)
+TK-46 · 2026-12-29 · 11:33 to @READY@ UTC · @MIN@
+- **Sixteen faults in Safari's engine, repaired.** Each red test has its cause in `docs/plans/tk-46/README.md`.
+  - From right to left an arrow went the wrong way in a native slider and in native radios: `slider`, `range-slider`, `stars`, `radio`, `chart` (`ui/lib/core.js`).
+  - Safari scrolls to what has the focus a moment later, and undid what a part had done: `table-in-levels` left a cell under the names, `side-panel` lost its place, and a table went up or down when a button in its head got the focus (`holdTop()` in `core.js`).
+  - A table straight in a dialog with no height of its own had a height of 0, so nobody saw a row (`work-table.css`, for Safari alone).
+  - `cut-words`: a link in what is cut got the focus and stayed out of sight. `list-to-select` and `move-by-hand`: the focus was lost with its row. `number-field`: one less did nothing in an empty field. `chart` and `button-group`: an error in the console at a new size.
+  - `text-editor`: Backspace did not take the first line out of a heading or a list, and words copied in Safari brought spaces that do not break.
+- **Faults of the tests.** The letters of a test page are the same in each browser and on each machine now (`ui/tests/desk-page.ts`); a test asks after WebKit has scrolled; what only Chromium has (forced colours, its accessibility tree, a finger and a keyboard of a phone that a test drives) says so in its `test.skip`.
+- **The board in WebKit** went from 1.8 to 38 s for one test in two days: a hundred parts, and 1,900 rules that WebKit could not sort, so it asked each of them of each element. The last step of its build gives most of them a key (`keyed()` in `ui/gallery/board_build.py`), with the same weight and the same elements. One pass of styles takes 1.2 s and not 1.9. And a board that was busy for 10 s showed another look than the one in its address: a timer that is late itself waits once more now.
+- **The six parts of the night end together:** they are cut by the time of the tests in WebKit (`ui/tests/times-webkit.json`, `node ui/times.mjs --webkit`). There a test may take 90 s and wait 15 s, for the runner has no graphics card. No limit that a test judges by is changed.
+
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
 TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
 - **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).

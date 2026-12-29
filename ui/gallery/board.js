@@ -188,7 +188,8 @@ function take(name, { css, markup, under, instruments: own }) {
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
 
-const within = (ms, promise) => { let late; return Promise.race([promise, new Promise((_, no) => { late = setTimeout(no, ms, new Error('too late')); })]).finally(() => clearTimeout(late)); };
+/** A promise, or 'too late' after so many ms. A timer that comes late itself says that the page was busy, and not the network: what is there already has its turn first. In Safari a board that dressed itself for 10 s took another look than the one in its address. */
+const within = (ms, promise) => { let late; return Promise.race([promise, new Promise((_, no) => { const wait = () => { const from = performance.now(); late = setTimeout(() => { if (performance.now() - from > ms + 500) wait(); else no(new Error('too late')); }, ms); }; wait(); })]).finally(() => clearTimeout(late)); };
 const faces = name => Promise.all([...document.fonts].filter(f => f.family.replace(/["']/g, '').startsWith(`${name}/`)).map(f => f.load().catch(() => {})));
 const loads = {};
 /** A promise that a look is in the page, with its faces. One request for each look; one that failed can be asked for again. */

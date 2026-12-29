@@ -21,6 +21,8 @@ export const partOf = (e, name) => e.target.closest?.(`[data-part="${name}"]`);
 export const idOf = (el, root) => { while (!el.id) { const id = `part-${++ids}`; if (!root.getElementById(id)) el.id = id; } return el.id; };
 /** Can a person see it? Safari before 17.4 has no checkVisibility(). */
 export const isSeen = el => el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('details:not([open]) > :not(summary)');
+/** A box that must not go up or down for the focus that came just now. Safari goes to it a moment later, also with preventScroll and for a head that sticks: then the place is put back. */
+export const holdTop = (box, top = box.scrollTop) => { setTimeout(() => setTimeout(() => { if (box.scrollTop !== top) box.scrollTop = top; })); };
 const is = (el, name) => el.getAttribute(name) === 'true';
 export const isOff = el => el.disabled || is(el, 'aria-disabled');
 export const isControlled = el => el.hasAttribute('data-controlled');
@@ -95,6 +97,23 @@ export function sync(el) {
   for (const part of PARTS.values()) part.opens?.(el, root);
 }
 
+/** From right to left an arrow goes to its own side in a native slider and in native radios. Chromium does that, Safari goes the other way: so it is done here, with the events of the browser. */
+function turned(e) {
+  const at = e.target, back = e.key === 'ArrowRight';
+  if (!back && e.key !== 'ArrowLeft' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !at.matches?.('input:is([type="range"], [type="radio"])') || getComputedStyle(at).direction !== 'rtl') return;
+  if (at.type === 'radio') {
+    const list = all(at.getRootNode(), 'input[type="radio"]').filter(one => one === at || one.name && one.name === at.name && one.form === at.form && !one.matches(':disabled') && isSeen(one)), to = list[(list.indexOf(at) + (back ? -1 : 1) + list.length) % list.length];
+    e.preventDefault();
+    if (to !== at) { to.focus(); to.click(); }
+    return;
+  }
+  if (at.step === 'any') return;
+  e.preventDefault();
+  const was = at.value;
+  if (back) at.stepDown(); else at.stepUp();
+  if (at.value !== was) for (const type of ['input', 'change']) at.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+}
+
 /** Put the listeners on a root: the document or a shadow root. Gives back stop(). A second mount on the same root throws, also from another copy of this file. */
 export function mount(root = document) {
   const roots = globalThis[KEY] ??= new Set();
@@ -107,6 +126,7 @@ export function mount(root = document) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
   }
+  root.addEventListener('keydown', turned, { signal });
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
   root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
