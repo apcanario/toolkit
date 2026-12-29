@@ -1167,3 +1167,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the old `take.py` is stopped by the form of the list. Lost: only a line in the changelog, for who runs a command does not read first.
 - **Went wrong:** the update that the changelog names deleted 88 markups when a user ran it with the `take.py` they have. A fresh reviewer tried it that way; the first trial had used the new one. The changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
 - **Picture:** none.
+
+### TK-55: the frame in which a pad was not there
+- **Changed:** nothing that a person sees. The test of the sound waits until a finger reaches the pad.
+- **Decision:** the repair is in the test. Lost: to change the tile on the board, which would cost each change of look time, for one frame that nobody can hit.
+- **Numbers:** one frame after a jump 25 of 25 presses with a real mouse were silent, and none after no frame, two or three (`docs/plans/tk-55/window.mjs`). @@
+- **Went wrong:** the first probe said that the tile is there at once after a jump, which is true, and the right cause was nearly thrown away. Only the log of one silent press, 1 in 229 rounds, showed that the tile goes away again one frame later.
+- **Picture:** none.

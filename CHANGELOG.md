@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — TK-55: a press on the pad that made no sound, one time in many runs (no version)
+TK-55 · 2026-12-29 · 21:54 to 22:20 UTC · 26 min
+- **The cause:** Chromium leaves out what is in a tile for one frame, when the tile was far out of view for a moment and a script jumps back to it. The press of the test fell into that frame and landed on the tile, not on the pad. `node docs/plans/tk-55/window.mjs` brings it each time: 25 of 25 presses silent one frame after the jump, and none after no frame, two or three.
+- **It is a fault of the test and not of the pad.** The frame is about 16 ms long, after a jump of a script. Nothing in the library or the board changed.
+- **The repair:** `see()` in `ui/tests/board-instruments.spec.ts` waits for two frames and then until a finger reaches what is in the tile. No fixed time, no second press, no limit changed. A new test holds the tile out for 60 frames: red 12 of 12 before the repair, green after it.
+- @@
+
 ## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
 AM-9 · 2026-12-29 · 20:26 to 21:21 UTC · 55 min
 - **The version:** `ui/product/VERSION` is 0.6.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.6.0]`. 27 new components, and one markup for 115 components in 14 themes. The text for the release: `docs/plans/ds-5/release-0.6.0.md`. The source is `main`.
