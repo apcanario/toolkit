@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.40: a picture row (no version)
-AR-18.40 · 2026-12-29 · 02:34 to TT:TT UTC · NN min
+AR-18.40 · 2026-12-29 · 02:34 to 03:06 UTC · 32 min
 - **`picture-row`:** pictures or cards beside each other, as many whole ones as there is room for, and the rest one step away. The row is a list that the browser scrolls, so a finger, a wheel and the Tab key work with no script.
 - **By key and by button:** the arrows go to the next picture, Home and End to the ends, and two buttons go on by as many as are in view. The focus stays on the button, also at the end. A line and a few words say which ones are in view, and a screen reader hears it one time, when the row stands still.
 - **It never moves by itself.** When all of them fit, the buttons are not there.

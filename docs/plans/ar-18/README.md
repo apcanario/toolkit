@@ -1871,7 +1871,7 @@ To press: `paint-stars.html`, one file (`build-38.py`). The page of a bakery, wi
 ```
 cd ui && npx playwright test lib-any-colour lib-stars
 cd ui && npx playwright test front-check -g "any colour|stars"
-node docs/plans/ar-18/faults-38.mjs                             # 54 planted faults of the library, each is found
+node docs/plans/ar-18/faults-38.mjs                             # 52 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
