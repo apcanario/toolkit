@@ -30,7 +30,7 @@
   "examples": [
     { "name": "a sign-in with a code from a message", "good": true, "markup": "one-time-code.sign-in.html", "why": "the code goes to the server as soon as it is whole, a wrong one says why and is typed over at once, and there is a way to get a new one" },
     { "name": "a code of letters and digits", "good": true, "markup": "one-time-code.letters.html", "why": "small letters become capitals, so nobody has to think of it" },
-    { "name": "a field for each digit", "good": false, "markup": "one-time-code.bad-six-fields.html", "why": "a screen reader hears six fields, the phone fills only the first one, and a paste puts one digit in" }
+    { "name": "the number of a card", "good": false, "markup": "one-time-code.bad-card.html", "why": "sixteen cells are too narrow on a phone, the spaces of the card are gone, and the phone offers a code of a message for it: take a field" }
   ],
   "access": [
     "it is heard as one field with its label, its hint and its error, and never as six",

@@ -25,7 +25,7 @@
   ],
   "examples": [
     { "name": "a page with a menu at its side", "good": true, "markup": "skip-link.side-menu.html", "why": "the first stop of the keyboard shows the link, and the next thing after the jump is in the list of orders and not in the menu" },
-    { "name": "a link that nobody sees", "good": false, "markup": "skip-link.bad-hidden.html", "why": "it takes the focus and does not show: a person with a keyboard loses the place, and does not know what a press would do" }
+    { "name": "a link after the menu", "good": false, "markup": "skip-link.bad-place.html", "why": "a person has gone through all links of the menu when it comes, and there is nothing left to jump past" }
   ],
   "access": [
     "a person with a keyboard comes to the content with two presses, on each page",

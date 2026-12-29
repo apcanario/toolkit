@@ -7,7 +7,7 @@
   "is": ["hangs", "layer"],
   "opens": "[data-part=\"menu\"]",
   "made_of": ["menu"],
-  "search": "menubar application menu file edit view desktop dropdown submenu nested commands",
+  "search": "menubar application menu file edit view desktop submenu nested commands",
   "access": { "file": "lib-menu-bar", "wcag": "a screen reader hears a menu bar, and axe finds nothing", "keys": {
       "Tab": "one stop of the Tab key, the arrows, the ends and a letter in the row; nothing opens by that",
       "ArrowRight, ArrowLeft": "with a menu open the arrows go to the menu beside, also from a level below",
