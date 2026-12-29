@@ -113,6 +113,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | wants to read again what the app said while they were away | old-notes |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
+| begins the usual new thing from any place of a long page on a phone | floating-button |
+| takes some of many things into a list of their own, and puts them in order | two-lists |
 | sees at once how things stand: sales, late invoices | large-number |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
@@ -322,6 +324,11 @@ Ask the question. The first answer is the part at the left.
 | any-colour, choice | Are there a few colours, and no other one is right? | choice: all are in sight | any-colour: each colour there is |
 | stars, radio | Is it more or less of one thing? | stars: from poor to very good | radio: answers with no order |
 | stars, slider | Are five steps enough? | stars | slider: ten, or a hundred |
+| floating-button, page-head | Is the window wide, or the page short? | page-head: the action stands at the title | floating-button: a long page on a phone |
+| floating-button, menu | Is it the one thing that most people come for? | floating-button | menu: a few actions of the same weight |
+| two-lists, multiselect | Must one see all that is chosen, or its order? | two-lists: it takes half a page | multiselect: a field and a count |
+| two-lists, own-columns | Is it about the columns of the table beside it? | own-columns: the table changes at once | two-lists: a choice that goes out with a form |
+| two-lists, move-by-hand | Can a thing also be left out? | two-lists | move-by-hand: the order alone, by drag too |
 | old-notes, history | Is it of one record? | history: it stands at the record, for all who see it | old-notes: what the app told this person |
 | old-notes, several-notes | Does it lie over the page by itself? | several-notes: it comes, and can be taken back | old-notes: a person opens it, to read |
 | several-notes, history | Must one find it next week? | history | several-notes: a note that is closed is gone |

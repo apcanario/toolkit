@@ -445,6 +445,14 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['stars: too small for a finger', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="item"] { width: 32px; height: 32px; }']], ['hit size / stars']],
   ['stars: nobody sees which one has the focus', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="item"]:has(> :focus-visible) { outline: none; }']], ['focus / stars / chosen, focus', 'focus / stars / dense, focus', 'focus / stars / focus']],
   ['stars: weak words under them', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="says"] { color: var(--line); }']], ['contrast / stars / as it opens', 'contrast / stars / empty']],
+  ['a floating button, and two lists', ['floating-button', 'two-lists'], [], []],
+  ['a floating button that shows no focus', ['floating-button'], [['theme.css', null, '[data-part="floating-button"] > [data-part="button"]:focus-visible { outline: none; }']], ['focus / floating-button / dense, focus', 'focus / floating-button / focus']],
+  ['a small floating button that is no square', ['floating-button'], [['theme.css', null, '[data-part="floating-button"][data-small] > [data-part="button"] { width: 70px; }']], ['state / floating-button / small']],
+  ['the sign of a floating button is too weak', ['floating-button'], [['theme.css', null, '[data-part="floating-button"] > [data-part="button"]::before { background: color-mix(in srgb, var(--fg) 80%, var(--bg)); }']], ['contrast / floating-button / rest']],
+  ['a ticked item looks as the others', ['two-lists'], [['theme.css', null, '[data-part="two-lists"] [data-el="item"][aria-selected="true"]:not(:hover, :active) { background: none; } [data-part="two-lists"] [data-el="item"][aria-selected="true"]::before { border: 1.5px solid var(--fg); background: none; -webkit-mask: none; mask: none; }']], ['state / two-lists / ticked']],
+  ['what went over looks as the others', ['two-lists'], [['theme.css', null, '[data-part="two-lists"] [data-new]::after { display: none; }']], ['state / two-lists / new']],
+  ['nobody reads that a list is empty', ['two-lists'], [['theme.css', null, '[data-part="two-lists"] [data-el="none"] { display: none; }']], ['state / two-lists / nothing in it']],
+  ['an item that is too low for a finger', ['two-lists'], [['theme.css', null, '[data-part="two-lists"] [data-el="item"] { min-height: 32px; }']], ['hit size / two-lists', 'hit size / two-lists / new', 'hit size / two-lists / none found', 'hit size / two-lists / nothing in it']],
   ['a list of commands, and a tour', ['commands', 'tour'], [], []],
   ['the marked command is told by its colour alone', ['commands'], [['desk.css', null, '.d-do.d-do[data-now] { background: none; color: var(--red); } .d-do.d-do[data-now]::before { content: none; } .d-do.d-do[data-now] > .d-press { color: var(--mut); }']], ['contrast / commands / counted', 'contrast / commands / marked', 'contrast / commands / open', 'state / commands / marked']],
   ['a command that is off looks as one that is on', ['commands'], [['desk.css', null, '.d-do.d-do[aria-disabled="true"] { color: var(--fg); }']], ['state / commands / off']],
@@ -635,14 +643,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 111 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 113 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 111]);
+  expect([said.faults, said.parts.length]).toEqual([[], 113]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

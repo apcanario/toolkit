@@ -1,7 +1,7 @@
-// Letters: a person types the first letters of a name, and goes there. No part of its own: ui/take.py brings it with tree and list-to-select.
+// Letters: a person types the first letters of a name, and goes there. No part of its own: ui/take.py brings it with tree, list-to-select and two-lists.
 // "Type-ahead" of https://www.w3.org/WAI/ARIA/apg/patterns/listbox/ and treeview/, read on 2026-12-28.
 const SOON = 700; // ms: letters that come sooner are one word
-const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+export const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
 let typed = { el: null, text: '', at: 0 };
 export const isTyping = (el, now) => typed.el === el && now - typed.at < SOON;
 /** The next one whose name begins with what was typed. The same letter again goes to the next one that has it. */
