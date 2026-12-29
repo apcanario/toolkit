@@ -24,6 +24,7 @@ What stands between this version and version 1.
 
 ## Components
 
+- The pages here, the board and the check of a look (`ui/lib/undrawn.json`) say "not drawn yet" for many components in ten themes. `take.py` brings them there, from the values of the theme. The pages are to show them too.
 - `meter` that lies flat, and with a mark for "too loud".
 - One heading for "Answer" in `questions`: in a list of buttons each of them sounds the same.
 - Words for a number in languages with more than one plural. Today your page writes them.

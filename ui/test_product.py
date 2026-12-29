@@ -149,6 +149,9 @@ class Product(unittest.TestCase):
             self.assertIn(line, install)
         self.assertNotIn("taken.mjs", install)
         self.assertIn(f"python3 ../{NAME}/ui/take.py tabs", page)
+        app = self.files["ui/example/README.md"].decode()                            # the app of 20 components: its two lines name this folder
+        self.assertEqual(app.count(f"python3 ../{NAME}/ui/take.py"), 2)
+        self.assertNotIn("toolkit", app)
         for name in ("docs/changes.md", "docs/changes.html"):                       # a link that means the source goes there
             self.assertIn(f"https://github.com/{build.SOURCE}", self.files[name].decode(), name)
             self.assertNotRegex(self.files[name].decode(), rf"\[{build.SOURCE}\]\(https://github.com/apcanario/{NAME}|apcanario/{NAME}\">{build.SOURCE}<")
@@ -161,6 +164,8 @@ class Product(unittest.TestCase):
             lock = json.loads((lib / "lock.json").read_text())
             self.assertEqual((lock["repo"], lock["tag"], lock["look"]), (f"apcanario/{NAME}", f"ui-v{VERSION}", look))
         self.assertEqual((lib / "tabs.js").read_bytes(), self.files["ui/lib/tabs.js"])
+        # the take.py of 0.5.0 knows no base: it took 88 markups of rcl away and brought none. It stops at a list of another form, and says where the new one is
+        self.assertEqual(json.loads(self.files["ui/files.json"])["form"], 2)
         self.assertEqual(self.take("sheet", "--into", lib).returncode, 0)            # one more, with no tag and no network
         self.assertTrue((lib / "sheet.js").is_file())
         self.assertEqual(self.take("--engines", "random", "--into", self.tmp / "page/engines").returncode, 0)
@@ -170,6 +175,15 @@ class Product(unittest.TestCase):
         """The base of ui/lib/draw/ and all that the check needs for it are in the folder."""
         done = subprocess.run([sys.executable, "-c", "import sys; from pathlib import Path; sys.path.insert(0, 'ui/gallery'); import board_build; markup, css = board_build.based(Path('ui/fronts/rcl')); print(len(markup), '[data-place]' in css)"], cwd=self.tree, capture_output=True, text=True)
         self.assertRegex(done.stdout, r"^[1-9]\d* True", done.stderr[-400:])
+
+    def test_each_script_has_what_it_imports(self):
+        """The check of a look did not start in the folder: two of its files stayed here."""
+        asked = [(name, os.path.normpath(f"{Path(name).parent}/{to}")) for name, body in self.files.items() if name.endswith(".mjs") or name.startswith(("ui/lib/", "engines/")) and name.endswith(".js")      # the board and the example get theirs from take.py
+                 for to in re.findall(r"""^(?:import|(?:import|export)\b[^;\n'"]*\bfrom)\s*['"](\.[^'"\n]+)['"]""", body.decode(), flags=re.M)]
+        self.assertGreater(len(asked), 100)
+        self.assertEqual([f"{name}: {to}" for name, to in asked if to not in self.files], [])
+        for name in build.git("ls-tree", "--name-only", "HEAD", "ui/each/").decode().split():
+            self.assertIn(name, self.files)
 
     def test_a_folder_that_was_changed_gives_nothing(self):
         tree, lib = self.tmp / "changed", self.tmp / "none"

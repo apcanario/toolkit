@@ -34,7 +34,7 @@
     "a picture that was left out is heard, and an address that is none is heard too"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "no pictures, tables, colours, quotes or code: of these only the words stay",
     "no tool makes a list in a list: one that was pasted or saved so stays, and an item can be taken out of it",
     "one level of headings: a text with chapters under chapters loses their order",
