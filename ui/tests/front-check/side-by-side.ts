@@ -53,7 +53,7 @@ export function sideBySide<C extends Case, R>(every: readonly C[], title: (name:
       const mine = start(at); // with -g the tests before it can be left out, and then nobody has begun it
       if (!going) {
         going = true;
-        const all = Math.min(most, Math.ceil(most / 4 * cpus().length)), hands = Math.max(4, info.config.workers), tabs = Math.max(1, Math.floor(all / hands) + (info.parallelIndex < all % hands ? 1 : 0)); // with three workers, as in the jobs `board`, each has its fourth of the tabs, and the last fourth stays free: the others can have tests that measure a time
+        const all = Math.min(most, Math.ceil(most / 4 * cpus().length)), hands = Math.max(4, info.config.workers), tabs = Math.max(1, Math.floor(all / hands) + (info.parallelIndex < all % hands ? 1 : 0)); // with two workers half of the tabs, for the other one can have tests that measure a time
         let first = at, last = group.length - 1;
         const go = async (next: () => number) => { while (first <= last) await start(next()).catch(() => {}); };
         // one tab goes on in the order of the tests, so the test that waits has its run; the others come from the end, so a long run has begun well before its test

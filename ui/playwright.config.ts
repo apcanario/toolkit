@@ -26,13 +26,9 @@ if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) {
   if (Object.keys(now).length) process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, webkit ? 300 : 0, now).map(n => Math.round(n * 1000)).join(':');
 }
 
-// A test of the board or the library waits for frames and keeps about one processor busy. Playwright takes half of them (2 of 4 on GitHub), and the machine stood nearly half idle: with 3 the same tests take 26 s and not 38, for the same work, and a fourth gains nothing.
-// WebKit draws with the processor alone, so there it stays as it was. A time is measured with `--workers 1`, and the front check asks for its own number (ci.yml).
-const workers = process.env.UI_WEBKIT ? undefined : '75%';
-
 const exe = process.env.VERIFY_CHROMIUM;
 export default defineConfig({
-  globalSetup: './tests/reached.ts', testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, workers, forbidOnly: !!process.env.CI, reporter: 'list',
+  globalSetup: './tests/reached.ts', testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },
     // WebKit on a runner has no graphics card: the board of a hundred parts, that Chromium has in 1 s, takes it 8 to 17 s, and a change of look 1 to 2 s. So a test may wait longer there. No test asks for a time with this: those with a brake have their own limit

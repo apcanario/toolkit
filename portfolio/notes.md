@@ -1140,8 +1140,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** none, for no pixel changed.
 
 ### TK-53: the checks hold their times
-- **Changed:** nothing that a person sees. The tests of the board run three at a time, half of the faults planted in the desktop parts moved to another job, and the documentation site is built one time for a run.
-- **Decision:** to use the machine that is there before a test is cut. Lost: to give two long tests fewer tiles, for nothing else would see what they see; and more machines, which cost more in each run.
-- **Numbers:** 1.6 to 2.4 of 4 processors were busy. Six tests of the board took 37.7 s with two workers, 26.5 with three and 27.4 with four (`docs/plans/tk-53/README.md`).
-- **Went wrong:** the first run on GitHub looked like a failure, 17.4 minutes for one part: its machine was about 1.45 times slower, and the parts were still cut by the times of two workers.
+- **Changed:** nothing that a person sees. The check of 13 looks is one run in the place of 14 tests, and the planted faults run on machines that had room.
+- **Decision:** to take away work that was done two times, and no test. Lost: three tests at a time, which overfilled the machine; fewer tiles for two long tests, for nothing else would see what they see; and more machines, which cost more in each run.
+- **Numbers:** each look was opened up to 13 times to be compared, and is opened one time. 4,627 tests before, and the same ones after but for the 14 that are one run (`docs/plans/tk-53/README.md`).
+- **Went wrong:** the first idea was wrong and looked right: here three tests at a time gained 30 %, and on GitHub almost nothing. A slow part was then taken for a slow machine and its times were corrected by hand; the next run had the same part 6 minutes over the others and two red tests. Only the same tests in two runs beside each other showed it.
 - **Picture:** none.

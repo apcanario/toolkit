@@ -1,4 +1,4 @@
-// The faults that the tests plant in the parts of a desktop app, in a copy of rcl. The two halves of the list run on two machines: front-check.spec.ts has the first one, in the job `ui`, and lib-planted.spec.ts the second one, in the jobs `board`.
+// The faults that the tests plant in the parts of a desktop app, in a copy of rcl. The two halves of the list run on two machines: front-check.spec.ts has the first one, in the job `ui`, and verify/tests/front-check.spec.ts the second one, in the job `design`.
 // Each second line goes to the other half, so a new line needs no choice, and a part with many lines does not fall on one machine.
 import { expect } from '@playwright/test';
 import { join } from 'node:path';

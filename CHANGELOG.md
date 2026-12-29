@@ -2,10 +2,11 @@
 
 ## 2026-12-29 — TK-53: the checks hold their times (no version)
 TIME LINE
-- **The cause was not the number of tests.** The jobs `board` ran two tests at a time on a machine with four processors, and one test keeps about one processor busy: nearly half of the machine stood idle. They run three at a time now (`workers` in `ui/playwright.config.ts`). Here six tests of the board took 26.5 s in the place of 37.7, for the same work. In WebKit nothing changed.
-- **`ui` gave work away:** each second of the 414 faults that are planted in the parts of a desktop app runs in `board` (`ui/tests/front-check/desk.ts`, `plantDesk(0)` and `plantDesk(1)`). A unit test asks that both halves are called.
+- **The check of 13 looks is one run, and was 14 tests.** Each of them opened all looks after it again, only to be compared, up to 78 visits. `node ui/front-check.mjs --apart` opens each look one time and compares all pairs. It runs in the job `units (design)` (`design/test_looks.py`), which ended after 5 minutes, and no more in `board`.
+- **The planted faults left `board`,** and `ui` gave half of its own away: they run in the job `design`, which ended after 3 minutes (`verify/tests/front-check.spec.ts`). The list of the faults in the parts of a desktop app is a file of its own now, `ui/tests/front-check/desk.ts`, and each second line runs in the other job.
 - **The documentation site is built one time for a run,** and was built by each worker (`ui/tests/docs-site.ts`).
-- **The four parts of `board` are cut by new times,** those of three workers.
+- **The four parts of `board` are cut by the times of four runs,** for each file the one in the middle (`node ui/times.mjs --write <run> <run> ...`). One run is one machine for each part, and they differ by 1.5 times.
+- **Tried and taken back:** three tests at a time in `board`. Here they gained 30 %, on GitHub almost nothing, and two tests ran into their limit.
 - **No test, fault, width, look or limit is left out or wider.** The tests that open the whole board are not cut: for the two that were looked at, nothing else sees what they would no longer see (`docs/plans/tk-53/README.md`). They still grow with each component.
 - The minutes on GitHub are in the pull request.
 
