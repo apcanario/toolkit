@@ -259,7 +259,7 @@ export function files(data, kit, chosen) {
   if (kit.tilt) put('look/tilt.js', data.tilt);
   for (const f of forms) put(`look/markup/${f}.html`, markup(f));
   // a script of the look that belongs to no form draws in all of them (the posters of rstr)
-  for (const [name, body] of Object.entries(look.scripts)) if (forms.includes(name) || !(name in look.forms)) put(`look/${name}.js`, body);
+  for (const [name, body] of Object.entries(look.scripts)) if (forms.includes(name) || !(name in look.forms)) { put(`look/${name}.js`, body); if (look.types[name]) put(`look/${name}.d.ts`, look.types[name]); }
   // the typefaces with their licences, and the licence of a drawing by somebody else
   if (kit.look !== 'starter') for (const [name, [plain, body]] of Object.entries(look.files)) put(`look/${name}`, plain ? body : bytesOf(body));
   const face = data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face];

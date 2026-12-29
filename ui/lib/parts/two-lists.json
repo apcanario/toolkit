@@ -45,6 +45,7 @@
   "events": {
     "partchange": "before it changes. \"tick\": {values, on}. \"add\" and \"take\": {values, value}. \"up\" and \"down\": {values, value}. All with {does}. values: the ones that go; value: all that is chosen after it, in its order. preventDefault() stops it"
   },
+  "types": { "partchange": ["{ does: 'tick', values: string[], on: boolean }", "{ does: 'add' | 'take' | 'up' | 'down', values: string[], value: string[] }"] },
   "keys": {
     "Tab": "one stop for each list, at the item where one was, else at the first ticked one; then the searches and the buttons",
     "ArrowDown, ArrowUp": "the next item, the one before",

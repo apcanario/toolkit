@@ -8,6 +8,19 @@
   "view": { "w, h": "the size", "ticks": "{ step, x, on } for each whole step", "notes": "{ value, i, x } for each note, in the order of the data" },
   "states": { "one state": "a strip only shows" },
   "events": {},
+  "types": {
+    "names": {
+      "StripData": "{ w: number, h: number, low: number, high: number, notes: number[], on?(step: number): boolean, name?(step: number): string }",
+      "StripView": "{ w: number, h: number, ticks: { step: number, x: number, on: boolean }[], notes: { value: number, i: number, x: number }[] }",
+      "StripLook": "{ frame?(part: Element, view: StripView, still: boolean, now: number): void }"
+    },
+    "calls": {
+      "feed": "(part: Element, ask: () => StripData | null | undefined) => void",
+      "wear": "(part: Element, look: StripLook) => () => void",
+      "draw": "(part: Element, now?: number) => void",
+      "isStill": "(part: Element) => boolean"
+    }
+  },
   "calls": { "feed(part, ask)": "ask() gives the data. It is asked at each draw()", "wear(part, look)": "the drawing of a look: { frame(part, view, still, now) }; gives back off()", "draw(part, now)": "draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself", "isStill(part)": "for a look" },
   "sets": ["role=\"group\", when the app has no other", "the words of the notes: at once, then one time in a second at the most. It is no live region: nobody is told"],
   "controlled": "data-controlled: the library writes no words",

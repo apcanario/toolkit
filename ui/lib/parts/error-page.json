@@ -34,8 +34,9 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "{action: true} when the button is pressed, before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it fails or gives false, the words of again stand there. When it is good the app shows the page"
+    "partchange": "{action: true, message: the part itself} when the button is pressed, before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it fails or gives false, the words of again stand there. When it is good the app shows the page"
   },
+  "types": { "partchange": ["{ action: true, message: HTMLElement }"], "listener": "{ until?: PromiseLike<unknown> }" },
   "keys": {
     "Tab": "native: to the ways on. The title is no stop",
     "Enter, Space": "native. On the button: tries again, one time, also when the key is held"

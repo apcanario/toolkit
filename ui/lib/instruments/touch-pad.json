@@ -8,6 +8,23 @@
   "states": { "rest": "", "down": "data-down on the part and on each finger that is down, with its --x and --y, 0 to 1", "hit": "data-hit=\"hand\" on the part and on each lane with a finger in it, or \"app\" for a value that the app plays", "value": "--x and --y on the part, 0 to 1", "focus": "data-focus=\"x\" or \"y\" on the part: the axis that has the keys. After a tap the range has the focus and there is no mark, until a key: a browser says :focus-visible there, for the script moved the focus. With lanes data-chosen on the lane that Enter would play", "off": "aria-disabled=\"true\" on the part, or one of the ranges is disabled" },
   "release": { "stay": "data-release: the value stays where the finger left it (when there is no attribute, too)", "home": "the last finger is up: both values go home", "none": "as stay, and a look shows no value when no finger is down: a sound that ends with the finger", "why stay": "rdr ends the note with the finger, groovebox keeps the value. A pad for two values keeps them, as a range does, and one sees where they are; a pad that ends with the finger is a setting of the app. The harmony pad is a note: its markup has none" },
   "events": { "partchange": "{ phase, finger, x, y, at: { x, y }, lane, crossed, by, item } for each move, in the task of the input, before it is shown; preventDefault() keeps it from the screen, and a finger that is refused when it comes down is not heard again. phase: down, move, up. finger: 0 and on, the first free number. x, y: in the units and the steps of the ranges; at: 0 to 1, with no steps. In up: the values that it has now, so with another finger down those of that finger. crossed: another lane than at the last event of this finger. by: hand, key, click (a screen reader) or app (the lanes are new, and the finger that is held is in another one)" },
+  "types": {
+    "names": {
+      "PadFinger": "{ slot: number, x: number, y: number, lane: HTMLElement | null, by: string, since: number, turn: number }",
+      "PadMove": "{ phase: 'down' | 'move' | 'up', finger: number, x: number, y: number, at: { x: number, y: number }, lane: string | undefined, crossed: boolean, by: 'hand' | 'key' | 'click' | 'app', item: HTMLElement | null }",
+      "PadLook": "{ move?(part: Element, finger: PadFinger, detail: PadMove, still: boolean): void, frame?(part: Element, fingers: PadFinger[], still: boolean, now: number): unknown }"
+    },
+    "partchange": [
+      "{ phase: 'down' | 'move' | 'up', finger: number, x: number, y: number, at: { x: number, y: number }, lane: string | undefined, crossed: boolean, by: 'hand' | 'key' | 'click' | 'app', item: HTMLElement | null }"
+    ],
+    "calls": {
+      "place": "(part: Element, x?: number, y?: number) => void",
+      "wear": "(part: Element, look: PadLook) => () => void",
+      "fingersOf": "(part: Element) => PadFinger[]",
+      "lanesOf": "(part: Element) => HTMLElement[]",
+      "isStill": "(part: Element) => boolean"
+    }
+  },
   "calls": { "place(part, x, y)": "a value of the app itself: drawn, and no event; while a hand is on the pad nothing happens. place(part): the app is done", "wear(part, look)": "the drawing of a look: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back off()", "fingersOf(part), lanesOf(part), isStill(part)": "for a look" },
   "keys": { "Tab": "one stop: the axis that had the focus last", "ArrowLeft, ArrowRight": "x, one step", "ArrowUp, ArrowDown": "y, one step or one lane; the focus goes to the axis that moves", "PageUp, PageDown, Shift and an arrow": "ten times as far, or three lanes", "Home, End": "the ends of the axis", "Enter, Space": "a finger at the place, as long as it is held" },
   "sets": ["role=\"group\", when the app has no other", "data-focus on the part", "tabindex, aria-valuetext and the value of the ranges, aria-orientation of y", "aria-live=\"off\" on the values", "--x and --y on the part and on a finger"],

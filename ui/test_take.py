@@ -161,6 +161,18 @@ class Take(Clone):
         self.assertEqual([b.split(". ")[0] for b in take.check(self.into)], ["instruments/handpan.js: edited by hand", "instruments/drum.js: not in the lock"])
         self.assertIn("instruments/handpan.js", self.refused())
 
+    def test_the_types_come_with_a_part_and_with_the_script_of_a_look(self):
+        real = take.Clone(take.CLONE, "HEAD")
+        files = take.files_of(["handpan", "radio", "tabs"], real)
+        self.assertLessEqual({"core.d.ts", "tabs.d.ts", "radio.d.ts", "instruments/handpan.d.ts"}, set(files))
+        for name in files:
+            if name.endswith(".js") and not name.endswith("frames.js"):
+                self.assertIn(name[:-3] + ".d.ts", files)
+        look = take.look_of("minimal", ["handpan", "touch-pad"], real)
+        self.assertEqual({n for n in look if n.endswith(".d.ts")}, {n[:-3] + ".d.ts" for n in look if n.endswith(".js")})
+        self.assertIn(b"from '../instruments/touch-pad.js'", look["look/harmony-pad.d.ts"])
+        self.assertIn("look/front.d.ts", take.look_of("rstr", ["tabs"], real))
+
     def test_a_part_that_is_not_there(self):
         self.assertIn("nothere.js", self.refused("nothere"))
         self.assertFalse(self.into.exists())

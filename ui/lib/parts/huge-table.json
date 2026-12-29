@@ -36,6 +36,15 @@
   "events": {
     "partchange": "{rows, fresh}: the places of the rows that must be in the page now, in their order: those that one sees, some before and after, and the one with the focus. The app draws these and no others. fresh: the list is another one, so the rows that are there are of the old one. Listen before mount(), or call showRows(el) after it. Of the table comes {column, order}, when a head was pressed: sort your list in this listener; the library marks the head and asks for the first rows. preventDefault() on it: you do both yourself. Of `pick-rows` comes {span: [value, value], values}, when a person ticks with Shift: put the values from the one to the other into e.detail.values, with both"
   },
+  "types": {
+    "partchange": ["{ rows: number[], fresh: boolean }", "{ span: [string, string], values: string[] }"],
+    "of": ["work-table", "pick-rows", "table"],
+    "calls": {
+      "showRows": "(el: Element, total?: number, how?: { top?: boolean }) => void",
+      "goToRow": "(el: Element, at: number) => void",
+      "putRows": "(el: Element, detail: { rows: number[], fresh?: boolean }, make: (at: number) => HTMLTableRowElement) => void"
+    }
+  },
   "calls": {
     "showRows(el, total, {top})": "the list is another one: a filter, a new row, one that went. It asks for the rows again. When a ticked row went from the list, take its value out with pick() of `pick-rows`. top: from the first one on",
     "goToRow(el, at)": "the row with this place stands in the middle. The focus stays where it is",

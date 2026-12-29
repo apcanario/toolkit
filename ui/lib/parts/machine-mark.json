@@ -25,6 +25,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": { "partchange": "{open}, at the box, before it opens and before it closes. preventDefault() stops the opening; a close cannot be stopped" },
+  "types": { "partchange": ["{ open: boolean }"] },
   "keys": {
     "Enter, Space": "native, on the button: opens and closes the box. The focus stays at the button",
     "Tab": "into the box when something in it takes the focus, and on from there. When the focus goes on, the box closes, also when it has words alone",

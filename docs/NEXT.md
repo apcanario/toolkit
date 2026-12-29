@@ -1,5 +1,17 @@
 # Next
 
+**Types for TypeScript (2026-12-29, step AR-24.1):** each component has a `.d.ts` beside its script, made from its contract by `node ui/types.mjs`. No version.
+- **Waits for Pedro:** the merge.
+- **After a change of `events` or `calls` in a contract,** change its `types` too and run `node ui/types.mjs`. `node ui/check.mjs` names each line that is missing. A new component needs the same.
+- **Two open branches that change contracts** can both be right and be red together: run `node ui/types.mjs` after the merge.
+- **For AR-24.4 (npm):** the `.d.ts` files stand beside the scripts, so a package has them with no more work.
+- **For AR-24.3 (React):** `PartDetail<'tabs'>` and `PartElement<'tabs'>` of `core.d.ts` are the types to build on.
+- Backlog, a find: the check knows the names that the code sends when they stand in the call of `send`. It does not see the kind of a value, a name that is sent no more, a new function, how many values a function takes that stands in another file, and not a detail that is made in another file, as in `message.js`. A test that listens to what the browser tests really send would hold both.
+- Backlog, a find: two things are sent that no contract of the sender says, so no type has them: `tried` in an item of `upload`, and `{hold}` of a component with `data-hold` on itself, as a `tick-row`.
+- Backlog, a find: the ball that a look of `sphere` gets has no types of its own names. Only who draws a look needs them.
+- Backlog, a find: `ui/breaking.mjs` does not tell an app when the functions of a contract (`calls`) or its `types` change.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
 **A press that makes no sound (2026-12-29, step TK-55):** the test pressed in the one frame in which the browser leaves out a tile that has just come back into view. The repair is in `see()` of `ui/tests/board-instruments.spec.ts`. A person cannot meet it. Nothing in the library or the board changed. No version.
 - **Waits for Pedro:** the merge.
 - **For a test that brings a tile of the board into view and presses on it with the mouse:** first `drawn()` (two frames), then ask with `elementFromPoint` if what is in it lies there. The question alone says yes right after the jump, and one frame later it is no. `node docs/plans/tk-55/window.mjs` shows it each time.

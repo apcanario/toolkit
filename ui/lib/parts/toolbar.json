@@ -20,6 +20,7 @@
     "click": "native, at the tool: also when a person chose its item in the menu, so the app listens to the tools alone",
     "partchange": "of the part button ({on}, a tool that stays on) and of the part menu ({value, on, item}); the toolbar has none of its own"
   },
+  "types": { "of": ["button", "menu"] },
   "keys": {
     "Tab": "into the row and out of it: one stop, the tool that had the focus last, or the first that is not off",
     "ArrowRight, ArrowLeft": "the next tool, the one before, and round; from right to left the other way round",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)
+AR-24.1 · 2026-12-29 · 21:24 to 22:24 UTC · 1 h 0 min
+- **Each component has its types beside its script,** as `ui/lib/tabs.d.ts`: what `detail` of `partchange` has, and each function that a page calls. `core.d.ts` has `mount` and `sync`. An app builds in strict mode with no `allowJs`, and `tsc` marks a wrong name of a component, an event, a function or a value.
+- **A script writes them from the contracts** (`node ui/types.mjs`). 136 contracts have one entry more, `types`; no other word of them is changed, but for the `events` of three: `sheet` says that it sends `partchange` with `data-controlled` (before, only its `controlled` said it), `error-page` that `message` is in it, and `pick-rows` that `span` comes round a `huge-table`.
+- **`node ui/check.mjs` is red when these part:** the words of a contract, its types, and the file; and when the code sends a name, or lacks a function, that the types do not say. A name that the code sends no more, and a new function, it does not see. It takes 0.3 s more. `ui/tests/types-kit.spec.ts` plants ten faults and finds each, and builds a small app; it runs in the job `ui`, and nothing is new in `units (ui drift release)` but one short test.
+- **`take.py`, the folder of a version and a kit of "Make your kit" bring the types,** also for the script with which a look draws an instrument.
+- **Looked at against what is really sent:** the browser tests ran on a copy of the library that wrote down each `detail`, 1,082 different ones from all 123 components that send `partchange`, and `tsc` compared them with the types. Four components had a wrong type and are right now: `commands`, `filter-rail`, `multiselect` and `upload`. What is left is in `docs/NEXT.md`.
+
 ## 2026-12-29 — TK-55: a press on the pad that made no sound, one time in many runs (no version)
 TK-55 · 2026-12-29 · 21:54 to 22:15 UTC · 21 min
 - **The cause:** Chromium leaves out what is in a tile for one frame, when the tile was far out of view for a moment and a script jumps back to it. The press of the test fell into that frame and landed on the tile, not on the pad. `node docs/plans/tk-55/window.mjs` brings it each time: 25 of 25 presses silent one frame after the jump, and none after no frame, two or three.

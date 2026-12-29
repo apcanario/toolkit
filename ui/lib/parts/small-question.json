@@ -40,6 +40,11 @@
   "events": {
     "partchange": "{yes: true, value, at}: a person means it. value: that of the button; at: the button. Do it in the listener. When it takes time, set e.detail.until to the promise of it: the box stays and says so, closes when it is done, and says failed when the promise is false or fails. preventDefault() leaves the box open. And {open, value, at}, before it opens and before it closes: preventDefault() stops the opening; a close cannot be stopped"
   },
+  "types": {
+    "partchange": ["{ yes: true, value: string | null, at: HTMLElement | null }", "{ open: boolean, value: string | null, at: HTMLElement | null }"],
+    "listener": "{ until?: PromiseLike<unknown> }",
+    "calls": { "show": "(el: HTMLElement, at?: Place) => boolean", "hide": "(el: HTMLElement) => void" }
+  },
   "keys": {
     "Enter, Space": "native, on the button: opens and closes it. In the box: presses the button with the focus. An Enter that is held answers nothing",
     "Tab": "from keep to act, and out of the box to what stands after the button. Then the box closes, and nothing was done",

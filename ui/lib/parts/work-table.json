@@ -46,6 +46,7 @@
   "events": {
     "partchange": "{row, value, on, act, item}: act is the button. It comes on the part, after the menu is closed: what a person chose for which row. {whole} before the long words change; preventDefault() leaves them. The events of the table and of the menu come up too: look at e.target"
   },
+  "types": { "partchange": ["{ row: string, value: string, on: boolean, act: HTMLButtonElement, item: HTMLElement }", "{ whole: boolean }"], "of": ["table", "menu"] },
   "keys": {
     "Tab": "one stop for the box, one for each head that sorts, one for all buttons of the rows. From the tick of a row it goes to the button of that row",
     "ArrowDown, ArrowUp": "on the button of a row: the next row, the one before. On the box: scroll (native)",

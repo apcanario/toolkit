@@ -24,6 +24,7 @@
   },
   "order": { "input, less": "as one reads: the buttons are after the number", "less, more": "as one reads: less is before more" },
   "events": { "partchange": "{value}, the text that comes, before a press or a key changes it. preventDefault() leaves the number as it is. {valid} comes from the field", "input, change": "native, and the same two after a press or a key. When a person typed before the press, the browser says one more change as the focus goes, with the same value", "sync(part)": "the app calls it after it writes value, readOnly or data-by in code. With no such call the two buttons look as before, and a press counts right" },
+  "types": { "partchange": ["{ value: string }"], "of": ["field"] },
   "keys": { "Tab": "to the input (native). The two buttons are no stop", "ArrowUp, ArrowDown": "one press more or less", "PageUp, PageDown": "ten presses more or less", "Home, End": "the caret goes to the start or the end of what is typed (native)", "Enter": "sends the form (native)" },
   "rule": "the value is that of the native input: it goes with the form under its name, a reset brings the first one back, and what is empty goes as empty. A press or a key stays between min and max and on a step. What a person types is never changed: it is judged, as in `field`. A wheel over the input scrolls the page",
   "sets": [

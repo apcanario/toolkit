@@ -31,6 +31,7 @@
   "events": {
     "partchange": "of the menu: {open} before it opens or closes, and {value, on, item} when one was chosen (parts/menu.json). With no menu there is none: listen to the click of the button"
   },
+  "types": { "of": ["menu"] },
   "keys": {
     "Tab": "one stop, before the content",
     "Enter, Space": "native: does the action, or opens the menu with the focus on its first item",

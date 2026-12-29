@@ -41,6 +41,7 @@
   "events": {
     "partchange": "{more: true}, when more is pressed; preventDefault() stops it. The app puts the next events in and sets e.detail.until to the promise of that. Until then more is busy. When it fails, or gives false, the words of failed show. With no more to come the app hides more before the promise ends"
   },
+  "types": { "partchange": ["{ more: true }"], "listener": "{ until?: PromiseLike<unknown> }" },
   "keys": {
     "Enter, Space": "on more, native: the next events come, and the focus is on the first of them"
   },
