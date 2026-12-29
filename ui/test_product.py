@@ -174,6 +174,15 @@ class Product(unittest.TestCase):
         done = subprocess.run([sys.executable, "-c", "import sys; from pathlib import Path; sys.path.insert(0, 'ui/gallery'); import board_build; markup, css = board_build.based(Path('ui/fronts/rcl')); print(len(markup), '[data-place]' in css)"], cwd=self.tree, capture_output=True, text=True)
         self.assertRegex(done.stdout, r"^[1-9]\d* True", done.stderr[-400:])
 
+    def test_each_script_has_what_it_imports(self):
+        """The check of a look did not start in the folder: two of its files stayed here."""
+        asked = [(name, os.path.normpath(f"{Path(name).parent}/{to}")) for name, body in self.files.items() if name.endswith((".mjs", ".js")) and not name.startswith("docs/")
+                 for to in re.findall(r"""^(?:import|export)\b[^;\n]*?['"](\.[^'"\n]+)['"]""", body.decode(), flags=re.M)]
+        self.assertGreater(len(asked), 100)
+        self.assertEqual([f"{name}: {to}" for name, to in asked if to not in self.files], [])
+        for name in build.git("ls-tree", "--name-only", "HEAD", "ui/each/").decode().split():
+            self.assertIn(name, self.files)
+
     def test_a_folder_that_was_changed_gives_nothing(self):
         tree, lib = self.tmp / "changed", self.tmp / "none"
         shutil.copytree(self.tree / "ui", tree / "ui")
