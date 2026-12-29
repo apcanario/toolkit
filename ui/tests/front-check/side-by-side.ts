@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../../front-check-instruments.mjs';
 
-const GROUP = 16, TABS = 10; // with 32 the workers ended 45 s after each other. The tabs of all workers together: with 12 the longest run would pass the time of a test on GitHub
+// tabs: of all workers together. A long run mostly waits, and a short one opens a page and works: beside short ones the longest runs passed the time of a test on GitHub, so the two stand in groups of their own
+const SHORT = { group: 16, tabs: 12 }, LONG = { group: 8, tabs: 8 }, MANY = 12; // controls, from which on a run is a long one
 // the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then. So they have one tab for each of 4 workers, and stand first in their file, with tests of one run after them:
 // before the tests of a tint and of the starter, which open more tabs, and before the groups of front-check.spec.ts
 const CLOCK = { group: 8, tabs: 4 };
@@ -31,11 +32,11 @@ export const asOneStep = <R>(browser: Browser, run: () => Promise<R>): Promise<R
 export function sideBySide<C extends Case, R>(cases: readonly C[], title: (name: string) => string, begin: (one: C, browser: Browser, dir: string) => Promise<R>, judge: (one: C, answer: R) => void, clock = false) {
   const clocked = cases.find(([, parts]) => (typeof parts === 'string' ? parts.split(',') : parts).some(p => INSTRUMENTS.includes(p)));
   if (clocked && !clock) throw new Error(`"${clocked[0]}" has an instrument in it: its test stands with those of the clock, in front-check-outside.spec.ts`);
-  const { group: size, tabs: most } = clock ? CLOCK : { group: GROUP, tabs: TABS }, groups = Math.ceil(cases.length / size);
-  for (let g = 0; g < groups; g++) test.describe(() => {
+  const isLong = (one: C) => !clock && long(one) >= MANY, sets = [{ ...LONG, of: cases.filter(isLong) }, { ...clock ? CLOCK : SHORT, of: cases.filter(one => !isLong(one)) }];
+  for (const { group: size, tabs: most, of } of sets) for (let g = 0, groups = Math.ceil(of.length / size); g < groups; g++) test.describe(() => {
     test.describe.configure({ mode: 'default' }); // one worker, in this order; after a test that fails the rest goes on in a new one
-    // the cases of one part stand together in the list and are dealt out here, and the long ones of a group are judged last
-    const group = cases.filter((_, i) => i % groups === g).sort((a, b) => long(a) - long(b)), runs = new Map<number, Promise<{ answer: R; ms: number }>>();
+    // the cases of one part stand together in the list and are dealt out here, and the longest of a group are judged last
+    const group = of.filter((_, i) => i % groups === g).sort((a, b) => long(a) - long(b)), runs = new Map<number, Promise<{ answer: R; ms: number }>>();
     let going = false;
     for (const [at, one] of group.entries()) test(title(one[0]), async ({ browser }, info) => {
       const start = (i: number) => {
