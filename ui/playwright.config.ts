@@ -19,7 +19,8 @@ if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS && !process.env.UI_WEBKIT) {
   const times = JSON.parse(readFileSync(new URL('tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
   // the tests as they are now, asked of Playwright itself (8 seconds): the same command, with no part, that lists them
   const [node, cli, ...args] = process.argv, list = execFileSync(node, [cli, ...args.filter((a, i) => !/^--shard/.test(a) && args[i - 1] !== '--shard'), '--list'], { encoding: 'utf8', maxBuffer: 1 << 28 }), now = counted(list);
-  process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, now).join(':');
+  // Playwright reads whole numbers: with three tests or fewer all four would be 0, and each part would be empty and green
+  if (Object.keys(now).length) process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, now).map(n => Math.round(n * 1000)).join(':');
 }
 
 const exe = process.env.VERIFY_CHROMIUM;
