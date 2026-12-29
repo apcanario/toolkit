@@ -12,6 +12,16 @@
 [data-place="side-panel"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 0; } [data-place="side-panel"] > [data-el="frame"] { height: 100%; }
 /* three lines of 48 px stand in a tile of 180 */
 [data-place="right-click"] { padding-block: 8px; }
+/* AR-21.4, the parts of a form */
+[data-place]:is([data-place="number-field"], [data-place="field-extras"], [data-place="switch-field"], [data-place="edit-in-place"]) { gap: calc(12px - 6px * var(--a-dense)); }
+[data-place]:is([data-place="form"], [data-place="form-steps"]) { grid-template-columns: minmax(0, 1fr); align-content: start; overflow: auto; }
+[data-place]:is([data-place="field"], [data-place="select"], [data-place="search"], [data-place="checkbox"], [data-place="radio"], [data-place="text-field"], [data-place="typed-fields"], [data-place="fixed-fields"]) { align-content: start; } /* no hint in these: the free line under each is left out, and the names stand clear of the mark of the focus */
+[data-place]:is([data-place="text-field"], [data-place="typed-fields"], [data-place="fixed-fields"]) { gap: 12px; --a-field-air: 5px; } [data-place]:is([data-place="text-field"], [data-place="typed-fields"], [data-place="fixed-fields"]) > [data-part="field"] { grid-template-rows: auto auto; } [data-place][data-place="fixed-fields"] { gap: 9px; padding-block: 11px; }
+/* the part has the margin itself, so it is as wide in the dense size and its open list stays open */
+[data-place][data-place="form-steps"] { padding: 0; } [data-place="form-steps"] > [data-part] { padding: calc(16px - 4px * var(--a-dense)); }
+@container (max-width: 340px) { [data-place]:is([data-place="checkbox"], [data-place="radio"]) { padding-block: 10px; } }
+/* on the board alone, the same as in frame.css for the fields drawn by hand: a layer for each, or Chromium paints a part of the tile again, one step of colour beside the rest */
+@media (prefers-reduced-motion: reduce) { [data-board-tiles] [data-place] :is(input:not([type="range"]), textarea) { will-change: transform; } }
 /* AR-21.5: a table fills its tile, and its rows scroll in it */
 [data-place="work-table"], [data-place="pick-rows"], [data-place="open-rows"], [data-place="own-columns"], [data-place="cells-to-edit"], [data-place="huge-table"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
 [data-place="act-on-many"], [data-place="pagination"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }

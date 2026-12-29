@@ -1,5 +1,15 @@
 # Next
 
+**The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge.
+- Next: AR-21.5, the ten of tables.
+- For AR-21.7: the bar in `upload` is drawn in `ui/lib/draw/upload.css`. When `progress` comes into the base it can take that drawing over.
+- Backlog: a field for one large value (a day, a price) as a form of its own. The four themes had one on the board, and no app could tell it from a normal field.
+- Backlog: the free line under a field is 20 px, and an error in the letters of rcl needs 23. So a form moves by 3 px when one comes. rcl had it before.
+- Backlog, a find: `docs/plans/fix-f/build.py` stops now, for it reads the markup of `search` of esc. `docs/plans/ds-2/build.py` did so before. No test runs the two.
+- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click` and `several-notes`: their `li` has no margin and no padding of its own in `ui/lib/draw/`. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
+- Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
 **Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-35.jpg`, `desktop-35.jpg` and `themes-35.jpg`, and the merge.
 - Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.

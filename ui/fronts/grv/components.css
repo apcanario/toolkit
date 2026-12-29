@@ -2,14 +2,12 @@
    One radius, no shadow, no gradient but the hatch. A pattern of notes and a playhead are in each window. A key that is held has the hatched
    frame of "next bar"; let it go and its colour runs in from the left. From look 6 of the app (docs/SPEC.md 8.13). The tokens: design/. */
 @font-face { font-family: "grv/DM Sans"; font-weight: 100 1000; font-display: swap; src: url(fonts/dm-sans-latin-wght.woff2) format("woff2"); }
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
 i { display: block; font-style: normal; }
 svg { display: block; pointer-events: none; }
 button, summary { font: inherit; text-transform: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .ic { flex: none; width: 21px; height: 21px; fill: currentColor; }
 .coral { --c: var(--coral); } .teal { --c: var(--teal); } .blue { --c: var(--blue); } .purple { --c: var(--purple); } .yellow { --c: var(--yellow); }
-
 .tile, .sheet, .note { font: 500 14px/1.3 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-transform: lowercase; --c: var(--teal); --in: 10px; }
 .tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: var(--gap); padding: var(--in); overflow: hidden; background: var(--body); border-radius: var(--r); }
 
@@ -136,14 +134,12 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 
 /* ---- Field: a key that one writes in, and over it a window that says what it wants. Not valid: the hatched frame, in red ---- */
 .entry { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
-.asks { font-size: 16px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; } .says-what { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9px 12px 10px; }
+
 /* a bar of sixteen steps: it is filled while one writes, and red when the value is wrong */
 .steps, .steps::after { height: 10px; background: linear-gradient(90deg, var(--s, var(--wline)) 75%, transparent 0) 0 0 / 6.25% 100%; } .steps { position: relative; } .steps::after { --s: var(--c); content: ""; position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path calc(2 * var(--step)) steps(16); } .steps:dir(rtl)::after { clip-path: inset(0 0 0 100%); }
-.says-what:has(+ .number:focus) > .steps::after, .says-what:has(+ .number[aria-invalid="true"]) > .steps::after { clip-path: inset(0); } .says-what:has(+ .number[aria-invalid="true"]) > .steps { --c: var(--red); }
 .number, .write { display: block; width: 100%; color: var(--ink); background: var(--key); border: 1.5px solid var(--mut); border-radius: var(--r); -webkit-appearance: none; appearance: none; caret-color: var(--orange); }
 .number { flex: none; height: 52px; padding: 0 12px; font: 500 34px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .write { min-height: var(--hit); padding: 0 14px; font: 500 16px/1.2 var(--sans); }
-.hint { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--wmut); } .hint:has(+ .bad:not([hidden])) { display: none; } .bad { color: var(--wtx); font-weight: 600; text-transform: none; } .bad::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border-radius: 50%; background: var(--red); }
 .number[aria-invalid="true"] { border: 5px solid transparent; padding: 0 8.5px; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
 .number:disabled { background: var(--body); color: var(--mut); } .number:read-only { background: var(--track); } .number::placeholder { color: var(--mut); opacity: 1; }
 
@@ -192,11 +188,9 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .form { gap: 13px; padding: 16px; }
-.form-line { display: grid; gap: 5px; } .form-line > .bad { padding: 0 2px; color: var(--ink); }
 .write { text-transform: none; } .write::placeholder { color: var(--mut); opacity: 1; font-weight: 400; }
 .write:disabled { background: var(--body); color: var(--mut); border-color: var(--track); } .write:read-only:not(:disabled) { background: var(--track); }
 @media (hover: hover) { .write:hover:not(:focus, :disabled) { border-color: var(--ink); } }
 .write[aria-invalid="true"] { padding: 0 10.5px; border: 5px solid transparent; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
-.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > .key { min-height: 48px; margin: 0; }
 .form-quiet { background: none; text-decoration: underline 1.5px; text-underline-offset: 5px; }

@@ -8,6 +8,7 @@ import { extname, join } from 'node:path';
 
 const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => !['names', 'button', 'field'].includes(p)).sort();
 const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
+const FORMS = ['field', 'select', 'search', 'combobox', 'multiselect', 'tag-field', 'number-field', 'field-extras', 'time-field', 'date-range', 'switch-field', 'range-slider', 'checkbox', 'radio', 'upload', 'edit-in-place', 'form', 'form-steps'];
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const made = new Map<string, string>();
 const taken = (theme: string, parts = PARTS) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
@@ -56,14 +57,18 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
 });
 
-// data-el="told" is heard and not seen, and the two fields of pick-rows that only go with a form are always hidden
+// data-el="told" is heard and not seen. The value of a list, and the two of pick-rows, are hidden, and the input of an upload lies unseen over its place
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [data-part="pick-rows"] > [data-el="value"], [data-part="pick-rows"] > [data-el="entire"])')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [data-el="value"][hidden], [data-el="entire"][hidden], [data-el="area"] > input)')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth, e.matches('[type="range"]') ? s.width : '', `${e.closest('section')!.id} ${(e as HTMLElement).dataset.el ?? (e as HTMLElement).dataset.part}`].join('|'); }));
   // at rest: in a box that asks for its own width Chromium styles a button a second time as the page loads, and it fades for 140 ms
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
   await app(page, 'grv', { css: '* { margin: 0; padding: 0 } button, input { background: hotpink; border: 3px solid; font: 9px serif; border-radius: 9px; box-shadow: 0 0 9px; letter-spacing: 3px; text-transform: uppercase; min-width: 120px } p, h3, dt { color: hotpink }' });
-  expect(await see()).toEqual(was);
+  expect(await see()).toEqual(was); await page.unrouteAll();
+  // an app has rules for a label, a line of a list and an input too, as what one fills in is made of them
+  const form = (all: string[]) => all.filter(s => FORMS.includes(s.split('|').at(-1)!.split(' ')[0]));
+  await app(page, 'grv', { css: 'input { width: 50%; margin: 9px } label { display: block; margin: 0 0 8px; letter-spacing: 2px; text-transform: uppercase } li { margin: 0 0 7px; padding: 4px; color: hotpink }' });
+  expect(form(was).length).toBeGreaterThan(100); expect(form(await see())).toEqual(form(was));
 });
 
 test('a theme with a pill for a corner: a box that opens keeps its words', async ({ page }) => {
@@ -125,13 +130,51 @@ test('a page has names of its own, as --fg: the look does not take them, and doe
   expect(await ink('main li')).toBe('rgb(0, 0, 255)');
 });
 
+/** How far two colours of the browser, rgb(…), stand apart. */
+const far = (a: string, b: string) => { const [x, y] = [a, b].map(c => c.match(/[\d.]+/g)!.slice(0, 3).map(v => +v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).map(([r, g, b]) => .2126 * r + .7152 * g + .0722 * b).sort((p, q) => q - p); return (x + .05) / (y + .05); };
+// what is wrong can have a ground of its own, and a box that opens too: the words and the signs go with it
+for (const theme of THEMES) test(`${theme}: what one fills in can be read, right and wrong, on the page, in a box that opens and in the head of a panel`, async ({ page }) => {
+  const HOSTS = { page: (h: string) => h, box: (h: string) => `<div data-part="popover" popover="manual" style="position: static; display: block; opacity: 1; width: 340px">${h}</div>`, head: (h: string) => `<div data-part="side-panel" style="position: static; display: block; opacity: 1; width: 340px"><div data-el="head" style="display: block">${h}</div></div>` };
+  const body = Object.entries(HOSTS).map(([host, round]) => ['right', 'wrong'].map(is => FORMS.map(p => `<section data-host="${host}" data-was="${is}" data-p="${p}">${round(readFileSync(join(UI, 'lib/parts', `${p}.html`), 'utf8'))}</section>`).join('')).join('')).join('');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const mode of ['light', 'dark']) {
+    await app(page, theme, { body, mode });
+    const weak = await page.evaluate(async () => {
+      for (const s of document.querySelectorAll('[data-was="wrong"]')) { for (const e of s.querySelectorAll<HTMLElement>('[data-el="error"], [data-el="failed"]')) e.hidden = false; for (const e of s.querySelectorAll('input, select')) e.setAttribute('aria-invalid', 'true'); }
+      // each list and the calendar stand open, all at one time
+      for (const box of document.querySelectorAll<HTMLElement>('section [data-el="box"][popover]')) { box.setAttribute('popover', 'manual'); box.showPopover(); }
+      await new Promise(ok => setTimeout(ok, 200)); for (const e of document.querySelectorAll('section :is([data-el="open"], [data-el="opener"])')) e.setAttribute('aria-expanded', 'true'); // after the scripts have said what they know
+      const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
+      const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      document.body.append(Object.assign(document.createElement('i'), { id: 'ground' })); document.getElementById('ground')!.style.background = 'var(--a-ground)'; const first = getComputedStyle(document.getElementById('ground')!).backgroundColor; // the page of esc is a drawing
+      // a button, a lens and an arrow lie on the input beside them; a gradient is its first colour, which is the ground of the words in the hatched frame
+      const over = (e: Element) => [...e.parentElement?.children ?? []].find(n => n !== e && n.matches('[data-el="input"]') && e.matches('button, [data-el="count"]') && e.parentElement!.matches('[data-part="search"], [data-part="combobox"], [data-part="multiselect"]'));
+      const under = (e: Element) => { const all: string[] = []; for (let n: Element | null = e; n && n !== document.body; n = over(n) ?? n.parentElement) { const s = getComputedStyle(n), g = s.backgroundImage.match(/^linear-gradient\((?:[^,(]*deg, )?((?:rgba?|color|oklch|oklab)\([^)]*\))/); if (g) all.unshift(g[1]); all.unshift(s.backgroundColor); } return [first, ...all]; };
+      const weak: string[] = [];
+      for (const e of document.querySelectorAll<HTMLElement>('section :is([data-part], [data-el])')) {
+        if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="told"], :disabled, [aria-disabled="true"]') || e.closest('label')?.querySelector(':disabled')) continue;
+        const at = e.closest<HTMLElement>('section')!.dataset, name = `${at.host} ${at.was} ${at.p} ${e.dataset.el ?? e.dataset.part}`, look = (what: string, colour: string, ground: string[], least: number) => { const [x, y] = [light(lay(ground)), light(lay([...ground, colour]))].sort((p, q) => q - p), r = (x + .05) / (y + .05); if (r < least) weak.push(`${name}${what} ${r.toFixed(2)}`); };
+        if ([...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) || e.matches('select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])') && (e as HTMLInputElement).value) look('', getComputedStyle(e).color, under(e), 4.5);
+        for (const pseudo of ['::before', '::after']) { const s = getComputedStyle(e, pseudo); if (!['none', 'normal'].includes(s.content) && s.clipPath !== 'none' && +s.opacity > .5) look(pseudo, s.backgroundColor, under(e.matches('[data-part="select"], [data-part="search"]') ? e.querySelector('[data-el="input"]')! : e).concat(pseudo === '::after' && e.matches('[data-el="option"]') ? getComputedStyle(e, '::before').backgroundColor : []), 3); } // a tick lies on its square
+      }
+      // the thick line of a step that is done, and the edge of the place for a file: a tick and words say the same, so 2 to 1 is enough
+      for (const e of document.querySelectorAll('[data-p="form-steps"] [data-is="done"] > [data-el="go"], [data-p="upload"][data-was="right"] [data-el="area"]')) { const s = getComputedStyle(e), [x, y] = [light(lay(under(e))), light(lay([...under(e), s.borderTopColor]))].sort((p, q) => q - p), r = (x + .05) / (y + .05); if (r < 2) weak.push(`${e.closest<HTMLElement>('section')!.dataset.host} the line of ${(e as HTMLElement).dataset.el} ${r.toFixed(2)}`); }
+      return weak;
+    });
+    expect(weak, mode).toEqual([]); await page.unrouteAll();
+  }
+});
+
 test('with forced colours each sign is seen', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
   for (const theme of THEMES) {
     await app(page, theme);
     const [ground, ...signs] = await page.evaluate(() => { const of = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor; document.querySelector('#record-facts button')!.setAttribute('data-sign', 'play');
-      const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))')]; });
-    for (const sign of signs) expect(sign, theme).not.toBe(ground); await page.unrouteAll();
+      const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))'), of('#select [data-part]', '::after'), of('#search [data-part]', '::before'), of('#combobox [data-el="open"]', '::before'), of('#time-field [data-el="opener"]', '::before'), of('#date-range [data-el="opener"]', '::before'), of('#number-field [data-el="less"]', '::before'), of('#number-field [data-el="more"]', '::before'), of('#number-field [data-el="more"]', '::after'), of('#field-extras [data-el="show"]', '::before'), of('#field-extras [data-el="show"]', '::after'), of('#edit-in-place [data-el="sign"]', '::before'), of('#upload [data-el="call"]', '::before'), of('#form-steps [data-el="go"]', '::before'), of('#checkbox :checked'), of('#radio :checked', '::before'), of('#range-slider [data-el="track"]', '::before')]; });
+    for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, sign ${i}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
+    const knob = await page.evaluate(() => getComputedStyle(document.querySelector('#switch-field :checked')!, '::before').borderTopColor); expect(far(knob, ground), `${theme}, the knob of a switch: ${knob}`).toBeGreaterThanOrEqual(3);
+    const tick = await page.evaluate(() => { const e = document.querySelector('#checkbox :checked')!; return [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]; }); expect(far(tick[0], tick[1]), `${theme}, the tick in its box: ${tick}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
   }
 });
 

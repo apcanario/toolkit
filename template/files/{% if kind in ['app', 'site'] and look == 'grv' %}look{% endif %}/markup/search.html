@@ -1,7 +1,6 @@
-<div class="p-ground tile form">
-  <form data-el="search" class="form-line">
-    <label data-el="label" class="name"></label>
-    <div class="p-hold"><input data-el="input" class="write p-in p-find"><i class="p-lens"></i><button data-el="clear" class="p-clear"><i class="p-cross"></i></button></div>
-    <p data-el="found" class="p-hint"></p>
-  </form>
-</div>
+<form data-part="search" data-el="search" role="search">
+<label data-el="label" for="find">Find a recording</label>
+<input data-el="input" id="find" type="search" name="q" value="rain" autocomplete="off" enterkeyhint="search">
+<button type="button" data-el="clear" aria-label="Clear the search"></button>
+<p data-el="found">2 of 14 recordings</p>
+</form>

@@ -97,7 +97,7 @@ export function effects(kit, look) {
 }`);
   // a browser that does not know how to make a colour from another one has no surface, and all the rest
   if (kit.surface !== 'matt' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-cell] { --fx-bi: ${layers(levelled(button, even), two?.(32))}; --fx-ti: ${layers(levelled(page, evenPage), two?.(34))};${two ? ` --fx-bm: ${mode(levelled(button, even))}; --fx-tm: ${mode(levelled(page, evenPage))};` : ''} } }`);
-  if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-bm); }\n${all('tile').map(s => `${cell} > ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-tm); }`);
+  if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-bm); }\n${[...all('tile').map(s => `${cell} > ${s}`), ...placed(look)].join(', ') || '.none'} { background-blend-mode: var(--fx-tm); }`);
   // at night the grain is black, and the two colours are weaker and not on a button, so that the ground does not come nearer to the words
   if (kit.surface === 'paper' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-mode="dark"] [data-cell] {${two ? ` --fx-bi: ${layers(button, '')}; --fx-bm: normal;` : ''} --fx-ti: ${layers(levelled(kit.surface === 'paper' ? `url("data:image/svg+xml,${grain(0)}")` : page, evenPage), two?.(20))}; } }`);
   // a switch is known by its edge, and a glow round it would take that away
@@ -120,6 +120,8 @@ export function effects(kit, look) {
   out.push('@media (prefers-reduced-motion: reduce) { [data-cell][data-cell] { transform: none; transition: none; } [data-cell]:not([data-played]) button { translate: none !important; transition: none; } }');
   return out.join('\n');
 }
+/** The tile of a part that the base draws has no class: it is the place that the kit puts round it. */
+const placed = look => look.base?.names ? ['[data-cell] > [data-place]'] : [];
 const roundTiles = r => `[data-cell] { border-radius: ${r}px; }\n[data-cell] > :not(dialog, [data-part="toast"]) { border-radius: ${r}px; }`;
 /** What a plate has that the look gives no layer: a shadow, and the surface on a plain colour. It comes before the look and has no weight, so each rule of the look wins. */
-export const ground = look => { const of = kind => look.plates[kind].filter(p => p[0].length).map(([list, pseudo]) => `:where([data-cell]) :where(${list.map(c => `.${c}`).join('')})${pseudo}`).join(', ') || '.none'; return `${of('button')} { box-shadow: var(--fx-bs); background-image: var(--fx-bi); }\n${of('tile')} { box-shadow: var(--fx-ts); background-image: var(--fx-ti); }\n`; };
+export const ground = look => { const of = kind => look.plates[kind].filter(p => p[0].length).map(([list, pseudo]) => `:where([data-cell]) :where(${list.map(c => `.${c}`).join('')})${pseudo}`).join(', ') || '.none'; return `${of('button')} { box-shadow: var(--fx-bs); background-image: var(--fx-bi); }\n${of('tile')} { box-shadow: var(--fx-ts); background-image: var(--fx-ti); }\n${look.base?.names ? ':where([data-cell]) > :where([data-place]) { box-shadow: var(--fx-ts); }\n' : ''}`; };
