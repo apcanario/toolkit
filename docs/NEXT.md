@@ -1,12 +1,29 @@
 # Next
 
-**The chart in view (2026-12-29, step TK-49):** a change of look to portfolio or rcl with `chart` in view was over 200 ms at CPU 6x in five runs of five, and is under it. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
+**The chart in view (2026-12-29, step TK-49):** a change of look to portfolio or rcl with `chart` in view was over 200 ms at CPU 6x in five runs of five, and is under it in five of five. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.
 - **For a component that measures its words:** put all of them into the page, then read all sizes, and write nothing in between. Draw a picture outside the page and put it in whole. Ask nothing of a box in a closed `<details>`: the browser lays it out for the answer. `docs/plans/tk-49/rounds.mjs <look> <cell>` names each line that makes the browser work again.
 - Backlog, a find: with a tile of the grid in view, a look that comes after one that does not draw the tile can draw it one frame later, and the test does not see that time. The test of the chart puts the four looks that draw it after each other. The next component with a script that draws needs the same.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real phone.
+
+**Twenty shared components in the base (2026-12-29, step AR-22.1):** part 1 of 4 of AR-22. `docs/plans/ar-22/README.md` says which component is in which part, the way for one, and what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/<theme>-light.jpg` and `<theme>-dark-dense.jpg`, before and after, and the merge.
+- **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.
+- Next: part 2, the 12 standard components with ornaments: `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast`. After it only instruments and the four with another order are left.
+- **For who writes a selector in a theme:** `weighed()` in `take.py` counts brackets now. Before, `:is()` in `:is()` in `:is()` in `:not()` lost its beginning.
+- For the later parts: run the front check over the moved components in the four (`node front-check.mjs fronts/<look> --part <name>`) before the push. The contract of a moved component needs its state `dense`, and `HANDLED` in `ui/front-check.mjs` its name.
+- Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
+- Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
+**A second try for the step that fetches the code (2026-12-29, step TK-52):** two steps in each job of `.github/workflows/ci.yml` that fetches the code. No version.
+- **Waits for Pedro:** the merge, by hand and in no train, for the file is guarded.
+- **To see if the second try was needed:** the list of steps shows the first one green also when it failed (`continue-on-error`). The second one tells: "skipped" is the normal case.
+- **A new job in `ci.yml`** takes both steps, with equal options (`with`), if it has any.
+- **zizmor counts each checkout,** so `ci.yml` has five more of the two finds that it had for each one (a tag in place of a hash, and the token that stays in the folder). No check of this repo reads `ci.yml` with zizmor.
+- Not changed: `gate-selftest.yml`, `webkit-nightly.yml`, and the files that other repos take from `guard/`. They have one try and no limit on the step.
 
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.

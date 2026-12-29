@@ -11,7 +11,8 @@
 :where([data-part="chart"]) :where([data-el="tick"], [data-el="value"]) { unicode-bidi: plaintext; } :where([data-part="chart"] [data-el="value"]:dir(rtl)) { text-align: right; }
 /* as wide as the longest number of the table: so nothing moves while one goes along */
 :where([data-part="chart"] [data-el="value"]) { min-width: calc(var(--wide, 0) * 1ch); }
-:where([data-part="chart"] [data-el="plot"]) { position: relative; height: var(--chart-high, 220px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* what is in the plot moves nothing outside it, and its size is written here: so for a new picture the browser lays out the plot alone, and not the page round it */
+:where([data-part="chart"] [data-el="plot"]) { position: relative; height: var(--chart-high, 220px); contain: layout size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 @container (min-width: 560px) { :where([data-part="chart"] [data-el="plot"]) { height: var(--chart-high, 300px); } }
 :where([data-part="chart"] [data-el="frame"]) { position: absolute; inset: 0; }
 :where([data-part="chart"] [data-el="frame"] > svg) { position: absolute; inset: 0; display: block; overflow: visible; }

@@ -27,6 +27,12 @@ What is new for a person who uses the library, the newest version first. The for
   - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
   - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
 
+- **20 more components have one markup in 14 themes,** all but `rstr`: `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, the slider with ticks, `table`, `theme`, `tick-row`, `wide`, `bands`, `breath-ring` and its small form. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Until then:
+  - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
+  - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing.
+  - A `breath-ring` fills a box of yours that says `container-type: size`, and has a height. The small form is as large as its outer line now, and not as its ring.
+- **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes,** when you take them alone.
+
 ### Added
 
 - **One markup in 14 themes.** `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` have the components of the base too, from their values alone: their colours, typefaces, sizes, lines and corners, and no drawing of their own. Take them with `take.py --look <theme>`; the pages here do not show them live yet. Only `rstr` is without them.
@@ -76,7 +82,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
-- **`chart`:** a change of theme or of the size of the letters takes less time: on a slow phone about a quarter less. The picture is the same.
+- **`chart`:** a change of theme or of the size of the letters takes less time: on a slow phone more than a quarter less. The picture is the same.
 - **`thread`:** the list got a little shorter while a person scrolled, and the scroll bar moved. A year holds its real height before it is drawn.
 - **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.
 - **`history` in `rcl`:** a line that begins with a name had it at its end, as in "paid 240.00Mill Bakery". Copy the markup again.

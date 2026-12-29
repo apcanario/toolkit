@@ -2,9 +2,9 @@
    No colour and no motion: a look gives it a ground, and may let it slide. :where() has no weight, so one class of a look wins; what is closed or folded stays away, so those rules have their weight. */
 :where([data-part="drawer"]) { position: fixed; z-index: 3; inset-block: 0; inset-inline-start: 0; box-sizing: border-box; width: min(86%, 360px); overflow: auto; overscroll-behavior: contain; }
 /* closed: out of sight, and out of the way of the keyboard and of a screen reader */
-[data-part="drawer"]:not([data-open])[aria-hidden="true"] { visibility: hidden; translate: -100% 0; }
+[data-part="drawer"]:not([data-open])[aria-hidden="true"] { visibility: hidden; translate: calc(-1 * var(--a-slide-far, 100%)) 0; }
 /* not :dir(), which is younger than the rest of the library (Chrome 120): without this rule it only slides from the other side */
-[dir="rtl"] [data-part="drawer"]:not([data-open])[aria-hidden="true"] { translate: 100% 0; }
+[dir="rtl"] [data-part="drawer"]:not([data-open])[aria-hidden="true"] { translate: var(--a-slide-far, 100%) 0; }
 [data-part="drawer"]:not([data-open])[aria-hidden="false"] { position: static; width: auto; }
 [data-part="drawer"]:not([data-open])[aria-hidden="false"] [data-el="close"] { display: none; }
 /* a head can stand in a heading. Only siblings and children: in a shadow root WebKit does not see a :has() change that looks deeper */
