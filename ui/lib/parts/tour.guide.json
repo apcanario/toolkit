@@ -72,7 +72,7 @@
     "at the end the focus is where it was before, and so is the page"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "a person cannot try the thing while the box is open: the page waits",
     "it stays on one page: a step cannot lead to another one, and it opens no menu to show what is in it",
     "a browser from before 2024 can show the page with no veil: the box is still beside its thing",

@@ -65,7 +65,7 @@
     "after a link, and when the box closes, the focus is on the button"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "a person with a keyboard goes to one link after the other, and no key goes a line down in the grid",
     "no search: with more than about twenty products a page for them is better",
     "with no script the button opens nothing",

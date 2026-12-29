@@ -32,7 +32,7 @@
     "each link is in the page one time, folded or not"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "the middle folds in one go and not step by step",
     "a name that is cut has no way to be read whole in the line: the heading of the page has it",
     "before the script runs it takes as many lines as it needs",
