@@ -9,7 +9,9 @@
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-moz-range-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
   [data-part="dial"][data-form="fader"] [data-el="surface"] > i[data-thumb]:last-of-type { outline: 2px solid ButtonText; }
-  [data-part="film"] button > i::before, [data-part="trail-reader"] [data-el="top"] > button > i { forced-color-adjust: none !important; background: ButtonText !important; }
+  [data-part="film"] button > i::before, [data-part="radar"] [data-el="mark"]:not([aria-pressed="true"])::before { forced-color-adjust: none !important; background: ButtonText !important; }
+  :where([data-cell]) button:is([data-el="close"], [data-el="back"]) > i { forced-color-adjust: none !important; color: ButtonText !important; }
+  :where([data-cell]) button:is([data-el="close"], [data-el="back"]):is(:disabled, [aria-disabled="true"]) > i { color: GrayText !important; }
   [data-part="tiles"] [data-el="tile"]::after { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 12px 2px no-repeat, linear-gradient(ButtonText 0 0) 50% / 2px 12px no-repeat, ButtonFace !important; }
   [data-part="tiles"] [data-el="tile"][aria-expanded="true"]::after { background: linear-gradient(HighlightText 0 0) 50% / 12px 2px no-repeat, Highlight !important; }
   /* what lies over the page has a ground, or the words under it are read through it */
