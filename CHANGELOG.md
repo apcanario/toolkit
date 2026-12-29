@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-29 — AR-23.6: undo, the steps of a whole tool (no version)
+AR-23.6 · 2026-12-29 · 16:00 to END UTC · DUR
+- **`undo`:** steps back and forward by two buttons and by Ctrl Z, Ctrl Shift Z and Ctrl Y (on a Mac the command key). The app calls `did(part, { words, back, forward })` for each thing that a person did, and the component holds the order. `back()`, `forward()`, `clear()` and `stepsOf()` are for the app.
+- **In a field the keys take back the typing,** outside it the step of the tool. No key goes on to the browser there, for Chrome would take back the typing in a field that was left.
+- **What went back is said aloud,** and stands beside the buttons. The same sentence two times is heard two times.
+- **A limit:** 100 steps, or `data-most`. The oldest go.
+- A step can give a promise: its button is busy so long, no second one starts, and one that fails stays where it was.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of them changed.
+- 17 tests in `lib-undo.spec.ts`. None opens the board. 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look.
+
+## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
+TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min
+- Four pull requests that were done come to main in one. AR-21.8 (#196) and AR-23.3 (#198) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
+- **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`, by day and by night. One test more holds that.
+- **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
+- **A test of TK-45 came and went,** red on GitHub now and then, here and on TK-46: a year that was never drawn has a guessed height, and its real one some frames after it comes near. The test measured in between. It waits now until the list stands still, for ten frames and by no clock. No component changed, and it asks what it asked.
+- **TK-45 has reached its aim,** in the one run of its last code on GitHub: 104 to 124 ms in all 15 looks, where 140 was asked. Its own words, written before that run, say that it is not reached.
+
+## 2026-12-29 — TK-46: the nightly run in WebKit (no version)
+TK-46 · 2026-12-29 · 11:33 to 15:41 UTC · 248 min
+- **Fifteen faults of the library and one of the board in Safari's engine, repaired.** Each red test has its cause in `docs/plans/tk-46/README.md`.
+  - From right to left an arrow went the wrong way in a native slider and in native radios: `slider`, `range-slider`, `stars`, `radio`, `chart` (`ui/lib/core.js`).
+  - Safari scrolls to what has the focus a moment later, and undid what a part had done: `table-in-levels` left a cell under the names, `side-panel` lost its place, and a table went up or down when a button in its head got the focus (`holdTop()` in `core.js`).
+  - A table straight in a dialog with no height of its own had a height of 0, so nobody saw a row (`data-flat`, from `work-table.js`).
+  - `cut-words`: a link in what is cut got the focus and stayed out of sight. `list-to-select` and `move-by-hand`: the focus was lost with its row. `number-field`: one less did nothing in an empty field. `chart` and `button-group`: an error in the console at a new size.
+  - `text-editor`: Backspace did not take the first line out of a heading or a list, and words copied in Safari brought spaces that do not break.
+- **Faults of the tests.** The letters of a test page are the same in each browser and on each machine now (`ui/tests/desk-page.ts`); a test asks after WebKit has scrolled; what only Chromium has (forced colours, its accessibility tree, a finger and a keyboard of a phone that a test drives) says so in its `test.skip`.
+- **The night is not green yet:** the board is still too slow in WebKit in the four looks of the base (`docs/NEXT.md`).
+- **The board in WebKit** went from 1.8 to 38 s for one test in two days: a hundred parts, and 1,900 rules that WebKit could not sort, so it asked each of them of each element. The last step of its build gives most of them a key (`keyed()` in `ui/gallery/board_build.py`), with the same weight and the same elements. One pass of styles takes 1.2 s and not 1.9. And a board that was busy for 10 s showed another look than the one in its address: a timer that is late itself waits once more now.
+- **The six parts of the night end together:** they are cut by the time of the tests in WebKit (`ui/tests/times-webkit.json`, `node ui/times.mjs --webkit`). There a test may take 90 s and wait 15 s, for the runner has no graphics card. No limit that a test judges by is changed.
+
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
 AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
 - **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
@@ -12,7 +43,7 @@ AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
 - 16 tests in `lib-stage.spec.ts`. None opens the board. 44 planted faults in the code (`docs/plans/ar-23/faults-3.mjs`) and 4 in the look. The front check asks for 3:1 of the two lines that say which piece one sees.
 
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
-AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
+AR-23.2 · 2026-12-29 · 12:23 to 14:49 UTC · 2 h 26 min (46 min of it a wait for the checks on GitHub)
 - **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.
 - **`upload` got four things, each only when the markup asks for it:** one file fills the whole place, when its row stands in the area; `data-paste` takes files that are pasted, in the part or from anywhere in the page where nobody writes; `saves(part, one, all)` gives the function of the app to "Save" at each file and to "Save all"; `data-progress` names a progress that stands outside its row.
 - **`progress` writes its share as `--at`,** 0 to 1, on the part, as `slider` does. With no known end it is `initial`.
@@ -21,6 +52,32 @@ AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
 - 11 tests for `file-preview`, 16 more for `upload`, one more for `progress`. None opens the board. 76 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look.
 - One line of `lib-docs.spec.ts` asks no more what a line meets that lies on the last pixel of the window: its end is under it, and the next window has all of it.
 - **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
+
+## 2026-12-29 — TR-3: a train of two, TK-48 and TK-35, on top of TR-2 (no version)
+TR-3 · 2026-12-29 · 13:28 to 14:27 UTC · 59 min (13 min of it a wait for the checks)
+- Two repairs of the front check that were done come to main in one. Nothing new is built, and their entries are below as they were.
+- One test of `template` was red on GitHub for a cause that main has too: git cleaned up in the background in a copy of the repo while the test took the folder away. The two tests that make such a copy turn that off in it (`template/test_adopt.py`, `test_template.py`).
+
+## Unreleased — TK-48: no planted fault of the front check comes near the 30 s of its test (no version)
+TK-48 · 2026-12-29 · 10:59 to 13:21 UTC · 142 min (31 min of it a wait for the checks)
+- **The longest case takes 16 to 18 s, and 27 s before,** on a machine that is nearly as slow as the runner with the red (30.4 s there). With three of its four processors 20 to 21 s, and 27 s before. The aim of 15 and 20 s is reached for all but a few cases, by up to 1 s in the last runs and 3 s in one before.
+- **The cause:** a part as `pick-rows` or `side-nav` stands in several scenes (as it opens, with room for all, as a rail, over the page), and the check walked through all controls in each of them, for a fault that shows in one. Of the 18 s of a case of `pick-rows` alone on the machine, 14 were these walks.
+- **A case says the scenes that its fault needs,** at the end of its line. The check takes them as `scenes`. All that is no walk (words, contrast, sizes, widths) is still looked at in each scene, and without `scenes` the check walks as before: so in `front`, and for a person.
+- **With no fault, a long part is cut in two lines** that have all its scenes together: the second one says `'not'`, so a new scene is in it by itself. A test holds that, and one that a wrong name of a scene is told.
+- **The step is not slower:** 490 to 529 s, and 636 s before; with three processors 576 to 628 s, and 637 s before.
+- **`chart` and `plan` stand with the long runs:** they have few controls and are long all the same. Among the short ones a case of `plan` took 18 to 20 s.
+- No limit changed, no fault is gone, and each is found by the same rules as before.
+
+## 2026-12-29 — TK-35: the front check reads a page that stands still (no version)
+TK-35 · 2026-12-29 · 10:15 to 12:54 UTC · 2 h 39 min (about 1 h 45 min of it a wait for the measurements of time)
+- **"side-panel stays at the right" came and went, for the check read one half before a move and the other half after it.** It makes the window wide, and the browser tells the page so with the next picture. Until then the panel lies over the page, and after it stands beside it. In rcl it stood at the right over the page and at the left beside it, so with the move between the two readings it was at the right both times. Caught in the act at 9ab6904: +780 px from the middle before the turn, +117 after it.
+- **"contrast / pick-in-levels / branch open" came and went, for Chromium tells a page of a new size of the window that is none.** It does so while it takes a picture of a piece of the window: seen 2 times in some 15,000 pictures, one of them on an empty page, with the processes of the browser stopped now and then. The component draws itself again at a new size and closes the branch that the check had opened by hand, and when that lies between the picture of the ground and that of the words, the words have 1.0:1. The run that was red was not seen from inside; what was seen is such a message between two pictures here, and that it gives this find and no other.
+- **Neither is wrong for a person.** The panel changes its place in one step, and a branch that a person opened stays open at any new size. No component changed.
+- **One place for both** (`STANDS` in `ui/front-check.mjs`): each reading waits until the page has heard of the new size and has had its frames, in each page where a script hears of the window, and a new size that is none is told to nobody. No rule waits by itself.
+- **Three planted cases more** in `ui/tests/front-check.spec.ts`: both faults made on purpose, a panel that really stays at the right, and words on an open branch that are really too weak.
+- **Slowed machine** (three busy processes, and the processes of the browser stopped at random for up to 0.2 s): 30 of 30 right for `side-panel`, 30 of 30 for the branch, and 30 of 30 for a panel that changes its side as rcl had it. The check before this row had 30 of 30 there too, so rare are both; the proof is in the cases that make them.
+- **Time:** the planted faults of `ui` 12.3 and 12.0 min, and 12.3 and 12.2 before, in turns on one machine with 4 processors. `front`, the four looks with six components, 48.0 s and 49.1 s before, the mean of four pairs. The first repair waited in each page, and `ui` took 6 % more.
+- **No limit changed, and no test, state, width or look is left out.**
 
 ## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
 AR-21.8 · 2026-12-29 · 13:05 to 14:20 UTC · 1 h 15 min
@@ -37,10 +94,10 @@ TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
 - Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
 
 ## Unreleased — TK-45: a change of look with the thread in view (no version)
-TK-45 · 2026-12-29 · 09:56 to 12:15 UTC · 139 min
+TK-45 · 2026-12-29 · 09:56 to 13:23 UTC · 207 min
 - **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
 - **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
-- 360 to 545 elements for one change and not 594 to 742. At the speed of a normal runner the middle of five runs is 99 to 131 ms for each look (a single run had up to 165 in one look or another), and five runs in a row were green at 1.32 to 1.61 times slower. The limit of 200, the cap and the fixed work are the same.
+- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. Not reached: 140 in each look on a normal runner (up to 159 on GitHub). What is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
 - No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
 
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)

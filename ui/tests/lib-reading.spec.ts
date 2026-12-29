@@ -2,7 +2,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { PARTS, read } from './reading-page';
-import { drawnAfter } from './drawn';
+import { drawnAfter, fontsHere } from './drawn';
 
 const PAGE = 'http://library.test/', HALVES = [LOOKS.slice(0, 7), LOOKS.slice(7)];
 const host = (page: Page, look: string, kind: string) => page.locator(`.host[data-look="${look}"][data-kind="${kind}"]`);
@@ -15,7 +15,7 @@ async function open(page: Page, { width = 390, height = 844, mode = 'light' as '
   await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
   await page.route(`${PAGE}**`, r => r.fulfill({ contentType: 'text/html', body: read('page') }));
   await page.goto(PAGE);
-  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await fontsHere(page);
 }
 /** One pixel picture of a place of the window, kept in the page as window.shot. */
 const pixels = async (page: Page, clip: { x: number; y: number; width: number; height: number }) => {

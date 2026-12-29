@@ -134,12 +134,12 @@ test('two of them on a page do not mix', async ({ page }) => {
   await open(page, bare('date-range') + bare('date-range').replaceAll('report-', 'other-').replace('Days of the report', 'Other days').replace('Show the calendar', 'Show the other calendar')); await page.getByRole('button', { name: 'Show the other calendar' }).click(); await expect(page.getByRole('dialog', { name: 'Other days' })).toBeVisible();
   await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); await page.keyboard.press('Enter'); await expect(page.locator('#other-from')).toHaveValue('2026-12-08'); await are(page, '2026-12-07', '2026-12-18');
 });
-test('the two fields share a line with the button at its end, and there is one sign of a calendar', async ({ page }) => {
+test('the two fields share a line with the button at its end, and there is one sign of a calendar', async ({ page, browserName }) => {
   for (const dir of ['', 'rtl']) {
     await open(page, `<div style="width: 340px">${bare('date-range')}</div>`, { dir }); const x = await page.evaluate(() => ['#report-from', '#report-to', '[data-el="opener"]'].map(s => { const r = (window as any).one(s).getBoundingClientRect(); return [r.left, r.right, r.bottom]; })), list = dir ? [...x].reverse() : x;
     expect(list[0][1] <= list[1][0] && list[1][1] <= list[2][0], JSON.stringify(x)).toBe(true); expect(Math.max(...x.map(r => r[1]))).toBeLessThanOrEqual(1280);
-    // with no sign of its own the field is narrower than one that has it
-    expect(await page.evaluate(() => { const own = (window as any).one('#report-from'), plain = own.cloneNode(), wide = (e: HTMLElement) => { e.style.cssText = 'position: absolute; width: auto; font: 16px sans-serif; padding: 0'; return e.offsetWidth; }; document.body.append(plain); return wide(plain) - wide(own); })).toBeGreaterThan(8);
+    // with no sign of its own the field is narrower than one that has it. WebKit has none to take away
+    expect(await page.evaluate(() => { const own = (window as any).one('#report-from'), plain = own.cloneNode(), wide = (e: HTMLElement) => { e.style.cssText = 'position: absolute; width: auto; font: 16px sans-serif; padding: 0'; return e.offsetWidth; }; document.body.append(plain); return wide(plain) - wide(own); })).toBeGreaterThan(browserName === 'webkit' ? -1 : 8);
   }
 });
 test('axe finds nothing: closed, open, between the two days, wrong and off', async ({ page }) => {

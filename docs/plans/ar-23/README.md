@@ -82,3 +82,30 @@ A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans
 - **Written on two elements, by no name.** `large-picture` and `compare` write four names (`--picture-x`) on an img, which has nothing in it. On a page each word hears of them, for each step of a finger.
 - **A sheet of its own for the graphics chip,** and the size in it: a pull paints nothing anew. While a hand comes nearer the sheet is made larger as it is, and it is painted sharp when the hand rests.
 - **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements. The hand of the mouse that closes went down to each word too: 83 to 100 ms at the begin and at the end of a pull, until it stopped at the work.
+
+# Undo
+
+Step AR-23.6, 2026-12-29. One new component of the base, drawn in rcl, esc, portfolio and grv. To press: `undo.html`, one file, with the same words in its address, and `long=1` for longer words. The pictures: `phone-6.jpg`, `desktop-6.jpg`, `themes-6.jpg`, made by `pictures-6.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Undo** | Steps back and forward for a whole tool, by two buttons and the keys. The app gives the steps, and the component holds their order | a step is there, none is left, on its way, failed |
+
+## What was decided
+
+- **The app gives two functions and a few words for each step.** `did(part, { words, back, forward })`. Lost: a picture of the whole work after each step, which the library would have to understand and to keep.
+- **In a field the keys are the browser's, also when no typing is left there.** Lost: the step of the tool when the field has none, for then the fifth press of one key would do another thing than the fourth.
+- **Outside a field the browser does not hear the key, also when no step is left.** Chrome takes back the typing in a field that lost the focus. Nobody would see it.
+- **A tick, a slider, a list and a field that is only read are no place to type:** there the keys are the step of the tool.
+- **A button is always the step of the tool.** A field tells of itself when one leaves it, and that comes before the press. So "Undo" takes back the name that was just typed.
+- **The sentence is seen and heard.** A key does something far from the buttons, so everybody has to be told what. Two rows are free for it from the beginning, and nothing under it moves. A sentence of more than two rows is whole, and takes a row more.
+- **The same sentence two times goes for 150 ms and comes back,** or a screen reader says it one time for two steps.
+- **A button with no step has a broken line and is not `disabled`:** so it keeps the focus of who pressed it last.
+- **One step at a time.** While one waits for a server the other presses do nothing. What the app does meanwhile lies over it, and what went back then does not come again.
+- **The limit is 100, or `data-most`.** The oldest go, and what they did stays done.
+- **Two tools in one page:** `data-of` names the tool, and the keys are of the one that has the focus. Behind an open dialog, and where nobody can see it, the component hears no key.
+- **The last step of `edit-list`, `several-notes` and `text-editor` is as it was.** Not one line of theirs changed.
+- **The arrow has corners,** and its mirror is the way forward. From right to left the two change.
+- From memory, for `www.w3.org` was not asked in this step: that a message is said without the focus (WCAG 2.2, 4.1.3).

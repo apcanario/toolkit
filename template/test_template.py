@@ -304,6 +304,8 @@ class Scratch(unittest.TestCase):
             cls.env |= {f"GIT_CONFIG_KEY_{i}": f"url.{cls.template.as_uri()}.insteadOf", f"GIT_CONFIG_VALUE_{i}": url}
         cls.env["GIT_CONFIG_COUNT"] = "2"
         cls.sh(cls.template, "git", "init", "-q", "-b", "main")
+        for name, value in (("gc.auto", "0"), ("maintenance.auto", "false")):  # no work of git in the background while the folder is taken away
+            cls.sh(cls.template, "git", "config", name, value)
         cls.commit_template("first")
         cls.repo = cls.top / "scratch"
         cls.copy(cls.repo, *(w for a in cls.answers for w in ("-d", a)))

@@ -102,6 +102,8 @@ function wait(el, value, until, root) {
 function reveal(el, at) {
   const box = named(el, 'box'), cell = at.closest('td, th'), row = at.closest(ROW);
   if (!box || !row) return;
+  // Safari goes to what has the focus only after this event, and would undo what is done here: so it is in view before
+  at.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const b = box.getBoundingClientRect(), r = row.getBoundingClientRect(), head = named(el, 'grid').tHead?.getBoundingClientRect().height ?? 0, over = r.top - (b.top + box.clientTop + head);
   if (over < 0) box.scrollTop += over;
   if (!cell || cell === row.cells[0]) return;

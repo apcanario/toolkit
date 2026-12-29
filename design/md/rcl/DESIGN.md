@@ -377,6 +377,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
 - **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
 - **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
+- **undo**: The steps of a whole tool go back and come again, one by one, by two buttons and by the keys.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **used-space**: How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
 - **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
