@@ -1,7 +1,7 @@
 // Form: many fields in groups, in one column or two, and a list at the top of what is missing or wrong. A wrong form is not sent: the focus goes to the list, and each line leads to its field.
 // The browser knows what is wrong (required, pattern, setCustomValidity). What stands at a field is of entry.js. The library shows the lines that the app wrote, and writes no word.
 // Read on 2026-12-27: https://www.w3.org/WAI/tutorials/forms/notifications/ and G139 of WCAG 2.2. The rule: parts/form.json.
-import { all, define, give, idOf, isControlled, named, send, set } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, named, resetDone, send, set } from './core.js';
 
 const PART = 'form', FORM = `[data-part="${PART}"]`, CAN = 'input:not([type="hidden"]), select, textarea, button, [tabindex], a[href]';
 const isValid = input => !input.willValidate || input.validity.valid;
@@ -24,6 +24,7 @@ export function go(goal, form) {
 }
 /** Look at all answers now, show the list and bring the focus to it: also in code, after a server said no and the app wrote setCustomValidity(). True: each one is right. */
 export function look(form) {
+  resetDone();
   const wrong = wrongOf(form), box = named(form, 'errors');
   // each field hears that it is wrong, and shows its own error
   for (const one of wrong) one.checkValidity();
@@ -74,6 +75,6 @@ define(PART, {
       e.preventDefault();
       go(goal, link.closest(FORM));
     },
-    reset(e) { const { target } = e; if (target.matches(FORM)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(target)) clear(target); }); },
+    reset(e) { const { target } = e; if (target.matches(FORM)) afterReset(e, () => { if (!isControlled(target)) clear(target); }); },
   },
 });

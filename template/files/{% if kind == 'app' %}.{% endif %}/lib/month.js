@@ -1,7 +1,7 @@
 // Month: the days of one month to pick one from. The value, min and max are those of a native date input: its own, which nobody sees, or that of the `date` round it. So it goes with the form, and a reset brings it back.
 // Here: which month is in view, and one press that takes a day. The days, their names and their keys are of calendar.js, and date-range has the same.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ and https://www.w3.org/WAI/ARIA/apg/patterns/grid/ . The rule: parts/month.json.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, within } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, send, set, within } from './core.js';
 import * as calendar from './calendar.js';
 import { outside, withSets } from './entry.js';
 
@@ -70,7 +70,7 @@ define(PART, {
   opens(el) { for (const part of within(el, MINE)) if (isControlled(part)) show(part); },
   on: {
     // the month of the value comes back into view too, when a person had only looked at others
-    reset({ target }) { setTimeout(() => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) show(el, true); }); },
+    reset(e) { const { target } = e; afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) show(el, true); }); },
     focusin(e) { const view = views.get(partOf(e, PART)); if (view) view.on = e.target.closest(DAY); },
     // to nowhere, with a press on the page: a day that the app draws later takes no focus. When the day itself went, sync() was here before this
     focusout(e, root) { const view = views.get(partOf(e, PART)), day = e.target; if (view) setTimeout(() => { if (view.on === day && root.activeElement !== day) view.on = null; }); },

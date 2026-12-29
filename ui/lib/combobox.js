@@ -1,11 +1,11 @@
 // Combobox, "search and pick": a person types, the list under the field gets shorter, and one of its answers is picked. The value of that one goes out with the form.
 // The answers are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. The list, its keys and its roles are of pick-list.js; label, hint and error are those of a field (entry.js). The rule: parts/combobox.json.
-import { all, define, isOff, named, partOf, send } from './core.js';
-import { entry } from './entry.js';
+import { afterReset, all, define, isControlled, isOff, named, partOf, send, sync } from './core.js';
+import { entry, outside } from './entry.js';
 import { isOpen } from './hang.js';
 import { boxOf, carrierOf, choose, close, filter, inputOf, isBusy, moves, nowOf, openList, optionsOf, pickedOf, plain, plainOf, roles, rule, shown, turns, typed, unasked, valueOf, wordsOf, worldOf } from './pick-list.js';
 
-const PART = 'combobox', base = entry(PART);
+const PART = 'combobox', MINE = `[data-part="${PART}"]`, base = entry(PART);
 /** Open the list, also in code. False: the field is off. */
 export const open = openList;
 /** Words that are none of the answers are no value. */
@@ -85,7 +85,15 @@ define(PART, {
       base.on.reset(e);
       // taken now: in a shadow root the event has no target any more when the timer runs
       const { target } = e;
-      setTimeout(() => { if (!e.defaultPrevented) for (const el of all(target, `[data-part="${PART}"]`)) unasked(el); });
+      afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) {
+        const input = inputOf(el), carrier = carrierOf(el), first = carrier.defaultValue, option = pickedOf(el);
+        unasked(el);
+        // a script has written other words since: they stay, and the first value is not theirs
+        if (!isControlled(el) && input.value !== input.defaultValue && carrier.value === first && !(option && plainOf(option) === plain(input.value))) carrier.value = '';
+        // the words of the old pick mean nothing now, also when the same ones stand there again
+        Object.assign(worldOf(el), { value: undefined, words: first && input.defaultValue });
+        sync(el);
+      } });
     },
     // the focus stays in the field
     mousedown(e) { const el = partOf(e, PART); if (el && (boxOf(el).contains(e.target) || named(el, 'open')?.contains(e.target))) e.preventDefault(); },

@@ -1,6 +1,6 @@
 // Pick list: a field where a person types, and the list under it that gets shorter. What combobox and multiselect do in the same way; no part of its own: ui/take.py brings it with the two.
 // The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ (a list, picked by hand) and listbox/, read on 2026-12-27. The place of the box is of hang.js.
-import { all, give, idOf, isControlled, named, send, set } from './core.js';
+import { all, give, idOf, isControlled, named, resetDone, send, set } from './core.js';
 import { isOpen, show } from './hang.js';
 
 const NOW = 'data-now', REST = 200; // ms that a person rests before the app is asked
@@ -69,6 +69,7 @@ export function ask(el, rest = 0) {
 
 /** Open the list, also in code. False: the field is off. */
 export function openList(el) {
+  resetDone();
   const input = inputOf(el), box = boxOf(el), w = worldOf(el);
   if (input.matches(':disabled') || input.readOnly) return false;
   if (isOpen(box)) return true;

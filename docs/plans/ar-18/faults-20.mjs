@@ -55,7 +55,7 @@ export const FAULTS = [
   { name: 'the list stays open after a step', in: STEPS, file: 'form-steps.js', from: '      if (box) hide(box);\n', to: '', test: 'at 390 px one button says' },
   { name: 'the steps never fold', in: STEPS, file: 'form-steps.js', from: "const room = el => { if (child(stairOf(el), 'fold'))", to: 'const room = el => { if (false)', test: 'at 390 px one button says' },
   { name: 'a reset stays at the step', in: STEPS, file: 'form-steps.js', from: 'draw(el, 0, 0);', to: '{}', test: 'an app that begins' },
-  { name: 'a reset that the app stopped goes to the first step', in: STEPS, file: 'form-steps.js', from: 'if (!e.defaultPrevented && !isControlled(el)) draw(el, 0, 0);', to: 'draw(el, 0, 0);', test: 'an app that begins' },
+  { name: 'a reset that the app stopped goes to the first step', in: STEPS, file: 'core.js', from: 'owed.delete(one) && !one.e.defaultPrevented', to: 'owed.delete(one)', test: 'an app that begins' },
   { name: 'back is there at the first step', in: STEPS, file: 'form-steps.js', from: "  off(footOf(el, 'back'), now === 0);\n", to: "  off(footOf(el, 'back'), false);\n", test: 'in the document: one step' },
   { name: 'the button says Next to the end', in: STEPS, file: 'form-steps.js', from: "off(named(next, 'onward'), now === last); off(named(next, 'last'), now !== last);", to: "off(named(next, 'onward'), false); off(named(next, 'last'), true);", test: 'in the document: one step' },
   { name: 'nothing tells the step of now', in: STEPS, file: 'form-steps.js', from: "if (i === now) set(button, 'aria-current', 'step'); else", to: 'if (i !== now)', test: 'in the document: one step' },
