@@ -21,7 +21,7 @@ export const FAULTS = [
   strip('later is on at the end', 'whole && first + ticks.length === total', 'false', 'the numbers and the names'),
   strip('two that do not stand together count as at the front', 'pages.indexOf(ticks.at(-1)) - first === ticks.length - 1', 'true', 'the numbers and the names'),
   strip('what goes together keeps no order', 'filter(page => isFree(page) && tickOf(page).checked).map(valueOf)', 'filter(page => isFree(page) && tickOf(page).checked).map(valueOf).reverse()', 'what is ticked goes together'),
-  strip('a deleted page stays ticked', 'if (gone && tickOf(page)) tickOf(page).checked = false;', '', 'what is ticked goes together'),
+  strip('a deleted page stays ticked', 'if (gone && tickOf(page)) tickOf(page).checked = false;', '', 'in a form'),
   strip('Shift is not heard', 'w.shift ||= e.shiftKey;', '', 'ticks: a press'),
   strip('Shift stays for the next press', 'w.shift = false; w.last', 'w.last', 'ticks: a press'),
   strip('all never takes the ticks away', '!pages.every(page => tickOf(page).checked)', 'true', 'ticks: a press'),
