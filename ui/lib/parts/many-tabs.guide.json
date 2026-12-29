@@ -71,7 +71,7 @@
     "an item that is off is found and heard as off"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "each name is written two times, and the app keeps them equal",
     "no tab can be closed, added or moved",
     "a row from side to side: none that stands upright",

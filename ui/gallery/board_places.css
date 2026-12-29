@@ -32,3 +32,9 @@
 [data-place="work-table"], [data-place="pick-rows"], [data-place="open-rows"], [data-place="own-columns"], [data-place="cells-to-edit"], [data-place="huge-table"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
 [data-place="act-on-many"], [data-place="pagination"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
 [data-place="table-bar"], [data-place="history"] { grid-template-columns: minmax(0, 1fr); }
+/* AR-21.6, the parts of the frame. A bar, a menu at the side and the way back up stand at the edge of their tile, as at the edge of a page */
+[data-place]:is([data-place="top-bar"], [data-place="side-nav"], [data-place="breadcrumbs"]) { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0; }
+[data-place="side-nav"] { grid-template-rows: minmax(0, 1fr); } [data-place="side-nav"] > [data-part="side-nav"]:not([popover]) { height: 100%; }
+[data-place]:is([data-place="many-tabs"], [data-place="tree"], [data-place="list-to-select"], [data-place="move-by-hand"], [data-place="two-panes"], [data-place="page-head"]) { grid-template-columns: minmax(0, 1fr); } [data-place]:is([data-place="many-tabs"], [data-place="tree"], [data-place="list-to-select"], [data-place="move-by-hand"]) { align-content: start; }
+[data-place="many-tabs"] { padding: 12px; } [data-place="tree"] { padding: calc(12px - max(0px, var(--a-hit) - 44px) / 2) 12px; } [data-place="two-panes"] { grid-template-rows: minmax(0, 1fr); align-content: stretch; } [data-place="two-panes"] p { margin: 0; }
+[data-place]:is([data-place="product-menu"], [data-place="commands"], [data-place="tour"]) { place-content: center; grid-auto-flow: column; gap: 12px; padding: 0; }

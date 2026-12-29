@@ -70,7 +70,7 @@
     "the one in the hand is told by its state (pressed) and not by its colour alone"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one row at a time, and up and down alone",
     "within one list: a row does not go to another one",
     "a row that is taken by key and left with the keyboard is put down where it is, and not back",

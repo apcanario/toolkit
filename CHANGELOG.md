@@ -20,6 +20,27 @@ TK-38 · 2026-12-29 · 05:18 to 07:45 UTC · 147 min
 - **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
 - **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
 
+## 2026-12-29 — AR-21.6: the thirteen of the frame (no version)
+AR-21.6 · 2026-12-29 · 02:29 to 07:05 UTC · 276 min (141 min of it a wait for the checks, for TK-37 and for AR-21.5)
+- **One markup in rcl, esc, portfolio and grv** for `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour`. Until now rcl alone drew them. With them a whole page changes its theme with one line: `docs/plans/ar-21/frame.mjs` puts one together and takes its picture.
+- **New in the markup:** the first act of `page-head`, and `Next` and `Done` of `tour`, say `data-kind="main"`. The button "More" of `page-head` is a `data-part="button"`. The button of `top-bar` that shows a lens and no word says `data-sign="lens"`.
+- **New names for a theme:** the quiet ink on the soft ground (`--a-quiet-soft`), nine squares and a step up as signs.
+- **The themes keep their character.** esc: the name of the app in the letters of its titles, and the glass of its sheet for what opens. portfolio: the page where one is stands on the orange, the name in the narrow heavy letters. grv: what one presses to go somewhere is a key, the one where one is has the teal, and a tour speaks in a dark window.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`), each state of the contracts, light, dark, dense, right to left, forced colours, and a window as narrow as a phone: 10,197 pairs, 2,913 differ (1,190 of them are the lens of `top-bar`). Each difference:
+  - `top-bar`: the lens is one form now and not a picture in a mask, so its edge differs, in each picture. Dense and folded it is 13 px wide: the button had left it 8. The field of the search is 28 px high there with letters of 14, as each dense field; it was 32 and 18;
+  - `commands`: a command that has the focus itself has its frame inside its row, and the box does not cut it any more;
+  - `side-nav`, dense and over the page: as wide as in the large size, 86 % of the window and not 208 px;
+  - `side-nav` in the rail: the words that come out beside a picture have the counted letters of each tooltip;
+  - `two-panes`, one over the other, folded, from right to left: its arrow points down, as from left to right. It pointed up;
+  - `pick-in-levels` that is wrong: its arrow stands half a pixel lower, in the middle of the line; dense its words stand 1 px lower. Its value, which nobody sees, is 1 px and no longer 4;
+  - what is pressed or open stands on the full tone, and its mark of the focus and its point have the ink of that, not the red: `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `product-menu`, `tree`, `list-to-select`. In the dark the red had 2.4 to 1 there;
+  - with forced colours the signs, the points and the bars have the colours of the system, the row in the hand is `Highlight`, and why a marked command is off can be read;
+  - left as it was: the red bar at the edge of a marked command and of a chosen street has 2.4 to 1 in the dark. The full ground says it too.
+- **The pages of `docs/plans/ar-18/`** have the markup of their day. What drew the frame there stands in `frame-by-hand.css` beside them, and what the frame and the tables had together in `desk-by-hand.css`. All of them look as before: compared at 1200 px, and at 390 px dense.
+- **The guides of the thirteen** say that four themes draw them.
+- **Tests:** `lib-base.spec.ts` has the rules of an app for links, lists, headings and its own margins, the contrast of each word at rest and under a hand in light and dark, and the signs with forced colours. The 59 planted faults of the thirteen in `front-check.spec.ts` stand in the theme now; none went away.
+- The markup by hand of the 13 in rcl is gone, and the CSS that only it used: `desk.css` has 122 lines that are not blank now, with the ten of tables gone too, and had 458 before the two rows.
+
 ## 2026-12-29 — AR-18.41: a text editor (no version)
 AR-18.41 · 2026-12-29 · 02:34 to 05:58 UTC · 108 min, and 1 h 36 min parked
 - **`text-editor`:** a field for a longer text with headings, lists, bold, italic and links, with the tools in a `toolbar` over it. By key too: Ctrl B, I, K, Z. A word, a tool and a paste are each one step of the way back.

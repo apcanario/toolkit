@@ -74,3 +74,15 @@
 /* it did not come, or was not saved: the red point, as each fault has it here */
 [data-part="work-table"] [data-el="waiting"] [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; } [data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]::before, [data-part="cells-to-edit"] > [data-el="error"]::before, [data-part="cells-to-edit"] tbody [aria-invalid="true"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
 @media (hover: hover) { [data-part="pagination"] :is([data-el="input"], [data-el="size"]):hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } }
+/* AR-21.6: the frame */
+:root { --a-quiet-soft: color-mix(in srgb, var(--fg) 70%, var(--bg)); } [data-part="list-to-select"] { --a-quiet-soft: color-mix(in srgb, var(--fg) 68%, var(--bg)); }
+/* the large name of a page and the line that one writes a command in have the thin letters, set close */
+[data-part="page-head"] [data-el="title"] { line-height: 1.1; letter-spacing: -.02em; } [data-part="commands"] > [data-el="head"] > [data-el="input"] { font-size: calc(24px - 6px * var(--a-dense)); font-weight: 300; }
+/* what one reads in a tour stays as large in the dense size, as in a dialog */
+[data-part="tour"] { --a-size: 16px; } [data-part="tour"] > [data-el="foot"] > [data-kind="main"]:is(:hover, :active):focus-visible { outline-color: var(--red); }
+/* a row behind the button "More" is that of a menu: a hand gives it the soft ground and does not fill it */
+@media (hover: hover) { [data-part="page-head"] [data-el="fold"][popover] > [data-part="button"]:hover:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--soft); --on-fill: var(--fg); } }
+/* a field is one line, also in the bar and for levels */
+@media (hover: hover) { [data-part="top-bar"] > form > [data-el="input"]:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } [data-part="top-bar"] > form > [data-el="input"]:focus-visible { outline-offset: calc(4px - 3px * var(--a-dense)); }
+@media (hover: hover) { [data-part="pick-in-levels"] > [data-el="opener"]:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--soft); } }
+[data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); } [data-part="pick-in-levels"] { --a-off-field: .5; }
