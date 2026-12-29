@@ -319,7 +319,8 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
     out, sheets, words, new = {}, [], "", []
     theme = over(home, source.there)
-    moved = set(based(source.there)) if theme else set()
+    all_based = set(based(source.there))
+    moved = all_based if theme else set()
     for name in sorted(source.there):
         kind = re.fullmatch(rf"{PATH}/(parts|instruments)/([\w-]+)\.html", name)
         if not kind:
@@ -331,7 +332,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
             first = re.findall(r'data-part="([\w-]+)"', text(name))
             if form in parts or f"{PATH}/{kind[1]}/{form}.json" not in source.there and first[0] in parts:      # the one markup: that of the library, with no class and no box round it. A form of a part comes with the part
                 out[f"look/markup/{form}.html"] = (text(name).strip() + "\n").encode()
-                new += [form, *(p for p in first if p in based(source.there))]
+                new += [form, *(p for p in first if p in all_based)]
         if drawn not in source.there:
             continue
         bare = text(name)
