@@ -39,7 +39,7 @@ const wrong = (page: Page) => page.evaluate(() => {
   for (const e of document.querySelectorAll<HTMLElement>('body *')) {
     if (modal && !modal.contains(e) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="skip"], [data-el="told"], script, :disabled, [aria-disabled="true"]')) continue;
     const name = `${e.closest('[data-part]')?.getAttribute('data-part') ?? 'page'} ${e.dataset.el ?? e.localName} "${(e.textContent!.trim() || (e as HTMLInputElement).value || '').slice(0, 20)}"`;
-    if (e.matches('button, a[href]')) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
+    if (e.matches('button, a[href]') && !e.matches('p > a') /* a link in a line of words is as high as the line */) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
     if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !(e.matches('input:not([type="checkbox"])') && (e as HTMLInputElement).value)) continue;
     const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; // for a screen reader alone
     const under: string[] = []; let drawn = false;
@@ -124,7 +124,7 @@ const longer = (html: string) => html.replace(/>([^<>\n]*[a-z][^<>\n]*)</g, (_, 
 for (const theme of THEMES) test(`${theme}: the app holds each component that the themes drew by hand before, with its one markup`, async ({ page }) => {
   test.setTimeout(60_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} shared`, Promise.resolve(lib));
   for (const part of SHARED) expect(readFileSync(join(lib, 'look/markup', `${part}.html`), 'utf8'), part).toBe(readFileSync(file(part), 'utf8').trim() + '\n');
-  const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 460px', 'hidden-controls': 'display: grid; height: 200px' };
+  const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px' };
   const body = (words: (html: string) => string) => SHARED.map(p => `<section id="${p}" style="${box[p] ?? ''}">${words(readFileSync(file(p), 'utf8').replace(/ id="| for="| aria-(?:controls|labelledby)="| data-(?:drawer|scrim)="| href="#/g, m => `${m}x-`))}</section>`).join('');
   await page.setViewportSize({ width: 390, height: 844 }); const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
   const at = (words = (html: string) => html) => page.route('http://example.test/**', r => {
