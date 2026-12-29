@@ -50,6 +50,7 @@ export const FAULTS = [
   { name: 'in a page that scrolls the radar holds the finger', file: RADAR, in: BARE, from: ':not([data-swipe="page"]) [data-el="surface"]', to: ' [data-el="surface"]' },
   { name: 'in a page that scrolls a swipe on a bloom is still its own', file: `${LIB}/bloom.css`, in: BARE, from: 'touch-action: manipulation;', to: 'touch-action: none;' },
   { name: 'in a page that scrolls the drag of a mouse picks a stage', file: RADAR, in: BARE, from: '<= SLOP', to: '< Infinity' },
+  { name: 'in a page that scrolls the finger that stops the page turns a mark', file: RADAR, in: 'a finger that stops a page', from: "    click(e) { const part = partOf(e, PART); if (part) { if (isTap(part, e))", to: "    pointerup(e) { const part = partOf(e, PART); if (part && isTap(part, e)) turn(part, markAt(part, e), 'hand'); },\n    click(e) { const part = partOf(e, PART); if (part) { if (isTap(part, e))" },
 ];
 
 const run = n => new Promise(done => {

@@ -340,6 +340,28 @@ test('the ball and the thread have the garden of the page in each look: the ball
     await expect.poll(async () => (await light()).ink, look).toBeGreaterThan(400);
   }
 });
+test('in the frame of a change of look the browser works out the years in view alone, and nothing moves; after it each can be found again. With the focus in the list none is left out', async ({ page }) => {
+  await page.goto(`${FILE}?theme=rcl&mode=dark`);
+  const thread = page.locator('.played [data-cell="thread"]');
+  await see(page, 'thread');
+  await thread.evaluate(cell => { cell.querySelector('[data-el="years"]')!.scrollTop = 1200; });
+  // the tap and the questions stand in one task, and in the one after the frame: no clock is asked
+  const change = (look: string) => thread.evaluate(async (cell, look) => {
+    const box = cell.querySelector('[data-el="years"]')!, rows = () => { const b = box.getBoundingClientRect(); return [...box.children].map(r => { const q = r.getBoundingClientRect(); return `${q.top < b.bottom && q.bottom > b.top ? 'in' : 'out'} ${getComputedStyle(r).contentVisibility}`; }); }, place = () => [box.scrollTop, box.scrollHeight], before = place();
+    document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
+    const now = rows(), during = place();
+    await new Promise<void>(done => requestAnimationFrame(() => setTimeout(() => setTimeout(done))));
+    return { now, before, during, after: place(), later: rows() };
+  }, look);
+  await expect.poll(() => thread.evaluate(cell => cell.querySelectorAll('[data-view="in"]').length === 4 && !(cell.querySelector('[data-year]') as HTMLElement).matches('[data-view="in"]'))).toBe(true);
+  const { now, before, during, after, later } = await change('minimal');
+  expect([...new Set(now)].sort()).toEqual(['in visible', 'out hidden']);
+  expect(now.filter(r => r === 'in visible')).toHaveLength(4);
+  expect([during, after], 'the same place, as high').toEqual([before, before]);
+  expect([...new Set(later)].sort(), 'after the frame').toEqual(['in visible', 'out auto']);
+  await thread.locator('[data-open]').last().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
+  expect((await change('rcl')).now.filter(r => r.includes('hidden')), 'with the focus in it').toEqual([]);
+});
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {

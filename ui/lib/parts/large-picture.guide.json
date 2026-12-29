@@ -70,7 +70,8 @@
     "gallery",
     "sheet",
     "picture-dictionary",
-    "picture-row"
+    "picture-row",
+    "compare"
   ],
   "status": {
     "state": "progress",

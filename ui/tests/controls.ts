@@ -48,6 +48,8 @@ export const controls = (page: Page) => page.locator('#grid').evaluate((host, aw
       if (e.closest('[data-part="app-message"] [data-el="message"][hidden]')) continue;
       // the button that closes the menu is there when it lies over the page
       if (e.matches('[data-part="side-nav"]:not([popover]) [data-el="close"]')) continue;
+      // the four ways over a picture come when it is nearer. The front check measures them then
+      if (e.closest('[data-part="compare"] > [data-el="foot"] > [data-el="moves"][hidden]')) continue;
       // what the file of a component says is not there until it is used (ui/each/), as long as it has no box
       if (e.matches(away) && !e.checkVisibility()) continue;
       if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);

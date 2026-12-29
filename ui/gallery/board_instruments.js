@@ -50,11 +50,14 @@ export const draw = (cell, look) => {
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
 const AT_ONCE = new CSSStyleSheet();
-AT_ONCE.replaceSync(':host { transition: none !important; }');
+// In that frame the years of a thread that are out of view are left out. With `auto` Chromium works out those near the box too, 17 for the 4 that one sees, in a round of their own (docs/plans/tk-45/README.md).
+// None while the focus is in the list: a change of look can bring that year into view, and the rows there are not told yet. None while no year is in view: then the tile itself was out of view, and no row is told
+AT_ONCE.replaceSync(':host { transition: none !important; } [data-part="thread"] [data-el="years"]:not(:focus-within):has(> [data-view="in"]) > [data-view="out"] { content-visibility: hidden !important; }');
 /** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
 export function cut(root, sheets) {
   root.adoptedStyleSheets = [...sheets, AT_ONCE];
-  requestAnimationFrame(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(AT_ONCE)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== AT_ONCE); }));
+  // one task later than the end of the cut in board.js: that one reads a colour of the page, and after a change of the sheets the read would work out these tiles too
+  requestAnimationFrame(() => setTimeout(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(AT_ONCE)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== AT_ONCE); })));
 }
 let roots = 0;
 // a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
