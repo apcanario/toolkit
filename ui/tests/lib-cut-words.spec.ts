@@ -3,12 +3,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
-import { drawn } from './drawn';
+import { drawn, drawnAfter } from './drawn';
 
 const LONG = 'The bakery is closed on Monday, so bring the flour on Tuesday before seven. The door at the back is open then. Ring two times, and put the bags on the wooden boards and not on the floor, for it is wet in the morning.';
 const BUTTON = '<button type="button" data-el="all" id="all"><span data-el="more">Show all</span><span data-el="less" hidden>Show less</span></button>';
 const cut = (words: string, { lines = 2, more = '', width = 300 } = {}) => `<div id="place" style="width: ${width}px"><div data-part="cut-words" data-el="cut-words" id="cut" data-lines="${lines}"${more}><p data-el="words" id="words">${words}</p>${BUTTON}</div></div><button type="button" id="after">After</button>`;
-const CSS = '#words { font: 16px/20px sans-serif }', button = (page: Page) => page.locator('#all'), high = async (page: Page) => (await page.locator('#words').boundingBox())!.height;
+const CSS = '#words { font: 16px/20px Arial, sans-serif }', button = (page: Page) => page.locator('#all'), high = async (page: Page) => (await page.locator('#words').boundingBox())!.height;
 const run = async (page: Page, f: string) => { await page.evaluate(f); await drawn(page); await drawn(page); };
 
 let errors: string[] = [];
@@ -43,12 +43,16 @@ test('one line: the button does not make its own need, and does not come and go'
 });
 test('cut in the middle: the end stands whole, and open one reads one name', async ({ page }) => {
   for (const dir of ['', 'rtl']) {
-    await open(page, bare('cut-words').replaceAll('<p ', '<p dir="auto" '), { css: 'body { width: 340px } p { font: 16px/20px sans-serif }', dir }); const name = page.locator('[data-part="cut-words"]').nth(1), end = (await name.locator('[data-el="end"]').boundingBox())!, start = (await name.locator('[data-el="start"]').boundingBox())!, all = (await name.locator('[data-el="words"]').boundingBox())!;
+    await open(page, bare('cut-words').replaceAll('<p ', '<p dir="auto" '), { css: 'body { width: 340px } p { font: 16px/20px Arial, sans-serif }', dir }); const name = page.locator('[data-part="cut-words"]').nth(1), end = (await name.locator('[data-el="end"]').boundingBox())!, start = (await name.locator('[data-el="start"]').boundingBox())!, all = (await name.locator('[data-el="words"]').boundingBox())!;
     expect(start.height).toBe(20); expect(await name.locator('[data-el="end"]').evaluate(e => e.scrollWidth - e.clientWidth), 'nothing of the end is cut').toBeLessThanOrEqual(0); expect(end.x).toBeGreaterThanOrEqual(start.x + start.width - 1); expect(end.x + end.width).toBeLessThanOrEqual(all.x + all.width + 1); await name.getByRole('button').click(); expect(await name.locator('[data-el="words"]').evaluate(e => (e as HTMLElement).innerText)).toBe('Quotation for the kitchen of the school by the river, second version, 2026-1104.pdf');
   }
 });
 test('a link in what is cut takes the focus: all of it is shown', async ({ page }) => {
   await open(page, cut(`${LONG} <a href="#rules" id="rules">The rules of the house</a>`), { css: CSS }); await page.keyboard.press('Tab'); await expect(page.locator('#rules')).toBeFocused(); await expect(page.locator('#cut')).toHaveAttribute('data-open', ''); await expect(page.locator('#rules')).toBeInViewport(); expect(await told(page)).toEqual([{ of: 'cut', open: true }]); expect(await page.locator('#words').evaluate(e => e.scrollTop)).toBe(0);
+});
+test('a link that lies under the last line on a line of its own: a browser may say that it is in view, and all of it is shown; one that a person sees opens nothing', async ({ page }) => {
+  await open(page, cut(`${LONG}<br><a href="#rules" id="rules">Rules</a>`), { css: CSS }); await page.keyboard.press('Tab'); await expect(page.locator('#rules')).toBeFocused(); await expect(page.locator('#cut')).toHaveAttribute('data-open', ''); await expect(page.locator('#rules')).toBeInViewport(); expect(await told(page)).toEqual([{ of: 'cut', open: true }]);
+  await open(page, cut(`<a href="#rules" id="rules">Rules</a> ${LONG}`), { css: CSS }); await page.keyboard.press('Tab'); await expect(page.locator('#rules')).toBeFocused(); await drawnAfter(page, 60); await expect(page.locator('#cut')).not.toHaveAttribute('data-open'); expect(await told(page)).toEqual([]);
 });
 test('a button that has the focus stays when nothing is cut any more, until a person goes on', async ({ page }) => {
   await open(page, cut(LONG), { css: CSS }); await button(page).focus(); await run(page, "one('#place').style.width = '4000px'"); await expect(button(page)).toBeFocused(); await page.keyboard.press('Tab'); await expect(page.locator('#after')).toBeFocused(); await expect(button(page)).toBeHidden();

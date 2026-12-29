@@ -69,6 +69,8 @@ export function read(root, { foreign = false, saved = false, points = [] } = {})
     let text = node.data;
     if (squeeze) {
       text = text.replace(/[\0-\x08\x0b\x0e-\x1f\x7f]/g, '');
+      // a plain space, as Safari copies it
+      if (foreign && node.parentElement?.className === 'Apple-converted-space') text = text.replaceAll('\u00a0', ' ');
       if (!ctx.pre) {
         const lines = foreign ? /[ \t\r\n\f]+/g : /[ ]*[\t\r\n\f][ \t\r\n\f]*/g, first = !now?.size, loose = foreign || !ctx.own || /^[ ]*[\t\r\n\f]/.test(text);
         text = text.replace(lines, ' ');

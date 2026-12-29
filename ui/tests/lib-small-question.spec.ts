@@ -103,9 +103,9 @@ const SLOW = APP(`d.until = new Promise((yes, no) => Object.assign(window, { yes
 test('a button with no name brings the words of the markup back, and not those of the last thing', async ({ page }) => {
   await open(page, LIST.replace(' data-name="Quay"', '')); await page.locator('#a').click(); await expect(page.locator('[data-el="ask"]')).toHaveText('Delete Mill?'); await page.keyboard.press('Escape'); await page.locator('#b').click(); await expect(page.locator('[data-el="ask"]')).toHaveText('Delete this invoice?');
 });
-test('the thing goes before its write is done: the focus goes to the next one, and so it does when the person closed the box meanwhile', async ({ page }) => {
+test('the thing goes before its write is done: the focus goes to the next one, and so it does when the person closed the box meanwhile', async ({ page, browserName }) => {
   const take = (id: string) => page.evaluate(id => (window as any).take(id), id), yes = () => page.evaluate(() => (window as any).yes());
-  await open(page, LIST, { app: SLOW }); await page.locator('#b').click(); await act(page).click(); await page.keyboard.press('Shift+Tab'); expect(await at(page)).toBe('keep'); await take('b'); await drawnAfter(page, 50); await yes(); await drawnAfter(page, 50); await expect(sure(page)).toBeHidden(); expect(await at(page)).toBe('c');
+  await open(page, LIST, { app: SLOW }); await page.locator('#b').click(); await act(page).click(); /* after a click WebKit goes from another place with Tab */ if (browserName === 'webkit') await keep(page).focus(); else await page.keyboard.press('Shift+Tab'); expect(await at(page)).toBe('keep'); await take('b'); await drawnAfter(page, 50); await yes(); await drawnAfter(page, 50); await expect(sure(page)).toBeHidden(); expect(await at(page)).toBe('c');
   for (const first of [take, yes]) {
     await open(page, LIST, { app: SLOW }); await page.locator('#a').click(); await act(page).click(); await page.keyboard.press('Escape'); expect(await at(page)).toBe('a'); await first('a'); await drawnAfter(page, 50); if (first === yes) await take('a'); await drawnAfter(page, 50); expect(await at(page)).toBe('b');
   }

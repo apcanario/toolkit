@@ -82,6 +82,10 @@ test('a group that comes later, one that was hidden, and one that goes leaves no
   await page.evaluate("const all = one('#place').innerHTML; one('#place').replaceChildren(); one('#place').innerHTML = all;"); await page.setViewportSize({ width: 900, height: 600 }); await expect.poll(() => lines(page)).toBe(1); await expect(page.getByRole('group', { name: 'Your answer' })).toBeVisible();
   await run(page, "yes.ariaBusy = 'true'"); await button(page, 'no').click({ force: true }); expect(await heard(page)).toBe('');
 });
+test('the page gets narrow and wide again beside a panel, with no new window, and the group stands in a box as wide as its words', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 600 }); await open(page, `<div style="display: inline-block">${HTML}</div>`, { css: CSS }); await expect.poll(() => lines(page)).toBe(1);
+  await page.evaluate(() => { document.body.style.paddingRight = '1000px'; }); await expect.poll(() => lines(page)).toBe(3); await page.evaluate(() => { document.body.style.paddingRight = ''; }); await expect.poll(() => lines(page)).toBe(1);
+});
 test('axe finds nothing: in one line, under each other, and busy', async ({ page }) => {
   const look = async (is: string) => expect((await new AxeBuilder({ page }).analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html}`), is).toEqual([]);
   await open(page, `<main><h1>Order</h1>${HTML}</main>`, { css: CSS }); await look('one line'); await page.setViewportSize({ width: 260, height: 600 }); await expect.poll(() => lines(page)).toBe(3); await look('under each other'); await run(page, "yes.ariaBusy = 'true'"); await look('busy');

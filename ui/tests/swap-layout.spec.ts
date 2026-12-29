@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { DESK, FORM, LOOKS, MODES, PARTS as OLD } from './looks';
-import { drawnAfter } from './drawn';
+import { drawnAfter, fontsHere } from './drawn';
 import { otherWidth } from './other-width';
 import { standsStill } from './stands-still';
 
@@ -49,7 +49,7 @@ for (const [fifth, looks] of FIFTHS.entries()) test(`each width: no horizontal s
   let turn = fifth * 2;
   for (const look of looks) for (const mode of MODES) { const from = turn++ % SIZES.length; for (const [n, [width, height, first, full]] of [...SIZES.slice(from), ...SIZES.slice(0, from)].entries()) {
     await page.setViewportSize({ width, height });
-    if (!n) { await page.goto(`${FILE}?theme=${look}&mode=${mode}`); await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); } // the real fonts: another face is wider
+    if (!n) { await page.goto(`${FILE}?theme=${look}&mode=${mode}`); await fontsHere(page); } // the real fonts: another face is wider
     else await otherWidth(page);
     const m = await measure(page), at = `${look} ${mode}, ${width} x ${height}`;
     expect(m.page, at).toBe(width);

@@ -76,7 +76,7 @@ const read = ({ look: board, room, more, view }: { look: string; room: number; m
   return [...new Set(found)];
 };
 
-const settle = (page: Page) => page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); });
+const settle = (page: Page) => page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(e => { if (!f.family.includes('stand-in')) throw e; }))); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); });
 
 // a page is opened one time for all widths: opening it takes longer than reading it. The looks begin at one width after the other, so each width is one that a page was opened with too
 for (const look of LOOKS) test(`room for the words in ${look}, each width and mode`, async ({ page }) => {

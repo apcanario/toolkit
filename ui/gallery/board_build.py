@@ -185,6 +185,30 @@ def read_played(front: Path, names: list) -> dict:
     return {n: {"html": html(n), "css": small("\n".join(for_document(f.read_text("utf-8"))[1] for f in [*(own / f"{c}.css" for c in held[n]), sheets[n]])), "js": js(n)} for n in held}
 
 
+def keyed(css: str) -> str:
+    """The rules of the base, sorted so that a browser finds them. Each ends in `:where(...)`, and WebKit has no key for that: it asked all 1,900 of each of the 3,500 elements, which took two thirds of the styles of the board.
+    So a piece of the name of the last element stands outside, and one of the cell inside. The rule has the weight that it had, and the same elements."""
+    marks = "|".join(re.escape(head) for head in ("[data-cell]" + board_base.CELLED, board_base.CELLED))
+
+    def turned(m):
+        cell, rule, depth, start = m[1], css[m.end():m.end() + 4000], 1, 0
+        text = re.sub(r'"[^"]*"', lambda q: "x" * len(q[0]), rule)      # a bracket in a value is none
+        for i, c in enumerate(text):
+            depth += (c in "([") - (c in ")]")
+            if depth == 0:
+                break
+            if depth == 1 and c in " >+~":
+                start = i + 1
+        flat = re.sub(r"\([^()]*(?:\([^()]*(?:\([^()]*(?:\([^()]*\)[^()]*)*\)[^()]*)*\)[^()]*)*\)", lambda q: "x" * len(q[0]), text[start:i])
+        key = re.search(r"\[[^\]]*\]", flat)
+        if not key:
+            return m[0]
+        cell = cell.removesuffix(board_base.CELLED)
+        return f"{cell}[data-cell]:where(:has(> [data-place])) {rule[start + key.start():start + key.end()]}:where("
+
+    return re.sub(rf"({marks}) :where\(", turned, css)
+
+
 def serves(name: str, css: str) -> list:
     """The parts that a file of draw/ has a rule for: its own, and each one that a rule names which can match with the own one away. A rule that names no part is for all, and then there is no name."""
     def selectors(css):
@@ -226,7 +250,7 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     # what base_of() of board_base.py puts together, with a mark before each piece
     css = "".join(f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)])
     css += "/*part:*/" + board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
-    return {p: board_base.stamp(p, bare[p]) for p in parts}, css
+    return {p: board_base.stamp(p, bare[p]) for p in parts}, keyed(css)
 
 
 def drawn_by(front: Path, names: list) -> tuple[dict, str]:

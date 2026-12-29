@@ -323,7 +323,10 @@ define(PART, {
       // Enter in the address is its answer, and sends no form
       if (e.target === named(el, 'address')) { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) link(el); } return; }
       if (e.key === 'Escape' && toolbarOf(el)?.contains(e.target) && can(el) && !e.target.closest('[popover]')) { e.preventDefault(); return area.focus({ preventScroll: true }); }
-      if (!area.contains(e.target) || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (!area.contains(e.target)) return;
+      // Safari says nothing of a Backspace with no letter before it in the whole text: out of the heading or the list all the same
+      if (e.key === 'Backspace' && !e.altKey && can(el) && !isControlled(el)) { const now = look(el), { blocks, from, to } = now; if (same(from, to) && !from.at && !from.n && blocks[0].type !== 'p') { e.preventDefault(); worldOf(el).waits = null; return change(el, { blocks: stepOut(blocks, 0), from, to }); } }
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       const name = e.shiftKey ? { z: 'redo' }[key] : { b: 'bold', i: 'italic', k: 'link', z: 'undo', y: 'redo' }[key];
       // underlined words look like links, and there is no tool for them
       if (name || key === 'u' && !e.shiftKey) e.preventDefault();
