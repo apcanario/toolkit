@@ -764,7 +764,7 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-in-place"] [data-el="save"]:active:not([aria-disabled="true"])) { box-shadow: var(--shadow-pressed); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="form"] [data-mended] > [data-el="to"]) { color: var(--a-quiet); }
-[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="date"], [data-part="at-name"]) > [data-el="box"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="month"]) { --a-soft-more: var(--a-soft); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="at-name"]) > [data-el="box"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="month"]) { --a-soft-more: var(--a-soft); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] > [data-el="input"]) { font-weight: var(--control-weight); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place]) { border-radius: var(--card-radius); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-color: transparent; }
@@ -1439,17 +1439,29 @@
 @media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="bar"]) { background: var(--win); --a-quiet: var(--wmut); --a-mark: var(--orange); }
 }
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]) { border-color: transparent; border-radius: var(--r); background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
-@media (hover: hover) {
+}
+@media (hover: hover) and (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]:hover), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:hover), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]:hover) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
 }
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="date-range"] [data-el="day"][data-is="in"]) { background: color-mix(in srgb, var(--teal) 34%, var(--key)); }
+}
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"][data-now]) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
+}
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="combobox"] [data-el="option"][aria-selected="true"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"][aria-selected="true"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:is([data-is="from"], [data-is="to"], [data-is="both"], [data-is="picked"])) { background: var(--teal); color: var(--on); --a-mark: var(--on); --a-focus: var(--on); }
+}
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="time-field"], [data-part="at-name"]) [data-el="option"][aria-disabled="true"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"][aria-disabled="true"]) { background: none; box-shadow: inset 0 0 0 1.5px var(--body), inset 0 0 0 3px var(--track); }
+}
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="time-field"], [data-part="at-name"]) [data-el="option"]:active:not([aria-disabled="true"])), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:active:not([aria-disabled="true"])) { background: var(--win); color: var(--wtx); }
+}
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"][aria-selected="true"])::before { content: none; }
-[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"][data-now]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:focus-visible), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]:focus-visible) { outline-offset: -5px; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"]) [data-el="option"][data-now]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:focus-visible), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]:focus-visible) { outline-offset: -5px; }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="form"] > [data-el="errors"], :is([data-part="date-range"], [data-part="month"]) [data-el="top"])) { --a-over: var(--win); --a-ground: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-bad: var(--orange); --a-focus: var(--wtx); --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); --a-faint-over: color-mix(in srgb, var(--wtx) 38%, var(--win)); border-color: var(--win); background: var(--win); color: var(--wtx); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="form"] > [data-el="errors"]:focus-visible) { outline-color: var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"])) { --a-ink-label: var(--wmut); --a-mark-edge: var(--wmut); --a-way: color-mix(in srgb, var(--wmut) 45%, var(--win)); --a-step: var(--wtx); --a-field-edge: var(--wmut); }
@@ -1458,6 +1470,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="select"])::after, [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="search"])::before { background: var(--ink); }
 }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="multiselect"] > [data-el="count"], :is([data-part="search"], [data-part="combobox"], [data-part="multiselect"]) > button:active, [data-part="date-range"] > [data-el="opener"]:is(:active, [aria-expanded="true"]))) { color: var(--wtx); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="month"] [data-el="day"]:not([data-is="picked"])) { --a-ink: var(--ink); --a-mark: var(--ink); --a-focus: var(--ink); --a-faint-over: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="month"] [data-el="day"]:not([data-is="picked"], [aria-disabled="true"], :active)) { color: var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="comments"] [data-el="acts"] > [data-part="button"]) { --a-ink: var(--wtx); --a-focus: var(--wtx); --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] > [data-part="table"]) { --a-line: var(--wline); border-bottom: 0; border-radius: var(--r); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] > [data-part="table"]:focus-visible) { outline-color: var(--ink); }
