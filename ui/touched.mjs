@@ -192,7 +192,7 @@ export const pageRuns = (name, now = answer()) => now.site || guideRuns(name, no
 export const guideRuns = (name, now = answer()) => !!now.pages?.includes(name) || runs(name, now);
 
 /** Files of tests that look at some components together and have the name of none. The unit test holds that each names what it looks at, and lists no folder. What is in no list here and has not the name of a component runs each time. */
-export const TOGETHER = ['beside', 'book', 'book-hard', 'cited', 'find', 'front-seeds', 'handbook', 'learn', 'line', 'pads', 'pictures', 'reading', 'shop', 'sphere-arcs', 'steps', 'tasks', 'trail', 'world2', 'worksteps'];
+export const TOGETHER = ['beside', 'book', 'book-hard', 'cited', 'find', 'front-seeds', 'handbook', 'learn', 'line', 'own-markup', 'pads', 'pictures', 'reading', 'shop', 'sphere-arcs', 'steps', 'tasks', 'trail', 'world2', 'worksteps'];
 /** All that a file of tests and its helpers name: the words of their code, the components on the pages of plans that they open, and those of the board with few tiles, when they open that one. */
 export function namesIn(file, root = ROOT) {
   const seen = new Set(), wait = [file], out = new Set();

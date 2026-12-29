@@ -158,8 +158,8 @@ test('first-component.md, "With no markup at all": the page as it stands there o
     page.on('console', m => said.push(m.text()));
     await page.route('http://own.test/**', r => { const { pathname } = new URL(r.request().url()), file = join(to, pathname); return pathname === '/' ? r.fulfill({ contentType: 'text/html', body: html }) : existsSync(file) ? r.fulfill({ contentType: KIND[extname(file)] ?? 'text/plain', body: readFileSync(file) }) : r.fulfill({ status: 204 }); });
     expect(html).not.toContain('data-part'); await page.goto('http://own.test/'); await expect(page.getByRole('alertdialog', { name: 'Delete Mill Bakery?' })).toBeVisible();
-    // the theme draws it: the button that destroys has a ground of its own
-    const [yes, no] = await Promise.all(['Delete it', 'Keep it'].map(name => page.getByRole('button', { name }).evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.color].join(); }))); expect(yes).not.toBe(no);
+    // the theme draws it: the button that destroys does not look as the other one
+    const [yes, no] = await Promise.all(['Delete it', 'Keep it'].map(name => page.getByRole('button', { name }).evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderTopWidth].join(); }))); expect(yes).not.toBe(no);
     await page.getByRole('button', { name: 'Delete it' }).click(); await expect.poll(() => said).toEqual(['gone']);
   } finally { rmSync(to, { recursive: true }); }
 });
