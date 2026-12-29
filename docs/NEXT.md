@@ -7,6 +7,7 @@
 - **For AR-24.3 (React):** `DialogWords`, `ComboboxWords` and `BreadcrumbsWords` are the types to build on. `make()` gives an element and not JSX, and reads its words one time.
 - Backlog, a find: a `combobox` whose answers a server finds (`data-asks`) still needs its markup by hand, and so does each answer that comes later. A function that puts answers into the list would do for both.
 - Backlog, a find: `apart` in the test of the pictures: Chromium draws a round corner now and then by 1 of 255 another way, also for the same page opened two times (esc, grv, fantasy, wado). A test that asks for the same bytes would be red by chance there.
+- **After a change of a script in `ui/lib/`** some pages in `docs/plans/` hold a copy of it. All that are old: `for f in docs/plans/*/build*.py; do python3 $f --check; done`. `docs/plans/ds-2/build.py` stops there with an error on main too, for a file that it reads is gone.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: Firefox, a real Safari, a screen reader. WebKit runs the new tests in the night.
 

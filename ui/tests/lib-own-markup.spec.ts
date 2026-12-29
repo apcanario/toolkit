@@ -127,7 +127,7 @@ test('axe finds nothing in the three, with the dialog open and shut', async ({ p
 
 // as an app gets it: take.py reads a commit, so a change in ui/ is here after `git commit`
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-/** Where two pictures differ: the largest step, of 255, and how many pixels. Chromium smooths a round corner now and then by one step: the same page by hand, opened two times, has that too, in up to 18 pixels. A colour or an edge that is another one is more than that. */
+/** Where two pictures differ: the largest step, of 255, and how many pixels. Chromium smooths a round corner now and then by one step: the same page by hand, opened two times, has that too, in up to 23 pixels. A colour or an edge that is another one is more than that. */
 const apart = (page: Page, ...two: Buffer[]) => page.evaluate(async two => {
   const [a, b] = await Promise.all(two.map(async one => { const i = new Image(); i.src = `data:image/png;base64,${one}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
   let step = 0; const pixels = new Set<number>(); a.forEach((v, i) => { if (v !== b[i]) { step = Math.max(step, Math.abs(v - b[i])); pixels.add(i >> 2); } });
