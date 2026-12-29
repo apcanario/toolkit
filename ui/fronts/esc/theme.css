@@ -38,7 +38,7 @@
 [data-part="edit-in-place"] [data-el="save"]:active:not([aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
 [data-part="form"] [data-mended] > [data-el="to"] { color: var(--a-quiet); }
 /* a hand over a day, on the glass and in the dark, leaves its number 4.5 to 1 */
-:is([data-part="date-range"], [data-part="date"], [data-part="at-name"]) > [data-el="box"], [data-part="month"] { --a-soft-more: var(--a-soft); }
+:is([data-part="date-range"], [data-part="at-name"]) > [data-el="box"], [data-part="month"] { --a-soft-more: var(--a-soft); }
 /* a time that is not given yet is four thin strokes, so these letters are heavier */
 [data-part="time-field"] > [data-el="input"] { font-weight: var(--control-weight); }
 /* the tile of the board has the corner of its cards */
