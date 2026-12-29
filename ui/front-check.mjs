@@ -270,7 +270,7 @@ const FACES = /@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*/g; // these do nothin
 const SITE = 'http://front.test';
 
 /** The layouts of the parts that a part is made of. */
-const MADE_OF = { 'floating-button': ['hang.css'], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
+const MADE_OF = { 'floating-button': [], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 function pageOf(front, part) {

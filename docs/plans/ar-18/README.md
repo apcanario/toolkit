@@ -1692,3 +1692,51 @@ cd ui && npx playwright test front-check -g "machine mark|old note"
 node docs/plans/ar-18/faults-36.mjs                             # 44 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
+
+# AR-18.37: floating button, and two lists
+
+To press: `main-lists.html`, one file (`build-37.py`). The orders of a bakery, and the columns of its invoice list, with a switch for the four themes that the base draws. The address picks: `main-lists.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&only=columns&open=1&down=300&lists=moved` (what each does: the head of `build-37.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the button, small and with its menu, the lists at rest, after a move, with a search that finds nothing, and from right to left, light and dark. `pictures-37.mjs` stops when the menu is not open or goes out of the window, when the button is not in its corner, and when a letter is under 14 px | `phone-37.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-37.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-37.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Listbox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | Many picks with no key held: Space ticks, Shift goes on, Ctrl+A takes all |
+| [Its example with two lists](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) | Enter adds, Delete takes out, Alt with an arrow puts in order, and the focus stays in the list, on the next one that is there |
+
+The page of Material about its button gives no words without its script, so its line in `docs/plans/ar-17/README.md` was taken: the name says what it does, Tab reaches it early, it hides no focus, and on the web it is a button and a menu.
+
+## Decided
+
+- **The button is flat, with a gap in the colour of the page round it.** Lost: the shade that says "I float".
+- **It stands first in the markup.** Lost: last, where it would have room of its own at the end of the page, for then one comes to it after two hundred rows.
+- **The words go on the way down, and the sign stays.** Lost: a button that hides, for then nobody finds it, and the focus in it is lost.
+- **What has the focus is not under it:** the page gets `scroll-padding`, so the browser does it, with no script.
+- **With the menu open the plus is a cross,** and the focus goes to the first item, as in each menu here. Material keeps it on the button.
+- **Two lists of ticks, and not two native selects:** on a phone a native one shows no list.
+- **Plus and minus on the two buttons,** and arrows for the order alone. Lost: arrows to the sides, for on a phone the lists stand under each other, and arrows up and down would mean two things.
+- **What went over just now has the point of the theme.** It is the one loud thing in the lists.
+- **A tick stays while the search hides it,** and goes over with the others: one looks for "tax", ticks it, looks for "date", ticks it, and adds both.
+- **What goes back stands where it was,** and not at the end.
+- **While the right list has letters in its search, its order cannot be changed.** One does not see what it would go past.
+
+## Left out, with its reason
+
+- A button for all, and a drag between the lists: in the backlog (`docs/NEXT.md`).
+- A double click that moves one: on a phone two quick taps would do it by mistake.
+- Three sizes of the button: the size of the page (large, dense) gives two.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-floating-button lib-two-lists
+cd ui && npx playwright test front-check -g "floating|two lists|ticked item|went over|list is empty|item that is too low"
+node docs/plans/ar-18/faults-37.mjs                             # 47 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
