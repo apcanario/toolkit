@@ -10,7 +10,7 @@
 :where([data-part="plan"] [data-el="scale"] > *)::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; }
 :where([data-part="plan"] [data-el="today"]) { inset-block: auto 0; }
 /* near the end its word stands on the other side of its line */
-:where([data-part="plan"] [data-el="today"][data-late]) { inset-inline: auto calc((1 - var(--at)) * 100%); } :where([data-part="plan"] [data-el="today"][data-late])::before { inset-inline: auto 0; }
+:where([data-part="plan"] [data-el="today"][data-late]) { inset-inline: auto calc((1 - var(--at)) * 100%); } :where([data-part="plan"] [data-el="today"][data-late])::before { inset-inline: auto -2px; }
 :where([data-part="plan"] [data-el="bar"]) { position: relative; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); width: 100%; margin: 0; padding: 0; text-align: start; }
 :where([data-part="plan"] [data-el="label"]) { min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="plan"] [data-el="word"]:empty) { display: none; }

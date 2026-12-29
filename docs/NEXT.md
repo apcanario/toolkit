@@ -10,6 +10,11 @@
 - Backlog, a find: `docs/plans/ar-18/pictures-46.mjs` is one more copy of the 40 lines.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+**A reset, and the tests of time (2026-12-29, step TK-41):** `afterReset()` in `ui/lib/core.js`, and `ui/tests/steady.ts`. No version.
+- **A part that keeps something of its own** lets go of it with `afterReset(e, run)` in its listener of `reset`, and not with a `setTimeout`; its case goes into `ui/tests/lib-reset.spec.ts`.
+- **A new test of time** takes `steady(page, limit, open, acts, brake)`, and not one number.
+- Not changed: four tests in Python with a limit of 10 to 30 s for a thing of a few seconds at the most (`guard`, `narrative`, `template`). They ask if something hangs.
+
 **The checks do not grow with each component (2026-12-29, step TK-40):** `ui/touched.mjs` says what a pull request must look at, `ui/times.mjs` where the time goes. No version.
 - **Waits for Pedro:** two more machines for `board`, and the limit of 20 minutes again. The exact lines are in the pull request.
 - **How to keep tests cheap:** `ui/lib/README.md`, "Keep your tests cheap".
@@ -41,6 +46,7 @@
 - Backlog, a find: `docs/plans/ar-18/pictures-*.mjs` are the same 40 lines in each step, copied. One file with a list for each step would do.
 - Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-6.jpg`, `phone-6.jpg`, `desktop-6.jpg`, `open-6.jpg` and `tables-6.jpg`, and the merge.
 - Next: AR-21.7, the seven that say how it goes.

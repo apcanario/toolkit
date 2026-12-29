@@ -56,7 +56,7 @@ export const FAULTS = [
   { name: "a field that is right keeps its error", file: "form.js", from: "send(part, { valid: true })) error.hidden = true;", to: "send(part, { valid: true })) ;", test: "takes away the error" },
   { name: "a field outside the form is not heard", file: "form.js", from: "target.form ?? target.closest?.(FORM)", to: "target.closest?.(FORM)", test: "a field outside the form" },
   { name: "a line leads to the first of a set, and not to the wrong one", file: "form.js", from: "many.find(one => one.validity && !isRight(one)) ?? many[0]", to: "many[0]", test: "a field outside the form" },
-  { name: "a reset that the app refuses takes the list away", file: "form.js", from: "!e.defaultPrevented && !isControlled(target)", to: "!isControlled(target)", test: "a field outside the form" },
+  { name: "a reset that the app refuses takes the list away", file: "core.js", from: "owed.delete(one) && !one.e.defaultPrevented", to: "owed.delete(one)", test: "a field outside the form" },
   { name: "the app draws the list too late for the focus", file: "form.js", from: "if (isControlled(form)) setTimeout(focus); else focus();", to: "focus();", test: "data-controlled: the library stops" },
 ];
 
