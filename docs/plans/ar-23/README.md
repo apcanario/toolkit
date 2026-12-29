@@ -82,3 +82,28 @@ A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans
 - **Written on two elements, by no name.** `large-picture` and `compare` write four names (`--picture-x`) on an img, which has nothing in it. On a page each word hears of them, for each step of a finger.
 - **A sheet of its own for the graphics chip,** and the size in it: a pull paints nothing anew. While a hand comes nearer the sheet is made larger as it is, and it is painted sharp when the hand rests.
 - **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements. The hand of the mouse that closes went down to each word too: 83 to 100 ms at the begin and at the end of a pull, until it stopped at the work.
+
+# Page strip and signature
+
+Step AR-23.5, 2026-12-29. Two new components of the base, drawn in rcl, esc, portfolio and grv. To press: `pages-sign.html`, one file, with the same words in its address, and `pages=200` and `long=1` (each word 40 % longer). The pictures: `phone-5.jpg`, `desktop-5.jpg`, `themes-5.jpg`, made by `pictures-5.mjs`. The time with 200 pages: `frames-5.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Page strip** | Small pages in a grid, to tick, move, turn, delete. It is made for 200 pages, and what is ticked goes together | ticked, in the hand, between two, turned, deleted, no page left |
+| **Signature** | They draw it or type it, and clear it. The app gets it as a picture; the part keeps and sends nothing itself | empty, drawn, typed, a stroke on its way, off |
+
+## What was decided
+
+- **Nothing moves until it is put down.** A line between two pages says where they go. Lost: pages that step aside, as the rows of `move-by-hand` do. In a grid each step moves whole rows, and three pages that go together leave three holes.
+- **A finger takes a page by its grip, the mouse takes it anywhere.** The rest of a page is for the scroll and for the tick. Lost: a long press, which nobody sees.
+- **What goes together comes together,** also when others stood between them: the drag, the arrows and the place that one types do the same.
+- **A place to type.** From page 180 to 3 is one number, and not 177 presses.
+- **The way back is in the part.** A delete is one press, so its way back must be one too. A deleted page is `hidden` and stays in the markup until the app takes it out.
+- **One line says what is ticked and what was done,** to the eye and to the ear. Lost: words for a screen reader alone.
+- **A page stands in a square,** so it has the same room when it is turned.
+- **Two ways to sign, kept apart.** Lost: a field under the paper, where the first letter takes a drawing away.
+- **The strokes are one path in an svg,** on a paper of 600 by 300 units. It has the ink of the theme by day and by night, and is the same on a phone and on a large screen. Lost: a canvas, which has to be drawn again for each change of look and of width.
+- **The picture is black on nothing,** also when the page is dark, for it goes on paper.
+- **The letters of a typed name are those of the device,** `--a-hand`. A face of the library would be one look for all themes. A theme or an app sets `--signature-face`.

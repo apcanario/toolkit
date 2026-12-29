@@ -219,7 +219,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]) { padding: 0; border: 0; border-radius: var(--round); background: none; box-shadow: none; color: inherit; --tick: calc((22 - 4 * var(--a-dense)) * var(--a-unit)); --tick-in: calc((14 - 2 * var(--a-dense)) * var(--a-unit)); --tick-at: calc((6 - 2 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"])::before { content: ""; position: absolute; top: var(--tick-at); inset-inline-start: var(--tick-at); box-sizing: border-box; width: var(--tick); height: var(--tick); border: var(--a-mark-line) solid var(--a-mark-edge); border-radius: min(var(--a-corner), 5px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked) { box-shadow: inset 0 0 0 3px var(--a-ink); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { border-color: var(--a-chosen); background: var(--a-chosen); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { background: var(--a-chosen); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::after { content: ""; position: absolute; top: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); inset-inline-start: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); width: var(--tick-in); height: var(--tick-in); background: var(--a-on-chosen); clip-path: var(--a-sign-tick); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tile"]:hover > [data-el="foot"]) { background: var(--a-soft); }
@@ -269,7 +269,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"][data-held] > [data-el="paper"]) { box-shadow: inset 0 0 0 2px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="foot"]) { gap: calc(12 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="hint"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-hint); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-label)/1.35 var(--a-font-label); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-small)/1.35 var(--a-font-label); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="foot"] > [data-el="clear"]) { align-self: end; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="input"]) { height: var(--a-hit); margin: 0; padding: 0 var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: none; color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: normal; text-transform: none; -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
@@ -636,7 +636,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]) { padding: 0; border: 0; border-radius: var(--round); background: none; box-shadow: none; color: inherit; --tick: calc((22 - 4 * var(--a-dense)) * var(--a-unit)); --tick-in: calc((14 - 2 * var(--a-dense)) * var(--a-unit)); --tick-at: calc((6 - 2 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"])::before { content: ""; position: absolute; top: var(--tick-at); inset-inline-start: var(--tick-at); box-sizing: border-box; width: var(--tick); height: var(--tick); border: var(--a-mark-line) solid var(--a-mark-edge); border-radius: min(var(--a-corner), 5px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked) { box-shadow: inset 0 0 0 3px var(--a-ink); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { border-color: var(--a-chosen); background: var(--a-chosen); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { background: var(--a-chosen); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::after { content: ""; position: absolute; top: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); inset-inline-start: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); width: var(--tick-in); height: var(--tick-in); background: var(--a-on-chosen); clip-path: var(--a-sign-tick); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tile"]:hover > [data-el="foot"]) { background: var(--a-soft); }
@@ -686,7 +686,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"][data-held] > [data-el="paper"]) { box-shadow: inset 0 0 0 2px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="foot"]) { gap: calc(12 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="hint"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-hint); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-label)/1.35 var(--a-font-label); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-small)/1.35 var(--a-font-label); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="foot"] > [data-el="clear"]) { align-self: end; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="input"]) { height: var(--a-hit); margin: 0; padding: 0 var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: none; color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: normal; text-transform: none; -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
@@ -944,7 +944,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]) { padding: 0; border: 0; border-radius: var(--round); background: none; box-shadow: none; color: inherit; --tick: calc((22 - 4 * var(--a-dense)) * var(--a-unit)); --tick-in: calc((14 - 2 * var(--a-dense)) * var(--a-unit)); --tick-at: calc((6 - 2 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"])::before { content: ""; position: absolute; top: var(--tick-at); inset-inline-start: var(--tick-at); box-sizing: border-box; width: var(--tick); height: var(--tick); border: var(--a-mark-line) solid var(--a-mark-edge); border-radius: min(var(--a-corner), 5px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked) { box-shadow: inset 0 0 0 3px var(--a-ink); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { border-color: var(--a-chosen); background: var(--a-chosen); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { background: var(--a-chosen); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::after { content: ""; position: absolute; top: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); inset-inline-start: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); width: var(--tick-in); height: var(--tick-in); background: var(--a-on-chosen); clip-path: var(--a-sign-tick); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tile"]:hover > [data-el="foot"]) { background: var(--a-soft); }
@@ -994,7 +994,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"][data-held] > [data-el="paper"]) { box-shadow: inset 0 0 0 2px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="foot"]) { gap: calc(12 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="hint"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-hint); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-label)/1.35 var(--a-font-label); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-small)/1.35 var(--a-font-label); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="foot"] > [data-el="clear"]) { align-self: end; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="input"]) { height: var(--a-hit); margin: 0; padding: 0 var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: none; color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: normal; text-transform: none; -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
@@ -1261,7 +1261,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]) { padding: 0; border: 0; border-radius: var(--round); background: none; box-shadow: none; color: inherit; --tick: calc((22 - 4 * var(--a-dense)) * var(--a-unit)); --tick-in: calc((14 - 2 * var(--a-dense)) * var(--a-unit)); --tick-at: calc((6 - 2 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"])::before { content: ""; position: absolute; top: var(--tick-at); inset-inline-start: var(--tick-at); box-sizing: border-box; width: var(--tick); height: var(--tick); border: var(--a-mark-line) solid var(--a-mark-edge); border-radius: min(var(--a-corner), 5px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked) { box-shadow: inset 0 0 0 3px var(--a-ink); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { border-color: var(--a-chosen); background: var(--a-chosen); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::before { background: var(--a-chosen); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked)::after { content: ""; position: absolute; top: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); inset-inline-start: calc(var(--tick-at) + (var(--tick) - var(--tick-in)) / 2); width: var(--tick-in); height: var(--tick-in); background: var(--a-on-chosen); clip-path: var(--a-sign-tick); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tile"]:hover > [data-el="foot"]) { background: var(--a-soft); }
@@ -1311,7 +1311,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"][data-held] > [data-el="paper"]) { box-shadow: inset 0 0 0 2px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="foot"]) { gap: calc(12 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="hint"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-hint); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-label)/1.35 var(--a-font-label); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="name"]) { gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); font: var(--a-weight-label) var(--a-size-small)/1.35 var(--a-font-label); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="foot"] > [data-el="clear"]) { align-self: end; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="input"]) { height: var(--a-hit); margin: 0; padding: 0 var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: none; color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: normal; text-transform: none; -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {

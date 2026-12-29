@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.5: page strip and signature (no version)
+AR-23.5 · 2026-12-29 · 15:19 to @READY@ UTC · @LONG@
+- **`page-strip`:** the pages of a document, small, in a grid. A person ticks some and moves, turns or deletes them together. The mouse drags a page anywhere on it, a finger by its grip, so a finger on a page scrolls. Buttons, a place to type and keys do all of it too, each step is said, and "Undo" takes each one back.
+- **`signature`:** a name by hand, drawn or typed. `picture(part)` gives the app a PNG, black on nothing and cut to its ink. The component stores nothing and sends nothing. The two ways are kept apart, so to change the way loses neither.
+- **200 pages, measured** at CPU 6x: `docs/plans/ar-23/frames-5.mjs`. @FRAMES@
+- `rcl`, `esc`, `portfolio` and `grv` draw both, with no rule in a theme; the other looks say "not drawn yet".
+- `wordsFor()` of `ui/lib/plural.js` takes a key, for an element with more than one group of words.
+- @TESTS@ tests in `lib-page-strip.spec.ts` and `lib-signature.spec.ts`. None opens the board. @FAULTS@ planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found.
+- The tests of the board ask for the button "<name> in all looks" by its whole name: "Page strip" has "Strip" in it.
+
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
 AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
 - **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
