@@ -51,7 +51,7 @@ export const FAULTS = [
   { name: "show() knows no name", in: CHART, file: "chart.js", from: "r.el === row || r.name === row", to: "r.el === row", test: "the app hears it" },
   { name: "show() knows no tr", in: CHART, file: "chart.js", from: "r.el === row || r.name === row", to: "r.name === row", test: "the app hears it" },
   { name: "controlled draws nothing", in: CHART, file: "chart.js", from: "if (isControlled(el)) draw(el);", to: "", test: "the app hears it" },
-  { name: "nothing is turned round", in: CHART, file: "chart.js", from: "rtl = isRtl(plot), text = (name, words, more)", to: "rtl = false, text = (name, words, more)", test: "from right to left it is" },
+  { name: "nothing is turned round", in: CHART, file: "chart.js", from: "{ rtl } = v, text = (name, words, more)", to: "rtl = false, text = (name, words, more)", test: "from right to left it is" },
   { name: "the words under it are not turned round", in: CHART, file: "chart.js", from: "rtl ? wide - left - widths[i] : left", to: "left", test: "from right to left" },
   { name: "all words of the axis stand", in: CHART, file: "chart.js", from: "if (i % every) return day.remove();", to: "", test: "the words of the axes" },
   { name: "the short name is not read", in: CHART, file: "scale.js", from: "head.getAttribute('abbr') || ", to: "", test: "the words of the axes" },
@@ -96,6 +96,15 @@ export const FAULTS = [
   { name: "it measures when nobody is near", in: CHART, file: "chart.js", from: "if (!v.near && !empty &&", to: "if (false && !empty &&", test: "far out of view" },
   { name: "what waited is never drawn", in: CHART, file: "chart.js", from: "if (v.near && v.late && !isControlled(el)) draw(el);", to: "", test: "far out of view" },
   { name: "new numbers wait too", in: CHART, file: "chart.js", from: " && told === v.told) {", to: ") {", test: "far out of view" },
+  { name: "each word of the scale is measured by itself", in: CHART, file: "chart.js", from: "const [w, h] = tickSizes[i], at", to: "const [w, h] = size(ticks[i]), at", test: "other letters" },
+  { name: "the same, for lying bars", in: CHART, file: "chart.js", from: "[w] = tickSizes[i], left", to: "[w] = size(ticks[i]), left", test: "other letters" },
+  { name: "the scale is made for the wrong height", in: CHART, file: "chart.js", from: "if (stepsOf(foot - top) !== axis.many)", to: "if (false)", test: "the first guess" },
+  { name: "each mark goes into the page by itself", in: CHART, file: "chart.js", from: "layer = lay(el, ...days,", to: "layer = lay(el, svg, ...days,", test: "other letters" },
+  { name: "the key is made again for other letters", in: CHART, file: "chart.js", from: "v.key !== key || v.keyed !== keyed", to: "true", test: "other letters" },
+  { name: "the key stays when the names are others", in: CHART, file: "chart.js", from: "v.key !== key || v.keyed !== keyed", to: "v.key !== key", test: "the key is made again when" },
+  { name: "a wide picture is cut on paper", in: CHART, file: "chart.css", from: "{ contain: none; }", to: "{ }", test: "on paper the plot" },
+  { name: "a closed table is laid out", in: CHART, file: "chart.js", from: "box.closest('details:not([open])') || ", to: "", test: "a table that is closed" },
+  { name: "a table that opens is not asked", in: CHART, file: "chart.js", from: "'numbers' && partOf(e, PART); if (el) reach(el);", to: "'numbers' && partOf(e, PART);", test: "a table that is closed" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

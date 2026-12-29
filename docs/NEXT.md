@@ -1,5 +1,13 @@
 # Next
 
+**The chart in view (2026-12-29, step TK-49):** a change of look from one to another of the four that draw a `chart` was over 200 ms at CPU 6x in each run, and is about 70 ms less. Five runs in a row of the last code are green, three of them in the second measure of the judge. On a normal runner of GitHub the four looks have 118 to 132 ms. There is little room on the noisy machine of the session: a series before had one red of five, with grv at 204. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.
+- **For a component that measures its words:** put all of them into the page, then read all sizes, and write nothing in between. Draw a picture outside the page and put it in whole. Ask nothing of a box in a closed `<details>`: the browser lays it out for the answer. `docs/plans/tk-49/rounds.mjs <look> <cell>` names each line that makes the browser work again.
+- Backlog, a find: with a tile of the grid in view, a look that comes after one that does not draw the tile can draw it one frame later, and the test does not see that time. The test of the chart puts the four looks that draw it after each other. The next component with a script that draws needs the same.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real phone.
+
 **The checks hold their times (2026-12-29, step TK-53):** work that was done two times is done one time, and the front check of the looks and the planted faults go to two jobs that had room. No version.
 - **Waits for Pedro:** the merge. Then look at three runs of main in a row: `ui` at most 15 minutes, `front` 12, each part of `board` 15.
 - **When a job is long, look at its machine first:** the machines of GitHub differ by 1.5 times. `ui` says how fast its own is ("1.05x slower" in the lines of the swap). One run says little: `node ui/times.mjs --write` takes three runs or more.
@@ -206,7 +214,7 @@
 - Backlog: a small map of the piece that one sees in `compare`, as `large-picture` has it.
 - Backlog: a door whose words the search of the browser finds while it is closed (`hidden="until-found"`).
 - Backlog, a find: in `ui/guide-check.test.mjs` two planted faults name a place in the list `related` of `tabs`, so a new name in that list makes them red. The way to `doors` stands in `not_when` of `tabs` for that.
-- Backlog, a find: with `chart` in view a change of look to portfolio took 301 ms and to rcl 286 at CPU 6x (one run here, the limit is 200). `ui/tests/swap.spec.ts` asks it of instruments only. With `doors` it is 164 at the most, with `compare` 146, with `tree` 155.
+- A find, done in TK-49: with `chart` in view a change of look to portfolio took 301 ms and to rcl 286 at CPU 6x (one run here, the limit is 200). With `doors` it is 164 at the most, with `compare` 146, with `tree` 155.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -629,6 +637,7 @@
 - **What that says:** on GitHub this test was red 2 times of 570 with `modal()` and 0 times of 1107 without: all 112 jobs with a result of it in these lines, from 25 December, 22:08, to 28 December, 05:48 UTC. If the two sheets are alike, both fall on that side one time in nine, so the hint stays a hint. At that rate 314 runs with no hang come one time in three, so they do not clear `modal()` either.
 - **Run 52211519713 (`rcl`) was not the opening of the sheet:** the press on "Open sheet" never reached it. After the press on the toast the page still answered: Playwright asked it two times if the button stands still, with frames, and what lies under the mouse. Then the page stopped answering, or got no more frames; the log cannot say which. `modal()` has no loop, no timer and asks for no frame.
 - **Run 52208672361 (`eightbit`) is not known:** there the sheet was open and at rest, and then two frames did not come or the page stopped answering.
+- **Red again on 29 December, two times.** Job 162780464104 (step TK-49, `minimal`): in the press on "Open sheet", no script and no frame, a second page of the browser had one; as in run 52211519713. The chart, which that step changed, does not draw in `minimal`. Job 162752299756 (step TK-53, `eightbit`): the script answered and no frame came. 48 runs of the test alone with six at a time did not hang.
 - **A person can close the sheet when the script gets no frame at all:** Escape, the button and a tap beside it, in rcl, eightbit and esc (Chromium v1243, by hand). A browser that draws nothing shows it to nobody, and no code of the page can help there.
 - **When it is red again,** look in the log for "what stands still?" (`ui/tests/stands-still.ts`). No script and no frame: a script spins, look for it in the page. The script and no frame: the browser, and if a second page has none either, all of it. It is there for a check that asks again (`expect.poll`) and is red after 5 s too. The probe that did the runs is in commit 4349c0ae (the presses alone: 94c01af3): `ui/tests/swap-probe.spec.ts`, `ui/tests/fixtures/probe-old-sheet.js` and one line of `ui/playwright.config.ts`.
 - Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question. **Done in TK-35, 2026-12-29:** the window was read before it stood still.
