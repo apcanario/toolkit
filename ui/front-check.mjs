@@ -1555,7 +1555,7 @@ export function sift(faults, known, looks, parts) {
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
 /** The looks that the job `front` leaves to another machine, `units (design)` (design/test_looks.py, `--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run. */
 export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, '..', 'design/test_looks.py'), front: { esc: 1 } }; // front: the job `front` has room for this one piece of pieces(), counted from 0, and `--apart` leaves it to that job
-/** All that `front` leaves out, in one run: each of these looks is opened one time and compared with each other one, also with esc. As a test for each look, every look opened all those after it again, only to be compared. Then the pieces of esc. */
+/** All that `front` leaves out, in one run: each of these looks is opened one time and compared with each other one, also with esc, which is opened again for its pieces. As a test for each look, every look opened all those after it again, only to be compared. Then the pieces of esc. */
 export async function checkApart(more = {}) {
   const [cutUp, whole] = [true, false].map(is => APART.looks().filter(f => basename(f) in APART.front === is)), runs = [await reached(whole, { ...more, beside: cutUp })];
   for (const look of cutUp) runs.push(await reached([look], { ...more, piece: pieces(look).filter((_, n) => n !== APART.front[basename(look)]).flat(), beside: [] })); // it was beside the others in the run before

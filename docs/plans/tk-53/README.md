@@ -31,11 +31,11 @@ The first run of main with TK-43 is that of `a0520151`. The third one came while
 
 | Change | Cause of the time | What sees it now |
 |---|---|---|
-| The check of 12 looks and of two pieces of `esc` is one run, `node ui/front-check.mjs --apart`. It was 14 tests | each of the 14 opened all looks after it again, only to be compared: up to 78 visits to a look, for 13 looks | the same run: each look one time, and all 78 pairs. Two looks with the same drawing, planted: found, in both parts that were asked |
+| The check of 12 looks and of two pieces of `esc` is one run, `node ui/front-check.mjs --apart`. It was 14 tests | each of the 14 opened all looks after it again, only to be compared: up to 78 visits to a look, for 13 looks | the same run: each look one time, `esc` one time more for its pieces, and all 78 pairs. Two looks with the same drawing, planted: found, in both parts that were asked |
 | That run goes from `board` to the job `units (design)` (`design/test_looks.py`) | it was about 15 of the 110 minutes of tests in `board`, and that job ended after 5 | the same check |
 | All planted faults that ran in `board` go to the job `design` (`verify/tests/front-check.spec.ts`), and with them each second one of the parts of a desktop app from `ui` (`plantDesk` in `ui/tests/front-check/desk.ts`) | 414 of the 478 planted faults of `ui` are of these parts, each new component brings some, and that job ended after 3 minutes | the same faults, each one time. `touched.test.mjs` asks that both halves are called |
 | One documentation site for all workers of a run (`ui/tests/docs-site.ts`) | each worker built its own, about 10 s of a processor; in the backlog since TK-51 | the same tests, on the same site |
-| The parts of `board` are cut by the times of four runs of main, for each file the one in the middle (`ui/times.mjs --write <run> <run> ...`) | one run is one machine for each part, and the machines differ by 1.5 times | |
+| The parts of `board` are cut by the times of three runs of main (52582658227, 52587549658, 52595103996) and one of the pull request of AR-22.1 (52588323503), for each file the one in the middle (`ui/times.mjs --write <run> <run> ...`) | one run is one machine for each part, and the machines differ by 1.5 times | |
 
 **Nothing sees less.** The list of all tests of main and of this branch is the same, but for the 14 that are one run now. With the rule "hit size" made blind in `front-check.mjs`, all 37 faults that plant a target that is too small are red, in both halves.
 
@@ -56,4 +56,4 @@ They stand in the pull request (#210), with the speed of the machine beside each
 
 ## Six machines for `board`
 
-Not done: it is a change of `.github/workflows/ci.yml` and needs a yes of Pedro. Each part would have a third less of tests and the same minute of set-up: about 9 minutes in the place of 13. It costs the set-up of two machines more in each run, about 2 minutes. The whole run would hardly be shorter: `units (template)`, `units (ui drift release)` and `ui` take 12 to 15.
+Not done: it is a change of `.github/workflows/ci.yml` and needs a yes of Pedro. Each part would have a third less of tests and the same minute of set-up: about 9 minutes in the place of 13. It costs the set-up of two machines more in each run, about 2 minutes. The whole run would hardly be shorter: `units (ui drift release)` took 11 to 25 minutes in the runs of this day, and is often the longest job of all. It has no budget, and no row looked at it.

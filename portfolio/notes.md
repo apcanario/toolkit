@@ -1142,6 +1142,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TK-53: the checks hold their times
 - **Changed:** nothing that a person sees. The check of 13 looks is one run in the place of 14 tests, and the planted faults run on machines that had room.
 - **Decision:** to take away work that was done two times, and no test. Lost: three tests at a time, which overfilled the machine; fewer tiles for two long tests, for nothing else would see what they see; and more machines, which cost more in each run.
-- **Numbers:** each look was opened up to 13 times to be compared, and is opened one time. 4,627 tests before, and the same ones after but for the 14 that are one run (`docs/plans/tk-53/README.md`).
+- **Numbers:** each look was opened up to 13 times to be compared, and is opened one time (`esc` two times). 4,627 tests before, and the same ones after but for the 14 that are one run (`docs/plans/tk-53/README.md`).
 - **Went wrong:** the first idea was wrong and looked right: here three tests at a time gained 30 %, and on GitHub almost nothing. A slow part was then taken for a slow machine and its times were corrected by hand; the next run had the same part 6 minutes over the others and two red tests. Only the same tests in two runs beside each other showed it.
 - **Picture:** none.

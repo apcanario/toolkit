@@ -11,8 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class Looks(unittest.TestCase):
     def test_no_look_has_a_fault_that_is_not_known(self):
-        run = subprocess.run(["node", "ui/front-check.mjs", "--apart", "--known", "ui/front-known.json"], cwd=ROOT, capture_output=True, text=True, timeout=1500)
-        print(run.stderr + run.stdout)
+        run = subprocess.run(["node", "ui/front-check.mjs", "--apart", "--known", "ui/front-known.json"], cwd=ROOT, timeout=1500)  # it writes into the log itself, so a run that hangs is seen there
         self.assertEqual(run.returncode, 0, "the lines above say which part of which look, and why")
 
 
