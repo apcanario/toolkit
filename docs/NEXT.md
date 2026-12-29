@@ -1,8 +1,20 @@
 # Next
 
+**A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-46.jpg` and `desktop-46.jpg`, and the merge.
+- For esc, portfolio and grv: the base could draw it there today. Three lines take it out of the waiting lists (`ui/lib/README.md`, "One that waits in a look"), and then the pictures of the three.
+- Backlog: lines from one piece of work to the next, and a warning when one begins before the one it needs is done.
+- Backlog: days that a person makes wider (day, week, month), for a long plan on a phone.
+- Backlog: hours, for a plan of one day. And days that are not worked, as a weekend.
+- Backlog: more than one bar in a row, for a plan with a row for each person.
+- Backlog, a find: on the board a change of look with `pick-rows` or `act-on-many` in view, or just out of it, takes 2.4 to 4.3 s at CPU 6x in rcl, esc and portfolio, on `main` at 393470aa too. `tidy()` in `ui/lib/toolbar.js` makes the browser lay out the page 24 times in one look. The limit is 200 ms, and no test has that tile in view. `plan` stands under it on the board, and alone takes 79 to 164 ms.
+- Backlog, a find: `docs/plans/ar-18/pictures-46.mjs` is one more copy of the 40 lines.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Charts: lines (2026-12-29, step AR-18.43):** the component `chart`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided, and what bars, points and a plan over time can take over: `docs/plans/ar-18/README.md`, under AR-18.43. Built on AR-18.40. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-43.jpg`, `desktop-43.jpg` and `themes-43.jpg`, and the merge.
-- Next: AR-18.44 bars, AR-18.45 points, AR-18.46 a plan with bars over time.
+- Next: AR-18.44 bars, AR-18.45 points.
 - Backlog: a line that a press on its name hides, a line for a goal, and a range that is good or bad.
 - Backlog: an orange line in portfolio by day and in grv. Their orange has under 3:1 there, so the loud line is black and thick.
 - Backlog, a find: no script hears that `dir` of a page changed, so a chart that stands there needs `sync()`. `core.js` could look at `dir` and `lang` of the page for all components.

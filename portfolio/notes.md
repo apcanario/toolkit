@@ -880,6 +880,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.46: a plan with bars
+- **Changed:** `plan`, pieces of work as bars on a line of time, with the list of the work in it. Drawn in rcl alone.
+- **Decision:** a bar must be in the hand before a key moves it. Lost: arrows that move at once, with which a person who only looks round changes the plan. The list is the only place of the days, and a move writes there. Lost: days in the script. The whole row is the button. Lost: the bar alone, which is 4 px wide for a day of a long plan.
+- **Numbers:** 64 planted faults in the code (`docs/plans/ar-18/faults-46.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. A change of look with the plan in view takes 79 to 164 ms at CPU 6x, with a limit of 200.
+- **Went wrong:** Escape in the middle of a drag brought the bar back, and the finger that was let go took it again. The days over the plan were measured before their letters had come, and lay on each other. The first measure of a change of look said 2 seconds: the trace showed another component just out of view, slow on `main` too.
+- **Picture:** `docs/plans/ar-18/phone-46.jpg`, `docs/plans/ar-18/desktop-46.jpg`
+
 ### AR-18.43: charts, lines
 - **Changed:** `chart`, the numbers of a table as lines, with the table in it.
 - **Decision:** the picture is drawn from the cells of the native table that stands under it, so the two cannot say different things, and with no script the table is there. Lost: numbers in the script and a table beside them. What is read stands over the plot. Lost: a box at the mouse, which covers the lines. Bars and points become two more kinds of the same component. Lost: three components with one table each.

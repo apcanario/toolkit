@@ -5,6 +5,9 @@ import { bare, open, told } from './desk-page';
 
 const PART = bare('plan'), CSS = '#host { width: 358px } button { min-width: 44px; min-height: 44px } [data-el="bar"] { border: 0; min-height: 60px } [data-el="way"] { min-height: 24px } [data-el="way"]::before { top: 0; height: 16px; background: #000 } [data-el="plot"] { padding-block: 28px 24px }', wide = `${CSS} #host { width: 900px }`;
 const DAY = 864e5, dayOf = (text: string) => Date.parse(`${text}T00:00Z`) / DAY;
+let broken: string[] = [];
+test.beforeEach(({ page }) => { broken = []; page.on('pageerror', e => broken.push(e.message)); });
+test.afterEach(() => { expect(broken, 'nothing throws').toEqual([]); });
 /** The plan with another list: [value, first day, last day or none, more attributes]. */
 const plan = (rows: [string, string, string?, string?][], html = PART) => html.replace(/(<ul data-el="list"[^>]*>).*?(<\/ul>)/s, (_, a, b) => `${a}${rows.map(([value, from, to, more = '']) => `<li data-el="item" data-value="${value}" data-from="${from}"${to ? ` data-to="${to}"` : ''} ${more}><b data-el="name">${value}</b> <span data-el="days">?</span></li>`).join('')}${b}`);
 const bar = (page: Page, name: string) => page.locator('[data-el="bar"]').filter({ has: page.locator('[data-el="of"]', { hasText: name }) }), tool = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -72,7 +75,7 @@ test('all by key: the arrows go from bar to bar, Enter takes one, the arrows mov
 
 test('a key that is held takes it one time, and a key with Ctrl is of the browser', async ({ page }) => {
   await open(page, PART, { css: CSS }); await bar(page, 'Make 40 bowls').focus();
-  await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+  for (let i = 0; i < 4; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
   await expect(bar(page, 'Make 40 bowls')).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Control+ArrowRight'); await page.keyboard.press('Alt+ArrowRight'); expect((await now(page))[1]).toBe('January 8 – 13');
 });
@@ -99,6 +102,7 @@ test('six buttons do all that a drag does, with one press each', async ({ page }
   // one day is the shortest, and the button says so
   await bar(page, 'Fire the bowls').click(); await tool(page, 'A day shorter').click(); expect((await now(page)).slice(1, 3)).toEqual(['January 14', '1 day']);
   await expect(tool(page, 'A day shorter')).toHaveAttribute('aria-disabled', 'true'); await tool(page, 'A day shorter').click({ force: true }); expect((await now(page))[1]).toBe('January 14');
+  await bar(page, 'Fire the bowls').focus(); await page.keyboard.press('Shift+ArrowLeft'); expect((await now(page))[1]).toBe('January 14');
   // a press on the bar puts it down too, and one on another bar puts down this one and takes that one
   await bar(page, 'Order the clay').click(); expect((await told(page)).map(t => [t.value, t.from, t.to])).toEqual([['fire', '2026-01-14', '2026-01-14']]); await expect(bar(page, 'Order the clay')).toHaveAttribute('aria-pressed', 'true');
   await bar(page, 'Order the clay').click(); expect(await told(page)).toEqual([]); await expect(bar(page, 'Order the clay')).toHaveAttribute('aria-pressed', 'false');
@@ -175,6 +179,9 @@ test('the days go on when a bar leaves the plan by key, and no other bar changes
   await open(page, PART, { css: wide }); await bar(page, 'Fire the bowls').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('PageDown');
   const there = await drawn(page); expect(there.map(([n, from]) => [n, from]).slice(0, 4)).toEqual([['Order the clay', dayOf('2026-01-05')], ['Repair the kiln', dayOf('2026-01-05')], ['Make 40 bowls', dayOf('2026-01-08')], ['Fire the bowls', dayOf('2026-01-21')]]);
   await page.keyboard.press('Enter'); expect(await drawn(page)).toEqual(there); // and nothing jumps when it is put down
+  // also when it comes back and the last week has nothing in it
+  const places = () => page.locator('[data-el="way"]').evaluateAll(all => all.slice(0, 3).map(e => (e as HTMLElement).style.cssText)), were = await places();
+  await page.keyboard.press('Enter'); await page.keyboard.press('PageUp'); await page.keyboard.press('Enter'); expect(await places()).toEqual(were);
 });
 
 test('the app says no, or its write fails: the bar goes back', async ({ page }) => {
@@ -229,7 +236,7 @@ for (const [name, rows, want] of [
 
 test('the words of the page: another language, more than one year, and one that no browser knows', async ({ page }) => {
   await open(page, PART.replace('<figure ', '<figure lang="de" '), { css: CSS }); expect((await now(page))[1].replace(/[–-]/, '–')).toBe('8.–13. Januar');
-  await open(page, plan([['a', '2025-12-30', '2026-01-02']]), { css: CSS }); expect((await now(page))[1]).toBe('December 30, 2025 – January 2, 2026');
+  await open(page, plan([['a', '2025-12-30', '2026-01-02'], ['b', '2026-01-03', '2026-01-03']]), { css: CSS }); expect((await list(page)).map(r => r[3])).toEqual(['December 30, 2025 – January 2, 2026', 'January 3, 2026']);
   const wrong: string[] = []; page.on('pageerror', e => wrong.push(e.message)); await open(page, PART.replace('<figure ', '<figure lang="en_US" '), { css: CSS }); await expect(page.locator('[data-el="bar"]')).toHaveCount(5); expect(wrong).toEqual([]);
 });
 

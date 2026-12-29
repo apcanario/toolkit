@@ -226,7 +226,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
 }
 
 // the nodes of the markup. The drawing of a chart is no markup: another look has other letters, and then the script draws it again
-const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]))';
+const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]), [data-part="plan"] [data-el="tick"])'; // and the days over a plan: how many have room is a matter of the letters. Its bars stay
 for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   test(`the state of each other part stays, on the same nodes: ${way}`, async ({ page }) => {
     if (way !== 'moveBefore') await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
@@ -248,7 +248,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('switch', { name: 'Motion' })).toBeChecked();
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
-      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false]); // the two disclosures, and the table of a chart
+      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false, false]); // the two disclosures, the table of a chart, and the list of a plan
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveAttribute('aria-invalid', 'true');

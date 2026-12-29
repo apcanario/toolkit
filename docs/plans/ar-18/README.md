@@ -1693,6 +1693,52 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.46: a plan with bars
+
+To press: `plan.html`, one file (`build-46.py`). The work of a pottery: three weeks that one moves about, and a year that one only reads. In rcl. The address picks: `plan.html?mode=dark&size=dense&dir=rtl&old=1&held=bowls&at=fire&open=1&grey=1&none=1` (what each does: the head of `build-46.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px, light and dark: in the hand, by key, with no colour, the list, a year, no work, from right to left, at 320 px, dense, and a plan that gets longer. `pictures-46.mjs` stops when other days stand under the plan, when a day of the scale lies on another or goes out, and when a letter is under 14 px | `phone-46.jpg` |
+| Before and after at 1440 px, dense, one in the hand, and at 1024 px for a finger with no colour | `desktop-46.jpg` |
+
+## What it stands on
+
+| Source | What it decided |
+|---|---|
+| "Plan with bars over time" in `docs/plans/ar-17/README.md` | The states: today, late, done, a point in time, one that is fixed. No system there has such a plan, and none has keys for it |
+| `move-by-hand` of this library, with the pages of the W3C that its code names | The keys: Enter takes and puts down, the arrows move, Escape goes back, each step is said. A person who knows one knows the other |
+| WCAG 2.2, 2.5.7, as `ui/lib/move-by-hand.js` read it | What a drag does, a press does too: six buttons |
+
+No page was read anew for this row.
+
+## Decided
+
+- **The list is the source.** It stands in the component, the bars are drawn from it, and a move writes in it. Lost: days in the script and a list beside them, which can say different things.
+- **A bar must be in the hand before a key moves it.** Lost: arrows that move at once. A person who only looks round with the keys would change the plan.
+- **The whole row is the button,** so a day that is 4 px wide on a phone can be pressed too. Lost: the bar alone as the button.
+- **The buttons stand under the plan** and stay in view at the foot of the window while a bar is in the hand. Lost: buttons at the bar, which cover its neighbours.
+- **The app hears one word, when the bar is put down.** Lost: an event for each day.
+- **It always fits its box.** Days, weeks, months or years stand over it, as many as have room. Lost: a plan that scrolls to the side in a page that scrolls down.
+- **The plan gets longer when a bar leaves it by key, and does not get shorter while a person works,** or all bars would jump.
+- **How it stands has a form and a word.** What waits is empty, done is full, late has strokes.
+- **The app says what is late.** The library does not know why a day went by.
+- **Drawn in rcl alone,** as the row asks. The drawing is made of names, so three more themes are a matter of three lists.
+
+## Left out, with its reason
+
+- Lines from one piece of work to the next, wider days, hours, and more than one bar in a row: in the backlog (`docs/NEXT.md`). Each is work of its own, and no app has a plan yet.
+- "Moved but not saved" as a form of its own: the bar stands on its new days, and goes back with a sentence when the write fails.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-plan
+cd ui && npx playwright test front-check -g "plan"
+node docs/plans/ar-18/faults-46.mjs                             # 64 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
 # AR-18.43: charts, lines
 
 To press: `chart.html`, one file (`build-43.py`). The numbers of a bakery: orders as three lines with a gap, and the price of flour, whose scale does not start at 0 and whose days are not equally far apart. A switch for the four themes that the base draws. The address picks: `chart.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=May&is=work&open=1&grey=1` (what each does: the head of `build-43.py`).
