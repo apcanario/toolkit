@@ -174,6 +174,8 @@ test('the copy that is drawn out of sight goes away, and nobody reaches it', asy
 test('a frame that is late does not take the pause away: what waits is not drawn in it, nor just after it', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   await page.locator('.played [data-cell="picked-card"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  // it is dressed when the board knows that the instruments are near: before that nothing of them waits
+  await expect(page.locator('.played [data-cell="picked-card"] > [data-part]')).toHaveClass(/pool-/);
   const waits = () => [document.getElementById('grid')!.shadowRoot!, ...[...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('*')].flatMap(e => e.shadowRoot ?? []))].map(r => [...r.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.contentVisibility === 'hidden').length).reduce(([grid, played], n, i) => i ? [grid, played + n] : [n, 0], [0, 0]);
   await expect.poll(() => page.evaluate(waits), 'the page is at rest').toEqual([0, 0]);
   const late = await page.evaluate(async waits => {

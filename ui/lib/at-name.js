@@ -1,7 +1,7 @@
 // At name, "@name": in the words of a field a person writes a sign, and a list under the field offers whom or what they mean. The one that is picked stands in the text as words, and the form gets its value beside the text.
 // The people and the things are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. Label, hint and error are those of the field round it. The rule: parts/at-name.json.
 // The keys are those of https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ with a first answer that is marked at once, read on 2026-12-29. HTML allows no role on a text area, so the field stays a text field, and a line that is heard says that there is a list.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, resetDone, send, set } from './core.js';
 import { outside } from './entry.js';
 import { hang, isOpen } from './hang.js';
 import { hideIt, inputOf, plain, plainOf, worldOf } from './pick-list.js';
@@ -33,6 +33,7 @@ function learn(el) {
 }
 /** The ones that stand in the text, in its order: { value, words, sign, from, to }. The longest name wins. A name that two have counts when it was picked. */
 export function namesIn(el) {
+  resetDone();
   const text = inputOf(el).value, known = [...knownOf(el).values()].sort((a, b) => b.words.length - a.words.length), signs = new Set(known.map(one => one.sign)), found = [];
   for (let i = 0; i < text.length; i++) {
     if (!signs.has(text[i]) || !startsHere(text, i)) continue;
@@ -49,7 +50,7 @@ function carry(el) {
   // the note was sent: who was picked for it is not picked for the next one
   if (!now) unpick(el);
   if (!carrier) return;
-  if (carrier.value !== (w.carried ?? '')) w.given = { text: now.slice(Math.max(0, firstSign(el, now))).trim(), values: carrier.value.split('\n').filter(Boolean) };
+  if (carrier.value !== (w.carried ?? '')) w.given = givenOf(el, now, carrier.value);
   const stands = !!w.given?.text && now.includes(w.given.text);
   // two have this name, and the app says which one it is
   if (stands) for (const one of known.values()) if (one.values.size > 1 && !one.picked) one.picked = w.given.values.find(value => one.values.has(value)) ?? '';
@@ -58,9 +59,19 @@ function carry(el) {
   w.carried = text;
   if (carrier.value !== text) carrier.value = text;
 }
+/** What the app wrote for a text, and the piece of the text that it is of. */
+const givenOf = (el, text, values) => ({ text: text.slice(Math.max(0, firstSign(el, text))).trim(), values: values.split('\n').filter(Boolean) });
 /** Where the first name of a text can begin: what stands before it has nothing to do with who is named. */
 const firstSign = (el, text) => { const signs = listsOf(el).map(signOf); return text.split('').findIndex((letter, i) => signs.includes(letter) && startsHere(text, i)); };
 const unpick = el => { for (const one of knownOf(el).values()) one.picked = ''; };
+
+/** After a reset nobody is picked. What the markup says of its own text is of that text, and not of one that a script has written since. */
+function anew(el) {
+  const w = worldOf(el), first = carrierOf(el)?.defaultValue ?? '';
+  close(el); unpick(el);
+  Object.assign(w, { given: givenOf(el, inputOf(el).defaultValue, first), carried: first });
+  carry(el);
+}
 
 const ends = (text, words) => text.toLowerCase().startsWith(words.toLowerCase()) && text.length > words.length && !LETTER.test(text[words.length]);
 /** A whole name with a space after it is done, but for "Mill " where there is a "Mill Bakery" too: that one can still come, unless "Mill" was picked. */
@@ -233,6 +244,6 @@ define(PART, {
     focusout(e) { const el = partWith(e, 'input'); if (el && !boxOf(el).contains(e.relatedTarget)) close(el); },
     beforetoggle(e) { const el = partWith(e, 'box'); if (el && e.newState === 'closed') closed(el); },
     // the browser puts the first text back after it, and says no input
-    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) { close(el); unpick(el); carry(el); } }); },
+    reset(e) { const { target } = e; afterReset(e, () => [...all(target, MINE), ...outside(target, MINE)].forEach(anew)); },
   },
 });
