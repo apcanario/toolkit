@@ -3,6 +3,7 @@
 **Stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-3.jpg`, `desktop-3.jpg` and `themes-3.jpg`, and the merge.
 - **A component whose work has many words** writes its place on the two elements that move, and by no name that goes down. `node docs/plans/ar-23/frames-3.mjs` says what each way costs.
+- **`stage` is a component and an engine too** (`engines/stage/`, a canvas with its frames). `take.py stage` brings the component, and the engine with `--engines`. Backlog: another name for the engine, with the next version.
 - Backlog: links that can be pressed and words that can be marked on the work.
 - Backlog: more than one page under each other on one stage, of which those that one sees are drawn.
 - Backlog: a turn by 90 degrees, as `large-picture` has it.

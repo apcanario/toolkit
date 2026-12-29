@@ -8,6 +8,7 @@ AR-23.3 · 2026-12-29 · 13:44 to @@END@@ UTC · @@DUR@@
 - **A large page moves with no stop:** 12,000 words at CPU 6x, pulled: no frame over 50 ms in three runs, and 950 to 2,117 ms with the way that `large-picture` writes its place. `docs/plans/ar-23/frames-3.mjs`.
 - The app hears `{zoom, x, y, scale}` when the work rests, to draw a canvas sharper. `place()` puts it there.
 - `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- `take.py` takes a name that is a component and an engine too as the component, and as the engine with `--engines`: `stage` is both.
 - 16 tests in `lib-stage.spec.ts`. None opens the board. 44 planted faults in the code (`docs/plans/ar-23/faults-3.mjs`) and 4 in the look. The front check asks for 3:1 of the two lines that say which piece one sees.
 
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)

@@ -301,6 +301,16 @@ class Engines(Clone):
         self.assertIn("wake-lock-native.js", self.refused())
         self.assertEqual((self.into / "random.js").read_bytes(), b"r1\n")
 
+    def test_a_name_that_is_a_part_and_an_engine_is_the_part_with_no_word_and_the_engine_when_asked(self):
+        """`stage`: the place where the work lies (ui/lib), and a canvas with its frames (engines/)."""
+        self.engine({"stage/stage.js": b"e1\n", "stage/stage.json": b"{}"})
+        self.save({"stage.js": b"import { define } from './core.js';\n", "parts/stage.json": b"{}"})
+        self.take("stage", engines=True)
+        self.assertEqual((self.into / "stage.js").read_bytes(), b"e1\n")
+        self.into = self.into.parent / "lib"
+        self.assertEqual(self.take("stage")["path"], "ui/lib")
+        self.assertIn(b"define", (self.into / "stage.js").read_bytes())
+
     def test_the_wrong_name_and_the_wrong_folder(self):
         self.assertIn("no engine clock", self.refused("clock", engines=True))
         self.assertIn("There: random, wake-lock", self.refused("clock", engines=True))
