@@ -74,7 +74,7 @@ test('a long word in the name of the open door is whole', async ({ page }) => {
   for (const w of [288, 200]) { await open(page, HTML(2).replace('>Mix<', '>Donaudampfschifffahrtsgesellschaft<'), at(w, 'button { font-size: 24px }')); const [d] = await doors(page); expect(await page.evaluate(() => { const range = document.createRange(); range.selectNodeContents((window as any).root.querySelector('[data-el="name"]')); return range.getBoundingClientRect().right; }), `${w} px`).toBeLessThanOrEqual(d.door.right + .5); await page.unrouteAll(); }
 });
 test('the rules of a page for its headings and buttons do not make a strip narrow', async ({ page }) => {
-  await open(page, HTML(3), at(700, 'h3 { margin: 20px; padding: 10px } button { margin: 8px }')); for (const d of (await doors(page)).slice(1)) { expect(d.name.w).toBeCloseTo(44, 0); expect(d.name.h).toBeCloseTo(d.door.h, 0); }
+  await open(page, HTML(3), at(700, 'h3 { margin: 20px; padding: 10px } button { margin: 8px; height: 40px; max-width: 120px }')); for (const d of (await doors(page)).slice(1)) { expect(d.name.w).toBeCloseTo(44, 0); expect(d.name.h).toBeCloseTo(d.door.h, 0); } expect((await doors(page))[0].name.w).toBeCloseTo(700 - 88, 0);
 });
 test('the app says no; it opens one in code; a focus in the one that closes goes to its name', async ({ page }) => {
   await open(page, HTML(3), at(700)); await page.evaluate(() => { (window as any).no = () => true; }); await name(page, 'Rest').click(); expect(await opened(page)).toEqual([0]); expect(await told(page)).toHaveLength(1);

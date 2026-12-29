@@ -2,6 +2,7 @@
 // The line is a native range, so the keys, the value and a screen reader are the browser's. A finger, the mouse and a press on the picture write that range. How it comes nearer is zoom.js, the same as in large-picture.
 // One finger never takes the scroll of the page: to the side it moves the line, up and down it scrolls. The rule: parts/compare.json.
 import { all, define, give, isControlled, isOff, named, partOf, set } from './core.js';
+import { withSets } from './entry.js';
 import { noThrow } from './strokes.js';
 import { fresh, hands, lay, STEPS, stepOf, zoomed } from './zoom.js';
 
@@ -10,6 +11,7 @@ const views = new WeakMap(); // part -> its view (zoom.js), back: where the line
 const viewOf = el => views.get(el) ?? views.set(el, { ...fresh(), back: null }).get(el);
 const inputOf = el => named(el, 'line'), stageOf = el => named(el, 'stage');
 const picturesOf = el => ['first', 'second'].map(name => named(el, name)?.firstElementChild).filter(Boolean);
+const can = input => input && !input.matches(':disabled'); // a fieldset round it can be off too
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
 const partOfLine = input => { const min = +(input.min || 0), max = +(input.max || 100); return max > min ? (input.value - min) / (max - min) : 0; };
 const wordsOf = el => (el?.textContent ?? '').trim();
@@ -22,7 +24,7 @@ function drawLine(el) {
   if (el.style.getPropertyValue('--compare-at') !== String(at)) el.style.setProperty('--compare-at', at);
   const words = (el.dataset.text ?? '{first} {n} %, {second} {m} %').replace(/\{(\w+)\}/g, (all, name) => ({ first: wordsOf(named(el, 'first-name')), second: wordsOf(named(el, 'second-name')), n, m: 100 - n })[name] ?? all);
   set(input, 'aria-valuetext', words);
-  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') { set(button, 'aria-pressed', is); set(button, 'aria-disabled', isOff(input)); } }
+  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') { set(button, 'aria-pressed', is); set(button, 'aria-disabled', !can(input)); } }
 }
 /** The pictures at their size and in their place, and what the buttons can still do. The room is no state, so it runs with data-controlled too. */
 function draw(el) {
@@ -68,7 +70,7 @@ function listen(el, stage) {
   stage.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
   let what = null, was = ''; // line or picture, once it is more than a press; the value when the finger came
   const partAt = at => { const part = at.x / stage.clientWidth + .5; return isRtl(stage) ? 1 - part : part; };
-  const off = () => { const input = inputOf(el); return !input || isOff(input); };
+  const off = () => !can(inputOf(el));
   hands(stage, {
     wheel: e => e.ctrlKey || e.metaKey, // the wheel alone scrolls the page
     to: (by, x, y) => zoomTo(el, viewOf(el).zoom * by, x, y),
@@ -91,6 +93,7 @@ function listen(el, stage) {
   });
 }
 
+const inSets = withSets(`[data-part="${PART}"]`, el => { if (!isControlled(el)) drawLine(el); });
 const by = (x, y) => el => { const stage = stageOf(el); move(el, x * stage.clientWidth / 4, y * stage.clientHeight / 4); };
 const ACTS = { less: el => zoomTo(el, stepOf(viewOf(el).zoom, false)), more: el => zoomTo(el, stepOf(viewOf(el).zoom, true)), left: by(1, 0), right: by(-1, 0), up: by(0, 1), down: by(0, -1) };
 const KEYS = { '+': ACTS.more, '=': ACTS.more, '-': ACTS.less, 0: el => zoomTo(el, 1) };
@@ -98,14 +101,14 @@ const KEYS = { '+': ACTS.more, '=': ACTS.more, '-': ACTS.less, 0: el => zoomTo(e
 define(PART, {
   strokes(el) { noThrow(el, '[data-el="stage"]', true); },
   opens(root) { for (const el of [...root.matches?.(`[data-part="${PART}"]`) ? [root] : [], ...all(root, `[data-part="${PART}"]`)]) { const stage = stageOf(el); if (stage) { listen(el, stage); draw(el); } } },
-  sync(el) { give(el, 'role', 'group'); drawLine(el); draw(el); },
+  sync(el) { give(el, 'role', 'group'); inSets(el); drawLine(el); draw(el); },
   on: {
     input(e) { const el = partOf(e, PART); if (el && e.target === inputOf(el)) show(el); },
     click(e) {
       const el = partOf(e, PART), button = el && e.target.closest('button');
       if (!button || e.defaultPrevented || isOff(button)) return;
       const { el: name } = button.dataset;
-      if (name === 'first-name' || name === 'second-name') { if (!isOff(inputOf(el))) whole(el, name); } else ACTS[name]?.(el);
+      if (name === 'first-name' || name === 'second-name') { if (can(inputOf(el))) whole(el, name); } else ACTS[name]?.(el);
     },
     // only while the focus is in it, and never in a field of the app: www.w3.org/WAI/WCAG21/Understanding/character-key-shortcuts
     keydown(e) {

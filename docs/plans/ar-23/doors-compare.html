@@ -25,7 +25,7 @@
 [data-part="doors"] > [data-el="door"][hidden] { display: none; }
 [data-part="doors"] > [data-el="door"] > [data-el="head"] { box-sizing: border-box; grid-area: 1 / 1; position: relative; z-index: 1; margin: 0; padding: 0; min-width: 0; }
 :where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"]) { box-sizing: border-box; display: flex; align-items: center; width: 100%; text-align: start; }
-[data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"] { margin: 0; min-width: 0; min-height: var(--door-strip); overflow-wrap: anywhere; }
+[data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"] { margin: 0; height: auto; min-width: 0; max-width: none; min-height: var(--door-strip); overflow-wrap: anywhere; }
 [data-part="doors"]:not([data-under]) > [data-el="door"]:has(> [data-el="head"] [aria-expanded="false"]) > [data-el="head"] { grid-area: 1 / 1 / 3 / 2; display: flex; width: var(--door-strip); } 
 [data-part="doors"]:not([data-under]) > [data-el="door"] > [data-el="head"] > [aria-expanded="false"] { width: var(--door-strip); writing-mode: vertical-rl; white-space: nowrap; }
 [data-part="doors"] > [data-el="door"] > [data-el="head"] > [aria-expanded="true"] { width: var(--door-wide); cursor: default; }
@@ -1540,6 +1540,57 @@ function noThrow(part, what, side = false) {
 const isStuck = (el, no = /none/) => el?.nodeType === 1 && (no.test(getComputedStyle(el).touchAction) || isStuck(el.parentElement ?? el.getRootNode().host, no));
 return { noThrow };
 })();
+const $entry = (() => {
+// Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
+const { afterReset, all, give, idOf, isControlled, named, partOf, send, set } = $core;
+
+/** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
+const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
+
+/** A fieldset round a part that goes on or off says no event, and takes all that is in it along: again(part) is called for each part in it. Gives back what a part calls in its sync(). */
+function withSets(selector, again) {
+  const watched = new WeakSet();
+  return el => { for (let set = el.parentElement?.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) {
+    if (watched.has(set)) continue;
+    const here = set;
+    watched.add(here);
+    new MutationObserver(() => all(here, selector).forEach(again)).observe(here, { attributeFilter: ['disabled'] });
+  } };
+}
+
+// One input with a label, a hint and an error: field and select
+/** late: the person has left it, so an error may show. */
+const judge = (el, late) => {
+  const input = el && named(el, 'input'), error = el && named(el, 'error');
+  if (!input || !error) return;
+  const valid = input.validity.valid;
+  // a person who still types is not told of an error; one that is there goes when it is repaired
+  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
+};
+
+/** `name`: the data-part. */
+const entry = name => ({
+  sync(el, root) {
+    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
+    if (!input) return;
+    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
+    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
+    if (error) give(error, 'role', 'alert');
+    // words that the app tied to the input itself stay
+    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
+    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
+    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
+    if (error) set(input, 'aria-invalid', wrong);
+  },
+  on: {
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset(e) { const { target } = e; afterReset(e, () => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+  },
+});
+return { outside, withSets, judge, entry };
+})();
 const $zoom = (() => {
 // Zoom: a picture nearer and further away in a place that cuts it, moved over it, by wheel, by mouse and by one or two fingers. No part of its own: `large-picture` and `compare` use it, and ui/take.py brings it with them.
 // The place of the picture is a view, { zoom, turn, x, y }: 1 is all of it, degrees, and px of its middle from the middle of the stage. The style sheet of the part reads it from --picture-zoom, --picture-turn, --picture-x and --picture-y.
@@ -1701,6 +1752,7 @@ const $compare = (() => {
 // The line is a native range, so the keys, the value and a screen reader are the browser's. A finger, the mouse and a press on the picture write that range. How it comes nearer is zoom.js, the same as in large-picture.
 // One finger never takes the scroll of the page: to the side it moves the line, up and down it scrolls. The rule: parts/compare.json.
 const { all, define, give, isControlled, isOff, named, partOf, set } = $core;
+const { withSets } = $entry;
 const { noThrow } = $strokes;
 const { fresh, hands, lay, STEPS, stepOf, zoomed } = $zoom;
 
@@ -1709,6 +1761,7 @@ const views = new WeakMap(); // part -> its view (zoom.js), back: where the line
 const viewOf = el => views.get(el) ?? views.set(el, { ...fresh(), back: null }).get(el);
 const inputOf = el => named(el, 'line'), stageOf = el => named(el, 'stage');
 const picturesOf = el => ['first', 'second'].map(name => named(el, name)?.firstElementChild).filter(Boolean);
+const can = input => input && !input.matches(':disabled'); // a fieldset round it can be off too
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
 const partOfLine = input => { const min = +(input.min || 0), max = +(input.max || 100); return max > min ? (input.value - min) / (max - min) : 0; };
 const wordsOf = el => (el?.textContent ?? '').trim();
@@ -1721,7 +1774,7 @@ function drawLine(el) {
   if (el.style.getPropertyValue('--compare-at') !== String(at)) el.style.setProperty('--compare-at', at);
   const words = (el.dataset.text ?? '{first} {n} %, {second} {m} %').replace(/\{(\w+)\}/g, (all, name) => ({ first: wordsOf(named(el, 'first-name')), second: wordsOf(named(el, 'second-name')), n, m: 100 - n })[name] ?? all);
   set(input, 'aria-valuetext', words);
-  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') { set(button, 'aria-pressed', is); set(button, 'aria-disabled', isOff(input)); } }
+  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') { set(button, 'aria-pressed', is); set(button, 'aria-disabled', !can(input)); } }
 }
 /** The pictures at their size and in their place, and what the buttons can still do. The room is no state, so it runs with data-controlled too. */
 function draw(el) {
@@ -1767,7 +1820,7 @@ function listen(el, stage) {
   stage.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
   let what = null, was = ''; // line or picture, once it is more than a press; the value when the finger came
   const partAt = at => { const part = at.x / stage.clientWidth + .5; return isRtl(stage) ? 1 - part : part; };
-  const off = () => { const input = inputOf(el); return !input || isOff(input); };
+  const off = () => !can(inputOf(el));
   hands(stage, {
     wheel: e => e.ctrlKey || e.metaKey, // the wheel alone scrolls the page
     to: (by, x, y) => zoomTo(el, viewOf(el).zoom * by, x, y),
@@ -1790,6 +1843,7 @@ function listen(el, stage) {
   });
 }
 
+const inSets = withSets(`[data-part="${PART}"]`, el => { if (!isControlled(el)) drawLine(el); });
 const by = (x, y) => el => { const stage = stageOf(el); move(el, x * stage.clientWidth / 4, y * stage.clientHeight / 4); };
 const ACTS = { less: el => zoomTo(el, stepOf(viewOf(el).zoom, false)), more: el => zoomTo(el, stepOf(viewOf(el).zoom, true)), left: by(1, 0), right: by(-1, 0), up: by(0, 1), down: by(0, -1) };
 const KEYS = { '+': ACTS.more, '=': ACTS.more, '-': ACTS.less, 0: el => zoomTo(el, 1) };
@@ -1797,14 +1851,14 @@ const KEYS = { '+': ACTS.more, '=': ACTS.more, '-': ACTS.less, 0: el => zoomTo(e
 define(PART, {
   strokes(el) { noThrow(el, '[data-el="stage"]', true); },
   opens(root) { for (const el of [...root.matches?.(`[data-part="${PART}"]`) ? [root] : [], ...all(root, `[data-part="${PART}"]`)]) { const stage = stageOf(el); if (stage) { listen(el, stage); draw(el); } } },
-  sync(el) { give(el, 'role', 'group'); drawLine(el); draw(el); },
+  sync(el) { give(el, 'role', 'group'); inSets(el); drawLine(el); draw(el); },
   on: {
     input(e) { const el = partOf(e, PART); if (el && e.target === inputOf(el)) show(el); },
     click(e) {
       const el = partOf(e, PART), button = el && e.target.closest('button');
       if (!button || e.defaultPrevented || isOff(button)) return;
       const { el: name } = button.dataset;
-      if (name === 'first-name' || name === 'second-name') { if (!isOff(inputOf(el))) whole(el, name); } else ACTS[name]?.(el);
+      if (name === 'first-name' || name === 'second-name') { if (can(inputOf(el))) whole(el, name); } else ACTS[name]?.(el);
     },
     // only while the focus is in it, and never in a field of the app: www.w3.org/WAI/WCAG21/Understanding/character-key-shortcuts
     keydown(e) {
