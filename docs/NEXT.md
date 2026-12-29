@@ -8,6 +8,7 @@
 - For AR-21.8: a theme from values alone gets its table on `--a-over`, with the room `--a-inset` in it. With `--a-inset: 0` the words stand at the edge, as in rcl.
 - Backlog: words that one presses with no line round them (`whole`, `again`, `clear`, `all-off`, "Columns") are drawn in three files. A kind of `button` for them would make it one. It touches the button in each look, so it belongs to AR-22.
 - Backlog, a find: at 1440 px in portfolio the arrow of a row of `table-in-levels` still touches the left edge. That component is not of this row. In `open-rows` the arrow stands in the middle of its cell and touches nothing.
+- Backlog, a find: the jobs `front` and `ui` of `ci.yml` need 15 to 19 of their 20 minutes, on `main` too. On a runner that was 1.36 times slower (the log of `ui` measures it) both were cut off at 20 minutes with no fault in them, `ui` two times. A second share for `front`, as `board` has four, and the planted faults in a job of their own would give them room.
 - Backlog, a find: the guides of the parts of AR-21.2 to AR-21.4 still say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). Those of the ten are right now.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
