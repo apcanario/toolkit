@@ -1,7 +1,7 @@
 # Next
 
 **The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
-- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge, after AR-21.3.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge.
 - Next: AR-21.5, the ten of tables.
 - For AR-21.7: the bar in `upload` is drawn in `ui/lib/draw/upload.css`. When `progress` comes into the base it can take that drawing over.
 - Backlog: a field for one large value (a day, a price) as a form of its own. The four themes had one on the board, and no app could tell it from a normal field.
