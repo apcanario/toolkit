@@ -6,7 +6,7 @@ The commands, after `python3 ui/gallery/board_build.py --one-file`: `count.mjs` 
 
 ## Is it so, and where
 
-Yes, in five runs of five, and in portfolio and rcl alone. The machine here is 1.35 to 1.46 times slower than a normal runner at CPU 6x, so the runs were made at `SWAP_RATE=4.2`, which is 1.00 to 1.05 of one. The middle of three rounds, ms:
+Yes, in five runs of five, and in portfolio and rcl alone. The machine here is 1.33 to 1.46 times slower than a normal runner at CPU 6x, so the runs were made at `SWAP_RATE=4.2`, which is 1.00 to 1.05 of one. The middle of three rounds, ms:
 
 | run | portfolio | rcl | grv | esc | the eleven others, at most |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Yes, in five runs of five, and in portfolio and rcl alone. The machine here is 1
 | 4 | 230 | 220 | 125 | 122 | 59 |
 | 5 | 239 | 244 | 131 | 134 | 67 |
 
-Each was over the limit in the second measure of the judge too. At the whole CPU 6x (1.33 times slower, corrected) one run had 253 and 240, which is where the 301 and 286 come from.
+Each was over the limit in the second measure of the judge too. At the whole CPU 6x (1.33 times slower, corrected) one run had 253 and 240, of the same order as the 301 and 286 of the first find.
 
 Row 5 is the first run of the new test on the old code. Eleven looks do not draw a chart yet, so they have nothing to pay. esc and grv came after such a look in the order of the test: the tile was away, the browser says one frame later that it is in view again, and only then the chart is drawn. portfolio and rcl came after a look that has it, and it is drawn in the frame of the change. So esc and grv were not quick, the test did not see it: straight after another look with a chart the old code takes 245 to 365 ms in all four. The test has them in that order now.
 
@@ -35,14 +35,17 @@ A was repaired first, alone: 5 rounds and not 9, and still 212 to 231 ms. With B
 1. All words are put into the page first, then all are measured, and nothing is written in between. How many steps the scale has is a matter of how high the words are, so it is made with what they took the last time (at first 34 px) and measured together with them; when that was wrong it is made again, as before.
 2. The picture is drawn outside the page, and comes into it whole.
 3. A table that is closed is not asked if it scrolls. It is asked when it opens, by the listener that was there.
-4. The plot has `contain: layout size`. Its size stood in the CSS already, and nothing in it moves what is outside, so the browser lays out the plot alone.
+4. The plot has `contain: layout size`. Its size stood in the CSS already, and nothing in it moves what is outside, so the browser lays out the plot alone. Not on paper: Chromium makes a page smaller until a picture that is too wide fits, and with this it cut the picture. A second fresh review found that.
 5. The key (the names over the plot) stays when only the letters are others. It was made again each time.
 
-Three rounds are left, and they are needed: the new look, the words, and the picture. Tried and taken back: an empty svg that goes in with the words and gets its marks later. The browser works out 94 elements for the picture with it and without it.
+Three rounds are left, and they are needed: the new look, the words, and the picture. Tried and taken back, for neither is quicker:
+
+- An empty svg that goes in with the words and gets its marks later. The browser works out 94 elements for the picture with it and without it.
+- The old words and marks stay in the page and get their new places. It is 100 and 94 elements then, in the two rounds: a mark whose `d` or `transform` changes has its styles worked out again as a new one has. It also changed 4 of the 210 pictures.
 
 ## The numbers
 
-Five runs in a row of the test, all green, at `SWAP_RATE=4.2` (1.00 to 1.17 of a normal runner here). The middle of three rounds, ms; where one was over the limit the judge measured all again on a new page, and the middle of those five is behind it:
+Before main with AR-22.1 (the CSS of the same four looks) was taken in: five runs in a row of the test, all green, at `SWAP_RATE=4.2` (1.00 to 1.17 of a normal runner here). The middle of three rounds, ms; where one was over the limit the judge measured all again on a new page, and the middle of those five is behind it:
 
 | run | esc | grv | portfolio | rcl | the eleven others, at most |
 |---|---|---|---|---|---|
@@ -54,11 +57,13 @@ Five runs in a row of the test, all green, at `SWAP_RATE=4.2` (1.00 to 1.17 of a
 
 The machine is shared and was not quiet: in run 3 one look had 1050, 182 and 333 ms. `thread`, which this step does not touch, had 119 to 196 here in the same hour, and 104 to 124 on GitHub (TK-45). Before this series, earlier states of the code and of the order of the test were red now and then: one of five, two times. In the last of them grv alone was high, for it came after an esc that still drew its chart late; the test puts two looks before it now that are not timed.
 
+With that main in it, five runs more: four green and one red. In the red one grv had 204 in the second measure, and 189 to 197 in the runs that did not stall; the three others 145 to 192. The highest looks have little room on this machine. What GitHub says is in the pull request.
+
 Builds in turns on one page each, at the same rate (`builds.mjs`), the middle of seven rounds, ms, the middle of all twelve ways between the four looks: main 258, with points 1 to 3 197, with all five 182.
 
 ## The same picture
 
-`same.mjs`, with main before this step: 210 pictures as markup, with each place in it (seven charts, five widths, both directions, and again after letters of 34 px and after a plot of 520 px), and 16 pairs of the tile dot by dot (four looks, light and dark, 390 and 1440 px). None differs.
+`same.mjs`, with the script and the CSS of main before this step: 210 pictures as markup, with each place in it (seven charts, five widths, both directions, and again after letters of 34 px and after a plot of 520 px), 70 of them dot by dot too, with the hand in focus, and 16 pairs of the tile dot by dot (four looks, light and dark, 390 and 1440 px). None differs.
 
 ## The check
 

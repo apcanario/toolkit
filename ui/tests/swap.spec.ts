@@ -149,10 +149,10 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
   const said = `swap with the ${seen} in view, the middle of three; ${line(one)}${two ? `; over the limit, corrected: ${one.slow.map(i => `${LOOKS[i]} ${one.rounds[i].map(t => (t / one.by).toFixed(0)).join(' ')}`).join(', ')}; so all of it again on a new page, the middle of five; ${line(two)}` : ''}`;
   console.log(said);
   if (slowPart) {
-    const found = red.map(i => LOOKS[i]), why = `${tooSlow ? 'the runner is too slow to judge; ' : ''}${said}`;
+    const found = red.map(i => LOOKS[i]), why = (text: string) => `${tooSlow ? 'the runner is too slow to judge; ' : ''}${text}. ${said}`;
     expect(await page.evaluate(() => (window as any).slowed), 'the chart was drawn again').toBeGreaterThan(5);
-    expect(found.filter(look => CHARTED.includes(look)), `the slow chart is found in each look that draws it. ${why}`).toEqual(LOOKS.filter(look => CHARTED.includes(look)));
-    expect(found.filter(look => !CHARTED.includes(look)), `and no look without it. ${why}`).toEqual([]);
+    expect(found.filter(look => CHARTED.includes(look)), why('the slow chart is found in each look that draws it')).toEqual(LOOKS.filter(look => CHARTED.includes(look)));
+    expect(found.filter(look => !CHARTED.includes(look)), why('and no look without it')).toEqual([]);
     return;
   }
   // the limit is asked first of the corrected times: a runner beyond the cap is red only when it matters

@@ -43,7 +43,7 @@
 :where([data-part="chart"] [data-el="hand"])::-moz-range-thumb { width: 1px; height: 1px; opacity: 0; }
 :where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
 :where([data-part="chart"] [data-el="table"]) { width: 100%; }
-@media print { :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }</style>
+@media print { :where([data-part="chart"] [data-el="plot"]) { contain: none; } :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }</style>
 <style data-look="rcl" media="all">:host {
 --bg: #efeee9;
 --fg: #101014;
@@ -2333,7 +2333,7 @@ function draw(el) {
   set(hand, 'min', 0); set(hand, 'max', last); hand.step = 1; if (lying) set(hand, 'aria-orientation', 'vertical'); else hand.removeAttribute('aria-orientation'); stay(v, hand, data.rows, same < 0 ? last : same);
   // the key has no measure in it: with the same table and other letters it stays, and the browser has nothing to lay out outside the plot
   const keyed = JSON.stringify([told, el.dataset.kind, key.dataset.none]);
-  if (v.key !== key || v.keyed !== keyed || !key.childElementCount) { keys(el, data); Object.assign(v, { key, keyed }); }
+  if (v.key !== key || v.keyed !== keyed || key.childElementCount !== data.lines.length + (data.own ? 1 : 0)) { keys(el, data); Object.assign(v, { key, keyed }); }
   frame(el, v, wide, high); read(el);
   v.letter = letterOf(el); sizes.observe(named(el, 'tick'));
 }

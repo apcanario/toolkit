@@ -105,6 +105,16 @@ for (const [name, html, css, most] of [['lines', PART, CSS, 3], ['lines with the
   expect(await page.evaluate(() => (window as any).marks), 'the picture comes into the page whole, and not mark by mark').toBe(0);
   expect(await page.evaluate(() => { const w = window as any; return w.first === w.one('[data-el="key"]').firstElementChild; }), 'the key has the same names, so it stays').toBe(true);
 });
+test('the key is made again when the table has another name for a line, a longer number, or the app has another word for no number', async ({ page }) => {
+  await open(page, PART, { css: CSS }); const names = page.locator('[data-el="one"] [data-el="of"]'), wideOf = () => page.locator('[data-el="key"]').evaluate(e => (e as HTMLElement).style.getPropertyValue('--wide')); await expect(names).toHaveText(['Shop', 'Market']);
+  await page.evaluate(() => { (window as any).one('thead th:nth-child(3)').textContent = 'Stall'; }); await expect(names).toHaveText(['Shop', 'Stall']);
+  const was = await wideOf(); await page.evaluate(() => { (window as any).one('tbody').rows[2].cells[1].textContent = '2510000'; }); await expect.poll(wideOf).toBe('7'); expect(was).toBe('6');
+  await page.evaluate(() => { const w = window as any; w.one('tbody').rows[7].cells[2].textContent = ''; w.one('[data-el="key"]').dataset.none = 'nothing written'; w.sync(w.one('[data-part]')); }); await expect.poll(wideOf).toBe('15');
+});
+test('on paper the plot counts for the page, so a picture that is wider than the paper is not cut', async ({ page }) => {
+  await open(page, PART, { css: CSS }); const contain = () => page.locator('[data-el="plot"]').evaluate(e => getComputedStyle(e).contain); expect(await contain(), 'on the screen it is laid out alone').toBe('size layout');
+  await page.emulateMedia({ media: 'print' }); expect(await contain()).toBe('none');
+});
 test('the first guess of the scale is not the last word: with high letters or a high plot it has the steps that have room', async ({ page }) => {
   const steps = async (css: string) => { await open(page, PART, { css }); await page.waitForTimeout(100); const n = (await ticks(page)).length; await page.unrouteAll(); return n; };
   const small = await steps(CSS), large = await steps(`${CSS} [data-el="tick"], [data-el="day"] { font-size: 60px !important }`);

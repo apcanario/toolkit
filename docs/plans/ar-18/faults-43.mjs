@@ -101,7 +101,8 @@ export const FAULTS = [
   { name: "the scale is made for the wrong height", in: CHART, file: "chart.js", from: "if (stepsOf(foot - top) !== axis.many)", to: "if (false)", test: "the first guess" },
   { name: "each mark goes into the page by itself", in: CHART, file: "chart.js", from: "layer = lay(el, ...days,", to: "layer = lay(el, svg, ...days,", test: "other letters" },
   { name: "the key is made again for other letters", in: CHART, file: "chart.js", from: "v.key !== key || v.keyed !== keyed", to: "true", test: "other letters" },
-  { name: "the key stays when the names are others", in: CHART, file: "chart.js", from: "v.key !== key || v.keyed !== keyed", to: "v.key !== key", test: "the lines differ|the numbers|a number that changes|numbers|the bars|the points" },
+  { name: "the key stays when the names are others", in: CHART, file: "chart.js", from: "v.key !== key || v.keyed !== keyed", to: "v.key !== key", test: "the key is made again when" },
+  { name: "a wide picture is cut on paper", in: CHART, file: "chart.css", from: "{ contain: none; }", to: "{ }", test: "on paper the plot" },
   { name: "a closed table is laid out", in: CHART, file: "chart.js", from: "box.closest('details:not([open])') || ", to: "", test: "a table that is closed" },
   { name: "a table that opens is not asked", in: CHART, file: "chart.js", from: "'numbers' && partOf(e, PART); if (el) reach(el);", to: "'numbers' && partOf(e, PART);", test: "a table that is closed" },
 ];

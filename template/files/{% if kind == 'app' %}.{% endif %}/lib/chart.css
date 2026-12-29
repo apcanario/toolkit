@@ -32,4 +32,5 @@
 /* 24 rows or so, and then it scrolls */
 :where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
 :where([data-part="chart"] [data-el="table"]) { width: 100%; }
-@media print { :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }
+/* on paper the plot counts for the page again: Chromium makes a page smaller until a picture that is too wide fits, and can cut a high one between two pages */
+@media print { :where([data-part="chart"] [data-el="plot"]) { contain: none; } :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }

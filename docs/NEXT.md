@@ -1,6 +1,6 @@
 # Next
 
-**The chart in view (2026-12-29, step TK-49):** a change of look to portfolio or rcl with `chart` in view was over 200 ms at CPU 6x in five runs of five, and is under it in five of five. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
+**The chart in view (2026-12-29, step TK-49):** a change of look from one to another of the four that draw a `chart` was over 200 ms at CPU 6x in each run, and is about 70 ms less. In five runs in a row it was under 200 in all looks; after main with AR-22.1 was taken in it was so in four of five on the noisy machine of the session, and grv had 204 in the red one. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.
 - **For a component that measures its words:** put all of them into the page, then read all sizes, and write nothing in between. Draw a picture outside the page and put it in whole. Ask nothing of a box in a closed `<details>`: the browser lays it out for the answer. `docs/plans/tk-49/rounds.mjs <look> <cell>` names each line that makes the browser work again.
