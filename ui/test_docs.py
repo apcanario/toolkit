@@ -1,10 +1,12 @@
 """The documentation site (ui/docs/): it is whole, a new part comes in with no change of code, a pinned copy is enough, and each planted fault is found. The browser: tests/lib-docs.spec.ts."""
 import json
+import os
 import re
 import shutil
 import sys
 import tempfile
 import unittest
+from functools import lru_cache
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
@@ -15,6 +17,7 @@ import board_each  # noqa: E402
 import blocks  # noqa: E402
 import build  # noqa: E402
 import check  # noqa: E402
+import side_by_side  # noqa: E402
 
 PLANNED = json.loads((UI / "lib" / "states.json").read_text("utf-8"))["coming"][-1]["part"]  # any part that is only planned: the list gets shorter with each slice
 
@@ -36,6 +39,59 @@ def copy_of(ui: Path) -> Path:
     return ui
 
 
+# ---- what each copy has that the library has not ----------------------------------------------------------------------------------------------
+
+def grown(ui: Path) -> None:
+    # two parts that are copies of parts with a guide, under names of their own
+    for folder, old, new in (("parts", "tabs", "leaves"), ("instruments", "handpan", "gong")):
+        at = ui / "lib" / folder
+        for f in [*at.glob(f"{old}.*"), *(ui / "lib").glob(f"{old}.js")]:
+            f.with_name(f.name.replace(old, new, 1)).write_text(f.read_text("utf-8").replace(old, new), "utf-8")
+    for look in [*(ui / "fronts").iterdir(), *(ui / "concepts").iterdir()]:
+        (look / "markup" / "leaves.html").write_text((look / "markup" / "tabs.html").read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
+    order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
+    order["parts"].append("leaves")
+    (ui / "gallery" / "board.json").write_text(json.dumps(order), "utf-8")
+    shutil.copytree(ui / "fronts" / "ram", ui / "concepts" / "plainer")
+    (ui / "engines" / "echo").mkdir()
+    (ui / "engines" / "echo" / "echo.json").write_text(json.dumps({"name": "echo", "what": "Says it again."}), "utf-8")
+    (ui / "docs" / "pages" / "install.md").write_text("# Install it\n\nSee [tabs](parts/tabs.md#how-to-use-it) and [the guide](../../guide.md).\n\n```sh\nls\n```\n", "utf-8")
+
+
+def undrawn(ui: Path) -> None:
+    (ui / "concepts" / "minimal" / "markup" / "reader.html").unlink()
+
+
+def pinned(ui: Path) -> None:
+    (ui / "PIN.toml").write_text('repo = "x/y"\ncommit = "0123456789abcdef0123456789abcdef01234567"\n', "utf-8")
+
+
+def missing(ui: Path) -> None:
+    for name in ("install", "make-a-look"):
+        (ui / "docs" / "pages" / f"{name}.md").unlink(missing_ok=True)
+    guide = ui / "lib" / "parts" / "tabs.guide.json"
+    guide.unlink()
+
+
+def stateless(ui: Path) -> None:
+    for part, new in (("tabs", '"state": "trial"'), ("card", '"was": "done"')):
+        guide = ui / "lib" / "parts" / f"{part}.guide.json"
+        guide.write_text(guide.read_text("utf-8").replace('"state": "done"', new), "utf-8")
+
+
+def came(ui: Path) -> None:
+    for f in (ui / "lib" / "parts").glob("fit.*"):
+        f.with_name(f.name.replace("fit", PLANNED, 1)).write_text(f.read_text("utf-8").replace('"fit"', f'"{PLANNED}"').replace("fit.", f"{PLANNED}."), "utf-8")
+    shutil.copyfile(ui / "lib" / "fit.js", ui / "lib" / f"{PLANNED}.js")
+
+
+def not_ready(ui: Path) -> None:
+    (ui / "take.py").unlink(missing_ok=True)
+
+
+COPIES = {change.__name__: change for change in (grown, undrawn, pinned, missing, stateless, came, not_ready)}
+
+
 class Site(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -45,14 +101,28 @@ class Site(unittest.TestCase):
         cls.out = cls.top / "site"
         build.write_site(UI, cls.out)
 
+    @classmethod
+    @lru_cache(None)
+    def copies(cls) -> dict:
+        """{ name: (its site, its faults) } of each copy, and "again", the library a second time. A build uses one processor for many seconds, so they are made at the same time, each in a folder of its own. Who asks first waits for all."""
+        def made(name):
+            ui, out = copy_of(cls.top / "copies" / name / "ui"), cls.top / "sites" / name
+            COPIES[name](ui)
+            build.write_site(ui, out, found=name == "pinned")
+            return out, None if name == "came" else check.faults(out, ui, found=name == "pinned")  # nobody asks for those of "came"
+
+        def again():
+            build.write_site(UI, cls.top / "sites" / "again")
+            return cls.top / "sites" / "again", None
+        return dict(zip([*COPIES, "again"], side_by_side.done([*(lambda name=name: made(name) for name in COPIES), again])))
+
     def test_each_page_is_whole(self):
         self.assertEqual(check.faults(self.out, UI), [])
 
     def test_each_contract_has_a_page_and_two_builds_are_equal(self):
         parts = {f.stem for g in ("parts", "instruments") for f in (UI / "lib" / g).glob("*.json") if not f.name.endswith(".guide.json")}
         self.assertEqual({f.stem for f in (self.out / "parts").glob("*.html")}, parts)
-        again = self.top / "again"
-        build.write_site(UI, again)
+        again, _ = self.copies()["again"]
         files = lambda at: {f.relative_to(at): f.read_bytes() for f in at.rglob("*") if f.is_file()}
         self.assertEqual(files(again), files(self.out))
 
@@ -60,6 +130,7 @@ class Site(unittest.TestCase):
         """The scripts and the styles: take.py adds the contract, the guide and the licence."""
         import take
         lib, source = build.Library(UI), take.Clone(UI.parent, "HEAD")
+        source.read = lru_cache(None)(source.read)  # each file is a run of git, and most components bring the same ones
         for part in lib.parts:
             names = build.taken(lib.lib, part)
             try:
@@ -70,24 +141,8 @@ class Site(unittest.TestCase):
 
     def test_a_pinned_copy_is_enough_and_new_things_come_in(self):
         """A part on the board, one that no board has, a look, an engine, a guide and a page by hand: files only."""
-        ui = copy_of(self.top / "pin" / "ui")
-        # two parts that are copies of parts with a guide, under names of their own
-        for folder, old, new in (("parts", "tabs", "leaves"), ("instruments", "handpan", "gong")):
-            at = ui / "lib" / folder
-            for f in [*at.glob(f"{old}.*"), *(ui / "lib").glob(f"{old}.js")]:
-                f.with_name(f.name.replace(old, new, 1)).write_text(f.read_text("utf-8").replace(old, new), "utf-8")
-        for look in [*(ui / "fronts").iterdir(), *(ui / "concepts").iterdir()]:
-            (look / "markup" / "leaves.html").write_text((look / "markup" / "tabs.html").read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
-        order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
-        order["parts"].append("leaves")
-        (ui / "gallery" / "board.json").write_text(json.dumps(order), "utf-8")
-        shutil.copytree(ui / "fronts" / "ram", ui / "concepts" / "plainer")
-        (ui / "engines" / "echo").mkdir()
-        (ui / "engines" / "echo" / "echo.json").write_text(json.dumps({"name": "echo", "what": "Says it again."}), "utf-8")
-        (ui / "docs" / "pages" / "install.md").write_text("# Install it\n\nSee [tabs](parts/tabs.md#how-to-use-it) and [the guide](../../guide.md).\n\n```sh\nls\n```\n", "utf-8")
-        out = self.top / "grown"
-        build.write_site(ui, out)
-        self.assertEqual(check.faults(out, ui), [])
+        out, faults = self.copies()["grown"]
+        self.assertEqual(faults, [])
         read = lambda name: (out / name).read_text("utf-8")
         for part in ("leaves", "gong"):  # the check looked for each of them in all lists, twins and data; here, that they were there to be looked for
             self.assertIn(f"parts/{part}.md", read("llms.txt"))
@@ -102,11 +157,8 @@ class Site(unittest.TestCase):
         self.assertIn("(parts/tabs.md#how-to-use-it)", read("install.md"))
 
     def test_a_look_that_does_not_draw_a_part_of_the_reading_takes_it_from_no_page(self):
-        ui = copy_of(self.top / "new" / "ui")
-        (ui / "concepts" / "minimal" / "markup" / "reader.html").unlink()
-        out = self.top / "undrawn"
-        build.write_site(ui, out)
-        self.assertEqual(check.faults(out, ui), [])
+        out, faults = self.copies()["undrawn"]
+        self.assertEqual(faults, [])
         self.assertNotIn('id="live"', (out / "parts" / "reader.html").read_text("utf-8"))
         self.assertIn('id="live"', (out / "parts" / "drawer.html").read_text("utf-8"))
 
@@ -132,11 +184,8 @@ class Site(unittest.TestCase):
         self.assertEqual(set(re.findall(r"`([\w-]+)`", alone)), {p.name for p in lib.parts if not build.script_of(lib.lib, p.name)})
 
     def test_the_line_at_the_foot_and_the_switch_for_search_engines(self):
-        ui = copy_of(self.top / "line" / "ui")
-        (ui / "PIN.toml").write_text('repo = "x/y"\ncommit = "0123456789abcdef0123456789abcdef01234567"\n', "utf-8")
-        out = self.top / "found"
-        build.write_site(ui, out, found=True)
-        self.assertEqual(check.faults(out, ui, found=True), [])
+        out, faults = self.copies()["pinned"]
+        self.assertEqual(faults, [])
         self.assertIn("Commit [0123456](", (out / "index.md").read_text("utf-8"))
         self.assertIn(">0123456</a>", (out / "parts" / "tabs.html").read_text("utf-8"))
         self.assertRegex((self.out / "index.html").read_text("utf-8"), r"Version 0, in work\. Commit <a [^>]*>[0-9a-f]{7}</a>")
@@ -148,40 +197,24 @@ class Site(unittest.TestCase):
             self.assertTrue(json.loads(value) if value.startswith('"') else ": " not in value, line)
 
     def test_a_page_that_is_missing_says_so(self):
-        ui = copy_of(self.top / "less" / "ui")
-        for name in ("install", "make-a-look"):
-            (ui / "docs" / "pages" / f"{name}.md").unlink(missing_ok=True)
-        guide = ui / "lib" / "parts" / "tabs.guide.json"
-        guide.unlink()
-        out = self.top / "missing"
-        build.write_site(ui, out)
-        self.assertEqual(check.faults(out, ui), [])
+        out, faults = self.copies()["missing"]
+        self.assertEqual(faults, [])
         for page in ("install.html", "install.md", "make-a-look.html", "llms.txt"):
             self.assertIn("in work", (out / page).read_text("utf-8"), page)
         self.assertIn(build.NOT_WRITTEN, (out / "parts" / "tabs.html").read_text("utf-8"))
 
     def test_a_part_with_no_state_is_named_and_the_site_is_built(self):
         """A guide that says "trial", as they did before AM-3, or nothing: the check says which field, and the other pages stand."""
-        ui = copy_of(self.top / "stateless" / "ui")
-        for part, new in (("tabs", '"state": "trial"'), ("card", '"was": "done"')):
-            guide = ui / "lib" / "parts" / f"{part}.guide.json"
-            guide.write_text(guide.read_text("utf-8").replace('"state": "done"', new), "utf-8")
-        out = self.top / "no-state"
-        build.write_site(ui, out)
-        said = [f for f in check.faults(out, ui)]
+        out, faults = self.copies()["stateless"]
+        said = [f for f in faults]
         self.assertEqual(len(said), 2, said)
         for part in ("tabs", "card"):
             self.assertTrue(any(f.startswith(f"parts/{part}.html: has no state: `status.state` in {part}.guide.json") for f in said), said)
 
     def test_a_planned_part_leaves_the_list_when_its_contract_comes(self):
-        ui = copy_of(self.top / "comes" / "ui")
         name = build.pretty(PLANNED)
         self.assertIn(f"<strong>{name}</strong>", (self.out / "components.html").read_text("utf-8"))
-        for f in (ui / "lib" / "parts").glob("fit.*"):
-            f.with_name(f.name.replace("fit", PLANNED, 1)).write_text(f.read_text("utf-8").replace('"fit"', f'"{PLANNED}"').replace("fit.", f"{PLANNED}."), "utf-8")
-        shutil.copyfile(ui / "lib" / "fit.js", ui / "lib" / f"{PLANNED}.js")
-        out = self.top / "came"
-        build.write_site(ui, out)
+        out, _ = self.copies()["came"]
         text = (out / "components.html").read_text("utf-8")
         self.assertNotIn(f"<strong>{name}</strong>", text)
         self.assertRegex(text, rf'parts/{PLANNED}\.html">{name}</a> <span class="sign done">')
@@ -236,11 +269,8 @@ class Site(unittest.TestCase):
                     self.assertEqual((self.out / "ready" / look / re.sub(r"(markup/.+)\.html", r"\1.txt", name[5:])).read_bytes(), body, name)
 
     def test_a_copy_with_no_take_does_not_speak_of_what_is_ready(self):
-        ui = copy_of(self.top / "no-take" / "ui")
-        (ui / "take.py").unlink(missing_ok=True)
-        out = self.top / "not-ready"
-        build.write_site(ui, out)
-        self.assertEqual(check.faults(out, ui), [])
+        out, faults = self.copies()["not_ready"]
+        self.assertEqual(faults, [])
         self.assertFalse((out / "ready").exists())
         self.assertNotIn("ready/", (out / "llms.txt").read_text("utf-8"))
 
@@ -281,7 +311,7 @@ class Site(unittest.TestCase):
                 change({p["part"]: p for p in value["parts"]})
                 (at / "parts.json").write_text(json.dumps(value), "utf-8")
             return plant
-        for name, plant, want in [
+        planted = [
             ("a page that a search engine may list", text("parts/tabs.html", "noindex, nofollow", "all"), "no noindex"),
             ("an example that a search engine may list", text("try/tabs.views.html", "noindex, nofollow", "all"), "no noindex"),
             ("a file that names the address", lambda at: (at / "robots.txt").write_text("User-agent: *\nDisallow: /systems/\n"), "names the address"),
@@ -333,15 +363,31 @@ class Site(unittest.TestCase):
             ("the page is not marked in the menu", text("changes.html", ' aria-current="page"', ""), "is not marked in the menu"),
             ("a look is lost", lambda at: (at / "looks" / "esc" / "look.css").unlink(), "looks/esc/look.css"),
             ("nobody filled a place", text("foundations.md", "## Engines", "## Engines\n\n{{engine}}"), "nobody filled"),
-        ]:
-            with self.subTest(name):
-                at = self.top / "planted"
+        ]
+
+        def found(some):
+            """What the check says of each of these, in a folder of this process alone: the site with one file changed."""
+            at, said = Path(tempfile.mkdtemp(dir=self.top)) / "planted", {}
+            for name, plant, _ in some:
                 shutil.copytree(self.out, at)
                 try:
                     plant(at)
-                    self.assertIn(want, "\n".join(check.faults(at, UI)))
+                    said[name] = "\n".join(check.faults(at, UI))
+                except Exception as e:
+                    said[name] = e
                 finally:
                     shutil.rmtree(at)
+            return said
+        self.assertEqual(check.faults(self.out, UI), [])  # with it this process has read each page, and so has each copy of it: of a planted site one file is new
+        many, said = os.cpu_count() or 1, {}
+        for one in side_by_side.done([lambda i=i: found(planted[i::many]) for i in range(many)]):
+            said |= one
+        self.assertEqual(len(said), len(planted))
+        for name, _, want in planted:
+            with self.subTest(name):
+                if isinstance(said[name], Exception):
+                    raise said[name]
+                self.assertIn(want, said[name])
 
 
 class Markdown(unittest.TestCase):

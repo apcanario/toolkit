@@ -8,6 +8,7 @@ The sources are read again here, and not through build.py: a fault of the build 
 import json
 import re
 import sys
+from functools import lru_cache
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -75,9 +76,32 @@ class Page(HTMLParser):
             self.read += "`" if "code" in self.open else data.replace("\n", " ")
 
 
+# A site has 500 pages, and who changes one file and asks again (test_docs.py, 50 times) has 499 that are the same text: each text is read one time.
+# The key is the whole text, so a page with one letter changed is read anew. Nobody writes to a Page after it is made. Room for four sites
+page_of = lru_cache(maxsize=2048)(Page)
+
+
+@lru_cache(maxsize=65536)
 def flat(text: str) -> str:
     """The letters alone: a page has code and links in a line, and a capital where the guide has none."""
     return re.sub(r"[\W_]+", " ", text).strip().lower()
+
+
+@lru_cache(maxsize=2048)
+def named(text: str) -> frozenset:
+    """The parts whose pages this text names, as `parts/<part>.html"`."""
+    return frozenset(re.findall(r'parts/([\w-]+)\.html"', text))
+
+
+@lru_cache(maxsize=2048)
+def menu_of(text: str) -> tuple[str, dict, frozenset]:
+    """The menu at the side of a page, read one time and not again for each part: (its HTML, { part: the groups that have it }, {(part, the sign behind its name)})."""
+    nav = m[0] if (m := re.search(r'<nav class="side".*?</nav>', text, flags=re.S)) else ""
+    groups = {}
+    for head, _, piece in re.findall(r"<h2><button[^>]*>([^<]*) <small>(\d+)</small></button></h2>(.*?)</section>", nav, flags=re.S):
+        for part in named(piece):
+            groups.setdefault(part, []).append(head)
+    return nav, groups, frozenset(re.findall(r'parts/([\w-]+)\.html"[^>]*>[^<]*</a>(<span class="sign [^"]*">[^<]*</span>)', nav))
 
 
 def lines_of(value, skip=("examples", "status", "part", "seen", "instead", "related", "source")):
@@ -110,9 +134,17 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
     bad, parts = [], sources(ui)
     say = lambda file, what: bad.append(f"{file}: {what}")
     text = {p.relative_to(out).as_posix(): p.read_text("utf-8") for p in out.rglob("*") if p.suffix in (".html", ".md", ".txt", ".json", ".css", ".js") and "/fonts/" not in p.as_posix()}
-    pages = {n: Page(t) for n, t in text.items() if n.endswith(".html")}
+    pages = {n: page_of(t) for n, t in text.items() if n.endswith(".html")}
     ours = {n: p for n, p in pages.items() if not n.startswith("try/")}
     anchors = {n: {re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-") for h in re.findall(r"^#+ (.*)$", t, flags=re.M)} for n, t in text.items() if n.endswith(".md")}
+
+    top, stands = out.resolve(), {}  # (folder of the page, path) -> the name of the file in the site, None when it is not there. For this one call
+
+    def stands_at(folder, path):
+        if (folder, path) not in stands:
+            there = (out / folder).joinpath(path).resolve()
+            stands[folder, path] = there.relative_to(top).as_posix() if there.is_file() else None
+        return stands[folder, path]
 
     def leads(file, to):
         """null: it leads somewhere. Else what is wrong."""
@@ -121,10 +153,9 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         if to.startswith("/") or to.startswith("//"):
             return "begins at the root: the site can stand in any folder"
         path, _, mark = unquote(to).partition("#")
-        there = (out / file).parent.joinpath(path.split("?")[0]).resolve() if path else out.resolve() / file
-        if not there.is_file():
+        name = stands_at(file.rpartition("/")[0], path.split("?")[0]) if path else file
+        if name is None:
             return "is not there"
-        name = there.relative_to(out.resolve()).as_posix()
         if mark and (mark not in pages[name].ids if name in pages else mark not in anchors.get(name, ()) and name.endswith(".md")):
             return "names a place that the page does not have"
         return None
@@ -161,8 +192,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         for line in {line for line in page.read.split("\n") for line in other_words(line)}:
             say(name, f'says "part" or "look" to a reader, and it is a component or a theme: "{line}"')
         up = "../" * name.count("/")
-        nav = re.search(r'<nav class="side".*?</nav>', text[name], flags=re.S)
-        nav, home = nav[0] if nav else "", re.search(rf'<a class="home"[^>]* href="{re.escape(up)}index\.html"[^>]*>', text[name])
+        nav, home = menu_of(text[name])[0], re.search(rf'<a class="home"[^>]* href="{re.escape(up)}index\.html"[^>]*>', text[name])
         if not home or ('aria-current="page"' in home[0]) != (name == "index.html"):
             say(name, "its name does not lead home, or does not say that this is the home")
         heads = re.findall(r'<button type="button" data-el="head" aria-expanded="(true|false)"[^>]*>([^<]*)</button>(.*?)</div>', nav, flags=re.S)
@@ -199,13 +229,13 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         word = c["part"].replace("-", " ").capitalize()
         if f'<strong>{word}</strong> {signs.get(c["state"])}</p>' not in text.get("components.html", "") or c["is"] not in text.get("components.md", ""):
             say("components.html", f"does not say how far {c['part']} is, which is planned")
-    under = lambda t, part, name: any(re.search(rf"^- (?:\*\*)?\[[^\]]+\]\(parts/{part}\.md\)", piece, flags=re.M) for piece in re.split(r"^#+ ", t, flags=re.M) if piece.split("\n", 1)[0] == name)
+    pieces = {file: [(piece.split("\n", 1)[0], piece) for piece in re.split(r"^#+ ", text.get(file, ""), flags=re.M)] for file in ("components.md", "llms.txt", "SKILL.md")}  # each heading with what stands under it
+    under = lambda file, part, name: any(re.search(rf"^- (?:\*\*)?\[[^\]]+\]\(parts/{part}\.md\)", piece, flags=re.M) for head, piece in pieces[file] if head == name)
     if [(g["group"], g["name"]) for g in data.get("groups", [])] != list(groups.items()):
         say("parts.json", "has other groups than groups.json")
-    menus = {name: m[0] if (m := re.search(r'<nav class="side".*?</nav>', text[name], flags=re.S)) else "" for name in ours}
-    groups_in = {name: [(h, piece) for h, _, piece in re.findall(r"<h2><button[^>]*>([^<]*) <small>(\d+)</small></button></h2>(.*?)</section>", menu, flags=re.S)] for name, menu in menus.items()}
+    menus = {name: menu_of(text[name]) for name in ours}
     many = {name: sum(contract.get("group") == g for _, contract, _ in parts.values()) for g, name in groups.items()}
-    for name, menu in menus.items():
+    for name, (menu, _, _) in menus.items():
         if (said := re.findall(r"<h2><button[^>]*>([^<]*) <small>(\d+)</small>", menu)) != [(g, str(n)) for g, n in many.items()]:
             say(name, f"its menu does not say how many components each group has: {said}")
     for part, (folder, contract, guide) in parts.items():
@@ -224,8 +254,11 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         if state not in signs:
             say(page, f"has no state: `status.state` in {part}.guide.json is {state!r}, and not one of {', '.join(signs)} (ui/lib/states.json)")
         else:
-            for name, at in [("components.html", rf'parts/{part}\.html">[^<]*</a> SIGN</p>'), (page, r"<h1[^>]*>[^<]*</h1>\s*<p>SIGN</p>"), *((n, rf'parts/{part}\.html"[^>]*>[^<]*</a>SIGN') for n in ours)]:
-                if not re.search(at.replace("SIGN", re.escape(signs[state])), menus[name] if at.endswith("</a>SIGN") else text[name]):
+            for name, at in [("components.html", rf'parts/{part}\.html">[^<]*</a> SIGN</p>'), (page, r"<h1[^>]*>[^<]*</h1>\s*<p>SIGN</p>")]:
+                if not re.search(at.replace("SIGN", re.escape(signs[state])), text[name]):
+                    say(name, f"does not say that {part} is {far_as['states'][state]['name']}")
+            for name in ours:
+                if (part, signs[state]) not in menus[name][2]:
                     say(name, f"does not say that {part} is {far_as['states'][state]['name']}")
         above = text[page].split('<main', 1)[1].split('</main>')[0].split('<section id="live"')[0]  # in a live part a heading is of the part
         for name, order in ((page, re.findall(r"<h2\b[^>]*>(.*?)</h2>", above, flags=re.S)), (twin, re.findall(r"^## (.*)$", re.sub(r"^(`{3,}).*?^\1$", "", text[twin], flags=re.M | re.S), flags=re.M))):
@@ -237,17 +270,17 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
             if f"parts/{part}.{'html' if file.endswith('.html') else 'md'}" not in text.get(file, ""):
                 say(file, f"does not name {part}")
         for file in ("components.md", "llms.txt", "SKILL.md"):  # in its group, and in no other one
-            if (at := [n for n in groups.values() if under(text.get(file, ""), part, n)]) != [groups.get(contract.get("group"))]:
+            if (at := [n for n in groups.values() if under(file, part, n)]) != [groups.get(contract.get("group"))]:
                 say(file, f"has {part} in {', '.join(at) or 'no group'}")
         for name in ours:
-            if [h for h, piece in groups_in[name] if f'parts/{part}.html"' in piece] != [groups.get(contract.get("group"))]:
+            if menus[name][1].get(part, []) != [groups.get(contract.get("group"))]:
                 say(name, f"its menu has {part} in another group")
         if not any(e["to"] == page and e["group"] == groups.get(contract.get("group")) for e in search if "group" in e):
             say("search.json", f"does not find {part}")
         if listed.get(part) != json.loads(text.get(f"parts/{part}.json", "null")):
             say(f"parts/{part}.json", "is not what parts.json says of it")
         for name in ours:
-            if f'parts/{part}.html"' not in text[name]:
+            if part not in named(text[name]):
                 say(name, f"its list of parts has no {part}")
         have = {"./lib/" + f for f in listed.get(part, {}).get("files", [])}
         for e in (guide or {}).get("examples", []):

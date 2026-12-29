@@ -14,6 +14,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,6 +49,23 @@ class Server(http.server.BaseHTTPRequestHandler):
         pass
 
 
+@lru_cache(None)
+def mirror() -> Path:
+    """The files of the tag ONE, as `files.py --mirror` writes them: two thousand runs of git, so they are made one time, and each class has a copy that it can change."""
+    tmp = tempfile.TemporaryDirectory()
+    unittest.addModuleCleanup(tmp.cleanup)
+    with contextlib.redirect_stdout(io.StringIO()):
+        files.main(["--tag", ONE, "--mirror", tmp.name])
+    return Path(tmp.name)
+
+
+def clone() -> take.Clone:
+    """The commit, for the tests that ask for the same files for each look: each file is a run of git, and here one run."""
+    source = take.Clone(take.CLONE, "HEAD")
+    source.read = lru_cache(None)(source.read)
+    return source
+
+
 class WithServer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -56,8 +74,7 @@ class WithServer(unittest.TestCase):
         cls.tmp = Path(tmp.name)
         cls.cert = cls.tmp / "cert.pem"
         subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost", "-keyout", str(cls.tmp / "key.pem"), "-out", str(cls.cert)], check=True, capture_output=True)
-        with contextlib.redirect_stdout(io.StringIO()):
-            files.main(["--tag", ONE, "--mirror", str(cls.tmp / "made")])
+        shutil.copytree(mirror(), cls.tmp / "made")
         shutil.copytree(cls.tmp / "made" / ONE, cls.tmp / "made" / TWO)
         cls.change(TWO, "ui/lib/tabs.js", lambda b: b + b"// two\n", commit="2" * 40)
         Server.folder = cls.tmp / "made"
@@ -294,7 +311,7 @@ class Look(unittest.TestCase):
                 self.assertTrue(plain(take.begun(css, "div:where([data-cell])", set(re.findall(r"[\w-]+", css)))) == plain(css), sheet)
 
     def test_a_part_beside_the_switchboard_brings_its_own_sheet_and_no_other_part_does(self):
-        source = take.Clone(take.CLONE, "HEAD")
+        source = clone()
         for look in LOOKS:
             sheet = lambda *parts: take.look_of(look.name, list(parts), source)
             self.assertIn(".x-tick", sheet("tick-row")["look/look.css"].decode(), look.name)

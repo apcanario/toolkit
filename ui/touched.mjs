@@ -36,8 +36,9 @@ const CONCERNS = [
   [/^template\/files\//, WORDS],
 ];
 
-/** The words of a file that can be the name of a component. */
-const words = text => new Set(text.match(/[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? []);
+/** The words of a file that can be the name of a component. Each file of tests takes the same helpers, so a text is read one time. The set is for reading alone. */
+const readWords = new Map();
+const words = text => readWords.get(text) ?? readWords.set(text, new Set(text.match(/[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? [])).get(text);
 /** How one component comes onto the page of another: by its name in data-part, in markup or in a script, or by one of its files. Comments are not read.
     A style sheet says how a component is drawn where it stands, and brings none: there only its files count. */
 const named = (text, sheet = false) => {
