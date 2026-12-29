@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-21.5: the ten of tables (no version)
-AR-21.5 · 2026-12-29 · 00:02 to 01:19 UTC · 77 min (about 10 min of it a wait for checks)
+AR-21.5 · 2026-12-29 · 00:02 to 01:45 UTC · 103 min (about 30 min of it a wait for checks)
 - **One markup in rcl, esc, portfolio and grv** for `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history`. Until now rcl alone drew them. Ten files of markup went out of rcl, and 157 lines of its CSS.
 - **Each theme keeps the character of its app.** esc: a table is a plate of glass, and the page that is open is pressed in. portfolio: the heads are labels in capitals over the thick line, and orange is what is on: the head that sorts, a tick, the page that is open. grv: a table is a dark window with a yellow head where it sorts, ticks are teal, and pages and tools are keys.
 - **A table scrolls by itself** in a place with a height of its own, and the line under it stays. That was a rule of the tile of rcl, so an app had to write it. It is in the layout now (`ui/lib/work-table.css` and the five round it; `pick-rows.css` is new).
@@ -19,6 +19,7 @@ AR-21.5 · 2026-12-29 · 00:02 to 01:19 UTC · 77 min (about 10 min of it a wait
 - **A find, repaired:** in the markup of rcl a line of `history` that begins with a name had it at its end: "paid 240.00Mill Bakery". An app that copied it had that too. The new one is right.
 - **Tests:** one page with the tables, the same hands on it in each theme, light and dark (`ui/tests/lib-base.spec.ts`): tick, open, edit, take a column away, turn a page, and all words at 4.5 to 1. The signs of the tables are in the test with forced colours. The faults that a test plants in the ten stand in `theme.css` now, with the same results. No limit changed.
 - **The review found two errors, both in grv by day:** a button, a field or a switch in a table, and the pages of a list in a box that opens, had light words on light keys (1.08 to 1). It also found that a table in a popover was 0 px wide in each theme, that rules of a page for `th`, `td`, `li`, `label` and headings moved the ten, and two weak hovers in grv. All are repaired, and the tests measure them now.
+- **Two tiles of the board are higher:** `pagination` by 38 px, for the fields of esc and the keys of grv, and `machine-mark` by 10 px, which did not fit in portfolio since AR-18.36 and AR-21.4 met.
 - **The guides of the ten** say that four themes draw them.
 - **The pages of the older rows** (`docs/plans/ar-18/`) keep the old drawing in `table-by-hand.css` there.
 

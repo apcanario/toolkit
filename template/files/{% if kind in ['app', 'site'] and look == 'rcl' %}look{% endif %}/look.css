@@ -959,7 +959,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="act-on-many"] > button:active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
 :root:root :where([data-part="act-on-many"] > button:is(:disabled, [aria-disabled="true"])):where(:not([class])) { color: var(--a-faint); cursor: default; }
 :root:root :where([data-part="act-on-many"] > button:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
-:root:root :where([data-part="act-on-many"] > [data-part="toolbar"]):where(:not([class])) { justify-content: flex-end; min-width: 64px; padding: 0; border: 0; }
+:root:root :where([data-part="act-on-many"] > [data-part="toolbar"]):where(:not([class])) { justify-content: flex-end; min-width: calc(80px - 16px * var(--a-dense)); padding: 0; border: 0; }
 :root:root :where([data-part="act-on-many"] > [data-part="toolbar"] > [data-part="button"]):where(:not([class])) { color: var(--on-fill); }
 @media (forced-colors: active) {
 :root:root :where([data-part="act-on-many"] > [data-el="clear"]):where(:not([class]))::before, :root:root :where([data-part="act-on-many"] > [data-el="said"]):where(:not([class]))::before, :root:root :where([data-part="act-on-many"] [data-el="more"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
