@@ -41,6 +41,16 @@ test('combobox and multiselect: the words that come after a reset stay, and the 
   await start(page, form(bare('combobox'))); expect(await run(page, `form.reset(); lib.combobox.open(one('[data-part="combobox"]')); await rest(); return one('[data-el="box"]').matches(':popover-open');`), 'opened in code').toBe(true);
   expect(await run(page, `write(input, 'Braga'); say(input, 'change'); form.reset(); await rest(); return [input.value, value.value, input.validity.valid];`), 'the first pick is back, with its words').toEqual(['Porto', 'opo', true]);
 });
+test('combobox: words that a script writes after a reset with no event stay, and the first value does not go out with them; also outside the form', async ({ page }) => {
+  const FIRST = bare('combobox'), NONE = FIRST.replace('value="Porto"', '').replace('value="opo"', ''), out = (html: string) => form('') + html.replaceAll('<input', '<input form="form"'), PUT = `write(input, 'Braga'); say(input, 'change'); await rest(); form.reset();`, NOW = 'await rest(); return [input.value, value.value, input.validity.valid];';
+  for (const [where, html] of [['inside', form(FIRST)], ['outside', out(FIRST)]]) {
+    await start(page, html);
+    for (const how of ['', "sync(one('[data-part=\"combobox\"]'));", "one('[data-el=\"list\"]').append(document.createElement('li'));"]) expect(await run(page, `${PUT} input.value = 'zzz'; ${how} ${NOW}`), `${where} ${how}`).toEqual(['zzz', '', false]);
+    expect(await run(page, `${PUT} ${NOW}`), where).toEqual(['Porto', 'opo', true]);
+    expect(await run(page, `${PUT} input.value = 'x'; value.value = 'bga'; ${NOW}`), `${where}: the app wrote the value too`).toEqual(['Braga', 'bga', true]);
+  }
+  await start(page, out(NONE)); expect(await run(page, `${PUT} write(input, 'Braga'); await rest(); return [input.value, value.value];`)).toEqual(['Braga', '']);
+});
 test('upload: the file of before the reset does not come back, and the new one is there', async ({ page }) => {
   await start(page, form(bare('upload')));
   expect(await run(page, `const files = one('input[type="file"]'), put = name => { const box = new DataTransfer(); box.items.add(new File([name], name, { type: 'application/pdf' })); files.files = box.files; say(files, 'input', 'change'); }, inside = () => [...files.files].map(f => f.name), rows = () => [...root.querySelectorAll('[data-el="row"]:not([hidden]) [data-el="label"]')].map(l => l.textContent).filter(name => /^[ab][.]/.test(name));

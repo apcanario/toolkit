@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
+TK-41 · 2026-12-29 · 07:02 to @END@ UTC · @MIN@ min
+- **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.
+- **One repair for all:** `afterReset()` in `ui/lib/core.js`. It runs when the browser has put the first values back: before the next event that a part hears before `sync()` and before the library looks at a change, else with the timer. A `combobox` outside its form is brought in line too. `tag-field`, `date`, `any-colour`, `choice`, `stars`, `date-range`, `time-field` and `pick-in-levels` did not have the fault. `ui/tests/lib-reset.spec.ts` has a case for each part that did.
+- **A test of time takes no single number any more:** `ui/tests/steady.ts` measures one time, and when that is over the limit five times more, each on a new page. The middle of the five is judged, corrected by the fixed work of `swap-judge.ts`, so a stall is no slow list. A green test costs what it did. In it: `multiselect`, `combobox`, `pick-rows`, `own-columns`, `thread`; and the 5,000 files of `guard/test_guard.py` take the middle of three. No limit changed.
+- Seven planted faults of `docs/plans/ar-18` follow the lines that moved.
+
 ## 2026-12-29 — AR-18.41: a text editor (no version)
 AR-18.41 · 2026-12-29 · 02:34 to 05:58 UTC · 108 min, and 1 h 36 min parked
 - **`text-editor`:** a field for a longer text with headings, lists, bold, italic and links, with the tools in a `toolbar` over it. By key too: Ctrl B, I, K, Z. A word, a tool and a paste are each one step of the way back.

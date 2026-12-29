@@ -81,8 +81,8 @@ export function arrows(e, group, root, kind) {
 // what the parts still have to do for a reset: { e, run }
 const owed = new Set();
 const pay = one => { if (owed.delete(one) && !one.e.defaultPrevented) one.run(); };
-/** In a listener of reset: the browser puts the first values back after the event, and says nothing. run() lets go of what the part kept of the old ones. It runs when they are back: before the next event that a part hears and before sync(), else with a timer. The timer alone comes too late: a script that writes after its reset(), and on a busy machine a letter, are there before it. Not when the app stopped the reset. */
-export function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(() => pay(one)); }
+/** In a listener of reset: the browser puts the first values back after the event, and says nothing. run() lets go of what the part kept of the old ones. It runs when they are back: before the next event that a part hears, before sync() and before the library looks at a change of the page, else with a timer, and all parts together. The timer alone comes too late: a script that writes after its reset(), and on a busy machine a letter, are there before it. Not when the app stopped the reset. */
+export function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(resetDone); }
 /** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
 export const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
 
@@ -113,6 +113,7 @@ export function mount(root = document) {
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
+    resetDone();
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };

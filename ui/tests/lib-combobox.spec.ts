@@ -149,13 +149,11 @@ test('letters that Unicode does not take apart: lodz finds Łódź', async ({ pa
 });
 test('500 answers: a letter is answered in less than 100 ms by a machine four times slower', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
-  await open(page, part(NAMES)); await field(page).focus(); await page.keyboard.press('ArrowDown');
-  // each round begins with a list that is new to the library: the first letter costs the most
-  const { slow, said } = await steady(page, 100, rounds => page.evaluate(async rounds => {
-    const input = (window as any).one('#customer') as HTMLInputElement, list = (window as any).one('[data-el="list"]') as HTMLElement, fresh = list.innerHTML, all: number[][] = [];
-    for (let round = 0; round < rounds; round++) { list.innerHTML = fresh; await new Promise(done => setTimeout(done)); document.body.offsetHeight; const took: number[] = []; for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) /* each of them changes the list */ { input.value = text; const from = performance.now(); input.dispatchEvent(new Event('input', { bubbles: true })); await null; document.body.offsetHeight; /* with what the library does after the change */ took.push(performance.now() - from); } all.push(took); }
-    return all;
-  }, rounds), 4);
+  const { slow, said } = await steady(page, 100, async () => { await open(page, part(NAMES)); await field(page).focus(); await page.keyboard.press('ArrowDown'); }, () => page.evaluate(async () => {
+    const input = (window as any).one('#customer') as HTMLInputElement, took: number[] = [];
+    for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) /* each of them changes the list */ { input.value = text; const from = performance.now(); input.dispatchEvent(new Event('input', { bubbles: true })); await null; document.body.offsetHeight; /* with what the library does after the change */ took.push(performance.now() - from); }
+    return took;
+  }), 4);
   console.log(`a letter with 500 answers, processor 4 times slower; ${said}`); expect(slow, said).toEqual([]);
 });
 test('with no script it is a field, and the list is not in the page', async ({ browser }) => {

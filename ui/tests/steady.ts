@@ -1,30 +1,29 @@
 // For a test that asks if something is done in time. One number says as much of the machine as of the library: a runner that stands still for 100 ms is no slow list.
-// So the same acts are made in three rounds, and the middle one of each act is judged. When one is over the limit all of it is measured again, in five rounds and with the runner
-// measured too, as for a swap (swap-judge.ts). What is slow is over in both; a stall is not. The second measure is made only then, so a green test pays for two rounds more and no fixed work.
+// So the acts are made one time on a new page, and when all are under the limit that is enough. When one is over, all of it is made again on five new pages, and the middle one of each act is judged,
+// with the runner measured too, as for a swap (swap-judge.ts). What is slow is over in both, also what is slow only the first time in a page; a stall is not.
 import type { Page } from '@playwright/test';
 import { CAP, NORMAL, correction, fixedWork } from './swap-judge';
 
-const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
-/** The middle of each act. rounds[r][i]: the ms of act i in round r. */
-export const middles = (rounds: number[][]) => rounds[0].map((_, i) => middle(rounds.map(round => round[i])));
-/** The acts that are over the limit in the first measure, and in the second after the correction. cold: the middle of all acts of the first round, for a list that is slow only until the page is warm; with fewer than three acts nobody can tell it from a stall. */
-export function judgeSteady(first: number[][], limit: number, again?: { rounds: number[][]; work: number | null }) {
-  const { by } = again?.work ? correction(again.work) : { by: 1 }, one = middles(first), two = again && middles(again.rounds).map(t => t / by), cold = first[0].length < 3 ? 0 : middle(first[0]) / by;
-  return { by, times: two ?? one, cold, slow: one.flatMap((t, i) => t >= limit && (!two || two[i] >= limit) ? [i] : []), slowCold: cold >= limit };
+const AGAIN = 5, middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
+/** first: the ms of each act. again: the same on new pages, and the fixed work, or null where nobody can measure it. slow: the acts that are over the limit in both. */
+export function judgeSteady(first: number[], limit: number, again?: { rounds: number[][]; work: number | null }) {
+  const { by, runner } = again?.work ? correction(again.work) : { by: 1, runner: 1 }, times = again ? first.map((_, i) => middle(again.rounds.map(round => round[i])) / by) : first;
+  return { by, runner, times, slow: first.flatMap((t, i) => t >= limit && times[i] >= limit ? [i] : []) };
 }
-/** measure(rounds): makes the acts so many times, and gives their ms. brake: how many times slower the processor is, in Chromium. Gives back `slow`, the acts that are too slow (-1: the first round), and `said`, a line for the log. */
-export async function steady(page: Page, limit: number, measure: (rounds: number) => Promise<number[][]>, brake = 1) {
+/** open(): the page, new each time. acts(): makes the acts one time and gives the ms of each. brake: how many times slower the processor is in the acts, in Chromium. Gives back `slow`, the numbers of the acts that are too slow, and `said`, a line for the log. The page is then as after one time. */
+export async function steady(page: Page, limit: number, open: () => Promise<unknown>, acts: () => Promise<number[]>, brake = 1) {
   const cpu = page.context().browser()?.browserType().name() === 'chromium' ? await page.context().newCDPSession(page) : null, rate = (n: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate: n });
-  // the fixed work is always done at 6x, for which NORMAL is measured
-  const runner = async () => { if (!cpu) return null; await rate(6); const ms = await fixedWork(page); await rate(brake); return ms; };
-  if (brake > 1) await rate(brake);
-  const first = await measure(3);
-  let now = judgeSteady(first, limit), said = `the middle of three: ${now.times.map(t => t.toFixed(1)).join(' ')} ms, as measured ${first.map(round => round.map(t => Math.round(t)).join(' ')).join(' | ')}`;
-  if (now.slow.length || now.slowCold) {
-    const before = await runner(), rounds = await measure(5), after = await runner(), work = before && after && (before + after) / 2;
+  const once = async () => { await open(); await rate(brake); const ms = await acts(); await rate(1); return ms; };
+  // always at 6x, for which NORMAL is measured
+  const runner = async () => { if (!cpu) return null; await rate(6); const ms = await fixedWork(page); await rate(1); return ms; };
+  const show = (round: number[]) => round.map(t => t.toFixed(1)).join(' '), first = await once();
+  let now = judgeSteady(first, limit), said = `${show(first)} ms`;
+  if (now.slow.length) {
+    const before = await runner(), rounds: number[][] = [];
+    while (rounds.length < AGAIN) rounds.push(await once());
+    const after = await runner(), work = before && after && (before + after) / 2;
     now = judgeSteady(first, limit, { rounds, work });
-    said += `; over the limit of ${limit}, so again, the middle of five, ${work ? `fixed work ${work.toFixed(1)} ms, normal ${NORMAL}, corrected by ${now.by.toFixed(2)} (${CAP} at the most)` : 'not corrected'}: ${now.times.map(t => t.toFixed(1)).join(' ')} ms, as measured ${rounds.map(round => round.map(t => Math.round(t)).join(' ')).join(' | ')}`;
+    said += `; over the limit of ${limit}, so again on ${AGAIN} new pages: the middle ${show(now.times)} ms, ${work ? `fixed work ${work.toFixed(1)} ms, normal ${NORMAL}, corrected by ${now.by.toFixed(2)}${now.runner > CAP ? `, and the runner is ${now.runner.toFixed(2)}x slower, beyond the cap: it can be the reason` : ''}` : 'not corrected'}; as measured ${rounds.map(show).join(' | ')}`;
   }
-  if (brake > 1) await rate(1);
-  return { slow: [...now.slowCold ? [-1] : [], ...now.slow], said };
+  return { slow: now.slow, said };
 }

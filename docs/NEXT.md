@@ -1,5 +1,10 @@
 # Next
 
+**A reset, and the tests of time (2026-12-29, step TK-41):** `afterReset()` in `ui/lib/core.js`, and `ui/tests/steady.ts`. No version.
+- **A part that keeps something of its own** lets go of it with `afterReset(e, run)` in its listener of `reset`, and not with a `setTimeout`; its case goes into `ui/tests/lib-reset.spec.ts`.
+- **A new test of time** takes `steady(page, limit, open, acts, brake)`, and not one number.
+- Not changed: four tests in Python with a limit of 10 to 30 s for a thing of a few seconds at the most (`guard`, `narrative`, `template`). They ask if something hangs.
+
 **Text editor (2026-12-29, step AR-18.41):** the component `text-editor`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.41. Built on AR-18.39. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-41.jpg`, `desktop-41.jpg` and `themes-41.jpg`, and the merge.
 - Backlog: "- " and "1. " at the beginning of a line make a list, and `**` makes bold.

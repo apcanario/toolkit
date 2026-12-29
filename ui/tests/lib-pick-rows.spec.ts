@@ -156,9 +156,8 @@ test('the line alone: the app has the number, and hears what was pressed; a lang
   await page.locator('[data-el="tool"][value="paid"]').focus(); expect(await count(0)).toBe('Nothing is ticked'); expect(await has(page)).toBe('said');
 });
 test('500 rows: one stop, and a tick of all in less than a second', async ({ page }) => {
-  await open(page, list(lines(1, 500)), { css: CSS, app }); expect(await page.locator('#rows [data-tick] [tabindex="0"]').count()).toBe(1);
-  // each round ticks all of them, and takes the ticks away before it
-  const { slow, said } = await steady(page, 1000, rounds => page.evaluate(async rounds => { const { one } = window as any, lead = one('#lead') as HTMLInputElement, shown = () => new Promise(done => requestAnimationFrame(() => setTimeout(done))), all: number[][] = []; for (let i = 0; i < rounds; i++) { if (lead.checked) { lead.click(); await shown(); } const from = performance.now(); lead.click(); await shown(); all.push([performance.now() - from]); } return all; }, rounds));
+  const { slow, said } = await steady(page, 1000, async () => { await open(page, list(lines(1, 500)), { css: CSS, app }); expect(await page.locator('#rows [data-tick] [tabindex="0"]').count()).toBe(1); },
+    () => page.evaluate(async () => { const from = performance.now(); (window as any).one('#lead').click(); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); return [performance.now() - from]; }));
   expect((await is(page)).says).toBe('500 orders ticked'); expect(slow, said).toEqual([]);
 });
 test('axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone', async ({ page }) => {

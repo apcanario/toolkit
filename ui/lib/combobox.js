@@ -1,11 +1,11 @@
 // Combobox, "search and pick": a person types, the list under the field gets shorter, and one of its answers is picked. The value of that one goes out with the form.
 // The answers are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. The list, its keys and its roles are of pick-list.js; label, hint and error are those of a field (entry.js). The rule: parts/combobox.json.
-import { afterReset, all, define, isOff, named, partOf, send, sync } from './core.js';
-import { entry } from './entry.js';
+import { afterReset, all, define, isControlled, isOff, named, partOf, send, sync } from './core.js';
+import { entry, outside } from './entry.js';
 import { isOpen } from './hang.js';
 import { boxOf, carrierOf, choose, close, filter, inputOf, isBusy, moves, nowOf, openList, optionsOf, pickedOf, plain, plainOf, roles, rule, shown, turns, typed, unasked, valueOf, wordsOf, worldOf } from './pick-list.js';
 
-const PART = 'combobox', base = entry(PART);
+const PART = 'combobox', MINE = `[data-part="${PART}"]`, base = entry(PART);
 /** Open the list, also in code. False: the field is off. */
 export const open = openList;
 /** Words that are none of the answers are no value. */
@@ -85,11 +85,13 @@ define(PART, {
       base.on.reset(e);
       // taken now: in a shadow root the event has no target any more when the timer runs
       const { target } = e;
-      afterReset(e, () => { for (const el of all(target, `[data-part="${PART}"]`)) {
+      afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) {
+        const input = inputOf(el), carrier = carrierOf(el), first = carrier.defaultValue;
         unasked(el);
-        // the first pick, and no more the old one. When a script has written other words since, those stay
-        const input = inputOf(el), first = carrierOf(el).defaultValue;
-        Object.assign(worldOf(el), { value: input.value === input.defaultValue ? undefined : first, words: first && input.defaultValue });
+        // a script has written other words since: they stay, and the first value is not theirs
+        if (!isControlled(el) && input.value !== input.defaultValue && carrier.value === first) carrier.value = '';
+        // the words of the old pick mean nothing now, also when the same ones stand there again
+        Object.assign(worldOf(el), { value: undefined, words: first && input.defaultValue });
         sync(el);
       } });
     },
