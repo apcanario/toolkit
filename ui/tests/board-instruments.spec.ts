@@ -9,7 +9,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
 
-test.describe.configure({ timeout: 90_000 });
+// in WebKit with no graphics card a change of look takes 1 to 2 s, and some of these go through all of them
+test.describe.configure({ timeout: process.env.UI_WEBKIT ? 240_000 : 90_000 });
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const NAMES = ['D3', 'A3', 'B♭3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4'];

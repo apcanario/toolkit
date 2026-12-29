@@ -107,6 +107,14 @@ test('the Tab key comes in at a row that one sees, and goes back to the one of b
   const { first } = await seen(page), stops = await page.locator('#rows [tabindex="0"]').evaluateAll(all => all.map(e => (e as any).value)); expect(new Set(stops).size, stops.join()).toBe(1); expect(stops.length).toBe(2); expect(first - +stops[0]).toBeGreaterThanOrEqual(0); expect(first - +stops[0]).toBeLessThan(2);
   const top = (await seen(page)).top; await page.locator('thead button').last().focus(); await drawn(page); expect((await seen(page)).top, 'the head has the focus').toBe(top); await key(page, 'Tab', `Tick ${stops[0]}`); expect((await seen(page)).top, 'nothing moves').toBe(top); await key(page, 'Tab', `Acts of ${stops[0]}`); await key(page, 'ArrowDown', `Acts of ${+stops[0] - 1}`); await key(page, 'End', 'Acts of 1');
 });
+test('straight in a dialog, with a height of its own: the rows are seen, the head stays, and the last ones come', async ({ page }) => {
+  for (const high of ['height: 300px', 'max-height: 300px; height: 90vh']) {
+    await open(page, `<dialog id="d" style="${high}">${table()}</dialog>`, { css: `${CSS} #box { height: auto }`, app: `${APP} root.getElementById('d').showModal();` }); await drawn(page); await drawn(page);
+    const { first, many } = await seen(page); expect(first, high).toBe(10000); expect(many, high).toBeGreaterThan(3); expect(many, high).toBeLessThan(40);
+    await to(page, 1e9); await to(page, 1e9); const end = await seen(page); expect(end.last, high).toBe(1); expect(end.many, high).toBeGreaterThan(3);
+    expect((await page.locator('#box').boundingBox())!.height, 'the height of the dialog is its limit').toBeLessThanOrEqual(300); await expect(page.locator('[data-flat]')).toHaveCount(0);
+  }
+});
 test('a head sorts the list and not the rows that are here: the app does it, and one is at the top', async ({ page }) => {
   await start(page); await to(page, 90000); await told(page); await page.getByRole('button', { name: 'No' }).click(); await drawn(page); expect(await seen(page)).toMatchObject({ first: 1, top: 0 }); expect(await page.locator('thead [aria-sort]').evaluateAll(all => all.map(e => [e.textContent, e.getAttribute('aria-sort')]))).toEqual([['No', 'ascending']]);
   expect((await run(page, 'window.asked.at(-1).fresh'))).toBe(true); await page.getByRole('button', { name: 'No' }).click(); await drawn(page); expect((await seen(page)).first).toBe(10000); await to(page, 1e9); expect((await seen(page)).last).toBe(1);

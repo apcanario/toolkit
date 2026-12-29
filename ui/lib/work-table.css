@@ -3,8 +3,8 @@
 :where([data-part="work-table"]) { justify-self: stretch; container-type: inline-size; min-width: 0; }
 /* in a place with a height of its own the rows scroll, and the line under them stays */
 :where([data-part="work-table"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; max-height: 100%; }
-/* straight in a dialog with no height of its own 100% is 0 in Safari, and no row is seen: there the dialog scrolls. Only Safari knows this property */
-@supports (-webkit-nbsp-mode: space) { dialog > :where([data-part="work-table"], [data-part="pick-rows"], [data-part="open-rows"], [data-part="own-columns"], [data-part="cells-to-edit"], [data-part="huge-table"]) { max-height: none; } }
+/* data-flat: straight in a dialog with no height of its own 100% is 0 in Safari, and no row is seen. The library says so when it measures */
+dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 /* a cell that has the focus never lies under what stays */
 :where([data-part="work-table"]) :where([data-part="table"]) { scroll-padding: var(--held-top, 0px) var(--held-end, 0px) 0 var(--held-start, 0px); }
 :where([data-part="work-table"]) :where([data-part="table"]):dir(rtl) { scroll-padding: var(--held-top, 0px) var(--held-start, 0px) 0 var(--held-end, 0px); }

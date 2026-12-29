@@ -7,7 +7,6 @@
 - **After a slice with many tests:** `node ui/times.mjs --webkit` when the night was green.
 - Backlog, a find: **the board is slow in Safari.** It opens in 8 s on this machine, and most of that is styles: each tile is asked, also those that nobody sees. To try: in WebKit the tiles that wait with `display: none` inside, and a key for the 300 rules that have none (they end in an element with no name, as `svg`).
 - Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
-- Backlog, a find: a table in a box inside a dialog, and not straight in it, was not tried with a dialog of a fixed height in Safari.
 - Not seen: Safari itself, an iPhone, a screen reader.
 
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.

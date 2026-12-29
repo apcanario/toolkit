@@ -424,6 +424,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const heard = () => page.evaluate(() => (window as any).heard.splice(0)), at = () => page.evaluate(() => (window as any).root.activeElement.id);
     await page.locator('#r').focus(); await page.keyboard.press('ArrowLeft'); await expect(page.locator('#r')).toHaveValue('5'); expect(await heard()).toEqual(['input r', 'change r']);
     await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await expect(page.locator('#r')).toHaveValue('1'); await heard(); await page.keyboard.press('ArrowRight'); await expect(page.locator('#r')).toHaveValue('1'); expect(await heard(), 'at its end').toEqual([]);
+    await page.locator('#r').evaluate(e => { (e as HTMLInputElement).value = '3'; e.style.writingMode = 'vertical-lr'; }); await page.locator('#r').focus(); expect(await page.locator('#r').evaluate(e => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true, composed: true }))), 'one that stands upright is of the browser').toBe(true); await heard();
     await page.locator('#b').focus(); await page.keyboard.press('ArrowLeft'); expect(await at()).toBe('c'); await expect(page.locator('#c')).toBeChecked(); expect(await heard()).toEqual(['input c', 'change c']);
     await page.keyboard.press('ArrowLeft'); expect(await at(), 'and round').toBe('a'); await page.keyboard.press('ArrowRight'); expect(await at()).toBe('c');
   });

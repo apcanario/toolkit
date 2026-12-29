@@ -17,7 +17,7 @@ The command that shows them: `webkitgtk/setup.sh`, and then the test by its file
 | `lib-text-editor:94` | L | WebKit says no `beforeinput` for a Backspace with nothing before it in the whole text | `keydown` takes the first line out of its heading or list |
 | `lib-number-field:44` | L | `stepDown()` in an empty field with `min="1"` does nothing in WebKit, as the standard says, and gives 1 in Chromium | the part begins at the least |
 | `lib-chart:85`, `:94` | L | The part draws inside the answer of its ResizeObserver, and WebKit says so as an error | in the next frame |
-| `lib-cells-to-edit:47`, `lib-own-columns:78` | L | `max-height: 100%` straight in a `<dialog>`, whose height the browser sets to `fit-content`, is 0: no row was seen | `none` there, for Safari alone |
+| `lib-cells-to-edit:47`, `lib-own-columns:78` | L | `max-height: 100%` straight in a `<dialog>`, whose height the browser sets to `fit-content`, is 0: no row was seen | the part measures: when its box is 0 high it gets the height of the window as its limit (`data-flat`) |
 | `lib-pick-rows:142` (two), `lib-many-tabs:44`, `:55`, `lib-large-number:61` | T | `sans-serif` and the letters of a button are wider there, so other things have room | `desk-page.ts` names the letters |
 | `lib-huge-table:110` | T | Playwright scrolls to a button before its click, in WebKit also to one in a head that sticks | a click at its place |
 | `lib-floating-button:53` | T | The place was asked before WebKit had scrolled | after the next picture |
@@ -29,7 +29,7 @@ The command that shows them: `webkitgtk/setup.sh`, and then the test by its file
 | `lib-pagination:77`, six in `lib-base` | T | WebKit has no forced colours | left out, with the reason |
 | `lib-text-editor:133`, `:166`, `lib-used-space:44`, `:50` | T | A keyboard of a phone, a finger and the accessibility tree come from Chromium's own door | left out, with the reason, as in the files beside them |
 | `board-instruments:645` | L | The board was busy for 10 s, its timer "too late" came in that stall, and it showed another look than the one in its address, though that one was there | a timer that is late itself waits once more (`within()` in `board.js`) |
-| `board-instruments:659` | L | `button-group` watches all that it stands in. When the page gets lower WebKit tells of `<html>` a round after `<body>`, and says so as an error | it hears the window, and not `<html>` |
+| `board-instruments:659` | L | `button-group` watches all that it stands in. When the page gets lower WebKit tells of `<html>` and `<body>` a round after what is in them, and says so as an error | it hears the window, and not these two |
 | `board-form:212` | T | The fade was asked for by a second question. With 1 s for a frame it was over by then | asked in the frames after the press |
 | `board-form:162`, `:185`, `board-instruments:133` | | The board took too long: see below | |
 
@@ -45,7 +45,7 @@ One test of `board-form:16` took 1.8 s on 27 December and 38 s on the 29th. Thre
 | the number of rules with no key | the same rules with a key outside `:where()` are faster | yes: 1.9 s before, 1.2 s after, two times each |
 | the measures of the parts | most of the time is in `clientWidth` and the like | in part: 4.6 of 12 s, and each of them is such a pass |
 
-The base stands on the board since 28 December: 1,900 rules, each `[data-cell]:has(> [data-place]) :where(...)`. A browser sorts its rules by the last element that they name, but WebKit does not look into `:where()`. So it asked each of them of each of 3,500 elements. `keyed()` of `board_build.py` writes a piece of that last name outside too, and takes the weight for it from the cell. About 1,600 of 2,100 selectors have one.
+The base stands on the board since 28 December: 1,900 rules, each `[data-cell]:has(> [data-place]) :where(...)`. A browser sorts its rules by the last element that they name, but WebKit does not look into `:where()`. So it asked each of them of each of 3,500 elements. `keyed()` of `board_build.py` writes a piece of that last name outside too, and takes the weight for it from the cell. About 1,750 of 2,100 selectors have one, by look.
 
 The rest is growth, from about 25 parts to 100, and is not repaired here: `docs/NEXT.md`.
 

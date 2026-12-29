@@ -26,7 +26,7 @@ function after(input, presses) {
   copy.value = input.value;
   if (presses > 0) copy.stepUp(steps); else copy.stepDown(steps);
   // empty, one less: Chromium begins at the least, and Safari does nothing
-  if (!copy.value && input.min !== '') copy.value = input.min;
+  if (presses < 0 && !copy.value && input.min !== '') copy.value = input.min;
   return copy.value;
 }
 /** A button that has nowhere to go is off. aria-disabled and not disabled: under a finger it goes off in the middle of some presses. */

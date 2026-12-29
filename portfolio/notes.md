@@ -981,8 +981,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** none, for nothing that a person sees changed.
 
 ### TK-46: the nightly run in WebKit
-- **Changed:** eleven files of the library, for Safari's engine; the letters of the test pages; the last step of the build of the board; and how the night is cut into parts.
-- **Decision:** one repair in the core for what the browser does to several parts: the arrows from right to left, and the place that Safari takes away after a focus. Lost: to leave these tests out for WebKit, for a person with an iPhone meets the same; and to write the height of a table in a dialog anew for all browsers, for only Safari has the fault.
-- **Numbers:** @NUMBERS@
-- **Went wrong:** the night stopped at six red tests in each part, so the row named seven and there were more than thirty, and 1,678 tests had not run at all. The browser of the night cannot be fetched in a session, so the tests ran in another build of the same engine, driven by Playwright. It found the same faults, and some that were its own.
+- **Changed:** 13 files of the library, for Safari's engine; the letters of the test pages; the last step of the build of the board; and how the night is cut into parts.
+- **Decision:** one repair in the core for what the browser does to several parts: the arrows from right to left, and the place that Safari takes away after a focus. Lost: to leave these tests out for WebKit, for a person with an iPhone meets the same; and a rule for each table in a dialog, for it took the limit away from a dialog with a height of its own.
+- **Numbers:** 37 reds told by run 52493370764, and 1,678 of 3,691 tests not run in it. One pass of styles over the board in WebKitGTK 1.9 s before and 1.2 s after (`docs/plans/tk-46/README.md`). 1,063 tests of the changed parts green in Chromium.
+- **Went wrong:** the night stopped at six red tests in each part, so the row named seven and there were more than thirty, and 1,678 tests had not run at all. The browser of the night cannot be fetched in a session, so the tests ran in another build of the same engine, driven by Playwright. It found the same faults, and some that were its own. The first repair of the table in a dialog took the height from the dialogs that have one, and a huge table in it stopped at row 225: a fresh reviewer found that.
 - **Picture:** none, for no drawing changed.
