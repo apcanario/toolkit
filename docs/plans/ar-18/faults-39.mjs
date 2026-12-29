@@ -18,7 +18,7 @@ export const FAULTS = [
   { name: "the shortest name wins", in: NAME, file: "at-name.js", from: "b.words.length - a.words.length", to: "a.words.length - b.words.length", test: "Mill Bakery" },
   { name: "a piece of a word counts as a name", in: NAME, file: "at-name.js", from: " && !LETTER.test(text[i + 1 + words.length] ?? '')", to: "", test: "a name counts while" },
   { name: "capitals count", in: NAME, file: "at-name.js", from: "text.slice(i + 1, i + 1 + words.length).toLowerCase() === words.toLowerCase()", to: "text.slice(i + 1, i + 1 + words.length) === words", test: "a name counts while" },
-  { name: "two values for one who is named two times", in: NAME, file: "at-name.js", from: "[...new Set(namesIn(el).map(one => one.value))]", to: "namesIn(el).map(one => one.value)", test: "a name counts while" },
+  { name: "two values for one who is named two times", in: NAME, file: "at-name.js", from: "[...new Set([...namesIn(el).map(one => one.value), ...kept])]", to: "[...namesIn(el).map(one => one.value), ...kept]", test: "a name counts while" },
   { name: "a typed name of two is one of them", in: NAME, file: "at-name.js", from: "(one.values.size === 1 ? [...one.values][0] : '')", to: "[...one.values][0]", test: "two with one name" },
   { name: "the one that was picked is not kept", in: NAME, file: "at-name.js", from: "known.picked = value; else", to: "known.picked = ''; else", test: "two with one name" },
   { name: "the second word is not searched", in: NAME, file: "at-name.js", from: "plainOf(option).includes(word)", to: "plain(wordsOf(option)).includes(word)", test: "two signs" },
