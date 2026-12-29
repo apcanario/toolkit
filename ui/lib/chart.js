@@ -105,8 +105,8 @@ function read(el) {
   }
   if (shown !== cross.hasAttribute('data-shown')) cross.toggleAttribute('data-shown', shown);
 }
-/** A new picture in the place of the old one. */
-const lay = (el, ...inside) => { const layer = make('div', { 'data-el': 'frame', 'aria-hidden': 'true' }, ...inside); named(el, 'frame')?.remove(); named(el, 'plot').prepend(layer); return layer; };
+/** A new picture in the place of the old one: its words. The svg comes to them with putIn(), when all is drawn in it: a mark that goes into the page by itself makes the browser ask all that is round it about each `:has()`. */
+const lay = (el, ...inside) => { const layer = make('div', { 'data-el': 'frame', 'aria-hidden': 'true' }, ...inside); named(el, 'frame')?.remove(); named(el, 'plot').prepend(layer); return layer; }, putIn = ({ svg, layer }) => layer.prepend(svg);
 /** The scale along the foot: as many steps as have room for their words. `ends` gives where it begins and ends, for the widths of its words; `side`: no word goes further. */
 function scaleAlong(values, { text, layer, least, room, ends, side, lang }) {
   for (let many = stepsOf(room); ; many--) {
@@ -119,7 +119,7 @@ function scaleAlong(values, { text, layer, least, room, ends, side, lang }) {
 /** Lying bars: a row under the other, each as high as it needs, so a long name has room: beside its bars, or over them. The scale lies under them. */
 function flat(el, v, wide) {
   const plot = named(el, 'plot'), { lines, rows } = v.data, { rtl } = v, turn = x => rtl ? wide - x : x, text = (name, words) => make('span', { 'data-el': name }, words), pile = isPile(el);
-  const names = rows.map(r => text('day', r.name)), svg = mark('svg', { width: wide }), layer = lay(el, svg, ...names);
+  const names = rows.map(r => text('day', r.name)), svg = mark('svg', { width: wide }), layer = lay(el, ...names);
   const own = names.map(size), want = Math.ceil(Math.max(...own.map(s => s[0]))), beside = want <= wide * SIDE;
   if (!beside) for (const n of names) { n.dataset.wraps = ''; n.style.width = `${wide}px`; }
   const values = reachOf(el, rows), start = beside ? want + 2 * AIR : 0;
@@ -140,13 +140,14 @@ function flat(el, v, wide) {
   const high = Math.ceil(foot + AIR + tickSizes[0][1]); svg.setAttribute('height', high); plot.style.setProperty('--chart-rows', `${high}px`);
   v.places = spans.map(([a, b], i) => beside ? (a + b) / 2 : (a - NAME - tall[i] + b) / 2);
   const l = turn(rtl ? end : start), r = turn(rtl ? start : end);
-  v.frame = { svg, lines, rows, scale, tell, pile, cut: isCut(el, lines), room: n => spans[n], at: (along, value) => [turn(x(value)), along], out: [rtl ? -5 : 5, 0], around: n => [l, spans[n][0] - NAME, r, spans[n][1] + NAME] };
+  v.frame = { svg, layer, lines, rows, scale, tell, pile, cut: isCut(el, lines), room: n => spans[n], at: (along, value) => [turn(x(value)), along], out: [rtl ? -5 : 5, 0], around: n => [l, spans[n][0] - NAME, r, spans[n][1] + NAME] };
   svg.append(mark('g', { 'data-el': 'cross' })); KINDS.bars(v.frame);
   Object.assign(named(el, 'hand').style, { left: `${l}px`, top: '0px', width: `${r - l}px`, height: `${foot}px` });
 }
 /** The axes, their words and the marks. All words are measured first, and then each has its place. */
 function frame(el, v, wide, high) {
   if (lies(el)) flat(el, v, wide); else stand(el, v, wide, high);
+  putIn(v.frame);
   const lost = named(el, 'lost'), many = v.data.lost; if (many && !lost) console.error(`toolkit parts: ${many} rows of a chart have no number that says where they stand, so they are not drawn, and nothing says so. Write <span data-el="lost" data-text=". Not drawn: {n}" hidden></span> beside its unit`, el);
   if (lost) { hideIt(lost, !many); const words = many ? (lost.dataset.text ?? '').replace('{n}', many) : ''; if (lost.textContent !== words) lost.textContent = words; }
   const from = named(el, 'from'); if (from) { const { scale, tell } = v.frame, says = scale.from > 0; hideIt(from, !says); const words = says ? (from.dataset.text ?? '').replace('{n}', tell(scale.from)) : ''; if (from.textContent !== words) from.textContent = words; }
@@ -158,7 +159,7 @@ function stand(el, v, wide, high) {
   let days = counts ? [] : rows.map(r => text('day', r.short)); const title = counts && v.data.along ? text('along', v.data.along, { style: `max-width: ${wide}px` }) : null, svg = mark('svg', { width: wide, height: high });
   // how many steps the scale has is a matter of how high the words are. So it is made with what they took the last time, and measured with them; only when that was wrong it is made again
   const axisOf = many => { const scale = scaleOf(values, { many, least: bars ? 0 : least }), tell = wordsOf(scale, langOf(el)); return { many, scale, tell, ticks: scale.ticks.map(n => text('tick', tell(n))) }; }; let axis = axisOf(stepsOf(high - v.taken));
-  const zero = title && text('day', '0'), layer = lay(el, svg, ...days, ...title ? [title] : [], ...names.filter(Boolean), ...axis.ticks, ...zero ? [zero] : []);
+  const zero = title && text('day', '0'), layer = lay(el, ...days, ...title ? [title] : [], ...names.filter(Boolean), ...axis.ticks, ...zero ? [zero] : []);
   let sizes = days.map(size), tickSizes = axis.ticks.map(size); const line = zero ? size(zero)[1] : Math.max(0, ...sizes.map(s => s[1])), under = title ? size(title) : [0, 0], nameSizes = names.map(n => n ? size(n) : [0, 0]); zero?.remove();
   const top = Math.ceil(line / 2), foot = Math.floor(high - line - AIR - (title ? under[1] + AIR / 2 : 0)) - .5;
   v.taken = high - (foot - top);
@@ -193,7 +194,7 @@ function stand(el, v, wide, high) {
       if (Math.abs(moved[k] - heights[k]) > 3) svg.append(mark('path', { 'data-el': 'lead', d: `M${turn(end - EDGE + 6)} ${heights[k].toFixed(1)}L${turn(end + EDGE / 2 - 2)} ${moved[k].toFixed(1)}` }));
     });
   }
-  v.frame = { svg, lines, rows, scale, tell, x: n => places[n], y, top, foot, points: (end - start) / rows.length >= POINT }; v.places = places;
+  v.frame = { svg, layer, lines, rows, scale, tell, x: n => places[n], y, top, foot, points: (end - start) / rows.length >= POINT }; v.places = places;
   // points stand anywhere in the plot: a mouse finds the one that is nearest, and not only the nearest row
   v.spots = dots ? rows.flatMap((r, n) => r.cells.flatMap(c => c.value === null ? [] : [[n, places[n], y(c.value)]])) : null;
   if (bars) {
@@ -213,8 +214,8 @@ function keys(el, { lines, rows, own, along }) {
 }
 /** How large a word of the axis is: another when the face comes late, and when the theme or the size of the page changes. Then all words have other places. */
 const letterOf = el => { const tick = named(el, 'tick'); return tick ? size(tick).join() : ''; };
-/** A table that is wider or higher than its box is a stop of the keyboard, or no key reaches the rest. */
-function reach(el) { const box = named(el, 'scroll'); if (!box?.clientWidth) return; if (box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1) { if (!box.hasAttribute('tabindex')) box.tabIndex = 0; } else if (box.getAttribute('tabindex') === '0') box.removeAttribute('tabindex'); }
+/** A table that is wider or higher than its box is a stop of the keyboard, or no key reaches the rest. Not asked while the table is closed: the browser would lay all of it out for the answer. It is asked when it opens (toggle). */
+function reach(el) { const box = named(el, 'scroll'); if (!box || box.closest('details:not([open])') || !box.clientWidth) return; if (box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1) { if (!box.hasAttribute('tabindex')) box.tabIndex = 0; } else if (box.getAttribute('tabindex') === '0') box.removeAttribute('tabindex'); }
 
 function draw(el) {
   const v = viewOf(el), stage = named(el, 'stage'), plot = named(el, 'plot'), hand = named(el, 'hand'), numbers = named(el, 'numbers'), key = named(el, 'key');

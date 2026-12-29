@@ -76,6 +76,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
+- **`chart`:** a change of theme or of the size of the letters takes less time: on a slow phone about a quarter less. The picture is the same.
 - **`thread`:** the list got a little shorter while a person scrolled, and the scroll bar moved. A year holds its real height before it is drawn.
 - **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.
 - **`history` in `rcl`:** a line that begins with a name had it at its end, as in "paid 240.00Mill Bakery". Copy the markup again.

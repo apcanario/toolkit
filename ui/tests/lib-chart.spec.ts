@@ -100,7 +100,21 @@ for (const [name, html, css, most] of [['lines', PART, CSS, 3], ['lines with the
   await open(page, html, { css }); await page.waitForTimeout(150);
   const cdp = await page.context().newCDPSession(page), layouts = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount')!.value; await cdp.send('Performance.enable');
   const again = (px: number) => page.evaluate(px => { const w = window as any, was = w.one('[data-el="frame"]'), sheet = new CSSStyleSheet(); sheet.replaceSync(`:is([data-el="tick"], [data-el="day"], [data-el="name"], [data-el="plot"]) { font-size: ${px}px !important }`); w.root.adoptedStyleSheets = [...w.root.adoptedStyleSheets, sheet]; w.sync(w.one('[data-part]')); return was !== w.one('[data-el="frame"]'); }, px);
+  await page.evaluate(() => { const w = window as any; w.marks = 0; new MutationObserver(list => { w.marks += list.filter(m => (m.target as Element).localName === 'svg').length; }).observe(w.one('[data-part]'), { childList: true, subtree: true }); });
   const from = await layouts(); expect(await again(15), 'it is drawn again').toBe(true); expect(await layouts() - from).toBeLessThanOrEqual(most);
+  expect(await page.evaluate(() => (window as any).marks), 'the picture comes into the page whole, and not mark by mark').toBe(0);
+});
+test('the first guess of the scale is not the last word: with high letters or a high plot it has the steps that have room', async ({ page }) => {
+  const steps = async (css: string) => { await open(page, PART, { css }); await page.waitForTimeout(100); const n = (await ticks(page)).length; await page.unrouteAll(); return n; };
+  const small = await steps(CSS), large = await steps(`${CSS} [data-el="tick"], [data-el="day"] { font-size: 60px !important }`);
+  expect(small, 'the letters are the reason').toBeGreaterThan(large);
+  await open(page, PART, { css: `${CSS} [data-el="tick"], [data-el="day"] { font-size: 60px }` }); await page.addStyleTag({ content: '[data-el="tick"], [data-el="day"] { font-size: 14px !important }' }); await expect.poll(async () => (await ticks(page)).length, 'and back').toBe(small);
+});
+test('a table that is closed is not laid out for a new picture; when it opens it is asked if it scrolls', async ({ page }) => {
+  const rows = Array.from({ length: 40 }, (_, i) => [`Day ${i + 1}`, i * 7 % 50]); await open(page, table(['Shop'], rows), { css: CSS });
+  // clientWidth of a box in a closed <details> makes the browser lay out what is in it
+  const asked = await page.evaluate(() => { const w = window as any, box = w.one('[data-el="scroll"]'); let n = 0; for (const name of ['clientWidth', 'scrollWidth', 'clientHeight', 'scrollHeight']) { const { get } = Object.getOwnPropertyDescriptor(Element.prototype, name)!; Object.defineProperty(box, name, { get() { n++; return get!.call(this); } }); } w.one('[data-el="table"]').tBodies[0].rows[3].cells[1].textContent = '49'; w.sync(w.one('[data-part]')); return n; });
+  expect(asked).toBe(0); await expect(page.locator('[data-el="scroll"]')).not.toHaveAttribute('tabindex'); await page.locator('summary').click(); await expect(page.locator('[data-el="scroll"]')).toHaveAttribute('tabindex', '0');
 });
 test('far out of view: it is measured again only when a person comes near, and new numbers are there at once', async ({ page }) => {
   await open(page, `<div style="height: 4000px"></div>${PART}`, { css: CSS }); await page.waitForTimeout(150); const start = () => page.locator('[data-el="hand"]').evaluate(e => parseFloat((e as HTMLElement).style.left)), was = await start();

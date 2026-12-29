@@ -1,5 +1,13 @@
 # Next
 
+**The chart in view (2026-12-29, step TK-49):** a change of look to portfolio or rcl with `chart` in view was over 200 ms at CPU 6x in five runs of five, and is under it. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.
+- **For a component that measures its words:** put all of them into the page, then read all sizes, and write nothing in between. Draw a picture outside the page and put it in whole. Ask nothing of a box in a closed `<details>`: the browser lays it out for the answer. `docs/plans/tk-49/rounds.mjs <look> <cell>` names each line that makes the browser work again.
+- Backlog, a find: `swap.spec.ts` asks each look after the one before it in the list. A person can go from any look to any other, and the four that draw a chart cost more straight after each other than after a look that has none. `docs/plans/tk-49/builds.mjs` measures those twelve ways; no test does.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real phone.
+
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.
 - **A find of the TR-5 block below is answered by TK-51:** a frame that has not begun to load says `complete` too. `examplesHere()` in `ui/tests/lib-docs.spec.ts` goes to each example first.
@@ -158,7 +166,7 @@
 - Backlog: a small map of the piece that one sees in `compare`, as `large-picture` has it.
 - Backlog: a door whose words the search of the browser finds while it is closed (`hidden="until-found"`).
 - Backlog, a find: in `ui/guide-check.test.mjs` two planted faults name a place in the list `related` of `tabs`, so a new name in that list makes them red. The way to `doors` stands in `not_when` of `tabs` for that.
-- Backlog, a find: with `chart` in view a change of look to portfolio took 301 ms and to rcl 286 at CPU 6x (one run here, the limit is 200). `ui/tests/swap.spec.ts` asks it of instruments only. With `doors` it is 164 at the most, with `compare` 146, with `tree` 155.
+- A find, done in TK-49: with `chart` in view a change of look to portfolio took 301 ms and to rcl 286 at CPU 6x (one run here, the limit is 200). With `doors` it is 164 at the most, with `compare` 146, with `tree` 155.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
