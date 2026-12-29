@@ -1199,14 +1199,14 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"], [data-el="list"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 :root:root :where([data-part="picture-row"] > [data-el="list"]:focus-visible):where(:not([class])) { outline-offset: -2px; }
 :root:root :where([data-part="picture-row"] > [data-el="foot"]):where(:not([class])) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); margin: calc((16 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; }
-:root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class])) { background: var(--a-line); }
+:root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class])) { background: linear-gradient(var(--a-line) 0 0) center / 100% 1px no-repeat; }
 :root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class]))::before { background: var(--a-mark); }
 :root:root :where([data-part="picture-row"] [data-el="at"]):where(:not([class])) { padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 :root:root :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"]):where(:not([class])) { width: var(--a-hit); padding: 0; --sign: var(--a-sign-next); }
 :root:root :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"]):where(:not([class])) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
 :root:root :where([data-part="picture-row"] [data-sign="before"]:dir(ltr)):where(:not([class]))::before, :root:root :where([data-part="picture-row"] [data-sign="after"]:dir(rtl)):where(:not([class]))::before { scale: -1 1; }
 @media (forced-colors: active) {
-:root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class])) { forced-color-adjust: none; background: Canvas; }
+:root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class])) { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; }
 :root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class]))::before { background: Highlight; }
 }
 :root:root :where([data-part="popover"]):where(:not([class])) { box-sizing: border-box; border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); opacity: 0; transition: opacity var(--a-fade) var(--a-ease), display var(--a-fade) allow-discrete, overlay var(--a-fade) allow-discrete; width: min(280px, var(--hang-wide, 100vw)); padding: calc((16 - 6 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); }

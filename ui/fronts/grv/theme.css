@@ -51,5 +51,3 @@
 [data-part="foot-bar"] [data-el="link"], [data-part="at-name"] > [data-el="box"] { --a-mark: var(--orange); }
 /* AR-18.17: the day that one has chosen has the colour of a key that is on */
 :root { --a-chosen: var(--teal); --a-on-chosen: var(--on); }
-/* AR-18.40: the piece of the row that is in view has the orange */
-[data-part="picture-row"] [data-el="line"], [data-part="picture-row"] :is([data-el="link"], [data-el="all"]) { --a-mark: var(--orange); }

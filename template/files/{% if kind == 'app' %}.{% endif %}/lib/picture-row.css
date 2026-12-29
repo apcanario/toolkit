@@ -15,7 +15,7 @@
 :where([data-part="picture-row"] [data-el="item"] img) { display: block; width: 100%; height: auto; aspect-ratio: var(--row-shape, 4 / 3); object-fit: cover; }
 :where([data-part="picture-row"] :is([data-el="name"], [data-el="more"])) { display: block; overflow-wrap: anywhere; }
 :where([data-part="picture-row"] > [data-el="foot"]:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
-:where([data-part="picture-row"] [data-el="line"]) { grid-column: 1 / -1; position: relative; height: 2px; overflow: hidden; }
+:where([data-part="picture-row"] [data-el="line"]) { grid-column: 1 / -1; position: relative; height: 3px; overflow: hidden; }
 :where([data-part="picture-row"] [data-el="line"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--row-from, 0) * 100%); width: calc(var(--row-part, 1) * 100%); }
 :where([data-part="picture-row"] [data-el="at"]) { margin: 0; }
 /* the words that are heard and not seen */

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROW = 'lib-picture-row';
 /** Each: a text in a file of ui/lib/, and what stands there instead. `test`: words of the test that can see it, `in`: its file. */
 export const FAULTS = [
-  { name: "a sliver counts as in view", in: ROW, file: "picture-row.js", from: "> r.width / 2", to: "> 0", test: "between two places" },
+  { name: "a sliver counts as in view", in: ROW, file: "picture-row.js", from: "Math.min(.5, ", to: "Math.min(0, ", test: "between two places" },
   { name: "the step is what is in view", in: ROW, file: "picture-row.js", from: "Math.round((named(el, 'list').clientWidth + step - a.width) / step)", to: "to - from + 1", test: "between two places" },
   { name: "hidden items count", in: ROW, file: "picture-row.js", from: "filter(item => !item.hidden)", to: "filter(item => item)", test: "an item that the app hides" },
   { name: "the words of many for one", in: ROW, file: "picture-row.js", from: "(from === to && one) || text", to: "text", test: "how many stand" },
@@ -46,12 +46,14 @@ export const FAULTS = [
   { name: "Control with an arrow", in: ROW, file: "picture-row.js", from: "e.ctrlKey || ", to: "", test: "all by key: Tab" },
   { name: "the arrow of a field", in: ROW, file: "picture-row.js", from: "|| e.target.matches('input, select, textarea, [contenteditable]')", to: "", test: "an arrow in a field" },
   { name: "the button loses the focus when the app draws again", in: ROW, file: "picture-row.js", from: "if (focused && now && now !== el) named(now, button.dataset.el)?.focus({ preventScroll: true });", to: "", test: "draws the row again" },
+  { name: "between two it is the first", in: ROW, file: "picture-row.js", from: "Math.min(.5, Math.max(...parts) - 1e-6)", to: ".5", test: "one at a time" },
+  { name: "an arrow stops at a card with nothing to press", in: ROW, file: "picture-row.js", from: "n += way;", to: "break;", test: "a card with nothing" },
   { name: "arrows the wrong way", in: ROW, file: "picture-row.js", from: "isRtl(list) ? -1 : 1", to: "1", test: "from right to left" },
   { name: "no Home", in: ROW, file: "picture-row.js", from: "Home: 0, ", to: "", test: "all by key: Tab" },
   { name: "no End", in: ROW, file: "picture-row.js", from: "End: items.length - 1", to: "", test: "all by key: Tab" },
   { name: "no arrows on plain pictures", in: ROW, file: "picture-row.js", from: "go(el, to, 'key'); return;", to: "return;", test: "pictures that nobody" },
-  { name: "the focus goes where nobody sees it", in: ROW, file: "picture-row.js", from: "if (now) stopOf(itemsOf(now)[to])?.focus", to: "stopOf(goal)?.focus", test: "can keep it" },
-  { name: "the focus stays behind", in: ROW, file: "picture-row.js", from: "if (now) stopOf(itemsOf(now)[to])?.focus({ preventScroll: true });", to: "", test: "all by key: Tab" },
+  { name: "the focus goes where nobody sees it", in: ROW, file: "picture-row.js", from: "if (now) stopOf(itemsOf(now)[n])?.focus", to: "stopOf(goal)?.focus", test: "can keep it" },
+  { name: "the focus stays behind", in: ROW, file: "picture-row.js", from: "if (now) stopOf(itemsOf(now)[n])?.focus({ preventScroll: true });", to: "", test: "all by key: Tab" },
   { name: "three in a narrow place", in: ROW, file: "picture-row.css", from: "--view: 2;", to: "--view: 3;", test: "how many stand" },
   { name: "never five", in: ROW, file: "picture-row.css", from: "(min-width: 1100px)", to: "(min-width: 9100px)", test: "how many stand" },
   { name: "the app cannot say how many", in: ROW, file: "picture-row.css", from: "var(--row-view, var(--view))", to: "var(--view)", test: "how many stand" },

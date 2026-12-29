@@ -11,8 +11,9 @@ const isRtl = el => getComputedStyle(el).direction === 'rtl';
 
 /** The first and the last item in view, from 0, and how many have room. More than half of an item in view counts. */
 function seen(el) {
-  const items = itemsOf(el), box = named(el, 'list').getBoundingClientRect(), on = items.map(item => { const r = item.getBoundingClientRect(); return Math.min(r.right, box.right) - Math.max(r.left, box.left) > r.width / 2; });
-  const from = Math.max(0, on.indexOf(true)), to = Math.max(from, on.lastIndexOf(true));
+  const items = itemsOf(el), box = named(el, 'list').getBoundingClientRect(), parts = items.map(item => { const r = item.getBoundingClientRect(); return (Math.min(r.right, box.right) - Math.max(r.left, box.left)) / r.width; });
+  // with one in view there is a moment when none has its half: then the largest piece counts
+  const least = Math.min(.5, Math.max(...parts) - 1e-6), from = Math.max(0, parts.findIndex(p => p > least)), to = Math.max(from, parts.findLastIndex(p => p > least));
   // from the step of one item to the next, and not from what is in view: between two places one more or one less is in view
   const [a, b] = items.map(item => item.getBoundingClientRect()), step = b ? Math.abs(b.left - a.left) : 0;
   return { items, from, to, room: step ? Math.max(1, Math.min(items.length, Math.round((named(el, 'list').clientWidth + step - a.width) / step))) : 1 };
@@ -94,9 +95,12 @@ define(PART, {
       if (to === undefined) return;
       e.preventDefault();
       if (!item) { go(el, to, 'key'); return; }
-      const goal = items[to], now = goal && stopOf(goal) && show(el, goal, 'focus');
+      // one with nothing to press is no stop: on to the next one that is
+      let n = to;
+      for (const way = e.key === 'Home' ? 1 : e.key === 'End' ? -1 : to - from; items[n] && !stopOf(items[n]);) n += way;
+      const goal = items[n], now = goal && show(el, goal, 'focus');
       // the row brings it, softly: the browser would jump
-      if (now) stopOf(itemsOf(now)[to])?.focus({ preventScroll: true });
+      if (now) stopOf(itemsOf(now)[n])?.focus({ preventScroll: true });
     },
   },
 });

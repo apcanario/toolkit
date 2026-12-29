@@ -61,7 +61,7 @@
   ],
   "access": [
     "a list with a name: a screen reader says how many items there are, and reaches those that are out of view too",
-    "after a button or an arrow a screen reader hears which ones are in view now, one time, when the row stands still",
+    "after a button, or an arrow on the row itself, a screen reader hears which ones are in view now, one time, when the row stands still",
     "the focus stays on the button, so one can press it again; at the end it is off and keeps the focus",
     "nobody must swipe: the two buttons and the keys do all of it",
     "with less motion the row jumps and does not glide"

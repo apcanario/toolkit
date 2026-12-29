@@ -51,6 +51,14 @@ test('a row that stands between two places: more than half of an item counts, a 
   await open(page, PART, { css: `${CSS} ul[data-el="list"] { scroll-snap-type: none }` }); await stands(page, '1 to 2 of 7'); const to = (part: number) => page.evaluate(async p => { const w = window as any, list = w.one('[data-el="list"]'), items = w.root.querySelectorAll('[data-el="item"]'); list.scrollLeft = Math.round((items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left) * p); await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); return w.one('[data-el="at"]').textContent; }, part);
   expect(await to(.2)).toBe('1 to 2 of 7'); expect(await to(.8), 'before it rests').toBe('2 to 3 of 7'); expect(await to(.49), 'one is whole, and two are halves').toBe('2 of 7'); await after(page).click(); await stands(page, '4 to 5 of 7');
 });
+test('one at a time, and it stands between two: the larger piece counts', async ({ page }) => {
+  await open(page, PART, { css: `${CSS} #host { --row-view: 1 } ul[data-el="list"] { scroll-snap-type: none }` }); await stands(page, '1 of 7'); const to = (x: number) => page.evaluate(async px => { const w = window as any, list = w.one('[data-el="list"]'); list.scrollLeft = 2 * 374 + px; await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); return [w.one('[data-el="at"]').textContent, w.one('[data-el="before"]').ariaDisabled]; }, x);
+  expect(await to(184)).toEqual(['3 of 7', 'false']); expect(await to(190)).toEqual(['4 of 7', 'false']);
+});
+test('a card with nothing to press is no stop: the arrows, Home and End go past it', async ({ page }) => {
+  let n = 0; await open(page, PART.replace(/<a data-el="link"[^>]*>(.*?)<\/a>(?=<\/li>)/gs, (all, inside) => [1, 3, 7].includes(++n) ? inside : all), { css: CSS }); await page.locator('[data-el="link"]').first().focus(); await page.keyboard.press('ArrowRight'); expect(await focused(page)).toBe('Pegs, 10'); await page.keyboard.press('ArrowLeft'); expect(await focused(page)).toBe('Ground sheet'); await page.keyboard.press('ArrowLeft'); expect(await focused(page)).toBe('Ground sheet');
+  await page.keyboard.press('End'); expect(await focused(page)).toBe('Sleeping bag'); await page.keyboard.press('Home'); expect(await focused(page)).toBe('Ground sheet');
+});
 test('an item that the app hides does not count', async ({ page }) => {
   await open(page, PART, { css: CSS }); await stands(page, '1 to 2 of 7'); await page.evaluate(() => { (window as any).one('[data-el="item"]').hidden = true; }); await stands(page, '1 to 2 of 6', NAMES.slice(1, 3));
 });
@@ -88,7 +96,7 @@ test('the app draws the row again in its listener: the new one moves, and it kee
   await after(page).click(); await stands(page, '3 to 4 of 7', NAMES.slice(2, 4)); await expect(after(page)).toBeFocused(); await page.locator('[data-el="link"]').nth(3).focus(); await page.keyboard.press('ArrowRight'); expect(await focused(page)).toBe('Stove'); await stands(page, '4 to 5 of 7');
 });
 test('with data-controlled the app does it: the library only tells', async ({ page }) => {
-  await open(page, PART.replace('data-el="picture-row"', 'data-el="picture-row" data-controlled').replace('data-el="foot" hidden', 'data-el="foot"'), { css: CSS }); await after(page).click(); await page.waitForTimeout(300); expect(await told(page)).toEqual([{ of: 'picture-row', at: 3, by: 'button' }]); await expect(at(page)).toHaveText(''); expect(await seen(page)).toEqual(NAMES.slice(0, 2));
+  await open(page, PART.replace('data-el="picture-row"', 'data-el="picture-row" data-controlled').replace('data-el="foot" hidden', 'data-el="foot"'), { css: CSS }); await after(page).click(); await page.waitForTimeout(300); expect(await told(page)).toEqual([{ of: 'picture-row', at: 3, by: 'button' }]); await expect(at(page), 'the words of the markup').toHaveText('1 to 2 of 7'); expect(await seen(page)).toEqual(NAMES.slice(0, 2));
 });
 test('with no script the row scrolls, with the bar of the browser and no buttons', async ({ page }) => {
   await open(page, PART, { css: CSS, script: false }); await expect(page.locator('[data-el="foot"]')).toBeHidden(); const s = await page.locator('[data-el="list"]').evaluate(e => [e.scrollWidth > e.clientWidth, getComputedStyle(e).scrollbarWidth, getComputedStyle(e).overflowX]); expect(s).toEqual([true, 'auto', 'auto']);

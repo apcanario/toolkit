@@ -742,6 +742,11 @@ async function look(tab, job) {
       await tab.load(front, part, mode);
     }
   }
+  if (part === 'picture-row') { // the piece of the line that is in view, beside the same place with the rest of the line alone
+    const line = await tab.do('rowLine'), one = grow(line, 0), there = await tab.shot(one), gone = await tab.do('rowLine', false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA);
+    if (r < SHAPE - ROUND) say('contrast', `the piece of the line that is in view has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: 'line', box: line });
+    await tab.load(front, part, mode);
+  }
   if (part === 'cells-to-edit') { // the price of the second row: open, wrong, on its way, saved, and not saved
     const signed = await tab.shot(area);
     await tab.do('unmarked', 'data-edits');

@@ -32,7 +32,7 @@
 :where([data-part="picture-row"] [data-el="item"] img) { display: block; width: 100%; height: auto; aspect-ratio: var(--row-shape, 4 / 3); object-fit: cover; }
 :where([data-part="picture-row"] :is([data-el="name"], [data-el="more"])) { display: block; overflow-wrap: anywhere; }
 :where([data-part="picture-row"] > [data-el="foot"]:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
-:where([data-part="picture-row"] [data-el="line"]) { grid-column: 1 / -1; position: relative; height: 2px; overflow: hidden; }
+:where([data-part="picture-row"] [data-el="line"]) { grid-column: 1 / -1; position: relative; height: 3px; overflow: hidden; }
 :where([data-part="picture-row"] [data-el="line"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--row-from, 0) * 100%); width: calc(var(--row-part, 1) * 100%); }
 :where([data-part="picture-row"] [data-el="at"]) { margin: 0; }
 :where([data-part="picture-row"] > [data-el="told"]) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -173,14 +173,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"], [data-el="list"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="list"]:focus-visible) { outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); margin: calc((16 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; }
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: var(--a-line); }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: linear-gradient(var(--a-line) 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="at"]) { padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"]) { width: var(--a-hit); padding: 0; --sign: var(--a-sign-next); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="before"]:dir(ltr))::before, [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="after"]:dir(rtl))::before { scale: -1 1; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: Canvas; }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: Highlight; }
 }
 [data-cell]:has(> [data-place]) {
@@ -454,14 +454,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"], [data-el="list"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="list"]:focus-visible) { outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); margin: calc((16 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; }
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: var(--a-line); }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: linear-gradient(var(--a-line) 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="at"]) { padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"]) { width: var(--a-hit); padding: 0; --sign: var(--a-sign-next); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="before"]:dir(ltr))::before, [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="after"]:dir(rtl))::before { scale: -1 1; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: Canvas; }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: Highlight; }
 }
 [data-cell]:has(> [data-place]) {
@@ -620,14 +620,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"], [data-el="list"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="list"]:focus-visible) { outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); margin: calc((16 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; }
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: var(--a-line); }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: linear-gradient(var(--a-line) 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="at"]) { padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"]) { width: var(--a-hit); padding: 0; --sign: var(--a-sign-next); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="before"]:dir(ltr))::before, [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="after"]:dir(rtl))::before { scale: -1 1; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: Canvas; }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: Highlight; }
 }
 [data-cell]:has(> [data-place]) {
@@ -642,8 +642,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="row"]) { margin-inline-start: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }
 [data-cell]:has(> [data-place]) { --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"])) { --a-mark: var(--orange); }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;
@@ -811,14 +810,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"], [data-el="list"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="list"]:focus-visible) { outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); margin: calc((16 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; }
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: var(--a-line); }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { background: linear-gradient(var(--a-line) 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="at"]) { padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"]) { width: var(--a-hit); padding: 0; --sign: var(--a-sign-next); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="before"]:dir(ltr))::before, [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-sign="after"]:dir(rtl))::before { scale: -1 1; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: Canvas; }
+[data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]) { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; }
 [data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"])::before { background: Highlight; }
 }
 [data-cell]:has(> [data-place]) {
@@ -869,12 +868,12 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-color: transparent; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="table-in-levels"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"])) { --a-over: var(--key); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--teal); --a-on-chosen: var(--on); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"])) { --a-mark: var(--orange); }</style>
+[data-cell]:has(> [data-place]) { --a-chosen: var(--teal); --a-on-chosen: var(--on); }</style>
 <style>[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 12px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
 h1, h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 .thing { display: grid; gap: 16px; } .thing img { display: block; width: 100%; height: auto; } .thing p { margin: 0 0 12px; max-width: 34em; } .thing .price { font: 400 var(--a-size)/1.3 var(--a-font-data); } #trip { --row-view: 1; --row-shape: 16 / 9; }
+[data-el="at"]:dir(rtl) { unicode-bidi: plaintext; text-align: right; }
 .flat { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; } .flat a { color: inherit; } .flat img { display: block; width: 100%; height: auto; } .flat span { display: block; }
 .root:not([data-old]) .old, .root[data-old] :is(.new, .looks) { display: none; }
 @media (min-width: 700px) { .thing { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: start; } #trip { --row-view: 3; } .flat { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -891,12 +890,12 @@ h1, h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-siz
 <li data-el="item"><a data-el="link" href="#sleeping-bag"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23e2dccf' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%23c9bfa9' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%236d8052' d='M1.700 2.800h4.600V5H1.700z'/%3E%3Cpath fill='%233d2c22' d='M2.600 2.800h.3V5h-.3zM5.100 2.800h.3V5h-.3z'/%3E%3C/svg%3E" alt="A sleeping bag, rolled up" width="800" height="600" loading="lazy"><span data-el="name">Sleeping bag</span><span data-el="more">79 €</span></a></li>
 <li data-el="item"><a data-el="link" href="#mug"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23e2dccf' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%23c9bfa9' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%237d8d95' d='M2.700 2.200h2.400V5H2.700z'/%3E%3Cpath fill='%2341525b' d='M5.100 2.700h1v1.600h-1V4h.7V3h-.7zM2.700 2.200h2.400v.2H2.700z'/%3E%3C/svg%3E" alt="A mug of steel" width="800" height="600" loading="lazy"><span data-el="name">Mug</span><span data-el="more">7 €</span></a></li>
 </ul>
-<div data-el="foot" hidden><span data-el="line" aria-hidden="true"></span><p data-el="at" data-text="{from} to {to} of {all}" data-one="{n} of {all}"></p><button type="button" data-part="button" data-el="before" data-sign="before" aria-label="Pictures before"></button><button type="button" data-part="button" data-el="after" data-sign="after" aria-label="More pictures"></button></div>
+<div data-el="foot" hidden><span data-el="line" aria-hidden="true"></span><p data-el="at" data-text="{from} to {to} of {all}" data-one="{n} of {all}">1 to 2 of 7</p><button type="button" data-part="button" data-el="before" data-sign="before" aria-label="Pictures before"></button><button type="button" data-part="button" data-el="after" data-sign="after" aria-label="More pictures"></button></div>
 <p data-el="told" role="status"></p>
 </div></section><section class="new"><div data-part="picture-row" data-el="picture-row" id="trip" role="group" aria-labelledby="trip-name">
 <div data-el="head"><h2 data-el="heading" id="trip-name">On a trip</h2></div>
 <ul data-el="list" role="list"><li data-el="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 16 9'%3E%3Cpath fill='%23d3e4ea' d='M0 0h16v9H0z'/%3E%3Cpath fill='%236d8052' d='M0 6.500h16V9H0z'/%3E%3Cpath fill='%23c2641d' d='M5 2.500l3 4.500h-6z'/%3E%3Cpath fill='%238f430f' d='M5 2.500l3 4.500h-3z'/%3E%3C/svg%3E" alt="The tent on a meadow, early in the morning" width="800" height="450"></li><li data-el="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 16 9'%3E%3Cpath fill='%23d3e4ea' d='M0 0h16v9H0z'/%3E%3Cpath fill='%236d8052' d='M0 6.500h16V9H0z'/%3E%3Cpath fill='%23c2641d' d='M4 2.500l3 4.500h-6z'/%3E%3Cpath fill='%238f430f' d='M4 2.500l3 4.500h-3z'/%3E%3Cpath fill='%23c2641d' d='M10 2.500l3 4.500h-6z'/%3E%3Cpath fill='%238f430f' d='M10 2.500l3 4.500h-3z'/%3E%3Cpath fill='%237fa3b3' d='M0 7.800h16V9H0z'/%3E%3C/svg%3E" alt="Two tents beside a lake" width="800" height="450"></li><li data-el="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 16 9'%3E%3Cpath fill='%23e2dccf' d='M0 0h16v9H0z'/%3E%3Cpath fill='%237c8f63' d='M0 6.500h16V9H0z'/%3E%3Cpath fill='%238b99a0' d='M6 6.500L11 1l5 5.500z'/%3E%3Cpath fill='%23c2641d' d='M5 2.500l3 4.500h-6z'/%3E%3Cpath fill='%238f430f' d='M5 2.500l3 4.500h-3z'/%3E%3C/svg%3E" alt="The tent in front of a mountain" width="800" height="450"></li><li data-el="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 16 9'%3E%3Cpath fill='%231f2a44' d='M0 0h16v9H0z'/%3E%3Cpath fill='%2318202f' d='M0 6.500h16V9H0z'/%3E%3Cpath fill='%23f3bd63' d='M8 2.500l3 4.500h-6z'/%3E%3Cpath fill='%23dd9440' d='M8 2.500l3 4.500h-3z'/%3E%3C/svg%3E" alt="The tent at night, with a light in it" width="800" height="450"></li><li data-el="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 16 9'%3E%3Cpath fill='%23c3ccd2' d='M0 0h16v9H0z'/%3E%3Cpath fill='%23f4f4f2' d='M0 6.500h16V9H0z'/%3E%3Cpath fill='%23c2641d' d='M9 2.500l3 4.500h-6z'/%3E%3Cpath fill='%238f430f' d='M9 2.500l3 4.500h-3z'/%3E%3C/svg%3E" alt="The tent in snow" width="800" height="450"></li></ul>
-<div data-el="foot" hidden><span data-el="line" aria-hidden="true"></span><p data-el="at" data-text="{from} to {to} of {all}" data-one="{n} of {all}"></p><button type="button" data-part="button" data-el="before" data-sign="before" aria-label="Trip: back"></button><button type="button" data-part="button" data-el="after" data-sign="after" aria-label="Trip: on"></button></div>
+<div data-el="foot" hidden><span data-el="line" aria-hidden="true"></span><p data-el="at" data-text="{from} to {to} of {all}" data-one="{n} of {all}">1 to 2 of 7</p><button type="button" data-part="button" data-el="before" data-sign="before" aria-label="Trip: back"></button><button type="button" data-part="button" data-el="after" data-sign="after" aria-label="Trip: on"></button></div>
 <p data-el="told" role="status"></p>
 </div></section>
 <section class="old"><h2>Goes with the tent</h2><ul class="flat">
@@ -1092,8 +1091,9 @@ const isRtl = el => getComputedStyle(el).direction === 'rtl';
 
 /** The first and the last item in view, from 0, and how many have room. More than half of an item in view counts. */
 function seen(el) {
-  const items = itemsOf(el), box = named(el, 'list').getBoundingClientRect(), on = items.map(item => { const r = item.getBoundingClientRect(); return Math.min(r.right, box.right) - Math.max(r.left, box.left) > r.width / 2; });
-  const from = Math.max(0, on.indexOf(true)), to = Math.max(from, on.lastIndexOf(true));
+  const items = itemsOf(el), box = named(el, 'list').getBoundingClientRect(), parts = items.map(item => { const r = item.getBoundingClientRect(); return (Math.min(r.right, box.right) - Math.max(r.left, box.left)) / r.width; });
+  // with one in view there is a moment when none has its half: then the largest piece counts
+  const least = Math.min(.5, Math.max(...parts) - 1e-6), from = Math.max(0, parts.findIndex(p => p > least)), to = Math.max(from, parts.findLastIndex(p => p > least));
   // from the step of one item to the next, and not from what is in view: between two places one more or one less is in view
   const [a, b] = items.map(item => item.getBoundingClientRect()), step = b ? Math.abs(b.left - a.left) : 0;
   return { items, from, to, room: step ? Math.max(1, Math.min(items.length, Math.round((named(el, 'list').clientWidth + step - a.width) / step))) : 1 };
@@ -1175,9 +1175,12 @@ define(PART, {
       if (to === undefined) return;
       e.preventDefault();
       if (!item) { go(el, to, 'key'); return; }
-      const goal = items[to], now = goal && stopOf(goal) && show(el, goal, 'focus');
+      // one with nothing to press is no stop: on to the next one that is
+      let n = to;
+      for (const way = e.key === 'Home' ? 1 : e.key === 'End' ? -1 : to - from; items[n] && !stopOf(items[n]);) n += way;
+      const goal = items[n], now = goal && show(el, goal, 'focus');
       // the row brings it, softly: the browser would jump
-      if (now) stopOf(itemsOf(now)[to])?.focus({ preventScroll: true });
+      if (now) stopOf(itemsOf(now)[n])?.focus({ preventScroll: true });
     },
   },
 });

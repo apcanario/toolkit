@@ -35,6 +35,8 @@ OWN = """[data-place="page"] { container-type: normal; overflow: visible; box-si
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
 h1, h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 .thing { display: grid; gap: 16px; } .thing img { display: block; width: 100%; height: auto; } .thing p { margin: 0 0 12px; max-width: 34em; } .thing .price { font: 400 var(--a-size)/1.3 var(--a-font-data); } #trip { --row-view: 1; --row-shape: 16 / 9; }
+/* English words on a page from right to left: they begin with a number */
+[data-el="at"]:dir(rtl) { unicode-bidi: plaintext; text-align: right; }
 .flat { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; } .flat a { color: inherit; } .flat img { display: block; width: 100%; height: auto; } .flat span { display: block; }
 .root:not([data-old]) .old, .root[data-old] :is(.new, .looks) { display: none; }
 @media (min-width: 700px) { .thing { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: start; } #trip { --row-view: 3; } .flat { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

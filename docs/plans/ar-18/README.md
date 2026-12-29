@@ -1719,6 +1719,7 @@ To press: `picture-row.html`, one file (`build-40.py`). A tent in a shop, what g
 - **Only whole pictures.** The row begins and ends at the edges of the page. Lost: a piece of the next one, which breaks the grid. The line, the words and the buttons say that there is more.
 - **A list, and not slides.** All items are always there for a screen reader, the Tab key and a page with no script. So no `aria-roledescription`: "carousel" would promise that the others are hidden.
 - **It never moves by itself.** Lost: the turning row of the plan, with a button to stop it. It takes the words away while one reads, and no case needs it.
+- **The piece of the line that is in view is thick, and the rest is thin.** Lost: a line of one thickness with the orange of portfolio and grv, which had 2.6:1 and 1.8:1 by day.
 - **A line, and not points.** Seven points for seven pictures are small to press, and twenty have no room. The line shows how much there is and where one is.
 - **The buttons go on by all that is in view,** the arrows by one. Lost: the buttons by one, with five presses for five pictures.
 - **No way round at the end.** The button is off there and keeps the focus.
@@ -1735,7 +1736,7 @@ To press: `picture-row.html`, one file (`build-40.py`). A tent in a shop, what g
 ```
 cd ui && npx playwright test lib-picture-row
 cd ui && npx playwright test front-check -g "picture row"
-node docs/plans/ar-18/faults-40.mjs                             # 52 planted faults of the library, each is found
+node docs/plans/ar-18/faults-40.mjs                             # 54 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
@@ -1870,7 +1871,7 @@ To press: `paint-stars.html`, one file (`build-38.py`). The page of a bakery, wi
 ```
 cd ui && npx playwright test lib-any-colour lib-stars
 cd ui && npx playwright test front-check -g "any colour|stars"
-node docs/plans/ar-18/faults-38.mjs                             # 52 planted faults of the library, each is found
+node docs/plans/ar-18/faults-38.mjs                             # 54 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

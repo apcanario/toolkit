@@ -681,6 +681,7 @@ const check = window.check = {
     const line = lines[state](); sync(el); root.activeElement?.blur(); await new Promise(done => setTimeout(done, 450)); await settled(); return line.textContent.trim();
   },
   /** Where the map of the large picture is; false: the piece in it goes. */
+  rowLine: (on = true) => { const line = cell.querySelector('[data-part="picture-row"] [data-el="line"]'); if (!on) line.parentElement.parentElement.style.setProperty('--row-part', 0); return box(line); },
   mapIs: (on = true) => { const map = cell.querySelector('[data-el="map"]'); if (!on) map.firstElementChild.remove(); return box(map); },
   /** The large picture in a state. Gives back the words that must say it. */
   pictureIs: async state => {

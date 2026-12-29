@@ -17,7 +17,7 @@
     "at": "in foot: which ones are in view, in words",
     "before": "in foot: a button with aria-label, to the items before",
     "after": "in foot: a button with aria-label, to the items after",
-    "told": "with role=\"status\": what a screen reader hears after a button or a key moved the row. Not seen"
+    "told": "with role=\"status\": what a screen reader hears after a button, or a key on the row itself, moved it. Not seen"
   },
   "takes": {
     "data-text": "on at: the words, with {from}, {to} and {all}",
@@ -47,7 +47,7 @@
   },
   "keys": {
     "Tab": "native: each link is a stop, and the browser brings it into view; then the two buttons. When nothing in the items can be pressed, the row itself is one stop",
-    "ArrowLeft, ArrowRight": "on an item: to the next one, as one reads, with its link. On the row itself: one item on. No way round at an end",
+    "ArrowLeft, ArrowRight": "on an item: to the next one that has something to press, as one reads. On the row itself: one item on. No way round at an end",
     "Home, End": "to the first and to the last item",
     "Enter, Space": "native: a link opens, a button moves the row by as many items as are in view. The focus stays on the button"
   },
@@ -59,10 +59,10 @@
     "--row-from and --row-part on the part, for the line",
     "tabindex=\"0\" and data-stop on the list, with the name of the part, when nothing in it can be pressed"
   ],
-  "controlled": "with data-controlled on the part the app writes all of these and scrolls the list; the library sends partchange",
+  "controlled": "with data-controlled on the part the app writes all of these and scrolls the list; the library sends partchange. When `by` is focus, the app puts the focus on the item too",
   "front_draws": [
     "the pictures on one grid, all of one shape",
-    "the line with 3:1, and the piece in view told from the rest of it",
+    "the piece of the line that is in view with 3:1, and thicker than the rest of it",
     "a button at its end",
     "a focus mark with 3:1 against the ground",
     "a hit area of 44 by 44 px or more, 24 or more when dense",

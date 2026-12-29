@@ -126,7 +126,7 @@ An instrument that a look does not draw is a note and no fault.
 
 **A machine mark, and old notes** are drawn there too, by the base in each theme with a `theme.css`. Both are looked at closed and open. A new note must be told from one that was seen with no colour, and with no notes the words that say so must be there.
 
-**Picture row** is drawn there too, by the base in each theme with a `theme.css`. It is looked at at its beginning, and with a button at its end. Its words that are heard and not seen are left out.
+**Picture row** is drawn there too, by the base in each theme with a `theme.css`. It is looked at at its beginning, and with a button at its end. The piece of its line that is in view must have 3:1. Its words that are heard and not seen are left out.
 
 **At name, and a foot bar** are drawn there too, by the base in each theme with a `theme.css`. At name is looked at closed and open, with a name marked, while the names are on their way, and with none found. In the foot bar the open place must be told from the others with no colour.
 
