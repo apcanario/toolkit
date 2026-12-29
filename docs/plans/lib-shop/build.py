@@ -20,6 +20,8 @@ spec.loader.exec_module(ten)
 board, UI = ten.board, ten.UI
 
 # the bare markup, its name on the page, the height of its tile, and what a hand can do there
+# the tile of the board has one height and scrolls; the place of this page grows with what is in it
+GROWS = "[data-place][data-place][data-place] { container-type: inline-size; overflow: visible; }"
 PARTS = {"tiles": ("Tiles", 288, "Tap one, tap it again, or press Escape"), "gallery": ("Gallery", 404, "Tap a small one, or see all five")}
 MODULES = ["core", "choice", "sheet", "tiles", "gallery"]
 PICTURE = re.compile(r"data:image/svg\+xml,[^\"]+")
@@ -37,7 +39,7 @@ def page() -> str:
     for path in ten.LOOKS:
         folder = UI / path
         css = "".join(board.for_document((folder / f).read_text("utf-8"))[1] for f in ("components.css", "extra.css"))
-        looks[folder.name] = {"name": ten.WORDS.get(folder.name, folder.name), "css": board.small(board.tokens_css(folder, True) + css) + board.drawn_by(folder, [*PARTS])[1], "html": {p: PICTURE.sub(once, ten.dressed(folder, p)) for p in PARTS}}
+        looks[folder.name] = {"name": ten.WORDS.get(folder.name, folder.name), "css": board.small(board.tokens_css(folder, True) + css) + board.drawn_by(folder, [*PARTS])[1] + GROWS, "html": {p: PICTURE.sub(once, ten.dressed(folder, p)) for p in PARTS}}
     option = lambda value, text: f'<option value="{value}">{text}</option>'
     group = lambda name, places: f'<optgroup label="{name}">{"".join(option(n, ten.WORDS.get(n, n)) for n in places)}</optgroup>'
     data = {"lib": board.small((UI / "lib" / "lib.css").read_text("utf-8")), "looks": looks, "pictures": pictures, "parts": {k: {"name": n, "high": h, "say": s} for k, (n, h, s) in PARTS.items()}}

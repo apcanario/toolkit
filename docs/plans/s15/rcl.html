@@ -4660,6 +4660,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:where(:has(> [data-place])) [data-place="toast"]:where([data-place="toast"]) { gap: 12px; justify-items: center; }
 [data-cell]:where(:has(> [data-place])) [data-place="toast"]:where([data-place="toast"])::after { content: ""; box-sizing: border-box; width: 10px; height: 10px; border: 1.5px solid var(--a-quiet); border-radius: min(var(--a-corner), 50%); }
 [data-cell]:where(:has(> [data-place])) [data-place="toast"]:where([data-part="toast"]:has(:popover-open) ~ [data-place="toast"])::after, [data-cell]:where(:has(> [data-place])) [data-place="toast"]:where([data-place="toast"]:has(~ [data-part="toast"] :popover-open))::after { background: var(--a-ink); border-color: var(--a-ink); }
+@container (max-width: 300px) {
+[data-cell]:where(:has(> [data-place])) [data-part]:where([data-place="disclosure"] > [data-part]) { --a-row-high: 50px; }
+[data-cell]:where(:has(> [data-place])) [data-el="body"]:where([data-place="disclosure"] [data-el="body"]) { line-height: 1.3; }
+}
 @container (max-width: 220px) {
 [data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-place]:is([data-place="button"], [data-place="form-buttons"], [data-place="sheet"]) > [data-part="button"]:not([data-sign])) { padding-inline: 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
 [data-cell]:where(:has(> [data-place])) [data-el="tab"]:where([data-place="tabs"] [data-el="tab"]), [data-cell]:where(:has(> [data-place])) [data-el="item"]:where([data-place="choice"] [data-el="item"]) { --a-size-control: 14px; padding-inline: 2px; letter-spacing: 0; }
