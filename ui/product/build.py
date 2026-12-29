@@ -31,11 +31,11 @@ TEXTS = (  # ACCESS.md is made below
 STAYS = (".git", ".github")                      # of the public repo: not written here
 # what a stranger needs. Tests, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
-    |ui/(take\.py|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader|desk|theme)\.css|(front|random|letters)\.js|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|css|template)|(frame|page)\.css|front_tokens\.py))
+    |ui/(take\.py|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)\.js|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|css|template)|(frame|page)\.css|front_tokens\.py))
     |engines/(?P<engine>[^/]+)/(?P=engine)(-native)?\.(js|json)
     |tokens/(build\.mjs|check\.mjs|(showcase|contrast|extract)\.py)""", re.X)
 # what take.py brings of the look of an app. In the source these looks are not in the list of a version (ui/files.py)
-OF_APPS = re.compile(r"ui/fronts/[^/]+/((components|extra|plain|reader|desk|theme)\.css|(front|random|letters)\.js|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)")
+OF_APPS = re.compile(r"ui/fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)\.js|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)")
 ALL_LOOKS = (
     ("ui/docs/build.py", "The theme of an app is an example.", "The theme of an app is yours to take too."),
     ("ui/docs/build.py", "sorted(k.name for k in lib.board.looks.values() if k.invented)", "sorted(k.name for k in lib.board.looks.values())"),
