@@ -75,6 +75,7 @@ After TK-46 the night was still red for more than time. Handles, stage, signatur
 | `lib-foot-bar`, the last row | T | WebKit scrolls a moment after the focus came, as in `lib-floating-button` (TK-46) | asked after the next picture |
 | `lib-waiting`, after a second | T | the clock of the machine went on beside the one of the test, and 900 ms were a second | the clock of the test stands |
 | `lib-docs`, a sheet that comes late | T | asked while the frame had no body yet | that is a no, and asked again |
+| `lib-picked-card`, a choice gives the focus | T | the place of the page was read before WebKit had scrolled to the focus | read after the next picture, in `lib-find` too |
 | `swap`, reduced motion | T | fifteen looks in one test, 90 s | a test for each look |
 
 ## The parts of the night
