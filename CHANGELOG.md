@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — TK-53: the checks hold their times (no version)
+TIME LINE
+- **The cause was not the number of tests.** The jobs `board` ran two tests at a time on a machine with four processors, and one test keeps about one processor busy: nearly half of the machine stood idle. They run three at a time now (`workers` in `ui/playwright.config.ts`). Here six tests of the board took 26.5 s in the place of 37.7, for the same work. In WebKit nothing changed.
+- **`ui` gave work away:** each second of the 414 faults that are planted in the parts of a desktop app runs in `board` (`ui/tests/front-check/desk.ts`, `plantDesk(0)` and `plantDesk(1)`). A unit test asks that both halves are called.
+- **The documentation site is built one time for a run,** and was built by each worker (`ui/tests/docs-site.ts`).
+- **The four parts of `board` are cut by new times,** those of three workers.
+- **No test, fault, width, look or limit is left out or wider.** The tests that open the whole board are not cut: for the two that were looked at, nothing else sees what they would no longer see (`docs/plans/tk-53/README.md`). They still grow with each component.
+- The minutes on GitHub are in the pull request.
+
 ## 2026-12-29 — AR-22.1: twenty shared components get the one markup (no version)
 AR-22.1 · 2026-12-29 · 14:47 to 18:41 UTC · 3 h 54 min
 - **20 components that each theme drew by hand** have one markup, and their layout and default drawing in the base (`ui/lib/draw/`): `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`, and the instruments `bands`, `breath-ring` and `halo`. In rcl, esc, portfolio and grv only the character of the theme is left, in `theme.css`.

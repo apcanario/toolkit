@@ -1130,3 +1130,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** three rows had repaired one test, each alone on one day, and the repair with the most causes stays. Lost: all three on top of each other, for they wait for the same thing.
 - **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
+
+### TK-53: the checks hold their times
+- **Changed:** nothing that a person sees. The tests of the board run three at a time, half of the faults planted in the desktop parts moved to another job, and the documentation site is built one time for a run.
+- **Decision:** to use the machine that is there before a test is cut. Lost: to give two long tests fewer tiles, for nothing else would see what they see; and more machines, which cost more in each run.
+- **Numbers:** 1.6 to 2.4 of 4 processors were busy. Six tests of the board took 37.7 s with two workers, 26.5 with three and 27.4 with four (`docs/plans/tk-53/README.md`).
+- **Went wrong:** the first run on GitHub looked like a failure, 17.4 minutes for one part: its machine was about 1.45 times slower, and the parts were still cut by the times of two workers.
+- **Picture:** none.
