@@ -1007,6 +1007,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
 
+### AR-22.1: twenty components that each theme had drawn by hand
+- **Changed:** 20 of the 66 components that each theme still drew by hand have one markup and a drawing in the base. The same page goes from one theme to another in 14 themes, with a table, a drawer, a reader and a list to edit in it.
+- **Decision:** rcl's drawing is the default, and the other three say what is theirs. The layout stands beside the drawing and not in the CSS of the library, for that one reaches old pages. Lost: to keep the buttons in these components as they were, in portfolio in narrow capitals; they are the buttons of the theme now, as in the 63.
+- **Numbers:** 2,208 pairs of pictures before and after (`docs/plans/ar-22/same.json`). In rcl 12 of the 20 differ in less than 3 of a hundred pixels at rest; in esc `table` differs in 68.
+- **Went wrong:** in the first pictures each row of portfolio was orange. A rule for a press had four brackets in each other, and the program that weighs the rules cut its beginning off and said nothing. It counts them now.
+- **Picture:** `docs/plans/ar-22/portfolio-light.jpg`, `docs/plans/ar-22/grv-light.jpg`, `docs/plans/ar-22/esc-dark-dense.jpg`, `docs/plans/ar-22/rcl-light.jpg`
+
 ### AR-21.8: one app, 14 themes
 - **Changed:** an example app of 20 components, and ten themes that are values alone. One command gives the app another theme, and no line of the app changes.
 - **Decision:** the ten have a file of their own, `values.css`, which an app gets and the board does not read. Lost: all 14 on the board, for the front check would not end in its 30 minutes. Lost too: a rule here and there to make each of the ten more its own; they are values and nothing else, so one sees what values can do.

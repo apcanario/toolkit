@@ -1,5 +1,15 @@
 # Next
 
+**Twenty shared components in the base (2026-12-29, step AR-22.1):** part 1 of 4 of AR-22. `docs/plans/ar-22/README.md` says which component is in which part, the way for one, and what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/<theme>-light.jpg` and `<theme>-dark-dense.jpg`, before and after, and the merge.
+- **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.
+- Next: part 2, the 12 standard components with ornaments: `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast`. After it only instruments and the four with another order are left.
+- **For who writes a selector in a theme:** `weighed()` in `take.py` counts brackets now. Before, `:is()` in `:is()` in `:is()` in `:not()` lost its beginning.
+- Backlog: the front check looks at `link` and `table` of these 20 alone. The other 18 are in the test of the app and in their own tests.
+- Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
+- Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
 **One app, 14 themes (2026-12-29, step AR-21.8):** the last part of AR-21. An example app of 20 components in `ui/example/`, ten themes from values alone (`values.css`), and one test in all 14. The report: `docs/plans/ar-21/report.md`. No version.
 - **Waits for Pedro:** the page `docs/plans/ar-21/app.html`, the pictures `phone-8.jpg`, `middle-8.jpg`, `desktop-8.jpg` and `themes-8.jpg` beside it, and the merge.
 - **To decide, for Pedro:** nine of 180 comparisons say that two of the ten are one look (the highest: `top-bar` of minimal and scifi, 88 %, where 80 % is the limit; colour does not count). Is that right for a client's theme, or does each get a few rules of its own?

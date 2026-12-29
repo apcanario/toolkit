@@ -189,9 +189,11 @@ class Library:
         line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
         # what has no data-el there is of the app (a text, a picture): board.js leaves it when the look changes
         own = lambda html: re.sub(r"<(?!/)(?![^>]* data-el=)([a-z][a-z0-9]*)", r"<\1 data-own", html)
-        self.beside = {n: own(line(self.lib / "parts" / f"{n}.html")) for parts in SHEETS.values() for n in parts if (self.lib / "parts" / f"{n}.html").exists() and all((k.folder / "markup" / f"{n}.html").exists() or n in self.kit.based(k.folder, [n])[0] for k in self.board.looks.values())}
+        asked = [n for parts in SHEETS.values() for n in parts if (self.lib / "parts" / f"{n}.html").exists()]
+        base = {k.name: self.kit.based(k.folder, asked)[0] for k in self.board.looks.values()}
+        self.beside = {n: own(line(self.lib / "parts" / f"{n}.html")) for n in asked if all((k.folder / "markup" / f"{n}.html").exists() or n in base[k.name] for k in self.board.looks.values())}
         for k in self.board.looks.values():
-            k.markup.update(self.kit.drawn_by(k.folder, [*self.beside])[0])
+            k.markup.update({n: base[k.name].get(n) or line(k.folder / "markup" / f"{n}.html") for n in self.beside})
         self.groups = json.loads((self.lib / "groups.json").read_text("utf-8"))
         self.parts = sorted((Part(f.stem, self.lib / g, self.kit, self.board) for g in FOLDERS for f in sorted((self.lib / g).glob("*.json")) if not f.name.endswith(".guide.json")),
                             key=lambda p: (list(self.groups).index(p.group), p.word))
