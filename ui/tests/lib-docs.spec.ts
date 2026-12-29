@@ -155,6 +155,8 @@ for (const one of PARTS) {
   // ---- the ten that no board has play in their tile
   if (one.part in PLAYS) test(`${one.part}: the live one plays in its tile, and the page stays`, async ({ page }) => {
     await page.goto(`${SITE}parts/${one.part}.html`); await page.locator('#grid').scrollIntoViewIfNeeded(); await drawnAfter(page, 300);
+    // a press that does not reach its button at once is tried again by Playwright, which scrolls the page to another place for it, and that can load a frame. On a busy machine it looked as a jump of the page: so the first control is reached one time before, with no press
+    const first = page.locator('#grid').locator('button:visible, a:visible, summary:visible').first(); if (await first.count()) await first.click({ trial: true }); await page.locator('#grid').scrollIntoViewIfNeeded();
     // the examples over it get their height when their frames are loaded: then the page gets lower, and the browser scrolls with it so that the tile stays. On a busy machine 300 ms are too short for that
     let high = ''; await expect.poll(async () => { const was = high; high = await page.evaluate(() => `${scrollY} ${document.documentElement.scrollHeight} ${[...document.querySelectorAll('iframe')].every(f => f.contentDocument?.readyState === 'complete')}`); return high === was && high.endsWith('true'); }, { message: 'the page has its height', intervals: [250] }).toBe(true);
     const from = await page.evaluate(() => [scrollY, location.hash]);
