@@ -45,7 +45,7 @@ The steps are those of AR-22.1. What AR-22.2 adds stands under the list.
 
 **A trap that is gone.** `weighed()` cut a list of selectors with a pattern that knew three brackets in each other. With four it lost the head of the selector and said nothing: a rule for `:active` was there at rest. It counts the brackets now (`apiece()`).
 
-## Before and after, pixel against pixel
+## Part 1: before and after, pixel against pixel
 
 `same.json` has all of it: 20 components, 2208 pairs of pictures (each state, light, dark and dense, in a window of 390 px with a tile of 358 px, and in one of 1440 px with a tile of 595 px, as on the board). 34 pairs are equal to the last pixel. Below: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground, for its tile has another one now (below).
 
@@ -92,6 +92,50 @@ Most of a number is words that stand one or two pixels away: a line of 16 px tha
 | esc | The ground of the tile is the three pools of light of the base, as for the 63. All cells of a `table` are opaque, as in a work table. "Add" is the loud button. "+2 older" is as wide as the list. The bar of the progress is 9 px and not 4. The buttons for up, down and away have the corner of a row |
 | portfolio | The orange square of the place where one is stands before the words and not after them. A line between two `questions`. A block of the `drawer` begins with its line and does not go to the edge. Small words in mono are in the quiet ink and not heavy |
 | grv | Words are as the app wrote them, and only those on keys are in small letters. The point of the place where one is stands before the words. The cross in `edit-list` has the ink and not the red, for red is record there. The window of `halo` is round. The keys of a list are 48 px and not 44 |
+
+## Part 2: before and after
+
+`same-2.json` has all of it: 13 components, 1272 pairs of pictures (`SLICE=2`), counted as for part 1: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground. No pair is equal: these are the components that each theme had drawn as a picture of its own, so the numbers are high.
+
+| | rcl, light | esc | portfolio | grv | rcl, dense | esc | portfolio | grv |
+|---|---|---|---|---|---|---|---|---|
+| `alert` | 12.8 | 36.1 | 26.1 | 34.8 | 11.3 | 35.1 | 18.6 | 32.9 |
+| `button` | 30.8 | 48.8 | 59.4 | 57.2 | 30.3 | 57.4 | 63.2 | 63.1 |
+| `choice` | 23.7 | 67.5 | 31 | 70.7 | 17.2 | 66.8 | 30.1 | 71.3 |
+| `danger` | 14.4 | 46.8 | 17.8 | 33.5 | 12 | 42.4 | 18 | 27.6 |
+| `disclosure` | 8.6 | 68 | 16.7 | 47.8 | 8.6 | 81.9 | 16.7 | 61.6 |
+| `form-buttons` | 11.8 | 34.5 | 31 | 41.5 | 0.9 | 47.9 | 32.1 | 38.5 |
+| `gallery` | 1.8 | 2.2 | 18.5 | 1 | 6.6 | 12.1 | 19.9 | 9.9 |
+| `row` | 4.5 | 60.2 | 19 | 18.9 | 4.3 | 60.2 | 19.5 | 18.9 |
+| `sheet` | 5.3 | 87.8 | 17.8 | 66.1 | 5.1 | 86.7 | 17.3 | 66.3 |
+| `switch` | 6.5 | 8 | 9.2 | 33.1 | 4 | 12.9 | 8.7 | 46.4 |
+| `tabs` | 10.4 | 51.8 | 20.6 | 40.4 | 10 | 49.2 | 18.5 | 42.1 |
+| `tiles` | 11 | 6.3 | 24.3 | 6.5 | 10.2 | 21 | 22.8 | 14.1 |
+| `toast` | 22.3 | 36 | 7.4 | 82 | 14.9 | 36.6 | 7 | 82 |
+
+The pictures: `2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg`, and the open sheet and the open note at 390 and 1100 px: `2-open-before.jpg`, `2-open-after.jpg`.
+
+**Differences in all four, each on purpose**
+
+- **A component is as high as what is in it.** Before, it filled its tile. So on the board there is free ground under it.
+- **`button`:** the main one is as high as the others. The one that plays is a square or a circle of 44 px. In `form-buttons` the quiet one has a thin line, and was an underlined word; the one that is off is the loud one, weaker.
+- **`tabs`:** the row stands over what it opens. The three pictures of a day, a week and a year are gone, for they are content. What has no room goes on in a second row.
+- **`choice`:** one of many has a full cell with a mark in it. Many of many have a small box before the word. The three sizes, levels, summits and patterns over it are gone.
+- **`sheet` and `toast`:** the tile has the opener alone. The picture of a sheet, and the one that changed when a thing was saved, are gone. The note is a strip at the foot of a phone and a box at the left of a wide window, in each theme.
+- **`disclosure`:** the sign is the chevron of the base, and turns by half. The picture beside the words is gone.
+- **`alert`:** the sign is 20 px and was 24. **`danger`:** the button is 48 px high as before, and 32 dense.
+- **`row`:** the point stands before the one that is now, and no row has a colour of its own any more.
+- **`tiles`, `gallery`:** 1 to 4 px in the air round the pictures.
+- **Dense is dense,** also in `alert` and `row`, which had no such size.
+
+**In one theme**
+
+| Theme | What |
+|---|---|
+| rcl | The button that is on is full, and had a red point. The moon that goes round while it plays is a second ring. The sheet has no globe, is as high as its text on a phone, and stands at the right in a wide window as before. The words of a note are in the letters of a text and not in mono |
+| esc | The ground of the tile is the three pools of light of the base. A row is lit when it is now, and has its point. The name of the sheet is in the letters of a title. The note is at the left and was in the middle, and on a phone it goes from edge to edge |
+| portfolio | The words of a button are "Start" in 16 px, and were "START" in 70 px with an arrow. Rows and names are a third smaller, and the time still stands first. The sheet has one column and not three on a wide window; it still comes down from the top edge. A button in a component is that of the theme |
+| grv | Words are as the app wrote them, and only those on keys are in small letters. The loud key is orange and was violet in a form and in the sheet. The tabs have no signs. The windows show no notes, and a switch is smaller. The key that is off in `form-buttons` is a weak orange |
 
 ## Not seen
 

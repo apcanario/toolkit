@@ -1,5 +1,14 @@
 # Next
 
+**Button, sheet, tabs and ten more in the base (2026-12-29, step AR-22.2):** part 2 of 4 of AR-22, and `tabs` from part 4. `docs/plans/ar-22/README.md` says what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg` and `2-open-after.jpg`, and the merge.
+- **Next:** AR-22.3, the 21 instruments of part 3; nothing of part 2 is left for it. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.
+- **For AR-24.11 to .13:** `button`, `tabs` and `sheet` are now the same in 14 themes. A change of theme needs no new markup for them. The guides (`first-component`, `steps`, `frameworks`, `themes`) say so.
+- **For who gives a size to a part in a theme:** at `:root`, by a name, and not on the part. The small tiles of the board set the name nearer.
+- `ui/fronts/{rcl,esc,portfolio,grv}/extra.css` and `plain.css` are one line each: the builders of old pages in `docs/plans/` read them.
+- Backlog, a find: in `portfolio` a quiet button has the same line as the second one, for its weak line is the full ink. It was so in the other components before this row.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
 **armory 0.6.0 (2026-12-29, step AM-9):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.6.0.md`. It is built from the merge commit of this pull request on `main`.
 - **Waits for Pedro:** Publish, with the tag `ui-v0.6.0`, when `main` of armory has the build.
 - **A new file that the check of a look reads** goes into `WANTED` of `ui/product/build.py`, or the check does not start in the public folder. `test_each_script_has_what_it_imports` in `ui/test_product.py` finds a missing import; a file that is only read at run time it does not find.
