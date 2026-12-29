@@ -397,6 +397,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
+- **text-editor**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.

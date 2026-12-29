@@ -95,7 +95,7 @@ const ROWS_BY_KEY = 'the rows by key: up and down, Right opens, Left closes and 
 // the parts of step AR-18.35
 const TALK_BY_KEY = 'say something, answer, change it and take it away; the focus is never lost', PICTURE_BY_KEY = 'open, nearer, over it, turned, whole again, the next one, and back to that one', PICTURE_TAB = 'Tab stays in it, and the buttons do what the keys do; one at its end is off and keeps the focus';
 // the parts of step AR-18.41
-const WRITE_BY_KEY = 'by key, in the document: bold, italic, a heading, a list and a new paragraph', LINK_BY_KEY = 'a link: Ctrl K, a wrong address is told, Enter sets it and sends no form, and it can be changed and taken away', STEPS_BY_KEY = 'the way back: a word is a step, each tool and each paste too; and forth again';
+const WRITE_BY_KEY = 'bold, italic, a heading, a list and a new paragraph', LINK_BY_KEY = 'a link: Ctrl K, a wrong address is told, Enter sets it and sends no form, and it can be changed and taken away', STEPS_BY_KEY = 'the way back: a word is a step, each tool and each paste too; and forth again';
 // the parts of step AR-18.39
 const NAME_BY_KEY = 'the sign opens the list, the letters make it shorter, the arrows go round, Enter puts the name in and sends nothing', NAME_LEAVE = 'Tab takes the marked name; Escape keeps the text and stays closed for this sign, and then Tab goes on', FOOT_BY_KEY = 'each place is a stop, in its order, and Enter goes there';
 // the parts of step AR-18.17

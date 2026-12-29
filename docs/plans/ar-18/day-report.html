@@ -2105,6 +2105,8 @@ function lineOf(area, from, to) {
   range.setStart(...placeIn(area, from)); range.setEnd(...end);
   return [...range.getClientRects()].at(-1) ?? (end[0].nodeType === 1 ? end[0] : end[0].parentElement).getBoundingClientRect();
 }
+/** The same line, at the edge of the area when it was scrolled out of it: the box stays while one can see the text. */
+const within = (line, box) => new DOMRect(Math.min(Math.max(line.x, box.x), box.right), Math.min(Math.max(line.y, box.y), Math.max(box.y, box.bottom - line.height)), Math.min(line.width, box.width), line.height);
 /** The area scrolls so far that one sees this place. */
 function reveal(area, to) {
   const r = lineOf(area, to, to), box = area.getBoundingClientRect(), air = 8;
@@ -2243,7 +2245,7 @@ function ask(el, now) {
   const { from, to } = w.link;
   reveal(area, to);
   // the focus goes back to the text, and not to the tool
-  if (show(box, { getBoundingClientRect: () => lineOf(area, from, to), of: area, focus: () => area.focus({ preventScroll: true }) })) { field.focus({ preventScroll: true }); field.select(); }
+  if (show(box, { getBoundingClientRect: () => within(lineOf(area, from, to), area.getBoundingClientRect()), of: area, focus: () => area.focus({ preventScroll: true }) })) { field.focus({ preventScroll: true }); field.select(); }
 }
 /** The answer of the box. away: the link goes and its words stay. */
 function link(el, away) {

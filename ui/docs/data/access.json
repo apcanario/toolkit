@@ -4315,6 +4315,58 @@
    }
   },
   {
+   "part": "text-editor",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-text-editor.spec.ts",
+     "test": [
+      "bold, italic, a heading, a list and a new paragraph",
+      "a link: Ctrl K, a wrong address is told, Enter sets it and sends no form, and it can be changed and taken away",
+      "the way back: a word is a step, each tool and each paste too; and forth again",
+      "Backspace and Delete at the edge: out of a list, out of a heading, and two paragraphs are one with no style of the browser",
+      "a real copy and a real paste, by key: the browser puts nothing in beside it"
+     ],
+     "say": "not pressed by a test: a link: Ctrl K, a wrong address is told, Enter sets it and sends no form, and it can be changed and taken away; a link: Ctrl K, a wrong address is told, Enter sets it and sends no form, and it can be changed and taken away"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-text-editor.spec.ts",
+     "test": "what a screen reader hears, and axe finds nothing: at rest, with the box open, and wrong",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "theme",
    "kind": "part",
    "cells": {
