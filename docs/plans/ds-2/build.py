@@ -135,14 +135,16 @@ class Page:
         look = UI / path
         drawing = DRAWN.get(part, part)
         own = look / ("instruments" if folder == "instruments" else "markup")
-        line = re.sub(r"\s*\n\s*", "", (own / f"{drawing}.html").read_text("utf-8"))
+        line, base = (got := board.drawn_by(look, [drawing]))[0][drawing], got[1]
         names = [self.sheet(s, lambda s=s: (LIB / s).read_text("utf-8")) for s in lib]
         names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document("".join(f.read_text("utf-8") for n in ("components.css", "extra.css", "plain.css", "reader.css") if (f := look / n).exists()))[1]))
         held = next((h for h in re.findall(r'<div data-el="([\w-]+)"></div>', line) if (own / f"{h}.html").exists()), None)
         if held:
             names.append(self.sheet(f"{look.name}/{held}", lambda: (own / f"{held}.css").read_text("utf-8")))
             self.wear.append(f'"{look.name} {part}": [${key(held)}.wear, ${look.name}_{key(held)}.look, "{held}"]')
-        if folder == "instruments":
+        if base:
+            names.append(self.sheet(f"{look.name}/base/{part}", lambda: base))
+        elif folder == "instruments":
             css = own / f"{sheet_of(drawing)}.css"
             names.append(self.sheet(f"{look.name}/{css.stem}", lambda: css.read_text("utf-8")))
             if (own / f"{drawing}.js").exists():

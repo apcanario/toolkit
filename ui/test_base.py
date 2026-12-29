@@ -10,9 +10,10 @@ sys.path.insert(0, str(UI))
 import take  # noqa: E402
 
 DRAW = UI / "lib" / "draw"
-THEMES = sorted(UI.glob("*/*/theme.css"))
+THEMES = sorted(f for folder in ("fronts", "concepts") for f in UI.glob(f"{folder}/*/theme.css"))      # not lib/draw/theme.css, the button for day and night
 VALUES = sorted(UI.glob("*/*/values.css"))     # a look that gives names and no drawing
 PARTS = [f.stem for f in sorted(DRAW.glob("*.css")) if f.stem != "names"]
+FILES = {f"ui/{f.relative_to(UI).as_posix()}" for f in (UI / "lib").rglob("*.html")}
 # where a thing stands and how large it is. A sign that a look draws in ::before or ::after is a drawing and is free
 LAYOUT = re.compile(r"display|position|float|order|inset(-.+)?|top|right|bottom|left|z-index|flex(-.+)?|grid(-.+)?|gap|(row|column)-gap|(place|align|justify)-.+|(min-|max-)?(width|height|inline-size|block-size)|aspect-ratio|margin(-.+)?|padding(-.+)?|overflow(-[xy])?|box-sizing|contain(er)?(-.+)?|columns?|vertical-align|zoom|scale|translate|transform")
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!from var\(--a-)")      # one that is made from a name is no colour of its own
@@ -82,7 +83,7 @@ class Themes(unittest.TestCase):
         for f in THEMES:
             for part in PARTS:
                 if part not in ("button", "field"):         # the board has its own tile of the two until their slices
-                    self.assertFalse((f.parent / "markup" / f"{part}.html").exists(), f"{f.parent.name}/{part}")
+                    self.assertFalse((f.parent / "markup" / f"{part}.html").exists() or (f.parent / "instruments" / f"{part}.html").exists(), f"{f.parent.name}/{part}")
 
     def test_a_look_with_a_theme_draws_each_part_of_the_base(self):
         waits = json.loads((UI / "lib/undrawn.json").read_text("utf-8"))["looks"]
@@ -142,12 +143,12 @@ class Base(unittest.TestCase):
 
     def test_the_markup_has_no_class(self):
         for part in PARTS:
-            self.assertNotIn(" class=", (UI / "lib/parts" / f"{part}.html").read_text("utf-8"), part)
+            self.assertNotIn(" class=", (UI.parent / take.bare_of(part, FILES)).read_text("utf-8"), part)
 
     def test_each_name_is_used(self):
-        used = "".join(f.read_text("utf-8") for f in [*DRAW.glob("*.css"), UI / "gallery/board_places.css"])
+        used = "".join(f.read_text("utf-8") for f in [*DRAW.glob("*.css"), UI / "gallery/board_places.css", *(UI / "lib").glob("*.css")])
         names = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
-        self.assertEqual(sorted(n for n in names if f"var({n})" not in used), [])
+        self.assertEqual(sorted(n for n in names if f"var({n})" not in used and f"var({n}," not in used), [])
 
     def test_the_board_has_the_code_of_take_py(self):
         ours, theirs = ((UI / f).read_text("utf-8") for f in ("take.py", "gallery/board_base.py"))

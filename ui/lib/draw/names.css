@@ -88,3 +88,30 @@
 :root { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); --a-used: var(--a-ink); --a-used-over: var(--a-fault); --a-weak: 70%; }
 /* AR-21.8: the letters in the search of a bar over a table; and how thick the line is that comes under the words of a loud button that a hand is over. 0px in a theme that shows the hand in its own way */
 :root { --a-size-search: calc(17px - 3px * var(--a-dense)); --a-band: 2px; }
+/* AR-22.1, the components that each theme drew by hand before: these names stand apart, for this row only */
+:root {
+  /* a row that one presses (a row to tick or to hold, the rows of a list in groups, the signs of a list to edit): its letters, its ground, its edge, the line between two, its height and the room at its sides. In a theme of keys each row has a ground and an edge, and no line */
+  --a-font-row: var(--a-font); --a-size-row: calc(17px - 3px * var(--a-dense)); --a-weight-row: var(--a-weight); --a-stretch-row: 100%; --a-leading-row: 1.3; --a-case-row: none; --a-track-row: normal;
+  --a-row: transparent; --a-row-ink: var(--a-line); --a-row-edge: 0px; --a-row-line: var(--a-hair); --a-row-raise: 0 0 transparent; --a-corner-row: 0px; --a-row-high: calc(48px - 16px * var(--a-dense)); --a-row-pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit));
+  /* what is done, the box of its tick, and the line of what one holds */
+  --a-done: line-through 1px; --a-size-tick: calc(20px - 4px * var(--a-dense)); --a-hold: var(--a-mark); --a-hold-line: 3px;
+  /* the room between two rows that one presses, which the box round them gives (an app too), between lines that one edits, between the signs of one, and between groups; before the rows of a group, and at the sides of a line that opens or goes to a place, and how far that one stands out so that its words begin at the edge; the edge of a field in such a line; the frame round a button with fitted words */
+  --a-rows-gap: 0px; --a-lines-gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)); --a-keys-gap: calc(2 * var(--a-unit)); --a-groups-gap: calc((10 - 4 * var(--a-dense)) * var(--a-unit)); --a-group-pad: var(--a-row-pad); --a-lines-pad: calc(4 * var(--a-unit)); --a-lines-out: calc(-1 * var(--a-lines-pad)); --a-line-field: 1px; --a-fit-line: 1px;
+  /* letters: of a text that one reads, of a question, a text to copy and a value, of a large name in a text, of a button with fitted words, of the name of a page, a station, a note, the lowest note and a breath */
+  --a-size-read: calc(16px - 2px * var(--a-dense)); --a-size-question: calc(20px - 4px * var(--a-dense)); --a-size-lead: calc(19px - 4px * var(--a-dense)); --a-weight-lead: var(--a-weight); --a-size-value: calc(24px - 6px * var(--a-dense)); --a-size-large: calc(34px - 10px * var(--a-dense)); --a-leading-large: 1.1; --a-size-fit: calc(27px - 7px * var(--a-dense)); --a-size-place: calc(24px - 5px * var(--a-dense)); --a-size-station: calc(19px - 4px * var(--a-dense)); --a-size-note: calc(21px - 3px * var(--a-dense)); --a-weight-note: var(--a-weight-lead); --a-size-low: calc(32px - 8px * var(--a-dense)); --a-size-breath: calc(40px - 10px * var(--a-dense)); --a-size-field-line: calc(17px - 3px * var(--a-dense)); --a-weight-here: 600;
+  /* a link, and one that was opened; its line. The name over a table alone, the words that sort it, and the line under its head */
+  --a-link: var(--a-ink); --a-link-seen: var(--a-quiet); --a-link-line: 1px; --a-size-caption: calc(16px - 2px * var(--a-dense)); --a-weight-caption: var(--a-weight-head); --a-leading-caption: 1.4; --a-track-caption: normal; --a-track-sort: normal; --a-case-sort: none; --a-head-line: 1px;
+  /* what lies between a drawer and the page; the line that says that there is more at a side; the knob and the full part of a slider with ticks, and the form of its ten steps; the room at the sides of the bar of a reader; between two bands, and before the note of one */
+  --a-veil: color-mix(in srgb, var(--a-ground) 78%, transparent); --a-more-line: 2px; --a-thumb-wide: 22px; --a-thumb-tall: calc(22px - 4px * var(--a-dense)); --a-way-thick: 4px; --a-steps: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px calc((100% - 2px) / 10)); --a-bands-gap: 0px; --a-bands-pad: calc(46 * var(--a-unit)); --a-bar-pad: calc((14 - 4 * var(--a-dense)) * var(--a-unit));
+  /* a breath ring: its line, and the thin one where it goes to */
+  --a-ring: 2px; --a-ring-ink: var(--a-ink); --a-goal: 1px dotted var(--a-ink); --a-goal-ink: var(--a-quiet);
+  /* movement. A drawer: how long, on which curve, how far it goes, and how much of it is seen when it is away (0% and 0 make a fade of it). The turn of a sign, and how long a note is seen that sounded */
+  --a-slide: 240ms; --a-slide-ease: cubic-bezier(.2, .7, .2, 1); --a-slide-far: 100%; --a-slide-seen: 1; --a-turn: 200ms; --a-sound: 900ms;
+  /* the small breath ring: in, out, the curve, how far (none stands still), and how much is seen at rest */
+  --a-breath-in: 4s; --a-breath-out: 6s; --a-breath-ease: ease-in-out; --a-breath-far: 1.3; --a-breath-low: .3;
+  /* signs: on a square of 12 it leaves the site; on 24 a sun and a moon, and which of them a button shows. By day it is the moon, for that is what a tap brings */
+  --a-sign-out: polygon(16% 0, 100% 0, 100% 84%, 82% 84%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 16% 18%);
+  --a-sign-sun: path(evenodd, "M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10zM12 9a3 3 0 1 1 0 6 3 3 0 1 1 0-6zM18.5 11.05L21.5 11.05L21.5 12.95L18.5 12.95zM17.27 15.92L19.39 18.05L18.05 19.39L15.92 17.27zM12.95 18.5L12.95 21.5L11.05 21.5L11.05 18.5zM8.076 17.27L5.954 19.39L4.611 18.05L6.732 15.92zM5.5 12.95L2.5 12.95L2.5 11.05L5.5 11.05zM6.732 8.076L4.611 5.954L5.954 4.611L8.076 6.732zM11.05 5.5L11.05 2.5L12.95 2.5L12.95 5.5zM15.92 6.732L18.05 4.611L19.39 5.954L17.27 8.076z"); --a-sign-moon: path("M20.900 14.200A9.300 9.300 0 1 1 9.800 3.100 7.300 7.300 0 0 0 20.900 14.200zM8 5.950A7.400 7.400 0 1 0 18.050 16 9.200 9.200 0 0 1 8 5.950z");
+  --a-sun: none; --a-moon: block;
+}
+[data-mode="light"] { --a-sun: none; --a-moon: block; } [data-mode="dark"] { --a-sun: block; --a-moon: none; }

@@ -94,3 +94,15 @@
 /* AR-21.7: how it goes. A fault has the red, and its sign the ground of the page; a bad end has the red point, as each fault has it here */
 :root { --a-fault: var(--red); --a-on-fault: var(--bg); }
 [data-part="progress"] > [data-el="said"] > [data-el="failed"]::before, [data-part="waiting"] > [data-el="said"] > [data-el="failed"]::before, [data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+/* AR-22.1: what each theme drew by hand before. The letters are thin where one reads, the point is the red one, and what is done has a full ring */
+:root { --a-row-high: calc(54px - 22px * var(--a-dense)); --a-weight-lead: 300; --a-size-tick: 18px; --a-weight-here: 400; --a-weight-caption: var(--w-text); --a-font-row: var(--sans); --a-slide: .5s; --a-group-pad: 26px; --a-steps: radial-gradient(circle at 1.500px 50%, #000 1.500px, transparent 2px) 0 0 / calc((100% - 3px) / 10) 100%; }
+[data-part="drawer"], [data-part="reader"] > [data-el="step"] { --a-size-read: calc(17px - 3px * var(--a-dense)); } [data-part="hidden-controls"] { --a-size-large: calc(31px - 9px * var(--a-dense)); }
+/* layout: two short lines, clear of the smallest ring and its frame */
+[data-part="breath-ring"] > [data-el="text"] { max-width: 12ch; }
+/* a small square of its voice before each row of a group */
+[data-part="grouped-list"] [data-el="row"] > *::before { content: ""; position: absolute; inset-inline-start: 6px; top: calc(50% - 3px); width: 7px; height: 7px; background: var(--a-mark); }
+/* a loud one gets empty under a hand, as a main button does, and a quiet one keeps the soft ground */
+@media (hover: hover) { :is([data-part="continue"] > a, [data-part="edit-list"] [data-el="add"], [data-part="reader"] > [data-el="step"]:has(~ [data-el="step"]) > [data-el="link"]:last-child):hover:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: transparent; --on-fill: var(--fg); } } :is([data-part="continue"] > a, [data-part="edit-list"] [data-el="add"], [data-part="reader"] > [data-el="step"]:has(~ [data-el="step"]) > [data-el="link"]:last-child):active:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: transparent; --on-fill: var(--fg); box-shadow: inset 0 0 0 3px var(--fg); }
+[data-part="tick-row"] > [data-el="box"] { border-width: 1px; border-radius: 50%; } [data-part="tick-row"] > [data-el="box"]::before { content: none; } [data-part="tick-row"]:active > [data-el="box"] { border-color: var(--red); background: var(--red); }
+[data-part="edit-list"] { --a-field-line: 1px; --a-row-high: calc(48px - 16px * var(--a-dense)); }
+[data-part="grouped-list"] > [data-el="group"] { --a-mark: var(--a3); } [data-part="grouped-list"] > [data-el="group"] + [data-el="group"] { --a-mark: var(--a6); }

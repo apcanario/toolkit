@@ -214,10 +214,11 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     ui = front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI
     read = lambda name: (ui.parent / name).read_text("utf-8")      # an absolute name stays what it is: a look can stand outside
     there = board_base.based([f"{board_base.DRAW}/{f.name}" for f in (ui / "lib" / "draw").glob("*.css")])
-    bare = {p: (ui / "lib" / "parts" / f"{p}.html").read_text("utf-8") for p in there}
+    own = {f"{board_base.PATH}/{folder}/{f.name}" for folder in ("parts", "instruments") for f in (ui / "lib" / folder).glob("*.html")}
+    bare = {p: read(board_base.bare_of(p, own)) for p in there}
     # the tiles of a form are parts too, in the states that an app has them in
     bare |= {n: html for n, html in tiles_of(ui).items() if {*re.findall(r'data-part="([\w-]+)"', html)} <= {*there}}
-    parts = [p for p in bare if not (front / "markup" / f"{p}.html").exists() and (names is None or p in names)]
+    parts = [p for p in bare if not any((front / folder / f"{p}.html").exists() for folder in ("markup", "instruments")) and (names is None or p in names)]
     if not parts:
         return {}, ""
     nested = [p for p in there if any(f'data-part="{p}"' in bare[q] for q in parts)]
@@ -226,6 +227,13 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     css = "".join(f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)])
     css += "/*part:*/" + board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
     return {p: board_base.stamp(p, bare[p]) for p in parts}, css
+
+
+def drawn_by(front: Path, names: list) -> tuple[dict, str]:
+    """({part: its markup in this look}, the CSS of the base for them): drawn by hand, or by the base. For a page that has no board. The CSS of what is drawn by hand is in the sheets of the look."""
+    new, css = based(front, names)
+    by_hand = lambda n: next(f for folder in ("markup", "instruments") if (f := front / folder / f"{n}.html").exists())
+    return {n: new[n] if n in new else re.sub(r"\s*\n\s*", "", by_hand(n).read_text("utf-8")) for n in names}, small(css)
 
 
 def tiles_of(ui: Path) -> dict:
