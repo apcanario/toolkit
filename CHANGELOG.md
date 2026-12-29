@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-24: what it costs to begin with armory, beside Carbon and Material, and the plan (no version)
+AR-24 · 2026-12-29 · 19:51 to 20:11 UTC · 20 min
+- **A plan alone:** `docs/plans/ar-24/README.md`. No component, no script and no test changed.
+- **Eleven fresh agents** put a button, tabs, a dialog and a theme into an app and then changed the theme: armory 0.5.0 in plain HTML, React, Vue, Svelte and an app that exists, Carbon in three of these, MUI in two, Material Web in one. The numbers: `tries.json`; what they were told and the check: `brief.md`, `accept.mjs`.
+- **To put it in:** 3 to 8 steps with armory, against 3 in React and 4 in the app that exists with MUI. The lines by hand are near: 74 to 95, against 58 to 105.
+- **To change the theme:** 2 to 6 steps against 1 to 2, for `button`, `sheet` and `tabs` have another markup in each theme.
+- **`dialog` was used in none of the five tries:** in 0.5.0 one theme draws it. On `main` all but `rstr` do.
+- **Weight in the same React app:** 7.6 kB for the three, MUI 73.8 kB, Carbon 52.1 kB with the styles in use and 147.7 kB with all.
+- **The order:** publish `main`; `button` and `sheet`, then `tabs`, of AR-22; the page takes the theme; and an npm package after that. The rows AR-24.1 to .19 are corrected or new, each with its "done means".
+
 ## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
 AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
 - **Kind, time and curve are one name for each part,** as in `stage` and `page-strip`: `--doors-slide`, `--compare-glide` and `--preview-come`. Each is a CSS transition, and `none` is one too. With no value the parts move as before, by `--a-fast` and `--a-ease`.
