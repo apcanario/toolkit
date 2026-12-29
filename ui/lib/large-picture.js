@@ -5,9 +5,9 @@ import { all, define, give, isControlled, isOff, named, partOf, send, set } from
 import { hideIt, say } from './said.js';
 import { begin, drawnAgain } from './sheet.js';
 import { noThrow } from './strokes.js';
-import { between, fresh, hands, lay, STEPS, stepOf, zoomed } from './zoom.js';
+import { between, fresh, hands, lay, STEPS, stepOf, twice, TWICE, zoomed } from './zoom.js';
 
-const PART = 'large-picture', TWICE = 2.5, SHORT = 400; // TWICE: the size that two taps give; ms: a file that comes quicker is not told as one that is on its way
+const PART = 'large-picture', SHORT = 400; // ms: a file that comes quicker is not told as one that is on its way
 const views = new WeakMap(); // part -> { item: the small one, its view (zoom.js), small: the small file stands in the place of the large one }
 const viewOf = el => views.get(el) ?? views.set(el, { item: null, ...fresh(), small: false }).get(el);
 const itemsOf = el => all(el, '[data-el="enlarge"]').filter(one => !one.closest('[hidden]'));
@@ -96,7 +96,7 @@ function listen(el, stage) {
   if (heard.has(stage)) return;
   heard.add(stage);
   sizes.observe(stage);
-  let last = null; // the last tap
+  const second = twice();
   hands(stage, {
     to: (by, x, y) => zoomTo(el, viewOf(el).zoom * by, x, y, false),
     by: (x, y) => move(el, x, y),
@@ -104,9 +104,9 @@ function listen(el, stage) {
     up(e, at, from) {
       const x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < 8;
       // a finger that wipes over a whole picture goes to the next one
-      if (!still) { last = null; if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
+      if (!still) { second(); if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
       // two taps at one place: nearer there, or all of it again
-      if (last && e.timeStamp - last.time < 350 && Math.hypot(at.x - last.x, at.y - last.y) < 30) { last = null; zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at.x, at.y); } else last = { ...at, time: e.timeStamp };
+      if (second(at, e.timeStamp)) zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at.x, at.y);
     },
   });
 }

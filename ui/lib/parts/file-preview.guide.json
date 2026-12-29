@@ -84,7 +84,8 @@
     "gallery",
     "upload",
     "large-picture",
-    "person"
+    "person",
+    "stage"
   ],
   "status": {
     "state": "progress",

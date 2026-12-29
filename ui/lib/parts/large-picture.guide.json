@@ -72,7 +72,8 @@
     "picture-dictionary",
     "picture-row",
     "compare",
-    "file-preview"
+    "file-preview",
+    "stage"
   ],
   "status": {
     "state": "progress",

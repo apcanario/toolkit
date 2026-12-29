@@ -7,7 +7,7 @@
 [data-place="cut-words"] > [data-part] { width: 100%; }
 /* a list of files, two beside each other */
 [data-place="file-preview"] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
-[data-place="comments"], [data-place="large-picture"], [data-place="chart"], [data-place="plan"], [data-place="doors"], [data-place="compare"] { align-content: start; }
+[data-place="comments"], [data-place="large-picture"], [data-place="chart"], [data-place="plan"], [data-place="doors"], [data-place="compare"], [data-place="stage"] { align-content: start; } [data-place="stage"] > [data-part] { --stage-high: 300px; }
 /* it stands at the foot of its tile, as at the foot of a window */
 [data-place="foot-bar"] { contain: layout; }
 [data-place="floating-button"] { contain: layout; --foot: 0px; }

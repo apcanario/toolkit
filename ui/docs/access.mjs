@@ -100,6 +100,8 @@ const WRITE_BY_KEY = 'bold, italic, a heading, a list and a new paragraph', LINK
 const TILE_OPENS = 'a name that is a link: a press anywhere on the tile opens it, on the picture too, and so does Enter';
 // the parts of step AR-23.1
 const DOORS_BY_KEY = 'all by key: Tab goes to each name, the arrows go round and open nothing, Enter and Space open', LINE_BY_KEY = 'the line by key: the arrows, the page keys, Home and End', LINE_WHOLE = 'a name shows all of its state, and the next press brings the line back', LINE_NEAR = 'nearer by key and by single presses: the size, the four ways, and back';
+// the part of step AR-23.3
+const STAGE_KEYS = 'all by key: the size, the ways, the page keys, and at the end of the work the key goes to the page', STAGE_PRESS = 'by single presses: nearer, the four ways to each edge and no further, and all of it again', STAGE_WIDE = 'its width: a page fills the place from side to side, at its top, and stays so when the window changes';
 // the part of step AR-18.40
 const ROW_BY_KEY = 'all by key: Tab goes to each link, the arrows to the next one, Home and End to the ends', ROW_PRESS = 'the buttons go on by as many as are in view, the focus stays, and what is in view is said one time';
 // the part of step AR-18.46
@@ -212,6 +214,7 @@ export const HELD = {
   'file-preview': { ...fits('lib-file-preview', 'axe finds nothing in all four; the name is heard before the word for its picture; in a shadow root too'), keys: { Tab: TILE_OPENS, Enter: TILE_OPENS }, file: 'lib-file-preview' },
   doors: { ...fits('lib-doors', 'with no script all is there to read; axe finds nothing: beside each other, and under each other'), keys: { Tab: DOORS_BY_KEY, 'Enter, Space': DOORS_BY_KEY, 'ArrowRight, ArrowLeft': [DOORS_BY_KEY, 'from right to left the arrows turn round, and the strips stand at the other side'], 'ArrowDown, ArrowUp': 'under each other: the arrows go up and down, and those to the side do nothing', 'Home, End': DOORS_BY_KEY }, file: 'lib-doors' },
   compare: { ...fits('lib-compare', 'axe finds nothing: at rest, near and off'), keys: { Tab: LINE_BY_KEY, 'ArrowRight, ArrowUp': LINE_BY_KEY, 'ArrowLeft, ArrowDown': LINE_BY_KEY, 'PageUp, PageDown': LINE_BY_KEY, 'Home, End': LINE_BY_KEY, 'Enter, Space': [LINE_WHOLE, LINE_NEAR], '+, -': LINE_NEAR, 0: LINE_NEAR }, file: 'lib-compare' },
+  stage: { ...fits('lib-stage', 'axe finds nothing: whole, near and at an end'), keys: { Tab: STAGE_KEYS, 'ArrowLeft, ArrowRight, ArrowUp, ArrowDown': STAGE_KEYS, 'PageUp, PageDown': STAGE_KEYS, 'Home, End': STAGE_KEYS, '+, -': STAGE_KEYS, 0: STAGE_KEYS, W: STAGE_WIDE, 'Enter, Space': [STAGE_PRESS, 'Enter'] }, file: 'lib-stage' },
   'qr-code': { ...fits('lib-qr-code', 'what a screen reader hears, and axe finds nothing'), keys: { Tab: CODE_BY_KEY, 'Enter, Space': CODE_BY_KEY }, file: 'lib-qr-code' },
   'foot-bar': { ...fits('lib-foot-bar', 'what a screen reader hears, and axe finds nothing'), keys: { Tab: FOOT_BY_KEY, Enter: FOOT_BY_KEY }, file: 'lib-foot-bar' },
   month: { ...fits('lib-month', 'axe finds nothing: a day, today, one that is not free, and off'), keys: { Tab: MONTH_BY_KEY, 'Enter, Space': MONTH_BY_KEY, 'ArrowLeft, ArrowRight': DAYS_KEYS, 'ArrowUp, ArrowDown': DAYS_KEYS, 'Home, End': DAYS_KEYS, 'PageUp, PageDown': DAYS_KEYS, 'Shift+PageUp, Shift+PageDown': DAYS_KEYS }, file: 'lib-month' },

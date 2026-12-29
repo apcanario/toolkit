@@ -63,7 +63,7 @@ for (const place of places) {
 for (const el of cell.querySelectorAll('[data-part="toast"]')) el.dataset.time = '0';
 dressed();
 mount(root);
-if (part === 'compare') { cell.querySelector('[data-el="more"]').click(); cell.querySelector('[data-el="more"]').click(); } // nearer, so that all of its buttons are there and none is at an end
+if (part === 'compare' || part === 'stage') { cell.querySelector('[data-el="more"]').click(); cell.querySelector('[data-el="more"]').click(); } // nearer, so that all of its buttons are there and none is at an end
 
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
 // the link to the content is a point in the bar until it has the focus: nobody sees it, and top-bar.css hides it, not the look
@@ -177,7 +177,7 @@ const TAKES = {
   month: { before: [...PRESS, 'off'], after: [...PRESS, 'off'], day: [...PRESS, 'picked', 'today', 'not free', 'off'] }, date: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], opener: [...PRESS, 'open', 'disabled'], before: [...PRESS, 'off'], after: [...PRESS, 'off'], day: [...PRESS, 'picked', 'today', 'not free', 'off'] },
   'any-colour': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], opener: [...PRESS, 'open', 'disabled'], area: PRESS, hue: PRESS, option: [...PRESS, 'chosen'] }, stars: { box: [...PRESS, 'chosen', 'disabled'], clear: PRESS, votes: PRESS },
   'text-editor': { tool: [...PRESS, 'on', 'off'], more: [...PRESS, 'menu open'], area: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], address: ['hover', 'focus'] },
-  'at-name': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], option: ['hover', 'pressed', 'marked', 'off'] }, 'qr-code': { link: PRESS, again: PRESS }, doors: { name: PRESS }, compare: { 'first-name': [...PRESS, 'on'], 'second-name': [...PRESS, 'on'], line: ['focus', 'held', 'disabled'], less: [...PRESS, 'at an end'], more: [...PRESS, 'at an end'], left: [...PRESS, 'at an end'], up: [...PRESS, 'at an end'], down: [...PRESS, 'at an end'], right: [...PRESS, 'at an end'] }, 'picture-row': { all: PRESS, link: PRESS, before: [...PRESS, 'at an end'], after: [...PRESS, 'at an end'] }, chart: { hand: ['focus'], summary: [...PRESS, 'open'] }, plan: { bar: PRESS, earlier: [...PRESS, 'off'], later: [...PRESS, 'off'], shorter: [...PRESS, 'off'], longer: [...PRESS, 'off'], summary: [...PRESS, 'open'] }, 'foot-bar': { link: [...PRESS, 'current'] },
+  'at-name': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], option: ['hover', 'pressed', 'marked', 'off'] }, 'qr-code': { link: PRESS, again: PRESS }, doors: { name: PRESS }, compare: { 'first-name': [...PRESS, 'on'], 'second-name': [...PRESS, 'on'], line: ['focus', 'held', 'disabled'], less: [...PRESS, 'at an end'], more: [...PRESS, 'at an end'], left: [...PRESS, 'at an end'], up: [...PRESS, 'at an end'], down: [...PRESS, 'at an end'], right: [...PRESS, 'at an end'] }, stage: { view: ['focus'], ...Object.fromEntries(['less', 'more', 'whole', 'wide', 'left', 'up', 'down', 'right'].map(name => [name, [...PRESS, 'at an end']])) }, 'picture-row': { all: PRESS, link: PRESS, before: [...PRESS, 'at an end'], after: [...PRESS, 'at an end'] }, chart: { hand: ['focus'], summary: [...PRESS, 'open'] }, plan: { bar: PRESS, earlier: [...PRESS, 'off'], later: [...PRESS, 'off'], shorter: [...PRESS, 'off'], longer: [...PRESS, 'off'], summary: [...PRESS, 'open'] }, 'foot-bar': { link: [...PRESS, 'current'] },
   comments: { answer: PRESS, change: PRESS, remove: PRESS, field: ['hover', 'focus'], send: PRESS, cancel: PRESS }, 'large-picture': { enlarge: PRESS, close: PRESS, before: [...PRESS, 'at an end'], after: [...PRESS, 'at an end'], less: [...PRESS, 'at an end'], more: [...PRESS, 'at an end'], turn: PRESS },
   'floating-button': { button: [...PRESS, 'open'], item: PRESS }, 'two-lists': { search: ['hover', 'focus'], item: [...PRESS, 'ticked', 'off'], add: [...PRESS, 'off'], take: [...PRESS, 'off'], up: [...PRESS, 'off'], down: [...PRESS, 'off'] },
   'machine-mark': { opener: [...PRESS, 'open'], link: PRESS }, 'old-notes': { opener: [...PRESS, 'open'], list: ['focus'], go: PRESS, settings: PRESS },
@@ -287,6 +287,7 @@ const clear = el => {
   if (part === 'menu' && el.dataset.el === 'item') { put(el, 'aria-disabled', null); if (has(el, 'popovertarget')) put(el, 'aria-expanded', false); }
   if (part === 'toolbar' || part === 'act-on-many' && el.localName === 'button') { put(el, 'aria-disabled', null); if (el.dataset.el === 'more') put(el, 'aria-expanded', false); }
   if (part === 'commands' && el.dataset.el === 'option') { put(el, 'data-now', null); if (!OFF.has(el)) put(el, 'aria-disabled', null); return; }
+  if (part === 'stage') { if (el.localName === 'button') put(el, 'aria-disabled', false); return; }
   if (part === 'compare') { if (el.localName === 'button') { if (!el.dataset.el.endsWith('name')) put(el, 'aria-disabled', false); lineAt(el, 50); } else el.disabled = false; put(cell.querySelector('[data-part="compare"]'), 'data-held', null); return; }
   if (part === 'picture-row') { if (el.localName === 'button') put(el, 'aria-disabled', false); return; }
   if (part === 'tour' && el.dataset.el === 'back') { put(el, 'aria-disabled', false); return; }
@@ -426,7 +427,7 @@ function fits(limit, where) {
     if (gone.some(g => g.contains(el)) || aside(el) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (TABLES.includes(part) && el.closest('table')) || (inPane(el) && el !== inPane(el))) continue;
     const scrolls = up(el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), room = box(limit), a = box(el);
     if (scrolls && limit !== cell) { a.y = room.y; a.h = 0; }
-    if (part === 'large-picture' && el.dataset.el === 'picture') continue; // nearer it is larger than its place, which cuts it on purpose: one moves it
+    if (part === 'large-picture' && el.dataset.el === 'picture' || part === 'stage' && el.dataset.el === 'work') continue; // nearer it is larger than its place, which cuts it on purpose: one moves it
     if (past(a, room) > EDGE) gone.push(el), bad(el, `goes ${Math.round(past(a, room))} px out of ${limit === cell ? 'its tile' : 'the sheet'}`);
   }
   for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
@@ -562,7 +563,7 @@ function sides() {
     const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
   for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
   // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
-  for (const el of top.querySelectorAll('button, summary, a, :is(button, summary, a) :is(i, svg, img)')) if (seen(el) && el.getClientRects().length && !el.textContent.trim() && !el.parentElement.closest('svg, [data-part="compare"] [data-el="moves"]')) say(nameOf(el), box(el)); // left is left for each reader: the four ways over a picture do not turn
+  for (const el of top.querySelectorAll('button, summary, a, :is(button, summary, a) :is(i, svg, img)')) if (seen(el) && el.getClientRects().length && !el.textContent.trim() && !el.parentElement.closest('svg, [data-part="compare"] [data-el="moves"], [data-part="stage"] [data-el="moves"]')) say(nameOf(el), box(el)); // left is left for each reader: the four ways over a picture do not turn
   return at;
 }
 let before = null;
@@ -765,6 +766,8 @@ const check = window.check = {
   chartLine: async (i, on) => { cell.querySelectorAll('[data-part="chart"] [data-el="key"] svg')[i].style.visibility = on ? '' : 'hidden'; await settled(); return true; },
   /** The foot of the plot, without its words; `broken`: as one that is not 0. */
   chartFoot: async broken => { await settled(); const foot = [...cell.querySelectorAll('[data-part="chart"] [data-el="base"]')].at(0), r = foot.getBoundingClientRect(); if (broken) foot.setAttribute('data-broken', ''); await settled(); return { x: Math.round(r.x), y: Math.round(r.y) - 3, w: Math.round(r.width), h: 6 }; },
+  /** Of a stage: one of the two lines that say which piece one sees, and the same place with none. */
+  stageLine: (which, on) => { const seen = cell.querySelector('[data-part="stage"] > [data-el="seen"]'), r = box(seen), s = getComputedStyle(seen, which === 'down' ? '::before' : '::after'), at = n => +seen.style.getPropertyValue(`--seen-${n}`), wide = parseFloat(s.width), high = parseFloat(s.height); seen.toggleAttribute(`data-${which}`, on); return which === 'down' ? { x: r.x + r.w - 1 - parseFloat(s.right) - wide, y: r.y + 1 + parseFloat(s.top) + high * (at('top') + at('high') / 4), w: wide, h: high * at('high') / 2 } : { x: r.x + 1 + parseFloat(s.left) + wide * (at('left') + at('wide') / 4), y: r.y + r.h - 1 - parseFloat(s.bottom) - high, w: wide * at('wide') / 2, h: high }; },
   rowLine: (on = true) => { const line = cell.querySelector('[data-part="picture-row"] [data-el="line"]'); if (!on) line.parentElement.parentElement.style.setProperty('--row-part', 0); return box(line); },
   mapIs: (on = true) => { const map = cell.querySelector('[data-el="map"]'); if (!on) map.firstElementChild.remove(); return box(map); },
   /** The large picture in a state. Gives back the words that must say it. */

@@ -45,3 +45,37 @@ Step AR-23.2, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **A paste belongs to the one who writes:** in a text field it stays a paste, and what is behind an open dialog takes nothing.
 - **Saving is one function that gives a promise.** `saves(part, one, all)`: with `one` alone "Save all" goes one after the other, and one that fails does not stop the others. With `all` they go in one call, as for a zip.
 - **The share is `--at` on the component,** the name that `slider` has. With no known end it is `initial`, so a drawing says its own value for that, and one of a slider round it does not come down.
+
+# Stage
+
+Step AR-23.3, 2026-12-29. One new component of the base, drawn in rcl, esc, portfolio and grv. To press: `stage.html`, one file, with the same words in its address. The pictures: `phone-3.jpg`, `desktop-3.jpg`, `themes-3.jpg`, made by `pictures-3.mjs`. How it moves on a slow machine: `frames-3.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Stage** | The place where the work lies: one moves it, and zooms it with two fingers, by button and by key. It is for pages of a PDF, slides, pictures and a poster | all of it in view, near, held, at an edge |
+
+## What was decided
+
+- **One finger moves the work while there is more of it on that side, and else it is the page's.** So there are three ways out: the edge of the work, the button "Whole", and the page beside the place, which is 70 % of the window high and no more. Lost: one finger that is always the page's, as in `compare`. There the picture stands in a text; here the work is what one came for. Lost too: a place that takes each finger.
+- **The wheel does the same,** and a turn that began on the page stays the page's. With Ctrl it comes nearer.
+- **All of the work is as large as the place,** and that is 100 %. Its size in the file says nothing to a person who looks at it.
+- **"Width" is a button of its own,** for a page that one reads. It begins at the top, and stays as wide as the place when a phone is turned.
+- **The four ways are always there,** and off when there is nowhere to go. In `compare` they come and go. Under a stage the page would jump each time.
+- **Two lines in the frame say which piece one sees.** Lost: the small map of `large-picture`, which lies on the work.
+- **Zoom is `ui/lib/zoom.js`,** as in `large-picture` and `compare`. The two taps moved there from `large-picture`, so they stand one time too.
+- **The app draws the work.** It hears `{zoom, x, y, scale}` when the work rests, and can draw a canvas sharper then. The library opens no PDF.
+- **What lies on the work cannot be pressed or marked.** A finger on a link would be a press and the begin of a pull at once.
+
+## How a large page moves
+
+A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans/ar-23/frames-3.mjs`. One run; other work of this machine is in it.
+
+| Way | Pulled: longest frame, frames over 50 ms | Nearer and further with the wheel |
+|---|---|---|
+@@TABLE@@
+
+- **Written on two elements, by no name.** `large-picture` and `compare` write four names (`--picture-x`) on an img, which has nothing in it. On a page each word hears of them, for each step of a finger.
+- **A sheet of its own for the graphics chip,** and the size in it: a pull paints nothing anew. While a hand comes nearer the sheet is made larger as it is, and it is painted sharp when the hand rests.
+- **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements.
