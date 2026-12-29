@@ -2,6 +2,7 @@
 import './lib/tabs.js';
 import './lib/edit-list.js';
 import './lib/theme.js';
+import './lib/instruments/work-steps.js';
 import { show as showDialog } from './lib/dialog.js';
 import { show as showRow } from './lib/chart.js';
 import { putRows, showRows } from './lib/huge-table.js';
@@ -38,6 +39,8 @@ list.addEventListener('partchange', ({ detail }) => {
 });
 pick(list, picksOf(list).values.slice(1));
 
+document.querySelector('[data-part="work-steps"]')?.addEventListener('partchange', e => { if (e.detail.open === false) e.detail.until = Promise.resolve(); });
+
 // one listener for all parts says which one it means
 const hear = (e: Event) => { const { value } = (e as PartChange<'tabs'>).detail; console.log(value.trim()); };
 document.addEventListener('partchange', hear);
@@ -57,5 +60,6 @@ wear(document.querySelector('[data-part="handpan"]')!, look);
 
 // what the browser knows by itself stays as it was
 const button: HTMLButtonElement | null = document.querySelector('[data-part="tabs"] button'), own = document.querySelector<HTMLDivElement>('[data-part="tabs"]');
+document.querySelector('main:has([data-part="card"])')?.classList.add('x');
 document.querySelector('button')?.closest('form')?.requestSubmit();
 export { button, kept, own, stop };

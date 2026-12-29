@@ -19,7 +19,7 @@ tabs.addEventListener('partchange', e => console.log(e.detail.value));
 
 `tsconfig.json` needs `"types": ["vite/client"]` for the style sheet, and no `allowJs`. Each component has its types beside it, as `lib/tabs.d.ts`, made from its contract. They work with `"strict": true`, and a wrong name of a component, an event or a value is an error:
 
-- **The element** comes from a selector that ends with the component: `[data-part="tabs"]`, also after other words, as in `main [data-part="tabs"]`. Only the components whose file you import are known, and those in a folder that `include` of your `tsconfig.json` names.
+- **The element** comes from a selector that ends with the component: `[data-part="tabs"]`, also after other words, as in `main [data-part="tabs"]`. A list of selectors, and a component in brackets as in `:has()`, give a plain element. Only the components whose file you import are known, and those in a folder that `include` of your `tsconfig.json` names.
 - **`detail` has some forms** in many components. A name that one form does not have is `undefined` there: `if (e.detail.open === undefined)` leaves the others.
 - **One listener for all**, as on `document`, does not know which component speaks. Say it: `(e as PartChange<'tabs'>).detail`. With React the element of a `ref` is a plain one: say it there too.
 - **The names to import** are types of `lib/core.js`: `import type { PartChange, PartElement } from './lib/core.js';`.

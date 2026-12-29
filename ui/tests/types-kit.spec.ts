@@ -60,6 +60,7 @@ const FAULTS: [name: string, file: string, from: string, to: string, says: RegEx
   ['the words of an event lose a name', 'parts/tabs.json', '{value, on, item}', '{value, on}', /^parts\/tabs\.json: types\.partchange has item, and the words/],
   ['the words of the functions have a new one', 'instruments/step-grid.json', '"now(part, step)"', '"last(part)": "the step before", "now(part, step)"', /^instruments\/step-grid\.json: calls says last\(\)/],
   ['the code sends a name that no contract has', 'pager.js', 'send(el, { at })', 'send(el, { at, was: 0 })', /^pager\.js sends was in detail/],
+  ['core.js sends a name that no contract has', 'core.js', '{ value, on, item }', '{ value, on, item, was: 0 }', /^(?:choice|tabs)\.js sends was in detail/],
   ['the code has a function no more', 'chart.js', 'export function show(', 'function show(', /^parts\/chart\.json: types\.calls has show, and chart\.js does not export it/],
   ['the code takes fewer values', 'chart.js', 'export function show(el, row) {', 'export function show(el) { const row = null;', /^parts\/chart\.json: types\.calls\.show takes 2 values/],
   ['the file was edited by hand', 'tabs.d.ts', 'on: true', 'on: boolean', /^lib\/tabs\.d\.ts is not what its contract says/],

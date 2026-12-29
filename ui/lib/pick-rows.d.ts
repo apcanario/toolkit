@@ -1,9 +1,10 @@
 // Made by ui/types.mjs from parts/pick-rows.json. Do not edit.
 import type { OneOf } from './core.js';
 export type RowPicks = { all: boolean, values: string[], except: string[], count: number };
-/** on the part, before the state changes: {all, values, except, count, on, row}: what is ticked then. row: the value of the row that was pressed, or null for many at once. preventDefault() leaves all as it is. And {act, tool, all, values, except, count}: what a person wants to do with them. The events of the table, the menu and the line come up too: look at e.target */
+/** on the part, before the state changes: {all, values, except, count, on, row}: what is ticked then. row: the value of the row that was pressed, or null for many at once. preventDefault() leaves all as it is. And {act, tool, all, values, except, count}: what a person wants to do with them. Round a `huge-table` also {span}, as its contract says. The events of the table, the menu and the line come up too: look at e.target */
 export type PickRowsDetail = OneOf<
   | { all: boolean, values: string[], except: string[], count: number, on: boolean, row: string | null }
+  | { span: [string, string], values: string[] }
   | { act: string, tool: HTMLElement, all: boolean, values: string[], except: string[], count: number }
   | { row: string, value: string, on: boolean, act: HTMLButtonElement, item: HTMLElement }
   | { whole: boolean }

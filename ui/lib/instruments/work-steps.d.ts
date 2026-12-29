@@ -5,7 +5,7 @@ export type WorkWords = { lang: string, steps: Plural, failed: Plural, begins: s
 export type WorkStepsDetail = OneOf<
   | { phase: 'stop', by: 'hand' | 'key' }
   | { open: boolean }
->;
+> & { until?: PromiseLike<unknown> };
 declare module '../core.js' {
   interface Parts { 'work-steps': { element: HTMLElement, detail: WorkStepsDetail } }
 }

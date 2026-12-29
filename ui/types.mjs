@@ -56,10 +56,10 @@ export declare function mount(root?: Document | ShadowRoot): () => void;
 /** Brings an element, and every part in it, in line with its markup: after your code wrote a value itself. */
 export declare function sync(el: Element | Document | ShadowRoot): void;
 
-// ---- a selector that ends with a part gives the element of that part
+// ---- a selector that ends with a part gives the element of that part. Not a list of selectors, and not a part in brackets, as in :has(): what they find can be another element
 type Last<S extends string> = S extends \`\${string}[data-part="\${infer R}\` ? R extends \`\${string}[data-part="\${string}\` ? Last<R> : R : never;
 type Named<S extends string> = [Last<S>] extends [never] ? never : Last<S> extends \`\${infer N}"]\${infer Rest}\` ? Rest extends \`\${string}\${' ' | '>' | '+' | '~' | ','}\${string}\` ? never : N : never;
-type OfPart<S extends string> = [Named<S>] extends [never] ? never : S;
+type OfPart<S extends string> = S extends \`\${string},\${string}\` | \`\${string}(\${string}[data-part="\${string}\` ? never : [Named<S>] extends [never] ? never : S;
 type Found<S extends string> = Named<S> extends infer N ? N extends PartName ? PartElement<N> : N extends string ? NoSuchPart<N> : never : never;
 declare global {
   interface ParentNode {
@@ -94,6 +94,13 @@ function shapesOf(name, all, seen = new Set()) {
   seen.add(name);
   const { partchange, of } = all[name].contract.types ?? {};
   return [...new Set([...list(partchange), ...list(of).flatMap(one => shapesOf(one, all, seen))])];
+}
+/** What a listener may write into the detail of a part, and into that of the parts in it. */
+function listenersOf(name, all, seen = new Set()) {
+  if (seen.has(name) || !all[name]) return [];
+  seen.add(name);
+  const { listener, of } = all[name].contract.types ?? {};
+  return [...new Set([...list(listener), ...list(of).flatMap(one => listenersOf(one, all, seen))])];
 }
 /** The names of a shape, those of the top alone: "{ a: string, at: { x: number } }" has a and at. */
 export function keysOf(shape) {
@@ -135,7 +142,7 @@ const isOwn = name => name !== 'sync' && name !== 'cleanNodes'; // of core.js an
 function typesOf(name, all) {
   const { contract, folder } = all[name], { types = {} } = contract, Name = pascal(name), core = `${folder === 'instruments' ? '../' : './'}core.js`;
   const shapes = shapesOf(name, all), says = saysOf(contract), own = types.names ?? {}, calls = Object.entries(types.calls ?? {});
-  const detail = shapes.length ? `OneOf<\n${shapes.map(s => `  | ${s}`).join('\n')}\n>${types.listener ? ` & ${types.listener}` : ''}` : '';
+  const detail = shapes.length ? `OneOf<\n${shapes.map(s => `  | ${s}`).join('\n')}\n>${listenersOf(name, all).map(l => ` & ${l}`).join('')}` : '';
   const element = types.element ?? 'HTMLElement', text = [detail, element, ...calls.map(([, t]) => t), ...Object.values(own)].join(' ');
   // a name of a part in it is written here again: that part need not be in the project
   const lent = {};
@@ -170,7 +177,7 @@ export function filesOf(all) {
 const madeIn = lib => ['', 'instruments/'].flatMap(f => readdirSync(join(lib, f)).filter(n => n.endsWith('.d.ts')).map(n => f + n));
 
 // ---- the code
-/** What a script has: its exports, how many values each of them takes, and the names in each detail that it sends. */
+/** What a script has: its exports, how many values each of them takes (null: another file has the function, as in `export const open = openList`), and the names in each detail that it sends. */
 export function codeOf(source) {
   const tree = parse(source, { ecmaVersion: 'latest', sourceType: 'module' }), exported = {}, sent = new Set(), objects = new Map(), local = new Map(), told = [];
   const arity = fn => ({ most: fn.params.some(p => p.type === 'RestElement') ? Infinity : fn.params.length });
@@ -184,7 +191,6 @@ export function codeOf(source) {
     for (const s of n.specifiers) exported[s.exported.name] = local.get(s.local.name) ?? null;
     if (d) for (const name of d.type === 'VariableDeclaration' ? d.declarations.map(v => v.id.name) : [d.id.name]) exported[name] = local.get(name) ?? null;
   }
-  // `export const open = openList`: the function that it names
   walk(tree, n => {
     if (n.type === 'VariableDeclarator' && n.init?.type === 'ObjectExpression' && n.id.type === 'Identifier') objects.set(n.id.name, [...objects.get(n.id.name) ?? [], n.init]);
     if (n.type === 'CallExpression' && (n.callee.name === 'send' || n.callee.property?.name === 'may')) told.push(n.arguments[1]);
@@ -228,7 +234,7 @@ export function check(lib = LIB) {
     for (const key of Object.keys(types)) if (!KEYS.includes(key)) say(`types.${key} is no key of types. There: ${KEYS.join(', ')}`);
     for (const one of list(types.of)) if (!all[one]) say(`types.of names ${one}, and there is no such part`);
     // the words and the shapes
-    const own = list(types.partchange), shapes = new Set([...shapesOf(name, all), ...list(types.listener)].flatMap(keysOf)), said = words(told);
+    const own = list(types.partchange), shapes = new Set([...shapesOf(name, all), ...listenersOf(name, all)].flatMap(keysOf)), said = words(told);
     if (told && !shapes.size) say('it sends partchange, and `types` has no shape for it');
     if (own.length && !told) say('types.partchange has a shape, and events has no partchange');
     const parts = new Set(Object.values(types.names ?? {}).flatMap(keysOf)); // what is said of a thing in detail: "An item is {file, row, why}"; and what a function gives back
@@ -244,9 +250,16 @@ export function check(lib = LIB) {
       if (is && want && want.most > is.most) say(`types.calls.${n} takes ${want.most} values, and the function in ${name}.js ${is.most}`);
     }
   }
+  // pick() and turn() of core.js send for the parts that take them
+  const core = parse(read(join(lib, 'core.js')), { ecmaVersion: 'latest', sourceType: 'module' }).body, sends = {};
+  for (const { declaration: d } of core) if (d?.type === 'FunctionDeclaration') sends[d.id.name] = codeOf(read(join(lib, 'core.js')).slice(d.start, d.end)).sent;
+  for (const [name, { folder }] of Object.entries(all)) {
+    const file = join(lib, FOLDERS[folder], `${name}.js`), taken = existsSync(file) ? /^import \{([^}]*)\} from '\.{1,2}\/core\.js'/m.exec(read(file))?.[1] ?? '' : '';
+    for (const one of words(taken)) for (const key of sends[one] ?? []) code[name].sent.add(key);
+  }
   // the code: each name that it sends is in a shape of the part, or of one that has it in it
   for (const [name, { sent }] of Object.entries(code)) {
-    const holds = [name, ...Object.keys(all).filter(n => list(all[n].contract.types?.of).includes(name))], known = new Set(holds.flatMap(n => [...shapesOf(n, all), ...list(all[n].contract.types?.listener)]).flatMap(keysOf));
+    const holds = [name, ...Object.keys(all).filter(n => list(all[n].contract.types?.of).includes(name))], known = new Set(holds.flatMap(n => [...shapesOf(n, all), ...listenersOf(n, all)]).flatMap(keysOf));
     for (const key of sent) if (!known.has(key)) out.push(`${name}.js sends ${key} in detail, and no shape in types of its contract has it`);
   }
   const files = filesOf(all);

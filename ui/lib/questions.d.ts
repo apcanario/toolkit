@@ -3,7 +3,7 @@ import type { OneOf } from './core.js';
 /** of the part disclosure on an answer: {open} */
 export type QuestionsDetail = OneOf<
   | { open: boolean }
->;
+> & { until?: PromiseLike<unknown> };
 declare module './core.js' {
   interface Parts { 'questions': { element: HTMLElement, detail: QuestionsDetail } }
 }

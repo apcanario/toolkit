@@ -8,7 +8,7 @@
   "events": {"partchange": "{open, group}, before the change; group is null for the drawer itself. For a group also closes: the groups that fold because this one opens. Not for unfold()"},
   "types": {
     "partchange": ["{ open: boolean, group: null }", "{ open: boolean, group: HTMLElement, closes: HTMLElement[] }"],
-    "calls": { "shut": "(drawer: Element) => void", "unfold": "(group: Element) => void" }
+    "calls": { "shut": "(drawer: Element) => boolean", "unfold": "(group: Element) => void" }
   },
   "keys": {"Escape": "closes it, and gives the focus back to the opener. Not while a modal dialog is open: that one takes it", "Enter, Space": "on a head: fold and unfold (native)"},
   "calls": {"shut(drawer)": "closes it and leaves the focus alone: before the app shows another page, and before it takes the drawer out of the page", "unfold(group)": "opens the group of the page that one is on, with no event"},

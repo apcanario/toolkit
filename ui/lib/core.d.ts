@@ -36,10 +36,10 @@ export declare function mount(root?: Document | ShadowRoot): () => void;
 /** Brings an element, and every part in it, in line with its markup: after your code wrote a value itself. */
 export declare function sync(el: Element | Document | ShadowRoot): void;
 
-// ---- a selector that ends with a part gives the element of that part
+// ---- a selector that ends with a part gives the element of that part. Not a list of selectors, and not a part in brackets, as in :has(): what they find can be another element
 type Last<S extends string> = S extends `${string}[data-part="${infer R}` ? R extends `${string}[data-part="${string}` ? Last<R> : R : never;
 type Named<S extends string> = [Last<S>] extends [never] ? never : Last<S> extends `${infer N}"]${infer Rest}` ? Rest extends `${string}${' ' | '>' | '+' | '~' | ','}${string}` ? never : N : never;
-type OfPart<S extends string> = [Named<S>] extends [never] ? never : S;
+type OfPart<S extends string> = S extends `${string},${string}` | `${string}(${string}[data-part="${string}` ? never : [Named<S>] extends [never] ? never : S;
 type Found<S extends string> = Named<S> extends infer N ? N extends PartName ? PartElement<N> : N extends string ? NoSuchPart<N> : never : never;
 declare global {
   interface ParentNode {
