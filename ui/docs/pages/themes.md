@@ -23,7 +23,7 @@ It writes in `lib/look/` and nowhere else. What you do next depends on the compo
 
 ## Change a colour, a corner or a typeface
 
-The components with one markup take all their looks from names that begin with `--a-`. Give one another value in your own CSS, after `look.css`:
+The components with one markup take their colours, corners and typefaces from names that begin with `--a-`. Give one another value in your own CSS, after `look.css`:
 
 ```css
 :root, [data-mode], [data-size] { --a-accent: #0a5c36; --a-on-accent: #fff; --a-corner: 6px; }
