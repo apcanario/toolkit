@@ -1782,6 +1782,6 @@ The page of Material about its button gives no words without its script, so its 
 ```
 cd ui && npx playwright test lib-floating-button lib-two-lists
 cd ui && npx playwright test front-check -g "floating|two lists|ticked item|went over|list is empty|item that is too low"
-node docs/plans/ar-18/faults-37.mjs                             # 47 planted faults of the library, each is found
+node docs/plans/ar-18/faults-37.mjs                             # 55 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```

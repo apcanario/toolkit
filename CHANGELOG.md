@@ -11,11 +11,11 @@ AR-18.38 · 2026-12-29 · 00:00 to 00:39 UTC · 39 min
 - To press, with a switch for the four themes: `docs/plans/ar-18/paint-stars.html`. No version, no tag.
 
 ## 2026-12-29 — AR-18.37: floating button, and two lists (no version)
-AR-18.37 · 2026-12-29 · 00:00 to 00:00 UTC · 0 min
+AR-18.37 · 2026-12-29 · 00:00 to 00:48 UTC · 48 min
 - **`floating-button`:** the main action of a page, in reach at the foot of the window: one button, or a button with a menu. Its words go while a person reads down and come back on the way up. By key it is reached before the page, and the browser scrolls what has the focus clear of it.
 - **`two-lists`:** what is there and what is chosen. One ticks some and moves them over, back, and up or down, by finger, by mouse and by key. After a move the focus is on the next one, and never lost. A search in each list hides and takes no tick away. The values go with a form, in their order.
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: the red sign on the button, and the ground of the page under a hand. The 11 others and the starter say "not drawn yet".
-- **The front check** knows both. No limit changed.
+- **The front check** knows both. No limit changed. The window of the seed test of rstr is 8000 px high and not 6000, for the board above it has two tiles more.
 - To press, with a switch for the four themes: `docs/plans/ar-18/main-lists.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.35: comments, and a large picture (no version)

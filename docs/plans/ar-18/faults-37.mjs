@@ -64,6 +64,7 @@ export const FAULTS = [
   { name: "a button that is off has a key that works", in: LISTS, file: "two-lists.js", from: "button.matches(':disabled') || ", to: "", test: "a form that is off" },
   { name: "one that comes late is not searched", in: LISTS, file: "two-lists.js", from: "if (!places.has(item) && !plain(textOf(item)).includes(text)) item.hidden = true;", to: ";", test: "one that comes while" },
   { name: "the reset forgets the ticks", in: LISTS, file: "two-lists.js", from: "set(item, 'aria-selected', on); named", to: "set(item, 'aria-selected', false); named", test: "it goes with a form" },
+  { name: "one that stays loses the focus when the app draws again", in: LISTS, file: "two-lists.js", from: "detail, at?.matches?.(ITEM) && valueOf(held ? next || items[0] : at), now", to: "detail, held && valueOf(next || items[0]), now", test: "draws the lists again" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
