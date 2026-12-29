@@ -94,7 +94,7 @@
     "after a file is taken away the focus is on the next one"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "as many files as there are rows. A file that did not get in needs a row too; where none is free one line under the place says why. For one file write two rows",
     "a folder is not opened: it is refused",
     "a file that failed and is picked again has two rows until one is taken away",

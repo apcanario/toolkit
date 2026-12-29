@@ -1152,3 +1152,18 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** each look was opened up to 13 times to be compared, and is opened one time (`esc` two times). 4,627 tests before, and the same ones after but for the 14 that are one run (`docs/plans/tk-53/README.md`).
 - **Went wrong:** the first idea was wrong and looked right: here three tests at a time gained 30 %, and on GitHub almost nothing. A slow part was then taken for a slow machine and its times were corrected by hand; the next run had the same part 6 minutes over the others and two red tests. Only the same tests in two runs beside each other showed it.
 - **Picture:** none.
+
+### TK-49: a chart that asked for each word by itself
+- **Changed:** `chart`. It puts all its words into the page, measures them together, and puts the picture in whole. In a change of look the browser lays out 3 times, and before 9 times; one of the three is the plot alone.
+- **Decision:** the picture is drawn in the frame of the change, as before. Lost: to draw it one frame later, which was a smaller change, for then a person sees the old picture in the new look for a moment.
+- **Numbers:** from one of the four looks that draw a chart to another, the middle of all twelve ways, in turns on one noisy machine at the speed of a normal runner: 258 ms before and 182 after (`docs/plans/tk-49/README.md`). There is not much room on that machine: grv had 189 to 197, and 204 in one red run of five. The limit of 200 ms is the same. 210 pictures as markup and 70 of them and 16 pairs of the tile dot by dot: none differs (`docs/plans/tk-49/same.mjs`).
+- **Went wrong:** the first repair, all words in one round, took the rounds of layout from 9 to 5 and was still red, 212 to 231 ms. Two costs were left that nobody had written down: a closed table that was laid out to ask if it scrolls, twice, and marks that went into the page one by one. The list of the rounds, each with the line that asked for it, showed both. The new test then timed two of the four looks alone, and a fresh reviewer found it: after a look with no chart, the chart comes one frame later, and no time held it. A second one printed the chart: a line of CSS for the speed had cut it off on paper. No test of the screen could see that.
+- **Picture:** none, for no drawing changed.
+
+### AM-9: armory 0.6.0
+- **Changed:** the number of the version, and the public folder: the check of a look starts in it again, and the page of the example app names the right folder. No component.
+- **Decision:** the release comes from `main`, with one markup for 115 components in 14 themes. Lost: to wait for the last three parts of AR-22, with which a user copies the markup of some components again in a later version.
+- **Numbers:** 141 names of 0.5.0 in 15 themes, taken and updated: 0 files gone; new markup for 88 in `rcl`, 25 in each other theme, 0 in `rstr`; in eleven themes the old markup looks as before (`CHANGELOG.md`).
+- **Decision:** the old `take.py` is stopped by the form of the list. Lost: only a line in the changelog, for who runs a command does not read first.
+- **Went wrong:** the update that the changelog names deleted 88 markups when a user ran it with the `take.py` they have. A fresh reviewer tried it that way; the first trial had used the new one. The changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
+- **Picture:** none.

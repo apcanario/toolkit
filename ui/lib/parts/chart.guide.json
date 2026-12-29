@@ -102,7 +102,7 @@
     "with forced colours the lines have the colours of the system"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "of rows at one place one sees by the size of the point that there are more, up to four. By key one reads each of them, by mouse the first",
     "a year as a number is written as 2,020 along the foot: write years as time in the head of the row",
     "a row that has a place and no other number is not seen, and the scale along the foot reaches it: by key one hears that there is no number",
