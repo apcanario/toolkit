@@ -39,6 +39,14 @@ function found(e) {
   const words = e.currentTarget, el = words.closest(`[data-part="${PART}"]`);
   if (el && live.has(el) && words.scrollTop > 0 && !el.hasAttribute(OPEN)) put(el, true);
 }
+/** Does it lie under the last line that one sees? Safari gives what is cut the place of that line, and does not go to it: so it is asked with nothing cut, before anybody sees it. */
+function isUnder(words, at) {
+  const high = words.clientHeight;
+  words.style.setProperty('-webkit-line-clamp', 'none');
+  const under = at.getBoundingClientRect().bottom - words.getBoundingClientRect().top > high + 1;
+  words.style.removeProperty('-webkit-line-clamp');
+  return under;
+}
 function watch(el) {
   const words = cutIn(el), was = seen.get(el);
   if (!sizes) {
@@ -71,6 +79,10 @@ define(PART, {
       if (!button || !el.contains(button) || isOff(button)) return;
       // shut, all that is below comes up: the button is not left over the edge of the window
       if (put(el, on) && !on) button.scrollIntoView({ block: 'nearest' });
+    },
+    focusin(e) {
+      const el = partOf(e, PART), words = el && own(el, 'words');
+      if (live.has(el) && words !== e.target && words?.contains(e.target) && !el.hasAttribute(OPEN) && isUnder(cutIn(el), e.target)) put(el, true);
     },
     focusout(e) { const el = partOf(e, PART); if (el && !isControlled(el) && e.target.dataset?.el === 'all') later([el]); },
   },

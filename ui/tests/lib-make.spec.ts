@@ -9,6 +9,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, fromSeed, newSeed, read, start, write } from '../make/kit.js';
 import { measure } from '../make/measure.mjs';
 import { bare } from '../make/pack.js';
+import { fontsHere } from './drawn';
 
 const MAKE = fileURLToPath(new URL('../make/', import.meta.url));
 let tmp = '', PAGE = '', noise: string[] = [];
@@ -235,7 +236,7 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
   const eye = await browser.newPage();
   await page.setViewportSize({ width: 1280, height: 1000 });
   await go(page, '#look=esc&main=c2410c&corner=8&space=125&face=garamond&shadow=soft&surface=gloss&motion=still');
-  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await fontsHere(page);
   await page.addStyleTag({ content: '#k-stage { background: #888 !important; }' });
   const pictures: Record<string, string> = {}, at = page.locator('[data-of="dark"] [data-cell]');
   let wide = 0;
@@ -248,7 +249,7 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(pathToFileURL(join(tmp, 'same/my-kit/index.html')).href);
   await page.addStyleTag({ content: `main { display: block !important; width: ${wide}px; margin: 0 !important; padding: 40px !important; box-sizing: content-box; } section { margin-bottom: 40px; } h2 { height: 20px; }` });
-  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await fontsHere(page);
   for (const [form, before] of Object.entries(pictures)) {
     const cell = page.locator(`[data-cell="${form}"]`);
     await cell.scrollIntoViewIfNeeded(); await quiet(page);

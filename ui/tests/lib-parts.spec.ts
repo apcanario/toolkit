@@ -417,6 +417,18 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(page.locator('#s')).toHaveJSProperty('returnValue', 'done');
   });
 
+  test('from right to left an arrow goes to its own side, in a slider and in radios, and the app hears it once', async ({ page }) => {
+    await open(page, 'slider', shadow, { html: `<div dir="rtl"><div data-part="slider"><input data-el="input" id="r" aria-label="Size" type="range" min="1" max="7" step="2" value="3"><output data-el="output"></output></div>
+      <input type="radio" name="n" id="a" aria-label="A"><input type="radio" name="n" id="b" aria-label="B" checked><input type="radio" name="n" id="off" aria-label="Off" disabled><input type="radio" name="n" id="c" aria-label="C"></div>` });
+    await page.evaluate(() => { const w = window as any; w.heard = []; for (const type of ['input', 'change']) w.box.addEventListener(type, (e: Event) => w.heard.push(`${type} ${(e.target as HTMLInputElement).id}`)); });
+    const heard = () => page.evaluate(() => (window as any).heard.splice(0)), at = () => page.evaluate(() => (window as any).root.activeElement.id);
+    await page.locator('#r').focus(); await page.keyboard.press('ArrowLeft'); await expect(page.locator('#r')).toHaveValue('5'); expect(await heard()).toEqual(['input r', 'change r']);
+    await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await expect(page.locator('#r')).toHaveValue('1'); await heard(); await page.keyboard.press('ArrowRight'); await expect(page.locator('#r')).toHaveValue('1'); expect(await heard(), 'at its end').toEqual([]);
+    await page.locator('#r').evaluate(e => { (e as HTMLInputElement).value = '3'; e.style.writingMode = 'vertical-lr'; }); await page.locator('#r').focus(); expect(await page.locator('#r').evaluate(e => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true, composed: true }))), 'one that stands upright is of the browser').toBe(true); await heard();
+    await page.locator('#b').focus(); await page.keyboard.press('ArrowLeft'); expect(await at()).toBe('c'); await expect(page.locator('#c')).toBeChecked(); expect(await heard()).toEqual(['input c', 'change c']);
+    await page.keyboard.press('ArrowLeft'); expect(await at(), 'and round').toBe('a'); await page.keyboard.press('ArrowRight'); expect(await at()).toBe('c');
+  });
+
   test('slider: words that the app writes, an output with no words, a new max, a reset', async ({ page }) => {
     await open(page, 'slider', shadow, { html: `<form><div data-part="slider" data-text="{value} %"><label for="r">L</label><input data-el="input" id="r" type="range" value="50"><output data-el="output">50 %</output></div></form>
       <div data-part="slider"><input data-el="input" id="m" aria-label="Time" type="range" max="60" value="32"><output data-el="output">32 min</output></div><div data-part="slider"><input data-el="input" id="e" aria-label="E" type="range" value="30"><output data-el="output"></output></div>` });

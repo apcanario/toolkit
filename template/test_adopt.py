@@ -415,7 +415,9 @@ class OldRepo(unittest.TestCase):
         shutil.copytree(ROOT, toolkit, ignore=shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules"))
         env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
                "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
-        for args in (("init", "-q", "-b", "main"), ("add", "-A"), ("commit", "-q", "-m", "toolkit")):
+        # after a commit of so many files git cleans up in the background, and would still write here while the folder is taken away
+        for args in (("init", "-q", "-b", "main"), ("config", "gc.auto", "0"), ("config", "maintenance.auto", "false"),
+                     ("add", "-A"), ("commit", "-q", "-m", "toolkit")):
             subprocess.run(["git", "-C", str(toolkit), *args], check=True, env=env, capture_output=True)
         return toolkit
 

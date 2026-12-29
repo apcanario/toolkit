@@ -49,7 +49,7 @@ export const FAULTS = [
   { name: "a window that gets narrower squeezes it", file: "side-panel.js", from: "if (one.dataset.side === media) turn(one, root);", to: "", test: "over the page it holds", of: "lib-side-panel" },
   { name: "a new place says that it was closed", file: "side-panel.js", from: "if (left) { quiet.set(el, left - 1); e.stopImmediatePropagation(); return; }", to: "if (left) quiet.set(el, left - 1);", test: "over the page it holds", of: "lib-side-panel" },
   { name: "a new place loses the focus", file: "side-panel.js", from: "at.focus({ preventScroll: true }); else enter(el);", to: "; else enter(el);", test: "over the page it holds", of: "lib-side-panel" },
-  { name: "the focus stays in the page that waits", file: "side-panel.js", from: "else enter(el);\n}\n/** Open it", to: "\n}\n/** Open it", test: "with no data-side", of: "lib-side-panel" },
+  { name: "the focus stays in the page that waits", file: "side-panel.js", from: "else enter(el);\n  if (body) holdTop(body, top);\n}\n/** Open it", to: "\n}\n/** Open it", test: "with no data-side", of: "lib-side-panel" },
   { name: "a new place forgets the row", file: "side-panel.js", from: "(el.contains(at) ? openerOf(el, root) : at)?.focus?.({ preventScroll: true });", to: "", test: "another row took it over", of: "lib-side-panel" },
   { name: "open in the markup, it stands beside a page with no room", file: "side-panel.js", from: "    turn(el, root);\n    tell(el, root);", to: "    tell(el, root);", test: "with no data-side", of: "lib-side-panel" },
   { name: "a row that is drawn again does not say that it is open", file: "side-panel.js", from: "if (!isControlled(one)) tell(one, root); }", to: "0; }", test: "another row takes it over", of: "lib-side-panel" },

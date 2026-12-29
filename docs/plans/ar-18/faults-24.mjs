@@ -78,7 +78,7 @@ export const FAULTS = [
   { name: 'a letter does nothing', in: LIST, file: 'list-to-select.js', from: 'if (to) to.focus();', to: 'if (false) to.focus();', test: 'by letter' },
   { name: 'it is no list', in: LIST, file: 'list-to-select.js', from: 'give(el, \'role\', \'listbox\');', to: '', test: 'a screen reader' },
   { name: 'two are chosen', in: LIST, file: 'list-to-select.js', from: 'set(row, KIND.state, row === on)', to: 'give(row, KIND.state, false)', test: 'a screen reader' },
-  { name: 'the focus is lost with its row', in: LIST, file: 'list-to-select.js', from: 'if (row !== old && nowhere(root)) row?.focus(', to: 'if (false) row?.focus(', test: 'a row that goes' },
+  { name: 'the focus is lost with its row', in: LIST, file: 'list-to-select.js', from: 'if (row !== old && (nowhere(root) || root.activeElement === old)) row?.focus(', to: 'if (false) row?.focus(', test: 'a row that goes' },
   { name: 'the focus goes to the first row', in: LIST, file: 'list-to-select.js', from: 'rows[Math.min(w.at, rows.length - 1)]', to: 'rows[0]', test: 'a row that goes' },
   { name: 'a row that goes calls who went away', in: LIST, file: 'list-to-select.js', from: 'if (holder === el) holder = null;', to: '', test: 'a row that goes' },
   { name: 'it writes where the app draws it', in: LIST, file: 'list-to-select.js', from: 'if (row && !isControlled(el)) stopAt', to: 'if (row) stopAt', test: 'the app says no' },

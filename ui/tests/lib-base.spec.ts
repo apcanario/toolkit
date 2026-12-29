@@ -214,7 +214,8 @@ for (const theme of THEMES) test(`${theme}: what one fills in can be read, right
   }
 });
 
-test('with forced colours each sign is seen', async ({ page }) => {
+test('with forced colours each sign is seen', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
   for (const theme of THEMES) {
     await app(page, theme);
@@ -227,7 +228,8 @@ test('with forced colours each sign is seen', async ({ page }) => {
   }
 });
 
-test('with forced colours the open place of a foot bar has its line, and the marked name of a text its ground', async ({ page }) => {
+test('with forced colours the open place of a foot bar has its line, and the marked name of a text its ground', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
   for (const theme of THEMES) {
     await app(page, theme); const line = await page.locator('#foot-bar [aria-current]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e.closest('nav')!).backgroundColor]); expect(line[0], theme).not.toBe(line[1]);
@@ -252,7 +254,8 @@ const readable = (page: Page, sel: string, pseudo = '') => page.locator(sel).fir
   const light = (all: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of all) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
   const [x, y] = [light(under), light([...under, getComputedStyle(e, p || undefined).color])].sort((m, n) => n - m); return (x + .05) / (y + .05);
 }, pseudo);
-for (const colorScheme of ['light', 'dark'] as const) test(`with forced colours, ${colorScheme}, the marked name of a text and the picked day have the colours of the person`, async ({ page }) => {
+for (const colorScheme of ['light', 'dark'] as const) test(`with forced colours, ${colorScheme}, the marked name of a text and the picked day have the colours of the person`, async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   for (const theme of THEMES) {
     await page.emulateMedia({ forcedColors: 'active', colorScheme }); await app(page, theme, { mode: colorScheme }); const say = `${theme} ${colorScheme}`;
     const system = await page.evaluate(() => { const i = document.createElement('i'); i.style.cssText = 'forced-color-adjust: none; background: Highlight'; document.body.append(i); return getComputedStyle(i).backgroundColor; });
@@ -269,12 +272,14 @@ for (const mode of ['light', 'dark']) test(`${mode}: a month can be read in a bo
     await page.unrouteAll();
   }
 });
-test('with forced colours the line of a picture row shows which piece is in view', async ({ page }) => {
+test('with forced colours the line of a picture row shows which piece is in view', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
   for (const theme of THEMES) { await app(page, theme); const line = await page.locator('#picture-row [data-el="line"]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e).backgroundColor]); expect(line[0], theme).not.toBe(line[1]); await page.unrouteAll(); }
 });
 
-test('with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one', async ({ page }) => {
+test('with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
   for (const theme of THEMES) {
     await app(page, theme); await page.locator('#any-colour [data-el="opener"]').click(); const on = page.locator('#any-colour [aria-checked="true"]'), line = () => on.evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); });
@@ -355,7 +360,8 @@ for (const theme of THEMES) test(`${theme}: a button of the frame that is open s
   }
 });
 
-test('with forced colours the signs of the frame, and of how it goes, are seen, and so is the row in the hand and a busy button', async ({ page }) => {
+test('with forced colours the signs of the frame, and of how it goes, are seen, and so is the row in the hand and a busy button', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.setViewportSize({ width: 1440, height: 900 }); await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
   const SIGNS = [['#top-bar [data-el="link"][aria-current]', '::after'], ['#top-bar [data-sign="lens"]', '::before'], ['#side-nav [data-el="link"][aria-current]', '::before'], ['#side-nav [data-el="head"]', '::after'], ['#breadcrumbs [data-el="here"]', '::before'], ['#many-tabs [aria-selected="true"]', '::after'], ['#many-tabs [data-el="more"]', '::after'], ['#page-head [data-el="open"]', '::after'], ['#product-menu [data-el="opener"]', '::before'], ['#product-menu [aria-current]', '::after'], ['#commands [data-el="close"]', '::before'], ['#tree [aria-expanded] > [data-el="turn"]', '::before'], ['#tree [aria-selected="true"]', '::after'], ['#list-to-select [aria-selected="true"]', '::before'], ['#move-by-hand [data-el="up"]', '::before'], ['#two-panes [data-el="bar"]', '::after'], ['#pick-in-levels [data-el="opener"]', '::after'], ['#tour [data-el="close"]', '::before'], ['#message-to-close [data-kind="fault"]', '::after'], ['#message-to-close [data-kind="info"]', '::after'], ['#message-to-close [data-el="shut"]', '::before'], ['#app-message [data-kind="fault"]', '::after'], ['#progress [data-el="failed"]', '::before'], ['#waiting [data-el="failed"]', '::before'], ['#used-space [data-el="near"]', '::before'], ['#used-space [data-el="full"]', '::before']];
   for (const theme of THEMES) {

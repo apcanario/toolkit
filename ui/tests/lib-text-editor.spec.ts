@@ -42,17 +42,17 @@ for (const way of ['a paste', 'a drop', 'a keyboard that puts it in', 'a saved t
     if (way === 'a paste') expect(await paste(page, html, 'plain'), 'the browser does not paste it too').toBe(true);
     if (way === 'a saved text') await page.evaluate(html => { const w = window as any; w.one('#report').value = html; w.sync(w.one('[data-part="text-editor"]')); }, html);
     if (way === 'a drop') await area(page).evaluate((e, html) => { const data = new DataTransfer(), r = e.getBoundingClientRect(); data.setData('text/html', html); e.dispatchEvent(new DragEvent('drop', { dataTransfer: data, clientX: r.x + 20, clientY: r.y + 10, bubbles: true, cancelable: true, composed: true })); }, html);
-    if (way === 'a keyboard that puts it in') expect(await area(page).evaluate((e, html) => { const data = new DataTransfer(); data.setData('text/html', html); return e.dispatchEvent(new InputEvent('beforeinput', { inputType: 'insertFromPaste', dataTransfer: data, bubbles: true, cancelable: true, composed: true })); }, html)).toBe(false);
+    if (way === 'a keyboard that puts it in') expect(await area(page).evaluate((e, html) => { const data = new DataTransfer(); data.setData('text/html', html); const event = new InputEvent('beforeinput', { inputType: 'insertFromPaste', dataTransfer: data, bubbles: true, cancelable: true, composed: true }); /* an event of a script has no dataTransfer in WebKit, one of a person has it */ if (!event.dataTransfer) Object.defineProperty(event, 'dataTransfer', { value: data }); return e.dispatchEvent(event); }, html)).toBe(false);
     for (const [where, now] of [['the page', await inner(page)], ['what is sent', await value(page)]]) { expect(strange(now), `${where}, after ${html}`).toEqual([]); expect(now.replace(/<[^>]*>/g, '').trim(), `${where}, after ${html}`).toBe('ok'); expect(now, html).not.toContain('href'); }
   }
   await area(page).getByText('ok').click(); await page.waitForTimeout(100);
   expect(await page.evaluate(() => (window as any).hacked)).toBe(undefined); expect(asked, 'nothing is fetched').toEqual([]); expect(page.url()).toBe('http://desk.test/page.html'); expect(await page.locator('[data-part="toast"], #form [name="password"]').count()).toBe(0);
 });
-test('a real copy and a real paste, by key: the browser puts nothing in beside it', async ({ page }) => {
+test('a real copy and a real paste, by key: the browser puts nothing in beside it', async ({ page, browserName }) => {
   await start(page, `<div id="from" style="font-family: serif; color: red"><h2 style="background: yellow">Oven</h2><p onclick="hacked = 1">Too <b>hot</b> and <span style="font-style: italic">loud</span></p><ul><li>one</li></ul></div>${HTML}`);
   await page.evaluate(() => { const w = window as any; getSelection()!.selectAllChildren(w.one('#from')); }); await page.keyboard.press('Control+c'); await area(page).click(); await page.keyboard.press('Control+v');
   expect(await inner(page)).toBe('<h3>Oven</h3><p>Too <strong>hot</strong> and <em>loud</em></p><ul><li>one</li></ul>'); expect(await value(page)).toBe(await inner(page));
-  await page.keyboard.press('Control+z'); expect(await inner(page)).toBe('<p><br></p>'); await page.keyboard.press('Control+Shift+v'); expect(await area(page).locator('strong, h3, li').count(), 'plain words when one asks for that').toBe(0); await expect(area(page)).toContainText('Too hot and loud');
+  await page.keyboard.press('Control+z'); expect(await inner(page)).toBe('<p><br></p>'); /* the key for plain words is another one in Safari: there the paste brings them alone */ if (browserName === 'webkit') await paste(page, '', 'Oven\nToo hot and loud\none'); else await page.keyboard.press('Control+Shift+v'); expect(await area(page).locator('strong, h3, li').count(), 'plain words when one asks for that').toBe(0); await expect(area(page)).toContainText('Too hot and loud');
 });
 test('what a paste keeps: the text of a mail, of a text program and of a page', async ({ page }) => {
   await start(page); const gives = async (html: string, want: string, plain = '') => { await page.keyboard.press('Control+a'); await page.keyboard.press('Delete'); await paste(page, html, plain); expect(await inner(page), html || plain).toBe(want); };
@@ -130,7 +130,8 @@ test('off and read only', async ({ page }) => {
   await start(page, form(FULL)); const first = await inner(page); await page.evaluate(() => { (window as any).one('#report').readOnly = true; }); await expect(area(page)).toHaveAttribute('contenteditable', 'false'); await expect(area(page)).toHaveAttribute('aria-readonly', 'true'); await expect(page.locator('[data-el="toolbar"]')).toBeHidden(); await area(page).focus(); expect(await at(page), 'it can still be read by key').toBe('area'); await page.keyboard.press('Control+b'); expect(await paste(page, 'x')).toBe(true); expect(await inner(page)).toBe(first);
   await page.evaluate(() => { const w = window as any; w.one('#report').readOnly = false; w.one('#report').disabled = true; }); await expect(area(page)).toHaveAttribute('aria-disabled', 'true'); expect(await page.locator('[data-el="toolbar"]').evaluate(e => (e as HTMLElement).inert)).toBe(true); await page.evaluate(() => { (window as any).one('#report').disabled = false; }); await expect(area(page)).toHaveAttribute('contenteditable', 'true'); await expect(page.locator('[data-el="toolbar"]')).toBeVisible();
 });
-test('letters that are put together, as in Japanese: nothing is drawn anew under them, and the look is theirs at the end', async ({ page }) => {
+test('letters that are put together, as in Japanese: nothing is drawn anew under them, and the look is theirs at the end', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'only Chromium lets a test write as such a keyboard does');
   await start(page); await page.keyboard.type('a'); await page.keyboard.press('Control+b'); const client = await page.context().newCDPSession(page); await client.send('Input.imeSetComposition', { text: 'に', selectionStart: 1, selectionEnd: 1 }); await client.send('Input.imeSetComposition', { text: 'にほ', selectionStart: 2, selectionEnd: 2 }); await client.send('Input.insertText', { text: '日本' }); expect(await inner(page)).toBe('<p>a<strong>日本</strong></p>'); expect(await value(page)).toBe('<p>a<strong>日本</strong></p>'); await page.keyboard.press('Control+z'); expect(await inner(page)).toBe('<p>a</p>');
 });
 test('what a screen reader hears, and axe finds nothing: at rest, with the box open, and wrong', async ({ page }) => {
@@ -163,7 +164,8 @@ test('a paste of a button brings its plain words, one of a space brings the spac
 });
 test.describe('by finger', () => {
   test.use({ hasTouch: true });
-  test('a tap in a text that was scrolled stays where it is', async ({ page }) => {
+  test('a tap in a text that was scrolled stays where it is', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'only Chromium takes the events of a finger from a test');
     await start(page, has(Array.from({ length: 80 }, (_, i) => `<p>Line ${i}</p>`).join(''))); await page.locator('#before').focus(); await area(page).evaluate(e => { e.scrollTop = 900; }); const r = (await area(page).boundingBox())!; const c = await page.context().newCDPSession(page); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x + 20, y: r.y + 60 }] }); await page.waitForTimeout(80); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await expect.poll(() => at(page)).toBe('area'); await page.waitForTimeout(100); expect(await area(page).evaluate(e => e.scrollTop)).toBe(900);
   });
 });
