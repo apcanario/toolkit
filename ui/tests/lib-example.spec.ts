@@ -40,7 +40,7 @@ const wrong = (page: Page) => page.evaluate(() => {
     if (modal && !modal.contains(e) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="skip"], [data-el="told"], script, :disabled, [aria-disabled="true"]')) continue;
     const name = `${e.closest('[data-part]')?.getAttribute('data-part') ?? 'page'} ${e.dataset.el ?? e.localName} "${(e.textContent!.trim() || (e as HTMLInputElement).value || '').slice(0, 20)}"`;
     if (e.matches('button, a[href]') && !e.matches('p > a') /* a link in a line of words is as high as the line */) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
-    if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !(e.matches('input:not([type="checkbox"])') && (e as HTMLInputElement).value)) continue;
+    if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !(e.matches('input:not([type="checkbox"], [type="range"])') && (e as HTMLInputElement).value)) continue;
     const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; // for a screen reader alone
     const under: string[] = []; let drawn = false;
     for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); const flat = s.backgroundImage.match(/^linear-gradient\((.+\)) 0px, \1 0px\)(?:, none)?$/)?.[1]; /* a hand over it is one colour more */ drawn ||= !flat && /gradient|url/.test(s.backgroundImage); under.unshift(s.backgroundColor, ...flat ? [flat] : []); if (!drawn && lay(['#000', s.backgroundColor]).join() === lay(['#fff', s.backgroundColor]).join()) break; }
