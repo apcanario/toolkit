@@ -1,0 +1,21 @@
+/* The layout of a stage, one for all looks: the place where the work lies, with the same room on its four sides, and the buttons under it. The place has one height, whatever lies in it, so nothing under it moves.
+   --stage-high is how high the place is. The library writes the size and the place of the work on the work itself. No colour: a look gives it. */
+:where([data-part="stage"]) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; --stage-own: 70vh; } /* a whole px, or the signs under it lie between two of them */ @supports (height: round(1px, 1px)) { :where([data-part="stage"]) { --stage-own: round(70vh, 1px); } }
+/* until the library has measured it, and with no script, the work lies in a box that scrolls */
+[data-part="stage"] > [data-el="view"] { box-sizing: border-box; grid-area: 1 / 1; min-width: 0; height: var(--stage-high, var(--stage-own)); overflow: auto; }
+/* contain: a work of 5,000 px says nothing to the page about its size, and a step of a finger is worked out in here alone */
+[data-part="stage"] > [data-el="view"][data-laid] { contain: strict; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; }
+[data-part="stage"] > [data-laid] > [data-el="work"] { grid-area: 1 / 1; box-sizing: border-box; display: grid; place-items: start; width: max-content; height: max-content; margin: 0; padding: 0; pointer-events: none; cursor: default; } /* the closed hand of a pull would go down to each word of a page: it stops here */
+/* the work is of the app: only what would change its size or its place is taken from it */
+[data-part="stage"] > [data-laid] > [data-el="work"] > :is(img, svg, canvas, picture) { display: block; } [data-part="stage"] > [data-laid] > [data-el="work"] > * { max-width: none; max-height: none; margin: 0; transform-origin: 50% 50%; -webkit-user-drag: none; }
+/* a sheet of its own for the graphics chip: a finger moves it, and no word is painted again */
+[data-part="stage"] > [data-moves] { cursor: grab; } [data-part="stage"] > [data-moves] > [data-el="work"] { will-change: translate; } [data-part="stage"] > [data-laid] > [data-el="work"] > [data-nears] { will-change: scale; } [data-part="stage"] > [data-moves][data-held] { cursor: grabbing; }
+/* round the place: its edge, and two lines that say which piece one sees, one at the foot and one at the right side, in the room between. By its neighbour and not with :has(): that would ask each word of the work again when a hand takes it */
+[data-part="stage"] > [data-el="seen"] + [data-el="view"] { margin: var(--stage-room, 10px); height: calc(var(--stage-high, var(--stage-own)) - 2 * var(--stage-room, 10px)); }
+[data-part="stage"] > [data-el="seen"] { position: relative; box-sizing: border-box; grid-area: 1 / 1; pointer-events: none; }
+[data-part="stage"] > [data-el="seen"]::before, [data-part="stage"] > [data-el="seen"]::after { content: none; position: absolute; transform-origin: 0 0; }
+[data-part="stage"] > [data-down]::before { content: ""; inset-block: var(--stage-room, 10px); right: calc((var(--stage-room, 10px) - var(--stage-line, 4px)) / 2); width: var(--stage-line, 4px); translate: 0 calc(var(--seen-top, 0) * 100%); scale: 1 var(--seen-high, 1); }
+[data-part="stage"] > [data-across]::after { content: ""; left: var(--stage-room, 10px); right: var(--stage-room, 10px); bottom: calc((var(--stage-room, 10px) - var(--stage-line, 4px)) / 2); height: var(--stage-line, 4px); translate: calc(var(--seen-left, 0) * 100%) 0; scale: var(--seen-wide, 1) 1; }
+:where([data-part="stage"] > [data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; } :where([data-part="stage"] > [data-el="foot"] > *) { display: flex; align-items: center; } :where([data-part="stage"] [data-el="moves"]) { direction: ltr; } /* left is left, also from right to left */
+:where([data-part="stage"] [data-el="size"]) { min-width: 4em; text-align: center; white-space: nowrap; }
+@media (scripting: none) { [data-part="stage"] > [data-el="foot"] { display: none !important; } }

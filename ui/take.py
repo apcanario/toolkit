@@ -566,7 +566,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         look = None if look == "none" else look or lock.get("look")
         held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
         parts = sorted({*held, *parts} - {"core", "frames", *drop})
-        if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there]:
+        if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
         parts = made_of(parts, source)
         places, drawn = files_of(parts, source), look_of(look, parts, source) if look else {}

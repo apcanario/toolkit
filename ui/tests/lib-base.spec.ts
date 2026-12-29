@@ -38,7 +38,8 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   for (const size of ['', 'dense']) for (const width of [390, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 }); await page.evaluate(s => { document.documentElement.dataset.size = s; return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); }, size); // a top-bar folds one frame after the window got narrower
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width} ${size}: nothing goes out at the side`).toBeLessThanOrEqual(0);
-    const small = await page.evaluate(least => [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && !b.closest('[contenteditable="true"]') /* a link in a text that one writes is words, and no press opens it */ && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least).map(b => b.outerHTML.slice(0, 80)), size ? 24 : 44);
+    // the name of a file is as high as its words, and all of its tile is the target: a press at each side of the middle of the tile, on the picture too, must reach the name
+    const small = await page.evaluate(least => { const tile = (b: Element, least: number) => { const t = b.closest('[data-part="file-preview"]'); if (!t || b.getAttribute('data-el') !== 'name') return false; t.scrollIntoView({ block: 'center' }); const r = t.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, h = least / 2; const all = [[0, 0], [-h, 0], [h, 0], [0, -h], [0, h]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy) === b); scrollTo(0, 0); /* or a chart comes near and draws itself */ return all; }; return [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && !b.closest('[contenteditable="true"]') /* a link in a text that one writes is words, and no press opens it */ && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least && !tile(b, least)).map(b => b.outerHTML.slice(0, 80)); }, size ? 24 : 44);
     expect(small, `${width} ${size}: a target is large enough`).toEqual([]);
   }
   await page.setViewportSize({ width: 390, height: 900 }); await page.evaluate(() => { document.documentElement.dataset.size = ''; });
@@ -52,8 +53,8 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   // the picture or the letters, and a count that is heard in full
   await expect(page.locator('#person [data-part="person"]').nth(1)).toHaveAttribute('data-is', 'letters');
   await expect(page.locator('#count').getByRole('button', { name: 'Orders 128 new' })).toBeVisible();
-  // the same words to the app
-  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]))).toEqual(['tag', 'cut-words', 'cut-words']);
+  // the same words to the app. A stage says how large its work is each time the window has changed, as it did here six times: lib-stage.spec.ts asks when it does
+  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]).filter((of: string) => of !== 'stage'))).toEqual(['tag', 'cut-words', 'cut-words']);
   // a hand on a button is seen, and a press too
   const act = page.locator('#record-facts').getByRole('button'), look = () => act.evaluate(b => { const s = getComputedStyle(b); return s.backgroundImage + s.backgroundColor + s.color; });
   await act.scrollIntoViewIfNeeded(); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.mouse.move(0, 0); const rest = await look(); await act.hover(); const over = await look(); await page.mouse.down(); const down = await look(); await page.mouse.up();
