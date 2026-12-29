@@ -1,6 +1,7 @@
 // The base: one markup for each part, and a theme that is one file. The same page and the same tests in each look that has a theme.css; only the address of one style sheet is another one.
 // The parts come as an app gets them, from take.py, which reads a commit: a change in ui/ is here after `git commit`.
 import { expect, test, type Page } from '@playwright/test';
+import jsqr from 'jsqr';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -254,6 +255,17 @@ for (const mode of ['light', 'dark']) test(`${mode}: a month can be read in a bo
     await page.unrouteAll();
   }
 });
+for (const theme of THEMES) test(`${theme}: a decoder reads a QR code by day, by night, dense and with forced colours`, async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'none' }); await app(page, theme, { body: `<section id="qr-code">${markup(taken(theme), 'qr-code')}</section>` });
+  for (const mode of ['light', 'dark', 'forced']) {
+    await page.evaluate(m => { document.documentElement.dataset.mode = m === 'light' ? m : 'dark'; document.documentElement.dataset.size = m === 'dark' ? 'dense' : ''; }, mode); if (mode === 'forced') await page.emulateMedia({ forcedColors: 'active' });
+    const png = (await page.locator('#qr-code [data-el="place"]').screenshot()).toString('base64'), seen = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
+    expect(((jsqr as any).default ?? jsqr)(new Uint8ClampedArray(seen.data), seen.width, seen.height, { inversionAttempts: 'dontInvert' })?.data, `${theme}, ${mode}`).toBe('https://example.org/menu');
+  }
+  // by night, on paper: no ground is printed, so the words are dark too
+  await page.emulateMedia({ forcedColors: 'none', media: 'print' }); expect(await page.evaluate(() => [...new Set(['name', 'more', 'link'].map(n => getComputedStyle(document.querySelector(`[data-el="${n}"]`)!).color))])).toEqual(['rgb(16, 16, 20)']);
+});
+
 test('with forced colours the line of a picture row shows which piece is in view', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   for (const theme of THEMES) { await app(page, theme); const line = await page.locator('#picture-row [data-el="line"]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e).backgroundColor]); expect(line[0], theme).not.toBe(line[1]); await page.unrouteAll(); }

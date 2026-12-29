@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-29 — AR-18.42: a QR code (no version)
+AR-18.42 · 2026-12-29 · 03:17 to 05:09 UTC · 112 min
+- **`qr-code`:** the address of a link, or a short text, as a code that the camera of a phone reads. The same link stands beside it, so nobody needs a camera. The code is made in the page: no request, and nobody else sees the text.
+- **Four things that it says in the place of the code:** it is on its way, it is too old (with a button for a new one), a phone has read it, and the text is too long. The place keeps its size, and the focus is never lost.
+- **Made to be read:** dark on light by night too, four squares of free ground round it, and each square a whole number of pixels, 3 or more.
+- **Proved with no phone:** the squares are the same as those of another encoder in all 20 sizes and four levels (`ui/qr-code.test.mjs`). ZXing or jsQR read each of 864 pictures of the drawn component: four themes, light and dark, large and dense, from 1 to 666 bytes, straight, turned, blurred, small, from the side, and as a poor photo (`docs/plans/ar-18/read-42.py`). No real phone was here.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own for it. The 11 others and the starter say "not drawn yet".
+- **The front check** knows it, and asks for 7:1 between the squares and their ground, the dark ones on the light. No limit changed.
+- **One new tool for the tests:** `jsqr` 1.4.0 (Apache-2.0), a decoder. Nothing of it goes to a page or an app.
+- To press, with a switch for the four themes: `docs/plans/ar-18/phone-code.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.40: a picture row (no version)
 AR-18.40 · 2026-12-29 · 02:34 to 05:20 UTC · 1 h 7 min, and 1 h 39 min parked
 - **`picture-row`:** pictures or cards beside each other, as many whole ones as there is room for, and the rest one step away. The row is a list that the browser scrolls, so a finger, a wheel and the Tab key work with no script.
