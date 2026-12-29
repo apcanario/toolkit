@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
-import { runs } from '../touched.mjs';
+import { pageRuns } from '../touched.mjs';
 import { drawnAfter } from './drawn';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
@@ -107,7 +107,7 @@ const PLAYS: Record<string, (tile: Locator, page: Page) => Promise<unknown>> = {
 };
 // ---- each part ---------------------------------------------------------------------------------------------------------------------------
 for (const one of PARTS) {
-  if (!runs(one.part)) continue; // a pull request that does not reach it. The tests of all pages, under this loop, open its page each time
+  if (!pageRuns(one.part)) continue; // a pull request that does not reach it. The tests of all pages, under this loop, open its page each time
   const guide = guideOf(one);
   test(`${one.part}: live in each look, by day and by night, and nothing of the page moves`, async ({ page }) => {
     test.slow();

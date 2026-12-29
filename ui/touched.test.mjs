@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { choose, components, leftOut, runs, staysIn, users } from './touched.mjs';
+import { choose, components, leftOut, pageRuns, runs, staysIn, users } from './touched.mjs';
 import { byFile, tests, weights } from './times.mjs';
 import { APART, contract } from './front-check.mjs';
 
@@ -17,8 +17,8 @@ test('what is shared, new, gone, renamed or unknown starts all', () => {
     'ui/lib/draw/button.css', 'ui/lib/draw/names.css', 'ui/lib/core.js', 'ui/lib/hang.js', 'ui/lib/hang.css', 'ui/lib/lib.css', 'ui/lib/calendar.js', 'ui/lib/groups.json', 'ui/lib/undrawn.json', // shared in the library
     'ui/tokens/standard.tokens.json', 'ui/fronts/esc/design/tokens.json', 'ui/fronts/esc/theme.css', 'ui/fronts/rcl/components.css', 'ui/concepts/tube/front.js', 'ui/fronts/esc/app.toml', 'tokens/build.mjs', // a token, a look
     'ui/front-check.mjs', 'ui/front-check-page.js', 'ui/front-known.json', 'ui/touched.mjs', 'ui/times.mjs', 'ui/playwright.config.ts', 'ui/guide-check.mjs', // the check
-    'ui/tests/desk-page.ts', 'ui/tests/drawn.ts', 'ui/tests/front-check/side-by-side.ts', 'ui/tests/front-check/tidy/components.css', 'ui/tests/front-check.spec.ts', 'ui/tests/swap.spec.ts', 'ui/tests/times.json', // the tests
-    'ui/gallery/board.js', 'ui/gallery/board.json', 'ui/take.py', 'ui/docs/build.py', 'package.json', 'package-lock.json', '.github/workflows/ci.yml', 'docs/plans/ar-18/faults-42.mjs', 'docs/plans/lib-r/parts.html',
+    'ui/tests/desk-page.ts', 'ui/tests/drawn.ts', 'ui/tests/front-check/side-by-side.ts', 'ui/tests/front-check/tidy/components.css', 'ui/tests/front-check.spec.ts', 'ui/tests/swap-judge.ts', 'ui/tests/times.json', // the tests
+    'ui/gallery/board.js', 'ui/gallery/board.json', 'ui/take.py', 'package.json', 'package-lock.json', '.github/workflows/ci.yml', 'docs/plans/ar-18/faults-42.mjs', 'docs/plans/lib-r/parts.html', 'docs/plans/i7/world.html', 'docs/plans/i9/handbook.html',
     'ui/lib/parts/nobody-knows.html', 'ui/nobody-knows.txt', 'nobody-knows',
   ]) {
     const got = M('ui/lib/stars.js', path);
@@ -52,6 +52,16 @@ test('each file that comes onto the page of a component is known as one that it 
     for (const other of new Set([...inside, ...scripts.map(f => f.split('/').at(-1).slice(0, -3))])) if (all.includes(other)) { pairs++; assert.ok(from([other]).has(part), `${part} takes ${other}, and touched.mjs does not know it`); }
   }
   assert.ok(pairs > all.length * 1.5, `${pairs} pairs`);
+});
+
+test('the site, the tests that always run and the pages of a plan', () => {
+  const site = M('ui/docs/build.py', 'ui/lib/stars.js'), page = choose([['A', 'docs/plans/nobody/reads-this.html'], ['M', 'ui/tests/lib-trail.spec.ts'], ['M', 'ui/tests/swap.spec.ts']]);
+  assert.ok(site.site && pageRuns('card', site) && !runs('card', site), 'each page of the site, and no more');
+  assert.deepEqual([page.all, page.parts, page.specs], [false, [], ['lib-trail.spec.ts', 'swap.spec.ts']]);
+  for (const f of page.specs) assert.ok(!leftOut(page).includes(f), `${f} runs each time`);
+  // no file of tests that can be left out reads the site or the words: it would not hear of them
+  const dir = new URL('tests/', import.meta.url);
+  for (const f of readdirSync(dir).filter(f => all.includes(f.match(/^lib-([\w-]+)\.spec\.ts$/)?.[1]))) assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8').replace(/^\s*\/\/.*$/gm, ''), /(?<!\.\.\/)\.\.\/(?:docs\/(?!plans\/)|product\/)|README\.md|CHANGELOG|test_\w+\.py/, f);
 });
 
 test('a style sheet that can reach another component starts all', () => {

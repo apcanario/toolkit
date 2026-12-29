@@ -13,16 +13,20 @@ const read = path => { try { return readFileSync(path, 'utf8'); } catch { return
 /** The components: each has a contract in ui/lib/parts or ui/lib/instruments. */
 export const components = (root = ROOT) => ['parts', 'instruments'].flatMap(f => list(join(root, 'ui/lib', f)).map(e => e.name).filter(n => /^[\w-]+\.json$/.test(n)).map(n => n.slice(0, -5))).sort();
 
-/** What a changed file concerns: a component (the name in the brackets), or `null`: only tests that run each time read it. What is in no line here concerns all.
+/** What a changed file concerns. A pattern with a name in brackets: that component. WORDS: nobody but tests that run each time reads it. SITE: the pages of the documentation, so each page is tested.
+    PLAN: a page or a script beside a plan. Tests read some of them, so it is asked if one names it. ALWAYS: a file of tests that no choice leaves out. What is in no line here concerns all.
     Not here, on purpose: ui/lib/draw, the tokens and the CSS of a look, the files of ui/lib that are no component (core.js, hang.js ...), the check, the helpers of the tests, the board, the packages. */
+const WORDS = 'words', SITE = 'site', PLAN = 'plan', ALWAYS = 'always';
 const CONCERNS = [
+  [/^ui\/lib\/README\.md$/, WORDS], [/^ui\/(?:README|guide|front-check)\.md$/, WORDS],
   [/^ui\/lib\/(?:parts\/|instruments\/)?([\w-]+)(?:\.[\w-]+)*\.(?:js|css|html|json)$/],
   [/^ui\/(?:fronts|concepts)\/[\w-]+\/(?:markup|instruments)\/([\w-]+)\.(?:html|css|js)$/],
-  [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/],
-  // words for a person; the pages of the site that are made of some of them are tested each time
-  [/^(?:CHANGELOG|AGENTS|README)\.md$/, null], [/^docs\/NEXT\.md$/, null], [/^docs\/plans\/.*\.(?:md|jpg|png)$/, null], [/^portfolio\//, null], [/^design\/md\//, null], [/^ui\/product\/(?:CHANGELOG|BACKLOG)\.md$/, null],
+  [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/], [/^ui\/tests\/(?:kit|lib|swap|board)[\w-]*\.spec\.ts$/, ALWAYS],
+  [/^ui\/(?:docs|product)\//, SITE], [/^ui\/test_\w+\.py$/, WORDS],
+  [/^(?:CHANGELOG|AGENTS|README)\.md$/, WORDS], [/^docs\/NEXT\.md$/, WORDS], [/^portfolio\//, WORDS], [/^design\/md\//, WORDS],
+  [/^docs\/plans\/.*\.(?:md|jpg|png)$/, WORDS], [/^docs\/plans\//, PLAN],
   // the copies of the library that a new product gets: units (template) holds them against ui/lib, and nothing in ui/ reads them
-  [/^template\/files\//, null],
+  [/^template\/files\//, WORDS],
 ];
 
 /** The words of a file that can be the name of a component. */
@@ -52,6 +56,13 @@ export function users(root = ROOT) {
   return from => { const out = new Set(from), wait = [...from]; for (let n = wait.pop(); n; n = wait.pop()) for (const u of back.get(n) ?? []) if (!out.has(u)) { out.add(u); wait.push(u); } return out; };
 }
 
+/** All that is code in ui/ and could read a page of a plan: the tests and their helpers, the check, the site, the board. */
+function usersOfPlans(root) {
+  const ui = join(root, 'ui'), out = [];
+  for (const folder of ['.', 'tests', 'tests/front-check', 'docs', 'gallery', 'make', 'product']) for (const e of list(join(ui, folder))) if (e.isFile() && /\.(?:ts|mjs|js|py|json)$/.test(e.name) && !/^touched\./.test(e.name)) out.push(read(join(ui, folder, e.name)));
+  return out.join('\n');
+}
+
 /** Does the layout of a component stay in it? The page of another one can have this sheet on it, so each selector must name the component. */
 export function staysIn(css, name) {
   const code = css.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/@(?:-webkit-)?keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ' ');
@@ -65,20 +76,24 @@ export function staysIn(css, name) {
 
 /** changes: [status, path] of each file, as `git diff --name-status` says it. */
 export function choose(changes, root = ROOT) {
-  const all = components(root), touched = new Map(), specs = [], quiet = [], everything = why => ({ all: true, why });
+  const all = components(root), touched = new Map(), specs = [], quiet = [], everything = why => ({ all: true, why }), used = () => used.text ??= usersOfPlans(root);
+  let site = false;
   if (!changes.length) return everything('the diff is empty');
   for (const [status, path] of changes) {
     const line = CONCERNS.find(([pattern]) => pattern.test(path)), name = line?.[0].exec(path)[1];
-    if (line && line[1] === null) { quiet.push(path); continue; } // new or gone: it is read by nobody here
+    // new or gone is no matter here: no test that can be left out reads it
+    if (line?.[1] === PLAN && used().includes(basename(path))) return everything(`${path} is named by a file in ui/`);
+    if ([WORDS, SITE, PLAN].includes(line?.[1])) { quiet.push(path); site ||= line[1] === SITE; continue; }
     if (!line) return everything(`${path} concerns more than one component, or nobody knows whom`);
     if (status !== 'M') return everything(`${path} is new, gone or has another name (${status})`);
+    if (line[1] === ALWAYS || path.startsWith('ui/tests/') && !all.includes(name)) { specs.push(basename(path)); continue; }
     if (!all.includes(name)) return everything(`${path} is of no component: it is shared`);
     if (path.startsWith('ui/tests/')) { specs.push(basename(path)); continue; }
     if (/^ui\/lib\/(?:instruments\/)?[\w-]+\.css$/.test(path) && !staysIn(read(join(root, path)), name)) return everything(`${path} has a rule that can reach another component`);
     touched.set(name, [...touched.get(name) ?? [], path]);
   }
   const parts = users(root)([...touched.keys()]);
-  return { all: false, touched: [...touched.keys()].sort(), parts: [...parts].sort(), specs, quiet: quiet.length };
+  return { all: false, touched: [...touched.keys()].sort(), parts: [...parts].sort(), specs, site, quiet: quiet.length };
 }
 
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -113,6 +128,9 @@ export function runs(names, now = answer()) {
 }
 let known;
 
+/** Is the page of this component in the documentation tested in this run? */
+export const pageRuns = (name, now = answer()) => now.site || runs(name, now);
+
 /** The files of tests that this run leaves out. Only a file with the name of a component can be one, and only when neither it nor a helper that it imports has the name of a component that is looked at. */
 export function leftOut(now = answer(), root = ROOT) {
   if (now.all) return [];
@@ -125,7 +143,7 @@ export function leftOut(now = answer(), root = ROOT) {
 export function told(now = answer(), root = ROOT) {
   if (now.all) return `ui/touched.mjs: all is looked at: ${now.why}`;
   const all = components(root), out = leftOut(now, root), rest = all.filter(p => !now.parts.includes(p));
-  return [`ui/touched.mjs: a pull request. It changes ${now.touched.length ? now.touched.join(', ') : 'no component'}${now.specs.length ? `, and the tests ${now.specs.join(', ')}` : ''}; ${now.quiet} other files that no component reads.`,
+  return [`ui/touched.mjs: a pull request. It changes ${now.touched.length ? now.touched.join(', ') : 'no component'}${now.specs.length ? `, and the tests ${now.specs.join(', ')}` : ''}; ${now.quiet} other files that no component reads${now.site ? ', some of them of the site, so each of its pages is tested' : ''}.`,
     `  looked at in full: ${now.parts.filter(p => all.includes(p)).join(', ') || 'no component by itself'}, and all that tests the components together`,
     `  left out, for nothing in this pull request reaches them (main looks at them): ${rest.length} of ${all.length} components${rest.length ? `: ${rest.join(', ')}` : ''}`,
     `  files of tests left out: ${out.length}${out.length ? `: ${out.join(', ')}` : ''}`].join('\n');
