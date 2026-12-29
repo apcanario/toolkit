@@ -92,8 +92,8 @@ export async function states(browser, view) {
     for (const kind of ['on', 'disabled', 'focus']) {
       await put(kind, true); const after = await look('after'); await put(kind, false);
       const { forced } = await page.evaluate(system); if (forced !== (mode === 'active')) throw new Error('the page is not in the colours that were asked');
-      if (kind === 'on') there[mode] = await eye.evaluate(([boxes, { ground }, forced]) => { // a control at rest: what is on its ground, whatever its words and its lines are
-        const { data, width, height } = window.pictures.before; return boxes.map(([x, y, w, h]) => { const n = new Map(); let all = 0; for (let j = Math.max(0, y - 1); j < Math.min(height, y + h + 1); j++) for (let i = Math.max(0, x - 1), p = (j * width + i) * 4; i < Math.min(width, x + w + 1); i++, p += 4) { const k = data[p] >> 4 << 8 | data[p + 1] >> 4 << 4 | data[p + 2] >> 4; n.set(k, (n.get(k) ?? 0) + 1); }
+      if (kind === 'on') there[mode] = await eye.evaluate(([boxes, { ground }, forced]) => { // a control at rest: what stands on its ground inside its edge
+        const { data, width, height } = window.pictures.before; return boxes.map(([x, y, w, h]) => { const n = new Map(); let all = 0; for (let j = Math.max(0, y + 3); j < Math.min(height, y + h - 3); j++) for (let i = Math.max(0, x + 3), p = (j * width + i) * 4; i < Math.min(width, x + w - 3); i++, p += 4) { const k = data[p] >> 4 << 8 | data[p + 1] >> 4 << 4 | data[p + 2] >> 4; n.set(k, (n.get(k) ?? 0) + 1); }
           const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0, far = k => Math.abs((k >> 8) - (most >> 8)) + Math.abs((k >> 4 & 15) - (most >> 4 & 15)) + Math.abs((k & 15) - (most & 15)) > 8; for (const [k, many] of n) if (far(k)) all += many; return all; }); }, [before.there, colours, mode === 'active']);
       (found[kind] ??= {})[mode] = await eye.evaluate(([a, b, { chosen, off, ground }, forced, around]) => {
         const { before, after } = window.pictures, line = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, near = (c, r, g, b) => Math.abs(r - c[0]) + Math.abs(g - c[1]) + Math.abs(b - c[2]) < 48, light = (r, g, b) => .2126 * line(r) + .7152 * line(g) + .0722 * line(b), under = light(...ground), known = new Map();
@@ -105,14 +105,14 @@ export async function states(browser, view) {
     }
   }
   await eye.context().close();
-  const bad = new Map(); let asked = 0; for (const kind in found) names[kind].forEach((name, i) => { const { none, active } = found[kind]; if (none[i] < 24) return; asked++; if (active[i] < 8) (bad.get(name) ?? bad.set(name, []).get(name)).push(active[i]); });
+  const bad = new Map(); let asked = 0; for (const kind in found) names[kind].forEach((name, i) => { const { none, active } = found[kind]; if (none[i] < 24) return; asked++; if (active[i] < (kind === 'on' ? 20 : 8)) (bad.get(name) ?? bad.set(name, []).get(name)).push(active[i]); });
   names.there.forEach((name, i) => { if (there.none[i] < 24) return; asked++; if (there.active[i] < 12) (bad.get(name) ?? bad.set(name, []).get(name)).push(there.active[i]); });
   return { asked, bad: [...bad].map(([name, all]) => `${name} (${all.length}, ${Math.min(...all)} px)`) };
 }
 
 /** The words that are cut, that go out of their box or that stand on others with text at 200 %, and do not at 100 %. The size of each element is doubled, and a line that is told in px with it: what a browser does that makes the text larger and nothing else. */
 async function large({ page, at }) {
-  await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 900 }); await page.goto(`${at}/live`); await page.waitForFunction('window.ready', null, { timeout: 30_000 });
+  await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 40_000 }); /* all in view: a chart far away draws itself later */ await page.goto(`${at}/live`); await page.waitForFunction('window.ready', null, { timeout: 30_000 });
   const cut = () => page.evaluate(() => {
     const out = new Map(), lines = [], ground = e => { const s = getComputedStyle(e); return e.matches('button, [data-part="count"], [data-part="tag"], [data-el="note"]') || s.backgroundColor !== 'rgba(0, 0, 0, 0)' && !/^rgba\(.*, 0\)$/.test(s.backgroundColor); };
     for (const place of document.querySelectorAll('[data-see]')) {
