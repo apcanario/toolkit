@@ -98,7 +98,7 @@ test('names that the app offered before still count, and one that was picked too
 });
 test('a saved note whose names the app has not offered yet: its values stay, also when one writes on, and go when the text is another one', async ({ page }) => {
   const saved = HTML.replace('data-el="at-name"', 'data-el="at-name" data-asks').replace(/(<ul data-el="list" data-sign="@"[^>]*>).*?<\/ul>/s, '$1</ul>').replace('rows="3"></textarea>', 'rows="3">Ready. @Old Friend </textarea>').replace('name="named" hidden></textarea>', 'name="named" hidden>friend</textarea>');
-  await open(page, saved, { css: CSS }); expect(await named(page)).toBe('friend'); await input(page).focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('See you'); await page.keyboard.press('Control+Home'); await page.keyboard.type('It is '); expect(await named(page), 'before the name and after it').toBe('friend'); await input(page).fill('Nobody'); expect(await named(page)).toBe('');
+  await open(page, saved, { css: CSS }); expect(await named(page)).toBe('friend'); await input(page).focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('See you'); await page.keyboard.press('Control+Home'); await page.keyboard.press('ArrowRight'); await page.keyboard.type('x'); expect(await named(page), 'before the name and after it').toBe('friend'); await input(page).fill('Nobody'); expect(await named(page)).toBe('');
   await page.locator('#reset').click(); await expect.poll(() => named(page)).toBe('friend');
   await page.evaluate(() => { const w = window as any; w.one('#note').value = '@New Friend'; w.one('[data-el="value"]').value = 'new'; w.sync(w.one('[data-part="at-name"]')); }); expect(await named(page), 'the app loads another note').toBe('new');
 });

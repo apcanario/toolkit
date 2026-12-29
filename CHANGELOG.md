@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
-AR-18.39 · 2026-12-29 · 01:38 to TT:TT UTC · NN min
+AR-18.39 · 2026-12-29 · 01:38 to 02:28 UTC · 50 min
 - **`at-name`:** while a person writes, `@` opens a list of people under the field, and another sign, as `#`, a list of things. The letters make it shorter, the first name is marked, and Enter or Tab puts it into the text. The form gets the text, and beside it the values of those who are named. The names are in the markup, or the app finds them.
 - **Safe in a chat:** an app that sends with Enter does not hear the Enter that takes a name. One Ctrl Z takes a name back.
 - **`foot-bar`:** the three to five main places of an app at the foot of a phone, as native links. The open one has a line, stronger words and a stronger sign. In a wide bar the sign stands beside the words. The bar says how high it is as `--foot`, so the last row of the page, a floating button and what has the focus are clear of it.
