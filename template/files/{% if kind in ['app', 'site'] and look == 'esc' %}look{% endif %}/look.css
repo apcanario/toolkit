@@ -1728,7 +1728,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="handles"] [data-el="box"]:focus):where(:not([class])) { outline: none; }
 :root:root :where([data-part="handles"] [data-el="box"]:focus-visible):where(:not([class]))::after { outline: 3px solid var(--a-focus); outline-offset: 2px; background: none; }
 :root:root :where([data-part="handles"] [data-el="box"][data-kind="crop"]):where(:not([class]))::before { content: ""; position: absolute; inset: 0; outline: var(--handles-far, 4000px) solid color-mix(in srgb, var(--a-over) 68%, transparent); pointer-events: none; }
-:root:root :where([data-part="handles"] [data-el="box"] > [data-el="grips"]):where(:not([class])) { z-index: 1; --mark: calc(14px - 4px * var(--a-dense)); }
+:root:root :where([data-part="handles"] [data-el="box"] > [data-el="grips"]):where(:not([class])) { --mark: calc(14px - 4px * var(--a-dense)); }
 :root:root :where([data-part="handles"] [data-el="grips"] > *):where(:not([class]))::before { content: ""; box-sizing: border-box; width: var(--mark); height: var(--mark); border: 2px solid var(--a-ink); border-radius: min(var(--a-corner), 3px); outline: 1px solid var(--a-over); background: var(--a-over); }
 :root:root :where([data-part="handles"] [data-el="grips"] > :is([data-way="top"], [data-way="bottom"])):where(:not([class]))::before { width: calc(var(--mark) * 1.7); height: calc(var(--mark) * .6); }
 :root:root :where([data-part="handles"] [data-el="grips"] > :is([data-way="left"], [data-way="right"])):where(:not([class]))::before { width: calc(var(--mark) * .6); height: calc(var(--mark) * 1.7); }

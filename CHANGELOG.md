@@ -8,7 +8,7 @@ AR-23.4 · 2026-12-29 · 14:47 to 15:00 UTC · 0 min
 - **Nobody has to drag:** each number has a field with a minus and a plus, and a box with the focus goes by key: the arrows, with Shift the size, R turns it.
 - **`stage` got `over()`,** for what lies over the work: it leaves half a handle free round it, tells where it is, and gives a hand that comes down on it. Two fingers are the stage's, also when the first is on the box. A stage with no box is as before.
 - `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
-- 14 tests in `lib-handles.spec.ts`. None opens the board. 49 planted faults in the code (`docs/plans/ar-23/faults-4.mjs`) and 3 in the look. The front check asks for 3:1 of the line and the handles, on a dark work and on a light one.
+- 19 tests in `lib-handles.spec.ts`. None opens the board. 60 planted faults in the code (`docs/plans/ar-23/faults-4.mjs`) and 3 in the look. The front check asks for 3:1 of the line and the handles, on a dark work and on a light one.
 
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
 AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min

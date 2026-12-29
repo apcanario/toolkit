@@ -32,7 +32,7 @@
     "focus": "box:focus-visible, an input: :focus-visible",
     "pressed": "a handle or a button: :active",
     "held": "data-held on the box: a hand moves, sizes or turns it",
-    "on": "data-on on the box: its handles are shown, and the numbers are its own. The last one that had a hand or the focus, and one is always on. It lies over the others while it is on, so that its handles are free",
+    "on": "data-on on the box: its handles are shown, and the numbers are its own. The last one that had a hand or the focus, and one is always on. Its line and its handles lie over all boxes; what is in it keeps its place in the order",
     "crop": "data-kind=\"crop\" on the box",
     "at an end": "aria-disabled=\"true\" on a minus or a plus, of number-field",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
@@ -59,18 +59,18 @@
     "drag of the box": "moves it. When there is no way to go, as for a frame round all of the work, the hand is the stage's",
     "drag of a side or a corner": "sizes it. What is on the other side stays where it is, also when the box is turned. With Shift the form stays, and with data-keep it is let go",
     "drag of the turn": "turns it round its middle, by one degree, and with Shift by 15",
-    "two taps, or two clicks": "nothing on a box; beside it, nearer, as in `stage`",
+    "two taps, or two clicks": "nothing on a box; beside it, and on a frame that has no way to go, nearer, as in `stage`",
     "two fingers": "the stage's, also when the first one is on the box: what that one did is taken back"
   },
   "rule": "the numbers are the truth, and they are of the work: at each zoom the same place has the same numbers. A drag gives whole px and whole degrees. All that a hand does has a key, and a single press on a minus or a plus. Nothing goes out of the work without a word of the app",
   "sets": [
     "data-x, data-y, data-wide, data-high, data-turn, data-on, data-held and data-laid on a box; role=\"group\" and tabindex=\"0\" there, when they are not in the markup",
-    "width, height, translate and rotate on the box, in its style, and --handles-far, how far a veil must reach; width, height and scale on the thing",
+    "width, height, left and top on the box, in its style, with --handles-turn and --handles-far, how far a veil must reach; width, height, translate, rotate and scale on the thing",
     "translate on grips, data-side on the turn, and the cursor of a handle",
     "value, min and max of the numbers",
     "the text of told, and its role=\"status\""
   ],
-  "controlled": "a hand still moves the box; at the end the app hears partchange, and the box goes back until the app says put()",
+  "controlled": "a hand still moves the box; at the end the app hears partchange, and the box goes back until the app says put(). After it has added a box the app says sync(part)",
   "front_draws": [
     "the line and the handles so that they are seen on a dark work and on a light one, with 3:1",
     "which box is on, in more than colour",
@@ -84,6 +84,6 @@
     "cuts a picture, or writes into the work: the app takes the numbers",
     "moves the box by itself, but to keep it in a work that has changed its size: it sends nothing then, and in a work that is large enough again the box has its first numbers again",
     "makes a handle smaller or larger with the zoom",
-    "changes the order of the boxes: it is that of the markup, and a press gets the upper one, whichever is on"
+    "changes the order of the boxes: it is that of the markup, and a press gets the upper one, that one sees"
   ]
 }

@@ -110,4 +110,5 @@ Step AR-23.4, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **A finger on a box that has no way to go is the page's.** A crop frame begins as large as the picture, and would else hold the page.
 - **Two lines beside each other, one in the ink and one in the ground of the theme.** One of them is seen on each work, dark or light.
 - **Nothing in it moves by itself,** so it has no name for a movement. It goes along with the stage, whose `--stage-glide` a theme can set.
+- **Two boxes that lie on each other keep the order of the markup,** and the handles of the one that is on lie over both. Lost: a box that is lifted while it is on, for then one sees another order than the app saves.
 - **The app cuts the picture.** The library says where.

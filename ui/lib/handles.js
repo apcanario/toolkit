@@ -78,9 +78,11 @@ function lay(box) {
     fill(rootOf(box));
   }
   const b = boxOf(box), wide = b.wide * at.scale, high = b.high * at.scale, x = r.x - v.x + b.x * at.scale, y = r.y - v.y + b.y * at.scale;
-  Object.assign(box.style, { width: `${wide}px`, height: `${high}px`, translate: `${x}px ${y}px`, rotate: `${b.turn}deg` });
+  // the box itself is not turned: a turn would hold its handles between it and the next box. What is in it is turned, each round the middle of the box, so the handles can lie over all boxes and the picture keeps its place in their order
+  Object.assign(box.style, { width: `${wide}px`, height: `${high}px`, left: `${x}px`, top: `${y}px` });
+  box.style.setProperty('--handles-turn', `${b.turn}deg`);
   const own = box.querySelector(':scope > [data-el="thing"]');
-  if (own) Object.assign(own.style, { width: `${b.wide}px`, height: `${b.high}px`, scale: String(at.scale) });
+  if (own) { const [dx, dy] = spun(-wide / 2, -high / 2, b.turn); Object.assign(own.style, { width: `${b.wide}px`, height: `${b.high}px`, scale: String(at.scale), translate: `${wide / 2 + dx}px ${high / 2 + dy}px`, rotate: `${b.turn}deg` }); }
   box.style.setProperty('--handles-far', `${Math.ceil(r.width + r.height + v.width + v.height)}px`); // the veil of a crop frame reaches over all of the work
   set(box, 'data-laid', '');
   if (box.hasAttribute('data-on')) round(box, b, view, x + wide / 2, y + high / 2, wide, high);
@@ -93,7 +95,7 @@ function round(box, b, view, x, y, wide, high) {
   const W = view.clientWidth, H = view.clientHeight, far = [Math.max(wide, 2 * hit) / 2, Math.max(high, 2 * hit) / 2];
   const [ex, ey] = reach({ wide: 2 * far[0] + hit, high: 2 * far[1] + hit, turn: b.turn }), into = (n, e, most) => 2 * e > most ? 0 : between(e, n, most - e) - n;
   const [sx, sy] = spun(into(x, ex, W), into(y, ey, H), -b.turn), by = [between(-(far[0] - wide / 2), sx, far[0] - wide / 2), between(-(far[1] - high / 2), sy, far[1] - high / 2)];
-  around.style.translate = `${by[0]}px ${by[1]}px`;
+  around.style.translate = spun(...by, b.turn).map(n => `${n}px`).join(' ');
   for (const one of all(around, '[data-way]')) one.style.cursor = CURSORS[(WAYS.indexOf(one.dataset.way) + Math.round(b.turn / 45)) % 4];
   if (!turner || held?.box === box) return; // in the hand it stays on its side
   const sides = { top: [0, -far[1] - hit], bottom: [0, far[1] + hit], right: [far[0] + hit, 0], left: [-far[0] - hit, 0] };
@@ -136,7 +138,7 @@ function choose(box) {
 /** A hand comes down on the box or on a handle. It gets it when there is a way to go; else the hand is the stage's, and one finger scrolls the page. */
 function takes(box, e) {
   const grip = box.contains(e.target) && e.target.closest('[data-way], [data-el="turn"]');
-  // the one that is on lies over the others, so that its handles are free. A press beside them is for the box that is the upper one in the markup
+  // the handles of the one that is on lie over all boxes. A press beside them is for the box that one sees there, the last one in the markup
   if (!grip) { const under = e.target.closest('[data-el="box"]') && box.getRootNode().elementsFromPoint(e.clientX, e.clientY); if (!under || e.target.closest('[data-way], [data-el="turn"]') || boxes(rootOf(box)).findLast(b => under.some(u => b.contains(u))) !== box) return null; }
   const at = lies.get(box), from = boxOf(box), room = roomOf(box), way = grip ? grip.dataset.way : undefined;
   choose(box); box.focus(/** @type {any} */ ({ preventScroll: true, focusVisible: false })); // the mark of the focus is for who goes by key
@@ -177,7 +179,7 @@ define(PART, {
   sync: bring,
   opens(root) { for (const el of [...root.matches?.(`[data-part="${PART}"]`) ? [root] : [], ...all(root, `[data-part="${PART}"]`)]) if (el.hasAttribute('data-controlled')) bring(el); }, // the app writes the numbers there, and the box must lie at them all the same
   on: {
-    focusin(e) { const box = e.target.closest?.('[data-el="box"]'); if (!box || !lies.has(box) || held) return; choose(box); if (e.target === box && box.matches(':focus-visible')) show(stageOf(box), box); },
+    focusin(e) { const box = e.target.closest?.('[data-el="box"]'); if (!box || !lies.has(box) || held) return; choose(box); if (e.target === box && box.matches(':focus-visible')) show(stageOf(box), named(box, 'grips') ?? box); },
     // the focus is on the box already, and stays there
     mousedown(e) { const box = e.target.closest?.('[data-el="view"]')?.querySelector(':scope > [data-el="box"]'); if (box && held) e.preventDefault(); },
     keydown(e) {
@@ -189,7 +191,7 @@ define(PART, {
       e.preventDefault();
       const [x, y] = arrow ?? [0, 0];
       go(box, turn ? turned(from, from.turn + turn, room) : e.shiftKey ? pulled(from, x ? 'right' : 'bottom', x * STEP, y * STEP, keeps(box), leastOf(box), room) : inside({ ...from, x: from.x + x * STEP, y: from.y + y * STEP }, room));
-      show(stageOf(box), box);
+      show(stageOf(box), named(box, 'grips') ?? box);
       changed(box, from);
     },
     change(e) {
