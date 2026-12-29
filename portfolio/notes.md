@@ -1173,4 +1173,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** to keep what was read, by the whole text of a page, so a page with one letter changed is read anew. Lost: fewer planted faults, or a small site for them, for then the check would no longer be asked over the real one; and another split of the jobs, which is not needed.
 - **Numbers:** one test of 51 planted faults read 495 pages each time, and took 421 of about 800 s. On GitHub the step took 974 to 1044 s on a slow machine, and 296 s after it. The old check and the new one say the same over 64 planted sites (`docs/plans/tk-54/README.md`).
 - **Went wrong:** a new function had the name of one that was there, and one of the checks became weaker with all tests green. Only an odd time of another test led to it. A planted fault holds it now.
+
+### TK-55: the frame in which a pad was not there
+- **Changed:** nothing that a person sees. The test of the sound waits until a finger reaches the pad.
+- **Decision:** the repair is in the test. Lost: to change the tile on the board, which would cost each change of look time, for one frame that nobody can hit.
+- **Numbers:** one frame after a jump 25 of 25 presses with a real mouse were silent, and none after no frame, two or three (`docs/plans/tk-55/window.mjs`). 100 runs of the test with the CPU 4 times slower are green, which says little alone: before the repair 1 press in 229 was silent.
+- **Went wrong:** the first probe said that the tile is there at once after a jump, which is true, and the right cause was nearly thrown away. Only the log of one silent press, 1 in 229 rounds, showed that the tile goes away again one frame later.
 - **Picture:** none.
