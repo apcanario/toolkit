@@ -121,7 +121,7 @@ The pictures: `2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg`, and the open sh
 - **`button`:** the main one is as high as the others. The one that plays is a square or a circle of 44 px. In `form-buttons` the quiet one has a thin line, and was an underlined word; the one that is off is the loud one, weaker.
 - **`tabs`:** the row stands over what it opens. The three pictures of a day, a week and a year are gone, for they are content. What has no room goes on in a second row.
 - **`choice`:** one of many has a full cell with a mark in it. Many of many have a small box before the word. The three sizes, levels, summits and patterns over it are gone.
-- **`sheet` and `toast`:** the tile has the opener alone. The picture of a sheet, and the one that changed when a thing was saved, are gone. The note is a strip at the foot of a phone and a box at the left of a wide window, in each theme.
+- **`sheet` and `toast`:** the tile has the opener alone. The picture of a sheet, and the one that changed when a thing was saved, are gone. The note is a strip at the foot of a phone, and a box in a wide window: at the left in rcl and portfolio, at the right in esc and grv, where a sheet stands in the middle and has its loud button at the left.
 - **`disclosure`:** the sign is the chevron of the base, and turns by half. The picture beside the words is gone.
 - **`alert`:** the sign is 20 px and was 24. **`danger`:** the button is 48 px high as before, and 32 dense.
 - **`row`:** the point stands before the one that is now, and no row has a colour of its own any more.
@@ -133,9 +133,9 @@ The pictures: `2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg`, and the open sh
 | Theme | What |
 |---|---|
 | rcl | The button that is on is full, and had a red point. The moon that goes round while it plays is a second ring. The sheet has no globe, is as high as its text on a phone, and stands at the right in a wide window as before. The words of a note are in the letters of a text and not in mono |
-| esc | The ground of the tile is the three pools of light of the base. A row is lit when it is now, and has its point. The name of the sheet is in the letters of a title. The note is at the left and was in the middle, and on a phone it goes from edge to edge |
+| esc | The ground of the tile is the three pools of light of the base. A row is lit when it is now, and has its point. The name of the sheet is in the letters of a title. The note is at the right and was in the middle, and on a phone it goes from edge to edge |
 | portfolio | The words of a button are "Start" in 16 px, and were "START" in 70 px with an arrow. Rows and names are a third smaller, and the time still stands first. The sheet has one column and not three on a wide window; it still comes down from the top edge. A button in a component is that of the theme |
-| grv | Words are as the app wrote them, and only those on keys are in small letters. The loud key is orange and was violet in a form and in the sheet. The tabs have no signs. The windows show no notes, and a switch is smaller. The key that is off in `form-buttons` is a weak orange |
+| grv | Words are as the app wrote them, and only those on keys are in small letters. The loud key is orange and was violet in a form and in the sheet. The tabs have no signs. The windows show no notes, and a switch is smaller. The key that is off in `form-buttons` is a weak orange. The note is at the right and was in the middle |
 
 ## Not seen
 

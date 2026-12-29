@@ -266,10 +266,16 @@ test('a part in the panel of tabs, in a tile, an alert or a sheet can be read; a
         for (let n: HTMLElement | null = e, under: string[] = []; n; n = n.parentElement) { const s = getComputedStyle(n); if (/gradient/.test(s.backgroundImage.replace(/^none, /, ''))) drawn = true; under.unshift(s.backgroundColor); if (n === document.body) grounds.push(...under); if (px([s.backgroundColor])[3] === 255) { grounds.push(...under); break; } }
         if (drawn) continue; const [x, y] = [light(px(grounds)), light(px([...grounds, getComputedStyle(e).color]))].sort((p, q) => q - p); if ((x + .05) / (y + .05) < 4.5) weak.push(`${e.closest('[data-part]')!.getAttribute('data-part')} ${e.dataset.el} "${e.textContent!.trim().slice(0, 12)}" ${((x + .05) / (y + .05)).toFixed(1)}`);
       }
+      // the frame of the focus, on the ground that it lies on: that of the key when it is drawn inside, else that of what is round it
+      for (const e of document.querySelectorAll<HTMLElement>('#one :is([data-part="switch"], summary, [data-el="tile"], [data-el="item"], [data-part="button"])')) {
+        if (!e.checkVisibility() || (e as HTMLButtonElement).disabled) continue; e.focus({ focusVisible: true }); const s = getComputedStyle(e), under: string[] = [];
+        for (let n: HTMLElement | null = parseFloat(s.outlineOffset) < 0 ? e : e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; under.unshift(c); if (px([c])[3] === 255) break; }
+        const [x, y] = [light(px(under)), light(px([...under, s.outlineColor]))].sort((p, q) => q - p); if ((x + .05) / (y + .05) < 3) weak.push(`the focus of ${e.dataset.part ?? e.dataset.el} ${((x + .05) / (y + .05)).toFixed(1)}`); e.blur();
+      }
       const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect(), [a, b] = [...document.querySelectorAll('#two > [data-el="close"]')].map(e => e.getBoundingClientRect());
-      return { weak, apart: a.right <= b.left || b.top >= a.bottom, panel: Math.round(box('#flat').width - box('#flat [data-el="panel"]').width), inSheet: [...document.querySelectorAll('#two [data-el="body"] > [data-part]')].map(e => e.getBoundingClientRect().width > 250), button: box('#beside button').width < 120, link: box('#whole').width > 300, lamp: getComputedStyle(document.querySelector('#by-button > button')!, '::after').rotate };
+      return { weak, apart: a.right <= b.left || b.top >= a.bottom, panel: Math.round(box('#flat').width - box('#flat [data-el="panel"]').width), lines: [...document.querySelectorAll('#flat > [data-el="tile"] > [data-el="name"]')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map(c => Math.round(c.top))).size; }), inSheet: [...document.querySelectorAll('#two [data-el="body"] > [data-part]')].map(e => e.getBoundingClientRect().width > 250), button: box('#beside button').width < 120, link: box('#whole').width > 300, lamp: getComputedStyle(document.querySelector('#by-button > button')!, '::after').rotate };
     });
-    expect(got, `${theme}, ${mode}`).toEqual({ weak: [], apart: true, panel: 0, inSheet: [true, true, true], button: true, link: true, lamp: '180deg' }); await page.unrouteAll();
+    expect(got, `${theme}, ${mode}`).toEqual({ weak: [], apart: true, panel: 0, lines: [1, 1, 1], inSheet: [true, true, true], button: true, link: true, lamp: '180deg' }); await page.unrouteAll();
   }
 });
 

@@ -131,8 +131,8 @@
   --a-switch-way: calc(52px - 14px * var(--a-dense)); --a-switch-knob: calc(22px - 6px * var(--a-dense)); --a-switch-off: var(--a-over); --a-switch-on: var(--a-on-chosen); --a-now: transparent; --a-on-now: var(--a-ink); --a-mark-now: var(--a-mark); --a-corner-now: 50%; --a-size-list: var(--a-size-row);
   /* an alert: its ground, the air between two, how large its sign is. A note that goes by itself: its corners, its time and its curve, from where it comes, and how much of it is seen then; the same of the words that open in a disclosure */
   --a-alert: transparent; --a-alerts-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-alert-sign: 1.25; --a-corner-note: var(--a-corner-box); --a-note: 240ms var(--a-ease); --a-note-from: 0 18px; --a-note-ink: 0; --a-fold-ink: 0;
-  /* tiles: the air between two, their edge, and the ground of what opens under them. The line under the small picture that is large now */
-  --a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-gallery-mark: var(--a-mark);
+  /* tiles: the air between two, their edge, the ground of what opens under them, and what a name with no picture leaves free for the sign. The line under the small picture that is large now */
+  --a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-tile-room: calc((30 - 5 * var(--a-dense)) * var(--a-unit)); --a-gallery-mark: var(--a-mark);
   /* a button that works: how long its point goes one way, and how */
   --a-busy: 2.4s ease;
 }
