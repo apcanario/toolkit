@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.41: a text editor (no version)
-AR-18.41 · 2026-12-29 · 02:34 to 05:57 UTC · 107 min, and 1 h 36 min parked
+AR-18.41 · 2026-12-29 · 02:34 to 05:58 UTC · 108 min, and 1 h 36 min parked
 - **`text-editor`:** a field for a longer text with headings, lists, bold, italic and links, with the tools in a `toolbar` over it. By key too: Ctrl B, I, K, Z. A word, a tool and a paste are each one step of the way back.
 - **A paste brings no foreign code into the page.** It is read as data and drawn anew, with new nodes: nine tags, and no attribute but the address of a link. The same holds for a drop, for a keyboard that puts in more than letters, and for a text that was saved. Nothing is fetched. A picture is left out, and a line says so.
 - **The value** is that of a native textarea that nobody sees: it goes with the form, can be required, and comes back with a reset. `cleanNodes()` of `rich-text.js` gives clean nodes for a page that shows such a text.
