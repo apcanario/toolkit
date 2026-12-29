@@ -106,6 +106,39 @@ test('what stands in a box that opens can be read: each kind of button, a field 
   }
 });
 
+// AR-21.5: one page with the tables, and the same hands on it in each theme
+const TEN = ['pick-rows', 'open-rows', 'own-columns', 'cells-to-edit', 'pagination', 'table-bar'];
+for (const theme of THEMES) test(`${theme}, tables: tick, open, edit, take a column away and turn a page, and the words can be read`, async ({ page }) => {
+  for (const mode of ['light', 'dark']) {
+    await page.setViewportSize({ width: 1024, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+    const at = `${theme} ${mode}`, to = taken(theme); await app(page, theme, { mode, body: TEN.map(p => `<section id="${p}">${markup(to, p)}</section>`).join('') });
+    const look = (sel: string, pseudo?: string) => page.locator(sel).first().evaluate((e, p) => { const s = getComputedStyle(e, p); return [s.backgroundColor, s.backgroundImage, s.color, s.boxShadow, s.clipPath].join('|'); }, pseudo);
+    // a tick is seen at its row, and the line for many says how many
+    const row = '#pick-rows tbody tr:nth-child(2)', rest = await look(`${row} > th`), tick = await look(`${row} input`, '::before'); await page.locator(`${row} input`).check(); await page.mouse.move(0, 0);
+    expect(await look(`${row} > th`), at).not.toBe(rest); expect(await look(`${row} input`, '::before'), at).not.toBe(tick); await expect(page.locator('#pick-rows [data-el="acts"] > [data-el="said"]')).toHaveText('3 ticked');
+    // what is below a row opens, and its arrow turns
+    await page.locator('#open-rows [value="312"]').click(); await expect(page.getByText('The kiosk has no key')).toBeVisible();
+    // two cells on, and Enter opens the field, which lies over the words of its cell with a ground of its own
+    await page.locator('#cells-to-edit [data-row="rye"] > th').focus(); for (const key of ['ArrowRight', 'ArrowRight', 'Enter']) await page.keyboard.press(key); const field = page.locator('#cells-to-edit tbody input'); await expect(field).toBeFocused();
+    expect(await field.evaluate(e => getComputedStyle(e).backgroundColor), at).not.toBe('rgba(0, 0, 0, 0)');
+    // the main action of a list is louder than its tools
+    await page.evaluate(() => { document.querySelector('#table-bar [value="export"]')!.setAttribute('data-kind', 'main'); }); expect(await look('#table-bar [value="export"]'), at).not.toBe(await look('#table-bar [value="filter"]'));
+    const weak = await page.evaluate(() => {
+      const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, ground = document.createElement('i'); ground.style.background = 'var(--a-ground)'; document.body.append(ground); const first = getComputedStyle(ground).backgroundColor;
+      const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      return [...document.querySelectorAll<HTMLElement>('section :is(th, td, caption, button, p, input:not([type="checkbox"]), select, output, label)')].filter(e => e.checkVisibility() && (e.textContent!.trim() || (e as HTMLInputElement).value) && !e.closest('[aria-disabled="true"], :disabled')).flatMap(e => {
+        const under: string[] = [first]; for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) under.splice(1, 0, getComputedStyle(n).backgroundColor);
+        const s = getComputedStyle(e), [x, y] = [light(lay(under)), light(lay([...under, s.color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); return ratio < 4.5 ? [`${e.closest('section')!.id}, ${e.textContent!.trim().slice(0, 20) || 'the value'}: ${ratio.toFixed(2)}`] : []; });
+    });
+    expect(weak, at).toEqual([]);
+    // a column goes with its cells, and a page turns
+    await page.locator('#own-columns [data-el="open"]').click(); await page.locator('#own-columns [data-line="what"] input').click(); await expect(page.locator('#own-columns td[data-column="what"]').first()).toBeHidden(); await page.keyboard.press('Escape');
+    const now = await look('#pagination [aria-current]'); expect(now, at).not.toBe(await look('#pagination [data-el="page"]:not([aria-current])')); await page.locator('#pagination').getByRole('button', { name: 'Page after' }).click(); await expect(page.locator('#pagination [aria-current]')).toHaveText('3');
+    await page.unrouteAll();
+  }
+});
+
 test('a page that is dark, with a dense box in it: the names follow the box', async ({ page }) => {
   await app(page, 'rcl', { mode: 'dark', body: '<main id="tag"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul><div data-size="dense"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div><div data-mode="light"><ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul></div></main>' });
   const got = await page.locator('[data-part="tag"]').evaluateAll(all => all.map(e => [getComputedStyle(e).color, getComputedStyle(e).minHeight]));
