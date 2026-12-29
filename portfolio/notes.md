@@ -1139,6 +1139,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
 - **Picture:** none, for no pixel changed.
 
+### AR-24: eleven strangers, three kits
+- **Changed:** nothing in the library. A measure of how one begins with it, beside Carbon and Material, and the plan that comes from it.
+- **Decision:** one markup for `button`, `sheet` and `tabs` before a package on npm. Lost: npm first, which is what one misses at once; it saves one step, and the markup and the page cost up to five.
+- **Decision:** no components for Vue and Svelte. Lost: a set for each framework. Plain markup passed the check there at the first go, with 92 and 95 lines against 94 in React.
+- **Numbers:** 11 tries, 22 states, all pass (`docs/plans/ar-24/tries.json`). Steps to put three components in: React 5, MUI 3; an app that exists 7, MUI 4. To change the theme 2 to 6, the others 1 to 2. Weight: armory 7.6 kB, Carbon 52.1 kB with the styles in use, MUI 73.8 kB.
+- **Went wrong:** the first draft weighed Carbon only with all its styles, 147.7 kB, and the reviewer found it unfair. None of the five tries used `dialog`, for one theme of 15 drew it. On two pages a lone "Save" was cut to a line or had its head cut off, for its box was made for the four buttons of the demo. The first pictures of `main` seemed to show that the page takes the ground of the theme; it was the veil behind the dialog.
+
 ### TK-53: the checks hold their times
 - **Changed:** nothing that a person sees. The check of 13 looks is one run in the place of 14 tests, and the planted faults run on machines that had room.
 - **Decision:** to take away work that was done two times, and no test. Lost: three tests at a time, which overfilled the machine; fewer tiles for two long tests, for nothing else would see what they see; and more machines, which cost more in each run.

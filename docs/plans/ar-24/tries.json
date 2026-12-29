@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-29",
+ "about": "s1: three components and a theme; s2: another theme. steps: the shortest way that the agent named at its end. lines: added by hand, from git, without the files of the kit, package.json and lock files",
+ "tries": [
+  {"id": "1", "kit": "armory", "version": "0.5.0", "app": "plain HTML", "s1_seconds": 73, "s2_seconds": 19, "s1_steps": 3, "s2_steps": 2, "s1_commands": 2, "s2_commands": 1, "s1_lines": 74, "s2_lines": 86, "s2_lines_out": 21, "pages": 6, "errors": 0, "errors_network": 0, "guesses": 4},
+  {"id": "2", "kit": "armory", "version": "0.5.0", "app": "React", "s1_seconds": 77, "s2_seconds": 30, "s1_steps": 5, "s2_steps": 3, "s1_commands": 3, "s2_commands": 1, "s1_lines": 94, "s2_lines": 28, "s2_lines_out": 24, "pages": 10, "errors": 1, "errors_network": 0, "guesses": 4},
+  {"id": "3", "kit": "armory", "version": "0.5.0", "app": "Vue", "s1_seconds": 77, "s2_seconds": 33, "s1_steps": 5, "s2_steps": 3, "s1_commands": 5, "s2_commands": 1, "s1_lines": 95, "s2_lines": 24, "s2_lines_out": 25, "pages": 10, "errors": 1, "errors_network": 0, "guesses": 5},
+  {"id": "4", "kit": "armory", "version": "0.5.0", "app": "Svelte", "s1_seconds": 67, "s2_seconds": 36, "s1_steps": 8, "s2_steps": 6, "s1_commands": 3, "s2_commands": 1, "s1_lines": 92, "s2_lines": 85, "s2_lines_out": 20, "pages": 10, "errors": 1, "errors_network": 0, "guesses": 5},
+  {"id": "5", "kit": "armory", "version": "0.5.0", "app": "the app that exists", "s1_seconds": 130, "s2_seconds": 31, "s1_steps": 7, "s2_steps": 3, "s1_commands": 2, "s2_commands": 1, "s1_lines": 83, "s2_lines": 25, "s2_lines_out": 23, "pages": 13, "errors": 1, "errors_network": 0, "guesses": 6},
+  {"id": "6", "kit": "@carbon/web-components", "version": "2.70.0", "app": "plain HTML", "s1_seconds": 109, "s2_seconds": 28, "s1_steps": 4, "s2_steps": 2, "s1_commands": 3, "s2_commands": 0, "s1_lines": 58, "s2_lines": 44, "s2_lines_out": 2, "pages": 9, "errors": 4, "errors_network": 2, "guesses": 5},
+  {"id": "7", "kit": "@carbon/react", "version": "1.123.0", "app": "React", "s1_seconds": 165, "s2_seconds": 63, "s1_steps": 4, "s2_steps": 1, "s1_commands": 3, "s2_commands": 0, "s1_lines": 82, "s2_lines": 44, "s2_lines_out": 2, "pages": 11, "errors": 6, "errors_network": 1, "guesses": 2},
+  {"id": "8", "kit": "@carbon/react", "version": "1.123.0", "app": "the app that exists", "s1_seconds": 198, "s2_seconds": 11, "s1_steps": 6, "s2_steps": 2, "s1_commands": 2, "s2_commands": 0, "s1_lines": 89, "s2_lines": 34, "s2_lines_out": 2, "pages": 10, "errors": 7, "errors_network": 1, "guesses": 6},
+  {"id": "9", "kit": "@mui/material", "version": "9.6.0", "app": "React", "s1_seconds": 49, "s2_seconds": 8, "s1_steps": 3, "s2_steps": 1, "s1_commands": 2, "s2_commands": 0, "s1_lines": 100, "s2_lines": 23, "s2_lines_out": 1, "pages": 6, "errors": 1, "errors_network": 1, "guesses": 1},
+  {"id": "10", "kit": "@mui/material", "version": "9.6.0", "app": "the app that exists", "s1_seconds": 95, "s2_seconds": 30, "s1_steps": 4, "s2_steps": 1, "s1_commands": 5, "s2_commands": 1, "s1_lines": 78, "s2_lines": 14, "s2_lines_out": 1, "pages": 12, "errors": 3, "errors_network": 1, "guesses": 3},
+  {"id": "11", "kit": "@material/web", "version": "2.5.0", "app": "plain HTML", "s1_seconds": 83, "s2_seconds": 7, "s1_steps": 3, "s2_steps": 1, "s1_commands": 2, "s2_commands": 0, "s1_lines": 105, "s2_lines": 16, "s2_lines_out": 13, "pages": 12, "errors": 4, "errors_network": 2, "guesses": 6}
+ ]
+}
