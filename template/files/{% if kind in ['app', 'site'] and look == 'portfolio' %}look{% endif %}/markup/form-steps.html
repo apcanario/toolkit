@@ -1,0 +1,36 @@
+<div data-part="form-steps" data-el="form-steps">
+<nav data-el="steps" aria-label="Steps of the order">
+<button type="button" data-el="open" popovertarget="order-steps" aria-expanded="false" data-away data-text="Step {at} of {of}: {name}">Step 2 of 3: Delivery</button>
+<ol data-el="fold" id="order-steps">
+<li data-el="step" data-is="done"><button type="button" data-el="go" value="customer"><span data-el="name">Customer</span> <span data-el="done">Done</span><span data-el="wrong" hidden>To repair</span></button></li>
+<li data-el="step" data-is="now"><button type="button" data-el="go" value="delivery" aria-current="step"><span data-el="name">Delivery</span> <span data-el="done" hidden>Done</span><span data-el="wrong" hidden>To repair</span></button></li>
+<li data-el="step" data-is="later"><button type="button" data-el="go" value="payment" disabled><span data-el="name">Payment</span> <span data-el="done" hidden>Done</span><span data-el="wrong" hidden>To repair</span></button></li>
+</ol>
+</nav>
+<form data-part="form" data-el="form" aria-label="New order">
+<div data-el="errors" hidden>
+<h3 data-el="heading">Not yet: this is missing or wrong</h3>
+<ul data-el="list">
+<li data-el="line" hidden><a data-el="to" href="#buyer">Who orders: write the name</a></li>
+<li data-el="line" hidden><a data-el="to" href="#street">Street: write where it goes</a></li>
+<li data-el="line" hidden><a data-el="to" href="#bill-to">Bill goes to: write the whole address, with its @</a></li>
+</ul>
+</div>
+<section data-el="page" hidden>
+<h2 data-el="title" tabindex="-1">Customer</h2>
+<div data-part="field" data-el="field"><label data-el="label" for="buyer">Who orders</label><input data-el="input" id="buyer" name="buyer" type="text" value="Mill Bakery" required autocomplete="off"><p data-el="error" hidden>Write the name</p></div>
+</section>
+<section data-el="page">
+<h2 data-el="title" tabindex="-1">Delivery</h2>
+<div data-part="field" data-el="field"><label data-el="label" for="street">Street</label><input data-el="input" id="street" name="street" type="text" required autocomplete="off"><p data-el="error" hidden>Write where it goes</p></div>
+</section>
+<section data-el="page" data-later hidden>
+<h2 data-el="title" tabindex="-1">Payment</h2>
+<div data-part="field" data-el="field"><label data-el="label" for="bill-to">Bill goes to</label><input data-el="input" id="bill-to" name="bill-to" type="email" required autocomplete="off"><p data-el="error" hidden>Write the whole address, with its @</p></div>
+</section>
+<div data-el="foot">
+<button type="button" data-part="button" data-el="back">Back</button>
+<button data-part="button" data-el="ahead" data-kind="main"><span data-el="onward">Next</span><span data-el="last" hidden>Send the order</span></button>
+</div>
+</form>
+</div>

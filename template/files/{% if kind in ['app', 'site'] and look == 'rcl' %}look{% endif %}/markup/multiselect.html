@@ -1,8 +1,21 @@
-<div class="tile d-seek"><div data-el="multiselect" class="d-field">
-  <label data-el="label" class="k"></label>
-  <div class="p-hold d-hold"><input data-el="input" class="q p-in d-in d-type"><span data-el="count" class="d-count"></span><button data-el="open" class="d-open"></button></div><textarea data-el="value"></textarea>
-  <p data-el="names" class="d-names"></p><p data-el="error" class="k wrong d-foot"></p>
-</div></div>
-<div data-el="box" class="d-box d-picks"><ul data-el="list" class="d-ones">
-  <li data-el="option" class="d-one d-tick"></li><li data-el="option" class="d-one d-tick"></li><li data-el="option" class="d-one d-tick"></li><li data-el="option" class="d-one d-tick"></li><li data-el="option" class="d-one d-tick"></li>
-</ul><div data-el="said"><p data-el="wait" class="d-told"></p><p data-el="none" class="d-told"></p></div><div data-el="acts" class="d-acts"><button data-el="all" class="d-act"></button><button data-el="clear" class="d-act"></button></div></div>
+<div data-part="multiselect" data-el="multiselect" data-text="{count} picked">
+<label data-el="label" for="towns">Towns</label>
+<input data-el="input" id="towns" type="text" autocomplete="off">
+<span data-el="count">2 picked</span>
+<button type="button" data-el="open" aria-label="Show the towns"></button>
+<textarea data-el="value" name="towns" autocomplete="off" hidden>fao
+opo</textarea>
+<p data-el="names">Faro · Porto</p>
+<p data-el="error" hidden>Choose towns from the list.</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="bga">Braga</li>
+<li data-el="option" data-value="evr" aria-disabled="true">Évora</li>
+<li data-el="option" data-value="fao">Faro</li>
+<li data-el="option" data-value="lis">Lisbon</li>
+<li data-el="option" data-value="opo">Porto</li>
+</ul>
+<div data-el="said"><p data-el="wait" hidden>Looking for towns…</p><p data-el="none" hidden>No town has these letters</p></div>
+<div data-el="acts"><button type="button" data-el="all">Pick all of these</button><button type="button" data-el="clear">Pick none</button></div>
+</div>
+</div>

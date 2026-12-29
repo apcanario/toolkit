@@ -34,8 +34,9 @@ function pieces(rules, words) {
 /** The drawing of a look for these parts, with no value in it: what a kit cannot change. */
 export function drawing(data, look, parts) {
   const forms = formsOf(look, parts);
-  const words = new Set(forms.map(f => look.forms[f].html + (look.scripts[f] ?? '')).join('\n').match(/[\w-]+/g));
+  const words = new Set(forms.filter(f => !look.base.of?.[f]).map(f => look.forms[f].html + (look.scripts[f] ?? '')).join('\n').match(/[\w-]+/g));
   let css = '';
+  if (forms.every(f => look.base.of?.[f])) return css; // nothing here is drawn by hand
   for (const sheet of look.sheets) if (sheet.always || sheet.classes.some(c => words.has(c))) css += `${pieces(sheet.rules, words).trim()}\n`;
   for (const f of forms) if (look.own[f]) css += `${look.own[f].pages}${pieces(look.own[f].rules).trim()}\n`;
   return look.name === 'starter' ? `${css}${pieces(data.more.rules, words).trim()}\n` : css;
@@ -43,8 +44,13 @@ export function drawing(data, look, parts) {
 const block = values => Object.entries(values).map(([name, value]) => `  --${name}: ${value};\n`).join('');
 /** The values of a kit: all that changes when a person moves something, but the effects. `made`: tokens(kit, look). */
 export const values = made => `:where([data-cell]) {\n  color-scheme: light;\n${block(made.light)}}\n:where([data-mode="dark"]) :where([data-cell]) {\n  color-scheme: dark;\n${block(made.dark)}}\n`;
+/** What the base draws of these parts in this look (ui/lib/draw/): names, then a file for each part, then the theme over them. In the order of base_of() in take.py. */
+export function basis(look, parts) {
+  const forms = formsOf(look, parts).filter(f => look.base.of?.[f]), own = new Set(forms.flatMap(f => look.base.of[f]));
+  return forms.length ? `${look.base.names}${Object.entries(look.base.draw).filter(([name]) => own.has(name)).map(([, css]) => css).join('')}${look.base.theme}` : '';
+}
 /** The drawing as this kit needs it: with an effect its marks are variables. */
-export const drawn = (data, look, parts, kit) => effective(kit) ? ground(look) + unmark(drawing(data, look, parts), true) : unmark(drawing(data, look, parts), false);
+export const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts); return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
 /** The box of a part. The starter is as high as its words. A real look is drawn for 230 px; some of its parts need more on a phone, and more again with other lines or letters. */
 export function cellOf(data, look, kit) {
   const real = look.name !== 'starter', other = real && ['corner', 'line', 'space', 'face', 'size'].some(f => kit[f] !== start(look.name)[f]);

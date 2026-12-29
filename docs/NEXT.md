@@ -23,6 +23,8 @@
 
 **A picture row (2026-12-29, step AR-18.40):** the component `picture-row`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.40. Built on AR-18.39. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-40.jpg`, `desktop-40.jpg` and `themes-40.jpg`, and the merge.
+- It holds AR-18.17 and AR-18.39 too, and their drawings follow the forms of AR-21.4 now.
+- Backlog: in portfolio the days of the week in `month` and `date` are the heads of a table, heavy and in capitals, and in `date-range` they are light, as AR-21.4 drew them. One of the two should follow.
 - Backlog: an event when a finger or a wheel brings other pictures into view, for an app that loads more as one goes on. No case has it.
 - Backlog: a mouse that drags the row. It has the buttons and the wheel today.
 - Backlog, a find: `.agent/profile.toml` and the rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
@@ -41,12 +43,47 @@
 **Month, and date (2026-12-29, step AR-18.17):** the components `month` and `date`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.17. Built on AR-18.38. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-17.jpg`, `desktop-17.jpg` and `themes-17.jpg`, the new sentences in the guides (in the pull request, "The words"), and the merge.
 - Backlog: `date-range` with the part `month` in its box. Today it shares the code of the days (`calendar.js`), and has the markup and the drawing of its own. The change touches its contract, its markup, its tests and the drawing that AR-21.4 makes, and an app must copy the markup again.
-- Backlog: when AR-21.4 is merged, the names `--a-chosen`, `--a-on-chosen`, `--a-mark-chosen`, `--a-sign-back` and `--a-sign-calendar` stand two times in `ui/lib/draw/names.css`, with the same values, and three of them in the themes too. The lines of AR-18.17 can go then. `date` can take the box of a field from `draw/field.css` too.
 - Backlog, a find: a `date-range` that is moved in the page while its box is open says that it is open still, and a copy of one opens the box of the first. `date` has the repair.
 - Backlog: numbers of the weeks, a list of years, and events on the days of a month. No case has them.
 - Backlog, a find: `docs/plans/ds-2/which.md` still sends a person who picks a colour to the input of the browser, and says that nothing is there for a command that one types. `any-colour` and `commands` are there.
 - The rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The base, the ten of tables (2026-12-29, step AR-21.5):** `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-5.jpg`, `phone-5.jpg`, `middle-5.jpg` and `desktop-5.jpg`, and the merge.
+- Next: AR-21.6, the 13 of the frame.
+- For AR-21.7: the wait in a work table and below a row (`waiting`) is drawn in `ui/lib/draw/work-table.css`, with the fault and "again". When `waiting` comes into the base, that part can go.
+- For AR-22: `table` alone is still drawn by hand in each look. Its cells, its head and its signs of a sort are in `ui/lib/draw/work-table.css` already.
+- For AR-21.8: a theme from values alone gets its table on `--a-over`, with the room `--a-inset` in it. With `--a-inset: 0` the words stand at the edge, as in rcl.
+- Backlog: words that one presses with no line round them (`whole`, `again`, `clear`, `all-off`, "Columns") are drawn in three files. A kind of `button` for them would make it one. It touches the button in each look, so it belongs to AR-22.
+- Backlog, a find: at 1440 px in portfolio the arrow of a row of `table-in-levels` still touches the left edge. That component is not of this row. In `open-rows` the arrow stands in the middle of its cell and touches nothing.
+- Backlog, a find: the jobs `front` and `ui` of `ci.yml` are close to their 20 minutes, on `main` too: `front` needs 1,143 s there, and `ui` was cut off after 1,214 s on a slow runner and passed in 933 s. On runners 1.3 to 1.5 times slower they are cut off with no fault in them, and the planted faults of `pick-rows` (17 s) come near their 30 s. A second share for `front`, as `board` has four, and the planted faults in a job of their own would give them room.
+- Backlog, a find: the guides of the parts of AR-21.2 to AR-21.4 still say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). Those of the ten are right now.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The front check does no work two times (2026-12-29, step TK-37):** `ui/front-check.mjs` and `ui/front-check-page.js`; no component and no limit changed. No version.
+- **For a new state in the check:** what changes the page goes through `tab.do()` or `tab.all()`, or calls `tab.touch()` after it. A name goes into `READS` only when it changes nothing that one sees, or the check looks at an old picture.
+- **What it still costs:** the opening of a page, about 100 ms of a processor, as much as 20 pictures. The check opens a part again after each state that it cannot take back.
+- **Tried, and not taken:** `--disable-frame-rate-limit` (no wait for a frame, but the browser then draws empty frames without end: a third of the processor), and a small server in the place of `page.route` (5 % less, but `docs/plans/ds-4/webkitgtk.mjs` hands the check a browser that has only `route`).
+- Backlog: a split in two jobs, when it comes near the 20 minutes again. By looks it is not right, for each look is compared with each other one; by parts the rules over a whole look (three pictures that say nothing, `alike`) need the results of both.
+- Not seen: WebKit (`--all`). Its tests run in the nightly run.
+
+**The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge.
+- Next: AR-21.5, the ten of tables.
+- For AR-21.7: the bar in `upload` is drawn in `ui/lib/draw/upload.css`. When `progress` comes into the base it can take that drawing over.
+- Backlog: a field for one large value (a day, a price) as a form of its own. The four themes had one on the board, and no app could tell it from a normal field.
+- Backlog: the free line under a field is 20 px, and an error in the letters of rcl needs 23. So a form moves by 3 px when one comes. rcl had it before.
+- Backlog, a find: `docs/plans/fix-f/build.py` stops now, for it reads the markup of `search` of esc. `docs/plans/ds-2/build.py` did so before. No test runs the two.
+- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click`, `several-notes` and `two-lists`: their `li` has no margin and no padding, and in `two-lists` no colour, of its own in `ui/lib/draw/`. A rule for the width of each `input` makes the hue of `any-colour` narrower. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
+- Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
+
+**The board does not move when its letters come late (2026-12-29, step TK-36):** stand-in letters for esc, and the first picture waits for the switches. No version.
+- **When another look becomes the first of the board** (`looks` in `ui/gallery/board.json`), it needs its row in `STAND_INS` of `ui/gallery/board_build.py`: the width of its words beside Arial or Times. The test "the letters of the first look come late" is red without it, if a part changes its form.
+- Backlog, a find: an app or a page that takes `button-group` or `toolbar` in a theme with letters of its own has the same fault on a slow line, for the parts measure their words in the letters of the system first. The stand-ins are on the board only.
+- Backlog: what still moves on the board, 0.00038 each time: `toolbar` is two rows until its script makes it one. On a slow CPU a tile that is drawn half adds to it, 0.00166 at most.
+- Not seen: Safari and Firefox. A browser that does not know `rel="expect"` draws the switches as before. Android has Roboto for Inter and nothing for the serif.
 
 **Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-38.jpg`, `desktop-38.jpg` and `themes-38.jpg`, and the merge.
@@ -87,6 +124,7 @@
 - Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table.
 - Backlog, a find: a toast whose `text` element is empty in the markup shows no words: `write()` of `ui/lib/core.js` changes a text that is there and makes none.
 - Backlog, a find: since AR-21.3 the page `docs/plans/ar-18/levels-rules.html` has no drawing, for the base in a shadow root asks for a `[data-cell]` round the `[data-place]`. In `build-36.py` the root has `data-cell="page"`; `build-34.py` needs the same.
+- Backlog, a find: "no cell moves while the looks change in one page" (`ui/tests/board.spec.ts:134`) can be red on a slow machine, on `main` too. On GitHub it had 0.0107 one time (run 52417751884, job 162145962361); the limit is 0.01. By hand, on `main` at 9915cfd1, 1 of 82 loads of the site of many files had 0.0122, with the CPU 2 to 6 times slower. What moves is the links in the head of the board and words in the first tiles, when their letters come in after the first picture. A way out: letters that stand in with the same width (`size-adjust`), or the letters of the head asked for first. The limit was not changed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.

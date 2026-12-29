@@ -18,7 +18,10 @@ let server: Server, SITE = '', noise: string[] = [], asked: string[] = [];
 test.beforeAll(async () => {
   server = createServer((q, r) => {
     const path = decodeURIComponent(q.url!.split('?')[0]).replace(/\/$/, '/index.html');
-    try { const body = readFileSync(fileURLToPath(new URL(`.${path}`, OUT))); r.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body); } catch { r.writeHead(404).end(); }
+    try { const body = readFileSync(fileURLToPath(new URL(`.${path}`, OUT))); r.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' });
+      // ?halts: a slow line, the page stops for a time after the first group of the switches
+      const cut = q.url!.endsWith('?halts') ? body.lastIndexOf('<div class="looks"') : 0;
+      if (cut > 0) { r.write(body.subarray(0, cut)); setTimeout(() => r.end(body.subarray(cut)), 600); } else r.end(body); } catch { r.writeHead(404).end(); }
   });
   await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
   SITE = `http://127.0.0.1:${(server.address() as { port: number }).port}/site/`;
@@ -142,6 +145,39 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`no c
     }
     expect(await page.evaluate(() => (window as any).moved)).toBe(0);
   }
+});
+
+// what a visitor on a slow line sees. The system font here is a wide one, for that of a machine can have the width of the look's own letters, and then the fault hides
+for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`the letters of the first look come late, ${width} px: no part changes its form for them`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  let come = () => {}, held = 0; const letters = new Promise<void>(done => { come = done; });
+  await page.route('**/*.woff2', async route => { held++; await letters; await route.continue(); });
+  await page.route(`**/${first}/look.css`, async route => { const from = await route.fetch(), css = await from.text(); expect(css).toContain('system-ui, sans-serif'); await route.fulfill({ response: from, body: css.replaceAll('system-ui, sans-serif', 'monospace') }); });
+  await page.addInitScript(() => { (window as any).moved = 0; try { new PerformanceObserver(l => { for (const e of l.getEntries()) (window as any).moved += (e as any).value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* WebKit does not tell */ } });
+  await page.goto(SITE, { waitUntil: 'commit' });
+  const forms = () => page.locator('#grid').evaluate(host => [...host.shadowRoot!.querySelectorAll('[data-part="button-group"], [data-part="toolbar"] [data-el]')].map(e => `${e.textContent!.trim()}: ${e.hasAttribute('data-under') ? 'under each other' : ''}${e.hasAttribute('data-away') ? 'away' : ''}`));
+  await expect(page.locator('#grid [data-part="button-group"][role="group"]').first()).toBeAttached(); // the script has measured it
+  await drawnAfter(page, 150);
+  const before = await forms(), cells = await cellsOf(page);
+  expect(held, 'the letters are held back').toBeGreaterThan(0);
+  come();
+  await page.waitForLoadState(); await page.evaluate(() => document.fonts.ready); await drawnAfter(page, 150);
+  expect(await forms()).toEqual(before);
+  expect(await cellsOf(page), 'no tile moves').toEqual(cells);
+  expect(await page.evaluate(() => (window as any).moved)).toBeLessThan(.01);
+});
+
+for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`the page comes in pieces, ${width} px: no switch moves`, async ({ page, browserName }) => {
+  await page.setViewportSize({ width, height });
+  // where the switches of the first group stand, in each frame that is drawn. At 768 px the groups stand under each other and the first one never moved: there this only guards
+  await page.addInitScript(() => {
+    const at = (window as any).at = new Set<string>();
+    const look = () => { const all = [...document.querySelectorAll('.looks:first-child .switch')]; if (all.length) at.add(all.map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y].map(Math.round); }).join(' ')); requestAnimationFrame(look); }; requestAnimationFrame(look);
+  });
+  await page.goto(`${SITE}?halts`); await drawnAfter(page, 150);
+  await expect(theme(page, first)).toBeChecked();
+  // a browser that does not know link rel="expect" draws the first group alone, and then both
+  expect((await page.evaluate(() => [...(window as any).at])).length).toBeLessThanOrEqual(browserName === 'chromium' ? 1 : 2);
 });
 
 test.describe('without a script', () => {

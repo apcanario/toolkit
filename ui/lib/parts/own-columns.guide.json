@@ -65,7 +65,7 @@
     "a column that is away is away for a screen reader too"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one row of heads, and no cell over two columns",
     "a column is moved in the box, and not by a drag of its head",
     "it does not say that a filter or a sort belongs to a column that is away",
