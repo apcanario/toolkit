@@ -7,7 +7,11 @@ python3 ui/gallery/front_tokens.py                        # the tokens of each l
 python3 ui/gallery/board_build.py --one-file --files      # ui/gallery/out/switchboard.html, no request; and out/site/, a look loads on touch
 cd ui && npx playwright test swap board lib               # UI_WEBKIT=1: in WebKit too
 cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a swap: alone, or the other tests are in the number
+node ui/times.mjs                                         # where the time of the jobs goes: the newest run of main beside the one 12 before it
+TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request with your changes looks at, what it leaves out, and why
 ```
+
+**Keep your tests cheap.** The tests of a component stand in `ui/tests/lib-<its name>.spec.ts`, and nowhere else: then a pull request that does not reach the component leaves them out (`ui/touched.mjs`), and main runs them. A loop over all components inside of another file asks `runs(name)`, or it makes each pull request longer with each component. The files that start everything are those that all share: `ui/lib/draw`, the tokens and the style sheet of a look, `core.js` and the other helpers, the check, the helpers of the tests, and each file that is new. So a repair of one component stays in its own files where it can. Before a new test, look if a fault that you plant is found already: then the test is there. After a slice with many tests: `node ui/times.mjs --write`, which cuts the four parts of `board` again so that they end together.
 
 | Part | The library does | State is in |
 |---|---|---|
