@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-23.5: page strip and signature (no version)
-AR-23.5 · 2026-12-29 · 15:19 to @READY@ UTC · @LONG@
+AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
 - **`page-strip`:** the pages of a document, small, in a grid. A person ticks some and moves, turns or deletes them together. The mouse drags a page anywhere on it, a finger by its grip, so a finger on a page scrolls. Buttons, a place to type and keys do all of it too, each step is said, and "Undo" takes each one back.
 - **`signature`:** a name by hand, drawn or typed. `picture(part)` gives the app a PNG, black on nothing and cut to its ink. The component stores nothing and sends nothing. The two ways are kept apart, so to change the way loses neither.
 - **200 pages, measured** at CPU 6x: `docs/plans/ar-23/frames-5.mjs`. Each act takes 92 to 250 ms until it is painted, and 1 of about 170 frames of a drag with a scroll takes over 50 ms.
