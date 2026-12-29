@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-21.7: the seven that say how it goes (no version)
-AR-21.7 · 2026-12-29 · 07:22 to 08:11 UTC · 0 h 49 min
+AR-21.7 · 2026-12-29 · 07:22 to 08:59 UTC · 1 h 37 min
 - **One markup in rcl, esc, portfolio and grv** for `progress`, `waiting`, `grey-forms`, `message-to-close`, `app-message`, `error-page` and `used-space`. Until now rcl alone drew them. With them the four themes draw each component of a desktop app.
 - **New in the markup:** the two ways of `error-page` are buttons of the library: `Try again` says `data-kind="main"`, and the link beside it has `data-part="button"`.
 - **New names for a theme:** `--a-fault` and `--a-on-fault`, the ground of what went wrong and the sign on it; `--a-empty`, the grey of what is free or not there yet; `--a-used` and `--a-used-over`, the full part of a bar; `--a-weak`, how strong the quiet words of a message are.
