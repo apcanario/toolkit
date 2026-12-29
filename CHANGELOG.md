@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-40: the checks do not grow with each component (no version)
-TK-40 · 2026-12-29 · 06:52 to 07:57 UTC · 1 h 5 min
+TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wait for checks and for 178)
 - **A pull request that changes one component checks that one, and those that take something from it** (`ui/touched.mjs`): in the front check, its planted faults, the files of tests with the name of a component, and the pages of the site and of the guides. The log of each job says what was left out and why. main checks all, as before.
 - **On any doubt all is checked:** a push to main, the night, a person at a machine, no base, another base than main, a file that is new, gone or renamed, and each file that nobody wrote down as harmless. So the drawings of the base, the tokens and the CSS of a look, the helpers of the library and of the tests, the check itself and a style sheet whose rules can reach another component start all. A job of `board` that cannot fetch the base is red, for the other parts would be cut from another list. `ui/touched.test.mjs` plants a fault for each of these.
 - **The four parts of `board` end together.** Playwright cut them by the number of tests, so one took 18 minutes and another 6. Now by the time of the tests (`ui/tests/times.json`).

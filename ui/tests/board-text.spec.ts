@@ -2,6 +2,7 @@
 // or comes nearer than 6 px to a side of a control that has a ground or an edge. With letters 15 % larger no word leaves its control.
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, MODES, PARTS } from './looks';
+import { otherWidth } from './other-width';
 
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
@@ -88,6 +89,7 @@ for (const look of LOOKS) test(`room for the words in ${look}, each width and mo
       // all tiles are laid out, also those that are not near the screen
       await page.locator('#grid').evaluate(host => { for (const e of host.shadowRoot!.querySelectorAll<HTMLElement>('[data-item]')) e.style.contentVisibility = 'visible'; });
     }
+    else await otherWidth(page);
     await settle(page);
     faults.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${page.viewportSize()!.width} px)`));
   }
