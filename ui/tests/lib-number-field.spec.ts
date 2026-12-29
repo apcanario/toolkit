@@ -2,6 +2,7 @@
 // Read: www.w3.org/WAI/ARIA/apg/patterns/spinbutton/
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { tap } from './lib-bare';
 import { bare, open, told } from './desk-page';
 
 let errors: string[] = [];
@@ -110,8 +111,8 @@ test('a wheel over the number that has the focus scrolls the page and leaves the
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20); await expect(boxes(page)).toHaveValue('3'); await expect(boxes(page)).toBeEditable(); expect(await page.evaluate(() => (window as any).drawn), 'no picture is drawn with it read only').toEqual(['false']); expect(await at(page)).toBe('boxes');
 });
 test('with a mouse the focus goes to the number; with a finger it stays where it was, so no keyboard comes up', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true }), page = await context.newPage(); await open(page, bare('number-field'));
-  await press(page, MORE).tap(); await expect(boxes(page)).toHaveValue('4'); expect(await at(page)).toBe(''); await load(page).focus(); await press(page, MORE).tap(); await expect(boxes(page)).toHaveValue('5'); expect(await at(page)).toBe('load');
+  const context = await browser.newContext({ hasTouch: true }), page = await context.newPage(); await open(page, bare('number-field')); const more = (await press(page, MORE).boundingBox())!, finger = () => tap(page, { x: more.x + more.width / 2, y: more.y + more.height / 2 });
+  await finger(); await expect(boxes(page)).toHaveValue('4'); expect(await at(page)).toBe(''); await load(page).focus(); await finger(); await expect(boxes(page)).toHaveValue('5'); expect(await at(page)).toBe('load');
   await press(page, MORE).click(); expect(await at(page)).toBe('boxes'); await page.keyboard.press('ArrowUp'); await expect(boxes(page)).toHaveValue('7'); await context.close();
 });
 test('the app says no; with data-controlled the library writes nothing; read only stays; a key with Ctrl or Shift is the browser\'s', async ({ page }) => {

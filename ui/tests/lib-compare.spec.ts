@@ -1,6 +1,7 @@
 // Compare on the bare markup: two pictures of different size lie on each other, a line between them that goes by key, by press, by mouse and by finger, the names, and nearer (zoom.js).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { tap } from './lib-bare';
 import { fingers } from './finger';
 import { bare, open, told } from './desk-page';
 
@@ -65,7 +66,7 @@ test('by finger: to the side it is the line, up and down it is the page, and two
   for (const near of [false, true]) {
     if (near) await press(page, 'Larger'); await page.evaluate(() => { scrollTo(0, 0); }); await heard(page); const was = await value(page);
     await touch('touchStart', [x + 60, y + 60]); for (let i = 1; i <= 8; i++) await touch('touchMove', [x + 60 + i, y + 60 - i * 12]); await touch('touchEnd'); await expect.poll(() => page.evaluate(() => scrollY), `the page scrolls, near: ${near}`).toBeGreaterThan(40); expect(await value(page)).toBe(was); expect(await heard(page)).toEqual([]);
-    await page.waitForTimeout(400); /* the page runs on for a moment */ await page.evaluate(() => { scrollTo(0, 0); }); await touch('touchStart', [x, y]); for (let i = 1; i <= 8; i++) await touch('touchMove', [x + i * 12, y + i]); await touch('touchEnd'); expect(+await value(page), 'to the side').toBeGreaterThan(65); expect(await page.evaluate(() => scrollY)).toBe(0); await page.touchscreen.tap(x, y); expect(+await value(page), 'a tap').toBeCloseTo(50, -.5);
+    await page.waitForTimeout(400); /* the page runs on for a moment */ await page.evaluate(() => { scrollTo(0, 0); }); await touch('touchStart', [x, y]); for (let i = 1; i <= 8; i++) await touch('touchMove', [x + i * 12, y + i]); await touch('touchEnd'); expect(+await value(page), 'to the side').toBeGreaterThan(65); expect(await page.evaluate(() => scrollY)).toBe(0); await tap(page, { x, y }); expect(+await value(page), 'a tap').toBeCloseTo(50, -.5);
   }
   await page.keyboard.press('0'); await touch('touchStart', [x - 30, y], [x + 30, y]); for (let i = 1; i <= 6; i++) await touch('touchMove', [x - 30 - i * 5, y - i * 2], [x + 30 + i * 5, y - i * 2]); await touch('touchEnd'); expect(parseInt((await size(page))!)).toBeGreaterThan(190); expect(+await value(page), 'the line stays').toBeCloseTo(50, -.5); expect(await page.evaluate(() => scrollY)).toBe(0); await context.close();
 });

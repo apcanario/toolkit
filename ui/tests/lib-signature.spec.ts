@@ -1,6 +1,7 @@
 // Signature on the bare markup: drawn by mouse and by finger, typed with no drawing, cleared; the picture that the app gets; and that the library keeps and sends nothing.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { tap } from './lib-bare';
 import { fingers } from './finger';
 import { readFileSync } from 'node:fs';
 import { bare, open, told } from './desk-page';
@@ -44,7 +45,7 @@ test('the picture of typed words has all of them', async ({ page }) => {
 test('by finger: it draws and the page stays; when one types, a finger on the paper scrolls; one that the browser takes away leaves nothing', async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 500 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await open(page, PART, { css: `${CSS} #host { padding-bottom: 3000px }` }); const touch = await fingers(page), b = (await page.locator('[data-el="paper"]').boundingBox())!;
   const stroke = async (last: string) => { await touch('touchStart', [b.x + 100, b.y + 150]); for (let i = 1; i <= 8; i++) { await touch('touchMove', [b.x + 100 + i * 5, b.y + 150 - i * 14]); await page.waitForTimeout(12); } await touch(last); await page.waitForTimeout(50); };
-  await stroke('touchEnd'); const { path } = await is(page); expect(path).toMatch(/Q/); expect(await page.evaluate(() => scrollY)).toBe(0); await stroke('touchCancel'); expect((await is(page)).path).toBe(path); await way(page, 'Type').tap(); await stroke('touchEnd'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40); expect((await is(page)).path).toBe(path); await context.close();
+  await stroke('touchEnd'); const { path } = await is(page); expect(path).toMatch(/Q/); expect(await page.evaluate(() => scrollY)).toBe(0); await stroke('touchCancel'); expect((await is(page)).path).toBe(path); const type = (await way(page, 'Type').boundingBox())!; await tap(page, { x: type.x + type.width / 2, y: type.y + type.height / 2 }); await expect(way(page, 'Type')).toBeChecked(); await stroke('touchEnd'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40); expect((await is(page)).path).toBe(path); await context.close();
 });
 test('put() brings one back with no event, a reset empties it, and one that is off takes nothing', async ({ page }) => {
   await open(page, `<form id="form">${PART}</form>`, { css: CSS }); await draw(page); const was = await is(page); await told(page); const put = (what?: object) => page.evaluate(what => (window as any).lib.signature.put((window as any).one('#sign'), what), what); await put({ is: 'empty' }); expect((await is(page)).is).toBe('empty'); await put(was); expect(await is(page)).toEqual(was); await put({ is: 'typed', words: 'Pedro' }); await expect(way(page, 'Type')).toBeChecked(); expect((await is(page)).is).toBe('typed'); await put(was); expect(await told(page)).toEqual([]);

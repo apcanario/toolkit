@@ -429,19 +429,18 @@ test('the tile of the toast answers when its note opens, in each look', async ({
   }
 });
 
-test('reduced motion: no slide, no spring, no fade of the palette', async ({ page }) => {
+// a test for each look: each opens its own page all the same, and fifteen of them in one took longer in WebKit than a test has
+for (const look of LOOKS) test(`reduced motion, ${look}: no slide, no spring, no fade of the palette`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const look of LOOKS) {
-    await page.goto(`${WHOLE}?theme=${look}&mode=light`);
-    // what is in a closed box (the items of a menu), in a tile that waits for its drawing, away for want of room (a tab, whose item is in the menu), or off (also a label whose input is off, and an item with aria-disabled) cannot be clicked; the motion of a box is judged by ui/front-check.mjs
-    for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled], [data-el="item"][aria-disabled="true"], :has(> :disabled), [popover] *, [data-board-waits] *, [data-away])').all()) await el.click();
-    await page.locator('[data-opens="sheet"]').click();
-    const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
-    expect(moving, look).toEqual([]);
-    await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: 'Dark' }).click();
-    expect(await page.evaluate(() => document.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p))), look).toEqual([]);
-  }
+  await page.goto(`${WHOLE}?theme=${look}&mode=light`);
+  // what is in a closed box (the items of a menu), in a tile that waits for its drawing, away for want of room (a tab, whose item is in the menu), or off (also a label whose input is off, and an item with aria-disabled) cannot be clicked; the motion of a box is judged by ui/front-check.mjs
+  for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled], [data-el="item"][aria-disabled="true"], :has(> :disabled), [popover] *, [data-board-waits] *, [data-away])').all()) await el.click();
+  await page.locator('[data-opens="sheet"]').click();
+  const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
+  expect(moving, look).toEqual([]);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Dark' }).click();
+  expect(await page.evaluate(() => document.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p))), look).toEqual([]);
 });
 
 /** The tiles with no box, and those that a person sees or nearly sees: [name, in view]. Not one that the look leaves out. */

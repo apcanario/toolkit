@@ -1,6 +1,7 @@
 // Stage on the bare markup: a poster that lies whole in its place, and comes nearer and moves by button, by key, by mouse, by wheel and by finger; one finger gives the page its scroll back; what the app hears; and how little a step of a hand changes in a page of many words.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { tap } from './lib-bare';
 import { fingers } from './finger';
 import { readFileSync, readdirSync } from 'node:fs';
 import { bare, open, told } from './desk-page';
@@ -65,7 +66,7 @@ test('by finger: the page scrolls over a whole work and from the edge of a near 
   await put(page, { zoom: 3 }); const a = await boxes(page); await stroke(-20, -100); const b = await boxes(page); expect(b.work.y - a.work.y).toBeLessThan(-50); expect(b.work.x).toBeLessThan(a.work.x); expect(await scrolled(page), 'the page stays').toBe(0);
   await put(page, { zoom: 3, y: 1 }); await stroke(0, -100); await expect.poll(() => scrolled(page), 'the way out: the foot of the work').toBeGreaterThan(40); await top(); expect((await boxes(page)).work.bottom).toBeCloseTo((await boxes(page)).view.bottom, 0); await stroke(0, 60); expect(await scrolled(page)).toBe(0); expect((await is(page)).y, 'and back over it').toBeLessThan(.82);
   await put(page); await touch('touchStart', [x - 30, y], [x + 30, y]); for (let i = 1; i <= 6; i++) await touch('touchMove', [x - 30 - i * 5, y - i], [x + 30 + i * 5, y - i]); await touch('touchEnd'); expect((await is(page)).zoom).toBeGreaterThan(1.9); expect(await scrolled(page)).toBe(0); await expect.poll(() => size(page)).not.toBe('100 %');
-  await put(page); await page.touchscreen.tap(x, y); await page.touchscreen.tap(x, y); await expect.poll(() => size(page)).toBe('250 %'); await page.waitForTimeout(400); await page.touchscreen.tap(x, y); await page.touchscreen.tap(x, y); await expect.poll(() => size(page)).toBe('100 %'); await context.close();
+  await put(page); await tap(page, { x, y }); await tap(page, { x, y }); await expect.poll(() => size(page)).toBe('250 %'); await page.waitForTimeout(400); await tap(page, { x, y }); await tap(page, { x, y }); await expect.poll(() => size(page)).toBe('100 %'); await context.close();
 });
 test('the app hears where it came to rest, puts it back, and brings another work', async ({ page }) => {
   await open(page, PART, { css: CSS }); await page.waitForTimeout(250); expect(await told(page), 'nothing at the start').toEqual([]); await press(page, 'Larger'); await press(page, 'Larger'); await press(page, 'Down'); await expect.poll(() => page.evaluate(() => (window as any).told.length)).toBe(1); const [{ of, ...said }] = await told(page); expect(of).toBe('part'); expect(said).toEqual(await is(page)); expect(said.zoom).toBe(2); expect(said.scale).toBeCloseTo(300 / 840 * 2, 2); expect(said.y).toBeGreaterThan(.5);

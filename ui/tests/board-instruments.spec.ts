@@ -10,8 +10,7 @@ import { FEW, LOOKS } from './looks';
 import { openLook, serveBoard } from './board-site';
 import { drawnAfter } from './drawn';
 
-// in WebKit with no graphics card a change of look takes 1 to 2 s, and some of these go through all of them
-test.describe.configure({ timeout: process.env.UI_WEBKIT ? 240_000 : 90_000 });
+test.describe.configure({ timeout: 90_000 });
 serveBoard();
 // the board with few tiles of a desktop app: no test here looks at one (looks.ts)
 const OUT = new URL('.', FEW), FILE = FEW;

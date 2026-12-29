@@ -456,7 +456,7 @@ lock(grid);
 began = true;
 if (SLEEPS) {
   host.offsetHeight; // what is in view has its styles: so the cut can end now, and not in a round over all of them
-  settled(grid, now.theme, whole);
+  if (!still.isConnected) settled(grid, now.theme, whole); // the page can wear the sheet that it came with
   overtake(waiting());
 }
 
