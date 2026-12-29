@@ -94,28 +94,33 @@ function daysOf(el, { from, to }, { days, months }) {
 function scale(el, v) {
   const plot = named(el, 'plot'), box = named(plot, 'scale'), wide = box.clientWidth;
   if (!wide) return;
-  const style = getComputedStyle(box), today = todayOf(el), told = () => JSON.stringify([v.axis, wide, style.font, today, plot.dataset.now, el.closest('[lang]')?.lang ?? document.documentElement.lang, named(box, 'tick')?.offsetWidth]); // the first word is wider when its face comes late
-  if (told() === v.scale) return;
-  const x = placeOf(v.axis.from, v.axis.to, 0, wide), marks = all(box, '[data-el="tick"]');
+  const style = getComputedStyle(box), today = todayOf(el), told = first => JSON.stringify([v.axis, wide, style.font, today, plot.dataset.now, el.closest('[lang]')?.lang ?? document.documentElement.lang, first]); // the first word is wider when its face comes late
+  if (told(named(box, 'tick')?.offsetWidth) === v.scale) return;
+  const x = placeOf(v.axis.from, v.axis.to, 0, wide), marks = all(box, '[data-el="tick"]'), now = named(box, 'today'), is = today >= v.axis.from && today < v.axis.to && !!plot.dataset.now;
+  hideIt(now, !is);
+  if (is) { put(now, plot.dataset.now); now.style.setProperty('--at', part(v.axis, today + .5)); }
+  // each look at how wide words are makes the browser lay out the page. So all are read together, and a step whose words can have no room is not tried: none is narrower than one and a half letters are high
+  const least = 1.5 * parseFloat(style.fontSize) + AIR, day = wide / (v.axis.to - v.axis.from);
+  let first = 0, late = false;
   for (const step of STEPS) {
+    if ((step.days ?? step.months * 31) * day < least && step !== STEPS.at(-1)) continue;
     const days = daysOf(el, v.axis, step);
     while (marks.length < days.length) marks.push(box.appendChild(make('span', 'tick')));
     while (marks.length > days.length) marks.pop().remove();
     days.forEach(({ day, words }, i) => { put(marks[i], words); marks[i].style.setProperty('--at', part(v.axis, day)); });
-    const widths = marks.map(m => m.offsetWidth), there = marks.map((_, i) => i).filter(i => x(days[i].day) + widths[i] <= wide);
+    const widths = marks.map(m => m.offsetWidth), end = now.offsetWidth, there = marks.map((_, i) => i).filter(i => x(days[i].day) + widths[i] <= wide);
     // each word begins at its line, and everyOf() counts from the middle of a word. One that would go out at the end is left away, and its line stays
     if (there.length > 1 && everyOf(there.map(i => x(days[i].day) + widths[i] / 2), there.map(i => widths[i]), wide, AIR) > 1) continue;
     marks.forEach((m, i) => { if (!there.includes(i)) put(m, ''); });
+    first = there.includes(0) ? widths[0] : marks[0]?.offsetWidth; late = x(today + .5) + end > wide;
     break;
   }
-  const now = named(box, 'today'), is = today >= v.axis.from && today < v.axis.to && !!plot.dataset.now;
-  hideIt(now, !is);
-  if (is) { put(now, plot.dataset.now); now.style.setProperty('--at', part(v.axis, today + .5)); now.toggleAttribute('data-late', x(today + .5) + now.offsetWidth > wide); }
+  if (is) flag(now, 'data-late', late);
   // the same places as lines behind the bars: a row draws them where its bar can be, so none goes through a name
   const line = (at, ink, w) => `linear-gradient(var(${ink}) 0 0) calc(${+(at * 100).toFixed(3)}% + ${+(at * w).toFixed(3)}px) 0 / ${w}px 100% no-repeat`;
   plot.style.setProperty('--lines', [...is ? [line(part(v.axis, today + .5), '--now', 2)] : [], ...marks.map(m => line(+m.style.getPropertyValue('--at'), '--day', 1))].join(', '));
   if (v.tick !== marks[0]) { if (v.tick) sizes.unobserve(v.tick); v.tick = marks[0]; if (v.tick) sizes.observe(v.tick); }
-  v.scale = told();
+  v.scale = told(first);
 }
 
 // ---- the picture

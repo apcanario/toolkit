@@ -6,7 +6,7 @@
 - Backlog: days that a person makes wider (day, week, month), for a long plan on a phone.
 - Backlog: hours, for a plan of one day. And days that are not worked, as a weekend.
 - Backlog: more than one bar in a row, for a plan with a row for each person.
-- Backlog, a find: on the board a change of look with `pick-rows` or `act-on-many` in view, or just out of it, takes 2.4 to 4.3 s at CPU 6x in rcl, esc and portfolio, on `main` at 393470aa too. `tidy()` in `ui/lib/toolbar.js` makes the browser lay out the page 24 times in one look. The limit is 200 ms, and no test has that tile in view. `plan` stands under it on the board, and alone takes 79 to 164 ms.
+- Backlog, a find: on the board a change of look with `chart` in view takes about 245 ms at CPU 6x in rcl, portfolio and grv, corrected as in `ui/tests/swap-judge.ts`, where the limit is 200. No test has that tile in view. `plan` in view takes 158 to 174 ms. It read how wide its words are four times in one frame, and reads them one time now (`scale()` in `ui/lib/plan.js`); `chart` can do the same.
 - Backlog, a find: `docs/plans/ar-18/pictures-46.mjs` is one more copy of the 40 lines.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.

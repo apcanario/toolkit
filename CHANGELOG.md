@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.46: a plan with bars (no version)
-AR-18.46 · 2026-12-29 · 08:19 to 10:41 UTC · 2 h 22 min (30 min of it a wait for the checks)
+AR-18.46 · 2026-12-29 · 08:19 to 11:17 UTC · 2 h 58 min (58 min of it a wait for the checks)
 - **`plan`:** bars on a line of time, one for each piece of work, with the days, the weeks, the months or the years over them, as many as have room. The native list stands in the component and is the only place of the days. With no script it is there, open.
 - **It moves by key, by button, by mouse and by finger.** A press or Enter takes a bar into the hand, the arrows move it by a day, with Shift they change its length, Enter puts it down and Escape brings it back. Six buttons do the same. The app hears it one time, and a write that fails puts the bar back.
 - **Right with no colour:** what waits is empty, what is done is full, what is late has strokes, a point in time is a square on its corner, and a word stands beside the name. The front check measures it.
@@ -77,7 +77,6 @@ TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min
 - **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
 - **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
 - **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
-
 
 ## 2026-12-29 — AR-18.43: charts, lines (no version)
 AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
