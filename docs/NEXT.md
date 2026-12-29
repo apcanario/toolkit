@@ -12,11 +12,13 @@
 
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
+- **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
+- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. The longest are those of `pick-rows`: 21 to 25 s here. When one passes 30 s it is red: fewer tabs for `LONG`, or less in the case.
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
-- `-g` with one name starts other runs of its group beside it, two at a time, and nobody waits for them.
 - **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
-- Backlog: the two tests of a tint are the longest now, 24 and 40 s. Both look at the same copy of the starter and at the same three looks beside it.
-- Backlog: "A change of look in Chromium at CPU 6x", 5 min 7 s, is the longest step after this one. Not touched here.
+- **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.
+- Backlog: on GitHub the processor is the limit now. Nearly half of its work is in the pages of the browser (loading, sizes). To try: several planted faults of one long part in one run, as six cases of `pick-rows` take 15 s each; a table must say where each went.
+- Tried, and not taken: 12 tabs for all (53 % once, but a planted flash was missed and the longest runs pass 30 s on GitHub); a tab that is used again for the next run (3 %); pictures of the whole window in the place of a piece (more work).
 
 **Text editor (2026-12-29, step AR-18.41):** the component `text-editor`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.41. Built on AR-18.39. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-41.jpg`, `desktop-41.jpg` and `themes-41.jpg`, and the merge.

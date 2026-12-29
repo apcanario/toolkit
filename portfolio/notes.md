@@ -932,10 +932,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** none, for the last picture is the same to the pixel.
 
 ### TK-38: the tests of the front check run side by side
-- **Changed:** how the 537 tests of the front check wait. Each makes the same run as before.
-- **Decision:** three runs side by side in each worker, the long ones begun first, and a run as one step for the test runner. Lost: runs side by side alone, for with a full machine the longest test came to 28 s of its 30; and pictures of the whole window in the place of a piece, which cost more and not less.
-- **Numbers:** 569 s before, 303 s after, on four processors, one run each; idle 42 % before and 10 % after. On the way: 335 s with the runs side by side alone, 375 s with the long ones first, 303 s with one step for a run. The same 537 names.
-- **Went wrong:** the first gain, 59 %, was only just under the 60 % that were asked for, and the next run, with the long ones first, was slower: by the change or by the machine, that was not looked at. The waits were gone, so what was left was work, and half of that in Node was the test runner writing down each call.
+- **Changed:** how the tests of the front check wait. Each makes the same run as before.
+- **Decision:** runs side by side in each worker, long and short ones apart, the instruments with the load they had, and a run as one step for the test runner. Lost: 12 tabs for all, which was faster and missed a planted fault; and a tab that is used again, for 3 %.
+- **Numbers:** 570 tests on four processors, two pairs: 680 and 604 s before, 402 and 426 s after, 65 %. On GitHub 617 s before and 492 s after, one run each. The aim was 60 %.
+- **Went wrong:** the first good number, 53 %, did not hold. On GitHub a flash of 0.4 s was over before the crowded check looked, and the longest runs passed their 30 s. And the machine itself was up to a sixth faster or slower from one run to the next, so single runs had led the choice of what to try.
 - **Picture:** none, for nothing that a person sees changed.
 
 ### TK-40: the checks do not grow with each component

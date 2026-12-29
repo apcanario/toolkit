@@ -13,12 +13,12 @@ TK-40 · 2026-12-29 · 06:52 to @END@ UTC · @DUR@
 - **No part, look, state, width, rule or limit is left out on main.**
 
 ## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
-TK-38 · 2026-12-29 · 05:18 to 06:00 UTC · 42 min
-- **The step "The front check finds one planted fault per rule" takes 5 min 3 s and not 9 min 29 s,** on one machine with 4 processors: 53 %. The same 537 tests with the same names, and each still makes its own run of the check on its own copy of a look.
-- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now a worker has three runs side by side (`ui/tests/front-check/side-by-side.ts`), 12 tabs in all, as many as the check itself opens.
-- **The long runs of a group begin first and are judged last,** so none comes near the 30 s of a test: the longest of them takes 14 s in its test, and 17 s before.
+TK-38 · 2026-12-29 · 05:18 to 07:45 UTC · 147 min
+- **The step "The front check finds one planted fault per rule" takes about two thirds of its time:** 402 and 426 s, and 680 and 604 s before, on one machine with 4 processors (65 %). On GitHub 8 min 12 s, and 10 min 17 s before, one run each. The 60 % that were asked for are not reached.
+- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now the runs of a group go on side by side (`ui/tests/front-check/side-by-side.ts`): 12 tabs in all for the short ones, 8 for the long ones.
 - **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
-- **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file.
+- **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
+- **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
 
 ## 2026-12-29 — AR-18.41: a text editor (no version)
 AR-18.41 · 2026-12-29 · 02:34 to 05:58 UTC · 108 min, and 1 h 36 min parked
