@@ -127,11 +127,11 @@ define(PART, {
     click(e, root) {
       const el = partOf(e, PART), again = el && e.target.closest('[data-el="again"]');
       if (!again || isOff(again)) return;
-      const focused = again === root.activeElement, id = el.id, go = send(el, { again: true }), now = el.isConnected ? el : id && root.getElementById(id);
+      const focused = again === root.activeElement, id = el.id, go = send(el, { again: true }), now = el.isConnected ? el : id ? root.getElementById(id) : null;
       if (go && now?.dataset.is === 'old') set(now, 'data-is', 'waits'); // an app that answered in its listener has taken "old" away
       if (!redrawn(el, again, id, root, focused, stop) && go) sync(el);
     },
-    // it takes the focus only in the place of something else, and not from a press on its words later
-    focusout(e) { if (e.target.dataset?.part === PART && e.target.getAttribute('tabindex') === '-1') e.target.removeAttribute('tabindex'); },
+    // it takes the focus only in the place of something else, and not from a press on its words later. When another window comes, the browser says focusout too, and the part has it still
+    focusout(e, root) { if (e.target.dataset?.part === PART && root.activeElement !== e.target && e.target.getAttribute('tabindex') === '-1') e.target.removeAttribute('tabindex'); },
   },
 });
