@@ -53,6 +53,16 @@ test('an app that draws the inside again when it hears of the press: the focus s
   await open(page, PART, { css: CSS, app: `root.addEventListener('partchange', () => { const e = one('[data-part="qr-code"]'); e.innerHTML = e.innerHTML; });` }); await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter');
   await expect(part(page)).toHaveAttribute('data-is', 'waits'); await expect(part(page)).toBeFocused(); expect(await lines(page)).toEqual(['The code is on its way']);
 });
+test('an app that draws the whole component again: with an id the focus stays in it, and with none nothing breaks', async ({ page }) => {
+  for (const id of ['code-7', '']) {
+    await open(page, PART.replace('data-el="qr-code"', `data-el="qr-code"${id && ` id="${id}"`}`), { css: CSS, app: `root.addEventListener('partchange', () => { const h = document.getElementById('host'); h.innerHTML = h.innerHTML; });` }); await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter');
+    if (id) { await expect(part(page)).toHaveAttribute('data-is', 'waits'); await expect(part(page)).toBeFocused(); } await expect(el(page, 'place')).toBeVisible(); await page.unrouteAll();
+  }
+});
+test('another window comes while it waits: the focus is there when the person comes back', async ({ page }) => {
+  await open(page, PART, { css: CSS }); await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter'); await expect(part(page)).toBeFocused();
+  await part(page).evaluate(e => e.dispatchEvent(new FocusEvent('focusout', { bubbles: true }))); await page.waitForTimeout(100); await expect(part(page)).toBeFocused(); await give(page, 'data-is', null); await expect(el(page, 'link')).toBeFocused();
+});
 test('the level alone makes another code, and a new code takes no focus that a person did not give it', async ({ page }) => {
   await open(page, PART, { css: CSS }); const box = () => el(page, 'code').getAttribute('viewBox'); expect(await box()).toBe('-4 -4 33 33'); await give(page, 'data-level', 'H'); await expect.poll(box).toBe('-4 -4 37 37');
   await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter'); await expect(part(page)).toBeFocused(); await give(page, 'data-is', null); await expect(el(page, 'link')).toBeFocused();

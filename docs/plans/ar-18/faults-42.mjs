@@ -46,6 +46,8 @@ export const FAULTS = [
   { name: "the level alone does nothing", in: CODE, file: "qr-code.js", from: "['href', 'data-level']", to: "['href']", test: "the level alone" },
   { name: "it can be pressed into the focus for ever", in: CODE, file: "qr-code.js", from: "e.target.removeAttribute('tabindex')", to: "0", test: "the level alone" },
   { name: "the edge counts", in: CODE, file: "qr-code.css", from: "{ box-sizing: content-box; }", to: "{ }", test: "whole number" },
+  { name: "a part with no id that is drawn again breaks", in: CODE, file: "qr-code.js", from: "id ? root.getElementById(id) : null", to: "id && root.getElementById(id)", test: "the whole component" },
+  { name: "another window takes the focus", in: CODE, file: "qr-code.js", from: "root.activeElement !== e.target &&", to: "", test: "another window" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

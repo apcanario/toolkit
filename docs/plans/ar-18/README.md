@@ -1750,7 +1750,7 @@ ZXing or jsQR read each picture, and nobody read a wrong text. The gaps of jsQR 
 node --test ui/qr-code.test.mjs                                 # 164 codes beside those of segno
 cd ui && npx playwright test lib-qr-code
 cd ui && npx playwright test front-check -g "QR code"
-node docs/plans/ar-18/faults-42.mjs                             # 36 planted faults of the library, each is found
+node docs/plans/ar-18/faults-42.mjs                             # 38 planted faults of the library, each is found
 python3 docs/plans/ar-18/read-42.py                             # its packages: the head of the file
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
