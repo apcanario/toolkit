@@ -16,9 +16,10 @@ AR-21.6 · 2026-12-29 · 02:29 to 04:31 UTC · 122 min (34 min of it a wait for 
   - what is pressed or open stands on the full tone, and its mark of the focus and its point have the ink of that, not the red: `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `product-menu`, `tree`, `list-to-select`. In the dark the red had 2.4 to 1 there;
   - with forced colours the signs, the points and the bars have the colours of the system, the row in the hand is `Highlight`, and why a marked command is off can be read;
   - left as it was: the red bar at the edge of a marked command and of a chosen street has 2.4 to 1 in the dark. The full ground says it too.
-- **The pages of `docs/plans/ar-18/`** have the markup of their day. What drew the frame there stands in `frame-by-hand.css` beside them. All of them look as before: compared at 1200 px, and at 390 px dense.
+- **The pages of `docs/plans/ar-18/`** have the markup of their day. What drew the frame there stands in `frame-by-hand.css` beside them, and what the frame and the tables had together in `desk-by-hand.css`. All of them look as before: compared at 1200 px, and at 390 px dense.
+- **The guides of the thirteen** say that four themes draw them.
 - **Tests:** `lib-base.spec.ts` has the rules of an app for links, lists, headings and its own margins, the contrast of each word at rest and under a hand in light and dark, and the signs with forced colours. The 59 planted faults of the thirteen in `front-check.spec.ts` stand in the theme now; none went away.
-- The markup by hand of the 13 in rcl is gone, and the CSS that only it used: `desk.css` has 299 lines that are not blank, and had 458.
+- The markup by hand of the 13 in rcl is gone, and the CSS that only it used: `desk.css` has 122 lines that are not blank now, with the ten of tables gone too, and had 458 before the two rows.
 
 ## 2026-12-29 — AR-21.5: the ten of tables (no version)
 AR-21.5 · 2026-12-29 · 00:02 to 05:22 UTC · 320 min (about 185 min of it a wait for checks, for AR-21.4 and for TK-37)
