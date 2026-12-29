@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { TOGETHER, choose, components, entries, guideRuns, leftOut, namesIn, pageRuns, runs, staysIn, users } from './touched.mjs';
 import { each, takes, undrawn } from './each.mjs';
-import { byFile, inTheirFile, tests, weights } from './times.mjs';
+import { byFile, counted, inTheirFile, slices, tests, weights } from './times.mjs';
 import { APART, contract, pieces } from './front-check.mjs';
 
 const LIB = fileURLToPath(new URL('lib/', import.meta.url)), M = (...paths) => choose(paths.map(p => ['M', p])), all = components();
@@ -213,6 +213,12 @@ test('a job that cannot fetch the base says that it stands alone, and a part of 
 test('the parts of the board are cut by their time, and a file that nobody measured is in one of them', () => {
   assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['b', 'a'], 2), [10, 100]);
   assert.deepEqual(weights({ a: [10, 300], b: [10, 100] }, ['a', 'b', 'c'], 4).map(Math.round), [3, 3, 3, 11]);
+  // a new file with 60 tests before the long ones moves the cut by 60: with no number of now it would fall behind them
+  assert.deepEqual(weights({ c: [10, 1000] }, ['b', 'c'], 2, { b: 60, c: 10 }).map(Math.round), [65, 5]);
+  // eight tests, the last one long: the cut stands before it, and by the mean of the file it would stand in the middle
+  assert.deepEqual(slices([1, 1, 1, 1, 1, 1, 1, 70]), [1, 1, 1, 1, 1, 1, 1, 70]); assert.deepEqual(slices(Array(16).fill(10)), Array(8).fill(20)); assert.equal(slices([70]), null);
+  assert.ok(weights({ a: [8, 77, [1, 1, 1, 1, 1, 1, 1, 70]] }, ['a'], 2)[0] > 7);
+  assert.deepEqual(counted('Listing tests:\n  [chromium] › lib-a.spec.ts:1:3 › words\n  [chromium] › front-check/side-by-side.ts:44:46 › planted: a fault\n  lib-a.spec.ts:9:1 › more\nTotal: 3 tests in 2 files\n'), { 'lib-a.spec.ts': 2, 'lib-planted.spec.ts': 1 });
   const log = '2026-12-29T06:32:19.2Z   ✓  808 [chromium] › tests/lib-a.spec.ts:1:3 › words (with these) (1.5s)\n  -  809 [chromium] › tests/lib-a.spec.ts:2:3 › left out\n  ✓   1 tests/b.spec.ts:1:1 › c (500ms)\n';
   const made = tests('  ✓  1 [chromium] › tests/front-check/side-by-side.ts:44:46 › planted: a fault (2.0s)\n');
   assert.deepEqual([byFile(inTheirFile('board (chromium 1/4)', made)), byFile(inTheirFile('ui', made))], [{ 'lib-planted.spec.ts': [1, 2] }, { 'side-by-side.ts': [1, 2] }]);
@@ -224,7 +230,10 @@ test('each look has its check in the job front or in the jobs board, and a pull 
   const looks = ['fronts', 'concepts'].flatMap(f => readdirSync(new URL(f, import.meta.url)).map(n => fileURLToPath(new URL(`${f}/${n}`, import.meta.url)))), apart = APART.looks();
   assert.ok(apart.length && apart.length < looks.length && apart.every(f => looks.includes(f)));
   // front takes what is not in this list, and the tests are made from the same list; the pieces of a look are all of its parts, each one time
-  assert.match(readFileSync(APART.test, 'utf8'), /const LOOKS = APART\.looks\(\)[^]*for \(const \[i, look\] of LOOKS\.entries\(\)\) for \(const \[n, piece\] of \(pieces\(look\)[^\n]*\) test\(/);
+  assert.match(readFileSync(APART.test, 'utf8'), /const LOOKS = APART\.looks\(\)[^]*for \(const \[i, look\] of LOOKS\.entries\(\)\) for \(const \[n, piece\] of \(pieces\(look\)[^\n]*\) if \(n !== APART\.front\[basename\(look\)[^\n]*\]\) test\(/);
+  // the piece that front takes is there, and front takes it from the same place
+  for (const [name, n] of Object.entries(APART.front)) assert.ok(pieces(apart.find(l => l.endsWith(`/${name}`)))[n]?.length, name);
+  assert.match(readFileSync(new URL('front-check.mjs', import.meta.url), 'utf8'), /piece: pieces\(look\)\[APART\.front\[basename\(look\)\]\]/);
   const every = [...contract().parts, 'text-field', 'typed-fields', 'fixed-fields', 'form-buttons'].sort();
   for (const look of apart) assert.deepEqual(pieces(look).flat().sort(), every, look);
   assert.ok(Math.max(...apart.map(look => pieces(look).length)) > 1);

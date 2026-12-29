@@ -1,8 +1,9 @@
 // The behaviour tests: the kit (kit.spec.ts), the front check (front-check.spec.ts), the library (lib*.spec.ts) and the switchboard (swap*.spec.ts and board.spec.ts, after gallery/board_build.py --one-file --files).
 // UI_WEBKIT=1 runs the library and the switchboard in WebKit too: `npx playwright install webkit` first. The rule pack on the gallery has its own config: gallery.config.ts.
 import { defineConfig } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
-import { weights } from './times.mjs';
+import { counted, weights } from './times.mjs';
 import { answer, leftOut, told } from './touched.mjs';
 
 // A pull request leaves out the tests of the components that nothing in it reaches; main runs all (ui/touched.mjs). The workers get the same answer from the first process, which says it in the log.
@@ -16,7 +17,9 @@ const parts = +(process.argv.join(' ').match(/--shard[ =]\d+\/(\d+)/)?.[1] ?? 0)
 if (parts > 1 && answer().apart) throw new Error(`${answer().why}. This job is one of ${parts} parts, and the others may have the base: run it again`);
 if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS && !process.env.UI_WEBKIT) {
   const times = JSON.parse(readFileSync(new URL('tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
-  process.env.PWTEST_SHARD_WEIGHTS = weights(times, files, parts).join(':');
+  // the tests as they are now, asked of Playwright itself (8 seconds): the same command, with no part, that lists them
+  const [node, cli, ...args] = process.argv, list = execFileSync(node, [cli, ...args.filter((a, i) => !/^--shard/.test(a) && args[i - 1] !== '--shard'), '--list'], { encoding: 'utf8', maxBuffer: 1 << 28 }), now = counted(list);
+  process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, now).join(':');
 }
 
 const exe = process.env.VERIFY_CHROMIUM;

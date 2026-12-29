@@ -15,8 +15,16 @@ const mins = ms => (ms / 6e4).toFixed(1), between = x => Date.parse(x.completed_
 /** The tests in the log of a job, as the reporter `list` writes them: { file, seconds }. One that left itself out has no time, and counts. */
 export function tests(log) {
   const out = [];
-  for (const [, file, n, unit] of log.matchAll(/(?:✓|ok|✘|-)\s+\d+ (?:\[\w+\] › )?(?:\S*\/)?([\w-]+\.[\w.]+):\d+:\d+ › .*?(?: \(([\d.]+)(ms|s|m)\))?\s*$/gm)) out.push({ file, seconds: unit ? n * { ms: .001, s: 1, m: 60 }[unit] : 0 });
+  for (const [, at, file, n, unit] of log.matchAll(/(?:✓|ok|✘|-)\s+(\d+) (?:\[\w+\] › )?(?:\S*\/)?([\w-]+\.[\w.]+):\d+:\d+ › .*?(?: \(([\d.]+)(ms|s|m)\))?\s*$/gm)) out.push({ file, at: +at, seconds: unit ? n * { ms: .001, s: 1, m: 60 }[unit] : 0 });
   return out;
+}
+/** The seconds of each eighth of the tests of a file, in their order: for a file of a minute or more, with that many tests. */
+export function slices(seconds) {
+  if (seconds.length < 8 || seconds.reduce((n, s) => n + s, 0) < 60) return null;
+  const out = Array(8).fill(0);
+  // a test that lies over the end of an eighth counts in both, by its share
+  for (const [i, s] of seconds.entries()) for (let k = 0; k < 8; k++) out[k] += s * Math.max(0, Math.min((i + 1) * 8 / seconds.length, k + 1) - Math.max(i * 8 / seconds.length, k)) / (8 / seconds.length);
+  return out.map(s => Math.round(s * 10) / 10);
 }
 /** For each file how many tests it has, and their seconds. */
 export function byFile(list) {
@@ -24,9 +32,16 @@ export function byFile(list) {
   for (const { file, seconds } of list) { const at = out[file] ??= [0, 0]; at[0]++; at[1] += seconds; }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1).map(([f, [n, s]]) => [f, [n, Math.round(s * 10) / 10]]));
 }
-/** How many tests each of `total` parts gets, so that each has the same seconds. The files run in the order of their names, and are cut by their number of tests. A file that is not in `times` is one short test for this. */
-export function weights(times, files, total) {
-  const all = [...files].sort().map(f => times[f] ?? [1, 1]), sum = all.reduce((n, [, s]) => n + s, 0), out = [];
+/** How many tests each file has now, in the order in which they run: from `playwright test --list`. A test of sideBySide() counts for lib-planted.spec.ts, as below. */
+export function counted(list) {
+  const out = {};
+  for (const [, file] of list.matchAll(/^\s+(?:\[\w+\] › )?(?:\S*\/)?([\w-]+\.[\w.]+):\d+:\d+ › /gm)) { const f = file === 'side-by-side.ts' ? 'lib-planted.spec.ts' : file; out[f] = (out[f] ?? 0) + 1; }
+  return out;
+}
+/** How many tests each of `total` parts gets, so that each has the same seconds. The files run in the order of their names, and are cut by their number of tests. `now`: that number, from counted(). By an old number each new test moved all cuts, and the 15 long ones of lib-looks fell into one part: 24 minutes, and another part had 7. A file that is not in `times` has short tests for this. */
+export function weights(times, files, total, now = {}) {
+  // a long file is not even: its last tests can take ten times as long as its first, so each of its slices counts for itself
+  const all = [...files].sort().flatMap(f => { const [n, s, slices = [s]] = times[f] ?? [1, 1], here = now[f] ?? n; return slices.map(one => [here / slices.length, one * here / n]); }), sum = all.reduce((n, [, s]) => n + s, 0), out = [];
   let count = 0, seconds = 0, from = 0;
   for (const [n, s] of all) {
     // one file can end more than one part
@@ -53,8 +68,10 @@ async function main(args) {
     if (!write) ids.unshift(all.at(-1));
   }
   if (write) {
-    const found = byFile(run(ids.at(-1)).filter(j => j.name.startsWith('board')).flatMap(j => j.tests));
+    // the jobs count from 1 each, and take the tests in the order of the parts
+    const ran = run(ids.at(-1)).filter(j => j.name.startsWith('board')).flatMap((j, i) => j.tests.map(t => ({ ...t, at: i * 1e5 + t.at }))), found = byFile(ran);
     if (!Object.keys(found).length) { console.error(`no tests in the logs of ${ids.at(-1)}`); return 1; }
+    for (const [f, v] of Object.entries(found)) { const own = slices(ran.filter(t => t.file === f).sort((a, b) => a.at - b.at).map(t => t.seconds)); if (own) v.push(own); }
     writeFileSync(FILE, `{\n${Object.entries(found).map(([f, v]) => `  ${JSON.stringify(f)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
     console.log(`${FILE}: ${Object.keys(found).length} files`);
     return 0;
