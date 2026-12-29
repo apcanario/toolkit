@@ -73,7 +73,7 @@
     "with less motion the picture is at its new size at once"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "a screen reader hears the words of both pictures, and not what changed between them: write that beside it",
     "what is on the picture cannot be pressed",
     "the line goes from side to side, and not up and down",

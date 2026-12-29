@@ -8,6 +8,12 @@
 - **How fast the machine of this job was:** the 45 tests of `drift` say it, 2.3 s on a fast one and 3.9 on a slow one.
 - **`ui/docs/check.py` keeps what it has read,** by the whole text of a page. Nobody may change a `Page` after it is made.
 
+**armory 0.6.0 (2026-12-29, step AM-9):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.6.0.md`. It is built from the merge commit of this pull request on `main`.
+- **Waits for Pedro:** Publish, with the tag `ui-v0.6.0`, when `main` of armory has the build.
+- **A new file that the check of a look reads** goes into `WANTED` of `ui/product/build.py`, or the check does not start in the public folder. `test_each_script_has_what_it_imports` in `ui/test_product.py` finds a missing import; a file that is only read at run time it does not find.
+- **The list of armory (`ui/files.json`) has form 2.** Raise it again (`FORMS` in `ui/take.py`, and `ui/product/build.py`) when an old `take.py` would do harm with a new version.
+- Backlog: the site says "not each theme draws it yet" for the 27 new components, and shows them in four themes. `take.py` brings them in 14. No test looks at these 27 in the ten themes that have values alone: they were looked at by eye, light and dark, at one width.
+
 **The chart in view (2026-12-29, step TK-49):** a change of look from one to another of the four that draw a `chart` was over 200 ms at CPU 6x in each run, and is about 70 ms less. Five runs in a row of the last code are green, three of them in the second measure of the judge. On a normal runner of GitHub the four looks have 118 to 132 ms. There is little room on the noisy machine of the session: a series before had one red of five, with grv at 204. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.

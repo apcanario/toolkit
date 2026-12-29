@@ -10,6 +10,16 @@ TK-54 · 2026-12-29 · 20:58 to READY_AT
 - **No test, fault or limit is left out or wider,** and nothing in `.github` changed. A component more costs about 1 s of one processor.
 - **The 25 and 37 minutes of the job were not its tests:** the step that installs ffmpeg took 14.6 minutes, and the fetch of the code 27. The second has a limit since TK-52, the first has none.
 
+## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
+AM-9 · 2026-12-29 · 20:26 to 21:21 UTC · 55 min
+- **The version:** `ui/product/VERSION` is 0.6.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.6.0]`. 27 new components, and one markup for 115 components in 14 themes. The text for the release: `docs/plans/ds-5/release-0.6.0.md`. The source is `main`.
+- **What breaks for a user of 0.5.0:** markup to copy again, 88 components in `rcl`, 25 in each other theme, none in `rstr`. Tried with all 141 names of 0.5.0 in 15 themes, updated to a build of this branch: no file gone, no export gone, no colour name gone at the top of a `look.css`. In the ten themes of values, and in `rstr`, the old markup looks as before.
+- **The `take.py` of 0.5.0 stops at this version.** It knows no base: an update with it took 88 markups of `rcl` away and brought none. The list of armory has form 2 now, which it refuses, with the address of the new one. The new one reads both forms. The review found it.
+- **A second break that the review found:** all themes but `rcl` and `rstr` draw the 63 components now, over the CSS of a user who drew one of them.
+- **The changelog of the library was wrong in 27 places:** "the other looks do not yet". `take.py` brings each new component in 14 themes. The guides of 28 components say so too. And "Fixed" named faults of components that nobody had yet.
+- **Repaired in the public folder:** the check of a look did not start, for `ui/touched.mjs`, `ui/each.mjs` and `ui/each/` were not in the build. And the page of `ui/example/` named the folder `toolkit`, which a stranger does not have. A test for each, red before (`ui/test_product.py`).
+- **The check of a look** finds 0 faults in `minimal`, `academy` and `starter` of 0.5.0, as looks from outside, without `--all`.
+
 ## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
 TK-49 · 2026-12-29 · 18:12 to 20:57 UTC · 2 h 45 min
 - **`chart` takes about 70 ms less of a change of look at CPU 6x:** between the four looks that draw it, in turns on one machine, 258 ms before and 182 now in the middle. The limit is 200, as before. The picture is the same: 210 pictures as markup, 70 of them and 16 pairs of the tile dot by dot.

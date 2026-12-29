@@ -71,7 +71,7 @@
     "a button with nothing to do keeps the focus, and says that it is off"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "no drag from one list to the other",
     "no button that takes all: Ctrl+A does it, and with a finger one ticks each",
     "on a phone the two lists stand under each other, and one scrolls to see the second one",
