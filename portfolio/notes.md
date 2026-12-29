@@ -1014,13 +1014,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** in the first pictures each row of portfolio was orange. A rule for a press had four brackets in each other, and the program that weighs the rules cut its beginning off and said nothing. It counts them now.
 - **Picture:** `docs/plans/ar-22/portfolio-light.jpg`, `docs/plans/ar-22/grv-light.jpg`, `docs/plans/ar-22/esc-dark-dense.jpg`, `docs/plans/ar-22/rcl-light.jpg`
 
-### AR-21.8: one app, 14 themes
-- **Changed:** an example app of 20 components, and ten themes that are values alone. One command gives the app another theme, and no line of the app changes.
-- **Decision:** the ten have a file of their own, `values.css`, which an app gets and the board does not read. Lost: all 14 on the board, for the front check would not end in its 30 minutes. Lost too: a rule here and there to make each of the ten more its own; they are values and nothing else, so one sees what values can do.
-- **Numbers:** 25 to 44 names for a theme, 0.8 to 1.8 kB. The four themes with a character have 37 to 105 rules more (`docs/plans/ar-21/report.md`). Nine of 180 comparisons of two of the ten are at or over the 80 % that the front check calls one look, the highest 88 %.
-- **Went wrong:** the first test of the app was green in all 14 themes, and the loud button did not answer a hand in minimal and fantasy, nor a press in five of the ten. The test had asked for words, sizes and work, and not for that. A run of the front check in a copy found it. The base has it now, and the test asks for it.
-- **Picture:** `docs/plans/ar-21/themes-8.jpg`, `docs/plans/ar-21/desktop-8.jpg`, `docs/plans/ar-21/phone-8.jpg`, `docs/plans/ar-21/middle-8.jpg`
-
 ### TK-47: two touch tests that came and went
 - **Changed:** two tests, and no component. The pinch and the finger that stops a page no longer hang on when a frame comes, or on a delay under 1.7 s.
 - **Decision:** to take the clock and the frames out of the stroke. Lost: a wait after each move of the pinch, which still hangs on when a frame comes; a wider limit for the size of the page; and to try again when it is red.
