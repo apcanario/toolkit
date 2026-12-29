@@ -5,6 +5,7 @@
 [data-part="handles"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* before the library has measured the work nobody sees where the box belongs */
 [data-part="handles"] [data-el="view"] > [data-el="box"] { position: absolute; left: 0; top: 0; place-self: start; box-sizing: border-box; visibility: hidden; cursor: move; } [data-part="handles"] [data-el="view"] > [data-el="box"][data-laid] { visibility: inherit; }
+/* the one that is on lies over the others, or they would cover its handles */ [data-part="handles"] [data-el="view"] > [data-el="box"][data-on] { z-index: 1; }
 /* what lies in the box has the px of the work, and is made as large as the work is */
 [data-part="handles"] [data-el="box"] > [data-el="thing"] { display: block; box-sizing: border-box; max-width: none; margin: 0; overflow: hidden; transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none; }
 /* round a box of less than two handles they stand further out, so that no two lie on each other and one can still take the box between them */

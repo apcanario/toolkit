@@ -1,15 +1,15 @@
 // Handles: a box on a stage, that a person moves, sizes and turns: a picture on a page, a piece of text, or the frame that says what stays of a picture. By hand on the box and its handles, by key, and by number, with a plus and a minus at each.
 // The box lies over the work (over() of stage.js) and not in it: it goes along when the work moves or comes nearer, and its handles keep their size. Its place, size and turn stand on it as numbers, in px of the work itself: data-x, data-y, data-wide, data-high, data-turn. The rule: parts/handles.json.
 import { all, define, give, named, partOf, send, set, sync } from './core.js';
-import { over } from './stage.js';
+import { over, show } from './stage.js';
 import { between, STILL } from './zoom.js';
 
 const PART = 'handles', NAMES = ['x', 'y', 'wide', 'high', 'turn'], LEAST = 8, STEP = 10, TURN = 5, SHIFT = 15, REST = 300; // px and degrees of one key; SHIFT: the steps of a turn with Shift; REST: ms until the numbers are said
 const CURSORS = ['ns-resize', 'nesw-resize', 'ew-resize', 'nwse-resize'], WAYS = ['top', 'top right', 'right', 'bottom right', 'bottom', 'bottom left', 'left', 'top left'];
-const lies = new WeakMap(); // box -> { work, view, scale, x, y: the corner of the work in the window, size: of the work, as it was last }
+const lies = new WeakMap(); // box -> { work, view, scale, x, y: the corner of the work in the window, size: of the work, as it was last, wants: the numbers of the app or of a person, gave: what was made of them }
 const says = new WeakMap(); // part -> the timer of its words
 let held = null; // what a hand has: { box, back }
-const boxes = el => all(el, '[data-part="stage"] > [data-el="view"] > [data-el="box"]'), rootOf = box => partOf({ target: box.parentElement }, PART);
+const boxes = el => all(el, '[data-part="stage"] > [data-el="view"] > [data-el="box"]'), rootOf = box => partOf({ target: box }, PART), stageOf = box => partOf({ target: box }, 'stage');
 /** The box whose handles are shown, and whose numbers. */
 const onOf = el => { const list = boxes(el); return list.find(b => b.hasAttribute('data-on')) ?? list[0]; };
 const tidy = n => Math.round(n * 100) / 100 || 0, rad = turn => turn * Math.PI / 180;
@@ -58,26 +58,30 @@ export const boxOf = box => /** @type {any} */ (Object.fromEntries(NAMES.map(n =
 const roomOf = box => { const { work } = lies.get(box); return { wide: work.offsetWidth, high: work.offsetHeight, free: box.hasAttribute('data-free') }; };
 const leastOf = box => Number(box.dataset.least) || LEAST, keeps = box => box.hasAttribute('data-keep');
 function write(box, to) { for (const n of NAMES) set(box, `data-${n}`, tidy(to[n]) % 360 || n !== 'turn' ? tidy(to[n]) : 0); }
-const same = (a, b) => NAMES.every(n => tidy(a[n]) === tidy(b[n]));
-/** The app puts a box there, with one number or with all five. It stays in the work, and no event comes. */
-export function put(box, to = {}) { const now = { ...boxOf(box), ...to }; write(box, lies.has(box) ? fitted(now, roomOf(box)) : now); if (lies.has(box)) { lay(box); fill(rootOf(box)); } }
+const same = (a, b) => !!b && NAMES.every(n => tidy(a[n]) === tidy(b[n]));
+/** The app puts a box there, with one number or with all five. It stays in the work, and no event comes. While nobody sees it the numbers wait, and are made to fit when it is seen. */
+export function put(box, to = {}) { write(box, { ...boxOf(box), ...to }); const at = lies.get(box); if (at) { at.size = ''; at.gave = null; lay(box); fill(rootOf(box)); } }
 
 /** On the work as it lies now. While it glides the box goes along, in each frame, whatever the way of the theme is. */
 function lay(box) {
   const at = lies.get(box), { work, view } = at, thing = work.firstElementChild;
-  if (!thing || !box.isConnected) return;
+  if (!thing || !box.isConnected || !work.offsetWidth || !work.offsetHeight) return; // on its way, or not seen: nothing can be said of the numbers
   const v = view.getBoundingClientRect(), r = thing.getBoundingClientRect(), size = `${work.offsetWidth} ${work.offsetHeight}`;
   Object.assign(at, { x: r.x, y: r.y, scale: r.width / work.offsetWidth });
   if (at.size !== size) { // the first time, or another work: with no size it is all of it
     at.size = size;
-    const { offsetWidth: wide, offsetHeight: high } = work, d = box.dataset, now = boxOf(box);
-    write(box, fitted({ ...now, wide: +d.wide || wide - now.x, high: +d.high || high - now.y }, roomOf(box)));
+    const { offsetWidth: wide, offsetHeight: high } = work, now = boxOf(box);
+    // what was made smaller for a work that was small for a moment, as a picture that failed, is made from the first numbers again
+    if (!same(now, at.gave)) at.wants = { ...now, wide: now.wide || wide - now.x, high: now.high || high - now.y };
+    write(box, fitted(at.wants, roomOf(box)));
+    at.gave = boxOf(box);
     fill(rootOf(box));
   }
   const b = boxOf(box), wide = b.wide * at.scale, high = b.high * at.scale, x = r.x - v.x + b.x * at.scale, y = r.y - v.y + b.y * at.scale;
   Object.assign(box.style, { width: `${wide}px`, height: `${high}px`, translate: `${x}px ${y}px`, rotate: `${b.turn}deg` });
   const own = box.querySelector(':scope > [data-el="thing"]');
   if (own) Object.assign(own.style, { width: `${b.wide}px`, height: `${b.high}px`, scale: String(at.scale) });
+  box.style.setProperty('--handles-far', `${Math.ceil(r.width + r.height + v.width + v.height)}px`); // the veil of a crop frame reaches over all of the work
   set(box, 'data-laid', '');
   if (box.hasAttribute('data-on')) round(box, b, view, x + wide / 2, y + high / 2, wide, high);
   if (!at.waits && [work, thing].some(e => e.hasAttribute('data-glides') && e.getAnimations().length)) { at.waits = true; requestAnimationFrame(() => { at.waits = false; lay(box); }); }
@@ -102,7 +106,7 @@ const edgeOf = box => { const one = box.querySelector(':scope > [data-el="grips"
 const filled = new WeakMap(); // input -> the number that the library wrote last. What a person types stays until it is another one
 function fill(el, anew = false) {
   const box = el && onOf(el);
-  if (!box || !lies.has(box)) return;
+  if (!box || !lies.get(box)?.size || !lies.get(box).work.offsetWidth) return;
   const b = boxOf(box), room = roomOf(box), least = Math.min(leastOf(box), b.wide, b.high), straight = !b.turn && !room.free, by = keeps(box) ? b.wide / b.high : 0;
   const most = { x: room.wide - b.wide, y: room.high - b.high, wide: by ? Math.min(room.wide - b.x, (room.high - b.y) * by) : room.wide - b.x, high: by ? Math.min(room.high - b.y, (room.wide - b.x) / by) : room.high - b.y };
   for (const input of all(el, '[data-number]')) {
@@ -120,7 +124,7 @@ function changed(box, from) {
   clearTimeout(says.get(el));
   says.set(el, setTimeout(() => { const now = boxOf(box); told.textContent = (told.dataset.text ?? '').replace(/\{(\w+)\}/g, (_, n) => n === 'name' ? box.getAttribute('aria-label') ?? '' : now[n] ?? ''); }, REST));
 }
-function go(box, to) { write(box, to); lay(box); fill(rootOf(box)); }
+function go(box, to) { if (!box.isConnected) return; write(box, to); lay(box); fill(rootOf(box)); }
 function choose(box) {
   const el = rootOf(box);
   if (box.hasAttribute('data-on')) return;
@@ -131,14 +135,16 @@ function choose(box) {
 
 /** A hand comes down on the box or on a handle. It gets it when there is a way to go; else the hand is the stage's, and one finger scrolls the page. */
 function takes(box, e) {
-  if (!box.contains(e.target)) return null;
-  const at = lies.get(box), from = boxOf(box), room = roomOf(box), grip = e.target.closest('[data-way], [data-el="turn"]'), way = grip?.dataset.way;
+  const grip = box.contains(e.target) && e.target.closest('[data-way], [data-el="turn"]');
+  // the one that is on lies over the others, so that its handles are free. A press beside them is for the box that is the upper one in the markup
+  if (!grip) { const under = e.target.closest('[data-el="box"]') && box.getRootNode().elementsFromPoint(e.clientX, e.clientY); if (!under || e.target.closest('[data-way], [data-el="turn"]') || boxes(rootOf(box)).findLast(b => under.some(u => b.contains(u))) !== box) return null; }
+  const at = lies.get(box), from = boxOf(box), room = roomOf(box), way = grip ? grip.dataset.way : undefined;
   choose(box); box.focus(/** @type {any} */ ({ preventScroll: true, focusVisible: false })); // the mark of the focus is for who goes by key
   if (!grip) { const [a, b, c, d] = left(from, room); if (a + b < 1 && c + d < 1) return null; }
   const start = [e.clientX, e.clientY], { scale, view } = at, middle = [at.x + (from.x + from.wide / 2) * scale, at.y + (from.y + from.high / 2) * scale], angle = e => Math.atan2(e.clientY - middle[1], e.clientX - middle[0]) * 180 / Math.PI, first = angle(e);
   let moved = false, off = false;
   view.style.cursor = getComputedStyle(e.target).cursor; // the place has the mouse until it goes up
-  const done = () => { off = true; view.style.cursor = ''; box.removeAttribute('data-held'); held = null; lay(box); }, back = () => { if (off) return; go(box, from); done(); };
+  const done = () => { if (off) return; off = true; view.style.cursor = ''; box.removeAttribute('data-held'); held = null; lay(box); }, back = () => { if (off) return; go(box, from); done(); };
   held = { box, back };
   return {
     to(e) {
@@ -149,28 +155,29 @@ function takes(box, e) {
       else if (grip) { const to = from.turn + angle(e) - first, step = e.shiftKey ? SHIFT : 1; go(box, turned(from, Math.round(to / step) * step, room)); }
       else go(box, inside({ ...from, x: Math.round(from.x + x / scale), y: Math.round(from.y + y / scale) }, room));
     },
-    end() { if (!off) { done(); if (moved) changed(box, from); } return moved; },
+    end() { if (!off) { done(); if (moved && box.isConnected) changed(box, from); } return true; }, // two taps on a box are for the box, and do not come nearer
     back,
   };
 }
 
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+/** Each box that is there now, also one that came later or came back, and one of them is on. */
+function bring(el) {
+  const list = boxes(el), told = named(el, 'told'), on = onOf(el);
+  if (told) give(told, 'role', 'status');
+  for (const box of list) if (box.hasAttribute('data-on') !== (box === on)) box.toggleAttribute('data-on', box === on);
+  for (const box of list) {
+    give(box, 'role', 'group'); give(box, 'tabindex', '0');
+    if (lies.has(box)) { lies.get(box).size = ''; lay(box); } // the app may have written its numbers
+    over(stageOf(box), box, { edge: () => edgeOf(box), lays(work, view) { if (!lies.has(box)) lies.set(box, { size: '', waits: false }); Object.assign(lies.get(box), { work, view }); lay(box); }, takes: e => takes(box, e) }); // a box that it knows stays as it is
+  }
+  fill(el);
+}
 define(PART, {
-  opens(root) {
-    for (const el of [...root.matches?.(`[data-part="${PART}"]`) ? [root] : [], ...all(root, `[data-part="${PART}"]`)]) {
-      const list = boxes(el), told = named(el, 'told');
-      if (told) give(told, 'role', 'status');
-      if (list.length && !list.some(b => b.hasAttribute('data-on'))) list[0].setAttribute('data-on', '');
-      for (const box of list) {
-        give(box, 'role', 'group'); give(box, 'tabindex', '0');
-        if (lies.has(box)) lay(box);
-        else over(partOf({ target: box }, 'stage'), box, { edge: () => edgeOf(box), lays(work, view) { if (!lies.has(box)) lies.set(box, { size: '', waits: false }); Object.assign(lies.get(box), { work, view }); lay(box); }, takes: e => takes(box, e) });
-      }
-      fill(el);
-    }
-  },
+  sync: bring,
+  opens(root) { for (const el of [...root.matches?.(`[data-part="${PART}"]`) ? [root] : [], ...all(root, `[data-part="${PART}"]`)]) if (el.hasAttribute('data-controlled')) bring(el); }, // the app writes the numbers there, and the box must lie at them all the same
   on: {
-    focusin(e) { const box = e.target.closest?.('[data-el="box"]'); if (box && lies.has(box) && !held) choose(box); },
+    focusin(e) { const box = e.target.closest?.('[data-el="box"]'); if (!box || !lies.has(box) || held) return; choose(box); if (e.target === box && box.matches(':focus-visible')) show(stageOf(box), box); },
     // the focus is on the box already, and stays there
     mousedown(e) { const box = e.target.closest?.('[data-el="view"]')?.querySelector(':scope > [data-el="box"]'); if (box && held) e.preventDefault(); },
     keydown(e) {
@@ -182,6 +189,7 @@ define(PART, {
       e.preventDefault();
       const [x, y] = arrow ?? [0, 0];
       go(box, turn ? turned(from, from.turn + turn, room) : e.shiftKey ? pulled(from, x ? 'right' : 'bottom', x * STEP, y * STEP, keeps(box), leastOf(box), room) : inside({ ...from, x: from.x + x * STEP, y: from.y + y * STEP }, room));
+      show(stageOf(box), box);
       changed(box, from);
     },
     change(e) {

@@ -38,6 +38,7 @@
     "a name for each box, that says what it is: \"The logo\", and not \"Box 1\"",
     "the names of the numbers in words, with the px or the degrees said one time",
     "the sum from px of the work to what it saves: points of a page, or px of the file",
+    "with more than one box: a name for the group of numbers, or a line over it, that says whose they are when another one is on",
     "an undo, if one is needed: each change says where the box was before",
     "for a crop: the cut itself, on a canvas or on the server"
   ],
@@ -76,6 +77,7 @@
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
     "where two boxes lie on each other a hand gets the upper one; the lower one is reached by key",
+    "a box that may go over the edge of the work can have handles that no hand reaches: there one takes the numbers",
     "one box at a time: no group, no lines to which a box jumps",
     "a text in a box is shown and not written there",
     "a turned box shows its handles turned too, and near an edge of the place one side can be out of view until the work is moved",

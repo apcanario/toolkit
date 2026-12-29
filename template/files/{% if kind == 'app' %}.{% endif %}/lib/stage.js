@@ -18,7 +18,7 @@ export function place(el, { zoom = 1, x = .5, y = .5 } = {}) { const v = viewOf(
 
 const overs = new WeakMap(); // part -> what lies over the work, and does not grow with it: its element -> { edge, lays, takes }
 /** Something that lies over the work, in the place itself: a box with handles. one: its element, in the part.
- *  edge(): px that must stay free round the work, so that a handle at its edge is whole; lays(work, view): the work has another size or place, or it glides; takes(e): is this press for it? Then { to(e), end(e), back() }: the hand moves, goes up, and was taken away, as by a second finger. end() says if the hand moved it; else it was a tap. */
+ *  edge(): px that must stay free round the work, so that a handle at its edge is whole; lays(work, view): the work has another size or place, or it glides; takes(e): is this press for it? Then { to(e), end(e), back() }: the hand moves, goes up, and was taken away, as by a second finger. end() says if the press was for it alone; else it can be the first of two taps. */
 export function over(el, one, does) {
   const all = overs.get(el) ?? overs.set(el, new Map()).get(el);
   if (all.has(one)) return;
@@ -26,6 +26,15 @@ export function over(el, one, does) {
   glide(el, false); draw(el); quiet(el);
 }
 const lying = el => { const all = overs.get(el); for (const one of all?.keys() ?? []) if (!el.contains(one)) all.delete(one); return [...all?.values() ?? []]; };
+
+/** Moves the work so far that this thing over it is in view: by key it can go where nobody sees it. */
+export function show(el, one) {
+  draw(el); // the browser may have scrolled the place to it
+  const v = viewOf(el), p = room(el).getBoundingClientRect(), r = one.getBoundingClientRect();
+  const by = (from, to, low, high) => from < low ? Math.max(0, Math.min(low - from, high - to)) : to > high ? Math.min(0, Math.max(high - to, low - from)) : 0;
+  const x = by(r.left, r.right, p.left + v.edge, p.right - v.edge), y = by(r.top, r.bottom, p.top + v.edge, p.bottom - v.edge);
+  if (x || y) move(el, x, y);
+}
 
 const now = el => { const { x, y, scale } = placeOf(el); return [x, y, scale].map(n => n.toFixed(4)).join(); };
 const quiet = el => { const v = viewOf(el); clearTimeout(v.wait); v.told = now(el); };

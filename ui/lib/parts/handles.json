@@ -32,7 +32,7 @@
     "focus": "box:focus-visible, an input: :focus-visible",
     "pressed": "a handle or a button: :active",
     "held": "data-held on the box: a hand moves, sizes or turns it",
-    "on": "data-on on the box: its handles are shown, and the numbers are its own. The last one that had a hand or the focus, and one is always on",
+    "on": "data-on on the box: its handles are shown, and the numbers are its own. The last one that had a hand or the focus, and one is always on. It lies over the others while it is on, so that its handles are free",
     "crop": "data-kind=\"crop\" on the box",
     "at an end": "aria-disabled=\"true\" on a minus or a plus, of number-field",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
@@ -42,12 +42,12 @@
   },
   "calls": {
     "boxOf(box)": "the five numbers of a box: {x, y, wide, high, turn}",
-    "put(box, {x, y, wide, high, turn})": "the app puts it there, with one number or with more. It is made to fit the work, and nothing is sent",
+    "put(box, {x, y, wide, high, turn})": "the app puts it there, with one number or with more. It is made to fit the work, and nothing is sent. While nobody sees the box the numbers wait, and fit when it is seen",
     "sync(el)": "of core.js, after the app has written an attribute of a box itself"
   },
   "keys": {
     "Tab": "native: one stop at the place, one at each box, one at each number",
-    "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "on a box: 10 px of the work this way",
+    "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "on a box: 10 px of the work this way. The work goes along, so that the box stays in view, and also when the focus comes to it",
     "Shift+ArrowRight, Shift+ArrowLeft": "on a box: 10 px wider, narrower, at its right side",
     "Shift+ArrowDown, Shift+ArrowUp": "on a box: 10 px higher, lower, at its foot",
     "R, Shift+R": "on a box: turned by 5 degrees, and back",
@@ -59,12 +59,13 @@
     "drag of the box": "moves it. When there is no way to go, as for a frame round all of the work, the hand is the stage's",
     "drag of a side or a corner": "sizes it. What is on the other side stays where it is, also when the box is turned. With Shift the form stays, and with data-keep it is let go",
     "drag of the turn": "turns it round its middle, by one degree, and with Shift by 15",
+    "two taps, or two clicks": "nothing on a box; beside it, nearer, as in `stage`",
     "two fingers": "the stage's, also when the first one is on the box: what that one did is taken back"
   },
   "rule": "the numbers are the truth, and they are of the work: at each zoom the same place has the same numbers. A drag gives whole px and whole degrees. All that a hand does has a key, and a single press on a minus or a plus. Nothing goes out of the work without a word of the app",
   "sets": [
     "data-x, data-y, data-wide, data-high, data-turn, data-on, data-held and data-laid on a box; role=\"group\" and tabindex=\"0\" there, when they are not in the markup",
-    "width, height, translate and rotate on the box, in its style; width, height and scale on the thing",
+    "width, height, translate and rotate on the box, in its style, and --handles-far, how far a veil must reach; width, height and scale on the thing",
     "translate on grips, data-side on the turn, and the cursor of a handle",
     "value, min and max of the numbers",
     "the text of told, and its role=\"status\""
@@ -81,8 +82,8 @@
   ],
   "library_never": [
     "cuts a picture, or writes into the work: the app takes the numbers",
-    "moves the box by itself, but to keep it in a work that has changed its size",
+    "moves the box by itself, but to keep it in a work that has changed its size: it sends nothing then, and in a work that is large enough again the box has its first numbers again",
     "makes a handle smaller or larger with the zoom",
-    "puts one box before another: the order is that of the markup"
+    "changes the order of the boxes: it is that of the markup, and a press gets the upper one, whichever is on"
   ]
 }
