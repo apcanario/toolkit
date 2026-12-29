@@ -51,10 +51,14 @@ function codeIn(el, text) {
   const n = cellsOf(el).length, words = text.normalize('NFKC').split(letters(el) ? /[^0-9A-Za-z]+/ : /[^0-9]+/).filter(word => word.length === n);
   return clean(el, words.length === 1 ? words[0] : text).slice(0, n);
 }
-/** As if it was typed: the browser says input and change itself, and can take it back. A whole code goes over all that is there, a part of it over as many characters. */
+/** Mark what a text goes over, so that nobody has to take it away first: a whole code over all that is there, a part of it over as many characters. */
+function over(el, input, text) {
+  const { selectionStart: from, selectionEnd: to, value } = input, end = Math.max(to, Math.min(value.length, from + text.length));
+  if (text.length === cellsOf(el).length) input.select(); else if (end !== to) input.setSelectionRange(from, end);
+}
+/** As if it was typed: the browser says input and change itself, and can take it back. */
 function put(el, input, text) {
-  const { selectionStart: from, selectionEnd: to, value } = input;
-  if (text.length === cellsOf(el).length) input.select(); else if (from === to) input.setSelectionRange(from, Math.min(value.length, from + text.length));
+  over(el, input, text);
   if (document.execCommand('insertText', false, text)) return;
   input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
   for (const type of ['input', 'change']) input.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
@@ -97,11 +101,10 @@ define(PART, {
     beforeinput(e) {
       const el = partWith(e.target), { data } = e;
       if (!el || !data || e.isComposing || !e.cancelable || isControlled(el)) return;
-      const text = data.length > 1 ? codeIn(el, data) : clean(el, data), { selectionStart: from, selectionEnd: to, value } = e.target;
+      const text = data.length > 1 ? codeIn(el, data) : clean(el, data);
       // a text that was dragged here, or a small letter: what belongs goes in, before the browser cuts it at the last cell, and no listener of the app sees the rest
       if (text !== data) { e.preventDefault(); if (text) put(el, e.target, text); }
-      // one wrong digit is typed over, and nobody has to take it away first
-      else if (from === to && from < value.length) e.target.setSelectionRange(from, Math.min(value.length, from + text.length));
+      else over(el, e.target, text);
     },
     input(e) { const el = partWith(e.target); if (!el) return; if (isControlled(el)) forget(el); else changed(el, e.isComposing); },
     compositionend(e) { const el = partWith(e.target); if (el && !isControlled(el)) changed(el); },

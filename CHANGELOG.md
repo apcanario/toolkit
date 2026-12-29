@@ -1,12 +1,12 @@
 # Changelog
 
 ## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
-AR-28 · 2026-12-29 · 22:45 to TIME
+AR-28 · 2026-12-29 · 22:45 to 23:28 UTC · 43 min
 - **`one-time-code`:** the field for a code from a message or an app. One native input lies unseen over a row of cells, so a screen reader hears one field, the phone can put the code in, and it goes with the form. A paste takes all of it, also out of a sentence; a wrong digit is typed over; `data-takes="letters"` for letters and digits. The error is that of `field`, and `refuse(part, words)` shows what the server said.
 - **`skip-link`:** the first link of a page, past the navigation to the content. `top-bar` had this for itself: the code of it is now `ui/lib/skip.js`, and both use it. The markup and the look of `top-bar` are as before. New for both: a link to another page is left to the browser, also when this page has that id too, and an id with a `%` in it is found.
 - **`menu-bar`:** a row of names with a menu behind each, by the keys of the ARIA pattern, by mouse and by finger. It is made of `menu`, which opens a third level and hands on the arrows in a `menu-bar` alone. The guide says what to take for pages and on a phone.
 - **Drawn in rcl, esc, portfolio and grv** by the base alone: no line in the file of a theme. Looked at in 390, 1024 and 1440 px, light and dark, dense, with words 40 percent longer, letters of twice the size and forced colours (`docs/plans/ar-28/pictures.mjs`, which stops when a word is cut).
-- **Tests:** 62 in the browser by key, mouse and finger, 44 planted faults in what they do and 6 in how they look, each found.
+- **Tests:** 63 in the browser by key, mouse and finger, 44 planted faults in what they do and 6 in how they look, each found.
 - **A test corrected:** `test_the_pieces_together_are_the_base` in `ui/test_board.py` read the places of the tiles without those that a component names in its own file (`place`), as the board does. `skip-link` is the first to name one.
 
 ## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)

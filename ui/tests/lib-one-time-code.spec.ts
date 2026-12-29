@@ -63,6 +63,10 @@ test('a part of a code is pasted: it goes over what stands there, in a full code
   await open(page, FORM, { css: CSS }); await input(page).focus();
   for (const [has, want] of [['482913', '477913'], ['4829', '4779'], ['48291', '47791']]) { await input(page).fill(has!); await page.keyboard.press('Home'); await page.keyboard.press('ArrowRight'); await paste(page, '7 7'); expect(await input(page).inputValue(), has).toBe(want); }
 });
+test('a whole code that a keyboard or a hand puts in as text, over a part of a code and over a full one; and a paste over fewer marked cells than it has digits', async ({ page }) => {
+  await open(page, FORM, { css: CSS }); await input(page).focus(); await page.keyboard.type('48'); await page.keyboard.insertText('482913'); expect(await input(page).inputValue()).toBe('482913'); await page.keyboard.insertText('507731'); expect(await input(page).inputValue()).toBe('507731'); expect(await codes(page)).toEqual(['482913', '507731']);
+  await page.keyboard.press('Home'); await page.keyboard.press('Shift+ArrowRight'); await paste(page, '88'); expect(await input(page).inputValue()).toBe('887731');
+});
 test('the app empties it, and the same code comes again: the app hears it again', async ({ page }) => {
   await open(page, FORM, { css: CSS }); await input(page).focus(); await paste(page, '482913'); expect(await codes(page)).toEqual(['482913']);
   await page.evaluate(() => { const w = window as any; w.one('#code').value = ''; w.sync(w.one('[data-part="one-time-code"]')); }); await paste(page, '482913'); expect(await codes(page)).toEqual(['482913']);
