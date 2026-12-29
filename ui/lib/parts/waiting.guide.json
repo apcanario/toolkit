@@ -36,7 +36,7 @@
     "with less motion the sign stands still, and the words say the rest"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "it never gives up by itself: the app ends each wait",
     "a framework that makes the element anew during a wait begins it anew: it must keep it, and change its state",
     "a wait that begins and ends in one task of the script is not seen by the component, so it is not said",

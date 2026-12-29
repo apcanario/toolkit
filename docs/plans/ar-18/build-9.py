@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "table", "menu", "said", "waiting", "work-table")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 # the head, and what the column is: a number, long words, a head with no button
 COLUMNS = (("Customer", ""), ("Number", ""), ("For what", "long"), ("State", ""), ("Day", ""), ("Due", ""), ("Town", ""), ("Person", ""), ("Goods", ""), ("Pieces", "number"), ("Weight, kg", "number"), ("Price", "number"), ("Tax", "number"), ("Sum", "number"), ("Paid", "number"), ("Left", "number"), ("Letters", "number"), ("Way", ""), ("Note", "long"))
 STATES = (("done", "There"), ("work", "Waiting"), ("none", "Nothing"), ("failed", "Failed"))

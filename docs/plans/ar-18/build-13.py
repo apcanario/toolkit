@@ -18,7 +18,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "menu", "field", "form", "help-button", "split-button")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 
 
 def field(name, words, value="", help_=None) -> str:

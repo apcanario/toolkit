@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "table", "menu", "said", "waiting", "work-table", "right-click", "field-extras")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 ROWS = (("Mill Bakery", 1042, "4 Dec", 1204, "820.00"), ("Harbour School", 1041, "3 Dec", 1203, "1,460.50"), ("North Garage", 1040, "2 Jan", 102, "96.00"), ("Old Mill Press", 1039, "9 Jan", 109, "2,310.00"), ("West Clinic", 1038, "30 Dec", 1230, "412.75"),
         ("Hill Library", 1037, "12 Jan", 112, "75.20"), ("River Theatre", 1036, "28 Nov", 1128, "640.00"), ("East Kitchens", 1035, "1 Dec", 1201, "3,005.00"), ("Quay Books", 1034, "5 Jan", 105, "58.40"), ("Field Dairy", 1033, "20 Nov", 1120, "118.00"))
 FILES = (("Delivery note", "note"), ("Photo of the pallet", "photo"), ("Letter to the driver", "letter"))

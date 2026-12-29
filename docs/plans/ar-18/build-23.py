@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "table", "menu", "popover", "waiting", "work-table", "toolbar", "act-on-many", "pick-rows", "own-columns", "cells-to-edit")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 SIZE = '<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div>'
 SHELVES = (("window", "Window"), ("counter", "Counter"), ("back", "Back"))
 # value, name, what is in it, shelf, price, how many, when it was changed

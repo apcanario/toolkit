@@ -494,7 +494,10 @@
     "keys": {
      "state": "held",
      "by": "ui/tests/lib-chart.spec.ts",
-     "test": "all by key: Tab goes to the plot, the arrows go from row to row, Home and End to the ends, Escape back"
+     "test": [
+      "all by key: Tab goes to the plot, the arrows go from row to row, Home and End to the ends, Escape back",
+      "lying bars: a long name is whole, down is the next row, a mouse reads the row beside it"
+     ]
     },
     "wcag": {
      "state": "partly",
@@ -3123,6 +3126,51 @@
     "wcag": {
      "state": "partly",
      "by": "ui/tests/lib-picture-row.spec.ts",
+     "test": "what a screen reader hears, and axe finds nothing",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "plan",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-plan.spec.ts",
+     "test": "all by key: the arrows go from bar to bar, Enter takes one, the arrows move it, Escape brings it back"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-plan.spec.ts",
      "test": "what a screen reader hears, and axe finds nothing",
      "say": "on the bare part, with no look"
     },
