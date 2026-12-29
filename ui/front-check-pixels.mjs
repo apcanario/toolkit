@@ -14,15 +14,26 @@ export function decode(png) {
   const raw = inflateSync(Buffer.concat(parts)), line = w * n, px = new Uint8Array(line * h);
   for (let y = 0; y < h; y++) {
     const filter = raw[y * (line + 1)], from = y * (line + 1) + 1, to = y * line;
-    for (let i = 0; i < line; i++) {
+    // one loop for each filter: a picture has a million of these, and most lines have the first two
+    if (filter === 0 || filter === 2 && !y) px.set(raw.subarray(from, from + line), to);
+    else if (filter === 1) { px.set(raw.subarray(from, from + n), to); for (let i = n; i < line; i++) px[to + i] = raw[from + i] + px[to + i - n]; }
+    else if (filter === 2) for (let i = 0; i < line; i++) px[to + i] = raw[from + i] + px[to + i - line];
+    else for (let i = 0; i < line; i++) {
       const a = i >= n ? px[to + i - n] : 0, b = y ? px[to + i - line] : 0, c = i >= n && y ? px[to + i - line - n] : 0;
       let add = 0;
-      if (filter === 1) add = a; else if (filter === 2) add = b; else if (filter === 3) add = (a + b) >> 1;
+      if (filter === 3) add = (a + b) >> 1;
       else if (filter === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); add = pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
       px[to + i] = raw[from + i] + add;
     }
   }
   return { w, h, n, px };
+}
+/** A piece of a picture, as if the browser had taken it alone. */
+export function cut({ w: wide, h: high, n, px }, x, y, w, h) {
+  if (!x && !y && w === wide && h === high) return { w, h, n, px };
+  const out = new Uint8Array(w * h * n);
+  for (let i = 0; i < h; i++) out.set(px.subarray(((y + i) * wide + x) * n, ((y + i) * wide + x + w) * n), i * w * n);
+  return { w, h, n, px: out };
 }
 
 const LINEAR = Float64Array.from({ length: 256 }, (_, v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
