@@ -1,14 +1,15 @@
 # Next
 
-**A train of four (2026-12-29, step TR-5):** TR-4, the repair of TK-45, AR-23.4 and TK-43 come to main in one pull request; TR-4 (#199) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
+**A train of four (2026-12-29, step TR-5):** TR-4, the repair of TK-45, AR-23.4 and TK-43 come to main in one pull request; TR-4 (#199) and AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
-- Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
+- Backlog: `lib-file-preview`, `lib-stage`, `lib-handles`, `lib-page-strip` and `lib-signature` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
 - Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2; `lib-planted` is not in it), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
+- Backlog, a find: a page stood still on GitHub, in one run: "each line of the grid meets another one at 1440 px" (`ui/tests/lib-docs.spec.ts`, job 162669298563) got no answer to a scroll for about half a minute, and takes 3 s else. Here it is green 160 times of 160, so its cause is not known. TK-31 and TK-43 saw a page that stands still too.
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
 - **For a test that asks if the page stays where it is:** a button that still moves, or has something over it, makes Playwright scroll the page. Wait for the end of the motion before the press (`getAnimations()`).
 - Backlog, a find: the same test in `ui/tests/lib-docs.spec.ts` waits until each example over the tile is `complete`, and a frame that has not begun to load (`about:blank`) says that too. The page gets 90 px lower after it then.
-- Backlog: `file-preview`, `stage`, `handles`, `doors` and `compare` go from the old lists to files of their own in `ui/each/`; `qr-code` is the example.
+- Backlog: `file-preview`, `stage`, `handles`, `page-strip`, `signature`, `doors` and `compare` go from the old lists to files of their own in `ui/each/`; `qr-code` is the example.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 
 **A new component starts its own checks (2026-12-29, step TK-43):** `ui/each/<name>.json` in the place of the shared lists; `ui/lib/README.md`, "A new component". No version.
