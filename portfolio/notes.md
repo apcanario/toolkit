@@ -1069,7 +1069,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 37 reds told by run 52493370764, and 1,678 of 3,691 tests not run in it. One pass of styles over the board in WebKitGTK 1.9 s before and 1.2 s after (`docs/plans/tk-46/README.md`). 1,063 tests of the changed parts green in Chromium.
 - **Went wrong:** the night stopped at six red tests in each part, so the row named seven and there were more than thirty, and 1,678 tests had not run at all. The browser of the night cannot be fetched in a session, so the tests ran in another build of the same engine, driven by Playwright. It found the same faults, and some that were its own. The first repair of the table in a dialog took the height from the dialogs that have one, and a huge table in it stopped at row 225: a fresh reviewer found that.
 
-### TR-4: a train of five
+### TR-4: a train of four
 - **Changed:** nothing new. TR-3, AR-23.2, TK-46 and the end of TK-45 come to main together, so the long tests run one time for all.
 - **Decision:** where two rows had given one function of the front check a new argument each, it takes both. Lost: to leave the name of the scene out for an upload, for then a case that names its scenes would stop there.
 - **Went wrong:** git joined two lists of the records without a conflict, and one line was lost and two stood twice. A comparison of the lines found it, and no test does. And a test of TK-45 was red on GitHub now and then, on two branches: it measured a list in the frames in which the browser still puts real heights in the place of guessed ones.

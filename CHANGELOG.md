@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-29 — TR-4: a train of five, AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
+## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:03 UTC · 50 min
-- Pull requests that were done come to main in one; AR-21.8 (#196) and AR-23.3 (#198) were there before it. Nothing new is built, and their entries are below as they were.
+- Four pull requests that were done come to main in one. AR-21.8 (#196) and AR-23.3 (#198) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
 - **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`, by day and by night. One test more holds that.
 - **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
 - **A test of TK-45 came and went,** red on GitHub now and then, here and on TK-46: a year that was never drawn has a guessed height, and its real one some frames after it comes near. The test measured in between. It waits now until the list stands still, for ten frames and by no clock. No component changed, and it asks what it asked.
