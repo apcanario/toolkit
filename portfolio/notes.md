@@ -1191,6 +1191,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-24.5: what a theme says by colour alone
 - **Changed:** in the high contrast of Windows a button that is on, a tab that is chosen and a field that is wrong are seen again, in each component and in four themes. With letters of the double size the words of the base are whole.
 - **Decision:** one file with one rule for each state, by the names of the components, and it wins over each theme. Lost: a rule in each theme for each component, which is where the gaps came from; and a box that grows, for it changed the look of two components.
-- **Numbers:** 47 to 60 kinds of control in each theme had a state that was not seen, and none after it. About 3,650 questions in each theme (`node ui/forced.mjs`).
+- **Numbers:** 47 to 60 kinds of control in each theme had a state that was not seen, and none after it. About 3,700 questions in each theme (`node ui/forced.mjs`).
 - **Went wrong:** the first measure was green for a button whose on and off were the same: its word had moved by a few dots, for a point beside it was gone. Then a whole round of pictures was in the normal colours, for the browser had dropped the high contrast and said nothing. And a fresh reviewer found that a chosen button with the focus showed no focus, in a rule of this row: the check had asked each state alone. It counts ink now, asks over what is chosen too, and in the dark colours of the system.
 - **Picture:** `docs/plans/ar-24-5/grv.jpg`.

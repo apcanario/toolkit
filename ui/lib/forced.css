@@ -28,12 +28,19 @@
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
+  /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
+  [data-part="act-on-many"] [data-part="button"]:is(:hover, :active, [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) { background: ButtonFace !important; color: ButtonText !important; }
   /* on, and it cannot be changed now */
   :is([data-part="button"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="step-grid"] [data-el="step"], [data-part="choice"] [data-el="item"], [data-part="switch"], [data-part="queued-switch"] [data-el="switch"], [data-part="tabs"] [data-el="tab"], [data-part="pagination"] [data-el="page"], [data-part="step-grid"][aria-disabled="true"] [data-el="step"]):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])):is(:disabled, [aria-disabled="true"]) { background: GrayText !important; color: Canvas !important; }
   /* the focus: a line in the colour of the system, also where a control keeps its own colours; and inside, on the ground of what is chosen, for outside a list would cut it */
   [data-part]:focus-visible, [data-part] :focus-visible { outline-color: Highlight !important; }
+  :where([data-cell]) button:focus-visible { outline-style: solid !important; outline-width: 3px !important; }
+  /* a line that a theme made transparent is there again, in the place of the line of the focus */
+  [data-part="comments"] [data-el="acts"] > button { border-color: Canvas !important; }
   :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="radar"] [data-el="mark"], [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"])[aria-pressed="true"]:focus-visible,
   :is([data-part="choice"] [data-el="item"], [data-part="glossary"] button, [data-part="language"] button, [data-part="switch"], [data-part="queued-switch"] [data-el="switch"])[aria-checked="true"]:focus-visible,
+  [data-part="move-by-hand"] [data-el="row"][data-held] > :focus-visible, [data-part="plan"] [data-el="bar"][data-held]:focus-visible, :is([data-part="at-name"], [data-part="commands"]) [data-el="option"][data-now]:not([aria-disabled="true"]):focus-visible,
+  [data-part="time-field"] [data-el="option"][aria-selected="true"]:focus-visible, [data-part="pick-in-levels"] [data-el="option"]:is([aria-expanded="true"], [aria-selected="true"]):focus-visible,
   [data-part="tabs"] [data-el="tab"][aria-selected="true"]:focus-visible, :is([data-part="month"], [data-part="date-range"]) [data-el="day"]:is([data-is="from"], [data-is="to"], [data-is="both"], [data-is="picked"]):focus-visible,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"], [data-part="pagination"] [data-el="page"])[aria-current]:not([aria-current="false"]):focus-visible { outline: 2px solid HighlightText !important; outline-offset: -5px !important; }
   /* over a picture nobody knows the ground: a line of the ink and one of the ground */
@@ -42,7 +49,8 @@
   :is([data-part="role-rows"], [data-part="task-cards"], [data-part="filter-rail"]) i[data-on] { forced-color-adjust: none !important; background: CanvasText !important; }
   /* off: the words, and the signs that are drawn and not written */
   [aria-disabled="true"], :is(button, input, select, textarea):disabled { color: GrayText !important; border-color: GrayText; }
-  :is([data-part="open-rows"] [data-tick] > button, [data-part="edit-list"] button, [data-part="pagination"] [data-el="step"]):is(:disabled, [aria-disabled="true"])::before { background: GrayText !important; }
+  :is([data-part="open-rows"] [data-tick] > button, [data-part="edit-list"] button, [data-part="pagination"] [data-el="step"], [data-part="act-on-many"] [data-el="clear"]):is(:disabled, [aria-disabled="true"])::before, [data-part="act-on-many"] [data-el="more"]:is(:disabled, [aria-disabled="true"])::after { background: GrayText !important; }
+  [data-part="act-on-many"] [data-part="button"]:is(:disabled, [aria-disabled="true"]) { background: ButtonFace !important; }
   /* wrong: a broken line round the field, beside the words under it. The one that has the focus shows the focus */
   [aria-invalid="true"]:not(:focus-visible, :disabled) { outline: 2px dashed CanvasText !important; outline-offset: 2px !important; }
 }

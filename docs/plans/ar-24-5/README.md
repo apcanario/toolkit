@@ -6,7 +6,7 @@ In the high contrast of Windows (forced colours) the system paints all grounds, 
 
 Each component of the library, with its forms and its data, on one page as `take.py` gives it to an app, in rcl, esc, portfolio and grv. `node ui/forced.mjs [theme ...]` measures it, `ui/forced.test.mjs` holds it.
 
-- **On, chosen, open, off, focus, wrong, and the control at rest.** Each state is put on all controls that take it, first in the colours of the theme and then with forced colours. A state that changes the first picture must change the second, by its ink and not by a word that moves. The system has a light and a dark set of colours, and most of Windows' own are dark: in the light one each state is put on a control that is off, in the dark one on a control that is chosen. For the focus only a line counts that stands off from its ground. About 3,650 questions in each theme.
+- **On, chosen, open, off, focus, wrong, and the control at rest.** Each state is put on all controls that take it, first in the colours of the theme and then with forced colours. A state that changes the first picture must change the second, by its ink and not by a word that moves. The system has a light and a dark set of colours, and most of Windows' own are dark: in the light one each state is put on a control that is off, in the dark one on a control that is chosen. For the focus only a line counts that stands off from its ground. About 3,700 questions in each theme.
 - **Words at 200 %,** at 390 px. All sizes of letters are doubled, and the lines told in px with them. Said is what is cut, what goes out of its box and what stands on other words, and did not at 100 %.
 
 ## What was found
@@ -50,9 +50,11 @@ With no forced colours and text at 100 %, `main` beside this: each form in the f
 
 A control that was chosen and had the focus showed no focus: its line got the colour of the page. In the dark colours of the system the focus of four controls and the mark of today were in the dark ink of the theme, on black. The check was green, for it asked each state over a control that is off, and in the light colours alone. It asks both now, with a planted fault for each.
 
+The second look found the same on what a component itself paints in the colour of what is chosen: an option of `time-field`, a held row of `move-by-hand`. The check counted the line of a neighbour there. A line inside a control is asked inside alone now. That showed more: "More" in `act-on-many` could not be read while its menu was open, and the line of the focus stood on another line in `comments` and `picked-card`.
+
 ## What the check costs
 
-It runs in the job `units (ui drift release)` and not on the board. Here it takes about 90 s of the clock on four processors: 73 s for the four themes side by side, 17 s for the eight planted faults. GITHUBTIME
+It runs in the job `units (ui drift release)` and not on the board. Here it takes about 90 s of the clock on four processors: 73 s for the four themes side by side, 17 s for the ten planted faults. GITHUBTIME
 
 It opens one page for each theme, with all components. One component more is about one part in 160 of it: about 0.4 s for each theme, and the four go side by side.
 
