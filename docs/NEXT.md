@@ -1,5 +1,14 @@
 # Next
 
+**The base, the seven that say how it goes (2026-12-29, step AR-21.7):** `progress`, `waiting`, `grey-forms`, `message-to-close`, `app-message`, `error-page` and `used-space` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-7.jpg`, `phone-7.jpg` and `desktop-7.jpg`, and the merge.
+- Next: AR-21.8, the example app. `GOES=1 node docs/plans/ar-21/frame.mjs` puts a page together from these seven.
+- Backlog, a find: in rcl by day the red mark of the focus on a button of a message that a hand is over has 2.9 to 1. rcl had it before.
+- Backlog, a find: one word of more than about 20 letters is cut in a button of rcl at 320 px, for its words do not wrap (`--a-wrap-control: nowrap`).
+- Backlog, a find: in grv by day a thin dark arc shows at the two round corners of a warning, less than 1 px.
+- `ui/test_desk.py` has loops over `desk.css` that no look has today. With AR-22 they can go.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-6.jpg`, `phone-6.jpg`, `desktop-6.jpg`, `open-6.jpg` and `tables-6.jpg`, and the merge.
 - Next: AR-21.7, the seven that say how it goes.

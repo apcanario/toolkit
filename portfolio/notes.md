@@ -873,6 +873,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** in the old drawing the lens of a folded bar was 8 px in the dense size, for the button left it no room, and nobody had seen it. In the new one the lens was cut, for a form in `path()` does not get smaller with its box: it is scaled now, as in `search`. And the rules of an app for `li` and `p` reached into several of the thirteen until a test with such a page was written.
 - **Picture:** `docs/plans/ar-21/before-6.jpg`, `docs/plans/ar-21/phone-6.jpg`, `docs/plans/ar-21/desktop-6.jpg`, `docs/plans/ar-21/open-6.jpg`, `docs/plans/ar-21/tables-6.jpg`
 
+### AR-21.7: the seven that say how it goes
+- **Changed:** the bar of a job, the wait, the grey forms, the message in the page, the strip over the app, the error page and the used space have one markup and a default drawing. The four themes draw each component of a desktop app now.
+- **Decision:** what went wrong has a ground of its own as a name, and each theme gives it its one loud colour. Lost: one colour for a fault in all themes, for red means record in grv. A bar is blocks in rcl and portfolio, a tube in esc and a window in grv. Lost: blocks for all four, for they looked like one kit.
+- **Numbers:** lines of the theme file: rcl 91, esc 73, portfolio 65, grv 144. `ui/fronts/rcl/desk.css` had 122 lines that are not blank, and is gone. The pictures of rcl before and after: 1,660 pairs, 510 differ, 420 of them only by the soft edge of a block, each difference named in `CHANGELOG.md`.
+- **Went wrong:** the wall of the error page was a full row with one block painted over in the colour of the page. In esc the page is a gradient, and a pale square stood in the hole. The pictures showed it, and the review found it too; no check did. With forced colours the sign of "nearly full" kept the ink of the theme; the new test found it.
+- **Picture:** `docs/plans/ar-21/before-7.jpg`, `docs/plans/ar-21/phone-7.jpg`, `docs/plans/ar-21/desktop-7.jpg`
+
 ### AR-18.36: machine mark, and old notes
 - **Changed:** `machine-mark`, which says that a machine made these words or this value, and from what; and `old-notes`, where one reads again what the app has told.
 - **Decision:** the mark is a strip of points along the words and an M of the same points, as a machine prints it, with plain words beside it. Lost: stars, which say magic and not machine. A note stays new until a person had it in view. Lost: all of them seen as the box opens.
