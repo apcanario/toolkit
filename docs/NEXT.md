@@ -1,5 +1,10 @@
 # Next
 
+**armory 0.6.0 (2026-12-29, step AM-9):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.6.0.md`. It is built from the merge commit of this pull request on `main`.
+- **Waits for Pedro:** Publish, with the tag `ui-v0.6.0`, when `main` of armory has the build.
+- **A new file that the check of a look reads** goes into `WANTED` of `ui/product/build.py`, or the check does not start in the public folder. `test_each_script_has_what_it_imports` in `ui/test_product.py` finds a missing import; a file that is only read at run time it does not find.
+- Backlog: the site says "not each theme draws it yet" for the 27 new components, and shows them in four themes. `take.py` brings them in 14. No test looks at these 27 in the ten themes that have values alone: they were looked at by eye, light and dark, at one width.
+
 **How doors, compare and file preview move (2026-12-29, step AR-23.9):** a theme sets it by one name for each: `--doors-slide`, `--compare-glide`, `--preview-come`. What was decided: the end of `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the merge. No picture is new, for no pixel changed.
 - **For a new part that moves:** one name for kind, time and curve, and what the base does as its second value: `transition: var(--doors-slide, ...)`. Add the part to `CASES` and to the last test of `ui/tests/lib-theme-movement.spec.ts`.

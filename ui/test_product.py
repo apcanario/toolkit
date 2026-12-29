@@ -176,7 +176,7 @@ class Product(unittest.TestCase):
 
     def test_each_script_has_what_it_imports(self):
         """The check of a look did not start in the folder: two of its files stayed here."""
-        asked = [(name, os.path.normpath(f"{Path(name).parent}/{to}")) for name, body in self.files.items() if name.endswith((".mjs", ".js")) and not name.startswith("docs/")
+        asked = [(name, os.path.normpath(f"{Path(name).parent}/{to}")) for name, body in self.files.items() if name.endswith(".mjs") or name.startswith(("ui/lib/", "engines/")) and name.endswith(".js")      # the board and the example get theirs from take.py
                  for to in re.findall(r"""^(?:import|export)\b[^;\n]*?['"](\.[^'"\n]+)['"]""", body.decode(), flags=re.M)]
         self.assertGreater(len(asked), 100)
         self.assertEqual([f"{name}: {to}" for name, to in asked if to not in self.files], [])

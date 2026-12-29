@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
+AM-9 · 2026-12-29 · 20:26 to 00:00 UTC · 0 min
+- **The version:** `ui/product/VERSION` is 0.6.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.6.0]`. 27 new components, and one markup for 115 components in 14 themes. The text for the release: `docs/plans/ds-5/release-0.6.0.md`. The source is `main`.
+- **What breaks for a user of 0.5.0:** markup to copy again, 88 components in `rcl`, 25 in each other theme, none in `rstr`. Tried with all 141 names of 0.5.0 in 15 themes, updated to a build of this branch: no file gone, no export gone, no colour name gone at the top of a `look.css`. In the ten themes of values, and in `rstr`, the old markup looks as before.
+- **The changelog of the library was wrong in 27 places:** "the other looks do not yet". `take.py` brings each new component in 14 themes.
+- **Repaired in the public folder:** the check of a look did not start, for `ui/touched.mjs`, `ui/each.mjs` and `ui/each/` were not in the build. And the page of `ui/example/` named the folder `toolkit`, which a stranger does not have. A test for each, red before (`ui/test_product.py`).
+- **The check of a look** finds 0 faults in `minimal`, `academy` and `starter` of 0.5.0, as looks from outside.
+
 ## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
 AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
 - **Kind, time and curve are one name for each part,** as in `stage` and `page-strip`: `--doors-slide`, `--compare-glide` and `--preview-come`. Each is a CSS transition, and `none` is one too. With no value the parts move as before, by `--a-fast` and `--a-ease`.

@@ -1138,3 +1138,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
 - **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
 - **Picture:** none, for no pixel changed.
+
+### AM-9: armory 0.6.0
+- **Changed:** the number of the version, and the public folder: the check of a look starts in it again, and the page of the example app names the right folder. No component.
+- **Decision:** the release comes from `main`, with one markup for 115 components in 14 themes. Lost: to wait for the last three parts of AR-22, with which a user copies the markup of some components again in a later version.
+- **Numbers:** 141 names of 0.5.0 in 15 themes, taken and updated: 0 files gone; new markup for 88 in `rcl`, 25 in each other theme, 0 in `rstr`; in eleven themes the old markup looks as before (`CHANGELOG.md`).
+- **Went wrong:** the changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
+- **Picture:** none.
