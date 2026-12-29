@@ -386,7 +386,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
         return out | fonts_of(home, source)
     css += CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(tokens))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
-    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app. They come only with one of their parts
+    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css", "forced.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app; forced.css: the signs of this theme with forced colours, and the board does not take it. They come only with one of their parts
         if f"{home}/{sheet}" not in source.there or sheet != "components.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
             continue
         pages, rest = apart(in_page(text(f"{home}/{sheet}")))
@@ -394,8 +394,6 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
-    if f"{home}/forced.css" in source.there:      # the signs of this theme alone, with forced colours. The board does not take it
-        css += begun(in_page(text(f"{home}/forced.css")), "div:where([data-cell])", known)
     out["look/look.css"] = (css + forced(source)).encode()
     return out | fonts_of(home, source)
 
