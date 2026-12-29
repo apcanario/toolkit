@@ -38,7 +38,7 @@ ALL = "components.html"          # the list of all components
 MENU = {"Get started": ["install.html", "first-component.html", "frameworks.html"], "Components": [ALL, "which.html"], "Themes": ["themes.html", "make-a-look.html", KIT, "foundations.html"]}
 MENU_SAYS = {ALL: "All components", "which.html": "Choose a component", "themes.html": "Take a theme", "first-component.html": "First component", KIT: "Make your kit"}
 # a place of a page that stands on another page now. An old address goes on there
-MOVED = {"install.html": {**{i: f"first-component.html#{i}" for i in ("make-it-yours", "an-instrument")}, "the-first-part-in-two-minutes": "first-component.html", "what-a-part-tells-you": "first-component.html#what-a-component-tells-you", "which-parts-there-are": "#which-components-there-are", "more-parts-an-update-a-check": "#more-components-an-update-a-check",
+MOVED = {"which.html": {"native-input-type-date": "which.html#date"}, "install.html": {**{i: f"first-component.html#{i}" for i in ("make-it-yours", "an-instrument")}, "the-first-part-in-two-minutes": "first-component.html", "what-a-part-tells-you": "first-component.html#what-a-component-tells-you", "which-parts-there-are": "#which-components-there-are", "more-parts-an-update-a-check": "#more-components-an-update-a-check",
                           "in-an-app-with-vite-and-typescript": "frameworks.html#vite-and-typescript", "in-an-app-that-draws-its-own-state-react-preact": "frameworks.html#react-and-preact"},
          "make-a-look.html": {"level-2-a-look": "#level-2-a-theme"}, "index.html": {"begin": "install.html"}}
 FRAME = ("tooltip", "side-nav", "top-bar")  # the components of the library that the frame itself is made of, but for those that the board has
