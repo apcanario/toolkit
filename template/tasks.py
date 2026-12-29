@@ -84,9 +84,9 @@ def look_files(name, body, read, there):
     import take
     css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css", "plain.css", "desk.css") if n in body)
     css = re.sub(r":host\(((?:[^()]|\([^()]*\))*)\)", r":root\1", css).replace(":host", ":root")
-    drawn = {p: read(f"{take.PATH}/parts/{p}.html").strip() + "\n" for p in take.based(there) if "theme.css" in body and f"markup/{p}.html" not in body}
+    drawn = {p: read(f"{take.PATH}/parts/{p}.html").strip() + "\n" for p in take.drawn_in(name, there, read) if "theme.css" in body and f"markup/{p}.html" not in body}
     if drawn:
-        css += "\n/* The base: parts with one markup for all looks, as in markup/. It draws no element that has a class, for those are of the look above: put a class of yours on a box round a part. */\n" + take.base_of(f"ui/fronts/{name}", take.based(there), read, apart=take.BARE)
+        css += "\n/* The base: parts with one markup for all looks, as in markup/. It draws no element that has a class, for those are of the look above: put a class of yours on a box round a part. */\n" + take.base_of(f"ui/fronts/{name}", take.drawn_in(name, there, read), read, apart=take.BARE)
     roles = json.loads(body["roles.json"])
     text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground
     css += (f"\n/* The page itself, from roles.json. */\nbody {{ margin: 0; background: var(--{GROUND.get(name, roles['ground'])}); color: var(--{roles['text']}); font: {text.strip()}; }}\n"

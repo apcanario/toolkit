@@ -185,7 +185,7 @@ def based(front: Path, names=None) -> tuple[dict, str]:
         return {}, ""
     ui = front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI
     read = lambda name: (ui.parent / name).read_text("utf-8")      # an absolute name stays what it is: a look can stand outside
-    there = board_base.based([f"{board_base.DRAW}/{f.name}" for f in (ui / "lib" / "draw").glob("*.css")])
+    there = board_base.drawn_in(front.name, [f"{board_base.PATH}/{f.relative_to(ui / 'lib').as_posix()}" for f in [*(ui / "lib" / "draw").glob("*.css"), *(ui / "lib").glob("undrawn.json")]], read)
     bare = {p: (ui / "lib" / "parts" / f"{p}.html").read_text("utf-8") for p in there}
     # the tiles of a form are parts too, in the states that an app has them in
     bare |= {n: html for n, html in tiles_of(ui).items() if {*re.findall(r'data-part="([\w-]+)"', html)} <= {*there}}

@@ -124,6 +124,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | takes some of many things into a list of their own, and puts them in order | two-lists |
 | sees at once how things stand: sales, late invoices | large-number |
 | sees how some numbers went over a year, and where one line crosses another | chart |
+| sees who works when over some weeks, and moves a piece of work to other days | plan |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
 | makes a long list short with several conditions at the same time | facets |
@@ -333,6 +334,9 @@ Ask the question. The first answer is the part at the left.
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
 | chart, large-number | Does a person ask how it went? | chart: each month is a point | large-number: how it stands now, and one trend |
 | chart, table | Is the shape of it the point, and not each number? | chart: it brings its table with it | table: one looks for a number and compares it |
+| plan, move-by-hand | Does each row have its days? | plan: a bar from the first day to the last | move-by-hand: the order alone |
+| plan, date-range | Are there many pieces of work, seen together? | plan | date-range: one first and one last day, picked in a calendar |
+| plan, chart | Is the question when, or how much? | plan: when | chart: how much |
 | chart, bloom | Are they numbers of the past, with a unit? | chart | bloom: values of this moment that go together to the next state |
 | text-editor, field | Does the text need headings, lists or links? | text-editor: a report, a guide | field: a few sentences, or one line |
 | text-editor, comments | Is it one text, or what some people said? | text-editor: one text | comments: who said it, and when |

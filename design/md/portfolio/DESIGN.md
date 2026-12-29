@@ -298,6 +298,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **pick-in-levels**: One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
 - **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
+- **plan**: Pieces of work as bars on a line of time: a person sees what comes when, and moves a bar to other days.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.

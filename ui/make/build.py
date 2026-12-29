@@ -186,7 +186,7 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
         faces += one.pop("pages")
         sheets.append({"classes": classes(css), "always": n == "components", **one})
     # what the base draws in this look: its markup is that of the library, and a kit puts it in a box as each other part, with the ground of the look as its place
-    moved = set(take.based(source.there)) & {*forms} if f"{home}/theme.css" in source.there else set()
+    moved = set(take.drawn_in(name, source.there, text)) & {*forms} if f"{home}/theme.css" in source.there else set()
     base = {}
     if moved := {f for f in moved if f"{home}/markup/{f}.html" not in source.there}:
         weighed = lambda css, theme=False: take.in_page(take.weighed(css, theme=theme, page=False))

@@ -246,6 +246,12 @@ def based(there) -> list[str]:
     return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
 
 
+def drawn_in(look: str, there, read) -> list[str]:
+    """Those of them that this look shows: one that waits for its drawing there (undrawn.json) is left out, also where the base could draw it. read(name): the text of a file of the toolkit."""
+    waits = json.loads(read(f"{PATH}/undrawn.json"))["looks"].get(look, []) if f"{PATH}/undrawn.json" in there else []
+    return [p for p in based(there) if p not in waits]
+
+
 def stamp(part: str, bare: str) -> str:
     """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them.
     A part of SHARED has a place for each element in it, for a look that draws it by hand has boxes of its own round them: else such a box would go with what is in it."""
@@ -294,7 +300,7 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         stop(f"no look {look} at {source.name}. There: {', '.join(sorted(homes)) or 'none'}")
     home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
     out, sheets, words, new = {}, [], "", []
-    moved = set(based(source.there)) if f"{home}/theme.css" in source.there else set()
+    moved = {*drawn_in(look, source.there, text)} if f"{home}/theme.css" in source.there else set()
     for name in sorted(source.there):
         kind = re.fullmatch(rf"{PATH}/(parts|instruments)/([\w-]+)\.html", name)
         if not kind:
