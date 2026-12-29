@@ -53,6 +53,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **`thread` is quicker when its theme changes:** the browser works out the years in view in one go. Copy `thread.js` and `thread.css` together. A row has a new attribute, `data-view`, which is `in` or `out`.
 - `toolbar` measures its row one time and not for each tool, and not again for a second sync in the same moment. What is in the row and what is in the menu is the same.
 - **The check for a look of your own is faster:** `ui/front-check.mjs` finds the same faults in about half of the time.
 

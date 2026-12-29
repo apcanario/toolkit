@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — TK-45: a change of look with the thread in view (no version)
+@@TIME@@
+- **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
+- **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
+- 360 to 545 elements for one change and not 594 to 742. At the speed of a normal runner the middle of five runs is 99 to 131 ms for each look, and five runs in a row were green at 1.32 to 1.61 times slower. The limit of 200, the cap and the fixed work are the same.
+- No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
+
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
 TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
 - **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).
