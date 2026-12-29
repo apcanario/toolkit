@@ -52,6 +52,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["open-rows", "tree", "sheet", "tabs", "row", "cited-answer", "help-button", "cut-words"],
+  "related": ["open-rows", "tree", "sheet", "tabs", "row", "cited-answer", "help-button", "cut-words", "doors"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

@@ -75,7 +75,8 @@
     "tree",
     "side-panel",
     "side-nav",
-    "tabs"
+    "tabs",
+    "doors"
   ],
   "status": {
     "state": "progress",
