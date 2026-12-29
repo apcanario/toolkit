@@ -1,5 +1,11 @@
 # Next
 
+**The board does not move when its letters come late (2026-12-29, step TK-36):** stand-in letters for esc, and the first picture waits for the switches. No version.
+- **When another look becomes the first of the board** (`looks` in `ui/gallery/board.json`), it needs its row in `STAND_INS` of `ui/gallery/board_build.py`: the width of its words beside Arial or Times. The test "the letters of the first look come late" is red without it, if a part changes its form.
+- Backlog, a find: an app or a page that takes `button-group` or `toolbar` in a theme with letters of its own has the same fault on a slow line, for the parts measure their words in the letters of the system first. The stand-ins are on the board only.
+- Backlog: what still moves on the board, 0.00038 each time: `toolbar` is two rows until its script makes it one. On a slow CPU a tile that is drawn half adds to it, 0.00166 at most.
+- Not seen: Safari and Firefox. A browser that does not know `rel="expect"` draws the switches as before. Android has Roboto for Inter and nothing for the serif.
+
 **Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-38.jpg`, `desktop-38.jpg` and `themes-38.jpg`, and the merge.
 - Backlog: a colour that is seen through, a gradient, and a way to take a colour from the screen (`EyeDropper`, in Chromium alone).
