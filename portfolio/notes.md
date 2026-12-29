@@ -1153,6 +1153,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first idea was wrong and looked right: here three tests at a time gained 30 %, and on GitHub almost nothing. A slow part was then taken for a slow machine and its times were corrected by hand; the next run had the same part 6 minutes over the others and two red tests. Only the same tests in two runs beside each other showed it.
 - **Picture:** none.
 
+### TK-49: a chart that asked for each word by itself
+- **Changed:** `chart`. It puts all its words into the page, measures them together, and puts the picture in whole. In a change of look the browser lays out 3 times, and before 9 times; one of the three is the plot alone.
+- **Decision:** the picture is drawn in the frame of the change, as before. Lost: to draw it one frame later, which was a smaller change, for then a person sees the old picture in the new look for a moment.
+- **Numbers:** from one of the four looks that draw a chart to another, the middle of all twelve ways, in turns on one noisy machine at the speed of a normal runner: 258 ms before and 182 after (`docs/plans/tk-49/README.md`). There is not much room on that machine: grv had 189 to 197, and 204 in one red run of five. The limit of 200 ms is the same. 210 pictures as markup and 70 of them and 16 pairs of the tile dot by dot: none differs (`docs/plans/tk-49/same.mjs`).
+- **Went wrong:** the first repair, all words in one round, took the rounds of layout from 9 to 5 and was still red, 212 to 231 ms. Two costs were left that nobody had written down: a closed table that was laid out to ask if it scrolls, twice, and marks that went into the page one by one. The list of the rounds, each with the line that asked for it, showed both. The new test then timed two of the four looks alone, and a fresh reviewer found it: after a look with no chart, the chart comes one frame later, and no time held it. A second one printed the chart: a line of CSS for the speed had cut it off on paper. No test of the screen could see that.
+- **Picture:** none, for no drawing changed.
+
 ### TK-50: the board answers at once in Safari
 - **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is green, one time, started by hand.
 - **Decision:** the tiles are away only while the sheets change, and come back four at a time. Lost: to keep them away for good, which is faster still, for then no search, no Tab and no screen reader finds them. Lost too: all of them back in one frame, for the hand would wait 1.4 s for it.
