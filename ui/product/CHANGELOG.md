@@ -43,6 +43,10 @@ What is new for a person who uses the library, the newest version first. The for
 - **`table-in-levels`,** rows that hold other rows, with the same columns for all: a sum opens to what it is made of. It goes by finger, by mouse and by key, into the cells too. Your app can bring the rows when one is opened; the row says that they are on their way, or that they did not come. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`filter-rules`,** a filter from rules with "and" and "or". The whole of it stands there as one sentence, and a screen reader hears it after each change. Your app gets the rules as data, and can put saved ones back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 
+### Changed
+
+- **The check for a look of your own is faster:** `ui/front-check.mjs` finds the same faults in about half of the time.
+
 ### Fixed
 
 - **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.

@@ -53,6 +53,15 @@ AR-21.5 · 2026-12-29 · 00:02 to 04:38 UTC · 276 min (about 160 min of it a wa
 - **The guides of the ten** say that four themes draw them.
 - **The pages of the older rows** (`docs/plans/ar-18/`) keep the old drawing in `table-by-hand.css` there.
 
+## 2026-12-29 — TK-37: the front check does no work two times (no version)
+TK-37 · 2026-12-29 · 02:29 to 04:50 UTC · 141 min
+- **The check of all 16 looks takes 7 min 55 s and not 14 min 26 s,** on one machine: 55 %. It says the same lines: 65 without the list of known faults, none with it.
+- **A tab waited most of its time.** Each picture waits for two frames of a screen, so the machine stood half idle. Three tabs share a processor now (`jobs`), and each wait is as long as before.
+- **What was done two times is done once:** a page that nobody touched is not opened again and not taken again, a smaller picture is cut out of the larger one, the selectors of a look are asked for once and not for each part, and steps that follow each other go in one trip.
+- **A page opens with less work:** the sheets of a look stand in it as `<style>`, so the browser reads only what it needs.
+- **No part, look, state, width, rule or limit changed.** One wait is longer: on a new page the check waits 120 ms for the first line of a region, which it met by luck before.
+- One planted fault more, an `@import` with a semicolon in its address, and a test that a piece of a picture is the picture.
+
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
 AR-21.4 · 2026-12-28 · 22:30 to 02:33 UTC (29 December) · 4 h 03 min (in it about 1 h 50 min of wait for checks and for the rows before it)
 - **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.

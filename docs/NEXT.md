@@ -39,6 +39,13 @@
 - Backlog, a find: the guides of the parts of AR-21.2 to AR-21.4 still say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). Those of the ten are right now.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**The front check does no work two times (2026-12-29, step TK-37):** `ui/front-check.mjs` and `ui/front-check-page.js`; no component and no limit changed. No version.
+- **For a new state in the check:** what changes the page goes through `tab.do()` or `tab.all()`, or calls `tab.touch()` after it. A name goes into `READS` only when it changes nothing that one sees, or the check looks at an old picture.
+- **What it still costs:** the opening of a page, about 100 ms of a processor, as much as 20 pictures. The check opens a part again after each state that it cannot take back.
+- **Tried, and not taken:** `--disable-frame-rate-limit` (no wait for a frame, but the browser then draws empty frames without end: a third of the processor), and a small server in the place of `page.route` (5 % less, but `docs/plans/ds-4/webkitgtk.mjs` hands the check a browser that has only `route`).
+- Backlog: a split in two jobs, when it comes near the 20 minutes again. By looks it is not right, for each look is compared with each other one; by parts the rules over a whole look (three pictures that say nothing, `alike`) need the results of both.
+- Not seen: WebKit (`--all`). Its tests run in the nightly run.
+
 **The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge.
 - Next: AR-21.5, the ten of tables.

@@ -14,7 +14,7 @@ const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); retu
 const EVERY = '*, *::before, *::after, *::backdrop';
 const RANGE = [':-webkit-slider-thumb', ':-webkit-slider-runnable-track', ':placeholder', ':details-content'];
 const each = rule => [EVERY, ...RANGE.map(p => `*:${p}`)].map(s => `${s} { ${rule} }`).join('\n');
-const LOOK = [lib, frame, front].map(sheetOf);
+const LOOK = played ? [lib, frame, front].map(sheetOf) : []; // of a part they stand in the page, in this order: OWN
 // an instrument: the layout of the library comes first, as on the switchboard
 if (played) LOOK.unshift(sheetOf(played.lib)), LOOK.push(sheetOf(played.css));
 const STILL = sheetOf(each('transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; caret-color: transparent !important;') + ':host { transition: none !important; }');
@@ -32,7 +32,7 @@ const VIEW = {
   uncut: sheetOf(`${WORDS} { ${PLAIN} } [data-cut-words] { background: none !important; -webkit-text-fill-color: transparent !important; }`),
 };
 
-const host = document.getElementById('host'), root = host.shadowRoot, cell = root.querySelector('[data-cell]');
+const host = document.getElementById('host'), root = host.shadowRoot, cell = root.querySelector('[data-cell]'), OWN = root.querySelectorAll('style');
 let still = true, view = 'look';
 const dressed = () => { root.adoptedStyleSheets = [...LOOK, still && STILL, VIEW[view]].filter(Boolean); };
 
@@ -527,8 +527,9 @@ function order(names, way, flat) {
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
 const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'date', 'small-question', 'own-columns', 'time-field', 'tour', 'pick-in-levels', 'product-menu', 'machine-mark', 'old-notes', 'any-colour', 'at-name', 'floating-button'], FITS = ['toolbar', 'button-group', 'tour', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table'].includes(part) || FOLDS, openerOf = top => part === 'tour' ? root.getElementById(top.querySelector('[data-el="step"]:not([hidden])').dataset.about) : PICKS || part === 'at-name' ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="floating-button"] > [data-el="button"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
-/** Two frames: a box that hangs has its place again, and a row has put away what does not fit. */
-const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
+const BORN = 120, born = performance.now(); // ms: a region that came just now gets its first line after 100 (said.js), and the check can be here before that
+/** Two frames: a box that hangs has its place again, and a row has put away what does not fit. On a page that is new it waits for the first line of a region too. */
+const settled = async () => { await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done)))); const early = born + BORN - performance.now(); if (early > 0) await new Promise(done => setTimeout(done, early)); };
 /** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
 function sides() {
   const top = over(), at = [];
@@ -610,8 +611,7 @@ const check = window.check = {
   reading: async id => { if (id === null) { back?.(); back = null; } else back = said[id].go(); root.activeElement?.blur(); await new Promise(done => setTimeout(done)); },
   find, styles, moving, hits, names: () => STYLES,
   el: id => targets[id].el,
-  up: (id, n) => up(targets[id].el)[n] ?? null,
-  depth: id => up(targets[id].el).length,
+  up: id => up(targets[id].el).reverse(),
   // the library answers a change in a task of its own: aria-invalid comes after the error shows
   apply: async (id, state) => { APPLY[state](targets[id].el); await new Promise(done => setTimeout(done)); return about(targets[id].el); },
   about: id => about(targets[id].el),
@@ -621,7 +621,7 @@ const check = window.check = {
   view: name => { view = name; dressed(); },
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
-  bareStyles: () => { root.adoptedStyleSheets = [LOOK[0], LOOK[1]]; const s = styles(); dressed(); return s; },
+  bareStyles: () => { root.adoptedStyleSheets = played ? LOOK.slice(0, 2) : []; if (OWN[2]) OWN[2].disabled = true; const s = styles(); if (OWN[2]) OWN[2].disabled = false; dressed(); return s; },
   size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); if (HANGS.includes(part)) dispatchEvent(new Event('resize')); return FITS ? settled() : null; }, // the tile moves the button, and no window does
   fits: () => fits(cell, cell),
   cell: () => box(cell),
@@ -775,7 +775,7 @@ const check = window.check = {
   leader: state => { const el = cell.querySelector('[data-all]'); el.checked = state === 'on'; el.indeterminate = state === 'some'; return box(el); },
   kinds: () => all('[data-kind]').map(el => { const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); return { kind: el.dataset.kind, sign: sign ? box(sign) : null }; }),
   links: () => {
-    const inText = all('[data-el="text"] a'), sheet = front.replace(/\s+/g, ' '), out = [];
+    const inText = all('[data-el="text"] a'), sheet = (front ?? OWN[2].textContent).replace(/\s+/g, ' '), out = [];
     if (inText.some(a => !/underline/.test(getComputedStyle(a).textDecorationLine) && getComputedStyle(a).borderBottomWidth === '0px')) out.push('a link in a text has no line under it: colour alone does not say it');
     if (!/:visited/.test(sheet)) out.push('no rule for :visited');
     const out_ = cell.querySelector('[rel~="external"]'), s = getComputedStyle(out_, '::after'), own = getComputedStyle(cell.querySelector('a:not([rel])'), '::after');
