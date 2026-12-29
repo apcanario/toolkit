@@ -119,6 +119,11 @@ test('axe finds nothing in the three, with the dialog open and shut', async ({ p
 
 // as an app gets it: take.py reads a commit, so a change in ui/ is here after `git commit`
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+/** The largest step between two pictures, of 255. Chromium smooths a round corner now and then by another step or so: the same page, opened two times, has that too. */
+const NOISE = 3, apart = (page: Page, ...two: Buffer[]) => page.evaluate(async two => {
+  const [a, b] = await Promise.all(two.map(async one => { const i = new Image(); i.src = `data:image/png;base64,${one}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
+  return a.length === b.length ? a.reduce((most, v, i) => Math.max(most, Math.abs(v - b[i])), 0) : 255;
+}, two.map(one => one.toString('base64')));
 for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with what take.py brings, the three are drawn to the pixel as the markup by hand`, async ({ page }) => {
   const to = mkdtempSync(join(tmpdir(), 'own-markup-'));
   try {
@@ -139,8 +144,23 @@ for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with wh
         for (const id of ['new-customer', 'delete-customer']) { await page.evaluate(`lib.dialog.show(document.getElementById('${id}'))`); await snap(); await page.evaluate(`document.getElementById('${id}').close()`); }
       }
     }
-    expect(seen.made.length).toBe(12); seen.made.forEach((one, i) => expect(one.equals(seen.hand[i]), `picture ${i + 1}`).toBe(true));
+    expect(seen.made.length).toBe(12); const far = await Promise.all(seen.made.map((one, i) => one.equals(seen.hand[i]) ? 0 : apart(page, one, seen.hand[i])));
+    if (process.env.APART) console.log(theme, far.join(' '));
+    expect(Math.max(...far), far.join(' ')).toBeLessThanOrEqual(NOISE);
     expect(new Set(seen.made.map(String)).size, 'each picture is another one').toBe(12);
+  } finally { rmSync(to, { recursive: true }); }
+});
+
+test('first-component.md, "With no markup at all": the page as it stands there opens its question, and says which button closed it', async ({ page }) => {
+  const html = [...readFileSync(new URL('../docs/pages/first-component.md', import.meta.url), 'utf8').matchAll(/^```html\n([\s\S]*?)^```/gm)].map(m => m[1]).find(one => one.includes('make('))!, to = mkdtempSync(join(tmpdir(), 'own-page-')), said: string[] = [];
+  try {
+    execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), 'dialog', '--look', 'minimal', '--into', join(to, 'lib')], { stdio: 'pipe' });
+    page.on('console', m => said.push(m.text()));
+    await page.route('http://own.test/**', r => { const { pathname } = new URL(r.request().url()), file = join(to, pathname); return pathname === '/' ? r.fulfill({ contentType: 'text/html', body: html }) : existsSync(file) ? r.fulfill({ contentType: KIND[extname(file)] ?? 'text/plain', body: readFileSync(file) }) : r.fulfill({ status: 204 }); });
+    expect(html).not.toContain('data-part'); await page.goto('http://own.test/'); await expect(page.getByRole('alertdialog', { name: 'Delete Mill Bakery?' })).toBeVisible();
+    // the theme draws it: the button that destroys has a ground of its own
+    const [yes, no] = await Promise.all(['Delete it', 'Keep it'].map(name => page.getByRole('button', { name }).evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.color].join(); }))); expect(yes).not.toBe(no);
+    await page.getByRole('button', { name: 'Delete it' }).click(); await expect.poll(() => said).toEqual(['gone']);
   } finally { rmSync(to, { recursive: true }); }
 });
 
