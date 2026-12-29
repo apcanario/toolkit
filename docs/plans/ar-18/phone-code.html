@@ -1139,7 +1139,7 @@ if (asked.has('old')) $('root').setAttribute('data-old', '');
 look(asked.get('look') ?? 'rcl'); root.addEventListener('click', e => { const to = e.target.closest('[data-look-to]'); if (to) look(to.dataset.lookTo); });
 for (const a of root.querySelectorAll('[data-goes]')) a.href = a.dataset.goes;
 root.addEventListener('click', e => { if (e.target.closest('[data-goes]')) e.preventDefault(); }); // an invented bakery: nobody is there
-let many = 0; root.addEventListener('partchange', e => { if (e.detail.again) setTimeout(() => { const link = order.querySelector('[data-goes]'), at = `example.org/order/${(0x7f3b + many++).toString(16)}`; link.href = `https://${at}`; link.textContent = at; delete order.dataset.is; }, 1000); });
+let many = 0; root.addEventListener('partchange', e => { if (e.detail.again && !asked.has('stay')) setTimeout(() => { const link = order.querySelector('[data-goes]'), at = `example.org/order/${(0x7f3b + many++).toString(16)}`; link.href = `https://${at}`; link.textContent = at; delete order.dataset.is; }, 1000); });
 if (asked.get('is') === 'long') order.dataset.text = 'x'.repeat(900); else if (asked.has('is')) order.dataset.is = asked.get('is');
 $core.mount(root); host.dataset.ready = '';
 }

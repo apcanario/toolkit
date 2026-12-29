@@ -4,7 +4,7 @@
     python3 docs/plans/ar-18/build-42.py            writes
     python3 docs/plans/ar-18/build-42.py --check    exit 1 when the page is not what this script gives
 
-The address picks: phone-code.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&is=old (look: rcl, esc, portfolio, grv; old: before this step, the addresses alone; is: the order is waits, old, read or long). In the page a new code comes one second after the press. The pictures: node docs/plans/ar-18/pictures-42.mjs. Three decoders read them: docs/plans/ar-18/read-42.py
+The address picks: phone-code.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&is=old&stay=1 (look: rcl, esc, portfolio, grv; old: before this step, the addresses alone; is: the order is waits, old, read or long; stay: no new code comes). In the page a new code comes one second after the press. The pictures: node docs/plans/ar-18/pictures-42.mjs. Three decoders read them: docs/plans/ar-18/read-42.py
 """
 import base64
 import re
@@ -79,7 +79,7 @@ if (asked.has('old')) $('root').setAttribute('data-old', '');
 look(asked.get('look') ?? 'rcl'); root.addEventListener('click', e => {{ const to = e.target.closest('[data-look-to]'); if (to) look(to.dataset.lookTo); }});
 for (const a of root.querySelectorAll('[data-goes]')) a.href = a.dataset.goes;
 root.addEventListener('click', e => {{ if (e.target.closest('[data-goes]')) e.preventDefault(); }}); // an invented bakery: nobody is there
-let many = 0; root.addEventListener('partchange', e => {{ if (e.detail.again) setTimeout(() => {{ const link = order.querySelector('[data-goes]'), at = `example.org/order/${{(0x7f3b + many++).toString(16)}}`; link.href = `https://${{at}}`; link.textContent = at; delete order.dataset.is; }}, 1000); }});
+let many = 0; root.addEventListener('partchange', e => {{ if (e.detail.again && !asked.has('stay')) setTimeout(() => {{ const link = order.querySelector('[data-goes]'), at = `example.org/order/${{(0x7f3b + many++).toString(16)}}`; link.href = `https://${{at}}`; link.textContent = at; delete order.dataset.is; }}, 1000); }});
 if (asked.get('is') === 'long') order.dataset.text = 'x'.repeat(900); else if (asked.has('is')) order.dataset.is = asked.get('is');
 $core.mount(root); host.dataset.ready = '';
 }}
