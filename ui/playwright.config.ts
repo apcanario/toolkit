@@ -14,16 +14,18 @@ if (first) console.log(told());
 const parts = +(process.argv.join(' ').match(/--shard[ =]\d+\/(\d+)/)?.[1] ?? 0);
 // Each part is cut by a job of its own. One that cannot read the base would cut another list than the other three, and some tests would be in no part: then it is red, and is run again
 if (parts > 1 && answer().apart) throw new Error(`${answer().why}. This job is one of ${parts} parts, and the others may have the base: run it again`);
-if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS && !process.env.UI_WEBKIT) {
-  const times = JSON.parse(readFileSync(new URL('tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
-  process.env.PWTEST_SHARD_WEIGHTS = weights(times, files, parts).join(':');
+if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) {
+  // in WebKit the board takes four times as long, and the first part has the tests with "CPU 6x" after its own (webkit-nightly.yml): about 150 s, of one worker and not of two
+  const webkit = !!process.env.UI_WEBKIT, times = JSON.parse(readFileSync(new URL(webkit ? 'tests/times-webkit.json' : 'tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
+  process.env.PWTEST_SHARD_WEIGHTS = weights(times, files, parts, webkit ? 300 : 0).join(':');
 }
 
 const exe = process.env.VERIFY_CHROMIUM;
 export default defineConfig({
   testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
+    // WebKit on a runner has no graphics card: the board of a hundred parts, that Chromium has in 1 s, takes it 8 to 17 s, and a change of look 1 to 2 s. So a test may wait longer there. No test asks for a time with this: those with a brake have their own limit
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },
-    ...process.env.UI_WEBKIT ? [{ name: 'webkit', testMatch: /(lib|swap|board)[\w-]*\.spec\.ts$/, use: { browserName: 'webkit' as const } }] : [],
+    ...process.env.UI_WEBKIT ? [{ name: 'webkit', testMatch: /(lib|swap|board)[\w-]*\.spec\.ts$/, timeout: 90_000, expect: { timeout: 15_000 }, use: { browserName: 'webkit' as const } }] : [],
   ],
 });

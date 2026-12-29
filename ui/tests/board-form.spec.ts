@@ -224,8 +224,8 @@ test('esc by day on a dark device: the group comes in its light and does not fad
   await drawnAfter(page, 400); await page.waitForFunction(() => (window as any).drawn >= 24);
   expect(await page.evaluate(() => (window as any).seen), 'one colour from the first frame').toHaveLength(1);
   // a hand on the switch, with the group in view, still gets the fade of the look
-  await page.locator('#mode').evaluate((e: HTMLElement) => e.click());
-  expect(await page.locator('#grid').evaluate(async h => { await new Promise(requestAnimationFrame); return h.getAnimations().length; })).toBeGreaterThan(0);
+  // asked in the frames right after it, and not by a second question: where a frame takes 1 s the fade is over by then
+  expect(await page.locator('#grid').evaluate(async h => { document.getElementById('mode')!.click(); let most = 0; for (let i = 0; i < 4; i++) { most = Math.max(most, h.getAnimations().length); await new Promise(requestAnimationFrame); } return most; })).toBeGreaterThan(0);
 });
 
 test('the search counts what it finds', async ({ page }) => {

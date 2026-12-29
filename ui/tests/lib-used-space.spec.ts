@@ -41,13 +41,15 @@ test('a line is heard when it comes, one time, and no step between', async ({ pa
   for (const value of [7, 8, 9, 9.2, 9.6, 10, 11, 12]) await put(page, value); expect(await page.evaluate(() => (window as any).says)).toEqual(['Nearly full', 'Full', 'Over the limit']);
   expect(await page.locator('[data-el="said"] [data-el="value"]').count(), 'the number stands outside').toBe(0);
 });
-test('a person who goes to the bar hears its name and the words of the number', async ({ page }) => {
+test('a person who goes to the bar hears its name and the words of the number', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'reads the accessibility tree of Chromium');
   await open(page, space()); expect(await heard(page)).toEqual([['Files', '6 of 10 GB']]); await put(page, 9.5); expect(await heard(page), 'the line is read right under it').toEqual([['Files', '9.5 of 10 GB']]);
   await put(page, 9.5, ''); expect(await page.locator('#bar').getAttribute('aria-valuetext')).toBe(null);
   await open(page, space().replace('<label data-el="label">Files</label>', '<b data-el="label">Mail</b>')); expect((await heard(page))[0][0]).toBe('Mail');
   await open(page, space().replace('<label data-el="label">Files</label>', '<b data-el="label">Mail</b>').replace('id="bar"', 'id="bar" aria-label="All mail"')); expect((await heard(page))[0][0]).toBe('All mail');
 });
-test('small: one line, the name and the state are heard with the bar, and nothing speaks by itself', async ({ page }) => {
+test('small: one line, the name and the state are heard with the bar, and nothing speaks by itself', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'reads the accessibility tree of Chromium');
   await open(page, `<table><tr><td>${space({ more: ' data-small', value: ' value="9.5"' })}</td></tr></table>`, { css: 'table { width: 400px }' }); expect(await heard(page)).toEqual([['Files', '6 of 10 GB. Nearly full']]); await expect(page.locator('[data-el="said"]')).toBeHidden(); await put(page, 5); expect(await heard(page)).toEqual([['Files', '5 of 10 GB']]);
   expect(await page.locator('[data-el="said"]').getAttribute('role')).toBe(null); expect((await page.locator('[data-el="label"]').boundingBox())!.width).toBeLessThanOrEqual(1);
   const [a, b] = [(await page.locator('[data-el="value"]').boundingBox())!, (await page.locator('#bar').boundingBox())!]; expect(b.x).toBeGreaterThanOrEqual(a.x + a.width); expect(Math.abs(a.y + a.height / 2 - b.y - b.height / 2)).toBeLessThan(3);

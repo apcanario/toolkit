@@ -77,6 +77,12 @@ What is new for a person who uses the library, the newest version first. The for
 - **`open-rows` in `rcl`:** the words below an open row stood in one line on a page of an app, and were cut on a phone. They take more lines now.
 - **`own-columns` in `rcl`:** the word on the button "Columns" went away under the mouse while its box was open.
 - **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
+- **From right to left in Safari** an arrow key went the wrong way in `slider`, `range-slider`, `stars`, `radio` and `chart`. Now it goes to its own side in each browser.
+- **A table straight in a `<dialog>` in Safari** had no height, so no row was seen: `work-table`, `pick-rows`, `open-rows`, `own-columns`, `cells-to-edit` and `huge-table`.
+- **The place and the focus in Safari:** `table-in-levels` left a cell with the focus under the names, `side-panel` forgot how far it was scrolled when the window got wider, a table moved when a button in its head got the focus, `cut-words` did not open for a link with the focus, and `list-to-select` and `move-by-hand` lost the focus with its row.
+- **`text-editor` in Safari:** Backspace takes the first line out of a heading or a list, and words that were copied in Safari bring plain spaces.
+- **`number-field` in Safari:** one less in an empty field begins at the least, as in the other browsers.
+- **`chart` and `button-group` in Safari** say no error in the console at a new size.
 - **What comes right after a reset of a form stays.** When your script called `reset()` and wrote at once, `at-name` kept the old pick, `combobox` could lose the new words, `upload` had the old file back, and `text-editor` undid the reset. An error that came right after it went away. On a slow machine a person could meet it too.
 
 ## [0.5.0] - 2026-12-28

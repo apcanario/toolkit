@@ -2,6 +2,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
+import { drawn } from './drawn';
 
 const PART = bare('floating-button'), ROWS = Array.from({ length: 60 }, (_, i) => `<p><a href="#${i}">Order ${i}</a></p>`).join(''), HTML = `${PART}<main style="padding-bottom: 100px">${ROWS}</main>`;
 const CSS = 'button { min-width: 44px; min-height: 44px; padding: 0 20px; font: inherit; } main a { display: block; min-height: 30px; }';
@@ -52,7 +53,7 @@ test('the app draws the state itself: the library writes nothing', async ({ page
 });
 test('what has the focus by key is not under it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 600 }); await open(page, HTML, { css: CSS }); await page.locator('main a').first().focus();
-  for (let i = 0; i < 59; i++) { await page.keyboard.press('Tab'); const over = await page.evaluate(() => { const a = document.activeElement!.getBoundingClientRect(), b = document.querySelector('[data-part="floating-button"]')!.getBoundingClientRect(); return a.right > b.left && a.bottom > b.top && a.top < b.bottom; }); expect(over, `row ${i + 1}`).toBe(false); }
+  for (let i = 0; i < 59; i++) { await page.keyboard.press('Tab'); /* WebKit scrolls a moment after the focus came */ await drawn(page); const over = await page.evaluate(() => { const a = document.activeElement!.getBoundingClientRect(), b = document.querySelector('[data-part="floating-button"]')!.getBoundingClientRect(); return a.right > b.left && a.bottom > b.top && a.top < b.bottom; }); expect(over, `row ${i + 1}`).toBe(false); }
 });
 test('with no menu it is a button, and the click is of the app', async ({ page }) => {
   await open(page, '<div data-part="floating-button" data-el="floating-button"><button type="button" data-el="button" aria-label="New order"></button></div>', { css: CSS, app: "window.clicks = 0; root.querySelector('button').addEventListener('click', () => window.clicks++);" });

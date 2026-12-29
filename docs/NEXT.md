@@ -1,11 +1,21 @@
 # Next
 
-**A train of four (2026-12-29, step TR-4):** AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2 and the end of TK-45 come to main in one pull request. Nothing new was built; what is next stands in their blocks, just below.
+**A train of five (2026-12-29, step TR-4):** AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request. Nothing new was built; what is next stands in their blocks, just below.
 - **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
 - **A case of the front check with an upload** can name the scenes `saves` and `fills`. Their buttons are walked through by day alone.
 - Backlog: the lines of `file-preview`, `doors`, `compare`, `chart` and `plan` in `ui/product/CHANGELOG.md` say that the other looks do not draw them yet. Ten of those get the drawing from `take.py` since AR-21.8, and only the board does not show it.
 - **For a test that measures a list with `content-visibility: auto`** (`thread`): after a scroll its height goes on changing for some frames, 160 px here. Wait until it stands still before you measure (`ui/tests/board-instruments.spec.ts`).
 - **For the next train:** git joins the lists of `ui/product/CHANGELOG.md` and the blocks of `portfolio/notes.md` without a word, and here one line was lost and two stood twice. Compare the lines of each branch with the result, and look for lines that stand twice.
+
+**The nightly run in WebKit (2026-12-29, step TK-46):** each red test has its cause in `docs/plans/tk-46/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **For a new part, three things of Safari:** it scrolls to the focus after `focus()` and after `focusin`, so a part that puts something in its place there calls `holdTop()` or brings the element into view itself; it says no `focusout` when the element with the focus is taken out; and `max-height: 100%` straight in a dialog is 0.
+- **To see it here:** WebKit of Playwright cannot be fetched in a cloud session. Ubuntu has WebKitGTK, and `webkit.connectOverCDP()` of Playwright speaks to its inspector: how, and what it cannot do, is in the same file.
+- **After a slice with many tests:** `node ui/times.mjs --webkit` when the night was green.
+- **The night is not green yet, and the board is why.** In the four looks of the base (esc, grv, portfolio, rcl) one pass of styles over its 3,700 elements takes WebKit 1.35 s, and with the tiles out of view on `display: none` 0.12 s (measured in WebKitGTK). About 20 tests of the board and the swap run into 90 to 240 s here. Next: in WebKit a tile that nobody sees gets no styles, and the tests that dress all tiles in each look and mode are cut into looks. More work on the selectors gives nothing: tried. This is row TK-50, after TK-43. Then one start of the night by hand; it was not started for TK-46.
+- Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
+- Not seen: Safari itself, an iPhone, a screen reader.
+
 **Stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-3.jpg`, `desktop-3.jpg` and `themes-3.jpg`, and the merge.
 - **A component whose work has many words** writes its place on the two elements that move, and by no name that goes down. `node docs/plans/ar-23/frames-3.mjs` says what each way costs.

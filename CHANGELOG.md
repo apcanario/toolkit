@@ -1,13 +1,26 @@
 # Changelog
 
-## 2026-12-29 — TR-4: a train of four, AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2 and the end of TK-45 (no version)
+## 2026-12-29 — TR-4: a train of five, AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:03 UTC · 50 min
-- Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
+- Pull requests that were done come to main in one; AR-21.8 (#196) and AR-23.3 (#198) were there before it. Nothing new is built, and their entries are below as they were.
 - **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`, by day and by night. One test more holds that.
 - **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
-- **A test of TK-45 came and went,** red one time on GitHub: a year that was never drawn has a guessed height, and its real one some frames after it comes near. The test measured in between. It waits now until the list stands still, for ten frames and by no clock. No component changed, and it asks what it asked.
-- AR-23.3 (`stage`) came into main while this one was tested. Main is taken in, and the generated files are made again.
+- **A test of TK-45 came and went,** red on GitHub now and then, here and on TK-46: a year that was never drawn has a guessed height, and its real one some frames after it comes near. The test measured in between. It waits now until the list stands still, for ten frames and by no clock. No component changed, and it asks what it asked.
 - **TK-45 has reached its aim,** in the one run of its last code on GitHub: 104 to 124 ms in all 15 looks, where 140 was asked. Its own words, written before that run, say that it is not reached.
+
+## 2026-12-29 — TK-46: the nightly run in WebKit (no version)
+TK-46 · 2026-12-29 · 11:33 to 15:22 UTC · 229 min
+- **Fifteen faults of the library and one of the board in Safari's engine, repaired.** Each red test has its cause in `docs/plans/tk-46/README.md`.
+  - From right to left an arrow went the wrong way in a native slider and in native radios: `slider`, `range-slider`, `stars`, `radio`, `chart` (`ui/lib/core.js`).
+  - Safari scrolls to what has the focus a moment later, and undid what a part had done: `table-in-levels` left a cell under the names, `side-panel` lost its place, and a table went up or down when a button in its head got the focus (`holdTop()` in `core.js`).
+  - A table straight in a dialog with no height of its own had a height of 0, so nobody saw a row (`data-flat`, from `work-table.js`).
+  - `cut-words`: a link in what is cut got the focus and stayed out of sight. `list-to-select` and `move-by-hand`: the focus was lost with its row. `number-field`: one less did nothing in an empty field. `chart` and `button-group`: an error in the console at a new size.
+  - `text-editor`: Backspace did not take the first line out of a heading or a list, and words copied in Safari brought spaces that do not break.
+- **Faults of the tests.** The letters of a test page are the same in each browser and on each machine now (`ui/tests/desk-page.ts`); a test asks after WebKit has scrolled; what only Chromium has (forced colours, its accessibility tree, a finger and a keyboard of a phone that a test drives) says so in its `test.skip`.
+- **The night is not green yet:** the board is still too slow in WebKit in the four looks of the base (`docs/NEXT.md`).
+- **The board in WebKit** went from 1.8 to 38 s for one test in two days: a hundred parts, and 1,900 rules that WebKit could not sort, so it asked each of them of each element. The last step of its build gives most of them a key (`keyed()` in `ui/gallery/board_build.py`), with the same weight and the same elements. One pass of styles takes 1.2 s and not 1.9. And a board that was busy for 10 s showed another look than the one in its address: a timer that is late itself waits once more now.
+- **The six parts of the night end together:** they are cut by the time of the tests in WebKit (`ui/tests/times-webkit.json`, `node ui/times.mjs --webkit`). There a test may take 90 s and wait 15 s, for the runner has no graphics card. No limit that a test judges by is changed.
+
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
 AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
 - **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
