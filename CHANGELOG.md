@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
-AR-21.4 · 2026-12-28 · 22:30 to 00:10 UTC (29 December) · 1 h 40 min
+AR-21.4 · 2026-12-28 · 22:30 to 00:17 UTC (29 December) · 1 h 47 min
 - **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.
 - **`field`, `select`, `checkbox`, `radio` and `search` too:** each of the four themes drew them by hand, with boxes of its own round the elements. That markup is gone in the four, and the CSS that only it used. The 11 other themes draw them as before.
 - **What asks for something is drawn one time,** in `ui/lib/draw/field.css`: the name, the box, the line under it, and a button in the box. A select and a field beside each other have one height now.
@@ -23,7 +23,7 @@ AR-21.4 · 2026-12-28 · 22:30 to 00:10 UTC (29 December) · 1 h 40 min
   - the arrow "try again" of `upload` differs in 5 pixels at its edge, by at most 5 of 255.
 - **What is wrong can be read in each theme,** and what stands in a window too. portfolio fills a wrong value with its orange, and the units, the tags and the signs in the box go with it now. In grv a value to edit and a wrong place for files were dark on dark, or light on light, in a box that opens. A new test measures all of these in the four themes, right and wrong, on the page, in a box and in the head of a panel.
 - **An app with rules of its own for `label`, `li` and `input`** does not move or change them. The test knows these rules now.
-- **"Make your kit" has the base too:** it takes five of these. A kit of the four themes has the one markup, in the same box as its other components (`ui/test_make.py`, rule for rule as `take.py`).
+- **"Make your kit" has the base too:** it takes five of these. A kit of the four themes has the one markup, in the same box as its other components (`ui/test_make.py`, rule for rule as `take.py`). The tile of such a part takes two colours as the tiles beside it do; a test on GitHub found it darker, with words at 4.1 to 1. The sweep of random kits (`ui/make/sweep.mjs`) missed a line at the lower edge of a box, one row under what it measured, and sees it now: 200 kits, no fault.
 - **The board, the documentation, the template and each `DESIGN.md`** draw them from the base. Two faults came out on the way and are repaired: the view of one component in all themes, and the page of `field` on the site, had none of its drawing.
 - **The front check** looked for a sign that lies on the words of a field among the elements beside it. In the one markup the name and the hint stand there too, so it asks now if they are on the same line, and it measures a sign that is painted in `::before` or `::after`. The faults that a test plants in the eighteen stand in `theme.css` now, with the same results. No limit changed.
 - **Four tiles of the board** are 4 to 10 px higher, for the fields of esc and the keys of grv.
