@@ -83,6 +83,63 @@ A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans
 - **A sheet of its own for the graphics chip,** and the size in it: a pull paints nothing anew. While a hand comes nearer the sheet is made larger as it is, and it is painted sharp when the hand rests.
 - **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements. The hand of the mouse that closes went down to each word too: 83 to 100 ms at the begin and at the end of a pull, until it stopped at the work.
 
+# Box with handles
+
+Step AR-23.4, 2026-12-29. One new component of the base, drawn in rcl, esc, portfolio and grv. To press: `handles.html`, one file, with the same words in its address; `&long=1` makes each word 40 percent longer. The pictures: `phone-4.jpg`, `desktop-4.jpg`, `themes-4.jpg`, made by `pictures-4.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Box with handles** | A thing on the stage that one places, moves, sizes and turns. A crop frame is the same component in another use | at rest, on, held, with the focus, a crop frame |
+
+## What was decided
+
+- **It is round a stage, and does not make one.** The part holds a `stage`, the boxes in its place, and the numbers. So the zoom, two fingers and the four ways are there already.
+- **The box lies over the work and not in it.** In it the handles would grow with the zoom. The stage tells where the work is, in each frame of a glide too, so a theme can set any glide.
+- **The numbers are px of the work and degrees,** as wide as the work says it is. Lost: a share from 0 to 1, which a person cannot read, and px of the screen, which change with the zoom. An app that has points or millimetres does one sum.
+- **The four numbers are those of the box with no turn,** and the turn goes round its middle. So a turn changes one number. Lost: the corner as one sees it, which changes two more.
+- **A drag gives whole numbers.** Who needs half a px types it.
+- **The other side stays where it is** when a side or a corner is pulled, also when the box is turned.
+- **It stays in the work.** With `data-free` its middle does, for a picture that goes over the edge of a page.
+- **Five fields are the way with no drag.** Each has a minus and a plus, so one press moves by 10 px and turns by 5 degrees. Lost: a button at each handle, 16 of them over the work.
+- **The handles are for a hand alone,** and are not said aloud. A box is one stop of the Tab key. Lost: nine stops for each box.
+- **Round a small box the handles stand further out,** so that no two lie on each other and one can still take the box between them. Lost: handles that go away, for then a small box cannot be made larger by finger.
+- **A side can be taken at each of its points,** so there is something to take when a corner is out of view.
+- **The stage leaves half a handle free round the work.** Else a handle at the edge of a page is cut in half, and has 22 px. A stage with no box gives nothing away.
+- **A finger on a box that has no way to go is the page's.** A crop frame begins as large as the picture, and would else hold the page.
+- **Two lines beside each other, one in the ink and one in the ground of the theme.** One of them is seen on each work, dark or light.
+- **Nothing in it moves by itself,** so it has no name for a movement. It goes along with the stage, whose `--stage-glide` a theme can set.
+- **Two boxes that lie on each other keep the order of the markup,** and the handles of the one that is on lie over both. Lost: a box that is lifted while it is on, for then one sees another order than the app saves.
+- **The app cuts the picture.** The library says where.
+
+# Undo
+
+Step AR-23.6, 2026-12-29. One new component of the base, drawn in rcl, esc, portfolio and grv. To press: `undo.html`, one file, with the same words in its address, and `long=1` for longer words. The pictures: `phone-6.jpg`, `desktop-6.jpg`, `themes-6.jpg`, made by `pictures-6.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Undo** | Steps back and forward for a whole tool, by two buttons and the keys. The app gives the steps, and the component holds their order | a step is there, none is left, on its way, failed |
+
+## What was decided
+
+- **The app gives two functions and a few words for each step.** `did(part, { words, back, forward })`. Lost: a picture of the whole work after each step, which the library would have to understand and to keep.
+- **In a field the keys are the browser's, also when no typing is left there.** Lost: the step of the tool when the field has none, for then the fifth press of one key would do another thing than the fourth.
+- **Outside a field the browser does not hear the key, also when no step is left.** Chrome takes back the typing in a field that lost the focus. Nobody would see it.
+- **A tick, a slider, a list and a field that is only read are no place to type:** there the keys are the step of the tool.
+- **A button is always the step of the tool.** A field tells of itself when one leaves it, and that comes before the press. So "Undo" takes back the name that was just typed.
+- **The sentence is seen and heard.** A key does something far from the buttons, so everybody has to be told what. Two rows are free for it from the beginning, and nothing under it moves. A sentence of more than two rows is whole, and takes a row more.
+- **The same sentence two times goes for 150 ms and comes back,** or a screen reader says it one time for two steps.
+- **A button with no step has a broken line and is not `disabled`:** so it keeps the focus of who pressed it last.
+- **One step at a time.** While one waits for a server the other presses do nothing. What the app does meanwhile lies over it, and what went back then does not come again.
+- **The limit is 100, or `data-most`.** The oldest go, and what they did stays done.
+- **Two tools in one page:** `data-of` names the tool, and the keys are of the one that has the focus. Behind an open dialog, and where nobody can see it, the component hears no key.
+- **The last step of `edit-list`, `several-notes` and `text-editor` is as it was.** Not one line of their code changed.
+- **The arrow has corners,** and its mirror is the way forward. From right to left the two change.
+- From memory, for `www.w3.org` was not asked in this step: that a message is said without the focus (WCAG 2.2, 4.1.3).
+
 # Page strip and signature
 
 Step AR-23.5, 2026-12-29. Two new components of the base, drawn in rcl, esc, portfolio and grv. To press: `pages-sign.html`, one file, with the same words in its address, and `pages=200` and `long=1` (each word 40 % longer). The pictures: `phone-5.jpg`, `desktop-5.jpg`, `themes-5.jpg`, made by `pictures-5.mjs`. The time with 200 pages: `frames-5.mjs`.

@@ -1,8 +1,9 @@
 // What the review of the live site saw on tiles of the board: a bird that is cut, a number under a carving, and a page that is not still after its load.
 // First: python3 ui/gallery/board_build.py --one-file
 import { expect, test, type Page } from '@playwright/test';
+import { FEW } from './looks';
 
-const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
+const FILE = FEW;
 // the board at the sizes of a window that give the lowest tiles, and one of each number of columns
 const WINDOWS = [[360, 740], [390, 844], [768, 1024], [1024, 768], [1280, 720], [1440, 760], [1440, 900], [1700, 900], [1920, 1080]];
 

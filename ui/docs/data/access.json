@@ -1987,6 +1987,56 @@
    }
   },
   {
+   "part": "handles",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-handles.spec.ts",
+     "test": [
+      "all by key: the arrows, with Shift the size, R turns it; the size of the work too; the page does not scroll",
+      "Escape gives back what the hand did, and the app can say no",
+      "by number, typed and by single presses: each of the five; what does not fit is made to fit, and the field says so"
+     ],
+     "say": "not pressed by a test: -, W"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-handles.spec.ts",
+     "test": "in a shadow root and from right to left it is the same; markup that comes later works; axe finds nothing: at rest, near and with the focus",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "help-button",
    "kind": "part",
    "cells": {
@@ -5384,6 +5434,52 @@
      "state": "partly",
      "by": "ui/tests/lib-two-panes.spec.ts",
      "test": "axe finds nothing: beside each other, closed, and under each other",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "undo",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-undo.spec.ts",
+     "test": "all by key: Ctrl Z, Ctrl Shift Z and Ctrl Y from anywhere, the two buttons with Tab, and at the end a word says it",
+     "say": "not pressed by a test: on a Mac the keys are those with the command key, and Ctrl Z is none; on a Mac the keys are those with the command key, and Ctrl Z is none"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-undo.spec.ts",
+     "test": "axe finds nothing: at rest, with steps and after one",
      "say": "on the bare part, with no look"
     },
     "person": {

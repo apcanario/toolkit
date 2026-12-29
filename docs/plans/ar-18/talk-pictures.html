@@ -2209,9 +2209,9 @@ function zoomed(v, zoom, x = 0, y = 0) {
   return true;
 }
 /** Holds the view so that the picture goes no further than its own edge, and writes it. wide, high: the picture at 1, as it lies there. Gives back how far it can go to each side.
- *  pictures: what the four names are written on. All that is in it hears of them, so a part whose picture is a page with thousands of words gives none, and writes the view itself. */
-function lay(v, stage, wide, high, pictures) {
-  const farX = Math.max(0, (wide * v.zoom - stage.clientWidth) / 2), farY = Math.max(0, (high * v.zoom - stage.clientHeight) / 2);
+ *  pictures: what the four names are written on. All that is in it hears of them, so a part whose picture is a page with thousands of words gives none, and writes the view itself. edge: px that stay free between the edge of the picture and that of the stage. */
+function lay(v, stage, wide, high, pictures, edge = 0) {
+  const farX = Math.max(0, (wide * v.zoom - stage.clientWidth) / 2 + edge), farY = Math.max(0, (high * v.zoom - stage.clientHeight) / 2 + edge);
   v.x = between(-farX, v.x, farX); v.y = between(-farY, v.y, farY);
   for (const picture of pictures) for (const [name, value] of [['--picture-zoom', v.zoom], ['--picture-turn', `${v.turn}deg`], ['--picture-x', `${v.x}px`], ['--picture-y', `${v.y}px`]]) picture.style.setProperty(name, value);
   stage.toggleAttribute('data-moves', farX > 0 || farY > 0);

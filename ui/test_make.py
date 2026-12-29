@@ -78,7 +78,7 @@ class Kit(unittest.TestCase):
             name, parts = key.split(" ")
             with self.subTest(look=name, parts=parts):
                 there = [p for p in parts.split(",") if name in themes and p in take.based(source.there)]
-                self.assertEqual(css, take.in_page(take.base_of(themes[name], there, text, page=False) + take.weighed(text("ui/gallery/board_places.css"), page=False)) if there else "")
+                self.assertEqual(css, take.in_page(take.base_of(themes[name], there, text, page=False) + take.weighed(maker.board_each.places(UI), page=False)) if there else "")
 
     def test_what_may_not_go_out_does_not(self):
         """The emblem of a style and the names that ui/product/looks.json changes: a kit has what the public folder has."""

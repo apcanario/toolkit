@@ -1,10 +1,11 @@
 // The type of rcl (AR-20): no text under 14 px, and none lighter than 400 under 18 px, in each part, by day and by night, for a finger and dense, at 390 and 1440 px.
 // It reads what the browser gives to each text, with the words that CSS writes, those of a closed box, and those that an instrument of the board writes when it is used. The literals in the files: ui/test_rcl.py. First: python3 ui/gallery/board_build.py --one-file
 import { expect, test } from '@playwright/test';
+import { WHOLE } from './looks';
 
 const at = (path: string) => new URL(path, import.meta.url).href;
 /** Between them these pages show each part that rcl draws; the parts of a desktop app stand in the last six in their own frame. */
-const PAGES = ['../gallery/out/switchboard.html?theme=rcl', ...['lib-em/ten', 'lib-shop/shop', 'lib-learn/reading', ...['desk', 'tools-form', 'tag-pick', 'many-bar', 'side-crumbs', 'waiting'].map(n => `ar-18/${n}`)].map(n => `../../docs/plans/${n}.html#look=rcl`)];
+const PAGES = [`${WHOLE}?theme=rcl`, ...['lib-em/ten', 'lib-shop/shop', 'lib-learn/reading', ...['desk', 'tools-form', 'tag-pick', 'many-bar', 'side-crumbs', 'waiting'].map(n => `ar-18/${n}`)].map(n => `../../docs/plans/${n}.html#look=rcl`)];
 
 for (const path of PAGES) for (const width of [390, 1440]) test(`rcl, ${path.match(/([\w-]+)\.html/)![1]} at ${width} px: each text has 14 px, and 400 under 18 px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });

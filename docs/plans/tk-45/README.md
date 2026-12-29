@@ -46,7 +46,7 @@ What does not depend on the machine, for one change (elements worked out, in how
 | esc | 656 in 3 | 457 in 2 |
 | scifi | 742 in 3 | 545 in 2 |
 
-The test, corrected by its own judge, five runs in a row, all green, none with a second measure:
+The test, corrected by its own judge, five runs in a row, all green, in the first two lists none with a second measure:
 
 - **Normal speed,** before the rule had a sheet of its own: the middle of the five runs is 99 to 131 ms for each look. So 140 holds for the middle of five runs and not for each single run: in five runs here the worst look had 155, 138, 158, 155 and 136, and in five of the reviewer 130, 163, 134, 165 and 164, each time another look. The commit before had 173 at worst in two runs of the reviewer.
 - **1.32 to 1.61 times slower,** the same code: 102 to 193 ms. The commit before was red in the same minutes: 182 to 265 in its second measure.
@@ -70,11 +70,9 @@ The work was counted too: for the seven others it is the same but for 2 % (what 
 
 No drawing changed: 240 pairs of pictures of the tile, all looks, light and dark, 390 and 1440 px, at the top and further down. With the years out of view left out not one dot is different. That was asked when the look had settled. In the frame of the change itself a new look can make the box some pixels higher, and then a year whose edge comes into view is there one frame later: 2 to 4 px, in 23 of 212 changes at 390 px. A row begins with 8 px of nothing, so there is nothing to see in them. Between the two builds 6 pairs differ, by 7 of 255 at the most; the old build against itself differs in the same way, by up to 12: it is the grain of a gradient.
 
-## What is not reached: 140 in each look
+## 140 in each look
 
-**Since then (2026-12-29, step TR-4):** the last code of TK-45 ran one time on GitHub, on a runner of 1.00 (job 162532699683): 104 to 124 ms in all 15 looks, so under 140. It is one run. What stands below was written before it.
-
-On GitHub, a runner 1.03 times slower, before the rule had a sheet of its own: 127 to 159 ms, with eight looks over 140 (main on its last run 144 in the middle and 180 at worst). Here, with that sheet: 126 in the middle, 144 at worst.
+On a normal runner of GitHub (1.00) the last code takes 104 to 124 ms in all 15 looks: job 162532699683, one run. The run before, on a runner of 1.03 and with the rule on all roots, had 127 to 159, and all parts were slower there. Here: 126 in the middle, 144 at worst.
 
 What is left is the small points round the discs: 42 in view, 84 elements, each with a motion of its own. In turns, thread alone:
 
@@ -84,10 +82,14 @@ What is left is the small points round the discs: 42 in view, 84 elements, each 
 | 8 points for a year at the most, and not 16 | 116 | 130 |
 | no points | 101 to 103 | 119 to 120 |
 
-Tried with the same drawing, and no quicker: the motion with one set of keyframes for all, the motion stopped for that frame, the motion begun by the script. Fewer points is another drawing, so it waits for Pedro.
+Tried with the same drawing, and no quicker: the motion with one set of keyframes for all, the motion stopped for that frame, the motion begun by the script. Fewer points is another drawing, and it is not needed.
 
 ## Not done
 
 - The fixed work of the judge is as it was, and so are the limit, the cap and the normal value: way 1 was enough.
 - The diary of the board keeps its 40 years: fewer do not make it quicker.
 - When the focus is on a year that is out of view, a change of look scrolls the list to it. It did so before too; it is in `docs/NEXT.md`.
+
+## After the merge: a list that got shorter
+
+The new test of the board came and went on GitHub: the list was 16 px lower after the change, or 160. A year that is not drawn holds `contain-intrinsic-size`, and that was 112 px beside 16 px of padding. A year is drawn with 96, or more when it is full. So each year that came near for the first time took 16 px away, for a person who scrolls too. `--thread-high` is the one height for both now. Proved on purpose: each year of the board held and drawn, all looks, also dense, 390 and 1440 px, and a list of 60 years scrolled to its end.

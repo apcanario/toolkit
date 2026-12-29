@@ -1,0 +1,20 @@
+/* The layout of a box with handles, one for all looks: the stage, the numbers beside it or under it, the box over the work, and round the box eight handles and the one that turns it. The library writes the place, the size and the turn on the box itself. No colour: a look gives it.
+   --handles-hit is how large a handle is to the hand, at each size of the work: 44 px, and what a look gives a mouse. */
+:where([data-part="handles"]) { display: flex; flex-wrap: wrap; align-items: start; min-width: 0; --handles-hit: 44px; }
+:where([data-part="handles"]) > :where([data-part="stage"]) { flex: 999 1 400px; } :where([data-part="handles"]) > :where([data-el="numbers"]) { flex: 1 1 180px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); align-items: end; min-width: 0; margin: 0; }
+[data-part="handles"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* before the library has measured the work nobody sees where the box belongs */
+[data-part="handles"] [data-el="view"] > [data-el="box"] { position: absolute; left: 0; top: 0; place-self: start; box-sizing: border-box; visibility: hidden; cursor: move; } [data-part="handles"] [data-el="view"] > [data-el="box"][data-laid] { visibility: inherit; }
+/* the handles of the one that is on, and its line, lie over all boxes. What is in it does not: one sees the order that the markup has */ [data-part="handles"] [data-el="box"][data-on]::after { z-index: 1; } [data-part="handles"] [data-el="box"][data-on] > [data-el="grips"] { z-index: 2; }
+[data-part="handles"] [data-el="box"]::before, [data-part="handles"] [data-el="box"]::after, [data-part="handles"] [data-el="box"] > [data-el="grips"] { rotate: var(--handles-turn, 0deg); }
+/* what lies in the box has the px of the work, and is made as large as the work is */
+[data-part="handles"] [data-el="box"] > [data-el="thing"] { display: block; box-sizing: border-box; max-width: none; margin: 0; overflow: hidden; position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none; }
+/* round a box of less than two handles they stand further out, so that no two lie on each other and one can still take the box between them */
+[data-part="handles"] [data-el="box"] > [data-el="grips"] { position: absolute; inset: min(0px, 50% - var(--handles-hit) / 2); } [data-part="handles"] [data-el="box"][data-on] > [data-el="grips"] { inset: min(0px, 50% - var(--handles-hit)); }
+[data-part="handles"] [data-el="grips"] > * { position: absolute; box-sizing: border-box; display: grid; place-items: center; width: var(--handles-hit); height: var(--handles-hit); margin: calc(var(--handles-hit) / -2); touch-action: none; } [data-part="handles"] [data-el="box"]:not([data-on]) > [data-el="grips"] > * { display: none; }
+[data-part="handles"] [data-way*="top"] { top: 0; } [data-part="handles"] [data-way*="bottom"] { top: 100%; } [data-part="handles"] [data-way*="left"] { left: 0; } [data-part="handles"] [data-way*="right"] { left: 100%; }
+/* a side is taken at each point of it, from corner to corner */
+[data-part="handles"] :is([data-way="top"], [data-way="bottom"]) { left: calc(var(--handles-hit) / 2); width: calc(100% - var(--handles-hit)); margin-inline: 0; } [data-part="handles"] :is([data-way="left"], [data-way="right"]) { top: calc(var(--handles-hit) / 2); height: calc(100% - var(--handles-hit)); margin-block: 0; }
+[data-part="handles"] [data-el="turn"] { left: 50%; top: calc(-1 * var(--handles-hit)); cursor: grab; } [data-part="handles"] [data-el="turn"][data-side="bottom"] { top: calc(100% + var(--handles-hit)); } [data-part="handles"] [data-el="turn"][data-side="in"] { top: var(--handles-hit); }
+[data-part="handles"] [data-el="turn"][data-side="right"] { left: calc(100% + var(--handles-hit)); top: 50%; } [data-part="handles"] [data-el="turn"][data-side="left"] { left: calc(-1 * var(--handles-hit)); top: 50%; }
+@media (scripting: none) { [data-part="handles"] > [data-el="numbers"], [data-part="handles"] [data-el="view"] > [data-el="box"] { display: none; } }

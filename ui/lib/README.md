@@ -11,7 +11,35 @@ node ui/times.mjs                                         # where the time of th
 TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request with your changes looks at, what it leaves out, and why
 ```
 
-**Keep your tests cheap.** The tests of a component stand in `ui/tests/lib-<its name>.spec.ts`, and nowhere else: then a pull request that does not reach the component leaves them out (`ui/touched.mjs`), and main runs them. A loop over all components inside of another file asks `runs(name)`, or it makes each pull request longer with each component. The files that start everything are those that all share: `ui/lib/draw`, the tokens and the style sheet of a look, `core.js` and the other helpers, the check, the helpers of the tests, and each file that is new. So a repair of one component stays in its own files where it can. Before a new test, look if a fault that you plant is found already: then the test is there. After a slice with many tests: `node ui/times.mjs --write`, which cuts the four parts of `board` again so that they end together.
+**A new component** brings files of its own and changes no list. They all have its name, `<name>`:
+
+| File | What it is |
+|---|---|
+| `ui/lib/<name>.js`, `<name>.css`, `parts/<name>.json`, `.html`, `.guide.json`, `.<an example>.html` | what it does, its layout, its contract, its markup, its guide |
+| `ui/lib/draw/<name>.css` | how the base draws it. Each rule begins with `[data-part="<name>"]`, or it could reach another component |
+| `ui/each/<name>.json` | what the board, the check, the site and the tests ask of each component. Before it was a line in ten shared lists |
+| `ui/each/<name>.check.mjs`, `<name>.page.js` | only when the check asks more of it than of all: `export default async ({ tab, say, snap, … }) => {}` in Node, and `export default ({ cell, settled, … }) => ({ name: () => {} })` in the browser, for `tab.do('name')` |
+| `ui/tests/lib-<name>.spec.ts` | its tests |
+
+`ui/each/<name>.json`, for example `{ "word": "Night light", "height": 200, "states": "rest hover focus pressed|asleep", "takes": { "button": ["PRESS"] }, "undrawn": ["ram", "wado"] }`. A key that nobody reads is an error. The first five are needed (`takes` when it has a control):
+
+| Key | What it says |
+|---|---|
+| `word` | its name on the board |
+| `height` | px of its tile in the check, 342 px wide |
+| `states` | each state of its contract: those that the check puts on a control, and after the first `\|` those that it only knows |
+| `takes` | for each control the states that it can be in; `PRESS` is hover, focus and pressed |
+| `undrawn` | the looks that do not draw it yet. `ui/test_undrawn.py` has their line in `BEGAN` too, for this list only gets shorter |
+| `is` | `room`, `modal`, `layer`, `pick`, `fits`, `hangs`: the lists of `ui/front-check.mjs` and `front-check-page.js` with these names say what each means; `late`: it draws only when a person comes near; `opens`: the selector of what opens |
+| `made_of`, `unseen` | the layouts of others that it stands on; selectors of what is for the ear only, each with `[data-part="<name>"]` |
+| `tile`, `one`, `place` | px of its tile on the board, and in the view of one part in all looks, when that is not the usual one; declarations for its place in the tile |
+| `by_script`, `away` | selectors: what its script draws, so a page with no script lacks it; controls that have no box until they are used; each with `[data-part="<name>"]` |
+| `search`, `access` | the words that other kits have for it; `{ "file": its test, "wcag": the test with axe, "keys": { key of the contract: name of a test } }` |
+| `planted` | the faults that the check must find in it, as those in `DESK` of `ui/tests/front-check.spec.ts` |
+
+A new shared helper beside it (as `scale.js`) is free too, as long as only new or changed components take it. Then the pull request runs its tests, the check of it in each look, its page, and one pass of the shared tests over a board with this tile and a few others. A line in one of the old lists still works; it starts all, and the log says so. To see it: `TOUCHED_BASE=origin/main node ui/touched.mjs`.
+
+**Keep your tests cheap.** The tests of a component stand in `ui/tests/lib-<its name>.spec.ts`, and nowhere else: then a pull request that does not reach the component leaves them out (`ui/touched.mjs`), and main runs them. A file that tests some components together and has the name of none stands in `TOGETHER` of `ui/touched.mjs`. A loop over all components inside of another file asks `runs(name)`, or it makes each pull request longer with each component. **A test that opens the board** takes `WHOLE` or `FEW` of `ui/tests/looks.ts`: `WHOLE` only when it looks at each tile, for a tile costs time each time that a page with it is opened. The files that start everything are those that all share: the tokens and the style sheet of a look, `core.js` and the other helpers, the lists, the check, the helpers of the tests, a rule that can reach another component, and each new file with no name of a component. So a repair of one component stays in its own files where it can. Before a new test, look if a fault that you plant is found already: then the test is there. After a slice with many tests: `node ui/times.mjs --write`, which cuts the four parts of `board` again so that they end together.
 
 | Part | The library does | State is in |
 |---|---|---|
@@ -104,6 +132,8 @@ TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request 
 | doors | panels side by side, one open, the others as strips with their names; with no room they lie under each other (`doors.css`: its layout, and the slide is of the look) | `aria-expanded`, `inert`, `data-under`, `--doors-many` |
 | compare | two states of one thing on each other and a line between them: a native range, that a finger, the mouse and a press on the picture write too; nearer with `zoom.js`, as `large-picture`. One finger never takes the scroll of the page (`compare.css`: its layout) | native `value`, `--compare-at`, `aria-pressed` on the names, `data-moves` on the stage, `hidden` on the four ways |
 | stage | the place where the work lies: a page, a slide, a picture. It is laid whole into the place, and a person moves it and comes nearer, with `zoom.js`, by finger, mouse, wheel, key and button. One finger is the page's again where the work ends (`stage.css`: its layout) | `data-laid`, `data-moves` and `data-held` on the view, `translate` and `scale` on the work, `aria-disabled` on the buttons |
+| handles | a box on a `stage`, that a person moves, sizes and turns: a picture, a text, or the frame of a crop. Its five numbers are px of the work and degrees, the same at each zoom, and stand in number fields too; a handle has one size on the screen (`handles.css`: its layout) | `data-x`, `data-y`, `data-wide`, `data-high`, `data-turn`, `data-on` and `data-held` on the box; `value`, `min` and `max` of the numbers |
+| undo | the steps of a whole tool, back and forward, by two buttons and by the keys. The app gives each step with `did(part, { words, back, forward })`; the library holds the order and the limit, and says what went back. In a field the keys are the browser's (`undo.css`: its layout) | `aria-disabled`, `aria-busy` and `title` on the buttons, the words of `said`; the steps themselves are in no markup |
 | file-preview | one file as a tile: its picture or its first page, its name and its size; with none a sheet with the end of the name, and a word. `show(part, file, picture)` puts a file in it (`file-preview.css`: its layout) | `data-is`, `hidden` on its two words |
 | page-strip | the pages of a document, small, in a grid: ticked, moved, turned and deleted, by mouse, by finger at the grip, by button and by key; what is ticked goes together, each step is said and can be taken back (`page-strip.css`: its layout) | the order of the markup, `checked`, `data-turned`, `hidden`, `data-held` and `data-drop` while one drags |
 | signature | a name by hand, drawn on a paper or typed; `picture(part)` gives the app a picture of it. Nothing is stored or sent (`signature.css`: its layout) | `d` of its path, the native radios and input, `data-is`, `data-way` |
@@ -251,7 +281,7 @@ TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request 
 - **The panel beside the page** (`side-panel`) stands in one row with the page: `<div data-el="frame"><main data-el="page">…</main><dialog data-part="side-panel" data-side="(min-width: 900px)">`. Write what is in it in `partchange`, for the row in `item`.
 - **A wait** (`progress`, `waiting`; what they share is in `said.js`) is one word that the app writes, `data-is`: `work`, then `done` or `failed`. The library shows the line of that word in a live region, so a screen reader hears the start and the end. A count goes into `value`, which is not in that region.
 - **Two sizes.** `data-size="dense"` on the page or on a box. A look draws it; the state `dense` in a contract says that the part has it.
-- **What a look does not draw yet** stands in `undrawn.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
+- **What a look does not draw yet** stands in `undrawn.json`, or for a component with a file of its own in `ui/each/<name>.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
 
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.
 

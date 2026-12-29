@@ -2,7 +2,7 @@
 // The files are read by ui/test_eightbit.py. First: python3 ui/gallery/board_build.py --one-file
 import { readFileSync } from 'node:fs';
 import { expect, test as base, type Page } from '@playwright/test';
-import { MODES, PARTS } from './looks';
+import { FEW, MODES, PARTS } from './looks';
 
 // Some machines draw text with coloured parts of a pixel (a font setting for LCD screens). That is the machine's, not the drawing: it is off here.
 const test = base.extend<{}, {}>({
@@ -10,7 +10,7 @@ const test = base.extend<{}, {}>({
 });
 // the tile stands on the grid of dots, away from the corner of the window
 const AT = 40;
-const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
+const FILE = FEW;
 const TOKENS = JSON.parse(readFileSync(new URL('../concepts/eightbit/design/tokens.json', import.meta.url), 'utf8')).sets.light.primitive;
 const SIX = ['ink', 'bone', 'lamp', 'rust', 'verdigris', 'lilac'].map(n => TOKENS[n].$value.hex as string);
 

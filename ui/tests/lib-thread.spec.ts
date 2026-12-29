@@ -142,6 +142,22 @@ test('each row says if it is in view, a silence too: one that is stands fixed as
   await w(page, "part.querySelector('[data-el=\"years\"]').scrollTop = 1500");
   await expect.poll(async () => await right() && (await all())[0].says).toBe('out');
 });
+test('a year that is not drawn yet is held as high as it is when it is drawn, a full one and a small one: the list is as long at its end as at its beginning', async ({ page }) => {
+  await open(page, { data: `const DATA = { groups: [{ id: 'g', name: 'G', role: 1 }], items: Array.from({ length: 60 }, (_, y) => Array.from({ length: [1, 160, 5, 110, 2][y % 5] }, (_, i) => ({ id: y + '-' + i, date: String(2060 - y), name: 'T' + i, group: 'g' }))).flat() };`, high: 'height: 400px;' });
+  const [held, drawn, long, after] = await page.evaluate(async () => {
+    const box = (window as any).part.querySelector('[data-el="years"]'), rows = [...box.children] as HTMLElement[], high = () => rows.map(r => r.getBoundingClientRect().height), frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    await frames();
+    const held = high(), long = box.scrollHeight;
+    for (const r of rows) r.style.contentVisibility = 'visible';
+    const drawn = high();
+    for (const r of rows) r.style.contentVisibility = '';
+    for (let top = 0; top < long; top += 300) { box.scrollTop = top; await frames(); }
+    return [held, drawn, long, box.scrollHeight];
+  });
+  expect(new Set(drawn).size, 'years of more than one height').toBeGreaterThan(2);
+  expect(held).toEqual(drawn);
+  expect(after).toBe(long);
+});
 test('with motion: the year unfolds in 1.2 s, its days come in one after the other, 28 ms apart, and a year comes in when one scrolls to it', async ({ page }) => {
   await open(page, { still: false, high: 'height: 240px;' });
   const seen = (y: number) => page.locator(`[data-year="${y}"]`).evaluate(r => r.hasAttribute('data-seen'));
