@@ -33,8 +33,8 @@
     },
     {
       "say": "how it went over a year is the point",
-      "instead": "none",
-      "why": "one trend has two points in time. A chart does it, and the library has none yet"
+      "instead": "chart",
+      "why": "one trend has two points in time, and a line shows all of them"
     }
   ],
   "app_gives": [
@@ -81,6 +81,7 @@
     "no person has tested it with a screen reader"
   ],
   "related": [
+    "chart",
     "used-space",
     "record-facts",
     "table",

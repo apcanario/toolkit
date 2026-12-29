@@ -969,6 +969,67 @@ svg { display: block; pointer-events: none; }
 @media (forced-colors: active) {
 :root:root :where([data-part="cells-to-edit"] thead [data-edits]):where(:not([class]))::after, :root:root :where([data-part="cells-to-edit"] thead [data-edits] > button):where(:not([class]))::before, :root:root :where([data-part="cells-to-edit"] [data-field]):where(:not([class]))::after, :root:root :where([data-part="cells-to-edit"] tbody [aria-invalid="true"]):where(:not([class]))::before, :root:root :where([data-part="cells-to-edit"] > [data-el="outcome"] [data-el="done"]):where(:not([class]))::before, :root:root :where([data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]):where(:not([class]))::before, :root:root :where([data-part="cells-to-edit"] > [data-el="error"]):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
 }
+:root:root :where([data-part="chart"]):where(:not([class])) { margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="chart"] [data-el="heading"]):where(:not([class])) { padding: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+:root:root :where([data-part="chart"] :is([data-el="text"], [data-el="at"], [data-el="unit"], [data-el="none"], [data-el="said"])):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; }
+:root:root :where([data-part="chart"] [data-el="text"]):where(:not([class])) { max-width: 60ch; margin-block-start: calc(4 * var(--a-unit)); }
+:root:root :where([data-part="chart"] > [data-el="stage"]):where(:not([class])) { margin-block-start: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="chart"] [data-el="at"]):where(:not([class])) { font-weight: var(--a-weight-control); }
+:root:root :where([data-part="chart"] [data-el="key"]):where(:not([class])) { gap: calc(4 * var(--a-unit)) calc((24 - 8 * var(--a-dense)) * var(--a-unit)); margin: calc(4 * var(--a-unit)) 0 0; padding: 0; }
+:root:root :where([data-part="chart"] [data-el="one"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); margin: 0; padding: 0; }
+:root:root :where([data-part="chart"] [data-el="value"]):where(:not([class])) { font: var(--a-weight-control) var(--a-size)/1.4 var(--a-font-data); font-variant-numeric: tabular-nums; }
+:root:root :where([data-part="chart"] [data-el="unit"]):where(:not([class])) { margin-block: calc((20 - 8 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); color: var(--a-quiet); font-size: var(--a-size-small); }
+:root:root :where([data-part="chart"] :is([data-el="tick"], [data-el="day"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); font-variant-numeric: tabular-nums; }
+:root:root :where([data-part="chart"] [data-el="name"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
+:root:root :where([data-part="chart"] svg [data-el]):where(:not([class])) { fill: none; stroke: var(--a-line); stroke-width: 1px; }
+:root:root :where([data-part="chart"] svg [data-el="grid"]):where(:not([class])) { stroke: color-mix(in srgb, var(--a-ink) 22%, transparent); }
+:root:root :where([data-part="chart"] svg :is([data-el="base"], [data-el="notch"])):where(:not([class])) { stroke: var(--a-ink); }
+:root:root :where([data-part="chart"] svg [data-broken]):where(:not([class])) { stroke-dasharray: 2 6; stroke-width: 2px; }
+:root:root :where([data-part="chart"] svg [data-el="lead"]):where(:not([class])) { stroke: var(--a-quiet); }
+:root:root :where([data-part="chart"] svg [data-line]):where(:not([class])) { --ink: var(--a-ink); stroke: var(--ink); stroke-width: 1.500px; stroke-linejoin: round; }
+:root:root :where([data-part="chart"] svg [data-main]):where(:not([class])) { --ink: var(--a-mark); }
+:root:root :where([data-part="chart"] svg [data-main][data-el="line"]):where(:not([class])) { stroke-width: 3px; }
+:root:root :where([data-part="chart"] svg [data-el="line"][data-line="2"]):where(:not([class])) { stroke-dasharray: 7 4; }
+:root:root :where([data-part="chart"] svg [data-el="line"][data-line="3"]):where(:not([class])) { stroke-dasharray: 2 3; }
+:root:root :where([data-part="chart"] svg [data-el="line"][data-line="4"]):where(:not([class])) { stroke-dasharray: 12 3 2 3; }
+:root:root :where([data-part="chart"] svg [data-el="point"]):where(:not([class])) { fill: var(--a-ground); stroke-dasharray: none; }
+:root:root :where([data-part="chart"] svg [data-el="point"][data-main]):where(:not([class])) { fill: var(--ink); }
+:root:root :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])):where(:not([class])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
+:root:root :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]):where(:not([class])) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
+:root:root :where([data-part="chart"] [data-el="hand"]):where(:not([class])) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
+:root:root :where([data-part="chart"] [data-el="hand"]):where(:not([class]))::-moz-range-track { background: none; }
+:root:root :where([data-part="chart"] [data-el="hand"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+:root:root :where([data-part="chart"] > :is([data-el="none"], [data-el="said"])):where(:not([class])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="chart"] > [data-el="none"]):where(:not([class])) { color: var(--a-quiet); }
+:root:root :where([data-part="chart"] > [data-el="said"]:not(:has(> :not([hidden])))):where(:not([class])) { margin: 0; }
+:root:root :where([data-part="chart"] [data-el="failed"]):where(:not([class])) { font-weight: var(--a-weight-control); }
+:root:root :where([data-part="chart"] > [data-el="numbers"]):where(:not([class])) { margin-block-start: calc((12 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="chart"] [data-el="summary"]):where(:not([class])) { box-sizing: border-box; display: flex; align-items: center; gap: calc(8 * var(--a-unit)); width: fit-content; list-style: none; min-height: var(--a-hit); padding: calc((var(--a-hit) - 1.4em) / 2) 0; color: inherit; font: inherit; line-height: 1.4; cursor: pointer; text-decoration: underline 1px; text-underline-offset: 4px; -webkit-tap-highlight-color: transparent; }
+:root:root :where([data-part="chart"] [data-el="summary"]):where(:not([class]))::-webkit-details-marker { display: none; }
+:root:root :where([data-part="chart"] [data-el="summary"]):where(:not([class]))::before { content: ""; flex: none; width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
+:root:root :where([data-part="chart"] [data-el="summary"]:dir(rtl)):where(:not([class]))::before { scale: -1 1; }
+:root:root :where([data-part="chart"] [open] > [data-el="summary"]):where(:not([class]))::before { rotate: 90deg; scale: 1 1; }
+@media (hover: hover) {
+:root:root :where([data-part="chart"] [data-el="summary"]:hover):where(:not([class])) { text-decoration-thickness: 2px; }
+}
+:root:root :where([data-part="chart"] [data-el="summary"]:active):where(:not([class])) { text-decoration: underline 2px var(--a-mark); }
+:root:root :where([data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+:root:root :where([data-part="chart"] [data-el="scroll"]:focus-visible):where(:not([class])) { outline-offset: -2px; }
+:root:root :where([data-part="chart"] [data-el="table"]):where(:not([class])) { margin: 0; border-collapse: collapse; font: inherit; }
+:root:root :where([data-part="chart"] :is(th, td)):where(:not([class])) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; }
+:root:root :where([data-part="chart"] :is(th, td):first-child):where(:not([class])) { padding-inline-start: 0; text-align: start; }
+:root:root :where([data-part="chart"] thead th):where(:not([class])) { border-color: var(--a-ink); font-weight: var(--a-weight-control); }
+:root:root :where([data-part="chart"] td):where(:not([class])) { font-family: var(--a-font-data); font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) {
+:root:root :where([data-part="chart"] svg):where(:not([class])) { forced-color-adjust: none; }
+:root:root :where([data-part="chart"] [data-el="summary"]):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
+:root:root :where([data-part="chart"] svg [data-el]):where(:not([class])) { stroke: GrayText; }
+:root:root :where([data-part="chart"] svg :is([data-el="base"], [data-el="notch"], [data-el="lead"], [data-el="cross"] > path)):where(:not([class])) { stroke: CanvasText; }
+:root:root :where([data-part="chart"] svg [data-line]):where(:not([class])) { --ink: CanvasText; stroke: var(--ink); }
+:root:root :where([data-part="chart"] svg [data-main]):where(:not([class])) { --ink: Highlight; }
+:root:root :where([data-part="chart"] svg [data-el="point"]):where(:not([class])) { fill: Canvas; }
+:root:root :where([data-part="chart"] svg [data-el="point"][data-main]):where(:not([class])) { fill: var(--ink); }
+}
 :root:root :where([data-part="checkbox"]):where(:not([class])) { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="checkbox"] > [data-el="label"]):where(:not([class])) { margin: 0 0 4px; padding: 0; color: var(--a-ink-label); font: var(--a-style-label) var(--a-weight-label) var(--a-size-label)/1.3 var(--a-font-label); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
 :root:root :where([data-part="checkbox"] > [data-el="item"]):where(:not([class])) { position: relative; display: flex; align-items: center; gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
