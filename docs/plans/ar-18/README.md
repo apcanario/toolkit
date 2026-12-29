@@ -1756,7 +1756,7 @@ A new kind is told to `data-kind` in `parts/chart.json`, to the front check (`ch
 node --test ui/scale.test.mjs                                   # the arithmetic: axis, words of a tick, room
 cd ui && npx playwright test lib-chart
 cd ui && npx playwright test front-check -g "chart"
-node docs/plans/ar-18/faults-43.mjs                             # 83 planted faults of the library, each is found
+node docs/plans/ar-18/faults-43.mjs                             # 86 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

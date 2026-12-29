@@ -70,13 +70,13 @@
   }
  },
  "swap": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "cpu": 6,
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 87,
-  "worst": 408,
+  "median": 91,
+  "worst": 258,
   "limit": 200
  }
 }

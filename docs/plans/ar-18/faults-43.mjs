@@ -58,7 +58,7 @@ export const FAULTS = [
   { name: "the names never stand at the ends", in: CHART, file: "chart.js", from: "wide >= BESIDE && lines", to: "false && lines", test: "the words of the axes" },
   { name: "the names stand on each other", in: CHART, file: "chart.js", from: "moved = apart(heights, tall, foot + tall / 2)", to: "moved = heights", test: "the words of the axes" },
   { name: "no line leads to a name that moved", in: CHART, file: "chart.js", from: "> 3) svg.append", to: "> 9999) svg.append", test: "the words of the axes" },
-  { name: "another width is not seen", in: CHART, file: "chart.js", from: "v.plot = plot; sizes.observe(plot);", to: "v.plot = plot;", test: "the words of the axes" },
+  { name: "another width is not seen", in: CHART, file: "chart.js", from: "v.near = true; sizes.observe(plot);", to: "v.near = true;", test: "the words of the axes" },
   { name: "larger letters are not seen", in: CHART, file: "chart.js", from: " sizes.observe(named(el, 'tick'));", to: "", test: "larger letters" },
   { name: "larger letters change nothing", in: CHART, file: "chart.js", from: " && letterOf(el) === v.letter", to: "", test: "larger letters" },
   { name: "all points are alike", in: CHART, file: "chart.js", from: "d: FORMS[i % FORMS.length], transform", to: "d: FORMS[0], transform", test: "the lines differ" },
@@ -91,8 +91,11 @@ export const FAULTS = [
   { name: "a press leaves the keys behind", in: CHART, file: "chart.js", from: "named(el, 'hand').focus({ preventScroll: true, focusVisible: false });", to: "", test: "a long name" },
   { name: "a word with no size stops the page", in: CHART, file: "chart.js", from: " || e.offsetWidth", to: "", test: "the style sheet" },
   { name: "a tr that is used again is the same row", in: CHART, file: "chart.js", from: "r => r.el === v.row?.el && r.name === v.row.name, ", to: "r => r.el === v.row?.el, ", test: "uses its rows again" },
-  { name: "the app gets a tr that is gone", in: CHART, file: "chart.js", from: "data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); ", to: "", test: "uses its rows again" },
+  { name: "the app gets a tr that is gone", in: CHART, file: "chart.js", from: "v.letter) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); ", to: "v.letter) { ", test: "uses its rows again" },
   { name: "a table that changed in a listener is not seen", in: CHART, file: "chart.js", from: "now === rows ? n : rowOf({ row: rows[n] }, now);\n  if (there >= 0) stay(v, hand, now, there);", to: "n;\n  stay(v, hand, rows, n);", test: "a listener" },
+  { name: "it measures when nobody is near", in: CHART, file: "chart.js", from: "if (!v.near && !empty &&", to: "if (false && !empty &&", test: "far out of view" },
+  { name: "what waited is never drawn", in: CHART, file: "chart.js", from: "if (v.near && v.late && !isControlled(el)) draw(el);", to: "", test: "far out of view" },
+  { name: "new numbers wait too", in: CHART, file: "chart.js", from: " && told === v.told) {", to: ") {", test: "far out of view" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

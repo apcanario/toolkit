@@ -94,6 +94,12 @@ test('the words of the axes stand clear of each other and in the part, at each w
 test('larger letters while it stands: the axis gives them their room', async ({ page }) => {
   await open(page, PART, { css: CSS }); const start = () => hand(page).boundingBox().then(b => b!.x), was = await start(); await page.addStyleTag({ content: '[data-el="tick"] { font-size: 28px !important }' }); await expect.poll(start).toBeGreaterThan(was + 15);
 });
+test('far out of view: it is measured again only when a person comes near, and new numbers are there at once', async ({ page }) => {
+  await open(page, `<div style="height: 4000px"></div>${PART}`, { css: CSS }); await page.waitForTimeout(150); const start = () => page.locator('[data-el="hand"]').evaluate(e => parseFloat((e as HTMLElement).style.left)), was = await start();
+  await page.addStyleTag({ content: '[data-el="tick"] { font-size: 28px !important }' }); await page.evaluate(() => { const w = window as any; w.sync(w.one('[data-part]')); }); await page.waitForTimeout(150); expect(await start(), 'it waits').toBe(was);
+  await page.evaluate(() => { const row = (window as any).one('tbody').rows[11]; row.cells[1].textContent = '1590'; }); await expect(values(page).first()).toHaveText('1590'); await page.addStyleTag({ content: '[data-el="tick"] { font-size: 40px !important }' }); const large = await start(); await page.waitForTimeout(150); expect(await start()).toBe(large);
+  await page.evaluate(() => scrollTo(0, 4000)); await expect.poll(start).toBeGreaterThan(large + 10);
+});
 test('the lines differ in stroke and point in the key and in the plot; one is the main one and lies on top; a fifth is not drawn', async ({ page }) => {
   await open(page, table(['A', 'B', 'C', 'D', 'E'], [['1', 1, 2, 3, 4, 5], ['2', 2, 3, 4, 5, 6]]).replace('<th scope="col">C', '<th scope="col" data-kind="main">C'), { css: CSS });
   const lines = await page.locator('[data-el="frame"] > svg > [data-el="line"]').evaluateAll(all => all.map(e => [e.dataset.line, 'main' in e.dataset])); expect(lines).toEqual([['1', false], ['2', false], ['4', false], ['3', true]]); expect(new Set(await page.locator('[data-el="key"] [data-el="point"]').evaluateAll(all => all.map(e => e.getAttribute('d')))).size).toBe(4); await expect(page.locator('[data-el="key"] [data-main][data-el="line"]')).toHaveCount(1); await expect(page.locator('[data-el="one"]')).toHaveText(['A 2', 'B 3', 'C 4', 'D 5']); expect(said[0]).toContain('4 lines'); await page.unrouteAll();

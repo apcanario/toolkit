@@ -1320,7 +1320,7 @@ const { apart, everyOf, nearest, numbersOf, placeOf, scaleOf, wordsOf } = $scale
 const { hideIt, say } = $said;
 
 const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14, SLIDE = 6, MOST = 10; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point; a finger that went so far to the side goes along, and does not scroll; no axis has more steps
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, words: false, hover: null, down: null, plot: null, first: true }); return views.get(el); };
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, near: true, late: false, words: false, hover: null, down: null, plot: null, told: '', first: true }); return views.get(el); };
 const make = (name, on = {}, ...inside) => { const el = document.createElement(name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const mark = (name, on = {}, ...inside) => { const el = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
@@ -1436,15 +1436,18 @@ function draw(el) {
   if (words && !v.words && numbers) numbers.open = v.first = true;
   v.words = words;
   if (v.first && !empty) { v.first = false; if (numbers) numbers.open = numbers.hasAttribute('data-open'); }
-  if (v.plot !== plot) { if (v.plot) sizes.unobserve(v.plot); v.plot = plot; sizes.observe(plot); }
-  reach(el);
-  if (empty) { v.was = ''; return; }
-  const wide = plot.clientWidth, high = plot.clientHeight, s = getComputedStyle(plot), was = JSON.stringify([data.lines, data.rows.map(r => [r.name, r.short, r.at, r.cells]), wide, high, s.font, s.letterSpacing, s.direction, langOf(el), el.dataset.from, el.dataset.kind, key.dataset.none]);
+  if (v.plot !== plot) { if (v.plot) { sizes.unobserve(v.plot); nears.unobserve(v.plot); } v.plot = plot; v.near = true; sizes.observe(plot); nears.observe(plot); }
+  // to measure costs time: with the same numbers and far out of view it waits until a person comes near
+  const told = JSON.stringify([data.lines, data.rows.map(r => [r.name, r.short, r.at, r.cells])]);
+  if (!v.near && !empty && told === v.told) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); v.late = true; return; }
+  v.late = false; reach(el);
+  if (empty) { v.was = v.told = ''; return; }
+  const wide = plot.clientWidth, high = plot.clientHeight, s = getComputedStyle(plot), was = JSON.stringify([told, wide, high, s.font, s.letterSpacing, s.direction, langOf(el), el.dataset.from, el.dataset.kind, key.dataset.none]);
   if (!wide) return;
   if (was === v.was && named(el, 'frame') && letterOf(el) === v.letter) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); return; } // the same table, and its tr can be new ones
   // a person stays at the row that they read, also when others came before it; at the end they stay at the end
   const last = data.rows.length - 1, same = v.rest ? -1 : rowOf(v, data.rows);
-  Object.assign(v, { was, data, hover: null });
+  Object.assign(v, { was, told, data, hover: null });
   set(hand, 'min', 0); set(hand, 'max', last); hand.step = 1; stay(v, hand, data.rows, same < 0 ? last : same);
   keys(el, data); frame(el, v, wide, high); read(el);
   v.letter = letterOf(el); sizes.observe(named(el, 'tick'));
@@ -1469,13 +1472,15 @@ function show(el, row) {
   if (n >= 0) { stay(v, named(el, 'hand'), v.data.rows, n); read(el); }
 }
 
+// near: in view, or less than half a window away
+const nears = new IntersectionObserver(records => { for (const { target, isIntersecting } of records) { const el = target.closest(`[data-part="${PART}"]`), v = el && viewOf(el); if (!v || v.plot !== target) continue; v.near = isIntersecting; if (v.near && v.late && !isControlled(el)) draw(el); } }, { rootMargin: '50%' });
 const sizes = new ResizeObserver(records => { for (const { target } of records) { const el = target.closest(`[data-part="${PART}"]`); if (el) draw(el); } });
 
 const plotOf = e => { const el = partOf(e, PART), plot = el && e.target.closest('[data-el="plot"]'); return plot && viewOf(el).data ? el : null; };
 const under = (el, e) => { const v = viewOf(el); return nearest(v.places, e.clientX - named(el, 'plot').getBoundingClientRect().left); };
 define(PART, {
   sync: draw,
-  gone(el) { const v = views.get(el); if (v?.plot) sizes.unobserve(v.plot); views.delete(el); },
+  gone(el) { const v = views.get(el); if (v?.plot) { sizes.unobserve(v.plot); nears.unobserve(v.plot); } views.delete(el); },
   on: {
     input(e) { const el = e.target.dataset?.el === 'hand' && partOf(e, PART); if (el) { viewOf(el).hover = null; go(el, +e.target.value, 'key'); } },
     keydown(e) {
