@@ -19,7 +19,7 @@
     "item": "an li with data-value, and words in it. aria-selected=\"true\": it is ticked. aria-disabled=\"true\": it stays in its list, and keeps its place unless others go past it",
     "words": "a span in the item: its name",
     "none": "a p with hidden: words for a list with nothing in it",
-    "nothing": "with search, a p with hidden: words for a search that found nothing",
+    "nothing": "optional: with search, a p with hidden: words for a search that found nothing",
     "ways": "round the buttons",
     "add": "a native button: the ticked ones go over. data-one and data-text: what is said after it, with {count}",
     "take": "optional: a native button, the way back. Without it nothing goes back",

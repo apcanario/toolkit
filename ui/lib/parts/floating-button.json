@@ -7,7 +7,7 @@
     "button": "a native button with data-part=\"button\", data-kind=\"main\" and data-sign=\"plus\". With no menu it has no popovertarget, and its click is the app's",
     "words": "optional: a span with the name of the action. Without it the button has an aria-label",
     "menu": "optional: the part menu (parts/menu.json), right after the button: two to six ways to begin",
-    "item": "see parts/menu.json"
+    "item": "optional: with a menu, see parts/menu.json"
   },
   "takes": {
     "data-shrinks": "optional: the words go while a person reads down, and come back on the way up",
