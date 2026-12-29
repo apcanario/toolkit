@@ -1,6 +1,7 @@
 /* esc over the base: values, and the light on the glass. What one presses is raised, what is on is pressed in.
    New here, for the app has neither: an opaque ground (--a-over), and a quiet ink that is a colour (the app uses opacity). */
 :root {
+  --a-band: 0px;
   --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), linear-gradient(var(--b1), var(--b2));
   --a-ink: var(--fg); --a-quiet: color-mix(in srgb, var(--fg) 88%, var(--b1)); --a-line: var(--line-sunk); --a-edge: var(--line); --a-control: var(--surface-calm); --a-soft: color-mix(in srgb, var(--fg) 5%, transparent);
   --a-accent: var(--lit); --a-on-accent: var(--on-lit); --a-full: var(--lit); --a-on-full: var(--on-lit); --a-picked: var(--chip-on-bg); --a-on-picked: var(--accent); --a-mark: var(--accent); --a-focus: var(--focus); --a-bad: var(--alert);

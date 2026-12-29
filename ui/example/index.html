@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices: Tern</title>
+<!-- the theme is in this folder and nowhere else: `take.py --look <another one> --into lib` changes it, and no line of this page -->
+<link rel="stylesheet" href="lib/look/look.css">
+<link rel="stylesheet" href="app.css">
+
+<header data-part="top-bar" data-el="top-bar">
+<a data-el="skip" href="#content">To the content</a>
+<a data-el="name" href="#home">Tern</a>
+<button type="button" data-part="button" data-kind="quiet" data-el="opener" popovertarget="main-menu" data-away>Menu</button>
+<button type="button" data-el="open" popovertarget="pages" data-away>Office: <span data-el="now">Sales</span></button>
+<nav data-el="fold" id="pages" aria-label="Parts of the office">
+<a data-el="link" href="#sales" aria-current="page">Sales</a>
+<a data-el="link" href="#stock">Stock</a>
+<a data-el="link" href="#staff">Staff</a>
+</nav>
+<div data-el="end">
+<span data-part="person" data-el="person" data-alone><span data-el="face" aria-hidden="true"><span data-el="letters">FD</span></span><span data-el="text"><span data-el="name">Front Desk</span></span></span>
+</div>
+</header>
+
+<div class="body">
+<nav data-part="side-nav" data-el="side-nav" id="main-menu" aria-label="Sales" data-side="(min-width: 700px)">
+<button type="button" data-el="rail" aria-expanded="true"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M3 3.5h14v13H3zM8 3.5v13"/></svg></span><span data-el="words">Fold</span></button>
+<button type="button" data-el="close">Close</button>
+<ul data-el="list">
+<li data-el="entry"><a data-el="link" href="#today"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M3 5h14v12H3zM3 9h14M7 2.5V5M13 2.5V5"/></svg></span><span data-el="words">Today</span></a></li>
+<li data-el="entry"><a data-el="link" href="#invoices" aria-current="page"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M5 2.5h10v15H5zM8 7h4M8 10h4"/></svg></span><span data-el="words">Invoices</span></a></li>
+<li data-el="entry"><a data-el="link" href="#customers"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M10 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM4 17v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span><span data-el="words">Customers</span></a></li>
+<li data-el="group"><button type="button" data-el="head" aria-expanded="false"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6"/></svg></span><span data-el="words">Reports</span></button>
+<div data-el="body" id="reports"><p data-el="title">Reports</p><ul data-el="list"><li data-el="entry"><a data-el="link" href="#month">By month</a></li><li data-el="entry"><a data-el="link" href="#customer">By customer</a></li></ul></div></li>
+</ul>
+</nav>
+
+<div data-el="frame">
+<main data-el="page" id="content">
+<header data-part="page-head" data-el="page-head">
+<nav data-part="breadcrumbs" data-el="breadcrumbs" aria-label="Breadcrumb">
+<ol data-el="path">
+<li data-el="step"><a data-el="link" href="#tern">Tern</a></li>
+<li data-el="step"><a data-el="link" href="#sales">Sales</a></li>
+</ol>
+</nav>
+<div data-el="words">
+<h1 data-el="title" tabindex="-1">Invoices</h1>
+<p data-el="about">Three are late, and two are due this week.</p>
+</div>
+<div data-el="actions">
+<button type="button" data-part="button" data-el="main" data-kind="main" data-opens="new-invoice">New invoice</button>
+<div data-el="fold" id="more-acts">
+<button type="button" data-part="button" data-el="action" value="import">Import</button>
+<button type="button" data-part="button" data-el="action" value="print">Print</button>
+</div>
+<button type="button" data-part="button" data-el="open" popovertarget="more-acts" aria-expanded="false" data-away>More</button>
+</div>
+</header>
+
+<ul class="numbers" data-el="group" role="list" aria-label="December in numbers">
+<li data-el="place"><div data-part="large-number" data-el="large-number"><p data-el="name">Sales</p><p data-el="value">12,480 <span data-el="unit">€</span></p><p data-el="trend" data-way="up">8 % more than in November</p></div></li>
+<li data-el="place"><div data-part="large-number" data-el="large-number"><p data-el="name">Late invoices</p><p data-el="value">3</p><p data-el="trend" data-way="up" data-bad>1 more than in November</p></div></li>
+<li data-el="place"><div data-part="large-number" data-el="large-number"><p data-el="name">Orders sent back</p><p data-el="value">4</p><p data-el="trend" data-way="down">2 fewer than in November</p></div></li>
+<li data-el="place"><div data-part="large-number" data-el="large-number"><p data-el="name">Time until paid</p><p data-el="value">19 <span data-el="unit">days</span></p><p data-el="trend" data-way="same">The same as in November</p></div></li>
+</ul>
+
+<section class="list" aria-labelledby="list-title">
+<h2 id="list-title">All invoices <span data-part="count" data-el="count" data-count="16" data-one="1 in all" data-text="{count} in all" data-quiet><span data-el="number" aria-hidden="true">16</span><span data-el="words">16 in all</span></span></h2>
+<div data-part="table-bar" data-el="table-bar" aria-label="Search and filters of the invoices">
+<div data-el="upper">
+<form data-part="search" data-el="search" role="search">
+<input data-el="input" type="search" name="q" aria-label="Find an invoice" placeholder="Name or number" autocomplete="off" enterkeyhint="search">
+<button type="button" data-el="clear" aria-label="Clear the search"></button>
+</form>
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools for the invoices">
+<button type="button" data-part="button" data-el="tool" value="late" aria-pressed="false">Late</button>
+<button type="button" data-part="button" data-el="tool" value="december" aria-pressed="false">December</button>
+<button type="button" data-part="button" data-el="tool" value="export">Export</button>
+<button type="button" data-part="button" data-el="more" popovertarget="bar-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="bar-rest" popover>
+<button type="button" data-el="item" value="late" aria-checked="false">Late</button>
+<button type="button" data-el="item" value="december" aria-checked="false">December</button>
+<button type="button" data-el="item" value="export">Export</button>
+</div>
+</div>
+</div>
+<div data-el="lower">
+<p data-el="count">16 of 16 invoices</p>
+<ul data-el="tags" aria-label="Filters that are on">
+<li data-part="tag" data-el="tag" data-value="late" hidden><span data-el="words">Late</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="december" hidden><span data-el="words">December</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+</ul>
+<button type="button" data-el="all-off" hidden>Take all away</button>
+</div>
+</div>
+
+<div data-part="pick-rows" data-el="pick-rows">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Invoices of this winter</caption>
+<thead><tr><td data-tick><input type="checkbox" aria-label="Tick all on this page"></td><th scope="col"><button type="button">Customer</button></th><th scope="col" aria-sort="descending"><button type="button">Number</button></th><th scope="col">For what</th><th scope="col">State</th><th scope="col"><button type="button">Day</button></th><th scope="col" data-number><button type="button">Price</button></th><td data-act></td></tr></thead>
+<tbody>
+<tr data-state="new"><td data-tick><input type="checkbox" value="1058" aria-label="Tick invoice 1058"></td><th scope="row">Mill Bakery</th><td>1058</td><td data-long>Rye loaves for the whole of January, and two trays</td><td><span data-part="state" data-el="state" data-kind="info">New</span></td><td data-value="20261221">21 Dec</td><td data-number data-value="1240.00">1,240.00</td><td data-act><button type="button" value="1058" aria-label="Actions for invoice 1058"></button></td></tr>
+<tr data-state="late"><td data-tick><input type="checkbox" value="1057" aria-label="Tick invoice 1057"></td><th scope="row">Harbour School</th><td>1057</td><td data-long>Chairs for the hall</td><td><span data-part="state" data-el="state" data-kind="fault">Late</span></td><td data-value="20261218">18 Dec</td><td data-number data-value="675.50">675.50</td><td data-act><button type="button" value="1057" aria-label="Actions for invoice 1057"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1056" aria-label="Tick invoice 1056"></td><th scope="row">North Garage</th><td>1056</td><td data-long>Paint for the doors and the gate, in two colours</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261216">16 Dec</td><td data-number data-value="1180.00">1,180.00</td><td data-act><button type="button" value="1056" aria-label="Actions for invoice 1056"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1055" aria-label="Tick invoice 1055"></td><th scope="row">Old Mill Press</th><td>1055</td><td data-long>Paper</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261215">15 Dec</td><td data-number data-value="310.00">310.00</td><td data-act><button type="button" value="1055" aria-label="Actions for invoice 1055"></button></td></tr>
+<tr data-state="soon"><td data-tick><input type="checkbox" value="1054" aria-label="Tick invoice 1054"></td><th scope="row">West Clinic</th><td>1054</td><td data-long>Lamps for the hall and the long corridor</td><td><span data-part="state" data-el="state" data-kind="warning">Due soon</span></td><td data-value="20261211">11 Dec</td><td data-number data-value="96.20">96.20</td><td data-act><button type="button" value="1054" aria-label="Actions for invoice 1054"></button></td></tr>
+<tr data-state="late"><td data-tick><input type="checkbox" value="1053" aria-label="Tick invoice 1053"></td><th scope="row">Lake Hotel</th><td>1053</td><td data-long>Breakfast for 40 guests, five days</td><td><span data-part="state" data-el="state" data-kind="fault">Late</span></td><td data-value="20261209">9 Dec</td><td data-number data-value="2360.00">2,360.00</td><td data-act><button type="button" value="1053" aria-label="Actions for invoice 1053"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1052" aria-label="Tick invoice 1052"></td><th scope="row">City Library</th><td>1052</td><td data-long>Boxes</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261207">7 Dec</td><td data-number data-value="48.00">48.00</td><td data-act><button type="button" value="1052" aria-label="Actions for invoice 1052"></button></td></tr>
+<tr data-state="draft"><td data-tick><input type="checkbox" value="1051" aria-label="Tick invoice 1051"></td><th scope="row">Kiosk in the park</th><td>1051</td><td data-long>Coffee and paper cups</td><td><span data-part="state" data-el="state">Draft</span></td><td data-value="20261204">4 Dec</td><td data-number data-value="132.40">132.40</td><td data-act><button type="button" value="1051" aria-label="Actions for invoice 1051"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1050" aria-label="Tick invoice 1050"></td><th scope="row">Mill Bakery</th><td>1050</td><td data-long>Oven mitts, four trays and the long shelf for the shop window</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261202">2 Dec</td><td data-number data-value="240.00">240.00</td><td data-act><button type="button" value="1050" aria-label="Actions for invoice 1050"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1049" aria-label="Tick invoice 1049"></td><th scope="row">Harbour School</th><td>1049</td><td data-long>Two tables</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261127">27 Nov</td><td data-number data-value="420.00">420.00</td><td data-act><button type="button" value="1049" aria-label="Actions for invoice 1049"></button></td></tr>
+<tr data-state="late"><td data-tick><input type="checkbox" value="1048" aria-label="Tick invoice 1048"></td><th scope="row">North Garage</th><td>1048</td><td data-long>Keys</td><td><span data-part="state" data-el="state" data-kind="fault">Late</span></td><td data-value="20261124">24 Nov</td><td data-number data-value="36.00">36.00</td><td data-act><button type="button" value="1048" aria-label="Actions for invoice 1048"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1047" aria-label="Tick invoice 1047"></td><th scope="row">West Clinic</th><td>1047</td><td data-long>A clock for each room on the first floor</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261120">20 Nov</td><td data-number data-value="288.00">288.00</td><td data-act><button type="button" value="1047" aria-label="Actions for invoice 1047"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1046" aria-label="Tick invoice 1046"></td><th scope="row">Lake Hotel</th><td>1046</td><td data-long>Towels</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261118">18 Nov</td><td data-number data-value="910.00">910.00</td><td data-act><button type="button" value="1046" aria-label="Actions for invoice 1046"></button></td></tr>
+<tr data-state="soon"><td data-tick><input type="checkbox" value="1045" aria-label="Tick invoice 1045"></td><th scope="row">City Library</th><td>1045</td><td data-long>Shelves for the new room</td><td><span data-part="state" data-el="state" data-kind="warning">Due soon</span></td><td data-value="20261112">12 Nov</td><td data-number data-value="1475.00">1,475.00</td><td data-act><button type="button" value="1045" aria-label="Actions for invoice 1045"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1044" aria-label="Tick invoice 1044"></td><th scope="row">Old Mill Press</th><td>1044</td><td data-long>Ink, black</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261109">9 Nov</td><td data-number data-value="88.90">88.90</td><td data-act><button type="button" value="1044" aria-label="Actions for invoice 1044"></button></td></tr>
+<tr data-state="paid"><td data-tick><input type="checkbox" value="1043" aria-label="Tick invoice 1043"></td><th scope="row">Kiosk in the park</th><td>1043</td><td data-long>An umbrella</td><td><span data-part="state" data-el="state" data-kind="success">Paid</span></td><td data-value="20261103">3 Nov</td><td data-number data-value="54.00">54.00</td><td data-act><button type="button" value="1043" aria-label="Actions for invoice 1043"></button></td></tr>
+</tbody>
+</table>
+</div>
+<div data-part="nothing-here" data-el="none" hidden>
+<h3 data-el="title">No invoice has these words</h3>
+<p data-el="text">Write fewer of them, or take a filter away.</p>
+</div>
+<div data-el="foot">
+<div data-part="waiting" data-el="waiting">
+<span data-el="sign" aria-hidden="true" hidden></span>
+<p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>The invoices are there</span><span data-el="failed" hidden>The invoices did not come</span></p>
+</div>
+<button type="button" data-el="whole" aria-pressed="false">Whole words</button>
+</div>
+<div data-part="menu" data-el="menu" id="row-actions" popover>
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="remind">Send a reminder</button>
+</div>
+</div>
+<textarea data-el="value" name="invoices" autocomplete="off" hidden></textarea>
+<input type="checkbox" data-el="entire" name="all-invoices" autocomplete="off" hidden>
+<div data-part="act-on-many" data-el="acts" data-count="0" data-none="Tick rows to act on them" data-one="1 ticked" data-text="{count} ticked">
+<p data-el="said" role="status">Tick rows to act on them</p>
+<button type="button" data-el="clear" aria-label="Take all ticks away"></button>
+<button type="button" data-el="every" hidden>All 16</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices">
+<button type="button" data-part="button" data-el="tool" value="remind">Remind</button>
+<button type="button" data-part="button" data-el="tool" value="paid">Mark as paid</button>
+<button type="button" data-part="button" data-el="more" popovertarget="pick-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="pick-rest" popover>
+<button type="button" data-el="item" value="remind">Remind</button>
+<button type="button" data-el="item" value="paid">Mark as paid</button>
+</div>
+</div>
+</div>
+</div>
+
+<nav data-part="pagination" data-el="pagination" data-at="1" data-count="2" aria-label="Pages of invoices">
+<button type="button" data-el="step" data-step="-1" aria-label="Page before"></button>
+<button type="button" data-el="step" data-step="1" aria-label="Page after"></button>
+<div data-el="pages" data-text="Page {at}">
+<button type="button" data-el="page"></button>
+<span data-el="gap" aria-hidden="true" hidden>…</span>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<button type="button" data-el="page"></button>
+<span data-el="gap" aria-hidden="true" hidden>…</span>
+<button type="button" data-el="page"></button>
+</div>
+<output data-el="output">1 to 8 of 16</output>
+</nav>
+</section>
+</main>
+
+<dialog data-part="side-panel" data-el="side-panel" id="invoice" data-side="(min-width: 1200px)">
+<div data-el="head"><h2 data-el="heading">Invoice 1058</h2><button type="button" data-el="close" aria-label="Close"></button></div>
+<div data-el="body">
+<div class="stack">
+<span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">MB</span></span><span data-el="text"><span data-el="name">Mill Bakery</span><span data-el="more">Customer</span></span></span>
+<section data-part="record-facts" data-el="record-facts" aria-labelledby="facts-title">
+<div data-el="head"><h3 data-el="title" id="facts-title">What it is</h3></div>
+<dl data-el="facts">
+<div data-el="fact"><dt data-el="name">Day</dt><dd data-el="value">21 Dec</dd></div>
+<div data-el="fact"><dt data-el="name">Price</dt><dd data-el="value">1,240.00</dd></div>
+<div data-el="fact"><dt data-el="name">State</dt><dd data-el="value">New</dd></div>
+<div data-el="fact" data-wide><dt data-el="name">For what</dt><dd data-el="value">Rye loaves for the whole of January, and two trays</dd></div>
+</dl>
+</section>
+<section data-part="history" data-el="history" aria-labelledby="history-title">
+<h3 data-el="title" id="history-title">What happened</h3>
+<h4 data-el="day">Tuesday, 29 December</h4>
+<ol data-el="events">
+<li data-el="event" data-kind="work"><time data-el="when" datetime="2026-12-29T14:05">14:05</time><div data-el="what"><p data-el="line">The bank looks for the payment</p></div></li>
+<li data-el="event"><time data-el="when" datetime="2026-12-29T09:12">09:12</time><div data-el="what"><p data-el="line"><b data-el="who">The office</b> sent it</p><p data-el="note">By mail, with a copy to the shop</p></div></li>
+</ol>
+</section>
+</div>
+</div>
+<div data-el="foot">
+<button type="button" data-part="button" data-el="act" value="remind">Send a reminder</button>
+<button type="button" data-part="button" data-kind="danger" data-el="opener" popovertarget="sure" value="1058" data-name="invoice 1058">Delete</button>
+</div>
+<div data-part="small-question" data-el="small-question" id="sure" popover>
+<p data-el="ask" data-text="Delete {name}?">Delete this invoice?</p>
+<p data-el="text">It goes out of the list. You can take it back.</p>
+<p data-el="said" role="status"><span data-el="start" hidden>It is being deleted</span><span data-el="failed" hidden>It is still there. Try it again</span></p>
+<div data-el="foot">
+<button type="button" data-part="button" data-el="keep">Keep it</button>
+<button type="button" data-part="button" data-kind="danger" data-el="act">Delete it</button>
+</div>
+</div>
+</dialog>
+</div>
+</div>
+
+<dialog data-part="dialog" data-el="dialog" id="new-invoice">
+<div data-el="head"><h2 data-el="heading">New invoice</h2><button type="button" data-el="close" aria-label="Close"></button></div>
+<div data-el="body">
+<form data-part="form" data-el="form" id="invoice-form" aria-label="New invoice">
+<div data-el="errors" hidden>
+<h3 data-el="heading">Not saved: this is missing or wrong</h3>
+<ul data-el="list">
+<li data-el="line" hidden><a data-el="to" href="#customer-name">Customer: write the name</a></li>
+<li data-el="line" hidden><a data-el="to" href="#price">Price: write a number</a></li>
+</ul>
+</div>
+<fieldset data-el="group">
+<legend data-el="name">What it is for</legend>
+<div data-el="fields" data-columns="2">
+<div data-part="field" data-el="field"><label data-el="label" for="customer-name">Customer</label><input data-el="input" id="customer-name" name="customer" type="text" required autocomplete="off"><p data-el="error" hidden>Write the name</p></div>
+<div data-part="field" data-el="field"><label data-el="label" for="price">Price</label><input data-el="input" id="price" name="price" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]+)?" required autocomplete="off"><p data-el="error" hidden>Write a number, as 240.00</p></div>
+<div data-part="field" data-el="field"><label data-el="label" for="what">For what <span data-el="mark">(optional)</span></label><input data-el="input" id="what" name="what" type="text" autocomplete="off"></div>
+</div>
+</fieldset>
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Send it to the customer now</span><input data-el="input" type="checkbox" role="switch" name="send" checked></label>
+</div>
+</form>
+</div>
+<div data-el="foot"><button type="button" data-part="button" data-el="close">Cancel</button><button type="submit" form="invoice-form" data-part="button" data-kind="main" data-el="act">Save</button></div>
+</dialog>
+
+<section data-part="several-notes" data-el="several-notes" id="news" aria-label="Notes">
+<p data-el="told" role="status"></p>
+<div data-el="box" popover="manual">
+<ol data-el="list" role="list">
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close"></button></li>
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close"></button></li>
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close"></button></li>
+</ol>
+<button type="button" data-el="rest" aria-expanded="false" hidden><span data-el="more" data-text="{count} more"></span><span data-el="less" hidden>Show fewer</span></button>
+</div>
+</section>
+
+<script type="module" src="app.js"></script>
+</html>

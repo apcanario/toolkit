@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
+AR-21.8 · 2026-12-29 · 13:05 to 14:20 UTC · 1 h 15 min
+- **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` and the lock: no HTML, no script.
+- **Ten themes from values alone:** academy, ram, rdr, rlx, wado, minimal, scifi, eightbit, fantasy and tube have a `values.css`, 25 to 44 names and no rule for a component. `take.py` reads it where a look has no `theme.css`. The board and the front check do not know these ten yet: the check takes 13.5 of its 30 minutes for four.
+- **The same test in all 14** (`ui/tests/lib-example.spec.ts`): one page for each theme, and the whole way through the app, light and dark, at 390, 1024 and 1440 px, and the list dense at the three. It never opens the board.
+- **Repaired in the base:** a loud button that is nearly black, or has the colour of what is pressed, did not answer a hand or a press. A line comes under its words now (`--a-band`; 0px in rcl, esc, portfolio and grv, which show it in their own way). And the letters in the search over a table have a name, `--a-size-search`.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`): the six components whose drawing this step touches (`page-head`, `dialog`, `split-button`, `edit-in-place`, `table-bar`, `form`), in each state of the contracts: 3,954 pairs, none differs. For the others the CSS of rcl is the same, but for the two new names and one line of the button that is 0px high there.
+- **The public pages** say that most components keep their markup when the theme changes, and which do not: `themes.md`, `first-component.md`, `steps.md`, the README of the product. The pages of the components name the themes that come from values.
+- The report, with what is not proved: `docs/plans/ar-21/report.md`. To press: `docs/plans/ar-21/app.html`. No version, no tag, and no limit changed.
+
 ## 2026-12-29 — TR-2: a train of three, TK-45, TK-47 and AR-23.1 (no version)
 TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
 - Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
