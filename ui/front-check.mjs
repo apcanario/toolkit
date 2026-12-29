@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
-import { at, change, changed, greyed, crossed, decode, drawnAt, edge, light, mark, ratio, share, turned } from './front-check-pixels.mjs';
+import { at, change, changed, greyed, crossed, cut, decode, drawnAt, edge, light, mark, ratio, share, turned } from './front-check-pixels.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -283,17 +283,27 @@ function pageOf(front, part) {
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(LIB, `${p}.js`)));
   if (own) data.played = { lib: own.lib, css: own.css, draws: own.js ? `/front/instruments/${part}.js` : null };
+  // the sheets of a look stand in the page, for the browser reads of such a sheet only what it needs; an instrument has them from the script, for its model wears them too. Neither takes an @import, for it does not stand first: that is a fault of its own
+  const sheets = own ? '' : [data.lib, data.frame, data.front].map(css => `<style>:host{}${css.replace(/<\/(?=style)/gi, '<\\/')}</style>`).join('');
+  if (!own) delete data.lib, delete data.frame, delete data.front;
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); })</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
-<main id="host"><template shadowrootmode="open"><div style="display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%"><div data-cell="${part}"></div></div></template></main>
+<main id="host"><template shadowrootmode="open">${sheets}<div style="display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%"><div data-cell="${part}"></div></div></template></main>
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script type="module" src="/check.js"></script></html>`;
 }
 
 /** The window for a part: a phone, and higher for a part that is higher than it: what is under the edge of a window is in no picture. */
 const screenOf = part => ({ ...SCREEN, height: Math.max(SCREEN.height, part in BESIDE && BESIDE[part] > SCREEN.height - 40 ? BESIDE[part] + 2 * AT.y : 0) });
 
+/** What only reads the page: after it a picture is the same one (hits() is none of them: it scrolls). All else that Tab.do() calls can change what one sees. `words` marks the elements with words, for the bars alone, and those are never kept. */
+const READS = ['words', 'about', 'others', 'heights', 'hiddenShown', 'gone', 'layer', 'cell', 'line', 'drawings'];
+
 /** One tab that opens one part after the other. */
 class Tab {
+  kept = []; // the pictures of the page as it is now: { name, clip, img }
+  shown = 'look'; // the view that the page has
+  /** The page is another one from here. Each change that does not go through do() calls it. */
+  touch() { this.kept.length = 0; this.fresh = null; }
   static async open(browser) {
     const tab = new Tab(), chrome = browser.browserType().name() === 'chromium', context = await browser.newContext({ viewport: SCREEN, deviceScaleFactor: 1 });
     const page = tab.page = await context.newPage();
@@ -315,7 +325,10 @@ class Tab {
     return tab;
   }
   async load(front, part, mode) {
-    this.noise.length = 0; this.forced = [];
+    const same = [front.folder, part, mode].join(' '), { width, height } = screenOf(part), now = this.page.viewportSize();
+    if (this.fresh === same && now.width === width && now.height === height) return; // nobody touched it since it was opened
+    this.touch(); this.shown = 'look';
+    this.noise.length = 0; this.forced = []; this.known = false; this.alive = !!front.played?.[part]; // an instrument moves with nobody there: no picture of it is kept
     Object.assign(this, { front, part, mode, folder: front.folder, html: pageOf(front, part).replace('id="host"', `id="host" data-mode="${mode}"`) });
     await this.page.setViewportSize(screenOf(part));
     // what front.js draws moves: the pictures are taken where it stands still
@@ -325,26 +338,51 @@ class Tab {
     await this.page.waitForFunction(() => window.ready || performance.now() - window.hurt > 1500, null, { timeout: 15000 }).catch(() => {});
     if (!await this.page.evaluate(() => window.ready)) throw new Error(this.noise.map(n => n.reason).join('; ') || 'the page did not start');
     await this.do('size', ...sizeOf(part));
+    this.fresh = same;
   }
-  async png(clip, scale = 1) {
+  async png(clip, scale = 1, view = 'look') {
+    if (this.shown !== view) { await this.page.evaluate(v => window.check.view(v), view); this.shown = view; }
     if (!(clip.width > 0 && clip.height > 0)) throw new Error('what should be in the picture has no size');
-    return this.cdp ? Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: scale === 1, clip: { ...clip, scale } })).data, 'base64') : this.page.screenshot({ clip }); }
-  do(name, ...args) { return this.page.evaluate(([n, a]) => window.check[n](...a), [name, args]); }
-  async shot(clip) { return decode(await this.png(clip)); }
-  /** The look, or the page with no words, or with bars for words. */
-  async view(name, clip) { await this.do('view', name); const img = await this.shot(clip); await this.do('view', 'look'); return img; }
+    // a clip that is the whole window gives the same picture as none, for three times the work; in a window that has scrolled it is another place
+    const { width, height } = this.page.viewportSize(), piece = scale !== 1 || clip.x || clip.y || clip.width !== width || clip.height !== height || await this.page.evaluate(() => scrollX || scrollY);
+    return this.cdp ? Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: scale === 1, ...piece && { clip: { ...clip, scale } } })).data, 'base64') : this.page.screenshot({ clip }); }
+  async do(name, ...args) { return (await this.all([name, ...args]))[0]; }
+  /** Some of them, one after the other, in one trip to the page. It is measured with its look on: a view of a picture goes first. After one that changes the page the library has its turn, as between two trips. */
+  all(...calls) {
+    if (calls.some(([name]) => !READS.includes(name))) this.touch();
+    const back = this.shown !== 'look'; this.shown = 'look';
+    return this.page.evaluate(async ([list, back]) => {
+      const out = [];
+      if (back) window.check.view('look');
+      for (const [i, [reads, name, ...args]] of list.entries()) { out.push(await window.check[name](...args)); if (!reads && i < list.length - 1) await new Promise(done => setTimeout(done)); }
+      return out;
+    }, [calls.map(([name, ...args]) => [READS.includes(name), name, ...args]), back]);
+  }
+  shot(clip) { return this.view('look', clip); }
+  /** The look, or the page with no words, or with bars for words. A page that nobody touched gives the same picture again: it is taken one time, and a smaller one is cut out of it. */
+  async view(name, clip) {
+    const keeps = !this.alive && ['look', 'bare'].includes(name) && clip.width > 0 && clip.height > 0, size = JSON.stringify(this.page.viewportSize()), old = keeps && this.kept.find(k => k.name === name && k.size === size && clip.x >= k.clip.x && clip.y >= k.clip.y && clip.x + clip.width <= k.clip.x + k.clip.width && clip.y + clip.height <= k.clip.y + k.clip.height);
+    if (old) return cut(old.img, clip.x - old.clip.x, clip.y - old.clip.y, clip.width, clip.height);
+    const img = decode(await this.png(clip, 1, name));
+    if (keeps && img.w === clip.width && img.h === clip.height) this.kept.push({ name, size, clip, img });
+    return img;
+  }
   /** :hover and :active on the element and all that holds it, as a pointer gives them; no pointer, so nothing is clicked and nothing gets the focus. */
   async force(id, state) {
     const classes = { hover: ['hover'], pressed: ['active'], dragging: ['active'] }[state];
     if (!classes || !this.cdp) return;
-    await this.cdp.send('DOM.getDocument', { depth: 0 });
-    for (let n = await this.do('depth', id) - 1; n >= 0; n--) {
-      const { result } = await this.cdp.send('Runtime.evaluate', { expression: `check.up(${id}, ${n})` }), { nodeId } = await this.cdp.send('DOM.requestNode', { objectId: result.objectId });
-      await this.cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: classes });
-      this.forced.push(nodeId);
-    }
+    if (!this.known) { await this.cdp.send('DOM.getDocument', { depth: 0 }); this.known = true; }
+    const { objectId } = (await this.cdp.send('Runtime.evaluate', { expression: `check.up(${id})` })).result, { result } = await this.cdp.send('Runtime.getProperties', { objectId, ownProperties: true });
+    // from the outside to the control: all of them are sent at one time, and are done in this order
+    const nodes = await Promise.all(result.filter(p => /^\d+$/.test(p.name)).map(async p => (await this.cdp.send('DOM.requestNode', { objectId: p.value.objectId })).nodeId));
+    this.touch(); this.forced.push(...nodes);
+    await Promise.all(nodes.map(nodeId => this.cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: classes })));
   }
-  async free() { for (const nodeId of this.forced.splice(0)) await this.cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] }); }
+  async free() {
+    if (!this.forced.length) return;
+    this.touch();
+    await Promise.all(this.forced.splice(0).map(nodeId => this.cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] })));
+  }
 }
 
 
@@ -387,6 +425,9 @@ async function otherReaders(tab, part, layer, say, snap, high) {
   if (told) told.reason = list(long);
 }
 
+/** The selectors of a look that the browser does not know. The sheets are those of the whole look, so they are asked for one time and not for each part; in Chromium, for its answer is the one that counts. */
+const dropped = async (tab, front) => (await Promise.all(Object.entries(front.sheets).filter(([, css]) => css).map(async ([file, css]) => (await tab.do('dropped', css)).map(d => ({ file, ...d }))))).flat();
+
 /** All that needs a browser, for one part of one look in one mode. */
 async function look(tab, job) {
   const SCREEN = screenOf(job.part);
@@ -401,8 +442,8 @@ async function look(tab, job) {
   for (const w of new Set(await tab.page.evaluate(() => window.front.wrote))) say('state write', `front.js wrote ${w} when it started`);
   if (front.script) {
     const a = await tab.shot(tileClip);
-    await tab.page.waitForTimeout(350);
-    if (changed(a, await tab.shot(tileClip), whole(tileClip)) >= DRAWN) { say('motion', 'front.js moves with prefers-reduced-motion', { state: 'rest' }); await tab.page.evaluate(() => window.front.stop?.()); }
+    await tab.page.waitForTimeout(350); tab.touch(); // it can have moved by itself
+    if (changed(a, await tab.shot(tileClip), whole(tileClip)) >= DRAWN) { say('motion', 'front.js moves with prefers-reduced-motion', { state: 'rest' }); await tab.page.evaluate(() => window.front.stop?.()); tab.touch(); }
   }
   // a colour that is too weak at rest is told one time, not again in each state that keeps it
   const low = new Map();
@@ -441,15 +482,14 @@ async function look(tab, job) {
   const states = async () => {
     for (const target of await tab.do('find')) {
       const { id, name } = target;
-      await tab.do('clear', id);
-      const rest = await tab.do('about', id), clip = grow(rest.box, 12, high), still = await tab.shot(clip), empty = target.states.includes('focus') && await tab.view('bare', area), places = await tab.do('others', id);
+      const [, rest, places] = await tab.all(['clear', id], ['about', id], ['others', id]), clip = grow(rest.box, 12, high), still = await tab.shot(clip), empty = target.states.includes('focus') && await tab.view('bare', area);
       await contrast(rest.text, clip, 'rest');
       await shapes(rest, still, clip, target, 'rest');
       await snap();
       await keep(name, 'rest', clip);
       for (const state of target.states) {
         if (!tab.cdp && ['hover', 'pressed', 'dragging'].includes(state)) continue;
-        const base = state === 'empty' ? 'rest' : state, now = await tab.do('apply', id, base === 'rest' ? 'empty' : base);
+        const base = state === 'empty' ? 'rest' : state, [, now] = await tab.all(['clear', id], ['apply', id, base === 'rest' ? 'empty' : base]);
         await tab.force(id, state);
         const own = state === 'open' ? { ...clip, ...(({ x, y }) => ({ x, y }))(grow(now.box, 12, high)) } : clip, img = await tab.shot(own), at = ['hover', 'pressed', 'dragging'].includes(state) ? await tab.do('about', id) : now;
         if (state === 'focus') {
@@ -474,15 +514,15 @@ async function look(tab, job) {
           const r = change(await tab.shot(clip), img, whole(clip), FOCUS_AREA);
           if (r < SHAPE - ROUND) say('focus', `no focus mark of ${SHAPE}:1 on the one that is ${state}`, { state: `${state}, focus`, element: name, box: rest.box });
           await snap();
-          await tab.do('clear', id); await tab.do('apply', id, state);
+          await tab.all(['clear', id], ['apply', id, state]);
           await tab.force(id, 'hover');
           if (tab.cdp) await contrast((await tab.do('about', id)).text, clip, `${state}, hover`);
           await snap();
           await tab.free();
           if (target.states.includes('pressed')) { const at = await tab.do('others', id); await tab.force(id, 'pressed'); await moved(id, at, `${state}, pressed`, name); if (['top-bar', 'side-nav'].includes(part)) await contrast((await tab.do('about', id)).text, clip, `${state}, pressed`); await tab.free(); }
         }
-        await tab.do('clear', id);
       }
+      await tab.do('clear', id);
     }
   };
   /** The dense size: the same controls, lower, each still a place of 24 by 24 px for a mouse, the words in their places and the mark of the focus in none of them. */
@@ -499,8 +539,7 @@ async function look(tab, job) {
     if (first) for (const f of await tab.do(where ? 'layerFits' : 'fits')) say('fit', f.reason, { state, element: f.name, box: f.box });
     for (const { id, name, states: own } of await tab.do('find')) {
       if (!own.includes('focus')) continue;
-      await tab.do('clear', id);
-      const { box } = await tab.do('about', id), clip = grow(box, 12, high), still = await tab.shot(clip), bare = await tab.view('bare', area);
+      const [, { box }] = await tab.all(['clear', id], ['about', id]), clip = grow(box, 12, high), still = await tab.shot(clip), bare = await tab.view('bare', area);
       await tab.do('apply', id, 'focus');
       const r = change(await tab.shot(clip), still, whole(clip), FOCUS_AREA);
       if (r < SHAPE - ROUND) say('focus', `the focus mark has ${said(r)}:1, not ${SHAPE}:1, or is smaller than 8 by 8 px`, { state: `${state}, focus`, element: name, box });
@@ -934,7 +973,7 @@ async function look(tab, job) {
     await snap(); await tab.load(front, part, mode); await tab.do('open');
   }
   const touches = async state => { { const list = await tab.do('touches'); for (const [element, why, box] of list) say('picture', `it looks like a control and is none: ${why}`, { state, element, box }); if (list.length) await snap(); } };
-  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: (await Promise.all(Object.entries(front.sheets).filter(([, css]) => css).map(async ([file, css]) => (await tab.do('dropped', css)).map(d => ({ file, ...d }))))).flat() } : {};
+  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: tab.cdp ? front.dropped ??= await dropped(tab, front) : [] } : {};
 
   // the boxes do not know a mode
   if (first) {
@@ -978,10 +1017,15 @@ async function look(tab, job) {
   await tab.cdp.send('Animation.setPlaybackRate', { playbackRate: .01 });
   await tab.do('still', false);
   const told = new Set(), once = m => { const k = `${m.name} ${m.property}`; return !told.has(k) && !!told.add(k); };
-  const moves = async (state, element) => { for (const m of (await tab.do('moving')).filter(once)) say('motion', `${m.property} moves for ${m.ms} ms with prefers-reduced-motion`, { state, element: m.name || element }); };
+  const moves = async (state, element, now) => { for (const m of (now ?? await tab.do('moving')).filter(once)) say('motion', `${m.property} moves for ${m.ms} ms with prefers-reduced-motion`, { state, element: m.name || element }); };
   await moves('rest');
   const walk = async () => {
-    for (const { id, states: list, name } of await tab.do('find')) for (const state of list) { await tab.do('apply', id, state); await tab.force(id, state); await moves(state, name); await snap(); await tab.free(); await tab.do('clear', id); await moves(state, name); }
+    for (const { id, states: list, name } of await tab.do('find')) for (const state of list) {
+      const forced = ['hover', 'pressed', 'dragging'].includes(state), [, on] = await tab.all(['apply', id, state], [forced ? 'cell' : 'moving']);
+      if (forced) await tab.force(id, state);
+      await moves(state, name, forced ? undefined : on); await snap(); await tab.free();
+      await moves(state, name, (await tab.all(['clear', id], ['moving']))[1]);
+    }
   };
   await walk();
   if (layer) { await tab.do('open'); await moves('open'); await walk(); }
@@ -1198,8 +1242,8 @@ function merge(faults) {
   return [...lines.values()].map(({ modes, widths, at, ...f }) => ({ ...f, mode: modes.size ? [...modes].sort().reverse().join('+') : undefined, state: widths.length ? `${at ? `${at}, ` : ''}at ${widths.sort((a, b) => a - b).join(', ')} px` : f.state }));
 }
 
-/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. */
-export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(2, cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn } = {}) {
+/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
+export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn } = {}) {
   const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only?.length ? only : all ? known : standard;
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
   const parts = standard.filter(p => wanted.includes(p)), played = INSTRUMENTS.filter(p => wanted.includes(p));
@@ -1239,7 +1283,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
           // one that hangs costs its own time and not that of all
           let late; const limit = new Promise((_, no) => { late = setTimeout(no, 90_000, new Error('it was not ready after 90 s')); });
           try { const r = await Promise.race([(job.does ?? look)(tab, job), limit]); job.faults = r.faults; if (!job.engine) results.set(`${job.front.folder} ${job.part} ${job.mode}`, r); }
-          catch (e) { job.faults = [{ look: name, part: job.part, mode: job.mode, rule: 'script', reason: `the part could not be checked: ${String(e.message).split('\n')[0]}` }]; if (/90 s/.test(e.message)) { await tab.page.context().close().catch(() => {}); tab = await Tab.open(browser); } else await tab.page.goto('about:blank').catch(() => {}); }
+          catch (e) { job.faults = [{ look: name, part: job.part, mode: job.mode, rule: 'script', reason: `the part could not be checked: ${String(e.message).split('\n')[0]}` }]; if (/90 s/.test(e.message)) { await tab.page.context().close().catch(() => {}); tab = await Tab.open(browser); } else { tab.touch(); await tab.page.goto('about:blank').catch(() => {}); } }
           clearTimeout(late);
           // a look that is only here to be compared has no faults in this run
           if (job.stylesOnly && job.faults.length) { notes.push(`${name}, ${job.part}: not compared, for it does not start`); job.faults = []; }

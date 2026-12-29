@@ -6,6 +6,7 @@ import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { alike, check, contract, lineFor, sift } from '../front-check.mjs';
+import { cut, decode } from '../front-check-pixels.mjs';
 
 const TIDY = fileURLToPath(new URL('front-check/tidy', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
@@ -83,6 +84,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   [':root', 'row', [css(null, ':root { --x: 1px; }')], ['root selector'], /:root/],
   ['body', 'row', [css(null, '.x, body > .r { gap: 1px; }')], ['root selector'], /components\.css:\d+ .*body/],
   ['@import', 'row', [css(/^/, '@import "row.css";\n')], ['import'], /@import/],
+  ['an @import with a semicolon in its address: the rule after it still counts', 'row', [css(/^/, '@import url("https://fonts.example/css2?family=Inter:wght@400;700&display=swap");\n.r[aria-current="true"] { background: none !important; font-weight: inherit !important; }\n')], ['import', 'network', 'state / row / current'], /@import/],
   ['a file of another look', 'row', [css(null, '.none { background: url("../esc/x.svg"); }')], ['import'], /outside the folder/],
   ['a class of the old kit', 'row', [['markup/row.html', 'class="ls"', 'class="ls k-list"']], ['k- name'], /k-list/],
   ['a token of the old kit', 'row', [css(null, '.r { gap: var(--ks-gap, 1px); }')], ['k- name'], /--ks-gap/],
@@ -633,6 +635,21 @@ test('the library: a state that the check does not know, and a look in lib.css',
 test('parts that stand together in an app have one sheet in a look: none of them is missing, and a style of the markup is no word', async ({ browser }) => {
   const { faults } = await check([fileURLToPath(new URL('../fronts/rstr', import.meta.url))], { parts: ['ladder', 'language', 'work-steps', 'picked-card'], all: true, jobs: 2, browser, webkit: false, siblings: false, modes: ['light'] });
   expect(faults.map(short)).toEqual([]);
+});
+
+test('a piece of a picture is the picture that the browser takes of that place alone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.setContent('<style>body { margin: 0; background: linear-gradient(150deg, #123, #fda); font: 15px serif } p { margin: 13px; padding: 9px; border-radius: 11px; background: #fff9; box-shadow: 0 3px 9px #0007 }</style>' + '<p>Slow water, and a <b>handpan</b> in the rain</p>'.repeat(9));
+  const take = async (clip: any) => decode(await page.screenshot({ clip })), all = await take({ x: 0, y: 0, width: 390, height: 600 });
+  for (const [x, y, w, h] of [[0, 0, 390, 60], [21, 37, 140, 90], [203, 311, 187, 289], [7, 599, 9, 1]]) {
+    const alone = await take({ x, y, width: w, height: h }), piece = cut(all, x, y, w, h);
+    expect([piece.w, piece.h, piece.n]).toEqual([alone.w, alone.h, alone.n]);
+    expect(Buffer.compare(piece.px, alone.px), `${x}, ${y}, ${w} by ${h}`).toBe(0);
+  }
+  // as the check takes them: the whole window with no clip, and with a clip of its size
+  const cdp = await page.context().newCDPSession(page), shoot = async (more: any) => decode(Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, ...more })).data, 'base64'));
+  const [none, clip] = [await shoot({}), await shoot({ clip: { x: 0, y: 0, width: 390, height: 600, scale: 1 } })];
+  expect([none.w, none.h, none.n, Buffer.compare(none.px, clip.px)]).toEqual([390, 600, clip.n, 0]);
 });
 
 test('the list of known faults: a new fault fails, a repaired one must leave the list', () => {

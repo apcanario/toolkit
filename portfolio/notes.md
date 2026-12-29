@@ -894,3 +894,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** with the letters 700 ms late 80 of 80 loads over the limit of 0.01 before, 0 of 80 after; the largest 0.01255 before and 0.00166 after (`CHANGELOG.md`). The limit is the same.
 - **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
 - **Picture:** none, for the last picture is the same to the pixel.
+
+### TK-37: the front check does no work two times
+- **Changed:** the check of all looks. It says the same and takes 55 % of the time.
+- **Decision:** more tabs that wait side by side, and less work in each. Lost: to draw with no clock, which is faster for one tab and burns a third of the processor in empty frames; and a server for the files, for 5 %.
+- **Numbers:** 16 looks, 117 parts and tiles, two modes, four processors: 866 s before, 475 s after. The same 65 lines in the same order, and the same 5,415 comparisons of two looks. All planted faults of `ui/tests/front-check.spec.ts` and `front-check-outside.spec.ts` found.
+- **Went wrong:** the faster check called a line missing that comes 100 ms after its region: the old one had been slow enough to see it, and nobody knew that it had to wait. The first good number, 59 %, was wrong: the copy that was measured had no `portfolio` in it. A fresh reviewer found two faults that the 16 looks do not have: an address with a semicolon took the next rule of a look with it, and the answer of WebKit could stand for that of Chromium.
+- **Picture:** none, for nothing that a person sees changed.
