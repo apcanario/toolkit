@@ -862,7 +862,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.41: a text editor
 - **Changed:** `text-editor`, a field for a text with headings, lists, bold, italic and links, with its tools in a bar.
 - **Decision:** what is pasted is read as data and drawn anew, with new nodes of nine kinds. Lost: a list of what is bad, which has a hole one day. The value stands in a native textarea, so a text that was saved is cleaned before it is in the page.
-- **Numbers:** 42 pieces of foreign code, each by a paste, a drop, a keyboard and a saved text (`ui/tests/lib-text-editor.spec.ts`): none ran, none was fetched. 42 planted faults in the code (`docs/plans/ar-18/faults-41.mjs`) and 4 in the look, each found. A letter in a text of 1,000 lines takes 7 ms, and 1 ms in the browser alone. No theme adds a rule.
+- **Numbers:** 40 pieces of foreign code, each by a paste, a drop, a keyboard and a saved text (`ui/tests/lib-text-editor.spec.ts`): none ran, none was fetched. 42 planted faults in the code (`docs/plans/ar-18/faults-41.mjs`) and 4 in the look, each found. A letter in a text of 1,000 lines takes 7 ms, and 1 ms in the browser alone. No theme adds a rule.
 - **Went wrong:** a letter took 58 ms at first: the browser broke the hidden value into lines one letter wide. The box for a link lay over the words that it was for, on a phone. And "Heading" stayed marked in the bar when one had gone on: a picture showed it, no test did, and now one does.
 - **Picture:** `docs/plans/ar-18/phone-41.jpg`, `docs/plans/ar-18/desktop-41.jpg`, `docs/plans/ar-18/themes-41.jpg`
 
