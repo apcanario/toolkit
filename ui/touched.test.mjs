@@ -1,0 +1,110 @@
+// The choice of what a pull request looks at (touched.mjs): a fault that is planted in it lets a fault into main. `node --test ui/touched.test.mjs`
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { choose, components, leftOut, runs, staysIn, users } from './touched.mjs';
+import { byFile, tests, weights } from './times.mjs';
+
+const LIB = fileURLToPath(new URL('lib/', import.meta.url)), M = (...paths) => choose(paths.map(p => ['M', p])), all = components();
+
+test('what is shared, new, gone, renamed or unknown starts all', () => {
+  for (const path of [
+    'ui/lib/draw/button.css', 'ui/lib/draw/names.css', 'ui/lib/core.js', 'ui/lib/hang.js', 'ui/lib/hang.css', 'ui/lib/lib.css', 'ui/lib/calendar.js', 'ui/lib/groups.json', 'ui/lib/undrawn.json', // shared in the library
+    'ui/tokens/standard.tokens.json', 'ui/fronts/esc/design/tokens.json', 'ui/fronts/esc/theme.css', 'ui/fronts/rcl/components.css', 'ui/concepts/tube/front.js', 'ui/fronts/esc/app.toml', 'tokens/build.mjs', // a token, a look
+    'ui/front-check.mjs', 'ui/front-check-page.js', 'ui/front-known.json', 'ui/touched.mjs', 'ui/times.mjs', 'ui/playwright.config.ts', 'ui/guide-check.mjs', // the check
+    'ui/tests/desk-page.ts', 'ui/tests/drawn.ts', 'ui/tests/front-check/side-by-side.ts', 'ui/tests/front-check/tidy/components.css', 'ui/tests/front-check.spec.ts', 'ui/tests/swap.spec.ts', 'ui/tests/times.json', // the tests
+    'ui/gallery/board.js', 'ui/gallery/board.json', 'ui/take.py', 'ui/docs/build.py', 'package.json', 'package-lock.json', '.github/workflows/ci.yml', 'docs/plans/ar-18/faults-42.mjs', 'docs/plans/lib-r/parts.html',
+    'ui/lib/parts/nobody-knows.html', 'ui/nobody-knows.txt', 'nobody-knows',
+  ]) {
+    const got = M('ui/lib/stars.js', path);
+    assert.equal(got.all, true, path);
+    assert.ok(got.why.includes(path), got.why);
+  }
+  for (const status of ['A', 'D', 'R100', 'T', 'U']) assert.equal(choose([[status, 'ui/lib/parts/stars.html']]).all, true, status);
+  assert.equal(choose([]).all, true);
+});
+
+test('a component starts itself, those that take something from it, and no other', () => {
+  const tag = M('ui/lib/tag-field.js'), stars = M('ui/lib/stars.js', 'CHANGELOG.md', 'docs/NEXT.md');
+  assert.deepEqual([stars.all, stars.parts, stars.quiet], [false, ['stars'], 2]);
+  assert.ok(runs('stars', stars) && runs('card,stars', stars) && !runs('card', stars) && !runs(['card', 'row'], stars));
+  assert.ok(runs('text-field', stars), 'a tile that is no component runs');
+  assert.ok(tag.parts.includes('tag-field'));
+  for (const [changed, takes] of [['month', 'date'], ['toolbar', 'text-editor'], ['person', 'comments'], ['breadcrumbs', 'page-head'], ['count', 'foot-bar'], ['form', 'form-steps'], ['slider', 'slider-ticks'], ['sphere', 'sphere-swap'], ['table', 'open-rows'], ['waiting', 'huge-table'], ['act-on-many', 'pick-rows']])
+    assert.ok(M(`ui/lib/parts/${changed}.html`).parts?.includes(takes) || M(`ui/lib/instruments/${changed}.html`).parts?.includes(takes), `${takes} takes ${changed}`);
+  for (const file of ['ui/lib/parts/stars.json', 'ui/lib/parts/stars.guide.json', 'ui/lib/parts/stars.bread.html', 'ui/lib/stars.css', 'ui/fronts/rcl/markup/stars.html']) assert.deepEqual(M(file).parts, ['stars'], file);
+});
+
+test('each file that comes onto the page of a component is known as one that it takes', () => {
+  // read here in another way than in touched.mjs: the imports, one by one, and each data-part of the markup
+  const text = f => { try { return readFileSync(join(LIB, f), 'utf8'); } catch { return ''; } }, from = users();
+  const closure = file => { const seen = new Set(), wait = [file]; for (let f = wait.pop(); f; f = wait.pop()) { if (seen.has(f)) continue; seen.add(f); for (const [, to] of text(f).matchAll(/^(?:import|export)\b[^'\n]*'([^']+\.js)'/gm)) wait.push(join(f, '..', to)); } return [...seen]; };
+  let pairs = 0;
+  for (const part of all) {
+    const folder = readdirSync(join(LIB, 'parts')).includes(`${part}.json`) ? 'parts' : 'instruments';
+    const markup = readdirSync(join(LIB, folder)).filter(f => f === `${part}.html` || f.startsWith(`${part}.`) && f.endsWith('.html')).map(f => text(join(folder, f)).replace(/<!--[\s\S]*?-->/g, '')).join('\n');
+    const inside = [...markup.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]), scripts = [part, ...inside].flatMap(p => [`${p}.js`, `instruments/${p}.js`]).filter(f => text(f)).flatMap(closure);
+    for (const other of new Set([...inside, ...scripts.map(f => f.split('/').at(-1).slice(0, -3))])) if (all.includes(other)) { pairs++; assert.ok(from([other]).has(part), `${part} takes ${other}, and touched.mjs does not know it`); }
+  }
+  assert.ok(pairs > all.length * 1.5, `${pairs} pairs`);
+});
+
+test('a style sheet that can reach another component starts all', () => {
+  assert.ok(staysIn('[data-part="a"] { b: c } @media (x) { [data-part="a"] [data-el="b"], div:is([data-part="a"], .c) { d: e; &:hover { f: g } } } @keyframes a-in { from { x: y } to { x: z } }', 'a'));
+  for (const css of ['p { a: b }', '[data-part="a"], button { a: b }', '[data-part="ab"] { a: b }', ':host { a: b }', '@media (x) { [data-el="b"] { c: d } }', '@layer x { [data-part="a"] { b: c } } * { d: e }', '@keyframes a { to { x: y } } p { a: b }']) assert.equal(staysIn(css, 'a'), false, css);
+  assert.equal(M('ui/lib/drawer.css').all, true); // it has a rule for what stands beside a drawer
+});
+
+test('only the tests of a component that nothing reaches are left out', () => {
+  const left = leftOut(M('ui/lib/instruments/sphere.js'));
+  assert.ok(left.includes('lib-stars.spec.ts') && left.includes('lib-handpan.spec.ts') && !left.includes('lib-sphere.spec.ts') && !left.includes('lib-sphere-swap.spec.ts'));
+  for (const f of left) assert.ok(all.includes(f.slice(4, -8)), `${f} has the name of a component`);
+  assert.ok(!leftOut(M('ui/lib/parts/button.html')).some(f => /desk-page/.test(readFileSync(new URL(`tests/${f}`, import.meta.url), 'utf8'))), 'the page of these tests has the button on it');
+  assert.ok(!leftOut(M('ui/tests/lib-stars.spec.ts')).includes('lib-stars.spec.ts'), 'a test that changed runs');
+  assert.deepEqual(leftOut({ all: true }), []);
+});
+
+/** A repository as GitHub makes it for a pull request: main, a branch, and the two together as the commit that is tested, with no history. */
+function pull(change, { event = {}, on = 'pull_request', shallow = true, alone = false } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'touched-')), far = join(dir, 'far'), here = join(dir, 'here'), git = (cwd, ...a) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try {
+    mkdirSync(join(far, 'ui'), { recursive: true });
+    for (const f of ['lib', 'front-check.mjs', 'touched.mjs', 'tests']) cpSync(new URL(f, import.meta.url), join(far, 'ui', f), { recursive: true });
+    git(far, 'init', '-q', '-b', 'main'); git(far, 'add', '.'); git(far, 'commit', '-qm', 'one'); git(far, 'checkout', '-qb', 'work');
+    change(join(far, 'ui')); git(far, 'add', '.'); git(far, 'commit', '-qm', 'two');
+    const head = git(far, 'rev-parse', 'HEAD'); git(far, 'checkout', '-q', 'main');
+    // main goes on, in a file that would start all: it is not of the pull request
+    writeFileSync(join(far, 'ui/lib/core.js'), `// main\n${readFileSync(join(far, 'ui/lib/core.js'), 'utf8')}`); git(far, 'commit', '-qam', 'three');
+    if (!alone) git(far, 'merge', '-q', '--no-ff', '-m', 'both', 'work');
+    git(far, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+    execFileSync('git', ['clone', '-q', ...shallow ? ['--depth=1'] : [], `file://${far}`, here], { stdio: 'ignore' });
+    const file = join(dir, 'event.json'); writeFileSync(file, JSON.stringify({ pull_request: { head: { sha: head }, base: { ref: 'main' }, ...event } }));
+    const { TOUCHED_ANSWER, TOUCHED_BASE, ...env } = process.env;
+    return JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `import { answer } from ${JSON.stringify(join(here, 'ui/touched.mjs'))}; console.log(JSON.stringify(answer()))`], { encoding: 'utf8', env: { ...env, GITHUB_EVENT_NAME: on, GITHUB_EVENT_PATH: file } }));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+const append = (...files) => ui => { for (const f of files) writeFileSync(join(ui, f), `${readFileSync(join(ui, f), 'utf8')}\n/* more */\n`); };
+test('on GitHub the changes are those of the pull request alone', () => assert.deepEqual(pull(append('lib/stars.js')).touched, ['stars']));
+test('on GitHub a shared file, a new file and a helper of the tests start all', () => {
+  assert.match(pull(append('lib/stars.js', 'lib/core.js')).why, /core\.js/);
+  assert.match(pull(ui => writeFileSync(join(ui, 'lib/new.js'), '')).why, /new\.js/);
+  assert.match(pull(append('tests/desk-page.ts')).why, /desk-page/);
+});
+test('main, the night, another base and a commit that is no merge start all', () => {
+  assert.match(pull(append('lib/stars.js'), { on: 'push' }).why, /no pull request/);
+  assert.match(pull(append('lib/stars.js'), { on: 'schedule' }).why, /no pull request/);
+  assert.match(pull(append('lib/stars.js'), { event: { base: { ref: 'other' } } }).why, /not go to main/);
+  assert.match(pull(append('lib/stars.js'), { alone: true }).why, /base cannot be read/);
+  assert.match(pull(append('lib/stars.js'), { event: { head: { sha: 'f'.repeat(40) } } }).why, /base cannot be read/);
+});
+
+test('the parts of the board are cut by their time, and a file that nobody measured is in one of them', () => {
+  assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['b', 'a'], 2), [10, 100]);
+  assert.deepEqual(weights({ a: [10, 300], b: [10, 100] }, ['a', 'b', 'c'], 4).map(Math.round), [3, 3, 3, 11]);
+  const log = '2026-12-29T06:32:19.2Z   ✓  808 [chromium] › tests/lib-a.spec.ts:1:3 › words (with these) (1.5s)\n  -  809 [chromium] › tests/lib-a.spec.ts:2:3 › left out\n  ✓   1 tests/b.spec.ts:1:1 › c (500ms)\n';
+  assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
+});

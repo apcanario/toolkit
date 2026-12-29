@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { guides, LIB, needed } from '../guide-check.mjs';
+import { runs } from '../touched.mjs';
 
 const TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' };
 const ALL = guides().filter((g: any) => g.guide && g.contract);
@@ -38,7 +39,7 @@ async function wrong(page: Page, { part, contract }: any, markup: string) {
 }
 const named = (g: any, i: number, faults: string[]) => faults.map(f => `${g.part}.guide.json  examples[${i}].markup, ${g.guide.examples[i].markup}  rule 5: ${f}`);
 
-for (const g of ALL) g.guide.examples.forEach((example: any, i: number) => test(`the guide of ${g.part}: "${example.name}" mounts, with each element of the contract`, async ({ page }) => {
+for (const g of ALL.filter(g => runs(g.part))) g.guide.examples.forEach((example: any, i: number) => test(`the guide of ${g.part}: "${example.name}" mounts, with each element of the contract`, async ({ page }) => {
   expect(named(g, i, await wrong(page, g, file(g, example.markup)))).toEqual([]);
 }));
 

@@ -14,6 +14,7 @@ import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
 import { at, change, changed, greyed, crossed, cut, decode, drawnAt, edge, light, mark, ratio, share, turned } from './front-check-pixels.mjs';
+import { answer, told } from './touched.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -1281,7 +1282,7 @@ function merge(faults) {
 
 /** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
 export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn } = {}) {
-  const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only?.length ? only : all ? known : standard;
+  const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only ?? (all ? known : standard);
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
   const parts = standard.filter(p => wanted.includes(p)), played = INSTRUMENTS.filter(p => wanted.includes(p));
   for (const f of folders) if (!existsSync(f)) throw new Error(`no such folder: ${f}`);
@@ -1298,8 +1299,10 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
   try {
     await Promise.all([...fronts, ...others].map(f => readTokens(f, tmp)));
     const list = [], second = [];
+    // a look beside these is here to be compared, so only with what one of these draws: a part that none of them has is held against nothing
+    const drawn = new Set(parts.filter(part => fronts.some(f => !f.broken.has(part) && f.css?.trim())));
     for (const front of [...fronts, ...others]) for (const part of parts) {
-      if (front.broken.has(part) || !front.css?.trim()) continue;
+      if (front.broken.has(part) || !front.css?.trim() || others.includes(front) && !drawn.has(part)) continue;
       if (others.includes(front)) chrome && list.push({ front, part, mode: MODES[0], stylesOnly: true });
       else if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page });
       if (!others.includes(front) && safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit' });
@@ -1385,7 +1388,7 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
   const out = merge(kept).sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1]);
   const portraits = page ? fronts.flatMap(front => [...parts, ...played].flatMap(part => modes.map(mode => ({ look: front.look, part, mode, png: results.get(`${front.folder} ${part} ${mode}`)?.portrait })))).filter(p => p.png) : undefined;
   const states = page ? fronts.flatMap(front => [...parts, ...played].map(part => ({ look: front.look, part, seen: results.get(`${front.folder} ${part} ${modes[0]}`)?.seen ?? [] }))) : undefined;
-  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, full: fronts.every(f => f.full), ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
+  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], silent: [...results.values()].some(r => r.silent?.length), faults: out, alike: shares, notes, full: fronts.every(f => f.full), ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
 }
 
 /** Each look beside each other one. Most parts are those of one other look: that is a tint of it, in other colours or another face, and it is said one time and in words. */
@@ -1418,11 +1421,19 @@ export function sift(faults, known, looks, parts) {
   return { fresh, known: faults.length - (fresh.length - left.filter(k => !hit.has(k)).length) };
 }
 
+const sameFolders = (a, b) => { const [one, two] = [a, b].map(l => l.map(f => realpathSync(f)).sort().join('\n')); return one === two; };
+
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
   const json = flag('--json'), all = flag('--all'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page'); SEED.now = value('--seed') ?? SEED.now;
   if (!args.length || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
-  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), result = await check(folders, { parts: only, all, page: !!page, ...jobs && { jobs: +jobs } });
+  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !only && !all && !page && sameFolders(folders, ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)))), now = whole ? answer() : { all: true }, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
+  // the run of all looks, as GitHub makes it: a pull request looks at the parts that it reaches, and main at all of them. What the files say with no browser is asked each time
+  if (whole) console.error(told(now));
+  const reached = now.all ? only : contract().parts.concat(Object.keys(FORM)).filter(p => p in FORM && now.parts.length || now.parts.includes(partOf(p)) || now.parts.includes(p));
+  let result = await check(folders, { ...more, parts: reached });
+  // how many pictures of a look say nothing is counted over all of its parts
+  if (!now.all && result.silent) { console.error('  a picture says nothing about its value, and those are counted over all parts: so all are looked at'); result = await check(folders, more); }
   let known = 0;
   if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks, result.parts)); result.known = known; }
   if (page) writeFileSync(page, report(result));

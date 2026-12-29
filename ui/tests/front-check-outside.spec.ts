@@ -6,6 +6,7 @@ import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, wri
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../front-check-instruments.mjs';
+import { runs } from '../touched.mjs';
 import { check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
 import { asOneStep, sideBySide } from './front-check/side-by-side';
@@ -103,7 +104,7 @@ const found = ([, , , faults, line]: Planted, found: any) => {
 // first the instruments, which are looked at by the clock; then the others one at a time, so that the last of the instruments has no full machine beside it
 const played = ([, parts]: Planted) => parts.split(',').some(p => INSTRUMENTS.includes(p));
 sideBySide(PLANTED.filter(played), name => `planted: ${name}`, plant, found, true);
-for (const one of PLANTED.filter(p => !played(p))) test(`planted: ${one[0]}`, async ({ browser }, info) => found(one, await asOneStep(browser, () => plant(one, browser, info.outputDir))));
+for (const one of PLANTED.filter(p => !played(p) && runs(p[1]))) test(`planted: ${one[0]}`, async ({ browser }, info) => found(one, await asOneStep(browser, () => plant(one, browser, info.outputDir))));
 
 const FINE: [string, string, Change[]][] = [
   ['a picture beside the words stays where it is', 'card', [['markup/card.html', '<article', '<i class="sun"></i><article'], NOT('.sun', 'position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);')]],
@@ -197,8 +198,9 @@ test('each drawing of the starter is in one of the tests under this one, one tim
   const drawings = ['markup', 'instruments'].flatMap(f => readdirSync(join(STARTER, f)).filter(n => n.endsWith('.html')).map(n => n.replace(/\.html$/, ''))), asked = EACH.flatMap(([, parts]) => [...parts]);
   expect(asked.filter(p => drawings.includes(p)).sort()).toEqual(drawings.sort());
 });
-for (const [what, parts] of EACH) test(`the starter: each ${what}, with no fault`, async ({ browser }) => {
+for (const [what, every] of EACH) test(`the starter: each ${what}, with no fault`, async ({ browser }) => {
   test.setTimeout(120_000);
+  const parts = every.filter(p => runs(p)); // in a pull request those that it reaches
   const { faults, notes } = await asOneStep(browser, () => check([STARTER], { all: true, parts: [...parts], webkit: false }));
   expect(faults.map(lineFor)).toEqual([]);
   // a part that came after the starter is told, and is no fault

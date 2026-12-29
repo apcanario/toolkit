@@ -6,6 +6,7 @@ import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../../front-check-instruments.mjs';
+import { runs } from '../../touched.mjs';
 
 const GROUP = 16, TABS = 10; // with 32 the workers ended 45 s after each other. The tabs of all workers together: with 12 the longest run would pass the time of a test on GitHub
 // the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then. So they have one tab for each of 4 workers, and stand first in their file, with tests of one run after them:
@@ -27,8 +28,10 @@ function long([, parts]: Case) {
     The browser gets the same calls. A Playwright without this name runs them as before, only slower. */
 export const asOneStep = <R>(browser: Browser, run: () => Promise<R>): Promise<R> => { const one = browser as any; return one._wrapApiCall ? one._wrapApiCall(run, { internal: true }) : run(); };
 
-/** `begin` makes the folder and the run of one case, `judge` says in its test if the answer is right. What `begin` throws is thrown in the test of that case. */
-export function sideBySide<C extends Case, R>(cases: readonly C[], title: (name: string) => string, begin: (one: C, browser: Browser, dir: string) => Promise<R>, judge: (one: C, answer: R) => void, clock = false) {
+/** A pull request that changes the check or its tests runs each case; one that does neither runs those of the components that it reaches.
+    `begin` makes the folder and the run of one case, `judge` says in its test if the answer is right. What `begin` throws is thrown in the test of that case. */
+export function sideBySide<C extends Case, R>(every: readonly C[], title: (name: string) => string, begin: (one: C, browser: Browser, dir: string) => Promise<R>, judge: (one: C, answer: R) => void, clock = false) {
+  const cases = every.filter(([, parts]) => runs(parts));
   const clocked = cases.find(([, parts]) => (typeof parts === 'string' ? parts.split(',') : parts).some(p => INSTRUMENTS.includes(p)));
   if (clocked && !clock) throw new Error(`"${clocked[0]}" has an instrument in it: its test stands with those of the clock, in front-check-outside.spec.ts`);
   const { group: size, tabs: most } = clock ? CLOCK : { group: GROUP, tabs: TABS }, groups = Math.ceil(cases.length / size);

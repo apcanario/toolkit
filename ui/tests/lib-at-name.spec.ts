@@ -61,7 +61,9 @@ test('a name counts while it stands there whole', async ({ page }) => {
 test('two with one name: typed it is nobody, picked it is that one', async ({ page }) => {
   await open(page, HTML.replace('rows="3"></textarea>', 'rows="3">Hello</textarea>').replace('<li data-el="option" data-value="mill">', '<li data-el="option" data-value="front-2"><span data-el="name">Front Desk</span> <span data-el="more">Lisbon</span></li><li data-el="option" data-value="mill">'), { css: CSS }); await input(page).focus(); await input(page).fill('@Front Desk'); expect(await named(page)).toBe('');
   await input(page).fill(''); await page.keyboard.type('@lis'); await page.keyboard.press('Enter'); expect(await text(page)).toBe('@Front Desk '); expect(await named(page)).toBe('front-2');
-  await page.locator('#reset').click(); await expect.poll(() => named(page)).toBe(''); await input(page).fill('@Front Desk'); expect(await named(page), 'after a reset nobody is picked').toBe('');
+  await page.locator('#reset').click(); await expect.poll(() => named(page)).toBe('');
+  // the browser empties the field at once, and the part forgets who was picked one task later: no hand writes in between, and a test does
+  await page.evaluate(() => new Promise(done => setTimeout(done))); await input(page).fill('@Front Desk'); expect(await named(page), 'after a reset nobody is picked').toBe('');
   await input(page).fill(''); await page.keyboard.type('@lis'); await page.keyboard.press('Enter'); expect(await named(page)).toBe('front-2'); await page.evaluate(() => { const w = window as any; w.one('#note').value = ''; w.sync(w.one('[data-part="at-name"]')); }); await input(page).fill('@Front Desk'); expect(await named(page), 'and after it was sent').toBe('');
 });
 test('by press: the focus stays in the text, and one that is off is not taken', async ({ page }) => {
