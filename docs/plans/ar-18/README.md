@@ -1728,7 +1728,7 @@ The pages were read after the first code of this row, and not before it, as `pla
 - **How it stands has a form and a word.** What waits is empty, done is full, late has strokes.
 - **The app says what is late.** The library does not know why a day went by.
 - **No line goes through a name.** The lines of the days stand in the rows, where a bar can be, and on a phone they stop under the name. Lost: lines over the whole plan with a ground behind each name, which is a patch on the page of esc.
-- **Drawn by the base, so in four themes.** No theme adds a rule.
+- **Drawn by the base, so in four themes.** No theme adds a rule. The row said "Look rcl only". The conductor of the run said what it means: no drawing by hand for another look. So a list that holds the base back in three themes went out again.
 
 ## Left out, with its reason
 

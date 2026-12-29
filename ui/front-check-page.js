@@ -341,7 +341,7 @@ function find() {
     if (part === 'tree') { const open = el.closest('[data-el="line"]').getAttribute('aria-expanded'); if (el.dataset.el === 'turn' && !open) continue; if (open !== 'false') states = states.filter(s => !['open', 'holds the chosen', 'on its way'].includes(s)); }
     if (part === 'pick-in-levels' && el.dataset.el === 'option') states = states.filter(s => has(el, 'aria-expanded') ? s !== 'chosen' && (s !== 'branch open' || el.ariaExpanded === 'false') && (s !== 'holds the chosen' || !has(el, 'data-holds')) : !['branch open', 'holds the chosen'].includes(s) && (s !== 'chosen' || el.ariaSelected === 'false'));
     if (part === 'any-colour' && el.dataset.el === 'option' && el.ariaChecked === 'true' || part === 'stars' && el.checked) states = states.filter(s => s !== 'chosen');
-    if (part === 'plan' && el.hasAttribute('data-held')) states = ['focus']; // it is filled already, as what is pressed
+    if (part === 'plan' && el.hasAttribute('data-held')) states = ['focus']; // it is filled already, and a hand over it changes nothing: its cursor says that it can be dragged
     if (part === 'foot-bar' && el.ariaCurrent) states = states.filter(s => s !== 'current');
     if (part === 'menu' && own) states = states.filter(s => s !== 'on' || has(el, 'aria-checked')).filter(s => s !== 'level below open' || has(el, 'popovertarget'));
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
