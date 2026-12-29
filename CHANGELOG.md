@@ -1,12 +1,12 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.46: a plan with bars (no version)
-AR-18.46 · 2026-12-29 · 08:19 to TIME_END
+AR-18.46 · 2026-12-29 · 08:19 to 09:17 UTC · 0 h 58 min
 - **`plan`:** bars on a line of time, one for each piece of work, with the days, the weeks, the months or the years over them, as many as have room. The native list stands in the component and is the only place of the days. With no script it is there, open.
 - **It moves by key, by button, by mouse and by finger.** A press or Enter takes a bar into the hand, the arrows move it by a day, with Shift they change its length, Enter puts it down and Escape brings it back. Six buttons do the same. The app hears it one time, and a write that fails puts the bar back.
 - **Right with no colour:** what waits is empty, what is done is full, what is late has strokes, a point in time is a square on its corner, and a word stands beside the name. The front check measures it.
 - **Drawn in rcl alone.** The 14 others and the starter say "not drawn yet", also esc, portfolio and grv, where the base could draw it: `drawn_in()` in `ui/take.py` and `ui/gallery/board_base.py` leaves out what `ui/lib/undrawn.json` names.
-- **One check changed:** `ui/test_base.py` asked that each part of the base is drawn in each look with a `theme.css`. Now it asks the same but for `plan`, by its name.
+- **One check changed:** `ui/test_base.py` asked that each part of the base is drawn in each look with a `theme.css`. Now it asks the same but for `plan`, by its name. `ui/tests/lib-base.spec.ts` knows what waits too, and asks that it is not taken.
 - To press: `docs/plans/ar-18/plan.html`. No version, no tag.
 ## 2026-12-29 — AR-18.43: charts, lines (no version)
 AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
