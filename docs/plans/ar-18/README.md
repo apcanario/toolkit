@@ -1738,7 +1738,7 @@ The pages were read after the first code of this row, and not before it, as `pla
 ```
 cd ui && npx playwright test lib-plan
 cd ui && npx playwright test front-check -g "plan"
-node docs/plans/ar-18/faults-46.mjs                             # 73 planted faults of the library, each is found
+node docs/plans/ar-18/faults-46.mjs                             # 76 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

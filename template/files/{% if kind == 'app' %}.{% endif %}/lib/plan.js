@@ -152,7 +152,8 @@ function draw(el) {
   // the list is open in the markup, for a page with no script; now the picture is there. After that it is the person's
   if (v.first && !empty) { v.first = false; if (facts) facts.open = facts.hasAttribute('data-open'); }
   // the app took it away, or it has other days there now: those count
-  if (hand?.el === el && !works.some(w => w.key === hand.key && !w.fixed && w.from === hand.was.from && w.to === hand.was.to)) letGo();
+  let lost = null;
+  if (hand?.el === el && !works.some(w => w.key === hand.key && !w.fixed && w.from === hand.was.from && w.to === hand.was.to)) { lost = hand.key; letGo(); }
   if (empty) { v.works = works; return; }
   let box = named(plot, 'scale');
   if (!box) { box = make('div', 'scale', make('span', 'today')); box.setAttribute('aria-hidden', 'true'); named(box, 'today').hidden = true; plot.prepend(box); }
@@ -177,6 +178,7 @@ function draw(el) {
   if (!v.bars.has(v.at)) { const today = todayOf(el); v.at = (focused >= 0 ? works[Math.min(focused, works.length - 1)] : works.find(w => w.to >= today && w.is !== 'done') ?? works[0]).key; if (focused >= 0) v.bars.get(v.at).focus({ preventScroll: true }); }
   for (const work of works) { paint(el, v, work); put(named(work.li, 'days'), whenOf(el, work)); }
   tell(el, v); scale(el, v);
+  if (lost !== null && workOf(el, lost)) say(el, 'back', workOf(el, lost));
 }
 
 // ---- the hand
@@ -228,22 +230,22 @@ function putDown(keep) {
   const own = days => { write(workOf(el, key)?.li ?? now.li, days); v.told = JSON.stringify(worksOf(el).map(w => [w.key, w.from, w.to])); draw(el); };
   v.works = v.works.map(w => w.key === key ? now : w);
   own({ from, to }); say(el, 'put', workOf(el, key), was);
-  // some writes of one bar can be on their way. When the last answer is there, the bar has the days of the last one that was kept
-  const w = v.writes.get(key) ?? { kept: was, order: 0, open: 0, last: 0 }, mine = ++w.last;
-  if (!detail.until && !w.open) return;
-  v.writes.set(key, w); w.open++;
-  const end = ok => {
-    w.open--;
-    if (ok && mine > w.order) Object.assign(w, { kept: { from, to }, order: mine });
-    if (w.open) return;
-    v.writes.delete(key);
-    const is = el.isConnected && workOf(el, key), { kept } = w;
-    if (!is || w.order === w.last || is.from !== w.now.from || is.to !== w.now.to) return; // or the app wrote other days there since
-    if (hand?.el === el && hand.key === key) hand.was = kept;
-    own(kept); say(el, 'back', workOf(el, key));
+  // some writes of one bar can be on their way: it has the days of the newest one that was not refused, and with none those from before the first
+  const alike = (a, b) => a.from === b.from && a.to === b.to, days = { from, to };
+  let w = v.writes.get(key);
+  if (!w || !alike(w.now, was)) { if (!detail.until) return void v.writes.delete(key); w = { base: was, all: [], now: was }; v.writes.set(key, w); } // the app can have written other days there since
+  const one = { days, open: !!detail.until, no: false }; w.all.push(one); w.now = days;
+  const end = no => {
+    Object.assign(one, { open: false, no });
+    if (v.writes.get(key) !== w) return;
+    if (!w.all.some(o => o.open)) v.writes.delete(key);
+    const is = el.isConnected && workOf(el, key), to = w.all.findLast(o => !o.no)?.days ?? w.base;
+    if (!is || !alike(is, w.now) || alike(to, w.now)) return;
+    w.now = to;
+    if (hand?.el === el && hand.key === key) hand.was = to;
+    own(to); say(el, 'back', workOf(el, key));
   };
-  w.now = { from, to };
-  Promise.resolve(detail.until).then(kept => end(kept !== false), () => end(false));
+  if (detail.until) Promise.resolve(detail.until).then(kept => end(kept === false), () => end(true));
 }
 /** Go to the bar of this work, as an li or by its data-value, and draw the list as it is now: for your own code. It sends nothing. */
 export function show(el, item) {
@@ -319,7 +321,7 @@ define(PART, {
       const at = barOf(e), what = at && !e.button && e.isPrimary && under(at.el, at.bar, e.clientX);
       if (!what) return;
       const { from, to } = seenOf(at.el, workOf(at.el, at.key)), { day, rtl } = boxOf(at.el, at.bar);
-      drag = { id: e.pointerId, el: at.el, key: at.key, x: e.clientX, y: e.clientY, end: what === 'end', on: false, had: hand?.el === at.el && hand.key === at.key, from, to, day, rtl };
+      drag = { id: e.pointerId, el: at.el, key: at.key, x: e.clientX, y: e.clientY, end: what === 'end', on: false, had: hand?.el === at.el && hand.key === at.key, by: hand?.by, from, to, day, rtl };
     },
     pointermove(e, root) {
       const at = barOf(e);
@@ -351,5 +353,5 @@ function lift(e, keep) {
   if (on || over === e.pointerId) { skip = true; setTimeout(() => { skip = false; }); }
   if (mine) drag = null;
   over = null;
-  if (on && !keep && mine.had) { Object.assign(hand, { from: mine.from, to: mine.to }); redraw(); } else if (on) putDown(keep);
+  if (on && !keep && mine.had) { Object.assign(hand, { from: mine.from, to: mine.to, by: mine.by }); redraw(); } else if (on) putDown(keep);
 }
