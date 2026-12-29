@@ -237,8 +237,8 @@ const readable = (page: Page, sel: string, pseudo = '') => page.locator(sel).fir
   const light = (all: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of all) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
   const [x, y] = [light(under), light([...under, getComputedStyle(e, p || undefined).color])].sort((m, n) => n - m); return (x + .05) / (y + .05);
 }, pseudo);
-test('with forced colours the marked name of a text and the picked day have the colours of the person', async ({ page }) => {
-  for (const colorScheme of ['light', 'dark'] as const) for (const theme of THEMES) {
+for (const colorScheme of ['light', 'dark'] as const) test(`with forced colours, ${colorScheme}, the marked name of a text and the picked day have the colours of the person`, async ({ page }) => {
+  for (const theme of THEMES) {
     await page.emulateMedia({ forcedColors: 'active', colorScheme }); await app(page, theme, { mode: colorScheme }); const say = `${theme} ${colorScheme}`;
     const system = await page.evaluate(() => { const i = document.createElement('i'); i.style.cssText = 'forced-color-adjust: none; background: Highlight'; document.body.append(i); return getComputedStyle(i).backgroundColor; });
     await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@');
@@ -246,9 +246,9 @@ test('with forced colours the marked name of a text and the picked day have the 
     await page.unrouteAll();
   }
 });
-test('a month can be read in a box that opens, and so can a placeholder in a wrong text with names', async ({ page }) => {
+for (const mode of ['light', 'dark']) test(`${mode}: a month can be read in a box that opens, and so can a placeholder in a wrong text with names`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const mode of ['light', 'dark']) for (const theme of THEMES) {
+  for (const theme of THEMES) {
     const to = taken(theme); await app(page, theme, { mode, body: `<main><div id="box" data-part="popover" popover="manual">${markup(to, 'month')}</div>${markup(to, 'at-name')}</main>` }); await page.evaluate(() => { (document.getElementById('box') as any).showPopover(); const e = document.querySelector('[data-part="at-name"] textarea') as HTMLTextAreaElement; e.value = ''; e.placeholder = 'Write a note'; e.setAttribute('aria-invalid', 'true'); });
     for (const [sel, pseudo] of [['#box [data-el="day"]:not([hidden], [data-is], [aria-disabled="true"])'], ['#box [data-is="picked"]'], ['#box [data-el="weekday"]'], ['#box [data-el="title"]'], ['[data-part="at-name"] textarea', '::placeholder']]) expect(await readable(page, sel, pseudo), `${theme} ${mode} ${sel}`).toBeGreaterThan(4.5);
     await page.unrouteAll();
