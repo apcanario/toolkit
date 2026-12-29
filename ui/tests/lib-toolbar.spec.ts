@@ -33,6 +33,42 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await wide(page, 600); expect(await parts(page), 'there is room again').toEqual({ row: ALL, menu: [], out: [] });
     for (const [px, row] of [[260, ['New', 'Grid', '|', 'Undo', 'More']], [120, ['New', 'More']], [90, ['More']], [40, ['More']], [600, ALL]] as [number, string[]][]) { await wide(page, px); const now = await parts(page); expect(now.row, `${px} px`).toEqual(row); expect(new Set([...now.row, ...now.menu].filter(w => w !== '|' && w !== 'More')).size, 'no tool is lost').toBe(5); }
   });
+  test('when nothing changed the row is not measured again; a new word of a tool in the menu, a new width and other letters are seen', async ({ page }) => {
+    await open(page, box(), { shadow });
+    await wide(page, 230);
+    const small = { row: ['New', 'Grid', 'More'], menu: ['Undo', 'Redo', '|', 'Print'], out: [] };
+    expect(await parts(page)).toEqual(small);
+    // each step of a fit is a write, and the browser works out the styles and the places after each
+    const writes = (code = '') => page.evaluate(code => {
+      const bar = (window as any).one('[data-part="toolbar"]'); let n = 0;
+      const seen = new MutationObserver(() => {}); seen.observe(bar, { subtree: true, attributes: true });
+      const sync = (window as any).sync; sync(bar); new Function('bar', code)(bar); seen.takeRecords(); sync(bar); n = seen.takeRecords().length; seen.disconnect(); return n;
+    }, code);
+    expect(await writes(), 'nothing changed').toBe(0);
+    expect(await writes(), 'nor now').toBe(0);
+    expect(await parts(page)).toEqual(small);
+    expect(await writes(`bar.querySelector('[value="undo"]').textContent = 'U'`), 'a word that nobody sees').toBeGreaterThan(0);
+    expect(await writes(`bar.parentElement.style.width = '600px'`)).toBeGreaterThan(0);
+    expect((await parts(page)).menu).toEqual([]);
+    expect(await writes(`bar.parentElement.style.width = '230px'`)).toBeGreaterThan(0);
+    expect(await writes(`const s = new CSSStyleSheet(); s.replaceSync('[data-part="toolbar"] { gap: 20px }'); bar.getRootNode().adoptedStyleSheets = [s]`), 'the row of another look').toBeGreaterThan(0);
+    expect(await writes(`bar.style.setProperty('letter-spacing', '0'); for (const e of bar.children) e.style.letterSpacing = '9px'`)).toBeGreaterThan(0);
+    await drawnAfter(page, 30);
+    expect((await parts(page)).out, 'other letters: nothing stands out').toEqual([]);
+  });
+  test('a tool in the menu that gets another size alone, and a menu that stands outside the row, are seen by the next sync', async ({ page }) => {
+    await open(page, box(), { shadow, css: '.narrow [data-el="tool"] { min-width: 0; width: 24px; padding: 0; overflow: hidden } .signs [data-el="tool"] > i { width: 9px }  [data-el="tool"] > i { display: inline-block; width: 200px }' });
+    const go = (code: string) => page.evaluate(code => { const bar = (window as any).one('[data-part="toolbar"]'), w = bar.parentElement; new Function('bar', 'w', code)(bar, w); (window as any).sync(bar); }, code);
+    await wide(page, 330); expect((await parts(page)).row).toEqual(ALL);
+    // the last tool has a sign of 200 px, and then one of 9: nobody can read that while it is away
+    await go(`bar.querySelector('[value="print"]').prepend(document.createElement('i'))`); expect((await parts(page)).menu).toEqual(['Print']);
+    await drawnAfter(page, 30); await go(`w.className = 'signs'`); expect((await parts(page)).menu, 'a smaller sign').toEqual([]);
+    await go(`w.className = ''; w.style.width = '180px'`); expect((await parts(page)).menu.length).toBeGreaterThan(2);
+    await go(`w.className = 'narrow signs'`); expect((await parts(page)).menu, 'narrow tools').toEqual([]);
+    await go(`w.className = ''; w.style.width = '900px'; w.after(bar.querySelector('[data-el="menu"]'))`);
+    await go(`bar.getRootNode().getElementById('rest').insertAdjacentHTML('beforeend', '<button data-el="item" value="more">Set up</button>')`);
+    expect((await parts(page).catch(() => null)) ?? await page.evaluate(() => (window as any).one('[data-el="more"]').hasAttribute('data-away')), 'an item with no tool: its button is there').toBe(false);
+  });
   test('one stop of the Tab key; the arrows go round, Home and End; a tool that is off is found; back in it is the tool of the last time', async ({ page }) => {
     await open(page, box(), { shadow });
     await page.locator('#before').focus(); await press(page, 'Tab', 'New'); await press(page, 'ArrowRight', 'Grid'); await press(page, 'ArrowRight', 'Undo'); await press(page, 'ArrowRight', 'Redo'); await press(page, 'ArrowRight', 'Print'); await press(page, 'ArrowRight', 'New'); await press(page, 'ArrowLeft', 'Print');

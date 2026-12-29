@@ -8,6 +8,13 @@ AR-18.46 · 2026-12-29 · 08:19 to 10:41 UTC · 2 h 22 min (30 min of it a wait 
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme adds a rule. The 11 others and the starter say "not drawn yet". No limit of a check changed.
 - **No line goes through a name:** the lines of the days stand in the rows, where a bar can be.
 - To press: `docs/plans/ar-18/plan.html`. No version, no tag.
+## Unreleased — TK-44: a change of look in the four looks of the base (no version)
+TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
+- **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).
+- **The frame of a change has less to do** in esc, grv, portfolio and rcl: it wears the drawings of the parts in view alone, the browser works out the root at once and not element by element, a toolbar measures itself one time, and a tile behind the bar of a phone waits. 81 to 103 ms with the `picked-card` in view on GitHub, and 133 to 176 before. The limit of 200 is the same.
+- `ui/lib/toolbar.js`: a second sync in one task, with nothing changed between, measures and writes nothing. An app that took it takes the file again when its row is slow; nothing else changes.
+- No drawing changed. The cause with its measures: `docs/plans/tk-44/README.md`.
+
 ## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
 TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
 - **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.
