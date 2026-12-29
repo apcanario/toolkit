@@ -38,6 +38,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`upload` can do four things more, each when your markup asks for it.** One file fills the whole place, with its picture. A file can be pasted: `data-paste`. "Save" at each file and "Save all" run one function of yours, `saves(part, one, all)`. The progress of a file can stand anywhere in the page. A page that asks for none of them stays as it is.
 - **`progress` gives its share as a number,** `--at`, 0 to 1, as `slider` does. So a ring or a line at the edge of a card is one line of CSS.
 - **`stage`,** a place for one piece of work that is larger than its room: a page, a slide, a picture, a poster. A person moves it and comes nearer by finger, by mouse, by wheel, by key, or with buttons. It is laid whole into its place, and "Width" brings a page to the size at which one reads. One finger scrolls your page again where the work ends, and when all of it is in view. The app hears how large it is when it rests, so it can draw a canvas sharper. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`handles`,** a box on a stage that a person places, sizes and turns: a picture or a text on a page, or the frame of a crop. Its place, size and turn are five numbers, in px of your work and in degrees, the same at each zoom: read them, write them, or let people type them. A handle has 44 px for a finger however far away the work is. All goes by key and with single presses too. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`undo`,** the steps of a whole tool, back and forward, with two buttons and with Ctrl Z, Ctrl Shift Z and Ctrl Y (on a Mac the command key). Your app calls `did(part, { words, back, forward })` after each thing that a person did; the component holds the order, 100 steps or as many as `data-most` says. In a field the keys take back the typing, as they always did. What went back is said aloud and stands beside the buttons. A step can take time, and one that fails stays where it was. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`page-strip`,** the pages of a document, small, in a grid. A person ticks some and moves, turns or deletes them together: by mouse, by finger at a grip, with buttons, with a place to type, or by key. A finger on a page still scrolls. Each step is said, and can be taken back. Your app hears the new order and the turns before they are there, and can say no. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`signature`,** a name by hand: drawn with a finger, a pen or the mouse, or typed. `picture(part)` gives your app a PNG of it, cut to its ink. The component stores nothing and sends nothing. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`chart` with `data-kind="bars"`,** the same numbers as bars: beside each other, on each other with `data-pile`, or lying with `data-lying`, where a long name is whole. A bar begins at 0, always. A missing number is an empty place, and 0 a line on the ground. Each kind of bar has a filling of its own, so nobody needs the colours.
@@ -74,6 +76,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
+- **`thread`:** the list got a little shorter while a person scrolled, and the scroll bar moved. A year holds its real height before it is drawn.
 - **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.
 - **`history` in `rcl`:** a line that begins with a name had it at its end, as in "paid 240.00Mill Bakery". Copy the markup again.
 - **`open-rows` in `rcl`:** the words below an open row stood in one line on a page of an app, and were cut on a phone. They take more lines now.
@@ -85,6 +88,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`text-editor` in Safari:** Backspace takes the first line out of a heading or a list, and words that were copied in Safari bring plain spaces.
 - **`number-field` in Safari:** one less in an empty field begins at the least, as in the other browsers.
 - **`chart` and `button-group` in Safari** say no error in the console at a new size.
+- **The example of `tiles` goes to its panel when that is open.** It went there while the panel had no height yet, so on a phone the panel stayed under the edge of the screen. If you copied it, copy its script again.
+- **On the site** an example that was ready before its page stayed cut off at its foot.
 - **What comes right after a reset of a form stays.** When your script called `reset()` and wrote at once, `at-name` kept the old pick, `combobox` could lose the new words, `upload` had the old file back, and `text-editor` undid the reset. An error that came right after it went away. On a slow machine a person could meet it too.
 
 ## [0.5.0] - 2026-12-28

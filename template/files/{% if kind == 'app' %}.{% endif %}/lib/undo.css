@@ -1,0 +1,5 @@
+/* The layout of undo, one for all looks: two buttons, and the line that says what went back beside them, or under them where there is no room. The line has the room of two rows from the beginning, so nothing under it moves for a sentence that has room in them; a longer one is whole, and takes a row more. No colour: a look gives it. */
+:where([data-part="undo"]) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
+:where([data-part="undo"] > button) { flex: none; max-width: 100%; }
+:where([data-part="undo"] > [data-el="said"]) { display: flex; align-items: center; flex: 1 1 20em; box-sizing: border-box; min-width: 0; min-height: 2.7em; line-height: 1.35; overflow-wrap: anywhere; }
+@media (scripting: none) { [data-part="undo"] { display: none !important; } }

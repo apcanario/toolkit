@@ -1,0 +1,11 @@
+/* The default drawing of undo: two buttons beside each other, each with its arrow and its word, for an arrow alone does not say what goes back. What went back stands beside them in the small letters of data. No shade, and nothing moves. */
+[data-part="undo"] { gap: calc(6 * var(--a-unit)) calc(4 * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); --undo-sign: path("M6.400 0 7.800 1.400 5.200 4H15V14H5V12H13V6H5.200L7.800 8.600 6.400 10 1.400 5z"); }
+[data-part="undo"] > [data-part="button"][data-sign] { --sign: var(--undo-sign); }
+/* only the sign: its name is an aria-label */
+[data-part="undo"] > [data-part="button"][data-sign][aria-label] { width: var(--a-hit); padding: 0; }
+[data-part="undo"] > [data-sign="back"]:dir(rtl)::before, [data-part="undo"] > [data-sign="forward"]:dir(ltr)::before { scale: -1 1; }
+/* the air is at the button and not at the line: under the buttons the line begins at the edge */
+[data-part="undo"] > [data-part="button"][data-el="forward"] { margin-inline-end: calc(8 * var(--a-unit)); }
+/* nothing to do now: weak, with a broken line, so not by colour alone. It is not seen through, for it can have the focus, and that mark must be whole */
+[data-part="undo"] > [data-part="button"][aria-disabled="true"] { opacity: 1; border-style: dashed; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-part="undo"] > [data-el="said"] { font: 400 var(--a-size-small)/1.35 var(--a-font-data); }

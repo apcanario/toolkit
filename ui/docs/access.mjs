@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { each } from '../each.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '..'), OUT = join(HERE, 'data', 'access.json');
 export const COLUMNS = {
@@ -102,6 +103,10 @@ const TILE_OPENS = 'a name that is a link: a press anywhere on the tile opens it
 const DOORS_BY_KEY = 'all by key: Tab goes to each name, the arrows go round and open nothing, Enter and Space open', LINE_BY_KEY = 'the line by key: the arrows, the page keys, Home and End', LINE_WHOLE = 'a name shows all of its state, and the next press brings the line back', LINE_NEAR = 'nearer by key and by single presses: the size, the four ways, and back';
 // the part of step AR-23.3
 const STAGE_KEYS = 'all by key: the size, the ways, the page keys, and at the end of the work the key goes to the page', STAGE_PRESS = 'by single presses: nearer, the four ways to each edge and no further, and all of it again', STAGE_WIDE = 'its width: a page fills the place from side to side, at its top, and stays so when the window changes';
+// the part of step AR-23.4
+const HANDLES_KEYS = 'all by key: the arrows, with Shift the size, R turns it; the size of the work too; the page does not scroll', HANDLES_BACK = 'Escape gives back what the hand did, and the app can say no', HANDLES_NUMBERS = 'by number, typed and by single presses: each of the five; what does not fit is made to fit, and the field says so';
+// the part of step AR-23.6
+const UNDO_KEYS = 'all by key: Ctrl Z, Ctrl Shift Z and Ctrl Y from anywhere, the two buttons with Tab, and at the end a word says it', UNDO_MAC = 'on a Mac the keys are those with the command key, and Ctrl Z is none', UNDO_FIELD = 'in a field the keys undo the typing, outside it the step of the tool';
 // the parts of step AR-23.5
 const STRIP_SHIFT = 'ticks: a press on the page, Shift for some, All and none', STRIP_KEYS = 'by key: the arrows go in the rows, Shift ticks, Alt moves, R turns, Delete deletes, and the focus stays with the page', STRIP_STOP = 'one stop of the Tab key for all pages, and it stays where one was', STRIP_PRESS = 'by single presses: earlier, later, to a place, turned, deleted, and each taken back; each is said', PEN_KEYS = 'typed, with the keyboard alone and no drawing: the words stand on the paper, and long ones get smaller';
 // the part of step AR-18.40
@@ -111,7 +116,6 @@ const PLAN_BY_KEY = 'all by key: the arrows go from bar to bar, Enter takes one,
 // the part of step AR-18.43
 const CHART_BY_KEY = 'all by key: Tab goes to the plot, the arrows go from row to row, Home and End to the ends, Escape back';
 // the part of step AR-18.42
-const CODE_BY_KEY = 'a code that is too old: the button asks for a new one, and the focus is never lost';
 // the parts of step AR-18.39
 const NAME_BY_KEY = 'the sign opens the list, the letters make it shorter, the arrows go round, Enter puts the name in and sends nothing', NAME_LEAVE = 'Tab takes the marked name; Escape keeps the text and stays closed for this sign, and then Tab goes on', FOOT_BY_KEY = 'each place is a stop, in its order, and Enter goes there';
 // the parts of step AR-18.17
@@ -217,9 +221,10 @@ export const HELD = {
   doors: { ...fits('lib-doors', 'with no script all is there to read; axe finds nothing: beside each other, and under each other'), keys: { Tab: DOORS_BY_KEY, 'Enter, Space': DOORS_BY_KEY, 'ArrowRight, ArrowLeft': [DOORS_BY_KEY, 'from right to left the arrows turn round, and the strips stand at the other side'], 'ArrowDown, ArrowUp': 'under each other: the arrows go up and down, and those to the side do nothing', 'Home, End': DOORS_BY_KEY }, file: 'lib-doors' },
   compare: { ...fits('lib-compare', 'axe finds nothing: at rest, near and off'), keys: { Tab: LINE_BY_KEY, 'ArrowRight, ArrowUp': LINE_BY_KEY, 'ArrowLeft, ArrowDown': LINE_BY_KEY, 'PageUp, PageDown': LINE_BY_KEY, 'Home, End': LINE_BY_KEY, 'Enter, Space': [LINE_WHOLE, LINE_NEAR], '+, -': LINE_NEAR, 0: LINE_NEAR }, file: 'lib-compare' },
   stage: { ...fits('lib-stage', 'axe finds nothing: whole, near and at an end'), keys: { Tab: STAGE_KEYS, 'ArrowLeft, ArrowRight, ArrowUp, ArrowDown': STAGE_KEYS, 'PageUp, PageDown': STAGE_KEYS, 'Home, End': STAGE_KEYS, '+, -': STAGE_KEYS, 0: STAGE_KEYS, W: STAGE_WIDE, 'Enter, Space': [STAGE_PRESS, 'Enter'] }, file: 'lib-stage' },
+  undo: { ...fits('lib-undo', 'axe finds nothing: at rest, with steps and after one'), keys: { Tab: UNDO_KEYS, 'Enter, Space': UNDO_KEYS, 'Control+Z': [UNDO_KEYS, UNDO_MAC, UNDO_FIELD], 'Control+Shift+Z, Control+Y': [UNDO_KEYS, UNDO_MAC] }, file: 'lib-undo' },
+  handles: { ...fits('lib-handles', 'in a shadow root and from right to left it is the same; markup that comes later works; axe finds nothing: at rest, near and with the focus'), keys: { Tab: HANDLES_KEYS, 'ArrowLeft, ArrowRight, ArrowUp, ArrowDown': HANDLES_KEYS, 'Shift+ArrowRight, Shift+ArrowLeft': HANDLES_KEYS, 'Shift+ArrowDown, Shift+ArrowUp': HANDLES_KEYS, 'R, Shift+R': HANDLES_KEYS, '+, -, 0, W': [HANDLES_KEYS, '-, W'], Escape: HANDLES_BACK, Enter: HANDLES_NUMBERS }, file: 'lib-handles' },
   'page-strip': { ...fits('lib-page-strip', 'with no script the pages are there; axe finds nothing: at rest, with a page in the hand, and with no page'), keys: { Tab: STRIP_STOP, 'ArrowLeft, ArrowRight, ArrowUp, ArrowDown': STRIP_KEYS, 'Home, End': STRIP_KEYS, Space: STRIP_KEYS, 'Shift+Space': [STRIP_SHIFT, 'Shift'], 'Shift+ArrowLeft, Shift+ArrowRight, Shift+ArrowUp, Shift+ArrowDown, Shift+Home, Shift+End': STRIP_KEYS, 'Control+A, Command+A': [STRIP_KEYS, 'Control+a'], Escape: STRIP_KEYS, 'Alt+ArrowLeft, Alt+ArrowRight, Alt+ArrowUp, Alt+ArrowDown': STRIP_KEYS, 'Alt+Home, Alt+End': STRIP_KEYS, 'R, Shift+R': STRIP_KEYS, 'Delete, Backspace': STRIP_KEYS, 'Control+Z, Command+Z': [STRIP_KEYS, 'Control+z'], Enter: STRIP_PRESS }, file: 'lib-page-strip' },
   signature: { ...fits('lib-signature', 'axe finds nothing: empty, drawn and typed'), keys: { Tab: PEN_KEYS, 'ArrowLeft, ArrowRight, ArrowUp, ArrowDown': PEN_KEYS, 'Enter, Space': [PEN_KEYS, 'Enter'] }, file: 'lib-signature' },
-  'qr-code': { ...fits('lib-qr-code', 'what a screen reader hears, and axe finds nothing'), keys: { Tab: CODE_BY_KEY, 'Enter, Space': CODE_BY_KEY }, file: 'lib-qr-code' },
   'foot-bar': { ...fits('lib-foot-bar', 'what a screen reader hears, and axe finds nothing'), keys: { Tab: FOOT_BY_KEY, Enter: FOOT_BY_KEY }, file: 'lib-foot-bar' },
   month: { ...fits('lib-month', 'axe finds nothing: a day, today, one that is not free, and off'), keys: { Tab: MONTH_BY_KEY, 'Enter, Space': MONTH_BY_KEY, 'ArrowLeft, ArrowRight': DAYS_KEYS, 'ArrowUp, ArrowDown': DAYS_KEYS, 'Home, End': DAYS_KEYS, 'PageUp, PageDown': DAYS_KEYS, 'Shift+PageUp, Shift+PageDown': DAYS_KEYS }, file: 'lib-month' },
   date: { ...fits('lib-date', 'axe finds nothing: closed, open and wrong'), keys: { Tab: 'one stop for the days: Tab goes from the days out of the box, which closes', 'Enter, Space': DATE_BY_KEY, 'Space, F4, Alt+ArrowDown': 'in the field Space, F4 and Alt with the arrow open this calendar, and the focus goes back to the field', 'ArrowLeft, ArrowRight': DATE_BY_KEY, 'ArrowUp, ArrowDown': DATE_DAYS, 'Home, End': DATE_DAYS, 'PageUp, PageDown': DATE_BY_KEY, 'Shift+PageUp, Shift+PageDown': DATE_DAYS, Escape: 'Escape closes it and changes nothing; it begins at the day of the field again' }, file: 'lib-date' },
@@ -316,6 +321,9 @@ export const HELD = {
   'filter-rail': { ...group, contrast: partly(T('lib-world2'), 'under the small ball, and in the list on and off', 'the words are measured in each look; that a mark is on or off is seen in grey, and its 3:1 is not measured'), focus: none(), size: held(T('lib-filter-rail'), 'its targets have 44 px'), motion: none('nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion'),
     keys: { 'Enter, Space': RAIL_KEYS, Tab: RAIL_KEYS, 'ArrowDown, ArrowUp, Home, End': [RAIL_KEYS, 'ArrowUp, Home, End'], Escape: 'a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail' }, file: 'lib-filter-rail' },
 };
+
+// a component with a file of its own (ui/each/) says it there: { file: its test, wcag: the name of the test with axe, keys: { key of the contract: name of a test } }
+for (const [part, { access }] of Object.entries(each())) if (access) { if (part in HELD) throw new Error(`${part} has "access" in ui/each/${part}.json, so it goes out of HELD`); HELD[part] = { ...fits(access.file, access.wcag), keys: access.keys, file: access.file }; }
 
 /** The contracts, {part: {contract, reviewed}}. */
 export function contracts() {

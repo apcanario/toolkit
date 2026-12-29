@@ -11,6 +11,7 @@ UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(UI / "gallery"))
 import board_base  # noqa: E402
 import board_build  # noqa: E402
+import board_each  # noqa: E402
 import board_foundations  # noqa: E402
 import board_still  # noqa: E402
 
@@ -23,8 +24,9 @@ class Board(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.top = Path(tmp.name)
         cls.ui = cls.top / "ui"
-        for folder in ("lib", "fronts", "concepts"):
-            shutil.copytree(UI / folder, cls.ui / folder)
+        for folder in ("lib", "fronts", "concepts", "each"):
+            if (UI / folder).is_dir():
+                shutil.copytree(UI / folder, cls.ui / folder)
         (cls.ui / "gallery").mkdir()
         (cls.top / "tokens").mkdir()
         for name in ("showcase.py", "contrast.py", "extract.py"):
@@ -175,6 +177,71 @@ class Board(unittest.TestCase):
         kept, now = json.loads((UI / "gallery" / "records.json").read_text("utf-8")), self.board.records
         self.assertEqual({k: v for k, v in kept.items()}, now, "run python3 ui/gallery/board_build.py --one-file")
         self.assertEqual(now["library"]["lines"], sum(len(p.read_text("utf-8").splitlines()) for p in (UI / "lib").glob("*") if p.suffix in (".js", ".css") and p.stem in ("core", "lib", *self.board.bare)))
+
+
+class Each(unittest.TestCase):
+    """A component with a file of its own (ui/each/), and the board with few tiles."""
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.ui = Path(tmp.name) / "ui"
+        for folder in ("lib", "fronts", "concepts", "gallery"):
+            shutil.copytree(UI / folder, cls.ui / folder, ignore=shutil.ignore_patterns("out", "shots"))
+        (cls.ui.parent / "tokens").mkdir()
+        for name in ("showcase.py", "contrast.py", "extract.py"):
+            shutil.copyfile(UI.parent / "tokens" / name, cls.ui.parent / "tokens" / name)
+        name, lib = "night-light", cls.ui / "lib"
+        for f in ("parts/tag.html", "parts/tag.json", "draw/tag.css", "tag.js"):  # as another component, with another name
+            (lib / f.replace("tag", name)).write_text((lib / f).read_text("utf-8").replace('"tag"', f'"{name}"'), "utf-8")
+        (lib / "sun.js").write_text("export const sun = 1;\n", "utf-8")
+        (lib / f"{name}.js").write_text("import { sun } from './sun.js';\n" + (lib / f"{name}.js").read_text("utf-8"), "utf-8")
+        (cls.ui / "each").mkdir()
+        cls.own = cls.ui / "each" / f"{name}.json"
+        cls.own.write_text(json.dumps({"word": "Night light", "height": 210, "states": "rest", "undrawn": ["ram"], "tile": 240, "place": "align-content: start;"}), "utf-8")
+        cls.before, cls.board = board_build.read(check=False), board_build.read(cls.ui, check=False)
+
+    def test_a_component_is_on_the_board_by_its_own_file_alone(self):
+        new = set(self.board.form) - set(self.before.form)
+        self.assertEqual(new, {"night-light"})
+        self.assertEqual({k: self.board.form["night-light"][k] for k in ("word", "part", "desk")}, {"word": "Night light", "part": True, "desk": True})
+        self.assertEqual({n for n, k in self.board.looks.items() if "night-light" in k.markup}, {f.parent.name for f in UI.glob("fronts/*/theme.css")})
+        self.assertEqual({look for look, names in self.board.undrawn.items() if "night-light" in names}, {"ram"})
+        self.assertIn('[data-board-tiles] > [data-item="night-light"] { min-height: 240px; }', self.board.frame)
+        self.assertIn('[data-compare][data-compare="night-light"]', board_build.page_css(self.board))
+        self.assertRegex(self.board.looks["rcl"].css, r'\[data-place="night-light"\][^{}]*\{ align-content: start; \}')
+        script = board_build.script(self.board)
+        self.assertLess(script.index("const $sun ="), script.index("const $night_light ="), "what it takes comes first")
+        self.assertNotIn("$sun", board_build.script(self.before))
+        # a component that a file takes comes with the page and in its order, or not at all: board.js names them all, and a page of the site has some of them, after the board
+        board, lib = (self.ui / "gallery" / "board.js").read_text("utf-8"), self.ui / "lib"
+        self.assertIn("import './sheet.js';", board)
+        self.assertEqual(board_build.beside_core(lib / "core.js", [board], []), [])
+        self.assertEqual([f.name for f in board_build.beside_core(lib / "core.js", [(lib / "night-light.js").read_text("utf-8")], [])], ["sun.js"])
+
+    def test_a_component_stands_in_its_file_or_in_the_list(self):
+        path = self.ui / "gallery" / "board.json"
+        was = path.read_text("utf-8")
+        self.addCleanup(path.write_text, was, "utf-8")
+        path.write_text(was.replace('"desk": {', '"desk": {"night-light": "Night light", '), "utf-8")
+        with self.assertRaisesRegex(SystemExit, "night-light: it has a file in ui/each/"):
+            board_each.order(self.ui)
+
+    def test_the_board_with_few_tiles_has_all_the_code_and_only_fewer_tiles(self):
+        few = board_build.few(self.ui)
+        less = board_build.fewer(self.board, few)
+        self.assertEqual(set(self.board.form) - set(less.form), {n for n, f in self.board.form.items() if f["desk"]} - set(few))
+        self.assertGreater(len(self.board.form) - len(less.form), 60)
+        self.assertEqual((less.lib, less.frame, less.bare, less.played, less.records, less.undrawn), (self.board.lib, self.board.frame, self.board.bare, self.board.played, self.board.records, self.board.undrawn))
+        self.assertEqual(board_build.script(less), board_build.script(self.board))
+        for name, look in less.looks.items():
+            self.assertEqual((look.css, look.faces), (self.board.looks[name].css, self.board.looks[name].faces))
+            self.assertEqual(look.markup, {n: html for n, html in self.board.looks[name].markup.items() if n in less.bare or n in less.form})
+        # so a new component makes this page no longer by a tile
+        self.assertNotIn('<div data-item="night-light"', board_build.one_file(less))
+        self.assertIn('<div data-item="night-light"', board_build.one_file(self.board))
+        with self.assertRaisesRegex(SystemExit, "no such tile: button, nobody"):
+            board_build.fewer(self.board, ["nobody", "button"])
 
 
 class Begin(unittest.TestCase):

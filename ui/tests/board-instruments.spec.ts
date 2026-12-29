@@ -6,12 +6,15 @@ import { createRequire } from 'node:module';
 import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { LOOKS } from './looks';
+import { FEW, LOOKS } from './looks';
+import { openLook, serveBoard } from './board-site';
 import { drawnAfter } from './drawn';
 
 // in WebKit with no graphics card a change of look takes 1 to 2 s, and some of these go through all of them
 test.describe.configure({ timeout: process.env.UI_WEBKIT ? 240_000 : 90_000 });
-const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
+serveBoard();
+// the board with few tiles of a desktop app: no test here looks at one (looks.ts)
+const OUT = new URL('.', FEW), FILE = FEW;
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const NAMES = ['D3', 'A3', 'B♭3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4'];
 let server: Server, SITE = '', noise: string[] = [];
@@ -365,10 +368,30 @@ test('in the frame of a change of look the browser works out the years in view a
   await thread.locator('[data-open]').last().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
   expect((await change('rcl')).now.filter(r => r.includes('hidden')), 'with the focus in it').toEqual([]);
 });
+for (const width of [390, 1440]) test(`a year of the thread is held as high as it is drawn, in each look, also dense, at ${width} px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto(`${FILE}?theme=rcl&mode=dark`);
+  const thread = page.locator('.played [data-cell="thread"]');
+  for (const look of LOOKS) for (const size of ['', 'dense']) {
+    const wrong = await thread.evaluate(async (cell, { look, size }) => {
+      const host = (cell.getRootNode() as ShadowRoot).host as HTMLElement, high = (r: HTMLElement, style: object) => { Object.assign(r.style, style); const { height } = r.getBoundingClientRect(); r.style.containIntrinsicSize = r.style.contentVisibility = ''; return height; };
+      if (size) host.dataset.size = size; else delete host.dataset.size;
+      // the years come when the tile is near, what is in a tile out of view has no height, and the page above can still grow after a scroll: it is brought into view until its years are drawn
+      let rows: HTMLElement[] = [];
+      for (let i = 0; i < 100 && !rows[0]?.checkVisibility({ contentVisibilityAuto: true } as any); i++) { host.parentElement!.scrollIntoView({ block: 'center' }); await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); rows = [...cell.querySelectorAll<HTMLElement>('[data-el="years"] > li')]; }
+      const on = document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!; if (on.ariaChecked !== 'true') on.click();
+      // without `auto`: what the browser remembers of a year that was seen does not count here
+      const held = rows.map(r => high(r, { containIntrinsicSize: getComputedStyle(r).containIntrinsicBlockSize.replace('auto ', ''), contentVisibility: 'hidden' })), drawn = rows.map(r => high(r, { contentVisibility: 'visible' }));
+      if (!rows.length || drawn.some(high => high < 90)) return ['the tile is not drawn'];
+      return rows.flatMap((r, i) => held[i] === drawn[i] ? [] : [`${r.dataset.year ?? 'silence'}: ${held[i]}, drawn ${drawn[i]}`]);
+    }, { look, size });
+    expect.soft(wrong, `${look} ${size}`).toEqual([]);
+  }
+});
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}&mode=dark`);
+    await openLook(page, look, 'dark', { few: true });
     await near(page);
     const thread = page.locator('.played [data-cell="thread"]');
     await thread.evaluate(e => e.scrollIntoView({ block: 'center' }));
@@ -387,7 +410,7 @@ test('a day of the thread is one row of 44 px and its words are in the middle of
 test('in a large tile the dial is 240 px and the number 144 px high, in each look, and both are in the tile with their words', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}&mode=dark`);
+    await openLook(page, look, 'dark', { few: true });
     await near(page);
     // on the board the dial, the fader and the number share one large tile, so each has a small one there: here they get a tile as an app can give it
     await page.locator('.played [data-cell="dial"], .played [data-cell="number-drag"]').evaluateAll(all => { for (const c of all as HTMLElement[]) Object.assign(c.style, { width: '360px', height: '380px' }); });
@@ -786,7 +809,7 @@ const words = async (page: Page) => {
 for (const mode of ['light', 'dark']) test(`${mode}: the small names of eightbit, wado and rdr are clear of the limit of contrast on a phone, those under 12 px by more`, async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   for (const look of ['eightbit', 'wado', 'rdr']) {
-    await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
+    await openLook(page, look, mode, { few: true });
     await near(page);
     await expect.poll(() => dress(page)).toBe(dressOf(look));
     await drawnAfter(page, 400);
@@ -858,7 +881,7 @@ test('the frame of the focus on a search stands clear of its lens and its words,
   test.slow();
   const bad: string[] = [];
   for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}`); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
+    await openLook(page, look, '', { few: true }); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
     for (const [host, part] of [['#grid [data-board-plain]', 'search'], ['.played', 'glossary'], ['.played', 'picture-dictionary'], ['.played', 'find-all']]) {
       const input = page.locator(`${host} [data-part="${part}"] input[type="search"]`).first();
       await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
@@ -880,7 +903,7 @@ test('the cross of find-all takes a tap 40 px from the end of the field, in each
   test.skip(browserName !== 'chromium', 'the browser has its own place for it elsewhere');
   const input = page.locator('.played [data-part="find-all"] input'), bad: string[] = [];
   for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}`); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
+    await openLook(page, look, '', { few: true }); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
     await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
     await expect(page.locator(`.played [data-cell="find-all"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, 'find-all'));
     await input.fill('ma');

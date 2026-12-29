@@ -170,6 +170,8 @@ def board_of(looks: dict[str, Path]) -> tuple[board_build.Board, dict[str, str],
     with tempfile.TemporaryDirectory() as tmp:
         ui = Path(tmp) / "ui"
         shutil.copytree(UI / "lib", ui / "lib")
+        if (UI / "each").is_dir():  # what each component says of itself
+            shutil.copytree(UI / "each", ui / "each")
         (ui / "gallery").mkdir()
         for name in ("board.json", "frame.css", "page.css", "board.js", "board_form.js", "board_form.html", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js", "board_parts.js"):
             shutil.copy(UI / "gallery" / name, ui / "gallery" / name)

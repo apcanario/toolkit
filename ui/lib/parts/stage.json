@@ -43,6 +43,7 @@
   "calls": {
     "placeOf(el)": "where one is: zoom, 1 is all of it; x and y, 0 to 1, the point of the work in the middle of the place; scale, how large the work is against its own size",
     "place(el, {zoom, x, y})": "puts it there, and sends nothing. With no second argument all of the work is in view: for the next page",
+    "over(el, one, {edge, lays, takes})": "for a component that lies over the work, as `handles`: one, its element in the view; edge(), px that stay free round the work; lays(work, view), it has another size or place; takes(e), is this press for it: { to(e), end(e), back() } or null",
     "sync(el)": "of core.js, after the app has changed the work and not its size. A new size is seen by itself"
   },
   "keys": {

@@ -1,11 +1,12 @@
+// Each control of these tiles at each width: swap-layout.spec.ts.
 // The plain fields and buttons of the switchboard, and the parts of a form: they stand in the groups of their parts (board_build.py, groups()). How they are drawn is judged by ui/front-check.mjs.
 // First: python3 ui/gallery/board_build.py --one-file --files
-import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { DESK, FORM as TILES, LOOKS, MODES } from './looks';
+import { undrawn } from '../each.mjs';
+import { DESK, FEW, FORM as TILES, LOOKS, WHOLE } from './looks';
 import { allDressed, drawn, drawnAfter } from './drawn';
 
-const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
+const FILE = FEW;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 let noise: string[] = [];
 test.beforeEach(({ page }) => { noise = []; page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); }); page.on('pageerror', e => noise.push(String(e))); });
@@ -14,83 +15,8 @@ test.afterEach(() => { expect(noise).toEqual([]); });
 const DRESS = `[...tile.querySelectorAll('[data-cell] *')].map(e => e.className + (e.dataset.place ?? '')).join('|')`;
 const dress = (page: Page) => page.locator('#grid').evaluate((h, sign) => new Function('tile', `return ${sign}`)(h.shadowRoot!.querySelector('[data-item="text-field"]')) as string, DRESS);
 
-for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`${width} px: in ${columns} columns, one place in each look and mode, and each control is 44 px or more and in its tile`, async ({ page }) => {
-  test.slow();
-  await page.setViewportSize({ width, height: 900 });
-  await page.goto(FILE);
-  await page.locator('#grid [data-item="text-field"]').evaluate(e => e.scrollIntoView());
-  await expect(page.locator('#grid')).toBeInViewport();
-  let first: unknown;
-  for (const look of LOOKS) for (const mode of MODES) {
-    await theme(page, look).evaluate((e: HTMLElement) => e.click());
-    if (await page.locator('html').getAttribute('data-mode') !== mode) await page.locator('#mode').evaluate((e: HTMLElement) => e.click());
-    await expect(page.locator('#grid')).toHaveAttribute('data-mode', mode);
-    await allDressed(page);
-    const m = await page.locator('#grid').evaluate(host => {
-      const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }, bad: string[] = [];
-      for (const cell of root.querySelectorAll('[data-board-plain] > [data-cell]')) {
-        const c = cell.getBoundingClientRect();
-        for (const e of cell.querySelectorAll('input, textarea, button, select')) {
-          // the words of a checkbox are its place too; a table scrolls in its own box
-          const r = (e.closest('label') ?? e).getBoundingClientRect();
-          if (e.closest('table') || e.matches('[data-part="month"] > [data-el="input"][hidden]')) continue; // the value of a month is in an input that nobody sees: its days are the buttons
-          // what is in a closed box has no place, and so has a part that waits for its drawing in this look
-          if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
-          // the value of a combobox: an input that nobody sees
-          if (e.matches('[data-el="value"][hidden]')) continue;
-          // the button for a new QR code: it comes when the code is too old. The front check measures it then
-          if (e.matches('[data-part="qr-code"] [data-el="again"][hidden]')) continue;
-          // the four ways over a picture come when it is nearer. The front check measures them then
-          if (e.closest('[data-part="compare"] > [data-el="foot"] > [data-el="moves"][hidden]')) continue;
-          // the value of a pick in levels: an input that nobody sees and no key reaches. The button in the same field is measured
-          if (e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
-          // a tool with no room in the row is in the menu
-          if (e.hasAttribute('data-away')) continue;
-          // a place of the numbers that a narrow row, or a short list, does not need
-          if (e.matches('[data-part="pagination"] [data-el="page"][hidden]')) continue;
-          // the tag of an answer that is not picked
-          if (e.closest('[data-part="tag-field"] [data-part="tag"][hidden]')) continue;
-          // the field of a column stands in its cell while that is open, and else it waits beside the table
-          if (e.closest('[data-part="cells-to-edit"] > [data-el="fields"][hidden]')) continue;
-          // a value that is edited, or is not: the other half has no place; and a file that did not fail has no button to try it again
-          if (e.closest('[data-part="edit-in-place"] [hidden], [data-part="upload"] [data-el="row"][hidden]') || e.matches('[data-part="upload"] [data-el="again"][hidden]')) continue;
-          // the fields of the steps where one is not: one step is there at a time
-          if (e.closest('[data-part="form-steps"] [data-el="page"][hidden]')) continue;
-          // the buttons that move a bar come with a bar in the hand. The front check measures them there
-          if (e.closest('[data-part="plan"] [data-el="tools"][hidden]')) continue;
-          // nothing here, and the button after a bad end: the work table shows them in their state
-          if (e.closest('[data-part="work-table"] [hidden]')) continue;
-          // the box that carries "all of the list", which nobody sees, and its button, which comes when the whole page is ticked
-          if (e.matches('[data-el="entire"][hidden], [data-el="every"][hidden]')) continue;
-          // the button for a first rule comes when there is none, and a test that asks for no value has no field
-          if (e.matches('[data-part="filter-rules"] [hidden]')) continue;
-          // the values that go with the form: an input that nobody sees
-          if (e.matches('[data-part="two-lists"] > [data-el="value"][type="hidden"]')) continue;
-          // the value of a text editor: a textarea that nobody sees; the area under it is what one writes in
-          if (e.matches('[data-part="text-editor"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
-          // what is said about a write that is on its way or failed, and a list with nothing in it
-          if (e.closest('[data-part="comments"] [hidden]')) continue;
-          // the word "New" at a note that was seen, and the words for a list with none
-          if (e.matches('[data-part="old-notes"] [hidden]')) continue;
-          // the strip over the app shows one message at a time: the others wait
-          if (e.closest('[data-part="app-message"] [data-el="message"][hidden]')) continue;
-          // the button that closes the menu is there when it lies over the page
-          if (e.matches('[data-part="side-nav"]:not([popover]) [data-el="close"]')) continue;
-          if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
-          if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) bad.push(`${(e as HTMLInputElement).id || e.textContent}: out of its tile`);
-        }
-      }
-      return { cells: [...root.querySelectorAll('[data-board-plain]')].map(box), bad };
-    });
-    expect(m.bad, `${look} ${mode}`).toEqual([]);
-    expect(m.cells, `${look} ${mode}`).toEqual(first ??= m.cells);
-    expect(new Set(m.cells.map(c => c[0])).size).toBe(columns);
-  }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-});
-
 test('the states are native, and a screen reader hears them', async ({ page }) => {
-  await page.goto(FILE);
+  await page.goto(WHOLE);
   const form = page.locator('#grid');
   expect(await form.locator('[data-board-plain]').count()).toBe(Object.keys(TILES).length + Object.keys(DESK).length);
   await expect(form.locator('[data-item="text-field"]').getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Slow water');
@@ -180,7 +106,7 @@ test('one tile in all looks: a tap on its name, the word of each look, and the w
 test('with no script the fields are there, in the look of their page', async ({ browser }) => {
   const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } }), still = await plain.newPage();
   for (const look of [LOOKS[1], LOOKS.at(-1)]) {
-    await still.goto(new URL(`site/${look}/index.html`, OUT).href);
+    await still.goto(new URL(`site/${look}/index.html`, FEW).href);
     await expect(still.getByLabel('Email')).toBeVisible();
     expect((await still.getByRole('textbox', { name: 'Name', exact: true }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
@@ -239,10 +165,10 @@ test('the search counts what it finds', async ({ page }) => {
 
 test('the parts of a desktop app: a look that does not draw one says so in its tile, in the view of one part too; one that does opens it, and a change of look keeps the size of the page', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 900 });
-  await page.goto(`${FILE}?theme=ram`); await allDressed(page);
+  await page.goto(`${WHOLE}?theme=ram`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual((JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.ram as string[]).filter(n => !n.startsWith('*')).map(n => `undrawn-${n}`).sort());
+  expect((await seen()).sort()).toEqual((undrawn().ram as string[]).filter(n => !n.startsWith('*') && n in DESK).map(n => `undrawn-${n}`).sort()); expect(await seen()).toContain('undrawn-message-to-close');
   await expect(page.locator('#grid [data-item="message-to-close"] button').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="select"] select').first()).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);

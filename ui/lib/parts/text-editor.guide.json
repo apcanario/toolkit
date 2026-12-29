@@ -45,6 +45,6 @@
     "with no script there is nothing to write in",
     "Firefox and Safari were not tried by hand, no phone with its keyboard, and no person has tested it with a screen reader"
   ],
-  "related": ["field", "comments", "at-name", "toolbar", "upload"],
+  "related": ["field", "comments", "at-name", "toolbar", "upload", "undo"],
   "status": { "state": "progress", "since": "2127b2e4", "reviewed": null }
 }
