@@ -223,9 +223,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:active) { box-shadow: inset 0 0 0 2px var(--a-over), inset 0 0 0 4px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="hue"]) { forced-color-adjust: none; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"])), [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] > [data-el="opener"])::after { forced-color-adjust: none; background: ButtonText; }
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { outline: 2px solid; outline-offset: -2px; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="area"]) { outline-color: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { background: Highlight; color: HighlightText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible) { outline-color: Highlight; }
 }
 [data-cell]:has(> [data-place]) :where([data-part="stars"]) { border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="stars"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((6 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: inherit; }
@@ -572,9 +574,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:active) { box-shadow: inset 0 0 0 2px var(--a-over), inset 0 0 0 4px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="hue"]) { forced-color-adjust: none; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"])), [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] > [data-el="opener"])::after { forced-color-adjust: none; background: ButtonText; }
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { outline: 2px solid; outline-offset: -2px; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="area"]) { outline-color: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { background: Highlight; color: HighlightText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible) { outline-color: Highlight; }
 }
 [data-cell]:has(> [data-place]) :where([data-part="stars"]) { border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="stars"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((6 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: inherit; }
@@ -817,9 +821,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:active) { box-shadow: inset 0 0 0 2px var(--a-over), inset 0 0 0 4px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="hue"]) { forced-color-adjust: none; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"])), [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] > [data-el="opener"])::after { forced-color-adjust: none; background: ButtonText; }
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { outline: 2px solid; outline-offset: -2px; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="area"]) { outline-color: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { background: Highlight; color: HighlightText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible) { outline-color: Highlight; }
 }
 [data-cell]:has(> [data-place]) :where([data-part="stars"]) { border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="stars"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((6 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: inherit; }
@@ -1083,9 +1089,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:active) { box-shadow: inset 0 0 0 2px var(--a-over), inset 0 0 0 4px var(--a-ink); }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) {
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="hue"]) { forced-color-adjust: none; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="opener"], [data-el="option"], [data-el="area"]))::before, [data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"])), [data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="any-colour"] > [data-el="opener"])::after { forced-color-adjust: none; background: ButtonText; }
-[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { outline: 2px solid; outline-offset: -2px; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="area"]) { outline-color: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]) { background: Highlight; color: HighlightText; }
+[data-cell]:has(> [data-place]) :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible) { outline-color: Highlight; }
 }
 [data-cell]:has(> [data-place]) :where([data-part="stars"]) { border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="stars"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((6 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: inherit; }
@@ -1566,6 +1574,17 @@ const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
 /** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
 
+/** A fieldset round a part that goes on or off says no event, and takes all that is in it along: again(part) is called for each part in it. Gives back what a part calls in its sync(). */
+function withSets(selector, again) {
+  const watched = new WeakSet();
+  return el => { for (let set = el.parentElement?.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) {
+    if (watched.has(set)) continue;
+    const here = set;
+    watched.add(here);
+    new MutationObserver(() => all(here, selector).forEach(again)).observe(here, { attributeFilter: ['disabled'] });
+  } };
+}
+
 // One input with a label, a hint and an error: field and select
 /** late: the person has left it, so an error may show. */
 const judge = (el, late) => {
@@ -1597,7 +1616,7 @@ const entry = name => ({
     reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { outside, judge, entry };
+return { outside, withSets, judge, entry };
 })();
 const $strokes = (() => {
 // Strokes: for a part that a finger draws on, and for a canvas of an app. No part of its own: ui/take.py brings it with each part that imports it, or by its name.
@@ -1673,7 +1692,7 @@ const $any_colour = (() => {
 // In the box: an area for how strong and how light the colour is, a native range for the hue, and the ready colours of the app. The place of the box is of hang.js; label, hint and error are of field.js.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/slider/ and https://www.w3.org/WAI/ARIA/apg/patterns/radio/ . The rule: parts/any-colour.json.
 const { all, arrows, define, give, idOf, isControlled, named, partOf, rove, send, set } = $core;
-const { judge, outside } = $entry;
+const { judge, outside, withSets } = $entry;
 const { boxOf, isOpen, listens } = $hang;
 const { noThrow } = $strokes;
 
@@ -1687,13 +1706,14 @@ const can = input => !!input && !input.matches(':disabled') && !input.readOnly;
 const clamp = (v, most = 1) => Math.min(most, Math.max(0, v));
 const shared = listens(BOX, box => !can(inputOf(partOfBox(box))));
 
+// words that stand for a colour of the page or of the system: what they give is another one on the next screen
+const NOT = /currentcolor|var\(|^(canvas|linktext|visitedtext|activetext|button(face|text|border)|field|highlight|selecteditem|mark|graytext|accentcolor)(text)?$/i;
 let pen;
 /** "#rrggbb" of what a person or the app wrote, or null: no colour, or one that is seen through. */
 function read(text) {
   let code = text.trim();
   if (/^([\da-f]{3}|[\da-f]{6})$/i.test(code)) code = `#${code}`;
-  // words that a colour of the page stands behind are no colour of their own
-  if (!code || /currentcolor|var\(/i.test(code) || !CSS.supports('color', code)) return null;
+  if (!code || NOT.test(code) || !CSS.supports('color', code)) return null;
   pen ??= document.createElement('canvas').getContext('2d');
   // what a canvas cannot read leaves the one of before, so it is asked from two
   const [a, b] = ['#000000', '#ffffff'].map(from => { pen.fillStyle = from; pen.fillStyle = code; return pen.fillStyle; });
@@ -1781,6 +1801,15 @@ function lift(e) {
   if (fingers.delete(e.pointerId)) done(inputOf(el));
 }
 
+/** The colour and all that hangs on it; a field that is off has no open box. */
+function show(el) {
+  const box = named(el, 'box');
+  if (box && isOpen(box) && !can(inputOf(el))) box.hidePopover();
+  draw(el);
+  rule(el);
+}
+const sets = withSets(MINE, el => { if (!isControlled(el)) show(el); });
+
 define(PART, {
   strokes(el) { noThrow(el, AREA); },
   sync(el, root) {
@@ -1792,12 +1821,11 @@ define(PART, {
       set(button, 'aria-expanded', isOpen(box));
       give(box, 'role', 'dialog');
       if (label && !box.hasAttribute('aria-label')) give(box, 'aria-labelledby', idOf(label, root));
-      if (isOpen(box) && !can(input)) box.hidePopover();
     }
     if (area) { give(area, 'role', 'slider'); give(area, 'tabindex', 0); }
     if (ready) give(ready, 'role', 'radiogroup');
-    draw(el);
-    rule(el);
+    show(el);
+    sets(el);
   },
   on: {
     ...shared,
@@ -1834,14 +1862,14 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), option = el && e.target.closest(OPTION), code = option && read(option.value);
-      if (code) take(el, split(code));
+      if (code) take(el, placeOf(el, code));
     },
     keydown(e, root) {
       const el = partOf(e, PART);
       if (!el || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       const group = e.target.closest(OPTION) && named(el, 'ready');
       // as in each group of radios an arrow goes on and takes it
-      if (group) { arrows(e, group, root, KIND); const code = e.defaultPrevented && read(root.activeElement.value ?? ''); if (code) take(el, split(code)); return; }
+      if (group) { arrows(e, group, root, KIND); const code = e.defaultPrevented && read(root.activeElement.value ?? ''); if (code) take(el, placeOf(el, code)); return; }
       if (!e.target.closest(AREA)) return;
       const now = nowOf(el), ahead = getComputedStyle(e.target).direction === 'rtl' ? -1 : 1, far = e.shiftKey ? 10 : 1;
       const step = { ArrowRight: ['strength', ahead * far], ArrowLeft: ['strength', -ahead * far], ArrowUp: ['light', far], ArrowDown: ['light', -far], PageUp: ['light', 10], PageDown: ['light', -10], Home: ['strength', -100], End: ['strength', 100] }[e.key];
@@ -1867,7 +1895,7 @@ const $stars = (() => {
 // Here: the words of the one that is chosen, a button that takes it back, for no key of a radio does that, and how far the stars of a score are full.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/ . The rule: parts/stars.json.
 const { all, define, give, isControlled, named, partOf, send } = $core;
-const { outside } = $entry;
+const { outside, withSets } = $entry;
 const { hideIt } = $said;
 
 const PART = 'stars', MINE = `[data-part="${PART}"]`, MOST = 5;
@@ -1886,19 +1914,25 @@ function draw(el) {
   hideIt(named(el, 'clear'), !on || on.matches(':disabled'));
 }
 
+const sets = withSets(MINE, el => { if (!isControlled(el)) draw(el); });
+let held = false; // Enter took them back and is still down
+
 define(PART, {
-  sync: draw,
+  sync(el) { draw(el); sets(el); },
   on: {
     change(e) { const el = partOf(e, PART); if (el && !isControlled(el)) draw(el); },
     click(e) {
       const el = partOf(e, PART), on = el && e.target.closest('[data-el="clear"]') && chosenOf(el);
       if (!on || !send(el, { value: '' })) return;
+      held = true;
       on.checked = false;
       draw(el);
       // the button is gone: the focus is where one gives them
       boxesOf(el)[0].focus({ preventScroll: true });
       for (const type of ['input', 'change']) on.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
     },
+    // the focus is on a star, and the key is still down: it sends no form
+    keydown(e) { if (!e.repeat) held = false; else if (held && e.key === 'Enter') e.preventDefault(); },
     // what is in the form, core.js brings in line itself
     reset({ target }) { setTimeout(() => { for (const el of outside(target, MINE)) if (!isControlled(el)) draw(el); }); },
   },

@@ -45,3 +45,13 @@ test('what a screen reader hears, and axe finds nothing: with stars, and with no
   await open(page, HTML, { css: CSS }); const axe = async () => (await new AxeBuilder({ page }).disableRules(['region', 'landmark-one-main', 'page-has-heading-one', 'color-contrast']).analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html}`);
   await expect(page.getByRole('group', { name: 'How was the rye bread?' }).getByRole('radio')).toHaveCount(5); await expect(page.getByRole('radio', { name: '4 stars: good' })).toBeChecked(); await expect(says(page), 'the radio says it, and the line does not say it again').toHaveAttribute('aria-live', 'off'); expect(await axe()).toEqual([]); await clear(page).click(); expect(await axe()).toEqual([]);
 });
+test('a fieldset round it that is off as the page comes, and goes on: the way back is there', async ({ page }) => {
+  await open(page, `<form id="form"><fieldset id="all" disabled>${bare('stars')}</fieldset></form>`, { css: CSS }); await expect(clear(page)).toBeHidden(); await page.locator('#all').evaluate(e => { (e as HTMLFieldSetElement).disabled = false; }); await expect(clear(page)).toBeVisible();
+});
+test('Enter that is held on the way back sends no form', async ({ page }) => {
+  await open(page, HTML.replace('</form>', '<button>Send</button></form>'), { css: CSS, app: "window.sent = 0; root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); window.sent++; });" }); const sent = () => page.evaluate(() => (window as any).sent);
+  await clear(page).focus(); for (let i = 0; i < 3; i++) await page.keyboard.down('Enter'); await page.keyboard.up('Enter'); expect(await at(page)).toBe('1'); expect(await sent()).toBe(0); await page.keyboard.press('Enter'); expect(await sent(), 'a new press does').toBe(1);
+});
+test('from right to left the first star is at the right, and ArrowLeft gives one more', async ({ page }) => {
+  await open(page, HTML, { css: CSS, dir: 'rtl' }); await star(page, 4).focus(); await page.keyboard.press('ArrowLeft'); await expect(says(page)).toHaveText('5 stars: very good'); await page.keyboard.press('ArrowRight'); await expect(says(page)).toHaveText('4 stars: good'); await page.keyboard.press('ArrowDown'); await expect(says(page)).toHaveText('5 stars: very good');
+});

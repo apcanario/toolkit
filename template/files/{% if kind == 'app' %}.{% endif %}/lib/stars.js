@@ -2,7 +2,7 @@
 // Here: the words of the one that is chosen, a button that takes it back, for no key of a radio does that, and how far the stars of a score are full.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/ . The rule: parts/stars.json.
 import { all, define, give, isControlled, named, partOf, send } from './core.js';
-import { outside } from './entry.js';
+import { outside, withSets } from './entry.js';
 import { hideIt } from './said.js';
 
 const PART = 'stars', MINE = `[data-part="${PART}"]`, MOST = 5;
@@ -21,19 +21,25 @@ function draw(el) {
   hideIt(named(el, 'clear'), !on || on.matches(':disabled'));
 }
 
+const sets = withSets(MINE, el => { if (!isControlled(el)) draw(el); });
+let held = false; // Enter took them back and is still down
+
 define(PART, {
-  sync: draw,
+  sync(el) { draw(el); sets(el); },
   on: {
     change(e) { const el = partOf(e, PART); if (el && !isControlled(el)) draw(el); },
     click(e) {
       const el = partOf(e, PART), on = el && e.target.closest('[data-el="clear"]') && chosenOf(el);
       if (!on || !send(el, { value: '' })) return;
+      held = true;
       on.checked = false;
       draw(el);
       // the button is gone: the focus is where one gives them
       boxesOf(el)[0].focus({ preventScroll: true });
       for (const type of ['input', 'change']) on.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
     },
+    // the focus is on a star, and the key is still down: it sends no form
+    keydown(e) { if (!e.repeat) held = false; else if (held && e.key === 'Enter') e.preventDefault(); },
     // what is in the form, core.js brings in line itself
     reset({ target }) { setTimeout(() => { for (const el of outside(target, MINE)) if (!isControlled(el)) draw(el); }); },
   },

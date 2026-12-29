@@ -2,7 +2,7 @@
 // In the box: an area for how strong and how light the colour is, a native range for the hue, and the ready colours of the app. The place of the box is of hang.js; label, hint and error are of field.js.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/slider/ and https://www.w3.org/WAI/ARIA/apg/patterns/radio/ . The rule: parts/any-colour.json.
 import { all, arrows, define, give, idOf, isControlled, named, partOf, rove, send, set } from './core.js';
-import { judge, outside } from './entry.js';
+import { judge, outside, withSets } from './entry.js';
 import { boxOf, isOpen, listens } from './hang.js';
 import { noThrow } from './strokes.js';
 
@@ -16,13 +16,14 @@ const can = input => !!input && !input.matches(':disabled') && !input.readOnly;
 const clamp = (v, most = 1) => Math.min(most, Math.max(0, v));
 const shared = listens(BOX, box => !can(inputOf(partOfBox(box))));
 
+// words that stand for a colour of the page or of the system: what they give is another one on the next screen
+const NOT = /currentcolor|var\(|^(canvas|linktext|visitedtext|activetext|button(face|text|border)|field|highlight|selecteditem|mark|graytext|accentcolor)(text)?$/i;
 let pen;
 /** "#rrggbb" of what a person or the app wrote, or null: no colour, or one that is seen through. */
 export function read(text) {
   let code = text.trim();
   if (/^([\da-f]{3}|[\da-f]{6})$/i.test(code)) code = `#${code}`;
-  // words that a colour of the page stands behind are no colour of their own
-  if (!code || /currentcolor|var\(/i.test(code) || !CSS.supports('color', code)) return null;
+  if (!code || NOT.test(code) || !CSS.supports('color', code)) return null;
   pen ??= document.createElement('canvas').getContext('2d');
   // what a canvas cannot read leaves the one of before, so it is asked from two
   const [a, b] = ['#000000', '#ffffff'].map(from => { pen.fillStyle = from; pen.fillStyle = code; return pen.fillStyle; });
@@ -110,6 +111,15 @@ function lift(e) {
   if (fingers.delete(e.pointerId)) done(inputOf(el));
 }
 
+/** The colour and all that hangs on it; a field that is off has no open box. */
+function show(el) {
+  const box = named(el, 'box');
+  if (box && isOpen(box) && !can(inputOf(el))) box.hidePopover();
+  draw(el);
+  rule(el);
+}
+const sets = withSets(MINE, el => { if (!isControlled(el)) show(el); });
+
 define(PART, {
   strokes(el) { noThrow(el, AREA); },
   sync(el, root) {
@@ -121,12 +131,11 @@ define(PART, {
       set(button, 'aria-expanded', isOpen(box));
       give(box, 'role', 'dialog');
       if (label && !box.hasAttribute('aria-label')) give(box, 'aria-labelledby', idOf(label, root));
-      if (isOpen(box) && !can(input)) box.hidePopover();
     }
     if (area) { give(area, 'role', 'slider'); give(area, 'tabindex', 0); }
     if (ready) give(ready, 'role', 'radiogroup');
-    draw(el);
-    rule(el);
+    show(el);
+    sets(el);
   },
   on: {
     ...shared,
@@ -163,14 +172,14 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), option = el && e.target.closest(OPTION), code = option && read(option.value);
-      if (code) take(el, split(code));
+      if (code) take(el, placeOf(el, code));
     },
     keydown(e, root) {
       const el = partOf(e, PART);
       if (!el || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       const group = e.target.closest(OPTION) && named(el, 'ready');
       // as in each group of radios an arrow goes on and takes it
-      if (group) { arrows(e, group, root, KIND); const code = e.defaultPrevented && read(root.activeElement.value ?? ''); if (code) take(el, split(code)); return; }
+      if (group) { arrows(e, group, root, KIND); const code = e.defaultPrevented && read(root.activeElement.value ?? ''); if (code) take(el, placeOf(el, code)); return; }
       if (!e.target.closest(AREA)) return;
       const now = nowOf(el), ahead = getComputedStyle(e.target).direction === 'rtl' ? -1 : 1, far = e.shiftKey ? 10 : 1;
       const step = { ArrowRight: ['strength', ahead * far], ArrowLeft: ['strength', -ahead * far], ArrowUp: ['light', far], ArrowDown: ['light', -far], PageUp: ['light', 10], PageDown: ['light', -10], Home: ['strength', -100], End: ['strength', 100] }[e.key];

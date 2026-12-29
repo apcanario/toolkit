@@ -33,7 +33,7 @@ test('what the app hears when one types: a code comes one time, a name two times
 });
 test('while one types nothing is written and no error shows; when one leaves, the field says it, and the form is held back; a right code takes the error away at once', async ({ page }) => {
   await start(page); const error = page.locator('[data-el="error"]'); await page.evaluate(() => { (window as any).sent = 0; (window as any).one('form').addEventListener('submit', (e: Event) => { e.preventDefault(); (window as any).sent++; }); });
-  for (const text of ['bluish', '#12', 'transparent', '#2f6f8f80', 'currentcolor', 'var(--x)', 'inherit']) {
+  for (const text of ['bluish', '#12', 'transparent', '#2f6f8f80', 'currentcolor', 'var(--x)', 'inherit', 'Canvas', 'graytext']) {
     await input(page).fill(text); await expect(error, text).toBeHidden(); await expect(input(page)).toHaveValue(text); await expect(page.locator('[data-part="any-colour"]')).toHaveAttribute('data-none', '');
     await input(page).press('Tab'); await expect(error, text).toBeVisible(); await expect(input(page)).toHaveAttribute('aria-invalid', 'true'); await expect(input(page), 'what a person wrote stays').toHaveValue(text);
     await page.locator('#send').click(); expect(await page.evaluate(() => (window as any).sent), text).toBe(0); expect(await input(page).evaluate(e => (e as HTMLInputElement).validationMessage)).toBe('This is no colour. Write a code as #2f6f8f');
@@ -100,4 +100,12 @@ test('what a screen reader hears, and axe finds nothing: closed, open, and with 
   await expect(page.getByRole('textbox', { name: 'Colour of the shop' })).toHaveAccessibleDescription('A code as #2f6f8f, or a name as teal'); expect(await axe()).toEqual([]); await button(page).click();
   await expect(page.getByRole('dialog', { name: 'Pick a colour' })).toBeVisible(); await expect(page.getByRole('slider', { name: 'How strong and how light' })).toHaveAttribute('aria-valuetext', '67 percent strong, 56 percent light'); await expect(page.getByRole('slider', { name: 'Hue' })).toHaveValue('200'); await expect(page.getByRole('radiogroup', { name: 'Colours of the shop' }).getByRole('radio', { name: 'River' })).toBeChecked(); expect(await axe()).toEqual([]);
   await page.keyboard.press('Escape'); await type(page, 'bluish'); expect(await axe()).toEqual([]);
+});
+test('a fieldset round it that is off as the page comes, and goes on: the button and the hue work again; and it closes the box when it goes off', async ({ page }) => {
+  await start(page, `<form><fieldset id="all" disabled>${bare('any-colour')}</fieldset></form>`); await expect(button(page)).toHaveAttribute('aria-disabled', 'true'); const off = (on: boolean) => page.locator('#all').evaluate((e, v) => { (e as HTMLFieldSetElement).disabled = v; }, on);
+  await off(false); await expect(button(page)).toHaveAttribute('aria-disabled', 'false'); await expect(hue(page)).toBeEnabled(); await button(page).click(); await expect(box(page)).toBeVisible(); await off(true); await expect(box(page)).toBeHidden(); await expect(button(page)).toHaveAttribute('aria-disabled', 'true');
+});
+test('a ready grey, black or white keeps the hue too', async ({ page }) => {
+  await start(page, HTML.replace('value="#efe8da"', 'value="#000000"').replace('value="#6b4a7d"', 'value="#808080"')); await type(page, '#0000ff'); await button(page).click();
+  await option(page, 'Plum').click(); await expect(input(page)).toHaveValue('#808080'); await expect(hue(page)).toHaveValue('240'); await type(page, '#0000ff'); await button(page).click(); await option(page, 'Plum').focus(); await page.keyboard.press('ArrowRight'); await expect(input(page)).toHaveValue('#000000'); await expect(hue(page)).toHaveValue('240'); expect(await style(page, '--strength')).toBe('1');
 });

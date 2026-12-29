@@ -1609,7 +1609,7 @@ No page was read for the rules: the source is the line of the short list, "with 
 ```
 cd ui && npx playwright test lib-table-in-levels lib-filter-rules
 cd ui && npx playwright test front-check -g "desk"
-node docs/plans/ar-18/faults-34.mjs                             # 47 planted faults of the library, each is found
+node docs/plans/ar-18/faults-34.mjs                             # 52 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
@@ -1734,6 +1734,6 @@ To press: `paint-stars.html`, one file (`build-38.py`). The page of a bakery, wi
 ```
 cd ui && npx playwright test lib-any-colour lib-stars
 cd ui && npx playwright test front-check -g "any colour|stars"
-node docs/plans/ar-18/faults-38.mjs                             # 47 planted faults of the library, each is found
+node docs/plans/ar-18/faults-38.mjs                             # 52 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```

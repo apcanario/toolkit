@@ -54,7 +54,7 @@
     "Home, End": "on the area: no strength, and all of it",
     "Escape": "closes the box; the colour stays as it is now, and the focus goes back to the button"
   },
-  "rule": "the value is that of the native input, always #rrggbb in small letters when a person left it, as a native input of the type color sends it. Typed can be: a code of 3 or 6 letters with # or without, rgb(), hsl(), and the names of CSS. What is seen through is no colour here. A grey keeps the hue that a person picked, and black keeps its strength too, as long as the page is open. A code that is no colour is not valid: the browser holds the form back, and the error of the field shows. Empty is no colour, and right unless the input has required",
+  "rule": "the value is that of the native input, always #rrggbb in small letters when a person left it, as a native input of the type color sends it. Typed can be: a code of 3 or 6 letters with # or without, rgb(), hsl(), and the names of CSS, but for those that stand for a colour of the page or of the system, as currentcolor or Canvas. What is seen through is no colour here. A grey keeps the hue that a person picked, and black keeps its strength too, as long as the page is open. A code that is no colour is not valid: the browser holds the form back, and the error of the field shows. Empty is no colour, and right unless the input has required",
   "sets": [
     "value on the input; setCustomValidity on it, with the words of the error, when the app has said nothing of its own",
     "--now, --hue, --strength, --light and data-none on the part, --own on each option",

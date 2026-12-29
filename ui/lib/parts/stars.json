@@ -45,8 +45,8 @@
   },
   "keys": {
     "Tab": "native: one stop, at the chosen star or at the first; then the button that takes them back",
-    "ArrowRight, ArrowDown": "native: one star more; after the fifth the first",
-    "ArrowLeft, ArrowUp": "native: one star less; before the first the fifth",
+    "ArrowRight, ArrowDown": "native: one star more; after the fifth the first. From right to left ArrowRight gives one less",
+    "ArrowLeft, ArrowUp": "native: one star less; before the first the fifth. From right to left ArrowLeft gives one more",
     "Space": "native: takes the star that has the focus, when none is chosen",
     "Enter, Space": "on the button: takes the stars back, and the focus goes to the first star"
   },
