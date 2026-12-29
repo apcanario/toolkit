@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
-AR-23.3 · 2026-12-29 · 13:44 to 14:32 UTC · 48 min
+AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
 - **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
 - **One finger has a way out:** it moves the work while there is more of it on that side, and else it scrolls the page. So does the wheel, and an arrow key.
 - **Zoom stands one time,** in `ui/lib/zoom.js`: `large-picture`, `compare` and `stage` use it. The two taps moved there from `large-picture`, which does what it did.

@@ -3559,8 +3559,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-part="stage"] [data-el="moves"] > [data-sign="left"])::before { rotate: 180deg; }
 [data-cell]:has(> [data-place]) :where([data-part="stage"] [data-el="moves"] > [data-sign="up"])::before { rotate: -90deg; }
 [data-cell]:has(> [data-place]) :where([data-part="stage"] [data-el="moves"] > [data-sign="down"])::before { rotate: 90deg; }
-[data-cell]:has(> [data-place]) :where([data-part="stage"] > [data-laid] > [data-glides]) { transition: translate var(--a-fast) var(--a-ease); }
-[data-cell]:has(> [data-place]) :where([data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides]) { transition: scale var(--a-fast) var(--a-ease); }
+[data-cell]:has(> [data-place]) :where([data-part="stage"] > [data-laid] > [data-glides]), [data-cell]:has(> [data-place]) :where([data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides]) { transition: var(--stage-glide, translate var(--a-fast) var(--a-ease), scale var(--a-fast) var(--a-ease)); }
 @media (prefers-reduced-motion: reduce) {
 [data-cell]:has(> [data-place]) :where([data-part="stage"] > [data-laid] > [data-glides]), [data-cell]:has(> [data-place]) :where([data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides]) { transition: none; }
 }

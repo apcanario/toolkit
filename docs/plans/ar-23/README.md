@@ -64,6 +64,7 @@ Step AR-23.3, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **"Width" is a button of its own,** for a page that one reads. It begins at the top, and stays as wide as the place when a phone is turned.
 - **The four ways are always there,** and off when there is nowhere to go. In `compare` they come and go. Under a stage the page would jump each time.
 - **Two lines in the frame say which piece one sees.** Lost: the small map of `large-picture`, which lies on the work.
+- **How it moves is of the theme:** kind, time and curve are one name, `--stage-glide`. With none it goes there with the time and the curve of the theme. No shadow, fade or bounce is fixed in the library.
 - **Zoom is `ui/lib/zoom.js`,** as in `large-picture` and `compare`. The two taps moved there from `large-picture`, so they stand one time too.
 - **The app draws the work.** It hears `{zoom, x, y, scale}` when the work rests, and can draw a canvas sharper then. The library opens no PDF. The words of the size come at rest too, 180 ms after the last step of two fingers or of the wheel.
 - **What lies on the work cannot be pressed or marked.** A finger on a link would be a press and the begin of a pull at once.

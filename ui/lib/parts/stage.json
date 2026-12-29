@@ -20,6 +20,7 @@
     "right": "see moves: a native button with a name"
   },
   "takes": {
+    "--stage-glide": "how a step of a button or a key goes there, as a transition of translate and scale: of the look. With none the time and the curve that the look has for all, and nothing that fades or bounces",
     "--stage-high": "how high the place is. With none 70 % of the window, so that some of the page can always be seen and touched beside it",
     "--stage-room, --stage-line": "the room between the edge and the place, and how thick the two lines in it are: of the look"
   },

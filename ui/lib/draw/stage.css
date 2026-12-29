@@ -11,6 +11,7 @@
 [data-part="stage"] [data-el="size"] { min-width: calc(60 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-part="stage"] > [data-el="foot"] [data-sign="plus"] { --sign: var(--a-sign-plus); } [data-part="stage"] > [data-el="foot"] [data-sign="minus"] { --sign: var(--a-sign-minus); } [data-part="stage"] [data-el="moves"] > [data-sign] { --sign: var(--a-sign-next); }
 [data-part="stage"] [data-el="moves"] > [data-sign="left"]::before { rotate: 180deg; } [data-part="stage"] [data-el="moves"] > [data-sign="up"]::before { rotate: -90deg; } [data-part="stage"] [data-el="moves"] > [data-sign="down"]::before { rotate: 90deg; }
-[data-part="stage"] > [data-laid] > [data-glides] { transition: translate var(--a-fast) var(--a-ease); } [data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides] { transition: scale var(--a-fast) var(--a-ease); }
+/* how a step of a button or a key goes there: kind, time and curve are one name, that a theme can set, also to none */
+[data-part="stage"] > [data-laid] > [data-glides], [data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides] { transition: var(--stage-glide, translate var(--a-fast) var(--a-ease), scale var(--a-fast) var(--a-ease)); }
 @media (prefers-reduced-motion: reduce) { [data-part="stage"] > [data-laid] > [data-glides], [data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides] { transition: none; } }
 @media (forced-colors: active) { [data-part="stage"] > [data-el="seen"]::before, [data-part="stage"] > [data-el="seen"]::after { forced-color-adjust: none; background: Highlight; } }

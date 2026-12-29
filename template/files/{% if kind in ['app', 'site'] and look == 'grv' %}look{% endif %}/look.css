@@ -2618,8 +2618,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="stage"] [data-el="moves"] > [data-sign="left"]):where(:not([class]))::before { rotate: 180deg; }
 :root:root :where([data-part="stage"] [data-el="moves"] > [data-sign="up"]):where(:not([class]))::before { rotate: -90deg; }
 :root:root :where([data-part="stage"] [data-el="moves"] > [data-sign="down"]):where(:not([class]))::before { rotate: 90deg; }
-:root:root :where([data-part="stage"] > [data-laid] > [data-glides]):where(:not([class])) { transition: translate var(--a-fast) var(--a-ease); }
-:root:root :where([data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides]):where(:not([class])) { transition: scale var(--a-fast) var(--a-ease); }
+:root:root :where([data-part="stage"] > [data-laid] > [data-glides]):where(:not([class])), :root:root :where([data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides]):where(:not([class])) { transition: var(--stage-glide, translate var(--a-fast) var(--a-ease), scale var(--a-fast) var(--a-ease)); }
 @media (prefers-reduced-motion: reduce) {
 :root:root :where([data-part="stage"] > [data-laid] > [data-glides]):where(:not([class])), :root:root :where([data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides]):where(:not([class])) { transition: none; }
 }
