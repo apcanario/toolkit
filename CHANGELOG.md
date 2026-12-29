@@ -38,6 +38,16 @@ TK-45 · 2026-12-29 · 15:24 to 15:52 UTC · 28 min
 - This is why the test "in the frame of a change of look the browser works out the years in view alone, and nothing moves" came and went on GitHub. The test did not change. It was green 30 times of 30 with eight tests at once on 4 processors, and 30 of 30 with late frames.
 - An open year that was never in view still holds the height of a closed one until it comes near.
 
+## 2026-12-29 — AR-23.5: page strip and signature (no version)
+AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
+- **`page-strip`:** the pages of a document, small, in a grid. A person ticks some and moves, turns or deletes them together. The mouse drags a page anywhere on it, a finger by its grip, so a finger on a page scrolls. Buttons, a place to type and keys do all of it too, each step is said, and "Undo" takes each one back.
+- **`signature`:** a name by hand, drawn or typed. `picture(part)` gives the app a PNG, black on nothing and cut to its ink. The component stores nothing and sends nothing. The two ways are kept apart, so to change the way loses neither.
+- **200 pages, measured** at CPU 6x: `docs/plans/ar-23/frames-5.mjs`. Each act takes 92 to 250 ms until it is painted, and 1 of about 170 frames of a drag with a scroll takes over 50 ms.
+- `rcl`, `esc`, `portfolio` and `grv` draw both, with no rule in a theme; the other looks say "not drawn yet".
+- `wordsFor()` of `ui/lib/plural.js` takes a key, for an element with more than one group of words.
+- 32 tests in `lib-page-strip.spec.ts` and `lib-signature.spec.ts`. None opens the board. 77 planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found.
+- The tests of the board ask for the button "<name> in all looks" by its whole name: "Page strip" has "Strip" in it.
+
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min
 - Four pull requests that were done come to main in one. AR-21.8 (#196) and AR-23.3 (#198) went ahead of it on the way. Nothing new is built, and their entries are below as they were.

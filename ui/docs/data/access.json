@@ -3051,6 +3051,57 @@
    }
   },
   {
+   "part": "page-strip",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-page-strip.spec.ts",
+     "test": [
+      "one stop of the Tab key for all pages, and it stays where one was",
+      "by key: the arrows go in the rows, Shift ticks, Alt moves, R turns, Delete deletes, and the focus stays with the page",
+      "ticks: a press on the page, Shift for some, All and none",
+      "by single presses: earlier, later, to a place, turned, deleted, and each taken back; each is said"
+     ],
+     "say": "not pressed by a test: Shift; Control+a; Control+z"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-page-strip.spec.ts",
+     "test": "with no script the pages are there; axe finds nothing: at rest, with a page in the hand, and with no page",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "pager",
    "kind": "part",
    "cells": {
@@ -4106,6 +4157,52 @@
      "state": "partly",
      "by": "ui/tests/lib-side-panel.spec.ts",
      "test": "axe finds nothing in the bare markup: closed, beside the page, and over it",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "signature",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-signature.spec.ts",
+     "test": "typed, with the keyboard alone and no drawing: the words stand on the paper, and long ones get smaller",
+     "say": "not pressed by a test: Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-signature.spec.ts",
+     "test": "axe finds nothing: empty, drawn and typed",
      "say": "on the bare part, with no look"
     },
     "person": {

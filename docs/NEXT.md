@@ -38,6 +38,16 @@
 **A year of the thread that is not drawn holds its real height (2026-12-29, step TK-45, a repair):** the list got 16 px lower with each small year that came near, and a test of the board came and went for it. No version.
 - **Waits for Pedro:** the merge.
 
+**Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-5.jpg`, `desktop-5.jpg` and `themes-5.jpg`, and the merge.
+- **For TK-43:** when it is in main, the lines of the two in the shared lists can go to `ui/each/page-strip.json` and `ui/each/signature.json`. The old lists still work.
+- **An element with more than one group of words** (`data-moved`, `data-moved-one`) takes them from `wordsFor(el, count, 'moved')` in `ui/lib/plural.js`.
+- Backlog: a signature that is missing in a form, with an error of its own, as `field` has it.
+- Backlog: to take back the last stroke of a signature, and not all of it.
+- Backlog: pages that come from another document into a strip, between two pages.
+- Backlog: `page-strip` and `move-by-hand` each have about ten lines for the scroll near an edge. One helper would do for both.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 **A train of four (2026-12-29, step TR-4):** TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request; AR-21.8 (#196) and AR-23.3 (#198) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
 - **A case of the front check with an upload** can name the scenes `saves` and `fills`. Their buttons are walked through by day alone.

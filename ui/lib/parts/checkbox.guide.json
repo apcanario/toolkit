@@ -41,6 +41,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["radio", "switch", "switch-field", "choice", "multiselect", "pick-rows"],
+  "related": ["radio", "switch", "switch-field", "choice", "multiselect", "pick-rows", "signature"],
   "status": { "state": "done", "since": "ffec0da", "reviewed": null }
 }

@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/signature.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; color: #161616; background: #fff; } main { max-width: 560px; }
+[data-part="signature"] { gap: 10px; } [data-el="ways"] { border: 1px solid #161616; } [data-el="ways"] > label { min-height: 44px; } [data-el="ways"] > label:has(:checked) { background: #161616; color: #fff; }
+[data-el="paper"] { border: 1px solid #161616; background: linear-gradient(#757575 0 0) 50% 70% / 88% 1px no-repeat; } [data-el="line"] { stroke-width: 4; } [data-el="words"] { font: italic 400 92px "Snell Roundhand", "Segoe Script", cursive; }
+[data-el="foot"] { gap: 12px; } [data-el="input"], button { box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid #161616; background: #fff; color: #161616; font: inherit; } button[aria-disabled="true"] { border-color: #bbb; color: #757575; }
+:focus-visible { outline: 2px solid #161616; outline-offset: 2px; } #got { max-width: 100%; max-height: 90px; }
+</style>
+
+<main>
+<p>Two boxes of bread, for the house at the corner.</p>
+<fieldset data-part="signature" data-el="signature">
+<legend data-el="label">Signature of the person who took it</legend>
+<div data-el="ways"><label><input type="radio" data-el="way" form="" name="signature-way" value="draw" checked><span>Draw</span></label><label><input type="radio" data-el="way" form="" name="signature-way" value="type"><span>Type</span></label></div>
+<svg data-el="paper" viewBox="0 0 600 300" role="img" aria-label="No signature yet" data-empty="No signature yet" data-drawn="A signature is drawn" data-typed="Signature: {words}"><path data-el="line" d=""/><text data-el="words" x="300" y="196" text-anchor="middle"></text></svg>
+<div data-el="foot"><p data-el="hint">Write on the line, with a finger, a pen or the mouse. Or type your name.</p><label data-el="name"><span>Your name</span><input type="text" data-el="input" maxlength="60" autocomplete="name" spellcheck="false"></label><button type="button" data-part="button" data-el="clear" aria-disabled="true">Clear</button></div>
+<p data-el="told" role="status"></p>
+</fieldset>
+<p><button type="button" id="send">I have them</button></p>
+<p id="sent" role="status"></p>
+<img id="got" alt="Your signature" hidden>
+</main>
+
+<script type="module">
+import { picture } from './lib/signature.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="signature"]'), said = document.querySelector('#sent'), got = document.querySelector('#got');
+// the app asks for the picture and does with it what it must. Here it shows it
+document.querySelector('#send').addEventListener('click', async () => {
+  const file = await picture(part);
+  if (got.src) URL.revokeObjectURL(got.src);
+  said.textContent = file ? 'The app has it' : 'Draw or type your name first';
+  got.hidden = !file;
+  if (file) got.src = URL.createObjectURL(file);
+});
+</script>
