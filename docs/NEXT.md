@@ -1,5 +1,12 @@
 # Next
 
+**A second try for the step that fetches the code (2026-12-29, step TK-52):** two steps in each job of `.github/workflows/ci.yml` that fetches the code. No version.
+- **Waits for Pedro:** the merge, by hand and in no train, for the file is guarded.
+- **To see if the second try was needed:** the list of steps shows the first one green also when it failed (`continue-on-error`). The second one tells: "skipped" is the normal case.
+- **A new job in `ci.yml`** takes both steps, with equal options (`with`), if it has any.
+- **zizmor counts each checkout,** so `ci.yml` has five more of the two finds that it had for each one (a tag in place of a hash, and the token that stays in the folder). No check of this repo reads `ci.yml` with zizmor.
+- Not changed: `gate-selftest.yml`, `webkit-nightly.yml`, and the files that other repos take from `guard/`. They have one try and no limit on the step.
+
 **Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-5.jpg`, `desktop-5.jpg` and `themes-5.jpg`, and the merge.
 - **For TK-43:** when it is in main, the lines of the two in the shared lists can go to `ui/each/page-strip.json` and `ui/each/signature.json`. The old lists still work.
