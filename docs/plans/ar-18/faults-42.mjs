@@ -11,8 +11,8 @@ const CODE = 'lib-qr-code';
 /** Each: a text in a file of ui/lib/, and what stands there instead. `test`: words of the test that can see it, `in`: its file. */
 export const FAULTS = [
   { name: "the address is not the one of the link", in: CODE, file: "qr-code.js", from: "el.dataset.text ?? link?.href ?? ''", to: "el.dataset.text ?? link?.textContent ?? ''", test: "it says the address" },
-  { name: "another address, the same code", in: CODE, file: "qr-code.js", from: "  watch(link);\n", to: "", test: "it says the address" },
-  { name: "the watch sees all but the address", in: CODE, file: "qr-code.js", from: "attributeFilter: ['href']", to: "attributeFilter: ['title']", test: "it says the address" },
+  { name: "another address, the same code", in: CODE, file: "qr-code.js", from: "  watch(el);\n", to: "", test: "it says the address" },
+  { name: "the watch sees all but the address", in: CODE, file: "qr-code.js", from: "['href', 'data-level']", to: "['data-level']", test: "it says the address" },
   { name: "one free square round it", in: CODE, file: "qr-code.js", from: "QUIET = 4", to: "QUIET = 1", test: "whole number" },
   { name: "the old code comes again", in: CODE, file: "qr-code.js", from: "was?.key === key", to: "was", test: "a text that is no" },
   { name: "letters and not bytes", in: CODE, file: "qr-code.js", from: "bytes = new TextEncoder().encode(text)", to: "bytes = [...text].map(c => c.charCodeAt(0) & 255)", test: "a text that is no" },
@@ -24,14 +24,14 @@ export const FAULTS = [
   { name: "the focus is lost", in: CODE, file: "qr-code.js", from: "if (to !== at) to.focus();", to: "", test: "too old" },
   { name: "the part cannot take the focus", in: CODE, file: "qr-code.js", from: "if (to === el) set(el, 'tabindex', -1);", to: "", test: "too old" },
   { name: "the focus stays on the part", in: CODE, file: "qr-code.js", from: "at === el || ", to: "", test: "too old" },
-  { name: "the press does nothing", in: CODE, file: "qr-code.js", from: "set(el, 'data-is', 'waits'); sync(el);", to: "", test: "too old" },
-  { name: "the app cannot say no", in: CODE, file: "qr-code.js", from: "&& send(el, { again: true })", to: "&& (send(el, { again: true }), true)", test: "too old" },
+  { name: "the press does nothing", in: CODE, file: "qr-code.js", from: "set(now, 'data-is', 'waits');", to: "", test: "too old" },
+  { name: "the app cannot say no", in: CODE, file: "qr-code.js", from: "go = send(el, { again: true })", to: "go = (send(el, { again: true }), true)", test: "too old" },
   { name: "read with no words", in: CODE, file: "qr-code.js", from: "LINES = ['waits', 'old', 'read', 'long']", to: "LINES = ['waits', 'old', 'long']", test: "read, waiting" },
   { name: "too long says nothing", in: CODE, file: "qr-code.js", from: "(path ? '' : 'long')", to: "''", test: "read, waiting" },
   { name: "too long hides the link", in: CODE, file: "qr-code.js", from: "shut = ['waits', 'old', 'read']", to: "shut = ['waits', 'old', 'read', 'long']", test: "read, waiting" },
   { name: "the level of the app is not heard", in: CODE, file: "qr-code.js", from: "codeOf(text, el.dataset.level)", to: "codeOf(text)", test: "read, waiting" },
   { name: "an empty text is a code", in: CODE, file: "qr-code.js", from: "text ? '' : 'waits'", to: "''", test: "read, waiting" },
-  { name: "the app does it, and the library too", in: CODE, file: "qr-code.js", from: "&& send(el, { again: true })", to: "&& (send(el, { again: true }) || isControlled(el))", test: "data-controlled" },
+  { name: "the app does it, and the library too", in: CODE, file: "qr-code.js", from: "go = send(el, { again: true })", to: "go = send(el, { again: true }) || isControlled(el)", test: "data-controlled" },
   { name: "half pixels", in: CODE, file: "qr-code.css", from: "max(round(down, var(--wide), var(--count) * 1px), var(--count) * 3px)", to: "max(var(--wide), var(--count) * 3px)", test: "whole number" },
   { name: "finer than 3 px", in: CODE, file: "qr-code.css", from: "var(--count) * 3px);", to: "var(--count) * 1px);", test: "whole number" },
   { name: "the app cannot say how wide", in: CODE, file: "qr-code.css", from: "var(--qr-size, calc(240px - 60px * var(--a-dense, 0)))", to: "240px", test: "whole number" },
@@ -41,6 +41,11 @@ export const FAULTS = [
   { name: "the words never go under it", in: CODE, file: "qr-code.css", from: "flex-wrap: wrap;", to: "", test: "narrow place" },
   { name: "what is hidden shows", in: CODE, file: "qr-code.css", from: "[data-part=\"qr-code\"] [data-el][hidden] { display: none; }", to: "[data-part=\"qr-code\"] svg { display: block !important; }", test: "read, waiting" },
   { name: "a button on paper", in: CODE, file: "qr-code.css", from: "[data-el=\"again\"] { display: none; } }", to: "[data-el=\"again\"] { } }", test: "on paper" },
+  { name: "it waits though the app has answered", in: CODE, file: "qr-code.js", from: "now?.dataset.is === 'old'", to: "now", test: "answers at once" },
+  { name: "the focus is lost with an app that draws", in: CODE, file: "qr-code.js", from: "!redrawn(el, again, id, root, focused, stop) && go", to: "go", test: "draws the inside" },
+  { name: "the level alone does nothing", in: CODE, file: "qr-code.js", from: "['href', 'data-level']", to: "['href']", test: "the level alone" },
+  { name: "it can be pressed into the focus for ever", in: CODE, file: "qr-code.js", from: "e.target.removeAttribute('tabindex')", to: "0", test: "the level alone" },
+  { name: "the edge counts", in: CODE, file: "qr-code.css", from: "{ box-sizing: content-box; }", to: "{ }", test: "whole number" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

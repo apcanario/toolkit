@@ -151,6 +151,8 @@ for (const theme of THEMES) test(`${theme}: a decoder reads a QR code by day, by
     const png = (await page.locator('#qr-code [data-el="place"]').screenshot()).toString('base64'), seen = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
     expect(((jsqr as any).default ?? jsqr)(new Uint8ClampedArray(seen.data), seen.width, seen.height, { inversionAttempts: 'dontInvert' })?.data, `${theme}, ${mode}`).toBe('https://example.org/menu');
   }
+  // by night, on paper: no ground is printed, so the words are dark too
+  await page.emulateMedia({ forcedColors: 'none', media: 'print' }); expect(await page.evaluate(() => [...new Set(['name', 'more', 'link'].map(n => getComputedStyle(document.querySelector(`[data-el="${n}"]`)!).color))])).toEqual(['rgb(16, 16, 20)']);
 });
 
 test('with forced colours the line of a picture row shows which piece is in view', async ({ page }) => {

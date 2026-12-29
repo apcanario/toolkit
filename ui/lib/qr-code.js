@@ -1,7 +1,7 @@
 // QR code: what a link or a text says, as a code that the camera of a phone reads. The code is made here, in the page: no request, and nobody else sees the text.
 // Written from the tables and rules of ISO/IEC 18004 (model 2, bytes). All 20 sizes, four levels and eight masks were compared with another encoder, segno, and three decoders read the drawn component: docs/plans/ar-18/read-42.py. The rule: parts/qr-code.json.
 //   import './qr-code.js'; import { mount } from './core.js'; mount(document);
-import { define, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { define, isControlled, isOff, named, partOf, redrawn, send, set } from './core.js';
 
 const PART = 'qr-code', QUIET = 4; // the free ground round it, in squares: a camera needs it
 // for each size from 1 to 20: how many bytes repair a block, and how many blocks there are. More than 20 is too fine for a phone in front of a screen
@@ -88,7 +88,7 @@ export function pathOf({ rows }) {
   return { d: rows.map((row, y) => [...row.join('').matchAll(/1+/g)].map(run => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`).join('')).join(''), box: `${-QUIET} ${-QUIET} ${count} ${count}`, count };
 }
 
-const LINES = ['waits', 'old', 'read', 'long'], made = new WeakMap(), watched = new WeakSet();
+const LINES = ['waits', 'old', 'read', 'long'], made = new WeakMap(), watched = new WeakMap();
 /** The code of this part, made again only for another text. */
 function drawingOf(el, text) {
   const key = `${el.dataset.level ?? ''} ${text}`, was = made.get(el);
@@ -97,34 +97,41 @@ function drawingOf(el, text) {
   made.set(el, { key, path });
   return path;
 }
-/** An app that changes the address alone gets another code too: core.js does not look at href. */
-function watch(link) {
-  if (!link || watched.has(link)) return;
-  watched.add(link);
-  new MutationObserver(() => { const el = link.closest(`[data-part="${PART}"]`); if (el && !isControlled(el)) sync(el); }).observe(link, { attributeFilter: ['href'] });
+/** An app that changes the address or the level alone gets another code too: core.js does not look at these two. */
+function watch(el) {
+  if (watched.has(el)) return;
+  const seen = new MutationObserver(() => { if (el.isConnected && !isControlled(el)) sync(el); });
+  seen.observe(el, { subtree: true, attributeFilter: ['href', 'data-level'] }); watched.set(el, seen);
+}
+/** What has the focus when the button or the link is away: what took its place, or the part itself. */
+function stop(el) {
+  const to = ['again', 'link'].map(name => named(el, name)).find(e => e && !e.hidden) ?? el;
+  if (to === el) set(el, 'tabindex', -1);
+  return to;
 }
 function sync(el) {
   const [place, code, dots, link, more, again] = ['place', 'code', 'dots', 'link', 'more', 'again'].map(name => named(el, name));
-  watch(link);
+  watch(el);
   const text = el.dataset.text ?? link?.href ?? '', app = LINES.includes(el.dataset.is) ? el.dataset.is : text ? '' : 'waits', path = !app && drawingOf(el, text), is = app || (path ? '' : 'long');
   const at = el.getRootNode().activeElement, hide = (e, off) => e?.toggleAttribute('hidden', off), shut = ['waits', 'old', 'read'].includes(is);
   if (path) { set(code, 'viewBox', path.box); set(dots, 'd', path.d); if (el.style.getPropertyValue('--qr-count') !== String(path.count)) el.style.setProperty('--qr-count', path.count); }
   else dots.removeAttribute('d'); // one that holds no longer is not in the page either
   hide(code, !path); hide(place, false); hide(again, is !== 'old'); hide(link, shut); hide(more, shut);
   for (const line of LINES) hide(named(el, line), line !== is);
-  // what had the focus is away: it goes to what took its place
-  if (at && (at === el || (at === link || at === again) && at.hidden)) {
-    const to = [again, link].find(e => e && !e.hidden) ?? el;
-    if (to === el) set(el, 'tabindex', -1);
-    if (to !== at) to.focus();
-  }
+  if (at && (at === el || (at === link || at === again) && at.hidden)) { const to = stop(el); if (to !== at) to.focus(); }
 }
 define(PART, {
   sync,
+  gone(el) { watched.get(el)?.disconnect(); watched.delete(el); },
   on: {
-    click(e) {
+    click(e, root) {
       const el = partOf(e, PART), again = el && e.target.closest('[data-el="again"]');
-      if (again && !isOff(again) && send(el, { again: true })) { set(el, 'data-is', 'waits'); sync(el); }
+      if (!again || isOff(again)) return;
+      const focused = again === root.activeElement, id = el.id, go = send(el, { again: true }), now = el.isConnected ? el : id && root.getElementById(id);
+      if (go && now?.dataset.is === 'old') set(now, 'data-is', 'waits'); // an app that answered in its listener has taken "old" away
+      if (!redrawn(el, again, id, root, focused, stop) && go) sync(el);
     },
+    // it takes the focus only in the place of something else, and not from a press on its words later
+    focusout(e) { if (e.target.dataset?.part === PART && e.target.getAttribute('tabindex') === '-1') e.target.removeAttribute('tabindex'); },
   },
 });

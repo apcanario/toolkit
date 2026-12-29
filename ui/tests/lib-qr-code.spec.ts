@@ -30,7 +30,8 @@ test('a text that is no address, with letters of many languages, and it goes bef
 test('each square is a whole number of pixels, 3 or more, and codes beside each other are equally wide', async ({ page }) => {
   await open(page, PART, { css: CSS }); const sizes = () => part(page).evaluate(e => { const r = (n: string) => e.querySelector(`[data-el="${n}"]`)!.getBoundingClientRect(), code = r('code'), place = r('place'); return [code.width / +e.querySelector('svg')!.getAttribute('viewBox')!.split(' ')[2], place.width - 0, (code.left - place.left) % 1, code.top - place.top - (code.left - place.left), code.height - code.width, Math.abs(code.left - place.left - (place.right - code.right)) <= 1 ? 0 : 1]; });
   expect(await sizes()).toEqual([7, 240, 0, 0, 0, 0]); await give(page, 'data-text', 'x'.repeat(60)); expect(await sizes()).toEqual([5, 240, 0, 0, 0, 0]); await give(page, 'data-text', 'x'.repeat(666)); expect(await sizes(), 'a long text makes it wider').toEqual([3, 315, 0, 0, 0, 0]); expect(await scan(page)).toBe('x'.repeat(666));
-  await give(page, 'data-text', null); await page.addStyleTag({ content: 'figure { --qr-size: 120px }' }); expect(await sizes()).toEqual([3, 120, 0, 0, 0, 0]); expect(await scan(page)).toBe(MENU);
+  await page.addStyleTag({ content: '[data-el="place"] { border: 1px solid } * { box-sizing: border-box; margin: 0 }' }); expect((await sizes())[0], 'a page that measures its boxes with their edge').toBe(3);
+  await give(page, 'data-text', null); await page.addStyleTag({ content: 'figure { --qr-size: 120px } [data-el="place"] { border: 0 }' }); expect(await sizes()).toEqual([3, 120, 0, 0, 0, 0]); expect(await scan(page)).toBe(MENU);
 });
 test('in a narrow place it gets smaller and stays whole, and the words go under it', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 }); await open(page, PART, { css: `${CSS} #host { width: 700px }` }); const beside = () => part(page).evaluate(e => e.querySelector('[data-el="words"]')!.getBoundingClientRect().top < e.querySelector('[data-el="place"]')!.getBoundingClientRect().bottom);
@@ -43,6 +44,19 @@ test('a code that is too old: the button asks for a new one, and the focus is ne
   await page.keyboard.press('Enter'); expect(await told(page)).toEqual([{ of: 'qr-code', again: true }]); await expect(part(page)).toHaveAttribute('data-is', 'waits'); await expect(part(page)).toBeFocused(); expect(await lines(page)).toEqual(['The code is on its way']); await expect(el(page, 'again')).toBeHidden();
   await page.evaluate(() => { const w = window as any; w.one('[data-el="link"]').href = 'https://example.org/new'; delete w.one('[data-part="qr-code"]').dataset.is; }); await expect(el(page, 'link')).toBeFocused(); expect(await scan(page)).toBe('https://example.org/new');
   await give(page, 'data-is', 'old'); await page.evaluate(() => { (window as any).no = () => true; }); await page.keyboard.press('Space'); await expect(part(page), 'the app said no').toHaveAttribute('data-is', 'old'); await expect(el(page, 'again')).toBeFocused();
+});
+test('an app that answers at once: the new code is there, and it does not wait', async ({ page }) => {
+  await open(page, PART, { css: CSS, app: `root.addEventListener('partchange', () => { const e = one('[data-part="qr-code"]'); one('[data-el="link"]').href = 'https://example.org/now'; delete e.dataset.is; });` }); await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter');
+  await expect(part(page)).not.toHaveAttribute('data-is'); await expect(el(page, 'link')).toBeFocused(); expect(await scan(page)).toBe('https://example.org/now');
+});
+test('an app that draws the inside again when it hears of the press: the focus stays in the component', async ({ page }) => {
+  await open(page, PART, { css: CSS, app: `root.addEventListener('partchange', () => { const e = one('[data-part="qr-code"]'); e.innerHTML = e.innerHTML; });` }); await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter');
+  await expect(part(page)).toHaveAttribute('data-is', 'waits'); await expect(part(page)).toBeFocused(); expect(await lines(page)).toEqual(['The code is on its way']);
+});
+test('the level alone makes another code, and a new code takes no focus that a person did not give it', async ({ page }) => {
+  await open(page, PART, { css: CSS }); const box = () => el(page, 'code').getAttribute('viewBox'); expect(await box()).toBe('-4 -4 33 33'); await give(page, 'data-level', 'H'); await expect.poll(box).toBe('-4 -4 37 37');
+  await give(page, 'data-is', 'old'); await el(page, 'again').focus(); await page.keyboard.press('Enter'); await expect(part(page)).toBeFocused(); await give(page, 'data-is', null); await expect(el(page, 'link')).toBeFocused();
+  await el(page, 'name').click(); await give(page, 'data-text', 'another'); await expect.poll(() => scan(page)).toBe('another'); await expect(el(page, 'link')).not.toBeFocused();
 });
 test('read, waiting, nothing to say, and too long: words in the place of the code', async ({ page }) => {
   await open(page, PART, { css: CSS }); await give(page, 'data-is', 'read'); await expect.poll(() => lines(page)).toEqual(['A phone has read it. Go on there']); await expect(el(page, 'link')).toBeHidden(); await expect(el(page, 'again')).toBeHidden(); expect(await scan(page)).toBeNull();
