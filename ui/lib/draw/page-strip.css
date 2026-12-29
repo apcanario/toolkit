@@ -27,7 +27,7 @@
 [data-part="page-strip"] [data-held] > [data-el="tile"] { outline: 2px dashed var(--a-ink); outline-offset: -2px; } [data-part="page-strip"] [data-held] [data-el="view"] { background: var(--a-soft-more); } [data-part="page-strip"] [data-held="lead"] > [data-el="tile"] { background: var(--a-over); outline-style: solid; }
 [data-part="page-strip"] [data-many]::after { content: attr(data-many); position: absolute; z-index: 2; top: calc(4 * var(--a-unit)); inset-inline-end: calc(4 * var(--a-unit)); min-width: calc(24 * var(--a-unit)); padding: 0 calc(6 * var(--a-unit)); box-sizing: border-box; background: var(--a-full); color: var(--a-on-full); font: var(--a-weight-control) var(--a-size-small)/calc(24 * var(--a-unit)) var(--a-font-data); text-align: center; }
 [data-part="page-strip"] [data-drop]::before { background: var(--a-mark); }
-[data-part="page-strip"] [data-el="none"] { margin: 0; padding-block: calc(24 * var(--a-unit)); font: inherit; } [data-part="page-strip"] [data-el="none"]:focus { outline: none; } [data-part="page-strip"] [data-el="none"]:focus-visible { outline: 2px solid var(--a-focus); }
+[data-part="page-strip"] [data-el="none"] { margin: 0; padding-block: calc(24 * var(--a-unit)); color: inherit; font: inherit; } [data-part="page-strip"] [data-el="none"]:focus { outline: none; } [data-part="page-strip"] [data-el="none"]:focus-visible { outline: 2px solid var(--a-focus); }
 /* how a page turns: kind, time and curve are one name, that a theme can set, also to none */
 [data-part="page-strip"] [data-el="picture"] { transition: var(--strip-turn, rotate var(--a-fast) var(--a-ease)); }
 @media (prefers-reduced-motion: reduce) { [data-part="page-strip"] [data-el="picture"] { transition: none; } }
