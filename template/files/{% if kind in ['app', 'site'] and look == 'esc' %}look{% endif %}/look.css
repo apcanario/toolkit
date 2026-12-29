@@ -2062,7 +2062,7 @@ svg { display: block; pointer-events: none; }
 @media (hover: hover) {
 :root:root:root :where([data-part="act-on-many"]:not([data-bare]) > button:hover:not(:disabled, [aria-disabled="true"], :active)):where(:not([class])) { box-shadow: inset 0 0 0 2px var(--on-lit); }
 }
-:root:root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate):not(:active, :disabled)):where(:not([class])) { --tick-edge: var(--lit); }
+:root:root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate):not(:active, :disabled)):where(:not([class])) { --a-mark-edge: var(--lit); }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
