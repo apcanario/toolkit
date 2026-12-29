@@ -347,7 +347,7 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['words to press that show no focus', ['edit-in-place'], [['theme.css', null, '[data-part="edit-in-place"] [data-el="show"]:focus-visible { outline: none; }']], ['focus / edit-in-place / dense, focus', 'focus / edit-in-place / focus']],
   ['a place for files that looks the same with a file over it', ['upload'], [['theme.css', null, '[data-part="upload"] [data-el="area"][data-over] { background: none; color: var(--fg); border-style: dashed; }']], ['state / upload / dragging over']],
   ['a place for files that shows no focus', ['upload'], [['theme.css', null, '[data-part="upload"] [data-el="area"]:has(> :focus-visible) { outline: none; }']], ['focus / upload / dense, focus', 'focus / upload / focus']],
-  ['a button of a file that is too small', ['upload'], [['theme.css', null, '[data-part="upload"] [data-el="remove"] { width: 30px; height: 30px; }']], ['hit size / upload']],
+  ['a button of a file that is too small', ['upload'], [['theme.css', null, '[data-part="upload"] [data-el="remove"] { width: 30px; height: 30px; }']], ['hit size / upload', 'hit size / upload / fills', 'hit size / upload / saves']],
   ['the head of a page', ['page-head'], [], [], undefined, ['rest', 'dense', 'dense, all fits']],
   ['the head of a page: the other scenes', ['page-head'], [], [], undefined, ['not', 'rest', 'dense', 'dense, all fits']],
   ['a form in steps', ['form-steps'], [], []],
@@ -480,6 +480,12 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['chart: a foot that is not 0 looks as 0', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-broken] { stroke-dasharray: none; stroke-width: 1px; }']], ['state / chart / scale not from 0'], undefined, ['rest']],
   ['chart: no focus mark on the plot', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="hand"]:focus-visible { outline: none; } [data-part="chart"] svg [data-el="cross"] { opacity: 0; }']], ['focus / chart / dense, focus', 'focus / chart / focus', 'state / chart / a row is read']],
   ['chart: weak words at the axis', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="tick"] { color: var(--line); }']], ['contrast / chart / as it opens', 'contrast / chart / points along a scale', 'contrast / chart / rows with no place', 'contrast / chart / scale not from 0']],
+  // step AR-23.2
+  ['a file preview, and an upload that is filled and saves', ['file-preview', 'upload'], [], []],
+  ['file preview: broken looks as no picture', ['file-preview'], [['theme.css', null, '[data-part="file-preview"][data-is="broken"] [data-el="kind"] { clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%); } [data-part="file-preview"] [data-el="broken"] { visibility: hidden; }']], ['state / file-preview / broken']],
+  ['file preview: nobody sees the focus round the tile', ['file-preview'], [['theme.css', null, '[data-part="file-preview"] [data-el="name"]:focus-visible::after { outline: none; }']], ['focus / file-preview / dense, focus', 'focus / file-preview / focus']],
+  ['upload: more air at the end of the file that fills the place', ['upload'], [['theme.css', null, '[data-part="upload"] [data-el="area"] [data-el="view"] { margin-inline-end: 20px; }']], ['state / upload / fills']],
+  ['upload: a file over the full place changes nothing', ['upload'], [['theme.css', null, '[data-part="upload"] [data-el="area"]:has(> [data-el="rows"]:not([hidden]))[data-over] { background: none; box-shadow: none; }']], ['state / upload / dragging over', 'state / upload / one fills the place, dragging over']],
   // step AR-23.1
   ['doors, and compare', ['doors', 'compare'], [], []],
   ['doors: strips that are too narrow for a finger', ['doors'], [['theme.css', null, '[data-part="doors"] { --door-strip: 30px; }']], ['hit size / doors']],
@@ -781,14 +787,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 124 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 125 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 124]);
+  expect([said.faults, said.parts.length]).toEqual([[], 125]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

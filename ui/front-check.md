@@ -134,6 +134,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **QR code** is drawn there too, by the base in each theme with a `theme.css`. It is looked at with its code, while it waits, when it is too old, when a phone has read it, and with a text that is too long. In each mode the squares must be dark on light with 7:1.
 
+**File preview, and what is new in upload** are drawn there too. Of the four files two have a picture, one has none and one is broken; then all of them are on their way, with none and broken, and no two of these look alike with no colour. The upload is looked at two times more: with a button that saves in a row and one for all, and with one file that fills the place, where the air at its three free sides is measured, and a file over it.
+
 **Doors, and compare** are drawn there too, by the base in each theme with a `theme.css`. Of the doors each strip is a target, and what is in a closed one is not asked for. Compare is looked at at rest, with the line held and off, with all of one state, and nearer, where four more buttons stand; the line must be seen on both pictures.
 
 **Plan** is drawn by the base in each theme with a `theme.css`. Four pieces of work get the same days, one done, one late, one that waits and one that is a point in time: each bar must have 3:1, and be told from the three others with no colour. Then it is looked at with one in the hand, where its buttons are measured too, with its list open, and with no work at all.

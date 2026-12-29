@@ -1,0 +1,12 @@
+/* The layout of a file preview, one for all looks: the picture over the name and the size. Nothing is cut and nothing is stretched: a picture stands whole in the middle of its place, and a small one keeps its size. The place has one shape, so tiles beside each other are of one height.
+   In the markup the name comes first, for one hears of which file the words in the place speak. --preview-air: what is free round the picture. :where() has no weight, so one class of a look wins. */
+:where([data-part="file-preview"]) { position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
+:where([data-part="file-preview"] [data-el="view"]) { order: -1; position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); place-content: center; justify-items: center; aspect-ratio: 6 / 5; min-width: 0; padding: var(--preview-air, 0px); text-align: center; container-type: inline-size; }
+[data-part="file-preview"] [data-el="picture"] { position: absolute; inset: var(--preview-air, 0px); box-sizing: border-box; display: block; width: auto; height: auto; min-width: 0; min-height: 0; max-width: calc(100% - 2 * var(--preview-air, 0px)); max-height: calc(100% - 2 * var(--preview-air, 0px)); margin: auto; }
+:where([data-part="file-preview"] [data-el="text"]) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; } :where([data-part="file-preview"] :is([data-el="none"], [data-el="broken"])) { max-width: 100%; overflow-wrap: anywhere; }
+/* a name and a size have their own direction: from right to left "1.2 MB" would be "MB 1.2" */
+:where([data-part="file-preview"] :is([data-el="name"], [data-el="size"])) { justify-self: start; max-width: 100%; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+/* one of the two: a picture that one can see through shows no letters behind it, and one that did not come shows no sign of the browser over them */
+[data-part="file-preview"][data-is="picture"] [data-el="kind"], [data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"] { visibility: hidden; }
+/* the name opens the file: then all of the tile can be pressed */
+[data-part="file-preview"] :is(a, button)[data-el="name"]::after { content: ""; position: absolute; z-index: 1; inset: 0; } /* over the picture too, which comes later in the markup */
