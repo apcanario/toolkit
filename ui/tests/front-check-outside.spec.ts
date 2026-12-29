@@ -130,6 +130,7 @@ const slim = (dir: string) => { for (const f of ['instruments', 'plain.css', 're
 const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
 // one run of the check in each test: two or three of them came near the limit on a slow machine
 const autumn = (dir: string) => slim(copy(dir, TINT, 'autumn')), beside = (folder: string, browser: Browser) => asOneStep(browser, () => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] }));
+// a tint that says so: "two tints" below
 test('a tint is named a tint, in words, against the looks of this repo', async ({ browser }, info) => {
   test.setTimeout(120_000);
   const dir = autumn(info.outputDir);
@@ -138,15 +139,6 @@ test('a tint is named a tint, in words, against the looks of this repo', async (
   expect(found.faults.map(short), lines).toEqual(['tint']);
   expect(lines).toMatch(/this is a tint of starter, not a look of its own: (?:19|2[01]) of 21 parts/);
   expect(found.notes.join()).toMatch(/does not draw handpan/);
-});
-test('a tint that says so is no fault', async ({ browser }, info) => {
-  test.setTimeout(120_000);
-  const dir = autumn(info.outputDir);
-  rmSync(join(dir, 'fonts'), { recursive: true });
-  writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
-  const said = await beside(dir, browser);
-  expect(said.faults.map(lineFor)).toEqual([]);
-  expect(said.notes.join()).toMatch(/autumn is a tint of starter: (?:19|2[01]) of 21 parts/);
 });
 
 const alone = (folders: string[], browser: Browser, more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
@@ -161,6 +153,7 @@ test('an empty look is no look, and a folder that is not there is told', async (
 const WAITS = JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.starter as string[]; // what the starter does not draw yet
 const FEW = ['card', 'disclosure', 'pager', 'row'], REST = [...contract().parts.filter(p => !FEW.includes(p)), ...WAITS.filter(n => n.includes('.'))];
 const few = (dir: string) => { for (const f of readdirSync(join(slim(dir), 'markup'))) if (!FEW.includes(f.replace(/\.html$/, ''))) rmSync(join(dir, 'markup', f)); return dir; };
+// it holds too that a tint that says so is no fault: that had a test of its own, with a second run over all parts
 test('two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
   test.setTimeout(60_000);
   const says: Change = ['app.toml', /^/, 'tint_of = "plain"\n'], more = { siblings: ['plain'], undrawn: REST };
