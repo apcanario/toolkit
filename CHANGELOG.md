@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-18.36: machine mark, and old notes (no version)
-AR-18.36 · 2026-12-28 · 23:00 to 23:44 UTC · 44 min
+AR-18.36 · 2026-12-28 · 23:00 to 00:11 UTC (29 December) · 1 h 11 min (in it 19 min of wait for the checks)
 - **`machine-mark`:** says that a machine wrote these words, or worked out this value. A strip of points stands along the words, and a button with an M of the same points opens from what it was made, when, and how wrong it can be. For one value in a line there is a small one, the sign alone.
 - **`old-notes`:** what the app has told, to read again, in a box at a button. The button says how many are new. A note is new until a person had it in view and the box closed; one further down stays new. It can keep what a toast or `several-notes` says, and what is taken back there goes from here too.
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is one rule for rcl: the number on a button that a hand fills is the other way round. The 11 others and the starter say "not drawn yet".
