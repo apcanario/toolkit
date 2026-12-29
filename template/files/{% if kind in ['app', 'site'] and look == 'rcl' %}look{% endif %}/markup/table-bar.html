@@ -1,13 +1,26 @@
-<div class="tile d-seek"><div data-el="table-bar" class="d-sift">
-  <div data-el="upper" class="d-upper">
-    <form data-el="search" class="d-hunt"><div class="p-hold"><input data-el="input" class="q p-in p-find d-in"><i class="p-lens"></i><button data-el="clear" class="p-clear d-wipe"><i class="p-cross"></i></button></div></form>
-    <div data-el="toolbar" class="d-bar">
-      <button data-el="tool" class="d-tool"></button><button data-el="tool" class="d-tool"></button><button data-el="tool" class="d-tool"></button><button data-el="more" class="d-tool d-more"></button>
-      <div data-el="menu" class="d-box d-menu"><button data-el="item" class="d-item"></button><button data-el="item" class="d-item"></button></div>
-    </div>
-  </div>
-  <div data-el="lower" class="d-lower"><p data-el="count" class="d-tally"></p><ul data-el="tags" class="d-tags">
-    <li data-el="tag" class="d-tag"><span data-el="words" class="d-word"></span><button data-el="remove" class="d-cut"></button></li>
-    <li data-el="tag" class="d-tag"><span data-el="words" class="d-word"></span><button data-el="remove" class="d-cut"></button></li>
-  </ul><button data-el="all-off" class="d-tool d-all-off"></button></div>
-</div></div>
+<div data-part="table-bar" data-el="table-bar" aria-label="Search and filters of the invoices">
+<div data-el="upper">
+<form data-part="search" data-el="search" role="search">
+<input data-el="input" type="search" name="q" aria-label="Find an invoice" placeholder="Name or number" value="mill" autocomplete="off" enterkeyhint="search">
+<button type="button" data-el="clear" aria-label="Clear the search"></button>
+</form>
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools for the invoices">
+<button type="button" data-part="button" data-el="tool" value="filter">Filters</button>
+<button type="button" data-part="button" data-el="tool" value="columns">Columns</button>
+<button type="button" data-part="button" data-el="tool" value="export">Export</button>
+<button type="button" data-part="button" data-el="more" popovertarget="bar-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="bar-rest" popover>
+<button type="button" data-el="item" value="columns">Columns</button>
+<button type="button" data-el="item" value="export">Export</button>
+</div>
+</div>
+</div>
+<div data-el="lower">
+<p data-el="count">12 of 500 invoices</p>
+<ul data-el="tags" aria-label="Filters that are on">
+<li data-part="tag" data-el="tag" data-value="late"><span data-el="words">Late</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="porto"><span data-el="words">Porto</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+</ul>
+<button type="button" data-el="all-off">Take all away</button>
+</div>
+</div>

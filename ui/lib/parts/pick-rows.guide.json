@@ -69,7 +69,7 @@
     "when a row goes, the focus is at the row that has its place"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one key takes all ticks away, and there is no way back: an app that wants one keeps the last list",
     "a value whose row the app took away stays in the list until the app says pick(el)",
     "a person must know the keys that go from tick to tick and take some: nothing on the page says them",

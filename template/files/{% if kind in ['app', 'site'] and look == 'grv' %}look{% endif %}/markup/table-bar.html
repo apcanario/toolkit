@@ -1,0 +1,26 @@
+<div data-part="table-bar" data-el="table-bar" aria-label="Search and filters of the invoices">
+<div data-el="upper">
+<form data-part="search" data-el="search" role="search">
+<input data-el="input" type="search" name="q" aria-label="Find an invoice" placeholder="Name or number" value="mill" autocomplete="off" enterkeyhint="search">
+<button type="button" data-el="clear" aria-label="Clear the search"></button>
+</form>
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools for the invoices">
+<button type="button" data-part="button" data-el="tool" value="filter">Filters</button>
+<button type="button" data-part="button" data-el="tool" value="columns">Columns</button>
+<button type="button" data-part="button" data-el="tool" value="export">Export</button>
+<button type="button" data-part="button" data-el="more" popovertarget="bar-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="bar-rest" popover>
+<button type="button" data-el="item" value="columns">Columns</button>
+<button type="button" data-el="item" value="export">Export</button>
+</div>
+</div>
+</div>
+<div data-el="lower">
+<p data-el="count">12 of 500 invoices</p>
+<ul data-el="tags" aria-label="Filters that are on">
+<li data-part="tag" data-el="tag" data-value="late"><span data-el="words">Late</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="porto"><span data-el="words">Porto</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+</ul>
+<button type="button" data-el="all-off">Take all away</button>
+</div>
+</div>

@@ -52,7 +52,6 @@ typography:
   t-mono:
     fontFamily: "\"Space Mono\", ui-monospace, monospace"
     fontSize: "14px"
-    fontWeight: 400
   t-text:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "16px"
@@ -68,7 +67,6 @@ typography:
   t-head:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "26px"
-    fontWeight: 400
 spacing:
   edge: "12px"
   hit: "44px"
@@ -193,7 +191,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.3`, `w-text t-text/1.4`, `w-text t-text/1.35`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.2`.
 
 Weights:

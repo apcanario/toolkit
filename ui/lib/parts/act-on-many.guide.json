@@ -56,7 +56,7 @@
     "when the buttons go, the focus stays in the line, or goes back to the rows in `pick-rows`"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "it takes the height of one line also with none ticked",
     "no question before it takes something away for good: the app asks",
     "no person has tested it with a screen reader"

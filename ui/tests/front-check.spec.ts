@@ -6,6 +6,7 @@ import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { alike, check, contract, lineFor, sift } from '../front-check.mjs';
+import { cut, decode } from '../front-check-pixels.mjs';
 
 const TIDY = fileURLToPath(new URL('front-check/tidy', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
@@ -83,6 +84,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   [':root', 'row', [css(null, ':root { --x: 1px; }')], ['root selector'], /:root/],
   ['body', 'row', [css(null, '.x, body > .r { gap: 1px; }')], ['root selector'], /components\.css:\d+ .*body/],
   ['@import', 'row', [css(/^/, '@import "row.css";\n')], ['import'], /@import/],
+  ['an @import with a semicolon in its address: the rule after it still counts', 'row', [css(/^/, '@import url("https://fonts.example/css2?family=Inter:wght@400;700&display=swap");\n.r[aria-current="true"] { background: none !important; font-weight: inherit !important; }\n')], ['import', 'network', 'state / row / current'], /@import/],
   ['a file of another look', 'row', [css(null, '.none { background: url("../esc/x.svg"); }')], ['import'], /outside the folder/],
   ['a class of the old kit', 'row', [['markup/row.html', 'class="ls"', 'class="ls k-list"']], ['k- name'], /k-list/],
   ['a token of the old kit', 'row', [css(null, '.r { gap: var(--ks-gap, 1px); }')], ['k- name'], /--ks-gap/],
@@ -274,11 +276,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a wide page with no room for all tabs', ['many-tabs'], [['theme.css', null, '@media (min-width: 700px) { [data-part="many-tabs"] [data-el="tab"] { padding: 0 60px; } }']], ['fit / many-tabs / all fits']],
   ['weak words of the tabs', ['many-tabs'], [['theme.css', null, '[data-part="many-tabs"] [data-el="tab"]:not([aria-selected="true"]) { color: #aaa; }']], ['contrast / many-tabs / all fits', 'contrast / many-tabs / as it opens', 'contrast / many-tabs / dense', 'contrast / many-tabs / dense, all fits', 'contrast / many-tabs / dense, open', 'contrast / many-tabs / rest', 'state / many-tabs / disabled']],
   ['the words of the button go when its menu is open', ['many-tabs'], [['theme.css', null, '[data-part="many-tabs"] > [data-el="more"][aria-expanded="true"] { background: var(--bg); }']], ['contrast / many-tabs / menu open']],
-  ['no sign which page is open', ['pagination'], [['desk.css', null, '.d-num.d-num[aria-current]:not(:active) { background: none; } .d-num.d-num[aria-current]::after { content: none; }']], ['state / pagination / current']],
-  ['a number that is too small', ['pagination'], [['desk.css', null, '.d-num.d-num { min-width: 30px; }']], ['hit size / pagination', 'hit size / pagination / all fits']],
-  ['numbers with no room for seven in a wide page', ['pagination'], [['desk.css', null, '@media (min-width: 700px) { .d-num.d-num { min-width: 125px; } }']], ['fit / pagination / all fits', 'fit / pagination / at 1000 px']],
-  ['no mark of the focus on a step', ['pagination'], [['desk.css', null, '.d-turn.d-turn:focus-visible { outline: none; }']], ['focus / pagination / dense, all fits, focus', 'focus / pagination / dense, focus', 'focus / pagination / focus']],
-  ['a step at an end looks as before', ['pagination'], [['desk.css', null, '.d-turn.d-turn[aria-disabled="true"] { color: var(--fg); }']], ['state / pagination / at an end']],
+  ['no sign which page is open', ['pagination'], [['theme.css', null, '[data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: none; } [data-part="pagination"] [data-el="page"][aria-current]::after { content: none; }']], ['state / pagination / current']],
+  ['a number that is too small', ['pagination'], [['theme.css', null, '[data-part="pagination"] [data-el="page"] { min-width: 30px; }']], ['hit size / pagination', 'hit size / pagination / all fits']],
+  ['numbers with no room for seven in a wide page', ['pagination'], [['theme.css', null, '@media (min-width: 700px) { [data-part="pagination"] [data-el="page"] { min-width: 125px; } }']], ['fit / pagination / all fits', 'fit / pagination / at 1000 px']],
+  ['no mark of the focus on a step', ['pagination'], [['theme.css', null, '[data-part="pagination"] [data-el="step"]:focus-visible { outline: none; }']], ['focus / pagination / dense, all fits, focus', 'focus / pagination / dense, focus', 'focus / pagination / focus']],
+  ['a step at an end looks as before', ['pagination'], [['theme.css', null, '[data-part="pagination"] [data-el="step"][aria-disabled="true"] { color: var(--fg); }']], ['state / pagination / at an end']],
   ['the work table and nothing here for a finger, and dense', ['work-table', 'nothing-here'], [], []],
   ['the help button and the split button for a finger, and dense', ['help-button', 'split-button'], [], []],
   ['no sign which help is open', ['help-button'], [['theme.css', null, '[data-part="help-button"] > [aria-expanded="true"] { color: var(--fg); } [data-part="help-button"] > [aria-expanded="true"]::before { border-color: currentColor; background: none; }']], ['state / help-button / open']],
@@ -286,21 +288,21 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['weak words of the help', ['help-button'], [['theme.css', null, '[data-part="help-button"] > [data-el="box"] { color: #999; }']], ['contrast / help-button / open']],
   ['no mark of the focus on the arrow', ['split-button'], [['theme.css', null, '[data-part="split-button"] > [data-el="more"]:focus-visible { outline: none; }']], ['focus / split-button / dense, focus', 'focus / split-button / focus']],
   ['no sign that the menu of the arrow is open', ['split-button'], [['theme.css', null, '[data-part="split-button"] > [data-kind="main"][data-el="more"][aria-expanded="true"] { --fill: var(--fg); --on-fill: var(--bg); } [data-part="split-button"] > [data-el="more"]::after { rotate: 0deg !important; }']], ['state / split-button / menu open']],
-  ['rows with no ground at their name: the others show through', ['work-table'], [['desk.css', null, '.d-cells.d-cells :is(th, td) { background: none; }']], ['fit / work-table / scrolled']],
-  ['a wait that nobody sees in an empty table', ['work-table'], [['desk.css', null, '.d-work[data-bare] .d-wait { display: none; }']], ['state / work-table / failed, no rows', 'state / work-table / on its way, no rows']],
-  ['a button of a row that is too small', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button { width: 30px; height: 30px; }']], ['hit size / work-table', 'hit size / work-table / all fits', 'hit size / work-table / failed', 'hit size / work-table / on its way', 'hit size / work-table / whole words']],
-  ['no sign which row has the open menu', ['work-table'], [['desk.css', null, '.d-cells.d-cells td > button[aria-expanded="true"] { background: none; color: inherit; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open']],
-  ['no mark of the focus on a button of a row', ['work-table'], [['desk.css', null, '.d-cells.d-cells button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
-  ['a second column that never stays', ['work-table'], [['desk.css', null, '.d-cells.d-cells tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
+  ['rows with no ground at their name: the others show through', ['work-table'], [['theme.css', null, '[data-el="grid"] :is(th, td) { background: none; }']], ['fit / work-table / scrolled']],
+  ['a wait that nobody sees in an empty table', ['work-table'], [['theme.css', null, '[data-part="work-table"][data-bare] [data-el="waiting"] { display: none; }']], ['state / work-table / failed, no rows', 'state / work-table / on its way, no rows']],
+  ['a button of a row that is too small', ['work-table'], [['theme.css', null, '[data-el="grid"] td > button { width: 30px; height: 30px; }']], ['hit size / work-table', 'hit size / work-table / all fits', 'hit size / work-table / failed', 'hit size / work-table / on its way', 'hit size / work-table / whole words']],
+  ['no sign which row has the open menu', ['work-table'], [['theme.css', null, '[data-el="grid"] td > button[aria-expanded="true"] { background: none; color: inherit; } [data-el="grid"] tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open']],
+  ['no mark of the focus on a button of a row', ['work-table'], [['theme.css', null, '[data-el="grid"] button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus']],
+  ['a second column that never stays', ['work-table'], [['theme.css', null, '[data-el="grid"] tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
   // two tests: in one they needed 23 to 29 of its 30 s on GitHub
   ['the ticks, for a finger, and dense', ['pick-rows'], [], []],
   ['the line for many, for a finger, and dense', ['act-on-many'], [], []],
-  ['a tick that looks as one that is off', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input:checked::before { background: none; } .d-cells.d-cells [data-tick] > input:checked::after { display: none; } .d-cells.d-cells tbody tr > * { background: var(--bg) !important; }']], ['state / pick-rows / on']],
-  ['a tick that is too small', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells [data-tick] > input { width: 30px; height: 30px; }']], ['hit size / pick-rows', 'hit size / pick-rows / all fits', 'hit size / pick-rows / all of the list', 'hit size / pick-rows / none ticked']],
-  ['the names go under the ticks with no ground', ['pick-rows'], [['desk.css', null, '.d-cells.d-cells tbody th { background: none; }']], ['fit / pick-rows / scrolled']],
-  ['a line for many that is higher with some ticked', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing:not([data-bare]) { min-height: 60px; }']], ['fit / act-on-many / none ticked']],
-  ['how many in weak letters', ['act-on-many'], [['desk.css', null, '.d-doing.d-doing:not([data-bare]) > .d-sum { color: #777; }']], ['contrast / act-on-many / all of the list', 'contrast / act-on-many / as it opens', 'contrast / act-on-many / dense, all of the list']],
-  ['no mark of the focus in the line for many', ['act-on-many'], [['desk.css', null, '.d-doing .d-tool.d-tool:focus-visible { outline: none; }']], ['focus / act-on-many / dense, all fits, focus', 'focus / act-on-many / dense, all of the list, focus', 'focus / act-on-many / dense, focus', 'focus / act-on-many / focus']],
+  ['a tick that looks as one that is off', ['pick-rows'], [['theme.css', null, '[data-el="grid"] [data-tick] > input:checked::before { background: none; } [data-el="grid"] [data-tick] > input:checked::after { display: none; } [data-el="grid"] tbody tr > * { background: var(--bg) !important; }']], ['state / pick-rows / on']],
+  ['a tick that is too small', ['pick-rows'], [['theme.css', null, '[data-el="grid"] [data-tick] > input { width: 30px; height: 30px; }']], ['hit size / pick-rows', 'hit size / pick-rows / all fits', 'hit size / pick-rows / all of the list', 'hit size / pick-rows / none ticked']],
+  ['the names go under the ticks with no ground', ['pick-rows'], [['theme.css', null, '[data-el="grid"] tbody th { background: none; }']], ['fit / pick-rows / scrolled']],
+  ['a line for many that is higher with some ticked', ['act-on-many'], [['theme.css', null, '[data-part="act-on-many"]:not([data-bare]) { min-height: 60px; }']], ['fit / act-on-many / none ticked']],
+  ['how many in weak letters', ['act-on-many'], [['theme.css', null, '[data-part="act-on-many"]:not([data-bare]) > [data-el="said"] { color: #777; }']], ['contrast / act-on-many / all of the list', 'contrast / act-on-many / as it opens', 'contrast / act-on-many / dense, all of the list']],
+  ['no mark of the focus in the line for many', ['act-on-many'], [['theme.css', null, '[data-part="act-on-many"] button:focus-visible { outline: none; }']], ['focus / act-on-many / dense, all fits, focus', 'focus / act-on-many / dense, all of the list, focus', 'focus / act-on-many / dense, focus', 'focus / act-on-many / focus']],
   ['weak words of nothing here', ['nothing-here'], [['theme.css', null, '[data-part="nothing-here"] [data-el="text"] { color: #aaa; }']], ['contrast / nothing-here / as it opens']],
   ['the six kinds of a state', ['state'], [], []],
   ['two kinds of a state that only a colour tells apart', ['state'], [['theme.css', null, '[data-part="state"][data-kind="warning"]::before { background: var(--red); clip-path: circle(8px); } [data-part="state"][data-kind="info"]::before { background: var(--fg); clip-path: circle(8px); }']], ['state / state / warning']],
@@ -309,8 +311,8 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a state whose words break into letters in a narrow column', ['state'], [['theme.css', null, '[data-part="state"] { overflow-wrap: anywhere; }']], ['fit / state / narrow']],
   ['words of a state that are cut', ['state'], [['theme.css', null, '[data-part="state"] { width: 60px; overflow: hidden; white-space: nowrap; }']], ['fit / state / at 320, 360, 390, 1000, 1920 px', 'fit / state / dense']],
   ['the bar over a table and the facts of a record for a finger, and dense', ['table-bar', 'record-facts'], [], []],
-  ['no mark of the focus on how many there are', ['table-bar'], [['desk.css', null, '.d-tally.d-tally:focus-visible { outline: none; }']], ['focus / table-bar / dense, all fits, focus', 'focus / table-bar / dense, focus', 'focus / table-bar / focus']],
-  ['a button for all filters that is too low', ['table-bar'], [['desk.css', null, '.d-lower.d-lower > .d-all-off { min-height: 30px; }']], ['hit size / table-bar', 'hit size / table-bar / all fits']],
+  ['no mark of the focus on how many there are', ['table-bar'], [['theme.css', null, '[data-part="table-bar"] [data-el="count"]:focus-visible { outline: none; }']], ['focus / table-bar / dense, all fits, focus', 'focus / table-bar / dense, focus', 'focus / table-bar / focus']],
+  ['a button for all filters that is too low', ['table-bar'], [['theme.css', null, '[data-part="table-bar"] [data-el="all-off"] { min-height: 30px; }']], ['hit size / table-bar', 'hit size / table-bar / all fits']],
   ['weak names of the facts', ['record-facts'], [['theme.css', null, '[data-part="record-facts"] [data-el="name"] { color: #aaa; }']], ['contrast / record-facts / as it opens']],
   ['a fact that is not there, and too weak', ['record-facts'], [['theme.css', null, '[data-part="record-facts"] [data-el="value"][data-none] { opacity: .4; }']], ['contrast / record-facts / as it opens']],
   ['a dialog and a panel for a finger, and dense', ['dialog', 'side-panel'], [], []],
@@ -349,24 +351,24 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a line that moves the buttons when it comes', ['small-question'], [['theme.css', null, '[data-part="small-question"] > [data-el="said"] { min-height: 0; padding: 0 16px; }']], ['fit / small-question / on its way']],
   ['nobody sees that it was not done', ['small-question'], [['theme.css', null, '[data-part="small-question"] [data-el="failed"][data-el] { display: none; }']], ['state / small-question / failed']],
   ['buttons of a question that are too low', ['small-question'], [['theme.css', null, '[data-part="small-question"] > [data-el="foot"] > [data-part="button"] { min-height: 34px; height: 34px; }']], ['hit size / small-question / failed', 'hit size / small-question / on its way', 'hit size / small-question / open', 'state / small-question / dense, open']],
-  ['an arrow of a row that is the same, open and closed', ['open-rows'], [['desk.css', null, '.d-cells.d-cells[data-el] [data-tick] > button::before { rotate: none !important; }']], ['state / open-rows / open']],
-  ['an arrow of a row that shows no focus', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells [data-tick] > button:focus-visible { outline: none; }']], ['focus / open-rows / dense, all fits, focus', 'focus / open-rows / dense, failed, focus', 'focus / open-rows / dense, focus', 'focus / open-rows / dense, on its way, focus', 'focus / open-rows / focus']],
-  ['an arrow of a row that is too small', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells[data-el] [data-tick] > button { width: 30px; height: 30px; }']], ['hit size / open-rows', 'hit size / open-rows / all fits', 'hit size / open-rows / failed', 'hit size / open-rows / on its way']],
-  ['an arrow that is off looks as before', ['open-rows'], [['desk.css', null, '.d-cells.d-cells.d-cells[data-el] [data-tick] > button:disabled { color: inherit; }']], ['state / open-rows / disabled']],
-  ['nobody sees the wait below a row', ['open-rows'], [['desk.css', null, '.d-cells.d-cells [data-more] [data-el="waiting"] { display: none; }']], ['state / open-rows / failed', 'state / open-rows / on its way']],
+  ['an arrow of a row that is the same, open and closed', ['open-rows'], [['theme.css', null, '[data-el="grid"] [data-tick] > button::before { rotate: none !important; }']], ['state / open-rows / open']],
+  ['an arrow of a row that shows no focus', ['open-rows'], [['theme.css', null, '[data-el="grid"] [data-tick] > button:focus-visible { outline: none; }']], ['focus / open-rows / dense, all fits, focus', 'focus / open-rows / dense, failed, focus', 'focus / open-rows / dense, focus', 'focus / open-rows / dense, on its way, focus', 'focus / open-rows / focus']],
+  ['an arrow of a row that is too small', ['open-rows'], [['theme.css', null, '[data-el="grid"] [data-tick] > button { width: 30px; height: 30px; }']], ['hit size / open-rows', 'hit size / open-rows / all fits', 'hit size / open-rows / failed', 'hit size / open-rows / on its way']],
+  ['an arrow that is off looks as before', ['open-rows'], [['theme.css', null, '[data-el="grid"] [data-tick] > button:disabled { color: inherit; }']], ['state / open-rows / disabled']],
+  ['nobody sees the wait below a row', ['open-rows'], [['theme.css', null, '[data-el="grid"] [data-more] [data-el="waiting"] { display: none; }']], ['state / open-rows / failed', 'state / open-rows / on its way']],
   ['own columns, and cells to edit', ['own-columns', 'cells-to-edit'], [], []],
-  ['a sign in the box of the columns that is too small', ['own-columns'], [['desk.css', null, '.d-lines.d-lines button { width: 36px; height: 36px; }']], ['hit size / own-columns / open']],
-  ['a tick of a column that shows no focus', ['own-columns'], [['desk.css', null, '.d-lines.d-lines.d-lines input:focus-visible { outline: none; }']], ['focus / own-columns / dense, open, focus', 'focus / own-columns / focus', 'focus / own-columns / on, focus']],
-  ['a sign that can go no further looks as before', ['own-columns'], [['desk.css', null, '.d-lines.d-lines button[aria-disabled="true"] { color: inherit; }']], ['state / own-columns / off']],
-  ['the names look as if they could go away', ['own-columns'], [['desk.css', null, '.d-lines.d-lines input:disabled { color: inherit; } .d-lines.d-lines input:disabled::before { border-style: solid; }']], ['state / own-columns / stays']],
-  ['a bar of a head that is quiet under the mouse', ['own-columns'], [['desk.css', null, '.d-cells.d-cells [data-bar]:hover:not(:active)::after { inset-block: calc(50% - 8px); width: var(--hair); }']], ['state / own-columns / hover']],
-  ['a tick that nobody sees', ['own-columns'], [['desk.css', null, '.d-lines.d-lines input::before { border-color: var(--line); }']], ['contrast / own-columns / pressed', 'contrast / own-columns / rest']],
-  ['a cell that shows no focus', ['cells-to-edit'], [['desk.css', null, '.d-types.d-types tbody :is(td, th):focus-visible { outline: none; }']], ['focus / cells-to-edit / dense, all fits, focus', 'focus / cells-to-edit / dense, editing, focus', 'focus / cells-to-edit / dense, focus', 'focus / cells-to-edit / focus']],
-  ['no sign in the head of a column in which one writes', ['cells-to-edit'], [['desk.css', null, '.d-cells.d-cells.d-cells thead [data-edits]::after, .d-cells.d-cells.d-cells thead [data-edits] > button::before { content: none; }']], ['state / cells-to-edit / rest']],
-  ['the words show through the field', ['cells-to-edit'], [['desk.css', null, '.d-types.d-types tbody [data-field], .d-types.d-types tbody [data-field] > * { background: none; }']], ['state / cells-to-edit / editing']],
-  ['nobody sees what is wrong in a cell', ['cells-to-edit'], [['desk.css', null, '.d-amiss.d-amiss { display: none; }']], ['state / cells-to-edit / not valid']],
-  ['a cell that is on its way looks as before', ['cells-to-edit'], [['desk.css', null, '.d-types.d-types tbody [aria-busy="true"] { color: inherit; background-image: none; }']], ['state / cells-to-edit / saving']],
-  ['nobody sees that a cell was not saved', ['cells-to-edit'], [['desk.css', null, '.d-became.d-became > .d-went > .d-bad { display: none; }']], ['state / cells-to-edit / failed']],
+  ['a sign in the box of the columns that is too small', ['own-columns'], [['theme.css', null, '[data-part="own-columns"] [data-line] button { width: 36px; height: 36px; }']], ['hit size / own-columns / open']],
+  ['a tick of a column that shows no focus', ['own-columns'], [['theme.css', null, '[data-part="own-columns"] [data-line] input:focus-visible { outline: none; }']], ['focus / own-columns / dense, open, focus', 'focus / own-columns / focus', 'focus / own-columns / on, focus']],
+  ['a sign that can go no further looks as before', ['own-columns'], [['theme.css', null, '[data-part="own-columns"] [data-line] button[aria-disabled="true"] { color: inherit; }']], ['state / own-columns / off']],
+  ['the names look as if they could go away', ['own-columns'], [['theme.css', null, '[data-part="own-columns"] [data-line] input:disabled { color: inherit; } [data-part="own-columns"] [data-line] input:disabled::before { border-style: solid; }']], ['state / own-columns / stays']],
+  ['a bar of a head that is quiet under the mouse', ['own-columns'], [['theme.css', null, '[data-el="grid"] [data-bar]:hover:not(:active)::after { inset-block: calc(50% - 8px); width: var(--hair); }']], ['state / own-columns / hover']],
+  ['a tick that nobody sees', ['own-columns'], [['theme.css', null, '[data-part="own-columns"] [data-line] input::before { border-color: var(--line); }']], ['contrast / own-columns / pressed', 'contrast / own-columns / rest']],
+  ['a cell that shows no focus', ['cells-to-edit'], [['theme.css', null, '[data-part="cells-to-edit"] tbody :is(td, th):focus-visible { outline: none; }']], ['focus / cells-to-edit / dense, all fits, focus', 'focus / cells-to-edit / dense, editing, focus', 'focus / cells-to-edit / dense, focus', 'focus / cells-to-edit / focus']],
+  ['no sign in the head of a column in which one writes', ['cells-to-edit'], [['theme.css', null, '[data-el="grid"] thead [data-edits]::after, [data-el="grid"] thead [data-edits] > button::before { content: none; }']], ['state / cells-to-edit / rest']],
+  ['the words show through the field', ['cells-to-edit'], [['theme.css', null, '[data-part="cells-to-edit"] tbody [data-field], [data-part="cells-to-edit"] tbody [data-field] > * { background: none; }']], ['state / cells-to-edit / editing']],
+  ['nobody sees what is wrong in a cell', ['cells-to-edit'], [['theme.css', null, '[data-part="cells-to-edit"] > [data-el="error"] { display: none; }']], ['state / cells-to-edit / not valid']],
+  ['a cell that is on its way looks as before', ['cells-to-edit'], [['theme.css', null, '[data-part="cells-to-edit"] tbody [aria-busy="true"] { color: inherit; background-image: none; }']], ['state / cells-to-edit / saving']],
+  ['nobody sees that a cell was not saved', ['cells-to-edit'], [['theme.css', null, '[data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"] { display: none; }']], ['state / cells-to-edit / failed']],
   ['a tree, and two panes', ['tree', 'two-panes'], [], []],
   ['a line of a tree that shows no focus', ['tree'], [['theme.css', null, '[data-part="tree"] [data-el="line"]:focus-visible { outline: none; }']], ['focus / tree / chosen, focus', 'focus / tree / dense, focus', 'focus / tree / focus']],
   ['the chosen one looks as all others', ['tree'], [['theme.css', null, '[data-part="tree"] [data-el="line"][aria-selected="true"] { background: none; } [data-part="tree"] [data-el="line"]::after { content: none; }']], ['state / tree / chosen', 'state / tree / holds the chosen']],
@@ -376,9 +378,9 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a bar that shows no focus', ['two-panes'], [['theme.css', null, '[data-part="two-panes"] > [data-el="bar"]:focus-visible { outline: none; }']], ['focus / two-panes / dense, focus', 'focus / two-panes / focus']],
   ['a bar that does not move and looks as one that does', ['two-panes'], [['theme.css', null, '[data-part="two-panes"] > [data-el="bar"][aria-disabled="true"]::after { content: ""; }']], ['state / two-panes / off']],
   ['a huge table, and a list to select', ['huge-table', 'list-to-select'], [], []],
-  ['a row that is on its way looks empty', ['huge-table'], [['desk.css', null, '.d-cells.d-cells.d-cells tbody [aria-busy="true"] > * { background-image: none !important; }']], ['state / huge-table / on its way']],
-  ['a row that is on its way is higher than the others', ['huge-table'], [['desk.css', null, '.d-cells.d-cells.d-cells tbody [aria-busy="true"] > * { height: 60px !important; }']], ['fit / huge-table / on its way']],
-  ['weak words for which rows one sees', ['huge-table'], [['desk.css', null, '.d-spot.d-spot { color: #999; }']], ['contrast / huge-table / as it opens']],
+  ['a row that is on its way looks empty', ['huge-table'], [['theme.css', null, '[data-el="grid"] tbody [aria-busy="true"] > * { background-image: none !important; }']], ['state / huge-table / on its way']],
+  ['a row that is on its way is higher than the others', ['huge-table'], [['theme.css', null, '[data-el="grid"] tbody [aria-busy="true"] > * { height: 60px !important; }']], ['fit / huge-table / on its way']],
+  ['weak words for which rows one sees', ['huge-table'], [['theme.css', null, '[data-part="huge-table"] [data-el="place"] { color: #999; }']], ['contrast / huge-table / as it opens']],
   ['the chosen row looks as all others', ['list-to-select'], [['theme.css', null, '[data-part="list-to-select"] > [data-el="item"][aria-selected="true"] { background: none; } [data-part="list-to-select"] > [data-el="item"]::before { content: none; } [data-part="list-to-select"] > [data-el="item"] > [data-el="name"] { font-weight: 400; } [data-part="list-to-select"] > [data-el="item"][aria-selected="true"]:not(:hover, :active) > :is([data-el="end"], [data-el="about"]) { color: var(--mut); }']], ['state / list-to-select / chosen']],
   ['a row to select that shows no focus', ['list-to-select'], [['theme.css', null, '[data-part="list-to-select"] > [data-el="item"]:focus-visible { outline: none; }']], ['focus / list-to-select / chosen, focus', 'focus / list-to-select / dense, focus', 'focus / list-to-select / focus']],
   ['a row to select that is off and looks as the others', ['list-to-select'], [['theme.css', null, '[data-part="list-to-select"] > [data-el="item"][aria-disabled="true"] > [data-el="name"] { color: inherit; }']], ['state / list-to-select / off']],
@@ -512,11 +514,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a sign of a trend that is too weak', ['large-number'], [['theme.css', null, '[data-part="large-number"] [data-el="trend"][data-way="down"]:not([data-bad])::before { background: var(--line); }']], ['contrast / large-number / down']],
   ['a number that is a link and shows no focus', ['large-number'], [['theme.css', null, 'a[data-part="large-number"]:focus-visible { outline: none; }']], ['focus / large-number / dense, focus', 'focus / large-number / focus']],
   ['weak words where there is no number', ['large-number'], [['theme.css', null, '[data-part="large-number"] [data-el="value"][data-none] { opacity: .4; }']], ['contrast / large-number / as it opens']],
-  ['what went wrong has the mark of all others, in red', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="fault"] > [data-el="what"]::before { clip-path: circle(4px); }']], ['state / history / went wrong']],
-  ['an event with no mark', ['history'], [['desk.css', null, '.d-event.d-event[data-kind="work"] > [data-el="what"]::before { display: none; }']], ['missing / history / still going on']],
-  ['an event that came and shows no focus', ['history'], [['desk.css', null, '.d-event.d-event:focus-visible::before { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
-  ['nobody sees that the earlier ones did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { display: none; }']], ['state / history / failed']],
-  ['weak words for the ones that did not come', ['history'], [['desk.css', null, '.d-lost.d-lost { color: #999; }']], ['contrast / history / failed']],
+  ['what went wrong has the mark of all others, in red', ['history'], [['theme.css', null, '[data-part="history"] [data-el="event"][data-kind="fault"] > [data-el="what"]::before { clip-path: circle(4px); }']], ['state / history / went wrong']],
+  ['an event with no mark', ['history'], [['theme.css', null, '[data-part="history"] [data-el="event"][data-kind="work"] > [data-el="what"]::before { display: none; }']], ['missing / history / still going on']],
+  ['an event that came and shows no focus', ['history'], [['theme.css', null, '[data-part="history"] [data-el="event"]:focus-visible::before { outline: none; }']], ['focus / history / dense, focus', 'focus / history / focus']],
+  ['nobody sees that the earlier ones did not come', ['history'], [['theme.css', null, '[data-part="history"] > [data-el="said"] > [data-el="failed"] { display: none; }']], ['state / history / failed']],
+  ['weak words for the ones that did not come', ['history'], [['theme.css', null, '[data-part="history"] > [data-el="said"] > [data-el="failed"] { color: #999; }']], ['contrast / history / failed']],
   ['tags in a field, for a finger and dense', ['tag-field'], [], []],
   ['a cross in the field that is too small', ['tag-field'], [['theme.css', null, '[data-part="tag-field"] [data-el="remove"] { width: 36px; }']], ['hit size / tag-field']],
   ['a field with tags whose wrong state is not seen', ['tag-field'], [['theme.css', null, '[data-part="tag-field"]:has(> [aria-invalid="true"]) { border-color: var(--fg); box-shadow: none; } [data-part="multiselect"] > [data-el="error"] { display: none; } [data-part="multiselect"] > [data-el="hint"] { display: block; }']], ['state / tag-field / not valid']],
@@ -633,6 +635,21 @@ test('the library: a state that the check does not know, and a look in lib.css',
 test('parts that stand together in an app have one sheet in a look: none of them is missing, and a style of the markup is no word', async ({ browser }) => {
   const { faults } = await check([fileURLToPath(new URL('../fronts/rstr', import.meta.url))], { parts: ['ladder', 'language', 'work-steps', 'picked-card'], all: true, jobs: 2, browser, webkit: false, siblings: false, modes: ['light'] });
   expect(faults.map(short)).toEqual([]);
+});
+
+test('a piece of a picture is the picture that the browser takes of that place alone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.setContent('<style>body { margin: 0; background: linear-gradient(150deg, #123, #fda); font: 15px serif } p { margin: 13px; padding: 9px; border-radius: 11px; background: #fff9; box-shadow: 0 3px 9px #0007 }</style>' + '<p>Slow water, and a <b>handpan</b> in the rain</p>'.repeat(9));
+  const take = async (clip: any) => decode(await page.screenshot({ clip })), all = await take({ x: 0, y: 0, width: 390, height: 600 });
+  for (const [x, y, w, h] of [[0, 0, 390, 60], [21, 37, 140, 90], [203, 311, 187, 289], [7, 599, 9, 1]]) {
+    const alone = await take({ x, y, width: w, height: h }), piece = cut(all, x, y, w, h);
+    expect([piece.w, piece.h, piece.n]).toEqual([alone.w, alone.h, alone.n]);
+    expect(Buffer.compare(piece.px, alone.px), `${x}, ${y}, ${w} by ${h}`).toBe(0);
+  }
+  // as the check takes them: the whole window with no clip, and with a clip of its size
+  const cdp = await page.context().newCDPSession(page), shoot = async (more: any) => decode(Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, ...more })).data, 'base64'));
+  const [none, clip] = [await shoot({}), await shoot({ clip: { x: 0, y: 0, width: 390, height: 600, scale: 1 } })];
+  expect([none.w, none.h, none.n, Buffer.compare(none.px, clip.px)]).toEqual([390, 600, clip.n, 0]);
 });
 
 test('the list of known faults: a new fault fails, a repaired one must leave the list', () => {

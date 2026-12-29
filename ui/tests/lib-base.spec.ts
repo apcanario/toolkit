@@ -58,9 +58,9 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
 });
 
-// data-el="told" is heard and not seen, and an input of type hidden is never painted. The value of a list is hidden, and the input of an upload lies unseen over its place
+// data-el="told" is heard and not seen. The value of a list, and the two of pick-rows, are hidden, an input of type hidden is never painted, an input of type hidden is never painted, and the input of an upload lies unseen over its place
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [type="hidden"], [data-el="value"][hidden], [data-el="area"] > input)')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth, e.matches('[type="range"]') ? s.width : '', `${e.closest('section')!.id} ${(e as HTMLElement).dataset.el ?? (e as HTMLElement).dataset.part}`].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [type="hidden"], [type="hidden"], [data-el="value"][hidden], [data-el="entire"][hidden], [data-el="area"] > input)')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth, e.matches('[type="range"]') ? s.width : '', `${e.closest('section')!.id} ${(e as HTMLElement).dataset.el ?? (e as HTMLElement).dataset.part}`].join('|'); }));
   // at rest: in a box that asks for its own width Chromium styles a button a second time as the page loads, and it fades for 140 ms
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
@@ -69,7 +69,13 @@ test('a page with rules of its own for all elements does not take the drawing aw
   // an app has rules for a label, a line of a list and an input too, as what one fills in is made of them
   const form = (all: string[]) => all.filter(s => FORMS.includes(s.split('|').at(-1)!.split(' ')[0]));
   await app(page, 'grv', { css: 'input { width: 50%; margin: 9px } label { display: block; margin: 0 0 8px; letter-spacing: 2px; text-transform: uppercase } li { margin: 0 0 7px; padding: 4px; color: hotpink }' });
-  expect(form(was).length).toBeGreaterThan(100); expect(form(await see())).toEqual(form(was));
+  expect(form(was).length).toBeGreaterThan(100); expect(form(await see())).toEqual(form(was)); await page.unrouteAll();
+  // AR-21.5: and rules for a cell, a heading, a list and a paragraph, as a table and a history are made of them. The li of a tag in table-bar is of `tag`, which stands in the backlog
+  const ten = () => page.evaluate(TEN => [...document.querySelectorAll<HTMLElement>(TEN.map(p => `#${p} :is([data-part], [data-el], th, td, caption, label, ul, li)`).join())].filter(e => e.checkVisibility() && !e.closest('[data-part="tag"]')).map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.font, s.letterSpacing, s.textTransform, s.textAlign, s.verticalAlign, s.display, `${e.closest('section')!.id} ${e.dataset.el ?? e.localName} ${e.textContent!.trim().slice(0, 12)}`].join('|'); }), ['work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table', 'pagination', 'history']);
+  const open = () => page.evaluate(() => document.querySelector<HTMLElement>('#own-columns-box')!.showPopover());
+  await app(page, 'grv'); await open(); const tables = await ten(); expect(tables.length).toBeGreaterThan(200); await page.unrouteAll();
+  await app(page, 'grv', { css: 'p { margin: 0 0 1em } ul, ol { margin: 0 0 1em; padding-left: 2em } li { margin-bottom: 8px } h3, h4 { margin: 1.5em 0 .5em; letter-spacing: 1px } label { display: block; margin-bottom: 6px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase } th { text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 12px } td { vertical-align: top; font-size: 14px }' }); await open();
+  expect(await ten()).toEqual(tables);
 });
 
 test('a theme with a pill for a corner: a box that opens keeps its words', async ({ page }) => {
@@ -104,6 +110,44 @@ test('what stands in a box that opens can be read: each kind of button, a field 
         const s = getComputedStyle(e), [x, y] = [light(lay(under)), light(lay([...under, s.color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); return ratio < 4.5 ? [`${e.textContent || 'the value'}: ${ratio.toFixed(2)}`] : []; });
     });
     expect(weak, `${theme} ${mode}`).toEqual([]); await page.unrouteAll();
+  }
+});
+
+// AR-21.5: one page with the tables, and the same hands on it in each theme
+const TEN = ['pick-rows', 'open-rows', 'own-columns', 'cells-to-edit', 'pagination', 'table-bar'];
+for (const theme of THEMES) test(`${theme}, tables: tick, open, edit, take a column away and turn a page, and the words can be read`, async ({ page }) => {
+  for (const mode of ['light', 'dark']) {
+    await page.setViewportSize({ width: 1024, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+    const at = `${theme} ${mode}`, to = taken(theme); await app(page, theme, { mode, body: TEN.map(p => `<section id="${p}">${markup(to, p)}</section>`).join('') });
+    const look = (sel: string, pseudo?: string) => page.locator(sel).first().evaluate((e, p) => { const s = getComputedStyle(e, p); return [s.backgroundColor, s.backgroundImage, s.color, s.boxShadow, s.clipPath].join('|'); }, pseudo);
+    // a tick is seen at its row, and the line for many says how many
+    const row = '#pick-rows tbody tr:nth-child(2)', rest = await look(`${row} > th`), tick = await look(`${row} input`, '::before'); await page.locator(`${row} input`).check(); await page.mouse.move(0, 0);
+    expect(await look(`${row} > th`), at).not.toBe(rest); expect(await look(`${row} input`, '::before'), at).not.toBe(tick); await expect(page.locator('#pick-rows [data-el="acts"] > [data-el="said"]')).toHaveText('3 ticked');
+    // what is below a row opens, and its arrow turns. The part writes how wide its box is one frame after a change of it, so the test waits for that
+    await page.locator('#open-rows [value="312"]').click(); await expect(page.getByText('The kiosk has no key')).toBeVisible(); await page.setViewportSize({ width: 390, height: 900 });
+    await expect.poll(() => page.locator('#open-rows [data-inner]').first().evaluate(e => { const p = e.querySelector('p')!; return [p.scrollWidth - p.clientWidth, p.getBoundingClientRect().height > 30]; }), `${at}: what is below a row takes a second line on a phone, and nothing of it is cut`).toEqual([0, true]); await page.setViewportSize({ width: 1024, height: 900 });
+    // two cells on, and Enter opens the field, which lies over the words of its cell with a ground of its own
+    await page.locator('#cells-to-edit [data-row="rye"] > th').focus(); for (const key of ['ArrowRight', 'ArrowRight', 'Enter']) await page.keyboard.press(key); const field = page.locator('#cells-to-edit tbody input'); await expect(field).toBeFocused();
+    expect(await field.evaluate(e => getComputedStyle(e).backgroundColor), at).not.toBe('rgba(0, 0, 0, 0)');
+    // the main action of a list is louder than its tools
+    await page.evaluate(() => { document.querySelector('#table-bar [value="export"]')!.setAttribute('data-kind', 'main'); }); expect(await look('#table-bar [value="export"]'), at).not.toBe(await look('#table-bar [value="filter"]'));
+    // what brings its own ground: a button, a field and a switch in a table, and the pages of a list in a box that opens
+    await page.evaluate(parts => { const put = (at: Element, html: string) => at.insertAdjacentHTML('beforeend', html); put(document.querySelector('#open-rows tbody td:not([data-tick])')!, '<button type="button" data-part="button">Pay</button>'); put(document.querySelector('#open-rows [data-body]')!, parts[0] + parts[1]); put(document.body, `<section id="in-a-box"><div data-part="popover" popover="manual">${parts[2]}</div></section>`); document.querySelector<HTMLElement>('#in-a-box > *')!.showPopover(); }, ['field', 'switch-field', 'pagination'].map(p => readFileSync(join(UI, 'lib/parts', `${p}.html`), 'utf8')));
+    expect(await page.locator('#in-a-box').evaluate(e => { const box = e.firstElementChild!; box.insertAdjacentHTML('beforeend', '<div data-part="work-table"><div data-part="table"><table data-el="grid"><tbody><tr><th>Name</th></tr></tbody></table></div></div>'); return box.querySelector('[data-part="work-table"]')!.getBoundingClientRect().width; }), `${at}: a table in a box that opens has its width`).toBeGreaterThan(150);
+    const words = (only = '') => page.evaluate(only => {
+      const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, ground = document.createElement('i'); ground.style.background = 'var(--a-ground)'; document.body.append(ground); const first = getComputedStyle(ground).backgroundColor;
+      const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      return [...document.querySelectorAll<HTMLElement>(only || 'section :is([data-el="words"], th, td, caption, button, p, input:not([type="checkbox"]), select, output, label)')].filter(e => e.checkVisibility() && (e.textContent!.trim() || (e as HTMLInputElement).value) && !e.closest('[aria-disabled="true"], :disabled')).flatMap(e => {
+        const under: string[] = [first]; for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n), g = s.backgroundImage.match(/^linear-gradient\((?:[^,(]*deg, )?((?:rgba?|color|oklch|oklab)\([^)]*\))/); under.splice(1, 0, s.backgroundColor, ...g ? [g[1]] : []); if (n.matches('[popover]')) break; }
+        const s = getComputedStyle(e), [x, y] = [light(lay(under)), light(lay([...under, s.color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); return ratio < 4.5 ? [`${e.closest('section')!.id}, ${e.textContent!.trim().slice(0, 20) || 'the value'}: ${ratio.toFixed(2)}`] : []; });
+    }, only);
+    expect(await words(), at).toEqual([]); await page.evaluate(() => document.querySelector<HTMLElement>('#in-a-box > *')!.hidePopover());
+    for (const sel of ['#pick-rows thead [aria-sort] > button', '#table-bar [value="export"]', '#pagination [aria-label="Page 3"]']) { await page.locator(sel).first().hover(); expect(await words(sel), `${at}, a hand over ${sel}`).toEqual([]); }
+    // a column goes with its cells, and a page turns
+    await page.locator('#own-columns [data-el="open"]').click(); await page.locator('#own-columns [data-line="what"] input').click(); await expect(page.locator('#own-columns td[data-column="what"]').first()).toBeHidden(); await page.keyboard.press('Escape');
+    const now = await look('#pagination [aria-current]'); expect(now, at).not.toBe(await look('#pagination [data-el="page"]:not([aria-current])')); await page.locator('#pagination').getByRole('button', { name: 'Page after' }).click(); await expect(page.locator('#pagination [aria-current]')).toHaveText('3');
+    await page.unrouteAll();
   }
 });
 
@@ -172,7 +216,8 @@ test('with forced colours each sign is seen', async ({ page }) => {
   for (const theme of THEMES) {
     await app(page, theme);
     const [ground, ...signs] = await page.evaluate(() => { const of = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor; document.querySelector('#record-facts button')!.setAttribute('data-sign', 'play');
-      const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))'), of('#select [data-part]', '::after'), of('#search [data-part]', '::before'), of('#combobox [data-el="open"]', '::before'), of('#time-field [data-el="opener"]', '::before'), of('#date-range [data-el="opener"]', '::before'), of('#number-field [data-el="less"]', '::before'), of('#number-field [data-el="more"]', '::before'), of('#number-field [data-el="more"]', '::after'), of('#field-extras [data-el="show"]', '::before'), of('#field-extras [data-el="show"]', '::after'), of('#edit-in-place [data-el="sign"]', '::before'), of('#upload [data-el="call"]', '::before'), of('#form-steps [data-el="go"]', '::before'), of('#checkbox :checked'), of('#radio :checked', '::before'), of('#range-slider [data-el="track"]', '::before')]; });
+      const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); document.querySelector('#open-rows [data-body]')!.append(...['select', 'search'].map(p => document.querySelector(`#${p} [data-part]`)!.cloneNode(true))); return [getComputedStyle(ask).backgroundColor, of('#open-rows [data-part="select"]', '::after'), of('#open-rows [data-part="search"]', '::before'), of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))'), of('#select [data-part]', '::after'), of('#search [data-part]', '::before'), of('#combobox [data-el="open"]', '::before'), of('#time-field [data-el="opener"]', '::before'), of('#date-range [data-el="opener"]', '::before'), of('#number-field [data-el="less"]', '::before'), of('#number-field [data-el="more"]', '::before'), of('#number-field [data-el="more"]', '::after'), of('#field-extras [data-el="show"]', '::before'), of('#field-extras [data-el="show"]', '::after'), of('#edit-in-place [data-el="sign"]', '::before'), of('#upload [data-el="call"]', '::before'), of('#form-steps [data-el="go"]', '::before'), of('#checkbox :checked'), of('#radio :checked', '::before'), of('#range-slider [data-el="track"]', '::before'),
+        ...[['#work-table thead button', '::after'], ['#work-table [data-el="failed"]', '::before'], ['#pick-rows [data-tick] :checked', '::before'], ['#act-on-many [data-el="clear"]', '::before'], ['#act-on-many > * > [data-el="said"]', '::before'], ['#open-rows [aria-expanded]', '::before'], ['#own-columns [data-el="open"]', '::after'], ['#own-columns [value="wider"]', '::before'], ['#own-columns [data-bar]', '::after'], ['#cells-to-edit [data-edits]', '::after'], ['#cells-to-edit [data-el="error"]', '::before'], ['#pagination [data-el="step"]', '::before'], ['#pagination [data-el="rows"]', '::after'], ['#history [data-el="what"]', '::before'], ['#table-bar [data-part="search"]', '::before']].map(([sel, pseudo]) => of(sel, pseudo))]; });
     for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, sign ${i}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
     const knob = await page.evaluate(() => getComputedStyle(document.querySelector('#switch-field :checked')!, '::before').borderTopColor); expect(far(knob, ground), `${theme}, the knob of a switch: ${knob}`).toBeGreaterThanOrEqual(3);
     const tick = await page.evaluate(() => { const e = document.querySelector('#checkbox :checked')!; return [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]; }); expect(far(tick[0], tick[1]), `${theme}, the tick in its box: ${tick}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
