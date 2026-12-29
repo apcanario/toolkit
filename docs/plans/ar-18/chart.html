@@ -35,7 +35,6 @@
 :where([data-part="chart"] [data-el="hand"]) { position: absolute; box-sizing: border-box; appearance: none; -webkit-appearance: none; margin: 0; padding: 0; min-width: 0; pointer-events: none; }
 :where([data-part="chart"] [data-el="hand"])::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; opacity: 0; }
 :where([data-part="chart"] [data-el="hand"])::-moz-range-thumb { width: 1px; height: 1px; opacity: 0; }
-:where([data-part="chart"] [data-el="hand"])::-moz-range-track { background: none; }
 :where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
 :where([data-part="chart"] [data-el="table"]) { width: 100%; border-collapse: collapse; }
 @media print { :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }</style>
@@ -182,6 +181,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"])::-moz-range-track { background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > :is([data-el="none"], [data-el="said"])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > [data-el="none"]) { color: var(--a-quiet); }
@@ -492,6 +492,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"])::-moz-range-track { background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > :is([data-el="none"], [data-el="said"])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > [data-el="none"]) { color: var(--a-quiet); }
@@ -687,6 +688,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"])::-moz-range-track { background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > :is([data-el="none"], [data-el="said"])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > [data-el="none"]) { color: var(--a-quiet); }
@@ -906,6 +908,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"])::-moz-range-track { background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="hand"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > :is([data-el="none"], [data-el="said"])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] > [data-el="none"]) { color: var(--a-quiet); }
@@ -1437,7 +1440,8 @@ function draw(el) {
   reach(el);
   if (empty) { v.was = ''; return; }
   const wide = plot.clientWidth, high = plot.clientHeight, s = getComputedStyle(plot), was = JSON.stringify([data.lines, data.rows.map(r => [r.name, r.short, r.at, r.cells]), wide, high, s.font, s.letterSpacing, s.direction, langOf(el), el.dataset.from, el.dataset.kind, key.dataset.none]);
-  if (!wide || was === v.was && named(el, 'frame') && letterOf(el) === v.letter) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); return; } // the same table, and its tr can be new ones
+  if (!wide) return;
+  if (was === v.was && named(el, 'frame') && letterOf(el) === v.letter) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); return; } // the same table, and its tr can be new ones
   // a person stays at the row that they read, also when others came before it; at the end they stay at the end
   const last = data.rows.length - 1, same = v.rest ? -1 : rowOf(v, data.rows);
   Object.assign(v, { was, data, hover: null });

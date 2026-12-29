@@ -1210,6 +1210,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])):where(:not([class])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
 :root:root :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]):where(:not([class])) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
 :root:root :where([data-part="chart"] [data-el="hand"]):where(:not([class])) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
+:root:root :where([data-part="chart"] [data-el="hand"]):where(:not([class]))::-moz-range-track { background: none; }
 :root:root :where([data-part="chart"] [data-el="hand"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 :root:root :where([data-part="chart"] > :is([data-el="none"], [data-el="said"])):where(:not([class])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="chart"] > [data-el="none"]):where(:not([class])) { color: var(--a-quiet); }

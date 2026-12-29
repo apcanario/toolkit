@@ -19,7 +19,6 @@
 :where([data-part="chart"] [data-el="hand"]) { position: absolute; box-sizing: border-box; appearance: none; -webkit-appearance: none; margin: 0; padding: 0; min-width: 0; pointer-events: none; }
 :where([data-part="chart"] [data-el="hand"])::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; opacity: 0; }
 :where([data-part="chart"] [data-el="hand"])::-moz-range-thumb { width: 1px; height: 1px; opacity: 0; }
-:where([data-part="chart"] [data-el="hand"])::-moz-range-track { background: none; }
 /* 24 rows or so, and then it scrolls */
 :where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
 :where([data-part="chart"] [data-el="table"]) { width: 100%; border-collapse: collapse; }

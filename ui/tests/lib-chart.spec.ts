@@ -126,14 +126,17 @@ test('numbers that cannot be read are not "no numbers": the table stays there, o
 });
 test('two rows with one name are two rows', async ({ page }) => {
   await open(page, table(['N'], [['Mon', 1], ['Tue', 2], ['Mon', 3], ['Mon', 4], ['Wed', 5]]), { css: CSS, app: 'window.no = d => d.at === 2;' }); await hand(page).focus(); await page.keyboard.press('ArrowLeft'); await reads(page, 'Mon', ['4']); await page.keyboard.press('ArrowLeft'); await reads(page, 'Mon', ['3']); expect((await told(page)).map(t => t.at)).toEqual([4, 3]);
-  await page.evaluate(() => { (window as any).root.querySelectorAll('td')[4].textContent = '6'; }); await page.waitForTimeout(80); await reads(page, 'Mon', ['3']); await page.keyboard.press('ArrowLeft'); await reads(page, 'Mon', ['3']); await expect(hand(page), 'refused').toHaveValue('2');
+  await page.evaluate(() => { (window as any).root.querySelectorAll('td')[4].textContent = '6'; }); await page.waitForTimeout(80); await reads(page, 'Mon', ['3']); await page.keyboard.press('ArrowLeft'); await reads(page, 'Mon', ['3']); await expect(hand(page), 'refused').toHaveValue('2'); await told(page); await page.keyboard.press('Home'); await reads(page, 'Mon', ['1']); expect((await told(page)).map(t => t.at), 'the first of the same name').toEqual([1]);
 });
 test('a long name of a row is cut under the plot and whole over it; a reset of the form keeps the row; a press gives the keys the plot', async ({ page }) => {
   const long = 'The first week of the month of January in the year 2026, counted by hand'; await open(page, `<form>${table(['N'], [[long, 1], ['B', 2], ['C', 3]])}</form>`, { css: CSS }); const [day, part] = [(await page.locator('[data-el="day"]').first().boundingBox())!, (await page.locator('[data-part]').boundingBox())!]; expect(day.x + day.width).toBeLessThanOrEqual(part.x + part.width + .5); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.mouse.click(...await over(page, 0)); await reads(page, long, ['1']); await expect(hand(page)).toBeFocused(); await page.evaluate(() => { (window as any).one('form').reset(); }); await page.waitForTimeout(50); await expect(hand(page)).toHaveValue('0'); await reads(page, long, ['1']); await page.keyboard.press('ArrowRight'); await reads(page, 'B', ['2']);
 });
 test('the style sheet comes late or not: nothing stops, and the chart after it is drawn', async ({ page }) => {
-  await open(page, `${PART}${PART.replaceAll('orders-name', 'other')}`, { css: `${CSS} [data-el="frame"] > span { position: static !important; display: inline !important }` }); await expect(page.locator('[data-el="frame"]')).toHaveCount(2);
+  await open(page, `${PART}${PART.replaceAll('orders-name', 'other')}`, { css: `${CSS} [data-el="frame"] > span { position: static !important; display: inline !important }` }); await expect(page.locator('[data-el="frame"]')).toHaveCount(2); expect(await page.locator('[data-el="frame"] [data-el="line"]').first().getAttribute('d')).not.toContain('NaN');
+});
+test('a chart in a box that is hidden stops nothing, and is drawn when the box is shown', async ({ page }) => {
+  await open(page, `<div id="away" hidden>${PART}</div>${PART.replaceAll('orders-name', 'other')}`, { css: CSS }); await expect(page.locator('[data-el="frame"]')).toHaveCount(1); await page.evaluate(() => { document.getElementById('away')!.hidden = false; }); await expect(page.locator('[data-el="frame"]')).toHaveCount(2);
 });
 test('an app that uses its rows again, or writes the same table anew: a person stays at the row, and the app gets a tr of the page', async ({ page }) => {
   const four = table(['N'], [['Jan', 1], ['Feb', 2], ['Mar', 3], ['Apr', 4]]); await open(page, four, { css: CSS, app: "window.items = []; root.addEventListener('partchange', e => items.push(e.detail.item));" }); await hand(page).focus(); await page.keyboard.press('ArrowLeft'); await reads(page, 'Mar', ['3']);
