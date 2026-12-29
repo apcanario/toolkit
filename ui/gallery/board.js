@@ -61,6 +61,7 @@ import './at-name.js';
 import './text-editor.js';
 import './foot-bar.js';
 import './picture-row.js';
+import './chart.js';
 import './qr-code.js';
 import './any-colour.js';
 import './month.js';

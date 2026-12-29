@@ -1,0 +1,97 @@
+{
+  "part": "chart",
+  "is": "Numbers of a table as lines: a person sees how they went, and reads each one.",
+  "use_when": [
+    {
+      "say": "a person asks how some numbers went over a time, and where one passed another",
+      "seen": "docs/plans/ar-17/README.md, the line \"Charts: line, bar, points\": a person sees the shape and the exceptions"
+    },
+    {
+      "say": "the page says something about numbers, and a person wants to see if it is so",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Charts\": lines, bars"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one number says it, and how it stands now is the point",
+      "instead": "large-number",
+      "why": "a number is read faster than an axis"
+    },
+    {
+      "say": "a person looks for one number, or compares two of them exactly",
+      "instead": "table",
+      "why": "on a line one sees about how much, and in a table how much"
+    },
+    {
+      "say": "things with no order are compared, as five shops",
+      "instead": "none",
+      "why": "a line says that there is a way from one to the next. Bars do it, and the library has none yet"
+    },
+    {
+      "say": "the lines follow what happens now, many times a second",
+      "instead": "bloom",
+      "why": "a chart reads its table again each time"
+    },
+    {
+      "say": "two things have different units, as orders and degrees",
+      "instead": "none",
+      "why": "two scales in one chart can be made to say anything: take two charts, one under the other"
+    }
+  ],
+  "app_gives": [
+    "the numbers in a native table, as plain numbers or with their value beside the words",
+    "an empty cell where there is no number, or a word that says why, and never a 0",
+    "the unit, in words",
+    "one or two sentences that say what one sees",
+    "the time of each row, when the rows are not equally far apart",
+    "the words of the scale, of a gap, of no numbers, and of a try that failed"
+  ],
+  "words": [
+    "the name says what is counted and when: \"Orders each month, 2026\"",
+    "the sentence says what one sees: \"From May on the shop has more orders than the market\", and not \"The chart shows orders\"",
+    "the unit is written out: \"Euros for a kilogram\", and not \"Price\"",
+    "the name of a line is short, one or two words"
+  ],
+  "examples": [
+    {
+      "name": "orders of a bakery",
+      "good": true,
+      "markup": "chart.orders.html",
+      "why": "two lines that one tells apart with no colour, a gap in the month when the market was closed, a sentence that says what one sees, and the numbers below"
+    },
+    {
+      "name": "a gap that is a zero",
+      "good": false,
+      "markup": "chart.bad-zero.html",
+      "why": "nobody counted in March, and the table says 0: the line falls to the ground and comes back, and a person sees a bad month that never was. Leave the cell empty"
+    }
+  ],
+  "access": [
+    "the sentence and the table say all of it with no picture",
+    "the plot is one stop of the keyboard, a slider with the name of what a row is: with each step a screen reader hears the row and the number of each line",
+    "a line has a stroke, a point and a name of its own, so nobody needs the colours",
+    "what a mouse finds, the keyboard and a finger find too, and it stands over the plot, so it covers nothing",
+    "with forced colours the lines have the colours of the system"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "it draws lines alone: bars and points come later",
+    "four lines at most. A fifth column stands in the table and is not drawn; the main one always is",
+    "it was made for up to some hundred rows, for it reads the whole table each time",
+    "numbers that differ only after the twelfth digit stand on one line",
+    "a line cannot be hidden by a press: with four at most each can be seen",
+    "there is no line for a goal and no good or bad range",
+    "a name that is long on a phone stands over the plot alone, and not at the end of its line",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "large-number",
+    "table",
+    "bloom"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "1ba7adeb",
+    "reviewed": null
+  }
+}

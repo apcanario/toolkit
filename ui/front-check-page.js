@@ -173,7 +173,7 @@ const TAKES = {
   month: { before: [...PRESS, 'off'], after: [...PRESS, 'off'], day: [...PRESS, 'picked', 'today', 'not free', 'off'] }, date: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], opener: [...PRESS, 'open', 'disabled'], before: [...PRESS, 'off'], after: [...PRESS, 'off'], day: [...PRESS, 'picked', 'today', 'not free', 'off'] },
   'any-colour': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], opener: [...PRESS, 'open', 'disabled'], area: PRESS, hue: PRESS, option: [...PRESS, 'chosen'] }, stars: { box: [...PRESS, 'chosen', 'disabled'], clear: PRESS, votes: PRESS },
   'text-editor': { tool: [...PRESS, 'on', 'off'], more: [...PRESS, 'menu open'], area: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], address: ['hover', 'focus'] },
-  'at-name': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], option: ['hover', 'pressed', 'marked', 'off'] }, 'qr-code': { link: PRESS, again: PRESS }, 'picture-row': { all: PRESS, link: PRESS, before: [...PRESS, 'at an end'], after: [...PRESS, 'at an end'] }, 'foot-bar': { link: [...PRESS, 'current'] },
+  'at-name': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'], option: ['hover', 'pressed', 'marked', 'off'] }, 'qr-code': { link: PRESS, again: PRESS }, 'picture-row': { all: PRESS, link: PRESS, before: [...PRESS, 'at an end'], after: [...PRESS, 'at an end'] }, chart: { hand: ['focus'], summary: [...PRESS, 'open'] }, 'foot-bar': { link: [...PRESS, 'current'] },
   comments: { answer: PRESS, change: PRESS, remove: PRESS, field: ['hover', 'focus'], send: PRESS, cancel: PRESS }, 'large-picture': { enlarge: PRESS, close: PRESS, before: [...PRESS, 'at an end'], after: [...PRESS, 'at an end'], less: [...PRESS, 'at an end'], more: [...PRESS, 'at an end'], turn: PRESS },
   'floating-button': { button: [...PRESS, 'open'], item: PRESS }, 'two-lists': { search: ['hover', 'focus'], item: [...PRESS, 'ticked', 'off'], add: [...PRESS, 'off'], take: [...PRESS, 'off'], up: [...PRESS, 'off'], down: [...PRESS, 'off'] },
   'machine-mark': { opener: [...PRESS, 'open'], link: PRESS }, 'old-notes': { opener: [...PRESS, 'open'], list: ['focus'], go: PRESS, settings: PRESS },
@@ -533,7 +533,7 @@ function order(names, way, flat) {
 }
 
 // ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
-const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'date', 'small-question', 'own-columns', 'time-field', 'tour', 'pick-in-levels', 'product-menu', 'machine-mark', 'old-notes', 'any-colour', 'at-name', 'text-editor', 'floating-button'], FITS = ['toolbar', 'text-editor', 'button-group', 'tour', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table'].includes(part) || FOLDS, openerOf = top => part === 'tour' ? root.getElementById(top.querySelector('[data-el="step"]:not([hidden])').dataset.about) : part === 'text-editor' ? top /* it is as wide as a phone, and hangs on words: it has no side */ : PICKS || part === 'at-name' ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="floating-button"] > [data-el="button"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
+const HANGS = ['menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'date', 'small-question', 'own-columns', 'time-field', 'tour', 'pick-in-levels', 'product-menu', 'machine-mark', 'old-notes', 'any-colour', 'at-name', 'text-editor', 'floating-button'], FITS = ['toolbar', 'chart', 'text-editor', 'button-group', 'tour', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table'].includes(part) || FOLDS, openerOf = top => part === 'tour' ? root.getElementById(top.querySelector('[data-el="step"]:not([hidden])').dataset.about) : part === 'text-editor' ? top /* it is as wide as a phone, and hangs on words: it has no side */ : PICKS || part === 'at-name' ? cell.querySelector('[data-el="input"]') : all('[data-el="opener"], [data-el="open"], [data-el="more"], [data-part="floating-button"] > [data-el="button"], [data-part="side-nav"] [data-el="head"]').find(el => [el.getAttribute('popovertarget'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby')].includes(top.id));
 const BORN = 120, born = performance.now(); // ms: a region that came just now gets its first line after 100 (said.js), and the check can be here before that
 /** Two frames: a box that hangs has its place again, and a row has put away what does not fit. On a page that is new it waits for the first line of a region too. */
 const settled = async () => { await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done)))); const early = born + BORN - performance.now(); if (early > 0) await new Promise(done => setTimeout(done, early)); };
@@ -558,9 +558,9 @@ let before = null;
 /** The part from right to left, and back. What stays at its side does not turn; what is cut now and was not before does not fit. */
 async function around(on) {
   const fit = () => over() === cell ? fits(cell, cell) : fits(over(), over());
-  if (!on) { host.removeAttribute('dir'); await new Promise(done => setTimeout(done)); return null; }
+  if (!on) { host.removeAttribute('dir'); if (part === 'chart') sync(cell); await new Promise(done => setTimeout(done)); return null; }
   before = { sides: sides(), fits: new Set(fit().map(f => f.reason.replace(/\d+/g, '#'))) };
-  host.dir = 'rtl';
+  host.dir = 'rtl'; if (part === 'chart') sync(cell); // no script hears of `dir`, and its contract says so
   dispatchEvent(new Event('resize')); // a box that hangs on a button looks where that is now
   await (FITS ? settled() : new Promise(done => setTimeout(done)));
   // each word with itself: a table that scrolls can have other words in view now, and then the same place in the two lists is another word
@@ -696,6 +696,21 @@ const check = window.check = {
     const line = lines[state](); sync(el); root.activeElement?.blur(); await new Promise(done => setTimeout(done, 450)); await settled(); return line.textContent.trim();
   },
   /** Where the map of the large picture is; false: the piece in it goes. */
+  /** The chart with four lines: the places of their signs over the plot. Or in one state: the words that must say it. */
+  chartIs: async state => {
+    const el = cell.querySelector('[data-part="chart"]'), one = name => el.querySelector(`[data-el="${name}"]`), rows = [...one('table').rows];
+    if (state === 'four lines') for (const n of [3, 4]) for (const row of rows) { const last = row.cells[2].cloneNode(true); last.textContent = row.parentElement.localName === 'thead' ? `Line ${n}` : 100 * n; row.append(last); }
+    if (state === 'scale not from 0') for (const row of rows) for (const td of row.querySelectorAll('td')) td.textContent = 1000 + (Number(td.textContent) || 0) / 10;
+    if (state === 'open') { rows.slice(4).forEach(row => row.remove()); one('numbers').open = true; }
+    if (state === 'no numbers') rows.slice(1).forEach(row => row.remove());
+    if (state === 'on its way' || state === 'failed') { el.dataset.is = state === 'failed' ? 'failed' : 'work'; await new Promise(done => setTimeout(done, 600)); }
+    await settled(); if (state === 'four lines') return [...one('key').querySelectorAll('svg')].map(box);
+    return { 'scale not from 0': one('from').textContent, 'on its way': one('start').textContent, failed: one('failed').textContent, 'no numbers': one('none').textContent, open: 'The numbers as a table' }[state];
+  },
+  chartPlot: async () => { await settled(); return box(cell.querySelector('[data-part="chart"] [data-el="plot"]')); },
+  chartLine: async (i, on) => { cell.querySelectorAll('[data-part="chart"] [data-el="key"] svg')[i].style.visibility = on ? '' : 'hidden'; await settled(); return true; },
+  /** The foot of the plot, without its words; `broken`: as one that is not 0. */
+  chartFoot: async broken => { await settled(); const foot = [...cell.querySelectorAll('[data-part="chart"] [data-el="base"]')].at(0), r = foot.getBoundingClientRect(); if (broken) foot.setAttribute('data-broken', ''); await settled(); return { x: Math.round(r.x), y: Math.round(r.y) - 3, w: Math.round(r.width), h: 6 }; },
   rowLine: (on = true) => { const line = cell.querySelector('[data-part="picture-row"] [data-el="line"]'); if (!on) line.parentElement.parentElement.style.setProperty('--row-part', 0); return box(line); },
   mapIs: (on = true) => { const map = cell.querySelector('[data-el="map"]'); if (!on) map.firstElementChild.remove(); return box(map); },
   /** The large picture in a state. Gives back the words that must say it. */

@@ -11,7 +11,7 @@
     { "say": "a person looks for one thing by its name", "instead": "field", "why": "a search is faster; the ball shows ten names at a time" },
     { "say": "dates are the point", "instead": "thread", "why": "a place on the ball says a group, and never a time" },
     { "say": "there are less than 30 things", "instead": "row", "why": "all of them can be read in a list" },
-    { "say": "amounts must be compared", "instead": "none", "why": "what is far is drawn small: a size on a ball is no measure. A chart does it, and the library has none yet" }
+    { "say": "amounts must be compared", "instead": "none", "why": "what is far is drawn small: a size on a ball is no measure. A chart with bars does it, and the library has none yet" }
   ],
   "app_gives": ["the points, links and groups as plain data", "which points are the important ones (named)", "a name for the whole, and a line that says what one can do", "the words, when they are not English", "a place with a height", "another way to the same things: a list or a search", "with arcs: a word for each link, and at the most two or three links for a point"],
   "words": ["the title has up to 20 letters, the line under it up to 36", "the name of a point has up to 18 letters; a longer one is cut at its end", "with five groups on a phone the name of a group has up to 8 letters", "the word of a link says what it is from the chosen point: grows well beside", "the word on an arc has up to 12 letters: a longer one finds no free place on a phone"],
