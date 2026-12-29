@@ -1,5 +1,14 @@
 # Next
 
+**armory as plug and play as possible: measured, and the plan (2026-12-29, step AR-24):** `docs/plans/ar-24/README.md`. Nothing was built. No version.
+- **Waits for Pedro:** the merge; a version from `main` (it gives a stranger `dialog` in 14 themes); and later the name and the account on npm.
+- **Next, in this order:** the version; `button`, `sheet`, `form-buttons` and `danger` of AR-22 part 2; `tabs` of part 4 before the instruments; then AR-24.11 (the page takes the theme), .12 (the CSS of an app) and .13 (the short way in the documentation). Then AR-24.14 tries again.
+- **No components for Vue and Svelte:** plain markup worked there at once. A page of the documentation is enough.
+- **For who measures again:** the same `brief.md` and `accept.mjs`, fresh agents, each in a folder outside the repo. A kit that wants a clone beside the app needs a folder of its own for each try.
+- Backlog, a find: the rule "no-zoom" in `ui/lib/lib.css` changes the letters of every input of an app, not only those of a component. AR-24.12 has it.
+- Backlog, a find: `README.md` of the library says that the head of the page stays as it is when the theme changes. The colours and the typeface there are of the old theme. AR-24.13 has it.
+- Not measured: hikite, the public address on GitHub itself (a copy built from the same commit stood in its place), a person.
+
 **How doors, compare and file preview move (2026-12-29, step AR-23.9):** a theme sets it by one name for each: `--doors-slide`, `--compare-glide`, `--preview-come`. What was decided: the end of `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the merge. No picture is new, for no pixel changed.
 - **For a new part that moves:** one name for kind, time and curve, and what the base does as its second value: `transition: var(--doors-slide, ...)`. Add the part to `CASES` and to the last test of `ui/tests/lib-theme-movement.spec.ts`.
