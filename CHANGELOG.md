@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-18.38: any colour, and stars (no version)
+AR-18.38 · 2026-12-29 · 00:00 to TIME
+- **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.
+- **`stars`:** a person gives one to five, as native radios with one stop of the keyboard, reads what was given in words, and can take it back. Or it shows a score: 4.3 fills three tenths of the fifth star, with the number beside it. Small, it is one star and a number.
+- **All of it by key:** the arrows move the point on the area by one percent, with Shift by ten.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. rcl has no line of its own. In portfolio the stars that one gives stand on its orange. The 11 others and the starter say "not drawn yet".
+- **New names for a theme:** `--a-sign-star`, `-star-none`, `-stars`, `-stars-none`, and `--a-hues`, which is what is measured and which no theme changes.
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/paint-stars.html`. No version, no tag.
+
 ## 2026-12-28 — AR-18.35: comments, and a large picture (no version)
 AR-18.35 · 2026-12-28 · 22:30 to 23:49 UTC · 1 h 19 min (28 min of it a wait for AR-21.3 and AR-18.36)
 - **`comments`:** what people said about a thing, with the answers under it, and a field. A person can answer, change their own words, or take them away. What was typed stays in the field until the app has it, so a write that fails loses no word. The focus is on what is new, and never lost when one goes.
