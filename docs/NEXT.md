@@ -6,7 +6,7 @@
 - **After a slice with many tests:** `node ui/times.mjs --write`. A time that is wrong makes one part of `board` longer, and leaves out no test.
 - **A new kind of file starts all** until it has a line in `CONCERNS` of `ui/touched.mjs`. Before you write one: who reads this file? A line that is wrong lets a fault into main.
 - Not taken, on purpose: a third worker for `board`. The parts were a sixth shorter, and two tests that measure a time or wait for a scroll were red.
-- Not taken: one load for all widths in `swap-layout.spec.ts`, as `board-text.spec.ts` has it. There the measuring is the work, and not the load.
+- **"run it again" in a job of `board`:** it could not fetch the base of the pull request. Run that job again.
 - Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
 - Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
 

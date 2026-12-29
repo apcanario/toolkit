@@ -12,6 +12,8 @@ if (first) console.log(told());
 // The library and the switchboard run in parts (`--shard 1/4`). Playwright cuts them by the number of tests, and the tests of the board are the long ones: one part took 18 minutes and another 6.
 // So each part gets as many tests as have the same time, by the last times that `node ui/times.mjs --write` wrote. A wrong time makes a part longer, and leaves out no test: the parts are cut from one list.
 const parts = +(process.argv.join(' ').match(/--shard[ =]\d+\/(\d+)/)?.[1] ?? 0);
+// Each part is cut by a job of its own. One that cannot read the base would cut another list than the other three, and some tests would be in no part: then it is red, and is run again
+if (parts > 1 && answer().apart) throw new Error(`${answer().why}. This job is one of ${parts} parts, and the others may have the base: run it again`);
 if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS && !process.env.UI_WEBKIT) {
   const times = JSON.parse(readFileSync(new URL('tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
   process.env.PWTEST_SHARD_WEIGHTS = weights(times, files, parts).join(':');

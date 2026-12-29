@@ -63,13 +63,30 @@ function usersOfPlans(root) {
   return out.join('\n');
 }
 
-/** Does the layout of a component stay in it? The page of another one can have this sheet on it, so each selector must name the component. */
+/** Does the layout of a component stay in it? The page of another one can have this sheet on it, so each rule must be for the component or for what stands inside of it. In doubt: no. */
 export function staysIn(css, name) {
-  const code = css.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/@(?:-webkit-)?keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ' ');
-  for (const [, selector] of code.matchAll(/([^{};]+)\{/g)) {
-    if (/^\s*@/.test(selector)) continue;
-    let depth = 0; const each = ['']; for (const c of selector) { if (c === '(' || c === '[') depth++; if (c === ')' || c === ']') depth--; if (c === ',' && !depth) each.push(''); else each[each.length - 1] += c; }
-    if (each.some(one => !one.trim().startsWith('&') && !new RegExp(`\\[data-part="${name}"\\]`).test(one))) return false;
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, ' '), own = `[data-part="${name}"]`;
+  if (/@(?:property|import|layer|font-face|namespace|page|counter-style)\b/.test(code)) return false;
+  // a list, a selector or a row of compounds, cut where no bracket is open
+  const cut = (text, at) => { const out = ['']; let depth = 0; for (const c of text) { if (c === '(' || c === '[') depth++; if (c === ')' || c === ']') depth--; if (!depth && at.includes(c)) out.push(c, ''); else out[out.length - 1] += c; } return out; };
+  const each = list => cut(list, ',').filter((_, i) => !(i % 2)).map(one => one.trim());
+  // is each element that this compound can be the component? :is() and :where() are, when each of their list is; what stands in :not() and :has() is not
+  const is = compound => { const groups = [...compound.matchAll(/:(?:is|where)\(((?:[^()]|\([^()]*\))*)\)/g)]; return compound.replace(/:[\w-]+\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, '').includes(own) || groups.some(([, list]) => each(list).every(inside)); };
+  const inside = one => {
+    const row = cut(one.replace(/\s*([>~+])\s*/g, '$1').trim().replace(/\s+/g, ' '), ' >~+'), at = row.findIndex((c, i) => !(i % 2) && is(c));
+    return at >= 0 && !['~', '+'].includes(row[at + 1]);
+  };
+  const stack = [];
+  for (const [, head, sign] of code.matchAll(/([^{};]*)([{};])/g)) {
+    if (sign === '}') { stack.pop(); continue; }
+    if (sign === ';') continue;
+    const text = head.trim(), up = stack.at(-1);
+    if (up === 'keys') { stack.push('keys'); continue; }
+    if (/^@(?:-webkit-)?keyframes\b/.test(text)) { if (!new RegExp(`^@\\S+\\s+${name}(?:-|$)`).test(text)) return false; stack.push('keys'); continue; }
+    if (text.startsWith('@')) { if (!/^@(?:media|supports|container|starting-style)\b/.test(text)) return false; stack.push(up); continue; }
+    // inside of a rule for the component: what stands in it, and itself, and not what stands beside it
+    if (up === 'own' ? each(text).some(one => /^&?\s*[~+]/.test(one) || one.includes('&') && !/^&[^&]*$/.test(one)) : !each(text).every(inside)) return false;
+    stack.push('own');
   }
   return true;
 }
@@ -99,13 +116,17 @@ export function choose(changes, root = ROOT) {
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
 const changesOf = (...range) => { const all = git('diff', '--name-status', '--no-renames', '-z', ...range).split('\0'), out = []; for (let i = 0; i + 1 < all.length; i += 2) out.push([all[i], all[i + 1]]); return out; };
 
+/** The job has one commit. A fetch that fails is tried again; one that fails to the end is told apart, for another job of the same run can have the base (`apart`). */
+function fetch(base) {
+  for (let i = 0; ; i++) try { return git('fetch', '-q', '--no-tags', '--depth=1', 'origin', base); } catch (e) { if (i === 3) { e.apart = true; throw e; } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, +(process.env.TOUCHED_WAIT ?? 2000) * 2 ** i); }
+}
 /** The changes of a pull request on GitHub: the commit that is tested is main with the pull request in it, so its first parent is the base. */
 function onGitHub(env) {
   const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')), pull = event.pull_request;
   if (pull?.base?.ref !== 'main') throw new Error('it does not go to main');
   const [, base, head, more] = git('cat-file', '-p', 'HEAD').split('\n\n')[0].match(/^parent \w+$/gm)?.reduce((l, p) => [...l, p.slice(7)], ['']) ?? [];
   if (!base || !head || more || head !== pull.head.sha) throw new Error('the commit is not main with this pull request in it');
-  try { git('cat-file', '-e', `${base}^{tree}`); } catch { git('fetch', '-q', '--no-tags', '--depth=1', 'origin', base); }
+  try { git('cat-file', '-e', `${base}^{tree}`); } catch { fetch(base); }
   return changesOf(base, 'HEAD');
 }
 
@@ -116,7 +137,7 @@ export function answer(env = process.env) {
   try {
     if (env.GITHUB_EVENT_NAME) out = env.GITHUB_EVENT_NAME === 'pull_request' ? choose(onGitHub(env)) : { all: true, why: `this is no pull request (${env.GITHUB_EVENT_NAME})` };
     else out = env.TOUCHED_BASE ? choose([...changesOf(env.TOUCHED_BASE), ...git('ls-files', '-z', '--others', '--exclude-standard').split('\0').filter(Boolean).map(f => ['A', f])]) : { all: true, why: 'this is no pull request' };
-  } catch (e) { out = { all: true, why: `the base cannot be read: ${String(e.stderr || e.message).trim().split('\n')[0]}` }; }
+  } catch (e) { out = { all: true, why: `the base cannot be read: ${String(e.stderr || e.message).trim().split('\n')[0]}`, ...e.apart && { apart: true } }; }
   env[KEEP] = JSON.stringify(out);
   return out;
 }
@@ -131,12 +152,13 @@ let known;
 /** Is the page of this component in the documentation tested in this run? */
 export const pageRuns = (name, now = answer()) => now.site || runs(name, now);
 
-/** The files of tests that this run leaves out. Only a file with the name of a component can be one, and only when neither it nor a helper that it imports has the name of a component that is looked at. */
+/** The files of tests that this run leaves out. Only a file with the name of a component can be one, and only when neither it nor a helper that it imports has the name of a component that is looked at.
+    One that takes something from the changed one counts too: the page of a helper loads right-click.js, and that one loads long-press.js. */
 export function leftOut(now = answer(), root = ROOT) {
   if (now.all) return [];
   const all = new Set(components(root)), dir = join(root, 'ui/tests');
   const textOf = (file, seen = new Set()) => { if (seen.has(file)) return ''; seen.add(file); const text = read(file); return text + [...text.matchAll(/from '(\.[^']+)'/g)].map(([, to]) => { const at = resolve(dirname(file), to); return textOf(existsSync(`${at}.ts`) ? `${at}.ts` : at, seen); }).join('\n'); };
-  return list(dir).map(e => e.name).filter(f => { const name = f.match(/^lib-([\w-]+)\.spec\.ts$/)?.[1]; if (!all.has(name) || now.parts.includes(name) || now.specs.includes(f)) return false; const has = words(textOf(join(dir, f))); return !now.touched.some(p => has.has(p)); }).sort();
+  return list(dir).map(e => e.name).filter(f => { const name = f.match(/^lib-([\w-]+)\.spec\.ts$/)?.[1]; if (!all.has(name) || now.parts.includes(name) || now.specs.includes(f)) return false; const has = words(textOf(join(dir, f))); return !now.parts.some(p => has.has(p)); }).sort();
 }
 
 /** For the log of the job: what is left out, and why. */

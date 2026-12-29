@@ -65,8 +65,10 @@ test('the site, the tests that always run and the pages of a plan', () => {
 });
 
 test('a style sheet that can reach another component starts all', () => {
-  assert.ok(staysIn('[data-part="a"] { b: c } @media (x) { [data-part="a"] [data-el="b"], div:is([data-part="a"], .c) { d: e; &:hover { f: g } } } @keyframes a-in { from { x: y } to { x: z } }', 'a'));
-  for (const css of ['p { a: b }', '[data-part="a"], button { a: b }', '[data-part="ab"] { a: b }', ':host { a: b }', '@media (x) { [data-el="b"] { c: d } }', '@layer x { [data-part="a"] { b: c } } * { d: e }', '@keyframes a { to { x: y } } p { a: b }']) assert.equal(staysIn(css, 'a'), false, css);
+  assert.ok(staysIn('[data-part="a"] { b: c } @media (x) { [data-part="a"] [data-el="b"], :is([data-part="a"] p, [data-part="a"][open]) i { d: e; &:hover { f: g } } } @keyframes a-in { from { x: y } to { x: z } }', 'a'));
+  for (const css of ['p { a: b }', '[data-part="a"], button { a: b }', '[data-part="ab"] { a: b }', ':host { a: b }', '@media (x) { [data-el="b"] { c: d } }', '@layer x { [data-part="a"] { b: c } } * { d: e }', '@keyframes a { to { x: y } } p { a: b }',
+    ':not([data-part="a"]) > button { c: d }', '[data-part="a"] ~ * { c: d }', '[data-part="a"] + [data-part="b"] { c: d }', 'body:has([data-part="a"]) button { c: d }', '[data-part="a"] { & ~ button { c: d } }', '[data-part="a"] { + b { c: d } }', '[data-part="a"] { p & { c: d } }',
+    ':is([data-part="a"], button) { c: d }', '@keyframes spin { to { x: y } }', '@property --gap { syntax: "*" }', '@media (x) { [data-part="a"] { b: c } } p { d: e }']) assert.equal(staysIn(css, 'a'), false, css);
   assert.equal(M('ui/lib/drawer.css').all, true); // it has a rule for what stands beside a drawer
 });
 
@@ -76,11 +78,13 @@ test('only the tests of a component that nothing reaches are left out', () => {
   for (const f of left) assert.ok(all.includes(f.slice(4, -8)), `${f} has the name of a component`);
   assert.ok(!leftOut(M('ui/lib/parts/button.html')).some(f => /desk-page/.test(readFileSync(new URL(`tests/${f}`, import.meta.url), 'utf8'))), 'the page of these tests has the button on it');
   assert.ok(!leftOut(M('ui/tests/lib-stars.spec.ts')).includes('lib-stars.spec.ts'), 'a test that changed runs');
+  // right-click.js stands on the page of the tests of a desktop app, and it loads long-press.js, which that page does not name
+  assert.ok(!leftOut(M('ui/lib/long-press.js')).includes('lib-stars.spec.ts'), 'long-press.js comes onto that page by right-click.js');
   assert.deepEqual(leftOut({ all: true }), []);
 });
 
 /** A repository as GitHub makes it for a pull request: main, a branch, and the two together as the commit that is tested, with no history. */
-function pull(change, { event = {}, on = 'pull_request', shallow = true, alone = false } = {}) {
+function pull(change, { event = {}, on = 'pull_request', shallow = true, alone = false, lost = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'touched-')), far = join(dir, 'far'), here = join(dir, 'here'), git = (cwd, ...a) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   try {
     mkdirSync(join(far, 'ui'), { recursive: true });
@@ -93,9 +97,10 @@ function pull(change, { event = {}, on = 'pull_request', shallow = true, alone =
     if (!alone) git(far, 'merge', '-q', '--no-ff', '-m', 'both', 'work');
     git(far, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
     execFileSync('git', ['clone', '-q', ...shallow ? ['--depth=1'] : [], `file://${far}`, here], { stdio: 'ignore' });
+    if (lost) git(here, 'remote', 'set-url', 'origin', join(dir, 'nowhere'));
     const file = join(dir, 'event.json'); writeFileSync(file, JSON.stringify({ pull_request: { head: { sha: head }, base: { ref: 'main' }, ...event } }));
     const { TOUCHED_ANSWER, TOUCHED_BASE, ...env } = process.env;
-    return JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `import { answer } from ${JSON.stringify(join(here, 'ui/touched.mjs'))}; console.log(JSON.stringify(answer()))`], { encoding: 'utf8', env: { ...env, GITHUB_EVENT_NAME: on, GITHUB_EVENT_PATH: file } }));
+    return JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `import { answer } from ${JSON.stringify(join(here, 'ui/touched.mjs'))}; console.log(JSON.stringify(answer()))`], { encoding: 'utf8', env: { ...env, TOUCHED_WAIT: '1', GITHUB_EVENT_NAME: on, GITHUB_EVENT_PATH: file } }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 const append = (...files) => ui => { for (const f of files) writeFileSync(join(ui, f), `${readFileSync(join(ui, f), 'utf8')}\n/* more */\n`); };
@@ -111,6 +116,14 @@ test('main, the night, another base and a commit that is no merge start all', ()
   assert.match(pull(append('lib/stars.js'), { event: { base: { ref: 'other' } } }).why, /not go to main/);
   assert.match(pull(append('lib/stars.js'), { alone: true }).why, /base cannot be read/);
   assert.match(pull(append('lib/stars.js'), { event: { head: { sha: 'f'.repeat(40) } } }).why, /base cannot be read/);
+});
+
+test('a job that cannot fetch the base says that it stands alone, and a part of the board is red then: the other parts could be cut from another list', () => {
+  const alone = pull(append('lib/stars.js'), { lost: true });
+  assert.deepEqual([alone.all, alone.apart], [true, true]);
+  const list = answer => { try { return execFileSync('npx', ['playwright', 'test', 'lib-stars', '--list', '--shard', '1/4'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', stdio: 'pipe', env: { ...process.env, TOUCHED_ANSWER: JSON.stringify(answer) } }); } catch (e) { return `red: ${e.stdout}${e.stderr}`; } };
+  assert.match(list(alone), /^red: [^]*run it again/);
+  assert.match(list({ all: true, why: 'a test' }), /Total: \d+ test/);
 });
 
 test('the parts of the board are cut by their time, and a file that nobody measured is in one of them', () => {
