@@ -1,4 +1,4 @@
-// What the tests of the check plant, and how: a clean look (tidy/) or a copy of rcl, with one thing broken in it. PLANTED has a fault for each rule; the lists of the parts of a desktop app are in front-check.spec.ts.
+// What the tests of the check plant, and how: a clean look (tidy/) or a copy of rcl, with one thing broken in it. PLANTED has a fault for each rule; the faults in the parts of a desktop app are in desk.ts.
 import { expect } from '@playwright/test';
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

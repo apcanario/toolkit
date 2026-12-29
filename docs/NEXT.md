@@ -1,5 +1,18 @@
 # Next
 
+**The checks hold their times (2026-12-29, step TK-53):** work that was done two times is done one time, and the front check of the looks and the planted faults go to two jobs that had room. No version.
+- **Waits for Pedro:** the merge. Then look at three runs of main in a row: `ui` at most 15 minutes, `front` 12, each part of `board` 15.
+- **When a job is long, look at its machine first:** the machines of GitHub differ by 1.5 times. `ui` says how fast its own is ("1.05x slower" in the lines of the swap). One run says little: `node ui/times.mjs --write` takes three runs or more.
+- **A gain that was measured in a session is not one on GitHub:** four processors there are two cores.
+- **A new fault in a part of a desktop app** goes into `DESK` of `ui/tests/front-check/desk.ts`, and no more into `front-check.spec.ts`. An open branch that has a line in the old place gets a conflict there: the line goes to the new file.
+- **`python3 -m unittest discover -s design`** takes about 7 minutes longer, for the looks are checked there. `ui/tests/lib-looks.spec.ts` and `ui/tests/lib-planted.spec.ts` are gone.
+- **A test that reads the documentation site** takes `docsSite()` of `ui/tests/docs-site.ts`.
+- **For more time in `board`, if it is needed:** six machines, about 9 minutes each in the place of 13. It is a change of `ci.yml` and needs a yes of Pedro.
+- Backlog, a find: `units (ui drift release)` took 11 to 25 minutes on 29 December and is often the longest job of all. It has no budget, and nobody looked for the cause.
+- Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back.
+- Backlog, a find: "reduced motion: no slide" in `ui/tests/swap.spec.ts` opens the one file with 15 looks for each look. The files of one look (`openLook()`) have the same tiles. Left to TK-49, which works on those tests.
+- Backlog, a find: the front check says nothing about a chosen item of `tree`, or a switch of `switch-field`, that slides for a person who asked for less motion. The test above presses them. Not known: if the fault that was planted there is seen by a person at all.
+
 **armory as plug and play as possible: measured, and the plan (2026-12-29, step AR-24):** `docs/plans/ar-24/README.md`. Nothing was built. No version.
 - **Waits for Pedro:** the merge; a version from `main` (it gives a stranger `dialog` in 14 themes); and later the name and the account on npm.
 - **Next, in this order:** the version; `button`, `sheet`, `form-buttons` and `danger` of AR-22 part 2; `tabs` of part 4 before the instruments; then AR-24.11 (the page takes the theme), .12 (the CSS of an app) and .13 (the short way in the documentation). Then AR-24.14 tries again.
@@ -48,7 +61,7 @@
 - **For a test that presses something:** `click()` of Playwright tries again at a button that still moves, or that something covers, and before that it scrolls the page itself, to the foot, the middle and the head in turn. `DEBUG=pw:api` says "element is not stable". Wait for the end of the motion first (`getAnimations()`, `finished`).
 - **For a test under the examples of a page:** `examplesHere()` in `ui/tests/lib-docs.spec.ts`. A frame with `loading="lazy"` that is not loaded says `complete` too, for it holds an empty page.
 - **For a check that waits until something is true:** ask when all stands still (`stands()`), or a moment on the way makes it green.
-- Backlog, a find: each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. It stands in a `beforeAll` with a limit of 30 s, and with 16 workers on four cores one build took 30 s: then any test of this file is red. One build for all would do.
+- (Done by TK-53: one build for all.) Each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. It stands in a `beforeAll` with a limit of 30 s, and with 16 workers on four cores one build took 30 s: then any test of this file is red. One build for all would do.
 
 **Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-5.jpg`, `desktop-5.jpg` and `themes-5.jpg`, and the merge.
@@ -74,7 +87,7 @@
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
 - Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
-- Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2; `lib-planted` is not in it), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
+- Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
 - **For a test that asks if the page stays where it is:** a button that still moves, or has something over it, makes Playwright scroll the page. Wait for the end of the motion before the press (`getAnimations()`).
 - Backlog, a find: the same test in `ui/tests/lib-docs.spec.ts` waits until each example over the tile is `complete`, and a frame that has not begun to load (`about:blank`) says that too. The page gets 90 px lower after it then.
