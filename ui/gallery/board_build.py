@@ -106,6 +106,25 @@ def for_document(css: str) -> tuple[str, str]:
     return "".join(rule.findall(css)), rule.sub("", css)
 
 
+SANS, SERIF = ("Arial", "Liberation Sans", "Roboto"), ("Times New Roman", "Liberation Serif")
+# family -> (weight and style, letters of the reader's machine, width, ascent, descent in % of the size): measured over the words that the look draws on the board
+STAND_INS = {
+    "esc/Inter": [("font-weight: 400", SANS, 106.3, 96.9, 24.1), ("font-weight: 500", SANS, 107.2, 96.9, 24.1)],
+    "esc/Instrument Serif": [("font-weight: 400", SERIF, 80.4, 99, 31), ("font-style: italic; font-weight: 400", tuple(f"{n} Italic" for n in SERIF), 88.1, 99, 31)],
+}
+
+
+def with_stand_ins(css: str, faces: str) -> tuple[str, str]:
+    """The look that is there first is drawn before its letters come, and a part that measures its words (button-group, toolbar) would take another form for the system font and change back.
+    So letters as wide as its own stand behind each family here. A look that comes later waits for its letters (board.js, `faces`). Only for signs that the look's own files have: any other one comes from where it came before."""
+    for family, all_of_it in STAND_INS.items():
+        if f'"{family}"' in faces:
+            css = css.replace(f'"{family}",', f'"{family}", "stand-in {family}",')
+            faces += "".join(f'\n@font-face {{ font-family: "stand-in {family}"; {kind}; src: {", ".join(f"local({chr(34)}{n}{chr(34)})" for n in names)}; size-adjust: {wide}%; ascent-override: {up / wide:.1%}; descent-override: {down / wide:.1%}; line-gap-override: 0%; unicode-range: U+20-7E, U+A0, U+B7, U+C0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }}'
+                             for kind, names, wide, up, down in all_of_it)
+    return css, faces
+
+
 def inside(look: Look) -> str:
     """The faces of a look with the font files in them."""
     return re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode((look.folder / m[1]).read_bytes()).decode(), look.faces)
@@ -209,7 +228,8 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
     markup |= new
     if base:
         css[1:] = ["\n".join([*css[1:], base])]
-    return Look(front.name, app["name"], front, app, f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
+    styles, faces = with_stand_ins(f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)))
+    return Look(front.name, app["name"], front, app, styles, faces, markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:

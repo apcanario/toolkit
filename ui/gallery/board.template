@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#ececec">
 <title>{title}</title>
 <link rel="icon" href="data:,">
+<!-- the first picture waits until both groups of the switches are there, or the first one would move for the second. The browser goes on at the start of what is named here, so it is what comes after them -->
+<link rel="expect" href="#mode" blocking="render">
 {head}
 </head>
 <body>

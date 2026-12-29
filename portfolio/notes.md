@@ -885,3 +885,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 47 planted faults in the code (`docs/plans/ar-18/faults-37.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. Rules that rcl adds over the base for the two: 3 (`ui/fronts/rcl/theme.css`).
 - **Went wrong:** the first gap round the button was its border, and pushed it 3 px off the grid. In esc the tick could not be seen, for its colour of "picked" is a pale light. The red sign had 2.4:1 by night, where the button is light. The front check called the menu wrong one time in two: it had no layout of a box that hangs, because it looks for that in the file of the part alone, and the browser put the menu in the middle. The review found the worst one: with an app that draws the lists again in its listener, each thing that went over was there two times, and went out so with the form.
 - **Picture:** `docs/plans/ar-18/phone-37.jpg`, `docs/plans/ar-18/desktop-37.jpg`, `docs/plans/ar-18/themes-37.jpg`
+
+## 2026-12-29
+
+### TK-36: the board does not move when its letters come late
+- **Changed:** the board of the library, and no component. The first look is drawn in stand-in letters as wide as its own until those come, and the first picture waits until all switches are there.
+- **Decision:** letters of the same width, for they help however late the real ones come. Lost: to ask for the letters first, which makes the time shorter and leaves the fault; and to let the script wait for them, for then no part answers a hand on a slow line. For the switches lost: a width kept free in the CSS, which helps at one width of the page alone.
+- **Numbers:** with the letters 700 ms late 80 of 80 loads over the limit of 0.01 before, 0 of 80 after; the largest 0.01255 before and 0.00166 after (`CHANGELOG.md`). The limit is the same.
+- **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
+- **Picture:** none, for the last picture is the same to the pixel.
