@@ -63,7 +63,7 @@
     "with no room for both they stand under each other, also when a person makes the page four times as large"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "two panes: for three put one inside another",
     "one pointer with no drag closes and opens, and gives no size between: that needs buttons of your own",
     "only the first pane closes",
