@@ -3,7 +3,26 @@
 ## 2026-12-29 — TK-52: the step that fetches the code gets a second try (no version)
 TK-52 · 2026-12-29 · 17:51 to READY UTC · MIN min
 - **`ci.yml`:** each `actions/checkout` has a limit of 2 minutes, and when it does not end with success, the same step runs one time more, with the same limit. When that one fails too, the job is red. In 3 of 308 checkouts on 29 December the step took 26 to 31 minutes, where the median is 9 s.
-- **Tried on GitHub** with a first step that must fail in each of the 11 jobs that fetch the code (run 52579909458): nine asked for a branch that is not there, and two for a server that does not answer. Those two were stopped after 2 min 0 s. The second step had the code after 4 to 12 s. Not tried: a stop in the middle of a fetch from GitHub itself. For that the code of the action was read: it empties the folder, or resets and cleans it when the first try had come to its end.
+- **Tried on GitHub** with a first step that must fail in each of the 11 jobs that fetch the code (run 52579909458): nine asked for a branch that is not there, and two for a server that does not answer. Those two were stopped after 2 min 0 s. The second step had the code after 4 to 12 s, in a folder that the action had emptied. One job was red there for another cause: the test of the drawer that TK-51 repairs, which was not in main yet. Not tried: a stop in the middle of a fetch from GitHub itself. For that the code of the action was read: it empties the folder, or resets and cleans it when the first try had come to its end.
+
+## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
+TR-6 · 2026-12-29 · 16:57 to 17:33 UTC · 36 min
+- Four pull requests that were done come to main in one; AR-23.5 (#205) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
+- **`undo`, `page-strip` and `signature` stand in the shared lists,** beside `handles`. They were written before TK-43 was there, and a train moves nothing. Each list is one line of many words, so it was put together word by word from both sides and their common beginning.
+- **Two rows had written a number of parts into one test of the front check,** 127 and 128. TR-5 counts the parts there, and that stays.
+- **Three rows had repaired the same test of the drawer** (`ui/tests/lib-docs.spec.ts`), each in its way. That of TK-51 stays: it waits for the end of the slide and for each example, and looks after the close too. The waits of AR-23.6 and TR-5 are for the end of the slide too.
+- The board says 137 shown and 110 parts now. Each generated file was made again: the board, the access table, the DESIGN.md files, the copies of the template and the pages beside the plans.
+- **AR-22.1 (#202) is not in it.** When the first two were merged in, at 17:00 UTC, it had red checks of its own.
+
+## 2026-12-29 — TK-51: three tests of the site that came and went (no version)
+TK-51 · 2026-12-29 · 16:31 to 17:25 UTC · 54 min
+- **Two faults of the page, repaired.**
+  - The example of `tiles` went to its panel at the moment it opened, when the panel was 0 px high. It grew to 150 px after that and ended 76 px under the window, in 17 of 17 runs. It goes there after the motion now.
+  - An example that was ready before the script of its page said its height to nobody, and stayed cut off at its foot: 7 of 96 runs on a busy machine, 170 px where 195 were needed. It says it once more when the page hears (`ui/docs/try.js`). A new test holds the script of the page back, and was red 8 of 8 before.
+- **"drawer: the live one plays in its tile":** the drawer does not move the page. The test pressed "Close" in the last pixel of the slide, and Playwright tried again and scrolled the page itself first: 472 px, the same number as in job 162626041855. It waits for the end of the slide now. A second cause: an example over it that loads late makes the page 90 px lower.
+- **"bloom: a swipe that begins on the live part":** the page had 109 px to go under the place where the finger began. The two examples over it get 8 and 48 px lower when they load, and 109 less 48 is the 61 that was seen; the test asks for more than 100. The examples are loaded first now, and the finger has 209 px.
+- **"an example that brings something into view itself":** it was right to be red. It was green when it looked in the middle of the motion. It asks now when all stands still.
+- Each of them is green 40 of 40 with 16 at a time, and red 16 of 16 with a planted fault: the site that does not put the page back when the drawer opens, and a page that moves while the drawer closes; a part that swallows the finger; the old example of `tiles`, and one that goes nowhere. The test of the drawer looks after the close too now. No limit and no time to wait is longer.
 
 ## 2026-12-29 — AR-23.5: page strip and signature (no version)
 AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
@@ -14,6 +33,55 @@ AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
 - `wordsFor()` of `ui/lib/plural.js` takes a key, for an element with more than one group of words.
 - 32 tests in `lib-page-strip.spec.ts` and `lib-signature.spec.ts`. None opens the board. 77 planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found.
 - The tests of the board ask for the button "<name> in all looks" by its whole name: "Page strip" has "Strip" in it.
+
+## 2026-12-29 — AR-23.6: undo, the steps of a whole tool (no version)
+AR-23.6 · 2026-12-29 · 16:00 to 17:29 UTC · 1 h 29 min
+- **`undo`:** steps back and forward by two buttons and by Ctrl Z, Ctrl Shift Z and Ctrl Y (on a Mac the command key). The app calls `did(part, { words, back, forward })` for each thing that a person did, and the component holds the order. `back()`, `forward()`, `clear()` and `stepsOf()` are for the app.
+- **In a field the keys take back the typing,** outside it the step of the tool. No key goes on to the browser there, for Chrome would take back the typing in a field that was left.
+- **What went back is said aloud,** and stands beside the buttons. The same sentence two times is heard two times.
+- **A limit:** 100 steps, or `data-most`. The oldest go.
+- A step can give a promise: its button is busy so long, no second one starts, and one that fails stays where it was.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of their code changed.
+- 17 tests in `lib-undo.spec.ts`. None opens the board. 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look.
+- **A test that was red now and then is repaired** (`lib-docs.spec.ts`, "drawer: the live one plays in its tile"), red on two other branches this day too. It pressed "Close" while the drawer was still gliding in, and Playwright scrolls the page when a press does not reach its button at once. It waits now until the drawer is at rest. What it asks for is the same.
+
+## 2026-12-29 — TR-5: a train of four, TR-4, the repair of TK-45, AR-23.4 and TK-43 (no version)
+TR-5 · 2026-12-29 · 15:59 to 17:16 UTC · 1 h 17 min (16 min of it a wait for the checks on GitHub)
+- Four pull requests that were done come to main in one; TR-4 (#199) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
+- **TK-43 met the rows that came after it.** `file-preview`, `stage` and `handles` keep their lines in the old lists, and `qr-code` stands in its own file alone. The lists are one line of many words, so each was put together again word by word from both sides and their common beginning, and then read.
+- **Code that TK-43 moved had been changed in its old place,** and git says nothing of that. Two changes went along: a font of the machine may be away while a test waits for the letters (TK-46, now in `ui/tests/words.ts`), and a planted fault names the scenes that it needs (TK-48, now in `ui/tests/front-check/planted.ts` and `lib-planted.spec.ts`).
+- **TK-43 got a newer head while the train was built** (`a1c8bfdb`: the four parts of `board` are cut better, and `front` takes a piece of `esc`), and it is in. Its own merge with main and this one were made apart, and say the same. How the parts are cut takes both now: what the first part has beside its tests (TK-46), and the number of tests of today (TK-43).
+- The page of TK-45 about its measures has the newer words of TK-45 where TR-4 had put a note beside the older ones.
+- **A test came and went on GitHub, and is repaired:** "drawer: the live one plays in its tile, and the page stays" (`ui/tests/lib-docs.spec.ts`). It pressed "Close" while the drawer still slid its last pixel. Playwright tries such a button again and scrolls the page to another place for it, 472 px here. The test waits for the end of the slide now, and asks what it asked. No component changed.
+
+## Unreleased — TK-43: a new component starts its own checks (no version)
+TK-43 · 2026-12-29 · 09:23 to 16:36 UTC · 7 h 13 min
+- **A new component changes no shared list.** What the board, the check, the site and the tests ask of each component stands in `ui/each/<name>.json`, and before in a line in each of ten lists. `qr-code` is the first one. A line in an old list still works, and starts all; the log says so and names the file. How to add one: `ui/lib/README.md`, "A new component".
+- **A pull request that adds a component** runs its tests, the check of it in each look, its page of the site, and one pass of the shared tests over a board with its tile and a few others. Also a guide alone starts its page and no more, and the tests of some components together (the pads, the steps, the book) are left out when nothing reaches them.
+- **The file of a component can take nothing away from another one:** a selector in it that could match elsewhere is an error. The review found that hole.
+- **The tests of the board itself open a board with seven tiles of a desktop app** and all the CSS and scripts, so a new tile costs them nothing. The tests that ask each tile have all of them on main.
+- **One page answers all questions of a width.** The board was opened again for the room for the words, and walked a third time for the size of each control. All widths, looks, modes and rules are as before; the size of each control is asked at eight widths now, and was at four.
+- **A test that opens a page for each look opens the files and not the one file,** which has 15 looks in it. The one file has its own tests as before.
+- **The work stands on other machines:** the 110 planted faults that show each rule, and two of the three pieces of the check of `esc`, run in the jobs `board`; `ui` and `front` have less. Each is still made one time.
+- **The four parts of `board` are cut by the tests that are there now.** They were cut by the numbers of an older run, so each new test moved all cuts. The first run on GitHub showed it: 24 minutes for one part and 7 for another, with the 15 long checks of the looks all in one. A long file also has the time of each eighth of its tests now (`ui/tests/times.json`).
+- **Numbers.** One new component: about 27 of 98 minutes of the test time of `board` (752 tests and not 2444). Two test components of ordinary size more on main, in the ten files that open the board: 1511 s and 1511 s; two of the largest: 1428 and 1445 s. Main beside this, the same load: `swap-layout`, `board-text`, `board-instruments`, `board` and `swap` 1645 and 1344 s. The minutes on GitHub are in the pull request.
+- **No part, look, state, width, rule or limit is left out on main.**
+
+## 2026-12-29 — AR-23.4: a box with handles (no version)
+AR-23.4 · 2026-12-29 · 14:47 to 15:38 UTC · 51 min
+- **`handles`:** a thing on a `stage` that a person moves, sizes and turns: a picture, a text, or, with `data-kind="crop"`, the frame that says what stays of a picture.
+- **Five numbers in and out,** in px of the work and in degrees: `boxOf()`, `put()`, five attributes, and `partchange` with the numbers of before. At each zoom the same place has the same numbers; a test drags at seven sizes, 100 to 800 %.
+- **A handle is 44 px to the finger at each zoom,** round a large box, a small one and in each corner of the work. A test presses round each of the nine, at four sizes and with five boxes.
+- **Nobody has to drag:** each number has a field with a minus and a plus, and a box with the focus goes by key: the arrows, with Shift the size, R turns it.
+- **`stage` got `over()`,** for what lies over the work: it leaves half a handle free round it, tells where it is, and gives a hand that comes down on it. Two fingers are the stage's, also when the first is on the box. A stage with no box is as before.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- 19 tests in `lib-handles.spec.ts`. None opens the board. 60 planted faults in the code (`docs/plans/ar-23/faults-4.mjs`) and 3 in the look. The front check asks for 3:1 of the line and the handles, on a dark work and on a light one.
+
+## Unreleased — TK-45, a repair: a year that is not drawn holds its real height (no version)
+TK-45 · 2026-12-29 · 15:24 to 15:52 UTC · 28 min
+- **The list of `thread` gets no shorter while a person scrolls.** A year that was not drawn yet was held at 128 px and drawn at 112, so the list lost 16 px with each small year that came near, and the scroll bar moved. It holds the height that it is drawn with now, a full year too (`--thread-high` in `ui/lib/instruments/thread.css`), in each look, also dense.
+- This is why the test "in the frame of a change of look the browser works out the years in view alone, and nothing moves" came and went on GitHub. The test did not change. It was green 30 times of 30 with eight tests at once on 4 processors, and 30 of 30 with late frames.
+- An open year that was never in view still holds the height of a closed one until it comes near.
 
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min
@@ -102,7 +170,7 @@ TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
 TK-45 · 2026-12-29 · 09:56 to 13:23 UTC · 207 min
 - **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
 - **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
-- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. Not reached: 140 in each look on a normal runner (up to 159 on GitHub). What is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
+- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. On a normal runner of GitHub 104 to 124 ms in each look, in one run of the last code; the largest cost that is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
 - No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
 
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)

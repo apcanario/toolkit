@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../front-check-instruments.mjs';
 import { runs } from '../touched.mjs';
+import { undrawn } from '../each.mjs';
 import { check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
 import { asOneStep, sideBySide } from './front-check/side-by-side';
@@ -150,7 +151,7 @@ test('an empty look is no look, and a folder that is not there is told', async (
 });
 // What is asked here is said of looks and not of parts, so four parts are enough, and a part that the starter draws later makes this test no longer. Each part of the starter is looked at in "the starter: each ..." below.
 // `plain` is the starter with the same four, beside the two: the starter of this repo would bring all its parts.
-const WAITS = JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.starter as string[]; // what the starter does not draw yet
+const WAITS = undrawn().starter as string[]; // what the starter does not draw yet
 const FEW = ['card', 'disclosure', 'pager', 'row'], REST = [...contract().parts.filter(p => !FEW.includes(p)), ...WAITS.filter(n => n.includes('.'))];
 const few = (dir: string) => { for (const f of readdirSync(join(slim(dir), 'markup'))) if (!FEW.includes(f.replace(/\.html$/, ''))) rmSync(join(dir, 'markup', f)); return dir; };
 // it holds too that a tint that says so is no fault: that had a test of its own, with a second run over all parts

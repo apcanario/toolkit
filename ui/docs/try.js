@@ -11,6 +11,8 @@ if (parent !== self) {
     const { scrollHeight } = document.documentElement, now = Math.ceil(Math.max(document.body.getBoundingClientRect().bottom + scrollY + 16, scrollHeight > innerHeight ? scrollHeight : 0, ...over));
     if (now > high) tell({ high: high = now });
   };
+  // an example that is ready before the script of the page spoke to nobody: it says it once more when the page hears
+  try { parent.document.addEventListener('DOMContentLoaded', () => tell({ high })); } catch { /* a page of another origin */ }
   addEventListener('DOMContentLoaded', () => {
     // measured after the callback: with a late sheet the measure itself changes the size in WebKit
     new ResizeObserver(() => setTimeout(size)).observe(document.body);

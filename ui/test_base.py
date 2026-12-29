@@ -6,7 +6,8 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
-sys.path.insert(0, str(UI))
+sys.path[:0] = [str(UI), str(UI / "gallery")]
+import board_each  # noqa: E402
 import take  # noqa: E402
 
 DRAW = UI / "lib" / "draw"
@@ -85,7 +86,7 @@ class Themes(unittest.TestCase):
                     self.assertFalse((f.parent / "markup" / f"{part}.html").exists(), f"{f.parent.name}/{part}")
 
     def test_a_look_with_a_theme_draws_each_part_of_the_base(self):
-        waits = json.loads((UI / "lib/undrawn.json").read_text("utf-8"))["looks"]
+        waits = board_each.undrawn(UI)
         for f in THEMES:
             self.assertEqual(sorted(set(PARTS) & set(waits.get(f.parent.name, []))), [], f.parent.name)
 
@@ -145,7 +146,7 @@ class Base(unittest.TestCase):
             self.assertNotIn(" class=", (UI / "lib/parts" / f"{part}.html").read_text("utf-8"), part)
 
     def test_each_name_is_used(self):
-        used = "".join(f.read_text("utf-8") for f in [*DRAW.glob("*.css"), UI / "gallery/board_places.css"])
+        used = "".join(f.read_text("utf-8") for f in DRAW.glob("*.css")) + board_each.places(UI)
         names = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
         self.assertEqual(sorted(n for n in names if f"var({n})" not in used), [])
 

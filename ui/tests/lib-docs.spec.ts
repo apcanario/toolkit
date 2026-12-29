@@ -1,4 +1,4 @@
-// The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (half a second).
+// The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (12 s on a slow machine).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
@@ -9,7 +9,7 @@ import { gzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { pageRuns } from '../touched.mjs';
-import { drawnAfter } from './drawn';
+import { drawn, drawnAfter } from './drawn';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.md': 'text/markdown', '.txt': 'text/plain' };
@@ -51,6 +51,16 @@ const axe = async (page: Page) => {
   return page.evaluate(async () => (await (window as any).axe.run({ exclude: [['#grid'], ['#played'], ['iframe']] }, { iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
 };
 
+/** Ten frames in which nothing of an example moves: the page round it, its frame, what is in it. By no clock. */
+const stands = (frame: Locator) => frame.evaluate(async (f: HTMLIFrameElement) => { for (let same = 0, was = ''; same < 10;) { await new Promise(requestAnimationFrame); const now = [scrollY, f.height, f.contentDocument!.body.getBoundingClientRect().height].join(); same = now === was ? same + 1 : 0; was = now; } });
+/** All examples are loaded and have their height. They stand over the live part, and the later ones load only when somebody comes near: until then such a frame is an empty page that says "complete" too. One that comes later makes the page lower, and the browser scrolls with it */
+const examplesHere = async (page: Page) => {
+  for (const frame of await page.locator('.example iframe').all()) {
+    await frame.scrollIntoViewIfNeeded();
+    await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => f.contentDocument?.URL !== 'about:blank' && f.contentDocument?.readyState === 'complete'), 'the example is loaded').toBe(true);
+    await stands(frame);
+  }
+};
 /** The looks stand last on a page. The end of the live part at the foot of the screen: there is room to scroll on. */
 const toLive = (page: Page) => page.locator('#live').evaluate(e => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
 // ---- a finger on the live part: the page of a radar and of a bloom goes on under it ----
@@ -71,11 +81,14 @@ test.describe('a phone', () => {
     for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); }
   });
   for (const part of ['radar', 'bloom']) test(`${part}: a swipe that begins on the live part scrolls the page, and a tap still acts`, async ({ page }) => {
-    await page.goto(`${SITE}parts/${part}.html`); await toLive(page);
+    await page.goto(`${SITE}parts/${part}.html`); await examplesHere(page); await toLive(page);
     const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
     await expect.poll(async () => (await at()).wide).toBeGreaterThan(200);
     // the part has its size before its sheet has come
     await expect.poll(async () => (await at()).touch).toBe('manipulation');
+    // at the foot of the screen the page has 109 px to go, and the finger asks for more: 100 px higher there is room for all of it
+    await toLive(page); await page.evaluate(() => scrollBy({ top: -100, behavior: 'instant' })); await drawn(page);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY), 'there is room for the finger').toBeGreaterThan(160);
     const from = await at();
     if (page.context().browser()!.browserType().name() === 'chromium') {
       const cdp = await page.context().newCDPSession(page), y = from.y + from.high * 0.93, send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
@@ -96,7 +109,7 @@ test.describe('a phone', () => {
 const PLAYS: Record<string, (tile: Locator, page: Page) => Promise<unknown>> = {
   contents: async tile => { await tile.getByRole('link', { name: 'The river' }).click(); await expect(tile.getByRole('link', { name: 'The river' })).toHaveAttribute('aria-current', 'true'); await tile.getByRole('link', { name: 'The city' }).click(); await expect(tile.getByRole('link', { name: 'The city' })).toHaveAttribute('aria-current', 'true'); },
   reader: async tile => { await tile.getByRole('link', { name: 'Next: the river' }).click(); await expect(tile.getByRole('heading', { name: 'The river' })).toBeVisible(); await expect(tile.getByRole('heading', { name: 'The land' })).toBeHidden(); },
-  drawer: async tile => { await tile.getByRole('button', { name: 'Contents' }).click(); const drawer = tile.locator('[data-part="drawer"]'); await expect(drawer).toHaveAttribute('data-open'); /* not toBeInViewport(): WebKit says that a fixed box in a tile with `contain` is not there. What lies at its place is what a person sees */ await expect.poll(() => tile.getByRole('link', { name: 'Hills' }).evaluate(e => { const r = e.getBoundingClientRect(); return (e.getRootNode() as ShadowRoot).elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }), 'its link is seen').toBe(true); await expect.poll(async () => { const [a, b] = [(await drawer.boundingBox())!, (await tile.boundingBox())!]; return a.x >= b.x - 1 && a.y >= b.y - 1 && a.y + a.height <= b.y + b.height + 1; }, 'it is in the tile').toBe(true); await tile.getByRole('button', { name: 'Close' }).click(); await expect(drawer).not.toHaveAttribute('data-open'); },
+  drawer: async tile => { await tile.getByRole('button', { name: 'Contents' }).click(); const drawer = tile.locator('[data-part="drawer"]'); await expect(drawer).toHaveAttribute('data-open'); /* not toBeInViewport(): WebKit says that a fixed box in a tile with `contain` is not there. What lies at its place is what a person sees */ await expect.poll(() => tile.getByRole('link', { name: 'Hills' }).evaluate(e => { const r = e.getBoundingClientRect(); return (e.getRootNode() as ShadowRoot).elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }), 'its link is seen').toBe(true); await expect.poll(async () => { const [a, b] = [(await drawer.boundingBox())!, (await tile.boundingBox())!]; return a.x >= b.x - 1 && a.y >= b.y - 1 && a.y + a.height <= b.y + b.height + 1; }, 'it is in the tile').toBe(true); /* and it has come to rest: click() tries again at a button that still moves, and scrolls the page itself before that */ await drawer.evaluate(e => Promise.allSettled(e.getAnimations().map(motion => motion.finished))); await tile.getByRole('button', { name: 'Close' }).click(); await expect(drawer).not.toHaveAttribute('data-open'); await drawer.evaluate(e => Promise.allSettled(e.getAnimations().map(motion => motion.finished))); },
   continue: async tile => { await tile.getByRole('link', { name: /Continue/ }).click(); await expect(tile.getByRole('link', { name: /Begin/ })).toBeFocused(); await tile.getByRole('link', { name: /Begin/ }).click(); await expect(tile.getByRole('link', { name: /Continue/ })).toBeVisible(); },
   wide: async tile => { const way = tile.locator('[data-part="wide"]'); await way.evaluate(e => { e.scrollLeft = 1e4; }); expect(await way.evaluate(e => e.scrollLeft)).toBeGreaterThan(40); },
   copy: async tile => { await tile.getByRole('button').click(); await expect(tile.locator('[data-el="said"]')).not.toBeEmpty(); },
@@ -154,11 +167,13 @@ for (const one of PARTS) {
 
   // ---- the ten that no board has play in their tile
   if (one.part in PLAYS) test(`${one.part}: the live one plays in its tile, and the page stays`, async ({ page }) => {
-    await page.goto(`${SITE}parts/${one.part}.html`); await page.locator('#grid').scrollIntoViewIfNeeded(); await drawnAfter(page, 300);
-    // the examples over it get their height when their frames are loaded: then the page gets lower, and the browser scrolls with it so that the tile stays. On a busy machine 300 ms are too short for that
+    await page.goto(`${SITE}parts/${one.part}.html`); await examplesHere(page); await page.locator('#grid').scrollIntoViewIfNeeded(); await drawnAfter(page, 300);
+    // the live part gets its height with its look
     let high = ''; await expect.poll(async () => { const was = high; high = await page.evaluate(() => `${scrollY} ${document.documentElement.scrollHeight} ${[...document.querySelectorAll('iframe')].every(f => f.contentDocument?.readyState === 'complete')}`); return high === was && high.endsWith('true'); }, { message: 'the page has its height', intervals: [250] }).toBe(true);
     const from = await page.evaluate(() => [scrollY, location.hash]);
     await PLAYS[one.part](page.locator('#grid'), page);
+    // what the last press starts can move the page a moment later: ten frames in which it stands
+    await page.evaluate(async () => { for (let same = 0, was = -1; same < 10;) { await new Promise(requestAnimationFrame); same = scrollY === was ? same + 1 : 0; was = scrollY; } });
     expect(await page.evaluate(() => [scrollY, location.hash])).toEqual(from);
   });
 
@@ -189,6 +204,16 @@ test('an example whose style sheet comes late gets its height, and no browser sa
     await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
   }
   // what the page and its frames said is read after each test
+});
+
+test('an example that is ready before the script of the page gets its height too', async ({ page }) => {
+  // it says its height one time, and on a busy machine nobody in the page heard it yet: it stayed cut off. The script comes here only when the example has spoken
+  await page.addInitScript(() => { if (parent === self) addEventListener('message', () => { (window as any).spoken = true; }); });
+  let early: unknown;
+  await page.route('**/js/reader.js', async r => { early ??= await page.waitForFunction(() => (window as any).spoken).then(() => true); await r.continue(); });
+  await page.goto(`${SITE}parts/drawer.html`);
+  expect(early, 'the example spoke first').toBe(true);
+  await expect.poll(() => page.locator('.example iframe').first().evaluate((f: HTMLIFrameElement) => { const { bottom } = f.contentDocument!.body.getBoundingClientRect(); return f.clientHeight - bottom; }), 'the example is seen whole').toBeGreaterThanOrEqual(0);
 });
 
 test('an example that leaves its page does not take the reader with it, and says where it went', async ({ page }) => {
@@ -338,14 +363,15 @@ test('the search knows the names that other kits and people have for a part', as
 test('an example that brings something into view itself still moves the page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 500 }); await page.goto(`${SITE}parts/tiles.html`);
   const frame = page.locator('iframe[src$="tiles.shop.html"]'), tile = frame.contentFrame().locator('[data-el="tile"]').nth(1);
-  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await tile.waitFor(); await drawnAfter(page, 400);
+  await frame.evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' })); await tile.waitFor(); await stands(frame);
   // open and closed again: the frame has its full height from here on
   const high = () => frame.evaluate(f => f.getBoundingClientRect().height), was = await high();
-  await tile.evaluate((e: HTMLElement) => e.click()); await expect.poll(high).toBeGreaterThan(was); await drawnAfter(page, 600); await tile.evaluate((e: HTMLElement) => e.click()); await drawnAfter(page, 300);
+  await tile.evaluate((e: HTMLElement) => e.click()); await expect.poll(high).toBeGreaterThan(was); await stands(frame); await tile.evaluate((e: HTMLElement) => e.click()); await stands(frame);
   // the tile stands at the lower edge of the window
-  await tile.evaluate((e: HTMLElement) => { const at = frameElement!.getBoundingClientRect().top + e.getBoundingClientRect().top; parent.scrollBy({ top: at - parent.innerHeight + 60, behavior: 'instant' }); }); await drawnAfter(page, 100);
+  await tile.evaluate((e: HTMLElement) => { const at = frameElement!.getBoundingClientRect().top + e.getBoundingClientRect().top; parent.scrollBy({ top: at - parent.innerHeight + 60, behavior: 'instant' }); }); await stands(frame);
   const from = await page.evaluate(() => scrollY); await tile.evaluate((e: HTMLElement) => e.click());
-  await expect.poll(() => frame.contentFrame().locator('[data-el="panel"]:not([hidden])').evaluate(e => { const at = frameElement!.getBoundingClientRect().top; return at + e.getBoundingClientRect().bottom <= parent.innerHeight + 1; }), 'the panel is in view').toBe(true);
+  // when all stands still: on the way a panel that is not yet open is in view for some frames, and is cut off in the end
+  await expect.poll(async () => { await stands(frame); return frame.contentFrame().locator('[data-el="panel"]:not([hidden])').evaluate(e => { const at = frameElement!.getBoundingClientRect().top, r = e.getBoundingClientRect(); return r.height > 48 && at + r.bottom <= parent.innerHeight + 1; }); }, 'the panel is in view').toBe(true);
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(from);
 });
 test('a part with no script of its own: the button copies a whole page there too', async ({ page }) => {

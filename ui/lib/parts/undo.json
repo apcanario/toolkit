@@ -1,0 +1,68 @@
+{
+  "part": "undo",
+  "group": "actions",
+  "source": "docs/plans/ar-23/README.md, the line \"Undo\", and WCAG 2.2, 4.1.3: what changes with no move of the focus is said. No app has it yet",
+  "elements": {
+    "undo": "any element with a name (aria-label or aria-labelledby): \"Steps\". It is the part",
+    "back": "a native button with data-sign=\"back\" and its word: \"Undo\". With only the arrow the word is an aria-label",
+    "forward": "a native button with data-sign=\"forward\" and its word: \"Redo\". With only the arrow the word is an aria-label",
+    "said": "needed: a native output, empty at the start, with the five sentences of the app. It is seen and heard"
+  },
+  "takes": {
+    "data-most": "on the part, optional: how many steps can go back, 100 with none. The oldest go, and what they did stays done",
+    "data-of": "on the part, optional: the id of its tool. Then the keys are its own only while the focus is in that tool or in the part. With none it hears the whole page",
+    "data-undone, data-redone, data-failed": "on said: the sentences for a step that went back, one that came again, and one that did not work. {step} is what the app said of it",
+    "data-first, data-last": "on said: what is said to a key when no step is left to go back, and when none is left to come again",
+    "--undo-sign": "the arrow, as a clip-path on a square of 16: of the look. The one for forward is its mirror"
+  },
+  "layout": "undo.css: the two buttons, and beside them the line that says what went back, or under them where there is no room. The line has the room of two rows from the beginning, so nothing under it moves for a sentence that has room in them. A longer one is whole and takes a row more",
+  "order": {
+    "back, forward": "left to right, on one line"
+  },
+  "states": {
+    "rest": "",
+    "hover": "a button: :hover",
+    "focus": "a button: :focus-visible",
+    "pressed": "a button: :active",
+    "at an end": "aria-disabled=\"true\" on a button that has no step now. It keeps the focus",
+    "busy": "aria-busy=\"true\" on the button of the way that waits for the app; the other one is off so long",
+    "said": "words in said: the last step that went back or came again. A new step empties it",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{way: \"back\" or \"forward\", words}, at the part, before a step goes back or comes again. preventDefault() keeps it as it is"
+  },
+  "calls": {
+    "did(el, {words, back, forward})": "the app did something. words: what it was, \"Move the title\". back() takes it back, forward() does it again; each can give a promise. One that throws, that fails or that gives false did not work, and the step stays where it was. After it nothing can come again of what went back before. A call from inside a back() or a forward() is no new step up to its first await. After that nobody can tell it from a thing that a person did meanwhile, so do not call it there",
+    "back(el), forward(el)": "one step, as the button does it: for an item of a menu or a tool of a toolbar. Gives true, false, or a promise of it",
+    "clear(el)": "another piece of work is there: no step is left",
+    "stepsOf(el)": "{back, forward}: the words of the steps, the next one first"
+  },
+  "keys": {
+    "Tab": "native: each button is one stop",
+    "Enter, Space": "native, on a button",
+    "Control+Z": "one step back. On a Mac it is the command key",
+    "Control+Shift+Z, Control+Y": "one step forward again. On a Mac the command key with Shift and Z alone"
+  },
+  "rule": "in a field where a person types the keys are the browser's: they take back the typing there, also when none is left. Outside they are the step of the tool, and the browser does not hear them. A button is always the step of the tool. The part that a person cannot see, or that stands behind an open dialog, hears no key. A part inside the tool that took the key itself keeps it",
+  "sets": [
+    "role=\"group\" on the part, role=\"status\" on said and aria-keyshortcuts on the buttons, when they are not in the markup",
+    "aria-disabled, aria-busy and title on the buttons: the title is the step that is next",
+    "the text of said"
+  ],
+  "controlled": "the app holds the steps itself, as an editor does that has its own: the part sends partchange with {way} for a press and for a key, and writes nothing. The app writes aria-disabled, aria-busy and the text of said",
+  "front_draws": [
+    "each button with an arrow and its word",
+    "a button that has no step now, in more than colour",
+    "that a button is busy",
+    "what is said, at 4.5:1",
+    "a focus mark with 3:1, whole, also on a button that is off",
+    "a hit area of 44 by 44 px or more; 24 or more when dense"
+  ],
+  "library_never": [
+    "knows what a step does, or keeps it after the page is loaded anew",
+    "takes the last step of edit-list, several-notes or text-editor: that is theirs",
+    "takes a key from a field where a person types",
+    "starts a step while another one waits"
+  ]
+}

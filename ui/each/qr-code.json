@@ -1,0 +1,28 @@
+{
+  "word": "QR code",
+  "height": 430,
+  "tile": 460,
+  "states": "rest hover focus pressed waits old read dense|too long",
+  "takes": {
+    "link": ["PRESS"],
+    "again": ["PRESS"]
+  },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "away": "[data-part=\"qr-code\"] [data-el=\"again\"]",
+  "search": "barcode scan camera phone link wifi print ticket 2d matrix",
+  "access": {
+    "file": "lib-qr-code",
+    "wcag": "what a screen reader hears, and axe finds nothing",
+    "keys": {
+      "Tab": "a code that is too old: the button asks for a new one, and the focus is never lost",
+      "Enter, Space": "a code that is too old: the button asks for a new one, and the focus is never lost"
+    }
+  },
+  "planted": [
+    ["a QR code", ["qr-code"], [], []],
+    ["QR code: light squares on a dark ground", ["qr-code"], [["theme.css", null, ":root { --a-code: var(--a-ground); --a-code-ground: var(--a-ink); }"]], ["contrast / qr-code / rest"]],
+    ["QR code: nothing says that it is old", ["qr-code"], [["theme.css", null, "[data-part=\"qr-code\"] [data-el=\"old\"] { display: none; }"]], ["state / qr-code / old"]],
+    ["QR code: the button for a new one is too small for a finger", ["qr-code"], [["theme.css", null, "[data-part=\"qr-code\"] [data-el=\"again\"] { min-height: 30px; }"]], ["hit size / qr-code / old"]],
+    ["QR code: a hidden link shows", ["qr-code"], [["theme.css", null, "[data-part=\"qr-code\"] [data-el=\"link\"][hidden] { display: inline-flex !important; }"]], ["state / qr-code / waits", "state / qr-code / old", "state / qr-code / read"]]
+  ]
+}
