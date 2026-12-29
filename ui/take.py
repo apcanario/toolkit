@@ -94,13 +94,16 @@ class Clone:
         return git(self.folder, "show", f"{self.commit}:{name}")
 
 
+FORMS = (1, 2)       # of a list. 2: a version with the base, for which a take.py that knows 1 alone would take markup away and bring none
+
+
 class Folder:
     """A version that was unpacked: no git, no network. A file that is not the one of its list does not go on into an app."""
     def __init__(self, folder: Path):
         try:
             told = json.loads((folder / LIST).read_text("utf-8"))
             self.folder, self.files, self.commit, self.tag = folder, told["files"], told["commit"], told["tag"]
-            whole = told["form"] == 1 and isinstance(self.files, dict) and re.fullmatch(TAG, self.tag) and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(SAFE.fullmatch(n) for n in self.files)
+            whole = told["form"] in FORMS and isinstance(self.files, dict) and re.fullmatch(TAG, self.tag) and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(SAFE.fullmatch(n) for n in self.files)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             whole = False
         if not whole:
@@ -136,7 +139,7 @@ class Tag:
             whole = told["tag"] == tag and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(re.fullmatch(r"[0-9a-f]{64}", h) for h in self.files.values())
         except (ValueError, KeyError, TypeError, AttributeError):
             stop(f"{self.base}{LIST} is not a list of files. Nothing was written")
-        if form != 1:
+        if form not in FORMS:
             stop(f"the list of {tag} has another form: take the take.py of that tag, {self.base}ui/take.py")
         if not whole:
             stop(f"{self.base}{LIST} is not the list of {tag}. Nothing was written")

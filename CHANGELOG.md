@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-50: the night in WebKit is green, and the board answers at once in Safari (no version)
-TK-50 · 2026-12-29 · 18:12 to 21:38 UTC · 3 h 26 min
+TK-50 · 2026-12-29 · 18:12 to 21:58 UTC · 3 h 46 min
 - **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
 - **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
 - **Three faults of the board and its parts in Safari, repaired:** a change of look threw a list back to its first line; the focus was lost in a year of the thread that is out of view; a table with two columns that stay went to the side for the focus on their head.
@@ -9,6 +9,16 @@ TK-50 · 2026-12-29 · 18:12 to 21:38 UTC · 3 h 26 min
 - **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
 - **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
 - **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
+
+## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
+AM-9 · 2026-12-29 · 20:26 to 21:21 UTC · 55 min
+- **The version:** `ui/product/VERSION` is 0.6.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.6.0]`. 27 new components, and one markup for 115 components in 14 themes. The text for the release: `docs/plans/ds-5/release-0.6.0.md`. The source is `main`.
+- **What breaks for a user of 0.5.0:** markup to copy again, 88 components in `rcl`, 25 in each other theme, none in `rstr`. Tried with all 141 names of 0.5.0 in 15 themes, updated to a build of this branch: no file gone, no export gone, no colour name gone at the top of a `look.css`. In the ten themes of values, and in `rstr`, the old markup looks as before.
+- **The `take.py` of 0.5.0 stops at this version.** It knows no base: an update with it took 88 markups of `rcl` away and brought none. The list of armory has form 2 now, which it refuses, with the address of the new one. The new one reads both forms. The review found it.
+- **A second break that the review found:** all themes but `rcl` and `rstr` draw the 63 components now, over the CSS of a user who drew one of them.
+- **The changelog of the library was wrong in 27 places:** "the other looks do not yet". `take.py` brings each new component in 14 themes. The guides of 28 components say so too. And "Fixed" named faults of components that nobody had yet.
+- **Repaired in the public folder:** the check of a look did not start, for `ui/touched.mjs`, `ui/each.mjs` and `ui/each/` were not in the build. And the page of `ui/example/` named the folder `toolkit`, which a stranger does not have. A test for each, red before (`ui/test_product.py`).
+- **The check of a look** finds 0 faults in `minimal`, `academy` and `starter` of 0.5.0, as looks from outside, without `--all`.
 
 ## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
 TK-49 · 2026-12-29 · 18:12 to 20:57 UTC · 2 h 45 min

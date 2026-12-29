@@ -31,7 +31,7 @@ TEXTS = (  # ACCESS.md is made below
 STAYS = (".git", ".github")                      # of the public repo: not written here
 # what a stranger needs. Tests, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
-    |ui/(take\.py|example/.+|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)\.js|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|css|template)|(frame|page)\.css|front_tokens\.py))
+    |ui/(take\.py|(touched|each)\.mjs|each/.+|example/.+|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)\.js|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|css|template)|(frame|page)\.css|front_tokens\.py))
     |engines/(?P<engine>[^/]+)/(?P=engine)(-native)?\.(js|json)
     |tokens/(build\.mjs|check\.mjs|(showcase|contrast|extract)\.py)""", re.X)
 # what take.py brings of the look of an app. In the source these looks are not in the list of a version (ui/files.py)
@@ -281,6 +281,9 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         for file in (tree / "ui").glob("front-check*.md"):
             file.write_text(file.read_text("utf-8").replace("`docs/pages/make-a-look.md`", "`docs/make-a-look.md`").replace("`ui/lib/README.md`", f"[ui/lib/README.md](https://github.com/{SOURCE}/blob/main/ui/lib/README.md)"), "utf-8")
 
+        app = tree / "ui/example/README.md"
+        app.write_text(app.read_text("utf-8").replace("../toolkit/ui/", f"../{name}/ui/"), "utf-8")
+
         docs(src, tree / "docs", words, commit, date)
         there = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
         places = there | {"/".join(n.split("/")[:i]) for n in there for i in range(1, n.count("/") + 1)}
@@ -291,7 +294,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         # the list for take.py, in the form of ui/files.py, over the files as they are here
         files = module(src / "ui/files.py", "product_files")
         listed = {n: hashlib.sha256((tree / n).read_bytes()).hexdigest() for n in sorted(there) if files.WANTED.fullmatch(n) or OF_APPS.fullmatch(n)}
-        (tree / "ui/files.json").write_text(json.dumps({"form": 1, "repo": repo, "tag": words["tag"], "commit": commit, "files": listed}, indent=1) + "\n", "utf-8")
+        (tree / "ui/files.json").write_text(json.dumps({"form": 2, "repo": repo, "tag": words["tag"], "commit": commit, "files": listed}, indent=1) + "\n", "utf-8")
 
         public = set(json.loads((src / "ui/guide-known.json").read_text("utf-8"))["repos"]) | {SOURCE.split("/")[1], name}
         if bad := faults(tree, public):

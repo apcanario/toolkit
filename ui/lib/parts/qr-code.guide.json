@@ -33,7 +33,7 @@
     "in dark mode and with forced colours the code stays dark on light: some cameras read nothing else"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "read by three decoders from pictures of the screen, and by no real phone yet",
     "text of at most 666 bytes with the usual repair; from about 330 on it is wider than 240 px",
     "in a place that is too narrow for 3 px for each square the squares get smaller, and a camera must come nearer",

@@ -1160,6 +1160,14 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first repair, all words in one round, took the rounds of layout from 9 to 5 and was still red, 212 to 231 ms. Two costs were left that nobody had written down: a closed table that was laid out to ask if it scrolls, twice, and marks that went into the page one by one. The list of the rounds, each with the line that asked for it, showed both. The new test then timed two of the four looks alone, and a fresh reviewer found it: after a look with no chart, the chart comes one frame later, and no time held it. A second one printed the chart: a line of CSS for the speed had cut it off on paper. No test of the screen could see that.
 - **Picture:** none, for no drawing changed.
 
+### AM-9: armory 0.6.0
+- **Changed:** the number of the version, and the public folder: the check of a look starts in it again, and the page of the example app names the right folder. No component.
+- **Decision:** the release comes from `main`, with one markup for 115 components in 14 themes. Lost: to wait for the last three parts of AR-22, with which a user copies the markup of some components again in a later version.
+- **Numbers:** 141 names of 0.5.0 in 15 themes, taken and updated: 0 files gone; new markup for 88 in `rcl`, 25 in each other theme, 0 in `rstr`; in eleven themes the old markup looks as before (`CHANGELOG.md`).
+- **Decision:** the old `take.py` is stopped by the form of the list. Lost: only a line in the changelog, for who runs a command does not read first.
+- **Went wrong:** the update that the changelog names deleted 88 markups when a user ran it with the `take.py` they have. A fresh reviewer tried it that way; the first trial had used the new one. The changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
+- **Picture:** none.
+
 ### TK-50: the board answers at once in Safari
 - **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is green, one time, started by hand.
 - **Decision:** the tiles are away only while the sheets change, and come back four at a time. Lost: to keep them away for good, which is faster still, for then no search, no Tab and no screen reader finds them. Lost too: all of them back in one frame, for the hand would wait 1.4 s for it.
