@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
-TR-6 · 2026-12-29 · 16:57 to @@READY@@
+TR-6 · 2026-12-29 · 16:57 to 17:28 UTC · 31 min
 - Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
 - **`undo`, `page-strip` and `signature` stand in the shared lists,** beside `handles`. They were written before TK-43 was there, and a train moves nothing. Each list is one line of many words, so it was put together word by word from both sides and their common beginning.
 - **Two rows had written a number of parts into one test of the front check,** 127 and 128. TR-5 counts the parts there, and that stays.
