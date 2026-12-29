@@ -945,6 +945,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="date"] > [data-el="input"]):where(:not([class])) { font-variant-numeric: tabular-nums; }
 :root:root :where([data-part="date"] > [data-el="opener"]):where(:not([class])) { --sign: var(--a-sign-calendar); }
 :root:root :where([data-part="date"] > [data-el="opener"]):where(:not([class]))::before { width: 18px; height: 18px; transform: scale(calc(1 - .2 * var(--a-dense))); }
+:root:root :where([data-part="date"] > [data-el="opener"]):where(:not([class])) { border-start-end-radius: max(0px, var(--a-corner-field) - 1.5px); border-end-end-radius: max(0px, var(--a-corner-field) - 1.5px); }
 :root:root :where([data-part="date"]:not(:has(> [data-el="input"]:disabled)) > [data-el="opener"]:is(:disabled, [aria-disabled="true"])):where(:not([class])) { opacity: var(--a-off-field); }
 :root:root :where([data-part="date"] > [data-el="box"]):where(:not([class])) { box-sizing: border-box; width: max-content; padding: 0; border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); opacity: 0; transition: opacity var(--a-fade) var(--a-ease), display var(--a-fade) allow-discrete, overlay var(--a-fade) allow-discrete; }
 :root:root :where([data-part="date"] > [data-el="box"]:popover-open):where(:not([class])) { opacity: 1; }

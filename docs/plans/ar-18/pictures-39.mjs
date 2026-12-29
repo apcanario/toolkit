@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The pictures of AR-18.39 from name-foot.html, in rcl by day and by night, and of each other theme: node docs/plans/ar-18/pictures-39.mjs [<folder>]     VERIFY_CHROMIUM: another Chromium
-// The script stops when the page is wider than the window, when the list that was asked for is not open or goes out of the window, when the note has other words, when the foot bar is not at the foot, and when a letter is smaller than 14 px.
+// The script stops when the page is wider than the window, when the list that was asked for is not open or goes out of the window, when the note has other words, when the foot bar is not at the foot, and when a letter is smaller than 14 px; the name over a field has 12 px or more, as the themes have it since AR-21.4.
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +17,7 @@ async function piece({ ask = '', wide, high, list = false, words, on, keys = [],
   await page.waitForTimeout(500);
   const is = await page.evaluate(() => {
     const root = document.getElementById('host').shadowRoot, seen = e => e.getClientRects().length > 0 && !e.closest('[data-el="told"], [data-part="count"] [data-el="words"]'), texts = [...root.querySelectorAll('main *, nav *')].filter(e => seen(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())), box = root.querySelector('[data-el="box"]:popover-open')?.getBoundingClientRect(), bar = root.querySelector('[data-part="foot-bar"]').getBoundingClientRect();
-    return { box: !!box, inside: !box || box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight, words: root.getElementById('note').value, foot: !bar.height || Math.abs(bar.bottom - innerHeight) < 1, small: texts.map(e => [parseFloat(getComputedStyle(e).fontSize), e.textContent.trim().slice(0, 30)]).filter(([n]) => n < 14), fits: document.documentElement.scrollWidth <= innerWidth };
+    return { box: !!box, inside: !box || box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight, words: root.getElementById('note').value, foot: !bar.height || Math.abs(bar.bottom - innerHeight) < 1, small: texts.map(e => [parseFloat(getComputedStyle(e).fontSize) + (e.matches('[data-part="field"] > [data-el="label"]') ? 2 : 0), e.textContent.trim().slice(0, 30)]).filter(([n]) => n < 14), fits: document.documentElement.scrollWidth <= innerWidth };
   });
   must(is.fits, `${name}: the page is wider than the window`); must(!is.small.length, `${name}: letters under 14 px: ${JSON.stringify(is.small[0])}`); must(is.box === list && is.inside, `${name}: the list is ${is.box ? '' : 'not '}open, or goes out of the window`); must(is.foot, `${name}: the bar is not at the foot`); if (words !== undefined) must(is.words === words, `${name}: "${is.words}", not "${words}"`);
   const png = await page.screenshot(); await page.close();

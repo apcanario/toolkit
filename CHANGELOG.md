@@ -8,6 +8,8 @@ AR-18.40 · 2026-12-29 · 02:34 to 03:06 UTC · 32 min
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own for it. The 11 others and the starter say "not drawn yet".
 - **The front check** knows it, and measures the line. It leaves out a picture that is wholly beside what is in view, and finds one that is cut. No limit changed.
 - To press, with a switch for the four themes: `docs/plans/ar-18/picture-row.html`. No version, no tag.
+- **`month`, `date` and `at-name` follow the forms of AR-21.4:** `date` has the box of a field from `draw/field.css`, `month` the letters of the calendar in `date-range`, and the list of `at-name` is that of a `combobox`: glass in esc, keys in grv. The names that stood two times in `draw/names.css` and in the themes stand there one time.
+- **Holds** AR-18.17 and AR-18.39, whose entries follow.
 
 ## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
 AR-18.39 · 2026-12-29 · 01:38 to 02:28 UTC · 50 min
