@@ -16,7 +16,7 @@ It writes in `lib/look/`, and in the lock. What you do next depends on the compo
 
 **Neither begins with `<div data-cell`:** nothing to do. This component has one markup for all themes but `rstr`, so your page and your script stay as they are. So it is for most components of an app, as `work-table`, `form`, `menu` and `top-bar`. An app of 20 of them: `ui/example/` in the source.
 
-**One of the two begins with `<div data-cell`:** each theme draws it in its own way, and has its own markup, as `tabs` and `table`. So it is too with `field`, `select`, `checkbox`, `radio` and `search` when you take them alone: `rcl`, `esc`, `portfolio` and `grv` have the one markup, and the others their own. For these:
+**One of the two begins with `<div data-cell`:** each theme draws it in its own way, and has its own markup, as `tabs` and `card`. For these:
 
 1. Copy the markup of each one from `lib/look/markup/` into your page again, in the place of the old one. Until then it looks broken.
 2. Write your words again, and each `value`, `id`, `aria-label`, `min` and `max` that was yours. Delete again what you deleted from the demo. Your script stays as it is.

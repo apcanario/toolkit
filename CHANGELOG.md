@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-29 — AR-22.1: twenty shared components get the one markup (no version)
+AR-22.1 · 2026-12-29 · 14:47 to 18:41 UTC · 3 h 54 min
+- **20 components that each theme drew by hand** have one markup, and their layout and default drawing in the base (`ui/lib/draw/`): `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`, and the instruments `bands`, `breath-ring` and `halo`. In rcl, esc, portfolio and grv only the character of the theme is left, in `theme.css`.
+- **The row says 22.** `scenes` and `strip` are in that 22 and also in the 8 instruments that it says not to touch. They wait for the last part.
+- **The way for all shared ones:** `take.py`, the board, the front check, the template, the documentation and "Make your kit" take a shared component from the base, an instrument and a form of a part too. The ten themes from values alone give the one markup as well, for these 20 and for `field`, `select`, `checkbox`, `radio` and `search` taken alone. Old markup in a `[data-cell]` keeps its drawing in the ten.
+- **Movement is made of names:** how a drawer comes, a sign that turns, a note that fades, the small breath ring. A theme can take each of them away.
+- **The app of AR-21.8 holds each of the 20 in all 14 themes** (`ui/tests/lib-example.spec.ts`): light and dark, large and dense, 390, 1024 and 1440 px, under a hand and a press, with words 40 percent longer. It found weak words under a press in three places, and words out of their box in four themes; repaired.
+- **Repaired in `take.py`:** a selector with four brackets in each other lost its head with no word, and a rule for `:active` was there at rest.
+- **Before and after,** 2,208 pairs of pictures, and each difference with its name: `docs/plans/ar-22/README.md`. Which component is in which of the four parts stands there too.
+- No version, no tag, no limit changed.
+
 ## 2026-12-29 — TK-52: the step that fetches the code gets a second try (no version)
 TK-52 · 2026-12-29 · 17:51 to 18:17 UTC · 26 min
 - **`ci.yml`:** each `actions/checkout` has a limit of 2 minutes, and when it does not end with success, the same step runs one time more, with the same limit. When that one fails too, the job is red. In 3 of 308 checkouts on 29 December the step took 26 to 31 minutes, where the median is 9 s.

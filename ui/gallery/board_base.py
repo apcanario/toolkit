@@ -39,8 +39,9 @@ INNER = ["button", "field", "menu", "message-to-close", "nothing-here", "popover
 
 # these ask for something as a field does, and have its rows: the drawing of the field comes with them
 ASKS = {"select", "search", "combobox", "multiselect"}
-# the base draws these in some looks, and the other looks draw them by hand
-SHARED = {"field", "select", "search", "checkbox", "radio"}
+# the base draws these in some looks, and the other looks draw them by hand. A row of AR-22 that moves some of them adds them here
+SHARED = {"field", "select", "search", "checkbox", "radio",
+          "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo"}
 
 
 def based(there) -> list[str]:
@@ -48,12 +49,32 @@ def based(there) -> list[str]:
     return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
 
 
+def bare_of(part: str, there) -> str:
+    """The file with the one markup of a part that the base draws: a standard part, or an instrument."""
+    return next((f for f in (f"{PATH}/parts/{part}.html", f"{PATH}/instruments/{part}.html") if f in there), f"{PATH}/parts/{part}.html")
+
+
 def stamp(part: str, bare: str) -> str:
     """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them.
     A part of SHARED has a place for each element in it, for a look that draws it by hand has boxes of its own round them: else such a box would go with what is in it."""
-    deep = set(re.findall(r'data-part="([\w-]+)"', bare)) <= SHARED
+    deep = part in SHARED or set(re.findall(r'data-part="([\w-]+)"', bare)) <= SHARED
+    # a drawer and what lies behind it stand after the place, or the place would cut them
+    over_page = lambda n: n[1].get("data-part") == "drawer" or "data-scrim" in n[1]
     place = lambda n: f'<i data-el="{n[1]["data-el"]}">' + ("".join(place(c) for c in n[2] if not isinstance(c, str) and "data-el" in c[1]) if deep else "") + "</i>"
-    return f'<div data-place="{part}">' + "".join(place(n) for n in Tree(bare).top[2] if not isinstance(n, str)) + "</div>"
+    top = [n for n in Tree(bare).top[2] if not isinstance(n, str)]
+    return f'<div data-place="{part}">' + "".join(place(n) for n in top if not over_page(n)) + "</div>" + "".join(place(n) for n in top if over_page(n))
+
+
+def apiece(names: str) -> list[str]:
+    """The selectors of a list, cut at the commas that stand in no bracket, as deep as they may go. A pattern that knew three brackets lost the head of a selector with four, and what was for `:active` was there at rest."""
+    out, deep = [""], 0
+    for part in re.findall(r"""\[[^\]]*\]|"[^"]*"|.""", names, re.S):
+        deep += (part == "(") - (part == ")")
+        if part == "," and not deep:
+            out.append("")
+        else:
+            out[-1] += part
+    return out
 
 
 def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART) -> str:
@@ -73,7 +94,7 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
             out += (f":where({name})" if page else ", ".join(CELLED if n == ":root" else f":host({n}) {CELLED}" for n in name.split(", "))) + f" {{{body}}}\n"
         else:
             each = []
-            for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):
+            for one in apiece(name):
                 sel, tail = re.fullmatch(r"(.*?)(::[\w-]+(?:\([\w-]+\))?)?", one.strip(), re.S).groups()
                 each.append(f"{before}:where({sel}){apart if page else ''}{tail or ''}")
             out += f"{', '.join(each)} {{{body}}}\n"

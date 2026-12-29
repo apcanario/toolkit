@@ -1,0 +1,10 @@
+/* The default drawing of a link: underlined, always. One that was opened is quieter and has points for a line, and one that leaves the site has an arrow after it. Alone on its line it is as high as a hit. */
+[data-part="link"] { color: var(--a-link); text-decoration: underline var(--a-link-line); text-underline-offset: 4px; }
+[data-part="link"]:is(:visited, [data-visited]) { color: var(--a-link-seen); } [data-part="link"][data-visited] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+[data-el="group"]:has(> [data-part="link"]) { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; margin: 0; overflow-wrap: anywhere; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); } [data-el="group"]:has(> [data-part="link"]) > p { margin: 0 0 4px; line-height: calc(1.75 - .25 * var(--a-dense)); }
+[data-el="group"]:has(> [data-part="link"]) > [data-part="link"] { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--a-hit); overflow-wrap: anywhere; }
+[data-part="link"][rel~="external"]::after { content: ""; flex: none; display: inline-block; width: 12px; height: 12px; background: currentColor; clip-path: var(--a-sign-out); } [data-part="link"][rel~="external"]:not([data-el="group"]:has(> [data-part="link"]) > *)::after { margin-inline-start: 6px; }
+@media (hover: hover) { [data-part="link"]:hover:not(:active) { text-decoration-thickness: calc(2 * var(--a-link-line)); } }
+[data-part="link"]:active { background: var(--a-soft); color: var(--a-ink); text-decoration-thickness: 3px; }
+[data-part="link"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 0; } [data-el="group"]:has(> [data-part="link"]) > [data-part="link"]:focus-visible { outline-offset: 3px; }
+@media (forced-colors: active) { [data-part="link"][rel~="external"]::after { forced-color-adjust: none; background: LinkText; } }

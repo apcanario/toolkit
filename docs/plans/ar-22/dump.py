@@ -1,0 +1,29 @@
+"""What a checkout draws of the twenty of AR-22.1 in the four themes, as JSON: python3 docs/plans/ar-22/dump.py <folder of the checkout> <out.json>. same.mjs and pictures.mjs read it."""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+out = Path(sys.argv[2]).resolve()
+os.chdir(sys.argv[1])
+sys.path[:0] = ["ui/gallery", "ui"]
+import board_build as board  # noqa: E402
+
+PARTS = "contents continue copy drawer edit-list fit grouped-list hidden-controls link long-press questions reader slider-ticks table theme tick-row wide".split()
+PLAYED = ["bands", "breath-ring", "halo"]
+UI, text = Path("ui"), lambda f: f.read_text("utf-8")
+bare = {p: text(UI / "lib" / ("instruments" if p in PLAYED else "parts") / f"{p}.html").strip() for p in [*PARTS, *PLAYED]}
+lib = "".join(text(UI / "lib" / f) for f in ("lib.css", *(f"{p}.css" for p in PARTS if (UI / "lib" / f"{p}.css").exists()), "instruments/instruments.css", "instruments/bands.css", "instruments/breath-ring.css"))
+looks = {}
+for name in ("rcl", "esc", "portfolio", "grv"):
+    folder = (UI / "fronts" / name).resolve()
+    css, faces = board.tokens_css(folder, False), ""
+    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "instruments/bands.css", "instruments/breath-ring.css"):
+        if (folder / sheet).exists():
+            face, more = board.for_document(text(folder / sheet))
+            faces, css = faces + face, css + more
+    new, base = board.based(folder, [*bare])
+    hand = lambda p: re.sub(r"\s*\n\s*", "", text(folder / ("instruments" if p in PLAYED else "markup") / f"{p}.html"))
+    looks[name] = {"css": css + base, "faces": board.inside(board.Look(name, "", folder, {}, "", faces, {}, {})), "cells": {p: board.board_still.dress(html, new.get(p) or hand(p)) for p, html in bare.items()}}
+out.write_text(json.dumps({"lib": lib, "frame": text(UI / "gallery" / "frame.css"), "looks": looks}), "utf-8")
