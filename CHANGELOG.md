@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
-AM-9 · 2026-12-29 · 20:26 to 00:00 UTC · 0 min
+AM-9 · 2026-12-29 · 20:26 to 21:21 UTC · 55 min
 - **The version:** `ui/product/VERSION` is 0.6.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.6.0]`. 27 new components, and one markup for 115 components in 14 themes. The text for the release: `docs/plans/ds-5/release-0.6.0.md`. The source is `main`.
 - **What breaks for a user of 0.5.0:** markup to copy again, 88 components in `rcl`, 25 in each other theme, none in `rstr`. Tried with all 141 names of 0.5.0 in 15 themes, updated to a build of this branch: no file gone, no export gone, no colour name gone at the top of a `look.css`. In the ten themes of values, and in `rstr`, the old markup looks as before.
 - **The `take.py` of 0.5.0 stops at this version.** It knows no base: an update with it took 88 markups of `rcl` away and brought none. The list of armory has form 2 now, which it refuses, with the address of the new one. The new one reads both forms. The review found it.
