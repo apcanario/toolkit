@@ -59,6 +59,11 @@ test('with no script it is a link of the browser, and an id that is not there do
   await page.keyboard.press('Enter'); await expect(page).toHaveURL(/#orders$/);
   await open(page, bare('skip-link').replace('#orders', '#gone')); await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); expect(await at(page)).toBe('To the content');
 });
+test('a link to another page is left to the browser, one to this page in full is not; an id with a sign in it', async ({ page }) => {
+  const go = async (href: string, id: string) => { await open(page, bare('skip-link').replace('#orders', href).replace('id="orders"', `id="${id}"`)); await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); };
+  for (const [href, id] of [['/page.html#orders', 'orders'], ['#caf%C3%A9', 'café'], ['#50%', '50%'], ['#a%20b', 'a%20b']]) { await go(href!, id!); expect(await has(page), href).toBe(id); }
+  const asked = page.waitForRequest('**/other.html', { timeout: 5000 }); await go('/other.html#orders', 'orders'); await asked;
+});
 test('a screen reader hears a link, and axe finds nothing', async ({ page }) => {
   await open(page, whole()); expect(await link(page).evaluate(el => el === document.querySelector('a, button')), 'the first of the page').toBe(true);
   await expect(page.getByRole('link', { name: 'To the content' })).toHaveCount(1);

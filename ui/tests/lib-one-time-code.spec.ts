@@ -2,6 +2,7 @@
 // Read: autocomplete="one-time-code" in the HTML standard.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { bare, open, told } from './desk-page';
 import { drawn } from './drawn';
 
@@ -57,6 +58,41 @@ test('a keyboard that puts a word together: the cells go along, and the whole co
   await open(page, `<form>${LETTERS}</form>`, { css: CSS }); await input(page).focus(); const cdp = await page.context().newCDPSession(page);
   for (const text of ['a', 'ab1', 'ab12cd']) { await cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length }); expect((await cells(page)).replace(/[[\]]/g, '')).toBe(text.toUpperCase().padEnd(6, '.')); }
   await cdp.send('Input.insertText', { text: 'ab12cd' }).catch(() => {}); expect(await input(page).inputValue()).toBe('AB12CD'); expect(await codes(page)).toEqual(['AB12CD']);
+});
+test('a part of a code is pasted: it goes over what stands there, in a full code and in one that is not', async ({ page }) => {
+  await open(page, FORM, { css: CSS }); await input(page).focus();
+  for (const [has, want] of [['482913', '477913'], ['4829', '4779'], ['48291', '47791']]) { await input(page).fill(has!); await page.keyboard.press('Home'); await page.keyboard.press('ArrowRight'); await paste(page, '7 7'); expect(await input(page).inputValue(), has).toBe(want); }
+});
+test('the app empties it, and the same code comes again: the app hears it again', async ({ page }) => {
+  await open(page, FORM, { css: CSS }); await input(page).focus(); await paste(page, '482913'); expect(await codes(page)).toEqual(['482913']);
+  await page.evaluate(() => { const w = window as any; w.one('#code').value = ''; w.sync(w.one('[data-part="one-time-code"]')); }); await paste(page, '482913'); expect(await codes(page)).toEqual(['482913']);
+});
+test('a text that is dragged into it, with a space in it', async ({ page }) => {
+  await open(page, `<textarea id="message" style="font: 30px Arial">482 913</textarea>${FORM}`, { css: CSS }); await page.locator('#message').focus(); await page.keyboard.press('Control+a');
+  const a = (await page.locator('#message').boundingBox())!, b = (await input(page).boundingBox())!; await page.mouse.move(a.x + 30, a.y + 18); await page.mouse.down(); await page.mouse.move(b.x + 40, b.y + 20, { steps: 6 }); await page.mouse.up();
+  expect(await input(page).inputValue()).toBe('482913'); expect(await codes(page)).toEqual(['482913']);
+});
+test('letters can be taken back, and the app never sees a small one', async ({ page }) => {
+  await open(page, `<form>${LETTERS}</form>`, { css: CSS }); await input(page).evaluate(i => { (window as any).seen = []; i.addEventListener('input', () => (window as any).seen.push((i as HTMLInputElement).value)); });
+  await input(page).focus(); await page.keyboard.type('abc'); expect(await page.evaluate(() => (window as any).seen)).toEqual(['A', 'AB', 'ABC']); await page.keyboard.press('Home'); await page.keyboard.type('x'); expect(await input(page).inputValue()).toBe('XBC'); await page.keyboard.press('Control+z'); expect(await input(page).inputValue()).toBe('ABC');
+});
+test('a no of the server and a reset: one after the other in one go, a reset that the app stops, and another value of the app', async ({ page }) => {
+  await open(page, FORM, { css: CSS }); const now = () => page.evaluate(() => { const i = (window as any).one('#code'), e = (window as any).one('[data-el="error"]'); return [i.value, e.hidden ? '' : e.textContent, i.checkValidity()]; });
+  const HAS = `const w = window, el = w.one('[data-part="one-time-code"]'), i = w.one('#code'), form = document.querySelector('form'), { refuse } = w.lib['one-time-code'];`;
+  await page.evaluate(`{ ${HAS} HTMLFormElement.prototype.reset.call(form); i.value = '111111'; w.sync(el); refuse(el, 'Old code'); }`); await drawn(page); expect(await now()).toEqual(['111111', 'Old code', false]);
+  await page.evaluate(`{ ${HAS} form.addEventListener('reset', e => e.preventDefault(), { once: true }); HTMLFormElement.prototype.reset.call(form); }`); await drawn(page); expect(await now(), 'the app stopped the reset').toEqual(['111111', 'Old code', false]);
+  await page.evaluate(`{ ${HAS} i.value = '507731'; w.sync(el); }`); expect(await now(), 'the server never saw this one').toEqual(['507731', '', true]);
+});
+test('a code that stands outside of its form is emptied with it', async ({ page }) => {
+  await open(page, `${ONE.replace('name="code"', 'name="code" form="far"')}<form id="far"><button type="reset" id="reset">Again</button></form>`, { css: CSS }); await input(page).focus(); await page.keyboard.type('482'); await page.locator('#reset').press('Enter'); await expect.poll(() => cells(page)).toBe('......');
+});
+test('the app says no at once, in its listener', async ({ page }) => {
+  await open(page, FORM, { css: CSS, app: "root.addEventListener('partchange', e => { if (e.detail.value) window.lib['one-time-code'].refuse(e.target, 'Not this one'); });" }); await input(page).focus(); await page.keyboard.type('482913');
+  await expect(wrong(page)).toHaveText('Not this one'); await expect(wrong(page)).toBeVisible(); await page.keyboard.type('5'); expect(await input(page).inputValue()).toBe('5'); await expect(wrong(page)).toBeHidden();
+});
+test('in forced colours the cells of a wrong code are not as the others', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' }); await open(page, FORM, { css: readFileSync(new URL('../lib/draw/one-time-code.css', import.meta.url), 'utf8') }); const line = () => page.locator('[data-el="cell"]').first().evaluate(c => getComputedStyle(c).borderStyle);
+  const before = await line(); await page.locator('#send').click(); await expect(wrong(page)).toBeVisible(); expect(await line()).not.toBe(before);
 });
 test('what is wrong: a code that is not whole says so when a person leaves it, and it goes when the last digit is there', async ({ page }) => {
   await open(page, FORM, { css: CSS }); await input(page).focus(); await page.keyboard.type('482'); await expect(wrong(page), 'not while one types').toBeHidden(); await page.keyboard.press('Tab');

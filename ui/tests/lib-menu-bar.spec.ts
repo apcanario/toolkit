@@ -53,6 +53,7 @@ test('by mouse: a press opens, the way along the row opens the next one, three l
   await told(page); await item(page, 'Small').click(); expect(await openOnes(page)).toBe(''); expect(await chosen(page)).toEqual([['picture', 'small', true]]);
   await name(page, 'File').click(); await item(page, 'Save as').click(); expect(await openOnes(page)).toBe('file save-as'); await page.mouse.click(800, 500); await expect(page.locator('#file')).toBeHidden(); expect(await openOnes(page)).toBe('');
   await name(page, 'File').click(); await name(page, 'File').click(); expect(await openOnes(page), 'the second press closes it').toBe('');
+  await name(page, 'File').click(); await name(page, 'Edit').hover(); await name(page, 'Edit').click(); expect(await openOnes(page), 'also one that the way along the row opened').toBe('');
 });
 test('a tick turns, and the app can keep it', async ({ page }) => {
   await open(page, OUT, { css: CSS }); await name(page, 'View').click(); await told(page); await page.getByRole('menuitemcheckbox', { name: 'Show the rulers' }).click();

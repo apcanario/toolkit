@@ -23,7 +23,7 @@
   "types": { "of": ["menu"] },
   "keys": {
     "Tab": "to the name that had the focus last, and out of the bar: it is one stop. In a menu: closes all, and the focus goes on",
-    "ArrowRight, ArrowLeft": "on a name: the next name, the one before, and round. In a menu: into the level below and back out of it; where there is no such level, the menu of the next name or of the one before opens. From right to left the other way round",
+    "ArrowRight, ArrowLeft": "on a name: the next name, the one before, and round. In a menu: into the level below and back out of it; where there is no such level, the menu of the next name or of the one before opens; at a name that is off nothing is open any more, and one opens the next by hand. From right to left the other way round",
     "ArrowDown, ArrowUp": "on a name: opens its menu, the focus on the first item or on the last. In a menu: the next item, the one before",
     "Enter, Space": "on a name: opens its menu. On an item: does it, or opens its level below",
     "Home, End": "the first and the last name, or item",

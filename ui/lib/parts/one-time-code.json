@@ -7,10 +7,10 @@
     "one-time-code": "any element in the field, round the input and its cells; it is the part. Optional: data-takes=\"letters\" for a code of letters and digits",
     "input": "in it, first: one native input with type=\"text\" and a name. It lies unseen over the cells, and a screen reader hears it alone",
     "cells": "after the input: a span with aria-hidden=\"true\"",
-    "cell": "in it: an empty span for each character of the code. How many there are is how long the code is"
+    "cell": "in it: an empty span for each character of the code. How many there are is how long the code is. An app that changes that number later writes maxlength and pattern too"
   },
   "takes": { "data-takes": "optional: \"letters\", for letters and digits. With none: digits alone" },
-  "calls": ["refuse(el, words): the server said no. The words stand in the error, all of the code is marked and has the focus; with the first change they go"],
+  "calls": ["refuse(el, words): the server said no. The words stand in the error, all of the code is marked and has the focus; with the first change they go. They need the error of the field; with none the browser shows them"],
   "layout": "one-time-code.css: the cells in one row, from left to right in each language; the input over all of them. Before the script runs the cells are away, and it is a plain input",
   "states": {
     "rest": "",

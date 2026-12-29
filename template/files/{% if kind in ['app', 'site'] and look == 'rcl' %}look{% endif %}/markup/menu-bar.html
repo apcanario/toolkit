@@ -1,0 +1,25 @@
+<div data-part="menu-bar" data-el="menu-bar" aria-label="Drawing">
+<button type="button" data-el="opener" popovertarget="file">File</button>
+<div data-part="menu" data-el="menu" id="file" popover>
+<button type="button" data-el="item" value="open">Open…</button>
+<button type="button" data-el="item" popovertarget="save-as">Save as</button>
+<div data-part="menu" data-el="menu" id="save-as" popover>
+<button type="button" data-el="item" popovertarget="picture">Picture</button>
+<div data-part="menu" data-el="menu" id="picture" popover>
+<button type="button" data-el="item" value="small">Small</button>
+<button type="button" data-el="item" value="large">Large</button>
+</div>
+<button type="button" data-el="item" value="paper">Paper</button>
+</div>
+</div>
+<button type="button" data-el="opener" popovertarget="edit">Edit</button>
+<div data-part="menu" data-el="menu" id="edit" popover>
+<button type="button" data-el="item" value="undo" aria-disabled="true">Undo</button>
+<button type="button" data-el="item" value="copy">Copy</button>
+</div>
+<button type="button" data-el="opener" popovertarget="view">View</button>
+<div data-part="menu" data-el="menu" id="view" popover>
+<button type="button" data-el="item" value="grid" aria-checked="true">Show the grid</button>
+<button type="button" data-el="item" value="rulers" aria-checked="false">Show the rulers</button>
+</div>
+</div>

@@ -8,6 +8,6 @@ export type OneTimeCodeDetail = OneOf<
 declare module './core.js' {
   interface Parts { 'one-time-code': { element: HTMLElement, detail: OneTimeCodeDetail } }
 }
-/** refuse(el, words): the server said no. The words stand in the error, all of the code is marked and has the focus; with the first change they go */
+/** refuse(el, words): the server said no. The words stand in the error, all of the code is marked and has the focus; with the first change they go. They need the error of the field; with none the browser shows them */
 export declare const refuse: (el: HTMLElement, words: string) => void;
 export {};

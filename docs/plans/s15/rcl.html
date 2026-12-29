@@ -3033,6 +3033,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:where(:has(> [data-place])) [data-el="input"]:where([data-part="one-time-code"] > [data-el="input"]:disabled) { cursor: default; }
 [data-cell]:where(:has(> [data-place])) [data-el="cells"]:where([data-part="one-time-code"] > [data-el="input"]:disabled + [data-el="cells"]) { opacity: var(--a-off-field); }
 @media (forced-colors: active) {
+[data-cell]:where(:has(> [data-place])) [data-el="cell"]:where([data-part="one-time-code"] > [data-el="input"][aria-invalid="true"] + [data-el="cells"] > [data-el="cell"]) { border-width: 3px; border-style: double; }
 [data-cell]:where(:has(> [data-place])) [data-el="cell"]:where([data-part="one-time-code"] > [data-el="cells"] > [data-el="cell"][data-now]) { outline-color: Highlight; }
 [data-cell]:where(:has(> [data-place])) [data-el="cell"]:where([data-part="one-time-code"] > [data-el="cells"] > [data-el="cell"][data-now]:empty)::before { forced-color-adjust: none; background: CanvasText; }
 }

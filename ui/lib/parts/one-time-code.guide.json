@@ -46,6 +46,7 @@
     "more than about eight characters have no room on a phone: ask for a shorter code",
     "the offer of a phone was read and not tried: a test puts the code in as a browser does",
     "a magnifier that goes with the caret can stand a little beside the cell, for the caret is that of the unseen input",
+    "a stroke of the mouse over the cells marks none of them: a press goes to one cell, and the keys mark some",
     "only tried in Chromium",
     "no person has tested it with a screen reader"
   ],
