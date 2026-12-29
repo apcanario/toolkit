@@ -12,6 +12,19 @@
 - Backlog, a find: `ui/breaking.mjs` does not tell an app when the functions of a contract (`calls`) or its `types` change.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 
+**A press that makes no sound (2026-12-29, step TK-55):** the test pressed in the one frame in which the browser leaves out a tile that has just come back into view. The repair is in `see()` of `ui/tests/board-instruments.spec.ts`. A person cannot meet it. Nothing in the library or the board changed. No version.
+- **Waits for Pedro:** the merge.
+- **For a test that brings a tile of the board into view and presses on it with the mouse:** first `drawn()` (two frames), then ask with `elementFromPoint` if what is in it lies there. The question alone says yes right after the jump, and one frame later it is no. `node docs/plans/tk-55/window.mjs` shows it each time.
+- Not seen: WebKit and Firefox, and the Chromium v1260 of GitHub by hand; the pull request runs the test there.
+
+**The tests of `ui`, `drift` and `release` in half of the time (2026-12-29, step TK-54):** `docs/plans/tk-54/README.md` has the causes and the cuts. No version.
+- **Waits for Pedro:** the merge.
+- **To decide, for Pedro:** a limit and a second try for the step "Install media kit dependencies" (ffmpeg) in `ci.yml`. It took 14.6 minutes in run 52595103996, where it takes 30 s. The file is guarded.
+- **For a new test of the documentation site that needs a copy of `ui/`:** a function that changes the copy goes into `COPIES` of `ui/test_docs.py`, and `self.copy("<name>")` gives its site and its faults. A build in the test itself costs 10 s alone.
+- **For work that can go side by side in a Python test:** `done([...])` of `ui/side_by_side.py`. Each piece writes in a folder of its own.
+- **How fast the machine of this job was:** the 45 tests of `drift` say it, 2.3 s on a fast one and 3.9 on a slow one.
+- **`ui/docs/check.py` keeps what it has read,** by the whole text of a page. Nobody may change a `Page` after it is made.
+
 **armory 0.6.0 (2026-12-29, step AM-9):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.6.0.md`. It is built from the merge commit of this pull request on `main`.
 - **Waits for Pedro:** Publish, with the tag `ui-v0.6.0`, when `main` of armory has the build.
 - **A new file that the check of a look reads** goes into `WANTED` of `ui/product/build.py`, or the check does not start in the public folder. `test_each_script_has_what_it_imports` in `ui/test_product.py` finds a missing import; a file that is only read at run time it does not find.
@@ -34,7 +47,6 @@
 - **`python3 -m unittest discover -s design`** takes about 7 minutes longer, for the looks are checked there. `ui/tests/lib-looks.spec.ts` and `ui/tests/lib-planted.spec.ts` are gone.
 - **A test that reads the documentation site** takes `docsSite()` of `ui/tests/docs-site.ts`.
 - **For more time in `board`, if it is needed:** six machines, about 9 minutes each in the place of 13. It is a change of `ci.yml` and needs a yes of Pedro.
-- Backlog, a find: `units (ui drift release)` took 11 to 25 minutes on 29 December and is often the longest job of all. It has no budget, and nobody looked for the cause.
 - Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back.
 - Backlog, a find: "reduced motion: no slide" in `ui/tests/swap.spec.ts` opens the one file with 15 looks for each look. The files of one look (`openLook()`) have the same tiles. Left to TK-49, which works on those tests.
 - Backlog, a find: the front check says nothing about a chosen item of `tree`, or a switch of `switch-field`, that slides for a person who asked for less motion. The test above presses them. Not known: if the fault that was planted there is seen by a person at all.
@@ -677,7 +689,7 @@
 - **Backlog: a test of the board that hangs now and then, cause not known.** (Looked into in TK-31, above: not made to hang, the cause still open.) `ui/tests/swap-layout.spec.ts:145` (axe, with the toast and the sheet open) ran out of its 90 s two times on GitHub: `eightbit` in run 52208672361, job 161447107530, where `drawn()` at line 160 waited for two frames that did not come; `rcl` in run 52211519713, job 161456530659, where the press on "Open sheet" at line 157 waited until the button "stands still", for which Playwright needs frames too. It takes 9 to 13 s else, so the limit is not the cause.
   - **Not the branch AM-3, on which both came:** the page that the test opens (`ui/gallery/out/switchboard.html`) was byte for byte that of `main`, the test was the same, and `main` at e1ba331b was green with the bytes of the second one.
   - **What to look at first:** of the 45 runs since 27 December, 14:00 UTC, that have this test, 31 are without the new `modal()` of `ui/lib/sheet.js` (AR-18.7) and none is red; 14 have it and two are red. That is a hint and no proof. GitHub has Chromium v1260; the runs by hand were in v1243 and never hung. Next step: keep the trace of a red run.
-- **Backlog: a press that makes no sound, one time.** `ui/tests/board-instruments.spec.ts:157`, "sound: off until a person turns it on", was red on GitHub in run 52220647116, job 161485528846: after a press on the touch pad 12 tones were counted and not 20. 51 other runs of these days were green, and 52 here, 12 of them with late frames. The board was byte for byte that of `main`. Likely and not proved: a tile has its size before its first picture, and until then no press reaches what is in it; `press()` in that test does not wait for the surface under the mouse, as `ui/tests/lib-docs.spec.ts` does for the radar.
+- **Done in TK-55: a press that makes no sound, one time.** The browser left out what is in the tile for one frame after a jump, and the press fell into it. `docs/plans/tk-55/README.md`.
 - Open: the search and "Which part?" do not find a part that is only planned.
 - Open: the files of a look load with the page, though the looks stand last now. To let them wait, the board (`ui/gallery/board.js`) must not ask for its typeface at the start: `content-visibility` alone was tried and saved nothing.
 - Not seen: a jump to "Looks" in Safari, while the examples over it still get their height. In Chromium a test holds it.

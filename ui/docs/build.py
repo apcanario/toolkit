@@ -180,6 +180,7 @@ class Library:
 
     def __init__(self, ui: Path, found: bool = False, commit: str | None = None):
         self.ui, self.lib, self.kit = ui, ui / "lib", board_of(ui)
+        self.lacking = {}  # of lacks(): { look: the parts }
         self.commit = commit_of(ui) if commit is None else commit
         self.robots = "" if found else '<meta name="robots" content="noindex, nofollow">\n'
         board = self.kit.read(ui, check=False)
@@ -849,10 +850,12 @@ def kit_page(lib: Library, out: Path, taken: dict | None) -> list:
                              ["Send a person to a kit: the address of the page holds it, as in ", Code("make-your-kit.html#look=ram&main=1f6feb&corner=12&shadow=hard"), "."]])])]
 
 
-def lacks(lib: Library, look: str) -> set[str]:
+def lacks(lib: Library, look: str) -> frozenset[str]:
     """What nobody gets drawn in this look. A look with a values.css has the parts of the base from its values alone, when take.py brings them; the board does not show them yet."""
-    waits = set(lib.board.undrawn.get(look, []))
-    return waits - {f.stem for f in (lib.lib / "draw").glob("*.css")} if (lib.board.looks[look].folder / "values.css").is_file() else waits
+    if look not in lib.lacking:  # asked for each component on each page: the folder is read one time
+        waits = frozenset(lib.board.undrawn.get(look, []))
+        lib.lacking[look] = waits - {f.stem for f in (lib.lib / "draw").glob("*.css")} if (lib.board.looks[look].folder / "values.css").is_file() else waits
+    return lib.lacking[look]
 
 
 class Files:
