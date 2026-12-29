@@ -16,6 +16,7 @@
 :where([data-part="error-page"] [data-el="ways"] > *) { max-width: 100%; }
 :where([data-part="error-page"]) :where([data-el="title"], [data-el="text"], [data-el="again"], [data-el="trace"]) { margin: 0; }
 :where([data-part="error-page"] [data-el="number"]) { user-select: all; -webkit-user-select: all; }
+:where([data-part="error-page"]) { justify-self: stretch; }
 :where([data-part="used-space"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-width: 0; }
 :where([data-part="used-space"]) > * { min-width: 0; }
 :where([data-part="used-space"]) > :where([data-el="bar"], [data-el="said"]) { grid-column: 1 / -1; }
@@ -29,6 +30,7 @@
 :where([data-part="used-space"][data-small]) > :where([data-el="bar"]) { grid-area: 1 / 2; }
 [data-part="used-space"][data-small] { position: relative; } [data-part="used-space"][data-small] > [data-el="label"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="used-space"][data-small] > [data-el="said"] { display: none; }
+:where([data-part="used-space"]) { justify-self: stretch; }
 :host {
 --bg: #efeee9;
 --fg: #101014;

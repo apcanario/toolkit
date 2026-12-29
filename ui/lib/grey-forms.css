@@ -15,3 +15,5 @@
 :where([data-part="grey-forms"]) { position: relative; }
 /* what comes is of the app. A list of rows stands where the grey ones stood, and one rule of the app wins */
 :where([data-part="grey-forms"] > ul[data-el="content"]) { margin: 0; padding: 0; list-style: none; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="grey-forms"]) { justify-self: stretch; }

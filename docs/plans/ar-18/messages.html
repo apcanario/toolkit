@@ -19,6 +19,7 @@
 :where([data-part="message-to-close"] [data-el="words"]) { flex: 999 1 13em; min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="message-to-close"] [data-el="action"]) { flex: 1 0 auto; max-width: 100%; }
 :where([data-part="message-to-close"]) :where([data-el="title"], [data-el="text"], [data-el="again"]) { margin: 0; }
+:where([data-part="message-to-close"]) { justify-self: stretch; }
 :where([data-part="app-message"]) { position: sticky; z-index: 3; top: 0; min-width: 0; }
 @media (max-height: 420px) { :where([data-part="app-message"]) { position: static; } }
 [data-part="app-message"]:not(:has(> [data-el="message"]:not([hidden]))) { position: absolute; }

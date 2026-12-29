@@ -3,3 +3,5 @@
 :where([data-part="progress"]) > :where([data-el="bar"], [data-el="said"]) { grid-column: 1 / -1; }
 :where([data-part="progress"]) > :where([data-el="bar"]) { display: block; width: 100%; }
 :where([data-part="progress"]) > :where([data-el="label"], [data-el="said"]) { overflow-wrap: anywhere; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="progress"]) { justify-self: stretch; }
