@@ -63,6 +63,10 @@ const FAULTS: [name: string, file: string, from: string, to: string, says: RegEx
   ['core.js sends a name that no contract has', 'core.js', '{ value, on, item }', '{ value, on, item, was: 0 }', /^(?:choice|tabs)\.js sends was in detail/],
   ['the code has a function no more', 'chart.js', 'export function show(', 'function show(', /^parts\/chart\.json: types\.calls has show, and chart\.js does not export it/],
   ['the code takes fewer values', 'chart.js', 'export function show(el, row) {', 'export function show(el) { const row = null;', /^parts\/chart\.json: types\.calls\.show takes 2 values/],
+  ['make() takes a word that the contract does not have', 'dialog.js', 'wide, id, body })', 'wide, id, body, more } = {})', /^parts\/dialog\.json: make\(\) in dialog\.js takes more, and types\.names\.DialogWords/],
+  ['make() takes words that cannot be read', 'dialog.js', 'question, cross, wide, id, body })', 'question, cross, wide, id, body, ...more })', /^parts\/dialog\.json: dialog\.js has make\(\), and its words cannot be compared/],
+  ['make() takes a word no more', 'combobox.js', 'hint, error, required, id })', 'error, required, id })', /^parts\/combobox\.json: types\.names\.ComboboxWords has hint, and make\(\)/],
+  ['the words of make() do not name one', 'parts/breadcrumbs.json', 'Optional: here, the name of this page; between', 'Optional: the name of this page; between', /^parts\/breadcrumbs\.json: types\.names\.BreadcrumbsWords has here, and the words of make\(\)/],
   ['the file was edited by hand', 'tabs.d.ts', 'on: true', 'on: boolean', /^lib\/tabs\.d\.ts is not what its contract says/],
 ];
 for (const [name, file, from, to, says] of FAULTS) {

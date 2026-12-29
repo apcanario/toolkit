@@ -37,7 +37,11 @@
     "partchange": "{open: true, item: the opener} before it opens, {open: false} before it closes, by a button, Escape or a click beside it. preventDefault() stops it. Chrome closes at a second Escape with no other press between",
     "cancel, close": "native. close comes a moment later, and has returnValue"
   },
-  "types": { "element": "HTMLDialogElement", "partchange": ["{ open: true, item: HTMLElement }", "{ open: false }"], "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void" } },
+  "calls": {
+    "show(el, opener)": "opens it, for a person who pressed opener or for your own code",
+    "make(words)": "a dialog from words alone, with this markup, for you to put into the page: title and close, the words of the button that changes nothing. Optional: text; act, the words of the button that does it, and danger when it destroys; question, that must be answered; cross, the name of a close button in the head; wide, as data-wide; id; body, elements of your own after the text. Each word goes in as text, never as HTML. The words are read one time: for others write into the element, or make a new one"
+  },
+  "types": { "element": "HTMLDialogElement", "partchange": ["{ open: true, item: HTMLElement }", "{ open: false }"], "names": { "DialogWords": "{ title: string, close: string, text?: string, act?: string, danger?: boolean, question?: boolean, cross?: string, wide?: 'small' | 'large' | 'huge' | 'full', id?: string, body?: Node | Node[] }" }, "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void", "make": "(words: DialogWords) => HTMLDialogElement" } },
   "keys": {
     "Tab": "the next stop in the dialog, and round its end; Shift and Tab the one before",
     "Escape": "closes the one on top, and no other",
