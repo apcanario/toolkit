@@ -44,6 +44,7 @@ The test itself, corrected by its own judge, on one machine:
 | | esc | grv | portfolio | rcl | the others |
 |---|---|---|---|---|---|
 | main, normal runner on GitHub (the row) | | 133 to 176 for the four | | | 60 to 90 |
+| **this step, on GitHub, 1.28x (job 162390834499)** | 103 | 83 | 81 | 88 | 59 to 77 |
 | here, the machine 1.06x | 120 | 97 | 91 | 89 | 71 to 92 |
 | here, the machine 1.19x | 94 | 89 | 88 | 104 | 68 to 85 |
 | here, 1.22x | 114 | 109 | 106 | 102 | 75 to 95 |
@@ -55,5 +56,7 @@ The test itself, corrected by its own judge, on one machine:
 
 ## Not done
 
+- **`thread` in view, on a slow machine.** On `main` 159 to 259 ms at 1.30x to 1.36x (job 162353801110). With this step 129 to 173 at 1.30x on GitHub, one run; here at 1.73x to 1.75x 192 to 252 in a second measure, and red. It is the same in all looks, so it is another cause: a tile of 414 elements, whose years have `content-visibility: auto`. The browser lays it out, sees which years are in view, and works out those 249 elements in a second round. Nothing is done two times.
+- The fixed work of the judge has no such second round, which can be why `thread` grows more than it on a slow machine. Not measured, and the judge is not changed.
 - When the pause is over the board dresses all that waits in one go, 2 s at CPU 6x. A tap in that time waits for it. In pieces it would not; it is in `docs/NEXT.md`.
 - The four looks still take more than the others: they draw the parts that the others leave out.

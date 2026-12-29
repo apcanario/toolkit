@@ -967,7 +967,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** none, for nothing that a person sees changed.
 
 ### TK-44: a change of look does not draw what waits
-- **Changed:** the board and the toolbar. A change of look in the four looks that the base draws takes 89 to 120 ms with the `picked-card` in view.
+- **Changed:** the board and the toolbar. A change of look in the four looks that the base draws takes 81 to 103 ms with the `picked-card` in view on GitHub.
 - **Decision:** in the frame of a change the board wears the drawings of the parts that one sees, and the whole sheet a moment later. Lost: a sheet for each part all the time, which is a larger change of the board for the same frame; and to leave the names (`--a-...`) away from the tiles that wait, for 15 ms of 300.
 - **Numbers:** 133 to 176 ms before, on a normal runner; single changes of 1,759 to 2,028 ms on a slow one, and none now (`docs/plans/tk-44/README.md`). 748,476 questions of the browser for 429 elements in one frame before. The limit of 200 ms is the same.
 - **Went wrong:** the pause of 300 ms was made so that a change would be quick, and it began with the tap: on a slow machine it ended inside the change and made it ten times longer. The first form of the repair left the board with the drawings of one frame when two changes came close together; the new test that compares each part with both sheets found it.

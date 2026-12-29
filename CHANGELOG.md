@@ -1,9 +1,9 @@
 # Changelog
 
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
-TK-44 · 2026-12-29 · 08:28 to 09:30 UTC · 62 min
+TK-44 · 2026-12-29 · 08:28 to 10:01 UTC · 93 min
 - **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).
-- **The frame of a change has less to do** in esc, grv, portfolio and rcl: it wears the drawings of the parts in view alone, the browser works out the root at once and not element by element, a toolbar measures itself one time, and a tile behind the bar of a phone waits. 89 to 120 ms with the `picked-card` in view, and 133 to 176 before. The limit of 200 is the same.
+- **The frame of a change has less to do** in esc, grv, portfolio and rcl: it wears the drawings of the parts in view alone, the browser works out the root at once and not element by element, a toolbar measures itself one time, and a tile behind the bar of a phone waits. 81 to 103 ms with the `picked-card` in view on GitHub, and 133 to 176 before. The limit of 200 is the same.
 - `ui/lib/toolbar.js`: a second sync in one task, with nothing changed between, measures and writes nothing. An app that took it takes the file again when its row is slow; nothing else changes.
 - No drawing changed. The cause with its measures: `docs/plans/tk-44/README.md`.
 
