@@ -159,8 +159,8 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", Arial Narrow, Arial, sans-serif. Set most often in the parts as `400 16px/1.4`, `900 24px/1`, `500 17px/1.35`.
-- `mono`: "Space Mono", ui-monospace, Menlo, Consolas, monospace. Set most often in the parts as `700 13px/1`, `400 13px/1.5`, `700 13px/1.4`.
+- `sans`: "Archivo", Arial Narrow, Arial, sans-serif. Set most often in the parts as `400 16px/1.4`, `400 18px/1.2`, `900 19px/1`.
+- `mono`: "Space Mono", ui-monospace, Menlo, Consolas, monospace. Set most often in the parts as `700 12px/1.4`, `700 13px/16px`, `700 12px/1`.
 
 Sizes that grow with the window, which the tokens of this format cannot hold:
 
@@ -233,6 +233,8 @@ The tokens under `components` are only what the CSS of a part takes from a token
 
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/markup
 
+- **bands**: The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
+- **breath-ring**: A ring that grows and shrinks with a breath, with the word of the phase in its middle.
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
@@ -358,9 +360,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/instruments
 
-- **bands**: The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
 - **bloom**: Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
-- **breath-ring**: A ring that grows and shrinks with a breath, with the word of the phase in its middle.
 - **cited-answer**: A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
 - **dial**: One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader.
 - **facets**: A filter over a list: several groups at once, with how many things are left at each choice before one taps it.
