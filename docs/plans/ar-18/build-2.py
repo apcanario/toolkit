@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "select", "checkbox", "popover", "menu", "toolbar", "form")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 
 # value, words, more attributes of the tool, more attributes of its item. None: a line between two groups
 TOOLS = [("line", "New line", "", ""), ("grid", "Grid", ' aria-pressed="true"', ' aria-checked="true"'), ("sums", "Sums", ' aria-pressed="false"', ' aria-checked="false"'), None,

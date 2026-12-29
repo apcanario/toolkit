@@ -1,11 +1,44 @@
 # Changelog
 
+## 2026-12-29 — AR-18.46: a plan with bars (no version)
+AR-18.46 · 2026-12-29 · 08:19 to 11:17 UTC · 2 h 58 min (58 min of it a wait for the checks)
+- **`plan`:** bars on a line of time, one for each piece of work, with the days, the weeks, the months or the years over them, as many as have room. The native list stands in the component and is the only place of the days. With no script it is there, open.
+- **It moves by key, by button, by mouse and by finger.** A press or Enter takes a bar into the hand, the arrows move it by a day, with Shift they change its length, Enter puts it down and Escape brings it back. Six buttons do the same. The app hears it one time, and a write that fails puts the bar back.
+- **Right with no colour:** what waits is empty, what is done is full, what is late has strokes, a point in time is a square on its corner, and a word stands beside the name. The front check measures it.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme adds a rule. The 11 others and the starter say "not drawn yet". No limit of a check changed.
+- **No line goes through a name:** the lines of the days stand in the rows, where a bar can be.
+- To press: `docs/plans/ar-18/plan.html`. No version, no tag.
+
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
 TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
 - **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).
 - **The frame of a change has less to do** in esc, grv, portfolio and rcl: it wears the drawings of the parts in view alone, the browser works out the root at once and not element by element, a toolbar measures itself one time, and a tile behind the bar of a phone waits. 81 to 103 ms with the `picked-card` in view on GitHub, and 133 to 176 before. The limit of 200 is the same.
 - `ui/lib/toolbar.js`: a second sync in one task, with nothing changed between, measures and writes nothing. An app that took it takes the file again when its row is slow; nothing else changes.
 - No drawing changed. The cause with its measures: `docs/plans/tk-44/README.md`.
+
+## 2026-12-29 — AR-21.7: the seven that say how it goes (no version)
+AR-21.7 · 2026-12-29 · 07:22 to 10:38 UTC · 3 h 16 min
+- **One markup in rcl, esc, portfolio and grv** for `progress`, `waiting`, `grey-forms`, `message-to-close`, `app-message`, `error-page` and `used-space`. Until now rcl alone drew them. With them the four themes draw each component of a desktop app.
+- **New in the markup:** the two ways of `error-page` are buttons of the library: `Try again` says `data-kind="main"`, and the link beside it has `data-part="button"`.
+- **New names for a theme:** `--a-fault` and `--a-on-fault`, the ground of what went wrong and the sign on it; `--a-empty`, the grey of what is free or not there yet; `--a-used` and `--a-used-over`, the full part of a bar; `--a-weak`, how strong the quiet words of a message are.
+- **One drawing for each thing:** `app-message` brings the cells of `message-to-close`; `upload` and `work-table` have the bar and the wait of `progress` and `waiting`, and no copy of them.
+- **The themes keep their character.** esc: a bar is a tube with light in it, the wall of an error page is a row of lights, a message is a plate of glass. portfolio: what went wrong, and the head of what is on its way, stand on the orange. grv: a message and a bar stand in a dark window; more than there is room for has the hatched frame of the app.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`), each state of the contracts, light, dark, dense, right to left, forced colours, and a window as narrow as a phone: 1,660 pairs, 510 differ. `waiting` and `grey-forms`: none. Each difference:
+  - `error-page`, 420 pairs: the soft edge of a block, at most 21 of 255 steps. The hole in the wall is empty now and not painted over, so it is right on a page that is a gradient. The focus on the link beside `Try again` has the red mark of the look; it had the one of the browser;
+  - a button of a message that tries again keeps its stripes under a hand; they went away;
+  - with forced colours: a busy button of a message has a dashed line, for the system takes the stripes away; the tick of `progress` and the signs of `used-space` have the ink of the system, where some could not be seen in the dark;
+  - `upload`, `open-rows` and `pick-rows`: none. `work-table` at 595 px: the edge of one word, which falls on another state in each run.
+- **`ui/fronts/rcl/desk.css` is gone,** for the base draws all that stood in it. The pages of `docs/plans/ar-18/` have their old rules in `desk-by-hand.css`.
+- **Tests:** the planted faults of the seven in `front-check.spec.ts` stand in the theme now, with the same results; none went away. `lib-base.spec.ts` has the seven in three tests of the frame and no new test. The tests for a part that a look does not draw look at ram, for esc draws all. The loops of `test_desk.py` over `desk.css` hold for a look that brings one.
+
+## 2026-12-29 — AR-18.45: charts, points (no version)
+AR-18.45 · 2026-12-29 · 08:28 to 09:40 UTC · 1 h 12 min (46 min of it a wait for the checks on GitHub)
+- **`chart` with `data-kind="points"`:** the third kind, for two numbers of each thing. A column with `data-kind="along"` on its head says where each row stands along the foot, and gives that scale its name.
+- **Honest:** no line joins the points. A row with no place is not drawn and is counted in words. Two rows at one point make a larger one.
+- **Right with no colour:** four forms, the main one full and the others open. The front check measures it.
+- **By mouse** one reads the nearest point, by key each row, also two at one point.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/points.html`. No version, no tag.
 
 ## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
 TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
@@ -27,6 +60,16 @@ TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wa
 - **A test that was red on main** (`at-name`, two with one name) wrote into the field in the same moment as the reset. It waits one task now, as the part does.
 - **No part, look, state, width, rule or limit is left out on main.**
 
+## 2026-12-29 — AR-18.44: charts, bars (no version)
+AR-18.44 · 2026-12-29 · 07:22 to 08:19 UTC · 57 min
+- **`chart` with `data-kind="bars"`:** the second kind, on the table, scale, words and keys of the lines. Beside each other, in a pile (`data-pile`), or lying (`data-lying`), where a long name is whole.
+- **Honest:** a bar begins at 0, always. No number is an empty place, 0 is a thick line on the ground, and under 0 a bar goes the other way. A pile that lacks a number has a broken line over it.
+- **Right with no colour:** the main bar is full, the others have a filling of their own. The front check measures it.
+- **By key:** in bars that lie, down is the next row.
+- **A repair for lines too:** a minus on a page from right to left stands before its number.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/bars.html`. No version, no tag.
+
 ## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
 TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min
 - **The step "The front check finds one planted fault per rule" takes about 70 % of its time:** 449 s, and 604 and 680 s before, on one machine with 4 processors. On GitHub 8 min 18 s, and 10 min 17 s before, one run each. The 60 % that were asked for are not reached.
@@ -34,7 +77,6 @@ TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min
 - **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
 - **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
 - **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
-
 
 ## 2026-12-29 — AR-18.43: charts, lines (no version)
 AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
