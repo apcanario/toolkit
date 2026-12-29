@@ -889,6 +889,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
 - **Picture:** none, for the last picture is the same to the pixel.
 
+### TK-38: the tests of the front check run side by side
+- **Changed:** how the 537 tests of the front check wait. Each makes the same run as before.
+- **Decision:** three runs side by side in each worker, the long ones begun first, and a run as one step for the test runner. Lost: runs side by side alone, for with a full machine the longest test came to 28 s of its 30; and pictures of the whole window in the place of a piece, which cost more and not less.
+- **Numbers:** 569 s before, 303 s after, on four processors, one run each; idle 42 % before and 10 % after. On the way: 335 s with the runs side by side alone, 375 s with the long ones first, 303 s with one step for a run. The same 537 names.
+- **Went wrong:** the first gain, 59 %, was only just under the 60 % that were asked for, and the next run, with the long ones first, was slower: by the change or by the machine, that was not looked at. The waits were gone, so what was left was work, and half of that in Node was the test runner writing down each call.
+- **Picture:** none, for nothing that a person sees changed.
+
 ### TK-37: the front check does no work two times
 - **Changed:** the check of all looks. It says the same and takes 55 % of the time.
 - **Decision:** more tabs that wait side by side, and less work in each. Lost: to draw with no clock, which is faster for one tab and burns a third of the processor in empty frames; and a server for the files, for 5 %.

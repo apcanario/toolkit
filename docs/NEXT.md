@@ -1,5 +1,13 @@
 # Next
 
+**The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
+- **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
+- A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
+- `-g` with one name starts other runs of its group beside it, two at a time, and nobody waits for them.
+- **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
+- Backlog: the two tests of a tint are the longest now, 24 and 40 s. Both look at the same copy of the starter and at the same three looks beside it.
+- Backlog: "A change of look in Chromium at CPU 6x", 5 min 7 s, is the longest step after this one. Not touched here.
+
 **The front check does no work two times (2026-12-29, step TK-37):** `ui/front-check.mjs` and `ui/front-check-page.js`; no component and no limit changed. No version.
 - **For a new state in the check:** what changes the page goes through `tab.do()` or `tab.all()`, or calls `tab.touch()` after it. A name goes into `READS` only when it changes nothing that one sees, or the check looks at an old picture.
 - **What it still costs:** the opening of a page, about 100 ms of a processor, as much as 20 pictures. The check opens a part again after each state that it cannot take back.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
+TK-38 · 2026-12-29 · 05:18 to 06:00 UTC · 42 min
+- **The step "The front check finds one planted fault per rule" takes 5 min 3 s and not 9 min 29 s,** on one machine with 4 processors: 53 %. The same 537 tests with the same names, and each still makes its own run of the check on its own copy of a look.
+- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now a worker has three runs side by side (`ui/tests/front-check/side-by-side.ts`), 12 tabs in all, as many as the check itself opens.
+- **The long runs of a group begin first and are judged last,** so none comes near the 30 s of a test: the longest of them takes 14 s in its test, and 17 s before.
+- **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
+- **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file.
+
 ## 2026-12-29 — TK-37: the front check does no work two times (no version)
 TK-37 · 2026-12-29 · 02:29 to 04:50 UTC · 141 min
 - **The check of all 16 looks takes 7 min 55 s and not 14 min 26 s,** on one machine: 55 %. It says the same lines: 65 without the list of known faults, none with it.
