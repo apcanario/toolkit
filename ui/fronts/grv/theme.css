@@ -142,3 +142,6 @@
   /* layout: the light ends where the window ends */ [data-part="used-space"] > [data-el="bar"] { border-radius: 4px; overflow: hidden; background: var(--win); box-shadow: inset 0 0 0 1.5px var(--wmut); -webkit-mask: none; mask: none; } [data-part="used-space"][data-is="none"] > [data-el="bar"] { background: none; box-shadow: inset 0 0 0 2px var(--a-quiet); }
   [data-part="used-space"][data-is="near"] > [data-el="bar"] { background: repeating-linear-gradient(-45deg, var(--yellow) 0 3px, var(--win) 3px 7px); }
 }
+/* the loud bar is orange with an edge of ink: a line in orange has under 3:1 by day, and a ground with this edge has it */
+:is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"]) { fill: var(--orange); stroke: var(--a-ink); }
+@media (forced-colors: active) { :is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"]) { fill: Highlight; stroke: CanvasText; } }

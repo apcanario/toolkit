@@ -124,6 +124,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | takes some of many things into a list of their own, and puts them in order | two-lists |
 | sees at once how things stand: sales, late invoices | large-number |
 | sees how some numbers went over a year, and where one line crosses another | chart |
+| compares what five shops sold, or the parts of a whole month by month | chart |
+| sees if two numbers of each thing go together, and which thing stands apart | chart |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
 | makes a long list short with several conditions at the same time | facets |

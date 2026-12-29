@@ -100,7 +100,7 @@ const HANDLED = {
   month: 'rest hover focus pressed picked today off dense|not free', date: 'closed open opening closing rest hover focus pressed empty disabled picked today off dense|not valid|read only|not free',
   'any-colour': 'closed open opening closing rest hover focus pressed empty disabled chosen dense|not valid|read only', stars: 'rest hover focus pressed empty chosen disabled dense|shown|small|no score',
   'text-editor': 'closed open opening closing rest hover focus pressed empty on off disabled dense|not all fits|refused|picture left out|not valid|read only',
-  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|a gap|on its way|failed|no numbers', 'qr-code': 'rest hover focus pressed waits old read dense|too long', 'foot-bar': 'rest hover focus pressed current dense',
+  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|more rows at one place|rows with no place|a gap|on its way|failed|no numbers', 'qr-code': 'rest hover focus pressed waits old read dense|too long', 'foot-bar': 'rest hover focus pressed current dense',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
   'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
@@ -810,21 +810,20 @@ async function look(tab, job) {
       await tab.load(front, part, mode);
     }
   }
-  if (part === 'chart') { // four lines, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does
-    const lines = [], signs = await tab.do('chartIs', 'four lines');
-    for (const [i, sign] of signs.entries()) {
+  if (part === 'chart') { // four lines and then the same as bars and as points, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does. More rows at one place are the same point, larger: ui/tests/lib-chart.spec.ts
+    for (const kind of ['line', 'bar', 'point']) { const lines = [], signs = await tab.do('chartIs', `four ${kind}s`); for (const [i, sign] of signs.entries()) {
       const one = grow(sign, 0), there = await tab.shot(one), gone = await tab.do('chartLine', i, false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA); await tab.do('chartLine', i, true);
-      if (r < SHAPE - ROUND) say('contrast', `line ${i + 1} has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: 'line', box: sign });
-      for (const [n, other] of lines.entries()) if (greyed(there, other) < DRAWN) say('state', `with no colour line ${i + 1} looks as line ${n + 1}`, { state: 'rest', element: 'line', box: sign });
+      if (r < SHAPE - ROUND) say('contrast', `${kind} ${i + 1} has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: kind, box: sign });
+      for (const [n, other] of lines.entries()) if (greyed(there, other) < DRAWN) say('state', `with no colour ${kind} ${i + 1} looks as ${kind} ${n + 1}`, { state: 'rest', element: kind, box: sign });
       lines.push(there);
-    }
-    await snap(); await tab.load(front, part, mode);
+    } await snap(); }
+    await tab.load(front, part, mode);
     const plot = await tab.do('chartPlot'), rest = await tab.shot(grow(plot, 0)); await tab.page.mouse.move(plot.x + plot.w * .4, plot.y + plot.h / 2); await tab.do('chartPlot');
     if (changed(await tab.shot(grow(plot, 0)), rest, whole(grow(plot, 0))) < DRAWN) say('state', 'nothing shows which row is read', { state: 'a row is read', element: 'plot', box: plot });
     await tab.page.mouse.move(0, 0);
     const at = await tab.do('chartFoot'), foot = grow(at, 0), full = await tab.shot(foot); await tab.do('chartFoot', true);
     if (changed(await tab.shot(foot), full, whole(foot)) < DRAWN) say('state', 'the foot looks as one at 0', { state: 'scale not from 0', element: 'base', box: at });
-    for (const state of ['scale not from 0', 'open', 'on its way', 'failed', 'no numbers']) {
+    for (const state of ['scale not from 0', 'points along a scale', 'rows with no place', 'open', 'on its way', 'failed', 'no numbers']) {
       await tab.load(front, part, mode); const words = await tab.do('chartIs', state), now = await tab.do('words');
       if (words && !now.some(w => words.includes(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
       for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });

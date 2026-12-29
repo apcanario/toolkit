@@ -30,6 +30,25 @@ TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
 - Seven planted faults of `docs/plans/ar-18` follow the lines that moved.
 - The wait that TK-40 put into the test of `at-name` is out again, for the part needs none now.
 
+## 2026-12-29 — AR-18.45: charts, points (no version)
+AR-18.45 · 2026-12-29 · 08:28 to 09:40 UTC · 1 h 12 min (46 min of it a wait for the checks on GitHub)
+- **`chart` with `data-kind="points"`:** the third kind, for two numbers of each thing. A column with `data-kind="along"` on its head says where each row stands along the foot, and gives that scale its name.
+- **Honest:** no line joins the points. A row with no place is not drawn and is counted in words. Two rows at one point make a larger one.
+- **Right with no colour:** four forms, the main one full and the others open. The front check measures it.
+- **By mouse** one reads the nearest point, by key each row, also two at one point.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/points.html`. No version, no tag.
+
+## 2026-12-29 — AR-18.44: charts, bars (no version)
+AR-18.44 · 2026-12-29 · 07:22 to 08:19 UTC · 57 min
+- **`chart` with `data-kind="bars"`:** the second kind, on the table, scale, words and keys of the lines. Beside each other, in a pile (`data-pile`), or lying (`data-lying`), where a long name is whole.
+- **Honest:** a bar begins at 0, always. No number is an empty place, 0 is a thick line on the ground, and under 0 a bar goes the other way. A pile that lacks a number has a broken line over it.
+- **Right with no colour:** the main bar is full, the others have a filling of their own. The front check measures it.
+- **By key:** in bars that lie, down is the next row.
+- **A repair for lines too:** a minus on a page from right to left stands before its number.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/bars.html`. No version, no tag.
+
 ## 2026-12-29 — TK-40: the checks do not grow with each component (no version)
 TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wait for checks and for 178)
 - **A pull request that changes one component checks that one, and those that take something from it** (`ui/touched.mjs`): in the front check, its planted faults, the files of tests with the name of a component, and the pages of the site and of the guides. The log of each job says what was left out and why. main checks all, as before.

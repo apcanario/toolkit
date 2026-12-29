@@ -494,7 +494,10 @@
     "keys": {
      "state": "held",
      "by": "ui/tests/lib-chart.spec.ts",
-     "test": "all by key: Tab goes to the plot, the arrows go from row to row, Home and End to the ends, Escape back"
+     "test": [
+      "all by key: Tab goes to the plot, the arrows go from row to row, Home and End to the ends, Escape back",
+      "lying bars: a long name is whole, down is the next row, a mouse reads the row beside it"
+     ]
     },
     "wcag": {
      "state": "partly",

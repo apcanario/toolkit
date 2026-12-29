@@ -25,6 +25,21 @@
 - **A new test of time** takes `steady(page, limit, open, acts, brake)`, and not one number.
 - Not changed: four tests in Python with a limit of 10 to 30 s for a thing of a few seconds at the most (`guard`, `narrative`, `template`). They ask if something hangs.
 
+**Charts: points (2026-12-29, step AR-18.45):** the component `chart` with `data-kind="points"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.45. Built on AR-18.44. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-45.jpg`, `desktop-45.jpg` and `themes-45.jpg`, and the merge.
+- Next: AR-18.46, a plan with bars over time, is built beside it.
+- Backlog: the name of one point beside it in the plot, for the one that stands apart.
+- Backlog: a mouse on a point of two rows says over the plot that there are two. Today it reads the first, and the arrows reach the other.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Charts: bars (2026-12-29, step AR-18.44):** the component `chart` with `data-kind="bars"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.44. Built on AR-18.43. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-44.jpg`, `desktop-44.jpg` and `themes-44.jpg`, and the merge.
+- Backlog: the sum over a pile, and the number at the end of a bar that lies. Today the words over the plot and the table have them.
+- Backlog: one row that is loud among quiet ones, as this month beside the others.
+- Backlog, a find: in the table of a chart on a page from right to left, a minus stands behind its number. The words of the axis and over the plot are repaired.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` stop, for they read a markup in `ui/fronts/esc/markup/` that is not there any more. No test runs them. Their pages are as they were.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The checks do not grow with each component (2026-12-29, step TK-40):** `ui/touched.mjs` says what a pull request must look at, `ui/times.mjs` where the time goes. No version.
 - **Waits for Pedro:** two more machines for `board`, and the limit of 20 minutes again. The exact lines are in the pull request.
 - **How to keep tests cheap:** `ui/lib/README.md`, "Keep your tests cheap".
