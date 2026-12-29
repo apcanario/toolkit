@@ -1606,7 +1606,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-part="date-range"] [data-el="day"][data-is="in"]) { text-decoration: underline 2px; text-underline-offset: 4px; }
 [data-cell]:has(> [data-place]) :where([data-part="date-range"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: currentColor; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="date-range"] [data-part="field"] > [data-el="input"]) { padding-inline-end: 4px; }
+[data-cell]:has(> [data-place]) :where([data-part="date-range"] [data-part="field"] > [data-el="input"]:dir(ltr)) { padding-inline-end: 4px; }
 [data-cell]:has(> [data-place]) :where([data-part="dialog"]) { --pad: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); -webkit-tap-highlight-color: transparent; }
 [data-cell]:has(> [data-place]) :where([data-part="dialog"][data-wide="full"]) { --a-corner-box: 0px; }
 [data-cell]:has(> [data-place]) :where([data-part="dialog"]:focus-visible) { outline: none; }

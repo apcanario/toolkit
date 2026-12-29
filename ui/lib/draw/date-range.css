@@ -18,5 +18,5 @@
 [data-part="date-range"] [data-el="box"] button:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; } [data-part="date-range"] [data-el="box"] [data-el="day"]:is([data-is="from"], [data-is="to"], [data-is="both"]):focus-visible { box-shadow: inset 0 0 0 4px var(--a-over); }
 [data-part="date-range"] [data-el="said"] { padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) calc((14 - 4 * var(--a-dense)) * var(--a-unit)); border-top: var(--a-hair) solid var(--a-line); } [data-part="date-range"] [data-el="said"] > p { margin: 0; color: inherit; }
 @media (forced-colors: active) { [data-part="date-range"] [data-el="top"] > button::before { forced-color-adjust: none; background: ButtonText; } [data-part="date-range"] [data-el="box"] [data-el="day"]:is([data-is="from"], [data-is="to"], [data-is="both"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; } [data-part="date-range"] [data-el="day"][data-is="in"] { text-decoration: underline 2px; text-underline-offset: 4px; } [data-part="date-range"] [data-el="day"][aria-current]::after { forced-color-adjust: none; background: currentColor; } }
-/* a date is ten figures, so in a narrow place it takes the air at its end */
-[data-part="date-range"] [data-part="field"] > [data-el="input"] { padding-inline-end: 4px; }
+/* a date is ten figures, so in a narrow place it takes the air at its end. From right to left Chromium sets it at that end */
+[data-part="date-range"] [data-part="field"] > [data-el="input"]:dir(ltr) { padding-inline-end: 4px; }

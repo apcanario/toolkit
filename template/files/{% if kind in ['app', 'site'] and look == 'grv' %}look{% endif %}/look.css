@@ -604,7 +604,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="date-range"] [data-el="day"][data-is="in"]):where(:not([class])) { text-decoration: underline 2px; text-underline-offset: 4px; }
 :root:root :where([data-part="date-range"] [data-el="day"][aria-current]):where(:not([class]))::after { forced-color-adjust: none; background: currentColor; }
 }
-:root:root :where([data-part="date-range"] [data-part="field"] > [data-el="input"]):where(:not([class])) { padding-inline-end: 4px; }
+:root:root :where([data-part="date-range"] [data-part="field"] > [data-el="input"]:dir(ltr)):where(:not([class])) { padding-inline-end: 4px; }
 :root:root :where([data-part="dialog"]):where(:not([class])) { --pad: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); -webkit-tap-highlight-color: transparent; }
 :root:root :where([data-part="dialog"][data-wide="full"]):where(:not([class])) { --a-corner-box: 0px; }
 :root:root :where([data-part="dialog"]:focus-visible):where(:not([class])) { outline: none; }
