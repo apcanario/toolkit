@@ -351,6 +351,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
+- **page-strip**: The pages of a document, small and beside each other, to put in order, to turn and to delete.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
@@ -375,6 +376,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **side-panel**: More about one thing at the side, while the page beside it stays in use.
+- **signature**: A person writes their name by hand, or types it, and the app gets a picture of it.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.

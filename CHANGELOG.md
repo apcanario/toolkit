@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-51: three tests of the site that came and went (no version)
-TK-51 · 2026-12-29 · 16:31 to 17:25 UTC · 54 min
+TK-51 · 2026-12-29 · 16:31 to 17:42 UTC · 1 h 11 min
 - **Two faults of the page, repaired.**
   - The example of `tiles` went to its panel at the moment it opened, when the panel was 0 px high. It grew to 150 px after that and ended 76 px under the window, in 17 of 17 runs. It goes there after the motion now.
   - An example that was ready before the script of its page said its height to nobody, and stayed cut off at its foot: 7 of 96 runs on a busy machine, 170 px where 195 were needed. It says it once more when the page hears (`ui/docs/try.js`). A new test holds the script of the page back, and was red 8 of 8 before.
@@ -9,6 +9,16 @@ TK-51 · 2026-12-29 · 16:31 to 17:25 UTC · 54 min
 - **"bloom: a swipe that begins on the live part":** the page had 109 px to go under the place where the finger began. The two examples over it get 8 and 48 px lower when they load, and 109 less 48 is the 61 that was seen; the test asks for more than 100. The examples are loaded first now, and the finger has 209 px.
 - **"an example that brings something into view itself":** it was right to be red. It was green when it looked in the middle of the motion. It asks now when all stands still.
 - Each of them is green 40 of 40 with 16 at a time, and red 16 of 16 with a planted fault: the site that does not put the page back when the drawer opens, and a page that moves while the drawer closes; a part that swallows the finger; the old example of `tiles`, and one that goes nowhere. The test of the drawer looks after the close too now. No limit and no time to wait is longer.
+
+## 2026-12-29 — AR-23.5: page strip and signature (no version)
+AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
+- **`page-strip`:** the pages of a document, small, in a grid. A person ticks some and moves, turns or deletes them together. The mouse drags a page anywhere on it, a finger by its grip, so a finger on a page scrolls. Buttons, a place to type and keys do all of it too, each step is said, and "Undo" takes each one back.
+- **`signature`:** a name by hand, drawn or typed. `picture(part)` gives the app a PNG, black on nothing and cut to its ink. The component stores nothing and sends nothing. The two ways are kept apart, so to change the way loses neither.
+- **200 pages, measured** at CPU 6x: `docs/plans/ar-23/frames-5.mjs`. Each act takes 92 to 250 ms until it is painted, and 1 of about 170 frames of a drag with a scroll takes over 50 ms.
+- `rcl`, `esc`, `portfolio` and `grv` draw both, with no rule in a theme; the other looks say "not drawn yet".
+- `wordsFor()` of `ui/lib/plural.js` takes a key, for an element with more than one group of words.
+- 32 tests in `lib-page-strip.spec.ts` and `lib-signature.spec.ts`. None opens the board. 77 planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found.
+- The tests of the board ask for the button "<name> in all looks" by its whole name: "Page strip" has "Strip" in it.
 
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min

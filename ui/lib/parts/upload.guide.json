@@ -114,7 +114,8 @@
     "field",
     "progress",
     "edit-list",
-    "form"
+    "form",
+    "signature"
   ],
   "status": {
     "state": "progress",

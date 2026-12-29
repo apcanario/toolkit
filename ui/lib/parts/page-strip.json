@@ -1,0 +1,113 @@
+{
+  "part": "page-strip",
+  "group": "lists",
+  "source": "docs/plans/ar-23/README.md, the line \"Page strip\", and WCAG 2.2, 2.5.7: a way with single presses for each thing that is dragged. No app has it yet. It stands beside move-by-hand, which is one row under the other, and pick-rows, which is a table",
+  "limit": {
+    "pages": 200,
+    "why": "Measured in docs/plans/ar-23/README.md. With more: a part of the document at a time"
+  },
+  "elements": {
+    "page-strip": "any element; it is the part. data-name: the name of a page for a screen reader, \"Page {at}\". With an id when the app draws all of it again in its listener",
+    "bar": "round the line and the tools. It stays in view over many pages",
+    "said": "a p with role=\"status\": what is ticked, and what was done last. One sees it and hears it. Its words are of the app: data-total, data-ticked, data-moved, data-left, data-right, data-deleted, data-undone, data-back, data-failed. Each can have one form for each number of the language: data-moved-one, data-moved-few. In them {count}, {total}, and where it makes sense {from}, {at} and {end}",
+    "tools": "a group with a name, round the buttons",
+    "every": "optional: a native button: ticks all, and with all ticked none",
+    "earlier": "a native button with a name; aria-disabled=\"true\" when it can do nothing: what is ticked goes one place to the front",
+    "later": "the same, one place to the end",
+    "left": "a native button with a name; aria-disabled=\"true\" when it can do nothing: turns what is ticked a quarter to the left",
+    "right": "the same, to the right",
+    "delete": "a native button with a name; aria-disabled=\"true\" when it can do nothing: what is ticked goes",
+    "undo": "a native button: the last step is taken back, and then the one before. A delete with no way back is a trap, so it is needed",
+    "to": "round the place and its button",
+    "place": "a native number input with a label and form=\"\", so that it stops and joins no form round it: the place where the first of them goes. It is empty again after a move",
+    "go": "a native button with a name; aria-disabled=\"true\" when it can do nothing: they go there",
+    "list": "an ol with a name (aria-label) and role=\"list\". The pages are its children",
+    "page": "an li. What it is for the app in data-value, each one its own. data-turned=\"90\", 180 or 270 when it is turned from the start",
+    "tile": "a label round all that is in the page, so a press anywhere ticks it",
+    "tick": "a native checkbox. disabled: this page is not ticked, moved, turned or deleted by a person, and the others go past it. With a name and a value it goes out with a form",
+    "view": "round the picture: a square, so a page that is turned has the same room",
+    "picture": "an img or a canvas with a width and a height, and alt=\"\" when it says no more than its number. loading=\"lazy\" with many",
+    "foot": "under it, round the number and the grip",
+    "number": "the place of the page; the library writes it",
+    "grip": "an empty element with aria-hidden=\"true\": a finger takes the page by it. A press on it ticks, as elsewhere on the page",
+    "none": "optional: a p with tabindex=\"-1\": what stands there when no page is left"
+  },
+  "takes": {
+    "--strip-tile": "how wide a page is at the least, 88px with none",
+    "--strip-gap": "the room between two pages",
+    "--strip-line": "how thick the line is that says where they go",
+    "--strip-top": "what stands over the strip at the head of the window, so the bar stays under it",
+    "--strip-turn": "how a page turns, as a transition of rotate: of the look. With none the time and the curve that the look has for all"
+  },
+  "layout": "page-strip.css: the bar, and under it as many columns as have room",
+  "order": {
+    "earlier, later": "left to right, and from right to left turned round"
+  },
+  "states": {
+    "rest": "",
+    "hover": "tick:hover, a button: :hover",
+    "focus": "tick:focus-visible, place:focus-visible, a button: :focus-visible",
+    "pressed": "tile:active, a button: :active",
+    "on": "tick:checked; every[aria-pressed=\"true\"] when all are",
+    "off": "aria-disabled=\"true\" on a tool: nothing is ticked, or it is at the end already",
+    "held": "data-held on each page that goes, \"lead\" on the one under the pointer, with how many they are in data-many",
+    "between": "data-drop=\"before\" or \"after\" on a page: they go there. ::before of it is the line",
+    "turned": "data-turned on the page",
+    "deleted": "hidden on the page, until the app takes it out",
+    "empty": "none is there: no page is left",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{what, values, order, turned, until}. what: \"tick\" with on; \"move\" with at, how many stand before them; \"turn\" with by, 90 or -90; \"delete\"; \"undo\" with of, what was taken back. order: the values as they stand then; turned: value -> 90, 180 or 270. It comes before the change: preventDefault() stops it. The listener sets e.detail.until to the promise of its write: when that fails, or gives false, this step is taken back and that is said; the steps after it stay"
+  },
+  "calls": {
+    "pagesNow(el)": "{order, turned}: the pages as they stand, to write the document from",
+    "ticked(el)": "the values that are ticked, in the order of the pages",
+    "tick(el, values)": "ticks these and no others, with no event",
+    "sync(el)": "of core.js, after the app has changed ticks or turns. Pages that come or go are seen by themselves"
+  },
+  "keys": {
+    "Tab": "native: one stop for all pages, one at each tool",
+    "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "on a page: to the one beside it, over it, under it",
+    "Home, End": "to the first, to the last",
+    "Space": "native: ticks",
+    "Shift+Space": "ticks all from the last one that was pressed",
+    "Shift+ArrowLeft, Shift+ArrowRight, Shift+ArrowUp, Shift+ArrowDown, Shift+Home, Shift+End": "ticks on the way",
+    "Control+A, Command+A": "ticks all",
+    "Escape": "takes the ticks away; in a drag nothing moves",
+    "Alt+ArrowLeft, Alt+ArrowRight, Alt+ArrowUp, Alt+ArrowDown": "the page goes one place, or one row",
+    "Alt+Home, Alt+End": "it goes to the front, to the end",
+    "R, Shift+R": "turns it to the right, to the left",
+    "Delete, Backspace": "deletes it",
+    "Control+Z, Command+Z": "takes the last step back",
+    "Enter": "in the place: they go there, and no form is sent"
+  },
+  "gestures": {
+    "press": "anywhere on a page: ticks it; with Shift all from the last one",
+    "drag": "with the mouse anywhere on a page, with a finger by its grip: the page goes with the pointer, and a line says between which two it goes. Near an edge the page scrolls"
+  },
+  "rule": "what is ticked goes together, in its order; a page that is not ticked goes alone. What goes together comes together. Nothing moves under the hand until it is put down: the line says where. All that a drag does has a button and a key too, and each step is said and can be taken back",
+  "sets": [
+    "the order of the pages, hidden on a deleted one, data-turned and rotate on its picture",
+    "the number, the name of the tick from data-name, its tabindex, and the ticks",
+    "the words of said",
+    "aria-disabled on the tools, aria-pressed on every",
+    "data-held, data-many, data-drop and translate while one drags"
+  ],
+  "controlled": "the library sends partchange and moves the focus. The app draws the new order, turns and ticks in its listener, or before the promise in e.detail.until is done; then it is said. The way back is of the app too: undo sends {what: \"undo\"} alone",
+  "front_draws": [
+    "a page that is ticked, in more than its colour",
+    "the line where they go, with 3:1",
+    "the pages in the hand",
+    "a grip that looks as something that one can take",
+    "a focus mark with 3:1",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion"
+  ],
+  "library_never": [
+    "reads or writes the document",
+    "takes a page out of the markup: a deleted one is hidden, so that it can come back",
+    "takes the scroll of a finger that is on a page and not on its grip"
+  ]
+}
