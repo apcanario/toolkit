@@ -1,5 +1,5 @@
 // The frame of an app, put together from the one markup of each component, as take.py gives it: the same page in each theme.
-//   node docs/plans/ar-21/frame.mjs <out.jpg> <theme:mode,...> <width of the window,...>        after a commit, for take.py reads one
+//   [TABLE=1: with the tables in it] node docs/plans/ar-21/frame.mjs <out.jpg> <theme:mode,...> <width of the window,...>        after a commit, for take.py reads one
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -7,12 +7,12 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright'), [out, looks, wides] = process.argv.slice(2), UI = new URL('../../../ui/', import.meta.url).pathname;
-const PARTS = ['top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'page-head', 'product-menu', 'tree', 'list-to-select', 'move-by-hand', 'two-panes', 'pick-in-levels'], pairs = looks.split(',').map(l => l.split(':')), at = {};
+const PARTS = ['top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'page-head', 'product-menu', 'tree', 'list-to-select', 'move-by-hand', 'two-panes', 'pick-in-levels', ...process.env.TABLE ? ['table-bar', 'work-table', 'pagination'] : []], pairs = looks.split(',').map(l => l.split(':')), at = {};
 for (const [look] of pairs) at[look] ??= (() => { const to = mkdtempSync(join(tmpdir(), 'frame-')); execFileSync('python3', [join(UI, 'take.py'), ...PARTS, '--look', look, '--into', to], { stdio: 'pipe' }); return to; })();
 const page = (look, mode) => { const p = n => readFileSync(join(at[look], 'look/markup', `${n}.html`), 'utf8'), bar = p('top-bar').replace('</a>\n<button', `</a>\n${p('product-menu')}<button`), panes = p('two-panes').replace(/(<div data-el="first"[^>]*>).*?<\/div>/s, `$1${p('tree')}</div>`).replace(/(<div data-el="second"[^>]*>).*?<\/div>/s, `$1${p('list-to-select')}</div>`).replace('data-least="84"', 'data-least="200"').replace('data-least="100"', 'data-least="240"');
   return `<!doctype html><html lang="en" data-mode="${mode}"><meta charset="utf-8"><title>${look}</title><link rel="stylesheet" href="look/look.css"><style>
     body { margin: 0; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); min-height: 100vh } .body { display: grid; grid-template-columns: auto minmax(0, 1fr) } main { display: grid; align-content: start; gap: 24px; padding: 24px } .menu { display: contents }
-    @media (max-width: 700px) { .body { grid-template-columns: minmax(0, 1fr) } [data-part="side-nav"] { display: none } main { gap: 20px; padding: 16px } }</style>${bar}<div class="body">${p('side-nav')}<main id="content">${p('page-head')}<div>${p('many-tabs')}</div>${panes}${p('move-by-hand')}${p('pick-in-levels')}</main></div>
+    @media (max-width: 700px) { .body { grid-template-columns: minmax(0, 1fr) } [data-part="side-nav"] { display: none } main { gap: 20px; padding: 16px } }</style>${bar}<div class="body">${p('side-nav')}<main id="content">${p('page-head')}<div>${p('many-tabs')}</div>${panes}${process.env.TABLE ? p('table-bar') + p('work-table') + p('pagination') : p('move-by-hand') + p('pick-in-levels')}</main></div>
     <script type="module">${PARTS.map(n => `import './${n}.js';`).join('')} import { mount } from './core.js'; mount(document); window.ready = true;</script></html>`; };
 const TYPE = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' }, server = createServer((q, r) => { const [, look, mode, ...rest] = q.url.split('/'); if (!at[look]) return r.writeHead(404).end(); const f = join(at[look], ...rest); if (!rest.join('')) return r.writeHead(200, { 'content-type': 'text/html' }).end(page(look, mode)); existsSync(f) ? r.writeHead(200, { 'content-type': TYPE[extname(f)] ?? 'text/plain' }).end(readFileSync(f)) : r.writeHead(404).end(); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
