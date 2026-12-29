@@ -1169,6 +1169,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="at-name"] [data-el="option"][data-now] > [data-el="more"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="at-name"] [data-el="option"][data-now]):where(:not([class]))::before { background: HighlightText; }
 }
+:root:root :where([data-part="at-name"] > [data-el="value"]):where(:not([class])) { padding: 0; }
 :root:root :where([data-part="button-group"]):where(:not([class])) { min-width: min(100%, 400px); border-radius: var(--a-corner-group); box-shadow: var(--a-raise); }
 :root:root :where([data-part="button-group"] > [data-el="button"]):where(:not([class])) { padding-inline: calc((14 - 4 * var(--a-dense)) * var(--a-unit)); border-radius: 0; box-shadow: none; line-height: 1.2; }
 :root:root :where([data-part="button-group"] > [data-el="button"] + [data-el="button"]):where(:not([class])) { margin-inline-start: calc(-1 * var(--a-control-line)); }

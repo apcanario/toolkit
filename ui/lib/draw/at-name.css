@@ -19,3 +19,5 @@
 [data-part="at-name"] [data-el="option"][aria-disabled="true"], [data-part="at-name"] [data-el="option"][aria-disabled="true"] > [data-el="more"] { color: var(--a-faint-over); cursor: default; }
 [data-part="at-name"] [data-el="said"] > * { margin: 0; padding: calc((10 - 5 * var(--a-dense)) * var(--a-unit)) calc(12 * var(--a-unit)); color: var(--a-quiet); font: inherit; }
 @media (forced-colors: active) { [data-part="at-name"] [data-el="option"][data-now] { forced-color-adjust: none; background: Highlight; color: HighlightText; } [data-part="at-name"] [data-el="option"][data-now] > [data-el="more"] { color: inherit; } [data-part="at-name"] [data-el="option"][data-now]::before { background: HighlightText; } }
+/* the values that go out: never seen, and with nothing of the browser on them */
+[data-part="at-name"] > [data-el="value"] { padding: 0; }
