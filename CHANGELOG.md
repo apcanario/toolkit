@@ -15,6 +15,15 @@ AR-21.7 · 2026-12-29 · 07:22 to 08:11 UTC · 0 h 49 min
 - **`ui/fronts/rcl/desk.css` is gone,** for the base draws all that stood in it. The pages of `docs/plans/ar-18/` have their old rules in `desk-by-hand.css`.
 - **Tests:** the planted faults of the seven in `front-check.spec.ts` stand in the theme now, with the same results; none went away. `lib-base.spec.ts` has the seven in three tests of the frame and no new test. The tests for a part that a look does not draw look at ram, for esc draws all. The loops of `test_desk.py` over `desk.css` hold for a look that brings one.
 
+## 2026-12-29 — AR-18.43: charts, lines (no version)
+AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
+- **`chart`:** the numbers of a table as lines. The native table stands in the component, closed under the picture, and is the only place of the numbers. With no script it is there, open.
+- **Honest:** an empty cell is a gap in the line. The scale begins at 0; where that would make all lines flat it begins later, says so in words beside the unit, and its foot is a broken line. Rows with a date stand where the date is.
+- **Right with no colour:** each line has a stroke, a point and a name of its own, and the main one is thick. The front check measures it.
+- **By mouse, finger and key:** one stop, the arrows go from row to row, and the row with its numbers stands over the plot, so nothing covers the lines. A screen reader hears the same.
+- **For bars, points and a plan over time:** scale, axes, table and keys stand ready, `ui/lib/scale.js` and `docs/plans/ar-18/README.md`.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. The 11 others and the starter say "not drawn yet". No limit of a check changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/chart.html`. No version, no tag.
 ## 2026-12-29 — AR-21.6: the thirteen of the frame (no version)
 AR-21.6 · 2026-12-29 · 02:29 to 07:05 UTC · 276 min (141 min of it a wait for the checks, for TK-37 and for AR-21.5)
 - **One markup in rcl, esc, portfolio and grv** for `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour`. Until now rcl alone drew them. With them a whole page changes its theme with one line: `docs/plans/ar-21/frame.mjs` puts one together and takes its picture.

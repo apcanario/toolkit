@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/chart.css">
+<style>body { margin: 16px; font: 16px/1.4 system-ui, sans-serif; } h3 { font-size: 21px; } [data-el="stage"] { margin-top: 20px; } [data-el="key"] { gap: 4px 24px; } [data-el="one"] { gap: 8px; } [data-el="unit"] { margin-block: 20px 6px; } [data-el="tick"], [data-el="day"], [data-el="name"] { font-size: 14px; line-height: 1.2; } svg [data-el] { fill: none; stroke: #ccc; } svg [data-el="base"], svg [data-el="notch"], svg [data-el="cross"] > path:not([data-el]) { stroke: #161616; } svg [data-broken] { stroke-width: 2px; stroke-dasharray: 2 6; } svg [data-line] { stroke: #161616; stroke-width: 1.5px; } svg [data-main] { stroke: #c4321f; } svg [data-el="line"][data-main] { stroke-width: 3px; } svg [data-el="line"][data-line="2"] { stroke-dasharray: 7 4; } svg [data-el="point"] { fill: #fff; } svg [data-el="point"][data-main] { fill: #c4321f; } [data-el="hand"] { background: none; } summary { padding: 12px 0; cursor: pointer; } th, td { padding: 8px 0; border-bottom: 1px solid #ccc; font-weight: 400; text-align: end; } th:first-child { text-align: start; } :focus-visible { outline: 2px solid; outline-offset: 5px; }</style>
+
+<main>
+<figure data-part="chart" data-el="chart" data-kind="lines" aria-labelledby="visitors-name">
+<figcaption data-el="head"><h3 data-el="heading" id="visitors-name">Visitors each month</h3><p data-el="text">The door was not counted in March.</p></figcaption>
+<div data-el="stage" hidden><p data-el="at"></p><ul data-el="key" role="list" data-none="not counted"></ul><p data-el="unit">Visitors<span data-el="from" data-text=". The scale starts at {n}, not at 0" hidden></span></p>
+<div data-el="plot"><input data-el="hand" type="range" aria-label="Month"></div></div>
+<p data-el="none" hidden>No visitors yet</p>
+<p data-el="said"><span data-el="start" hidden>The new numbers are on their way</span><span data-el="failed" hidden>The new numbers did not come. These are the ones from before.</span></p>
+<details data-el="numbers" open><summary data-el="summary">The numbers as a table</summary><div data-el="scroll" role="group" aria-label="The numbers"><table data-el="table" aria-labelledby="visitors-name">
+<thead><tr><th scope="col">Month</th><th scope="col">Visitors</th></tr></thead>
+<tbody>
+<tr><th scope="row" abbr="Jan">January</th><td>41</td></tr>
+<tr><th scope="row" abbr="Feb">February</th><td>44</td></tr>
+<tr><th scope="row" abbr="Mar">March</th><td>0</td></tr>
+<tr><th scope="row" abbr="Apr">April</th><td>43</td></tr>
+<tr><th scope="row">May</th><td>47</td></tr>
+</tbody></table></div></details>
+</figure>
+</main>
+
+<script type="module">
+import './lib/chart.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

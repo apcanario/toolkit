@@ -1693,6 +1693,62 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.43: charts, lines
+
+To press: `chart.html`, one file (`build-43.py`). The numbers of a bakery: orders as three lines with a gap, and the price of flour, whose scale does not start at 0 and whose days are not equally far apart. A switch for the four themes that the base draws. The address picks: `chart.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=May&is=work&open=1&grey=1` (what each does: the head of `build-43.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px, light and dark: with no colour, by key, a finger, the table open, a scale that is not from 0, a try that failed, no numbers, from right to left, at 320 px and dense. `pictures-43.mjs` stops when the row that is read is another, when a word of an axis lies on another or goes out, and when a letter is under 14 px | `phone-43.jpg` |
+| Before and after at 1440 px, dense, with no colour too, and at 1024 px for a finger | `desktop-43.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-43.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Complex images, a tutorial of the W3C](https://www.w3.org/WAI/tutorials/images/complex/) | A short name, and what one sees in words that all people get. So a sentence stands under the name |
+| [Slider of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) | The keys and `aria-valuetext`. The W3C has no pattern for a chart, and [its graphics roles](https://www.w3.org/TR/graphics-aria-1.0/) name no key |
+| [WCAG 2.2, 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Colour and a pattern: each line has its stroke and its point |
+| [WCAG 2.2, 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Each line has 3:1 against the ground. Lines that cross need none against each other |
+| [WCAG 2.2, 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) | A box at the mouse must be closed, reached and kept. Here nothing opens over the plot, so there is nothing to close |
+
+## Decided
+
+- **One component, `chart`, with kinds.** `data-kind="lines"` today; bars and points are two more kinds of the same component, with the same table, words and keys. Lost: a component for each, with one contract, one drawing and one table drawn three times.
+- **The table is the source.** It stands in the component, and the picture is drawn from its cells. Lost: numbers in the script or in an attribute and a table beside them, which can say different things.
+- **What is read stands over the plot,** in the key: the row, and the number of each line. Lost: a box at the mouse. It covers the lines, and on a phone the finger covers it.
+- **The hand is a native range over the plot.** One stop, the keys of the browser, and a screen reader hears "May. Shop: 362, Market: 331". Lost: a stop for each point, with 36 presses of Tab.
+- **From 0, unless 0 would make the lines flat:** when all numbers lie within a third of the largest, the scale begins later, says so beside the unit, and its foot is a broken line. `data-from="0"` takes 0 again.
+- **An empty cell is a gap,** and so is one with a word, as "closed"; a number alone between two gaps has its point. A text such as "1,204" can be read in two ways: it is no number, and the console says so. When no cell can be read there is no picture, and the table stays open: "no numbers" would be false.
+- **One loud line, thick, in the colour of the theme.** The others are thin, in the ink, with a stroke and a point of their own. In portfolio by day and in grv the loud line is black and only thick: their orange has under 3:1 on the light ground.
+- **Four lines at most.** A fifth would need a stroke that looks like another one.
+- **A finger that goes up or down scrolls the page,** and moves the hand only when it goes to the side, or taps.
+- **No line is made round.** Between two points nothing was measured.
+
+## Left out, with its reason
+
+- A line that one hides with a press, a line for a goal, a range that is good or bad: in the backlog (`docs/NEXT.md`). With four lines at most all can be seen.
+- A second scale at the other side: two scales in one chart can be made to say anything.
+
+## For AR-18.44 (bars), AR-18.45 (points) and AR-18.46 (a plan with bars over time)
+
+**A new kind of chart** is one function in `KINDS` of `ui/lib/chart.js`, one rule or two in `ui/lib/draw/chart.css`, and a second markup for the tests and the guide (`forms`). It gets a `frame`:
+
+| In the frame | |
+|---|---|
+| `svg` | where the marks go. `mark(name, attributes)` makes one, and `whichOf(i, line)` gives it its `data-line` and `data-main`, so stroke and colour come from the drawing |
+| `lines`, `rows` | from the table: `lines[i].name`, `lines[i].main`, `rows[n].cells[i].value` (null is a gap), `.text` as a person reads it |
+| `x(n)`, `y(value)` | the place of a row and of a number, from right to left too. `y(0)` is where a bar stands |
+| `points`, `top`, `foot` | is there room for a point at each row; the edges of the plot |
+
+Key, words over the plot, hand, mouse, finger, keys, table, states and gap are there with no line of code. What each must add:
+
+- **Bars (.44):** the rows need room at both ends: today the first and the last stand 7 px from the edge (`EDGE`), and a bar needs half of its room. A bar begins at 0 always: give `scaleOf()` `least: 0` for this kind, for a bar from 0.9 lies. Bars are told apart by a pattern, not by a stroke. The line of the hand can be a ground behind the row.
+- **Points (.45):** a row has a place along the foot by number already: `<data value="3.5">` in its `th`. The scale of the foot has only the names of the rows: numbers under it are `scaleOf()` and `wordsOf()` a second time. Two rows at one place are two rows, and the arrows reach both.
+- **The plan (.46)** is a component of its own, for its rows are tasks and its foot is time. It takes `ui/lib/scale.js`, which knows no chart: `placeOf()` from a day to a place, `everyOf()` for the days that have room, `apart()` for names that lie on each other, `nearest()` for the mouse. `Date.parse()` of a `<time datetime>` is the number. `take.py` brings `scale.js` with each script that imports it.
+
+A new kind is told to `data-kind` in `parts/chart.json`, to the front check (`chartIs` in `front-check-page.js`) and to `related` of the guide. Nothing in `undrawn.json`: the component is there.
 # AR-18.41: a text editor
 
 To press: `day-report.html`, one file (`build-41.py`). The report of a day in a bakery, and beside it the same text as the next shift reads it, with a switch for the four themes that the base draws. The address picks: `day-report.html?look=esc&mode=dark&size=dense&paste=1` (all of it: the head of `build-41.py`).
@@ -1776,6 +1832,10 @@ ZXing or jsQR read each picture, and nobody read a wrong text. The gaps of jsQR 
 ## Checks
 
 ```
+node --test ui/scale.test.mjs                                   # the arithmetic: axis, words of a tick, room
+cd ui && npx playwright test lib-chart
+cd ui && npx playwright test front-check -g "chart"
+node docs/plans/ar-18/faults-43.mjs                             # 86 planted faults of the library, each is found
 node --test ui/qr-code.test.mjs                                 # 164 codes beside those of segno
 cd ui && npx playwright test lib-qr-code
 cd ui && npx playwright test front-check -g "QR code"
