@@ -4,7 +4,7 @@
 
 **The answer.** The same app runs for ten clients with ten themes, and no line of it changes. That is true for an app made of the components of the base. It is not yet true for one that also uses tabs, a table alone, a slider, a sheet or an instrument: those wait for AR-22.
 
-**Tried:** `ui/example/`, a list of invoices with 20 components and 16 rows. `ui/tests/lib-example.spec.ts` does the same work in each theme: search, filter, sort, tick, page, open, delete and take back, and a form that is wrong and then right. By day and by night, at 390, 1024 and 1440 px, large and dense. It looks for words under 4.5 to 1, targets that are too small, a page that goes out at the side, and a loud button that does not answer a hand. `take.py --look <theme>` changes files in `lib/look/` alone, compared byte by byte.
+**Tried:** `ui/example/`, a list of invoices with 20 components and 16 rows. `ui/tests/lib-example.spec.ts` does the same work in each theme: search, filter, sort, tick, page, open, delete and take back, and a form that is wrong and then right. By day and by night, at 390, 1024 and 1440 px; the list also in the dense size at the three. It looks for words under 4.5 to 1, targets that are too small, a page that goes out at the side, and a loud button that does not answer a hand. `take.py --look <theme>` changes files in `lib/look/` and the lock alone, compared byte by byte.
 
 ## What the base holds
 
@@ -33,7 +33,7 @@
 
 ## What this part found, and repaired
 
-- **A loud button that is nearly black, or has the colour of what is pressed, did not answer a hand or a press.** In the four themes nobody saw it, for each draws that itself. Seven faults in six of the ten themes, by the front check in a copy. Now a line comes under its words, thicker as it is pressed (`--a-band`). The four have it at 0, so nothing in them changed.
+- **A loud button that is nearly black, or has the colour of what is pressed, did not answer a hand or a press.** In the four themes nobody saw it, for each draws that itself. Seven faults in six of the ten themes, by the front check in a copy. Now a line comes under its words, thicker as it is pressed (`--a-band`), in `button` and in the save key of `edit-in-place`. The test asks for it at both. The four have it at 0, so nothing in them changed.
 - **The search in the bar over a table had letters of 17 px in each theme.** It has a name now, `--a-size-search`.
 
 ## What is not proved

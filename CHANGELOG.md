@@ -2,9 +2,9 @@
 
 ## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
 @@TIME@@
-- **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` alone: no HTML, no script.
+- **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` and the lock: no HTML, no script.
 - **Ten themes from values alone:** academy, ram, rdr, rlx, wado, minimal, scifi, eightbit, fantasy and tube have a `values.css`, 25 to 44 names and no rule for a component. `take.py` reads it where a look has no `theme.css`. The board and the front check do not know these ten yet: the check takes 13.5 of its 30 minutes for four.
-- **The same test in all 14** (`ui/tests/lib-example.spec.ts`): one page for each theme, and the whole way through the app, light and dark, at 390, 1024 and 1440 px, large and dense. It never opens the board.
+- **The same test in all 14** (`ui/tests/lib-example.spec.ts`): one page for each theme, and the whole way through the app, light and dark, at 390, 1024 and 1440 px, and the list dense at the three. It never opens the board.
 - **Repaired in the base:** a loud button that is nearly black, or has the colour of what is pressed, did not answer a hand or a press. A line comes under its words now (`--a-band`; 0px in rcl, esc, portfolio and grv, which show it in their own way). And the letters in the search over a table have a name, `--a-size-search`.
 - **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`): the six components whose drawing this step touches (`page-head`, `dialog`, `split-button`, `edit-in-place`, `table-bar`, `form`), in each state of the contracts: 3,954 pairs, none differs. For the others the CSS of rcl is the same, but for the two new names and one line of the button that is 0px high there.
 - **The public pages** say that most components keep their markup when the theme changes, and which do not: `themes.md`, `first-component.md`, `steps.md`, the README of the product. The pages of the components name the themes that come from values.

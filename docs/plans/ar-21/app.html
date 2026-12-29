@@ -2874,7 +2874,7 @@ import 'tern/form';
 import 'tern/field';
 import 'tern/switch-field';
 import { mount, sync } from 'tern/core';
-import { pick } from 'tern/pick-rows';
+import { pick, picksOf } from 'tern/pick-rows';
 import { hide, show } from 'tern/side-panel';
 import { note } from 'tern/several-notes';
 
@@ -2938,7 +2938,7 @@ list.addEventListener('click', e => { const act = e.target.closest('[data-act] b
 find('#row-actions').addEventListener('click', e => { const item = e.target.closest('[data-el="item"]'); if (!item || !row) return; if (item.value === 'open') open(row, find('[data-act] button', row)); else say(`A reminder goes to ${text(row, 1)}`); });
 find('[data-el="act"][value="remind"]', panel).addEventListener('click', () => say(`A reminder goes to ${find('[data-el="name"]', panel).textContent}`));
 
-find('#sure').addEventListener('partchange', e => { if (e.detail.yes) { gone.add(e.detail.value); hide(panel); draw(); say(`Invoice ${e.detail.value} is deleted`, e.detail.value); } });
+find('#sure').addEventListener('partchange', e => { if (e.detail.yes) { gone.add(e.detail.value); pick(list, picksOf(list).values.filter(one => one !== e.detail.value)); hide(panel); draw(); say(`Invoice ${e.detail.value} is deleted`, e.detail.value); } });
 news.addEventListener('partchange', e => { if (e.detail.why === 'action' && gone.delete(e.detail.value)) draw(); });
 
 find('#invoice-form').addEventListener('submit', e => {

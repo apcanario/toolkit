@@ -15,12 +15,12 @@ Open `http://localhost:8000`. Then another theme:
 python3 ../toolkit/ui/take.py --look tube --into lib
 ```
 
-It writes in `lib/look/` alone. `index.html`, `app.css` and `app.js` stay as they are, for they know no theme: `app.css` says where things stand, and takes its colours and letters from the names of the base (`--a-page`, `--a-ink`, `--a-font`).
+It writes in `lib/look/`, and in `lib/lock.json`. At its end it names five files with another markup: `field`, `search`, `sheet`, `table` and `toast`. That is for a page that has one of them alone. Here they stand in `form`, `table-bar` and `work-table`, or are there for their script, so there is nothing to do: `index.html`, `app.css` and `app.js` stay as they are, for they know no theme: `app.css` says where things stand, and takes its colours and letters from the names of the base (`--a-page`, `--a-ink`, `--a-font`).
 
 **A theme of your own** begins with the values of one that is there. Put them after `look.css`, in a file of yours:
 
 ```css
-:root, [data-mode], [data-size] { --a-accent: #0a5c36; --a-on-accent: #fff; --a-corner: 6px; }
+:root, [data-mode], [data-size] { --a-accent: #0a5c36; --a-on-accent: #fff; --a-corner: 6px; --a-corner-control: 6px; }
 ```
 
 All the names, with what each one is: `ui/lib/draw/names.css`. Look at the contrast yourself.

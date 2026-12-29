@@ -1,9 +1,9 @@
 // The example app (ui/example/) in each theme that the base draws: one page, one script, and the same hands on it. Only what take.py puts into lib/look/ is another one.
 // The app alone, and not the board: one page for each theme, which changes its mode, its size and its width. take.py reads a commit: a change in ui/ is here after `git commit`.
 import { expect, test, type Page } from '@playwright/test';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { promisify } from 'node:util';
@@ -76,6 +76,9 @@ test('another theme changes lib/look/ alone', async () => {
   const sums = async (theme: string) => { const lib = await taken(theme); return readdirSync(lib, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(lib.length + 1)).filter(f => !f.startsWith('look/') && f !== 'lock.json').sort().map(f => `${f} ${createHash('sha256').update(readFileSync(join(lib, f))).digest('hex')}`); };
   const [first, ...rest] = await Promise.all(THEMES.map(sums)); expect(first.length).toBeGreaterThan(80);
   for (const [i, one] of rest.entries()) expect(one, THEMES[i + 1]).toEqual(first);
+  // the command that a person says: in a folder that is there
+  const at = mkdtempSync(join(tmpdir(), 'example-')); cpSync(await taken('minimal'), at, { recursive: true }); await promisify(execFile)('python3', [join(UI, 'take.py'), '--look', 'tube', '--into', at]);
+  const files = (lib: string) => readdirSync(lib, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name)).sort().map(f => [f.slice(lib.length + 1), readFileSync(f, 'utf8')]), tube = files(await taken('tube')); expect(files(at)).toEqual(tube); rmSync(at, { recursive: true });
   // and the drawings are not one drawing: no two themes give the same names
   const names = THEMES.map(t => readFileSync(join(UI, existsSync(join(UI, 'fronts', t)) ? 'fronts' : 'concepts', t, VALUES.includes(t) ? 'values.css' : 'theme.css'), 'utf8').replace(/\/\*.*?\*\//gs, '')); expect(new Set(names).size).toBe(THEMES.length);
 });
@@ -104,15 +107,28 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
   // a sort, a page, some ticks
   await page.locator('thead').getByRole('button', { name: 'Customer' }).click(); await expect(rows.first()).toContainText('City Library'); await page.getByRole('button', { name: 'Page after' }).click(); await expect(page.locator('[data-part="pagination"] [data-el="output"]')).toHaveText('9 to 16 of 17'); await page.getByRole('button', { name: 'Page before' }).click();
   await page.getByLabel('Tick invoice 1053').check(); await page.getByLabel('Tick invoice 1057').check(); await expect(page.locator('[data-el="acts"] > [data-el="said"]')).toHaveText('2 ticked'); await look(page, theme, 'the list with two ticks'); await page.getByRole('button', { name: 'Mark as paid' }).click(); await expect(rows.filter({ hasText: '1053' })).toContainText('Paid'); await expect(page.locator('tbody input:checked')).toHaveCount(0);
-  // one invoice beside the list, gone, and back
+  // one invoice beside the list, ticked, gone, and back
+  await page.getByLabel('Tick invoice 1053').check();
   await page.getByRole('button', { name: 'Actions for invoice 1053' }).click(); await look(page, theme, 'the menu of a row'); await page.locator('#row-actions').getByRole('menuitem', { name: 'Open' }).click(); const panel = page.locator('#invoice'); await expect(panel.getByRole('heading', { name: 'Invoice 1053' })).toBeVisible(); await expect(panel).toContainText('2,360.00');
-  await panel.getByRole('button', { name: 'Delete' }).click(); await expect(page.getByText('Delete invoice 1053?')).toBeVisible(); await look(page, theme, 'the panel, with its question'); await page.locator('#sure').getByRole('button', { name: 'Delete it' }).click(); await expect(count).toHaveText('16 of 16 invoices'); await expect(panel).toBeHidden(); await note('Invoice 1053 is deleted').getByRole('button', { name: 'Undo' }).click(); await expect(count).toHaveText('17 of 17 invoices');
+  await panel.getByRole('button', { name: 'Delete' }).click(); await expect(page.getByText('Delete invoice 1053?')).toBeVisible(); await look(page, theme, 'the panel, with its question'); await page.locator('#sure').getByRole('button', { name: 'Delete it' }).click(); await expect(count).toHaveText('16 of 16 invoices'); await expect(panel).toBeHidden(); await expect(page.locator('[data-el="acts"] > [data-el="said"]'), 'what is gone is not ticked').toHaveText('Tick rows to act on them'); await note('Invoice 1053 is deleted').getByRole('button', { name: 'Undo' }).click(); await expect(count).toHaveText('17 of 17 invoices');
   // the same page in the middle, and dense
-  await page.setViewportSize({ width: 1024, height: 900 }); await look(page, theme, '1024 px'); await page.evaluate(() => { document.documentElement.dataset.size = 'dense'; }); for (const width of [1024, 390]) { await page.setViewportSize({ width, height: 900 }); await look(page, theme, `dense, ${width} px`); }
+  await page.setViewportSize({ width: 1024, height: 900 }); await look(page, theme, '1024 px'); await page.evaluate(() => { document.documentElement.dataset.size = 'dense'; }); for (const width of [1440, 1024, 390]) { await page.setViewportSize({ width, height: 900 }); await look(page, theme, `dense, ${width} px`); }
   expect(errors).toEqual([]);
 });
 
 test('a theme that nobody can read, and one that goes out at the side, are found', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await open(page, 'minimal', ':root, [data-mode], [data-size] { --a-quiet: #aaa; --a-hit: 30px } [data-part="page-head"] { min-width: 420px }');
   const { bad } = await wrong(page); for (const what of [/to 1$/, /by \d+ px$/, /out at the side$/]) expect(bad.some(b => what.test(b)), String(what)).toBe(true);
+});
+
+test('the save key of edit-in-place answers a hand and a press, in each theme from values alone', async ({ page }) => {
+  test.setTimeout(60_000); await page.emulateMedia({ reducedMotion: 'reduce' }); const css = (theme: string) => execFileSync('python3', ['-c', `import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); import take
+class Here: name, there, read = 'here', {f'ui/{p.relative_to(sys.argv[1]).as_posix()}' for p in Path(sys.argv[1]).rglob('*') if p.is_file()}, staticmethod(lambda n: (Path(sys.argv[1]).parent / n).read_bytes())
+print(take.look_of(sys.argv[2], ['edit-in-place'], Here)['look/look.css'].decode())`, UI.replace(/\/$/, ''), theme], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  for (const theme of VALUES) {
+    await page.setContent(`<style>${css(theme).replace(/@import[^;]+;|@font-face\s*\{[^}]*\}/g, '')} main { padding: 60px }</style><main><div data-part="edit-in-place"><div data-el="edit"><input data-el="input" value="A"><button type="button" data-el="save"></button><button type="button" data-el="cancel"></button></div></div></main>`);
+    const save = page.locator('[data-el="save"]'), box = (await save.boundingBox())!, clip = { x: Math.ceil(box.x), y: Math.ceil(box.y), width: Math.floor(box.width), height: Math.floor(box.height) }, shot = async () => { await settle(page); return page.screenshot({ clip }); };
+    await page.mouse.move(0, 0); const rest = await shot(); await save.hover(); const over = await shot(); await page.mouse.down(); const down = await shot(); await page.mouse.up();
+    expect(await changed(page, rest, over), `${theme}: a hand over it`).toBeGreaterThan(.02); expect(await changed(page, rest, down), `${theme}: a press`).toBeGreaterThan(.02);
+  }
 });
