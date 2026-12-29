@@ -446,14 +446,14 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
 
 /** The tiles with no box, and those that a person sees or nearly sees: [name, in view]. Not one that the look leaves out. */
 const boxes = (page: Page, press: string) => page.evaluate(async press => {
-  const cells = [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.parentElement!.style.display !== 'none'), none = () => cells.filter(c => getComputedStyle(c).display === 'none');
+  const cells = [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.parentElement!.style.display !== 'none'), none = () => cells.filter(c => [...c.children].every(e => getComputedStyle(e).display === 'none'));
   const foot = document.getElementById('bar')!.getBoundingClientRect().top; // on a phone the bar stands over the foot of the page
   const seen = (c: HTMLElement) => { const b = c.parentElement!.getBoundingClientRect(); return b.bottom > 0 && b.top < foot; }, high = () => document.documentElement.scrollHeight;
   const before = [none().length, high()];
   document.querySelector<HTMLElement>(press)!.click();
   return { before, now: none().length, seen: none().filter(seen).map(c => c.dataset.cell), of: cells.filter(c => c.parentElement!.style.display !== 'none').length, high: high() };
 }, press);
-const REST = (page: Page) => expect.poll(() => page.evaluate(() => [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.display === 'none' || c.style.contentVisibility === 'hidden').length), 'at rest each tile is there').toBe(0);
+const REST = (page: Page) => expect.poll(() => page.evaluate(() => [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => 'boardSleeps' in c.dataset || c.style.contentVisibility === 'hidden').length), 'at rest each tile is there').toBe(0);
 
 // WebKit works out the styles of a tile that content-visibility leaves out: 1.4 s for all of them, and twenty tests of the nightly run out of time (docs/plans/tk-50/README.md)
 test('Safari: while the look or the mode changes the tiles that nobody sees have no box, and at rest each has it again; another browser takes none away', async ({ page, browserName }) => {
@@ -478,7 +478,7 @@ test('a key that goes on, or opens the search of the browser, finds each tile ri
         document.querySelector<HTMLElement>(press)!.click();
         (window as any).ready = true;
         // after the listeners of the page, and before the browser does what the key says
-        addEventListener('keydown', e => { if (e.key !== 'Control') done([...host.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.display === 'none').length); });
+        addEventListener('keydown', e => { if (e.key !== 'Control') done([...host.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => 'boardSleeps' in c.dataset).length); });
       }), press);
       await page.waitForFunction(() => (window as any).ready);
       await page.keyboard.press(key);
@@ -492,8 +492,9 @@ test('a key that goes on, or opens the search of the browser, finds each tile ri
 test('a tile far down keeps its words, its place in a list and its focus order over a change of look and of mode', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc&mode=light`);
   await REST(page);
+  // how many pages have room under a table is measured when it comes near, so those are not counted
   // what a search, a screen reader and Tab go by: the words that are shown, the names and roles, and the controls that can have the focus
-  const reach = () => page.locator('#grid').evaluate(host => { const root = host.shadowRoot!, shown = (e: Element) => (e as any).checkVisibility({ visibilityProperty: true }); return { found: window.find('Used space', false, false, true), tiles: [...root.querySelectorAll('[data-cell]')].filter(c => shown(c)).length, stops: [...root.querySelectorAll<HTMLElement>('button, input, select, textarea, summary, a[href], [tabindex="0"]')].filter(e => shown(e) && !e.matches(':disabled')).length }; });
+  const reach = () => page.locator('#grid').evaluate(host => { const root = host.shadowRoot!, shown = (e: Element) => (e as any).checkVisibility({ visibilityProperty: true }); return { found: window.find('Used space', false, false, true), tiles: [...root.querySelectorAll('[data-cell]')].filter(c => [...c.children].some(shown)).length, stops: [...root.querySelectorAll<HTMLElement>('button, input, select, textarea, summary, a[href], [tabindex="0"]')].filter(e => shown(e) && !e.matches(':disabled, [data-part="pagination"] *')).length }; });
   // a list that scrolls, in the last tile that has one
   const place = await page.locator('#grid').evaluateHandle(host => { const e = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell] *')].filter(e => e.scrollHeight > e.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(e).overflowY)).at(-1)!; e.scrollTop = 20; return e; });
   const was = await reach();

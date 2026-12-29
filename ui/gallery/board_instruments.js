@@ -57,7 +57,8 @@ const YEARS = new CSSStyleSheet();
 YEARS.replaceSync('[data-part="thread"] [data-el="years"]:not(:focus-within):has(> [data-view="in"]) > [data-view="out"] { content-visibility: hidden !important; }');
 /** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
 export function cut(root, sheets) {
-  root.adoptedStyleSheets = [...sheets, ...root.querySelector('[data-part="thread"]') ? [YEARS] : [], AT_ONCE];
+  root.adoptedStyleSheets = [...sheets, ...root.querySelector('[data-part="thread"]') && !root.activeElement?.closest('[data-el="years"]') ? [YEARS] : [], AT_ONCE];
+  // (in Safari the row that has the focus loses it while it moves, and gets it back: one that is left out could not have it)
   // one task later than the end of the cut in board.js: that one reads a colour of the page, and after a change of the sheets the read would work out these tiles too
   requestAnimationFrame(() => setTimeout(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(AT_ONCE)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== AT_ONCE && s !== YEARS); })));
 }

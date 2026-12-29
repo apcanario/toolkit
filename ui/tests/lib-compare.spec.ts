@@ -1,6 +1,7 @@
 // Compare on the bare markup: two pictures of different size lie on each other, a line between them that goes by key, by press, by mouse and by finger, the names, and nearer (zoom.js).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { fingers } from './finger';
 import { bare, open, told } from './desk-page';
 
 const PART = bare('compare').replace('data-el="compare"', 'data-el="compare" id="part"'), CSS = '#host { width: 420px } button { min-width: 44px; min-height: 44px } [data-el="second"] { background: #fff }';
@@ -60,8 +61,7 @@ test('nearer, the mouse moves the picture beside the line, and the line at the l
   await page.mouse.move(...await spot(page, .5)); await page.mouse.down(); await page.mouse.move(...await spot(page, .3), { steps: 4 }); await page.mouse.up(); expect(+await value(page)).toBeCloseTo(30, -.5); expect((await boxes(page)).first.x).toBeCloseTo(now.first.x, 0);
 });
 test('by finger: to the side it is the line, up and down it is the page, and two fingers come nearer', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 440, height: 700 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await open(page, PART, { css: `${CSS} body { height: 3000px }`, app: LISTEN }); const cdp = await context.newCDPSession(page), [x, y] = await spot(page, .5);
-  const touch = (type: string, ...points: number[][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 440, height: 700 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await open(page, PART, { css: `${CSS} body { height: 3000px }`, app: LISTEN }); const touch = await fingers(page), [x, y] = await spot(page, .5);
   for (const near of [false, true]) {
     if (near) await press(page, 'Larger'); await page.evaluate(() => { scrollTo(0, 0); }); await heard(page); const was = await value(page);
     await touch('touchStart', [x + 60, y + 60]); for (let i = 1; i <= 8; i++) await touch('touchMove', [x + 60 + i, y + 60 - i * 12]); await touch('touchEnd'); await expect.poll(() => page.evaluate(() => scrollY), `the page scrolls, near: ${near}`).toBeGreaterThan(40); expect(await value(page)).toBe(was); expect(await heard(page)).toEqual([]);

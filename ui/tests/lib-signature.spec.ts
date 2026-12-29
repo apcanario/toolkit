@@ -1,13 +1,15 @@
 // Signature on the bare markup: drawn by mouse and by finger, typed with no drawing, cleared; the picture that the app gets; and that the library keeps and sends nothing.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { fingers } from './finger';
 import { readFileSync } from 'node:fs';
 import { bare, open, told } from './desk-page';
 
 const PART = bare('signature').replace('data-el="signature"', 'data-el="signature" id="sign"'), CSS = 'body { margin: 0 } #host { width: 360px } [data-el="paper"] { background: #eee } [data-el="line"] { stroke-width: 4 } [data-el="words"] { font: italic 400 92px serif } [data-el="ways"] label { height: 44px }';
 const way = (page: Page, name: string) => page.getByRole('radio', { name }), name = (page: Page) => page.getByRole('textbox', { name: 'Your name' }), clear = (page: Page) => page.getByRole('button', { name: 'Clear' });
 const is = (page: Page) => page.evaluate(() => (window as any).lib.signature.signatureOf((window as any).one('#sign'))), heard = (page: Page) => page.locator('[data-el="told"]').textContent();
-const draw = async (page: Page, from = [.2, .5], to = [.7, .4]) => { const b = (await page.locator('[data-el="paper"]').boundingBox())!, at = ([x, y]: number[]) => [b.x + b.width * x, b.y + b.height * y] as const; await page.mouse.move(...at(from)); await page.mouse.down(); await page.mouse.move(...at(to), { steps: 12 }); await page.mouse.up(); };
+/** A stroke, from and to a whole px, for WebKit gives the hand in those. Gives back where that is in the drawing, 600 by 300. */
+const draw = async (page: Page, from = [.2, .5], to = [.7, .4]) => { const b = (await page.locator('[data-el="paper"]').boundingBox())!, at = ([x, y]: number[]) => [Math.round(b.x + b.width * x), Math.round(b.y + b.height * y)] as const; await page.mouse.move(...at(from)); await page.mouse.down(); await page.mouse.move(...at(to), { steps: 12 }); await page.mouse.up(); return [from, to].flatMap(p => { const [x, y] = at(p); return [(x - b.x) * 600 / b.width, (y - b.y) * 300 / b.height]; }); };
 /** The picture: its size, its type, and the colours of its corner and of its ink; where the ink ends, as shares. */
 const picture = (page: Page, options = {}) => page.evaluate(async options => {
   const blob = await (window as any).lib.signature.picture((window as any).one('#sign'), options); if (!blob) return null;
@@ -21,7 +23,7 @@ test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.pu
 test.afterEach(() => { expect(errors).toEqual([]); });
 
 test('drawn: each stroke stays, the app hears the end of each, and it is said one time', async ({ page }) => {
-  await open(page, PART, { css: CSS }); expect(await is(page)).toEqual({ is: 'empty', words: '', path: '' }); await expect(clear(page)).toHaveAttribute('aria-disabled', 'true'); await draw(page); const one = await is(page); expect(one.is).toBe('drawn'); const n = one.path.match(/[\d.]+/g).map(Number); expect(n[0]).toBeCloseTo(120, 0); expect(n[1]).toBeCloseTo(150, 0); expect(n.at(-2)).toBeCloseTo(420, 0); expect(n.at(-1)).toBeCloseTo(120, 0); expect(one.path).toMatch(/^M[^M]*Q[^M]*L[^M]*$/);
+  await open(page, PART, { css: CSS }); expect(await is(page)).toEqual({ is: 'empty', words: '', path: '' }); await expect(clear(page)).toHaveAttribute('aria-disabled', 'true'); const [x0, y0, x1, y1] = await draw(page), one = await is(page); expect(one.is).toBe('drawn'); const n = one.path.match(/[\d.]+/g).map(Number); expect(n[0]).toBeCloseTo(x0, 0); expect(n[1]).toBeCloseTo(y0, 0); expect(n.at(-2)).toBeCloseTo(x1, 0); expect(n.at(-1)).toBeCloseTo(y1, 0); expect(one.path).toMatch(/^M[^M]*Q[^M]*L[^M]*$/);
   expect(await told(page)).toEqual([{ of: 'sign', is: 'drawn', words: '' }]); expect(await heard(page)).toBe('A signature is drawn'); await expect(page.locator('[data-el="paper"]')).toHaveAccessibleName('A signature is drawn'); await draw(page, [.3, .3], [.3, .3]); const two = await is(page); expect(two.path.startsWith(one.path)).toBe(true); expect(two.path.match(/M/g)).toHaveLength(2); expect(await told(page)).toHaveLength(1); await page.setViewportSize({ width: 300, height: 500 }); expect((await is(page)).path, 'another width changes nothing').toBe(two.path);
 });
 test('typed, with the keyboard alone and no drawing: the words stand on the paper, and long ones get smaller', async ({ page }) => {
@@ -40,7 +42,7 @@ test('the picture of typed words has all of them', async ({ page }) => {
   await open(page, PART, { css: CSS }); await way(page, 'Type').click(); await name(page).fill('Jaguar'); const p = (await picture(page))!; expect(p.many).toBeGreaterThan(3000); for (const side of [p.left, p.right, p.top]) { expect(side).toBeGreaterThan(18); expect(side).toBeLessThan(34); } await name(page).fill('J'); expect((await picture(page))!.wide).toBeLessThan(p.wide / 2);
 });
 test('by finger: it draws and the page stays; when one types, a finger on the paper scrolls; one that the browser takes away leaves nothing', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 500 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await open(page, PART, { css: `${CSS} #host { padding-bottom: 3000px }` }); const cdp = await context.newCDPSession(page), b = (await page.locator('[data-el="paper"]').boundingBox())!, touch = (type: string, ...points: number[][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 500 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await open(page, PART, { css: `${CSS} #host { padding-bottom: 3000px }` }); const touch = await fingers(page), b = (await page.locator('[data-el="paper"]').boundingBox())!;
   const stroke = async (last: string) => { await touch('touchStart', [b.x + 100, b.y + 150]); for (let i = 1; i <= 8; i++) { await touch('touchMove', [b.x + 100 + i * 5, b.y + 150 - i * 14]); await page.waitForTimeout(12); } await touch(last); await page.waitForTimeout(50); };
   await stroke('touchEnd'); const { path } = await is(page); expect(path).toMatch(/Q/); expect(await page.evaluate(() => scrollY)).toBe(0); await stroke('touchCancel'); expect((await is(page)).path).toBe(path); await way(page, 'Type').tap(); await stroke('touchEnd'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40); expect((await is(page)).path).toBe(path); await context.close();
 });

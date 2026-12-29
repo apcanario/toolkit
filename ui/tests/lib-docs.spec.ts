@@ -757,6 +757,7 @@ for (const scheme of ['light', 'dark'] as const) for (const path of [...PAGES, '
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${SITE}${path}.html`);
+    if (path === 'parts/handpan') console.log('MENU', await page.evaluate(() => { const menu = document.querySelector('.side')!, m = menu.getBoundingClientRect(); return JSON.stringify([m.top, m.height, menu.scrollTop, menu.scrollHeight, menu.clientHeight, [...menu.querySelectorAll('a, h2')].map(a => [a.textContent, a.getBoundingClientRect()] as const).filter(([, r]) => r.height && r.bottom > m.top - 40 && r.top < m.top + 140).map(([n, r]) => `${n} ${r.top}+${r.height}`)]); }));
     expect(await axe(page), `${path} at ${width}`).toEqual([]);
   }
 });
