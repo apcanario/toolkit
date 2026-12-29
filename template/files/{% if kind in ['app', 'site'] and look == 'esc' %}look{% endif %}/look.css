@@ -542,6 +542,7 @@ svg { display: block; pointer-events: none; }
   --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
   --a-sign-nine: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); --a-sign-rise: polygon(50% 18%, 100% 68%, 90% 78%, 50% 38%, 10% 78%, 0 68%);
 }
+:where(:root, [data-mode], [data-size]) { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); }
 :root:root :where([data-part="button"]):where(:not([class])) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
 :root:root :where([data-part="button"][data-kind="danger"]):where(:not([class])) { border: 3px solid var(--a-ink); }
@@ -636,6 +637,36 @@ svg { display: block; pointer-events: none; }
 @media (forced-colors: active) {
 :root:root :where([data-part="menu"] > [data-el="item"][aria-checked="true"]):where(:not([class]))::before, :root:root :where([data-part="menu"] > [data-el="item"][popovertarget]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 }
+:root:root :where([data-el="group"]:has(> [data-part="message-to-close"])):where(:not([class])) { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class])) { --under: var(--a-over); --ink: var(--a-ink); --rule: var(--a-line); --cell: transparent; --on-cell: var(--ink); --sign: var(--a-sign-info); --weak: 70%; position: relative; box-sizing: border-box; margin: 0; overflow: clip; border: var(--a-hair) solid var(--rule); border-radius: var(--a-corner-box); background: var(--under); color: var(--ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="success"]):where(:not([class])) { --sign: var(--a-sign-good); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="warning"]):where(:not([class])) { --rule: var(--a-ink); --cell: var(--ink); --on-cell: var(--under); --sign: var(--a-sign-warn); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="fault"]):where(:not([class])) { --rule: var(--a-ink); --cell: var(--a-fault); --on-cell: var(--a-on-fault); --sign: var(--a-sign-bad); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::before { content: ""; box-sizing: border-box; flex: none; width: var(--a-hit); border-inline-end: var(--a-hair) solid var(--rule); background: var(--cell); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="fault"]):where(:not([class]))::before { border-color: var(--cell); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::after { content: ""; position: absolute; inset-inline-start: calc((var(--a-hit) - var(--a-hair)) / 2 - 8px); top: calc(var(--a-hit) / 2 - 8px); width: 16px; height: 16px; background: var(--on-cell); clip-path: var(--sign); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="body"]):where(:not([class])) { overflow: hidden; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="words"]):where(:not([class])) { padding: calc(var(--a-hit) / 2 - .675em) calc((14 - 4 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="title"], [data-el="text"], [data-el="again"])):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="title"]):where(:not([class])) { font-weight: var(--a-weight-control); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="text"], [data-el="again"])):where(:not([class])) { color: color-mix(in srgb, var(--ink) var(--weak), var(--under)); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"])):where(:not([class])) { box-sizing: border-box; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"]):where(:not([class])) { display: grid; place-items: center; min-width: var(--a-hit); min-height: var(--a-hit); padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); box-shadow: 0 0 0 var(--a-hair) var(--rule); font: 400 var(--a-size-small)/1.2 var(--a-font-data); text-align: center; text-decoration: none; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="shut"]):where(:not([class])) { display: flex; justify-content: center; min-width: 0; width: var(--a-hit); min-height: var(--a-hit); padding: calc(var(--a-hit) / 2 - 6px) 0 0; border: 0 solid var(--rule); border-inline-start-width: var(--a-hair); font: inherit; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="shut"]):where(:not([class]))::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: var(--a-sign-cross); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):active):where(:not([class])) { background: var(--ink); color: var(--under); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -4px; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):active:focus-visible):where(:not([class])) { outline-color: currentColor; }
+@media (hover: hover) {
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):hover:not(:active)):where(:not([class])) { background: color-mix(in srgb, var(--ink) 12%, var(--under)); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"]:hover:not(:active)):where(:not([class])) { text-decoration: underline 1px; text-underline-offset: 5px; }
+}
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"][aria-busy="true"]):where(:not([class])) { cursor: progress; text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px) 0 calc(100% - 6px) / 100% 2px no-repeat; }
+@media (forced-colors: active) {
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"]):where(:not([class])) { border: 1px solid; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::after, :root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="shut"]):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::before { background: Canvas; }
+}
 :root:root :where([data-part="nothing-here"]):where(:not([class])) { box-sizing: border-box; display: grid; align-content: center; justify-items: start; gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); min-width: 0; padding-block: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); border-block: var(--a-hair) solid var(--a-line); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 :root:root :where([data-part="nothing-here"] > [data-el="title"]):where(:not([class])) { min-width: 0; margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; overflow-wrap: anywhere; }
 :root:root :where([data-part="nothing-here"] > [data-el="text"]):where(:not([class])) { min-width: 0; max-width: 46ch; margin: 0; color: inherit; overflow-wrap: anywhere; }
@@ -653,6 +684,35 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="popover"] > [data-el="heading"]):where(:not([class])) { margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.15 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 :root:root :where([data-part="popover"] > [data-el="text"]):where(:not([class])) { margin: 0; color: inherit; }
 :root:root :where([data-part="popover"] > [data-el="close"]):where(:not([class])) { margin-top: calc(6 * var(--a-unit)); }
+:root:root :where([data-part="progress"]):where(:not([class])) { box-sizing: border-box; gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0; color: var(--a-ink); }
+:root:root :where([data-part="progress"] > [data-el="label"]):where(:not([class])) { justify-self: start; margin: 0; padding: 0; color: inherit; font: 400 calc(17px - 2px * var(--a-dense))/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="progress"] > [data-el="value"]):where(:not([class])) { color: inherit; font: 400 var(--a-size-small)/18px var(--a-font-data); }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class])) { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: calc(10px - 2px * var(--a-dense)); margin: 0; border: 0; border-radius: 0; background: linear-gradient(var(--a-quiet) 0 0) 0 100% / 100% 1px no-repeat; --to: 90deg; --head: var(--a-way-full); }
+:root:root :where([data-part="progress"] > [data-el="bar"]:dir(rtl)):where(:not([class])) { --to: 270deg; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]):where(:not([class])) { --head: var(--a-mark); }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-bar { background: none; }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { min-width: 10px; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { min-width: 10px; }
+:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class])) { --cut: calc((100% + 4px) / 12) 100%; background: linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / var(--cut) repeat-x; }
+:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class]))::-webkit-progress-value { background: none; }
+:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class]))::-moz-progress-bar { background: none; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { background: linear-gradient(90deg, var(--a-mark) calc(100% - 4px), transparent 0) 0 0 / var(--cut) no-repeat, linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / var(--cut) repeat-x; animation: a-steps 3.6s steps(12, jump-none) infinite; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]:indeterminate:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
+:root:root :where([data-part="progress"][data-is="failed"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
+:root:root :where([data-part="progress"][data-is="failed"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
+@keyframes a-steps { to { background-position: calc(100% + 4px) 0, 0 0; } }
+:root:root :where([data-part="progress"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="progress"][data-is="done"] > [data-el="said"]):where(:not([class]))::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 9px; background: currentColor; clip-path: var(--a-sign-tick); }
+:root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
+:root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { animation: none; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class])), :root:root :where([data-part="progress"] > [data-el="said"]):where(:not([class]))::before, :root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; color: CanvasText; --a-way-full: CanvasText; --a-quiet: GrayText; --a-mark: Highlight; --a-bad: Highlight; }
+}
 :root:root :where([data-el="tags"]:has(> [data-part="tag"])):where(:not([class])) { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--a-dense)) calc((8 - 2 * var(--a-dense)) * var(--a-unit)); min-width: 0; margin: 0; padding: 0; list-style: none; }
 :root:root :where([data-el="tags"]:has(> [data-part="tag"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 4px; }
 :root:root :where([data-part="tag"]):where(:not([class])) { position: relative; isolation: isolate; box-sizing: border-box; display: inline-flex; align-items: center; min-width: 0; min-height: var(--a-hit); max-width: 100%; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.2 var(--a-font); }
@@ -689,6 +749,23 @@ svg { display: block; pointer-events: none; }
 @media (forced-colors: active) {
 :root:root :where([data-part="toolbar"] > [data-part="button"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-pressed="true"]):where(:not([class]))::after { background: Highlight; }
+}
+:root:root :where([data-part="waiting"]):where(:not([class])) { box-sizing: border-box; gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); margin: 0; color: var(--a-ink); }
+:root:root :where([data-part="waiting"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])) { --s: calc(8px - 2px * var(--a-dense)); width: calc(var(--s) * 4); height: var(--s); background: linear-gradient(var(--a-mark), var(--a-mark)) 0 0 / var(--s) 100% no-repeat, repeating-linear-gradient(90deg, var(--a-quiet) 0 var(--s), transparent 0 calc(var(--s) * 1.5)); animation: a-beat 1.2s steps(3) infinite; }
+:root:root :where([data-part="waiting"] > [data-el="sign"]:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
+@keyframes a-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } }
+:root:root :where([data-part="waiting"][data-area]):where(:not([class])) { gap: calc((14 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="waiting"][data-area]:is([data-is="work"], [data-is="failed"])):where(:not([class])) { padding-block: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); border-block: var(--a-hair) solid var(--a-line); }
+:root:root :where([data-part="waiting"][data-area] > [data-el="sign"]):where(:not([class])) { --s: calc(16px - 4px * var(--a-dense)); }
+:root:root :where([data-part="waiting"][data-area] > [data-el="said"]):where(:not([class])) { font-size: var(--a-size-head); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+:root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
+:root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 1px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])) { animation: none; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])), :root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; --a-mark: Highlight; --a-quiet: GrayText; --a-bad: Highlight; }
 }
 :root:root :where([data-part="work-table"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); --table-side: calc((12 - 3 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="work-table"] > [data-part="table"]):where(:not([class])) { border-bottom: var(--a-hair) solid var(--a-ink); background: var(--a-over); color: var(--a-ink); --table-row: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); }
@@ -759,13 +836,6 @@ svg { display: block; pointer-events: none; }
 :root:root :where(:is([data-part="work-table"] > [data-el="foot"] > :is([data-el="again"], [data-el="whole"]), [data-part="own-columns"] :is([data-el="open"], [data-el="reset"])):is(:disabled, [aria-disabled="true"])):where(:not([class])) { color: var(--a-faint-over); cursor: default; }
 :root:root :where(:is([data-part="work-table"] > [data-el="foot"] > :is([data-el="again"], [data-el="whole"]), [data-part="own-columns"] :is([data-el="open"], [data-el="reset"]))[aria-busy="true"]):where(:not([class])) { outline: 1px dashed; outline-offset: -4px; cursor: progress; }
 :root:root :where(:is([data-part="work-table"] > [data-el="foot"] > :is([data-el="again"], [data-el="whole"]), [data-part="own-columns"] :is([data-el="open"], [data-el="reset"])):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
-:root:root :where([data-part="work-table"] [data-el="waiting"]):where(:not([class])) { display: flex; align-items: center; gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="said"]):where(:not([class])) { margin: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); overflow-wrap: anywhere; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]):where(:not([class])) { --s: calc(8px - 2px * var(--a-dense)); flex: none; width: calc(var(--s) * 4); height: var(--s); background: linear-gradient(var(--a-mark), var(--a-mark)) 0 0 / var(--s) 100% no-repeat, repeating-linear-gradient(90deg, var(--a-quiet) 0 var(--s), transparent 0 calc(var(--s) * 1.5)); animation: a-beat 1.2s steps(3) infinite; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
-@keyframes a-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } }
-:root:root :where([data-part="work-table"] [data-el="waiting"] [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 1px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 :root:root :where([data-part="work-table"][data-bare] > [data-el="foot"]):where(:not([class])) { box-sizing: border-box; flex-direction: column; align-items: start; justify-content: center; gap: 8px; min-height: 176px; border-bottom: var(--a-hair) solid var(--a-line); }
 :root:root :where([data-part="work-table"][data-bare]:not([data-is="work"], [data-is="failed"]) > [data-el="foot"]):where(:not([class])) { display: none; }
 :root:root :where([data-part="work-table"] > [data-part="nothing-here"]):where(:not([class])) { min-height: 220px; }
@@ -773,9 +843,6 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="work-table"][data-bare] > [data-el="foot"] [data-el="sign"]):where(:not([class])) { --s: calc(16px - 4px * var(--a-dense)); }
 :root:root :where([data-part="work-table"][data-bare] > [data-el="foot"] [data-el="said"]):where(:not([class])) { font-size: var(--a-size-head); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 :root:root :where([data-part="work-table"][data-bare] [data-el="again"]):where(:not([class])) { margin-inline-start: calc((4 * var(--a-dense) - 12) * var(--a-unit)); }
-@media (prefers-reduced-motion: reduce) {
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]):where(:not([class])) { animation: none; }
-}
 @media (forced-colors: active) {
 :root:root :where([data-part="work-table"] :is(thead th, [data-act]) > button):where(:not([class]))::before, :root:root :where([data-part="work-table"] thead th > button):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="work-table"] [data-act] > button):where(:not([class]))::before { background: linear-gradient(ButtonText, ButtonText) 0 0 / 4px 4px no-repeat, linear-gradient(ButtonText, ButtonText) 50% 0 / 4px 4px no-repeat, linear-gradient(ButtonText, ButtonText) 100% 0 / 4px 4px no-repeat; }
@@ -783,7 +850,6 @@ svg { display: block; pointer-events: none; }
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:disabled):where(:not([class])) { --tick-edge: GrayText; --tick-full: GrayText; }
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input):where(:not([class]))::before, :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input):where(:not([class]))::after { forced-color-adjust: none; }
 :root:root :where([data-part="work-table"] [data-el="whole"][aria-pressed="true"]):where(:not([class]))::after, :root:root :where([data-part="work-table"] [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]):where(:not([class])) { forced-color-adjust: none; --a-mark: Highlight; --a-quiet: GrayText; }
 }
 :root:root :where([data-part="act-on-many"]):where(:not([class])) { min-height: calc(var(--a-hit) + 2px); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); --loud: var(--a-full); --on-loud: var(--a-on-full); --page-ink: var(--a-ink); --page-over: var(--a-over); --page-line: var(--a-line); --page-soft: var(--a-soft); --page-faint: var(--a-faint-over); --page-focus: var(--a-focus); --page-mark: var(--a-mark); }
 :root:root :where([data-part="act-on-many"]:not([data-bare])):where(:not([class])) { border-radius: var(--a-corner-group); background: var(--loud); color: var(--on-loud); }
@@ -868,6 +934,10 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]):where(:not([class])) { background: Highlight; color: HighlightText; }
 :root:root :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible):where(:not([class])) { outline-color: Highlight; }
 }
+:root:root :where([data-part="app-message"] > [data-el="message"]):where(:not([class])) { border-width: 0 0 var(--a-hair); border-radius: 0; }
+:root:root :where([data-part="app-message"] > [data-el="message"]:is([data-kind="fault"], [data-kind="warning"])):where(:not([class])) { --under: var(--a-full); --ink: var(--a-on-full); --rule: color-mix(in srgb, var(--a-on-full) 40%, var(--a-full)); border-color: var(--a-full); }
+:root:root :where([data-part="app-message"] > [data-el="message"]:is([data-kind="fault"], [data-kind="warning"]) :is([data-el="action"], [data-el="shut"]):focus-visible):where(:not([class])) { outline-color: currentColor; }
+:root:root :where([data-part="app-message"] > [data-el="message"] > [data-el="shut"]):where(:not([class])) { width: calc(var(--a-hit) + 8px); }
 :root:root :where([data-part="at-name"]):where(:not([class])) { --pick-high: calc(5.5 * var(--a-hit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 :root:root :where([data-part="at-name"] > [data-el="input"]):where(:not([class])) { min-height: var(--a-hit); margin: 4px 0 0; padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.4 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: var(--a-field-shadow); caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
 :root:root :where([data-part="at-name"] > textarea):where(:not([class])) { resize: vertical; }
@@ -1304,6 +1374,36 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="edit-in-place"] :is([data-el="sign"], [data-el="done"])):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="edit-in-place"] [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
 }
+:root:root :where([data-part="error-page"]):where(:not([class])) { --under: calc((24 - 8 * var(--a-dense)) * var(--a-unit)); --n: 12; --at: 8; --step: calc((100% + 4px) / var(--n)); --block: calc(var(--step) - 4px); box-sizing: border-box; margin: 0; padding: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class])) { position: relative; aspect-ratio: var(--n) / 1; margin-bottom: var(--under); background: linear-gradient(90deg, var(--wall, var(--a-ink)) calc(100% - 4px), transparent 0) 0 0 / var(--step) calc(100% - 4px) repeat-x; }
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::before, :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { content: ""; position: absolute; top: 0; inset-inline-start: calc(var(--step) * var(--at)); box-sizing: border-box; width: var(--block); height: calc(100% - 4px); }
+:root:root :where([data-part="error-page"][data-kind="missing"] > [data-el="sign"]):where(:not([class]))::before { background: var(--a-over); border: 3px solid var(--a-fault); }
+:root:root :where([data-part="error-page"][data-kind="closed"] > [data-el="sign"]):where(:not([class])) { --wall: color-mix(in srgb, var(--a-ink) 22%, var(--a-over)); margin-block: calc(50% / var(--n)) calc(50% / var(--n) + var(--under)); }
+:root:root :where([data-part="error-page"][data-kind="closed"] > [data-el="sign"]):where(:not([class]))::before { inset-inline-start: 0; width: calc(var(--step) * var(--at) - 4px); background: linear-gradient(90deg, var(--a-ink) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--at)) 100% repeat-x; }
+:root:root :where([data-part="error-page"][data-kind="closed"] > [data-el="sign"]):where(:not([class]))::after { top: -50%; height: calc(200% - 4px); background: linear-gradient(var(--a-fault) 0 0), var(--a-over); }
+:root:root :where([data-part="error-page"][data-kind="fault"] > [data-el="sign"]):where(:not([class])) { margin-bottom: calc(60% / var(--n) + var(--under)); }
+:root:root :where([data-part="error-page"][data-kind="fault"] > [data-el="sign"]):where(:not([class]))::before { width: calc(var(--block) + 4px); margin-inline-start: -2px; background: var(--a-over); }
+:root:root :where([data-part="error-page"][data-kind="fault"] > [data-el="sign"]):where(:not([class]))::after { top: 60%; background: linear-gradient(var(--a-fault) 0 0), var(--a-over); }
+@container (max-width: 560px) {
+:root:root :where([data-part="error-page"]):where(:not([class])) { --n: 6; --at: 4; }
+}
+@container (min-width: 1500px) {
+:root:root :where([data-part="error-page"]):where(:not([class])) { --n: 18; --at: 12; }
+}
+@container (min-width: 2300px) {
+:root:root :where([data-part="error-page"]):where(:not([class])) { --n: 27; --at: 18; }
+}
+:root:root :where([data-part="error-page"] > [data-el="title"]):where(:not([class])) { min-width: 0; margin: 0; padding: 0; color: inherit; font: var(--a-weight-head) clamp(26px - 4px * var(--a-dense), 5cqw - 1cqw * var(--a-dense), 48px - 12px * var(--a-dense))/min(1.08, var(--a-leading-head)) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: -.02em; text-transform: var(--a-case-head); text-wrap: balance; }
+:root:root :where([data-part="error-page"] > [data-el="title"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+:root:root :where([data-part="error-page"] > [data-el="said"]):where(:not([class])) { max-width: 52ch; padding-top: calc((10 - 4 * var(--a-dense)) * var(--a-unit)); text-wrap: pretty; }
+:root:root :where([data-part="error-page"] :is([data-el="text"], [data-el="again"])):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="error-page"] > [data-el="ways"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); padding-top: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="error-page"] > [data-el="ways"] > [data-part="button"]):where(:not([class])) { --a-wrap-control: normal; --a-leading-control: 1.2; padding-block: calc((8 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="error-page"] > [data-el="trace"]):where(:not([class])) { margin: calc((24 - 8 * var(--a-dense)) * var(--a-unit)) 0 0; padding: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; border-top: var(--a-hair) solid var(--a-line); color: var(--a-quiet); font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="error-page"] [data-el="number"]):where(:not([class])) { color: var(--a-ink); font: 400 var(--a-size-small)/1.4 var(--a-font-data); white-space: nowrap; }
+@media (forced-colors: active) {
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class])), :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::before, :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-fault: Highlight; }
+}
 :root:root :where([data-part="field-extras"] > :is([data-el="before"], [data-el="after"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-field)/1 var(--a-font); }
 :root:root :where([data-part="field-extras"] > [data-el="before"]):where(:not([class])) { padding-inline-start: var(--a-field-pad); }
 :root:root :where([data-part="field-extras"] > [data-el="after"]):where(:not([class])) { padding-inline: 8px var(--a-field-pad); }
@@ -1438,6 +1538,23 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="form-steps"] [data-el="open"]):where(:not([class]))::after, :root:root :where([data-part="form-steps"] [data-el="go"]):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="form-steps"] [data-is="now"] > [data-el="go"]):where(:not([class]))::before { background: Highlight; }
 :root:root :where([data-part="form-steps"] [data-el="go"]:disabled):where(:not([class]))::before { background: GrayText; }
+}
+:root:root :where([data-part="grey-forms"]):where(:not([class])) { box-sizing: border-box; min-width: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/calc(1.4 - .1 * var(--a-dense)) var(--a-font); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class])) { position: relative; margin: 0; border-top: var(--a-hair) solid var(--a-line); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class]))::before { content: ""; position: absolute; inset: calc(0px - var(--a-hair)) 0 auto; height: 4px; background: linear-gradient(var(--a-mark) 0 0) 0 0 / 12.5% 100% no-repeat; animation: a-along 2.4s steps(8, jump-none) infinite; }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]:dir(rtl)):where(:not([class]))::before { background-position-x: 100%; animation-direction: reverse; }
+@keyframes a-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] [data-el="shape"]):where(:not([class])) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); padding: calc((14 - 6 * var(--a-dense)) * var(--a-unit)) 0; border-bottom: var(--a-hair) solid var(--a-line); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] [data-el="block"]):where(:not([class])) { width: calc(44px - 12px * var(--a-dense)); height: calc(44px - 12px * var(--a-dense)); border-radius: var(--a-corner-field); background: var(--a-empty); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] [data-el="line"]):where(:not([class])) { background: linear-gradient(var(--a-empty) 0 0) 0 50% / 100% calc(10px - 2px * var(--a-dense)) no-repeat; }
+:root:root :where([data-part="grey-forms"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
+:root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
+:root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class]))::before { animation: none; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] :is([data-el="block"], [data-el="line"])):where(:not([class])), :root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class]))::before, :root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; --a-empty: GrayText; --a-mark: Highlight; --a-bad: Highlight; }
 }
 :root:root :where([data-part="help-button"]):where(:not([class])) { display: inline-block; vertical-align: middle; --ring: calc(24px - 4px * var(--a-dense)); --at: calc((var(--a-hit) - var(--ring)) / 2); }
 :root:root :where([data-part="help-button"] > [data-el="opener"]):where(:not([class])) { min-width: 0; border-radius: 0; box-shadow: none; letter-spacing: normal; text-transform: none; box-sizing: border-box; position: relative; isolation: isolate; display: grid; place-items: center; width: var(--a-hit); height: var(--a-hit); padding: 0; margin: 0; border: 0; background: none; color: inherit; color: var(--a-ink); font: 400 var(--a-size-small)/1 var(--a-font-data); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -2811,37 +2928,47 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="upload"] [data-el="row"] > button:active:not([aria-disabled="true"])):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
 :root:root :where([data-part="upload"] [data-el="row"] > button:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -3px; }
 :root:root :where([data-part="upload"] [data-el="row"] > button[aria-disabled="true"]):where(:not([class])) { opacity: var(--a-off); cursor: default; }
-:root:root :where([data-part="upload"] [data-part="progress"]):where(:not([class])) { grid-area: 1 / 1 / 3 / 2; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)) 12px; min-width: 0; margin-inline-end: calc((12 + 16 * var(--a-dense)) * var(--a-unit)); padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) 0; color: inherit; }
-:root:root :where([data-part="upload"] [data-part="progress"] > [data-el="label"]):where(:not([class])) { justify-self: start; font: 400 calc(17px - 2px * var(--a-dense))/calc(22px - 4px * var(--a-dense)) var(--a-font); }
-:root:root :where([data-part="upload"] [data-part="progress"] > [data-el="value"]):where(:not([class])) { font: 400 var(--a-size-small)/18px var(--a-font-data); }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class])) { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: calc(6px - 1px * var(--a-dense)); border: 0; background: linear-gradient(var(--a-quiet) 0 0) 0 100% / 100% 1px no-repeat; --to: 90deg; --head: var(--a-way-full); }
-:root:root :where([data-part="upload"] [data-el="bar"]:dir(rtl)):where(:not([class])) { --to: 270deg; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]):where(:not([class])) { --head: var(--a-mark); }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class]))::-webkit-progress-bar { background: none; }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { min-width: 10px; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { min-width: 10px; }
-:root:root :where([data-part="upload"] [data-el="bar"]:indeterminate):where(:not([class])) { background: linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / 12) 100% repeat-x; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { background: linear-gradient(90deg, var(--a-mark) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / 12) 100% no-repeat, linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / 12) 100% repeat-x; animation: a-steps 3.6s steps(12, jump-none) infinite; }
-:root:root :where([data-part="upload"] [data-el="bar"]:indeterminate):where(:not([class]))::-webkit-progress-value { background: none; }
-:root:root :where([data-part="upload"] [data-el="bar"]:indeterminate):where(:not([class]))::-moz-progress-bar { background: none; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]:indeterminate:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
-:root:root :where([data-part="upload"] [data-is="failed"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
-:root:root :where([data-part="upload"] [data-is="failed"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
-@keyframes a-steps { to { background-position: 100% 0, 0 0; } }
-:root:root :where([data-part="upload"] [data-el="said"]):where(:not([class])) { grid-column: 1 / -1; margin: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); overflow-wrap: anywhere; }
-:root:root :where([data-part="upload"] [data-is="done"] > [data-el="said"]):where(:not([class]))::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 5px; background: currentColor; clip-path: var(--a-sign-tick); }
-:root:root :where([data-part="upload"] [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
-:root:root :where([data-part="upload"] [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
-@media (prefers-reduced-motion: reduce) {
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { animation: none; }
-}
+:root:root :where([data-part="upload"] [data-part="progress"]):where(:not([class])) { grid-area: 1 / 1 / 3 / 2; gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)) 12px; margin-inline-end: calc((12 + 16 * var(--a-dense)) * var(--a-unit)); padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) 0; color: inherit; }
+:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class])) { height: calc(6px - 1px * var(--a-dense)); }
+:root:root :where([data-part="upload"] [data-is="done"] > [data-el="said"]):where(:not([class]))::before { margin-inline-end: 5px; }
 @media (forced-colors: active) {
 :root:root :where([data-part="upload"] [data-el="call"]):where(:not([class]))::before, :root:root :where([data-part="upload"] [data-el="row"] > button):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="upload"] [data-el="area"][data-over]):where(:not([class])) { outline: 3px solid Highlight; }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class])), :root:root :where([data-part="upload"] [data-el="said"]):where(:not([class]))::before, :root:root :where([data-part="upload"] [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; --a-way-full: CanvasText; --a-quiet: GrayText; --a-mark: Highlight; --a-bad: Highlight; }
-:root:root :where([data-part="upload"] [data-el="said"]):where(:not([class]))::before { background: CanvasText; }
+}
+:root:root :where([data-part="used-space"]):where(:not([class])) { box-sizing: border-box; gap: calc((6 - 2 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+:root:root :where([data-part="used-space"] > [data-el="label"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="used-space"] > [data-el="value"]):where(:not([class])) { color: inherit; font: var(--a-weight-number) calc(var(--a-size-head) - 1px * var(--a-dense))/1.1 var(--a-font-head); letter-spacing: -.01em; font-variant-numeric: tabular-nums; text-align: end; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class])) { --gap: 4px; --many: 20; --used: var(--a-ink); --left: var(--a-empty); --foot: var(--a-quiet); box-sizing: border-box; height: calc(28px - 12px * var(--a-dense)); margin: 0; border: 0; -webkit-appearance: none; appearance: none; --each: calc((100% + var(--gap)) / var(--many)) 100%; background: linear-gradient(90deg, var(--edge-of, transparent) 1px, transparent 0 calc(100% - var(--gap) - 1px), var(--edge-of, transparent) 0) 0 0 / var(--each) repeat-x, linear-gradient(var(--edge-of, transparent) 0 0) 0 0 / 100% 1px no-repeat, linear-gradient(var(--foot) 0 0) 0 100% / 100% 1px no-repeat, var(--left);
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; mask: linear-gradient(90deg, #000 calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-inner-element { display: block; height: 100%; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-bar { position: static; height: 100%; border: 0; border-radius: 0; background: none; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-optimum-value { background: var(--used); }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-suboptimum-value { background: var(--used); }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-even-less-good-value { background: var(--used); }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-moz-meter-bar { background: var(--used); }
+:root:root :where([data-part="used-space"][data-is="near"] > [data-el="bar"]):where(:not([class])) { --edge-of: var(--a-ink); --foot: var(--a-ink); --left: var(--a-over); }
+:root:root :where([data-part="used-space"]:is([data-is="full"], [data-is="over"]) > [data-el="bar"]):where(:not([class])) { --used: var(--a-fault); }
+:root:root :where([data-part="used-space"][data-is="over"] > [data-el="bar"]):where(:not([class])) { -webkit-mask: none; mask: none; }
+:root:root :where([data-part="used-space"][data-is="none"] > [data-el="bar"]):where(:not([class])) { --left: transparent; }
+:root:root :where([data-part="used-space"][data-is="none"] > [data-el="value"]):where(:not([class])) { color: var(--a-quiet); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; }
+:root:root :where([data-part="used-space"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"]):not([hidden])):where(:not([class])) { position: relative; display: block; padding-inline-start: 24px; }
+:root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"])):where(:not([class]))::before, :root:root :where([data-part="used-space"][data-small] > [data-el="value"]):where(:not([class]))::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: var(--a-bad); }
+:root:root :where([data-part="used-space"] > [data-el="said"] > [data-el="near"]):where(:not([class]))::before, :root:root :where([data-part="used-space"][data-small][data-is="near"] > [data-el="value"]):where(:not([class]))::after { background: currentColor; clip-path: var(--a-sign-warn); }
+:root:root :where([data-part="used-space"] > [data-el="said"] > [data-el="over"]):where(:not([class]))::before, :root:root :where([data-part="used-space"][data-small][data-is="over"] > [data-el="value"]):where(:not([class]))::after { clip-path: path(evenodd, "M8 0 16 8H12V16H4V8H0z"); }
+:root:root :where([data-part="used-space"] > [data-el="offer"]):where(:not([class])) { box-sizing: border-box; display: flex; align-items: center; min-width: 0; min-height: var(--a-hit); margin: calc((4 * var(--a-dense) - 6) * var(--a-unit)) -8px calc((8 * var(--a-dense) - 10) * var(--a-unit)); padding: 0 8px; border: 0; border-radius: var(--a-corner-control); background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; text-decoration: underline 1px; text-underline-offset: 4px; cursor: pointer; }
+:root:root :where([data-part="used-space"] > [data-el="offer"]:active):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
+:root:root :where([data-part="used-space"] > [data-el="offer"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: calc(2px * var(--a-dense) - 4px); }
+:root:root :where([data-part="used-space"] > [data-el="offer"]:active:focus-visible):where(:not([class])) { outline-color: currentColor; }
+@media (hover: hover) {
+:root:root :where([data-part="used-space"] > [data-el="offer"]:hover:not(:active)):where(:not([class])) { text-decoration-thickness: 3px; }
+}
+:root:root :where([data-part="used-space"][data-small] > [data-el="value"]):where(:not([class])) { position: relative; padding-inline-end: 24px; font: var(--a-weight) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; text-align: start; }
+:root:root :where([data-part="used-space"][data-small] > [data-el="value"]):where(:not([class]))::after { inset-inline: auto 0; }
+:root:root :where([data-part="used-space"][data-small]:is([data-is="good"], [data-is="none"]) > [data-el="value"]):where(:not([class]))::after { content: none; }
+:root:root :where([data-part="used-space"][data-small] > [data-el="bar"]):where(:not([class])) { --many: 10; --gap: 2px; height: calc(12px - 4px * var(--a-dense)); }
+@media (forced-colors: active) {
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class])), :root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"])):where(:not([class]))::before, :root:root :where([data-part="used-space"] > [data-el="value"]):where(:not([class]))::after { forced-color-adjust: none; --a-ink: CanvasText; --a-quiet: GrayText; --a-empty: Canvas; --a-fault: Highlight; --a-bad: Highlight; --a-over: Canvas; }
 }
 :where(:root, [data-mode], [data-size]) {
   --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), linear-gradient(var(--b1), var(--b2));
@@ -2897,6 +3024,25 @@ svg { display: block; pointer-events: none; }
 :root:root:root :where([data-part="product-menu"] [data-el="name"]):where(:not([class])) { font-size: calc(23px - 3px * var(--a-dense)); font-weight: var(--display-weight); }
 :root:root:root :where(:is([data-part="product-menu"], [data-part="pick-in-levels"]) > [data-el="box"]):where(:not([class])), :root:root:root :where([data-part="commands"]):where(:not([class])), :root:root:root :where([data-part="tour"]):where(:not([class])), :root:root:root :where([data-part="side-nav"][popover]):where(:not([class])), :root:root:root :where([data-part="side-nav"] [data-el="body"][popover]):where(:not([class])), :root:root:root :where([data-part="top-bar"] > [data-el="fold"][popover]):where(:not([class])), :root:root:root :where([data-part="breadcrumbs"] [data-el="fold"][popover]):where(:not([class])), :root:root:root :where([data-part="page-head"] [data-el="fold"][popover]):where(:not([class])) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 :root:root:root :where([data-part="tour"][data-lit]):where(:not([class])) { box-shadow: none; }
+:where(:root, [data-mode], [data-size]) { --a-fault: var(--alert); --a-on-fault: var(--b1); }
+:root:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) > [data-el="message"]):where(:not([class])) { --weak: 90%; }
+:root:root:root :where([data-part="message-to-close"] > [data-el="message"]):where(:not([class])) { background: var(--sheet-light), var(--under); box-shadow: var(--shadow); }
+:root:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])), :root:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class])) { --a-quiet: color-mix(in srgb, var(--fg) 58%, var(--b1)); }
+:root:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])) { -webkit-mask: radial-gradient(circle at calc(var(--s) / 2) 50%, #000 calc(var(--s) / 2 - .5px), transparent calc(var(--s) / 2)) 0 0 / calc(var(--s) * 1.5) 100%; mask: radial-gradient(circle at calc(var(--s) / 2) 50%, #000 calc(var(--s) / 2 - .5px), transparent calc(var(--s) / 2)) 0 0 / calc(var(--s) * 1.5) 100%; }
+:root:root:root :where([data-part="waiting"] > [data-el="sign"]:dir(rtl)):where(:not([class])) { scale: -1 1; animation-direction: normal; }
+@media (forced-colors: none) {
+:root:root:root :where([data-part="progress"] > [data-el="bar"]:not(:indeterminate)):where(:not([class])) { overflow: hidden; border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+:root:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { border-radius: var(--radius-pill); }
+:root:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { border-radius: var(--radius-pill); }
+:root:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class])) { --used: var(--slider-fill); overflow: hidden; border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); -webkit-mask: none; mask: none; }
+:root:root:root :where([data-part="used-space"][data-is="none"] > [data-el="bar"]):where(:not([class])) { background: none; box-shadow: inset 0 0 0 1.5px var(--a-quiet); }
+:root:root:root :where([data-part="used-space"][data-is="full"] > [data-el="bar"]):where(:not([class])) { --used: var(--alert); }
+:root:root:root :where([data-part="used-space"][data-is="over"] > [data-el="bar"]):where(:not([class])) { --used: repeating-linear-gradient(90deg, var(--alert) 0 6px, transparent 0 9px); }
+:root:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class])) { background-image: radial-gradient(circle closest-side at calc(50% - 2px) 50%, var(--wall, var(--fg)) calc(100% - .5px), transparent 100%); }
+:root:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { border-radius: var(--radius-pill); }
+:root:root:root :where([data-part="error-page"][data-kind="missing"] > [data-el="sign"]):where(:not([class]))::before { border-radius: 50%; }
+:root:root:root :where([data-part="error-page"][data-kind="closed"] > [data-el="sign"]):where(:not([class]))::before { background-image: radial-gradient(circle closest-side at calc(50% - 2px) 50%, var(--fg) calc(100% - .5px), transparent 100%); }
+}
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }

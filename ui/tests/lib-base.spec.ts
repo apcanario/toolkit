@@ -11,6 +11,7 @@ const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI
 const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
 const FORMS = ['field', 'select', 'search', 'combobox', 'multiselect', 'tag-field', 'number-field', 'field-extras', 'time-field', 'date-range', 'switch-field', 'range-slider', 'checkbox', 'radio', 'upload', 'edit-in-place', 'form', 'form-steps'];
 const FRAME = ['top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'page-head', 'product-menu', 'commands', 'tree', 'list-to-select', 'move-by-hand', 'two-panes', 'pick-in-levels', 'tour']; // AR-21.6
+const GOES = ['progress', 'waiting', 'grey-forms', 'message-to-close', 'app-message', 'error-page', 'used-space']; // AR-21.7
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const made = new Map<string, string>();
 const taken = (theme: string, parts = PARTS) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
@@ -284,8 +285,8 @@ test('with forced colours any colour keeps the colours that one picks from, and 
 });
 
 // ---- AR-21.6, the frame ----
-test('the frame: rules of an app for a link, a list, a heading and its own margins do not change it', async ({ page }) => {
-  const see = () => page.evaluate(names => names.map(n => [n, [...document.querySelectorAll(`#${n} [data-el]:not([data-el="told"], [type="hidden"], [data-part="field"] > :is([data-el="hint"], [data-el="error"]))`)].map(e => { const s = getComputedStyle(e); return [(e as HTMLElement).dataset.el, s.padding, s.margin, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.textDecorationLine, s.listStyleType, s.backgroundColor].join(' '); })]), FRAME);
+test('the frame, and how it goes: rules of an app for a link, a list, a heading and its own margins do not change them', async ({ page }) => {
+  const see = () => page.evaluate(names => names.map(n => [n, [...document.querySelectorAll(`#${n} [data-el]:not([data-el="told"], [type="hidden"], [data-part="field"] > :is([data-el="hint"], [data-el="error"]))`)].map(e => { const s = getComputedStyle(e); return [(e as HTMLElement).dataset.el, s.padding, s.margin, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.textDecorationLine, s.listStyleType, s.backgroundColor].join(' '); })]), [...FRAME, ...GOES]);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const theme of THEMES) {
     await app(page, theme); const was = await see(); expect(was.flat(2).length).toBeGreaterThan(200); await page.unrouteAll();
@@ -303,13 +304,16 @@ const STATES = () => {
   copy('#pick-in-levels > [data-part]', c => { const [a, b] = c.querySelectorAll('[data-value], [value="pt"], [value="opo"]'); a.setAttribute('aria-expanded', 'true'); b?.setAttribute('aria-expanded', 'true'); c.querySelector('[value="flores"][data-el="option"]')!.setAttribute('aria-selected', 'true'); });
   all('[data-part="commands"] [data-el="group"]:last-child > [data-el="option"]', e => { e.dataset.now = ''; });
   all('[data-part="many-tabs"] [data-el="tab"], [data-part="many-tabs"] [data-el="more"], [data-part="top-bar"] [data-el="open"], [data-part="breadcrumbs"] [data-el="open"]', e => e.removeAttribute('data-away'));
+  // how it goes: each message, a try in vain, and each bad end
+  all('#app-message [data-kind]', e => { const c = e.cloneNode(true) as HTMLElement; c.hidden = false; e.closest('section')!.insertAdjacentHTML('beforeend', '<div data-part="app-message"></div>'); e.closest('section')!.lastElementChild!.append(c); });
+  copy('#message-to-close > [data-el]', c => { c.querySelectorAll<HTMLElement>('[data-el="again"]').forEach(e => { e.hidden = false; }); }); all('#progress [data-part], #waiting [data-part]', e => { e.dataset.is = 'failed'; e.querySelector<HTMLElement>('[data-el="failed"]')!.hidden = false; });
   all('[data-part="product-menu"] [data-el="rest"]', e => { e.hidden = false; });
   all('dialog', e => { e.setAttribute('open', ''); e.style.cssText = 'position: static; opacity: 1; max-height: none; display: block'; }); all('[popover]', e => { e.setAttribute('popover', 'manual'); (e as any).showPopover?.(); e.style.cssText += '; position: static; opacity: 1; max-height: none'; });
 };
-for (const theme of THEMES) test(`${theme}: the frame can be read in each state, at rest and under a hand`, async ({ page }) => {
+for (const theme of THEMES) test(`${theme}: the frame, and how it goes, can be read in each state, at rest and under a hand`, async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const mode of ['light', 'dark']) {
-    await app(page, theme, { mode, body: FRAME.map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') }); await page.evaluate(STATES); await page.waitForTimeout(100);
+    await app(page, theme, { mode, body: [...FRAME, ...GOES].map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') }); await page.evaluate(STATES); await page.waitForTimeout(100);
     const weak = () => page.evaluate(() => {
       const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
       const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
@@ -322,7 +326,10 @@ for (const theme of THEMES) test(`${theme}: the frame can be read in each state,
       }); });
     expect(await weak(), mode).toEqual([]);
     // the quiet words of a row under a hand
-    for (const row of ['#list-to-select [data-el="item"]', '#product-menu [data-el="link"]', '#commands [data-el="option"]', '#pick-in-levels [data-el="opener"]', '#many-tabs [data-el="tab"]', '#side-nav [data-el="link"]', '#top-bar [data-el="link"]', '#tree [data-el="line"]', '#pick-in-levels [data-el="option"]']) for (const n of [0, 1]) { const one = page.locator(row).nth(n); if (!await one.count() || !await one.isVisible()) continue; await one.hover({ force: true }); expect(await weak(), `${mode}, a hand on ${row} ${n}`).toEqual([]); }
+    for (const row of ['#list-to-select [data-el="item"]', '#product-menu [data-el="link"]', '#commands [data-el="option"]', '#pick-in-levels [data-el="opener"]', '#many-tabs [data-el="tab"]', '#side-nav [data-el="link"]', '#top-bar [data-el="link"]', '#tree [data-el="line"]', '#pick-in-levels [data-el="option"]', '#message-to-close [data-el="action"]', '#app-message [data-el="action"]']) for (const n of [0, 1]) { const one = page.locator(row).nth(n); if (!await one.count() || !await one.isVisible()) continue; await one.hover({ force: true }); expect(await weak(), `${mode}, a hand on ${row} ${n}`).toEqual([]); }
+    // the sign of each message on its cell, and what went wrong is never the colour of a warning
+    const cells = await page.evaluate(() => [...document.querySelectorAll('#message-to-close [data-kind], [data-part="app-message"] > [data-kind]:not([hidden])')].map(e => [getComputedStyle(e, '::after').backgroundColor, getComputedStyle(e, '::before').backgroundColor, (e as HTMLElement).dataset.kind!, getComputedStyle(e).backgroundColor])); expect(cells.length).toBeGreaterThan(8);
+    for (const [sign, cell, kind, box] of cells) { expect(far(sign, cell === 'rgba(0, 0, 0, 0)' ? box : cell), `${mode}, the sign of ${kind}: ${sign} on ${cell}`).toBeGreaterThanOrEqual(3); if (kind === 'fault') expect(cells.filter(c => c[2] === 'warning').map(c => c[1]), mode).not.toContain(cell); }
     await page.unrouteAll();
   }
 });
@@ -347,11 +354,11 @@ for (const theme of THEMES) test(`${theme}: a button of the frame that is open s
   }
 });
 
-test('with forced colours the signs of the frame are seen, and so is the row in the hand', async ({ page }) => {
+test('with forced colours the signs of the frame, and of how it goes, are seen, and so is the row in the hand', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
-  const SIGNS = [['#top-bar [data-el="link"][aria-current]', '::after'], ['#top-bar [data-sign="lens"]', '::before'], ['#side-nav [data-el="link"][aria-current]', '::before'], ['#side-nav [data-el="head"]', '::after'], ['#breadcrumbs [data-el="here"]', '::before'], ['#many-tabs [aria-selected="true"]', '::after'], ['#many-tabs [data-el="more"]', '::after'], ['#page-head [data-el="open"]', '::after'], ['#product-menu [data-el="opener"]', '::before'], ['#product-menu [aria-current]', '::after'], ['#commands [data-el="close"]', '::before'], ['#tree [aria-expanded] > [data-el="turn"]', '::before'], ['#tree [aria-selected="true"]', '::after'], ['#list-to-select [aria-selected="true"]', '::before'], ['#move-by-hand [data-el="up"]', '::before'], ['#two-panes [data-el="bar"]', '::after'], ['#pick-in-levels [data-el="opener"]', '::after'], ['#tour [data-el="close"]', '::before']];
+  const SIGNS = [['#top-bar [data-el="link"][aria-current]', '::after'], ['#top-bar [data-sign="lens"]', '::before'], ['#side-nav [data-el="link"][aria-current]', '::before'], ['#side-nav [data-el="head"]', '::after'], ['#breadcrumbs [data-el="here"]', '::before'], ['#many-tabs [aria-selected="true"]', '::after'], ['#many-tabs [data-el="more"]', '::after'], ['#page-head [data-el="open"]', '::after'], ['#product-menu [data-el="opener"]', '::before'], ['#product-menu [aria-current]', '::after'], ['#commands [data-el="close"]', '::before'], ['#tree [aria-expanded] > [data-el="turn"]', '::before'], ['#tree [aria-selected="true"]', '::after'], ['#list-to-select [aria-selected="true"]', '::before'], ['#move-by-hand [data-el="up"]', '::before'], ['#two-panes [data-el="bar"]', '::after'], ['#pick-in-levels [data-el="opener"]', '::after'], ['#tour [data-el="close"]', '::before'], ['#message-to-close [data-kind="fault"]', '::after'], ['#message-to-close [data-kind="info"]', '::after'], ['#message-to-close [data-el="shut"]', '::before'], ['#app-message [data-kind="fault"]', '::after'], ['#progress [data-el="failed"]', '::before'], ['#waiting [data-el="failed"]', '::before'], ['#used-space [data-el="near"]', '::before'], ['#used-space [data-el="full"]', '::before']];
   for (const theme of THEMES) {
-    await app(page, theme, { body: FRAME.map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') });
+    await app(page, theme, { body: [...FRAME, ...GOES].map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') });
     const [ground, ...signs] = await page.evaluate(list => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...list.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
     for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${SIGNS[i]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
     const [ink, under] = await page.locator('#move-by-hand [data-value="oven"]').evaluate((e: HTMLElement) => { e.dataset.held = ''; const s = getComputedStyle(e.querySelector('[data-el="name"]')!); return [s.color, getComputedStyle(e).backgroundColor]; }); expect(far(ink, under), `${theme}, the row in the hand`).toBeGreaterThanOrEqual(3);

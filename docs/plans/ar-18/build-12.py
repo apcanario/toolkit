@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "table", "menu", "said", "waiting", "work-table")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 # the kind, its words, and its place when the column is sorted: what needs a hand comes first
 KINDS = {"fault": ("Late", 1), "warning": ("Due soon", 2), "work": ("On its way", 3), "info": ("New", 4), "": ("Draft", 5), "success": ("Paid", 6)}
 ROWS = (("Mill Bakery", "fault", 1042, "4 Dec", 1204, "820.00"), ("Harbour School", "success", 1041, "3 Dec", 1203, "1,460.50"), ("North Garage", "work", 1040, "2 Jan", 102, "96.00"), ("Old Mill Press", "", 1039, "9 Jan", 109, "2,310.00"), ("West Clinic", "warning", 1038, "30 Dec", 1230, "412.75"),

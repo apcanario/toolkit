@@ -9,7 +9,7 @@ from pathlib import Path
 UI = Path(__file__).resolve().parent
 PLAN = UI.parent / "docs" / "plans" / "ar-18"
 PARTS = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["desk"]
-DRAWN = sorted(f.parent for f in UI.glob("*/*/desk.css"))
+DRAWN = sorted(f.parent for f in UI.glob("*/*/desk.css"))      # none today: rcl had the last one until AR-21.7, and the base draws all of these parts. A look may bring one, and then it holds what stands here
 bare = lambda text: re.sub(r"/\*.*?\*/", "", text, flags=re.S)
 code = lambda name: re.sub(r"^\s*//.*$|\s//.*$|/\*\*.*?\*/", "", (UI / "lib" / name).read_text("utf-8"), flags=re.M | re.S)
 
@@ -34,7 +34,6 @@ class Desk(unittest.TestCase):
             self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
 
     def test_a_drawing_has_the_colours_of_its_look_and_no_name_that_the_look_has_already(self):
-        self.assertTrue(DRAWN)
         for look in DRAWN:
             css, tokens = bare((look / "desk.css").read_text("utf-8")), set(re.findall(r"(--[\w-]+):", (look / "design" / "tokens.css").read_text("utf-8") + (look / "components.css").read_text("utf-8")))
             self.assertNotRegex(css, r":[^;{}]*#(?!(?:000|fff)\b)[0-9a-fA-F]{3,8}\b|rgba?\(", look)
@@ -47,12 +46,14 @@ class Desk(unittest.TestCase):
 
     def test_a_class_is_drawn_in_one_section(self):
         """The switch of a form took the name of the box of `progress`, and each bar got a circle."""
-        text = (UI / "fronts" / "rcl" / "desk.css").read_text("utf-8")
+        for look in DRAWN:
+            self.assertEqual(twice((look / "desk.css").read_text("utf-8")), {}, look)
+        text = (PLAN / "desk-by-hand.css").read_text("utf-8")      # that of rcl, as it was
         self.assertEqual(twice(text), {})
         self.assertEqual(twice(text + "/* ---- Planted ---- */\n.d-way { width: 52px; }"), {"d-way": 2})
 
     def test_the_place_is_of_the_library_and_not_of_the_look(self):
-        for name in ("hang.css", "toolbar.css", "form.css", "combobox.css", "multiselect.css", "top-bar.css", "side-nav.css", "breadcrumbs.css", "many-tabs.css", "pagination.css", "dialog.css", "side-panel.css", "waiting.css", "work-table.css", "act-on-many.css", "table-bar.css", "record-facts.css", "split-button.css", "right-click.css", "field-extras.css", "number-field.css", "tag-field.css", "date-range.css", "range-slider.css", "edit-in-place.css", "upload.css", "page-head.css", "form-steps.css", "tree.css", "two-panes.css", "open-rows.css", "own-columns.css", "cells-to-edit.css", "huge-table.css", "list-to-select.css", "move-by-hand.css", "count.css", "person.css", "cut-words.css", "several-notes.css", "grey-forms.css", "message-to-close.css", "app-message.css", "button-group.css", "time-field.css", "commands.css", "tour.css","pick-in-levels.css", "product-menu.css", "error-page.css", "table-in-levels.css", "filter-rules.css", "floating-button.css", "two-lists.css", "comments.css", "large-picture.css", "machine-mark.css", "old-notes.css", "any-colour.css", "stars.css", "at-name.css", "text-editor.css", "foot-bar.css", "picture-row.css", "qr-code.css", "month.css", "date.css", "used-space.css", "large-number.css", "history.css"):
+        for name in ("hang.css", "toolbar.css", "form.css", "combobox.css", "multiselect.css", "top-bar.css", "side-nav.css", "breadcrumbs.css", "many-tabs.css", "pagination.css", "dialog.css", "side-panel.css", "waiting.css", "progress.css", "work-table.css", "act-on-many.css", "table-bar.css", "record-facts.css", "split-button.css", "right-click.css", "field-extras.css", "number-field.css", "tag-field.css", "date-range.css", "range-slider.css", "edit-in-place.css", "upload.css", "page-head.css", "form-steps.css", "tree.css", "two-panes.css", "open-rows.css", "own-columns.css", "cells-to-edit.css", "huge-table.css", "list-to-select.css", "move-by-hand.css", "count.css", "person.css", "cut-words.css", "several-notes.css", "grey-forms.css", "message-to-close.css", "app-message.css", "button-group.css", "time-field.css", "commands.css", "tour.css","pick-in-levels.css", "product-menu.css", "error-page.css", "table-in-levels.css", "filter-rules.css", "floating-button.css", "two-lists.css", "comments.css", "large-picture.css", "machine-mark.css", "old-notes.css", "any-colour.css", "stars.css", "at-name.css", "text-editor.css", "foot-bar.css", "picture-row.css", "qr-code.css", "month.css", "date.css", "used-space.css", "large-number.css", "history.css"):
             self.assertNotRegex(bare((UI / "lib" / name).read_text("utf-8")), r"(?:^|[\s;{])(?:color|background[\w-]*|border[\w-]*|box-shadow|font[\w-]*|transition|animation)\s*:")
         for look in DRAWN:
             for rule in re.findall(r"\.d-(?:box|menu|note|tip|picks|sure|cols|amiss)\b[^{}]*\{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))) + re.findall(r"\.d-(?:under|mid|say|side)\[popover\] \{([^{}]*)\}", bare((look / "desk.css").read_text("utf-8"))):

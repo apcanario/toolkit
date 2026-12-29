@@ -17,7 +17,9 @@ WENT = {"AR-21.2": ({"count", "cut-words", "large-number", "nothing-here", "pers
         "AR-21.4": ({"form", "combobox", "multiselect", "tag-field", "number-field", "field-extras", "switch-field", "range-slider", "date-range", "time-field", "upload", "edit-in-place", "form-steps"}, {"esc", "portfolio", "grv"}),
         "AR-21.5": ({"act-on-many", "cells-to-edit", "history", "huge-table", "open-rows", "own-columns", "pagination", "pick-rows", "table-bar", "work-table"}, {"esc", "portfolio", "grv"}),
         # the parts of the frame
-        "AR-21.6": ({"top-bar", "side-nav", "breadcrumbs", "many-tabs", "page-head", "product-menu", "commands", "tree", "list-to-select", "move-by-hand", "two-panes", "pick-in-levels", "tour"}, {"esc", "portfolio", "grv"})}
+        "AR-21.6": ({"top-bar", "side-nav", "breadcrumbs", "many-tabs", "page-head", "product-menu", "commands", "tree", "list-to-select", "move-by-hand", "two-panes", "pick-in-levels", "tour"}, {"esc", "portfolio", "grv"}),
+        # how it goes
+        "AR-21.7": ({"progress", "waiting", "grey-forms", "message-to-close", "app-message", "error-page", "used-space"}, {"esc", "portfolio", "grv"})}
 # drawn in all looks before there was a list: such a part never comes in, only a new state of it (as "tabs.more")
 OLD = set("alert button card checkbox choice contents continue copy danger disclosure drawer edit-list field fit gallery grouped-list hidden-controls link long-press pager questions radio reader row search select sheet slider switch table tabs theme tick-row tiles toast wide".split())
 

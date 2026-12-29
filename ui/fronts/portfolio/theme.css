@@ -20,9 +20,8 @@
 :is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):has(> [data-el="input"][aria-invalid="true"]) > :not([data-el="box"]) { --a-ink: var(--on-orange); --a-quiet: var(--on-orange); --a-line: var(--on-orange); --a-accent: var(--on-orange); --a-on-accent: var(--orange); }
 /* a radio that is on is full, with its point in the ink */
 [data-part="radio"] [data-el="box"]:checked { background: var(--orange); color: var(--on-orange); }
-/* what is wrong is said in the heavy letters, and a file that comes has the orange at its head */
+/* what is wrong is said in the heavy letters */
 [data-part="edit-in-place"] [data-el="failed"] { font-weight: 700; } :is(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"]), [data-part="switch-field"]) > [data-el="error"] { font-weight: 700; }
-@media (forced-colors: none) { [data-part="upload"] [data-el="bar"] { --a-mark: var(--orange); } }
 /* a time that is not given yet is four thin strokes, so these letters are heavier */
 [data-part="time-field"] > [data-el="input"] { font-weight: 700; }
 /* the tile of the board stands between two bands */
@@ -57,3 +56,10 @@
 [data-part="many-tabs"] > [data-part="tabs"] { margin-inline-start: 0; }
 /* as large as the words of its bar: three tabs stand in the row of a small tile with room to spare, and do not just fit */
 [data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"]) { --a-size: calc(15px - 1px * var(--a-dense)); }
+/* AR-21.7: how it goes. What went wrong stands on the orange, and so does the head of what is on its way. Its line is the full ink, so what is not there yet has a grey of its own */
+:root { --a-fault: var(--orange); --a-on-fault: var(--on-orange); --a-empty: color-mix(in srgb, var(--ink) 20%, var(--ground)); }
+@media (forced-colors: none) { [data-part="progress"] > [data-el="bar"], [data-part="grey-forms"] > [data-el="forms"] { --a-mark: var(--orange); } }
+[data-part="app-message"] [data-el="title"], [data-part="message-to-close"] [data-el="title"], :is([data-part="progress"], [data-part="waiting"], [data-part="grey-forms"]) > [data-el="said"] > [data-el="failed"] { font-weight: 700; }
+[data-part="waiting"][data-area] > [data-el="said"], [data-part="used-space"]:not([data-small], [data-is="none"]) > [data-el="value"] { font-weight: 900; font-stretch: 70%; }
+/* four spaces and a small one stand in the tile of a phone, in another language too */
+[data-part="used-space"] { --a-size: calc(16px - 2px * var(--a-dense)); --a-size-head: calc(28px - 6px * var(--a-dense)); }

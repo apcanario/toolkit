@@ -84,3 +84,5 @@
   --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
   --a-sign-nine: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); --a-sign-rise: polygon(50% 18%, 100% 68%, 90% 78%, 50% 38%, 10% 78%, 0 68%);
 }
+/* AR-21.7, how it goes: these names stand apart, for this row only. The ground of what went wrong, and the sign on it: a theme gives them its loud colour, and the form says it too. And the grey of what is not there yet, or is free */
+:root { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); }

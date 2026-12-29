@@ -288,6 +288,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- **app-message**: One strip over the whole app for a thing that touches everybody in it, such as "No network".
 - **at-name**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
 - **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
@@ -312,6 +313,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **error-page**: What stands in the place of a page that cannot be shown: what happened, and the way on.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
@@ -321,6 +323,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
+- **grey-forms**: The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
@@ -334,6 +337,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
+- **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
 - **month**: The days of one month in the page, to pick one from.
 - **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
@@ -351,6 +355,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
+- **progress**: How far a longer job is, and what became of it.
 - **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
@@ -392,6 +397,8 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
 - **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
+- **used-space**: How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
+- **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 - **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.
 

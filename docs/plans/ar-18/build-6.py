@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "tabs", "menu", "many-tabs", "pagination")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 TABS = {
     "Facts": "A customer since 2019. The shop opens at five.", "People": "Two people to write to: one for the goods, one for the money.", "Invoices": "", "Orders": "One order each Monday, for the whole week.",
     "Prices": "The prices of the year 2026.", "Letters": "The last letter is of May.", "Deliveries": "Each day at six, by the back door.", "Agreements": "One agreement, until 2028.", "Notes": "Ring before you come.", "History": "The address was changed in March.",

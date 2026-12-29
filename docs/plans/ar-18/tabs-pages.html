@@ -101,7 +101,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .rep::before, .tab::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); scale: 0; margin-right: -14px; transition: scale 900ms var(--e), margin 900ms var(--e); } .rep[aria-pressed="true"]::before { scale: 1; margin-right: 0; } .rep[aria-pressed="false"], .rep:not([aria-pressed]) { border-color: var(--line); }
 .btn[aria-busy="true"] { position: relative; cursor: progress; } .btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--dot); animation: travel 2.4s var(--e) infinite alternate; }
 @keyframes travel { to { left: calc(100% - 19px); } }
-@keyframes d-march { to { background-position: calc(100% + 4px) 0, 0 0; } } @keyframes d-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } } @keyframes d-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .keys { padding: var(--edge); display: grid; grid-template: var(--hit) var(--hit) minmax(0, 1fr) / 1.4fr 1fr; gap: 6px; }
 .keys > .btn { padding: 0 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } .keys > .pri { grid-area: 1 / 1 / 2 / 3; letter-spacing: .08em; }
 .planet, .way-round { grid-area: 3 / 1 / 4 / 3; place-self: center; } .planet { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background var(--ease) var(--e); }
@@ -247,6 +246,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :host([data-size="dense"]) .p-ground > .plain { gap: 8px; padding: 12px; }
 :host([data-size="dense"]) .p-alone { min-height: 28px; } :host([data-size="dense"]) .p-danger > button { min-height: 28px; padding: 0 10px; } :host([data-size="dense"]) .p-act { border-width: 2px; }
 :host([data-size="dense"]) .p-grid caption { padding: 8px 10px 5px; font-size: 14px; } :host([data-size="dense"]) .p-grid :is(th, td) { height: 28px; padding: 0 8px; } :host([data-size="dense"]) .p-grid thead th { padding: 0; } :host([data-size="dense"]) .p-grid button { min-height: 28px; gap: 5px; padding: 0 8px; } :host([data-size="dense"]) .p-grid button:focus-visible { outline-offset: -3px; }
+@keyframes d-march { to { background-position: calc(100% + 4px) 0, 0 0; } } @keyframes d-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } } @keyframes d-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .d-seek { display: grid; align-content: center; padding: 16px; }
 .d-ways { gap: 20px; } .d-tell { margin: 0; color: var(--fg); font: var(--w-text) var(--t-text)/22px var(--sans); overflow-wrap: anywhere; }
 .d-way { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 16px; color: var(--fg); } .d-what { font: 400 var(--t-row)/22px var(--sans); overflow-wrap: anywhere; } .d-far { font: 400 var(--t-mono)/18px var(--mono); } 
