@@ -982,6 +982,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TK-35: the front check reads a page that stands still
 - **Changed:** when the check reads a page, and no component. Two finds that came and went are gone.
 - **Decision:** one wait after a new size of the window, for all that is read, and a message of a new size that is none stops at the door. Lost: to ask a second time when something is red, which hides a fault that comes and goes in a component too; and a wait in each rule.
-- **Numbers:** @NOTE@ (`CHANGELOG.md`).
-- **Went wrong:** both guesses that came with the row were near and not right: the panel does not glide and no colour fades. Load alone never made the second fault, in 60 runs. It came when the processes of the browser were stopped at random. The first wait took 2 % more time, for some parts waited two times.
+- **Numbers:** 30 of 30 runs right for each of the two on a slowed machine. The step of `ui` 12.3 and 12.0 min, 12.3 and 12.2 before; `front` 48.0 s and 49.1 s before, for six components (`CHANGELOG.md`).
+- **Went wrong:** both guesses that came with the row were near and not right: the panel does not glide and no colour fades. Load alone never made the second fault, in 60 runs. It came when the processes of the browser were stopped at random. The first repair waited in each page and made `ui` 6 % longer; now only a page waits where a script hears of the window.
 - **Picture:** none, for nothing that a person sees changed.
