@@ -1,7 +1,7 @@
 // Text editor: a field in which a person writes with headings, lists, bold, italic and links, with the tools in a bar over it. In a `field`: label, hint and error are of field.js, the bar is the part `toolbar`.
 // The value is that of a native textarea that nobody sees: clean HTML, so it goes with the form, can be `required`, and comes back with a reset. What stands in it is read as data and drawn anew (rich-text.js), so no foreign code gets into the page: not by a paste, not by a drop, and not by a text that was saved long ago.
 // The letters are typed by the browser. All else is done here on the data, so it is the same in each browser, and the way back takes back each step. Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/ and https://www.w3.org/TR/input-events-2/ . The rule: parts/text-editor.json.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync } from './core.js';
 import { judge, outside, withSets } from './entry.js';
 import { hide, isOpen, listens, show } from './hang.js';
 import './button.js';
@@ -372,7 +372,6 @@ define(PART, {
       shared.beforetoggle(e, root);
       if (e.target.matches?.(BOX) && e.newState === 'closed') { globalThis.CSS?.highlights?.delete(LIT); }
     },
-    // core.js brings those in the form in line; one can stand outside of it
-    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of outside(target, MINE)) load(el); }); },
+    reset(e) { const { target } = e; afterReset(e, () => { all(target, MINE).forEach(sync); outside(target, MINE).forEach(load); }); },
   },
 });

@@ -1,6 +1,6 @@
 // Two lists: what is there, and what a person chose from it. One ticks some and moves them over, takes them back, and puts the chosen ones in order. What is chosen goes with a form.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/ (many picks with no key held) and its example listbox-rearrangeable (Enter adds, Delete takes out, Alt with an arrow puts in order, and where the focus is after that). The rule: parts/two-lists.json.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, redrawn, send, set } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, redrawn, send, set } from './core.js';
 import { find, isTyping, plain } from './letters.js';
 import { wordsFor } from './plural.js';
 import { hideIt } from './said.js';
@@ -192,8 +192,7 @@ define(PART, {
     // the browser empties the fields after this. The items go back to how the page began; one that came later stays where it is
     reset(e, root) {
       const form = e.target; // later the event has none
-      setTimeout(() => {
-        if (e.defaultPrevented) return;
+      afterReset(e, () => {
         for (const el of all(form, `[data-part="${PART}"]`)) {
           const { began } = worldOf(el);
           if (!began || isControlled(el)) continue;

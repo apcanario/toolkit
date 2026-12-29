@@ -1,7 +1,7 @@
 // Date: one day, typed into a native date input or taken from a `month` in a box beside it. The value, min, max and required are the browser's own, so it goes with the form, and one who types needs no box.
 // Here: the box, and a typed day that is not free. The days are of month.js, the place of the box is of hang.js, label, hint and error of field.js.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ . The rule: parts/date.json.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, set, sync, within } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, set, sync, within } from './core.js';
 import { outside, withSets } from './entry.js';
 import { hide, isOpen, listens, show } from './hang.js';
 import * as month from './month.js';
@@ -60,7 +60,7 @@ define(PART, {
   on: {
     ...shared,
     // what is in the form, core.js brings in line itself
-    reset({ target }) { setTimeout(() => { for (const el of outside(target, MINE)) { rule(el); if (monthOf(el)) month.show(monthOf(el), true); } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { for (const el of outside(target, MINE)) { rule(el); if (monthOf(el)) month.show(monthOf(el), true); } }); },
     beforetoggle(e, root) {
       const el = partOfBox(e.target);
       shared.beforetoggle(e, root);

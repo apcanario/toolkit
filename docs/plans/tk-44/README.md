@@ -44,6 +44,7 @@ The test itself, corrected by its own judge, on one machine:
 | | esc | grv | portfolio | rcl | the others |
 |---|---|---|---|---|---|
 | main, normal runner on GitHub (the row) | | 133 to 176 for the four | | | 60 to 90 |
+| **this step, on GitHub, 1.00x (job 162418241663)** | 75 | 71 | 67 | 65 | 50 to 66 |
 | **this step, on GitHub, 1.28x (job 162390834499)** | 103 | 83 | 81 | 88 | 59 to 77 |
 | here, the machine 1.06x | 120 | 97 | 91 | 89 | 71 to 92 |
 | here, the machine 1.19x | 94 | 89 | 88 | 104 | 68 to 85 |
