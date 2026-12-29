@@ -4,6 +4,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-17.jpg`, `desktop-17.jpg` and `themes-17.jpg`, the new sentences in the guides (in the pull request, "The words"), and the merge.
 - Backlog: `date-range` with the part `month` in its box. Today it shares the code of the days (`calendar.js`), and has the markup and the drawing of its own. The change touches its contract, its markup, its tests and the drawing that AR-21.4 makes, and an app must copy the markup again.
 - Backlog: when AR-21.4 is merged, the names `--a-chosen`, `--a-on-chosen`, `--a-mark-chosen`, `--a-sign-back` and `--a-sign-calendar` stand two times in `ui/lib/draw/names.css`, with the same values, and three of them in the themes too. The lines of AR-18.17 can go then. `date` can take the box of a field from `draw/field.css` too.
+- Backlog, a find: a `date-range` that is moved in the page while its box is open says that it is open still, and a copy of one opens the box of the first. `date` has the repair.
 - Backlog: numbers of the weeks, a list of years, and events on the days of a month. No case has them.
 - Backlog, a find: `docs/plans/ds-2/which.md` still sends a person who picks a colour to the input of the browser, and says that nothing is there for a command that one types. `any-colour` and `commands` are there.
 - The rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.

@@ -1766,7 +1766,7 @@ define(PART, {
     const box = named(el, 'box'), button = named(el, 'opener');
     if (!box || !button) return;
     // a copy of a field has the id of the first one: it gets its own
-    if (box.id && root.getElementById(box.id) !== box) box.removeAttribute('id');
+    if (box.id && all(root, `#${CSS.escape(box.id)}`).length > 1) box.removeAttribute('id');
     set(button, 'popovertarget', idOf(box, root));
     give(button, 'aria-haspopup', 'dialog');
     give(box, 'role', 'dialog');
