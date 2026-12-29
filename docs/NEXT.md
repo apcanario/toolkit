@@ -1,5 +1,17 @@
 # Next
 
+**The night in WebKit is green (2026-12-29, step TK-50):** the board gives no styles to the tiles that nobody sees there, and each other red test has its cause in `docs/plans/tk-50/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **For a script or a test that reads a tile out of view:** right after a change of look or of mode it has no box in Safari until the board rests (`[data-board-sleeps]`). `allDressed()` of `ui/tests/drawn.ts` waits for that.
+- **For a test with a finger:** `fingers(page)` of `ui/tests/finger.ts`, and `tap()` of `ui/tests/lib-bare.ts`. Both work in WebKit too. A test that asks for `newCDPSession` alone is red in the night.
+- **For a test in WebKit:** the hand comes in whole px; a scroll ends at a whole px; and after `focus()` the browser scrolls a moment later, so a test waits for a picture before it scrolls itself.
+- **A new component runs in WebKit in the night first,** and its reds are found by the next row. Start it by hand on the branch: `gh api -X POST repos/apcanario/toolkit/actions/workflows/webkit-nightly.yml/dispatches -f ref=<branch>`. It takes 18 minutes.
+- Backlog: a part of the night has 20 minutes, and takes 14 to 18. When the library grows it needs a seventh part (`.github/workflows/webkit-nightly.yml`), or a shared build of the site for `lib-docs.spec.ts`.
+- Backlog: an app with many components on one page has the same cost in Safari, for `content-visibility` does not leave out styles there. What the board does could be a small engine.
+- Backlog: `pagination` shows all pages while it has no box, and puts the ones without room away when it comes into view. No one sees that.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: Safari itself, an iPhone, a screen reader.
+
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.
 - **A find of the TR-5 block below is answered by TK-51:** a frame that has not begun to load says `complete` too. `examplesHere()` in `ui/tests/lib-docs.spec.ts` goes to each example first.
@@ -85,7 +97,7 @@
 - **For a new part, three things of Safari:** it scrolls to the focus after `focus()` and after `focusin`, so a part that puts something in its place there calls `holdTop()` or brings the element into view itself; it says no `focusout` when the element with the focus is taken out; and `max-height: 100%` straight in a dialog is 0.
 - **To see it here:** WebKit of Playwright cannot be fetched in a cloud session. Ubuntu has WebKitGTK, and `webkit.connectOverCDP()` of Playwright speaks to its inspector: how, and what it cannot do, is in the same file.
 - **After a slice with many tests:** `node ui/times.mjs --webkit` when the night was green.
-- **The night is not green yet, and the board is why.** In the four looks of the base (esc, grv, portfolio, rcl) one pass of styles over its 3,700 elements takes WebKit 1.35 s, and with the tiles out of view on `display: none` 0.12 s (measured in WebKitGTK). About 20 tests of the board and the swap run into 90 to 240 s here. Next: in WebKit a tile that nobody sees gets no styles, and the tests that dress all tiles in each look and mode are cut into looks. More work on the selectors gives nothing: tried. This is row TK-50, after TK-43. Then one start of the night by hand; it was not started for TK-46.
+- **Done by TK-50, above:** the night was not green yet, and the board was why. In the four looks of the base (esc, grv, portfolio, rcl) one pass of styles over its 3,700 elements takes WebKit 1.35 s, and with the tiles out of view on `display: none` 0.12 s (measured in WebKitGTK). About 20 tests of the board and the swap run into 90 to 240 s here. Next: in WebKit a tile that nobody sees gets no styles, and the tests that dress all tiles in each look and mode are cut into looks. More work on the selectors gives nothing: tried. This is row TK-50, after TK-43. Then one start of the night by hand; it was not started for TK-46.
 - Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
 - Not seen: Safari itself, an iPhone, a screen reader.
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — TK-50: the night in WebKit is green, and the board answers at once in Safari (no version)
+TK-50 · 2026-12-29 · 18:12 to @@END@@
+- **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
+- **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
+- **Three faults of the board and its parts in Safari, repaired:** a change of look threw a list back to its first line; the focus was lost in a year of the thread that is out of view; a table with two columns that stay went to the side for the focus on their head.
+- **One fault in each browser, repaired:** a box with handles that was hidden, written and shown again before a picture came lay outside its work.
+- **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
+- **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
+- **The limits of TK-46 go back where they can:** a question waits 5 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s. Three measures are wider in WebKit alone, each with its reason beside it.
+
 ## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
 TR-6 · 2026-12-29 · 16:57 to 17:33 UTC · 36 min
 - Four pull requests that were done come to main in one; AR-23.5 (#205) went ahead of it on the way. Nothing new is built, and their entries are below as they were.

@@ -1501,7 +1501,12 @@ define(PART, {
       if (!el) return;
       if (e.target.matches('thead :focus-visible')) holdTop(named(el, 'table'));
       // a browser leaves what is in view in part where it is, half under a column that stays. Only by key: under a mouse that presses nothing moves
-      if (e.target.closest('table') && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (e.target.closest('table') && e.target.matches(':focus-visible')) {
+        // a column that stays is in view, and Safari scrolls to the side for it all the same: with this call, or in a moment, as it does for a head
+        const box = named(el, 'table'), { position, insetInlineStart, insetInlineEnd } = getComputedStyle(e.target.closest('th, td') ?? e.target), stays = position === 'sticky' && (insetInlineStart !== 'auto' || insetInlineEnd !== 'auto'), was = box.scrollLeft;
+        e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (stays) { const back = () => { if (box.scrollLeft !== was) box.scrollLeft = was; }; back(); setTimeout(() => setTimeout(back)); }
+      }
       // from the tick of a row Tab goes to the button of the same row
       const w = worldOf(el), next = act ?? e.target.closest('[data-tick]')?.parentElement.querySelector(ACT);
       if (next && !next.disabled && next !== w.stop && !isControlled(el)) { if (w.stop) set(w.stop, 'tabindex', -1); set(next, 'tabindex', 0); w.stop = next; w.at = actsOf(el).indexOf(next); }

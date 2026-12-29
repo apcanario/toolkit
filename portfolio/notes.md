@@ -1123,3 +1123,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** three rows had repaired one test, each alone on one day, and the repair with the most causes stays. Lost: all three on top of each other, for they wait for the same thing.
 - **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
+
+### TK-50: the board answers at once in Safari
+- **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is green, one time, started by hand.
+- **Decision:** the tiles are away only while the sheets change, and come back four at a time. Lost: to keep them away for good, which is faster still, for then no search, no Tab and no screen reader finds them. Lost too: all of them back in one frame, for the hand would wait 1.4 s for it.
+- **Numbers:** the longest time in which a hand waits 0.2 to 0.4 s, before 3 to 5.3 s (WebKitGTK, `docs/plans/tk-50/README.md`). In Chromium nothing changed: 167 to 169 ms before and after.
+- **Went wrong:** the first try took the box of the cell itself, and a test that no cell moves was red. The second let the tiles sleep on after the load, and tests that read a tile at once found it empty. The row spoke of time alone, and about 25 tests were red for other reasons: six new components had never run in WebKit, for the run stops at six red tests in a part. A thought about late letters in the menu of the site was wrong, and only the numbers from GitHub showed the cause: half a px.
+- **Picture:** none, for the board looks the same.
