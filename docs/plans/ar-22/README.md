@@ -34,26 +34,26 @@ The 74 on the day of the plan had eight in them that AR-21.4 moved: `field`, `se
 
 ## Before and after, pixel against pixel
 
-`same.json` has all of it: 20 components, 2208 pairs of pictures (each state, light, dark and dense, in a tile of 358 px as on a phone and of 595 px as on a desk). 30 pairs are equal to the last pixel. Below: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground, for its tile has another one now (below).
+`same.json` has all of it: 20 components, 2208 pairs of pictures (each state, light, dark and dense, in a window of 390 px with a tile of 358 px, and in one of 1440 px with a tile of 595 px, as on the board). 34 pairs are equal to the last pixel. Below: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground, for its tile has another one now (below).
 
 | | rcl, light | esc | portfolio | grv | rcl, dense | esc | portfolio | grv |
 |---|---|---|---|---|---|---|---|---|
 | `contents` | 7.9 | 12 | 17.8 | 11.7 | 13 | 13.9 | 19.1 | 14.8 |
-| `continue` | 8.1 | 34 | 14.2 | 8.8 | 24.5 | 32.3 | 20.3 | 15 |
+| `continue` | 8.1 | 34 | 12.4 | 8.8 | 24.5 | 32.3 | 20.3 | 15 |
 | `copy` | 7.2 | 23.1 | 7.1 | 5.7 | 8.9 | 32.5 | 9.9 | 22.7 |
-| `drawer` | 1.7 | 24.7 | 10.1 | 20.2 | 4.7 | 42.6 | 24.5 | 49.7 |
-| `edit-list` | 1 | 16.4 | 10.3 | 17.4 | 11.6 | 62.7 | 17.1 | 27.6 |
+| `drawer` | 1.7 | 24.7 | 10.6 | 20.2 | 4.7 | 42.6 | 24.5 | 49.7 |
+| `edit-list` | 1 | 16.5 | 10.3 | 13.2 | 11.6 | 62.8 | 17.1 | 27.1 |
 | `fit` | 9.2 | 8 | 8.7 | 7.8 | 15.1 | 51.7 | 15.3 | 29 |
-| `grouped-list` | 0.3 | 18.6 | 4.8 | 17 | 5.5 | 32.1 | 20.1 | 37.2 |
+| `grouped-list` | 0.3 | 22.7 | 4.8 | 23.4 | 5.5 | 33 | 20.1 | 39.8 |
 | `hidden-controls` | 5.6 | 12.9 | 16.6 | 12.6 | 7.3 | 10.4 | 17.9 | 11.3 |
 | `link` | 8.8 | 0 | 10.5 | 8.2 | 7.2 | 9.2 | 10.1 | 9 |
 | `long-press` | 2.8 | 0 | 6.2 | 0 | 4.5 | 39.6 | 13.4 | 27.7 |
-| `questions` | 0.8 | 7.5 | 8.3 | 7.8 | 7 | 6.9 | 8.7 | 15.9 |
-| `reader` | 3.9 | 21 | 8.5 | 14.2 | 17.2 | 25.1 | 20.9 | 32.2 |
+| `questions` | 0.8 | 7.5 | 8.3 | 10.4 | 7 | 6.9 | 8.7 | 15.3 |
+| `reader` | 3.9 | 21 | 8.3 | 14.2 | 17.2 | 25.1 | 20.9 | 32.2 |
 | `slider-ticks` | 4.6 | 6.7 | 6.1 | 2.2 | 9.4 | 7.1 | 7.6 | 4.3 |
 | `table` | 0 | 68.4 | 13.1 | 10.4 | 4.5 | 74 | 17.3 | 12.5 |
 | `theme` | 0.4 | 9.1 | 1.4 | 0.4 | 1.4 | 6.6 | 2.1 | 4.3 |
-| `tick-row` | 0 | 1.3 | 4.7 | 25.7 | 7.4 | 60.3 | 14.1 | 45.2 |
+| `tick-row` | 0 | 1.3 | 4.7 | 0.3 | 7.4 | 60.3 | 14.1 | 31.9 |
 | `wide` | 0 | 26 | 12.6 | 14.3 | 7.9 | 25.6 | 11.3 | 14.3 |
 | `bands` | 1.9 | 0.3 | 3.8 | 0.3 | 2.7 | 0.9 | 4.5 | 0.5 |
 | `breath-ring` | 0.1 | 0.9 | 8.3 | 12 | 1.1 | 1.1 | 8.9 | 12.3 |

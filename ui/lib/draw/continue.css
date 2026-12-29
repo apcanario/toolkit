@@ -5,5 +5,5 @@
 [data-part="continue"] > :is([data-el="link"], [data-el="start"]):active:not(:disabled, [aria-disabled="true"]) { --tint: linear-gradient(var(--a-on-full) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) calc(2 * var(--a-band)) no-repeat; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-part="continue"] > :is([data-el="link"], [data-el="start"]):is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="continue"] > :is([data-el="link"], [data-el="start"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-[data-part="continue"] > :is([data-el="link"], [data-el="start"]) > :is([data-el="words"], [data-el="first"]) { font: var(--a-weight-head) var(--a-size-place)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="continue"] > :is([data-el="link"], [data-el="start"]) > :is([data-el="words"], [data-el="first"]) { font: var(--a-weight-head) var(--a-size-place)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); word-spacing: var(--a-words-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 @media (prefers-reduced-motion: reduce) { [data-part="continue"] > :is([data-el="link"], [data-el="start"]) { transition: none; } }

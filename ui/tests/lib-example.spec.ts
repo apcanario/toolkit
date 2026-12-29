@@ -66,7 +66,7 @@ test('fourteen themes, ten of them from values alone; the app has 20 components 
   const base = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')), parts = [...html.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]);
   expect(TAKEN.filter(p => p !== 'field')).toHaveLength(20); // `field` is what the form is made of
   for (const p of TAKEN) { expect(base, p).toContain(p); expect(parts, p).toContain(p); }
-  expect([...new Set(parts)].filter(p => !base.includes(p)), 'a part that the base does not draw').toEqual(['table']); // it stands in work-table, whose drawing it has
+  expect([...new Set(parts)].filter(p => !base.includes(p)), 'a part that the base does not draw').toEqual([]);
   const whole = ['index.html', 'app.css', 'app.js'].map(f => readFileSync(join(APP, f), 'utf8')).join('\n');
   expect(whole).not.toMatch(/ class="(?!body"|numbers"|list"|stack")/); expect(whole).not.toMatch(/data-cell/);
   for (const theme of THEMES) expect(whole.toLowerCase(), theme).not.toMatch(new RegExp(`\\b${theme}\\b`));

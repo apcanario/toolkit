@@ -7,7 +7,7 @@
 [data-part="grouped-list"] :is([data-el="row"] > :is(button, a), [data-el="more"]):active:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-part="grouped-list"] :is([data-el="row"] > :is(button, a), [data-el="more"]):is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="grouped-list"] :is([data-el="row"] > :is(button, a), [data-el="more"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
-[data-part="grouped-list"] [data-el="more"] { font: 400 var(--a-size-small)/1.2 var(--a-font-data); }
+[data-part="grouped-list"] [data-el="more"] { margin-top: var(--a-rows-gap); font: 400 var(--a-size-small)/1.2 var(--a-font-data); }
 [data-part="grouped-list"] [data-el="more"]::after { content: ""; flex: none; width: 12px; height: 12px; margin-inline-start: 9px; background: currentColor; clip-path: var(--a-sign-rise); rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { [data-part="grouped-list"] button { transition: none; } }
 @media (forced-colors: active) { [data-part="grouped-list"] [data-el="more"]::after { forced-color-adjust: none; background: ButtonText; } }

@@ -150,6 +150,13 @@ class Base(unittest.TestCase):
         names = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
         self.assertEqual(sorted(n for n in names if f"var({n})" not in used and f"var({n}," not in used), [])
 
+    def test_a_rule_for_a_table_alone_reaches_no_work_table(self):
+        """A work table has a table in it, and a drawing of its own. A rule for the table alone made the names of six others italic in one look (AR-22.1)."""
+        loose = lambda css: [one for name, _, _ in flat(css) for one in take.apiece(name) if '[data-part="table"]' in one and "work-table" not in one]
+        self.assertEqual(loose('[data-part="table"] caption { color: red; } [data-part="work-table"] > [data-part="table"] { color: red; }'), ['[data-part="table"] caption'])
+        for f in [*DRAW.glob("*.css"), *THEMES]:
+            self.assertEqual(loose(f.read_text("utf-8")), [], f)
+
     def test_the_board_has_the_code_of_take_py(self):
         ours, theirs = ((UI / f).read_text("utf-8") for f in ("take.py", "gallery/board_base.py"))
         for begins, ends in (("# ---- the base: one markup", "def look_of("), ("def rules(css: str):", "def begun(")):
