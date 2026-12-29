@@ -43,3 +43,5 @@
 /* a hand on the bright line for many leaves its words 4.5 to 1 */
 [data-part="act-on-many"]:not([data-bare]) > * { --a-soft: color-mix(in srgb, var(--on-lit) 6%, var(--lit)); }
 @media (hover: hover) { [data-part="act-on-many"]:not([data-bare]) > button:hover:not(:disabled, [aria-disabled="true"], :active) { box-shadow: inset 0 0 0 2px var(--on-lit); } }
+/* a tick that is on is lit to its edge */
+:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate):not(:active, :disabled) { --tick-edge: var(--lit); }
