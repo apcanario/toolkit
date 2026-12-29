@@ -21,7 +21,7 @@ test('each component in each theme: a state that the theme draws is seen with fo
 
 // a rule goes, and the check (which has nothing to say about it with the rule: the test above) must say what is lost: [theme, the forms on the page, what goes, by what, what is said]
 const FAULTS = [
-  ['rcl', ['button', 'compare'], /forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline: none;/, '', 'button: button, aria-pressed'],
+  ['rcl', ['button', 'compare'], /forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline: none; box-shadow: none !important;/, '', 'button: button, aria-pressed'],
   ['rcl', ['edit-list', 'open-rows'], /::before \{ background: GrayText !important; \}/, '::before {}', 'open-rows: button, disabled'],
   ['portfolio', ['field', 'number-field'], /outline: 2px dashed CanvasText !important;/, '', 'field: input, aria-invalid'],
   ['grv', ['step-grid'], /:where\(button, \[data-part="dial"\]/, ':where([data-part="dial"]', 'step-grid: step, disabled'],
