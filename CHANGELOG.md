@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
+AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
+- **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
+- **One finger has a way out:** it moves the work while there is more of it on that side, and else it scrolls the page. So does the wheel, and an arrow key.
+- **Zoom stands one time,** in `ui/lib/zoom.js`: `large-picture`, `compare` and `stage` use it. The two taps moved there from `large-picture`, which does what it did.
+- **A large page moves with no stop:** 12,000 words at CPU 6x, pulled: no frame over 50 ms in three runs, and 950 to 2,117 ms with the way that `large-picture` writes its place. `docs/plans/ar-23/frames-3.mjs`.
+- The app hears `{zoom, x, y, scale}` when the work rests, to draw a canvas sharper. `place()` puts it there.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- `take.py` takes a name that is a component and an engine too as the component, and as the engine with `--engines`: `stage` is both.
+- 16 tests in `lib-stage.spec.ts`. None opens the board. 44 planted faults in the code (`docs/plans/ar-23/faults-3.mjs`) and 4 in the look. The front check asks for 3:1 of the two lines that say which piece one sees.
+
+## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
+AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
+- **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.
+- **`upload` got four things, each only when the markup asks for it:** one file fills the whole place, when its row stands in the area; `data-paste` takes files that are pasted, in the part or from anywhere in the page where nobody writes; `saves(part, one, all)` gives the function of the app to "Save" at each file and to "Save all"; `data-progress` names a progress that stands outside its row.
+- **`progress` writes its share as `--at`,** 0 to 1, on the part, as `slider` does. With no known end it is `initial`.
+- **A page with the older upload and progress stays as it is:** two pages of AR-18 at 390 and 1440 px, by day and by night, are the same pixel by pixel, and no older test of the two changed what it expects. Two things in the contract grew: `partchange` has `{what: "save", items}`, and only for a page with the new buttons.
+- `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks say "not drawn yet". One rule in the file of grv, none in the others.
+- 11 tests for `file-preview`, 16 more for `upload`, one more for `progress`. None opens the board. 76 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look.
+- One line of `lib-docs.spec.ts` asks no more what a line meets that lies on the last pixel of the window: its end is under it, and the next window has all of it.
+- **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
+
 ## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
 AR-21.8 · 2026-12-29 · 13:05 to 14:20 UTC · 1 h 15 min
 - **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` and the lock: no HTML, no script.

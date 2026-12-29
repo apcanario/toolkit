@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/file-preview.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; max-width: 720px; padding: 0; list-style: none; }
+[data-el="view"] { background: #eee; color: #000; --preview-air: 12px; }
+[data-el="kind"] { font-weight: 700; }
+[data-part="file-preview"]:has(a:focus-visible) { outline: 2px solid; outline-offset: 2px; }
+</style>
+
+<main>
+<ul aria-label="Files of the order">
+<li><div data-part="file-preview" data-el="file-preview">
+<div data-el="text"><span data-el="name">scan.tif</span><span data-el="size">6.1 MB</span></div>
+<div data-el="view"><span data-el="kind" aria-hidden="true">TIF</span><img data-el="picture" alt="" width="480" height="320" src="data:image/png,none"><span data-el="none" hidden></span><span data-el="broken" hidden></span></div>
+</div></li>
+</ul>
+</main>
+
+<script type="module">
+import './lib/file-preview.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

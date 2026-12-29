@@ -20,8 +20,8 @@
   "order": { "label, value": "left to right" },
   "events": {},
   "rule": "a screen reader hears the start and the end, and no step between. A person who goes to the bar reads how far it is. A line that is in the page from the start is not said",
-  "sets": ["role status on said", "hidden on start, done and failed", "for on the label, or aria-labelledby on the bar", "aria-valuetext on the bar: the words of value", "value on the bar when it is done: full, also when nobody knew how much there is"],
-  "controlled": "the app shows the line of what is so now, fills the bar at the end, and writes the roles and the names",
+  "sets": ["--at on the part: how much is done, 0 to 1, as `slider` writes it. With no known end it is `initial`, so var(--at, 0) gives its second value", "role status on said", "hidden on start, done and failed", "for on the label, or aria-labelledby on the bar", "aria-valuetext on the bar: the words of value", "value on the bar when it is done: full, also when nobody knew how much there is"],
+  "controlled": "the app shows the line of what is so now, fills the bar at the end, writes --at, and writes the roles and the names",
   "front_draws": ["the bar, from the side where one begins to read, and its track", "no known end told from each known value, also when it stands still", "done and failed told from work with no colour", "text at 4.5:1, the bar at 3:1", "no motion with prefers-reduced-motion"],
   "library_never": ["says a step", "writes a word", "knows that a job is done because the bar is full: the app says it", "takes the part away at the end"]
 }

@@ -117,6 +117,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | reads on a large screen or on paper, and goes on with the phone | qr-code |
 | looks into a few rooms, floors or steps one after the other, and sees the row of them | doors |
 | sees one thing before and after a change, from the same place | compare |
+| reads the small print of a page, a slide or a poster that lies in the page | stage |
+| knows a file by how it looks, and opens it | file-preview |
 | goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
@@ -347,7 +349,13 @@ Ask the question. The first answer is the part at the left.
 | doors, tabs | Does the row itself say something: what is before, what is after? | doors | tabs: names that lie, over one panel |
 | doors, disclosure | Is one always open? | doors | disclosure: none, one or more |
 | compare, gallery | Do two pictures lie on each other, point on point? | compare | gallery: one after the other |
+| file-preview, card | Is it a file? | file-preview | card: a thing with a title and words of its own |
+| file-preview, gallery | Does the name of the file say something? | file-preview | gallery: pictures that one looks through |
+| file-preview, upload | Is the file there already? | file-preview | upload: a place that takes files, and shows this tile when there is one |
 | compare, large-picture | Are there two states? | compare | large-picture: one picture, over the whole page |
+| stage, large-picture | Is the work what the page is for? | stage: it stays in the page | large-picture: it opens over all of it, and closes again |
+| stage, compare | Is there one thing? | stage | compare: two states of it |
+| stage, file-preview | Is the file chosen already? | stage: one works on it | file-preview: one looks for it |
 | qr-code, copy | On which device does the person need it? | qr-code: on the phone | copy: on this one |
 | picture-row, gallery | Do the pictures show one thing? | gallery: one is large, a small one brings it | picture-row: each is a thing of its own |
 | picture-row, pager | Do some stand in view beside each other? | picture-row | pager: one page at a time, in an order |

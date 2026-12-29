@@ -1379,6 +1379,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]:checked) { background: var(--teal); }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"][aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--red); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="save"]) { --a-edge: var(--a-ink); }
 @media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]) { border-color: transparent; border-radius: var(--r); background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
 }
