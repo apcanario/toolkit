@@ -58,6 +58,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-part="filter-rules"] [hidden]')) continue;
           // the values that go with the form: an input that nobody sees
           if (e.matches('[data-part="two-lists"] > [data-el="value"][type="hidden"]')) continue;
+          // the value of a text editor: a textarea that nobody sees; the area under it is what one writes in
+          if (e.matches('[data-part="text-editor"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // what is said about a write that is on its way or failed, and a list with nothing in it
           if (e.closest('[data-part="comments"] [hidden]')) continue;
           // the word "New" at a note that was seen, and the words for a list with none
