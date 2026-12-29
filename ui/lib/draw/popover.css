@@ -1,0 +1,8 @@
+/* The default drawing of a box that hangs on its button: its name, what it says, and what one can do. */
+[data-part="popover"] { box-sizing: border-box; border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); opacity: 0; transition: opacity var(--a-fade) var(--a-ease), display var(--a-fade) allow-discrete, overlay var(--a-fade) allow-discrete; width: min(280px, var(--hang-wide, 100vw)); padding: calc((16 - 6 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="popover"]:popover-open { opacity: 1; } @starting-style { [data-part="popover"]:popover-open { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-part="popover"] { transition: none; } }
+[data-part="popover"]:popover-open { display: grid; justify-items: start; gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); }
+[data-part="popover"] > [data-el="heading"] { margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.15 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="popover"] > [data-el="text"] { margin: 0; color: inherit; }
+[data-part="popover"] > [data-el="close"] { margin-top: calc(6 * var(--a-unit)); }

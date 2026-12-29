@@ -85,7 +85,7 @@ test('the states are native, and a screen reader hears them', async ({ page }) =
   await expect(form.getByLabel('Number, read only')).not.toBeEditable();
   await expect(form.getByLabel('Code, disabled')).toBeDisabled();
   await expect(form.getByRole('button', { name: 'Saving' })).toHaveAttribute('aria-busy', 'true');
-  await expect(form.getByRole('button', { name: 'Send' })).toBeDisabled();
+  await expect(form.locator('[data-item="form-buttons"]').getByRole('button', { name: 'Send' })).toBeDisabled();
   // the error is true: it goes when the address is right, and comes back when it is wrong and the person leaves the field
   const mail = form.getByLabel('Email'), error = page.getByText('Write an address with an @.');
   await expect(mail).toHaveAttribute('aria-invalid', 'true');
@@ -226,8 +226,8 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-button-group', 'undrawn-cells-to-edit', 'undrawn-combobox', 'undrawn-commands', 'undrawn-date-range', 'undrawn-dialog', 'undrawn-edit-in-place', 'undrawn-error-page', 'undrawn-field-extras', 'undrawn-form', 'undrawn-form-steps', 'undrawn-grey-forms', 'undrawn-help-button', 'undrawn-history', 'undrawn-huge-table', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-menu', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-multiselect', 'undrawn-number-field', 'undrawn-open-rows', 'undrawn-own-columns', 'undrawn-page-head', 'undrawn-pagination', 'undrawn-pick-in-levels', 'undrawn-pick-rows', 'undrawn-popover', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-range-slider', 'undrawn-right-click', 'undrawn-several-notes', 'undrawn-side-nav', 'undrawn-side-panel', 'undrawn-small-question', 'undrawn-split-button', 'undrawn-switch-field', 'undrawn-table-bar', 'undrawn-tag-field', 'undrawn-time-field', 'undrawn-toolbar', 'undrawn-tooltip', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-upload', 'undrawn-used-space', 'undrawn-waiting', 'undrawn-work-table']);
-  await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).not.toBeVisible();
+  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-cells-to-edit', 'undrawn-combobox', 'undrawn-commands', 'undrawn-date-range', 'undrawn-edit-in-place', 'undrawn-error-page', 'undrawn-field-extras', 'undrawn-form', 'undrawn-form-steps', 'undrawn-grey-forms', 'undrawn-history', 'undrawn-huge-table', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-multiselect', 'undrawn-number-field', 'undrawn-open-rows', 'undrawn-own-columns', 'undrawn-page-head', 'undrawn-pagination', 'undrawn-pick-in-levels', 'undrawn-pick-rows', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-range-slider', 'undrawn-side-nav', 'undrawn-switch-field', 'undrawn-table-bar', 'undrawn-tag-field', 'undrawn-time-field', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-upload', 'undrawn-used-space', 'undrawn-waiting', 'undrawn-work-table']);
+  await expect(page.locator('#grid [data-item="combobox"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
   expect(await seen()).toEqual([]); expect(await high()).toBe(was);
@@ -238,5 +238,5 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   expect(await page.locator('#grid #send-to').evaluate(e => e.previousElementSibling!.getAttribute('popovertarget'))).toBe('send-to');
   await page.goto(`${FILE}?theme=rcl&part=menu`);
   const tiles = page.locator('#compare-list > li'); await expect(tiles).toHaveCount(LOOKS.length);
-  await expect(tiles.filter({ hasText: 'Not drawn yet.' })).toHaveCount(LOOKS.length - 1);
+  await expect(tiles.filter({ hasText: 'Not drawn yet.' })).toHaveCount(LOOKS.length - 4); // the base draws it in four
 });

@@ -1,9 +1,12 @@
-<div class="tile d-tile"><button data-el="opener" class="btn"></button></div>
-<div data-el="menu" class="d-box d-menu">
-  <button data-el="item" class="d-item"></button>
-  <button data-el="item" class="d-item"></button>
-  <button data-el="item" class="d-item"></button>
-  <div data-el="menu" class="d-box d-menu"><button data-el="item" class="d-item"></button><button data-el="item" class="d-item"></button></div>
-  <hr data-el="line" class="d-line">
-  <button data-el="item" class="d-item"></button>
+<button type="button" data-part="button" data-el="opener" popovertarget="actions">Actions</button>
+<div data-part="menu" data-el="menu" id="actions" popover>
+<button type="button" data-el="item" value="rename">Rename</button>
+<button type="button" data-el="item" value="move" aria-disabled="true">Move</button>
+<button type="button" data-el="item" popovertarget="send-to">Send to</button>
+<div data-part="menu" data-el="menu" id="send-to" popover>
+<button type="button" data-el="item" value="print">Printer</button>
+<button type="button" data-el="item" value="mail">Email</button>
+</div>
+<hr data-el="line">
+<button type="button" data-el="item" value="grid" aria-checked="true">Show the grid</button>
 </div>
