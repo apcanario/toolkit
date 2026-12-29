@@ -8,6 +8,12 @@
 - Backlog: on three processors `cells-to-edit` and `open-rows` take up to 21 s. Half of a run is to open the page and to give the tile another size, which no choice of scenes makes shorter.
 - `.agent/profile.toml`, which the row names, is not in this repo.
 
+**The front check reads a page that stands still (2026-12-29, step TK-35):** `STANDS` in `ui/front-check.mjs`. Two finds that came and went are named and gone. No version.
+- **For a new rule:** it needs no wait after a new size of the window. A change that the rule itself makes (`apply`, `open`) still waits in its own line, as before.
+- **When a find comes and goes again:** look first for what can change between two pictures. A tool that found it here: a list of all places and attributes at the end of each trip to the page, compared at the start of the next one, while the processes of the browser are stopped at random (SIGSTOP, 10 to 200 ms). Load alone showed nothing in 60 runs.
+- **A branch that a test opens with `aria-expanded` alone** closes at the next `resize`. For a person it stays, for the component knows the way that they went.
+- Not seen: the red run of (b) from inside, for its log has no reason and no picture. If it comes again, the cause is another one.
+
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
 
 **The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
@@ -324,7 +330,7 @@
 - Backlog: some thousand options that are all in the page. Each step reads all of them again, and that was not measured.
 - Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
 - Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
-- Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves.
+- Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves. **Done in TK-35, 2026-12-29:** the window was read before it stood still.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
@@ -449,7 +455,7 @@
 - **Run 52208672361 (`eightbit`) is not known:** there the sheet was open and at rest, and then two frames did not come or the page stopped answering.
 - **A person can close the sheet when the script gets no frame at all:** Escape, the button and a tap beside it, in rcl, eightbit and esc (Chromium v1243, by hand). A browser that draws nothing shows it to nobody, and no code of the page can help there.
 - **When it is red again,** look in the log for "what stands still?" (`ui/tests/stands-still.ts`). No script and no frame: a script spins, look for it in the page. The script and no frame: the browser, and if a second page has none either, all of it. It is there for a check that asks again (`expect.poll`) and is red after 5 s too. The probe that did the runs is in commit 4349c0ae (the presses alone: 94c01af3): `ui/tests/swap-probe.spec.ts`, `ui/tests/fixtures/probe-old-sheet.js` and one line of `ui/playwright.config.ts`.
-- Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question.
+- Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question. **Done in TK-35, 2026-12-29:** the window was read before it stood still.
 - Not seen: the hang itself, a trace of it, WebKit, a real phone. The probe ran this one test alone, again and again; the two red ones came late in a job of 15 minutes, after some 500 other tests in the same browsers.
 
 **A new product begins with its page about privacy (2026-12-28, step PV-12):** in the template, for a page, an app and a site. How: `template/README.md`, "From go to a green repo", point 9. The words: `template/privacy.jinja`. No version.

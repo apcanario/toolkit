@@ -1006,7 +1006,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** one rule in the core, `afterReset()`. Lost: to wait in the test until the timer has run, which hides a fault that an app can meet; and to let go in the event itself, for the browser has not put the first values back then, and an app can still stop the reset.
 - **Numbers:** 9 of the 10 tests of `ui/tests/lib-reset.spec.ts` red before and all green after; the tenth holds what must not change. The test that began it and the two new ones for `at-name`: 150 of 150 green with the processor 4 times slower. The two lists of 500 answers, with other work beside them: 40 of 40 green, three of them only at the second look, and a planted slow list red in 40 of 40.
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
-- **Picture:** none, for nothing that a person sees changed.
 
 ### TK-47: two touch tests that came and went
 - **Changed:** two tests, and no component. The pinch and the finger that stops a page no longer hang on when a frame comes, or on a delay under 1.7 s.
@@ -1034,4 +1033,11 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** each long case names the scenes whose controls are walked through. Lost: a wider limit, which hides the next slow part; and to work the scenes out from the wanted faults, for a fault in the rail is told with the state "rest".
 - **Numbers:** the longest case 27 s before and 16 to 18 s after, and the whole step 636 s before and 490 to 529 s after, on one machine with four processors (`CHANGELOG.md`).
 - **Went wrong:** a reviewer saw that the scenes of one case met its fault in a box and no longer in the row that its name speaks of, and the test was green all the same. One case needed a scene that nobody expected: a walk leaves the page in another state for what comes after it. And the times of a few chosen tests were two times too long, for the runner also runs those that were left out.
+- **Picture:** none, for nothing that a person sees changed.
+
+### TK-35: the front check reads a page that stands still
+- **Changed:** when the check reads a page, and no component. Two finds that came and went are gone.
+- **Decision:** one wait after a new size of the window, for all that is read, and a message of a new size that is none stops at the door. Lost: to ask a second time when something is red, which hides a fault that comes and goes in a component too; and a wait in each rule.
+- **Numbers:** 30 of 30 runs right for each of the two on a slowed machine. The step of `ui` 12.3 and 12.0 min, 12.3 and 12.2 before; `front` 48.0 s and 49.1 s before, for six components (`CHANGELOG.md`).
+- **Went wrong:** both guesses that came with the row were near and not right: the panel does not glide and no colour fades. Load alone never made the second fault, in 60 runs. It came when the processes of the browser were stopped at random. The first repair waited in each page and made `ui` 6 % longer; now only a page waits where a script hears of the window.
 - **Picture:** none, for nothing that a person sees changed.

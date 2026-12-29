@@ -10,6 +10,17 @@ TK-48 · 2026-12-29 · 10:59 to 13:21 UTC · 142 min (31 min of it a wait for th
 - **`chart` and `plan` stand with the long runs:** they have few controls and are long all the same. Among the short ones a case of `plan` took 18 to 20 s.
 - No limit changed, no fault is gone, and each is found by the same rules as before.
 
+## 2026-12-29 — TK-35: the front check reads a page that stands still (no version)
+TK-35 · 2026-12-29 · 10:15 to 12:54 UTC · 2 h 39 min (about 1 h 45 min of it a wait for the measurements of time)
+- **"side-panel stays at the right" came and went, for the check read one half before a move and the other half after it.** It makes the window wide, and the browser tells the page so with the next picture. Until then the panel lies over the page, and after it stands beside it. In rcl it stood at the right over the page and at the left beside it, so with the move between the two readings it was at the right both times. Caught in the act at 9ab6904: +780 px from the middle before the turn, +117 after it.
+- **"contrast / pick-in-levels / branch open" came and went, for Chromium tells a page of a new size of the window that is none.** It does so while it takes a picture of a piece of the window: seen 2 times in some 15,000 pictures, one of them on an empty page, with the processes of the browser stopped now and then. The component draws itself again at a new size and closes the branch that the check had opened by hand, and when that lies between the picture of the ground and that of the words, the words have 1.0:1. The run that was red was not seen from inside; what was seen is such a message between two pictures here, and that it gives this find and no other.
+- **Neither is wrong for a person.** The panel changes its place in one step, and a branch that a person opened stays open at any new size. No component changed.
+- **One place for both** (`STANDS` in `ui/front-check.mjs`): each reading waits until the page has heard of the new size and has had its frames, in each page where a script hears of the window, and a new size that is none is told to nobody. No rule waits by itself.
+- **Three planted cases more** in `ui/tests/front-check.spec.ts`: both faults made on purpose, a panel that really stays at the right, and words on an open branch that are really too weak.
+- **Slowed machine** (three busy processes, and the processes of the browser stopped at random for up to 0.2 s): 30 of 30 right for `side-panel`, 30 of 30 for the branch, and 30 of 30 for a panel that changes its side as rcl had it. The check before this row had 30 of 30 there too, so rare are both; the proof is in the cases that make them.
+- **Time:** the planted faults of `ui` 12.3 and 12.0 min, and 12.3 and 12.2 before, in turns on one machine with 4 processors. `front`, the four looks with six components, 48.0 s and 49.1 s before, the mean of four pairs. The first repair waited in each page, and `ui` took 6 % more.
+- **No limit changed, and no test, state, width or look is left out.**
+
 ## 2026-12-29 — TR-2: a train of three, TK-45, TK-47 and AR-23.1 (no version)
 TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
 - Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
