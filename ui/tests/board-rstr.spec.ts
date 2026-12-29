@@ -74,7 +74,7 @@ test('a print follows its part: what is typed, a page, the level, a turn of the 
   const art = (name: string, root = '#grid') => page.locator(`${root} [data-cell="${name}"] [data-print]`).evaluateAll(all => all.map(e => e.innerHTML).join(''));
   const moves = async (name: string, act: () => Promise<unknown>, root?: string) => { const was = await art(name, root); await act(); await expect.poll(() => art(name, root), name).not.toBe(was); };
   await moves('button', () => page.getByRole('button', { name: 'Start' }).click());
-  await moves('field', () => page.getByRole('textbox', { name: 'Day' }).fill('7'));
+  await moves('field', () => page.getByRole('textbox', { name: 'Day', exact: true }).fill('7'));
   await moves('pager', () => page.getByRole('button', { name: 'Page after' }).click());
   await moves('choice', () => page.getByRole('radio', { name: 'High' }).click());
   await page.locator('.played [data-cell="dial"]').evaluate(cell => (cell.getRootNode() as ShadowRoot).host.parentElement!.scrollIntoView({ block: 'center' }));

@@ -157,7 +157,7 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
     await expect.poll(() => page.locator('.played [data-cell]').evaluateAll(all => [all.every(c => !!c.firstElementChild!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
     await page.evaluate(() => scrollTo(0, 0));
     if (open) {
-      await page.getByRole('textbox', { name: 'Day' }).fill('99');
+      await page.getByRole('textbox', { name: 'Day', exact: true }).fill('99');
       await page.locator('[data-toasts]').click();
       await page.locator('[data-opens="sheet"]').click();
       // axe reads the colours of a sheet that is all there: a fade begins late in a browser that is busy, so a fixed time is not enough
