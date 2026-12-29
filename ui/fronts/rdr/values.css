@@ -1,0 +1,7 @@
+/* rdr over the base, from values alone: one machine face, small capitals on what one presses, and red wire on black. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--bg); --a-ink: var(--tx); --a-quiet: var(--mut); --a-line: var(--rule); --a-edge: var(--mut); --a-control: var(--bg); --a-soft: color-mix(in srgb, var(--red) 11%, transparent); --a-soft-more: color-mix(in srgb, var(--red) 20%, transparent); --a-quiet-soft: var(--tx);
+  --a-accent: var(--red); --a-on-accent: var(--bg); --a-full: var(--red); --a-on-full: var(--bg); --a-mark: var(--red); --a-focus: var(--tx); --a-field-edge: var(--mut); --a-off: var(--dim);
+  --a-font: var(--mono); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-search: calc(16px - 2px * var(--a-dense)); --a-size-small: 13px; --a-size-control: calc(14px - 1px * var(--a-dense)); --a-size-field: calc(16px - 2px * var(--a-dense)); --a-size-head: calc(24px - 4px * var(--a-dense)); --a-size-title: calc(18px - 2px * var(--a-dense)); --a-size-number: calc(32px - 8px * var(--a-dense));
+  --a-weight-control: 400; --a-weight-head: 700; --a-weight-number: 700; --a-case-control: uppercase; --a-track-control: .06em; --a-case-label: uppercase; --a-track-label: .06em; --a-track-head: -.03em; --a-inset: 12px;
+}

@@ -1,0 +1,7 @@
+/* fantasy over the base, from values alone: a heavy sheet and an old book face: ink that goes on, a fine line, and a lamp behind what is on. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--paper); --a-over: var(--raised); --a-ink: var(--text); --a-quiet: var(--quiet); --a-line: var(--faint); --a-edge: var(--line); --a-control: var(--raised); --a-field: var(--sunk); --a-field-edge: var(--line); --a-quiet-soft: var(--text);
+  --a-accent: var(--ink); --a-on-accent: var(--on-ink); --a-full: var(--lit); --a-on-full: var(--on-lit); --a-mark: var(--brass); --a-mark-main: var(--lit); --a-focus: var(--text); --a-used: var(--ink); --a-used-over: var(--wrong); --a-fault: var(--ink); --a-on-fault: var(--on-ink); --a-bad: var(--wrong); --a-chosen: var(--ink); --a-on-chosen: var(--on-ink);
+  --a-font: var(--face); --a-size: calc(18px - 2px * var(--a-dense)); --a-size-search: calc(18px - 2px * var(--a-dense)); --a-size-small: 16px; --a-size-control: calc(18px - 2px * var(--a-dense)); --a-weight: 500; --a-weight-control: 500; --a-weight-head: 500; --a-weight-number: 500; --a-size-head: calc(36px - 9px * var(--a-dense)); --a-size-title: calc(24px - 4px * var(--a-dense)); --a-size-number: calc(46px - 14px * var(--a-dense)); --a-track-head: 0;
+  --a-corner: var(--cut); --a-inset: var(--pad);
+}
