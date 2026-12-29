@@ -71,7 +71,13 @@ After TK-46 the night was still red for more than time. Handles, stage, signatur
 | `lib-cells-to-edit`, a wrong value | T | the words that hang over the next cell lie on its middle there | pressed at its upper edge |
 | `lib-huge-table`, a screen reader | T | WebKit scrolls to what has the focus a moment later, and took the scroll of the test back | the test waits for that |
 | `lib-example`, a form that is wrong | T | the button grows from under the hand in Chromium, and not in WebKit | the hand goes away first |
+| `lib-base`, tables in grv | T | the hand stayed on the arrow of the row that it opened, now and then. The arrow is a sign and has 4.29 to 1 then, and the test takes it for words | the hand goes away first |
+| `lib-foot-bar`, the last row | T | WebKit scrolls a moment after the focus came, as in `lib-floating-button` (TK-46) | asked after the next picture |
 | `swap`, reduced motion | T | fifteen looks in one test, 90 s | a test for each look |
+
+## The parts of the night
+
+Each part has 20 minutes. On 29 December the same tests took a part 17 minutes in one run and more than 20 in the next: `board-instruments` 696 and 1,058 s. So the tests run with three workers there and not two (`playwright.config.ts`), and the parts are cut by the times of runs 52596395449 and 52603216308 (`ui/tests/times-webkit.json`).
 
 ## The limits of the tests
 
