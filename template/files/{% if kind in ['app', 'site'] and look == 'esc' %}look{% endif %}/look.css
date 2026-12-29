@@ -730,7 +730,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate)):where(:not([class]))::after { content: ""; position: absolute; left: calc(50% - var(--tick-in) / 2); top: calc(50% - var(--tick-in) / 2); width: var(--tick-in); height: var(--tick-in); background: var(--tick-on); clip-path: var(--a-sign-tick); }
 :root:root :where([data-part="work-table"] [data-tick] > input:indeterminate):where(:not([class]))::after { clip-path: inset(calc(6px - 1px * var(--a-dense)) 1px); }
 @media (hover: hover) {
-:root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:hover:not(:disabled)):where(:not([class])) { background: var(--a-soft-more); }
+:root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:hover:not(:disabled)):where(:not([class])) { --tick-edge: currentColor; background: var(--a-soft-more); }
 }
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:active:not(:disabled)):where(:not([class])) { --tick-edge: currentColor; --tick-full: currentColor; --tick-on: var(--a-full); background: var(--a-full); color: var(--a-on-full); }
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:disabled):where(:not([class])) { --tick-edge: currentColor; --tick-full: currentColor; --tick-on: var(--a-over); color: var(--a-faint-over); cursor: default; }

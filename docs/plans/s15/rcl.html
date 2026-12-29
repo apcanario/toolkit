@@ -1510,7 +1510,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate))::after { content: ""; position: absolute; left: calc(50% - var(--tick-in) / 2); top: calc(50% - var(--tick-in) / 2); width: var(--tick-in); height: var(--tick-in); background: var(--tick-on); clip-path: var(--a-sign-tick); }
 [data-cell]:has(> [data-place]) :where([data-part="work-table"] [data-tick] > input:indeterminate)::after { clip-path: inset(calc(6px - 1px * var(--a-dense)) 1px); }
 @media (hover: hover) {
-[data-cell]:has(> [data-place]) :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:hover:not(:disabled)) { background: var(--a-soft-more); }
+[data-cell]:has(> [data-place]) :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:hover:not(:disabled)) { --tick-edge: currentColor; background: var(--a-soft-more); }
 }
 [data-cell]:has(> [data-place]) :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:active:not(:disabled)) { --tick-edge: currentColor; --tick-full: currentColor; --tick-on: var(--a-full); background: var(--a-full); color: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:disabled) { --tick-edge: currentColor; --tick-full: currentColor; --tick-on: var(--a-over); color: var(--a-faint-over); cursor: default; }
