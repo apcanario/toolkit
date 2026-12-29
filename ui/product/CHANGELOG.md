@@ -2,7 +2,7 @@
 
 What is new for a person who uses the library, the newest version first. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with one group more: **Breaks**, which says what you must do. [VERSIONS.md](VERSIONS.md) says what the numbers mean.
 
-## [Unreleased]
+## [0.6.0] - 2026-12-29
 
 ### Breaks
 
