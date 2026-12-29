@@ -1,0 +1,7 @@
+/* eightbit over the base, from values alone: six colours and square points: a thick line round each thing, and a yellow lamp on what goes on. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--fg); --a-line: var(--fg); --a-edge: var(--fg); --a-hair: 2px; --a-control-line: 2px; --a-field-line: 2px; --a-mark-line: 2px; --a-thumb-line: 2px; --a-way-high: 4px; --a-drop-line: 2px; --a-corner-thumb: 0px; --a-empty: color-mix(in srgb, var(--fg) 26%, var(--bg));
+  --a-accent: var(--lamp); --a-on-accent: var(--ink); --a-edge-main: var(--fg); --a-full: var(--fg); --a-on-full: var(--bg); --a-mark: var(--fg); --a-mark-main: var(--ink); --a-focus: var(--fg); --a-fault: var(--lamp); --a-on-fault: var(--ink);
+  --a-font: var(--block); --a-size: 16px; --a-size-search: 16px; --a-size-small: 16px; --a-size-control: 16px; --a-size-field: 16px; --a-size-name: 16px; --a-size-title: 32px; --a-font-head: var(--tall); --a-size-head: 32px; --a-size-number: 32px; --a-size-letters: 16px;
+  --a-weight-control: 400; --a-weight-head: 400; --a-weight-number: 400; --a-track-head: 0; --a-track-number: 0; --a-leading-head: 1; --a-inset: 12px; --a-fast: 0s;
+}

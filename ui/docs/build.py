@@ -443,8 +443,9 @@ def part_page(lib: Library, part: Part, first) -> list:
         out.append(Fold("Where it comes from", [P(said(c["source"]))]))
 
     shown = part.in_grid or part.played
-    waits = [k.word for n, k in lib.board.looks.items() if part.name in lib.board.undrawn.get(n, [])]
-    drawn = [Terms([("Drawn in", ", ".join(k.word for n, k in lib.board.looks.items() if part.name not in lib.board.undrawn.get(n, []))), *([("Not drawn yet in", ", ".join(waits))] if waits else [])])] if waits or not shown else []
+    waits = [k.word for n, k in lib.board.looks.items() if part.name in lacks(lib, n)]
+    given = [k.word for n, k in lib.board.looks.items() if part.name in lib.board.undrawn.get(n, []) and part.name not in lacks(lib, n)]
+    drawn = [Terms([("Drawn in", ", ".join(k.word for n, k in lib.board.looks.items() if part.name not in lib.board.undrawn.get(n, []))), *([("From its values alone, with take.py and not on this page", ", ".join(given))] if given else []), *([("Not drawn yet in", ", ".join(waits))] if waits else [])])] if waits or given or not shown else []
     looks = made("Themes", drawn, [Live(stage(lib, part, first), [])] if shown else [])
     looks[0].id = "looks"  # the address of this section before the word was another one
     return out + looks
@@ -620,7 +621,7 @@ def filled(lib: Library, text: str) -> str:
         """Which parts not all of these looks draw: the parts with the same looks in one line."""
         groups = {}
         for p in lib.parts:
-            groups.setdefault(tuple(n for n in to_take(lib) if p.name not in lib.board.undrawn.get(n, [])), []).append(p.name)
+            groups.setdefault(tuple(n for n in to_take(lib) if p.name not in lacks(lib, n)), []).append(p.name)
         groups.pop(tuple(to_take(lib)), None)
         code = lambda list_: [x for n in list_ for x in (Code(n), ", ")][:-1]
         return [P("Each of these themes draws all components, but for these:"), List([[*(["Drawn in ", *code(of), " alone: "] if of else ["Drawn in none of them, so take them with no theme and write their CSS yourself: "]), *code(names), "."] for of, names in groups.items()])] if groups else []
@@ -846,6 +847,12 @@ def kit_page(lib: Library, out: Path, taken: dict | None) -> list:
                              ["Send a person to a kit: the address of the page holds it, as in ", Code("make-your-kit.html#look=ram&main=1f6feb&corner=12&shadow=hard"), "."]])])]
 
 
+def lacks(lib: Library, look: str) -> set[str]:
+    """What nobody gets drawn in this look. A look with a values.css has the parts of the base from its values alone, when take.py brings them; the board does not show them yet."""
+    waits = set(lib.board.undrawn.get(look, []))
+    return waits - {f.stem for f in (lib.lib / "draw").glob("*.css")} if (lib.board.looks[look].folder / "values.css").is_file() else waits
+
+
 class Files:
     """The files of this copy of ui/, as ui/take.py reads them."""
     name = "this copy"
@@ -879,7 +886,7 @@ def ready(lib: Library, out: Path) -> None:
                 has = files["components"][part]["markup" if name.startswith("markup/") else "look"]
                 has += [x for x in [form if name.startswith("markup/") else name] if x not in has]
             own += [name] if not of else []
-        files["themes"][look] = {"files": sorted(own, key=lambda n: (n != "look.css", n)), "not_drawn": [n for n in names if n in lib.board.undrawn.get(look, [])]}
+        files["themes"][look] = {"files": sorted(own, key=lambda n: (n != "look.css", n)), "not_drawn": [n for n in names if n in lacks(lib, look)]}
     (out / "ready" / "files.json").write_text(json.dumps(files, ensure_ascii=False, separators=(",", ":")).replace('},"', '},\n"') + "\n", "utf-8")
     if (licence := next((f for f in (lib.ui / "LICENSE", lib.ui.parent / "LICENSE") if f.is_file()), None)):
         shutil.copyfile(licence, out / "ready" / "LICENSE")

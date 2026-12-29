@@ -24,7 +24,7 @@ def rules(css: str):
             start = m.end()
 
 
-# ---- the base: one markup for each part, a default drawing made of names (ui/lib/draw/), and a look that is a file of values (theme.css) ----
+# ---- the base: one markup for each part, a default drawing made of names (ui/lib/draw/), and a look that is one file: theme.css, or values.css ----
 
 DRAW = f"{PATH}/draw"
 # a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
@@ -44,7 +44,7 @@ SHARED = {"field", "select", "search", "checkbox", "radio"}
 
 
 def based(there) -> list[str]:
-    """The parts that the base draws, in a look that has a theme.css."""
+    """The parts that the base draws, in a look that has a theme.css or a values.css."""
     return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
 
 
@@ -85,6 +85,11 @@ def drawings(parts) -> list[str]:
     return sorted({*parts, *(["field"] if ASKS & {*parts} else []), *(["message-to-close"] if "app-message" in parts else [])}, key=lambda p: (INNER.index(p) if p in INNER else len(INNER), p))
 
 
-def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
+def over(home: str, there) -> str | None:
+    """The file of a look over the base: theme.css, or values.css of a look that gives names alone. The board and the front check know the first one only."""
+    return next((f for f in ("theme.css", "values.css") if f"{home}/{f}" in there), None)
+
+
+def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART, sheet: str = "theme.css") -> str:
     """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
