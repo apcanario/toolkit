@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
-AR-21.4 · 2026-12-28 · 22:30 to 00:17 UTC (29 December) · 1 h 47 min
+AR-21.4 · 2026-12-28 · 22:30 to 00:55 UTC (29 December) · 2 h 25 min (in it about 35 min of wait for checks)
 - **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.
 - **`field`, `select`, `checkbox`, `radio` and `search` too:** each of the four themes drew them by hand, with boxes of its own round the elements. That markup is gone in the four, and the CSS that only it used. The 11 other themes draw them as before.
 - **What asks for something is drawn one time,** in `ui/lib/draw/field.css`: the name, the box, the line under it, and a button in the box. A select and a field beside each other have one height now.
