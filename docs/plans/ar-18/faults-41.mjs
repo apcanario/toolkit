@@ -53,7 +53,7 @@ export const FAULTS = [
   { name: "the caret goes out of view", file: "text-editor.js", from: "  reveal(area, to);\n}", to: "}", test: "a long text" },
   { name: "each letter waits for a value that nobody sees", file: "text-editor.css", from: "white-space: pre; content-visibility: hidden;", to: "", test: "1,000 lines" },
   { name: "a field in a form crashes the reader", file: "rich-text.js", from: "for (const node of kidsOf(el))", to: "for (const node of el.childNodes)", test: "a paste brings" },
-  { name: "an area that the app drew anew is an empty text", file: "text-editor.js", from: "else if (lost) paint(el, w.now);", to: "", test: "draws the area anew" },
+  { name: "an area that the app drew anew is an empty text", file: "text-editor.js", from: "else if (lost) carry(el, w.now, paint(el, w.now));", to: "", test: "draws the area anew" },
   { name: "one leaves through the bar and nobody hears it", file: "text-editor.js", from: "const el = partOf(e, PART);\n      if (!el || !worldOf(el).dirty", to: "const el = inArea(e);\n      if (!el || !worldOf(el).dirty", test: "leaves through the bar" },
   { name: "the next line gets the look too", file: "text-editor.js", from: "now = trimmed(look(el))", to: "now = look(el)", test: "a whole line" },
   { name: "two spaces come back as one", file: "rich-text.js", from: "foreign ? /[ \\t\\r\\n\\f]+/g :", to: "true ? /[ \\t\\r\\n\\f]+/g :", test: "spaces stay" },

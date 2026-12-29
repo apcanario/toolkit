@@ -295,7 +295,7 @@ define(PART, {
     // the app drew the area anew, and it is empty as in the markup: the text is still here
     const lost = w.area !== area || !area.childNodes.length;
     w.area = area;
-    if (input.value !== w.value || !w.now) load(el); else if (lost) paint(el, w.now); else { const now = look(el); paint(el, now); tell(el, now); }
+    if (input.value !== w.value || !w.now) load(el); else if (lost) carry(el, w.now, paint(el, w.now)); else { const now = look(el); paint(el, now); tell(el, now); }
   },
   gone(el) { if (writes === el) writes = null; },
   on: {
