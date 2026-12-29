@@ -8,6 +8,7 @@ AR-23.2 · 2026-12-29 · 12:23 to TIME
 - **A page with the older upload and progress stays as it is:** two pages of AR-18 at 390 and 1440 px, by day and by night, are the same pixel by pixel, and no older test of the two changed what it expects. Two things in the contract grew: `partchange` has `{what: "save", items}`, and only for a page with the new buttons.
 - `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks say "not drawn yet". One rule in the file of grv, none in the others.
 - 11 tests for `file-preview`, 16 more for `upload`, one more for `progress`. None opens the board. 76 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look.
+- One line of `lib-docs.spec.ts` asks no more what a line meets that lies on the last pixel of the window: its end is under it, and the next window has all of it.
 - **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
 
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)
