@@ -1534,7 +1534,7 @@ export function sift(faults, known, looks, parts) {
 
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
 /** The looks that have their check in the jobs `board`, on four machines, for `front` is one: those that the base does not draw (no theme.css), the smaller ones, for they wait with most parts, and one of the four that it draws. A person who runs the command has all in one run. */
-export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, 'tests/lib-looks.spec.ts') };
+export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, 'tests/lib-looks.spec.ts'), front: { esc: 1 } }; // front: the job `front` has room for this one piece of pieces(), counted from 0, and the tests leave it to that job
 /** The parts of a look in pieces, so that no test is longer than the time of one: a piece has PIECE parts that this look draws. What is counted over a whole look (how many pictures say nothing) is counted over the parts that are not in BESIDE: they stay together, in the first piece. */
 const PIECE = 45;
 export function pieces(folder) {
@@ -1564,7 +1564,12 @@ async function main(args) {
   if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the jobs board (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
   const result = await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }));
   let known = 0;
-  if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks, result.parts)); result.known = known; }
+  const file = list && JSON.parse(readFileSync(list, 'utf8')), sifted = r => { if (file) { const s = sift(r.faults, file.faults, r.looks, r.parts); r.faults = s.fresh; known += s.known; result.known = known; } };
+  sifted(result);
+  if (here.length < folders.length) for (const [i, look] of APART.looks().entries()) if (basename(look) in APART.front) {
+    const own = await reached([look], { ...more, piece: pieces(look)[APART.front[basename(look)]], beside: APART.looks().slice(i + 1) }); sifted(own);
+    result.faults.push(...own.faults); result.notes.push(...own.notes, `${basename(look)}: ${own.parts.length} of its parts are checked here, the others in the jobs board`); result.looks.push(...own.looks); result.seconds += own.seconds;
+  }
   if (page) writeFileSync(page, report(result));
   if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'states', 'folders', 'full', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
   else {

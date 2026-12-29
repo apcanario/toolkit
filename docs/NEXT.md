@@ -3,7 +3,7 @@
 **A train of four (2026-12-29, step TR-5):** TR-4, the repair of TK-45, AR-23.4 and TK-43 come to main in one pull request; TR-4 (#199) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
-- Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` count each as one short test. `node ui/times.mjs --write` when main is green.
+- Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
 - Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2; `lib-planted` is not in it), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
 - Backlog: `file-preview`, `stage`, `handles`, `doors` and `compare` go from the old lists to files of their own in `ui/each/`; `qr-code` is the example.

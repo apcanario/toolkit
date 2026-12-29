@@ -5,17 +5,19 @@ TR-5 · 2026-12-29 · 15:59 to READY UTC · DUR
 - Four pull requests that were done come to main in one; TR-4 (#199) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
 - **TK-43 met the rows that came after it.** `file-preview`, `stage` and `handles` keep their lines in the old lists, and `qr-code` stands in its own file alone. The lists are one line of many words, so each was put together again word by word from both sides and their common beginning, and then read.
 - **Code that TK-43 moved had been changed in its old place,** and git says nothing of that. Two changes went along: a font of the machine may be away while a test waits for the letters (TK-46, now in `ui/tests/words.ts`), and a planted fault names the scenes that it needs (TK-48, now in `ui/tests/front-check/planted.ts` and `lib-planted.spec.ts`).
+- **TK-43 got a newer head while the train was built** (`a1c8bfdb`: the four parts of `board` are cut better, and `front` takes a piece of `esc`), and it is in. Its own merge with main and this one were made apart, and say the same. How the parts are cut takes both now: what the first part has beside its tests (TK-46), and the number of tests of today (TK-43).
 - The page of TK-45 about its measures has the newer words of TK-45 where TR-4 had put a note beside the older ones.
 
 ## Unreleased — TK-43: a new component starts its own checks (no version)
-TK-43 · 2026-12-29 · 09:23 to 15:12 UTC · 5 h 49 min
+TK-43 · 2026-12-29 · 09:23 to 16:36 UTC · 7 h 13 min
 - **A new component changes no shared list.** What the board, the check, the site and the tests ask of each component stands in `ui/each/<name>.json`, and before in a line in each of ten lists. `qr-code` is the first one. A line in an old list still works, and starts all; the log says so and names the file. How to add one: `ui/lib/README.md`, "A new component".
 - **A pull request that adds a component** runs its tests, the check of it in each look, its page of the site, and one pass of the shared tests over a board with its tile and a few others. Also a guide alone starts its page and no more, and the tests of some components together (the pads, the steps, the book) are left out when nothing reaches them.
 - **The file of a component can take nothing away from another one:** a selector in it that could match elsewhere is an error. The review found that hole.
 - **The tests of the board itself open a board with seven tiles of a desktop app** and all the CSS and scripts, so a new tile costs them nothing. The tests that ask each tile have all of them on main.
 - **One page answers all questions of a width.** The board was opened again for the room for the words, and walked a third time for the size of each control. All widths, looks, modes and rules are as before; the size of each control is asked at eight widths now, and was at four.
 - **A test that opens a page for each look opens the files and not the one file,** which has 15 looks in it. The one file has its own tests as before.
-- **The work stands on other machines:** the 110 planted faults that show each rule, and the check of `esc`, run in the jobs `board`; `ui` and `front` have less. Each is still made one time.
+- **The work stands on other machines:** the 110 planted faults that show each rule, and two of the three pieces of the check of `esc`, run in the jobs `board`; `ui` and `front` have less. Each is still made one time.
+- **The four parts of `board` are cut by the tests that are there now.** They were cut by the numbers of an older run, so each new test moved all cuts. The first run on GitHub showed it: 24 minutes for one part and 7 for another, with the 15 long checks of the looks all in one. A long file also has the time of each eighth of its tests now (`ui/tests/times.json`).
 - **Numbers.** One new component: about 27 of 98 minutes of the test time of `board` (752 tests and not 2444). Two test components of ordinary size more on main, in the ten files that open the board: 1511 s and 1511 s; two of the largest: 1428 and 1445 s. Main beside this, the same load: `swap-layout`, `board-text`, `board-instruments`, `board` and `swap` 1645 and 1344 s. The minutes on GitHub are in the pull request.
 - **No part, look, state, width, rule or limit is left out on main.**
 
