@@ -21,6 +21,14 @@
 - `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
+
+**The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
+- **Waits for Pedro:** the merge. Built on TK-44.
+- **For a component with rows that are `content-visibility: auto`:** in a frame that lays all out anew the browser needs a second round for them, and takes many more than one sees. `data-view` in `thread.js` is the way out.
+- Backlog, a find: with the focus on a year that is out of view, a change of look scrolls the list of the thread to that year. It was so before.
+- Backlog, a find: `node docs/plans/i7/faults.mjs` says "THE TESTS DID NOT RUN" for each fault. `playwright.config.ts` writes a line of `touched.mjs` before the report that the script reads. One fault by hand works: `FAULT=45 npx playwright test lib-thread`.
+
 **Doors, and compare (2026-12-29, step AR-23.1):** the components `doors` and `compare`, drawn by the base in rcl, esc, portfolio and grv, and `ui/lib/zoom.js`, which `large-picture` uses too. What was decided: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-1.jpg`, `desktop-1.jpg` and `themes-1.jpg`, and the merge.
 - **A picture that comes nearer** takes `hands()`, `zoomed()` and `lay()` of `ui/lib/zoom.js`. A third one does not write them again.
@@ -29,6 +37,15 @@
 - Backlog: a door whose words the search of the browser finds while it is closed (`hidden="until-found"`).
 - Backlog, a find: in `ui/guide-check.test.mjs` two planted faults name a place in the list `related` of `tabs`, so a new name in that list makes them red. The way to `doors` stands in `not_when` of `tabs` for that.
 - Backlog, a find: with `chart` in view a change of look to portfolio took 301 ms and to rcl 286 at CPU 6x (one run here, the limit is 200). `ui/tests/swap.spec.ts` asks it of instruments only. With `doors` it is 164 at the most, with `compare` 146, with `tree` 155.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Two touch tests that came and went (2026-12-29, step TK-47):** the pinch in `lib-steps.spec.ts` and the finger that stops a page in `lib-radar.spec.ts`. The cause of each: `docs/plans/tk-47/README.md`. No version, and no component changed.
+- **Waits for Pedro:** the merge.
+- **For a new test with a pinch:** let the page grow in the last move alone. After the page has grown, a finger of the test stands where the last frame says, not where the test says.
+- **For a new test with a throw:** give the events times of their own, and ask if the page still ran when the next finger came.
+- Backlog, a find: the scripts of the planted faults that read the JSON of Playwright (`docs/plans/lib-r/faults.mjs` and `i6/faults.mjs`, and others made like them) say "THE TESTS DID NOT RUN" for each fault since TK-40: `ui/playwright.config.ts` writes the line of `ui/touched.mjs` to the same output, before the JSON. To write it with `console.error` would do. Until then: `TOUCHED_ANSWER='{"all":true,"why":"planted faults"}'` before the command.
+- Not seen: WebKit. It has no door for these touches, and both tests leave it out, as before.
 
 **A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-46.jpg`, `desktop-46.jpg` and `themes-46.jpg`, and the merge.
@@ -43,7 +60,6 @@
 
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
-- **Backlog, a find: `thread` in view can still be red on a slow runner, in all looks.** Its tile has 414 elements and needs two rounds of styles and layout. Fewer of them on the board, or a fixed work in `swap-judge.ts` that has a second round too; then a planted slow look must be found at 1.0 and at 1.36.
 - Backlog, a find: when the pause is over the board dresses all that waits, a hundred tiles, in one go: 2 s at CPU 6x, and a tap in that time waits. In pieces, some tiles for each frame, it would not.
 - Backlog, a find: `board_compare.js`, one part in all looks, gives each root the whole sheet of the base. With `inFrame()` it would have the piece of its part alone.
 - For who measures: `node docs/plans/tk-44/frame.mjs picked-card 6` says what the frame of each look does. With each new part of the base look at "styles" there.
@@ -102,7 +118,6 @@
 - Backlog: on GitHub the processor is the limit now. Nearly half of its work is in the pages of the browser (loading, sizes). To try: several planted faults of one long part in one run, as six cases of `pick-rows` take 15 s each; a table must say where each went.
 - Tried, and not taken: 12 tabs for all (53 % once, but a planted flash was missed and the longest runs pass 30 s on GitHub); a tab that is used again for the next run (3 %); pictures of the whole window in the place of a piece (more work).
 
-
 **Charts: lines (2026-12-29, step AR-18.43):** the component `chart`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided, and what bars, points and a plan over time can take over: `docs/plans/ar-18/README.md`, under AR-18.43. Built on AR-18.40. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-43.jpg`, `desktop-43.jpg` and `themes-43.jpg`, and the merge.
 - Next: AR-18.44 bars, AR-18.45 points.
@@ -110,7 +125,7 @@
 - Backlog: an orange line in portfolio by day and in grv. Their orange has under 3:1 there, so the loud line is black and thick.
 - Backlog, a find: no script hears that `dir` of a page changed, so a chart that stands there needs `sync()`. `core.js` could look at `dir` and `lang` of the page for all components.
 - Backlog, a find: `docs/plans/ar-18/pictures-*.mjs` are the same 40 lines in each step, copied. One file with a list for each step would do.
-- Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file.
+- Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file (repaired: TK-47).
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.

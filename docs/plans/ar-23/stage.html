@@ -1451,7 +1451,7 @@ const widest = (v, view) => Math.min(STEPS.at(-1), Math.max(1, view.clientWidth 
 /** Where one is: zoom, 1 is all of it; x and y, 0 to 1, the point of the work that is in the middle of the place; scale: how large it is against its own size, for an app that draws it sharper. */
 function placeOf(el) { const v = viewOf(el); return { zoom: v.zoom, x: v.wide ? .5 - v.x / (v.wide * v.zoom) : .5, y: v.high ? .5 - v.y / (v.high * v.zoom) : .5, scale: v.fit * v.zoom }; }
 /** The app puts it there, as placeOf() says it. With nothing all of it is in view. No event comes. */
-function place(el, { zoom = 1, x = .5, y = .5 } = {}) { const v = viewOf(el); v.want = { zoom, x, y }; v.full = false; glide(el, false); draw(el); quiet(el); if (v.want) requestAnimationFrame(() => { if (v.want) draw(el); }); } // not seen now: it can be there again before its size has changed for the browser
+function place(el, { zoom = 1, x = .5, y = .5 } = {}) { const v = viewOf(el); v.want = { zoom, x, y }; v.full = false; glide(el, false); draw(el); if (v.want) requestAnimationFrame(() => { if (v.want) draw(el); }); } // not seen now: it can be there again before its size has changed for the browser
 
 const now = el => { const { x, y, scale } = placeOf(el); return [x, y, scale].map(n => n.toFixed(4)).join(); };
 const quiet = el => { const v = viewOf(el); clearTimeout(v.wait); v.told = now(el); };

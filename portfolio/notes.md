@@ -1008,6 +1008,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
 
+### TK-47: two touch tests that came and went
+- **Changed:** two tests, and no component. The pinch and the finger that stops a page no longer hang on when a frame comes, or on a delay under 1.7 s.
+- **Decision:** to take the clock and the frames out of the stroke. Lost: a wait after each move of the pinch, which still hangs on when a frame comes; a wider limit for the size of the page; and to try again when it is red.
+- **Numbers:** on a busy machine 5 of 30 red (the pinch) and 12 of 80 (the finger) before; after, 0 of 150 and 0 of 100 (`docs/plans/tk-47/README.md`). One pinch of the same eight moves on a page with no library: 1.984 to 2.408 times with no wait and 2.986 with a frame after each move; now 1.600 with any wait.
+- **Went wrong:** both tests blamed the library, "not the same as with no library" and "it only stops the page", and the fault was in the fingers of the test. The page alone, with no library, showed it in one minute.
+- **Picture:** none, for nothing that a person sees changed.
+
 ### AR-23.1: doors, and compare
 - **Changed:** `doors`, panels side by side of which one is open and the others are strips with their names; `compare`, two states of one thing with a line between them, and nearer. The zoom of `large-picture` is a file of its own now, and both use it.
 - **Decision:** doors are an accordion where one is always open, and not tabs, for each panel stands beside its own name. What is in a door is as wide as the open one from the beginning. Lost: a body that grows with its door, whose words break anew in each frame. The line is a native range. One finger is the line's to the side and the page's up and down, also when the picture is nearer. Lost: one finger that moves a near picture, for in the middle of a page it would hold the scroll. The names stand over the picture, or the line would run through them.
@@ -1021,6 +1028,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 76 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found. Eight pictures of two older pages are the same pixel by pixel as before. One rule in the theme of grv.
 - **Went wrong:** the link of a tile did not cover its picture, for the picture comes later in the markup; the front check named it as a target of 20 px. The reason of a file that failed was written in its row and not in the progress that stands outside, and the first picture showed a sign with no word. In a list with "Save" the bars ended at three places until all rows shared one column. The first planted "broken looks as no picture" was not found: the words under the sheet always differ, so the check compares the sheets with no word. In grv by night the sheet was nearly as dark as its ground; it has the ink of the theme now. A fresh reviewer found two errors and eight smaller things. "Save all" waited for ever for a file that a person had taken away, when the app did not look at the signal, and my test had taken away the wrong file. What came in while it was at work was left out with no word.
 - **Picture:** `docs/plans/ar-23/phone-2.jpg`, `docs/plans/ar-23/desktop-2.jpg`, `docs/plans/ar-23/themes-2.jpg`
+
+### TK-45: the years that nobody sees do not cost a change of look
+- **Changed:** `thread` and the board. A change of look with the thread in view works out 360 to 545 elements in two rounds, and not 594 to 742 in three.
+- **Decision:** the component says which rows are in view, and the board leaves out the others for one frame. Lost: to leave them out always, for then find in page and a screen reader do not reach them; fewer years in the diary, for no measure showed that it helps; and a new fixed work for the judge of the test, which was not needed.
+- **Numbers:** 135 to 183 ms before on a normal runner, and 208 to 258 after the correction on a slow one. Now the middle of five runs is 99 to 131 at normal speed, and a single run has up to 165 in one look or another, on another machine set to that speed (`docs/plans/tk-45/README.md`). The limit of 200 ms is the same.
+- **Went wrong:** `content-visibility: auto` was there to make the thread cheap, and it made this one frame dear. The first measure said that only both halves of the repair together help; a fresh reviewer measured again, and the years that nobody sees are most of it (14 of 19 ms). And two pages that hold a copy of the component were old after the change; their tests found it.
+- **Picture:** none, for no drawing changed.
 
 ### AR-23.3: stage, the place where the work lies
 - **Changed:** `stage`, a place for a page, a slide, a picture or a poster, that a person moves and comes nearer to. The two taps of `large-picture` stand in `ui/lib/zoom.js` now, so three components share all of the zoom.

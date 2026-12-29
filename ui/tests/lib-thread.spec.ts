@@ -132,6 +132,16 @@ test('a hundred years and 5,000 things: only what is open is in the page, and it
   await expect.poll(() => days(page)).toHaveLength(0);
   await expect.poll(nodes).toBeLessThan(closed + 20);
 });
+test('each row says if it is in view, a silence too: one that is stands fixed as it was, and the browser itself decides about the others', async ({ page }) => {
+  await open(page, { attrs: 'data-gaps', data: `const DATA = { groups: [{ id: 'g', name: 'G', role: 1 }], items: Array.from({ length: 30 }, (_, i) => ({ id: i, date: String(2030 - 2 * i), name: 'T' + i, group: 'g' })) };`, high: 'height: 400px;' });
+  /** What the row says, beside what is so, and how the browser holds it. */
+  const all = () => page.evaluate(() => { const box = (window as any).part.querySelector('[data-el="years"]'), b = box.getBoundingClientRect(); return [...box.children].map((r: any) => { const q = r.getBoundingClientRect(), s = getComputedStyle(r); return { says: r.dataset.view, is: q.top < b.bottom && q.bottom > b.top ? 'in' : 'out', holds: s.contentVisibility, contain: s.contain, gap: 'gap' in r.dataset }; }); });
+  const right = async () => { const now = await all(); return now.every(r => r.says === r.is && r.holds === (r.is === 'in' ? 'visible' : 'auto')) && now.some(r => r.is === 'in' && r.gap) && now.some(r => r.is === 'out'); };
+  await expect.poll(right).toBe(true);
+  expect((await all()).find(r => r.is === 'in')!.contain, 'cut at its edge, as `auto` does it').toBe('content'); // the short word for layout, style and paint
+  await w(page, "part.querySelector('[data-el=\"years\"]').scrollTop = 1500");
+  await expect.poll(async () => await right() && (await all())[0].says).toBe('out');
+});
 test('with motion: the year unfolds in 1.2 s, its days come in one after the other, 28 ms apart, and a year comes in when one scrolls to it', async ({ page }) => {
   await open(page, { still: false, high: 'height: 240px;' });
   const seen = (y: number) => page.locator(`[data-year="${y}"]`).evaluate(r => r.hasAttribute('data-seen'));
