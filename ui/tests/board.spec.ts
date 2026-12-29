@@ -158,17 +158,18 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`the 
   const forms = () => page.locator('#grid').evaluate(host => [...host.shadowRoot!.querySelectorAll('[data-part="button-group"], [data-part="toolbar"] [data-el]')].map(e => `${e.textContent!.trim()}: ${e.hasAttribute('data-under') ? 'under each other' : ''}${e.hasAttribute('data-away') ? 'away' : ''}`));
   await expect(page.locator('#grid [data-part="button-group"][role="group"]').first()).toBeAttached(); // the script has measured it
   await drawnAfter(page, 150);
-  const before = await forms();
+  const before = await forms(), cells = await cellsOf(page);
   expect(held, 'the letters are held back').toBeGreaterThan(0);
   come();
   await page.waitForLoadState(); await page.evaluate(() => document.fonts.ready); await drawnAfter(page, 150);
   expect(await forms()).toEqual(before);
+  expect(await cellsOf(page), 'no tile moves').toEqual(cells);
   expect(await page.evaluate(() => (window as any).moved)).toBeLessThan(.01);
 });
 
 for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`the page comes in pieces, ${width} px: no switch moves`, async ({ page, browserName }) => {
   await page.setViewportSize({ width, height });
-  // where the switches of the first group stand, in each frame that is drawn
+  // where the switches of the first group stand, in each frame that is drawn. At 768 px the groups stand under each other and the first one never moved: there this only guards
   await page.addInitScript(() => {
     const at = (window as any).at = new Set<string>();
     const look = () => { const all = [...document.querySelectorAll('.looks:first-child .switch')]; if (all.length) at.add(all.map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y].map(Math.round); }).join(' ')); requestAnimationFrame(look); }; requestAnimationFrame(look);
