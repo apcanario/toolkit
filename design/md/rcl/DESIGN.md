@@ -292,6 +292,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
@@ -361,6 +362,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
 - **tour**: Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
 - **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
+- **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
 - **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **used-space**: How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.

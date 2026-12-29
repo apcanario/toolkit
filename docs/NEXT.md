@@ -1,5 +1,15 @@
 # Next
 
+**Floating button, and two lists (2026-12-29, step AR-18.37):** the components `floating-button` and `two-lists`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.37. Built on AR-18.35. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-37.jpg`, `desktop-37.jpg` and `themes-37.jpg`, and the merge.
+- Backlog: a button in `two-lists` that takes all that the search shows. By key Ctrl+A does it; with a finger one ticks each.
+- Backlog: a drag from one list to the other, and in the right one, with `strokes.js` as in `move-by-hand`.
+- Backlog: a search in `two-lists` that asks the server, for more than 200 things.
+- Backlog: `floating-button` in a wide window. Material puts it in the rail at the side; `side-nav` has no place for it.
+- Backlog, a find: `hangs()` of `ui/front-check.mjs` sees `hang.js` only in the file of the part itself. A part that gets it through another one, as `floating-button` through `menu`, must stand in `MADE_OF`, or its box has no layout in the check.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-35.jpg`, `desktop-35.jpg` and `themes-35.jpg`, and the merge.
 - Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.

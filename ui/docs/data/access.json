@@ -1337,6 +1337,51 @@
    }
   },
   {
+   "part": "floating-button",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-floating-button.spec.ts",
+     "test": "it is reached before the page, the menu opens over it, and Escape gives the focus back"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-floating-button.spec.ts",
+     "test": "axe finds nothing: closed, open and small",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "form-steps",
    "kind": "part",
    "cells": {
@@ -4420,6 +4465,56 @@
      "state": "partly",
      "by": "ui/tests/lib-tree.spec.ts",
      "test": "axe finds nothing: at rest, with all open, and on its way",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "two-lists",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-two-lists.spec.ts",
+     "test": [
+      "tick, Enter adds, Delete takes out, and the focus is on the next one",
+      "the arrows, Home, End, ten at a time, and a letter",
+      "many at a time: Shift with an arrow, Shift with Space, Ctrl with Shift and End, Ctrl+A",
+      "the order by key: the item stays under the focus, and one hears its place"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-two-lists.spec.ts",
+     "test": "axe finds nothing: at rest, with nothing in a list, and with none found",
      "say": "on the bare part, with no look"
     },
     "person": {

@@ -276,6 +276,11 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="cut-words"] > [data-el="all"]:focus-visible) { outline-offset: 2px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-place]), [data-cell][data-cell]:has(> [data-place]) :where([data-part]) { -webkit-font-smoothing: antialiased; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]) { --a-mark-main: color-mix(in srgb, var(--dot) 85%, var(--bg)); }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:hover) { --fill: var(--bg); --on-fill: var(--fg); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:active) { --fill: var(--bg); --on-fill: var(--fg); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="comments"] [data-el="field"]) { border-color: transparent transparent var(--fg); background: transparent; }
 @media (hover: hover) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="comments"] [data-el="field"]:hover) { box-shadow: 0 1px 0 var(--fg); }

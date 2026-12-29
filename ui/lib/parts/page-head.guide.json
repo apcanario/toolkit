@@ -78,7 +78,8 @@
     "state",
     "toolbar",
     "top-bar",
-    "split-button"
+    "split-button",
+    "floating-button"
   ],
   "status": {
     "state": "progress",

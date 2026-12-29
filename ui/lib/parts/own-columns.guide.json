@@ -78,7 +78,8 @@
     "cells-to-edit",
     "table-bar",
     "popover",
-    "move-by-hand"
+    "move-by-hand",
+    "two-lists"
   ],
   "status": {
     "state": "progress",
