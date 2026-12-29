@@ -1,5 +1,15 @@
 # Next
 
+**A component writes its own markup (2026-12-29, step AR-24.2):** `make(words)` of `dialog`, `combobox` and `breadcrumbs`. How a page uses it: `ui/docs/pages/first-component.md`, "With no markup at all". No version.
+- **Waits for Pedro:** the merge, after that of AR-24.1.
+- **After AR-22.2: the links between a tab and its panel.** `tabs` gets its one markup there. Then `make()` of `tabs`, from a list of names and what is in each panel, writes the ids that tie the two.
+- **For one component more:** `make()` in its script with `node()` of `ui/lib/markup.js`, its words in `calls` and `types.names` of the contract, `node ui/types.mjs`, and a line in `BY_HAND` and `MADE` of `ui/tests/lib-own-markup.spec.ts`. An address goes through `address()`. A component from which a page would only save one or two lines does not need it.
+- **For AR-24.3 (React):** `DialogWords`, `ComboboxWords` and `BreadcrumbsWords` are the types to build on. `make()` gives an element and not JSX, and reads its words one time.
+- Backlog, a find: a `combobox` whose answers a server finds (`data-asks`) still needs its markup by hand, and so does each answer that comes later. A function that puts answers into the list would do for both.
+- Backlog, a find: `apart` in the test of the pictures: Chromium draws a round corner now and then by 1 of 255 another way, also for the same page opened two times (esc, grv, fantasy, wado). A test that asks for the same bytes would be red by chance there.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: Firefox, a real Safari, a screen reader. WebKit runs the new tests in the night.
+
 **Types for TypeScript (2026-12-29, step AR-24.1):** each component has a `.d.ts` beside its script, made from its contract by `node ui/types.mjs`. No version.
 - **Waits for Pedro:** the merge.
 - **After a change of `events` or `calls` in a contract,** change its `types` too and run `node ui/types.mjs`. `node ui/check.mjs` names each line that is missing. A new component needs the same.
