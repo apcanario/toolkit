@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
-AR-21.4 · 2026-12-28 · 22:30 to 02:23 UTC (29 December) · 3 h 53 min (in it about 1 h 50 min of wait for checks and for the rows before it)
+AR-21.4 · 2026-12-28 · 22:30 to 02:33 UTC (29 December) · 4 h 03 min (in it about 1 h 50 min of wait for checks and for the rows before it)
 - **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.
 - **`field`, `select`, `checkbox`, `radio` and `search` too:** each of the four themes drew them by hand, with boxes of its own round the elements. That markup is gone in the four, and the CSS that only it used. The 11 other themes draw them as before.
 - **What asks for something is drawn one time,** in `ui/lib/draw/field.css`: the name, the box, the line under it, and a button in the box. A select and a field beside each other have one height now.
@@ -28,6 +28,14 @@ AR-21.4 · 2026-12-28 · 22:30 to 02:23 UTC (29 December) · 3 h 53 min (in it a
 - **The front check** looked for a sign that lies on the words of a field among the elements beside it. In the one markup the name and the hint stand there too, so it asks now if they are on the same line, and it measures a sign that is painted in `::before` or `::after`. The faults that a test plants in the eighteen stand in `theme.css` now, with the same results. No limit changed.
 - **Four tiles of the board** are 4 to 10 px higher, for the fields of esc and the keys of grv.
 - **The pages of the older rows** (`docs/plans/ar-18/`) have the markup of their day. They keep its drawing in `form-by-hand.css` there, and are the same to the pixel.
+
+## 2026-12-29 — TK-36: the board does not move when its letters come late (no version)
+TK-36 · 2026-12-29 · 01:07 to 01:51 UTC · 44 min
+- **Why `board.spec.ts` ("no cell moves while the looks change in one page", 1440 px) was red now and then, with 0.010732827620643648:** the first look was measured in the letters of the system. "Approve, Send back, Decline" had no room in a line then, and `button-group` put them under each other (0.0070281). When Inter came, they went back (0.0037047). The sum is the number of GitHub, to the last digit. A machine that has Inter does not show it.
+- **Stand-in letters:** Arial, Liberation Sans or Roboto, and Times New Roman or Liberation Serif, made as wide and as high as the two families of esc, stand behind them on the board (`STAND_INS` in `ui/gallery/board_build.py`). No component and no theme changed.
+- **A second fault in the same number:** in a page that comes in pieces the first group of the switches took the room of the second, and gave it back (up to 0.0094 alone). The first picture waits until both are there: `<link rel="expect">` in `ui/gallery/board.template`.
+- **Numbers,** 1440 px, on a machine with no Inter, the letters 700 ms late: before, 80 of 80 loads were over the limit of 0.01, at most 0.01255; after, 0 of 80, at most 0.00166 (40 with the CPU as it is, 40 with it 4 times slower). No limit changed. The last picture is the same to the pixel at 390 and 1440 px, in both forms, each painted whole and with the CPU as it is.
+- **Six new tests** hold the letters back, and stop the page in the middle of its switches, at three widths each. Five of them were red before; the switches at 768 px did not move before either. A tile that was moved on purpose is found, by the old test too (0.0256).
 
 ## 2026-12-29 — AR-18.38: any colour, and stars (no version)
 AR-18.38 · 2026-12-29 · 00:00 to 00:55 UTC · 55 min
