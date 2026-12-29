@@ -7,8 +7,8 @@ import { noThrow } from './strokes.js';
 
 const PART = 'page-strip', PAGE = '[data-el="page"]', GRIP = '[data-el="grip"]', STILL = 4, EDGE = 48, PACE = 12; // px: a press may tremble; so near an edge the page scrolls; so far in a frame
 const pagesOf = el => all(el, PAGE).filter(page => !page.hidden), pageOf = node => node.closest?.(PAGE), valueOf = page => page.dataset.value ?? page.id;
-const tickOf = page => named(page, 'tick'), turnedOf = page => (((Number(page.dataset.turned) || 0) % 360) + 360) % 360;
-/** Of each part: undo: the states to go back to; said: the last words, until a tick changes; count: how many were ticked then; stop: the value of the page that the Tab key comes to, and its place; last: of the last press; shift: held at it; known: the values that it has. */
+const tickOf = page => named(page, 'tick'), isFree = page => !!tickOf(page) && !tickOf(page).disabled, turnedOf = page => (((Number(page.dataset.turned) || 0) % 360) + 360) % 360;
+/** Of each part: undo: the states to go back to; said: the last words, until a tick changes; count: how many were ticked then; stop: the value of the page that the Tab key comes to, and its place; last: of the last press; shift: held at it; known: the values that it has; goal: the page that has the focus when an app has drawn it. */
 const worlds = new WeakMap(), worldOf = el => worlds.get(el) ?? worlds.set(el, { undo: [], said: null, count: 0, stop: null, at: 0, last: null, shift: false, known: '' }).get(el);
 /** The pages in the hand: { id, el, page, x, y: where it came down, now: { x, y }, on: they move, values, boxes, at: where they go, frame, box }. One hand in the whole page. */
 let drag = null, skip = false, over = null; // the click that ends a drag is no press; the pointer whose drag is over, and that is still down
@@ -72,47 +72,77 @@ function draw(el) {
     if (name) set(tickOf(page), 'aria-label', name);
   });
   // one stop of the Tab key for all pages. A page that went gives it to the one in its place
-  const stop = pages.find(page => valueOf(page) === w.stop) ?? pages[Math.min(w.at, total - 1)];
+  const free = pages.filter(isFree), stop = free.find(page => valueOf(page) === w.stop) ?? free.find(page => pages.indexOf(page) >= w.at) ?? free.at(-1);
   if (stop) { w.stop = valueOf(stop); w.at = pages.indexOf(stop); }
   for (const page of pages) set(tickOf(page), 'tabindex', page === stop ? 0 : -1);
   if (w.count !== ticks.length) { w.count = ticks.length; w.said = null; }
   const words = line && (w.said ?? (ticks.length ? wordsFor(line, ticks.length, 'ticked') : wordsFor(line, total, 'total'))?.replaceAll('{total}', total));
   if (words !== undefined && line && line.textContent !== words) line.textContent = words;
   const first = pages.indexOf(ticks[0]), whole = ticks.length && pages.indexOf(ticks.at(-1)) - first === ticks.length - 1; // they stand together
-  const off = { earlier: !ticks.length || whole && first === 0, later: !ticks.length || whole && first + ticks.length === total, left: !ticks.length, right: !ticks.length, delete: !ticks.length, go: !ticks.length, undo: !w.undo.length, every: !total };
+  const off = { earlier: !ticks.length || whole && first === 0, later: !ticks.length || whole && first + ticks.length === total, left: !ticks.length, right: !ticks.length, delete: !ticks.length, go: !ticks.length, every: !free.length, ...!isControlled(el) && { undo: !w.undo.length } };
   for (const [name, is] of Object.entries(off)) { const button = toolOf(el, name); if (button) set(button, 'aria-disabled', is); }
-  const every = toolOf(el, 'every'), place = toolOf(el, 'place'), none = named(el, 'none');
-  if (every) set(every, 'aria-pressed', total > 0 && ticks.length === total);
-  if (place) set(place, 'max', Math.max(1, total));
+  const every = toolOf(el, 'every'), none = named(el, 'none');
+  if (every) set(every, 'aria-pressed', free.length > 0 && free.every(page => tickOf(page).checked));
   if (none && none.hidden !== total > 0) none.hidden = total > 0;
 }
 const toolOf = (el, name) => el.querySelector(`[data-el="bar"] [data-el="${name}"]`);
 
 // ---- what one does
-/** The app is asked, then it is so. One that cannot keep it gives a promise that fails, or false, in detail.until: then all is as before. */
+/** These pages at the places that they had in `was`, among the others as they stand now. */
+function placed(order, values, was) {
+  const own = new Set(values), out = order.filter(value => !own.has(value));
+  for (const value of was.filter(value => own.has(value) && order.includes(value))) {
+    const before = was.slice(0, was.indexOf(value)).findLast(other => out.includes(other));
+    out.splice(before === undefined ? 0 : out.indexOf(before) + 1, 0, value);
+  }
+  return out;
+}
+/** The state with one step taken back, and nothing else: what was done since then stays. again: the step comes back, for the way back was refused. */
+function without(now, { what, values, was, by = 0 }, again = false) {
+  const gone = new Set(now.gone), turned = new Map(now.turned);
+  if (what === 'delete') for (const value of values) if (again) gone.add(value); else gone.delete(value);
+  if (what === 'turn') for (const value of values) turned.set(value, ((turned.get(value) ?? 0) + (again ? by : -by) + 360) % 360);
+  return { order: what === 'move' ? placed(now.order, values, was) : now.order, gone, turned };
+}
+/** The app is asked, then it is so. One that cannot keep it gives a promise that fails, or false, in detail.until: then this step is taken back, and those after it stay. */
 function change(el, what, next, values, words, more = {}) {
   const was = stateOf(el);
   if (same(was, next)) return false;
-  const detail = { what, values, ...more, ...told(next) }, { id } = el, root = el.getRootNode(), moving = new Set(values);
+  const detail = { what, values, ...more, ...told(next) }, { id } = el, root = el.getRootNode(), moving = new Set(values), { goal } = worldOf(el), ticks = ticked(el).filter(value => moving.has(value));
   const go = send(el, detail);
-  if (isControlled(el)) { // the app draws it, in its answer or by the end of its write: then it is said, when it is so
-    const look = () => setTimeout(() => { const here = el.isConnected ? el : id && root.getElementById(id); if (!here) return; draw(here); if (JSON.stringify(pagesNow(here)) === JSON.stringify(told(next))) words(here); else say(here, 'failed', values.length); });
+  if (isControlled(el)) { // the app draws it, in its answer or by the end of its write: then it is said, when it is so, and the page has the focus again
+    const look = () => setTimeout(() => {
+      const here = el.isConnected ? el : id && root.getElementById(id);
+      if (!here) return;
+      draw(here);
+      if (JSON.stringify(pagesNow(here)) === JSON.stringify(told(next))) words(here); else say(here, 'failed', values.length);
+      const page = goal && (!root.activeElement || root.activeElement === document.body) && pagesOf(here).find(one => valueOf(one) === goal);
+      if (page) focusOn(here, page);
+    });
     Promise.resolve(detail.until).then(look, look);
     return true;
   }
   if (!go) return false;
-  const w = worldOf(el), one = { was, what, values };
+  const w = worldOf(el), back = what === 'undo' ? w.undo.pop() : null, one = back ?? { what, values, was: was.order, by: more.by, ticks };
+  const tickAgain = () => { if (one.what === 'delete') for (const page of pagesOf(el)) if (one.ticks.includes(valueOf(page))) tickOf(page).checked = true; };
+  one.undone = !!back;
   write(el, next, moving);
-  if (what === 'undo') w.undo.pop(); else w.undo.push(one);
+  if (back) tickAgain(); else w.undo.push(one);
   draw(el); words(el);
   if (detail.until) {
-    const back = () => {
-      if (!el.isConnected) return;
-      write(el, was, moving);
-      w.undo = what === 'undo' ? w.undo : w.undo.filter(other => other !== one);
+    const refuse = () => {
+      if (!el.isConnected || one.undone !== !!back) return; // it was taken back in the meantime, or done again
+      if (back) { write(el, without(stateOf(el), { ...one, was: was.order }, true), moving); one.undone = false; w.undo.push(one); }
+      else {
+        // a page that was moved again since then stays there, and that step knows now where it stood before
+        const at = w.undo.indexOf(one), later = new Set();
+        if (what === 'move' && at >= 0) for (const step of w.undo.slice(at + 1)) if (step.what === 'move') { const both = step.values.filter(value => moving.has(value) && !later.has(value)); step.was = placed(step.was, both, one.was); for (const value of both) later.add(value); }
+        write(el, without(stateOf(el), { ...one, values: values.filter(value => !later.has(value)) }), moving);
+        w.undo = w.undo.filter(other => other !== one); tickAgain();
+      }
       draw(el); say(el, 'failed', values.length);
     };
-    Promise.resolve(detail.until).then(kept => { if (kept === false) back(); }, back);
+    Promise.resolve(detail.until).then(kept => { if (kept === false) refuse(); }, refuse);
   }
   return true;
 }
@@ -139,22 +169,27 @@ function remove(el, values) {
 function undo(el) {
   if (isControlled(el)) return void send(el, { what: 'undo' });
   const one = worldOf(el).undo.at(-1);
-  if (one) change(el, 'undo', one.was, one.values, now => say(now, 'undone', one.values.length), { of: one.what });
+  if (one) change(el, 'undo', without(stateOf(el), one), one.values, now => say(now, 'undone', one.values.length), { of: one.what });
 }
 /** Ticked or not: the app is asked first, so the ticks go back and then on. */
 function pick(el, pages, on) {
   const list = pages.filter(page => tickOf(page).checked !== on && !tickOf(page).disabled);
-  if (list.length && send(el, { what: 'tick', on, values: list.map(valueOf) })) for (const page of list) tickOf(page).checked = on;
+  const detail = { what: 'tick', on, values: list.map(valueOf) };
+  if (list.length && send(el, detail)) {
+    for (const page of list) tickOf(page).checked = on;
+    const back = () => { for (const page of list) if (page.isConnected && !page.hidden) tickOf(page).checked = !on; draw(el); say(el, 'failed', list.length); };
+    if (detail.until) Promise.resolve(detail.until).then(kept => { if (kept === false) back(); }, back);
+  }
   draw(el);
 }
 /** A page that is ticked brings all that are; one that is not goes alone. */
 const withIt = (el, page) => tickOf(page)?.checked ? ticked(el) : [valueOf(page)];
 function focusOn(el, page) { if (!page) return; const w = worldOf(el); w.stop = valueOf(page); w.at = pagesOf(el).indexOf(page); draw(el); tickOf(page).focus({ preventScroll: true }); page.scrollIntoView({ block: 'nearest' }); }
 
-const go = el => { const place = toolOf(el, 'place'), n = place?.valueAsNumber; if (n >= 1) moveTo(el, ticked(el), Math.round(n) - 1); else place?.focus(); };
+const go = el => { const place = toolOf(el, 'place'), n = place?.valueAsNumber; if (n >= 1) { moveTo(el, ticked(el), Math.round(n) - 1); place.value = ''; } else place?.focus(); };
 const TOOLS = {
   earlier: el => step(el, ticked(el), -1), later: el => step(el, ticked(el), 1), left: el => turn(el, ticked(el), -90), right: el => turn(el, ticked(el), 90),
-  delete: el => remove(el, ticked(el)), undo, go, every: el => { const pages = pagesOf(el); pick(el, pages, !pages.every(page => tickOf(page).checked)); },
+  delete: el => remove(el, ticked(el)), undo, go, every: el => { const pages = pagesOf(el).filter(isFree); pick(el, pages, !pages.every(page => tickOf(page).checked)); },
 };
 
 // ---- the drag
@@ -216,7 +251,6 @@ function wayOf(el, key, at, pages) {
   const ahead = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
   return { ArrowRight: ahead, ArrowLeft: -ahead, ArrowDown: () => across(pages), ArrowUp: () => -across(pages), Home: -at, End: pages.length - 1 - at }[key];
 }
-const deg = { r: 90, R: -90 };
 
 define(PART, {
   strokes(el) { noThrow(el, GRIP); },
@@ -264,12 +298,15 @@ define(PART, {
       if (key === ' ') { worldOf(el).shift = e.shiftKey; return; }
       if (mod) { if (!e.shiftKey && !e.altKey && key.toLowerCase() === 'a') { e.preventDefault(); pick(el, pages, true); } return; }
       if (key === 'Escape') { if (pages.some(one => tickOf(one).checked)) { e.preventDefault(); pick(el, pages, false); } return; } // with none ticked it is that of the dialog round it
-      if (!e.altKey && deg[key]) { e.preventDefault(); return void turn(el, withIt(el, page), deg[key]); }
+      if (!e.altKey && key.toLowerCase() === 'r') { e.preventDefault(); return void turn(el, withIt(el, page), e.shiftKey ? -90 : 90); } // and not by the letter: Caps Lock
       if (!e.altKey && (key === 'Delete' || key === 'Backspace')) {
         e.preventDefault();
         if (e.repeat) return; // a key that is held deletes one time
-        const values = withIt(el, page), rest = pages.slice(at).find(one => !values.includes(valueOf(one))) ?? pages.findLast(one => !values.includes(valueOf(one)));
-        if (remove(el, values) && !isControlled(el)) if (rest) focusOn(el, rest); else (toolOf(el, 'undo') ?? named(el, 'none'))?.focus();
+        const values = withIt(el, page), rest = pages.slice(at).find(one => isFree(one) && !values.includes(valueOf(one))) ?? pages.findLast(one => isFree(one) && !values.includes(valueOf(one)));
+        worldOf(el).goal = rest && valueOf(rest);
+        const done = remove(el, values);
+        worldOf(el).goal = null;
+        if (done && !isControlled(el)) if (rest) focusOn(el, rest); else (toolOf(el, 'undo') ?? named(el, 'none'))?.focus();
         return;
       }
       let by = wayOf(el, key, at, pages);
@@ -278,19 +315,24 @@ define(PART, {
       if (typeof by === 'function') by = by();
       if (e.altKey) { // the page goes, and what is ticked with it
         const values = withIt(el, page);
+        worldOf(el).goal = valueOf(page);
         if (key === 'Home') moveTo(el, values, 0); else if (key === 'End') moveTo(el, values, pages.length); else step(el, values, by);
+        worldOf(el).goal = null;
         if (!isControlled(el)) focusOn(el, page);
         return;
       }
-      const goal = pages[at + by];
+      let to = at + by;
+      const on = { Home: 1, End: -1 }[key] ?? Math.sign(by);
+      while (pages[to] && !isFree(pages[to])) to += on; // one that nobody can tick now has no focus
+      const goal = pages[to];
       if (!goal) return;
       focusOn(el, goal);
-      if (e.shiftKey && Math.abs(by)) { worldOf(el).last = valueOf(goal); pick(el, pages.slice(Math.min(at, at + by), Math.max(at, at + by) + 1), true); }
+      if (e.shiftKey && Math.abs(by)) { worldOf(el).last = valueOf(goal); pick(el, pages.slice(Math.min(at, to), Math.max(at, to) + 1), true); }
     },
     dragstart(e) { if (partOf(e, PART) && pageOf(e.target)) e.preventDefault(); }, // the browser would take the picture
     pointerdown(e) {
       const el = partOf(e, PART), page = el && pageOf(e.target);
-      if (!page || e.button || !e.isPrimary || drag?.on || e.pointerType !== 'mouse' && !e.target.closest(GRIP)) return;
+      if (!page || !isFree(page) || e.button || !e.isPrimary || drag?.on || e.pointerType !== 'mouse' && !e.target.closest(GRIP)) return;
       drag = { id: e.pointerId, el, page, x: e.clientX, y: e.clientY, now: { x: e.clientX, y: e.clientY }, on: false };
     },
     pointermove(e) {

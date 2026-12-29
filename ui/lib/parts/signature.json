@@ -6,7 +6,7 @@
     "signature": "a fieldset; it is the part. disabled when nobody may sign now",
     "label": "its legend",
     "ways": "round the two ways, each in a label with its word in a span",
-    "way": "two native radios of one name, with the values draw and type. The one that is checked is the way it begins",
+    "way": "two native radios of one name, with the values draw and type, and form=\"\", so that they do not go out with a form. Two signatures in one page with one name get names of their own. The one that is checked is the way it begins",
     "paper": "an svg with viewBox=\"0 0 600 300\" and role=\"img\". What it is called when it is empty, drawn and typed: data-empty, data-drawn, data-typed with {words}",
     "line": "a path in it: what is drawn",
     "words": "a text in it, in the middle: what is typed",
@@ -57,7 +57,7 @@
   "sets": [
     "d on the path, the words and their size in the text",
     "data-is, data-way and data-held on the part, aria-label on the paper",
-    "aria-disabled on the button, and the words that are heard"
+    "aria-disabled on the button, the name of the radios when another signature has it, and the words that are heard"
   ],
   "controlled": "nothing changes in what one draws and types: that is no state of the app. The app does not write in the part while a stroke is on its way",
   "front_draws": [

@@ -19,12 +19,12 @@
     "delete": "a native button with a name; aria-disabled=\"true\" when it can do nothing: what is ticked goes",
     "undo": "a native button: the last step is taken back, and then the one before. A delete with no way back is a trap, so it is needed",
     "to": "round the place and its button",
-    "place": "a native number input with a label: the place where the first of them goes",
+    "place": "a native number input with a label and form=\"\", so that it stops and joins no form round it: the place where the first of them goes. It is empty again after a move",
     "go": "a native button with a name; aria-disabled=\"true\" when it can do nothing: they go there",
     "list": "an ol with a name (aria-label) and role=\"list\". The pages are its children",
     "page": "an li. What it is for the app in data-value, each one its own. data-turned=\"90\", 180 or 270 when it is turned from the start",
     "tile": "a label round all that is in the page, so a press anywhere ticks it",
-    "tick": "a native checkbox. With a name and a value it goes out with a form",
+    "tick": "a native checkbox. disabled: this page is not ticked, moved, turned or deleted by a person, and the others go past it. With a name and a value it goes out with a form",
     "view": "round the picture: a square, so a page that is turned has the same room",
     "picture": "an img or a canvas with a width and a height, and alt=\"\" when it says no more than its number. loading=\"lazy\" with many",
     "foot": "under it, round the number and the grip",
@@ -58,7 +58,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "partchange": "{what, values, order, turned, until}. what: \"tick\" with on; \"move\" with at, how many stand before them; \"turn\" with by, 90 or -90; \"delete\"; \"undo\" with of, what was taken back. order: the values as they stand then; turned: value -> 90, 180 or 270. It comes before the change: preventDefault() stops it. The listener sets e.detail.until to the promise of its write: when that fails, or gives false, all is as before and that is said"
+    "partchange": "{what, values, order, turned, until}. what: \"tick\" with on; \"move\" with at, how many stand before them; \"turn\" with by, 90 or -90; \"delete\"; \"undo\" with of, what was taken back. order: the values as they stand then; turned: value -> 90, 180 or 270. It comes before the change: preventDefault() stops it. The listener sets e.detail.until to the promise of its write: when that fails, or gives false, this step is taken back and that is said; the steps after it stay"
   },
   "calls": {
     "pagesNow(el)": "{order, turned}: the pages as they stand, to write the document from",
@@ -91,7 +91,7 @@
     "the order of the pages, hidden on a deleted one, data-turned and rotate on its picture",
     "the number, the name of the tick from data-name, its tabindex, and the ticks",
     "the words of said",
-    "aria-disabled on the tools, aria-pressed on every, max on the place",
+    "aria-disabled on the tools, aria-pressed on every",
     "data-held, data-many, data-drop and translate while one drags"
   ],
   "controlled": "the library sends partchange and moves the focus. The app draws the new order, turns and ticks in its listener, or before the promise in e.detail.until is done; then it is said. The way back is of the app too: undo sends {what: \"undo\"} alone",

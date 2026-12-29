@@ -10,7 +10,7 @@ const opened = async (ask, wide, high, scale = 1) => { const page = await browse
 /** What a person does before the picture. */
 const ACTS = {
   async draw(page) { const r = await page.locator('[data-el="paper"]').evaluate(e => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }), at = t => [r.x + r.w * (.14 + .66 * t), r.y + r.h * (.52 - .26 * Math.sin(t * 19) * (1 - t * .7) - .1 * Math.sin(t * 7))]; await page.mouse.move(...at(0)); await page.mouse.down(); for (let i = 1; i <= 90; i++) await page.mouse.move(...at(i / 90)); await page.mouse.up(); },
-  async type(page) { await page.locator('[data-el="way"][value="type"]').check({ force: true }); await page.locator('[data-el="input"]').fill('Ana Reis'); await page.evaluate(() => document.getElementById('host').shadowRoot.activeElement.blur()); },
+  async type(page) { await page.locator('[data-el="way"][value="type"]').check({ force: true }); await page.locator('[data-el="input"]').fill('Pedro C'); await page.evaluate(() => document.getElementById('host').shadowRoot.activeElement.blur()); },
   async tick(page) { for (const n of [4, 6]) await page.locator('[data-el="tick"]').nth(n).check({ force: true }); },
   async turn(page) { await page.locator('[data-el="right"]').click(); },
   async drag(page) { await page.evaluate(() => scrollTo(0, 0)); const a = await page.locator('[data-el="page"]').nth(4).boundingBox(), b = await page.locator('[data-el="page"]').nth(1).boundingBox(); await page.mouse.move(a.x + 40, a.y + 50); await page.mouse.down(); await page.mouse.move(a.x + 50, a.y + 60, { steps: 3 }); await page.mouse.move(b.x + 28, b.y + 78, { steps: 6 }); },

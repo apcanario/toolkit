@@ -1,6 +1,6 @@
 // Signature: a person writes their name with a finger, a pen or the mouse, or types it. What is drawn and what is typed stay apart, so to change the way loses neither.
 // The app asks for the picture when it wants it: picture(part). The library stores nothing and sends nothing. The rule: parts/signature.json.
-import { afterReset, define, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { afterReset, define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
 import { noThrow } from './strokes.js';
 
 const PART = 'signature', PAPER = '[data-el="paper"]', WIDE = 600, HIGH = 300, FULL = 500, SIZE = 92; // the paper in units of its own, whatever its size on the screen: so what is drawn on a phone is the same on a large screen. FULL: how wide typed words may be, SIZE: how high their letters are at the most
@@ -17,12 +17,13 @@ export function signatureOf(el) {
   return { is: way === 'type' ? words ? 'typed' : 'empty' : path ? 'drawn' : 'empty', words, path };
 }
 /** The app puts one there, as signatureOf() gave it. With nothing it is empty. No event. */
-export function put(el, { is = 'drawn', words = '', path = '' } = {}) {
+export function put(el, that) {
+  const { is = 'drawn', words, path } = that ?? {};
   leave(el);
   const input = named(el, 'input'), way = el.querySelector(`[data-el="way"][value="${is === 'typed' ? 'type' : 'draw'}"]`);
-  if (input) input.value = words;
+  if (input) input.value = words ?? '';
   if (is !== 'empty' && way) way.checked = true;
-  lineOf(el).setAttribute('d', path);
+  lineOf(el).setAttribute('d', /^M[MLQ\d .-]*\d$/.test(path ?? '') ? path : ''); // what is no path of ours is none
   draw(el);
 }
 /** The letters as the look has them, as large as there is room for all of them. */
@@ -102,11 +103,21 @@ function up(e, keep) {
 }
 const leave = el => { if (hand?.el === el) { hand = null; el.removeAttribute('data-held'); } };
 
-let faces = false; // one listener for all: a face that came late has another width
+const faces = new WeakSet(); // the roots that are heard: a face that came late has another width
+const waysOf = el => [...el.querySelectorAll('[data-el="way"]')];
+/** Two of them in one page are two groups, also when the app wrote the same name: else the second takes the choice of the first. */
+function apart(el, root) {
+  const ways = waysOf(el), name = ways[0]?.name;
+  if (![...root.querySelectorAll(`[data-part="${PART}"]`)].some(other => other !== el && waysOf(other)[0]?.name === name)) return;
+  const own = `${name}-${idOf(el, root)}`, on = ways.find(way => way.checked) ?? ways.find(way => way.defaultChecked);
+  for (const way of ways) way.name = own;
+  if (on) on.checked = true;
+}
 define(PART, {
   strokes(el) { noThrow(el, `[data-part="${PART}"]:not([data-way="type"]) ${PAPER}`); },
   sync(el, root) {
-    if (!faces) { faces = true; document.fonts.addEventListener('loadingdone', () => { for (const one of root.querySelectorAll(`[data-part="${PART}"][data-is="typed"]`)) if (!isControlled(one)) draw(one); }); }
+    apart(el, root);
+    if (!faces.has(root)) { faces.add(root); document.fonts.addEventListener('loadingdone', () => { for (const one of root.querySelectorAll(`[data-part="${PART}"][data-is="typed"]`)) if (!isControlled(one)) draw(one); }); }
     if (hand?.el !== el) draw(el);
   },
   gone: leave,
@@ -128,10 +139,11 @@ define(PART, {
     click(e) {
       const el = partOf(e, PART), button = el && e.target.closest('[data-el="clear"]');
       if (!button || e.defaultPrevented || isOff(button) || isOut(el)) return;
+      leave(el); // a stroke that is on its way goes too
       const input = named(el, 'input');
       if (wayOf(el) === 'type') { if (input) input.value = ''; } else lineOf(el).setAttribute('d', ''); // that of the other way stays
       draw(el); say(el); tell(el);
     },
-    reset(e) { for (const el of e.target.querySelectorAll(`[data-part="${PART}"]`)) afterReset(e, () => { leave(el); lineOf(el).setAttribute('d', ''); draw(el); }); },
+    reset(e) { for (const el of e.target.querySelectorAll(`[data-part="${PART}"]`)) afterReset(e, () => { leave(el); lineOf(el).setAttribute('d', ''); for (const way of waysOf(el)) way.checked = way.defaultChecked; draw(el); }); }, // the ways are of no form
   },
 });
