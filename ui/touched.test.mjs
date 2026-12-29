@@ -1,14 +1,15 @@
 // The choice of what a pull request looks at (touched.mjs): a fault that is planted in it lets a fault into main. `node --test ui/touched.test.mjs`
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { choose, components, leftOut, pageRuns, runs, staysIn, users } from './touched.mjs';
-import { byFile, tests, weights } from './times.mjs';
-import { APART, contract } from './front-check.mjs';
+import { TOGETHER, choose, components, entries, guideRuns, leftOut, namesIn, pageRuns, runs, staysIn, users } from './touched.mjs';
+import { each, takes, undrawn } from './each.mjs';
+import { byFile, inTheirFile, tests, weights } from './times.mjs';
+import { APART, contract, pieces } from './front-check.mjs';
 
 const LIB = fileURLToPath(new URL('lib/', import.meta.url)), M = (...paths) => choose(paths.map(p => ['M', p])), all = components();
 
@@ -25,7 +26,9 @@ test('what is shared, new, gone, renamed or unknown starts all', () => {
     assert.equal(got.all, true, path);
     assert.ok(got.why.includes(path), got.why);
   }
-  for (const status of ['A', 'D', 'R100', 'T', 'U']) assert.equal(choose([[status, 'ui/lib/parts/stars.html']]).all, true, status);
+  for (const status of ['D', 'R100', 'T', 'U']) assert.equal(choose([[status, 'ui/lib/parts/stars.html']]).all, true, status);
+  // a new file with no name of a component, or a new list
+  for (const path of ['ui/lib/nobody.js', 'ui/lib/nobody.css', 'ui/lib/draw/nobody.css', 'ui/each/nobody.json', 'ui/tests/nobody-page.ts', 'ui/fronts/rcl/nobody.css', 'ui/docs/data/access.json']) assert.equal(choose([['A', path]]).all, true, path);
   assert.equal(choose([]).all, true);
 });
 
@@ -37,7 +40,78 @@ test('a component starts itself, those that take something from it, and no other
   assert.ok(tag.parts.includes('tag-field'));
   for (const [changed, takes] of [['month', 'date'], ['toolbar', 'text-editor'], ['person', 'comments'], ['breadcrumbs', 'page-head'], ['count', 'foot-bar'], ['form', 'form-steps'], ['slider', 'slider-ticks'], ['sphere', 'sphere-swap'], ['table', 'open-rows'], ['waiting', 'huge-table'], ['act-on-many', 'pick-rows']])
     assert.ok(M(`ui/lib/parts/${changed}.html`).parts?.includes(takes) || M(`ui/lib/instruments/${changed}.html`).parts?.includes(takes), `${takes} takes ${changed}`);
-  for (const file of ['ui/lib/parts/stars.json', 'ui/lib/parts/stars.guide.json', 'ui/lib/parts/stars.bread.html', 'ui/lib/stars.css', 'ui/fronts/rcl/markup/stars.html']) assert.deepEqual(M(file).parts, ['stars'], file);
+  for (const file of ['ui/lib/parts/stars.json', 'ui/lib/parts/stars.bread.html', 'ui/lib/draw/stars.css', 'ui/lib/stars.css', 'ui/fronts/rcl/markup/stars.html']) assert.deepEqual(M(file).parts, ['stars'], file);
+});
+
+test('a guide starts the page and the examples of its component, and no test of what it does', () => {
+  const guide = M('ui/lib/parts/table.guide.json', 'ui/lib/stars.js');
+  assert.deepEqual([guide.all, guide.parts, guide.pages], [false, ['stars'], ['table']]);
+  assert.ok(pageRuns('table', guide) && guideRuns('table', guide) && !runs('table', guide) && !pageRuns('card', guide));
+  assert.ok(!guideRuns('card', { ...guide, site: true }) && pageRuns('card', { ...guide, site: true }));
+});
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url)), OWN = { word: 'Night light', height: 200, states: 'rest hover focus pressed|asleep', takes: { button: ['PRESS'] }, undrawn: ['ram'] };
+/** A copy of what the choice reads, with a component that main does not have: as a slice adds one. */
+function added(more = () => {}, own = OWN) {
+  const root = mkdtempSync(join(tmpdir(), 'added-')), put = (path, text) => { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), text); changes.push([existsSync(join(ROOT, path)) ? 'M' : 'A', path]); }, changes = [];
+  try {
+    for (const f of ['ui/lib', 'ui/each', 'ui/tests', 'ui/gallery/board.json', 'ui/front-check.mjs', 'ui/fronts/rcl/markup']) if (existsSync(join(ROOT, f))) cpSync(join(ROOT, f), join(root, f), { recursive: true });
+    put('ui/each/night-light.json', JSON.stringify(own));
+    put('ui/lib/night-light.js', "import { part } from './core.js';\n"); put('ui/lib/night-light.css', '[data-part="night-light"] { display: grid; }'); put('ui/lib/draw/night-light.css', '[data-part="night-light"] > button { color: red; }');
+    put('ui/lib/parts/night-light.json', '{}'); put('ui/lib/parts/night-light.guide.json', '{}'); put('ui/lib/parts/night-light.html', '<div data-part="night-light"><button data-part="button"></button></div>');
+    put('ui/tests/lib-night-light.spec.ts', "import { open } from './desk-page';\nopen('night-light');\n");
+    for (const f of ['CHANGELOG.md', 'docs/NEXT.md', 'portfolio/notes.md', 'ui/lib/README.md', 'ui/product/CHANGELOG.md', 'ui/product/VERSION', 'ui/gallery/records.json', 'ui/test_undrawn.py', 'ui/lib/parts/table.guide.json', 'docs/plans/ar-18/faults-99.mjs', 'template/files/x/night-light.js']) changes.push(['M', f]);
+    more(put, root);
+    const now = choose(changes, root);
+    return { now, left: leftOut(now, root) };
+  } finally { rmSync(root, { recursive: true, force: true }); }
+}
+test('a pull request that adds a component starts that component, and no other', () => {
+  const { now, left } = added();
+  assert.deepEqual([now.all, now.touched, now.parts, now.pages, now.site], [false, ['night-light'], ['night-light'], ['night-light', 'table'], false], now.why);
+  assert.ok(!left.includes('lib-night-light.spec.ts'), 'its own tests');
+  assert.deepEqual(TOGETHER.filter(n => !left.includes(`lib-${n}.spec.ts`)), [], 'the tests of others together do not have it');
+  assert.ok(left.length > 90, `${left.length} files of tests are left out`);
+  // it stands in another one: then that one is looked at too
+  assert.deepEqual(added(put => put('ui/lib/parts/stars.html', '<div data-part="stars"><i data-part="night-light"></i></div>')).now.parts, ['night-light', 'stars']);
+  assert.ok(added(put => put('ui/tests/lib-stars.spec.ts', "test('beside a night-light')")).left.every(f => f !== 'lib-stars.spec.ts'));
+});
+test('a pull request that adds a component and changes what others read starts all, and says where its lines can stand', () => {
+  for (const list of ['ui/front-check.mjs', 'ui/front-check-page.js', 'ui/gallery/board.json', 'ui/gallery/frame.css', 'ui/lib/undrawn.json']) { const { now } = added(put => put(list, readFileSync(join(ROOT, list), 'utf8'))); assert.equal(now.all, true, list); assert.match(now.why, /ui\/each\/<name>\.json/); }
+  assert.match(added(put => put('ui/lib/night-light.css', 'button { color: red; }')).now.why, /can reach another component/);
+  assert.match(added(put => put('ui/lib/draw/night-light.css', '[data-part="menu"] { color: red; }')).now.why, /can reach another component/);
+  // a file of the library beside it: its own as long as nobody else takes it
+  const own = "import { sun } from './sun.js';\n";
+  assert.deepEqual(added(put => { put('ui/lib/sun.js', 'export const sun = 1;'); put('ui/lib/night-light.js', own); }).now.parts, ['night-light']);
+  assert.match(added(put => put('ui/lib/sun.js', 'export const sun = 1;')).now.why, /sun\.js is new and of no component: nobody takes it/);
+  assert.match(added((put, root) => { put('ui/lib/sun.js', 'export const sun = 1;'); put('ui/lib/night-light.js', own); writeFileSync(join(root, 'ui/lib/menu.js'), own); }).now.why, /menu takes it too/);
+});
+test('the file of a component: a key that nobody reads, and one that is not there, are said; the looks that wait for it are in the list', () => {
+  const ui = mkdtempSync(join(tmpdir(), 'each-')), put = own => { mkdirSync(join(ui, 'each'), { recursive: true }); mkdirSync(join(ui, 'lib'), { recursive: true }); writeFileSync(join(ui, 'each/night-light.json'), JSON.stringify(own)); writeFileSync(join(ui, 'lib/undrawn.json'), '{ "looks": { "ram": ["menu"] } }'); return ui; };
+  try {
+    assert.deepEqual(undrawn(put(OWN)), { ram: ['menu', 'night-light'] });
+    assert.deepEqual(takes(OWN), { button: ['hover', 'focus', 'pressed'] });
+    assert.throws(() => each(put({ ...OWN, hight: 3 })), /nobody reads hight/);
+    assert.throws(() => each(put({ ...OWN, is: ['layer', 'lair'] })), /"lair" in "is"/);
+    // what is asked on the page of every component can take nothing away from another one
+    for (const key of ['unseen', 'away', 'by_script']) {
+      for (const bad of ['p', '[data-el="text"]', '[data-part="night-light"] i, h3', '[data-part="night-light"] ~ p', ':not([data-part="night-light"])']) assert.throws(() => each(put({ ...OWN, [key]: key === 'unseen' ? [bad] : bad })), /can match what is not in this component/, `${key} ${bad}`);
+      const good = '[data-part="night-light"] > i, [data-part="night-light"][hidden]'; assert.doesNotThrow(() => each(put({ ...OWN, [key]: key === 'unseen' ? [good] : good })));
+    }
+    assert.throws(() => each(put({ ...OWN, place: 'gap: 0; } p { color: red;' })), /declarations alone/);
+    assert.throws(() => each(put({ ...OWN, takes: undefined })), /does not say "takes"/);
+    assert.doesNotThrow(() => each(put({ ...OWN, takes: undefined, states: 'rest dense|asleep' })));
+    for (const key of ['word', 'height', 'states', 'undrawn']) assert.throws(() => each(put({ ...OWN, [key]: undefined })), new RegExp(`does not say "${key}"`));
+  } finally { rmSync(ui, { recursive: true, force: true }); }
+});
+test('the table that a script writes starts the pages of the components whose entry is another one, or all pages', () => {
+  const table = (...parts) => JSON.stringify({ about: 'x', parts: parts.map(([part, cells]) => ({ part, cells })) });
+  assert.deepEqual(entries(table(['a', 1], ['b', 1]), table(['a', 1], ['b', 2], ['c', 1])), ['b', 'c']);
+  assert.equal(entries(table(['a', 1]), table(['a', 1]).replace('x', 'y')), null);
+  assert.equal(entries(null, table(['a', 1])), null);
+  const path = 'ui/docs/data/access.json', is = JSON.parse(readFileSync(join(ROOT, path), 'utf8')), now = choose([['M', path]], ROOT, () => JSON.stringify({ ...is, parts: is.parts.slice(1) }));
+  assert.deepEqual([now.all, now.site, now.pages], [false, false, [is.parts[0].part]]);
+  assert.equal(M(path).site, true, 'with no text of the base: all pages');
 });
 
 test('each file that comes onto the page of a component is known as one that it takes', () => {
@@ -77,7 +151,15 @@ test('a style sheet that can reach another component starts all', () => {
 test('only the tests of a component that nothing reaches are left out', () => {
   const left = leftOut(M('ui/lib/instruments/sphere.js'));
   assert.ok(left.includes('lib-stars.spec.ts') && left.includes('lib-handpan.spec.ts') && !left.includes('lib-sphere.spec.ts') && !left.includes('lib-sphere-swap.spec.ts'));
-  for (const f of left) assert.ok(all.includes(f.slice(4, -8)), `${f} has the name of a component`);
+  for (const f of left) assert.ok(all.includes(f.slice(4, -8)) || TOGETHER.includes(f.slice(4, -8)), `${f} has the name of a component, or is in TOGETHER`);
+  // a file in TOGETHER names what it looks at, and goes over no folder and no list of all: such a one would not hear of a new component
+  for (const name of TOGETHER) {
+    const file = fileURLToPath(new URL(`tests/lib-${name}.spec.ts`, import.meta.url)), text = readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    assert.ok([...namesIn(file)].some(n => all.includes(n)), `${name} names a component`);
+    assert.doesNotMatch(text, /readdirSync|\bWHOLE\b|\bDESK\b|switchboard\.html|take\.py|\.\.\/docs\/(?!plans)/, name);
+  }
+  assert.ok(!leftOut(M('ui/lib/instruments/step-grid.js')).includes('lib-steps.spec.ts') && !leftOut(M('ui/lib/parts/card.html')).includes('lib-front-seeds.spec.ts'), 'by its name, and by the board that it opens');
+  assert.ok(leftOut(M('ui/lib/stars.js')).includes('lib-front-seeds.spec.ts') && !leftOut(M('ui/lib/menu.js')).includes('lib-front-seeds.spec.ts'), 'the menu is one of the few tiles');
   assert.ok(!leftOut(M('ui/lib/parts/button.html')).some(f => /desk-page/.test(readFileSync(new URL(`tests/${f}`, import.meta.url), 'utf8'))), 'the page of these tests has the button on it');
   assert.ok(!leftOut(M('ui/tests/lib-stars.spec.ts')).includes('lib-stars.spec.ts'), 'a test that changed runs');
   // right-click.js stands on the page of the tests of a desktop app, and it loads long-press.js, which that page does not name
@@ -90,7 +172,7 @@ function pull(change, { event = {}, on = 'pull_request', shallow = true, alone =
   const dir = mkdtempSync(join(tmpdir(), 'touched-')), far = join(dir, 'far'), here = join(dir, 'here'), git = (cwd, ...a) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   try {
     mkdirSync(join(far, 'ui'), { recursive: true });
-    for (const f of ['lib', 'front-check.mjs', 'touched.mjs', 'tests']) cpSync(new URL(f, import.meta.url), join(far, 'ui', f), { recursive: true });
+    for (const f of ['lib', 'each', 'front-check.mjs', 'touched.mjs', 'each.mjs', 'tests'].filter(f => existsSync(new URL(f, import.meta.url)))) cpSync(new URL(f, import.meta.url), join(far, 'ui', f), { recursive: true });
     git(far, 'init', '-q', '-b', 'main'); git(far, 'add', '.'); git(far, 'commit', '-qm', 'one'); git(far, 'checkout', '-qb', 'work');
     change(join(far, 'ui')); git(far, 'add', '.'); git(far, 'commit', '-qm', 'two');
     const head = git(far, 'rev-parse', 'HEAD'); git(far, 'checkout', '-q', 'main');
@@ -134,14 +216,20 @@ test('the parts of the board are cut by their time, and a file that nobody measu
   // the first part has 100 s beside these, so it gets fewer of them
   assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['a', 'b'], 2, 100), [5, 105]);
   const log = '2026-12-29T06:32:19.2Z   ✓  808 [chromium] › tests/lib-a.spec.ts:1:3 › words (with these) (1.5s)\n  -  809 [chromium] › tests/lib-a.spec.ts:2:3 › left out\n  ✓   1 tests/b.spec.ts:1:1 › c (500ms)\n';
+  const made = tests('  ✓  1 [chromium] › tests/front-check/side-by-side.ts:44:46 › planted: a fault (2.0s)\n');
+  assert.deepEqual([byFile(inTheirFile('board (chromium 1/4)', made)), byFile(inTheirFile('ui', made))], [{ 'lib-planted.spec.ts': [1, 2] }, { 'side-by-side.ts': [1, 2] }]);
+  for (const [, file] of readdirSync(new URL('tests', import.meta.url)).filter(f => /^(?:lib|swap|board).*\.spec\.ts$/.test(f)).map(f => [0, f])) if (/\bsideBySide\(/.test(readFileSync(new URL(`tests/${file}`, import.meta.url), 'utf8'))) assert.equal(file, 'lib-planted.spec.ts', 'the one file of the jobs board that makes tests there');
   assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
 });
 
 test('each look has its check in the job front or in the jobs board, and a pull request asks for the parts that it reaches', () => {
   const looks = ['fronts', 'concepts'].flatMap(f => readdirSync(new URL(f, import.meta.url)).map(n => fileURLToPath(new URL(`${f}/${n}`, import.meta.url)))), apart = APART.looks();
   assert.ok(apart.length && apart.length < looks.length && apart.every(f => looks.includes(f)));
-  // front takes what is not in this list, and the tests are made from the same list
-  assert.match(readFileSync(APART.test, 'utf8'), /const LOOKS = APART\.looks\(\)[^]*for \(const \[i, look\] of LOOKS\.entries\(\)\) test\(/);
+  // front takes what is not in this list, and the tests are made from the same list; the pieces of a look are all of its parts, each one time
+  assert.match(readFileSync(APART.test, 'utf8'), /const LOOKS = APART\.looks\(\)[^]*for \(const \[i, look\] of LOOKS\.entries\(\)\) for \(const \[n, piece\] of \(pieces\(look\)[^\n]*\) test\(/);
+  const every = [...contract().parts, 'text-field', 'typed-fields', 'fixed-fields', 'form-buttons'].sort();
+  for (const look of apart) assert.deepEqual(pieces(look).flat().sort(), every, look);
+  assert.ok(Math.max(...apart.map(look => pieces(look).length)) > 1);
   assert.match(readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8'), /playwright test swap board lib /, 'the jobs board run the files that begin with lib');
   // each component is a part that the front check knows, or an instrument, whose own tests are in lib-<name>.spec.ts
   const parts = contract().parts;

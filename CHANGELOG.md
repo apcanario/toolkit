@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — TK-43: a new component starts its own checks (no version)
+TK-43 · 2026-12-29 · 09:23 to 15:12 UTC · 5 h 49 min
+- **A new component changes no shared list.** What the board, the check, the site and the tests ask of each component stands in `ui/each/<name>.json`, and before in a line in each of ten lists. `qr-code` is the first one. A line in an old list still works, and starts all; the log says so and names the file. How to add one: `ui/lib/README.md`, "A new component".
+- **A pull request that adds a component** runs its tests, the check of it in each look, its page of the site, and one pass of the shared tests over a board with its tile and a few others. Also a guide alone starts its page and no more, and the tests of some components together (the pads, the steps, the book) are left out when nothing reaches them.
+- **The file of a component can take nothing away from another one:** a selector in it that could match elsewhere is an error. The review found that hole.
+- **The tests of the board itself open a board with seven tiles of a desktop app** and all the CSS and scripts, so a new tile costs them nothing. The tests that ask each tile have all of them on main.
+- **One page answers all questions of a width.** The board was opened again for the room for the words, and walked a third time for the size of each control. All widths, looks, modes and rules are as before; the size of each control is asked at eight widths now, and was at four.
+- **A test that opens a page for each look opens the files and not the one file,** which has 15 looks in it. The one file has its own tests as before.
+- **The work stands on other machines:** the 110 planted faults that show each rule, and the check of `esc`, run in the jobs `board`; `ui` and `front` have less. Each is still made one time.
+- **Numbers.** One new component: about 27 of 98 minutes of the test time of `board` (752 tests and not 2444). Two test components of ordinary size more on main, in the ten files that open the board: 1511 s and 1511 s; two of the largest: 1428 and 1445 s. Main beside this, the same load: `swap-layout`, `board-text`, `board-instruments`, `board` and `swap` 1645 and 1344 s. The minutes on GitHub are in the pull request.
+- **No part, look, state, width, rule or limit is left out on main.**
+
 ## 2026-12-29 — AR-23.4: a box with handles (no version)
 AR-23.4 · 2026-12-29 · 14:47 to 15:38 UTC · 51 min
 - **`handles`:** a thing on a `stage` that a person moves, sizes and turns: a picture, a text, or, with `data-kind="crop"`, the frame that says what stays of a picture.

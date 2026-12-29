@@ -22,7 +22,7 @@ if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) {
 
 const exe = process.env.VERIFY_CHROMIUM;
 export default defineConfig({
-  testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
+  globalSetup: './tests/reached.ts', testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
     // WebKit on a runner has no graphics card: the board of a hundred parts, that Chromium has in 1 s, takes it 8 to 17 s, and a change of look 1 to 2 s. So a test may wait longer there. No test asks for a time with this: those with a brake have their own limit
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },

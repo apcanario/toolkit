@@ -38,9 +38,11 @@ export function weights(times, files, total, own = 0) {
   return out.map(n => Math.round(n * 100) / 100);
 }
 
+/** A test of sideBySide() is told at the place where it is made. In the jobs `board` those are of lib-planted.spec.ts, and the parts are cut by the files. */
+export const inTheirFile = (job, list) => job.startsWith('board') ? list.map(t => t.file === 'side-by-side.ts' ? { ...t, file: 'lib-planted.spec.ts' } : t) : list;
 function run(id) {
   const jobs = JSON.parse(api(`actions/runs/${id}/jobs?per_page=100`)).jobs.filter(j => /^(?:ui$|front$|board )/.test(j.name) && j.completed_at).sort((a, b) => a.name < b.name ? -1 : 1);
-  return jobs.map(j => ({ name: j.name, ms: between(j), end: j.conclusion, steps: j.steps.filter(s => s.completed_at && between(s) > 15e3).map(s => ({ name: s.name, ms: between(s) })), tests: j.name === 'front' ? [] : tests(api(`actions/jobs/${j.id}/logs`)) }));
+  return jobs.map(j => ({ name: j.name, ms: between(j), end: j.conclusion, steps: j.steps.filter(s => s.completed_at && between(s) > 15e3).map(s => ({ name: s.name, ms: between(s) })), tests: j.name === 'front' ? [] : inTheirFile(j.name, tests(api(`actions/jobs/${j.id}/logs`))) }));
 }
 
 async function main(args) {

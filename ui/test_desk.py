@@ -7,8 +7,10 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI / "gallery"))
+import board_each  # noqa: E402
 PLAN = UI.parent / "docs" / "plans" / "ar-18"
-PARTS = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["desk"]
+PARTS = board_each.order(UI)["desk"]
 DRAWN = sorted(f.parent for f in UI.glob("*/*/desk.css"))      # none today: rcl had the last one until AR-21.7, and the base draws all of these parts. A look may bring one, and then it holds what stands here
 bare = lambda text: re.sub(r"/\*.*?\*/", "", text, flags=re.S)
 code = lambda name: re.sub(r"^\s*//.*$|\s//.*$|/\*\*.*?\*/", "", (UI / "lib" / name).read_text("utf-8"), flags=re.M | re.S)

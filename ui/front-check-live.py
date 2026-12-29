@@ -30,6 +30,8 @@ def page(folders: list) -> str:
         shutil.copytree(UI / "lib", ui / "lib")
         shutil.copytree(UI.parent / "tokens", ui.parent / "tokens", ignore=shutil.ignore_patterns("trial", "fixtures"))
         shutil.copytree(UI / "gallery", ui / "gallery", ignore=shutil.ignore_patterns("out", "shots", "fonts"))
+        if (UI / "each").is_dir():  # what each component says of itself
+            shutil.copytree(UI / "each", ui / "each")
         for folder in folders:
             shutil.copytree(folder, ui / "concepts" / folder.name)
         order = json.loads((UI / "gallery" / "board.json").read_text("utf-8")) | {"looks": [], "concepts": [f.name for f in folders], "starters": []}

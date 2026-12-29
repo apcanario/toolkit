@@ -28,7 +28,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 
 **It reads a page that stands still.** After a new size of the window each reading waits two frames when a script of the page hears of the window, so media queries, panels and boxes have their place (`STANDS` in `front-check.mjs`). And the page does not hear of a new size that is none: Chromium says one now and then while it takes a picture. A new rule needs no wait of its own for either.
 
-On GitHub the job `front` checks the looks that the base draws, and the jobs `board` the others (`tests/lib-looks.spec.ts`). A pull request looks at the parts that it reaches (`touched.mjs`), and main at all of them.
+On GitHub the job `front` checks three of the four looks that the base draws, and the jobs `board` esc and the others (`APART` in `front-check.mjs`, `tests/lib-looks.spec.ts`). What the check asks of one component stands in `ui/each/<name>.json`, and more of it in `<name>.check.mjs` and `<name>.page.js` beside it (`ui/lib/README.md`, "A new component"); the older ones have a line in the lists of `front-check.mjs` and `front-check-page.js`. A pull request looks at the parts that it reaches (`touched.mjs`), and main at all of them.
 
 `--part` takes the name of an instrument too. `--page <file>` writes the page without `--all`.
 
@@ -164,7 +164,7 @@ An instrument that a look does not draw is a note and no fault.
 
 **The dense size.** A look with a rule for `[data-size="dense"]` is opened a second time in it, in each part whose contract has the state `dense`: a control is lower than for a finger (`state`), a target has 24 by 24 px (`hit size`: the least of WCAG 2.2, 2.5.8), words fit and have their contrast, and the mark of the focus is there and in no word. The rule for a finger stays as it was: 44 by 44 px.
 
-**Not drawn yet.** `lib/undrawn.json` says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.
+**Not drawn yet.** `lib/undrawn.json`, and `undrawn` in `each/<name>.json`, says, for each look of this repo, which part, which state of a part, or which state of all parts (`*.dense`) it does not draw yet. The run names them in a note. What a look of this repo lacks and the list does not have is a fault, also for a part beside the board; what it draws and the list still has is one too. `test_undrawn.py` holds that the list only gets shorter. A look from outside is on no list, and can leave these out.
 
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 

@@ -1,5 +1,18 @@
 # Next
 
+**A new component starts its own checks (2026-12-29, step TK-43):** `ui/each/<name>.json` in the place of the shared lists; `ui/lib/README.md`, "A new component". No version.
+- **Waits for Pedro:** the limit of 20 minutes again, when three runs of main are under the numbers in the pull request.
+- **An open slice with lines in the old lists** goes on as it is: they work. To move one to its file: `qr-code` is the example, and no line may stay in a list, or the check and the board say so.
+- **A new test that opens the board** takes `WHOLE` or `FEW` of `ui/tests/looks.ts`, or `openLook()` of `ui/tests/board-site.ts` for a page of one look.
+- **To try a pull request here:** commit first, then `TOUCHED_BASE=HEAD~1 npx playwright test ...`; some tests take the parts from a commit.
+- **A site that takes the board** (the portfolio) takes `ui/gallery/board_each.py` and the folder `ui/each/` too.
+- Not taken: a server for the pages of the front check in the place of the browser's own channel. It looked like a third of the work of Node, and the time was the same (18 s and 18 s, 37 s of processor).
+- Backlog, a find: at 320 px the words of the first look move a little when the letters come (0.027, and 0.01 is the limit at the other widths). The test holds it at 0.03 there.
+- Backlog, a find: in the view of one part in all looks a high component is cut: 520 px of `chart` in a tile of 280, 346 of `qr-code`. The key `one` in its file, or a line in `page.css`, gives it its height.
+- Backlog, a find: a change of the width of the whole board takes 0.7 s in a look of the base, and nearly all of it is the browser working out styles again, about 100 times: each component that measures itself makes it do so.
+- Backlog, a find: the page that stood still in axe with the sheet open (TK-31) came twice here, `wado` and `rlx` on a full machine: the script of the page did not answer in 4 s, it got no frame, and a second page of the same browser got one in 9 ms. So the page hangs, and not the browser.
+- Backlog, a find: `lib-side-nav.spec.ts`, "by key", was red 2 of 5 times on a busy machine, also on main.
+
 **A box with handles (2026-12-29, step AR-23.4):** the component `handles`, a thing on a `stage` that one places, sizes and turns; a crop frame is the same one. Drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-4.jpg`, `desktop-4.jpg` and `themes-4.jpg`, and the merge.
 - **What lies over the work of a stage** takes `over()` of `ui/lib/stage.js`: it hears where the work is, leaves room at its edge, and can take a hand. A second one does not listen to fingers itself.
@@ -160,7 +173,6 @@
 - Not taken, on purpose: a third worker for `board`. The parts were a sixth shorter, and two tests that measure a time or wait for a scroll were red.
 - **A component that waits with its drawing until a person comes near,** as `chart`, stands in `WAIT` of `ui/tests/other-width.ts`. Without it the tests of the board at each width are red, and the component is right.
 - **"run it again" in a job of `board`:** it could not fetch the base of the pull request. Run that job again.
-- Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
 - Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
 
 **Charts: bars (2026-12-29, step AR-18.44):** the component `chart` with `data-kind="bars"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.44. Built on AR-18.43. No version.

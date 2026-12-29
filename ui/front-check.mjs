@@ -15,6 +15,7 @@ import { INSTRUMENTS, instrument, readInstruments } from './front-check-instrume
 import { WORDS, report } from './front-check-report.mjs';
 import { at, change, changed, greyed, crossed, cut, decode, drawnAt, edge, light, mark, ratio, share, turned } from './front-check-pixels.mjs';
 import { answer, told } from './touched.mjs';
+import { each, takes, undrawn as undrawnOf } from './each.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -44,17 +45,18 @@ const PLAIN = { select: 150, checkbox: 236, radio: 192, link: 236, danger: 206, 
 const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'form-buttons': 128 };
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
+/** A component with a file of its own (ui/each/<name>.json) stands in no list here: its file is put into them, under the list of the states. */
+const OWN_FILE = each();
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, chart: 620, plan: 700, 'qr-code': 430, doors: 320, compare: 640, stage: 640, handles: 990, 'file-preview': 590, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, chart: 620, plan: 700, doors: 320, compare: 640, stage: 640, handles: 990, 'file-preview': 590, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel', 'commands', 'tour', 'large-picture']; // a native dialog that lies over the page
 const LAYERS = [...MODALS, 'toast', 'several-notes', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'date', 'small-question', 'own-columns', 'time-field', 'pick-in-levels', 'product-menu', 'machine-mark', 'old-notes', 'any-colour', 'at-name', 'text-editor', 'floating-button'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
-const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
+const UNDRAWN = undrawnOf(), DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
 const BESIDE_TILES = [[320, 288], [360, 328], [390, 358], [1000, 360], [1920, 595]], WIDTH = 342;
-const CAMERA = 7; // : 1, the squares of a QR code against their ground
 // a layout of a part, with markup of its own; and what is an instrument: its drawing is in <look>/instruments/, with a style sheet of its own
 const FORMS = { 'slider-ticks': 'slider', halo: 'breath-ring' }, PLAYED = ['bands', 'breath-ring', 'halo'];
 const partOf = name => FORMS[name] ?? name, placeOf = name => PLAYED.includes(name) ? 'instruments' : 'parts';
@@ -100,7 +102,7 @@ const HANDLED = {
   month: 'rest hover focus pressed picked today off dense|not free', date: 'closed open opening closing rest hover focus pressed empty disabled picked today off dense|not valid|read only|not free',
   'any-colour': 'closed open opening closing rest hover focus pressed empty disabled chosen dense|not valid|read only', stars: 'rest hover focus pressed empty chosen disabled dense|shown|small|no score',
   'text-editor': 'closed open opening closing rest hover focus pressed empty on off disabled dense|not all fits|refused|picture left out|not valid|read only',
-  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', plan: 'rest hover focus pressed off open dense|held|done|late|fixed|a point in time|no work', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|more rows at one place|rows with no place|a gap|on its way|failed|no numbers', 'qr-code': 'rest hover focus pressed waits old read dense|too long', doors: 'open hover focus pressed dense|closed|under each other', compare: 'rest focus held disabled hover pressed dense|all of one|near|at an end', stage: 'rest hover focus held pressed dense|near|nearing|glides|at an end', handles: 'rest hover focus pressed on held dense|crop|at an end', 'foot-bar': 'rest hover focus pressed current dense',
+  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', plan: 'rest hover focus pressed off open dense|held|done|late|fixed|a point in time|no work', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|more rows at one place|rows with no place|a gap|on its way|failed|no numbers', doors: 'open hover focus pressed dense|closed|under each other', compare: 'rest focus held disabled hover pressed dense|all of one|near|at an end', stage: 'rest hover focus held pressed dense|near|nearing|glides|at an end', handles: 'rest hover focus pressed on held dense|crop|at an end', 'foot-bar': 'rest hover focus pressed current dense',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
   'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
@@ -114,6 +116,11 @@ const HANDLED = {
   // four tiles of the board and no parts: in them stand `field` and `button`, whose contracts have the dense size, so it is measured here too
   'text-field': 'dense rest hover focus empty disabled|not valid|read only', 'typed-fields': 'dense rest hover focus', 'fixed-fields': 'dense rest focus', 'form-buttons': 'dense rest hover focus pressed disabled busy',
 };
+for (const [name, own] of Object.entries(OWN_FILE)) {
+  if (name in BESIDE || name in HANDLED) throw new Error(`${name} has a file in ui/each/, so it goes out of the lists of ui/front-check.mjs`);
+  BESIDE[name] = own.height; HANDLED[name] = own.states;
+  for (const [is, list] of [['room', ROOMS], ['modal', MODALS], ['layer', LAYERS], ['pick', PICKS]]) if (own.is?.includes(is) || is === 'layer' && own.is?.includes('modal')) list.push(name);
+}
 /** The first words of each line of `order` in a contract: how the check reads it. */
 const WAYS = ['left to right', 'as one reads', 'low at the left'];
 const contractOf = (part, lib = LIB) => JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8'));
@@ -127,7 +134,7 @@ export function contract(lib = LIB) {
   for (const part of parts) {
     const own = JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8')), states = Object.keys(own.states);
     if ((own.tile === 'form') !== (part in PLAIN)) faults.push({ look: 'lib', part, rule: 'contract', reason: 'a part of a form has "tile": "form" in its contract, and the height of its tile in PLAIN of front-check.mjs: one of the two is missing' });
-    for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: 'front-check.mjs does not know this state: add it to HANDLED and to TAKES in front-check-page.js' });
+    for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: `the check does not know this state: add it to "states" and "takes" of ui/each/${part}.json, or for a part that has no such file to HANDLED in front-check.mjs and to TAKES in front-check-page.js` });
   }
   for (const part of parts) {
     const { elements, order = {} } = contractOf(part, lib);
@@ -277,6 +284,7 @@ const SITE = 'http://front.test';
 
 /** The layouts of the parts that a part is made of. */
 const MADE_OF = { handles: ['stage.css', 'number-field.css'], date: ['month.css'], upload: ['progress.css', 'file-preview.css'], 'floating-button': [], 'foot-bar': ['count.css'], 'text-editor': ['toolbar.css'], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
+for (const [name, own] of Object.entries(OWN_FILE)) if (own.made_of) MADE_OF[name] = own.made_of;
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 /** The page stands still before the check reads it. It stands before all other scripts of the page, so that it hears of the window first.
@@ -294,6 +302,8 @@ function pageOf(front, part) {
   const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets['desk.css'], front.based.css, front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
     lib: ['lib.css', ...MADE_OF[part] ?? [], `${part}.css`, ...hangs(part) || part in MADE_OF ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
+    // of the components with a file of their own: what no eye reads, on each page, for one can stand in another; and of this one what the lists of front-check-page.js say of the others
+    unseen: Object.values(OWN_FILE).flatMap(own => own.unseen ?? []), own: OWN_FILE[part] && { takes: takes(OWN_FILE[part]), is: OWN_FILE[part].is ?? [], opens: OWN_FILE[part].opens, page: existsSync(join(UI, `each/${part}.page.js`)) && `/each/${part}.page.js` },
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(LIB, `${p}.js`)));
   if (own) data.played = { lib: own.lib, css: own.css, draws: own.js ? `/front/instruments/${part}.js` : null };
@@ -329,7 +339,7 @@ class Tab {
       const url = new URL(route.request().url());
       if (url.origin !== SITE) { tab.noise.push({ rule: 'network', reason: `asks the network for ${url.href}` }); return route.abort(); }
       if (url.pathname === '/front/page.html') return route.fulfill({ contentType: 'text/html', body: tab.html });
-      const [, where, ...rest] = decodeURIComponent(url.pathname).split('/'), base = { front: tab.folder, lib: LIB }[where];
+      const [, where, ...rest] = decodeURIComponent(url.pathname).split('/'), base = { front: tab.folder, lib: LIB, each: join(UI, 'each') }[where];
       const file = { '/check.js': join(UI, 'front-check-page.js'), '/instruments.js': join(UI, 'front-check-instruments-page.js') }[url.pathname] ?? (base && normalize(join(base, ...rest)));
       if (file && existsSync(file)) return route.fulfill({ contentType: TYPES[extname(file)] ?? 'application/octet-stream', body: readFileSync(file) });
       tab.noise.push({ rule: 'network', reason: `asks for ${url.pathname.replace('/front/', '')}, which is not in the folder of the look` });
@@ -860,19 +870,10 @@ async function look(tab, job) {
     const r = change(there, await tab.shot(one), whole(one), SIGN_AREA);
     if (r < SHAPE - ROUND) say('contrast', `${says} has ${said(r)}:1 on a ${on} work, not ${SHAPE}:1`, { state: 'on', element: what === 'line' ? 'box' : what === 'turn' ? 'turn' : 'grip', box: at });
   } await tab.load(front, part, mode); }
-  if (part === 'qr-code') { // the squares: a camera wants dark ones on a light ground, in both modes. And what stands in their place
-    const { dark, light } = await tab.do('codeInks'), r = (light + .05) / (dark + .05);
-    if (r < CAMERA - ROUND) say('contrast', `the dark squares have ${said(r)}:1 against their ground, not ${CAMERA}:1, or they are the light ones`, { state: 'rest', element: 'code' });
-    for (const state of ['waits', 'old', 'read', 'too long']) {
-      const line = await tab.do('codeIs', state), now = await tab.do('words');
-      if (!now.some(w => line.startsWith(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
-      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
-      await contrast(now, area, state);
-      for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
-      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
-      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
-      await tab.load(front, part, mode);
-    }
+  if (part in OWN_FILE && existsSync(join(UI, `each/${part}.check.mjs`))) { // what is asked of this one alone
+    const { default: more } = await import(pathToFileURL(join(UI, `each/${part}.check.mjs`)).href);
+    await more({ tab, part, mode, first, area, wide, tall, SCREEN, BESIDE_TILES, SHAPE, ROUND, DRAWN, SIGN_AREA, say, snap, contrast, states, tight, grow, whole, said, change, changed, greyed, fresh: () => tab.load(front, part, mode) });
+    await tab.load(front, part, mode);
   }
   if (part === 'plan') { // four bars on the same days, each seen, and each told from the others with no colour; one in the hand, with its buttons; the list, and no work at all
     const sorts = ['done', 'late', 'rest', 'a point in time'], boxes = await tab.do('planIs', 'sorts'), seen = [];
@@ -1532,13 +1533,21 @@ export function sift(faults, known, looks, parts) {
 }
 
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
-/** The looks that the base does not draw (no theme.css): the smaller ones, for they wait with most parts. On GitHub their check runs in the jobs `board`, on four machines, for `front` is one. A person who runs the command has all in one run. */
-export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css'))), test: join(UI, 'tests/lib-looks.spec.ts') };
-/** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. */
-export async function reached(folders, more = {}, now = answer()) {
-  if (now.all) return check(folders, more);
+/** The looks that have their check in the jobs `board`, on four machines, for `front` is one: those that the base does not draw (no theme.css), the smaller ones, for they wait with most parts, and one of the four that it draws. A person who runs the command has all in one run. */
+export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, 'tests/lib-looks.spec.ts') };
+/** The parts of a look in pieces, so that no test is longer than the time of one: a piece has PIECE parts that this look draws. What is counted over a whole look (how many pictures say nothing) is counted over the parts that are not in BESIDE: they stay together, in the first piece. */
+const PIECE = 45;
+export function pieces(folder) {
+  const waits = new Set(UNDRAWN[basename(folder)] ?? []), every = [...contract().parts, ...Object.keys(FORM)], out = [every.filter(p => !(p in BESIDE))];
+  let drawn = out[0].length;
+  for (const p of every.filter(p => p in BESIDE)) { if (drawn >= PIECE) { out.push([]); drawn = 0; } out.at(-1).push(p); if (!waits.has(p)) drawn++; }
+  return out;
+}
+/** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. `piece`: of these parts alone, one of pieces(). */
+export async function reached(folders, { piece, ...more } = {}, now = answer()) {
+  if (now.all) return check(folders, { ...more, parts: piece });
   // a tile of the group "Form" is reached by the parts that stand in it
-  const every = [...contract().parts, ...Object.keys(FORM)], met = every.filter(p => (p in FORM ? [...bareOf(p).matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]) : [p, partOf(p)]).some(n => now.parts.includes(n)));
+  const every = piece ?? [...contract().parts, ...Object.keys(FORM)], met = every.filter(p => (p in FORM ? [...bareOf(p).matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]) : [p, partOf(p)]).some(n => now.parts.includes(n)));
   // how many pictures of a look say nothing is counted over all parts that are not in BESIDE (drawings()): with one of these come the others. A new component is in BESIDE
   const counts = p => !(p in BESIDE), parts = met.some(counts) ? every.filter(p => counts(p) || met.includes(p)) : met;
   return check(folders, { ...more, parts });

@@ -10,6 +10,8 @@ from pathlib import Path
 UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(UI / "docs"))
 sys.path.insert(0, str(UI))
+sys.path.append(str(UI / "gallery"))  # last: two scripts there are named build.py and check.py too
+import board_each  # noqa: E402
 import blocks  # noqa: E402
 import build  # noqa: E402
 import check  # noqa: E402
@@ -244,7 +246,7 @@ class Site(unittest.TestCase):
 
     def test_the_style_sheet_of_the_live_parts_has_no_layout_that_no_page_shows(self):
         """It had those of all parts of a desktop app, and each new one made each page heavier."""
-        board = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
+        board = board_each.order(UI)
         text = (self.out / "looks" / "stage.css").read_text("utf-8")
         self.assertEqual([n for n in board["desk"] if f'[data-part="{n}"]' in text], [])
         for script in (self.out / "js").glob("part-*.js"):
