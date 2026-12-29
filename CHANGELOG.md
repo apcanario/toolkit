@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-29 — TR-3: a train of two, TK-48 and TK-35, on top of TR-2 (no version)
+TR-3 · 2026-12-29 · 13:28 to 14:09 UTC · 41 min
+- Two repairs of the front check that were done come to main in one. Nothing new is built, and their entries are below as they were.
+
+## Unreleased — TK-48: no planted fault of the front check comes near the 30 s of its test (no version)
+TK-48 · 2026-12-29 · 10:59 to 13:21 UTC · 142 min (31 min of it a wait for the checks)
+- **The longest case takes 16 to 18 s, and 27 s before,** on a machine that is nearly as slow as the runner with the red (30.4 s there). With three of its four processors 20 to 21 s, and 27 s before. The aim of 15 and 20 s is reached for all but a few cases, by up to 1 s in the last runs and 3 s in one before.
+- **The cause:** a part as `pick-rows` or `side-nav` stands in several scenes (as it opens, with room for all, as a rail, over the page), and the check walked through all controls in each of them, for a fault that shows in one. Of the 18 s of a case of `pick-rows` alone on the machine, 14 were these walks.
+- **A case says the scenes that its fault needs,** at the end of its line. The check takes them as `scenes`. All that is no walk (words, contrast, sizes, widths) is still looked at in each scene, and without `scenes` the check walks as before: so in `front`, and for a person.
+- **With no fault, a long part is cut in two lines** that have all its scenes together: the second one says `'not'`, so a new scene is in it by itself. A test holds that, and one that a wrong name of a scene is told.
+- **The step is not slower:** 490 to 529 s, and 636 s before; with three processors 576 to 628 s, and 637 s before.
+- **`chart` and `plan` stand with the long runs:** they have few controls and are long all the same. Among the short ones a case of `plan` took 18 to 20 s.
+- No limit changed, no fault is gone, and each is found by the same rules as before.
+
+## 2026-12-29 — TK-35: the front check reads a page that stands still (no version)
+TK-35 · 2026-12-29 · 10:15 to 12:54 UTC · 2 h 39 min (about 1 h 45 min of it a wait for the measurements of time)
+- **"side-panel stays at the right" came and went, for the check read one half before a move and the other half after it.** It makes the window wide, and the browser tells the page so with the next picture. Until then the panel lies over the page, and after it stands beside it. In rcl it stood at the right over the page and at the left beside it, so with the move between the two readings it was at the right both times. Caught in the act at 9ab6904: +780 px from the middle before the turn, +117 after it.
+- **"contrast / pick-in-levels / branch open" came and went, for Chromium tells a page of a new size of the window that is none.** It does so while it takes a picture of a piece of the window: seen 2 times in some 15,000 pictures, one of them on an empty page, with the processes of the browser stopped now and then. The component draws itself again at a new size and closes the branch that the check had opened by hand, and when that lies between the picture of the ground and that of the words, the words have 1.0:1. The run that was red was not seen from inside; what was seen is such a message between two pictures here, and that it gives this find and no other.
+- **Neither is wrong for a person.** The panel changes its place in one step, and a branch that a person opened stays open at any new size. No component changed.
+- **One place for both** (`STANDS` in `ui/front-check.mjs`): each reading waits until the page has heard of the new size and has had its frames, in each page where a script hears of the window, and a new size that is none is told to nobody. No rule waits by itself.
+- **Three planted cases more** in `ui/tests/front-check.spec.ts`: both faults made on purpose, a panel that really stays at the right, and words on an open branch that are really too weak.
+- **Slowed machine** (three busy processes, and the processes of the browser stopped at random for up to 0.2 s): 30 of 30 right for `side-panel`, 30 of 30 for the branch, and 30 of 30 for a panel that changes its side as rcl had it. The check before this row had 30 of 30 there too, so rare are both; the proof is in the cases that make them.
+- **Time:** the planted faults of `ui` 12.3 and 12.0 min, and 12.3 and 12.2 before, in turns on one machine with 4 processors. `front`, the four looks with six components, 48.0 s and 49.1 s before, the mean of four pairs. The first repair waited in each page, and `ui` took 6 % more.
+- **No limit changed, and no test, state, width or look is left out.**
+
 ## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
 AR-21.8 · 2026-12-29 · 13:05 to 14:03 UTC · 58 min
 - **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` and the lock: no HTML, no script.

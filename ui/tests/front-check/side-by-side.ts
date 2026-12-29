@@ -9,7 +9,7 @@ import { INSTRUMENTS } from '../../front-check-instruments.mjs';
 import { runs } from '../../touched.mjs';
 
 // tabs: of all workers together. A long run mostly waits, and a short one opens a page and works: beside short ones the longest runs passed the time of a test on GitHub, so the long ones stand in groups of their own, with one tab for each of 4 workers
-const SHORT = { group: 16, tabs: 12 }, LONG = { group: 8, tabs: 4 }, MANY = 10; // controls, from which on a run is a long one
+const SHORT = { group: 16, tabs: 12 }, LONG = { group: 8, tabs: 4 }, MANY = 10, SLOW = ['chart', 'plan']; // controls, from which on a run is a long one; and the parts with few of them that are long all the same: each is opened again for each of its states
 // the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then. So they have one tab for each of 4 workers, and stand first in their file, with tests of one run after them:
 // before the tests of a tint and of the starter, which open more tabs, and before the groups of front-check.spec.ts
 const CLOCK = { group: 8, tabs: 4 };
@@ -21,7 +21,7 @@ const controls = new Map<string, number>();
 function long([, parts]: Case) {
   const of = (part: string) => { const file = ['parts', 'instruments'].map(f => join(LIB, f, `${part}.html`)).find(f => existsSync(f)); return file ? readFileSync(file, 'utf8').match(/<(?:a|button|input|select|summary|textarea)\b/g)?.length ?? 0 : 0; };
   let sum = 0;
-  for (const part of typeof parts === 'string' ? parts.split(',') : parts) { if (!controls.has(part)) controls.set(part, of(part)); sum += controls.get(part)!; }
+  for (const part of typeof parts === 'string' ? parts.split(',') : parts) { if (!controls.has(part)) controls.set(part, SLOW.includes(part) ? MANY : of(part)); sum += controls.get(part)!; }
   return sum;
 }
 
