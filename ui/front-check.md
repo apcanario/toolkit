@@ -132,6 +132,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **QR code** is drawn there too, by the base in each theme with a `theme.css`. It is looked at with its code, while it waits, when it is too old, when a phone has read it, and with a text that is too long. In each mode the squares must be dark on light with 7:1.
 
+**Doors, and compare** are drawn there too, by the base in each theme with a `theme.css`. Of the doors each strip is a target, and what is in a closed one is not asked for. Compare is looked at at rest, with the line held and off, with all of one state, and nearer, where four more buttons stand; the line must be seen on both pictures.
+
 **Plan** is drawn by the base in each theme with a `theme.css`. Four pieces of work get the same days, one done, one late, one that waits and one that is a point in time: each bar must have 3:1, and be told from the three others with no colour. Then it is looked at with one in the hand, where its buttons are measured too, with its list open, and with no work at all.
 
 **Chart** is drawn there too, by the base in each theme with a `theme.css`. It gets four lines: each must have 3:1, and be told from the three others with no colour. The same is asked of its four bars and its four points. Points get a scale along the foot too, and its words are read. A foot that is not 0 must look like another one than 0. Then it is looked at with its table open, with new numbers on their way, after a try that failed, and with no number at all.

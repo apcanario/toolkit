@@ -9,6 +9,8 @@
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 /* a row that is not in view costs nothing. What lies out of view is cut, so a row has 8 px more on both sides, over its neighbours, for the small points */
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+/* one that is in view says so (thread.js) and is `visible`: with `auto` the browser lays the page out, asks which rows are in view, and works out those in a second round of the same frame. The containment is that of `auto`, so it is cut as before */
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 /* the line: a piece in each row, so that it is as long as the thread is */
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 /* a year: the whole row is the button */

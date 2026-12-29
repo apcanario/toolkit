@@ -57,7 +57,7 @@ function draw(w) {
   const turn = named(part, 'turn');
   if (turn) set(turn, 'aria-pressed', w.order === 'start');
   rove(w);
-  for (const r of rows) if (r.dataset.year) eyes.observe(r);
+  for (const r of rows) { views.observe(r); if (r.dataset.year) eyes.observe(r); }
 }
 function gap(w, from, to) {
   const li = make('li', { gap: from }), span = make('span', {}, plural(w, w.words.gap, to - from + 1, { from, to }));
@@ -115,6 +115,9 @@ const eyes = new IntersectionObserver(list => { for (const { target, isIntersect
   if (isIntersecting) { w.seen.add(+target.dataset.year); target.dataset.seen = ''; }
   moons(w, target, isIntersecting);
 } }, { rootMargin: '0px 0px -24px 0px' });
+
+/** Each row says if it is in view (data-view: in, out), for thread.css and for an app that shows another look: a silence too, and to the edge of the box itself. Until the browser has told it, it says nothing. */
+const views = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) target.dataset.view = isIntersecting ? 'in' : 'out'; });
 
 // ---- what is open, what is chosen ----
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('thread: fill() comes first'); return w; };

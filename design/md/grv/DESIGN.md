@@ -354,6 +354,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
 - **comments**: What people said about one thing, with the answers under it, and a field to say something.
+- **compare**: Two states of one thing lie on each other, and a person slides the line between them.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
@@ -364,6 +365,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **date**: One day: typed as in any field, or picked from a month that opens beside it.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
+- **doors**: A few panels side by side: one is open, and the others stay in view as strips with their names.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
