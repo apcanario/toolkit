@@ -9,3 +9,5 @@
 :where([data-part="message-to-close"] [data-el="words"]) { flex: 999 1 13em; min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="message-to-close"] [data-el="action"]) { flex: 1 0 auto; max-width: 100%; }
 :where([data-part="message-to-close"]) :where([data-el="title"], [data-el="text"], [data-el="again"]) { margin: 0; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="message-to-close"]) { justify-self: stretch; }

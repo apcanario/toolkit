@@ -7,6 +7,21 @@ TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
 - `ui/lib/toolbar.js`: a second sync in one task, with nothing changed between, measures and writes nothing. An app that took it takes the file again when its row is slow; nothing else changes.
 - No drawing changed. The cause with its measures: `docs/plans/tk-44/README.md`.
 
+## 2026-12-29 — AR-21.7: the seven that say how it goes (no version)
+AR-21.7 · 2026-12-29 · 07:22 to 10:38 UTC · 3 h 16 min
+- **One markup in rcl, esc, portfolio and grv** for `progress`, `waiting`, `grey-forms`, `message-to-close`, `app-message`, `error-page` and `used-space`. Until now rcl alone drew them. With them the four themes draw each component of a desktop app.
+- **New in the markup:** the two ways of `error-page` are buttons of the library: `Try again` says `data-kind="main"`, and the link beside it has `data-part="button"`.
+- **New names for a theme:** `--a-fault` and `--a-on-fault`, the ground of what went wrong and the sign on it; `--a-empty`, the grey of what is free or not there yet; `--a-used` and `--a-used-over`, the full part of a bar; `--a-weak`, how strong the quiet words of a message are.
+- **One drawing for each thing:** `app-message` brings the cells of `message-to-close`; `upload` and `work-table` have the bar and the wait of `progress` and `waiting`, and no copy of them.
+- **The themes keep their character.** esc: a bar is a tube with light in it, the wall of an error page is a row of lights, a message is a plate of glass. portfolio: what went wrong, and the head of what is on its way, stand on the orange. grv: a message and a bar stand in a dark window; more than there is room for has the hatched frame of the app.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`), each state of the contracts, light, dark, dense, right to left, forced colours, and a window as narrow as a phone: 1,660 pairs, 510 differ. `waiting` and `grey-forms`: none. Each difference:
+  - `error-page`, 420 pairs: the soft edge of a block, at most 21 of 255 steps. The hole in the wall is empty now and not painted over, so it is right on a page that is a gradient. The focus on the link beside `Try again` has the red mark of the look; it had the one of the browser;
+  - a button of a message that tries again keeps its stripes under a hand; they went away;
+  - with forced colours: a busy button of a message has a dashed line, for the system takes the stripes away; the tick of `progress` and the signs of `used-space` have the ink of the system, where some could not be seen in the dark;
+  - `upload`, `open-rows` and `pick-rows`: none. `work-table` at 595 px: the edge of one word, which falls on another state in each run.
+- **`ui/fronts/rcl/desk.css` is gone,** for the base draws all that stood in it. The pages of `docs/plans/ar-18/` have their old rules in `desk-by-hand.css`.
+- **Tests:** the planted faults of the seven in `front-check.spec.ts` stand in the theme now, with the same results; none went away. `lib-base.spec.ts` has the seven in three tests of the frame and no new test. The tests for a part that a look does not draw look at ram, for esc draws all. The loops of `test_desk.py` over `desk.css` hold for a look that brings one.
+
 ## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
 TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
 - **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.

@@ -13,3 +13,7 @@
 /* heard and not seen: what comes is there to see */
 [data-part="grey-forms"] > [data-el="said"] > :is([data-el="start"], [data-el="done"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-part="grey-forms"]) { position: relative; }
+/* what comes is of the app. A list of rows stands where the grey ones stood, and one rule of the app wins */
+:where([data-part="grey-forms"] > ul[data-el="content"]) { margin: 0; padding: 0; list-style: none; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="grey-forms"]) { justify-self: stretch; }

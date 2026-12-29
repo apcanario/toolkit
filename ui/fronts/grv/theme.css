@@ -61,8 +61,6 @@
 [data-part="radio"] [data-el="box"]:checked { background: var(--win); color: var(--teal); }
 @media (forced-colors: none) { [data-part="switch-field"] [data-el="input"] { background: var(--win); } [data-part="switch-field"] [data-el="input"]::before { background: var(--cap); } [data-part="switch-field"] [data-el="input"]:checked { background: var(--teal); } }
 [data-part="switch-field"] [data-el="input"][aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); }
-/* how far a file is stands in a window */
-@media (forced-colors: none) { [data-part="upload"] [data-el="bar"] { background: var(--win); --a-quiet: var(--wmut); --a-mark: var(--orange); } }
 /* what one takes from a list, a day and a time are keys on a plate; one that is on has its colour, and one that is off is a hole in the plate. With forced colours they are as the base has them */
 @media (forced-colors: none) { :is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"], :is([data-part="date-range"], [data-part="month"]) [data-el="day"], [data-part="time-field"] [data-el="option"] { border-color: transparent; border-radius: var(--r); background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); } }
 @media (hover: hover) and (forced-colors: none) { :is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]:hover, :is([data-part="date-range"], [data-part="month"]) [data-el="day"]:hover, [data-part="time-field"] [data-el="option"]:hover { background: linear-gradient(var(--a-soft) 0 0), var(--key); } }
@@ -133,3 +131,14 @@
 [data-part="commands"] [data-el="option"][aria-disabled="true"][data-now] { color: color-mix(in srgb, var(--ink) 62%, var(--key)); }
 /* layout: on the smallest phone the words keep 8 px to the side of their key, and the name gives that room */
 @media (max-width: 340px) { [data-part="top-bar"] > [data-el="open"]:not([data-sign]) { padding-inline: 8px; } [data-part="top-bar"] > [data-el="name"] { padding-inline: 8px; } }
+/* AR-21.7: how it goes. What the app tells stands in a window: a message, a bar and what waits. What went wrong is orange there, for red is record; more than there is room for has the hatched frame of the app */
+:root { --a-fault: var(--orange); --a-on-fault: var(--on); --a-used: var(--teal); --a-used-over: repeating-linear-gradient(-45deg, var(--orange) 0 5px, var(--win) 5px 10px); }
+[data-part="message-to-close"] > [data-el="message"] { --a-over: var(--win); --a-ink: var(--wtx); --a-line: var(--wline); --a-focus: var(--wtx); }
+[data-part="app-message"] > [data-el="message"]:is([data-kind="info"], [data-kind="success"]) { --a-over: var(--key); }
+:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"] { text-transform: var(--a-case-control); }
+@media (forced-colors: none) {
+  [data-part="progress"] > [data-el="bar"] { background-color: var(--win); --a-quiet: color-mix(in srgb, var(--wtx) 45%, var(--win)); --a-mark: var(--orange); }
+  [data-part="waiting"] > [data-el="sign"] { --a-mark: var(--orange); --a-quiet: color-mix(in srgb, var(--wtx) 45%, var(--win)); background-color: var(--win); } /* layout: the window stands round the lamps */ [data-part="waiting"] > [data-el="sign"] { margin: 4px; box-shadow: 0 0 0 4px var(--win); } /* layout: the same, larger */ [data-part="waiting"][data-area] > [data-el="sign"] { margin: 8px; box-shadow: 0 0 0 8px var(--win); }
+  /* layout: the light ends where the window ends */ [data-part="used-space"] > [data-el="bar"] { border-radius: 4px; overflow: hidden; background: var(--win); box-shadow: inset 0 0 0 1.5px var(--wmut); -webkit-mask: none; mask: none; } [data-part="used-space"][data-is="none"] > [data-el="bar"] { background: none; box-shadow: inset 0 0 0 2px var(--a-quiet); }
+  [data-part="used-space"][data-is="near"] > [data-el="bar"] { background: repeating-linear-gradient(-45deg, var(--yellow) 0 3px, var(--win) 3px 7px); }
+}

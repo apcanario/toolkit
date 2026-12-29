@@ -36,7 +36,7 @@
     "with no colour a sign and the form of the bar say how it stands"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "it does not show what takes the room: make a table for that, with a small one in each row",
     "no middle point: it goes from empty to full",
     "a value that goes up and down at the limit makes the line come and go: count again only when a file is there",
