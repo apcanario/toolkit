@@ -23,13 +23,15 @@ test.use({ viewport: { width: 600, height: 500 } });
 for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 'in the document', () => {
   test('typed: each digit in its cell, what does not belong is not taken, and the app hears the whole code one time', async ({ page }) => {
     await open(page, FORM, { shadow, css: CSS }); expect(await cells(page)).toBe('......');
-    await page.keyboard.press('Tab'); await expect.poll(() => cells(page)).toBe('[.].....'); await page.keyboard.type('4a8 2-9'); expect(await input(page).inputValue()).toBe('4829'); await expect.poll(() => cells(page)).toBe('4829[.].'); expect(await codes(page)).toEqual([]);
+    await input(page).evaluate(i => { (window as any).seen = []; i.addEventListener('input', () => (window as any).seen.push((i as HTMLInputElement).value)); });
+    await page.keyboard.press('Tab'); await expect.poll(() => cells(page)).toBe('[.].....'); await page.keyboard.type('4a8 2-9'); expect(await page.evaluate(() => (window as any).seen), 'a listener of the app on the input never sees a letter').toEqual(['4', '48', '482', '4829']); expect(await input(page).inputValue()).toBe('4829'); await expect.poll(() => cells(page)).toBe('4829[.].'); expect(await codes(page)).toEqual([]);
     await page.keyboard.type('13'); await expect.poll(() => cells(page)).toBe('48291[3]'); expect(await codes(page)).toEqual(['482913']); await page.keyboard.type('7'); expect(await input(page).inputValue(), 'no more than there is room for').toBe('482913');
+    await page.keyboard.press('Home'); await page.keyboard.type('4'); expect(await input(page).inputValue()).toBe('482913'); expect(await codes(page), 'the same code is no news').toEqual([]); await page.keyboard.press('End');
     await page.keyboard.press('Backspace'); await page.keyboard.type('5'); expect(await codes(page), 'another code').toEqual(['482915']);
   });
   test('a paste takes the whole code: with a space, out of a sentence, and over what is there', async ({ page }) => {
     await open(page, FORM, { shadow, css: CSS }); await input(page).focus();
-    for (const [text, want] of [['482 913', '482913'], ['Your code is 507731. It is good for 10 minutes', '507731'], ['  111-222\n', '111222'], ['１２３４５６', '123456']]) {
+    for (const [text, want] of [['482 913', '482913'], ['Your code is 507731. It is good for 10 minutes', '507731'], ['Good for 10 minutes: 111222', '111222'], ['１２３４５６', '123456']]) {
       await page.keyboard.press('Home'); expect(await paste(page, text), 'the library takes it').toBe(false); expect(await input(page).inputValue(), text).toBe(want); await expect.poll(() => cells(page)).toBe(`${want.slice(0, 5)}[${want[5]}]`); expect(await codes(page)).toEqual([want]);
     }
     await paste(page, 'no code in here'); expect(await input(page).inputValue(), 'nothing to take, nothing lost').toBe('123456');
@@ -50,6 +52,11 @@ test('letters and digits: small letters are taken as capitals, and what is typed
   await open(page, `<form>${LETTERS}</form>`, { css: CSS }); await expect(input(page)).toHaveAttribute('autocapitalize', 'characters'); await expect(input(page)).toHaveAttribute('maxlength', '6');
   await input(page).focus(); await page.keyboard.type('ab1-2cd'); expect(await input(page).inputValue()).toBe('AB12CD'); expect(await codes(page)).toEqual(['AB12CD']); expect(await input(page).evaluate((i: HTMLInputElement) => i.checkValidity())).toBe(true);
   await paste(page, 'k7m 2p9'); expect(await page.evaluate(() => new FormData(document.querySelector('form')!).get('code'))).toBe('K7M2P9');
+});
+test('a keyboard that puts a word together: the cells go along, and the whole code is said one time', async ({ page }) => {
+  await open(page, `<form>${LETTERS}</form>`, { css: CSS }); await input(page).focus(); const cdp = await page.context().newCDPSession(page);
+  for (const text of ['a', 'ab1', 'ab12cd']) { await cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length }); expect((await cells(page)).replace(/[[\]]/g, '')).toBe(text.toUpperCase().padEnd(6, '.')); }
+  await cdp.send('Input.insertText', { text: 'ab12cd' }).catch(() => {}); expect(await input(page).inputValue()).toBe('AB12CD'); expect(await codes(page)).toEqual(['AB12CD']);
 });
 test('what is wrong: a code that is not whole says so when a person leaves it, and it goes when the last digit is there', async ({ page }) => {
   await open(page, FORM, { css: CSS }); await input(page).focus(); await page.keyboard.type('482'); await expect(wrong(page), 'not while one types').toBeHidden(); await page.keyboard.press('Tab');

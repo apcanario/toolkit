@@ -30,4 +30,4 @@ Three components that other kits have and this one did not, or not as a componen
 
 ## Pictures
 
-`docs/plans/ar-28/pictures.mjs` makes them: `node docs/plans/ar-28/pictures.mjs`. `docs/plans/ar-28/faults.mjs` plants the faults that the tests must find.
+`docs/plans/ar-28/pictures.mjs` makes them: `node docs/plans/ar-28/pictures.mjs`. `node docs/plans/ar-18/faults-ar28.mjs` plants the faults that the tests must find: it stands where the tests look for such a table.

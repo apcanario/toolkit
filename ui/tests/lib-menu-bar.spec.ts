@@ -47,7 +47,7 @@ test('from right to left the arrows go the other way', async ({ page }) => {
 });
 test('by mouse: a press opens, the way along the row opens the next one, three levels come as the mouse rests, and a press outside closes all', async ({ page }) => {
   await open(page, OUT, { css: CSS });
-  await name(page, 'Edit').hover(); await drawn(page); expect(await openOnes(page), 'with none open the mouse opens nothing').toBe('');
+  await name(page, 'File').hover(); await name(page, 'Edit').hover(); await drawn(page); expect(await openOnes(page), 'with none open the mouse opens nothing').toBe(''); expect(await at(page), 'and takes no focus').toBe('');
   await name(page, 'View').click(); expect(await openOnes(page)).toBe('view'); await name(page, 'File').hover(); expect(await openOnes(page)).toBe('file');
   await item(page, 'Save as').hover(); await expect(page.locator('#save-as')).toBeVisible(); await item(page, 'Picture').hover(); await expect(page.locator('#picture')).toBeVisible(); expect(await openOnes(page)).toBe('file save-as picture');
   await told(page); await item(page, 'Small').click(); expect(await openOnes(page)).toBe(''); expect(await chosen(page)).toEqual([['picture', 'small', true]]);
@@ -82,7 +82,8 @@ test('a name that the app adds, and one that it takes away with the stop', async
 for (const wide of [390, 1024, 1440]) test(`at ${wide} px, with words 40 percent longer and twice the size: no name is cut, and each level is in the window`, async ({ page }) => {
   await page.setViewportSize({ width: wide, height: 700 });
   for (const css of [CSS, `${CSS} button { font-size: 200% !important }`]) {
-    await open(page, OUT.replace(/>([A-Z][^<]*)</g, (_, w) => `>${w}${'n'.repeat(Math.ceil(w.length * .4))}<`), { css });
+    const more = ['Arrange', 'Window', 'Help'].map(w => `<button type="button" data-el="opener" popovertarget="x">${w}</button>`).join('');
+    await open(page, OUT.replace('</div>\n<button type="button" id="after"', `${more}</div>\n<button type="button" id="after"`).replace(/>([A-Z][^<]*)</g, (_, w) => `>${w}${'n'.repeat(Math.ceil(w.length * .4))}<`), { css });
     expect(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-el="opener"]')].filter(n => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > innerWidth).length)).toBe(0);
     await name(page, 'File').click(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); expect(await openOnes(page)).toBe('file save-as picture');
     await drawn(page); for (const b of await page.evaluate(() => [...document.querySelectorAll(':popover-open')].map(m => { const r = m.getBoundingClientRect(); return [r.left, r.top, innerWidth - r.right, innerHeight - r.bottom]; }))) for (const free of b) expect(free).toBeGreaterThanOrEqual(0);

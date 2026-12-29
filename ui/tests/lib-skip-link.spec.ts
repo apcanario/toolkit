@@ -19,7 +19,7 @@ test.use({ viewport: { width: 1024, height: 600 } });
 
 for (const shadow of [false, true]) test(`by key: the first Tab shows it, Enter brings the focus and the page to the content${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
   await open(page, bare('skip-link').replace('Orders</div>', '<a href="#114">Order 114</a></div>') + LONG, { shadow });
-  expect(await seen(page), 'before').toBe(false);
+  expect(await seen(page), 'before').toBe(false); await expect(link(page), 'and not only behind something').toHaveCSS('opacity', '0');
   await press(page, 'Tab', 'To the content'); expect(await seen(page)).toBe(true);
   await page.keyboard.press('Enter'); expect(await has(page)).toBe('orders'); expect(await seen(page), 'after').toBe(false);
   const top = await page.locator('#orders').evaluate(el => el.getBoundingClientRect().top); expect(Math.abs(top), 'the content is at the start of the window').toBeLessThan(1);
@@ -27,7 +27,7 @@ for (const shadow of [false, true]) test(`by key: the first Tab shows it, Enter 
 });
 test('it takes no room, and who goes on with Tab comes to the navigation', async ({ page }) => {
   await open(page, bare('skip-link'));
-  const place = () => page.locator('nav').boundingBox(), before = await place();
+  const place = () => page.locator('nav').boundingBox(), before = await place(); expect(before!.y, 'the navigation begins where the page does').toBe(0);
   await press(page, 'Tab', 'To the content'); expect(await place()).toEqual(before);
   await press(page, 'Tab', 'Today'); expect(await seen(page)).toBe(false);
 });
