@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — TR-3: a train of two, TK-48 and TK-35, on top of TR-2 (no version)
+TR-3 · 2026-12-29 · 13:28 to 14:00 UTC · 32 min
+- Two repairs of the front check that were done come to main in one. Nothing new is built, and their entries are below as they were.
+
 ## Unreleased — TK-48: no planted fault of the front check comes near the 30 s of its test (no version)
 TK-48 · 2026-12-29 · 10:59 to 13:21 UTC · 142 min (31 min of it a wait for the checks)
 - **The longest case takes 16 to 18 s, and 27 s before,** on a machine that is nearly as slow as the runner with the red (30.4 s there). With three of its four processors 20 to 21 s, and 27 s before. The aim of 15 and 20 s is reached for all but a few cases, by up to 1 s in the last runs and 3 s in one before.

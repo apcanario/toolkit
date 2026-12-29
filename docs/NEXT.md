@@ -1,5 +1,7 @@
 # Next
 
+**A train of two (2026-12-29, step TR-3):** TK-48 and TK-35, two repairs of the front check, come to main in one pull request, on top of TR-2. Nothing new was built; what is next stands in their two blocks, just below.
+
 **The long cases of the front check (2026-12-29, step TK-48):** `scenes` in `ui/front-check.mjs`, and at the end of a line in `ui/tests/front-check.spec.ts`. No version.
 - **Waits for Pedro:** the merge.
 - **A new planted fault of a part with several scenes** names those that it needs: `['rail', 'dense, rail']`, or `[]` when its fault is told outside of the walk (words, sizes, widths). A name that is wrong gives a fault that lists the right ones.
