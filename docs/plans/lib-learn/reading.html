@@ -752,7 +752,7 @@ const APP = {
   // open from the start, with no jump of the focus: the state is written, as an app does it
   drawer: { before: root => { one(root, 'drawer').dataset.open = ''; one(root, 'scrim').dataset.open = ''; }, after: (root, say) => root.addEventListener('partchange', e => { if (e.detail.group === null) say(e.detail.open ? 'Open' : 'Closed'); }) },
   // a media query that is always true: the place at the side, in a tile
-  'drawer-side': { before: root => { root.querySelector('.r-g').remove(); one(root, 'scrim').remove(); one(root, 'drawer').dataset.side = 'all'; } },
+  'drawer-side': { before: root => { (root.querySelector('.r-g') ?? one(root, 'opener')).remove(); one(root, 'scrim').remove(); one(root, 'drawer').dataset.side = 'all'; } },
   'reader-list': { before: root => { one(root, 'menu').open = true; } },
   continue: { after: (root, say) => root.addEventListener('click', e => { const link = e.target.closest('a'); if (!link) return; const begins = link.dataset.el === 'start'; $continue.resume(one(root, 'continue'), begins ? { href: '#land', words: '1 The land' } : null); say(begins ? 'Now there is a last page' : 'No last page: begin'); }) },
   // the light of this tile alone: the part writes it on an element of its root, and the tile takes it over
