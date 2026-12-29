@@ -15,7 +15,7 @@ let errors: string[] = [];
 test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e.stack ?? e))); });
 test.afterEach(() => { expect(errors).toEqual([]); });
 
-for (const shadow of [false, true]) test(`all by key${shadow ? ', in a shadow root' : ''}: Tab goes to each link, the arrows to the next one, Home and End to the ends`, async ({ page }) => {
+for (const shadow of [false, true]) test(`${shadow ? 'in a shadow root, ' : ''}all by key: Tab goes to each link, the arrows to the next one, Home and End to the ends`, async ({ page }) => {
   await open(page, PART, { shadow, css: CSS }); await stands(page, '1 to 2 of 7', NAMES.slice(0, 2)); await page.keyboard.press('Tab'); expect(await focused(page)).toBe('all');
   for (const name of NAMES.slice(0, 4)) { await page.keyboard.press('Tab'); expect(await focused(page)).toBe(name); } await page.waitForTimeout(300); expect(await seen(page)).toContain('Pegs, 10');
   await page.keyboard.press('End'); expect(await focused(page)).toBe('Mug'); await stands(page, '6 to 7 of 7', NAMES.slice(5)); await page.keyboard.press('ArrowRight'); expect(await focused(page), 'no way round').toBe('Mug');

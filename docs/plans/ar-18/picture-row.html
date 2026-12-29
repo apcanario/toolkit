@@ -639,7 +639,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="row"]) { margin-inline-start: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }
 [data-cell]:has(> [data-place]) { --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"])) { --a-mark: var(--orange); }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;
@@ -864,7 +865,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-color: transparent; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="table-in-levels"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"])) { --a-over: var(--key); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--teal); --a-on-chosen: var(--on); }</style>
+[data-cell]:has(> [data-place]) { --a-chosen: var(--teal); --a-on-chosen: var(--on); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] [data-el="line"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="picture-row"] :is([data-el="link"], [data-el="all"])) { --a-mark: var(--orange); }</style>
 <style>[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 12px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
 h1, h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
@@ -1075,10 +1077,10 @@ return {  };
 const $picture_row = (() => {
 // Picture row: pictures or cards beside each other, some in view and the rest one step away. The row is a list that the browser scrolls: by finger, by wheel, and with no script.
 // The library adds the two buttons, the keys, and the words that say which ones are in view. It never moves by itself. The rule: parts/picture-row.json.
-const { all, define, give, isControlled, isOff, named, partOf, send, set } = $core;
+const { all, define, give, isControlled, named, partOf, send, set } = $core;
 const { hideIt } = $said;
 
-const PART = 'picture-row', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]', REST = 150; // ms with no scroll: it stands still
+const PART = 'picture-row', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]', REST = 150, BEGIN = 800; // ms with no scroll: it stands still. The first step of it can come late on a slow machine
 const views = new WeakMap(), itemsOf = el => all(el, '[data-el="item"]').filter(item => !item.hidden), fill = (text, words) => text.replace(/\{(\w+)\}/g, (all, name) => words[name] ?? all);
 const viewOf = el => { if (!views.has(el)) views.set(el, { goal: null, tell: false, timer: 0, list: null }); return views.get(el); };
 const stopOf = item => item?.matches(CAN) ? item : item?.querySelector(CAN);
@@ -1128,7 +1130,7 @@ function go(el, n, by) {
   const list = named(now, 'list'), v = viewOf(now), a = to.getBoundingClientRect(), b = list.getBoundingClientRect(), s = getComputedStyle(list);
   const way = isRtl(list) ? a.right - (b.right - parseFloat(s.paddingRight)) : a.left - (b.left + parseFloat(s.paddingLeft));
   Object.assign(v, { goal: first, tell: by !== 'app' && by !== 'focus' });
-  clearTimeout(v.timer); v.timer = setTimeout(() => rest(now), REST);
+  clearTimeout(v.timer); v.timer = setTimeout(() => rest(now), BEGIN);
   list.scrollBy({ left: way, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   return now;
 }
@@ -1155,11 +1157,11 @@ define(PART, {
   sync(el) { listen(el); draw(el); },
   gone(el) { const v = views.get(el); if (v?.list) sizes.unobserve(v.list); clearTimeout(v?.timer); views.delete(el); },
   on: {
-    click(e) {
+    click(e, root) {
       const el = partOf(e, PART), button = el && e.target.closest('[data-el="before"], [data-el="after"]');
-      if (!button || e.defaultPrevented || isOff(button)) return;
-      const { room } = seen(el);
-      go(el, atOf(el) + (button.dataset.el === 'after' ? room : -room), 'button');
+      if (!button || e.defaultPrevented) return; // at an end it goes nowhere, for go() knows the end
+      const { room } = seen(el), focused = button === root.activeElement, now = go(el, atOf(el) + (button.dataset.el === 'after' ? room : -room), 'button');
+      if (focused && now && now !== el) named(now, button.dataset.el)?.focus({ preventScroll: true });
     },
     keydown(e, root) {
       const el = partOf(e, PART), list = el && named(el, 'list'), item = el && e.target.closest('[data-el="item"]');

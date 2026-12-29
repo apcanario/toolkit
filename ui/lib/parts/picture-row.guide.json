@@ -69,9 +69,9 @@
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
     "it does not move by itself, and there is no setting for it",
-    "with many items the Tab key stops at each link; End and one Tab more go past them",
+    "with many items the keyboard stops at each link; one key goes to the last one, and from there out of the row",
     "a mouse cannot drag the row: it has the buttons and the wheel",
-    "with no script there are no buttons and no words: the bar of the browser is there, and finger and Tab work",
+    "with no script there are no buttons and no words: the bar of the browser is there, and a finger and the keyboard go through the row",
     "no person has tested it with a screen reader, and no hand on a real phone"
   ],
   "related": [

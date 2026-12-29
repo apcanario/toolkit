@@ -375,6 +375,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
+- **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
