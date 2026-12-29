@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const UI = fileURLToPath(new URL('.', import.meta.url));
 /** Which lists a component can stand in with `is`: the names of the constants in front-check.mjs and front-check-page.js, and `late`: it waits with its drawing until a person comes near (tests/other-width.ts). */
 export const IS = ['room', 'modal', 'layer', 'pick', 'fits', 'hangs', 'late'];
-const KEYS = ['word', 'height', 'states', 'takes', 'is', 'opens', 'unseen', 'made_of', 'undrawn', 'tile', 'place', 'by_script', 'away', 'search', 'access', 'planted'];
+const KEYS = ['word', 'height', 'states', 'takes', 'is', 'opens', 'unseen', 'made_of', 'undrawn', 'tile', 'one', 'place', 'by_script', 'away', 'search', 'access', 'planted'];
 
 /** { component: what its file says }, from A to Z. A key that nobody reads is a mistake, and it is said here. */
 export function each(ui = UI) {

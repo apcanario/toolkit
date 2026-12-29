@@ -32,7 +32,7 @@ TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request 
 | `undrawn` | the looks that do not draw it yet. `ui/test_undrawn.py` has their line in `BEGAN` too, for this list only gets shorter |
 | `is` | `room`, `modal`, `layer`, `pick`, `fits`, `hangs`: the lists of `ui/front-check.mjs` and `front-check-page.js` with these names say what each means; `late`: it draws only when a person comes near; `opens`: the selector of what opens |
 | `made_of`, `unseen` | the layouts of others that it stands on; selectors of what is for the ear only |
-| `tile`, `place` | px of its tile on the board when that is not the usual one; declarations for its place in the tile |
+| `tile`, `one`, `place` | px of its tile on the board, and in the view of one part in all looks, when that is not the usual one; declarations for its place in the tile |
 | `by_script`, `away` | selectors: what its script draws, so a page with no script lacks it; controls that have no box until they are used |
 | `search`, `access` | the words that other kits have for it; `{ "file": its test, "wcag": the test with axe, "keys": { key of the contract: name of a test } }` |
 | `planted` | the faults that the check must find in it, as those in `DESK` of `ui/tests/front-check.spec.ts` |

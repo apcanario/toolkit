@@ -14,8 +14,6 @@ export const controls = (page: Page) => page.locator('#grid').evaluate((host, aw
       if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
       // the value of a combobox: an input that nobody sees
       if (e.matches('[data-el="value"][hidden]')) continue;
-      // the button for a new QR code: it comes when the code is too old. The front check measures it then
-      if (e.matches('[data-part="qr-code"] [data-el="again"][hidden]')) continue;
       // the value of a pick in levels: an input that nobody sees and no key reaches. The button in the same field is measured
       if (e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
       // a tool with no room in the row is in the menu

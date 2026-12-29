@@ -34,8 +34,8 @@ def tiles(ui: Path) -> str:
 
 
 def compared(ui: Path) -> str:
-    """In the view of one part a component of a desktop app is not narrower than on the smallest phone, as those in page.css, and its tile is as high as in the check."""
-    return "".join(f'[data-compare][data-compare="{n}"] #compare-list {{ grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr)); }} [data-compare="{n}"][data-compare] .one {{ height: {e["height"]}px; }}\n' for n, e in each(ui).items())
+    """In the view of one part a component of a desktop app is not narrower than on the smallest phone, as those in page.css. `one`: the height of its tile there, when that is not the usual one."""
+    return "".join(f'[data-compare][data-compare="{n}"] #compare-list {{ grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr)); }}\n' + (f'[data-compare="{n}"][data-compare] .one {{ height: {e["one"]}px; }}\n' if "one" in e else "") for n, e in each(ui).items())
 
 
 def places(ui: Path) -> str:
