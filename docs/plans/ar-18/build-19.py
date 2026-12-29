@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "progress", "edit-in-place", "file-preview", "upload")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 ROOM = 5  # files
 group = lambda name, label, items: f'<div data-part="choice" data-el="choice" class="sizes" id="{name}" aria-label="{label}">' + "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in items) + "</div>"
 SIGNS = '<button type="button" data-el="save" class="d-yes" aria-label="Save"></button><button type="button" data-el="cancel" class="d-nay" aria-label="Cancel"></button>'

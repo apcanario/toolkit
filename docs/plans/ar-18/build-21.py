@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "disclosure", "tree", "two-panes")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 SIZE = '<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div>'
 # value, name, what is in it (None: a paper), and is it open?
 PAPERS = (

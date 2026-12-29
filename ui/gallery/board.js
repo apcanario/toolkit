@@ -63,6 +63,7 @@ import './text-editor.js';
 import './foot-bar.js';
 import './picture-row.js';
 import './chart.js';
+import './plan.js';
 import './qr-code.js';
 import './doors.js';
 import './compare.js';

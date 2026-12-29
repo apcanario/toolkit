@@ -40,7 +40,7 @@
     "with no colour each of the three has a form of its own"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "when nothing of your app loads, no script runs either: let the server send a plain page with the same words",
     "keep the same element while it tries: one that is drawn anew does not know that the try was in vain",
     "it does not try again by itself, and does not say when it works again",

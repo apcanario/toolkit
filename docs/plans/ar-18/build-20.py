@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "select", "form", "breadcrumbs", "page-head", "form-steps")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 SIZE = '<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div>'
 UP = '<nav data-part="breadcrumbs" data-el="breadcrumbs" class="d-path" aria-label="Breadcrumb"><ol data-el="path" class="d-steps"><li data-el="step" class="d-step"><a data-el="link" class="d-up" href="#customers">Customers</a></li><li data-el="step" class="d-step"><a data-el="link" class="d-up" href="#mill">Mill Bakery</a></li></ol></nav>'
 STATE, ABOUT = '<span data-part="state" data-el="state" class="d-state" data-kind="fault">Late</span>', '<p data-el="about" class="d-gloss">1,240 € for 40 loaves of rye, due on 14 December</p>'

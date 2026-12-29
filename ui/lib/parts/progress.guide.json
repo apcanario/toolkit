@@ -40,7 +40,7 @@
     "with less motion a bar with no known end stands still, and looks like none of the others"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "some screen readers make a sound of their own for a bar that fills: that is the person's setting, and the component does not stop it",
     "it says a good and a bad end with the same calm: for one that stops the person take the component alert",
     "a framework that makes the element anew at each step says the start each time: it must keep it, and change the value in it",

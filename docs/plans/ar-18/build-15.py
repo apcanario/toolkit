@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "select", "form", "number-field", "switch-field")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in (("finger", "For a finger"), ("dense", "Dense")))
 under = lambda hint, error: (f'<p data-el="hint" class="k d-hint">{hint}</p>' if hint else "") + (f'<p data-el="error" class="k wrong d-foot" hidden>{error}</p>' if error else "")
 field = lambda name, label, inside, hint="", error="": f'<div data-part="field" data-el="field" class="d-field"><label data-el="label" class="k" for="{name}">{label}</label>{inside}{under(hint, error)}</div>'

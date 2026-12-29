@@ -77,12 +77,12 @@ def sheet_of(look: str) -> tuple[str, str]:
     faces = "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", (home / "components.css").read_text("utf-8")))
     faces = re.sub(r"url\([\"']?(fonts/[^)\"']+)[\"']?\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode((home / m[1]).read_bytes()).decode(), faces)
     read = lambda name: (ROOT / name).read_text("utf-8")
-    return faces, (home / "design" / "tokens.css").read_text("utf-8") + board_base.base_of(f"ui/fronts/{look}", sorted({*PARTS} - {"progress"}), read, page=False)
+    return faces, (home / "design" / "tokens.css").read_text("utf-8") + board_base.base_of(f"ui/fronts/{look}", sorted(PARTS), read, page=False)
 
 
 def page() -> str:
     sheets = {n: sheet_of(n) for n in LOOKS}
-    lib = "\n".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "upload.css", "file-preview.css"))
+    lib = "\n".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "progress.css", "upload.css", "file-preview.css"))
     joined = board_build.joined([UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in PARTS)])
     styles = "".join(f'<style data-look="{n}" media="{"all" if n == "rcl" else "not all"}">{board_build.small(css)}</style>\n' for n, (_, css) in sheets.items())
     return f"""<!doctype html>

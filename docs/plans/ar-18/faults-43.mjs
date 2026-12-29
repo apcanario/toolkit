@@ -51,7 +51,7 @@ export const FAULTS = [
   { name: "show() knows no name", in: CHART, file: "chart.js", from: "r.el === row || r.name === row", to: "r.el === row", test: "the app hears it" },
   { name: "show() knows no tr", in: CHART, file: "chart.js", from: "r.el === row || r.name === row", to: "r.name === row", test: "the app hears it" },
   { name: "controlled draws nothing", in: CHART, file: "chart.js", from: "if (isControlled(el)) draw(el);", to: "", test: "the app hears it" },
-  { name: "nothing is turned round", in: CHART, file: "chart.js", from: "rtl = isRtl(plot)", to: "rtl = false", test: "from right to left" },
+  { name: "nothing is turned round", in: CHART, file: "chart.js", from: "rtl = isRtl(plot), text = (name, words, more)", to: "rtl = false, text = (name, words, more)", test: "from right to left it is" },
   { name: "the words under it are not turned round", in: CHART, file: "chart.js", from: "rtl ? wide - left - widths[i] : left", to: "left", test: "from right to left" },
   { name: "all words of the axis stand", in: CHART, file: "chart.js", from: "if (i % every) return day.remove();", to: "", test: "the words of the axes" },
   { name: "the short name is not read", in: CHART, file: "scale.js", from: "head.getAttribute('abbr') || ", to: "", test: "the words of the axes" },

@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "toast", "waiting", "several-notes", "grey-forms")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 CROSS = '<svg class="shut" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>'
 NOTE = f'<li data-el="note" class="d-remark" hidden><span data-el="text" class="d-happened"></span><button type="button" data-el="action" class="d-undo">Undo</button><button type="button" data-el="close" class="d-dismiss" aria-label="Close">{CROSS}</button></li>'
 GHOST = '<div data-el="shape" class="d-ghost"><span data-el="block" class="d-slab"></span><span data-el="lines"><span data-el="line" class="d-streak"></span><span data-el="line" class="d-streak"></span></span></div>'
