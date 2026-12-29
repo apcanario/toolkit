@@ -76,6 +76,7 @@
     "no button that takes all: Ctrl+A does it, and with a finger one ticks each",
     "on a phone the two lists stand under each other, and one scrolls to see the second one",
     "one level: no groups in a list",
+    "a reset knows the things that were there when the page began, and not those that came later",
     "with no script they are two lists that nobody can change",
     "no person has tested it with a screen reader"
   ],

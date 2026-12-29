@@ -15,7 +15,7 @@
     "--floating-edge": "how far from both edges, 16px with none",
     "--foot": "what the page keeps free at its foot, as a bar: the button stands over it"
   },
-  "layout": "floating-button.css: fixed at the foot, at the end of the line, equally far from both edges. The page gets scroll-padding at its foot, so the browser scrolls what has the focus clear of the button; an own scroll-padding of the app wins. In a frame the app gives it to what scrolls there. On paper the button is not there",
+  "layout": "floating-button.css: fixed at the foot, at the end of the line, equally far from both edges. The page gets scroll-padding at its foot, so the browser scrolls what has the focus clear of the button; an own scroll-padding of the app wins. In a frame, and with the part in a shadow root, the app gives it to what scrolls there. On paper the button is not there",
   "states": {
     "rest": "",
     "hover": "button:hover",

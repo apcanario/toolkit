@@ -64,7 +64,7 @@
     "press": "on an item: ticks it, or takes the tick away",
     "press with Shift": "ticks all from the last tick to here"
   },
-  "rule": "a tick stays while a search hides its item, the count has it, and it goes over with the others. What was added stands at the end of to; what goes back stands where it was, and one that began in to at the end of from. After a move by key the focus is on the next item that stayed, or the one before; when none stayed, on the item that went. After a button it stays on the button. While to has letters in its search nothing changes its order, for one does not see what it would go past. A reset of the form brings the lists back to how the page began",
+  "rule": "a tick stays while a search hides its item, the count has it, and it goes over with the others. What was added stands at the end of to; what goes back stands where it was, and one that began in to at the end of from. After a move by key the focus is on the next item that stayed, or the one before; when none stayed, on the item that went. After a button it stays on the button. While to has letters in its search nothing changes its order, for one does not see what it would go past. A reset of the form brings the lists and their ticks back to how the page began; what the app put there later stays where it is. In a fieldset that is disabled nothing changes, and a button with disabled turns off its key too. When the app draws the lists again in its listener, that is the state: the focus goes to the item with the same data-value. An app that puts a whole new part there gives it the same id",
   "sets": [
     "role, name and aria-multiselectable on the lists; role, aria-selected and tabindex on the items",
     "aria-disabled and aria-keyshortcuts on the buttons",

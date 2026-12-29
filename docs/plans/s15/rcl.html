@@ -2414,7 +2414,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-place="person"]), [data-cell]:has(> [data-place]) :where([data-place="cut-words"]) { align-content: start; justify-items: start; gap: calc(16px - 6px * var(--a-dense)); }
 [data-cell]:has(> [data-place]) :where([data-place="cut-words"] > [data-part]) { width: 100%; }
 [data-cell]:has(> [data-place]) :where([data-place="comments"]), [data-cell]:has(> [data-place]) :where([data-place="large-picture"]) { align-content: start; }
-[data-cell]:has(> [data-place]) :where([data-place="floating-button"]) { contain: layout; }
+[data-cell]:has(> [data-place]) :where([data-place="floating-button"]) { contain: layout; --foot: 0px; }
 [data-cell]:has(> [data-place]) :where([data-place="two-lists"]) { grid-template-columns: minmax(0, 1fr); align-content: start; }
 [data-cell]:has(> [data-place]) :where([data-place="button-group"]) { align-content: start; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 [data-cell]:has(> [data-place]) :where([data-place="several-notes"]) { gap: 0; }
