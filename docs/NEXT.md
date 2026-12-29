@@ -7,6 +7,7 @@
 - Backlog: a small map of the piece that one sees in `compare`, as `large-picture` has it.
 - Backlog: a door whose words the search of the browser finds while it is closed (`hidden="until-found"`).
 - Backlog, a find: in `ui/guide-check.test.mjs` two planted faults name a place in the list `related` of `tabs`, so a new name in that list makes them red. The way to `doors` stands in `not_when` of `tabs` for that.
+- Backlog, a find: with `chart` in view a change of look to portfolio took 301 ms and to rcl 286 at CPU 6x (one run here, the limit is 200). `ui/tests/swap.spec.ts` asks it of instruments only. With `doors` it is 164 at the most, with `compare` 146, with `tree` 155.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 

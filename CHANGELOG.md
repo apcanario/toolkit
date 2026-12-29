@@ -8,7 +8,7 @@ AR-23.1 · 2026-12-29 · 10:38 to READY UTC · DURATION
 - **Zoom is one file,** `ui/lib/zoom.js`, taken out of `large-picture`, which does what it did. Its 21 tests are the same, and its planted faults follow the lines that moved.
 - **The front check reads words that stand on their side,** and takes a line over a picture as something that must have 3:1 on dark and on light.
 - `rcl`, `esc`, `portfolio` and `grv` draw both; the other looks say "not drawn yet". Two rules in the file of rcl, none in the others.
-- `lib-doors.spec.ts` and `lib-compare.spec.ts` test the two alone, 24 tests in 10 s here. FAULTS planted faults in the code and 6 in the look are found. No new test opens the board.
+- `lib-doors.spec.ts` and `lib-compare.spec.ts` test the two alone, 30 tests in 12 s here. 47 planted faults in the code and 6 in the look are found. No new test opens the board.
 
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
 TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
