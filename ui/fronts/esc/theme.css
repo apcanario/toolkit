@@ -17,6 +17,13 @@
 [data-part="several-notes"] :is([data-el="action"], [data-el="rest"]) { font-weight: var(--control-weight); }
 /* three words beside each other also in a narrow box: with 15 px the row is a little too wide for 312 px, and the script puts them under each other after the page is there */
 [data-part="button-group"] { --a-size-control: 14px; }
+/* AR-18.39: the foot bar is the glass of the sheet, and the place that is open is pressed into it, as each thing that is on here. It has no line */
+[data-part="foot-bar"] { background: linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2)))); }
+[data-part="foot-bar"] [data-el="link"] { isolation: isolate; font-weight: var(--control-weight); }
+[data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]):not(:active)::before { z-index: -1; inset: 5px 6px; height: auto; border-radius: var(--radius); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
+[data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]):not(:active) > [data-el="mark"] > svg { color: var(--accent); }
+[data-part="foot-bar"] [data-el="link"][aria-current]:active::before { background: none; }
+@media (forced-colors: active) { [data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"])::before { background: none; box-shadow: none; border: 2px solid Highlight; } }
 /* AR-21.4: what one fills in */
 :root {
   --a-font-label: var(--font-display); --a-size-label: 17px; --a-style-label: italic; --a-case-label: lowercase; --a-ink-label: var(--fg); --a-weight-name: var(--control-weight);
@@ -24,15 +31,26 @@
   --a-thumb: var(--slider-thumb); --a-thumb-edge: var(--ring); --a-thumb-shadow: var(--slider-thumb-shadow); --a-way: var(--slider-track); --a-way-high: var(--slider-track-size); --a-way-full: var(--slider-fill);
 }
 /* the glass of the sheet, for a list that opens too */
-:is([data-part="combobox"], [data-part="multiselect"], [data-part="date-range"], [data-part="time-field"]) > [data-el="box"], [data-part="form-steps"] [data-el="fold"][popover] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
+:is([data-part="combobox"], [data-part="multiselect"], [data-part="date-range"], [data-part="date"], [data-part="time-field"], [data-part="at-name"], [data-part="text-editor"]) > [data-el="box"], [data-part="form-steps"] [data-el="fold"][popover] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 /* what is on is lit and not sunk, and the knob is the one of the slider */
 @media (forced-colors: none) { :is([data-part="checkbox"] [data-el="box"]:is(:checked, :indeterminate), [data-part="radio"] [data-el="box"]:checked) { border-color: var(--lit); background: var(--lit); color: var(--on-lit); }
 [data-part="switch-field"] [data-el="input"]::before { background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); } }
 [data-part="edit-in-place"] [data-el="save"]:active:not([aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
 [data-part="form"] [data-mended] > [data-el="to"] { color: var(--a-quiet); }
 /* a hand over a day, on the glass and in the dark, leaves its number 4.5 to 1 */
-[data-part="date-range"] > [data-el="box"] { --a-soft-more: var(--a-soft); }
+:is([data-part="date-range"], [data-part="at-name"]) > [data-el="box"], [data-part="month"] { --a-soft-more: var(--a-soft); }
 /* a time that is not given yet is four thin strokes, so these letters are heavier */
 [data-part="time-field"] > [data-el="input"] { font-weight: var(--control-weight); }
 /* the tile of the board has the corner of its cards */
 [data-cell] > [data-place] { border-radius: var(--card-radius); } [data-cell] > [data-place]::before { border-color: transparent; }
+/* AR-21.5: a table is a plate of glass with its own ground, for words go under words in it. The head that sorts has the bright ink, and the page that is open is pressed in */
+[data-part="work-table"] > [data-part="table"] { border-bottom: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+[data-part="work-table"] thead [aria-sort] > button:not(:active) { color: var(--accent); }
+[data-part="pagination"] { border-color: transparent; } [data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: var(--chip-on-bg); color: var(--accent); box-shadow: var(--shadow-pressed); }
+/* a hand on the bright line for many leaves its words 4.5 to 1 */
+[data-part="act-on-many"]:not([data-bare]) > * { --a-soft: color-mix(in srgb, var(--on-lit) 6%, var(--lit)); }
+@media (hover: hover) { [data-part="act-on-many"]:not([data-bare]) > button:hover:not(:disabled, [aria-disabled="true"], :active) { box-shadow: inset 0 0 0 2px var(--on-lit); } }
+/* a tick that is on is lit to its edge */
+:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate):not(:active, :disabled) { --a-mark-edge: var(--lit); }
+/* layout: its letters are wider, so on a phone narrower than 350 px the room before the number is less, and "All 214" and "More" stand beside it */
+[data-part="act-on-many"]:not([data-bare]) > [data-el="said"] { padding-inline-start: clamp(8px, 20cqi - 47px, calc(18px - 8px * var(--a-dense))); }

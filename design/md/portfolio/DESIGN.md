@@ -233,11 +233,14 @@ The tokens under `components` are only what the CSS of a part takes from a token
 
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/markup
 
+- **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- **at-name**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
+- **cells-to-edit**: A table in which one types as in a sheet: go to a cell, write, and go on to the next one.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
@@ -249,6 +252,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
+- **date**: One day: typed as in any field, or picked from a month that opens beside it.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -259,25 +263,35 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
+- **foot-bar**: The three to five main places of an app, in a bar at the foot of a phone.
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
+- **history**: What happened to one thing, in the order of time: who did what, and when.
+- **huge-table**: A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.
 - **large-number**: One number that matters, large, with its name and how it changed.
 - **large-picture**: A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **menu**: A few actions for one thing, behind one button.
+- **month**: The days of one month in the page, to pick one from.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
+- **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
+- **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
+- **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
+- **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
+- **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
+- **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **range-slider**: A least and a most on one line, each with a thumb of its own.
@@ -297,11 +311,13 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
 - **switch**: One setting with a name that is on or off, and that acts at once.
+- **table-bar**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
 - **table-in-levels**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
+- **text-editor**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
@@ -312,6 +328,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
+- **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.
 
 ### Instruments
 

@@ -32,11 +32,13 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
         for (const e of cell.querySelectorAll('input, textarea, button, select')) {
           // the words of a checkbox are its place too; a table scrolls in its own box
           const r = (e.closest('label') ?? e).getBoundingClientRect();
-          if (e.closest('table')) continue;
+          if (e.closest('table') || e.matches('[data-part="month"] > [data-el="input"][hidden]')) continue; // the value of a month is in an input that nobody sees: its days are the buttons
           // what is in a closed box has no place, and so has a part that waits for its drawing in this look
           if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
           // the value of a combobox: an input that nobody sees
           if (e.matches('[data-el="value"][hidden]')) continue;
+          // the button for a new QR code: it comes when the code is too old. The front check measures it then
+          if (e.matches('[data-part="qr-code"] [data-el="again"][hidden]')) continue;
           // the value of a pick in levels: an input that nobody sees and no key reaches. The button in the same field is measured
           if (e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // a tool with no room in the row is in the menu
@@ -59,6 +61,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-part="filter-rules"] [hidden]')) continue;
           // the values that go with the form: an input that nobody sees
           if (e.matches('[data-part="two-lists"] > [data-el="value"][type="hidden"]')) continue;
+          // the value of a text editor: a textarea that nobody sees; the area under it is what one writes in
+          if (e.matches('[data-part="text-editor"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // what is said about a write that is on its way or failed, and a list with nothing in it
           if (e.closest('[data-part="comments"] [hidden]')) continue;
           // the word "New" at a note that was seen, and the words for a list with none
@@ -233,8 +237,8 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-cells-to-edit', 'undrawn-commands', 'undrawn-error-page', 'undrawn-grey-forms', 'undrawn-history', 'undrawn-huge-table', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-open-rows', 'undrawn-own-columns', 'undrawn-page-head', 'undrawn-pagination', 'undrawn-pick-in-levels', 'undrawn-pick-rows', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-table-bar', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-used-space', 'undrawn-waiting', 'undrawn-work-table']);
-  await expect(page.locator('#grid [data-item="table-bar"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
+  expect((await seen()).sort()).toEqual(['undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-commands', 'undrawn-error-page', 'undrawn-grey-forms', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-page-head', 'undrawn-pick-in-levels', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-used-space', 'undrawn-waiting']);
+  await expect(page.locator('#grid [data-item="top-bar"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
   expect(await seen()).toEqual([]); expect(await high()).toBe(was);

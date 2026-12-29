@@ -1,0 +1,56 @@
+{
+  "part": "foot-bar",
+  "group": "navigation",
+  "source": "The line \"Bar at the foot of a phone\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "foot-bar": "a nav with an aria-label; it is the part. As a child of the body, there the page keeps its last row clear of it",
+    "list": "a ul with role=\"list\", three to five places",
+    "entry": "an li",
+    "link": "a native link. aria-current=\"page\" on the one that is open: the app writes it",
+    "mark": "in the link: round the sign, and a count when there is one",
+    "words": "in the link: its name, one short word. It is always seen",
+    "count": "optional, in mark after the sign: the part count, how many are new"
+  },
+  "takes": {
+    "--foot-bar-most": "how wide one place gets, 220px with none",
+    "contain: layout": "on a box round it: then it stands at the foot of that box and not of the window, as in a frame. What scrolls is in that box, and is not that box itself"
+  },
+  "layout": "foot-bar.css: fixed at the foot, over the whole width, with places that are equally wide. The sign is over the words, and beside them from 600 px on. Under it is the room that a phone keeps for its own line. The body that holds it gets a padding at its foot, and the page a scroll-padding, so neither the last row nor what has the focus is under it; an own one of the app wins. In a frame, and with the part in a shadow root, the app gives them to what scrolls there, with --foot. On paper the bar is not there",
+  "states": {
+    "rest": "",
+    "hover": "link:hover",
+    "focus": "link:focus-visible",
+    "pressed": "link:active",
+    "current": "link[aria-current], but for aria-current=\"false\"",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "mark, words": "as one reads: the sign stands over the words, or before them"
+  },
+  "events": {
+    "none": "a link is a link: the browser goes there. An app that stays on one page listens to the click, and then writes aria-current"
+  },
+  "keys": {
+    "Tab": "native: each link is a stop, from the first to the last",
+    "Enter": "native: goes there"
+  },
+  "rule": "the same places in the same order on each page, and none is ever off or away: a place with nothing in it says so itself. It is for places and not for acts: an act is the floating button. The app takes the bar away where the main menu has room at the side; then --foot goes too",
+  "sets": [
+    "--foot on the root of the page, or on the box that holds the bar: how high it is, with no room for the line of the phone in it"
+  ],
+  "controlled": "with data-controlled on the part the app writes --foot",
+  "front_draws": [
+    "an opaque ground and an edge: the page goes past under it",
+    "the place that is open in more than its colour",
+    "the sign with 3:1",
+    "words on one line or on two, and none cut",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "hides the bar, or lets it go while one reads",
+    "says which place is open",
+    "counts what is new"
+  ]
+}

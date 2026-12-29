@@ -1693,6 +1693,234 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.41: a text editor
+
+To press: `day-report.html`, one file (`build-41.py`). The report of a day in a bakery, and beside it the same text as the next shift reads it, with a switch for the four themes that the base draws. The address picks: `day-report.html?look=esc&mode=dark&size=dense&paste=1` (all of it: the head of `build-41.py`).
+
+| | |
+|---|---|
+| On a phone, light and dark, before and after | `phone-41.jpg` |
+| At 1024 and 1440 px | `desktop-41.jpg` |
+| In esc, portfolio and grv | `themes-41.jpg` |
+
+## Decided
+
+- **What comes in is read as data and drawn anew.** No list of what is bad, for such a list has a hole one day. `read()` takes words and nine tags from nodes that lie in no page; `draw()` makes new ones. Lost: to clean the HTML as a string.
+- **The value stands in a native textarea,** and not in the area. So a text that was saved is read before it is in the page, and `required`, a reset and a list of errors work with no code of their own.
+- **The browser types the letters, and all else is a change of the data.** The old commands of the browser (`execCommand`) give other nodes in each one. The price: a way back of our own.
+- **Nine tags.** No pictures, tables, colours or quotes: each needs a drawing in each theme and a rule of its own.
+- **An address is http, https, mailto or tel, and whole.** One such as `/logout` was right on another page, and would lead into the app here.
+- **The box for a link hangs on its words** and not on its tool: on a phone it lay over them.
+- **A tool by key keeps the focus, by press the text has it.** Escape in the bar goes back to the text.
+- **An editor that was finished by others,** as the short list of AR-17 said, was not taken: the library has no package of others in it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-text-editor
+cd ui && npx playwright test front-check -g "text editor"
+node docs/plans/ar-18/faults-41.mjs                             # 50 planted faults of the library, each is found
+```
+
+# AR-18.42: a QR code
+
+To press: `phone-code.html`, one file (`build-42.py`). Four codes in a bakery: the menu, an order whose code gets too old, a network, and a long address, with a switch for the four themes that the base draws. The address picks: `phone-code.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&is=old&stay=1` (what each does: the head of `build-42.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the codes, a longer text, too old, on its way, a new one, read, too long, and dense, light and dark. `pictures-42.mjs` stops when a square is no whole number of pixels, when other words stand in the place of the code, and when a letter is under 14 px | `phone-42.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-42.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-42.jpg` |
+
+## What was taken from where
+
+| Source | What it decided |
+|---|---|
+| The line "QR code, watermark" of `docs/plans/ar-17/README.md`, which read Ant Design | The states: there, on its way, too old with a button, read. A text name, and the same link as text beside it |
+| ISO/IEC 18004, from memory: no page of it was read here | The tables, the repair, the masks. So the result was compared with another encoder, segno, square by square |
+
+## Decided
+
+- **The code says what the link says.** The library reads the address of the link, so the two are never different. A text that is no address stands in `data-text`.
+- **Own code, 100 lines, and no package.** The library has no package today. Lost: one that is ready, which an app would have to load.
+- **Always dark on light, by night too.** Lost: light squares on the dark ground of the theme, which looks calmer. Some cameras do not read that.
+- **White, and not the paper of the theme.** It is the ground with the most contrast. A theme can change it with `--a-code-ground`; the front check asks for 7:1.
+- **Each square is a whole number of pixels,** and the rest of the place is free ground. So codes beside each other are equally wide, and no line is blurred. Lost: a code that fills its place to the edge.
+- **3 px or more for each square.** A long text makes the place wider, up to 666 bytes. Longer ones get words in place of a code that no phone can read.
+- **An old code leaves the page.** Lost: a grey code under the words, which a camera can still read.
+- **When it is too old, the link goes too.** It leads to the same place, which holds no longer.
+- **The library does not know that a phone has read it.** Only the app can know, and writes `data-is="read"`.
+
+## Left out, with its reason
+
+- A picture in the middle: it covers a part of the code. In the backlog (`docs/NEXT.md`).
+- The watermark: another component, and no case has it.
+
+## What reads it
+
+`read-42.py`, on 2026-12-29: 864 pictures of the drawn component, 18 for each cell. How many each decoder read:
+
+| ZXing, jsQR, OpenCV | menu, 24 bytes | one letter | network, 31 | other letters, 52 | long, 280 | longest, 666 |
+|---|---|---|---|---|---|---|
+| as it is | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 0 |
+| turned by 7 | 18, 18, 16 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 8 | 18, 18, 0 |
+| turned by 45 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 16 | 18, 18, 18 |
+| turned by 180 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 0 |
+| blurred | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 0 |
+| from the side | 18, 18, 18 | 18, 0, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 0, 0 |
+| small, 2 dots a square | 18, 18, 14 | 18, 16, 0 | 18, 18, 0 | 16, 15, 0 | 18, 12, 0 | 18, 7, 0 |
+| a poor photo | 18, 13, 18 | 18, 8, 18 | 18, 16, 18 | 18, 16, 18 | 18, 16, 6 | 18, 14, 0 |
+
+ZXing or jsQR read each picture, and nobody read a wrong text. The gaps of jsQR and OpenCV are with few squares on one side, and very fine ones on the other.
+
+## Checks
+
+```
+node --test ui/qr-code.test.mjs                                 # 164 codes beside those of segno
+cd ui && npx playwright test lib-qr-code
+cd ui && npx playwright test front-check -g "QR code"
+node docs/plans/ar-18/faults-42.mjs                             # 38 planted faults of the library, each is found
+python3 docs/plans/ar-18/read-42.py                             # its packages: the head of the file
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.40: a picture row
+
+To press: `picture-row.html`, one file (`build-40.py`). A tent in a shop, what goes with it, and pictures of a trip that nobody can press, with a switch for the four themes that the base draws. The address picks: `picture-row.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&on=1&few=1` (what each does: the head of `build-40.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: at the beginning, one step on, at the end, by key, one at a time, all of them fit, from right to left, at 320 px and dense, light and dark. `pictures-40.mjs` stops when the words under the row are others, when a picture is cut at its side, and when a letter is under 14 px | `phone-40.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-40.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-40.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Carousel of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) | A group with a name, native buttons, and a press that does not move the focus, so one can press again. A name does not say "carousel" |
+| [Carousels, a tutorial of the W3C](https://www.w3.org/WAI/tutorials/carousels/functionality/) | What is in view now is said in a polite live region after a press |
+| [WCAG 2.2, 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Nobody must drag: the buttons do all of it |
+| [Fluent 2, carousel](https://fluent2.microsoft.design/components/web/react/core/carousel/usage) | One that moves by itself needs a way to stop it. This one does not move |
+| [Ant Design, carousel](https://ant.design/components/carousel/) | Arrows and points are settings there. Here the buttons are always there when something is left |
+| Material 3, carousel | Its page has no words without its script. What the plan took from it stands in `docs/plans/ar-17/README.md`: the arrows between the items, and a link that shows all |
+
+## Decided
+
+- **Only whole pictures.** The row begins and ends at the edges of the page. Lost: a piece of the next one, which breaks the grid. The line, the words and the buttons say that there is more.
+- **A list, and not slides.** All items are always there for a screen reader, the Tab key and a page with no script. So no `aria-roledescription`: "carousel" would promise that the others are hidden.
+- **It never moves by itself.** Lost: the turning row of the plan, with a button to stop it. It takes the words away while one reads, and no case needs it.
+- **The piece of the line that is in view is thick, and the rest is thin.** Lost: a line of one thickness with the orange of portfolio and grv, which had 2.6:1 and 1.8:1 by day.
+- **A line, and not points.** Seven points for seven pictures are small to press, and twenty have no room. The line shows how much there is and where one is.
+- **The buttons go on by all that is in view,** the arrows by one. Lost: the buttons by one, with five presses for five pictures.
+- **No way round at the end.** The button is off there and keeps the focus.
+- **It is said one time, when the row stands still,** and only after a button or a key. A finger or a wheel says nothing, and an arrow on a link says nothing, for the link is heard itself.
+- **An arrow goes nowhere when the app keeps the row.** Else the focus would be on something that nobody sees.
+
+## Left out, with its reason
+
+- Small pictures to pick from, with one large: `gallery` does that.
+- An event for each scroll of a finger, and a mouse that drags. In the backlog (`docs/NEXT.md`).
+
+## Checks
+
+```
+cd ui && npx playwright test lib-picture-row
+cd ui && npx playwright test front-check -g "picture row"
+node docs/plans/ar-18/faults-40.mjs                             # 54 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.39: a name with @, and a foot bar
+
+To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with a switch for the four themes that the base draws. The address picks: `name-foot.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&text=Ask%20%40mi&at=orders` (what each does: the head of `build-39.py`).
+
+| | |
+|---|---|
+| On a phone, light and dark, before and after | `phone-39.jpg` |
+| At 1024 and 1440 px | `desktop-39.jpg` |
+| In esc, portfolio and grv | `themes-39.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Combobox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | The keys, and a list whose first answer is marked at once. The focus stays in the field, and `aria-activedescendant` says which one is marked. No role `combobox`: HTML allows none on a text area, so a line that is heard says that there is a list |
+| [Ant Design, Mentions](https://ant.design/components/mentions/) | More than one sign, names that come late, a field for one line or many |
+| [Apple, tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | Places and no acts, words always there, no place off or away, the sign beside the words where it is wide |
+| [WCAG 2.2, 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | A bar that stays must not cover what has the focus; `scroll-padding` is the way |
+| Material 3, navigation bar | Its page has no words without its script. What the plan took from it stands in `docs/plans/ar-17/README.md` |
+
+## Decided
+
+- **The list hangs on the field and not on the letter.** It stands still while one writes, and is as wide as the field on a phone. Lost: a list at the letter, which jumps, and which needs a hidden copy of the text to be measured.
+- **The first name is marked at once,** so `@mi` and Enter is enough. With no answer Enter is a new line, as ever.
+- **The key that takes a name is the list's alone.** A chat that sends with Enter hears it on the field, before the library would; so the library listens on the way down.
+- **A name is words.** Who is named is read from the text at each letter, so the way back, a paste and a changed letter need no code of their own. Two people with one name count by the one that was picked last.
+- **Words after a space must go on with the name.** Else "#1 priority" would become an order at the next Enter.
+- **The name is put in as if it was typed** (`execCommand`), so one Ctrl Z takes it back. Browsers call that way old, and there is no other one that keeps the way back; with none of it the text is set by hand.
+- **The foot bar is measured,** for larger letters take a second line. A fixed number in CSS would be wrong there.
+- **In a wide window the app takes it away.** The library cannot know which other menu there is.
+
+## Left out, with its reason
+
+- A name with a ground of its own in the text: a native text area has one drawing for all. An editor of rich text is another component.
+- "More" in the foot bar: Apple advises against it. In the backlog.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-at-name lib-foot-bar
+cd ui && npx playwright test front-check -g "at name|foot bar"
+node docs/plans/ar-18/faults-39.mjs                             # 69 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.17: a month, and a date
+
+To press: `one-day.html`, one file (`build-17.py`). A repair shop asks for the day of a visit, and writes down the first day of work of a new colleague, with a switch for the four themes that the base draws. The address picks: `one-day.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=1&week=7&lang=pt&typed=2026-12-20` (what each does: the head of `build-17.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the month and the date, the box open, by key, on a day that is not free, under a hand, typed wrong, with a week from Sunday in Portuguese, and from right to left, light and dark. `pictures-17.mjs` stops when a box is not open or goes out of the window, when another day is picked, and when a letter is under 14 px | `phone-17.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-17.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-17.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Date picker dialog of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) | The box opens at the day of the field, or at today. Picking closes it. The month is a live region, and the names of the days are whole for a screen reader |
+| [Grid of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | One stop for all days, and the arrows in it |
+| [Calendar of Atlassian](https://atlassian.design/components/calendar/usage) | The arrows reach a day that is off too, and the reason stands in the text before it |
+
+`calendar.js`, which `date-range` has since AR-18.15, had the days and the keys already. It got two things: one day in the place of two, and days that are not free.
+
+## Decided
+
+- **The value is that of a native date input,** in `month` one that nobody sees. So the form, the reset, min and max are of the browser. Lost: a value in an attribute, with a second truth beside the form.
+- **The part `month` stands in the box of `date` as it stands alone.** One markup, one drawing, one set of keys.
+- **`date-range` is not changed.** Its box would get another markup, and AR-21.4 draws the old one now. In the backlog.
+- **A day that is not free is struck out, and one out of min and max is only faint.** With both struck out a month at the end of the range is a wall of lines.
+- **`data-off` has dates and days of the week in one list,** `"7 2026-12-24"`. Lost: a function of the app, which markup cannot carry.
+- **A day that is not free is wrong when it is typed too.** The words are those of the error of the field.
+- **The picked day has the loud colour of the theme:** the ink in rcl, the green of esc, the orange of portfolio, the green of a key that is on in grv. Nothing else on the days is loud but the point of today.
+
+## Left out, with its reason
+
+- Numbers of the weeks, a list of years, events on the days: no case has them. In the backlog (`docs/NEXT.md`).
+- A button "Today": the box begins there when the field is empty.
+- A press on the picked day that takes it back: in a form that must have a day it goes wrong by accident.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-month.spec lib-date.spec lib-date-range
+cd ui && npx playwright test front-check -g "a month|a date"
+node docs/plans/ar-18/faults-17.mjs                             # 41 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
 # AR-18.38: any colour, and stars
 
 To press: `paint-stars.html`, one file (`build-38.py`). The page of a bakery, with a switch for the four themes that the base draws. The address picks: `paint-stars.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=1&paint=teal&stars=0` (what each does: the head of `build-38.py`).

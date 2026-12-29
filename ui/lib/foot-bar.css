@@ -1,0 +1,12 @@
+/* The layout of a foot bar, one for all looks: over the whole foot of the window, with places that are equally wide. The sign stands over the words, and beside them where the bar has 600 px or more. A box with `contain: layout` round it holds the bar at its own foot.
+   --foot: how high it is, written by foot-bar.js. --foot-bar-most: how wide one place gets. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="foot-bar"]) { box-sizing: border-box; position: fixed; z-index: 1; inset-block-end: 0; inset-inline: 0; container-type: inline-size; padding-block-end: env(safe-area-inset-bottom, 0px); }
+:where([data-part="foot-bar"] > [data-el="list"]) { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+:where([data-part="foot-bar"] [data-el="entry"]) { display: grid; flex: 1 1 0; min-width: 0; max-width: var(--foot-bar-most, 220px); }
+:where([data-part="foot-bar"] [data-el="link"]) { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; text-align: center; }
+:where([data-part="foot-bar"] [data-el="link"] > [data-el="words"]) { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+@container (min-width: 600px) { :where([data-part="foot-bar"] [data-el="link"]) { flex-direction: row; } }
+/* the last row of the page is not under it, and neither is what has the focus: the browser scrolls it clear. A padding of the app wins, and a floating button has a rule of its own */
+:where(body:has(> [data-part="foot-bar"])) { padding-block-end: calc(var(--foot, 0px) + env(safe-area-inset-bottom, 0px)); }
+:where(:root:has([data-part="foot-bar"]):not(:has([data-part="floating-button"]:not([data-in])))) { scroll-padding-block-end: calc(var(--foot, 0px) + env(safe-area-inset-bottom, 0px)); }
+@media print { :where([data-part="foot-bar"]) { display: none; } :where(body:has(> [data-part="foot-bar"])) { padding-block-end: 0; } }

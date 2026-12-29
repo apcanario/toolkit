@@ -7,10 +7,13 @@
 [data-place="cut-words"] > [data-part] { width: 100%; }
 [data-place="comments"], [data-place="large-picture"] { align-content: start; }
 /* it stands at the foot of its tile, as at the foot of a window */
+[data-place="foot-bar"] { contain: layout; }
 [data-place="floating-button"] { contain: layout; --foot: 0px; }
 [data-place="two-lists"] { grid-template-columns: minmax(0, 1fr); align-content: start; }
 [data-place="button-group"] { align-content: start; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 [data-place="several-notes"] { gap: 0; }
+/* seven days in a tile of 288 px: less air at the sides, for each of them has a seventh */
+[data-place="month"] { justify-items: center; padding-inline: 8px; }
 [data-place="toolbar"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
 [data-place="side-panel"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 0; } [data-place="side-panel"] > [data-el="frame"] { height: 100%; }
 /* three lines of 48 px stand in a tile of 180 */
@@ -25,3 +28,7 @@
 @container (max-width: 340px) { [data-place]:is([data-place="checkbox"], [data-place="radio"]) { padding-block: 10px; } }
 /* on the board alone, the same as in frame.css for the fields drawn by hand: a layer for each, or Chromium paints a part of the tile again, one step of colour beside the rest */
 @media (prefers-reduced-motion: reduce) { [data-board-tiles] [data-place] :is(input:not([type="range"]), textarea) { will-change: transform; } }
+/* AR-21.5: a table fills its tile, and its rows scroll in it */
+[data-place="work-table"], [data-place="pick-rows"], [data-place="open-rows"], [data-place="own-columns"], [data-place="cells-to-edit"], [data-place="huge-table"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
+[data-place="act-on-many"], [data-place="pagination"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+[data-place="table-bar"], [data-place="history"] { grid-template-columns: minmax(0, 1fr); }

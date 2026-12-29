@@ -225,7 +225,7 @@ test('the page of one look has live parts and no swap', async ({ page }) => {
 test('the build dresses the grid as the browser does', async ({ browser, page }) => {
   // names that the library gives, the marks it writes, and the space between two tags are not part of the dress
   const dress = (p: Page) => p.locator('#grid').evaluate(host => {
-    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
+    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches('[data-part="text-editor"] > [data-el="area"]') ? [] /* the script draws the text from the value */ : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
     return [...host.shadowRoot!.querySelectorAll('[data-cell]:not([data-board-waits])')].map(say); // one that waits for its drawing shows nothing
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
@@ -462,7 +462,7 @@ test('one part in all looks: the way back of the browser closes it, a switch goe
 test('one part in all looks: the way back goes to the same place, by each way and after a reload', async ({ page }) => {
   for (const way of ['Escape', 'All parts', 'back', 'reload']) {
     await page.goto(FILE);
-    const name = page.getByRole('button', { name: 'Row in all looks' });
+    const name = page.getByRole('button', { name: 'Row in all looks', exact: true });
     await page.evaluate(() => scrollTo(0, 520));
     // the tile is far down now, and WebKit does not bring it with scrollIntoViewIfNeeded(): then the tap would scroll, after the place was asked for
     await name.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));

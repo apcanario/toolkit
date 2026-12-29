@@ -16,7 +16,7 @@
     "a native select with its options, and a label that is always in sight",
     "a first option with an empty value and a word that asks, when there is no good answer to begin with; then required does its work",
     "the words of the hint and of the error, with hidden on the error",
-    "for a date the native date input, and not three lists"
+    "for a date the component date, and not three lists"
   ],
   "words": [
     "the label is a noun: \"Sound\"",

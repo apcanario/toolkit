@@ -1,0 +1,89 @@
+{
+  "part": "at-name",
+  "group": "inputs",
+  "source": "The line \"@ and a name in a text\" of docs/plans/ar-17/README.md, and the pattern combobox of WAI-ARIA with a first answer that is marked at once. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+    "at-name": "any element in the field, round the input, the box and the line that is heard; it is the part",
+    "input": "a native textarea, or an input with type=\"text\", with an id and a name: the text goes out as one wrote it",
+    "value": "optional: a second textarea after it, with a name and hidden. It takes the values of those who are named, one on each line, and goes with the form. What the app wrote there for a name that it has not offered stays for as long as the text stands as it was, from its first sign on. Of two with one name it says which one",
+    "box": "a native popover with popover=\"manual\", for the lists and the words under them",
+    "list": "in the box: a ul with an aria-label, one for each sign",
+    "option": "in a list: one answer, 0 to about 500, with data-value; with none its value is its words. aria-disabled=\"true\": it is there and cannot be picked",
+    "name": "optional, in an option: the words that go into the text. With none it is all of the option",
+    "more": "optional, in an option, after the name and a space: what one knows it by. It is searched too",
+    "said": "in the box: what holds the lines wait, none and full. A screen reader hears when one comes",
+    "wait": "optional, needed with data-asks: words for the time until the answers are there, with hidden in the markup",
+    "none": "words for a list with no answer, with hidden in the markup",
+    "full": "optional, for an input with maxlength: words for a name that has no room, with hidden in the markup",
+    "told": "an empty element after the box, heard and not seen: how many answers there are, and which key takes one"
+  },
+  "takes": {
+    "data-sign": "on a list: the sign that opens it, one character such as \"#\". With none it is \"@\"",
+    "data-asks": "optional, on the part: the app finds the answers, as on a server. With none all of them are in the markup. For a text that names somebody already, put their options into the list at the start: then they count as each other name",
+    "data-side": "optional, on the box: \"over\", for a field at the foot of a chat. With none it is under the field, and over it when there is more room",
+    "data-one, data-text": "on told: the words for one answer, and for {count} of them; data-few and so on as in `count`"
+  },
+  "layout": "at-name.css and hang.css: the input takes the line, and the box is as wide as the input. The list in it scrolls. --pick-high: the greatest height of a list",
+  "states": {
+    "rest": "",
+    "hover": "input:hover, option:hover",
+    "focus": "input:focus-visible",
+    "pressed": "option:active",
+    "empty": "input:placeholder-shown",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open",
+    "marked": "option[data-now]: Enter takes this one",
+    "off": "option[aria-disabled=\"true\"]",
+    "waits": "list[aria-busy=\"true\"], and wait shows",
+    "none found": "none:not([hidden]), and the list is hidden",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled",
+    "read only": "input:read-only",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "input, change": "native, at the input. A name that was picked comes as if it was typed, so one Ctrl Z takes it back",
+    "partchange": "{value, words, sign, option}, before a name is put in; preventDefault() leaves the text as it is. {text, sign, signal}, with data-asks: the app is asked, at the sign and 200 ms after the last letter. {valid} comes from the field",
+    "sync(part)": "the app calls it after it writes the text in code"
+  },
+  "calls": {
+    "namesIn(part)": "those who are named, in the order of the text: [{value, words, sign, from, to}]. For a link round each name where the text is read"
+  },
+  "answers": "with data-asks the library writes aria-busy=\"true\" on the list and sends {text, sign, signal}. The app writes the options, and takes aria-busy away, also when it found none and when it failed; then it writes into none that it failed. A newer question aborts the signal of the older one: give it to fetch(). After \"pez\" has no answer \"peze\" is not asked",
+  "keys": {
+    "@, #": "at the beginning, or after a space, a line or a bracket: the list of that sign opens, with the first name marked. In \"pedro@mill\" it does not",
+    "letters": "the list gets shorter: each word that is typed must be in the answer, with no regard to capitals and accents. After a space the name must go on as it is typed",
+    "ArrowDown, ArrowUp": "with the list open: the next name, the one before, and round. Else native",
+    "Enter, Tab": "with a name marked: it stands in the text with a space after it, and the list closes. The app does not hear this key. With no list, and with no answer: native",
+    "Escape": "closes the list and keeps the text; for this sign it stays closed",
+    "ArrowLeft, ArrowRight, Home, End": "native, in the text. The list follows, and closes when one leaves the name",
+    "Shift+Enter, Shift+Tab": "native, also with the list open"
+  },
+  "rule": "a name is words in the text and nothing else, so a person can change it, copy it and take it away. It counts for as long as it stands there whole after its sign, with no regard to capitals: value and namesIn() are read from the text at each letter. A whole name that was typed and not picked counts too, but not when two have the same one: then the one that was picked counts, until the text is empty or a reset comes. Words with a space that nobody has close the list, for they are a sentence. With maxlength a name that has no room is not put in",
+  "sets": [
+    "the text of the input, after a pick, and the value",
+    "aria-autocomplete, aria-haspopup, aria-controls and aria-activedescendant on the input; autocomplete=\"off\" on both",
+    "role listbox and tabindex -1 on the lists, role option and aria-selected on the options, data-now on the marked one",
+    "hidden on the options, the lists, wait, none and full; aria-busy=\"true\" on the list",
+    "role status on said and on told, and the words of told",
+    "disabled on the value, from the input",
+    "what hang.js sets on the box: left, top, data-hangs; data-side while it is over the field"
+  ],
+  "controlled": "with data-controlled on the part the app writes the text, the value, the options and their hidden, aria-busy, and all roles. The library opens and closes the box, moves the mark and sends partchange",
+  "front_draws": [
+    "what `field` asks for, and the input with room for a few lines",
+    "the box: a ground, an edge that tells it from the page, a padding; no place and no width",
+    "the marked name in more than its colour, and one that is off",
+    "the lines under the list",
+    "a hit area of 44 px for a name, 24 px or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node",
+    "draws a name in the field in another way than the words round it",
+    "asks a server",
+    "tells anybody that they were named"
+  ]
+}

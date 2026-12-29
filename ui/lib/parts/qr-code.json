@@ -1,0 +1,56 @@
+{
+  "part": "qr-code",
+  "group": "reading",
+  "source": "The line \"QR code, watermark\" of docs/plans/ar-17/README.md (\"QR code\" in short-list.md: for print and phones): the states of Ant Design, the text name and the link beside it. The code itself: ISO/IEC 18004. No app has it yet",
+  "elements": {
+    "qr-code": "a figure, named by aria-labelledby; it is the part",
+    "place": "with hidden in the markup: the square with the code, or with the words in its place. The library shows it",
+    "code": "in place: an svg with role=\"img\" and an aria-label that says what the code is for",
+    "dots": "in code: an empty path. The library writes the dark squares into it",
+    "said": "in place, with role=\"status\": round the four lines below, so a screen reader hears the one that comes",
+    "waits": "in said, with hidden: words for a code that is on its way",
+    "old": "in said, with hidden: words for a code that holds no longer",
+    "read": "in said, with hidden: words for a code that a phone has read",
+    "long": "in said, with hidden: words for a text that is too long for a code",
+    "again": "optional, in place: a button with hidden, for a new code. It shows while the code is old",
+    "words": "a figcaption, beside the code",
+    "name": "in words: what one gets, in a few words",
+    "more": "optional, in words: what to do, or the same text for a person who has no camera",
+    "link": "optional, in words: a native link. Its address is what the code says, so the two are never different"
+  },
+  "takes": {
+    "data-text": "on the part: the text of the code, when it is not the address of the link",
+    "data-is": "on the part: \"waits\", \"old\" or \"read\", from the app. With none the code is there. With no link and no text it waits",
+    "data-level": "on the part: how much of the code may be dirty or covered: L 7 %, M 15 %, Q 25 %, H 30 %. M with none. It gets more by itself where that makes the code no larger",
+    "--qr-size": "how wide the place of the code is: 240px, and 180px dense. In it each square is a whole number of pixels, 3 or more, and a long text makes the place wider"
+  },
+  "layout": "qr-code.css: the code, and the words beside it, or under it in a narrow place. The place keeps its size while there is no code, so nothing jumps. Each square is a whole number of pixels, as long as the place is wide enough for it. On paper the button is away",
+  "states": {
+    "rest": "the code is there",
+    "hover": "link:hover, again:hover",
+    "focus": "link:focus-visible, again:focus-visible",
+    "pressed": "link:active, again:active",
+    "waits": "[data-is=\"waits\"], or nothing to say: words in the place, and no link",
+    "old": "[data-is=\"old\"]: words and the button in the place, and no link",
+    "read": "[data-is=\"read\"]: words in the place, and no link",
+    "too long": "more than 666 bytes at M, 858 at L, 482 at Q, 382 at H: words in the place, and the link stays",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": {"said, again": "as one reads: the words, and under them the button"},
+  "events": {
+    "partchange": "{ again: true } on the part, after a press on the button. The part waits then, until the app has brought a new address or text and taken data-is away; it can do so at once, in the listener. One that draws the whole part again there gives it an id, or the focus is lost. preventDefault() keeps the old state"
+  },
+  "calls": {
+    "codeOf(text, level)": "the code of a text as rows of 0 and 1, or null when it is too long",
+    "pathOf(code)": "the same as a path of an svg, with its viewBox"
+  },
+  "keys": {
+    "Tab": "native: to the link, or to the button",
+    "Enter, Space": "native: the link opens, the button asks for a new code. The focus goes to the part while it waits, and to the link when the code is there"
+  },
+  "rule": "the code is made in the page: no request, and nobody else sees the text. An old code is taken out of the page, and not only covered",
+  "sets": ["hidden on place, code, waits, old, read, long, again, link and more", "viewBox on code, d on dots", "--qr-count on the part", "data-is=\"waits\" after a press on the button", "tabindex=\"-1\" on the part, as long as it has the focus"],
+  "controlled": "with data-controlled the app writes all of these, with codeOf() and pathOf(); the library sends partchange",
+  "front_draws": ["dark squares on a light ground in light and in dark, with 7:1 or more", "four squares of free ground round the code", "a line round the place", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more, 24 or more when dense", "text at 4.5:1"],
+  "library_never": ["sends the text to a service", "says that a phone has read it: the app knows that", "puts a picture into the middle of the code", "shortens a link"]
+}

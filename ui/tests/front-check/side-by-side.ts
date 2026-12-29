@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../../front-check-instruments.mjs';
 
 const GROUP = 16, TABS = 10; // with 32 the workers ended 45 s after each other. The tabs of all workers together: with 12 the longest run would pass the time of a test on GitHub
-// the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then: fewer tabs, and these tests stand first in their file, with tests of one run after them
-const CLOCK = { group: 8, tabs: 8 };
+// the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then. So they have one tab for each of 4 workers, and stand first in their file, with tests of one run after them:
+// before the tests of a tint and of the starter, which open more tabs, and before the groups of front-check.spec.ts
+const CLOCK = { group: 8, tabs: 4 };
 const LIB = fileURLToPath(new URL('../../lib', import.meta.url));
 type Case = readonly [name: string, parts: string | readonly string[], ...rest: any[]];
 

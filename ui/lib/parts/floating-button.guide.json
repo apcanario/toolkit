@@ -75,7 +75,8 @@
     "button",
     "menu",
     "page-head",
-    "split-button"
+    "split-button",
+    "foot-bar"
   ],
   "status": {
     "state": "progress",

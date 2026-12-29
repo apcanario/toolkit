@@ -1,0 +1,78 @@
+{
+  "part": "picture-row",
+  "group": "reading",
+  "source": "The line \"Carousel\" of docs/plans/ar-17/README.md (\"Picture row\" in short-list.md), and the WAI-ARIA pattern carousel for the buttons and the words. No app has it yet",
+  "elements": {
+    "picture-row": "any element with role=\"group\", named by aria-labelledby or aria-label; it is the part",
+    "head": "optional: round the name and the link",
+    "heading": "optional: a native heading, the name of the row",
+    "all": "optional: a native link to a page with all of them: the second way to the rest",
+    "list": "a ul with role=\"list\". It scrolls",
+    "item": "an li, one for each picture or card. All are equally wide",
+    "link": "optional, in item: a native link round the picture and its words. Another control in its place works too",
+    "name": "optional, in item: what it is, in a few words",
+    "more": "optional, in item: one more line, as a price or a day",
+    "foot": "with `hidden` in the markup: round the line, the words and the buttons. The library shows it when not all items fit",
+    "line": "in foot, with aria-hidden=\"true\": it shows which piece of the row is in view",
+    "at": "in foot: which ones are in view, in words",
+    "before": "in foot: a button with aria-label, to the items before",
+    "after": "in foot: a button with aria-label, to the items after",
+    "told": "with role=\"status\": what a screen reader hears after a button, or a key on the row itself, moved it. Not seen"
+  },
+  "takes": {
+    "data-text": "on at: the words, with {from}, {to} and {all}",
+    "data-one": "on at: the words when one item is in view, with {n} and {all}",
+    "--row-view": "how many stand in view at once, 1 for one large picture at a time. With none: 2, and 3 from 520 px of its own width, 4 from 800, 5 from 1100",
+    "--row-shape": "the shape of a picture, 4 / 3 with none"
+  },
+  "layout": "picture-row.css: one row with as many whole items as it has room for, so it begins and ends at the edges of its place. It needs a place with a width of its own. A finger, a wheel and a button always stop at the edge of an item. The name of the row and the link stand over it; the line, the words and the two buttons under it. On paper all items are there, in rows",
+  "states": {
+    "rest": "",
+    "hover": "link:hover, all:hover, before and after:hover",
+    "focus": "link:focus-visible, all:focus-visible, before and after:focus-visible, list:focus-visible",
+    "pressed": "link:active, all:active, before and after:active",
+    "at an end": "before or after with aria-disabled=\"true\"; it keeps the focus",
+    "all in view": "foot[hidden]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "name, more": "as one reads: under the picture",
+    "before, after": "as one reads: before comes first"
+  },
+  "events": {
+    "partchange": "{ at, item, by } on the part, before the row moves: the number and the element of the first item that will be in view, and what moved it: button, key, focus or app. preventDefault() keeps the row where it is. A finger or a wheel sends nothing"
+  },
+  "calls": {
+    "show(el, item)": "brings an item into view, if it is not"
+  },
+  "keys": {
+    "Tab": "native: each link is a stop, and the browser brings it into view; then the two buttons. When nothing in the items can be pressed, the row itself is one stop",
+    "ArrowLeft, ArrowRight": "on an item: to the next one that has something to press, as one reads. On the row itself: one item on. No way round at an end",
+    "Home, End": "to the first and to the last item",
+    "Enter, Space": "native: a link opens, a button moves the row by as many items as are in view. The focus stays on the button"
+  },
+  "rule": "it never moves by itself. All items are always there for a screen reader, as a list, also those that are not in view",
+  "sets": [
+    "hidden on foot",
+    "aria-disabled on before and after",
+    "the text of at and of told",
+    "--row-from and --row-part on the part, for the line",
+    "tabindex=\"0\" and data-stop on the list, with the name of the part, when nothing in it can be pressed"
+  ],
+  "controlled": "with data-controlled on the part the app writes all of these and scrolls the list; the library sends partchange. When `by` is focus, the app puts the focus on the item too",
+  "front_draws": [
+    "the pictures on one grid, all of one shape",
+    "the piece of the line that is in view with 3:1, and thicker than the rest of it",
+    "a button at its end",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "moves by itself",
+    "goes round from the last item to the first",
+    "hides an item from a screen reader",
+    "loads a picture, or asks for more items",
+    "moves the focus to an item when a button moves the row"
+  ]
+}

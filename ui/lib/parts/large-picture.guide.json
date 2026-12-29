@@ -69,7 +69,8 @@
   "related": [
     "gallery",
     "sheet",
-    "picture-dictionary"
+    "picture-dictionary",
+    "picture-row"
   ],
   "status": {
     "state": "progress",
