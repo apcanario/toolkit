@@ -1,0 +1,12 @@
+/* The page of the app: where its pieces stand. It knows no theme. What it needs of one are names of the base (--a-...), and each theme has them. */
+body { margin: 0; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); }
+main { box-sizing: border-box; min-width: 0; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; }
+.list, .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.stack { gap: 24px; }
+h2:not([data-el]) { margin: 0; font: var(--a-weight-head) var(--a-size-title)/1.2 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[hidden] { display: none !important; }
+/* four in one row, or two and two: never three and one */
+.numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .body { grid-template-columns: auto minmax(0, 1fr); } main { padding: 24px; gap: 32px; } }
