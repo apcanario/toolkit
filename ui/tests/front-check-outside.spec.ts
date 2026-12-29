@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INSTRUMENTS } from '../front-check-instruments.mjs';
 import { check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
 import { asOneStep, sideBySide } from './front-check/side-by-side';
@@ -78,15 +79,14 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#1d57c4"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#1d57c4/],
 ];
 
-const fonts = (dir: string, name: string) => {
+type Planted = typeof PLANTED[number];
+const plant = async ([name, parts, changes, faults]: Planted, browser: Browser, out: string) => {
+  const dir = copy(out, changes);
   if (name === 'a typeface with no licence') rmSync(join(dir, 'fonts/OFL-Inter.txt'));
   if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
-};
-sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, faults], browser, out) => {
-  const dir = copy(out, changes);
-  fonts(dir, name);
   return check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, page: true, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
-}, ([, , , faults, line], found) => {
+};
+const found = ([, , , faults, line]: Planted, found: any) => {
   const lines = found.faults.map(lineFor).join('\n');
   expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
   expect(lines).toMatch(line);
@@ -99,7 +99,11 @@ sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, fa
     expect(WORDS[f.rule][1].length).toBeGreaterThan(20);
   }
   expect(page.replace(/data:[^"')]+/g, '')).not.toMatch(/(?:src|href)=["']?(?:https?:)?\/\//);
-});
+};
+// first the instruments, which are looked at by the clock; then the others one at a time, so that the last of the instruments has no full machine beside it
+const played = ([, parts]: Planted) => parts.split(',').some(p => INSTRUMENTS.includes(p));
+sideBySide(PLANTED.filter(played), name => `planted: ${name}`, plant, found, true);
+for (const one of PLANTED.filter(p => !played(p))) test(`planted: ${one[0]}`, async ({ browser }, info) => found(one, await asOneStep(browser, () => plant(one, browser, info.outputDir))));
 
 const FINE: [string, string, Change[]][] = [
   ['a picture beside the words stays where it is', 'card', [['markup/card.html', '<article', '<i class="sun"></i><article'], NOT('.sun', 'position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);')]],
@@ -112,11 +116,10 @@ const FINE: [string, string, Change[]][] = [
   ['a line round the tile moves the places by its width', 'handpan', [NOT('.tile', 'border: 3px solid var(--line);')]],
   ['a reserved name with its note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)'), ['fonts/SOURCE.txt', null, 'Marcellus\nFrom https://fonts.example/marcellus, not changed.']]],
 ];
-sideBySide(FINE, name => `no false alarm: ${name}`, async ([name, parts, changes], browser, out) => {
-  const dir = copy(out, changes);
-  fonts(dir, name);
-  return check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, modes: ['light'] });
-}, (_, { faults }) => {
+for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async ({ browser }, info) => {
+  const dir = copy(info.outputDir, changes);
+  if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
+  const { faults } = await asOneStep(browser, () => check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, modes: ['light'] }));
   expect(faults.map(lineFor)).toEqual([]);
 });
 

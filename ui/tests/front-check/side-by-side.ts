@@ -1,19 +1,22 @@
 // Many tests that each make one run of the check. A run waits most of its time for the next frame of a screen, so a worker with one run at a time leaves the machine half idle.
 // Here the tests of a group stay in one worker, and the runs of the next ones go on while this one waits. Each test keeps its name, a folder and a run of its own, and its own answer.
-import { test, type Browser } from '@playwright/test';
+import { expect, test, type Browser } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INSTRUMENTS } from '../../front-check-instruments.mjs';
 
-const GROUP = 16; // small enough that no worker ends long after the others
+const GROUP = 16, TABS = 10; // with 32 the workers ended 45 s after each other. The tabs of all workers together: with 12 the longest run would pass the time of a test on GitHub
+// the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then: fewer tabs, and these tests stand first in their file, with tests of one run after them
+const CLOCK = { group: 8, tabs: 8 };
 const LIB = fileURLToPath(new URL('../../lib', import.meta.url));
 type Case = readonly [name: string, parts: string | readonly string[], ...rest: any[]];
 
 /** How long the run of a case is beside the others, by the controls in its parts: each is looked at in each of its states. A wrong guess costs time and no answer. */
 const controls = new Map<string, number>();
 function long([, parts]: Case) {
-  const of = (part: string) => { const file = ['parts', 'instruments'].map(f => join(LIB, f, `${part}.html`)).find(existsSync); return file ? readFileSync(file, 'utf8').match(/<(?:a|button|input|select|summary|textarea)\b/g)?.length ?? 0 : 0; };
+  const of = (part: string) => { const file = ['parts', 'instruments'].map(f => join(LIB, f, `${part}.html`)).find(f => existsSync(f)); return file ? readFileSync(file, 'utf8').match(/<(?:a|button|input|select|summary|textarea)\b/g)?.length ?? 0 : 0; };
   let sum = 0;
   for (const part of typeof parts === 'string' ? parts.split(',') : parts) { if (!controls.has(part)) controls.set(part, of(part)); sum += controls.get(part)!; }
   return sum;
@@ -24,22 +27,39 @@ function long([, parts]: Case) {
 export const asOneStep = <R>(browser: Browser, run: () => Promise<R>): Promise<R> => { const one = browser as any; return one._wrapApiCall ? one._wrapApiCall(run, { internal: true }) : run(); };
 
 /** `begin` makes the folder and the run of one case, `judge` says in its test if the answer is right. What `begin` throws is thrown in the test of that case. */
-export function sideBySide<C extends Case, R>(cases: readonly C[], title: (name: string) => string, begin: (one: C, browser: Browser, dir: string) => Promise<R>, judge: (one: C, answer: R) => void) {
-  const groups = Math.ceil(cases.length / GROUP);
+export function sideBySide<C extends Case, R>(cases: readonly C[], title: (name: string) => string, begin: (one: C, browser: Browser, dir: string) => Promise<R>, judge: (one: C, answer: R) => void, clock = false) {
+  const clocked = cases.find(([, parts]) => (typeof parts === 'string' ? parts.split(',') : parts).some(p => INSTRUMENTS.includes(p)));
+  if (clocked && !clock) throw new Error(`"${clocked[0]}" has an instrument in it: its test stands with those of the clock, in front-check-outside.spec.ts`);
+  const { group: size, tabs: most } = clock ? CLOCK : { group: GROUP, tabs: TABS }, groups = Math.ceil(cases.length / size);
   for (let g = 0; g < groups; g++) test.describe(() => {
     test.describe.configure({ mode: 'default' }); // one worker, in this order; after a test that fails the rest goes on in a new one
     // the cases of one part stand together in the list and are dealt out here, and the long ones of a group are judged last
-    const group = cases.filter((_, i) => i % groups === g).sort((a, b) => long(a) - long(b)), runs = new Map<number, Promise<R>>();
+    const group = cases.filter((_, i) => i % groups === g).sort((a, b) => long(a) - long(b)), runs = new Map<number, Promise<{ answer: R; ms: number }>>();
+    let going = false;
     for (const [at, one] of group.entries()) test(title(one[0]), async ({ browser }, info) => {
-      if (!runs.size) {
-        // as many tabs in all workers as the check itself opens: three for each processor, 12 at the most
-        const tabs = Math.max(1, Math.floor(Math.min(12, 3 * cpus().length) / info.config.workers)), dir = info.outputDir;
+      const start = (i: number) => {
+        if (!runs.has(i)) {
+          const began = Date.now(), run = asOneStep(browser, async () => begin(group[i], browser, join(info.outputDir, String(i)))).then(answer => ({ answer, ms: Date.now() - began }));
+          run.catch(() => {}); // it is told in the test of the case
+          runs.set(i, run);
+        }
+        return runs.get(i)!;
+      };
+      const mine = start(at); // with -g the tests before it can be left out, and then nobody has begun it
+      if (!going) {
+        going = true;
+        const all = Math.min(most, Math.ceil(most / 4 * cpus().length)), tabs = Math.max(1, Math.floor(all / info.config.workers) + (info.parallelIndex < all % info.config.workers ? 1 : 0));
         let first = at, last = group.length - 1;
-        const go = async (next: () => number) => { while (first <= last) { const i = next(), run = asOneStep(browser, async () => begin(group[i], browser, join(dir, String(i)))); runs.set(i, run); await run.catch(() => {}); } };
-        // one tab goes on in the order of the tests, so the test that waits has its run; the others come from the end, so a long run has begun well before its test, whose time is that of each test
+        const go = async (next: () => number) => { while (first <= last) await start(next()).catch(() => {}); };
+        // one tab goes on in the order of the tests, so the test that waits has its run; the others come from the end, so a long run has begun well before its test
         for (let i = 0; i < tabs; i++) void go(i ? () => last-- : () => first++);
       }
-      judge(one, await runs.get(at)!);
+      const { answer, ms } = await mine;
+      info.annotations.push({ type: 'run', description: `${ms} ms` });
+      // the test waits only for the end of its run, so the time of a test is asked of the whole run here
+      if (ms > info.timeout * 2 / 3) console.log(`near the time of a test: ${title(one[0])}: ${ms} ms`);
+      expect(ms, `the run of the check, in ms: it has the time of a test`).toBeLessThan(info.timeout);
+      judge(one, answer);
     });
   });
 }
