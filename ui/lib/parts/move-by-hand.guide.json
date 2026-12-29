@@ -13,6 +13,11 @@
   ],
   "not_when": [
     {
+      "say": "the rows have days, and what counts is when each one is done",
+      "instead": "plan",
+      "why": "it shows the days, and there a bar is moved to others"
+    },
+    {
       "say": "a person renames the rows too, takes some away and adds new ones",
       "instead": "edit-list",
       "why": "it has a field in each row, and two buttons are enough for a list that seldom changes its order"

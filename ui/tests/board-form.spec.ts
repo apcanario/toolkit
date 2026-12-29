@@ -54,6 +54,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.closest('[data-part="edit-in-place"] [hidden], [data-part="upload"] [data-el="row"][hidden]') || e.matches('[data-part="upload"] [data-el="again"][hidden]')) continue;
           // the fields of the steps where one is not: one step is there at a time
           if (e.closest('[data-part="form-steps"] [data-el="page"][hidden]')) continue;
+          // the buttons that move a bar come with a bar in the hand. The front check measures them there
+          if (e.closest('[data-part="plan"] [data-el="tools"][hidden]')) continue;
           // nothing here, and the button after a bad end: the work table shows them in their state
           if (e.closest('[data-part="work-table"] [hidden]')) continue;
           // the box that carries "all of the list", which nobody sees, and its button, which comes when the whole page is ticked

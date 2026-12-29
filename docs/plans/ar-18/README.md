@@ -1693,6 +1693,57 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.46: a plan with bars
+
+To press: `plan.html`, one file (`build-46.py`). The work of a pottery: three weeks that one moves about, and a year that one only reads. A switch for the four themes that the base draws. The address picks: `plan.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&held=bowls&at=fire&open=1&grey=1&none=1` (what each does: the head of `build-46.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px, light and dark: in the hand, by key, with no colour, the list, a year, no work, from right to left, at 320 px, dense, and a plan that gets longer. `pictures-46.mjs` stops when other days stand under the plan, when a day of the scale lies on another or goes out, and when a letter is under 14 px | `phone-46.jpg` |
+| Before and after at 1440 px, dense, one in the hand, and at 1024 px for a finger with no colour | `desktop-46.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px, light and dark | `themes-46.jpg` |
+
+## What was read, on 2026-12-29
+
+| Source | What it decided |
+|---|---|
+| "Plan with bars over time" in `docs/plans/ar-17/README.md` | The states: today, late, done, a point in time, one that is fixed. No system there has such a plan, and the W3C has no pattern for one |
+| [WCAG 2.2, 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | A way by key is not enough beside a drag: one press must do it too. So there are six buttons, for the days and for the length |
+| [A list that one puts in order, of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) | Each move is said, and the focus stays at what moved |
+| [Button of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/) | Enter and Space, and `aria-pressed` for the one in the hand |
+| [Keys, of the W3C](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) | One stop for all bars, and the arrows between them. No Alt with an arrow to the side: that is the way back of a browser |
+| `move-by-hand` of this library | Enter takes and puts down, Escape goes back. A person who knows one knows the other |
+
+The pages were read after the first code of this row, and not before it, as `plan.md` of AR-17 asks. They changed nothing in it.
+
+## Decided
+
+- **The list is the source.** It stands in the component, the bars are drawn from it, and a move writes in it. Lost: days in the script and a list beside them, which can say different things.
+- **A bar must be in the hand before a key moves it.** Lost: arrows that move at once. A person who only looks round with the keys would change the plan.
+- **The whole row is the button,** so a day that is 4 px wide on a phone can be pressed too. Lost: the bar alone as the button.
+- **The buttons stand under the plan** and stay in view at the foot of the window while a bar is in the hand. Lost: buttons at the bar, which cover its neighbours.
+- **The app hears one word, when the bar is put down.** Lost: an event for each day.
+- **It always fits its box.** Days, weeks, months or years stand over it, as many as have room. Lost: a plan that scrolls to the side in a page that scrolls down.
+- **The plan gets longer when a bar leaves it by key, and does not get shorter while a person works,** or all bars would jump.
+- **How it stands has a form and a word.** What waits is empty, done is full, late has strokes.
+- **The app says what is late.** The library does not know why a day went by.
+- **No line goes through a name.** The lines of the days stand in the rows, where a bar can be, and on a phone they stop under the name. Lost: lines over the whole plan with a ground behind each name, which is a patch on the page of esc.
+- **Drawn by the base, so in four themes.** No theme adds a rule. The row said "Look rcl only". The conductor of the run said what it means: no drawing by hand for another look. So a list that holds the base back in three themes went out again.
+
+## Left out, with its reason
+
+- Lines from one piece of work to the next, wider days, hours, and more than one bar in a row: in the backlog (`docs/NEXT.md`). Each is work of its own, and no app has a plan yet.
+- "Moved but not saved" as a form of its own: the bar stands on its new days, and goes back with a sentence when the write fails.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-plan
+cd ui && npx playwright test front-check -g "plan"
+node docs/plans/ar-18/faults-46.mjs                             # 79 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
 # AR-18.45: charts, points
 
 To press: `points.html`, one file (`build-45.py`). A bakery again: cold and hot drinks by the degrees of the day, with one day that stands apart, two days at one point and one day whose degrees nobody wrote down; how long a delivery takes by its way; and the weight of a loaf, day by day. A switch for the four themes that the base draws. The address picks: `points.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=11&open=1&grey=1` (what each does: the head of `build-45.py`).

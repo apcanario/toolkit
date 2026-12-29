@@ -1,0 +1,119 @@
+{
+  "part": "plan",
+  "group": "lists",
+  "source": "The line \"Plan with bars over time\" of docs/plans/ar-17/README.md. No system there has one with a way by key, so the way by key is that of move-by-hand, and WCAG 2.2, 2.5.7, asks for a way with no drag. No app has it yet",
+  "elements": {
+    "plan": "a figure, named by aria-labelledby or aria-label; it is the part",
+    "head": "a figcaption round the name and what it says",
+    "heading": "a native heading, the name: whose work, and of when",
+    "text": "optional: one or two sentences that say what one sees, or what one can do",
+    "stage": "with `hidden` in the markup: round all that needs the script",
+    "plot": "empty, with role=\"group\" and aria-label: the library writes a button for each piece of work in it, the days over them, and the line of today",
+    "desk": "under the plot: what is read now, and the tools",
+    "now": "round what, when, long and more",
+    "what": "empty: the name of the work that is read now",
+    "when": "empty: its days",
+    "long": "empty: how many days, with the words for it",
+    "more": "empty: who does it, and how it stands",
+    "tools": "with role=\"group\", aria-label and `hidden`: the buttons for the bar in the hand. With no tools nobody can move a bar",
+    "pair": "in tools: two buttons that go together, with their word",
+    "word": "in pair: the word for the two",
+    "earlier": "a button with aria-label: a day earlier",
+    "later": "a button with aria-label: a day later",
+    "shorter": "a button with aria-label: a day shorter, at its end",
+    "longer": "a button with aria-label: a day longer, at its end",
+    "ends": "in tools: round put and back",
+    "put": "a button of the part button: the bar stays where it is",
+    "back": "a button of the part button: the bar goes back to where it was",
+    "none": "with `hidden`: what stands here when there is no work",
+    "told": "empty: what a screen reader hears of a move",
+    "facts": "a native details with `open`, round the list. The library closes it when the bars are there",
+    "summary": "its native summary",
+    "list": "a native list, and the only place of the days",
+    "item": "an li, one piece of work, with data-value and data-from",
+    "name": "in item: what is done, in one to four words",
+    "days": "in item: its days in words. The library writes them again in the language of the page",
+    "who": "optional, in item: who does it",
+    "state": "optional, in item: how it stands, in one word"
+  },
+  "takes": {
+    "data-from on item": "the first day, as 2026-01-05",
+    "data-to on item": "the last day, and the work goes on to its evening. With none it is a point in time, as a market day",
+    "data-is on item": "done or late: how the bar is drawn. The word for it stands in state",
+    "data-fixed on item": "nobody can move this one",
+    "data-value on item": "the name that your code has for it",
+    "data-today": "on the part: the day of the line. With none it is the day of the person's clock",
+    "data-now": "on plot: the word at that line. With none there is no line",
+    "data-least, data-most": "on the part, optional: the first and the last day that a bar can have",
+    "data-one, data-text": "on long: the words for one day and for more, with {count}. A language with more forms has data-few and so on",
+    "data-taken, data-text, data-put, data-back, data-no": "on told: the sentences for a bar that is taken, moved, put down, back in its place, and for one that is fixed, with {name}, {when}, {long} and {was}",
+    "data-open": "on facts: the list stays open"
+  },
+  "layout": "plan.css: the name and what it says, the days, a row for each piece of work with its name over its bar, the desk, the list. From 560 px of its own width on the names stand at the side. The plan is as wide as its box and never scrolls to the side: the days, the weeks, the months or the years stand over it, as many as have room. While a bar is in the hand the desk stays in view at the foot of the window. From right to left all of it is turned round",
+  "states": {
+    "rest": "",
+    "hover": "[data-shown]: this row is read under the plot",
+    "focus": "bar:focus-visible, the four buttons, summary:focus-visible",
+    "pressed": "bar:active, the four buttons, summary:active",
+    "off": "aria-disabled=\"true\" on a button of tools: there is no day to go to",
+    "open": "facts[open]",
+    "held": "aria-pressed=\"true\" and [data-held] on the bar, tools is shown",
+    "done": "data-is=\"done\"",
+    "late": "data-is=\"late\"",
+    "fixed": "data-fixed",
+    "a point in time": "[data-point]",
+    "no work": "stage[hidden], none is shown",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "what, when, long, more": "as one reads",
+    "name, days, who, state": "as one reads"
+  },
+  "events": {
+    "partchange": "{ value, from, to, was, item, by } on the part, one time, when a bar is put down on other days: its data-value, the new first and last day, was: { from, to }, its li, and what moved it: key, button, mouse or finger. It comes before the list is written; preventDefault() takes the bar back. e.detail.until = a promise of your write: when it is false or fails, the bar goes back and it is said"
+  },
+  "calls": {
+    "show(el, item)": "goes to a piece of work, as an li or by its data-value, and draws the list as it is now. It sends nothing",
+    "sync(el)": "of core.js: after data-from, data-to, data-today, or `dir` or `lang` of the page changed and no word did. Another width, theme or face it sees by itself"
+  },
+  "keys": {
+    "Tab": "native: one stop at the plot, one at the words over the list, and while a bar is in the hand one at each button",
+    "ArrowDown, ArrowUp": "to the next bar and to the one before",
+    "Home, End": "to the first and to the last bar",
+    "Enter, Space": "native: takes the bar into the hand, and puts it down",
+    "ArrowRight, ArrowLeft": "with a bar in the hand: a day later, a day earlier. From right to left the other way round",
+    "Shift+ArrowRight, Shift+ArrowLeft": "with a bar in the hand: a day longer, a day shorter",
+    "PageDown, PageUp": "with a bar in the hand: a week later, a week earlier",
+    "Escape": "with a bar in the hand: it goes back. With none Escape is left for what is round the plan, as a dialog"
+  },
+  "rule": "the list is the only place of the days, and the bars are drawn from it. So the two never say different things. A bar moves by whole days, and all that a drag does a button and a key do too",
+  "sets": [
+    "hidden on stage, none, facts and tools",
+    "the buttons, the days and the line in plot",
+    "--lines on plot: the lines of the days and of today, as a background for the row of a bar. A look gives their inks, --day and --now",
+    "aria-label, aria-pressed and tabindex on each bar, and the focus on it",
+    "the text of what, when, long, more, told and of days",
+    "data-from and data-to on the item that was moved",
+    "role=\"status\" on told",
+    "aria-disabled on the four buttons",
+    "open on facts, one time, at the beginning"
+  ],
+  "controlled": "with data-controlled on the part the library sends partchange, puts the bar back and writes nothing in the list; the app writes its list and calls show(el, item), which draws it",
+  "front_draws": [
+    "a bar for each piece of work with 3:1 against the ground",
+    "what waits, what is done, what is late and what is a point in time, told apart with no colour",
+    "the bar in the hand as pressed",
+    "the row that is read",
+    "a weak line for each day, week or month, and a stronger one for today",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "moves another piece of work because one was moved",
+    "says that something is late or done: the app does",
+    "moves a bar by less than a day",
+    "puts two pieces of work in one row",
+    "draws a day that is not in the list"
+  ]
+}

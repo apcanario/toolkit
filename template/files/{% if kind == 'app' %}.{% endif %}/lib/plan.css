@@ -1,0 +1,30 @@
+/* The layout of a plan, one for all looks: its name and what it says, the words of the scale, a row for each piece of work, under them the one that is read with the buttons that move it, and the list.
+   A row has its name over its bar; from 560 px of its own width on the names stand at the side. --from and --to of a bar and --at of a day are parts of the whole width, from 0 to 1, and the library gives them. No colour and no gap: a look gives them, also the room for the words over the rows (28 px) and under them (24 px). :where() has no weight, so one class of a look wins. */
+:where([data-part="plan"]) { container-type: inline-size; min-width: 0; margin: 0; }
+:where([data-part="plan"]) :where([data-el="heading"], [data-el="text"], [data-el="now"], [data-el="none"], [data-el="told"]) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="plan"] [data-el="plot"]) { --side: 0px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+/* the words and the lines lie under the rows, and no pointer finds them */
+:where([data-part="plan"] [data-el="scale"]) { position: absolute; inset-block: 0; inset-inline: var(--side) 0; pointer-events: none; }
+:where([data-part="plan"] [data-el="scale"] > *) { position: absolute; inset-block-start: 0; inset-inline-start: calc(var(--at, 0) * 100%); white-space: nowrap; }
+/* a short line beside the word of a day, and beside "Today" at the foot; between them each row has its own */
+:where([data-part="plan"] [data-el="scale"] > *)::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; }
+:where([data-part="plan"] [data-el="today"]) { inset-block: auto 0; }
+/* near the end its word stands on the other side of its line */
+:where([data-part="plan"] [data-el="today"][data-late]) { inset-inline: auto calc((1 - var(--at)) * 100%); } :where([data-part="plan"] [data-el="today"][data-late])::before { inset-inline: auto -2px; }
+:where([data-part="plan"] [data-el="bar"]) { position: relative; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); width: 100%; margin: 0; padding: 0; text-align: start; }
+:where([data-part="plan"] [data-el="label"]) { min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="plan"] [data-el="word"]:empty) { display: none; }
+/* a finger that goes up or down scrolls the page, and one that goes to the side moves the bar */
+:where([data-part="plan"] [data-el="way"]) { position: relative; display: block; min-width: 0; touch-action: pan-y; }
+:where([data-part="plan"] [data-el="way"])::before { content: ""; position: absolute; box-sizing: border-box; inset-inline-start: calc(var(--from, 0) * 100%); width: max(6px, calc((var(--to, 0) - var(--from, 0)) * 100%)); }
+/* the lines of the days, behind the bar: --lines is from the library. They are laid out from the left, so a page from right to left turns them round */
+:where([data-part="plan"] [data-el="way"]) { isolation: isolate; } :where([data-part="plan"] [data-el="way"])::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; } :where([data-part="plan"] [data-el="way"]:dir(rtl))::after { scale: -1 1; }
+@container (min-width: 560px) { :where([data-part="plan"] [data-el="plot"]) { --side: clamp(140px, 30%, 260px); } :where([data-part="plan"] [data-el="bar"]) { grid-template: minmax(0, 1fr) / var(--side) minmax(0, 1fr); align-items: center; } :where([data-part="plan"] [data-el="way"]) { align-self: stretch; } }
+/* while a bar is in the hand its buttons stay in view, also under a long plan */
+:where([data-part="plan"] [data-el="desk"]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+:where([data-part="plan"] [data-el="desk"]:has(> [data-el="tools"]:not([hidden]))) { position: sticky; z-index: 1; inset-block-end: 0; }
+:where([data-part="plan"] [data-el="tools"], [data-part="plan"] [data-el="pair"], [data-part="plan"] [data-el="ends"]) { display: flex; flex-wrap: wrap; align-items: center; } :where([data-part="plan"] [data-el="pair"]) { flex-wrap: nowrap; }
+:where([data-part="plan"] [data-el="list"]) { margin: 0; padding: 0; list-style: none; }
+/* it is heard and not seen */
+:where([data-part="plan"] > [data-el="told"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print { :where([data-part="plan"] [data-el="facts"])::details-content { display: block; content-visibility: visible; height: auto; } :where([data-part="plan"] [data-el="tools"]) { display: none; } }

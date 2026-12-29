@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-18.46: a plan with bars (no version)
+AR-18.46 · 2026-12-29 · 08:19 to 10:41 UTC · 2 h 22 min (30 min of it a wait for the checks)
+- **`plan`:** bars on a line of time, one for each piece of work, with the days, the weeks, the months or the years over them, as many as have room. The native list stands in the component and is the only place of the days. With no script it is there, open.
+- **It moves by key, by button, by mouse and by finger.** A press or Enter takes a bar into the hand, the arrows move it by a day, with Shift they change its length, Enter puts it down and Escape brings it back. Six buttons do the same. The app hears it one time, and a write that fails puts the bar back.
+- **Right with no colour:** what waits is empty, what is done is full, what is late has strokes, a point in time is a square on its corner, and a word stands beside the name. The front check measures it.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme adds a rule. The 11 others and the starter say "not drawn yet". No limit of a check changed.
+- **No line goes through a name:** the lines of the days stand in the rows, where a bar can be.
+- To press: `docs/plans/ar-18/plan.html`. No version, no tag.
+
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
 TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
 - **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).
@@ -22,14 +31,6 @@ AR-21.7 · 2026-12-29 · 07:22 to 10:38 UTC · 3 h 16 min
 - **`ui/fronts/rcl/desk.css` is gone,** for the base draws all that stood in it. The pages of `docs/plans/ar-18/` have their old rules in `desk-by-hand.css`.
 - **Tests:** the planted faults of the seven in `front-check.spec.ts` stand in the theme now, with the same results; none went away. `lib-base.spec.ts` has the seven in three tests of the frame and no new test. The tests for a part that a look does not draw look at ram, for esc draws all. The loops of `test_desk.py` over `desk.css` hold for a look that brings one.
 
-## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
-TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
-- **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.
-- **One repair for all:** `afterReset()` in `ui/lib/core.js`. It runs when the browser has put the first values back: before the next event that a part hears, before `sync()` and before the library looks at a change, else with the timer. A `combobox` outside its form is brought in line too. `tag-field`, `date`, `any-colour`, `choice`, `stars`, `date-range`, `time-field` and `pick-in-levels` did not have the fault. `ui/tests/lib-reset.spec.ts` has a case for each part that did.
-- **A test of time takes no single number any more:** `ui/tests/steady.ts` measures one time, and when that is over the limit five times more, each on a new page. The middle of the five is judged, corrected by the fixed work of `swap-judge.ts`, so a stall is no slow list. A green test costs what it did. In it: `multiselect`, `combobox`, `pick-rows`, `own-columns`, `thread`; and the 5,000 files of `guard/test_guard.py` take the middle of three. No limit changed.
-- Seven planted faults of `docs/plans/ar-18` follow the lines that moved.
-- The wait that TK-40 put into the test of `at-name` is out again, for the part needs none now.
-
 ## 2026-12-29 — AR-18.45: charts, points (no version)
 AR-18.45 · 2026-12-29 · 08:28 to 09:40 UTC · 1 h 12 min (46 min of it a wait for the checks on GitHub)
 - **`chart` with `data-kind="points"`:** the third kind, for two numbers of each thing. A column with `data-kind="along"` on its head says where each row stands along the foot, and gives that scale its name.
@@ -39,15 +40,13 @@ AR-18.45 · 2026-12-29 · 08:28 to 09:40 UTC · 1 h 12 min (46 min of it a wait 
 - **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
 - To press: `docs/plans/ar-18/points.html`. No version, no tag.
 
-## 2026-12-29 — AR-18.44: charts, bars (no version)
-AR-18.44 · 2026-12-29 · 07:22 to 08:19 UTC · 57 min
-- **`chart` with `data-kind="bars"`:** the second kind, on the table, scale, words and keys of the lines. Beside each other, in a pile (`data-pile`), or lying (`data-lying`), where a long name is whole.
-- **Honest:** a bar begins at 0, always. No number is an empty place, 0 is a thick line on the ground, and under 0 a bar goes the other way. A pile that lacks a number has a broken line over it.
-- **Right with no colour:** the main bar is full, the others have a filling of their own. The front check measures it.
-- **By key:** in bars that lie, down is the next row.
-- **A repair for lines too:** a minus on a page from right to left stands before its number.
-- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
-- To press: `docs/plans/ar-18/bars.html`. No version, no tag.
+## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
+TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
+- **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.
+- **One repair for all:** `afterReset()` in `ui/lib/core.js`. It runs when the browser has put the first values back: before the next event that a part hears, before `sync()` and before the library looks at a change, else with the timer. A `combobox` outside its form is brought in line too. `tag-field`, `date`, `any-colour`, `choice`, `stars`, `date-range`, `time-field` and `pick-in-levels` did not have the fault. `ui/tests/lib-reset.spec.ts` has a case for each part that did.
+- **A test of time takes no single number any more:** `ui/tests/steady.ts` measures one time, and when that is over the limit five times more, each on a new page. The middle of the five is judged, corrected by the fixed work of `swap-judge.ts`, so a stall is no slow list. A green test costs what it did. In it: `multiselect`, `combobox`, `pick-rows`, `own-columns`, `thread`; and the 5,000 files of `guard/test_guard.py` take the middle of three. No limit changed.
+- Seven planted faults of `docs/plans/ar-18` follow the lines that moved.
+- The wait that TK-40 put into the test of `at-name` is out again, for the part needs none now.
 
 ## 2026-12-29 — TK-40: the checks do not grow with each component (no version)
 TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wait for checks and for 178)
@@ -60,6 +59,16 @@ TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wa
 - **`node ui/times.mjs`** says where the time of the three jobs goes, in the newest run of main beside the one 12 runs before it, for each step and each file of tests.
 - **A test that was red on main** (`at-name`, two with one name) wrote into the field in the same moment as the reset. It waits one task now, as the part does.
 - **No part, look, state, width, rule or limit is left out on main.**
+
+## 2026-12-29 — AR-18.44: charts, bars (no version)
+AR-18.44 · 2026-12-29 · 07:22 to 08:19 UTC · 57 min
+- **`chart` with `data-kind="bars"`:** the second kind, on the table, scale, words and keys of the lines. Beside each other, in a pile (`data-pile`), or lying (`data-lying`), where a long name is whole.
+- **Honest:** a bar begins at 0, always. No number is an empty place, 0 is a thick line on the ground, and under 0 a bar goes the other way. A pile that lacks a number has a broken line over it.
+- **Right with no colour:** the main bar is full, the others have a filling of their own. The front check measures it.
+- **By key:** in bars that lie, down is the next row.
+- **A repair for lines too:** a minus on a page from right to left stands before its number.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/bars.html`. No version, no tag.
 
 ## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
 TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min

@@ -446,6 +446,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['QR code: nothing says that it is old', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="old"] { display: none; }']], ['state / qr-code / old']],
   ['QR code: the button for a new one is too small for a finger', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="again"] { min-height: 30px; }']], ['hit size / qr-code / old']],
   ['QR code: a hidden link shows', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="link"][hidden] { display: inline-flex !important; }']], ['state / qr-code / waits', 'state / qr-code / old', 'state / qr-code / read']],
+  ['a plan with bars', ['plan'], [], []],
+  ['plan: one that is late looks as one that waits', ['plan'], [['theme.css', null, '[data-part="plan"] [data-el="bar"][data-is="late"] [data-el="way"]::before { border-width: 1px; --ink: var(--a-ink); --fill: var(--a-ground); }']], ['state / plan / rest']],
+  ['plan: bars as weak as the lines', ['plan'], [['theme.css', null, '[data-part="plan"] [data-el="way"]::before { --ink: var(--line); }']], ['contrast / plan / a point in time', 'contrast / plan / rest', 'state / plan / a point in time']],
+  ['plan: the one in the hand looks as the others', ['plan'], [['theme.css', null, '[data-part="plan"] [data-el="bar"][data-held] { --row: transparent; background: none; color: inherit; --a-focus: var(--red); } [data-part="plan"] [data-el="bar"][data-held] [data-el="way"]::before { --ink: var(--fg); --fill: var(--bg); } [data-part="plan"] [data-el="bar"][data-held] [data-el="way"]::after { background: var(--lines); }']], ['state / plan / held']],
+  ['plan: nobody reads that there is no work', ['plan'], [['theme.css', null, '[data-part="plan"] > [data-el="none"] { display: none; }']], ['state / plan / no work']],
+  ['plan: no focus mark on a bar', ['plan'], [['theme.css', null, '[data-part="plan"] [data-el="bar"]:focus-visible { outline: none; }']], ['focus / plan / dense, focus', 'focus / plan / dense, held, focus', 'focus / plan / focus']],
   ['a chart', ['chart'], [], []],
   ['chart: a dashed line that looks as the first', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-line] { --ink: var(--a-ink); } [data-part="chart"] svg [data-el="line"][data-line] { stroke-width: 2px; stroke-dasharray: none; } [data-part="chart"] svg [data-el="point"] { opacity: 0; }']], ['contrast / chart / rest', 'state / chart / rest']],
   ['chart: bars that differ by colour alone', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-el="bar"] { fill: var(--ink); } [data-part="chart"] svg :is([data-el="hatch"], [data-el="dots"]) { stroke: none; }']], ['state / chart / rest']],
@@ -697,14 +703,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 121 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 122 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 121]);
+  expect([said.faults, said.parts.length]).toEqual([[], 122]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
