@@ -122,7 +122,7 @@ const file = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib',
 /** The words 40 percent longer, as another language can have them. */
 const longer = (html: string) => html.replace(/>([^<>\n]*[a-z][^<>\n]*)</g, (_, words) => `>${words}${words.trim().length > 2 ? ` ${'nomena'.repeat(9).slice(0, Math.ceil(words.trim().length * .4))}` : ''}<`);
 for (const theme of THEMES) test(`${theme}: the app holds each component that the themes drew by hand before, with its one markup`, async ({ page }) => {
-  test.setTimeout(60_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} shared`, Promise.resolve(lib));
+  test.setTimeout(90_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} shared`, Promise.resolve(lib));
   for (const part of SHARED) expect(readFileSync(join(lib, 'look/markup', `${part}.html`), 'utf8'), part).toBe(readFileSync(file(part), 'utf8').trim() + '\n');
   const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px' };
   const body = (words: (html: string) => string) => SHARED.map(p => `<section id="${p}" style="${box[p] ?? ''}">${words(readFileSync(file(p), 'utf8').replace(/ id="| for="| aria-(?:controls|labelledby)="| data-(?:drawer|scrim)="| href="#/g, m => `${m}x-`))}</section>`).join('');
@@ -139,7 +139,16 @@ for (const theme of THEMES) test(`${theme}: the app holds each component that th
       // no word goes out of its box and none is cut, but in what says so itself: a line with three dots, and what scrolls
       expect(await page.evaluate(names => names.flatMap(id => [...document.querySelectorAll<HTMLElement>(`#${id} *`)].filter(e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !e.closest('[data-part="wide"], [data-part="table"], [data-el="said"]')).filter(e => { const words = document.createRange(); words.selectNodeContents(e); const w = words.getBoundingClientRect(), b = document.getElementById(id)!.getBoundingClientRect(), s = getComputedStyle(e); return s.textOverflow !== 'ellipsis' && (w.right > b.right + 1 || w.left < b.left - 1 || e.scrollWidth > e.clientWidth + 1 && s.display !== 'inline'); }).map(e => `${id} ${e.dataset.el ?? e.localName} "${e.textContent!.trim().slice(0, 30)}"`)), SHARED), `${theme}, ${size} ${width} px`).toEqual([]);
     }
-    await page.evaluate(() => { document.documentElement.dataset.size = ''; }); await page.unrouteAll();
+    await page.evaluate(() => { document.documentElement.dataset.size = ''; });
+    // under a hand and under a press the words can be read too. The press ends beside the thing, so nothing happens
+    if (!words) for (const mode of ['light', 'dark']) {
+      await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); const bad: string[] = [];
+      for (const one of await page.locator(SHARED.map(p => `#${p} :is(button, a, summary)`).join()).all()) if (await one.isVisible() && await one.isEnabled()) {
+        await one.scrollIntoViewIfNeeded(); await one.hover({ force: true }); bad.push(...(await wrong(page)).bad.map(b => `a hand: ${b}`)); await page.mouse.down(); bad.push(...(await wrong(page)).bad.map(b => `a press: ${b}`)); await page.mouse.move(0, 0); await page.mouse.up();
+      }
+      expect([...new Set(bad)], `${theme}, ${mode}`).toEqual([]);
+    }
+    await page.unrouteAll();
   }
   expect(errors).toEqual([]);
 });

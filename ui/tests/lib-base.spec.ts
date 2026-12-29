@@ -230,6 +230,17 @@ test('with forced colours each sign is seen', async ({ page }) => {
   }
 });
 
+test('with forced colours the signs of the components that each theme drew by hand before are seen', async ({ page }) => {
+  const SIGNS: [string, string?][] = [['#contents [aria-current]', '::before'], ['#drawer [data-el="head"]', '::after'], ['#edit-list [data-el="down"]', '::before'], ['#edit-list [data-el="remove"]', '::before'], ['#grouped-list [data-el="more"]', '::after'], ['#link [rel="external"]', '::after'], ['#questions [data-el="summary"]', '::after'], ['#reader [data-el="summary"]', '::after'], ['#table thead button', '::after'], ['#tick-row [aria-pressed="true"] > [data-el="box"]'], ['#theme [data-el="moon"]'], ['#slider-ticks [data-part]', '::after']];
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme });
+    for (const theme of THEMES) {
+      await app(page, theme); const [ground, ...signs] = await page.evaluate(all => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...all.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
+      for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${colorScheme}, ${SIGNS[i][0]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
+    }
+  }
+});
+
 test('with forced colours the open place of a foot bar has its line, and the marked name of a text its ground', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   for (const theme of THEMES) {

@@ -1,6 +1,6 @@
 // The twenty of AR-22.1 before and after, pixel against pixel with no tolerance: each state, light, dark and dense, in a tile of a phone (358 px) and of a desk (595 px).
 //   python3 docs/plans/ar-22/dump.py <checkout before> /tmp/old.json; python3 docs/plans/ar-22/dump.py . /tmp/new.json; node docs/plans/ar-22/same.mjs /tmp/old.json /tmp/new.json <theme> [out.json]
-// ONLY=light, dark or dense: that one alone, for the glass of esc is slow. It prints how many of a hundred pixels differ, and after the stroke how many differ by more than 8 steps of 255. A number is no judgement: what each difference is stands in README.md.
+// FLAT=1 gives esc one flat ground on both sides, for the ground of its tile is another one now, and all pixels differ. ONLY=light, dark or dense: that one alone, for the glass of esc is slow. It prints how many of a hundred pixels differ, and after the stroke how many differ by more than 8 steps of 255. A number is no judgement: what each difference is stands in README.md.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { HIGH, launch, page, serve, tile } from './page.mjs';
 const [was, now, theme, out] = process.argv.slice(2), sides = [was, now].map(f => JSON.parse(readFileSync(f)));
@@ -14,7 +14,7 @@ const MORE = {
 };
 const LOOKS = [['light', ''], ['dark', ''], ['light', 'dense']].filter(([mode, size]) => !process.env.ONLY || process.env.ONLY === (size || mode)), browser = await launch(), rows = {};
 const shots = async side => {
-  const d = sides[side], got = {};
+  const d = sides[side], got = {}; if (process.env.FLAT) d.looks[theme].css += ' .page, [data-cell] > [data-place][data-place] { background: var(--b1) !important }';
   await Promise.all([358, 595].map(async width => {
     const site = await serve(() => page(d.looks[theme].faces, 'body{margin:0;background:#8b8b8b;display:grid;gap:16px}', LOOKS.flatMap(([mode, size]) => Object.keys(HIGH).map(p => tile(d, theme, p, { mode, size, width, id: `${p}-${mode}${size}` }))).join('')));
     const tab = await browser.newPage({ viewport: { width: width + 40, height: 900 }, reducedMotion: 'reduce' }); await tab.goto(site.url); await tab.waitForFunction(() => window.ok); await tab.evaluate(() => document.fonts.ready.then(() => null));
