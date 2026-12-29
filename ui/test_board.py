@@ -214,6 +214,11 @@ class Each(unittest.TestCase):
         script = board_build.script(self.board)
         self.assertLess(script.index("const $sun ="), script.index("const $night_light ="), "what it takes comes first")
         self.assertNotIn("$sun", board_build.script(self.before))
+        # a component that a file takes comes with the page and in its order, or not at all: board.js names them all, and a page of the site has some of them, after the board
+        board, lib = (self.ui / "gallery" / "board.js").read_text("utf-8"), self.ui / "lib"
+        self.assertIn("import './sheet.js';", board)
+        self.assertEqual(board_build.beside_core(lib / "core.js", [board], []), [])
+        self.assertEqual([f.name for f in board_build.beside_core(lib / "core.js", [(lib / "night-light.js").read_text("utf-8")], [])], ["sun.js"])
 
     def test_a_component_stands_in_its_file_or_in_the_list(self):
         path = self.ui / "gallery" / "board.json"

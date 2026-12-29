@@ -272,7 +272,7 @@ A new shared helper beside it (as `scale.js`) is free too, as long as only new o
 - **The panel beside the page** (`side-panel`) stands in one row with the page: `<div data-el="frame"><main data-el="page">…</main><dialog data-part="side-panel" data-side="(min-width: 900px)">`. Write what is in it in `partchange`, for the row in `item`.
 - **A wait** (`progress`, `waiting`; what they share is in `said.js`) is one word that the app writes, `data-is`: `work`, then `done` or `failed`. The library shows the line of that word in a live region, so a screen reader hears the start and the end. A count goes into `value`, which is not in that region.
 - **Two sizes.** `data-size="dense"` on the page or on a box. A look draws it; the state `dense` in a contract says that the part has it.
-- **What a look does not draw yet** stands in `undrawn.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
+- **What a look does not draw yet** stands in `undrawn.json`, or for a component with a file of its own in `ui/each/<name>.json`, and nowhere else. `ui/test_undrawn.py` says how a new slice adds its parts.
 
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.
 

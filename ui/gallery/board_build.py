@@ -479,11 +479,11 @@ def joined(paths: list) -> str:
 
 
 def beside_core(core: Path, texts: list, known: list) -> list:
-    """The files of the library that these import and that are no part of the page: after `known`, whose order is written down, those of a new component. A file comes after what it takes."""
+    """The files of the library that these import and that are no component: after `known`, whose order is written down, those of a new one. A file comes after what it takes. A component that another one takes is the matter of the page, which has its own order."""
     names, found = {k.stem for k in known}, []
     def take(text):
         for n in re.findall(r"^import .*'\./([\w-]+)\.js';", text, flags=re.M):
-            if n not in names and n != "core" and (f := core.with_name(f"{n}.js")).exists():
+            if n not in names and n != "core" and (f := core.with_name(f"{n}.js")).exists() and not (core.parent / "parts" / f"{n}.json").exists():
                 names.add(n)
                 take(f.read_text("utf-8"))
                 found.append(f)
