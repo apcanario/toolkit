@@ -131,10 +131,10 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -530,10 +530,10 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -931,10 +931,10 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -1219,10 +1219,10 @@ background: var(--ground);
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -1510,10 +1510,10 @@ background: var(--ground);
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -1891,10 +1891,10 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -2274,10 +2274,10 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -2654,10 +2654,10 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3037,10 +3037,10 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3391,10 +3391,10 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3748,10 +3748,10 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -4010,10 +4010,10 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -4274,10 +4274,10 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -4682,10 +4682,10 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5093,10 +5093,10 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5385,10 +5385,10 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5680,10 +5680,10 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6004,10 +6004,10 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6331,10 +6331,10 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6567,10 +6567,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6805,10 +6805,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7006,10 +7006,10 @@ h2, h3 { font: inherit; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7209,10 +7209,10 @@ h2, h3 { font: inherit; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7406,10 +7406,10 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7606,10 +7606,10 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7884,10 +7884,10 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8166,10 +8166,10 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8377,10 +8377,10 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8592,10 +8592,10 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8810,10 +8810,10 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
-[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }

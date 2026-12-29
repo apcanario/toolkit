@@ -1,11 +1,71 @@
 # Changelog
 
+## Unreleased — TK-45, a repair: a year that is not drawn holds its real height (no version)
+@@TIME@@
+- **The list of `thread` gets no shorter while a person scrolls.** A year that was not drawn yet was held at 128 px and drawn at 112, so the list lost 16 px with each small year that came near, and the scroll bar moved. It holds the height that it is drawn with now, a full year too (`--thread-high` in `ui/lib/instruments/thread.css`), in each look, also dense.
+- This is why the test "in the frame of a change of look the browser works out the years in view alone, and nothing moves" came and went on GitHub. The test did not change. It was green 30 times of 30 with eight tests at once on 4 processors, and 30 of 30 with late frames.
+- An open year that was never in view still holds the height of a closed one until it comes near.
+
+## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
+AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
+- **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
+- **One finger has a way out:** it moves the work while there is more of it on that side, and else it scrolls the page. So does the wheel, and an arrow key.
+- **Zoom stands one time,** in `ui/lib/zoom.js`: `large-picture`, `compare` and `stage` use it. The two taps moved there from `large-picture`, which does what it did.
+- **A large page moves with no stop:** 12,000 words at CPU 6x, pulled: no frame over 50 ms in three runs, and 950 to 2,117 ms with the way that `large-picture` writes its place. `docs/plans/ar-23/frames-3.mjs`.
+- The app hears `{zoom, x, y, scale}` when the work rests, to draw a canvas sharper. `place()` puts it there.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- `take.py` takes a name that is a component and an engine too as the component, and as the engine with `--engines`: `stage` is both.
+- 16 tests in `lib-stage.spec.ts`. None opens the board. 44 planted faults in the code (`docs/plans/ar-23/faults-3.mjs`) and 4 in the look. The front check asks for 3:1 of the two lines that say which piece one sees.
+
+## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
+AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
+- **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.
+- **`upload` got four things, each only when the markup asks for it:** one file fills the whole place, when its row stands in the area; `data-paste` takes files that are pasted, in the part or from anywhere in the page where nobody writes; `saves(part, one, all)` gives the function of the app to "Save" at each file and to "Save all"; `data-progress` names a progress that stands outside its row.
+- **`progress` writes its share as `--at`,** 0 to 1, on the part, as `slider` does. With no known end it is `initial`.
+- **A page with the older upload and progress stays as it is:** two pages of AR-18 at 390 and 1440 px, by day and by night, are the same pixel by pixel, and no older test of the two changed what it expects. Two things in the contract grew: `partchange` has `{what: "save", items}`, and only for a page with the new buttons.
+- `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks say "not drawn yet". One rule in the file of grv, none in the others.
+- 11 tests for `file-preview`, 16 more for `upload`, one more for `progress`. None opens the board. 76 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look.
+- One line of `lib-docs.spec.ts` asks no more what a line meets that lies on the last pixel of the window: its end is under it, and the next window has all of it.
+- **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
+
+## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
+AR-21.8 · 2026-12-29 · 13:05 to 14:20 UTC · 1 h 15 min
+- **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` and the lock: no HTML, no script.
+- **Ten themes from values alone:** academy, ram, rdr, rlx, wado, minimal, scifi, eightbit, fantasy and tube have a `values.css`, 25 to 44 names and no rule for a component. `take.py` reads it where a look has no `theme.css`. The board and the front check do not know these ten yet: the check takes 13.5 of its 30 minutes for four.
+- **The same test in all 14** (`ui/tests/lib-example.spec.ts`): one page for each theme, and the whole way through the app, light and dark, at 390, 1024 and 1440 px, and the list dense at the three. It never opens the board.
+- **Repaired in the base:** a loud button that is nearly black, or has the colour of what is pressed, did not answer a hand or a press. A line comes under its words now (`--a-band`; 0px in rcl, esc, portfolio and grv, which show it in their own way). And the letters in the search over a table have a name, `--a-size-search`.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`): the six components whose drawing this step touches (`page-head`, `dialog`, `split-button`, `edit-in-place`, `table-bar`, `form`), in each state of the contracts: 3,954 pairs, none differs. For the others the CSS of rcl is the same, but for the two new names and one line of the button that is 0px high there.
+- **The public pages** say that most components keep their markup when the theme changes, and which do not: `themes.md`, `first-component.md`, `steps.md`, the README of the product. The pages of the components name the themes that come from values.
+- The report, with what is not proved: `docs/plans/ar-21/report.md`. To press: `docs/plans/ar-21/app.html`. No version, no tag, and no limit changed.
+
+## 2026-12-29 — TR-2: a train of three, TK-45, TK-47 and AR-23.1 (no version)
+TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
+- Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
+
 ## Unreleased — TK-45: a change of look with the thread in view (no version)
 TK-45 · 2026-12-29 · 09:56 to 13:23 UTC · 207 min
 - **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
 - **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
-- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. Not reached: 140 in each look on a normal runner (up to 159 on GitHub). What is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
+- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. On a normal runner of GitHub 104 to 124 ms in each look, in one run of the last code; the largest cost that is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
 - No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
+
+
+
+## 2026-12-29 — AR-23.1: doors, and compare (no version)
+AR-23.1 · 2026-12-29 · 10:38 to 12:03 UTC · 1 h 25 min
+- **`doors`:** panels side by side of which one is open. The others stay in view as strips with their names, and a press slides them. What is in a door is as wide as the open one from the beginning, so no word breaks anew on the way. With less than 220 px for the open one they lie under each other: in 358 px that is so for 5, and not for 2 or 3.
+- **`compare`:** two states of one thing on each other and a line between them. The line is a native range, and a finger, the mouse and a press on the picture write it too. A press on a name shows all of that state, the next one brings the line back. Two pictures of different size lie on each other and none is stretched.
+- **All that is dragged has a key and a single press:** the line, and the picture when it is nearer (four buttons). One finger never takes the scroll of the page: up and down it is the page's, nearer too.
+- **Zoom is one file,** `ui/lib/zoom.js`, taken out of `large-picture`, which does what it did. Its 21 tests are the same, and its planted faults follow the lines that moved.
+- **The front check reads words that stand on their side,** and takes a line over a picture as something that must have 3:1 on dark and on light.
+- `rcl`, `esc`, `portfolio` and `grv` draw both; the other looks say "not drawn yet". Two rules in the file of rcl, none in the others.
+- `lib-doors.spec.ts` and `lib-compare.spec.ts` test the two alone, 31 tests in 12 s here. 50 planted faults in the code and 6 in the look are found. No new test opens the board.
+
+## Unreleased — TK-47: two touch tests that came and went (no version)
+TK-47 · 2026-12-29 · 11:33 to 11:56 UTC · 23 min
+- **Both were faults of the test; no component changed.** Chromium multiplies the places of a test's fingers by the size of the page in its last frame, so a pinch was larger or smaller with each frame between two moves (`lib-steps.spec.ts`). And the page ran for 0.3 s after the stroke of the test, so on a busy machine the finger came to a page that stood, and that is a tap (`lib-radar.spec.ts`).
+- **Now:** the page grows in the last move of the pinch alone, 1.600 times with any wait; and the stroke is always a throw of 2 s, with the radar under the finger and a line that says when the page ran no more. No limit changed.
+- `LATE=1` makes the machine late at the right place in both tests. Two planted faults are new: a pinch that is held, and a mark that turns when a finger stops the page. The causes: `docs/plans/tk-47/README.md`.
 
 ## 2026-12-29 — AR-18.46: a plan with bars (no version)
 AR-18.46 · 2026-12-29 · 08:19 to 11:17 UTC · 2 h 58 min (58 min of it a wait for the checks)

@@ -19,7 +19,8 @@
     "how far it is, each time that something is done, in the bar and in words",
     "that it is done or failed: a full bar alone says nothing",
     "what a person can do after a bad end, as a button beside it",
-    "one bar for all steps of one job, so that it does not go back"
+    "one bar for all steps of one job, so that it does not go back",
+    "to get the most out of it: a drawing of your own from the share, a number from 0 to 1 that stands on the component. A ring, or a line at the edge of a card, needs no code"
   ],
   "words": [
     "the start says what happens and how much: \"Sending 12 files\"",
@@ -29,6 +30,7 @@
   ],
   "examples": [
     { "name": "12 files that are sent", "good": true, "markup": "progress.files.html", "why": "the start and the end are said, and the count beside the bar is there for a person who asks" },
+    { "name": "a ring that is drawn from the share", "good": true, "markup": "progress.ring.html", "why": "the bar is still there for a screen reader, and the drawing takes one number from the component" },
     { "name": "the count in the line that is said", "good": false, "markup": "progress.bad-steps.html", "why": "each file is said aloud, so a person hears twelve numbers and cannot work, and the end is \"Done\" with no word of what" }
   ],
   "access": [

@@ -1,0 +1,17 @@
+/* The default drawing of a stage: a flat frame with the same room on each side, a quiet ground in it, so that a white page has an edge, and the one loud colour as two lines in the frame, which say what piece one sees. No shade. */
+[data-part="stage"] { gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)) 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); --round: min(var(--a-corner), 14px); }
+[data-part="stage"] > [data-el="seen"] { border: var(--a-hair) solid var(--a-line); border-radius: var(--round); background: var(--a-over); }
+[data-part="stage"] > [data-el="seen"]::before, [data-part="stage"] > [data-el="seen"]::after { background: var(--a-mark); }
+[data-part="stage"] > [data-el="view"] { border-radius: max(0px, var(--round) - 10px); background: linear-gradient(var(--a-soft) 0 0) var(--a-over); }
+[data-part="stage"] > [data-el="view"]:focus { outline: none; } [data-part="stage"] > [data-el="view"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 0; }
+[data-part="stage"] > [data-el="foot"] { gap: calc(8 * var(--a-unit)); } [data-part="stage"] > [data-el="foot"] > * { gap: calc(4 * var(--a-unit)); }
+[data-part="stage"] > [data-el="foot"] [data-part="button"] { padding: 0 calc((12 - 4 * var(--a-dense)) * var(--a-unit)); } [data-part="stage"] > [data-el="foot"] [data-part="button"][data-sign] { width: var(--a-hit); padding: 0; }
+/* at an end it is weak and not seen through, for it can have the focus, and that mark must be whole */
+[data-part="stage"] > [data-el="foot"] [data-part="button"][aria-disabled="true"] { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-part="stage"] [data-el="size"] { min-width: calc(60 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="stage"] > [data-el="foot"] [data-sign="plus"] { --sign: var(--a-sign-plus); } [data-part="stage"] > [data-el="foot"] [data-sign="minus"] { --sign: var(--a-sign-minus); } [data-part="stage"] [data-el="moves"] > [data-sign] { --sign: var(--a-sign-next); }
+[data-part="stage"] [data-el="moves"] > [data-sign="left"]::before { rotate: 180deg; } [data-part="stage"] [data-el="moves"] > [data-sign="up"]::before { rotate: -90deg; } [data-part="stage"] [data-el="moves"] > [data-sign="down"]::before { rotate: 90deg; }
+/* how a step of a button or a key goes there: kind, time and curve are one name, that a theme can set, also to none */
+[data-part="stage"] > [data-laid] > [data-glides], [data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides] { transition: var(--stage-glide, translate var(--a-fast) var(--a-ease), scale var(--a-fast) var(--a-ease)); }
+@media (prefers-reduced-motion: reduce) { [data-part="stage"] > [data-laid] > [data-glides], [data-part="stage"] > [data-laid] > [data-el="work"] > [data-glides] { transition: none; } }
+@media (forced-colors: active) { [data-part="stage"] > [data-el="seen"]::before, [data-part="stage"] > [data-el="seen"]::after { forced-color-adjust: none; background: Highlight; } }

@@ -354,6 +354,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
 - **comments**: What people said about one thing, with the answers under it, and a field to say something.
+- **compare**: Two states of one thing lie on each other, and a person slides the line between them.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
@@ -364,12 +365,14 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **date**: One day: typed as in any field, or picked from a month that opens beside it.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
+- **doors**: A few panels side by side: one is open, and the others stay in view as strips with their names.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 - **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
 - **error-page**: What stands in the place of a page that cannot be shown: what happened, and the way on.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- **file-preview**: One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
@@ -428,6 +431,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stage**: One piece of work lies in a place of the page, and a person moves it and comes nearer.
 - **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.

@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i6/faults.mjs';
 import { LOOKS } from './looks';
-import { drawnAfter } from './drawn';
+import { drawn, drawnAfter } from './drawn';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -475,17 +475,20 @@ test.describe('a throw, with the time of the finger', () => {
     await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>two</title><style>body { margin: 0; height: 3000px } main { touch-action: ${round} } #box { height: 340px; touch-action: ${own} } #tap { position: fixed; top: 500px; left: 0; width: 360px; height: 200px }</style><main><div id="box"></div></main><button id="tap">Play</button><script type="module">import { noThrow } from './lib/strokes.js'; const box = document.getElementById('box'); if (!location.search) noThrow(box, '#box', true); window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; window.held = 0; addEventListener('touchmove', e => { if (e.defaultPrevented) held++; }); window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
     const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
     const send = (type: string, ...at: number[][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: at.map(([x, y], id) => ({ id, x, y })) });
-    const stroke = async (way: (k: number) => number[][]) => { await send('touchStart', way(0)[0]); await send('touchStart', ...way(0)); for (let i = 1; i <= 8; i++) await send('touchMove', ...way(i / 8)); await send('touchEnd'); };
+    const stroke = async (way: (k: number) => number[][], late = false) => { await send('touchStart', way(0)[0]); await send('touchStart', ...way(0)); for (let i = 1; i <= 8; i++) { await send('touchMove', ...way(i / 8)); if (late) await drawn(page); } await send('touchEnd'); };
     const open = async (search = '') => { await page.goto(`http://throw.test/page.html${search}`); await page.waitForFunction(() => (window as any).ready); };
     await open();
     for (const [i, way] of [(k: number) => [[60 + 120 * k, 120], [60 + 120 * k, 240]], (k: number) => [[200 - 120 * k, 120], [200 - 90 * k, 240]], (k: number) => [[60 + 60 * Math.sin(Math.PI * k), 120], [60 + 60 * Math.sin(Math.PI * k), 240]]].entries()) {
       await stroke(way); await send('touchStart', [150, 600]); await send('touchEnd'); await drawnAfter(page, 80);
       expect(await page.evaluate(() => (window as any).clicks), `tap ${i + 1}`).toBe(i + 1);
     }
-    const seen = async (way: (k: number) => number[][]) => { const all: any[] = []; for (const search of ['?bare', '']) { await open(search); await stroke(way); await drawnAfter(page, 500); all.push(await page.evaluate(() => ({ scale: visualViewport!.scale, scrolled: scrollY > 50, held: (window as any).held }))); } return all; };
-    const [bare, ours] = await seen(k => [[180, 170 - 90 * k], [180, 190 + 90 * k]]);
+    const seen = async (way: (k: number) => number[][]) => { const all: any[] = []; for (const search of ['?bare', '']) { await open(search); await stroke(way, !!process.env.LATE && !search); await drawnAfter(page, 500); all.push(await page.evaluate(() => ({ scale: visualViewport!.scale, scrolled: scrollY > 50, held: (window as any).held }))); } return all; };
+    // Chromium multiplies the places of a test's fingers by the size that the page had in the last frame it saw: once the page grows, a frame more or less between two moves is another pinch (docs/plans/tk-47/).
+    // So the fingers go slowly until the browser has the pinch, and all that makes the page grow is in the last move. LATE=1 puts a frame after each move, for the page with the library alone
+    const wide = (k: number) => k < 1 ? k * 4 / 7 : 1;
+    const [bare, ours] = await seen(k => [[180, 170 - 90 * wide(k)], [180, 190 + 90 * wide(k)]]);
     expect(ours, 'a pinch').toEqual(bare); expect(bare.scale > 1.5).toBe(own.includes('zoom'));
-    const across = await seen(k => [[170 - 100 * k, 180], [190 + 100 * k, 180]]);
+    const across = await seen(k => [[170 - 100 * wide(k), 180], [190 + 100 * wide(k), 180]]);
     expect(across[1].scale, 'a pinch across').toBe(across[0].scale); expect(across[0].scale > 1.5).toBe(own.includes('zoom'));
     // up and down is not held: a browser that scrolls with two fingers there keeps it
     const up = await seen(k => [[100, 260 - 160 * k], [220, 260 - 160 * k]]);

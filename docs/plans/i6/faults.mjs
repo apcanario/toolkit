@@ -46,6 +46,7 @@ export const FAULTS = [
   { name: 'Enter does nothing on a switch', file: 'lib/instruments/queued-switch.js', from: '    click(e) {', to: "    keydown(e) { if (e.key === 'Enter' && partOf(e, PART)) e.preventDefault(); },\n    click(e) {" },
   { name: 'two fingers whose first px goes up take the next tap', file: 'lib/strokes.js', from: 'at.pair !== false && lead', to: 'at.pair && lead' },
   { name: 'two fingers that go up are held to the end', file: 'lib/strokes.js', from: 'at.pair !== false && lead > -5', to: 'true' },
+  { name: 'a pinch of two fingers is held', file: 'lib/strokes.js', in: 'scroll are as with no library', from: "const goes = side => ", to: "const goes = side => two || " },
 ];
 
 const run = n => new Promise(done => {

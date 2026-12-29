@@ -1,6 +1,7 @@
 /* grv over the base: values. A key is light and can be pressed, and it has no line: its ground says it. Red is record there, so a fault has its form alone.
    A box that opens has the ground of the page and a full line: on the ground of a key its own keys would not be seen. */
 :root {
+  --a-band: 0px;
   --a-ground: var(--body); --a-over: var(--body); --a-control: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: transparent; --a-edge-box: var(--ink); --a-hair: var(--stroke-hair);
   --a-accent: var(--orange); --a-on-accent: var(--on); --a-full: var(--win); --a-on-full: var(--wtx); --a-picked: var(--teal); --a-on-picked: var(--on); --a-mark: var(--ink);
   --a-font: var(--sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--weight-semibold); --a-weight-head: var(--weight-bold); --a-track-head: -.02em; --a-case-control: lowercase; --a-weight-number: var(--weight-semibold); --a-hit: calc(var(--hit) - 20px * var(--a-dense)); --a-inset: 14px; --a-corner: var(--r); --a-field: var(--key); --a-field-edge: var(--mut); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense));
@@ -61,6 +62,8 @@
 [data-part="radio"] [data-el="box"]:checked { background: var(--win); color: var(--teal); }
 @media (forced-colors: none) { [data-part="switch-field"] [data-el="input"] { background: var(--win); } [data-part="switch-field"] [data-el="input"]::before { background: var(--cap); } [data-part="switch-field"] [data-el="input"]:checked { background: var(--teal); } }
 [data-part="switch-field"] [data-el="input"][aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); }
+/* AR-23.2: a button of grv has no edge, and in a row it has no ground either */
+[data-part="upload"] [data-el="save"] { --a-edge: var(--a-ink); }
 /* what one takes from a list, a day and a time are keys on a plate; one that is on has its colour, and one that is off is a hole in the plate. With forced colours they are as the base has them */
 @media (forced-colors: none) { :is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"], :is([data-part="date-range"], [data-part="month"]) [data-el="day"], [data-part="time-field"] [data-el="option"] { border-color: transparent; border-radius: var(--r); background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); } }
 @media (hover: hover) and (forced-colors: none) { :is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]:hover, :is([data-part="date-range"], [data-part="month"]) [data-el="day"]:hover, [data-part="time-field"] [data-el="option"]:hover { background: linear-gradient(var(--a-soft) 0 0), var(--key); } }

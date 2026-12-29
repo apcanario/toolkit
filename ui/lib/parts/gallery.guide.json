@@ -6,6 +6,7 @@
     {"say": "there are more pictures than fit beside the text, and a person wants to see all of them side by side", "seen": "shomen-sports index.html: #galeria, a sheet with all pictures of a product as equal squares, at ff30b81"}
   ],
   "not_when": [
+    {"say": "they are files, and one looks for the right one by its name too", "instead": "file-preview", "why": "each has its name and its size under it, and none is the large one"},
     {"say": "the pictures come in an order, as the pages of a story", "instead": "pager", "why": "small pictures say that any order is right"},
     {"say": "all pictures are of the same weight and there is room for them", "instead": "none", "why": "a grid of pictures needs no script; the person needs only a link on each"},
     {"say": "they are different things, as what goes with a product", "instead": "picture-row", "why": "each of them has a page of its own, and none is the large one"},
@@ -20,6 +21,6 @@
   ],
   "access": ["the small pictures are one group with one stop, and the chosen one is said", "the large picture gets the words of the small one, but nothing reads them out by itself", "for less motion the app gives no promise, and the new picture is there at once", "the small pictures are cut to squares: the words, and not the cut, say what is on them", "in the sheet all pictures are a list of links, and each has its words"],
   "limits": ["with no script the first picture stays", "on a slow line the place is empty until the file is there, when the theme fades the old picture out", "the large picture can have no srcset: a small phone gets the same file as a desk", "a file that does not come leaves its words and the sign of the browser, and the component tells nobody", "no person has tested it with a screen reader"],
-  "related": ["choice", "sheet", "pager", "large-picture", "picture-row"],
+  "related": ["choice", "sheet", "pager", "large-picture", "picture-row", "compare", "file-preview"],
   "status": {"state": "done", "since": "ead3d27", "reviewed": null}
 }

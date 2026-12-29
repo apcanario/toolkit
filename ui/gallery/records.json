@@ -1,7 +1,7 @@
 {
  "looks": 15,
- "shown": 129,
- "parts": 102,
+ "shown": 133,
+ "parts": 106,
  "libraries": 1,
  "library": {
   "lines": 560,
@@ -37,7 +37,7 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 101.0,
+   "kB": 101.1,
    "fonts_kB": 36.9
   },
   "portfolio": {
@@ -45,7 +45,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 82.2,
+   "kB": 82.6,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -75,8 +75,8 @@
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 91,
-  "worst": 258,
+  "median": 104,
+  "worst": 205,
   "limit": 200
  }
 }

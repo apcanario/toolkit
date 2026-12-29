@@ -741,6 +741,56 @@
    }
   },
   {
+   "part": "compare",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-compare.spec.ts",
+     "test": [
+      "nearer by key and by single presses: the size, the four ways, and back",
+      "the line by key: the arrows, the page keys, Home and End",
+      "a name shows all of its state, and the next press brings the line back"
+     ],
+     "say": "not pressed by a test: nearer by key and by single presses: the size, the four ways, and back"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-compare.spec.ts",
+     "test": "axe finds nothing: at rest, near and off",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "contents",
    "kind": "part",
    "cells": {
@@ -1181,6 +1231,55 @@
    }
   },
   {
+   "part": "doors",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-doors.spec.ts",
+     "test": [
+      "all by key: Tab goes to each name, the arrows go round and open nothing, Enter and Space open",
+      "under each other: the arrows go up and down, and those to the side do nothing"
+     ],
+     "say": "not pressed by a test: from right to left the arrows turn round, and the strips stand at the other side"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-doors.spec.ts",
+     "test": "with no script all is there to read; axe finds nothing: beside each other, and under each other",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "drawer",
    "kind": "part",
    "cells": {
@@ -1443,6 +1542,51 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "file-preview",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-file-preview.spec.ts",
+     "test": "a name that is a link: a press anywhere on the tile opens it, on the picture too, and so does Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-file-preview.spec.ts",
+     "test": "axe finds nothing in all four; the name is heard before the word for its picture; in a shadow root too",
+     "say": "on the bare part, with no look"
     },
     "person": {
      "state": "none",
@@ -4053,6 +4197,56 @@
    }
   },
   {
+   "part": "stage",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-stage.spec.ts",
+     "test": [
+      "all by key: the size, the ways, the page keys, and at the end of the work the key goes to the page",
+      "its width: a page fills the place from side to side, at its top, and stays so when the window changes",
+      "by single presses: nearer, the four ways to each edge and no further, and all of it again"
+     ],
+     "say": "not pressed by a test: Enter"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-stage.spec.ts",
+     "test": "axe finds nothing: whole, near and at an end",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "stars",
    "kind": "part",
    "cells": {
@@ -5132,7 +5326,10 @@
     "keys": {
      "state": "held",
      "by": "ui/tests/lib-upload.spec.ts",
-     "test": "all by key: pick files, one fails, try it again, take one away, and the focus goes on"
+     "test": [
+      "all by key: pick files, one fails, try it again, take one away, and the focus goes on",
+      "a real paste by key, of a picture that was copied"
+     ]
     },
     "wcag": {
      "state": "partly",

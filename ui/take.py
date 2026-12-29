@@ -222,7 +222,7 @@ CELL = """/* The box of a part. Your own CSS says another height, and data-mode=
 """
 
 
-# ---- the base: one markup for each part, a default drawing made of names (ui/lib/draw/), and a look that is a file of values (theme.css) ----
+# ---- the base: one markup for each part, a default drawing made of names (ui/lib/draw/), and a look that is one file: theme.css, or values.css ----
 
 DRAW = f"{PATH}/draw"
 # a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
@@ -242,7 +242,7 @@ SHARED = {"field", "select", "search", "checkbox", "radio"}
 
 
 def based(there) -> list[str]:
-    """The parts that the base draws, in a look that has a theme.css."""
+    """The parts that the base draws, in a look that has a theme.css or a values.css."""
     return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
 
 
@@ -283,9 +283,14 @@ def drawings(parts) -> list[str]:
     return sorted({*parts, *(["field"] if ASKS & {*parts} else []), *(["message-to-close"] if "app-message" in parts else [])}, key=lambda p: (INNER.index(p) if p in INNER else len(INNER), p))
 
 
-def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
+def over(home: str, there) -> str | None:
+    """The file of a look over the base: theme.css, or values.css of a look that gives names alone. The board and the front check know the first one only."""
+    return next((f for f in ("theme.css", "values.css") if f"{home}/{f}" in there), None)
+
+
+def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART, sheet: str = "theme.css") -> str:
     """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
 
 
 def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
@@ -294,7 +299,8 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         stop(f"no look {look} at {source.name}. There: {', '.join(sorted(homes)) or 'none'}")
     home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
     out, sheets, words, new = {}, [], "", []
-    moved = set(based(source.there)) if f"{home}/theme.css" in source.there else set()
+    theme = over(home, source.there)
+    moved = set(based(source.there)) if theme else set()
     for name in sorted(source.there):
         kind = re.fullmatch(rf"{PATH}/(parts|instruments)/([\w-]+)\.html", name)
         if not kind:
@@ -344,8 +350,8 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         # the tokens of the look stand on the page now, and a page has a --bg of its own: theirs are --theme-bg. What a page changes is a name of the base: :root, [data-mode], [data-size] { --a-accent: ... }, for each such box begins again
         own = "|".join(sorted(set(re.findall(r"--([\w-]+):", tokens)), key=len, reverse=True))
         its = re.compile(rf"--({own})(?![\w-])")
-        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/theme.css" else text(name)
-        css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine)
+        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)
+        css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
         out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()
         return out | fonts_of(home, source)
@@ -560,7 +566,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         look = None if look == "none" else look or lock.get("look")
         held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
         parts = sorted({*held, *parts} - {"core", "frames", *drop})
-        if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there]:
+        if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
         parts = made_of(parts, source)
         places, drawn = files_of(parts, source), look_of(look, parts, source) if look else {}

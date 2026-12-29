@@ -45,7 +45,7 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, chart: 620, plan: 700, 'qr-code': 430, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, chart: 620, plan: 700, 'qr-code': 430, doors: 320, compare: 640, stage: 640, 'file-preview': 590, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel', 'commands', 'tour', 'large-picture']; // a native dialog that lies over the page
@@ -89,7 +89,7 @@ const HANDLED = {
   'pick-rows': 'rest hover focus pressed on disabled dense|some of them|none ticked', 'act-on-many': 'rest hover focus pressed off dense|none ticked|all of the list|menu open|not all fits',
   'right-click': 'rest hover focus pressed dense|menu open', 'field-extras': 'rest hover focus pressed empty disabled shown dense|not valid', 'number-field': 'rest hover focus pressed empty disabled dense|at an end|not valid|read only', 'switch-field': 'off on hover focus pressed disabled dense|not valid', 'tag-field': 'rest hover focus pressed empty disabled dense|with tags|not valid',
   'date-range': 'closed open opening closing rest hover focus pressed empty disabled off dense|not valid|first day|last day|one day|in between|today', 'range-slider': 'rest hover focus held disabled minimum maximum dense|both on one place',
-  'edit-in-place': 'rest hover focus pressed disabled dense|empty|editing|not valid|saving|saved|failed', upload: 'rest hover focus pressed disabled dense|dragging over|not valid|with no files|picked|on its way|there|failed|refused|full',
+  'edit-in-place': 'rest hover focus pressed disabled dense|empty|editing|not valid|saving|saved|failed', upload: 'rest hover focus pressed disabled dense|dragging over|not valid|with no files|picked|on its way|there|failed|refused|full|one fills the place|can be saved|saving all', 'file-preview': 'rest hover focus pressed dense|picture|on its way|no picture|broken',
   'page-head': 'rest hover focus pressed disabled busy open dense|all fits|folded', 'form-steps': 'rest hover focus pressed off open dense|now|done|begun|later|wrong|sent wrong|at the last step|all fits|folded',
   'small-question': 'closed open opening closing rest hover focus pressed dense|on its way|failed', 'open-rows': 'rest hover focus pressed open disabled dense|all open|on its way|failed',
   'own-columns': 'closed open opening closing rest hover focus pressed off away stays dragging dense|box open|at an end|another width', 'cells-to-edit': 'rest hover focus pressed editing saving saved failed dense|not valid|read only',
@@ -100,7 +100,7 @@ const HANDLED = {
   month: 'rest hover focus pressed picked today off dense|not free', date: 'closed open opening closing rest hover focus pressed empty disabled picked today off dense|not valid|read only|not free',
   'any-colour': 'closed open opening closing rest hover focus pressed empty disabled chosen dense|not valid|read only', stars: 'rest hover focus pressed empty chosen disabled dense|shown|small|no score',
   'text-editor': 'closed open opening closing rest hover focus pressed empty on off disabled dense|not all fits|refused|picture left out|not valid|read only',
-  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', plan: 'rest hover focus pressed off open dense|held|done|late|fixed|a point in time|no work', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|more rows at one place|rows with no place|a gap|on its way|failed|no numbers', 'qr-code': 'rest hover focus pressed waits old read dense|too long', 'foot-bar': 'rest hover focus pressed current dense',
+  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', plan: 'rest hover focus pressed off open dense|held|done|late|fixed|a point in time|no work', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|more rows at one place|rows with no place|a gap|on its way|failed|no numbers', 'qr-code': 'rest hover focus pressed waits old read dense|too long', doors: 'open hover focus pressed dense|closed|under each other', compare: 'rest focus held disabled hover pressed dense|all of one|near|at an end', stage: 'rest hover focus held pressed dense|near|nearing|glides|at an end', 'foot-bar': 'rest hover focus pressed current dense',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
   'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
@@ -276,7 +276,7 @@ const FACES = /@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*/g; // these do nothin
 const SITE = 'http://front.test';
 
 /** The layouts of the parts that a part is made of. */
-const MADE_OF = { date: ['month.css'], 'floating-button': [], 'foot-bar': ['count.css'], 'text-editor': ['toolbar.css'], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
+const MADE_OF = { date: ['month.css'], upload: ['progress.css', 'file-preview.css'], 'floating-button': [], 'foot-bar': ['count.css'], 'text-editor': ['toolbar.css'], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 function pageOf(front, part) {
@@ -484,9 +484,10 @@ async function look(tab, job) {
   };
   // each control and row, in each state. With a page, a picture of each: a person looks at all of them in one place
   const seen = [], keep = async (name, state, clip) => { if (job.page && !seen.some(s => s.name === name && s.state === state)) seen.push({ name, state, png: (await tab.png(clip, 2)).toString('base64'), wide: clip.width }); };
-  const states = async () => {
+  const states = async only => { // only: these elements, where the others were looked at before
     for (const target of await tab.do('find')) {
       const { id, name } = target;
+      if (only && !only.includes(name)) continue;
       const [, rest, places] = await tab.all(['clear', id], ['about', id], ['others', id]), clip = grow(rest.box, 12, high), still = await tab.shot(clip), empty = target.states.includes('focus') && await tab.view('bare', area);
       await contrast(rest.text, clip, 'rest');
       await shapes(rest, still, clip, target, 'rest');
@@ -715,6 +716,34 @@ async function look(tab, job) {
     if (state === 'answering') { await states(); await tight(`, ${state}`); }
     await tab.load(front, part, mode);
   }
+  if (part === 'file-preview') { // on its way, with no picture and broken: each can be read, and with no colour none looks as another
+    const seen = {};
+    for (const state of ['waits', 'none', 'broken']) {
+      const view = await tab.do('filesAre', state, false); seen[state] = await tab.shot(grow(view, 0)); await tab.do('filesAre', state); await contrast(await tab.do('words'), area, state);
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
+      for (const other of Object.keys(seen)) if (other !== state && greyed(seen[state], seen[other]) < DRAWN) say('state', `with no colour it looks as ${other}`, { state, element: 'kind', box: view });
+    }
+    await tab.load(front, part, mode);
+  }
+  if (part === 'upload' && front.based?.markup?.upload !== undefined) for (const state of ['saves', 'fills']) { // two buttons that save; and one file that fills the place, with its progress under it
+    const high = tall + 90; await tab.do('size', wide, high); area = { ...tileClip, height: tileClip.height + 90 };
+    const { place, air } = await tab.do('uploadIs', state);
+    if (Math.max(...air) - Math.min(...air) > 1) say('state', `the air round the file is ${air.map(Math.round).join(', ')} px, and not the same at each side`, { state, element: 'area', box: place });
+    for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+    await contrast(await tab.do('words'), area, state);
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+    if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 700 }); await tab.do('size', w, high + 60); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, high); await snap();
+    if (state === 'fills') {
+      const clip = grow(place, 0), still = await tab.shot(clip); await tab.do('uploadIs', state, true);
+      if (greyed(await tab.shot(clip), still) < DRAWN) say('state', 'with no colour a file over the full place looks as none', { state: 'one fills the place, dragging over', element: 'area', box: place });
+      await contrast(await tab.do('words'), area, `${state}, dragging over`); await tab.do('uploadIs', state, false);
+    }
+    if (first) await states(state === 'saves' ? ['save', 'save-all'] : ['input', 'remove']); // by night, and for the focus in the dense size, these buttons are those of the rows and of each other part
+    if (first) { await tab.do('dense', true); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `dense, ${state}`, element: f.name, box: f.box }); for (const f of await tab.do('hits')) say('hit size', f.reason, { state: `dense, ${state}`, element: f.name, box: f.box }); await tab.do('dense', false); }
+    await tab.do('size', wide, tall); area = tileClip; await tab.load(front, part, mode);
+  }
   if (part === 'person') { // the picture did not come: the letters can be read. And one that is nobody is told from one that is somebody with no colour
     const nobody = await tab.do('nobody'), clip = grow(nobody, 0), was = await tab.shot(clip);
     await tab.do('somebody');
@@ -795,6 +824,16 @@ async function look(tab, job) {
     const line = await tab.do('rowLine'), one = grow(line, 0), there = await tab.shot(one), gone = await tab.do('rowLine', false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA);
     if (r < SHAPE - ROUND) say('contrast', `the piece of the line that is in view has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: 'line', box: line });
     await tab.load(front, part, mode);
+  }
+  if (part === 'compare') for (const [from, on] of [[.1, 'dark'], [.34, 'light']]) { // the line, over a window and over the wall of the picture, which is nearer by two steps
+    const at = await tab.do('compareLine', from, true), one = grow(at, 0), there = await tab.shot(one); await tab.do('compareLine', from, false);
+    const r = change(there, await tab.shot(one), whole(one), SIGN_AREA); await tab.do('compareLine', from, true);
+    if (r < SHAPE - ROUND) say('contrast', `the line has ${said(r)}:1 against what is ${on} in the picture, not ${SHAPE}:1`, { state: 'near', element: 'line', box: at });
+  }
+  if (part === 'stage') for (const which of ['down', 'across']) { // the two lines that say which piece one sees, each beside its place with none
+    const at = await tab.do('stageLine', which, true), one = grow(at, 0), there = await tab.shot(one); await tab.do('stageLine', which, false);
+    const r = change(there, await tab.shot(one), whole(one), SIGN_AREA); await tab.do('stageLine', which, true);
+    if (r < SHAPE - ROUND) say('contrast', `the line that says which piece one sees has ${said(r)}:1, not ${SHAPE}:1`, { state: 'near', element: 'seen', box: at });
   }
   if (part === 'qr-code') { // the squares: a camera wants dark ones on a light ground, in both modes. And what stands in their place
     const { dark, light } = await tab.do('codeInks'), r = (light + .05) / (dark + .05);

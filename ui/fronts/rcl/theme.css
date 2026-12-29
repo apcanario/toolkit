@@ -1,6 +1,7 @@
 /* rcl over the base: values, and what no name can say. Hairlines on one ground, thin letters, the counted ones in mono, and one red point.
    Red is the point that is picked and not a fault: a fault has its form, and its sign is red as the point is. */
 :root {
+  --a-band: 0px;
   --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
   --a-accent: var(--fg); --a-on-accent: var(--bg); --a-edge-main: var(--fg); --a-mark: var(--dot); --a-mark-main: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
   --a-font: var(--sans); --a-font-control: var(--mono); --a-font-data: var(--mono); --a-size-small: var(--t-mono); --a-size-control: var(--t-mono);
@@ -86,6 +87,10 @@
 @media (hover: hover) { [data-part="top-bar"] > form > [data-el="input"]:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } [data-part="top-bar"] > form > [data-el="input"]:focus-visible { outline-offset: calc(4px - 3px * var(--a-dense)); }
 @media (hover: hover) { [data-part="pick-in-levels"] > [data-el="opener"]:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--soft); } }
 [data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); } [data-part="pick-in-levels"] { --a-off-field: .5; }
+/* AR-23.1: the open door has the red point */
+[data-part="doors"] > [data-el="door"] > [data-el="head"] > [aria-expanded="true"]::before { border-radius: 50%; }
+/* AR-23.1: the frame of the focus stands in a quiet button, so on the full tone it has the ink of the words */
+[data-part="compare"] > [data-el="names"] > [aria-pressed="true"] { --a-focus: var(--bg); }
 /* AR-21.7: how it goes. A fault has the red, and its sign the ground of the page; a bad end has the red point, as each fault has it here */
 :root { --a-fault: var(--red); --a-on-fault: var(--bg); }
 [data-part="progress"] > [data-el="said"] > [data-el="failed"]::before, [data-part="waiting"] > [data-el="said"] > [data-el="failed"]::before, [data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }

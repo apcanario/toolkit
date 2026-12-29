@@ -520,7 +520,7 @@ test('what a script writes says component and theme too', async ({ page }) => {
 for (const width of [390, 1440]) test(`the menu at ${width} px: a press, Enter and Space open and close the component and a group, and it stays so on the next page`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 }); await page.goto(`${SITE}parts/tabs.html`);
   const menu = page.locator('.side'), show = async () => { if (width < 1000) await page.locator('.opener').click(); };
-  const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: 'Navigation 15' }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
+  const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: 'Navigation 16' }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
   await show();
   await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(9);
   for (const [head, inside] of [[own, place], [group, own]] as const) {
@@ -627,7 +627,8 @@ const LOOSE = () => {
   const NEAR = 3, whole: Line[] = [];
   for (const line of lines.sort((a, b) => a.from - b.from)) { const on = whole.find(w => w.up === line.up && Math.abs(w.at - line.at) <= 1.5 && line.from <= w.to + NEAR); if (on) on.to = Math.max(on.to, line.to); else whole.push({ ...line }); }
   const meets = (line: Line, end: number) => end <= NEAR || end >= (line.up ? high : wide) - NEAR || line.up && Math.abs(end - bar) <= NEAR || [...whole, ...edges].some(w => w.up !== line.up && Math.abs(w.at - end) <= NEAR && w.from <= line.at + NEAR && w.to >= line.at - NEAR);
-  return { many: whole.length, loose: whole.flatMap(line => [line.from, line.to].filter(end => !meets(line, end)).map(end => `${line.up ? 'down' : 'across'} at ${Math.round(line.at)}, its end at ${Math.round(end)}: ${line.of}`)) };
+  // a line on the last pixels of the window: what it meets is under them. The next window, 800 px further, has all of it
+  return { many: whole.length, loose: whole.filter(line => line.up || line.at < high - 1).flatMap(line => [line.from, line.to].filter(end => !meets(line, end)).map(end => `${line.up ? 'down' : 'across'} at ${Math.round(line.at)}, its end at ${Math.round(end)}: ${line.of}`)) };
 };
 for (const width of [390, 1024, 1440, 1920]) test(`each line of the grid meets another one at ${width} px, with the answers of the search too`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });

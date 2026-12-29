@@ -77,7 +77,8 @@
     "tag",
     "state",
     "history",
-    "list-to-select"
+    "list-to-select",
+    "file-preview"
   ],
   "status": {
     "state": "progress",

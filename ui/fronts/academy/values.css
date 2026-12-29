@@ -1,0 +1,6 @@
+/* academy over the base, from values alone: warm paper or black, one red, hairlines, and the machine face for what is data. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--bg); --a-over: var(--card); --a-ink: var(--fg); --a-quiet: var(--muted); --a-line: var(--line-2); --a-edge: var(--muted); --a-control: transparent; --a-quiet-soft: var(--fg);
+  --a-accent: var(--red); --a-on-accent: var(--on-accent); --a-full: var(--red); --a-on-full: var(--on-accent); --a-mark: var(--red); --a-focus: var(--red); --a-bad: var(--red); --a-field-edge: var(--muted);
+  --a-font: var(--sans); --a-font-data: var(--mono); --a-size-small: 13px; --a-weight-control: 600; --a-weight-head: 600; --a-weight-number: 400; --a-font-head: var(--sans); --a-size-number: calc(34px - 8px * var(--a-dense)); --a-inset: 14px;
+}

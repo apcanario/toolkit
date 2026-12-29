@@ -9,9 +9,9 @@
     "input": "in it: a native input type=\"file\". accept, multiple, required and name as in any other. One that the app sends itself has no name",
     "call": "in it, after the input: a second label of the input, with what one can do here: \"Choose files, or drop them here\". The name of the input is that of both",
     "full": "optional: an empty p. The library writes in it how many files did not fit, and why one was refused that found no row",
-    "rows": "a list with a name and with hidden",
+    "rows": "a list with a name and with hidden. It stands after the field; or in the area, after `call`: then the one file fills the whole place",
     "row": "one for each file that there can be, empty and with hidden. As many as there are, so many files fit",
-    "progress": "in each row: the part `progress` with no data-is, with all of its contract",
+    "progress": "in each row: the part `progress` with no data-is, with all of its contract. Or anywhere else in the page, with an id and with hidden, and the row names it",
     "label": "in it: the library writes the name of the file",
     "value": "in it: the library writes how far it is, in percent",
     "bar": "in it: a native progress",
@@ -22,17 +22,22 @@
     "of": "in each of the three: an empty span. The library writes the name of the file in it, for the ear alone",
     "why": "in failed: an empty span. The library writes in it why",
     "size": "optional, in the row: the library writes how large the file is",
+    "preview": "optional, in a row that stands in the area: the part `file-preview`, empty, with its contract. The library puts the file in it",
     "again": "optional, in the row: a native button with aria-label: \"Try again\". It is there after a file failed on its way",
-    "remove": "in the row: a native button with aria-label: \"Remove\". One reads it with the name of its file"
+    "save": "optional, in the row: a native button with its word: \"Save\". It goes when the file is there; after a file failed `again` stands in its place",
+    "remove": "in the row: a native button with aria-label: \"Remove\". One reads it with the name of its file",
+    "save-all": "optional, after the rows: the part `button`, \"Save all\". It saves what is not there yet, also what failed"
   },
   "takes": {
     "data-most": "on the part, optional: how large a file can be, in bytes",
     "data-wrong-type": "on the part: the words at a file that `accept` does not take",
     "data-too-large": "on the part: the words at a file that is larger than data-most",
     "data-failed": "on the part: the words at a file that did not arrive",
+    "data-paste": "on the part, optional: files can be pasted. With no value while the focus is in the part; with \"page\" from anywhere in the page where nobody writes, and not from behind an open dialog. In a shadow root it is heard only while the focus is in it",
+    "data-progress": "on a row, optional: the id of its progress, when that stands outside of the row",
     "data-text": "on full: \"There is room for 3 files. Left out: {count}\""
   },
-  "layout": "upload.css: the input lies over the whole area, and nobody sees it",
+  "layout": "upload.css: the input lies over the whole area, and nobody sees it. Rows in the area lie over the input and let each press through, but for their buttons",
   "states": {
     "rest": "",
     "hover": "area:hover, and the buttons :hover",
@@ -48,11 +53,16 @@
     "failed": "progress[data-is=\"failed\"]: again is there",
     "refused": "row[data-refused]: a wrong type, or too large. There is no bar and no again, and it goes when the next files come",
     "full": "full:not(:empty)",
+    "one fills the place": "area:has(> rows:not([hidden])). A press beside the buttons picks another file, and a drop takes its place",
+    "can be saved": "save is there, and save-all has no aria-disabled",
+    "saving all": "save-all[aria-busy=\"true\"]",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
-  "order": { "progress, remove": "as one reads" },
+  "order": {
+    "progress, remove": "as one reads"
+  },
   "events": {
-    "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
+    "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: \"save\", items}, before they are saved. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
     "input, change": "native, at the input, when it has all files that are kept"
   },
   "calls": {
@@ -60,33 +70,37 @@
     "arrived(item)": "it is there",
     "failed(item, why)": "it did not arrive. why: words for this one, or those of data-failed. All three give false when the file is not in the list any more",
     "itemsOf(part)": "the items of the rows, in the order of the page",
+    "saves(part, one, all)": "the app says how files are saved, on a server or on the device. one(item, share, signal) takes one, all(items, share, signal) takes them all in one go; with one of the two both buttons use it. Each gives a promise: false or an error is a bad end. share(0.4) says how far it is, and signal is aborted when the files are taken away, and the others go on also when the function does not look at it. A save goes on when the part leaves the page",
+    "saveAll(part)": "as a press on save-all. Called while it is at work, it goes on with what came in since then",
     "sync(part)": "the app calls it after it writes the files of the input in code"
   },
   "keys": {
     "Tab": "native: the place for the files, then the buttons of each row",
-    "Enter, Space": "on the place: opens the window with the files of the device (native). On a button of a row: tries the file again, or takes it away; then the focus is on the same button of the next file, of the one before, or on the place"
+    "Enter, Space": "on the place: opens the window with the files of the device (native). On a button of a row: tries the file again, or takes it away; then the focus is on the same button of the next file, of the one before, or on the place",
+    "Control+V, Command+V": "with data-paste: the files that were copied come in, as with a drop"
   },
-  "rule": "files that come later are added to those that are there; one that is there already is not added twice. With no multiple a new file takes the place of the old one. The input has the files that are kept, so they go with the form: not one that was refused, and not one that failed. A file that is dropped beside the place is not opened by the browser. A refused file with no free row is told in full. After a reset the picked files are gone, and those that stood in the page stay",
+  "rule": "files that come later are added to those that are there; one that is there already is not added twice. With no multiple a new file takes the place of the old one. The input has the files that are kept, so they go with the form: not one that was refused, and not one that failed. A file that is dropped beside the place is not opened by the browser. A refused file with no free row is told in full. After a reset the picked files are gone, and those that stood in the page stay. A pasted file is as a dropped one. In an input that writes a paste stays a paste. A file that is refused never fills the place: full says why. Save all goes one after the other when there is no function for all, and one that fails does not stop the others",
   "sets": [
     "the files of the input",
-    "hidden on rows, on each row, on its bar and on again; data-refused on a row",
+    "hidden on rows, on each row, on its bar, on again and on save, and on a progress outside of its row; data-refused on a row",
     "the order of the rows: an empty one goes to the end",
     "the text of label, value, of, why, size and full",
     "data-is, and the value of the bar",
     "data-over on the area",
-    "aria-labelledby on again and remove, aria-disabled on both"
+    "aria-labelledby on again, save and remove, aria-disabled on them and on save-all, aria-busy on save-all"
   ],
-  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone; replaces is empty, and left does not know which rows the app has filled",
+  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With save, remove and again the item has the row alone; save-all sends those that are not hidden, not refused, and not on their way or there; replaces is empty, and left does not know which rows the app has filled",
   "front_draws": [
     "a place that one sees as one: at least as high as two lines of words, and larger than the button of a form",
     "a file that is over it, in more than its colour",
     "the focus of the input, at the place",
     "what `field` and `progress` ask for",
     "a refused and a failed file told from the others with no colour",
-    "a mark on again and on remove"
+    "a mark on again and on remove",
+    "one file in the place: the same air round all of it, and the place as high with it as without"
   ],
   "library_never": [
-    "sends a file, or reads what is in it",
+    "sends a file, or reads what is in it: a function of the app does",
     "makes a row",
     "writes a word: percent and size are written by the browser, in the language of the page",
     "says how far a file is at each step"

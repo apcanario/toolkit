@@ -5,14 +5,14 @@ import { all, define, give, isControlled, isOff, named, partOf, send, set } from
 import { hideIt, say } from './said.js';
 import { begin, drawnAgain } from './sheet.js';
 import { noThrow } from './strokes.js';
+import { between, fresh, hands, lay, STEPS, stepOf, STILL, twice, TWICE, zoomed } from './zoom.js';
 
-const PART = 'large-picture', STEPS = [1, 1.5, 2, 3, 4, 6, 8], TWICE = 2.5, SHORT = 400; // the size when all of it is seen is 1; TWICE: what two taps give; ms: a file that comes quicker is not told as one that is on its way
-const views = new WeakMap(); // part -> { item: the small one, zoom, turn: degrees, x, y: px from the middle, small: the small file stands in the place of the large one }
-const viewOf = el => views.get(el) ?? views.set(el, { item: null, zoom: 1, turn: 0, x: 0, y: 0, small: false }).get(el);
+const PART = 'large-picture', SHORT = 400; // ms: a file that comes quicker is not told as one that is on its way
+const views = new WeakMap(); // part -> { item: the small one, its view (zoom.js), small: the small file stands in the place of the large one }
+const viewOf = el => views.get(el) ?? views.set(el, { item: null, ...fresh(), small: false }).get(el);
 const itemsOf = el => all(el, '[data-el="enlarge"]').filter(one => !one.closest('[hidden]'));
 const pictureIn = item => item.querySelector('img');
 const nameOf = item => item.dataset.name ?? pictureIn(item)?.alt ?? '';
-const between = (low, n, high) => Math.min(high, Math.max(low, n));
 const fill = (text, words) => (text ?? '').replace(/\{(\w+)\}/g, (all, name) => words[name] ?? all);
 /** The small one of now. An app that drew the list again has another one with its id, or with its file. */
 function itemOf(el) { const v = viewOf(el), was = v.item; if (was && !was.isConnected) v.item = itemsOf(el).find(one => was.id ? one.id === was.id : one.href === was.href) ?? was; return v.item; }
@@ -35,11 +35,7 @@ function draw(el) {
   const side = v.turn % 180 !== 0;
   if (side) set(stage, 'data-side', ''); else stage.removeAttribute('data-side'); // before it is measured: then it fits the other way
   const high = side ? picture.offsetWidth : picture.offsetHeight, wide = side ? picture.offsetHeight : picture.offsetWidth;
-  // no further than its own edge
-  const farX = Math.max(0, (wide * v.zoom - stage.clientWidth) / 2), farY = Math.max(0, (high * v.zoom - stage.clientHeight) / 2);
-  v.x = between(-farX, v.x, farX); v.y = between(-farY, v.y, farY);
-  for (const [name, value] of [['--picture-zoom', v.zoom], ['--picture-turn', `${v.turn}deg`], ['--picture-x', `${v.x}px`], ['--picture-y', `${v.y}px`]]) picture.style.setProperty(name, value);
-  if (farX || farY) set(stage, 'data-moves', ''); else stage.removeAttribute('data-moves');
+  const { farX, farY } = lay(v, stage, wide, high, [picture]);
   if (map) {
     hideIt(map, !farX && !farY);
     if (wide && high) for (const [name, value] of [['--picture-shape', wide / high], ['--picture-wide', Math.min(1, stage.clientWidth / (wide * v.zoom))], ['--picture-high', Math.min(1, stage.clientHeight / (high * v.zoom))], ['--picture-left', (farX - v.x) / (wide * v.zoom)], ['--picture-top', (farY - v.y) / (high * v.zoom)]]) map.style.setProperty(name, value);
@@ -53,13 +49,12 @@ function draw(el) {
 }
 /** Nearer or further away. x, y: the point that stays where it is, from the middle of the stage. */
 function zoomTo(el, zoom, x = 0, y = 0, says = true) {
-  const v = viewOf(el), to = between(1, zoom, STEPS.at(-1)), by = to / v.zoom;
-  if (by === 1) return;
-  v.x = x - (x - v.x) * by; v.y = y - (y - v.y) * by; v.zoom = to;
+  const v = viewOf(el);
+  if (!zoomed(v, zoom, x, y)) return;
   draw(el);
-  if (says) tell(el, 'size', { n: Math.round(to * 100) });
+  if (says) tell(el, 'size', { n: Math.round(v.zoom * 100) });
 }
-const nearer = (el, on) => { const { zoom } = viewOf(el); zoomTo(el, on ? STEPS.find(s => s > zoom + .01) ?? STEPS.at(-1) : STEPS.findLast(s => s < zoom - .01) ?? 1); };
+const nearer = (el, on) => zoomTo(el, stepOf(viewOf(el).zoom, on));
 function turn(el, by) {
   const v = viewOf(el), to = (v.turn + by + 360) % 360;
   // what was in the middle stays there
@@ -72,7 +67,7 @@ function move(el, x, y) { const v = viewOf(el); v.x += x; v.y += y; draw(el); }
 /** Its file, its words, and all of it in view. */
 function bring(el, item) {
   const v = viewOf(el), picture = named(el, 'picture'), heading = named(el, 'heading');
-  Object.assign(v, { item, zoom: 1, turn: 0, x: 0, y: 0, small: false });
+  Object.assign(v, { item, ...fresh(), small: false });
   if (heading) heading.textContent = nameOf(item);
   hideIt(picture, false);
   picture.alt = pictureIn(item)?.alt ?? '';
@@ -96,39 +91,24 @@ function goTo(el, n) {
 const step = (el, by) => goTo(el, itemsOf(el).indexOf(itemOf(el)) + by);
 
 const heard = new WeakSet(), sizes = new ResizeObserver(list => { for (const { target } of list) { const el = target.closest(`[data-part="${PART}"]`); if (el && named(el, 'view')?.open) draw(el); } });
-/** Fingers and the mouse on the stage. On the stage itself: a wheel that is heard at the document cannot be kept from the page. */
+/** Fingers and the mouse on the stage. */
 function listen(el, stage) {
   if (heard.has(stage)) return;
   heard.add(stage);
   sizes.observe(stage);
-  const down = new Map(); // finger -> { x, y }
-  let from = null, last = null; // where the first one came down; the last tap
-  const spot = e => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.x - r.width / 2, y: e.clientY - r.y - r.height / 2 }; };
-  const pair = () => { const [a, b] = [...down.values()]; return { far: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
-  stage.addEventListener('wheel', e => { e.preventDefault(); const { x, y } = spot(e); zoomTo(el, viewOf(el).zoom * Math.exp(-between(-120, e.deltaMode ? e.deltaY * 30 : e.deltaY, 120) * (e.ctrlKey ? .01 : .003)), x, y, false); }, { passive: false });
-  stage.addEventListener('dragstart', e => e.preventDefault());
-  stage.addEventListener('pointerdown', e => {
-    if (e.button || down.size > 1) return;
-    try { stage.setPointerCapture(e.pointerId); } catch { /* a pointer of a test, or one that is gone already */ }
-    down.set(e.pointerId, spot(e));
-    from = down.size === 1 ? { ...spot(e), alone: true } : { ...from, alone: false };
+  const second = twice();
+  hands(stage, {
+    to: (by, x, y) => zoomTo(el, viewOf(el).zoom * by, x, y, false),
+    by: (x, y) => move(el, x, y),
+    one: (e, now, was) => move(el, now.x - was.x, now.y - was.y),
+    up(e, at, from) {
+      const x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < STILL;
+      // a finger that wipes over a whole picture goes to the next one
+      if (!still) { second(); if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
+      // two taps at one place: nearer there, or all of it again
+      if (second(at, e.timeStamp)) zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at.x, at.y);
+    },
   });
-  stage.addEventListener('pointermove', e => {
-    const was = down.get(e.pointerId);
-    if (!was) return;
-    const two = down.size === 2 && pair(), now = spot(e);
-    down.set(e.pointerId, now);
-    if (two) { const next = pair(); zoomTo(el, viewOf(el).zoom * next.far / two.far, two.x, two.y, false); move(el, next.x - two.x, next.y - two.y); } else move(el, now.x - was.x, now.y - was.y);
-  });
-  const lift = e => {
-    if (!down.delete(e.pointerId) || down.size || e.type !== 'pointerup' || !from.alone) return;
-    const at = spot(e), x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < 8;
-    // a finger that wipes over a whole picture goes to the next one
-    if (!still) { last = null; if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
-    // two taps at one place: nearer there, or all of it again
-    if (last && e.timeStamp - last.time < 350 && Math.hypot(at.x - last.x, at.y - last.y) < 30) { last = null; zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at.x, at.y); } else last = { ...at, time: e.timeStamp };
-  };
-  for (const type of ['pointerup', 'pointercancel']) stage.addEventListener(type, lift);
 }
 
 const ACTS = { less: el => nearer(el, false), more: el => nearer(el, true), turn: el => turn(el, 90), before: el => step(el, -1), after: el => step(el, 1) };
