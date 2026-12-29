@@ -39,6 +39,7 @@
     "partchange": "{rail}, at the part, before it becomes a rail or is in full again: keep it here. {open}, at the body of a group, or at the part over the page, before it opens or closes. preventDefault() stops it, but for the closing of a box. The tooltips of the rail send one too, at their words",
     "click": "native, at each link"
   },
+  "types": { "partchange": ["{ rail: boolean }", "{ open: boolean }"] },
   "keys": {
     "Tab": "native: each button and each link, and into the open box of a group",
     "Enter, Space": "native, on a button: folds the menu, opens and closes a group. Enter follows a link",

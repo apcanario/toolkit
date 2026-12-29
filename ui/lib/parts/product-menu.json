@@ -36,6 +36,7 @@
     "partchange": "{open}, at the box, before it opens and before it closes. preventDefault() stops the opening. {all: true}, at the part, before the rest shows; preventDefault() leaves it away",
     "click": "native, at each link"
   },
+  "types": { "partchange": ["{ open: boolean }", "{ all: true }"] },
   "keys": {
     "Enter, Space": "on the opener: opens and closes the box, and the focus stays there. On more: shows the rest, with the focus on its first link",
     "Tab": "native: from the opener through the links. When the focus leaves the box, it closes",

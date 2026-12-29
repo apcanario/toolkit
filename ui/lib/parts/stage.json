@@ -40,6 +40,14 @@
   "events": {
     "partchange": "{zoom, x, y, scale}, at the part, when it has come to rest at another size or place, also after the room for it has changed. Not on the way, and not after place(). It stops nothing"
   },
+  "types": {
+    "names": {
+      "StagePlace": "{ zoom: number, x: number, y: number, scale: number }",
+      "StageOver": "{ edge?: () => number, lays?: (work: DOMRect, view: DOMRect) => void, takes?: (e: PointerEvent) => { to(e: PointerEvent): void, end(e: PointerEvent): unknown, back(): void } | null }"
+    },
+    "partchange": ["{ zoom: number, x: number, y: number, scale: number }"],
+    "calls": { "placeOf": "(el: Element) => StagePlace", "place": "(el: Element, to?: { zoom?: number, x?: number, y?: number }) => void", "over": "(el: Element, one: Element, does: StageOver) => void" }
+  },
   "calls": {
     "placeOf(el)": "where one is: zoom, 1 is all of it; x and y, 0 to 1, the point of the work in the middle of the place; scale, how large the work is against its own size",
     "place(el, {zoom, x, y})": "puts it there, and sends nothing. With no second argument all of the work is in view: for the next page",

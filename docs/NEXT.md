@@ -1,5 +1,22 @@
 # Next
 
+**Types for TypeScript (2026-12-29, step AR-24.1):** each component has a `.d.ts` beside its script, made from its contract by `node ui/types.mjs`. No version.
+- **Waits for Pedro:** the merge.
+- **After a change of `events` or `calls` in a contract,** change its `types` too and run `node ui/types.mjs`. `node ui/check.mjs` names each line that is missing. A new component needs the same.
+- **Two open branches that change contracts** can both be right and be red together: run `node ui/types.mjs` after the merge.
+- **For AR-24.4 (npm):** the `.d.ts` files stand beside the scripts, so a package has them with no more work.
+- **For AR-24.3 (React):** `PartDetail<'tabs'>` and `PartElement<'tabs'>` of `core.d.ts` are the types to build on.
+- Backlog, a find: the check knows the names that the code sends when they stand in the call of `send`. It does not see the kind of a value, a name that is sent no more, a new function, how many values a function takes that stands in another file, and not a detail that is made in another file, as in `message.js`. A test that listens to what the browser tests really send would hold both.
+- Backlog, a find: two things are sent that no contract of the sender says, so no type has them: `tried` in an item of `upload`, and `{hold}` of a component with `data-hold` on itself, as a `tick-row`.
+- Backlog, a find: the ball that a look of `sphere` gets has no types of its own names. Only who draws a look needs them.
+- Backlog, a find: `ui/breaking.mjs` does not tell an app when the functions of a contract (`calls`) or its `types` change.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
+**A press that makes no sound (2026-12-29, step TK-55):** the test pressed in the one frame in which the browser leaves out a tile that has just come back into view. The repair is in `see()` of `ui/tests/board-instruments.spec.ts`. A person cannot meet it. Nothing in the library or the board changed. No version.
+- **Waits for Pedro:** the merge.
+- **For a test that brings a tile of the board into view and presses on it with the mouse:** first `drawn()` (two frames), then ask with `elementFromPoint` if what is in it lies there. The question alone says yes right after the jump, and one frame later it is no. `node docs/plans/tk-55/window.mjs` shows it each time.
+- Not seen: WebKit and Firefox, and the Chromium v1260 of GitHub by hand; the pull request runs the test there.
+
 **The tests of `ui`, `drift` and `release` in half of the time (2026-12-29, step TK-54):** `docs/plans/tk-54/README.md` has the causes and the cuts. No version.
 - **Waits for Pedro:** the merge.
 - **To decide, for Pedro:** a limit and a second try for the step "Install media kit dependencies" (ffmpeg) in `ci.yml`. It took 14.6 minutes in run 52595103996, where it takes 30 s. The file is guarded.
@@ -672,7 +689,7 @@
 - **Backlog: a test of the board that hangs now and then, cause not known.** (Looked into in TK-31, above: not made to hang, the cause still open.) `ui/tests/swap-layout.spec.ts:145` (axe, with the toast and the sheet open) ran out of its 90 s two times on GitHub: `eightbit` in run 52208672361, job 161447107530, where `drawn()` at line 160 waited for two frames that did not come; `rcl` in run 52211519713, job 161456530659, where the press on "Open sheet" at line 157 waited until the button "stands still", for which Playwright needs frames too. It takes 9 to 13 s else, so the limit is not the cause.
   - **Not the branch AM-3, on which both came:** the page that the test opens (`ui/gallery/out/switchboard.html`) was byte for byte that of `main`, the test was the same, and `main` at e1ba331b was green with the bytes of the second one.
   - **What to look at first:** of the 45 runs since 27 December, 14:00 UTC, that have this test, 31 are without the new `modal()` of `ui/lib/sheet.js` (AR-18.7) and none is red; 14 have it and two are red. That is a hint and no proof. GitHub has Chromium v1260; the runs by hand were in v1243 and never hung. Next step: keep the trace of a red run.
-- **Backlog: a press that makes no sound, one time.** `ui/tests/board-instruments.spec.ts:157`, "sound: off until a person turns it on", was red on GitHub in run 52220647116, job 161485528846: after a press on the touch pad 12 tones were counted and not 20. 51 other runs of these days were green, and 52 here, 12 of them with late frames. The board was byte for byte that of `main`. Likely and not proved: a tile has its size before its first picture, and until then no press reaches what is in it; `press()` in that test does not wait for the surface under the mouse, as `ui/tests/lib-docs.spec.ts` does for the radar.
+- **Done in TK-55: a press that makes no sound, one time.** The browser left out what is in the tile for one frame after a jump, and the press fell into it. `docs/plans/tk-55/README.md`.
 - Open: the search and "Which part?" do not find a part that is only planned.
 - Open: the files of a look load with the page, though the looks stand last now. To let them wait, the board (`ui/gallery/board.js`) must not ask for its typeface at the start: `content-visibility` alone was tried and saved nothing.
 - Not seen: a jump to "Looks" in Safari, while the examples over it still get their height. In Chromium a test holds it.

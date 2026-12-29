@@ -55,6 +55,11 @@
     "input, change": "native, and the same two after an option was taken",
     "sync(part)": "the app calls it after it writes value or readOnly in code"
   },
+  "types": {
+    "partchange": ["{ value: string, way: string[], item: HTMLElement }", "{ into: string, way: string[], item: HTMLElement | null }", "{ open: boolean }"],
+    "of": ["field"],
+    "listener": "{ until?: PromiseLike<unknown> }"
+  },
   "keys": {
     "Tab": "native: one stop for the field. In the box one stop for all options, and one for back where it is there; when the focus leaves the box, it closes",
     "Enter, Space": "on the button: opens the box, with the focus on what is taken, or on the first one. On a branch: opens its level and goes in. On an end: takes it, and the box closes",

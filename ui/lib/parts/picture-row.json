@@ -42,6 +42,7 @@
   "events": {
     "partchange": "{ at, item, by } on the part, before the row moves: the number and the element of the first item that will be in view, and what moved it: button, key, focus or app. preventDefault() keeps the row where it is. A finger or a wheel sends nothing"
   },
+  "types": { "partchange": ["{ at: number, item: HTMLElement, by: 'button' | 'key' | 'focus' | 'app' }"], "calls": { "show": "(el: Element, item: Element) => void" } },
   "calls": {
     "show(el, item)": "brings an item into view, if it is not"
   },

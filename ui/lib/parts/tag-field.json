@@ -32,6 +32,7 @@
     "partchange": "that of the multiselect: {value, on, values, words, option}, before one is picked or goes, however it goes. preventDefault() keeps it. The tag sends its own before it, {value, on: false, item}: preventDefault() there keeps it too",
     "change": "native, at the input, when the values and the tags are there"
   },
+  "types": { "of": ["multiselect", "tag"] },
   "keys": {
     "Backspace": "in the empty input: the last tag that can go is gone. With words in the input: native. A key that is held empties the words and stops there",
     "ArrowLeft": "with the caret at the start of the input: to the last tag. In the tags: to the one before",

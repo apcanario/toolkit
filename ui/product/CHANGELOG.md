@@ -2,6 +2,16 @@
 
 What is new for a person who uses the library, the newest version first. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with one group more: **Breaks**, which says what you must do. [VERSIONS.md](VERSIONS.md) says what the numbers mean.
 
+## [Unreleased]
+
+### Breaks
+
+- **TypeScript with `allowJs`:** the components have types now, so `tsc` can mark a line that it let through before, as a function with one value too few. Take `allowJs` out if you had it for the library alone.
+
+### Added
+
+- **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
+
 ## [0.6.0] - 2026-12-29
 
 ### Breaks

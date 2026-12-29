@@ -13,6 +13,7 @@
   },
   "order": { "tag": "left to right. What does not fit goes on in the next line" },
   "events": { "partchange": "{value, on: false, item}, before the tag goes. preventDefault() keeps it" },
+  "types": { "partchange": ["{ value: string, on: false, item: HTMLElement }"] },
   "keys": {
     "Enter, Space": "native: on the button of a tag, takes it away",
     "Delete, Backspace": "the same; on a Mac the key with the word Delete is the second one",

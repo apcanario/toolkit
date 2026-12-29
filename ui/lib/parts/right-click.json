@@ -21,6 +21,7 @@
   "events": {
     "partchange": "{thing, open, act} before the menu of a thing opens: act is its button. Now the app can turn items off for this thing; preventDefault() opens nothing. {thing, value, on, item, act} after a person chose: the menu is closed. Both come on the part, for a press on the button too. The events of the menu come up as well: look at e.target. In a work table that part says it, with {row}"
   },
+  "types": { "partchange": ["{ thing: string, open: boolean, act: HTMLElement }", "{ thing: string, value: string, on: boolean, item: HTMLElement, act: HTMLElement }"], "of": ["menu", "work-table"] },
   "keys": {
     "Shift+F10, ContextMenu": "on what has the focus in a thing: opens its menu there",
     "Enter, Space": "on the button: opens the menu at the button (native)",

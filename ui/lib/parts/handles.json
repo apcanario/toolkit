@@ -40,6 +40,12 @@
   "events": {
     "partchange": "{box, x, y, wide, high, turn, from}, at the part, when a hand has gone up, after a key and after a number. from has the five numbers of before. preventDefault() puts it back there. Not on the way, and not after put(). The stage and the number fields in it send their own: ask for detail.box"
   },
+  "types": {
+    "names": { "HandlesPlace": "{ x: number, y: number, wide: number, high: number, turn: number }" },
+    "partchange": ["{ box: HTMLElement, x: number, y: number, wide: number, high: number, turn: number, from: HandlesPlace }"],
+    "of": ["stage", "number-field"],
+    "calls": { "boxOf": "(box: HTMLElement) => HandlesPlace", "put": "(box: HTMLElement, to?: Partial<HandlesPlace>) => void" }
+  },
   "calls": {
     "boxOf(box)": "the five numbers of a box: {x, y, wide, high, turn}",
     "put(box, {x, y, wide, high, turn})": "the app puts it there, with one number or with more. It is made to fit the work, and nothing is sent. While nobody sees the box the numbers wait, and fit when it is seen",

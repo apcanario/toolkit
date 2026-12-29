@@ -27,6 +27,7 @@
     "submit": "native, and only when each answer is right: a wrong form sends none, as in a browser with no script",
     "partchange": "{valid, wrong}, each time a person sends the form, before the list shows or goes. wrong: the fields, in the order of the page. preventDefault() leaves the list to the app; a wrong form stays here all the same"
   },
+  "types": { "element": "HTMLFormElement", "partchange": ["{ valid: boolean, wrong: HTMLElement[] }"], "of": ["field"], "calls": { "look": "(form: HTMLFormElement) => boolean" } },
   "keys": {
     "Enter": "native: in a field it sends the form. On a line of the list: the focus goes to its field",
     "Tab": "native: from field to field as one reads; from the box of the errors to its first line"

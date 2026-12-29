@@ -280,6 +280,8 @@ class Site(unittest.TestCase):
             named = {*of["files"], *(f for n in names for f in files["components"][n]["look"]), *(f"markup/{m}.html" for n in names for m in files["components"][n]["markup"])}
             self.assertEqual({n.removeprefix("look/") for n in brought}, named, look)
             for name, body in brought.items():
+                if name.endswith(".d.ts"):
+                    self.assertIn("instruments/handpan.d.ts", files["components"]["handpan"]["lib"], "the types of a look stand on those of the component")
                 if name != "look/look.css":
                     self.assertEqual((self.out / "ready" / look / re.sub(r"(markup/.+)\.html", r"\1.txt", name[5:])).read_bytes(), body, name)
 
