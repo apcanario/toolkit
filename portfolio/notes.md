@@ -859,6 +859,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.40: a picture row
+- **Changed:** `picture-row`, pictures or cards beside each other of which some are in view.
+- **Decision:** only whole pictures stand in the row, so it begins and ends where the page does. Lost: a piece of the next one at the edge, which says that there is more, and breaks the grid; a line, the words "1 to 2 of 7" and two buttons say it here. It scrolls as a native list. Lost: slides that hide each other, for then a screen reader and a page with no script lose the rest. It never moves by itself. Lost: a row that turns, with its button to stop it.
+- **Numbers:** 52 planted faults in the code (`docs/plans/ar-18/faults-40.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. rcl adds no rule over the base, portfolio and grv one each.
+- **Went wrong:** 11 of the first 53 planted faults were not found. Ten showed tests that asked too little, and one showed code that did nothing, which went out. When the app drew the row again in its listener, the button lost the focus; a test found it. In portfolio by day the piece in view had the colour of the line under it; the pictures showed it. The front check itself pushed the row to its end and then said that the first pictures were gone.
+- **Picture:** `docs/plans/ar-18/phone-40.jpg`, `docs/plans/ar-18/desktop-40.jpg`, `docs/plans/ar-18/themes-40.jpg`
+
 ### AR-18.39: a name with @, and a foot bar
 - **Changed:** `at-name`, a text in which a sign opens a list of people or things; and `foot-bar`, the main places of an app at the foot of a phone.
 - **Decision:** the list hangs on the field, as wide as it is, and stands still while one writes. Lost: a list at the letter, which jumps with each word and has no room on a phone. A name is plain words in the text, read again at each letter. Lost: hidden marks in the text, which break when a person changes a letter.

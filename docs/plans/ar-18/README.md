@@ -1693,6 +1693,52 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.40: a picture row
+
+To press: `picture-row.html`, one file (`build-40.py`). A tent in a shop, what goes with it, and pictures of a trip that nobody can press, with a switch for the four themes that the base draws. The address picks: `picture-row.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&on=1&few=1` (what each does: the head of `build-40.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: at the beginning, one step on, at the end, by key, one at a time, all of them fit, from right to left, at 320 px and dense, light and dark. `pictures-40.mjs` stops when the words under the row are others, when a picture is cut at its side, and when a letter is under 14 px | `phone-40.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-40.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-40.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Carousel of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) | A group with a name, native buttons, and a press that does not move the focus, so one can press again. A name does not say "carousel" |
+| [Carousels, a tutorial of the W3C](https://www.w3.org/WAI/tutorials/carousels/functionality/) | What is in view now is said in a polite live region after a press |
+| [WCAG 2.2, 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Nobody must drag: the buttons do all of it |
+| [Fluent 2, carousel](https://fluent2.microsoft.design/components/web/react/core/carousel/usage) | One that moves by itself needs a way to stop it. This one does not move |
+| [Ant Design, carousel](https://ant.design/components/carousel/) | Arrows and points are settings there. Here the buttons are always there when something is left |
+| Material 3, carousel | Its page has no words without its script. What the plan took from it stands in `docs/plans/ar-17/README.md`: the arrows between the items, and a link that shows all |
+
+## Decided
+
+- **Only whole pictures.** The row begins and ends at the edges of the page. Lost: a piece of the next one, which breaks the grid. The line, the words and the buttons say that there is more.
+- **A list, and not slides.** All items are always there for a screen reader, the Tab key and a page with no script. So no `aria-roledescription`: "carousel" would promise that the others are hidden.
+- **It never moves by itself.** Lost: the turning row of the plan, with a button to stop it. It takes the words away while one reads, and no case needs it.
+- **A line, and not points.** Seven points for seven pictures are small to press, and twenty have no room. The line shows how much there is and where one is.
+- **The buttons go on by all that is in view,** the arrows by one. Lost: the buttons by one, with five presses for five pictures.
+- **No way round at the end.** The button is off there and keeps the focus.
+- **It is said one time, when the row stands still,** and only after a button or a key. A finger or a wheel says nothing, and an arrow on a link says nothing, for the link is heard itself.
+- **An arrow goes nowhere when the app keeps the row.** Else the focus would be on something that nobody sees.
+
+## Left out, with its reason
+
+- Small pictures to pick from, with one large: `gallery` does that.
+- An event for each scroll of a finger, and a mouse that drags. In the backlog (`docs/NEXT.md`).
+
+## Checks
+
+```
+cd ui && npx playwright test lib-picture-row
+cd ui && npx playwright test front-check -g "picture row"
+node docs/plans/ar-18/faults-40.mjs                             # 52 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
 # AR-18.39: a name with @, and a foot bar
 
 To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with a switch for the four themes that the base draws. The address picks: `name-foot.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&text=Ask%20%40mi&at=orders` (what each does: the head of `build-39.py`).

@@ -1,5 +1,12 @@
 # Next
 
+**A picture row (2026-12-29, step AR-18.40):** the component `picture-row`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.40. Built on AR-18.39. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-40.jpg`, `desktop-40.jpg` and `themes-40.jpg`, and the merge.
+- Backlog: an event when a finger or a wheel brings other pictures into view, for an app that loads more as one goes on. No case has it.
+- Backlog: a mouse that drags the row. It has the buttons and the wheel today.
+- Backlog, a find: `.agent/profile.toml` and the rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A name with @, and a foot bar (2026-12-29, step AR-18.39):** the components `at-name` and `foot-bar`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.39. Built on AR-18.38 and AR-18.17. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-39.jpg`, `desktop-39.jpg` and `themes-39.jpg`, and the merge.
 - Backlog: a button that writes the sign, for one who does not find `@` on a phone.
