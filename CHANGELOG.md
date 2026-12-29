@@ -1,7 +1,8 @@
 # Changelog
 
-## 2026-12-29 — TK-50: the night in WebKit is green, and the board answers at once in Safari (no version)
+## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
 TK-50 · 2026-12-29 · 18:12 to 21:58 UTC · 3 h 46 min
+- **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
 - **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
 - **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
 - **Three faults of the board and its parts in Safari, repaired:** a change of look threw a list back to its first line; the focus was lost in a year of the thread that is out of view; a table with two columns that stay went to the side for the focus on their head.

@@ -1,4 +1,4 @@
-# TK-50: the night in WebKit is green, and the board gives no styles to what nobody sees there
+# TK-50: the board gives no styles to what nobody sees in WebKit, and what is left of the red night
 
 ## The board
 
@@ -77,6 +77,19 @@ After TK-46 the night was still red for more than time. Handles, stage, signatur
 | `lib-docs`, a sheet that comes late | T | asked while the frame had no body yet | that is a no, and asked again |
 | `lib-picked-card`, a choice gives the focus | T | the place of the page was read before WebKit had scrolled to the focus | read after the next picture, in `lib-find` too |
 | `swap`, reduced motion | T | fifteen looks in one test, 90 s | a test for each look |
+
+## What is left
+
+No whole run was green. Run 52619420820 had five green parts and one red test (`lib-picked-card`, repaired). Run 52622638034, with that repair, had these. Each of them was green in the run before, with the same code of the board:
+
+| | Cause |
+|---|---|
+| `swap`, CPU 6x: `sphere`, `radar`, `sphere-swap` over 200 ms (at most 216) | the runner. Its fixed work took 54 ms, and 30 to 45 in the runs that passed; in WebKit the judge has no correction for that. The board before and after the last repairs takes the same time on one machine |
+| part 3 of 6 was stopped at 20 minutes, 869 of 983 tests in, none red | the runner, and too much for six parts |
+| `swap-layout:59`, part 2 of 10: 90 s ran out | it takes 57 to 78 s on other runners; not proved |
+| `board-rstr:31` and `board-tiles:84`: two pictures were not the same | not known. Seen one time in seven runs |
+
+Not done here: a `NORMAL` for WebKit changes a judge, and a seventh part changes `.github`.
 
 ## The parts of the night
 
