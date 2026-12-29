@@ -24,8 +24,8 @@
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
-  /* open: the button of what is open now */
-  button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 3px solid ButtonText !important; outline-offset: -3px !important; }
+  /* open: the button of what is open now has a second line inside, for the first one can be thick */
+  button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* on, and it cannot be changed now */
   :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="choice"] [data-el="item"], [data-part="switch"], [data-part="queued-switch"] [data-el="switch"], [data-part="tabs"] [data-el="tab"], [data-part="step-grid"][aria-disabled="true"] [data-el="step"]):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):is(:disabled, [aria-disabled="true"]) { background: GrayText !important; color: Canvas !important; }
   /* the points that say how many: full or empty */

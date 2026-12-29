@@ -101,7 +101,7 @@ export async function states(browser, view) {
         const count = ({ data, width, height }, [x, y, w, h], air) => { const n = [0, 0, 0, 0, 0]; for (let j = Math.max(0, y - air); j < Math.min(height, y + h + air); j++) for (let i = Math.max(0, x - air), p = (j * width + i) * 4; i < Math.min(width, x + w + air); i++, p += 4) n[is(data[p], data[p + 1], data[p + 2])]++; return n; };
         const other = ([x, y, w, h], [x2, y2, w2, h2], air) => { let n = Math.abs(w - w2) + Math.abs(h - h2); for (let j = -air; j < Math.min(h, h2) + air; j++) for (let i = -air; i < Math.min(w, w2) + air; i++) { const p = ((y + j) * before.width + x + i) * 4, q = ((y2 + j) * after.width + x2 + i) * 4; if (Math.abs(before.data[p] - after.data[q]) + Math.abs(before.data[p + 1] - after.data[q + 1]) + Math.abs(before.data[p + 2] - after.data[q + 2]) > 30) n++; } return n; };
         return a.map((box, i) => { const air = around[i] === 1 ? 5 : 0; if (!forced || around[i] === 2) return other(box, b[i], air); const was = count(before, box, air), now = count(after, b[i], air); return Math.max(...[0, 1, 2, 3].map(k => Math.abs(was[k] - now[k]))); });
-      }, [before[kind], after[kind], colours, mode === 'active', names[kind].map(n => /focus|invalid/.test(n) ? 1 : /expanded/.test(n) ? 2 : 0)]); // these two stand round it
+      }, [before[kind], after[kind], colours, mode === 'active', names[kind].map(n => /focus|invalid/.test(n) ? 1 : /expanded|disabled/.test(n) ? 2 : 0)]); // these two stand round it
     }
   }
   await eye.context().close();
