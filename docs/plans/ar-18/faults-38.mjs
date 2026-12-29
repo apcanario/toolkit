@@ -14,7 +14,7 @@ export const FAULTS = [
   { name: "a name goes out as a name", in: PAINT, file: "any-colour.js", from: "if (value && value !== input.value &&", to: "if (false &&", test: "typed: a code" },
   { name: "the form does not hear the code of a name", in: PAINT, file: "any-colour.js", from: "check(el, true); return say(input, 'input', 'change'); }", to: "check(el, true); return; }", test: "what the app hears" },
   { name: "words of the page count as a colour", in: PAINT, file: "any-colour.js", from: "|| NOT.test(code) ", to: "", test: "while one types" },
-  { name: "what is seen through counts as a colour", in: PAINT, file: "any-colour.js", from: "a === b && /^#[\\da-f]{6}$/.test(a) ? a : null", to: "a.startsWith('#') ? a : '#000000'", test: "while one types" },
+  { name: "what is seen through counts as a colour", in: PAINT, file: "any-colour.js", from: "/^#[\\da-f]{6}$/.test(now) ? now : null", to: "now.startsWith('#') ? now : '#000000'", test: "while one types" },
   { name: "a code that is none goes out with the form", in: PAINT, file: "any-colour.js", from: "|| input.value); }", to: "&& ''); }", test: "while one types" },
   { name: "the error shows while one types", in: PAINT, file: "any-colour.js", from: "{ draw(el); check(el, false); }\n", to: "{ draw(el); check(el, true); }\n", test: "while one types" },
   { name: "the error stays when the code is right", in: PAINT, file: "any-colour.js", from: "if (!wrong && ours.delete(input)) input.setCustomValidity('');", to: "", test: "while one types" },

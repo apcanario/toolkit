@@ -1724,9 +1724,11 @@ function read(text) {
   if (/^([\da-f]{3}|[\da-f]{6})$/i.test(code)) code = `#${code}`;
   if (!code || NOT.test(code) || !CSS.supports('color', code)) return null;
   pen ??= document.createElement('canvas').getContext('2d');
-  // what a canvas cannot read leaves the one of before, so it is asked from two
-  const [a, b] = ['#000000', '#ffffff'].map(from => { pen.fillStyle = from; pen.fillStyle = code; return pen.fillStyle; });
-  return a === b && /^#[\da-f]{6}$/.test(a) ? a : null;
+  // what a canvas cannot read leaves what was there: a gradient, and no code
+  pen.fillStyle = pen.createLinearGradient(0, 0, 1, 1);
+  pen.fillStyle = code;
+  const now = String(pen.fillStyle);
+  return /^#[\da-f]{6}$/.test(now) ? now : null;
 }
 function split(code) {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(code.slice(i, i + 2), 16) / 255), most = Math.max(r, g, b), d = most - Math.min(r, g, b);
