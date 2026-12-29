@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/upload.css">
+<link rel="stylesheet" href="./lib/file-preview.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="upload"] { max-width: 420px; }
+[data-el="area"] { display: grid; place-items: center; min-height: 260px; padding: 12px; border: 1px dashed; }
+[data-el="area"][data-over] { border-style: solid; background: #ddd; color: #000; }
+[data-el="area"]:has(:focus-visible) { outline: 2px solid; outline-offset: 2px; }
+[data-el="again"], [data-el="remove"] { min-width: 44px; min-height: 44px; }
+[data-el="rows"]:not([hidden]) { place-self: stretch; }
+[data-el="view"] { background: #eee; color: #000; }
+</style>
+
+<main>
+<div data-part="upload" data-el="upload" data-paste="page" data-most="5000000" data-wrong-type="This is no picture" data-too-large="Larger than 5 MB" data-failed="Did not arrive. Try it again">
+<div data-part="field" data-el="field">
+<label data-el="label" for="cover">Picture of the cover</label>
+<div data-el="area"><input data-el="input" id="cover" type="file" accept="image/*"><label data-el="call" for="cover">Choose a picture, or drop it here</label>
+<ul data-el="rows" aria-label="Picture" hidden>
+<li data-el="row" data-progress="cover-way" hidden><div data-part="file-preview" data-el="preview"><div data-el="text"><span data-el="name"></span><span data-el="size"></span></div><div data-el="view"><span data-el="kind" aria-hidden="true"></span><img data-el="picture" alt=""><span data-el="none" hidden>No picture</span><span data-el="broken" hidden>Cannot be shown</span></div></div><button type="button" data-el="again" aria-label="Try again" hidden>↻</button><button type="button" data-el="remove" aria-label="Remove">✕</button></li>
+</ul>
+</div>
+<p data-el="hint">One picture, up to 5 MB. Or paste one</p>
+</div>
+<p data-el="full" role="status" data-text="Only one picture. Left out: {count}"></p>
+<div data-part="progress" data-el="progress" id="cover-way" hidden><span data-el="label"></span> <span data-el="value"></span> <progress data-el="bar" max="100" value="0" hidden></progress><p data-el="said" role="status"><span data-el="start" hidden><span data-el="of"></span> On its way</span><span data-el="done" hidden><span data-el="of"></span> Is here</span><span data-el="failed" hidden><span data-el="of"></span> <span data-el="why"></span></span></p></div>
+</div>
+</main>
+
+<script type="module">
+import './lib/field.js';
+import './lib/progress.js';
+import { arrived, went } from './lib/upload.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// a server that is made up. In an app: XMLHttpRequest, whose upload.onprogress says how far it is
+document.addEventListener('partchange', ({ detail }) => {
+  if (detail.what !== 'add') return;
+  for (const item of detail.items) {
+    let share = 0;
+    // false: the picture was taken away, or another one took its place
+    const step = setInterval(() => { share += .1; if (!went(item, share)) clearInterval(step); else if (share >= 1) { clearInterval(step); arrived(item); } }, 200);
+  }
+});
+</script>

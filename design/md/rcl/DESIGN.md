@@ -294,6 +294,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **error-page**: What stands in the place of a page that cannot be shown: what happened, and the way on.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- **file-preview**: One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
@@ -352,6 +353,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stage**: One piece of work lies in a place of the page, and a person moves it and comes nearer.
 - **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
