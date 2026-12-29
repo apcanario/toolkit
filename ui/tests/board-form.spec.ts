@@ -40,6 +40,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-el="value"][hidden]')) continue;
           // the button for a new QR code: it comes when the code is too old. The front check measures it then
           if (e.matches('[data-part="qr-code"] [data-el="again"][hidden]')) continue;
+          // the four ways over a picture come when it is nearer. The front check measures them then
+          if (e.closest('[data-part="compare"] > [data-el="foot"] > [data-el="moves"][hidden]')) continue;
           // the value of a pick in levels: an input that nobody sees and no key reaches. The button in the same field is measured
           if (e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // a tool with no room in the row is in the menu

@@ -13,6 +13,33 @@ TK-46 · 2026-12-29 · 11:33 to 13:39 UTC · 126 min
 - **The board in WebKit** went from 1.8 to 38 s for one test in two days: a hundred parts, and 1,900 rules that WebKit could not sort, so it asked each of them of each element. The last step of its build gives most of them a key (`keyed()` in `ui/gallery/board_build.py`), with the same weight and the same elements. One pass of styles takes 1.2 s and not 1.9. And a board that was busy for 10 s showed another look than the one in its address: a timer that is late itself waits once more now.
 - **The six parts of the night end together:** they are cut by the time of the tests in WebKit (`ui/tests/times-webkit.json`, `node ui/times.mjs --webkit`). There a test may take 90 s and wait 15 s, for the runner has no graphics card. No limit that a test judges by is changed.
 
+## 2026-12-29 — TR-2: a train of three, TK-45, TK-47 and AR-23.1 (no version)
+TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
+- Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
+
+## Unreleased — TK-45: a change of look with the thread in view (no version)
+TK-45 · 2026-12-29 · 09:56 to 12:15 UTC · 139 min
+- **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
+- **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
+- 360 to 545 elements for one change and not 594 to 742. At the speed of a normal runner the middle of five runs is 99 to 131 ms for each look (a single run had up to 165 in one look or another), and five runs in a row were green at 1.32 to 1.61 times slower. The limit of 200, the cap and the fixed work are the same.
+- No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
+
+## 2026-12-29 — AR-23.1: doors, and compare (no version)
+AR-23.1 · 2026-12-29 · 10:38 to 12:03 UTC · 1 h 25 min
+- **`doors`:** panels side by side of which one is open. The others stay in view as strips with their names, and a press slides them. What is in a door is as wide as the open one from the beginning, so no word breaks anew on the way. With less than 220 px for the open one they lie under each other: in 358 px that is so for 5, and not for 2 or 3.
+- **`compare`:** two states of one thing on each other and a line between them. The line is a native range, and a finger, the mouse and a press on the picture write it too. A press on a name shows all of that state, the next one brings the line back. Two pictures of different size lie on each other and none is stretched.
+- **All that is dragged has a key and a single press:** the line, and the picture when it is nearer (four buttons). One finger never takes the scroll of the page: up and down it is the page's, nearer too.
+- **Zoom is one file,** `ui/lib/zoom.js`, taken out of `large-picture`, which does what it did. Its 21 tests are the same, and its planted faults follow the lines that moved.
+- **The front check reads words that stand on their side,** and takes a line over a picture as something that must have 3:1 on dark and on light.
+- `rcl`, `esc`, `portfolio` and `grv` draw both; the other looks say "not drawn yet". Two rules in the file of rcl, none in the others.
+- `lib-doors.spec.ts` and `lib-compare.spec.ts` test the two alone, 31 tests in 12 s here. 50 planted faults in the code and 6 in the look are found. No new test opens the board.
+
+## Unreleased — TK-47: two touch tests that came and went (no version)
+TK-47 · 2026-12-29 · 11:33 to 11:56 UTC · 23 min
+- **Both were faults of the test; no component changed.** Chromium multiplies the places of a test's fingers by the size of the page in its last frame, so a pinch was larger or smaller with each frame between two moves (`lib-steps.spec.ts`). And the page ran for 0.3 s after the stroke of the test, so on a busy machine the finger came to a page that stood, and that is a tap (`lib-radar.spec.ts`).
+- **Now:** the page grows in the last move of the pinch alone, 1.600 times with any wait; and the stroke is always a throw of 2 s, with the radar under the finger and a line that says when the page ran no more. No limit changed.
+- `LATE=1` makes the machine late at the right place in both tests. Two planted faults are new: a pinch that is held, and a mark that turns when a finger stops the page. The causes: `docs/plans/tk-47/README.md`.
+
 ## 2026-12-29 — AR-18.46: a plan with bars (no version)
 AR-18.46 · 2026-12-29 · 08:19 to 11:17 UTC · 2 h 58 min (58 min of it a wait for the checks)
 - **`plan`:** bars on a line of time, one for each piece of work, with the days, the weeks, the months or the years over them, as many as have room. The native list stands in the component and is the only place of the days. With no script it is there, open.

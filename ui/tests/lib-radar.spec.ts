@@ -288,11 +288,17 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
   test('a finger that stops a page that still runs turns nothing; after a quick stroke to the side the next tap is not lost', async ({ page }) => {
     test.skip(!isChromium(page), 'WebKit has no door for a stroke');
     await open(page, { shadow, swipe: true });
-    const p = await spot(page, 'radar', 0.44, 0.5);
-    await stroke(page, [p], 0, -180, 0);
-    const q = await spot(page, 'radar', 0.44, 0.5), stop = await touch(page, [q]); await stop.up(); await drawnAfter(page, 100);
+    // The finger must come while the page runs, else it is a tap, and the part is right to take it. At the pace of a test the page ran for 0.3 s, and a busy machine was later than that (docs/plans/tk-47/).
+    // So the stroke has times of its own, 8 px in 4 ms, and the page runs for 2 s; the radar stays under the finger. LATE=1 brings the finger 0.6 s late
+    await page.evaluate(() => { const w = window as any; w.part('radar').parentElement.style.cssText = 'position: fixed; top: 0; left: 0'; document.body.style.minHeight = '9000px'; addEventListener('scrollend', () => { w.still = true; }); addEventListener('touchstart', () => { w.wasStill = !!w.still; }, { capture: true, passive: true }); });
+    const p = await spot(page, 'radar', 0.44, 0.5), cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
+    const send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.004, touchPoints: y === undefined ? [] : [{ x: p.x, y }] });
+    await send('touchStart', p.y); for (let i = 1; i <= 10; i++) await send('touchMove', p.y - 18 * i); await send('touchEnd');
+    await page.waitForFunction(() => scrollY > 220); if (process.env.LATE) await page.waitForTimeout(600);
+    time = Date.now() / 1000; await send('touchStart', p.y); await send('touchEnd'); await drawnAfter(page, 100);
+    expect(await page.evaluate(() => (window as any).wasStill), 'the finger came while the page ran').toBe(false);
     expect([await marks(page), await told(page)], 'it only stops the page').toEqual(['x-------', []]);
-    await drawnAfter(page, 400); await page.evaluate(() => scrollTo(0, 0)); await drawnAfter(page, 100);
+    await drawnAfter(page, 400); await page.evaluate(() => { (window as any).part('radar').parentElement.style.cssText = ''; scrollTo(0, 0); }); await drawnAfter(page, 100);
     const side = await spot(page, 'radar', 0.44, 0.75);
     await stroke(page, [side], 190, 0, 0); await drawnAfter(page, 250);
     const tap = await touch(page, [await spot(page, 'radar', 0.44, 0.25)]); await tap.up();
