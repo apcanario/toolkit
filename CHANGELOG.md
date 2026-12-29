@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-46: the nightly run in WebKit (no version)
-TK-46 · 2026-12-29 · 11:33 to 14:59 UTC · 206 min
+TK-46 · 2026-12-29 · 11:33 to 15:22 UTC · 229 min
 - **Fifteen faults of the library and one of the board in Safari's engine, repaired.** Each red test has its cause in `docs/plans/tk-46/README.md`.
   - From right to left an arrow went the wrong way in a native slider and in native radios: `slider`, `range-slider`, `stars`, `radio`, `chart` (`ui/lib/core.js`).
   - Safari scrolls to what has the focus a moment later, and undid what a part had done: `table-in-levels` left a cell under the names, `side-panel` lost its place, and a table went up or down when a button in its head got the focus (`holdTop()` in `core.js`).
