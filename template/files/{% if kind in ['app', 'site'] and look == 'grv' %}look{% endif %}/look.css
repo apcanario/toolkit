@@ -411,6 +411,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
   --a-sign-nine: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); --a-sign-rise: polygon(50% 18%, 100% 68%, 90% 78%, 50% 38%, 10% 78%, 0 68%);
 }
 :where(:root, [data-mode], [data-size]) { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); --a-used: var(--a-ink); --a-used-over: var(--a-fault); --a-weak: 70%; }
+:where(:root, [data-mode], [data-size]) { --a-size-search: calc(17px - 3px * var(--a-dense)); --a-band: 2px; }
 :root:root :where([data-part="button"]):where(:not([class])) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
 :root:root :where([data-part="button"][data-kind="danger"]):where(:not([class])) { border: 3px solid var(--a-ink); }
@@ -420,9 +421,10 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="button"][aria-pressed="true"]):where(:not([class])) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
 @media (hover: hover) {
 :root:root :where([data-part="button"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-soft) 0 0); }
-:root:root :where([data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0); }
+:root:root :where([data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-on-accent) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) var(--a-band) no-repeat, linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0); }
 }
 :root:root :where([data-part="button"]:active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
+:root:root :where([data-part="button"][data-kind="main"]:active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-on-full) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) calc(2 * var(--a-band)) no-repeat; }
 :root:root :where([data-part="button"]:is(:disabled, [aria-disabled="true"])):where(:not([class])) { opacity: var(--a-off); cursor: default; }
 :root:root :where([data-part="button"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 :root:root :where([data-part="button"][data-sign]):where(:not([class]))::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--sign); }
@@ -1359,10 +1361,11 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="edit-in-place"] [data-el="save"]):where(:not([class])) { background: var(--a-accent); color: var(--a-on-accent); --sign: var(--a-sign-tick); }
 :root:root :where([data-part="edit-in-place"] [data-el="cancel"]):where(:not([class])) { --sign: var(--a-sign-cross); --sign-size: 12px; }
 @media (hover: hover) {
-:root:root :where([data-part="edit-in-place"] [data-el="save"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { background: linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0), var(--a-accent); }
+:root:root :where([data-part="edit-in-place"] [data-el="save"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { background: linear-gradient(var(--a-on-accent) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) var(--a-band) no-repeat, linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0), var(--a-accent); }
 :root:root :where([data-part="edit-in-place"] [data-el="cancel"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { background: var(--a-soft-more); }
 }
 :root:root :where([data-part="edit-in-place"] [data-el="edit"] > button:active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
+:root:root :where([data-part="edit-in-place"] [data-el="edit"] > [data-el="save"]:active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { background: linear-gradient(var(--a-on-full) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) calc(2 * var(--a-band)) no-repeat, var(--a-full); }
 :root:root :where([data-part="edit-in-place"] [data-el="edit"] > :is([data-el="input"], button):focus-visible):where(:not([class])) { z-index: 1; }
 :root:root :where([data-part="edit-in-place"] [data-el="edit"] > [data-el="input"]:focus-visible):where(:not([class])) { outline-offset: 1px; }
 :root:root :where([data-part="edit-in-place"] [data-el="edit"] > button:focus-visible):where(:not([class])) { outline-offset: 2px; }
@@ -2680,7 +2683,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 }
 :root:root :where([data-part="table-bar"]):where(:not([class])) { display: grid; gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); }
 :root:root :where([data-part="table-bar"] > [data-el="upper"]):where(:not([class])) { gap: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((32 - 12 * var(--a-dense)) * var(--a-unit)); min-height: calc(var(--a-hit) + 2px); }
-:root:root :where([data-part="table-bar"] [data-part="search"]):where(:not([class])) { grid-template: auto / minmax(0, 1fr); margin: 0; --a-size-field: calc(17px - 3px * var(--a-dense)); --a-weight-field: var(--a-weight); }
+:root:root :where([data-part="table-bar"] [data-part="search"]):where(:not([class])) { grid-template: auto / minmax(0, 1fr); margin: 0; --a-size-field: var(--a-size-search); --a-weight-field: var(--a-weight); }
 :root:root :where([data-part="table-bar"] [data-part="search"]):where(:not([class]))::before, :root:root :where([data-part="table-bar"] [data-part="search"] > :is([data-el="input"], [data-el="clear"])):where(:not([class])) { grid-area: 1 / 1; }
 :root:root :where([data-part="table-bar"] [data-el="upper"] > [data-part="toolbar"]):where(:not([class])) { margin-inline-start: calc(-1 * var(--a-tool-out)); padding: 0; border: 0; }
 :root:root :where([data-part="table-bar"] [data-part="toolbar"] > [data-kind="main"]):where(:not([class])) { margin-inline-start: calc(10 * var(--a-unit)); padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge-main); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); }
@@ -3107,6 +3110,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class])), :root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"])):where(:not([class]))::before, :root:root :where([data-part="used-space"] > [data-el="value"]):where(:not([class]))::after { forced-color-adjust: none; color: CanvasText; --a-ink: CanvasText; --a-used: CanvasText; --a-used-over: Highlight; --a-quiet: GrayText; --a-empty: Canvas; --a-fault: Highlight; --a-bad: Highlight; --a-over: Canvas; }
 }
 :where(:root, [data-mode], [data-size]) {
+  --a-band: 0px;
   --a-ground: var(--body); --a-over: var(--body); --a-control: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: transparent; --a-edge-box: var(--ink); --a-hair: var(--stroke-hair);
   --a-accent: var(--orange); --a-on-accent: var(--on); --a-full: var(--win); --a-on-full: var(--wtx); --a-picked: var(--teal); --a-on-picked: var(--on); --a-mark: var(--ink);
   --a-font: var(--sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--weight-semibold); --a-weight-head: var(--weight-bold); --a-track-head: -.02em; --a-case-control: lowercase; --a-weight-number: var(--weight-semibold); --a-hit: calc(var(--hit) - 20px * var(--a-dense)); --a-inset: 14px; --a-corner: var(--r); --a-field: var(--key); --a-field-edge: var(--mut); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense));
