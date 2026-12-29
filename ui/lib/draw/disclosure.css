@@ -7,7 +7,7 @@
 [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"]):is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-part="disclosure"]:not([data-el="answer"]) > [data-el="body"] { min-width: 0; margin: 0; padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) var(--a-row-pad) calc((14 - 6 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight) var(--a-size-read)/1.45 var(--a-font); overflow-wrap: anywhere; text-wrap: pretty; transition: var(--disclosure-come, opacity var(--a-turn) var(--a-ease)); }
-@starting-style { [data-part="disclosure"]:not([data-el="answer"])[open] > [data-el="body"] { opacity: var(--disclosure-from-ink, 0); } }
+@starting-style { [data-part="disclosure"]:not([data-el="answer"])[open] > [data-el="body"] { opacity: var(--a-fold-ink); } }
 [data-part="disclosure"]:not([data-el="answer"]):not(details, [data-open]) > [data-el="body"] { display: none; }
 @media (prefers-reduced-motion: reduce) { [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"]), [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"])::after, [data-part="disclosure"]:not([data-el="answer"]) > [data-el="body"] { transition: none; } }
 @media (forced-colors: active) { [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"])::after { forced-color-adjust: none; background: ButtonText; } }

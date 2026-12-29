@@ -29,46 +29,22 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 
 /* ---- Button. A line round a mono word; the main one is full. Play is a body with its ring: when it plays the body is full and its moon is red ---- */
 
-
-
-
 :is(.btn, .icon):is(:disabled, [aria-disabled="true"]) { cursor: default; opacity: .32; }
 /* the red point of what is on */
 
-
 @keyframes travel { to { left: calc(100% - 19px); } }
-
-
-
 
 /* its ring, and the red moon on it, are there only while it plays: the ring goes round the body and never over it, and the moon is in front of the body on the near half */
 
-
  @keyframes round { from { offset-distance: 0%; } to { offset-distance: 100%; } } @keyframes behind { 50% { z-index: 0; } }
 
-
-
-
-
 /* ---- Choice. One of three: three bodies on one thread, far, nearer and near; the picked one is the red point. Of many: the filter, a square of its colour that is empty when it is off ---- */
-
-
-
-
-
-
-
-
-
-
 
 :is(.size, .fl, .turn, .tab):disabled { opacity: .36; cursor: default; }
 :is(.size, .fl, .turn, .head, .tab):focus-visible { outline-offset: -4px; }
 
 /* ---- Switch. The half-filled circle of the app's mode switch: it rolls along its thread by half a turn, and it is full when it is on ---- */
  .turn { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--edge); font-size: clamp(15px, 9.500cqw, 19px); text-align: left; } .turn + .turn { border-top: var(--hair) solid var(--line); }
-
-
 
  @media (hover: hover) { .turn:hover:not(:disabled) { background: var(--soft); } }
 
@@ -84,33 +60,18 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 
 /* ---- Tabs. The bar of sections at the foot: the red point beats at the one where one is. Over it, that time as bodies: a day is one, a week is seven with three that are free, a year goes round ---- */
 
-
 @keyframes beat { 0%, 40% { outline-color: var(--dot); outline-offset: 0; } 85%, 100% { outline-color: transparent; outline-offset: 5px; } }
-
-
 
 .icon[aria-busy="true"] { cursor: progress; } .icon[aria-busy="true"] > * { opacity: 0; } .icon[aria-busy="true"]::after { content: ""; grid-area: 1 / 1; width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: breathe 2.400s ease-in-out infinite; }
 
 /* ---- Sheet. The reader: it comes from the right on a wide page, from the foot on a phone, and stands on a line. In the tile it stands in front of the sphere and covers half of it ---- */
 
-
-
-
-
-
-
-
-
-
 :is(.q, .big):focus-visible { border-color: var(--red); } :is(.q, .big):disabled { opacity: .36; }
-
-
 
 /* ---- Disclosure. A line, a mono word, a plus. The full disc gets empty, and a ring opens round it ---- */
  .fold { flex: none; } .fold + .fold { border-top: var(--hair) solid var(--line); } .fold[open] { flex: 1; min-height: 0; } .fold:not([open]):has(+ .fold:not([open])), .fold:not([open]) + .fold:not([open]) { flex: 1; }
 .head { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 var(--edge); font: 400 var(--t-mono)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; list-style: none; } .fold:not([open]) > .head { height: 100%; } .head::-webkit-details-marker { display: none; }
 .head::after { content: "+" / ""; margin-left: auto; font-size: 17px; letter-spacing: 0; } .fold[open] > .head::after { content: "–" / ""; }
-
 
 .head:active { background: var(--fg); color: var(--bg); } @media (hover: hover) { .head:hover:not(:active) { background: var(--soft); }}
  .told { flex: 1; padding: 2px var(--edge) 8px; line-height: 1.32; text-wrap: pretty; transition: opacity 1200ms var(--e); } @starting-style { .fold[open] .told { opacity: 0; } } .side { display: none; }
@@ -141,7 +102,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 
  @keyframes breathe { 50% { scale: 1.8; } }
 
-
 /* ---- Tiles with less room, for the letters of 14 px, and tiles with more ---- */
 @container (max-width: 199px) { .line { gap: 6px; padding: 0 8px; } .line > .k { letter-spacing: -.04em; }}
 @container (min-width: 200px) { .line { font-size: var(--t-row); }}
@@ -155,15 +115,8 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 
-
-
-
-
-
 /* ---- Dense, for a mouse (data-size="dense" on the page, or on a box round a part): the same drawing with lower controls and smaller letters, none under 14 px. A row has 28 px, and the mark of the focus stays in the 6 px between two of them ---- */
 :host([data-size="dense"]) { --hit: 28px; --t-text: 14px; --t-row: 15px; --t-head: 21px; --edge: 10px; }
-
-
 
  :host([data-size="dense"]) .turn { flex: none; min-height: var(--hit); font-size: var(--t-text); }
 

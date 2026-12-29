@@ -89,14 +89,14 @@ class Take(Clone):
             name, there = "here", {f.relative_to(LIB.parents[1]).as_posix() for f in (LIB.parent).rglob("*") if f.is_file() and "node_modules" not in f.parts}
             read = staticmethod(lambda n: (LIB.parents[1] / n).read_bytes())
         for look in ("rcl", "esc"):
-            new, old, both = (take.look_of(look, parts, Here) for parts in (["tag"], ["tabs"], ["tabs", "tag"]))
+            new, old, both = (take.look_of(look, parts, Here) for parts in (["tag"], ["pager"], ["pager", "tag"]))
             self.assertEqual(new["look/markup/tag.html"], (LIB / "parts/tag.html").read_bytes().strip() + b"\n")
             self.assertNotIn(b"[data-cell] {", new["look/look.css"])
             self.assertNotIn(b"@property", new["look/look.css"], "a name that is registered is registered for the page too")
             self.assertRegex(new["look/look.css"].decode(), r":where\(:root, \[data-mode\]\) \{\s*--theme-")
             self.assertNotRegex(new["look/look.css"].decode(), r"var\(--(?!theme-|a-|fill|on-fill|tint|sign|sign-ink)", "a token of the look is --theme-..., for a page has a --bg of its own")
             self.assertNotIn(b"--a-ink", old["look/look.css"])
-            self.assertIn(b'data-cell="tabs"', both["look/markup/tabs.html"])
+            self.assertIn(b'data-cell="pager"', both["look/markup/pager.html"])
             self.assertEqual(both["look/markup/tag.html"], new["look/markup/tag.html"])
             self.assertTrue({n for n in new if n.startswith("look/fonts/")})
 

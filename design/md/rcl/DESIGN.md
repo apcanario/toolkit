@@ -59,9 +59,7 @@ typography:
   t-read:
     fontSize: "16px"
   t-row:
-    fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "17px"
-    fontWeight: 400
   t-head:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "26px"
@@ -78,9 +76,6 @@ motion:
     timingFunction: "cubic-bezier(.22, .61, .36, 1)"
 components:
   button:
-    backgroundColor: "{colors.light.fg}"
-    textColor: "{colors.light.bg}"
-    height: "44px"
     typography: "{typography.t-mono}"
   card-meta:
     textColor: "{colors.light.mut}"
@@ -88,7 +83,9 @@ components:
   card-text:
     textColor: "{colors.light.mut}"
   choice-item:
-    textColor: "{colors.light.mut}"
+    typography: "{typography.t-mono}"
+  disclosure:
+    textColor: "{colors.light.fg}"
   disclosure-summary:
     typography: "{typography.t-mono}"
   field:
@@ -107,56 +104,27 @@ components:
   pager-output:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
+  row:
+    textColor: "{colors.light.fg}"
   row-meta:
     textColor: "{colors.light.mut}"
-    typography: "{typography.t-mono}"
-  sheet-opener:
-    height: "44px"
     typography: "{typography.t-mono}"
   sheet:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
-    typography: "{typography.t-text}"
-  sheet-close:
-    height: "44px"
-    typography: "{typography.t-mono}"
   sheet-label:
     textColor: "{colors.light.mut}"
-    typography: "{typography.t-mono}"
-  sheet-field:
-    textColor: "{colors.light.fg}"
-  sheet-next:
-    backgroundColor: "{colors.light.fg}"
-    textColor: "{colors.light.bg}"
-    height: "44px"
     typography: "{typography.t-mono}"
   slider-label:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
-  tabs-text:
-    textColor: "{colors.light.mut}"
-  tabs-tab:
-    textColor: "{colors.light.mut}"
-    typography: "{typography.t-mono}"
-  tabs-tab-chosen:
+  tabs:
     textColor: "{colors.light.fg}"
-    typography: "{typography.t-mono}"
-  toast-opener:
-    backgroundColor: "{colors.light.fg}"
-    textColor: "{colors.light.bg}"
-    height: "44px"
+  tabs-tab:
     typography: "{typography.t-mono}"
   toast-note:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
-    typography: "{typography.t-text}"
-  toast-text:
-    typography: "{typography.t-mono}"
-  toast-action:
-    height: "44px"
-    typography: "{typography.t-mono}"
-  toast-close:
-    height: "44px"
 ---
 
 # rcl
@@ -189,7 +157,7 @@ Contrast of the pairs that the look names:
 ## Typography
 
 - `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `300 t-head/1.1`, `200 54px/.9`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.2`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1.2`.
 
 Weights:
 

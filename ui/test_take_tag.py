@@ -132,14 +132,14 @@ class Good(WithServer):
         self.assertEqual(Server.asked, [], "--check asks nobody")
 
     def test_a_look_comes_for_the_parts_goes_with_them_and_changes(self):
-        self.ok("tabs", "--look", "minimal", "--tag", ONE, "--into", "lib")
+        self.ok("pager", "--look", "minimal", "--tag", ONE, "--into", "lib")
         look = self.app / "lib/look"
-        self.assertEqual(sorted(p.relative_to(look).as_posix() for p in look.rglob("*") if p.is_file()), ["fonts/OFL-InterTight.txt", "fonts/inter-tight-latin-500-normal.woff2", "look.css", "markup/tabs.html"])
+        self.assertEqual(sorted(p.relative_to(look).as_posix() for p in look.rglob("*") if p.is_file()), ["fonts/OFL-InterTight.txt", "fonts/inter-tight-latin-500-normal.woff2", "look.css", "markup/pager.html"])
         self.ok("handpan", "--into", "lib")
-        self.assertEqual(sorted(p.name for p in (look / "markup").iterdir()), ["handpan.html", "tabs.html"])
+        self.assertEqual(sorted(p.name for p in (look / "markup").iterdir()), ["handpan.html", "pager.html"])
         self.assertTrue((look / "handpan.js").is_file())
         self.assertNotIn("another markup now", self.ok("--into", "lib"))
-        self.assertRegex(self.ok("--look", "scifi", "--into", "lib"), r"another markup now, .*look/markup/handpan\.html, look/markup/tabs\.html")
+        self.assertRegex(self.ok("--look", "scifi", "--into", "lib"), r"another markup now, .*look/markup/handpan\.html, look/markup/pager\.html")
         self.assertEqual([p.name for p in (look / "fonts").iterdir() if "tight" in p.name], [], "the files of the other look are gone")
         self.ok("--look", "none", "--into", "lib")
         self.assertEqual([p for p in look.rglob("*") if p.is_file()], [])

@@ -52,16 +52,10 @@ svg { display: block; pointer-events: none; }
 
 /* one light goes over a chip that a tap has chosen: it waits at the left while the finger is down */
 
-
-
-
 /* one ring of light leaves a round button */
-
 
 .title { font: 400 28px/1.02 var(--font-display); letter-spacing: -.01em; }
 .caption { font: italic 400 17px/1.2 var(--font-display); text-transform: lowercase; }
-
-
 
 /* the main one is a band of light: the app has no main button, and there play has the place of it */
 .raise.light:not(:disabled) { background: var(--lit); color: var(--on-lit); }
@@ -69,20 +63,9 @@ svg { display: block; pointer-events: none; }
 .raise.light { will-change: transform; }
 .chips { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: 100%; max-width: 320px; }
 
-
-
 /* the ring says that it is chosen: a chip that is only pressed sinks too, and has none */
 
-
-
-
 /* ---- Button. Play: the triangle and the bars change into each other ---- */
-
-
-
-
-
-
 
 /* while it plays the glass breathes: the ring of the pager, small */
 
@@ -92,14 +75,9 @@ svg { display: block; pointer-events: none; }
    stand on one line, between the surface of Low and that of Mid, so no surface cuts a word: Low is over the water, the others are dark ink in it.
    Many: the chips of Sounds ---- */
 
-
-
 /* a longer word has two lines: a soft edge in the colour behind it keeps it clear where it goes through the surface */
 
-
  /* under the water: the ring stays clear */
-
-
 
 /* ---- Switch, drawn for the gallery: the slider's track, short, and its pearl. On, the track is full of light ---- */
 
@@ -138,37 +116,14 @@ svg { display: block; pointer-events: none; }
 
 /* ---- The pan: a disc of glass, its tone fields sunk; one that sounds is light ---- */
 
-
-
-
-
 /* ---- Tabs: the mode bar. A sunk pill, and one raised thumb that slides under the words; over it the title of the view ---- */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @container (min-width: 340px) {
   .tide { height: 68%; }
 
-
-
-
 }
 
 /* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with its grip ---- */
-
-
-
 
 .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
@@ -233,9 +188,7 @@ svg { display: block; pointer-events: none; }
 
 /* ---- Row, drawn for the gallery: the pad of Slide, with its sunk bands. The band of now is the one that sounds ---- */
 
-
  /* a word that has no room breaks: a longer language */
-
 
 /* ---- Toast, drawn for the gallery: a small sheet that floats up from the foot, and one light goes over it. Its button is the middle of the pan ---- */
 .stage { position: relative; flex: none; display: grid; place-items: center; width: min(100cqw - 24px, 100cqh - 20px, 270px); aspect-ratio: 1; }
@@ -243,13 +196,7 @@ svg { display: block; pointer-events: none; }
 .stage circle { transition: fill var(--time-release) ease; }
 /* the pan answers: a field sounds while the toast is there */
 
-
-
-
-
-
 .said { flex: 1; font-size: var(--text-l); }
-
 
 /* ---- A tile of two tracks: the words are larger ---- */
 @container (min-width: 440px) {
@@ -265,7 +212,6 @@ svg { display: block; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   :host, .chev, .rail::after, .breath i:last-child, .lights i, .stage circle { transition: none !important; }
   .raise, .raise:active:not(:disabled) { scale: 1; transition: none; }
-
 
   .track input::-webkit-slider-thumb, .track input:active:not(:disabled)::-webkit-slider-thumb { transform: none; transition: none; }
   .track input::-moz-range-thumb, .track input:active:not(:disabled)::-moz-range-thumb { transform: none; transition: none; }

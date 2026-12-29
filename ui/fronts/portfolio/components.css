@@ -29,36 +29,19 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 
 /* ---- Button. The first is the orange band that ends a case ("Deep dive"), the small ones the mono plates of the bar, the last the sign of play ---- */
 
-
-
-
  /* a word that has no room breaks: a longer language */
-
-
 
 /* the rest of its row is a hatched place, from wall to wall */
 
-
-
-
-
-
-
 /* a press is the other colour, at once */
 
-
-
 :is(.block, .plate, .tab, .peak, .head, .legend, .drop):disabled, :is(.block, .plate, .legend, .drop)[aria-disabled="true"] { cursor: default; color: var(--quiet); }
-
-
 
 :is(.block, .plate, .legend, .drop)[aria-busy="true"] { background-image: var(--hatch); background-size: 100% 9px; background-position: 0 100%; background-repeat: no-repeat; cursor: progress; }
 
 @media (hover: hover) {
   :is(.block, .legend, .step):hover:not(:disabled, [aria-disabled="true"]) .to { translate: 5px 0; } .step:hover:not([aria-disabled="true"]) .left { translate: -5px 0; }
   :is(.plate, .mark, .tab, .head, .block, .legend, .gate):hover:not(:disabled) { text-decoration: underline var(--row-rule); text-underline-offset: 3px; }
-
-
 
 }
 /* the site's focus: an edge that both grounds show */
@@ -79,11 +62,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .land .x { stroke: var(--orange); stroke-width: 4; opacity: 1; }
 /* the name and the count of a peak, with no words: the plates only */
 
-
 /* ---- Choice, drawn for the gallery: low, mid and high are three heights of land. The chosen one has its peak marked, as a project has ---- */
-
-
-
 
 .peak { min-height: var(--hit); font: 700 13px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 @container (max-width: 200px) { .peak { letter-spacing: 0; } } /* room for a longer word on the smallest tiles */
@@ -98,14 +77,6 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .mark:disabled { cursor: default; color: var(--quiet); }
 
 /* ---- Switch, drawn for the gallery: a slot half hatched. The half slides over the hatch, and there it is the mark of a peak ---- */
-
-
-
-
-
-
-
-
 
 /* ---- Slider, drawn for the gallery: a section goes over the land. What it has passed is drawn in full, and the land swells with the value ---- */
 .survey { --p: calc(var(--at) * (100% - 24px) + 12px); position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
@@ -123,26 +94,13 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 
 /* ---- Tabs: the bar over a case. The page that one is on is ink. Under it a date and the chart of the site's Pace: a bar for each thing, an outline for what began before ---- */
 
-
-
-
-
-
 .say { padding: var(--s2) var(--s3); }
-
-
-
 
 .line { position: relative; display: block; margin: 0 var(--s3); }
 .line + .line { border-top: var(--row-rule) solid var(--ink); }
 .line i { position: absolute; top: calc(50% - min(30%, 11px)); height: min(60%, 22px); background: var(--orange); }
 
-
 /* ---- Sheet, drawn for the gallery: a band that unrolls from the bar at the top, from edge to edge. In its cell, the land with a peak for each project, and the plate of a figure ("Fig. 01") at its foot ---- */
-
-
-
-
 
 .sheet { position: fixed; inset: 0 0 auto; width: 100%; max-width: none; max-height: 100vh; max-height: 100dvh; margin: 0; padding: env(safe-area-inset-top) 0 0; border: 0; border-bottom: var(--band-rule) solid var(--ink); background: var(--ground); overflow-y: auto; overscroll-behavior: contain; clip-path: inset(0 0 0 0); }
 .sheet[open] { transition: clip-path var(--unroll) cubic-bezier(.2, .8, .2, 1); }
@@ -151,19 +109,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: stretch; justify-content: space-between; background: var(--ground); border-bottom: var(--band-rule) solid var(--ink); }
 .bar .display { padding: var(--s3) var(--pad); font-size: clamp(56px, 15vw, 120px); line-height: .84; }
 
-
-
-
-
-
-
-
-
 @media (min-width: 900px) {
-
-
-
-
 
   .bar .display { padding-inline: var(--s6); }
 }
@@ -212,16 +158,9 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 /* ---- Row: the numbers of the home and the facts of a case: the mono word first, then the name. The one of now is an orange band ---- */
 .numbers { flex: 1; display: grid; grid-auto-rows: 1fr; list-style: none; }
 
-
-
 .name { font-size: clamp(22px, 13.5cqw, 40px); white-space: nowrap; }
 
-
 /* ---- Toast, drawn for the gallery: the caption plate of a figure, at the left foot. It comes out of the edge; while it is there the arrow in the tile stands on ink ---- */
-
-
-
-
 
 /* when it is saved the land over it swells, as with a value, and the peak gets its mark */
 .tile:has(+ [data-el="toast"] :popover-open) > .land g, [data-el="toast"]:has(:popover-open) ~ .tile > .land g { scale: 1.35 !important; }
@@ -233,19 +172,12 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 @starting-style { .note:popover-open { clip-path: inset(0 100% 0 0); } }
 .note .label { flex: 1; align-self: center; padding: var(--s2) var(--s4) var(--s2) var(--pad); font-size: 13px; }
 
-
-
-
 @media (min-width: 720px) { .note { width: auto; border-right-width: var(--band-rule); } }
-
 
 /* ---- Wide tiles: words at the left, the drawing at the right ---- */
 @container (min-width: 340px) {
 
   .say { align-self: center; padding: var(--s3) var(--s4); }
-
-
-
 
   .head { font-size: 30px; }
   .project { display: grid; grid-template: auto auto 1fr / 1.3fr 1fr; }
@@ -255,7 +187,6 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
   .sight { grid-area: 1 / 2 / 4 / 3; border-top: 0; border-left: var(--row-rule) solid var(--ink); }
   .fold .reading { font-size: min(16cqh, 36px); line-height: 1.05; max-width: 15em; letter-spacing: -.01em; }
   .name { font-size: min(22cqh, 56px); }}
-
 
 @media (prefers-reduced-motion: reduce) { .to, .land g, .sheet[open], .note:popover-open { transition: none !important; } .survey .land g { scale: 1; }}
 

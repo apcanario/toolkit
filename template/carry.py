@@ -125,7 +125,9 @@ def drawn():
     out = {}
     for front in sorted(p.parent for p in (ROOT / "ui" / "fronts").glob("*/app.toml")):
         for bare in sorted((HTML / "bare").glob("*.html")):
-            out[f"{front.name}/{bare.name}"] = f'    <div class="cell">{dress(flat(bare), flat(front / "markup" / bare.name))}</div>\n'.encode()
+            drawn = front / "markup" / bare.name
+            # what the base draws has the one markup, with no class and as high as it is: buttons stand in a stack of the app
+            out[f"{front.name}/{bare.name}"] = (f'    <div class="cell">{dress(flat(bare), flat(drawn))}</div>\n' if drawn.exists() else f'    <div class="stack">\n{bare.read_text(encoding="utf-8")}    </div>\n').encode()
     return out
 
 
