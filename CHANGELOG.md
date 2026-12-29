@@ -15,7 +15,8 @@ AR-21.5 · 2026-12-29 · 00:02 to @@READY@@
   - the menu of `act-on-many` has the mark of the focus and the soft ground of each other menu. They were mixed for the dark line that it opens from;
   - with forced colours the signs, the ticks and the points have the colours of the system, and the line for many is a frame on the ground of the page.
   - With these put back (`OLD=1`) and without forced colours: @@OLD@@.
-- **A find:** in the markup of rcl a line of `history` that begins with a name had it at its end: "paid 240.00Mill Bakery". An app that copied it had that too. The new one is right.
+- **A find, repaired:** the words below a row of `open-rows` did not wrap in an app, for its style sheet has `table.css` after `open-rows.css`. The board has them the other way round, so nobody saw it. A test at 390 px holds it.
+- **A find, repaired:** in the markup of rcl a line of `history` that begins with a name had it at its end: "paid 240.00Mill Bakery". An app that copied it had that too. The new one is right.
 - **Tests:** one page with the tables, the same hands on it in each theme, light and dark (`ui/tests/lib-base.spec.ts`): tick, open, edit, take a column away, turn a page, and all words at 4.5 to 1. The signs of the tables are in the test with forced colours. The faults that a test plants in the ten stand in `theme.css` now, with the same results. No limit changed.
 - **The pages of the older rows** (`docs/plans/ar-18/`) keep the old drawing in `table-by-hand.css` there.
 
