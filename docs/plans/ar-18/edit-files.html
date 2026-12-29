@@ -1827,7 +1827,7 @@ const { anew } = $said;
 
 const PART = 'upload', MINE = `[data-part="${PART}"]`;
 const held = new WeakMap(); // row -> { file: null for one that the app wrote in the page, row, why: '' or why it did not get in, tried: it was sent more than one time }
-const heard = new WeakSet(), busy = new Map(); // part -> { again }: "Save all" is at work; again: it was asked for one more time
+const heard = new WeakSet(), busy = new WeakMap(); // part -> { again }: "Save all" is at work; again: it was asked for one more time
 const savers = new WeakMap(), runs = new WeakMap(); // part -> the functions of the app; item -> its run of them: { left: the items that are still in it, off }
 /** The progress of a row: in it, or anywhere in the page with the id that the row names. */
 const jobOf = row => row.querySelector('[data-part="progress"]') ?? (row.dataset.progress && row.getRootNode().getElementById?.(row.dataset.progress) || null);
