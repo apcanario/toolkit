@@ -835,10 +835,10 @@ async function look(tab, job) {
     const r = change(there, await tab.shot(one), whole(one), SIGN_AREA); await tab.do('stageLine', which, true);
     if (r < SHAPE - ROUND) say('contrast', `the line that says which piece one sees has ${said(r)}:1, not ${SHAPE}:1`, { state: 'near', element: 'seen', box: at });
   }
-  if (part === 'handles') { for (const [what, says] of [['line', 'the line of the box'], ['top left', 'a handle'], ['turn', 'the handle that turns it']]) for (const [x, y, on] of [[178, 160, 'dark'], [60, 400, 'light']]) { // each beside the same place with none, on the house and on the paper
-    const at = await tab.do('handlesAt', what, x, y, true), one = grow(at, 0), there = await tab.shot(one); await tab.do('handlesAt', what, x, y, false);
+  if (part === 'handles') { for (const [what, says] of [['line', 'the line of the box'], ['top left', 'a handle'], ['turn', 'the handle that turns it']]) for (const on of ['dark', 'light']) { // each beside the same place with none, on a work that is all dark and on one that is all light
+    const at = await tab.do('handlesAt', what, on, true), one = grow(at, 0), there = await tab.shot(one); await tab.do('handlesAt', what, on, false);
     const r = change(there, await tab.shot(one), whole(one), SIGN_AREA);
-    if (r < SHAPE - ROUND) say('contrast', `${says} has ${said(r)}:1 against what is ${on} in the work, not ${SHAPE}:1`, { state: 'on', element: what === 'line' ? 'box' : what === 'turn' ? 'turn' : 'grip', box: at });
+    if (r < SHAPE - ROUND) say('contrast', `${says} has ${said(r)}:1 on a ${on} work, not ${SHAPE}:1`, { state: 'on', element: what === 'line' ? 'box' : what === 'turn' ? 'turn' : 'grip', box: at });
   } await tab.load(front, part, mode); }
   if (part === 'qr-code') { // the squares: a camera wants dark ones on a light ground, in both modes. And what stands in their place
     const { dark, light } = await tab.do('codeInks'), r = (light + .05) / (dark + .05);

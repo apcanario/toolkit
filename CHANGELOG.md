@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-23.4: a box with handles (no version)
-AR-23.4 · 2026-12-29 · 14:47 to 15:00 UTC · 0 min
+AR-23.4 · 2026-12-29 · 14:47 to 15:38 UTC · 51 min
 - **`handles`:** a thing on a `stage` that a person moves, sizes and turns: a picture, a text, or, with `data-kind="crop"`, the frame that says what stays of a picture.
 - **Five numbers in and out,** in px of the work and in degrees: `boxOf()`, `put()`, five attributes, and `partchange` with the numbers of before. At each zoom the same place has the same numbers; a test drags at seven sizes, 100 to 800 %.
 - **A handle is 44 px to the finger at each zoom,** round a large box, a small one and in each corner of the work. A test presses round each of the nine, at four sizes and with five boxes.

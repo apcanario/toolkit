@@ -482,7 +482,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['stage: buttons that are too small for a finger', ['stage'], [['theme.css', null, '[data-part="stage"] > [data-el="foot"] [data-part="button"][data-sign] { width: 30px; min-width: 0; }']], ['hit size / stage']],
   // step AR-23.4
   ['a box with handles', ['handles'], [], []],
-  ['handles: a line that one sees on light works alone', ['handles'], [['theme.css', null, '[data-part="handles"] [data-el="box"]::after { outline: none !important; }']], ['contrast / handles / on']],
+  ['handles: a line that one sees on light works alone', ['handles'], [['theme.css', null, '[data-part="handles"] [data-el="box"]:not(:focus-visible)::after { outline-color: transparent !important; }']], ['contrast / handles / on']],
   ['handles: marks with one tone', ['handles'], [['theme.css', null, '[data-part="handles"] [data-el="grips"] > *::before { background: var(--a-ink) !important; outline: none !important; }']], ['contrast / handles / on']],
   ['handles: no focus mark round the box', ['handles'], [['theme.css', null, '[data-part="handles"] [data-el="box"]:focus-visible::after { outline: 2px solid var(--a-over) !important; outline-offset: 0 !important; }']], ['focus / handles / dense, focus', 'focus / handles / focus']],
   ['a picture row', ['picture-row'], [], []],
