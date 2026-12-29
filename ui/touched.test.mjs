@@ -213,8 +213,10 @@ test('a job that cannot fetch the base says that it stands alone, and a part of 
 test('the parts of the board are cut by their time, and a file that nobody measured is in one of them', () => {
   assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['b', 'a'], 2), [10, 100]);
   assert.deepEqual(weights({ a: [10, 300], b: [10, 100] }, ['a', 'b', 'c'], 4).map(Math.round), [3, 3, 3, 11]);
+  // the first part has 100 s beside these, so it gets fewer of them
+  assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['a', 'b'], 2, 100), [5, 105]);
   // a new file with 60 tests before the long ones moves the cut by 60: with no number of now it would fall behind them
-  assert.deepEqual(weights({ c: [10, 1000] }, ['b', 'c'], 2, { b: 60, c: 10 }).map(Math.round), [65, 5]);
+  assert.deepEqual(weights({ c: [10, 1000] }, ['b', 'c'], 2, 0, { b: 60, c: 10 }).map(Math.round), [65, 5]);
   // eight tests, the last one long: the cut stands before it, and by the mean of the file it would stand in the middle
   assert.deepEqual(slices([1, 1, 1, 1, 1, 1, 1, 70]), [1, 1, 1, 1, 1, 1, 1, 70]); assert.deepEqual(slices(Array(16).fill(10)), Array(8).fill(20)); assert.equal(slices([70]), null);
   assert.ok(weights({ a: [8, 77, [1, 1, 1, 1, 1, 1, 1, 70]] }, ['a'], 2)[0] > 7);

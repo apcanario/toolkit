@@ -30,7 +30,8 @@ define(PART, {
     // the row with the focus went, or the app drew it again: the same one has it, or the one in its place
     const row = rows.includes(old) ? old : old && rows.find(one => valueOf(one) === valueOf(old)) || rows[Math.min(w.at, rows.length - 1)];
     stopAt(el, rows, row);
-    if (row !== old && nowhere(root)) row?.focus({ preventScroll: row !== rows[w.at] });
+    // in Safari a row that is hidden has the focus for a while yet
+    if (row !== old && (nowhere(root) || root.activeElement === old)) row?.focus({ preventScroll: row !== rows[w.at] });
   },
   on: {
     click(e, root) { const el = partOf(e, PART), row = el && !e.defaultPrevented && e.target.closest(ROW); if (row) pick(el, row, root, KIND); },

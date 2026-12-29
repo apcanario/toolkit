@@ -27,7 +27,7 @@ export function copy(dir: string, changes: Change[], name = 'planted') {
 export const short = (f: any) => [f.rule, f.part, f.state].filter(Boolean).join(' / ');
 
 // [what is broken, the parts to look at, the changes, the faults that must come: rule / part / state, one text that a line must have]
-export const PLANTED: [string, string, Change[], string[], RegExp][] = [
+export const PLANTED: [string, string, Change[], string[], RegExp, string[]?][] = [
   // a state that is not drawn
   ['no hover', 'button', [css('.b:hover { background: var(--soft); }', ''), css('.strong:hover, .strong:active', '.strong:active')], ['state / button / hover'], /same as at rest/],
   ['no pressed state', 'switch', [css('.sw:active { background: var(--soft); text-decoration: underline; }', '')], ['state / switch / pressed'], /same as at rest/],
@@ -140,7 +140,7 @@ export const PIC = '<i class="pic"></i>', pic = css(null, '.pic { display: block
 const at = (...px: number[]) => `at ${px.join(', ')} px`;
 export const FOUR: Change[] = [pic, hang('card', '<h3'), hang('row', '<ul'), hang('sheet', '<button data-el="opener"'), hang('toast', '<button data-el="opener"')], EACH = 'at 320, 360, 390, 1000, 1920 px';
 PLANTED.push(
-  ['four pictures that say nothing', 'card,row,sheet,toast', FOUR, ['picture / at 390, 1920 px'], /4 pictures say nothing about a value or a state, not 3 at the most: card pic, row pic, sheet pic, toast pic/],
+  ['four pictures that say nothing', 'card,row,sheet,toast', FOUR, ['picture / at 390, 1920 px'], /4 pictures say nothing about a value or a state, not 3 at the most: card pic, row pic, sheet pic, toast pic/, []],
   ['a picture in a button', 'button', [pic, css(null, '.strong .pic { background: currentColor; }'), ['markup/button.html', 'class="b strong">', `class="b strong">${PIC}`]], [`picture / button / ${at(390, 1920)}`], /a picture of 90 by 24 px is in a control/],
   ['a picture in a switch that is the same when it is on', 'switch', [pic, ['markup/switch.html', '<i class="rail">', `${PIC}<i class="rail">`]], [`picture / switch / ${at(390, 1920)}`], /says nothing about it/],
   ['a knob over the slider that no finger can turn', 'slider', [css('.sl { display: grid;', '.knob { width: 56px; height: 56px; } .knob path { stroke: #fff; stroke-width: 4; transform-origin: 28px 28px; transform: rotate(calc(var(--at) * 270deg)); } .sl { display: grid;'), hang('slider', '<label', '<svg class="knob" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M28 28V6"/></svg>')], [`picture / slider / ${EACH}`], /a knob beside the slider/],

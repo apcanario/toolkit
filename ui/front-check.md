@@ -26,6 +26,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | the looks of this repo beside it, `tint` | they are beside it | no | yes |
 | WebKit, the page of pictures | no | no | yes |
 
+**It reads a page that stands still.** After a new size of the window each reading waits two frames when a script of the page hears of the window, so media queries, panels and boxes have their place (`STANDS` in `front-check.mjs`). And the page does not hear of a new size that is none: Chromium says one now and then while it takes a picture. A new rule needs no wait of its own for either.
+
 On GitHub the job `front` checks three of the four looks that the base draws, and the jobs `board` two of the three pieces of esc, and the others (`APART` in `front-check.mjs`, `tests/lib-looks.spec.ts`). What the check asks of one component stands in `ui/each/<name>.json`, and more of it in `<name>.check.mjs` and `<name>.page.js` beside it (`ui/lib/README.md`, "A new component"); the older ones have a line in the lists of `front-check.mjs` and `front-check-page.js`. A pull request looks at the parts that it reaches (`touched.mjs`), and main at all of them.
 
 `--part` takes the name of an instrument too. `--page <file>` writes the page without `--all`.

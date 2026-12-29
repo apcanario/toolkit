@@ -13,6 +13,22 @@
 - Backlog, a find: the page that stood still in axe with the sheet open (TK-31) came twice here, `wado` and `rlx` on a full machine: the script of the page did not answer in 4 s, it got no frame, and a second page of the same browser got one in 9 ms. So the page hangs, and not the browser.
 - Backlog, a find: `lib-side-nav.spec.ts`, "by key", was red 2 of 5 times on a busy machine, also on main.
 
+**A train of four (2026-12-29, step TR-4):** TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request; AR-21.8 (#196) and AR-23.3 (#198) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
+- **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
+- **A case of the front check with an upload** can name the scenes `saves` and `fills`. Their buttons are walked through by day alone.
+- Backlog: the lines of `file-preview`, `stage`, `doors`, `compare`, `chart` and `plan` in `ui/product/CHANGELOG.md` say that the other looks do not draw them yet. Ten of those get the drawing from `take.py` since AR-21.8, and only the board does not show it.
+- **For a test that measures a list with `content-visibility: auto`** (`thread`): after a scroll its height goes on changing for some frames, 160 px here. Wait until it stands still before you measure (`ui/tests/board-instruments.spec.ts`).
+- **For the next train:** git joins the lists of `ui/product/CHANGELOG.md` and the blocks of `portfolio/notes.md` without a word, and here one line was lost and two stood twice. Compare the lines of each branch with the result, and look for lines that stand twice.
+
+**The nightly run in WebKit (2026-12-29, step TK-46):** each red test has its cause in `docs/plans/tk-46/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **For a new part, three things of Safari:** it scrolls to the focus after `focus()` and after `focusin`, so a part that puts something in its place there calls `holdTop()` or brings the element into view itself; it says no `focusout` when the element with the focus is taken out; and `max-height: 100%` straight in a dialog is 0.
+- **To see it here:** WebKit of Playwright cannot be fetched in a cloud session. Ubuntu has WebKitGTK, and `webkit.connectOverCDP()` of Playwright speaks to its inspector: how, and what it cannot do, is in the same file.
+- **After a slice with many tests:** `node ui/times.mjs --webkit` when the night was green.
+- **The night is not green yet, and the board is why.** In the four looks of the base (esc, grv, portfolio, rcl) one pass of styles over its 3,700 elements takes WebKit 1.35 s, and with the tiles out of view on `display: none` 0.12 s (measured in WebKitGTK). About 20 tests of the board and the swap run into 90 to 240 s here. Next: in WebKit a tile that nobody sees gets no styles, and the tests that dress all tiles in each look and mode are cut into looks. More work on the selectors gives nothing: tried. This is row TK-50, after TK-43. Then one start of the night by hand; it was not started for TK-46.
+- Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
+- Not seen: Safari itself, an iPhone, a screen reader.
+
 **Stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-3.jpg`, `desktop-3.jpg` and `themes-3.jpg`, and the merge.
 - **A component whose work has many words** writes its place on the two elements that move, and by no name that goes down. `node docs/plans/ar-23/frames-3.mjs` says what each way costs.
@@ -35,6 +51,22 @@
 - `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**A train of two (2026-12-29, step TR-3):** TK-48 and TK-35, two repairs of the front check, come to main in one pull request, on top of TR-2. Nothing new was built; what is next stands in their two blocks, just below.
+
+**The long cases of the front check (2026-12-29, step TK-48):** `scenes` in `ui/front-check.mjs`, and at the end of a line in `ui/tests/front-check.spec.ts`. No version.
+- **Waits for Pedro:** the merge.
+- **A new planted fault of a part with several scenes** names those that it needs: `['rail', 'dense, rail']`, or `[]` when its fault is told outside of the walk (words, sizes, widths). A name that is wrong gives a fault that lists the right ones.
+- **A new scene in the check** gives its name to `states('its name')`. Without it a run with `scenes` is red.
+- **A run with `-g` says red or green, and no time:** each worker runs the whole group of a case, also those that `-g` left out, so the times are up to two times too long. Measure the whole step.
+- Backlog: on three processors `cells-to-edit` and `open-rows` take up to 21 s. Half of a run is to open the page and to give the tile another size, which no choice of scenes makes shorter.
+- `.agent/profile.toml`, which the row names, is not in this repo.
+
+**The front check reads a page that stands still (2026-12-29, step TK-35):** `STANDS` in `ui/front-check.mjs`. Two finds that came and went are named and gone. No version.
+- **For a new rule:** it needs no wait after a new size of the window. A change that the rule itself makes (`apply`, `open`) still waits in its own line, as before.
+- **When a find comes and goes again:** look first for what can change between two pictures. A tool that found it here: a list of all places and attributes at the end of each trip to the page, compared at the start of the next one, while the processes of the browser are stopped at random (SIGSTOP, 10 to 200 ms). Load alone showed nothing in 60 runs.
+- **A branch that a test opens with `aria-expanded` alone** closes at the next `resize`. For a person it stays, for the component knows the way that they went.
+- Not seen: the red run of (b) from inside, for its log has no reason and no picture. If it comes again, the cause is another one.
+
 **One app, 14 themes (2026-12-29, step AR-21.8):** the last part of AR-21. An example app of 20 components in `ui/example/`, ten themes from values alone (`values.css`), and one test in all 14. The report: `docs/plans/ar-21/report.md`. No version.
 - **Waits for Pedro:** the page `docs/plans/ar-21/app.html`, the pictures `phone-8.jpg`, `middle-8.jpg`, `desktop-8.jpg` and `themes-8.jpg` beside it, and the merge.
 - **To decide, for Pedro:** nine of 180 comparisons say that two of the ten are one look (the highest: `top-bar` of minimal and scifi, 88 %, where 80 % is the limit; colour does not count). Is that right for a client's theme, or does each get a few rules of its own?
@@ -51,7 +83,8 @@
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
 
 **The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
-- **Waits for Pedro:** the merge. Built on TK-44.
+- **Waits for Pedro:** may a year of the thread have 8 small points at the most, and not 16? Then the worst look has 130 ms on the machine here, and not 144. On GitHub it is not measured: there the worst was 159, before the last repair. It is `MOONS` in `thread.js`, and it changes the drawing of a full year. And the merge.
+- **To compare two builds** use `docs/plans/tk-45/builds.mjs` and not two runs of the test: runners differ by more than a repair does.
 - **For a component with rows that are `content-visibility: auto`:** in a frame that lays all out anew the browser needs a second round for them, and takes many more than one sees. `data-view` in `thread.js` is the way out.
 - Backlog, a find: with the focus on a year that is out of view, a change of look scrolls the list of the thread to that year. It was so before.
 - Backlog, a find: `node docs/plans/i7/faults.mjs` says "THE TESTS DID NOT RUN" for each fault. `playwright.config.ts` writes a line of `touched.mjs` before the report that the script reads. One fault by hand works: `FAULT=45 npx playwright test lib-thread`.
@@ -137,7 +170,7 @@
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
 - **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
-- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. There is none today: the longest are those of `pick-rows`, 18 s here. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
+- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. Since TK-48 a case can say which scenes it needs. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
 - **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
 - **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.
@@ -363,7 +396,7 @@
 - Backlog: some thousand options that are all in the page. Each step reads all of them again, and that was not measured.
 - Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
 - Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
-- Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves.
+- Backlog, a find: the job `front` was red a second time with "side-panel, right to left: side-panel.d-beside stays at the right" (run 52316731506, job 161801042011), and green on the commit before, which had the same look and the same check. 16 runs by hand were green. The first time stands further down (run 52230941757). A guess, not proved: the check reads the place while the panel still moves. **Done in TK-35, 2026-12-29:** the window was read before it stood still.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Button group, and time (2026-12-28, step AR-18.31):** the parts `button-group` and `time-field`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.31. No version.
@@ -488,7 +521,7 @@
 - **Run 52208672361 (`eightbit`) is not known:** there the sheet was open and at rest, and then two frames did not come or the page stopped answering.
 - **A person can close the sheet when the script gets no frame at all:** Escape, the button and a tap beside it, in rcl, eightbit and esc (Chromium v1243, by hand). A browser that draws nothing shows it to nobody, and no code of the page can help there.
 - **When it is red again,** look in the log for "what stands still?" (`ui/tests/stands-still.ts`). No script and no frame: a script spins, look for it in the page. The script and no frame: the browser, and if a second page has none either, all of it. It is there for a check that asks again (`expect.poll`) and is red after 5 s too. The probe that did the runs is in commit 4349c0ae (the presses alone: 94c01af3): `ui/tests/swap-probe.spec.ts`, `ui/tests/fixtures/probe-old-sheet.js` and one line of `ui/playwright.config.ts`.
-- Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question.
+- Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question. **Done in TK-35, 2026-12-29:** the window was read before it stood still.
 - Not seen: the hang itself, a trace of it, WebKit, a real phone. The probe ran this one test alone, again and again; the two red ones came late in a job of 15 minutes, after some 500 other tests in the same browsers.
 
 **A new product begins with its page about privacy (2026-12-28, step PV-12):** in the template, for a page, an app and a site. How: `template/README.md`, "From go to a green repo", point 9. The words: `template/privacy.jinja`. No version.

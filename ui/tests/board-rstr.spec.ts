@@ -1,14 +1,14 @@
 // rstr throws by chance (ui/fronts/rstr/front.js): two loads differ, one seed is one picture, and no word and no control knows of the seed.
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
-import { paintedWhole } from './drawn';
+import { paintedWhole, fontsHere } from './drawn';
 import { FEW } from './looks';
 
 test.describe.configure({ timeout: 90_000 });
 const FILE = FEW;
 test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); });
-const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`${FILE}?theme=rstr&mode=${mode}${more}`); await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); };
+const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`${FILE}?theme=rstr&mode=${mode}${more}`); await fontsHere(page); };
 const now = (page: Page) => page.locator('#seed output').textContent();
 /** What each tile shows, and the box of each control and each word. */
 const board = (page: Page) => page.locator('#grid').evaluate(host => {

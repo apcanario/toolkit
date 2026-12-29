@@ -74,7 +74,8 @@ test('in a flex box or a grid that puts it in the middle: five places, and seven
   for (const css of ['display: flex; justify-content: center', 'display: grid; justify-items: center']) { await wide(page, 1024); await open(page, pages({ at: 7 }), { css: `${CSS} #host { ${css}; flex-wrap: wrap } #p > :is([data-el="go"], [data-el="rows"], output) { display: none }` }); for (const [px, want] of [[1024, '1 … 6 [7] 8 … 400'], [390, '1 … [7] … 400'], [1024, '1 … 6 [7] 8 … 400']] as const) { await wide(page, px); expect(await row(page), css).toBe(want); } }
   await wide(page, 800); await open(page, pages({ at: 7 }), { css: `${CSS} #p { margin: 0 16px }` }); expect(await page.evaluate(() => [document.documentElement.scrollWidth, (window as any).one('#p').getBoundingClientRect().right]), 'a margin at its sides').toEqual([800, 784]);
 });
-test('in rcl the signs are there in the forced colours of the system too', async ({ browser }) => {
+test('in rcl the signs are there in the forced colours of the system too', async ({ browser, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
   const page = await (await browser.newContext({ forcedColors: 'active', viewport: { width: 700, height: 700 } })).newPage(); await page.goto(new URL('../../docs/plans/ar-18/tabs-pages.html?at=7&size=finger', import.meta.url).href);
   for (const [name, side] of [['[data-step]', '::before'], ['[data-el="tab"][aria-selected="true"]', '::after'], ['[data-el="page"][aria-current]', '::after'], ['#more', '::after'], ['.d-pick', '::after']]) { const [adjust, ground] = await page.locator(name).first().evaluate((e, side) => { const s = getComputedStyle(e, side); return [s.forcedColorAdjust, s.backgroundColor]; }, side); expect(adjust, name).toBe('none'); expect(ground, name).not.toMatch(/^rgba\(.*, 0\)$/); }
   await page.context().close();

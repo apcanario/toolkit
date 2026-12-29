@@ -71,4 +71,4 @@ export const read = ({ look: board, room, more, view }: { look: string; room: nu
   return [...new Set(found)];
 };
 
-export const settle = (page: Page) => page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); });
+export const settle = (page: Page) => page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(e => { if (!f.family.includes('stand-in')) throw e; }))); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); });

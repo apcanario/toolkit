@@ -130,7 +130,11 @@ function lift(e, keep) {
 }
 
 define(PART, {
-  strokes(el) { noThrow(el, HANDLE); },
+  strokes(el) {
+    noThrow(el, HANDLE);
+    // with data-controlled there is no sync(), and Safari says no focusout when the row with the focus is taken out
+    if (isControlled(el) && hand?.el === el && !hand.row.isConnected) { open(); refocus(el, el.getRootNode()); }
+  },
   sync(el, root) {
     const line = named(el, 'told');
     if (line) give(line, 'role', 'status');

@@ -6,7 +6,7 @@ import { DESK, FEW, FORM, LOOKS, MODES, PARTS as OLD, REACHED, WHOLE } from './l
 import { openLook, serveBoard } from './board-site';
 import { controls } from './controls';
 import { MORE, ROOM, read, settle } from './words';
-import { drawnAfter } from './drawn';
+import { drawnAfter, fontsHere } from './drawn';
 import { otherWidth } from './other-width';
 import { standsStill } from './stands-still';
 
@@ -59,7 +59,7 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
   let turn = tenth;
   for (const [look, mode] of looks) { const from = turn++ % SIZES.length; for (const [n, [width, height, first, full]] of [...SIZES.slice(from), ...SIZES.slice(0, from)].entries()) {
     await page.setViewportSize({ width, height });
-    if (!n) { await openLook(page, look, mode); await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); } // the real fonts: another face is wider
+    if (!n) { await openLook(page, look, mode); await fontsHere(page); } // the real fonts: another face is wider
     else await otherWidth(page);
     const m = await measure(page), at = `${look} ${mode}, ${width} x ${height}`;
     expect(await controls(page), `${at}: a control that is small or leaves its tile`).toEqual([]);

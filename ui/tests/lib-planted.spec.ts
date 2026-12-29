@@ -9,11 +9,11 @@ import { PLANTED, copy, desk, short } from './front-check/planted';
 import { sideBySide } from './front-check/side-by-side';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'the check opens Chromium');
-sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, faults], browser, out) => {
+sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, faults, , scenes], browser, out) => {
   const dir = copy(out, changes);
   if (name === 'a part with no markup') rmSync(join(dir, 'markup/row.html'));
   // both modes only where a mode is what is broken: the rest is the same code
-  return check([dir], { parts: parts.split(','), jobs: 1, browser, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
+  return check([dir], { parts: parts.split(','), jobs: 1, browser, scenes, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
 }, ([, , , faults, line], found) => {
   const lines = found.faults.map(lineFor).join('\n');
   expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
