@@ -22,7 +22,7 @@
 :where([data-part="table"] thead tr > :first-child) { z-index: 2; }
 :where([data-part="waiting"]) { position: relative; }
 [data-part="waiting"] [data-el="done"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-part="work-table"]) { container-type: inline-size; min-width: 0; }
+:where([data-part="work-table"]) { justify-self: stretch; container-type: inline-size; min-width: 0; }
 :where([data-part="work-table"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; max-height: 100%; }
 :where([data-part="work-table"]) :where([data-part="table"]) { scroll-padding: var(--held-top, 0px) var(--held-end, 0px) 0 var(--held-start, 0px); }
 :where([data-part="work-table"]) :where([data-part="table"]):dir(rtl) { scroll-padding: var(--held-top, 0px) var(--held-start, 0px) 0 var(--held-end, 0px); }

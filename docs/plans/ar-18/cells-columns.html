@@ -31,7 +31,7 @@
 :where([data-part="act-on-many"] > [data-part="toolbar"]) { flex: 1; min-width: 0; }
 :where([data-part="act-on-many"] > [data-el="said"]) { margin: 0; }
 :where([data-part="act-on-many"][data-bare] > [data-el="said"]) { flex: 1; min-width: 0; }
-:where([data-part="work-table"]) { container-type: inline-size; min-width: 0; }
+:where([data-part="work-table"]) { justify-self: stretch; container-type: inline-size; min-width: 0; }
 :where([data-part="work-table"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; max-height: 100%; }
 :where([data-part="work-table"]) :where([data-part="table"]) { scroll-padding: var(--held-top, 0px) var(--held-end, 0px) 0 var(--held-start, 0px); }
 :where([data-part="work-table"]) :where([data-part="table"]):dir(rtl) { scroll-padding: var(--held-top, 0px) var(--held-start, 0px) 0 var(--held-end, 0px); }
@@ -53,7 +53,7 @@
 :where([data-part="work-table"]) :where(tbody td[data-long]) { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
 :where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { min-width: min(26ch, 56cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
 :where([data-part="work-table"]) :where([data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
-:where([data-part="own-columns"]) { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
+:where([data-part="own-columns"]) { justify-self: stretch; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 :where([data-part="own-columns"] > [data-el="top"]) { display: flex; justify-content: flex-end; } :where([data-part="own-columns"] > :not([data-el="top"], [popover])) { grid-row: 2; }
 :where([data-part="own-columns"]) :where(thead th[data-wide]) { box-sizing: border-box; width: min(var(--wide), 80cqi); min-width: min(var(--wide), 80cqi); }
 :where([data-part="own-columns"]) :where(thead th[data-wide][data-stays]) { width: min(var(--wide), 50cqi); min-width: min(var(--wide), 50cqi); }
@@ -65,7 +65,7 @@
 :where([data-part="own-columns"]) :where([data-el="list"]) { margin: 0; padding: 0; list-style: none; }
 :where([data-part="own-columns"]) :where([data-line]) { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); align-items: center; }
 :where([data-part="own-columns"]) :where([data-line] label) { display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
-:where([data-part="cells-to-edit"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
+:where([data-part="cells-to-edit"]) { justify-self: stretch; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 :where([data-part="cells-to-edit"]) :where(tbody td:has(> [data-field])) { position: relative; }
 :where([data-part="cells-to-edit"]) :where(tbody :has(> [data-field])) { z-index: 1; }
 :where([data-part="cells-to-edit"]) :where(tbody [data-field]) { position: absolute; inset: 0; box-sizing: border-box; display: flex; }

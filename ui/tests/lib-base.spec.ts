@@ -68,7 +68,13 @@ test('a page with rules of its own for all elements does not take the drawing aw
   // an app has rules for a label, a line of a list and an input too, as what one fills in is made of them
   const form = (all: string[]) => all.filter(s => FORMS.includes(s.split('|').at(-1)!.split(' ')[0]));
   await app(page, 'grv', { css: 'input { width: 50%; margin: 9px } label { display: block; margin: 0 0 8px; letter-spacing: 2px; text-transform: uppercase } li { margin: 0 0 7px; padding: 4px; color: hotpink }' });
-  expect(form(was).length).toBeGreaterThan(100); expect(form(await see())).toEqual(form(was));
+  expect(form(was).length).toBeGreaterThan(100); expect(form(await see())).toEqual(form(was)); await page.unrouteAll();
+  // AR-21.5: and rules for a cell, a heading, a list and a paragraph, as a table and a history are made of them. The li of a tag in table-bar is of `tag`, which stands in the backlog
+  const ten = () => page.evaluate(TEN => [...document.querySelectorAll<HTMLElement>(TEN.map(p => `#${p} :is([data-part], [data-el], th, td, caption, label, ul, li)`).join())].filter(e => e.checkVisibility() && !e.closest('[data-part="tag"]')).map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.font, s.letterSpacing, s.textTransform, s.textAlign, s.verticalAlign, s.display, `${e.closest('section')!.id} ${e.dataset.el ?? e.localName} ${e.textContent!.trim().slice(0, 12)}`].join('|'); }), ['work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table', 'pagination', 'history']);
+  const open = () => page.evaluate(() => document.querySelector<HTMLElement>('#own-columns-box')!.showPopover());
+  await app(page, 'grv'); await open(); const tables = await ten(); expect(tables.length).toBeGreaterThan(200); await page.unrouteAll();
+  await app(page, 'grv', { css: 'p { margin: 0 0 1em } ul, ol { margin: 0 0 1em; padding-left: 2em } li { margin-bottom: 8px } h3, h4 { margin: 1.5em 0 .5em; letter-spacing: 1px } label { display: block; margin-bottom: 6px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase } th { text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 12px } td { vertical-align: top; font-size: 14px }' }); await open();
+  expect(await ten()).toEqual(tables);
 });
 
 test('a theme with a pill for a corner: a box that opens keeps its words', async ({ page }) => {
@@ -124,15 +130,19 @@ for (const theme of THEMES) test(`${theme}, tables: tick, open, edit, take a col
     expect(await field.evaluate(e => getComputedStyle(e).backgroundColor), at).not.toBe('rgba(0, 0, 0, 0)');
     // the main action of a list is louder than its tools
     await page.evaluate(() => { document.querySelector('#table-bar [value="export"]')!.setAttribute('data-kind', 'main'); }); expect(await look('#table-bar [value="export"]'), at).not.toBe(await look('#table-bar [value="filter"]'));
-    const weak = await page.evaluate(() => {
+    // what brings its own ground: a button, a field and a switch in a table, and the pages of a list in a box that opens
+    await page.evaluate(parts => { const put = (at: Element, html: string) => at.insertAdjacentHTML('beforeend', html); put(document.querySelector('#open-rows tbody td:not([data-tick])')!, '<button type="button" data-part="button">Pay</button>'); put(document.querySelector('#open-rows [data-body]')!, parts[0] + parts[1]); put(document.body, `<section id="in-a-box"><div data-part="popover" popover="manual">${parts[2]}</div></section>`); document.querySelector<HTMLElement>('#in-a-box > *')!.showPopover(); }, ['field', 'switch-field', 'pagination'].map(p => readFileSync(join(UI, 'lib/parts', `${p}.html`), 'utf8')));
+    expect(await page.locator('#in-a-box').evaluate(e => { const box = e.firstElementChild!; box.insertAdjacentHTML('beforeend', '<div data-part="work-table"><div data-part="table"><table data-el="grid"><tbody><tr><th>Name</th></tr></tbody></table></div></div>'); return box.querySelector('[data-part="work-table"]')!.getBoundingClientRect().width; }), `${at}: a table in a box that opens has its width`).toBeGreaterThan(150);
+    const words = (only = '') => page.evaluate(only => {
       const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, ground = document.createElement('i'); ground.style.background = 'var(--a-ground)'; document.body.append(ground); const first = getComputedStyle(ground).backgroundColor;
       const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
       const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-      return [...document.querySelectorAll<HTMLElement>('section :is(th, td, caption, button, p, input:not([type="checkbox"]), select, output, label)')].filter(e => e.checkVisibility() && (e.textContent!.trim() || (e as HTMLInputElement).value) && !e.closest('[aria-disabled="true"], :disabled')).flatMap(e => {
-        const under: string[] = [first]; for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) under.splice(1, 0, getComputedStyle(n).backgroundColor);
+      return [...document.querySelectorAll<HTMLElement>(only || 'section :is([data-el="words"], th, td, caption, button, p, input:not([type="checkbox"]), select, output, label)')].filter(e => e.checkVisibility() && (e.textContent!.trim() || (e as HTMLInputElement).value) && !e.closest('[aria-disabled="true"], :disabled')).flatMap(e => {
+        const under: string[] = [first]; for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n), g = s.backgroundImage.match(/^linear-gradient\((?:[^,(]*deg, )?((?:rgba?|color|oklch|oklab)\([^)]*\))/); under.splice(1, 0, s.backgroundColor, ...g ? [g[1]] : []); if (n.matches('[popover]')) break; }
         const s = getComputedStyle(e), [x, y] = [light(lay(under)), light(lay([...under, s.color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); return ratio < 4.5 ? [`${e.closest('section')!.id}, ${e.textContent!.trim().slice(0, 20) || 'the value'}: ${ratio.toFixed(2)}`] : []; });
-    });
-    expect(weak, at).toEqual([]);
+    }, only);
+    expect(await words(), at).toEqual([]); await page.evaluate(() => document.querySelector<HTMLElement>('#in-a-box > *')!.hidePopover());
+    for (const sel of ['#pick-rows thead [aria-sort] > button', '#table-bar [value="export"]', '#pagination [aria-label="Page 3"]']) { await page.locator(sel).first().hover(); expect(await words(sel), `${at}, a hand over ${sel}`).toEqual([]); }
     // a column goes with its cells, and a page turns
     await page.locator('#own-columns [data-el="open"]').click(); await page.locator('#own-columns [data-line="what"] input').click(); await expect(page.locator('#own-columns td[data-column="what"]').first()).toBeHidden(); await page.keyboard.press('Escape');
     const now = await look('#pagination [aria-current]'); expect(now, at).not.toBe(await look('#pagination [data-el="page"]:not([aria-current])')); await page.locator('#pagination').getByRole('button', { name: 'Page after' }).click(); await expect(page.locator('#pagination [aria-current]')).toHaveText('3');

@@ -1,6 +1,6 @@
 /* The layout of the work table, one for all looks. What `table` does is in table.css: the box scrolls, the head and the first column stay. Here: a second column that stays, the buttons at the end of the rows that stay, long words, and the line under the table.
    No colour: a look gives each cell that stays a ground, or the rows show through it. :where() has no weight, so one class of a look wins. */
-:where([data-part="work-table"]) { container-type: inline-size; min-width: 0; }
+:where([data-part="work-table"]) { justify-self: stretch; container-type: inline-size; min-width: 0; }
 /* in a place with a height of its own the rows scroll, and the line under them stays */
 :where([data-part="work-table"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; max-height: 100%; }
 /* a cell that has the focus never lies under what stays */

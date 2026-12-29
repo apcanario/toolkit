@@ -18,6 +18,8 @@ AR-21.5 · 2026-12-29 · 00:02 to @@READY@@
 - **A find, repaired:** the words below a row of `open-rows` did not wrap in an app, for its style sheet has `table.css` after `open-rows.css`. The board has them the other way round, so nobody saw it. A test at 390 px holds it.
 - **A find, repaired:** in the markup of rcl a line of `history` that begins with a name had it at its end: "paid 240.00Mill Bakery". An app that copied it had that too. The new one is right.
 - **Tests:** one page with the tables, the same hands on it in each theme, light and dark (`ui/tests/lib-base.spec.ts`): tick, open, edit, take a column away, turn a page, and all words at 4.5 to 1. The signs of the tables are in the test with forced colours. The faults that a test plants in the ten stand in `theme.css` now, with the same results. No limit changed.
+- **The review found two errors, both in grv by day:** a button, a field or a switch in a table, and the pages of a list in a box that opens, had light words on light keys (1.08 to 1). It also found that a table in a popover was 0 px wide in each theme, that rules of a page for `th`, `td`, `li`, `label` and headings moved the ten, and two weak hovers in grv. All are repaired, and the tests measure them now.
+- **The guides of the ten** say that four themes draw them.
 - **The pages of the older rows** (`docs/plans/ar-18/`) keep the old drawing in `table-by-hand.css` there.
 
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)

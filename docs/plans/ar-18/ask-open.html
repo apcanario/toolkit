@@ -31,7 +31,7 @@
 :where([data-part="act-on-many"] > [data-part="toolbar"]) { flex: 1; min-width: 0; }
 :where([data-part="act-on-many"] > [data-el="said"]) { margin: 0; }
 :where([data-part="act-on-many"][data-bare] > [data-el="said"]) { flex: 1; min-width: 0; }
-:where([data-part="work-table"]) { container-type: inline-size; min-width: 0; }
+:where([data-part="work-table"]) { justify-self: stretch; container-type: inline-size; min-width: 0; }
 :where([data-part="work-table"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; max-height: 100%; }
 :where([data-part="work-table"]) :where([data-part="table"]) { scroll-padding: var(--held-top, 0px) var(--held-end, 0px) 0 var(--held-start, 0px); }
 :where([data-part="work-table"]) :where([data-part="table"]):dir(rtl) { scroll-padding: var(--held-top, 0px) var(--held-start, 0px) 0 var(--held-end, 0px); }
@@ -53,7 +53,7 @@
 :where([data-part="work-table"]) :where(tbody td[data-long]) { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
 :where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { min-width: min(26ch, 56cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
 :where([data-part="work-table"]) :where([data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
-:where([data-part="open-rows"]) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
+:where([data-part="open-rows"]) { justify-self: stretch; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 :where([data-part="open-rows"]) :where([data-more]) > :where(td) { white-space: normal; }
 :where([data-part="open-rows"]) :where([data-inner]) { box-sizing: border-box; position: sticky; inset-inline-start: 0; width: var(--held-wide, 100cqi); overflow-wrap: anywhere; }
 :where([data-part="open-rows"]) :where([data-tick]) { white-space: nowrap; }
