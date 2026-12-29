@@ -35,6 +35,7 @@
   "events": {
     "partchange": "{value, from, to, order: the values as they stand now, item: the row, until}, one time, when a row is put down at another place. preventDefault() puts it back. The listener sets e.detail.until to the promise of its write: when that fails, or gives false, the row goes back and that is said"
   },
+  "types": { "partchange": ["{ value: string, from: number, to: number, order: string[], item: HTMLElement }"], "listener": "{ until?: PromiseLike<unknown> }" },
   "keys": {
     "Tab": "native: each handle is a stop. A row that is in the hand is put down where it is when one goes on",
     "Enter, Space": "on a handle: takes the row in the hand, and puts it down",

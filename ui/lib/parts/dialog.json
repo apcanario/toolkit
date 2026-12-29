@@ -37,6 +37,7 @@
     "partchange": "{open: true, item: the opener} before it opens, {open: false} before it closes, by a button, Escape or a click beside it. preventDefault() stops it. Chrome closes at a second Escape with no other press between",
     "cancel, close": "native. close comes a moment later, and has returnValue"
   },
+  "types": { "element": "HTMLDialogElement", "partchange": ["{ open: true, item: HTMLElement }", "{ open: false }"], "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void" } },
   "keys": {
     "Tab": "the next stop in the dialog, and round its end; Shift and Tab the one before",
     "Escape": "closes the one on top, and no other",

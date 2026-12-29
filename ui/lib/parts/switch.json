@@ -4,6 +4,7 @@
   "elements": {"switch": "a button; it is the part, named by its words or aria-label"},
   "states": {"off": "[aria-checked=\"false\"]", "on": "[aria-checked=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {"click": "native", "partchange": "{on}, before the change. preventDefault() leaves the state to the app"},
+  "types": { "element": "HTMLButtonElement", "partchange": ["{ on: boolean }"] },
   "keys": {"Enter, Space": "turn it (native)"},
   "sets": ["role switch", "aria-checked"],
   "controlled": "the app writes the role and aria-checked",

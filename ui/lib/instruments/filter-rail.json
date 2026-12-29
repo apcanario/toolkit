@@ -7,6 +7,23 @@
   "layout": "filter-rail.css, the same in each look: the rail is 44 px high in the middle of the part; marks of 12 px, 8 px wide when there are nine or more; the list is 320 px wide or as wide as the window less 24 px, under the rail or over it, and scrolls in itself. Each row has 44 px. A look decides the ground, the mark on and off, a row on and off",
   "states": { "open": "data-open on the part; :popover-open on list", "on": "data-on on a mark; aria-pressed=\"true\" on a row", "the way of an order": "data-way=\"0\" or \"1\" on its row" },
   "events": { "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"set\", section, set }: set is the whole of what is on, in all sections, whatever was tapped. The app puts it on its data and stores it" },
+  "types": {
+    "names": {
+      "RailItem": "{ id: string, name: string, role?: Role, count?: number, state?: 'full' | 'ring' | 'dashed' | 'hole', ways?: [string, string] }",
+      "RailSection": "{ id: string, name: string, kind?: 'order', items: RailItem[] }",
+      "RailOrder": "{ id: string | null, way: 0 | 1 }",
+      "RailSet": "{ [section: string]: string[] | RailOrder }",
+      "RailWords": "{ rail: string, count: string, every: string, all: string, none: string, which: string }"
+    },
+    "partchange": ["{ phase: 'set', section: string, set: RailSet }"],
+    "calls": {
+      "WORDS": "RailWords",
+      "fill": "(part: Element, data: { sections: RailSection[], set?: RailSet, words?: Partial<RailWords> }) => void",
+      "set": "(part: Element, set: RailSet) => void",
+      "chosen": "(part: Element) => RailSet",
+      "close": "(part: Element) => void"
+    }
+  },
   "calls": { "fill(part, { sections, set, words })": "the data; the same call again brings other data: what a person put away stays away, what is new is on, and the focus stays on its row. It can be called while the event is heard", "set(part, set)": "by the app, with no event; a part of a set is enough", "chosen(part)": "the whole set, a copy", "close(part)": "the list goes" },
   "gestures": { "tap": "on the rail: the list. On a row: on or off. On an order that is on: the other way. Beside the list: it goes" },
   "keys": { "Enter, Space": "on the rail: the list comes or goes. On a row: on or off", "Tab": "from the rail into the list", "ArrowDown, ArrowUp, Home, End": "from row to row in a section", "Escape": "the list goes, and the focus is on the rail. The way back of a phone does it too, where the browser closes a popover with it" },

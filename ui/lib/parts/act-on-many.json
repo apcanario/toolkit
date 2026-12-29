@@ -36,6 +36,7 @@
   "events": {
     "partchange": "on the part: {act, tool}: the value of the tool and the tool, also when a person chose its item in the menu. {clear: true} and {every: true}: the app writes the new number, or pick-rows does. The events of the menu come up too: look at e.target"
   },
+  "types": { "partchange": ["{ act: string | null, tool: HTMLElement }", "{ clear: true }", "{ every: true }"], "of": ["menu"] },
   "keys": {
     "Tab": "clear, every, and one stop for the tools",
     "ArrowRight, ArrowLeft, Home, End": "from tool to tool, as in `toolbar`",

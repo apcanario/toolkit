@@ -60,6 +60,18 @@
   "events": {
     "partchange": "{what, values, order, turned, until}. what: \"tick\" with on; \"move\" with at, how many stand before them; \"turn\" with by, 90 or -90; \"delete\"; \"undo\" with of, what was taken back. order: the values as they stand then; turned: value -> 90, 180 or 270. It comes before the change: preventDefault() stops it. The listener sets e.detail.until to the promise of its write: when that fails, or gives false, this step is taken back and that is said; the steps after it stay"
   },
+  "types": {
+    "names": { "PageTurns": "{ [value: string]: 90 | 180 | 270 }" },
+    "partchange": [
+      "{ what: 'tick', on: boolean, values: string[] }",
+      "{ what: 'move', at: number, values: string[], order: string[], turned: PageTurns }",
+      "{ what: 'turn', by: 90 | -90, values: string[], order: string[], turned: PageTurns }",
+      "{ what: 'delete', values: string[], order: string[], turned: PageTurns }",
+      "{ what: 'undo', of?: string, values?: string[], order?: string[], turned?: PageTurns }"
+    ],
+    "listener": "{ until?: PromiseLike<unknown> }",
+    "calls": { "pagesNow": "(el: Element) => { order: string[], turned: PageTurns }", "ticked": "(el: Element) => string[]", "tick": "(el: Element, values?: string[]) => void" }
+  },
   "calls": {
     "pagesNow(el)": "{order, turned}: the pages as they stand, to write the document from",
     "ticked(el)": "the values that are ticked, in the order of the pages",

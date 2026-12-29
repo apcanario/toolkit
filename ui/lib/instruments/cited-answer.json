@@ -8,6 +8,15 @@
   "layout": "cited-answer.css, the same in each look: a number of 20 px in a box of 44 by 44 px whose margins take back the rest; two numbers of one fact stand beside each other. The source comes from the foot of the screen, 560 px wide at most",
   "states": { "a mark": "a button with aria-haspopup=\"dialog\"", "its source is gone": "data-gone: a number, and no button", "open": "open on source", "the source is on its way": "aria-busy=\"true\" on page" },
   "events": { "partchange": "before the source opens; preventDefault() keeps it closed. { id, mark, by }: the id of the source, the number, and hand or key" },
+  "types": {
+    "partchange": ["{ id: string, mark: string, by: 'hand' | 'key' }"],
+    "names": { "CitedSource": "{ n?: Id, id?: Id, name: string, gone?: boolean }", "CitedWords": "{ mark: string, gone: string, here: string, failed: string }" },
+    "calls": {
+      "WORDS": "CitedWords",
+      "fill": "(part: Element, data: { text?: string | Node | Node[], sources?: CitedSource[], show: (id: string, page: HTMLElement) => unknown, words?: Partial<CitedWords> }) => void",
+      "open": "(part: Element, id: Id) => void"
+    }
+  },
   "calls": { "fill(part, data)": "writes the text and the marks. Again with no text: other sources for the text that is there", "open(part, id)": "opens a source, by the app; no event" },
   "gestures": { "tap": "on a number, or near it: where the boxes of two numbers lie over each other, the nearest one opens" },
   "keys": { "Tab": "from mark to mark, in the order of the text", "Enter, Space": "open the source (native)", "Escape": "closes it, and the focus is on the mark again" },

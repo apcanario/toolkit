@@ -24,9 +24,11 @@ const CONCERNS = [
   [/^ui\/lib\/README\.md$/, WORDS], [/^ui\/(?:README|guide|front-check)\.md$/, WORDS],
   [/^ui\/lib\/(?:parts|instruments)\/([\w-]+)\.guide\.json$/, GUIDE], [/^ui\/lib\/draw\/([\w-]+)\.css$/, DRAW], [/^ui\/docs\/data\/access\.json$/, TABLE],
   [/^ui\/lib\/(?:parts\/|instruments\/)?([\w-]+)(?:\.[\w-]+)*\.(?:js|css|html|json)$/],
+  // the types are made from the contracts (ui/types.mjs), and no browser reads them: ui/check.mjs and types-kit.spec.ts look at all of them each time
+  [/^ui\/lib\/(?:instruments\/)?[\w-]+(?:\.look)?\.d\.ts$/, WORDS],
   [/^ui\/each\/([\w-]+)\.(?:json|check\.mjs|page\.js)$/],
   [/^ui\/(?:fronts|concepts)\/[\w-]+\/(?:markup|instruments)\/([\w-]+)\.(?:html|css|js)$/],
-  [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/], [/^ui\/tests\/(?:kit|lib|swap|board)[\w-]*\.spec\.ts$/, ALWAYS],
+  [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/], [/^ui\/tests\/(?:types-kit|kit|lib|swap|board)[\w-]*\.spec\.ts$/, ALWAYS],
   // the numbers that the board writes of itself: the tests of them run each time. The words that go out with the library: no page of a component has them
   [/^ui\/gallery\/records\.json$/, WORDS], [/^ui\/product\/[A-Z]+(?:\.md)?$/, WORDS],
   [/^ui\/(?:docs|product)\//, SITE], [/^ui\/(?:test_\w+\.py|[\w-]+\.test\.mjs)$/, WORDS],

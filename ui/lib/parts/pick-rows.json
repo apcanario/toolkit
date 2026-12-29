@@ -38,6 +38,15 @@
   "events": {
     "partchange": "on the part, before the state changes: {all, values, except, count, on, row}: what is ticked then. row: the value of the row that was pressed, or null for many at once. preventDefault() leaves all as it is. And {act, tool, all, values, except, count}: what a person wants to do with them. The events of the table, the menu and the line come up too: look at e.target"
   },
+  "types": {
+    "names": { "RowPicks": "{ all: boolean, values: string[], except: string[], count: number }" },
+    "partchange": [
+      "{ all: boolean, values: string[], except: string[], count: number, on: boolean, row: string | null }",
+      "{ act: string, tool: HTMLElement, all: boolean, values: string[], except: string[], count: number }"
+    ],
+    "of": ["work-table", "act-on-many"],
+    "calls": { "picksOf": "(el: Element) => RowPicks", "pick": "(el: Element, values?: Iterable<string>, how?: { all?: boolean }) => void" }
+  },
   "calls": {
     "picksOf(el)": "{all, values, except, count}. all: the whole list but `except`, so also what is not in the page",
     "pick(el, values, {all})": "ticks these and no others, with no event. pick(el) takes all away: call it when the work is done, for a value whose row is gone stays in the list"

@@ -43,6 +43,7 @@
     "partchange": "{value: \"\"}, before the stars are taken back. preventDefault() keeps them",
     "sync(part)": "the app calls it after it writes checked in code"
   },
+  "types": { "partchange": ["{ value: '' }"] },
   "keys": {
     "Tab": "native: one stop, at the chosen star or at the first; then the button that takes them back",
     "ArrowRight, ArrowDown": "native: one star more; after the fifth the first. From right to left ArrowRight gives one less",

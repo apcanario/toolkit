@@ -6,6 +6,16 @@
   "layout": "bands.css, the same in each look: the fields one over the other, as wide as the part, all of one height but the last, which is one and a half times as high. --bands-pad and --bands-gap: the edge and the gap, 10 px and 6 px. A field never moves, grows or shrinks",
   "states": { "rest": "", "hit": "data-hit=\"hand\" on the field, or \"app\" for a note that the app plays, with --strength, 0 to 1. It goes after data-ring seconds of the part (1.4)", "down": "data-down on the field: a finger or a key is on it", "focus": "field:focus-visible", "off": "field:disabled, or aria-disabled=\"true\"" },
   "events": { "partchange": "{ value, strength, by, item } in the task of the input, before the hit is shown; preventDefault() keeps it from the screen. by: hand (a finger comes down), slide (it comes into the next field), key or click (a screen reader). strength: .75 for all of them" },
+  "types": {
+    "names": { "BandsNote": "{ strength: number, by: string, time?: number }", "BandsLook": "{ hit?(field: HTMLElement, note: BandsNote, still: boolean): void }" },
+    "partchange": ["{ value: string, strength: number, by: 'hand' | 'slide' | 'key' | 'click', item: HTMLElement }"],
+    "calls": {
+      "play": "(part: Element, value: string | Element, strength?: number) => void",
+      "wear": "(part: Element, look: BandsLook) => () => void",
+      "fieldsOf": "(part: Element) => HTMLElement[]",
+      "isStill": "(part: Element) => boolean"
+    }
+  },
   "calls": { "play(part, value, strength)": "a note of the app itself: drawn, and no event", "wear(part, look)": "the drawing of a look: { hit(field, note, still) }; gives back off()", "fieldsOf(part), isStill(part)": "for a look" },
   "keys": { "Tab": "one stop", "ArrowUp, ArrowRight": "the next note up", "ArrowDown, ArrowLeft": "the next note down", "Home, End": "the lowest, the highest", "Enter, Space": "hits; held it does not repeat" },
   "sets": ["role=\"group\", when the app has no other", "tabindex of the fields", "--fields on the part", "data-hit and --strength, data-down"],

@@ -48,6 +48,11 @@
   "events": {
     "partchange": "{open: true, item} before it begins. {step, at, all} before each other step: its name, its number, and how many there are. {open: false, done: true} after the last one, and {open: false} when a person ends it before: keep that they saw it. preventDefault() leaves it as it is"
   },
+  "types": {
+    "element": "HTMLDialogElement",
+    "partchange": ["{ open: true, item: HTMLElement }", "{ step: string, at: number, all: number }", "{ open: false, done?: boolean }"],
+    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => boolean", "hide": "(el: HTMLDialogElement, done?: boolean) => void" }
+  },
   "keys": {
     "Enter, Space": "presses back, forward, done or close (native). The focus is on forward at the start and stays there, and goes to done at the last step",
     "Tab": "through the buttons of the box, and round: the focus stays in it",

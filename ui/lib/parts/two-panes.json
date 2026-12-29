@@ -28,6 +28,10 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: a bar of 24 px or more"
   },
   "events": { "partchange": "at the part, before it changes: {value, open, by, ends}. value: the place, in hundredths; when the pane closes, the place that it comes back to. open: is the first pane there? by: key, drag, press. ends: false while a drag goes on, true when it is over, and then the app keeps the place. preventDefault() leaves the bar where it is. An app that draws the part again in its listener gives it an id, and writes value into aria-valuenow: the focus and a drag then go on" },
+  "types": {
+    "partchange": ["{ value: number, open: boolean, by: 'key' | 'drag' | 'press', ends: boolean }"],
+    "calls": { "place": "(part: Element, value: number) => void", "fold": "(part: Element, on?: boolean) => void" }
+  },
   "calls": {
     "place(part, value)": "moves the bar in code, and opens a closed pane. It sends no event",
     "fold(part, on)": "closes the first pane, or opens it at the size that it had. It sends no event",

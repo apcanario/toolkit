@@ -22,6 +22,7 @@
   },
   "order": { "words, input": "as one reads: the switch is after its name or under it" },
   "events": { "input, change": "native, after it is turned", "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app" },
+  "types": { "partchange": ["{ valid: boolean }"] },
   "keys": { "Tab": "to it (native)", "Space": "turns it (native)", "Enter": "sends the form, as in a checkbox (native)" },
   "rule": "the value is that of the native input: on sends its name and its value, off sends nothing, a reset brings the first state back. It changes nothing before the form is sent",
   "sets": ["role=\"switch\" on the input, when it is missing", "aria-describedby from the hint and the error that show", "aria-invalid, only with an error element", "role alert on the error", "hidden on the error"],

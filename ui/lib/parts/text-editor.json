@@ -48,6 +48,7 @@
     "partchange": "{html, lost, files}, before a paste or a drop goes in: html is what goes in, and clean, lost says that there was a picture, files are those of the paste. preventDefault() leaves the text as it is. {valid} comes from the field, {open} from the box",
     "sync(part)": "the app calls it after it writes the value of the input in code"
   },
+  "types": { "partchange": ["{ html: string, lost: boolean, files: File[] }", "{ open: boolean }"], "of": ["field"], "calls": { "htmlOf": "(part: Element) => string" } },
   "calls": {
     "htmlOf(part)": "the text as clean HTML, or \"\"",
     "cleanNodes(html, level)": "of rich-text.js: clean nodes for a page that shows such a text: element.replaceChildren(cleanNodes(html))"

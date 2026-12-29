@@ -8,6 +8,19 @@
   "layout": "finder.css and glossary.css, the same in each look. Narrow: the field, how many and the order, the strip, the list. From 440 px the meaning stands beside the term, from 680 px the head stands beside the list. In a place with a height the list scrolls, else the page",
   "states": {"where one reads": "aria-current=\"true\" on a name in the strip", "a section with nothing in it": "aria-disabled=\"true\" on its name; it stays in its place", "the order that is on": "aria-checked=\"true\"", "a word that fits": "mark", "something is typed": "data-typed on the part", "nothing found": "data-none on the part"},
   "events": {"partchange": "before the change; preventDefault() keeps all as it is. { phase: \"find\", text, left, ids }, { phase: \"go\", to }, { phase: \"by\", by }"},
+  "types": {
+    "names": {
+      "GlossaryTerm": "{ id?: Id, term: string, reading?: string, meaning: string, group?: Id, also?: string[], lang?: string }",
+      "GlossaryWords": "{ search: string, left: Plural, found: Plural, none: string, hint: string, all: Plural, empty: string, order: string, group: string, letter: string, strip: string, to: string }"
+    },
+    "partchange": ["{ phase: 'find', text: string, left: number, ids: string[] }", "{ phase: 'go', to: string }", "{ phase: 'by', by: 'group' | 'letter' }"],
+    "calls": {
+      "WORDS": "GlossaryWords",
+      "fill": "(part: Element, data: { terms: GlossaryTerm[], groups?: { id: Id, name: string, lang?: string }[], lang?: string, termLang?: string, readingLang?: string, by?: 'group' | 'letter', text?: string, level?: number, words?: Partial<GlossaryWords> }) => void",
+      "show": "(part: Element, id: Id) => boolean",
+      "choose": "(part: Element, to: { text?: string, by?: 'group' | 'letter' }) => void"
+    }
+  },
   "calls": {"fill(part, data)": "the terms; the same call again, also in another language, keeps the search, the order, the place and the focus", "show(part, id)": "brings a term into view, with the focus on it; a search that hides it ends. false: it is not there", "choose(part, { text, by })": "a search and an order, with no event"},
   "gestures": {"tap": "on a name in the strip: goes there. On the order: the same terms in the other one, and the term that one reads stays"},
   "keys": {"Tab": "the field, its button, the order, the strip (one stop), then what is after it", "ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End": "in the strip from name to name, over those that are off", "Enter": "in the field: finds at once. In the strip: goes there, and the focus is on the name of the section", "Escape": "in the field: makes it empty, and goes no further. In an empty field it is for what is round the part"},

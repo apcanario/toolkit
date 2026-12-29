@@ -28,6 +28,7 @@
   "events": {
     "partchange": "{ value, item } on the part, before another door opens: its value and its element. preventDefault() keeps the one that is open. An app that draws the part again in its listener gives it an id: the focus goes on"
   },
+  "types": { "partchange": ["{ value: string, item: HTMLElement }"], "calls": { "show": "(el: Element, door: Element) => void" } },
   "calls": {
     "show(el, door)": "opens this door in code, and sends nothing",
     "sync(el)": "of core.js, after the app wrote aria-expanded, data-least or --door-strip itself"
