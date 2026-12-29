@@ -1,10 +1,11 @@
-// front-check.mjs: one planted fault for each rule, and those that a component has in its own file (ui/each/<name>.json, "planted"). The rest of the check: front-check.spec.ts, in the job `ui`, which is one machine.
+// front-check.mjs: one planted fault for each rule, and those that a component has in its own file (ui/each/<name>.json, "planted"), and the second half of those in the parts of a desktop app (front-check/desk.ts). The rest of the check: front-check.spec.ts, in the job `ui`, which is one machine.
 // Here for the time: the jobs `board` take the files that begin with lib, and are cut by their time. So the faults of a new component make `ui` no longer.
 import { expect, test } from '@playwright/test';
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { check, lineFor } from '../front-check.mjs';
 import { EACH } from './each';
+import { plantDesk } from './front-check/desk';
 import { PLANTED, copy, desk, short } from './front-check/planted';
 import { sideBySide } from './front-check/side-by-side';
 
@@ -22,3 +23,4 @@ sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, fa
 sideBySide(Object.values(EACH).flatMap(own => own.planted ?? []), name => `planted in one component: ${name}`, ([, parts, changes], browser, out) => desk(browser, join(out, 'rcl'), changes, parts), ([, , , want], found) => {
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual([...want].sort());
 });
+plantDesk(1);

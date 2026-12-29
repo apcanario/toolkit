@@ -228,6 +228,11 @@ test('the parts of the board are cut by their time, and a file that nobody measu
   assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
 });
 
+test('the faults of the parts of a desktop app are in two halves, one for the job ui and one for the jobs board', () => {
+  const calls = readdirSync(new URL('tests', import.meta.url)).filter(f => f.endsWith('.spec.ts')).flatMap(f => [...readFileSync(new URL(`tests/${f}`, import.meta.url), 'utf8').matchAll(/^plantDesk\((\d)\);$/gm)].map(m => `${f} ${m[1]}`));
+  assert.deepEqual(calls.sort(), ['front-check.spec.ts 0', 'lib-planted.spec.ts 1']);
+  assert.match(readFileSync(new URL('tests/front-check/desk.ts', import.meta.url), 'utf8'), /DESK\.filter\(\(_, i\) => i % 2 === n\)/);
+});
 test('each look has its check in the job front or in the jobs board, and a pull request asks for the parts that it reaches', () => {
   const looks = ['fronts', 'concepts'].flatMap(f => readdirSync(new URL(f, import.meta.url)).map(n => fileURLToPath(new URL(`${f}/${n}`, import.meta.url)))), apart = APART.looks();
   assert.ok(apart.length && apart.length < looks.length && apart.every(f => looks.includes(f)));
