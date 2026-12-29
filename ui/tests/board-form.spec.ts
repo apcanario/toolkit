@@ -232,7 +232,7 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
   expect((await seen()).sort()).toEqual(['undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-commands', 'undrawn-error-page', 'undrawn-grey-forms', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-page-head', 'undrawn-pick-in-levels', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-used-space', 'undrawn-waiting']);
-  await expect(page.locator('#grid [data-item="table-bar"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
+  await expect(page.locator('#grid [data-item="top-bar"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
   expect(await seen()).toEqual([]); expect(await high()).toBe(was);
