@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — TK-48: no planted fault of the front check comes near the 30 s of its test (no version)
+TK-48 · 2026-12-29 · 10:59 to 12:40 UTC · 101 min
+- **The longest case takes 16 to 18 s, and 27 s before,** on a machine that is nearly as slow as the runner with the red (30.4 s there). With three of its four processors 20 to 21 s, and 27 s before. The aim of 15 and 20 s is reached for all but a few cases, by up to 1 s in the last runs and 3 s in one before.
+- **The cause:** a part as `pick-rows` or `side-nav` stands in several scenes (as it opens, with room for all, as a rail, over the page), and the check walked through all controls in each of them, for a fault that shows in one. Of the 18 s of a case of `pick-rows` alone on the machine, 14 were these walks.
+- **A case says the scenes that its fault needs,** at the end of its line. The check takes them as `scenes`. All that is no walk (words, contrast, sizes, widths) is still looked at in each scene, and without `scenes` the check walks as before: so in `front`, and for a person.
+- **With no fault, a long part is cut in two lines** that have all its scenes together: the second one says `'not'`, so a new scene is in it by itself. A test holds that, and one that a wrong name of a scene is told.
+- **The step is not slower:** 490 to 529 s, and 636 s before; with three processors 576 to 628 s, and 637 s before.
+- No limit changed, no fault is gone, and each is found by the same rules as before.
+
 ## Unreleased — TK-44: a change of look in the four looks of the base (no version)
 TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
 - **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).

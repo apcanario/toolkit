@@ -979,3 +979,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 9 of the 10 tests of `ui/tests/lib-reset.spec.ts` red before and all green after; the tenth holds what must not change. The test that began it and the two new ones for `at-name`: 150 of 150 green with the processor 4 times slower. The two lists of 500 answers, with other work beside them: 40 of 40 green, three of them only at the second look, and a planted slow list red in 40 of 40.
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
+
+### TK-48: a planted fault asks for the scenes that it needs
+- **Changed:** how much one test of the front check looks at. The check of the looks is the same.
+- **Decision:** each long case names the scenes whose controls are walked through. Lost: a wider limit, which hides the next slow part; and to work the scenes out from the wanted faults, for a fault in the rail is told with the state "rest".
+- **Numbers:** the longest case 27 s before and 16 to 18 s after, and the whole step 636 s before and 490 to 529 s after, on one machine with four processors (`CHANGELOG.md`).
+- **Went wrong:** a reviewer saw that the scenes of one case met its fault in a box and no longer in the row that its name speaks of, and the test was green all the same. One case needed a scene that nobody expected: a walk leaves the page in another state for what comes after it. And the times of a few chosen tests were two times too long, for the runner also runs those that were left out.
+- **Picture:** none, for nothing that a person sees changed.
