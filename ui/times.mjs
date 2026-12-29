@@ -2,7 +2,7 @@
 // Where does the time of the jobs `ui`, `front` and `board` go, and what grows? It reads runs of GitHub with `gh`, and changes nothing there.
 //   node ui/times.mjs                 the newest whole run of main beside the one 12 runs before it: each job, each step, each file of tests
 //   node ui/times.mjs <run> <run>     two runs, by the number in their address: the old one first
-//   node ui/times.mjs --write [run]   writes ui/tests/times.json from a run: playwright.config.ts cuts the parts of `board` by it, so that they end together
+//   node ui/times.mjs --write [run...]   writes ui/tests/times.json: playwright.config.ts cuts the parts of `board` by it, so that they end together. Give three runs or more: the machines of GitHub differ by 1.5 times, and of each file the run in the middle is taken
 //   node ui/times.mjs --webkit [run]  the same for the nightly run in WebKit, where the board takes four times as long: ui/tests/times-webkit.json
 // The seconds of a file are those of all its tests, one after the other. With n workers the step takes a part of them.
 import { execFileSync } from 'node:child_process';
@@ -33,10 +33,14 @@ export function byFile(list) {
   for (const { file, seconds } of list) { const at = out[file] ??= [0, 0]; at[0]++; at[1] += seconds; }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1).map(([f, [n, s]]) => [f, [n, Math.round(s * 10) / 10]]));
 }
-/** How many tests each file has now, in the order in which they run: from `playwright test --list`. A test of sideBySide() counts for lib-planted.spec.ts, as below. */
+/** Of some runs, each as { file: [tests, seconds, slices] }: for each file the entry whose seconds are in the middle (of two the longer one). The newest run says which files there are. */
+export function middle(runs) {
+  return Object.fromEntries(Object.keys(runs[0]).map(f => { const all = runs.map(r => r[f]).filter(Boolean).sort((a, b) => a[1] - b[1]); return [f, all[all.length >> 1]]; }));
+}
+/** How many tests each file has now, in the order in which they run: from `playwright test --list`. */
 export function counted(list) {
   const out = {};
-  for (const [, file] of list.matchAll(/^\s+(?:\[\w+\] › )?(?:\S*\/)?([\w-]+\.[\w.]+):\d+:\d+ › /gm)) { const f = file === 'side-by-side.ts' ? 'lib-planted.spec.ts' : file; out[f] = (out[f] ?? 0) + 1; }
+  for (const [, file] of list.matchAll(/^\s+(?:\[\w+\] › )?(?:\S*\/)?([\w-]+\.[\w.]+):\d+:\d+ › /gm)) out[file] = (out[file] ?? 0) + 1;
   return out;
 }
 /** How many tests each of `total` parts gets, so that each has the same seconds. The files run in the order of their names, and are cut by their number of tests. `now`: that number, from counted(). By an old number each new test moved all cuts, and the 15 long ones of lib-looks fell into one part: 24 minutes, and another part had 7. A file that is not in `times` has short tests for this. own: the seconds that the first part has beside these. */
@@ -53,26 +57,29 @@ export function weights(times, files, total, own = 0, now = {}) {
   return out.map(n => Math.round(n * 100) / 100);
 }
 
-/** A test of sideBySide() is told at the place where it is made. In the jobs `board` those are of lib-planted.spec.ts, and the parts are cut by the files. */
-export const inTheirFile = (job, list) => job.startsWith('board') ? list.map(t => t.file === 'side-by-side.ts' ? { ...t, file: 'lib-planted.spec.ts' } : t) : list;
 function run(id) {
   const jobs = JSON.parse(api(`actions/runs/${id}/jobs?per_page=100`)).jobs.filter(j => /^(?:ui$|front$|board )/.test(j.name) && j.completed_at).sort((a, b) => a.name < b.name ? -1 : 1);
-  return jobs.map(j => ({ name: j.name, ms: between(j), end: j.conclusion, steps: j.steps.filter(s => s.completed_at && between(s) > 15e3).map(s => ({ name: s.name, ms: between(s) })), tests: j.name === 'front' ? [] : inTheirFile(j.name, tests(api(`actions/jobs/${j.id}/logs`))) }));
+  return jobs.map(j => ({ name: j.name, ms: between(j), end: j.conclusion, steps: j.steps.filter(s => s.completed_at && between(s) > 15e3).map(s => ({ name: s.name, ms: between(s) })), tests: j.name === 'front' ? [] : tests(api(`actions/jobs/${j.id}/logs`)) }));
 }
 
 async function main(args) {
   const webkit = args.includes('--webkit'), write = webkit || args.includes('--write'), ids = args.filter(a => /^\d+$/.test(a));
-  if (args.length !== ids.length + write || ids.length > 2) { console.error('usage: node ui/times.mjs [<old run> <new run>] | --write [<run>] | --webkit [<run>]'); return 2; }
+  if (args.length !== ids.length + write || !write && ids.length > 2) { console.error('usage: node ui/times.mjs [<old run> <new run>] | --write [<run>...] | --webkit [<run>...]'); return 2; }
   if (!ids.length || !write && ids.length === 1) {
     const all = JSON.parse(api(webkit ? 'actions/workflows/webkit-nightly.yml/runs?status=success&per_page=1' : 'actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=13')).workflow_runs.map(r => r.id);
     if (!ids.length) ids.push(all[0]);
     if (!write) ids.unshift(all.at(-1));
   }
   if (write) {
-    // the jobs count from 1 each, and take the tests in the order of the parts
-    const ran = run(ids.at(-1)).filter(j => j.name.startsWith('board')).flatMap((j, i) => j.tests.map(t => ({ ...t, at: i * 1e5 + t.at }))), found = byFile(ran);
-    if (!Object.keys(found).length) { console.error(`no tests in the logs of ${ids.at(-1)}`); return 1; }
-    for (const [f, v] of Object.entries(found)) { const own = slices(ran.filter(t => t.file === f).sort((a, b) => a.at - b.at).map(t => t.seconds)); if (own) v.push(own); }
+    const each = ids.sort((a, b) => b - a).map(id => {
+      // the jobs count from 1 each, and take the tests in the order of the parts
+      const ran = run(id).filter(j => j.name.startsWith('board')).flatMap((j, i) => j.tests.map(t => ({ ...t, at: i * 1e5 + t.at }))), found = byFile(ran);
+      for (const [f, v] of Object.entries(found)) { const own = slices(ran.filter(t => t.file === f).sort((a, b) => a.at - b.at).map(t => t.seconds)); if (own) v.push(own); }
+      return found;
+    });
+    const none = ids.find((_, i) => !Object.keys(each[i]).length);
+    if (none) { console.error(`no tests in the logs of ${none}`); return 1; }
+    const found = middle(each);
     const file = webkit ? WEBKIT : FILE;
     writeFileSync(file, `{\n${Object.entries(found).map(([f, v]) => `  ${JSON.stringify(f)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
     console.log(`${file}: ${Object.keys(found).length} files`);

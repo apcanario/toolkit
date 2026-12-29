@@ -1,6 +1,5 @@
-// The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (12 s on a slow machine).
-import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+// The documentation site (ui/docs/) in a browser: what check.py cannot read. All workers of a run read one site (docs-site.ts).
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join } from 'node:path';
@@ -10,6 +9,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { pageRuns } from '../touched.mjs';
 import { drawn, drawnAfter } from './drawn';
+import { docsSite } from './docs-site';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.md': 'text/markdown', '.txt': 'text/plain' };
@@ -20,14 +20,13 @@ const guideOf = ({ part, folder }: { part: string; folder: string }) => { try { 
 const PAGES = ['index', 'components', 'which', 'install', 'first-component', 'frameworks', 'themes', 'make-a-look', 'foundations', 'build-with-ai', 'changes'];
 
 let server: Server, OUT = '', SITE = '', noise: string[] = [], hosts: string[] = [];
-test.beforeAll(async ({}, info) => {
-  OUT = join(DOCS, 'out', `test-${info.project.name}-${info.parallelIndex}`);
-  execFileSync('python3', [join(DOCS, 'build.py'), OUT]);
+test.beforeAll(async () => {
+  OUT = await docsSite();
   server = createServer((q, r) => { const path = decodeURIComponent(q.url!.split('?')[0]).replace(/^\/some\/folder\//, '').replace(/^$/, 'index.html'); try { r.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(readFileSync(join(OUT, path))); } catch { r.writeHead(404).end(); } });
   await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
   SITE = `http://127.0.0.1:${(server.address() as { port: number }).port}/some/folder/`; // it stands at any address: what asks for the root gets nothing
 });
-test.afterAll(() => { server.close(); rmSync(OUT, { recursive: true, force: true }); });
+test.afterAll(() => { server.close(); });
 test.use({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
 test.beforeEach(({ page }) => {
   noise = []; hosts = [];

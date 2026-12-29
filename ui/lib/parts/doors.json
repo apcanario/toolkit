@@ -12,7 +12,8 @@
   "takes": {
     "data-value on a door": "what the app hears when it opens. With none its id, and else the words of its name",
     "data-least on the part": "px: with less than that for the open door they lie under each other. 220 with none",
-    "--door-strip": "how wide a strip is. With none the size of a target: 44 px, 28 dense"
+    "--door-strip": "how wide a strip is. With none the size of a target: 44 px, 28 dense",
+    "--doors-slide": "how a door opens and closes, as a transition of flex-grow, grid-template-rows, visibility and padding: of the look. One value for the doors and for what is in them. With none twice the time that the look has for all, 400 ms at the most, with its curve"
   },
   "layout": "doors.css: the open door has all the room that the strips leave. What is in a door is as wide as that from the beginning, closed too, so no word breaks anew while it slides, and all doors are as high as the highest one. The name of a strip goes down, as on the back of a book; that of the open door lies over its body. Under each other each is as high as what is in it",
   "states": {

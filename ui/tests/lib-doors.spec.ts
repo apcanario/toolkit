@@ -63,6 +63,10 @@ test('under each other the name that was pressed stays in the window, though the
   await open(page, HTML(5).replace('Mix: what one does there', `Mix:<span style="display:block;height:900px"></span>`), at(358, `${SLIDE} body { padding-bottom: 2000px } * { overflow-anchor: none }`)); await name(page, 'Sell').scrollIntoViewIfNeeded(); await page.evaluate(() => scrollTo(0, 500));
   await name(page, 'Sell').click(); await expect.poll(async () => (await name(page, 'Sell').boundingBox())!.y).toBeLessThan(400); await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished))); await page.waitForTimeout(50); await expect.poll(async () => (await name(page, 'Sell').boundingBox())!.y).toBeGreaterThanOrEqual(-1);
 });
+test('a theme that moves only what is in a door: the name that was pressed stays in the window too', async ({ page }) => {
+  await open(page, HTML(5).replace('Mix: what one does there', `Mix:<span style="display:block;height:900px"></span>`), at(358, `[data-part="doors"] > [data-el="door"] > [data-el="body"] { padding-block: 300px; transition: padding .4s linear } body { padding-bottom: 3000px } * { overflow-anchor: none }`)); await page.evaluate(() => scrollTo(0, 1500));
+  await name(page, 'Sell').click(); await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished))); await page.waitForTimeout(50); await expect.poll(async () => (await name(page, 'Sell').boundingBox())!.y).toBeGreaterThanOrEqual(-1);
+});
 test('a person who goes on in the meantime is not pulled back', async ({ page }) => {
   await open(page, HTML(5).replace('Mix: what one does there', `Mix:<span style="display:block;height:900px"></span>`), at(358, `${SLIDE} body { padding-bottom: 3000px } * { overflow-anchor: none }`)); await page.evaluate(() => scrollTo(0, 500));
   await name(page, 'Sell').click(); await page.mouse.move(100, 300); await page.mouse.wheel(0, 900); await expect.poll(() => page.evaluate(() => scrollY)).toBe(1400); await page.waitForTimeout(700); expect(await page.evaluate(() => scrollY)).toBe(1400);

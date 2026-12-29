@@ -39,13 +39,13 @@ LAYOUTS = ["lib.css", "drawer.css", "reader.css", "wide.css", "copy.css"]
 
 def dressed(folder: Path, part: str) -> str:
     line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
-    return board.board_still.dress(line(UI / "lib" / "parts" / f"{part}.html"), line(folder / "markup" / f"{part}.html"))
+    return board.in_cell(part, board.board_still.dress(line(UI / "lib" / "parts" / f"{part}.html"), board.drawn_by(folder, [part])[0][part]))
 
 
 def look(path: str) -> dict:
     folder = UI / path
-    css = board.tokens_css(folder, True) + "".join(board.for_document((folder / f).read_text("utf-8"))[1] for f in ("components.css", "reader.css"))
-    return {"name": WORDS.get(folder.name, folder.name), "css": board.small(css), "html": {p: dressed(folder, p) for p in dict.fromkeys(t[0] for t in TILES.values())}}
+    css = board.tokens_css(folder, True) + "".join(board.for_document((folder / f).read_text("utf-8"))[1] for f in ("components.css", "reader.css") if (folder / f).exists())
+    return {"name": WORDS.get(folder.name, folder.name), "css": board.small(css) + board.drawn_by(folder, [*dict.fromkeys(t[0] for t in TILES.values())])[1], "html": {p: dressed(folder, p) for p in dict.fromkeys(t[0] for t in TILES.values())}}
 
 
 def faces(path: str) -> str:

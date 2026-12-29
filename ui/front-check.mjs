@@ -69,15 +69,15 @@ const HANDLED = {
   button: 'rest hover focus pressed disabled busy on dense', choice: 'rest hover focus pressed chosen disabled dense', switch: 'off on hover focus pressed disabled dense',
   slider: 'rest focus dragging disabled minimum maximum dense|held', 'slider-ticks': 'rest focus held disabled minimum maximum dense|dragging', tabs: 'rest hover focus pressed chosen disabled dense|panel off', disclosure: 'closed open hover focus pressed dense',
   pager: 'rest hover focus pressed dense|at an end', field: 'rest hover focus empty disabled dense|not valid|read only', row: 'rest current|when it holds an a or a button',
-  'tick-row': 'done hover focus pressed disabled|to do', 'edit-list': 'rest first last focus pressed disabled', 'grouped-list': 'focus pressed|short|closed|open|row out of view', 'long-press': 'rest focus pressed disabled',
+  'tick-row': 'done hover focus pressed disabled dense|to do', 'edit-list': 'rest first last focus pressed disabled dense', 'grouped-list': 'focus pressed dense|short|closed|open|row out of view', 'long-press': 'rest focus pressed disabled dense',
   tiles: 'dense open hover focus pressed disabled|closed', gallery: 'dense rest hover focus pressed chosen disabled|changing',
-  fit: '|fits|smaller|cut', 'hidden-controls': 'hidden|off|shown', bands: 'rest hit down focus off', 'breath-ring': 'rest runs focus pressed|halo: phase', halo: 'rest phase|runs|focus|pressed|halo: phase',
+  fit: 'dense|fits|smaller|cut', 'hidden-controls': 'hidden dense|off|shown', bands: 'rest hit down focus off', 'breath-ring': 'rest runs focus pressed|halo: phase', halo: 'rest phase|runs|focus|pressed|halo: phase',
   card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop dense', toast: 'closed open opening closing dense',
   select: 'rest hover focus disabled dense|nothing chosen|not valid|nothing chosen, not valid', checkbox: 'rest on hover focus pressed disabled dense|some of them', radio: 'rest chosen hover focus pressed disabled dense',
   link: 'rest hover focus pressed visited dense|leaves the site', danger: 'rest dense|of keep and act', search: 'rest hover focus empty disabled dense|with nothing to clear', alert: 'information success warning fault',
   table: 'rest hover focus pressed dense|sorted up|sorted down|focus of the box',
-  drawer: 'closed open hover focus pressed folded|side|unfolded|current', reader: 'hover focus pressed on|one step|whole|at the end|list open', contents: 'rest current hover focus pressed', continue: 'hover focus pressed|a place|no place yet',
-  wide: 'focus|more at the right|more at the left|more on both sides|all in view', copy: 'rest hover focus pressed copied refused', theme: 'dark light hover focus pressed', questions: 'hover focus pressed|to be answered|answered',
+  drawer: 'closed open hover focus pressed folded dense|side|unfolded|current', reader: 'hover focus pressed on dense|one step|whole|at the end|list open', contents: 'rest current hover focus pressed dense', continue: 'hover focus pressed dense|a place|no place yet',
+  wide: 'focus|more at the right|more at the left|more on both sides|all in view', copy: 'rest hover focus pressed copied refused dense', theme: 'dark light hover focus pressed dense', questions: 'hover focus pressed dense|to be answered|answered',
   menu: 'closed open opening closing rest hover focus pressed off on dense|level below open', popover: 'closed open opening closing dense', tooltip: 'closed open opening closing dense',
   toolbar: 'rest hover focus pressed disabled off on busy dense|menu open|all fits|not all fits', form: 'rest hover focus pressed dense|sent wrong|repaired|one column|two columns',
   tag: 'rest hover focus pressed disabled dense|only words|can go', combobox: 'closed open rest hover focus empty disabled pressed marked chosen off dense|not valid|waits|none found',
@@ -1553,9 +1553,15 @@ export function sift(faults, known, looks, parts) {
 }
 
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
-/** The looks that have their check in the jobs `board`, on four machines, for `front` is one: those that the base does not draw (no theme.css), the smaller ones, for they wait with most parts, and one of the four that it draws. A person who runs the command has all in one run. */
-export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, 'tests/lib-looks.spec.ts'), front: { esc: 1 } }; // front: the job `front` has room for this one piece of pieces(), counted from 0, and the tests leave it to that job
-/** The parts of a look in pieces, so that no test is longer than the time of one: a piece has PIECE parts that this look draws. What is counted over a whole look (how many pictures say nothing) is counted over the parts that are not in BESIDE: they stay together, in the first piece. */
+/** The looks that the job `front` leaves to another machine, `units (design)` (design/test_looks.py, `--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run. */
+export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, '..', 'design/test_looks.py'), front: { esc: 1 } }; // front: the job `front` has room for this one piece of pieces(), counted from 0, and `--apart` leaves it to that job
+/** All that `front` leaves out, in one run: each of these looks is opened one time and compared with each other one, also with esc, which is opened again for its pieces. As a test for each look, every look opened all those after it again, only to be compared. Then the pieces of esc. */
+export async function checkApart(more = {}) {
+  const [cutUp, whole] = [true, false].map(is => APART.looks().filter(f => basename(f) in APART.front === is)), runs = [await reached(whole, { ...more, beside: cutUp })];
+  for (const look of cutUp) runs.push(await reached([look], { ...more, piece: pieces(look).filter((_, n) => n !== APART.front[basename(look)]).flat(), beside: [] })); // it was beside the others in the run before
+  return runs;
+}
+/** The parts of a look in pieces, so that two machines can share it: a piece has PIECE parts that this look draws. What is counted over a whole look (how many pictures say nothing) is counted over the parts that are not in BESIDE: they stay together, in the first piece. */
 const PIECE = 45;
 export function pieces(folder) {
   const waits = new Set(UNDRAWN[basename(folder)] ?? []), every = [...contract().parts, ...Object.keys(FORM)], out = [every.filter(p => !(p in BESIDE))];
@@ -1576,20 +1582,22 @@ const sameFolders = (a, b) => { const [one, two] = [a, b].map(l => l.map(f => re
 
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
-  const json = flag('--json'), all = flag('--all'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page'); SEED.now = value('--seed') ?? SEED.now;
-  if (!args.length || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
-  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !only && !all && !page && sameFolders(folders, everyLook()), here = whole && process.env.GITHUB_ACTIONS && existsSync(APART.test) ? folders.filter(f => !APART.looks().some(l => realpathSync(l) === realpathSync(f))) : folders, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
+  const json = flag('--json'), all = flag('--all'), apart = flag('--apart'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page'); SEED.now = value('--seed') ?? SEED.now;
+  if (!args.length === !apart || apart && (all || only || to) || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]\n   or: node ui/front-check.mjs --apart [--known <file>] [--jobs n]     the looks of this repo that the job `front` leaves to another machine\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
+  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !apart && !only && !all && !page && sameFolders(folders, everyLook()), here = whole && process.env.GITHUB_ACTIONS && existsSync(APART.test) ? folders.filter(f => !APART.looks().some(l => realpathSync(l) === realpathSync(f))) : folders, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
   // the run of all looks, as GitHub makes it
-  if (whole) console.error(told(answer()));
-  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the jobs board (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
-  const result = await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }));
+  if (whole || apart) console.error(told(answer()));
+  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the job units (design) (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
+  const [result, ...rest] = apart ? await checkApart(more) : [await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }))];
   let known = 0;
   const file = list && JSON.parse(readFileSync(list, 'utf8')), sifted = r => { if (file) { const s = sift(r.faults, file.faults, r.looks, r.parts); r.faults = s.fresh; known += s.known; result.known = known; } };
   sifted(result);
-  if (here.length < folders.length) for (const [i, look] of APART.looks().entries()) if (basename(look) in APART.front) {
-    const own = await reached([look], { ...more, piece: pieces(look)[APART.front[basename(look)]], beside: APART.looks().slice(i + 1) }); sifted(own);
-    result.faults.push(...own.faults); result.notes.push(...own.notes, `${basename(look)}: ${own.parts.length} of its parts are checked here, the others in the jobs board`); result.looks.push(...own.looks); result.seconds += own.seconds;
+  // compared with the others it is in `--apart`, so here with none
+  if (here.length < folders.length) for (const look of APART.looks()) if (basename(look) in APART.front) {
+    const own = await reached([look], { ...more, piece: pieces(look)[APART.front[basename(look)]], beside: [] });
+    own.notes.push(`${basename(look)}: ${own.parts.length} of its parts are checked here, the others in the job units (design)`); rest.push(own);
   }
+  for (const own of rest) { sifted(own); result.faults.push(...own.faults); result.notes.push(...own.notes); result.looks.push(...own.looks); result.seconds += own.seconds; }
   if (page) writeFileSync(page, report(result));
   if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'states', 'folders', 'full', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
   else {

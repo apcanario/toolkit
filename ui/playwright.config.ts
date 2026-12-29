@@ -9,6 +9,8 @@ import { answer, leftOut, told } from './touched.mjs';
 // A pull request leaves out the tests of the components that nothing in it reaches; main runs all (ui/touched.mjs). The workers get the same answer from the first process, which says it in the log.
 const first = !process.env.TOUCHED_ANSWER, left = leftOut(answer());
 if (first) console.log(told());
+// the name of this run, for all its workers: they share one documentation site (tests/docs-site.ts)
+process.env.DOCS_RUN ??= `${Date.now()}-${process.pid}`;
 
 // The library and the switchboard run in parts (`--shard 1/4`). Playwright cuts them by the number of tests, and the tests of the board are the long ones: one part took 18 minutes and another 6.
 // So each part gets as many tests as have the same time, by the last times that `node ui/times.mjs --write` wrote. A wrong time makes a part longer, and leaves out no test: the parts are cut from one list.

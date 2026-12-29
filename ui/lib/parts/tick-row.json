@@ -3,7 +3,7 @@
   "group": "lists",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:188 (ticker), :201 (an item), :210 (a chip). Of the library: the way back when a write is refused",
   "elements": { "tick-row": "a native button; it is the part, and the whole row is the target", "label": "the words", "box": "optional, aria-hidden: where the look draws the tick" },
-  "states": { "to do": "[aria-pressed=\"false\"]", "done": "[aria-pressed=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]" },
+  "states": { "to do": "[aria-pressed=\"false\"]", "done": "[aria-pressed=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
   "events": { "partchange": "{ on, phase, until } before each change; preventDefault() keeps it as it is. phase: turn (a person did it), back (the write was refused, and the row goes back to what is written). The listener of a turn sets e.detail.until to the promise of its write: refused is one that fails, or that gives false" },
   "keys": { "Enter, Space": "as a tap: native" },
   "sets": ["aria-pressed"],

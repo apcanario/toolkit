@@ -1007,6 +1007,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
 
+### AR-22.1: twenty components that each theme had drawn by hand
+- **Changed:** 20 of the 66 components that each theme still drew by hand have one markup and a drawing in the base. The same page goes from one theme to another in 14 themes, with a table, a drawer, a reader and a list to edit in it.
+- **Decision:** rcl's drawing is the default, and the other three say what is theirs. The layout stands beside the drawing and not in the CSS of the library, for that one reaches old pages. Lost: to keep the buttons in these components as they were, in portfolio in narrow capitals; they are the buttons of the theme now, as in the 63.
+- **Numbers:** 2,208 pairs of pictures before and after (`docs/plans/ar-22/same.json`). In rcl 12 of the 20 differ in less than 3 of a hundred pixels at rest; in esc `table` differs in 68.
+- **Went wrong:** in the first pictures each row of portfolio was orange. A rule for a press had four brackets in each other, and the program that weighs the rules cut its beginning off and said nothing. It counts them now.
+- **Picture:** `docs/plans/ar-22/portfolio-light.jpg`, `docs/plans/ar-22/grv-light.jpg`, `docs/plans/ar-22/esc-dark-dense.jpg`, `docs/plans/ar-22/rcl-light.jpg`
+
 ### TK-47: two touch tests that came and went
 - **Changed:** two tests, and no component. The pinch and the finger that stops a page no longer hang on when a frame comes, or on a delay under 1.7 s.
 - **Decision:** to take the clock and the frames out of the stroke. Lost: a wait after each move of the pinch, which still hangs on when a frame comes; a wider limit for the size of the page; and to try again when it is red.
@@ -1123,6 +1130,28 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** three rows had repaired one test, each alone on one day, and the repair with the most causes stays. Lost: all three on top of each other, for they wait for the same thing.
 - **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
+
+### AR-23.9: a theme sets how three parts move
+- **Changed:** `doors`, `compare` and `file-preview` take the kind, the time and the curve of their movement from one name each. The base looks and moves as before.
+- **Decision:** one name that is a whole CSS transition, as two newer parts had it. Lost: a name for the kind, one for the time and one for the curve.
+- **Decision:** `file-preview` still does not move by itself. Lost: a fade for all themes, for the movement of the base stays.
+- **Numbers:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
+- **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
+- **Picture:** none, for no pixel changed.
+
+### AR-24: eleven strangers, three kits
+- **Changed:** nothing in the library. A measure of how one begins with it, beside Carbon and Material, and the plan that comes from it.
+- **Decision:** one markup for `button`, `sheet` and `tabs` before a package on npm. Lost: npm first, which is what one misses at once; it saves one step, and the markup and the page cost up to five.
+- **Decision:** no components for Vue and Svelte. Lost: a set for each framework. Plain markup passed the check there at the first go, with 92 and 95 lines against 94 in React.
+- **Numbers:** 11 tries, 22 states, all pass (`docs/plans/ar-24/tries.json`). Steps to put three components in: React 5, MUI 3; an app that exists 7, MUI 4. To change the theme 2 to 6, the others 1 to 2. Weight: armory 7.6 kB, Carbon 52.1 kB with the styles in use, MUI 73.8 kB.
+- **Went wrong:** the first draft weighed Carbon only with all its styles, 147.7 kB, and the reviewer found it unfair. None of the five tries used `dialog`, for one theme of 15 drew it. On two pages a lone "Save" was cut to a line or had its head cut off, for its box was made for the four buttons of the demo. The first pictures of `main` seemed to show that the page takes the ground of the theme; it was the veil behind the dialog.
+
+### TK-53: the checks hold their times
+- **Changed:** nothing that a person sees. The check of 13 looks is one run in the place of 14 tests, and the planted faults run on machines that had room.
+- **Decision:** to take away work that was done two times, and no test. Lost: three tests at a time, which overfilled the machine; fewer tiles for two long tests, for nothing else would see what they see; and more machines, which cost more in each run.
+- **Numbers:** each look was opened up to 13 times to be compared, and is opened one time (`esc` two times). 4,627 tests before, and the same ones after but for the 14 that are one run (`docs/plans/tk-53/README.md`).
+- **Went wrong:** the first idea was wrong and looked right: here three tests at a time gained 30 %, and on GitHub almost nothing. A slow part was then taken for a slow machine and its times were corrected by hand; the next run had the same part 6 minutes over the others and two red tests. Only the same tests in two runs beside each other showed it.
+- **Picture:** none.
 
 ### TK-50: the board answers at once in Safari
 - **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is green, one time, started by hand.

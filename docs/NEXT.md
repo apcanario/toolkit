@@ -13,6 +13,54 @@
 - A known limit in Safari: in the 1.5 to 4 s in which the tiles wake after a change, a search opened from a menu or on an iPhone, and the swipe of a screen reader, send no key, and find no tile that still sleeps.
 - Not seen: Safari itself, an iPhone, a screen reader.
 
+**The checks hold their times (2026-12-29, step TK-53):** work that was done two times is done one time, and the front check of the looks and the planted faults go to two jobs that had room. No version.
+- **Waits for Pedro:** the merge. Then look at three runs of main in a row: `ui` at most 15 minutes, `front` 12, each part of `board` 15.
+- **When a job is long, look at its machine first:** the machines of GitHub differ by 1.5 times. `ui` says how fast its own is ("1.05x slower" in the lines of the swap). One run says little: `node ui/times.mjs --write` takes three runs or more.
+- **A gain that was measured in a session is not one on GitHub:** four processors there are two cores.
+- **A new fault in a part of a desktop app** goes into `DESK` of `ui/tests/front-check/desk.ts`, and no more into `front-check.spec.ts`. An open branch that has a line in the old place gets a conflict there: the line goes to the new file.
+- **`python3 -m unittest discover -s design`** takes about 7 minutes longer, for the looks are checked there. `ui/tests/lib-looks.spec.ts` and `ui/tests/lib-planted.spec.ts` are gone.
+- **A test that reads the documentation site** takes `docsSite()` of `ui/tests/docs-site.ts`.
+- **For more time in `board`, if it is needed:** six machines, about 9 minutes each in the place of 13. It is a change of `ci.yml` and needs a yes of Pedro.
+- Backlog, a find: `units (ui drift release)` took 11 to 25 minutes on 29 December and is often the longest job of all. It has no budget, and nobody looked for the cause.
+- Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back.
+- Backlog, a find: "reduced motion: no slide" in `ui/tests/swap.spec.ts` opens the one file with 15 looks for each look. The files of one look (`openLook()`) have the same tiles. Left to TK-49, which works on those tests.
+- Backlog, a find: the front check says nothing about a chosen item of `tree`, or a switch of `switch-field`, that slides for a person who asked for less motion. The test above presses them. Not known: if the fault that was planted there is seen by a person at all.
+
+**armory as plug and play as possible: measured, and the plan (2026-12-29, step AR-24):** `docs/plans/ar-24/README.md`. Nothing was built. No version.
+- **Waits for Pedro:** the merge; a version from `main` (it gives a stranger `dialog` in 14 themes); and later the name and the account on npm.
+- **Next, in this order:** the version; `button`, `sheet`, `form-buttons` and `danger` of AR-22 part 2; `tabs` of part 4 before the instruments; then AR-24.11 (the page takes the theme), .12 (the CSS of an app) and .13 (the short way in the documentation). Then AR-24.14 tries again.
+- **No components for Vue and Svelte:** plain markup worked there at once. A page of the documentation is enough.
+- **For who measures again:** the same `brief.md` and `accept.mjs`, fresh agents, each in a folder outside the repo. A kit that wants a clone beside the app needs a folder of its own for each try.
+- Backlog, a find: the rule "no-zoom" in `ui/lib/lib.css` changes the letters of every input of an app, not only those of a component. AR-24.12 has it.
+- Backlog, a find: `README.md` of the library says that the head of the page stays as it is when the theme changes. The colours and the typeface there are of the old theme. AR-24.13 has it.
+- Not measured: hikite, the public address on GitHub itself (a copy built from the same commit stood in its place), a person.
+
+**How doors, compare and file preview move (2026-12-29, step AR-23.9):** a theme sets it by one name for each: `--doors-slide`, `--compare-glide`, `--preview-come`. What was decided: the end of `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the merge. No picture is new, for no pixel changed.
+- **For a new part that moves:** one name for kind, time and curve, and what the base does as its second value: `transition: var(--doors-slide, ...)`. Add the part to `CASES` and to the last test of `ui/tests/lib-theme-movement.spec.ts`.
+- Backlog, a find: `large-picture` has the same zoom as `compare`, and no name of its own for how it glides.
+- Backlog, a find: some older drawings have a fixed time, as `commands` with 160 ms. The last test of `lib-theme-movement.spec.ts` can read them too, when a row takes them.
+- Backlog: `lib-theme-movement` has no time in `ui/tests/times.json` yet.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox. WebKit runs the new tests in the nightly run.
+
+**Twenty shared components in the base (2026-12-29, step AR-22.1):** part 1 of 4 of AR-22. `docs/plans/ar-22/README.md` says which component is in which part, the way for one, and what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/<theme>-light.jpg` and `<theme>-dark-dense.jpg`, before and after, and the merge.
+- **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.
+- Next: part 2, the 12 standard components with ornaments: `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast`. After it only instruments and the four with another order are left.
+- **For who writes a selector in a theme:** `weighed()` in `take.py` counts brackets now. Before, `:is()` in `:is()` in `:is()` in `:not()` lost its beginning.
+- For the later parts: run the front check over the moved components in the four (`node front-check.mjs fronts/<look> --part <name>`) before the push. The contract of a moved component needs its state `dense`, and `HANDLED` in `ui/front-check.mjs` its name.
+- Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
+- Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
+**A second try for the step that fetches the code (2026-12-29, step TK-52):** two steps in each job of `.github/workflows/ci.yml` that fetches the code. No version.
+- **Waits for Pedro:** the merge, by hand and in no train, for the file is guarded.
+- **To see if the second try was needed:** the list of steps shows the first one green also when it failed (`continue-on-error`). The second one tells: "skipped" is the normal case.
+- **A new job in `ci.yml`** takes both steps, with equal options (`with`), if it has any.
+- **zizmor counts each checkout,** so `ci.yml` has five more of the two finds that it had for each one (a tag in place of a hash, and the token that stays in the folder). No check of this repo reads `ci.yml` with zizmor.
+- Not changed: `gate-selftest.yml`, `webkit-nightly.yml`, and the files that other repos take from `guard/`. They have one try and no limit on the step.
+
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.
 - **A find of the TR-5 block below is answered by TK-51:** a frame that has not begun to load says `complete` too. `examplesHere()` in `ui/tests/lib-docs.spec.ts` goes to each example first.
@@ -26,7 +74,7 @@
 - **For a test that presses something:** `click()` of Playwright tries again at a button that still moves, or that something covers, and before that it scrolls the page itself, to the foot, the middle and the head in turn. `DEBUG=pw:api` says "element is not stable". Wait for the end of the motion first (`getAnimations()`, `finished`).
 - **For a test under the examples of a page:** `examplesHere()` in `ui/tests/lib-docs.spec.ts`. A frame with `loading="lazy"` that is not loaded says `complete` too, for it holds an empty page.
 - **For a check that waits until something is true:** ask when all stands still (`stands()`), or a moment on the way makes it green.
-- Backlog, a find: each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. It stands in a `beforeAll` with a limit of 30 s, and with 16 workers on four cores one build took 30 s: then any test of this file is red. One build for all would do.
+- (Done by TK-53: one build for all.) Each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. It stands in a `beforeAll` with a limit of 30 s, and with 16 workers on four cores one build took 30 s: then any test of this file is red. One build for all would do.
 
 **Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-5.jpg`, `desktop-5.jpg` and `themes-5.jpg`, and the merge.
@@ -52,7 +100,7 @@
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
 - Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
-- Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2; `lib-planted` is not in it), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
+- Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
 - **For a test that asks if the page stays where it is:** a button that still moves, or has something over it, makes Playwright scroll the page. Wait for the end of the motion before the press (`getAnimations()`).
 - Backlog, a find: the same test in `ui/tests/lib-docs.spec.ts` waits until each example over the tile is `complete`, and a frame that has not begun to load (`about:blank`) says that too. The page gets 90 px lower after it then.

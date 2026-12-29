@@ -54,8 +54,9 @@ def alert(look, kind: str) -> str:
 def page() -> str:
     board, looks = board_build.read(UI), {}
     for name, look in board.looks.items():
-        look.markup = {**look.markup, **{p: re.sub(r"\s*\n\s*", "", (look.folder / "markup" / f"{p}.html").read_text("utf-8")) for p in [*(p for p, _ in PARTS), "alert"]}}
+        look.markup = {**look.markup, **(own := board_build.drawn_by(look.folder, [*(p for p, _ in PARTS), "alert"]))[0]}
         css = look.css if ".p-ground" in look.css else look.css + board_build.small((look.folder / "plain.css").read_text("utf-8"))
+        css += "" if "/*part:names*/" in look.css else own[1]
         tiles = dict((p, tile(look, p, bare)) for p, bare in PARTS)
         lock = '<i class="echo"></i><i class="charge"></i>' if name == "scifi" else ""
         send = f'<div class="send p-ground{" red" if name == "academy" else ""}"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>'

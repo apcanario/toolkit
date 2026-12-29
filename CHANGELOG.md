@@ -10,6 +10,51 @@ TK-50 · 2026-12-29 · 18:12 to @@END@@
 - **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
 - **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
 
+## 2026-12-29 — TK-53: the checks hold their times (no version)
+TK-53 · 2026-12-29 · 18:46 to 20:39 UTC · 1 h 53 min
+- **The check of 13 looks is one run, and was 14 tests.** Each of them opened all looks after it again, only to be compared, up to 78 visits. `node ui/front-check.mjs --apart` opens each look one time, `esc` one time more for its pieces, and compares all pairs. It runs in the job `units (design)` (`design/test_looks.py`), which ended after 5 minutes, and no more in `board`.
+- **The planted faults left `board`,** and `ui` gave half of its own away: they run in the job `design`, which ended after 3 minutes (`verify/tests/front-check.spec.ts`). The list of the faults in the parts of a desktop app is a file of its own now, `ui/tests/front-check/desk.ts`, and each second line runs in the other job.
+- **The documentation site is built one time for a run,** and was built by each worker (`ui/tests/docs-site.ts`).
+- **The four parts of `board` are cut by the times of five runs,** for each file the one in the middle (`node ui/times.mjs --write <run> <run> ...`). One run is one machine for each part, and they differ by 1.5 times.
+- **Tried and taken back:** three tests at a time in `board`. Here they gained 30 %, on GitHub almost nothing, and two tests ran into their limit.
+- **No test, fault, width, look or limit is left out or wider.** The tests that open the whole board are not cut: for the two that were looked at, nothing else sees what they would no longer see (`docs/plans/tk-53/README.md`). They still grow with each component.
+- The minutes on GitHub are in the pull request.
+
+## 2026-12-29 — AR-24: what it costs to begin with armory, beside Carbon and Material, and the plan (no version)
+AR-24 · 2026-12-29 · 19:51 to 20:11 UTC · 20 min
+- **A plan alone:** `docs/plans/ar-24/README.md`. No component, no script and no test changed.
+- **Eleven fresh agents** put a button, tabs, a dialog and a theme into an app and then changed the theme: armory 0.5.0 in plain HTML, React, Vue, Svelte and an app that exists, Carbon in three of these, MUI in two, Material Web in one. The numbers: `tries.json`; what they were told and the check: `brief.md`, `accept.mjs`.
+- **To put it in:** 3 to 8 steps with armory, against 3 in React and 4 in the app that exists with MUI. The lines by hand are near: 74 to 95, against 58 to 105.
+- **To change the theme:** 2 to 6 steps against 1 to 2, for `button`, `sheet` and `tabs` have another markup in each theme.
+- **`dialog` was used in none of the five tries:** in 0.5.0 one theme draws it. On `main` all but `rstr` do.
+- **Weight in the same React app:** 7.6 kB for the three, MUI 73.8 kB, Carbon 52.1 kB with the styles in use and 147.7 kB with all.
+- **The order:** publish `main`; `button` and `sheet`, then `tabs`, of AR-22; the page takes the theme; and an npm package after that. The rows AR-24.1 to .19 are corrected or new, each with its "done means".
+
+## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
+AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
+- **Kind, time and curve are one name for each part,** as in `stage` and `page-strip`: `--doors-slide`, `--compare-glide` and `--preview-come`. Each is a CSS transition, and `none` is one too. With no value the parts move as before, by `--a-fast` and `--a-ease`.
+- **`file-preview` had no movement, and has none now.** A theme that wants one gives `--preview-come`, and says from which opacity and size the picture comes: `--preview-from-ink`, `--preview-from-size`. Only the coming moves.
+- **`doors`:** under each other, the name that was pressed is brought back into the window also when a theme moves only what is in a door. Before, the code waited for the doors alone.
+- Nothing else was fixed in the sheets of the three: no shadow, no fade, no bounce.
+- `ui/tests/lib-theme-movement.spec.ts`, 7 tests: a trial theme changes all three by values alone, in each of the four themes; a planted fixed movement, shadow or blur is found.
+- **The same as before:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
+
+## 2026-12-29 — AR-22.1: twenty shared components get the one markup (no version)
+AR-22.1 · 2026-12-29 · 14:47 to 18:41 UTC · 3 h 54 min
+- **20 components that each theme drew by hand** have one markup, and their layout and default drawing in the base (`ui/lib/draw/`): `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`, and the instruments `bands`, `breath-ring` and `halo`. In rcl, esc, portfolio and grv only the character of the theme is left, in `theme.css`.
+- **The row says 22.** `scenes` and `strip` are in that 22 and also in the 8 instruments that it says not to touch. They wait for the last part.
+- **The way for all shared ones:** `take.py`, the board, the front check, the template, the documentation and "Make your kit" take a shared component from the base, an instrument and a form of a part too. The ten themes from values alone give the one markup as well, for these 20 and for `field`, `select`, `checkbox`, `radio` and `search` taken alone. Old markup in a `[data-cell]` keeps its drawing in the ten.
+- **Movement is made of names:** how a drawer comes, a sign that turns, a note that fades, the small breath ring. A theme can take each of them away.
+- **The app of AR-21.8 holds each of the 20 in all 14 themes** (`ui/tests/lib-example.spec.ts`): light and dark, large and dense, 390, 1024 and 1440 px, under a hand and a press, with words 40 percent longer. It found weak words under a press in three places, and words out of their box in four themes; repaired.
+- **Repaired in `take.py`:** a selector with four brackets in each other lost its head with no word, and a rule for `:active` was there at rest.
+- **Before and after,** 2,208 pairs of pictures, and each difference with its name: `docs/plans/ar-22/README.md`. Which component is in which of the four parts stands there too.
+- No version, no tag, no limit changed.
+
+## 2026-12-29 — TK-52: the step that fetches the code gets a second try (no version)
+TK-52 · 2026-12-29 · 17:51 to 18:17 UTC · 26 min
+- **`ci.yml`:** each `actions/checkout` has a limit of 2 minutes, and when it does not end with success, the same step runs one time more, with the same limit. When that one fails too, the job is red. In 3 of 308 checkouts on 29 December the step took 26 to 31 minutes, where the median is 9 s.
+- **Tried on GitHub** with a first step that must fail in each of the 11 jobs that fetch the code (run 52579909458): nine asked for a branch that is not there, and two for a server that does not answer. Those two were stopped after 2 min 0 s. The second step had the code after 4 to 12 s, in a folder that the action had emptied. One job was red there for another cause: the test of the drawer that TK-51 repairs, which was not in main yet. Not tried: a stop in the middle of a fetch from GitHub itself. For that the code of the action was read: it empties the folder, or resets and cleans it when the first try had come to its end.
+
 ## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
 TR-6 · 2026-12-29 · 16:57 to 17:33 UTC · 36 min
 - Four pull requests that were done come to main in one; AR-23.5 (#205) went ahead of it on the way. Nothing new is built, and their entries are below as they were.

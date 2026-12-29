@@ -8,19 +8,23 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 
 const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => !['names', 'button', 'field'].includes(p)).sort();
+/** The file with the one markup: of a standard part, or of an instrument. */
+const own = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib', d, `${part}.html`)).find(existsSync)!;
+/** The names for take.py. A drawing can be of a form, as halo of breath-ring: the form comes with its part. */
+const NAMES = [...new Set(PARTS.map(p => existsSync(own(p).replace('.html', '.json')) ? p : readFileSync(own(p), 'utf8').match(/data-part="([\w-]+)"/)![1]))];
 const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
 const FORMS = ['field', 'select', 'search', 'combobox', 'multiselect', 'tag-field', 'number-field', 'field-extras', 'time-field', 'date-range', 'switch-field', 'range-slider', 'checkbox', 'radio', 'upload', 'edit-in-place', 'form', 'form-steps'];
 const FRAME = ['top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'page-head', 'product-menu', 'commands', 'tree', 'list-to-select', 'move-by-hand', 'two-panes', 'pick-in-levels', 'tour']; // AR-21.6
 const GOES = ['progress', 'waiting', 'grey-forms', 'message-to-close', 'app-message', 'error-page', 'used-space']; // AR-21.7
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const made = new Map<string, string>();
-const taken = (theme: string, parts = PARTS) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
+const taken = (theme: string, parts = NAMES) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
 test.afterAll(() => { for (const to of made.values()) rmSync(to, { recursive: true }); made.clear(); }); // a worker can come back to this file after it
 const markup = (to: string, part: string) => readFileSync(join(to, 'look/markup', `${part}.html`), 'utf8');
 
 /** The page of an app. `look` stands in one place of it, in the address of the style sheet. */
 async function app(page: Page, look: string, { css = '', body = '', mode = 'light', size = '' } = {}) {
-  const to = taken(look), scripts = PARTS.filter(p => existsSync(join(to, `${p}.js`)));
+  const to = taken(look), scripts = NAMES.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(to, `${p}.js`)));
   const html = `<!doctype html><html lang="en" data-mode="${mode}"${size && ` data-size="${size}"`}><meta charset="utf-8"><title>app</title><link rel="stylesheet" href="/look/look.css"><style>body { margin: 0; padding: 16px; background: var(--a-page) } section { margin-block-end: 24px } ${css}</style>${body || PARTS.map(p => `<section id="${p}">${markup(to, p)}</section>`).join('')}
     <script type="module">${scripts.map(p => `import './${p}.js';`).join('')} import { mount } from './core.js'; window.told = []; document.addEventListener('partchange', e => told.push([e.target.dataset.part, Object.keys(e.detail).sort().join()])); mount(document); window.ready = true;</script></html>`;
   await page.route('http://base.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: html }); const f = join(to, path); return existsSync(f) ? r.fulfill({ contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) }) : r.fulfill({ status: 404 }); });
@@ -29,7 +33,7 @@ async function app(page: Page, look: string, { css = '', body = '', mode = 'ligh
 
 test('one markup: that of the library, the same in each theme, with no class', () => {
   expect(THEMES.length).toBeGreaterThanOrEqual(4);
-  for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').trim() + '\n');
+  for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(own(part), 'utf8').trim() + '\n');
 });
 
 for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}, ${mode}: the parts work and stand right at 390, 1024 and 1440 px, large and dense`, async ({ page }) => {
@@ -39,7 +43,7 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
     await page.setViewportSize({ width, height: 900 }); await page.evaluate(s => { document.documentElement.dataset.size = s; return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); }, size); // a top-bar folds one frame after the window got narrower
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width} ${size}: nothing goes out at the side`).toBeLessThanOrEqual(0);
     // the name of a file is as high as its words, and all of its tile is the target: a press at each side of the middle of the tile, on the picture too, must reach the name
-    const small = await page.evaluate(least => { const tile = (b: Element, least: number) => { const t = b.closest('[data-part="file-preview"]'); if (!t || b.getAttribute('data-el') !== 'name') return false; t.scrollIntoView({ block: 'center' }); const r = t.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, h = least / 2; const all = [[0, 0], [-h, 0], [h, 0], [0, -h], [0, h]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy) === b); scrollTo(0, 0); /* or a chart comes near and draws itself */ return all; }; return [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && !b.closest('[contenteditable="true"]') /* a link in a text that one writes is words, and no press opens it */ && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least && !tile(b, least)).map(b => b.outerHTML.slice(0, 80)); }, size ? 24 : 44);
+    const small = await page.evaluate(least => { const tile = (b: Element, least: number) => { const t = b.closest('[data-part="file-preview"]'); if (!t || b.getAttribute('data-el') !== 'name') return false; t.scrollIntoView({ block: 'center' }); const r = t.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, h = least / 2; const all = [[0, 0], [-h, 0], [h, 0], [0, -h], [0, h]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy) === b); scrollTo(0, 0); /* or a chart comes near and draws itself */ return all; }; return [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && !b.closest('[contenteditable="true"]') /* a link in a text that one writes is words, and no press opens it */ && !b.matches('p > a') /* and a link in a line of words is as high as the line */ && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least && !tile(b, least)).map(b => b.outerHTML.slice(0, 80)); }, size ? 24 : 44);
     expect(small, `${width} ${size}: a target is large enough`).toEqual([]);
   }
   await page.setViewportSize({ width: 390, height: 900 }); await page.evaluate(() => { document.documentElement.dataset.size = ''; });
@@ -53,8 +57,8 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   // the picture or the letters, and a count that is heard in full
   await expect(page.locator('#person [data-part="person"]').nth(1)).toHaveAttribute('data-is', 'letters');
   await expect(page.locator('#count').getByRole('button', { name: 'Orders 128 new' })).toBeVisible();
-  // the same words to the app. A stage says how large its work is each time the window has changed, as it did here six times: lib-stage.spec.ts asks when it does
-  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]).filter((of: string) => of !== 'stage'))).toEqual(['tag', 'cut-words', 'cut-words']);
+  // the same words to the app. A stage says how large its work is each time the window has changed, as it did here six times: lib-stage.spec.ts asks when it does. The contents say which place is in view, as the page scrolls
+  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]).filter((of: string) => of !== 'stage' && of !== 'contents'))).toEqual(['tag', 'cut-words', 'cut-words']);
   // a hand on a button is seen, and a press too
   const act = page.locator('#record-facts').getByRole('button'), look = () => act.evaluate(b => { const s = getComputedStyle(b); return s.backgroundImage + s.backgroundColor + s.color; });
   await act.scrollIntoViewIfNeeded(); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.mouse.move(0, 0); const rest = await look(); await act.hover(); const over = await look(); await page.mouse.down(); const down = await look(); await page.mouse.up();
@@ -225,6 +229,18 @@ test('with forced colours each sign is seen', async ({ page, browserName }) => {
     for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, sign ${i}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
     const knob = await page.evaluate(() => getComputedStyle(document.querySelector('#switch-field :checked')!, '::before').borderTopColor); expect(far(knob, ground), `${theme}, the knob of a switch: ${knob}`).toBeGreaterThanOrEqual(3);
     const tick = await page.evaluate(() => { const e = document.querySelector('#checkbox :checked')!; return [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]; }); expect(far(tick[0], tick[1]), `${theme}, the tick in its box: ${tick}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
+  }
+});
+
+test('with forced colours the signs of the components that each theme drew by hand before are seen', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
+  const SIGNS: [string, string?][] = [['#contents [aria-current]', '::before'], ['#drawer [data-el="head"]', '::after'], ['#edit-list [data-el="down"]', '::before'], ['#edit-list [data-el="remove"]', '::before'], ['#grouped-list [data-el="more"]', '::after'], ['#link [rel="external"]', '::after'], ['#questions [data-el="summary"]', '::after'], ['#reader [data-el="summary"]', '::after'], ['#table thead button', '::after'], ['#tick-row [aria-pressed="true"] > [data-el="box"]'], ['#theme [data-el="moon"]'], ['#slider-ticks [data-part]', '::after']];
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme });
+    for (const theme of THEMES) {
+      await app(page, theme); const [ground, ...signs] = await page.evaluate(all => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...all.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
+      for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${colorScheme}, ${SIGNS[i][0]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
+    }
   }
 });
 
