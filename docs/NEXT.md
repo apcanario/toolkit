@@ -1,5 +1,27 @@
 # Next
 
+**The checks do not grow with each component (2026-12-29, step TK-40):** `ui/touched.mjs` says what a pull request must look at, `ui/times.mjs` where the time goes. No version.
+- **Waits for Pedro:** two more machines for `board`, and the limit of 20 minutes again. The exact lines are in the pull request.
+- **How to keep tests cheap:** `ui/lib/README.md`, "Keep your tests cheap".
+- **After a slice with many tests:** `node ui/times.mjs --write`. A time that is wrong makes one part of `board` longer, and leaves out no test.
+- **A new kind of file starts all** until it has a line in `CONCERNS` of `ui/touched.mjs`. Before you write one: who reads this file? A line that is wrong lets a fault into main.
+- Not taken, on purpose: a third worker for `board`. The parts were a sixth shorter, and two tests that measure a time or wait for a scroll were red.
+- **A component that waits with its drawing until a person comes near,** as `chart`, stands in `WAIT` of `ui/tests/other-width.ts`. Without it the tests of the board at each width are red, and the component is right.
+- **"run it again" in a job of `board`:** it could not fetch the base of the pull request. Run that job again.
+- Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
+
+**The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
+- **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
+- **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
+- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. There is none today: the longest are those of `pick-rows`, 18 s here. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
+- A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
+- **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
+- **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.
+- Backlog: on GitHub the processor is the limit now. Nearly half of its work is in the pages of the browser (loading, sizes). To try: several planted faults of one long part in one run, as six cases of `pick-rows` take 15 s each; a table must say where each went.
+- Tried, and not taken: 12 tabs for all (53 % once, but a planted flash was missed and the longest runs pass 30 s on GitHub); a tab that is used again for the next run (3 %); pictures of the whole window in the place of a piece (more work).
+
+
 **Charts: lines (2026-12-29, step AR-18.43):** the component `chart`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided, and what bars, points and a plan over time can take over: `docs/plans/ar-18/README.md`, under AR-18.43. Built on AR-18.40. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-43.jpg`, `desktop-43.jpg` and `themes-43.jpg`, and the merge.
 - Next: AR-18.44 bars, AR-18.45 points, AR-18.46 a plan with bars over time.

@@ -945,6 +945,20 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
 - **Picture:** none, for the last picture is the same to the pixel.
 
+### TK-38: the tests of the front check run side by side
+- **Changed:** how the tests of the front check wait. Each makes the same run as before.
+- **Decision:** runs side by side in each worker, long and short ones apart, the instruments with the load they had, and a run as one step for the test runner. Lost: 12 tabs for all, which was faster and missed a planted fault; and a tab that is used again, for 3 %.
+- **Numbers:** 570 tests on four processors, 680 and 604 s before, 449 s after. With the long ones side by side too it was 402 to 426 s, and they came to 27 s of their 30 on GitHub. There 617 s before and 498 s after, one run each. The aim was 60 %.
+- **Went wrong:** the first good number, 53 %, did not hold. On GitHub a flash of 0.4 s was over before the crowded check looked, and the longest runs passed their 30 s. And the machine itself was up to a sixth faster or slower from one run to the next, so single runs had led the choice of what to try.
+- **Picture:** none, for nothing that a person sees changed.
+
+### TK-40: the checks do not grow with each component
+- **Changed:** what a pull request looks at, and on which machine. main looks at all, as before.
+- **Decision:** a list of files that are known to concern one component or none, and for each other file all is checked. Lost: a list of files that concern all, for a file that nobody thought of would be left out without a word; and a third worker for the board, which was faster and turned two tests red.
+- **Numbers:** on GitHub, main at e63eeda beside run 52474332299 of the pull request, all tests in both: `front` 14.0 and 9.9 min; the four parts of `board` 15.4, 8.0, 6.7 and 19.8 min, and 15.9, 12.8, 11.9 and 15.3 with the 12 looks in them, before the board at each width got faster and the parts were cut by real times. The same machine: `front` for a change of one component 30 s. Two test components more: 1 to 2 s in `front`, no planted fault more in `ui`, and 22 tests more in `board`, whose pages with all components took between 4.3 s less and 2.8 s more in two pairs of runs, which is the noise of the machine.
+- **Went wrong:** the first graph of who takes what from whom was too wide, for a word like `date` or `row` stands in many files, and then one was missing, which its own test found. The review found two ways past the choice: a component that came onto a page by the import of another one, and four jobs that could each cut another list.
+- **Picture:** none, for nothing that a person sees changed.
+
 ### TK-37: the front check does no work two times
 - **Changed:** the check of all looks. It says the same and takes 55 % of the time.
 - **Decision:** more tabs that wait side by side, and less work in each. Lost: to draw with no clock, which is faster for one tab and burns a third of the processor in empty frames; and a server for the files, for 5 %.
