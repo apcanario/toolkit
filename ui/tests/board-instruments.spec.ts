@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { FEW, LOOKS } from './looks';
 import { openLook, serveBoard } from './board-site';
-import { drawnAfter } from './drawn';
+import { drawn, drawnAfter } from './drawn';
 
 test.describe.configure({ timeout: 90_000 });
 serveBoard();
@@ -45,6 +45,9 @@ const near = (page: Page) => page.locator('#group-music').evaluate(e => e.scroll
 const see = async (page: Page, part: string) => {
   await page.locator(`.played [data-cell="${part}"]`).evaluate(cell => (cell.getRootNode() as ShadowRoot).host.parentElement!.scrollIntoView({ block: 'center' }));
   await expect.poll(() => page.locator(`.played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
+  // A tile that was out of view for a moment is reached right after the jump, left out of the next frame, and back in the one after it (docs/plans/tk-55/README.md). So first the frames, and then the question if a finger reaches it
+  await drawn(page);
+  await expect.poll(() => page.locator(`.played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return cell.contains((cell.getRootNode() as ShadowRoot).elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), { message: `${part}: a finger reaches what is in the tile` }).toBe(true);
 };
 const fields = (page: Page) => page.locator('.played [data-cell="handpan"] [data-el="field"]');
 const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
@@ -56,6 +59,8 @@ const lib = (file: string) => readFileSync(new URL(`../lib/${file}`, import.meta
 const STAND = Object.keys(JSON.parse(lib('groups.json'))).flatMap(g => ALL.filter(name => groupOf(name) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0));
 const dressOf = (look: string) => STAND.map(name => classIn(look, name)).join(' | ');
 const surface = (page: Page, pad: string) => page.locator(`.played [data-cell="${pad}"] [data-el="surface"]`);
+/** A finger on the middle of a pad: down, a little to the side, up. */
+const press = async (page: Page, pad: string) => { await see(page, pad); const r = (await surface(page, pad).boundingBox())!; await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 9, r.y + r.height / 2); await page.mouse.up(); };
 /** Dots of ink on each canvas of the instruments that draw also out of view; a radar, a bloom, a strip and the ball draw when they come into it, and have tests of their own. */
 const inkOn = (page: Page, where = '.played [data-cell]:not([data-cell="sphere"], [data-cell="sphere-swap"], [data-cell="radar"], [data-cell="bloom"], [data-cell="strip"]) canvas') => page.locator(where).evaluateAll(all => all.map(c => { const copy = new OffscreenCanvas((c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).getContext('2d')!; copy.drawImage(c as HTMLCanvasElement, 0, 0); return copy.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }));
 
@@ -183,22 +188,32 @@ test('sound: off until a person turns it on, one sound for the page with a switc
   expect(await tones(page), 'off again').toBe(2);
   // the pads have the same switch: a voice for each finger, as long as it is down
   await page.keyboard.press('Escape');
-  const press = async (pad: string) => { await see(page, pad); const r = (await surface(page, pad).boundingBox())!; await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 9, r.y + r.height / 2); await page.mouse.up(); };
   const starts = () => page.evaluate(() => Math.round((window as any).tones * 6));
   const before = await starts();
-  for (const pad of PADS) await press(pad);
+  for (const pad of PADS) await press(page, pad);
   expect(await starts(), 'off: a finger on a pad makes no sound').toBe(before);
   await button.click();
-  await press('touch-pad');
+  await press(page, 'touch-pad');
   expect(await starts(), 'a chord of four notes').toBe(before + 8);
-  await press('harmony-pad');
+  await press(page, 'harmony-pad');
   expect(await starts(), 'one note').toBe(before + 10);
-  await press('dial');
+  await press(page, 'dial');
   expect(await starts(), 'a dial that goes to the side says nothing').toBe(before + 10)
   await see(page, 'dial');
   const r = (await surface(page, 'dial').boundingBox())!;
   await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2 - 30); await page.mouse.up();
   expect(await starts(), 'a dial that turns: one tone').toBe(before + 16);
+});
+
+test('a tile that the browser leaves out for some frames after a jump: the press waits, and the pad sounds', async ({ page }) => {
+  await ear(page);
+  await page.goto(`${FILE}?theme=ram`);
+  await near(page);
+  await page.getByRole('button', { name: 'Sound', exact: true }).last().click();
+  // Chromium does it by itself for one frame, one frame after the jump, when the tile was out of view for a moment: its size is there, and a press lands on the tile alone (docs/plans/tk-55/window.mjs). Here it is 20 frames, so it comes each time. This holds the question of see(), and not its two frames: why they are needed is seen in window.mjs alone
+  await page.evaluate(() => { const jump = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (to) { jump.call(this, to); const tile = (this as HTMLElement).style; let n = 0; const next = () => { tile.contentVisibility = ++n < 20 ? 'hidden' : 'auto'; if (n < 20) requestAnimationFrame(next); }; requestAnimationFrame(next); }; });
+  await press(page, 'touch-pad');
+  expect(await page.evaluate(() => Math.round((window as any).tones * 6)), 'a chord of four notes').toBe(8);
 });
 
 test('the handpan in all looks: each tile is its look and plays, one mode for all, and the way back', async ({ page }) => {

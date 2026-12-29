@@ -1,7 +1,7 @@
 # Next
 
 **The board in Safari, and the night in WebKit (2026-12-29, step TK-50):** the board gives no styles to the tiles that nobody sees there. **No whole night was green yet:** five of six parts in run 52619420820, and two in the next, on slower machines. Causes, repairs and what is left: `docs/plans/tk-50/README.md`. No version.
-- **Next, for a green night:** a `NORMAL` for WebKit in `swap-judge.ts` (the find below), and a seventh part in `.github/workflows/webkit-nightly.yml`, which a worker may not change. Then look at the two tests of pictures that were red one time.
+- **Next, row TK-56, a green night** (each red test of run 52622638034, and what is not known: "What is left" in `docs/plans/tk-50/README.md`): a `NORMAL` for WebKit in `swap-judge.ts` (the find below), and a seventh part in `.github/workflows/webkit-nightly.yml`, which a worker may not change. Then look at the two tests of pictures that were red one time.
 - **Waits for Pedro:** the merge.
 - **For a script or a test that reads a tile out of view:** right after a change of look or of mode it has no box in Safari until the board rests (`[data-board-sleeps]`). `allDressed()` of `ui/tests/drawn.ts` waits for that.
 - **For a test with a finger:** `fingers(page)` of `ui/tests/finger.ts`, and `tap()` of `ui/tests/lib-bare.ts`. Both work in WebKit too. A test that asks for `newCDPSession` alone is red in the night.
@@ -14,6 +14,11 @@
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - A known limit in Safari: in the 1.5 to 4 s in which the tiles wake after a change, a search opened from a menu or on an iPhone, and the swipe of a screen reader, send no key, and find no tile that still sleeps.
 - Not seen: Safari itself, an iPhone, a screen reader.
+
+**A press that makes no sound (2026-12-29, step TK-55):** the test pressed in the one frame in which the browser leaves out a tile that has just come back into view. The repair is in `see()` of `ui/tests/board-instruments.spec.ts`. A person cannot meet it. Nothing in the library or the board changed. No version.
+- **Waits for Pedro:** the merge.
+- **For a test that brings a tile of the board into view and presses on it with the mouse:** first `drawn()` (two frames), then ask with `elementFromPoint` if what is in it lies there. The question alone says yes right after the jump, and one frame later it is no. `node docs/plans/tk-55/window.mjs` shows it each time.
+- Not seen: WebKit and Firefox, and the Chromium v1260 of GitHub by hand; the pull request runs the test there.
 
 **The tests of `ui`, `drift` and `release` in half of the time (2026-12-29, step TK-54):** `docs/plans/tk-54/README.md` has the causes and the cuts. No version.
 - **Waits for Pedro:** the merge.
@@ -687,7 +692,7 @@
 - **Backlog: a test of the board that hangs now and then, cause not known.** (Looked into in TK-31, above: not made to hang, the cause still open.) `ui/tests/swap-layout.spec.ts:145` (axe, with the toast and the sheet open) ran out of its 90 s two times on GitHub: `eightbit` in run 52208672361, job 161447107530, where `drawn()` at line 160 waited for two frames that did not come; `rcl` in run 52211519713, job 161456530659, where the press on "Open sheet" at line 157 waited until the button "stands still", for which Playwright needs frames too. It takes 9 to 13 s else, so the limit is not the cause.
   - **Not the branch AM-3, on which both came:** the page that the test opens (`ui/gallery/out/switchboard.html`) was byte for byte that of `main`, the test was the same, and `main` at e1ba331b was green with the bytes of the second one.
   - **What to look at first:** of the 45 runs since 27 December, 14:00 UTC, that have this test, 31 are without the new `modal()` of `ui/lib/sheet.js` (AR-18.7) and none is red; 14 have it and two are red. That is a hint and no proof. GitHub has Chromium v1260; the runs by hand were in v1243 and never hung. Next step: keep the trace of a red run.
-- **Backlog: a press that makes no sound, one time.** `ui/tests/board-instruments.spec.ts:157`, "sound: off until a person turns it on", was red on GitHub in run 52220647116, job 161485528846: after a press on the touch pad 12 tones were counted and not 20. 51 other runs of these days were green, and 52 here, 12 of them with late frames. The board was byte for byte that of `main`. Likely and not proved: a tile has its size before its first picture, and until then no press reaches what is in it; `press()` in that test does not wait for the surface under the mouse, as `ui/tests/lib-docs.spec.ts` does for the radar.
+- **Done in TK-55: a press that makes no sound, one time.** The browser left out what is in the tile for one frame after a jump, and the press fell into it. `docs/plans/tk-55/README.md`.
 - Open: the search and "Which part?" do not find a part that is only planned.
 - Open: the files of a look load with the page, though the looks stand last now. To let them wait, the board (`ui/gallery/board.js`) must not ask for its typeface at the start: `content-visibility` alone was tried and saved nothing.
 - Not seen: a jump to "Looks" in Safari, while the examples over it still get their height. In Chromium a test holds it.

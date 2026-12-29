@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
-TK-50 · 2026-12-29 · 18:12 to 22:19 UTC · 4 h 7 min
+TK-50 · 2026-12-29 · 18:12 to 22:36 UTC · 4 h 24 min
 - **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
 - **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
 - **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
@@ -10,6 +10,13 @@ TK-50 · 2026-12-29 · 18:12 to 22:19 UTC · 4 h 7 min
 - **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
 - **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
 - **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
+
+## 2026-12-29 — TK-55: a press on the pad that made no sound, one time in many runs (no version)
+TK-55 · 2026-12-29 · 21:54 to 22:15 UTC · 21 min
+- **The cause:** Chromium leaves out what is in a tile for one frame, when the tile was far out of view for a moment and a script jumps back to it. The press of the test fell into that frame and landed on the tile, not on the pad. `node docs/plans/tk-55/window.mjs` brings it each time: 25 of 25 presses silent one frame after the jump, and none after no frame, two or three.
+- **It is a fault of the test and not of the pad.** The frame is about 16 ms long, after a jump of a script. Nothing in the library or the board changed.
+- **The repair:** `see()` in `ui/tests/board-instruments.spec.ts` waits for two frames and then until a finger reaches what is in the tile. No fixed time, no second press, no limit changed. A new test holds the tile out for 20 frames: red 12 of 12 before the repair, green after it.
+- **100 runs of the test are green** with the CPU 4 times slower, as the row asked. They are no proof alone: before the repair 1 press in 229 was silent. The proof is `window.mjs` and the new test.
 
 ## 2026-12-29 — TK-54: the tests of `ui`, `drift` and `release` do no work two times (no version)
 TK-54 · 2026-12-29 · 20:58 to 21:43 UTC · 45 min
