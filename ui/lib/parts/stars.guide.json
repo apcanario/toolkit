@@ -33,7 +33,7 @@
     "a full star has another form than an empty one"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "always five stars. A scale of ten is a slider, or a field",
     "nobody gives half a star; half of one is only shown",
     "no error of its own: with required the browser shows one, in its own words",

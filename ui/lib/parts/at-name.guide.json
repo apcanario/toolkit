@@ -60,7 +60,7 @@
     "the list can be closed with the text as it is, and then the keyboard leaves the field again"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "in the field a name looks as the words round it: a native text area has one drawing for all",
     "the list hangs on the field, and not on the letter: in a high field it is far from the line that one writes",
     "two people with the same name: the one that was picked last counts, for all places in the text",

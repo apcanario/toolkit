@@ -74,7 +74,7 @@
     "with less motion a page is turned at once"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "it is made for up to 200 pages",
     "it does not read or write a document: the app does",
     "it does not bring pages from another document, and does not cut one in two",
