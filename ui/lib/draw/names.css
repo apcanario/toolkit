@@ -86,3 +86,5 @@
 }
 /* AR-21.7, how it goes: these names stand apart, for this row only. The ground of what went wrong, and the sign on it: a theme gives them its loud colour, and the form says it too. And the grey of what is not there yet, or is free. --a-used: the full part of a bar; --a-used-over: the same when there is more than there is room for. --a-weak: how much of the ink the quiet words of a message have, on any ground */
 :root { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); --a-used: var(--a-ink); --a-used-over: var(--a-fault); --a-weak: 70%; }
+/* AR-21.8: the letters in the search of a bar over a table */
+:root { --a-size-search: calc(17px - 3px * var(--a-dense)); }
