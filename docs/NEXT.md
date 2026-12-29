@@ -1,5 +1,14 @@
 # Next
 
+**Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-38.jpg`, `desktop-38.jpg` and `themes-38.jpg`, and the merge.
+- Backlog: a colour that is seen through, a gradient, and a way to take a colour from the screen (`EyeDropper`, in Chromium alone).
+- Backlog: `oklch()` and the other newer ways to write a colour are "no colour" today.
+- Backlog: stars in a cell of a `work-table`. It was not tried there.
+- A find for a new part: a script that writes `disabled = true` on what is off already counts as a change for the observer of `ui/lib/core.js`, which looks again without end, and the page hangs. Write it only when it is another. `faults-38.mjs` holds it.
+- **The rules (a) to (g) of AR-18** stand in no file of this repo, as AR-18.15 found. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Floating button, and two lists (2026-12-29, step AR-18.37):** the components `floating-button` and `two-lists`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.37. Built on AR-18.35. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-37.jpg`, `desktop-37.jpg` and `themes-37.jpg`, and the merge.
 - Backlog: a button in `two-lists` that takes all that the search shows. By key Ctrl+A does it; with a finger one ticks each.

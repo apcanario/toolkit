@@ -264,6 +264,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
+- **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
 - **app-message**: One strip over the whole app for a thing that touches everybody in it, such as "No network".
 - **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
@@ -343,6 +344,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
 - **switch**: One setting with a name that is on or off, and that acts at once.

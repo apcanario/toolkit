@@ -135,6 +135,17 @@ test('with forced colours each sign is seen', async ({ page }) => {
   }
 });
 
+test('with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const theme of THEMES) {
+    await app(page, theme); await page.locator('#any-colour [data-el="opener"]').click(); const on = page.locator('#any-colour [aria-checked="true"]'), line = () => on.evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); });
+    for (const el of ['area', 'hue']) expect(await page.locator(`#any-colour [data-el="${el}"]`).evaluate(e => { const s = getComputedStyle(e); return s.forcedColorAdjust + s.backgroundImage.includes('gradient'); }), `${theme} ${el}`).toBe('nonetrue');
+    await page.locator('#any-colour [data-el="area"]').focus(); await page.keyboard.press('ArrowUp'); expect(await page.locator('#any-colour [data-el="area"]').evaluate(e => getComputedStyle(e).outlineWidth), `${theme}: the focus on the area`).toBe('2px'); await page.keyboard.press('ArrowDown'); await page.locator('#any-colour [data-el="opener"]').focus();
+    const rest = await line(); expect(rest, theme).not.toBe(await page.locator('#any-colour [aria-checked="false"]').first().evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); }));
+    await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(on).toBeFocused(); const now = await line(); expect(now.startsWith('solid,2px,2px'), `${theme}: ${now}, at rest ${rest}`).toBe(true); expect(now).not.toBe(rest); await page.unrouteAll();
+  }
+});
+
 // not pixels: Chromium paints the gradients of esc in two ways, also with one and the same sheet
 test('old and new on one page: no rule of the base reaches into a cell, and a part outside is drawn by the base', async ({ page }) => {
   const parts = ['button', 'slider', 'tabs', 'nothing-here', 'tag'], to = taken('esc', parts), css = readFileSync(join(to, 'look/look.css'), 'utf8');

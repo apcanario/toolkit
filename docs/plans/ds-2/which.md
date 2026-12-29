@@ -111,6 +111,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes down many years in order | thread |
 | asks who changed a record, and when | history |
 | wants to read again what the app said while they were away | old-notes |
+| picks a colour that nobody could foresee, or types its code | any-colour |
+| says how good a thing was, or reads what others said of it | stars |
 | begins the usual new thing from any place of a long page on a phone | floating-button |
 | takes some of many things into a list of their own, and puts them in order | two-lists |
 | sees at once how things stand: sales, late invoices | large-number |
@@ -319,6 +321,9 @@ Ask the question. The first answer is the part at the left.
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| any-colour, choice | Are there a few colours, and no other one is right? | choice: all are in sight | any-colour: each colour there is |
+| stars, radio | Is it more or less of one thing? | stars: from poor to very good | radio: answers with no order |
+| stars, slider | Are five steps enough? | stars | slider: ten, or a hundred |
 | floating-button, page-head | Is the window wide, or the page short? | page-head: the action stands at the title | floating-button: a long page on a phone |
 | floating-button, menu | Is it the one thing that most people come for? | floating-button | menu: a few actions of the same weight |
 | two-lists, multiselect | Must one see all that is chosen, or its order? | two-lists: it takes half a page | multiselect: a field and a count |

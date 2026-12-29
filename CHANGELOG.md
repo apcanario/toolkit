@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-18.38: any colour, and stars (no version)
+AR-18.38 · 2026-12-29 · 00:00 to 00:55 UTC · 55 min
+- **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.
+- **`stars`:** a person gives one to five, as native radios with one stop of the keyboard, reads what was given in words, and can take it back. Or it shows a score: 4.3 fills three tenths of the fifth star, with the number beside it. Small, it is one star and a number.
+- **All of it by key:** the arrows move the point on the area by one percent, with Shift by ten.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. rcl has no line of its own. In portfolio the stars that one gives stand on its orange. The 11 others and the starter say "not drawn yet".
+- **New names for a theme:** `--a-sign-star`, `-star-none`, `-stars`, `-stars-none`, and `--a-hues`, which is what is measured and which no theme changes.
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/paint-stars.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.37: floating button, and two lists (no version)
 AR-18.37 · 2026-12-29 · 00:00 to 00:48 UTC · 48 min
 - **`floating-button`:** the main action of a page, in reach at the foot of the window: one button, or a button with a menu. Its words go while a person reads down and come back on the way up. By key it is reached before the page, and the browser scrolls what has the focus clear of it.

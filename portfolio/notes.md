@@ -859,6 +859,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.38: any colour, and stars
+- **Changed:** `any-colour`, a field where one types a colour or picks it by hand; and `stars`, which a person gives or reads.
+- **Decision:** the code stands in the page and the box is an extra, for typing is the way that hits. Lost: a box that must be opened first. The stars are native radios with a button that takes them back. Lost: a second press on the same star, which nobody finds.
+- **Numbers:** 52 planted faults in the code (`docs/plans/ar-18/faults-38.mjs`) and 8 in the look (`ui/tests/front-check.spec.ts`), each found. rcl adds no rule over the base, and portfolio two (`ui/fronts/portfolio/theme.css`).
+- **Went wrong:** the page hung when the field was switched off: the script wrote `disabled` again on what was off already, and the library answered its own change without end. A test found it. The first radios had an opacity of 0, and so the front check passed over them and did not see stars that were too small; now they have no drawing of their own and are measured. A fresh reviewer found the worst one left: a form that is off while it loads, and then goes on, left the button off.
+- **Picture:** `docs/plans/ar-18/phone-38.jpg`, `docs/plans/ar-18/desktop-38.jpg`, `docs/plans/ar-18/themes-38.jpg`
+
 ### AR-18.37: floating button, and two lists
 - **Changed:** `floating-button`, the main action of a page, always in reach; and `two-lists`, what is there and what one chose from it, in its order. One markup, four themes.
 - **Decision:** the button is flat, with a gap in the colour of the page round it. Lost: a shade. In the lists the buttons have a plus and a minus, and arrows are for the order alone. Lost: arrows to the sides, which are wrong as soon as the lists stand under each other. The one loud thing in the lists is the point on what went over just now.

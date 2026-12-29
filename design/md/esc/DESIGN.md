@@ -285,6 +285,7 @@ The tokens under `components` are only what the CSS of a part takes from a token
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
+- **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
@@ -334,6 +335,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table-in-levels**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
