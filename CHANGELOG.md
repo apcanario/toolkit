@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-21.8: one app, 14 themes (no version)
-AR-21.8 · 2026-12-29 · 13:05 to 14:03 UTC · 58 min
+AR-21.8 · 2026-12-29 · 13:05 to 14:20 UTC · 1 h 15 min
 - **`ui/example/`:** an app of 20 components, a list of invoices. `take.py --look <theme>` gives it another theme, and changes files in `lib/look/` and the lock: no HTML, no script.
 - **Ten themes from values alone:** academy, ram, rdr, rlx, wado, minimal, scifi, eightbit, fantasy and tube have a `values.css`, 25 to 44 names and no rule for a component. `take.py` reads it where a look has no `theme.css`. The board and the front check do not know these ten yet: the check takes 13.5 of its 30 minutes for four.
 - **The same test in all 14** (`ui/tests/lib-example.spec.ts`): one page for each theme, and the whole way through the app, light and dark, at 390, 1024 and 1440 px, and the list dense at the three. It never opens the board.
