@@ -36,6 +36,7 @@
   "app_gives": [
     "one call of did() for each thing that a person did, when it is done: what it was, how it goes back, and how it is done again",
     "one step for one act: a drag is one when the hand is off, a field is one at change, and not one for each letter",
+    "no did() after an await in back() or forward(): it would count as a new step",
     "clear() when another piece of work is opened",
     "data-of with the id of the tool, when a page has two tools that each have their steps",
     "false or a failed promise when a step did not work: then it stays where it was and a word says so",
@@ -74,6 +75,8 @@
     "the list of steps is not shown, so one cannot go back ten at once",
     "it stands beside a toolbar and not in it: a tool there calls back() and forward()",
     "small steps of one kind, such as ten presses of an arrow, stay ten steps",
+    "a sentence of more than two rows moves what is under it",
+    "a field in a closed shadow root is not known as a field: stop the key there",
     "in a frame of another page the keys are of that page",
     "no person has tested it with a screen reader"
   ],

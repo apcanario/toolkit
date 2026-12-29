@@ -15,7 +15,7 @@
     "data-first, data-last": "on said: what is said to a key when no step is left to go back, and when none is left to come again",
     "--undo-sign": "the arrow, as a clip-path on a square of 16: of the look. The one for forward is its mirror"
   },
-  "layout": "undo.css: the two buttons, and beside them the line that says what went back, or under them where there is no room. The line has its room from the beginning, two rows, or one when it is dense, so nothing under it moves",
+  "layout": "undo.css: the two buttons, and beside them the line that says what went back, or under them where there is no room. The line has the room of two rows from the beginning, so nothing under it moves for a sentence that has room in them. A longer one is whole and takes a row more",
   "order": {
     "back, forward": "left to right, on one line"
   },
@@ -33,7 +33,7 @@
     "partchange": "{way: \"back\" or \"forward\", words}, at the part, before a step goes back or comes again. preventDefault() keeps it as it is"
   },
   "calls": {
-    "did(el, {words, back, forward})": "the app did something. words: what it was, \"Move the title\". back() takes it back, forward() does it again; each can give a promise. One that throws, that fails or that gives false did not work, and the step stays where it was. After it nothing can come again of what went back before. A call from inside a back() or a forward(), before it has given its answer, is no new step",
+    "did(el, {words, back, forward})": "the app did something. words: what it was, \"Move the title\". back() takes it back, forward() does it again; each can give a promise. One that throws, that fails or that gives false did not work, and the step stays where it was. After it nothing can come again of what went back before. A call from inside a back() or a forward() is no new step up to its first await. After that nobody can tell it from a thing that a person did meanwhile, so do not call it there",
     "back(el), forward(el)": "one step, as the button does it: for an item of a menu or a tool of a toolbar. Gives true, false, or a promise of it",
     "clear(el)": "another piece of work is there: no step is left",
     "stepsOf(el)": "{back, forward}: the words of the steps, the next one first"

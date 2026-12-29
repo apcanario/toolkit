@@ -51,8 +51,10 @@ export const FAULTS = [
   { name: "a key that is taken counts two times", file: "undo.js", from: "!way || e.defaultPrevented", to: "!way", test: "took the key itself" },
   { name: "the focus is lost with the step", file: "undo.js", from: "own(el, way)?.focus({ preventScroll: true });", to: "0;", test: "took the key itself" },
   { name: "the page under it jumps", file: "undo.css", from: "min-height: 2.7em;", to: "", test: "axe finds nothing" },
-  { name: "a long word goes out", file: "undo.css", from: "flex: 1 1 13em;", to: "flex: 0 0 auto; white-space: nowrap;", test: "axe finds nothing" },
+  { name: "a long word goes out", file: "undo.css", from: "flex: 1 1 20em;", to: "flex: 0 0 auto; white-space: nowrap;", test: "axe finds nothing" },
   { name: "dead buttons with no script", file: "undo.css", from: "display: none !important;", to: "", test: "with no script" },
+  { name: "one object is one step", file: "undo.js", from: "w.back.push({ words: step.words, back: () => step.back(), forward: () => step.forward() });", to: "w.back.push(step);", test: "one object for more" },
+  { name: "the focus is lost with a thing that is hidden", file: "undo.js", from: "!(held.isConnected && isSeen(held))", to: "!held.isConnected", test: "took the key itself" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

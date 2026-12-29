@@ -6,6 +6,6 @@
 [data-part="undo"] > [data-sign="back"]:dir(rtl)::before, [data-part="undo"] > [data-sign="forward"]:dir(ltr)::before { scale: -1 1; }
 /* the air is at the button and not at the line: under the buttons the line begins at the edge */
 [data-part="undo"] > [data-part="button"][data-el="forward"] { margin-inline-end: calc(8 * var(--a-unit)); }
-/* nothing to do now: weak and not seen through, for it can have the focus, and that mark must be whole */
-[data-part="undo"] > [data-part="button"][aria-disabled="true"] { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
-[data-part="undo"] > [data-el="said"] { min-height: calc(2.7em - 1.35em * var(--a-dense)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+/* nothing to do now: weak, with a broken line, so not by colour alone. It is not seen through, for it can have the focus, and that mark must be whole */
+[data-part="undo"] > [data-part="button"][aria-disabled="true"] { opacity: 1; border-style: dashed; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-part="undo"] > [data-el="said"] { font: 400 var(--a-size-small)/1.35 var(--a-font-data); }

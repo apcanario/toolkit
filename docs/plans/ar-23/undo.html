@@ -21,7 +21,7 @@
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="undo"]) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
 :where([data-part="undo"] > button) { flex: none; max-width: 100%; }
-:where([data-part="undo"] > [data-el="said"]) { display: flex; align-items: center; flex: 1 1 13em; box-sizing: border-box; min-width: 0; min-height: 2.7em; line-height: 1.35; overflow-wrap: anywhere; }
+:where([data-part="undo"] > [data-el="said"]) { display: flex; align-items: center; flex: 1 1 20em; box-sizing: border-box; min-width: 0; min-height: 2.7em; line-height: 1.35; overflow-wrap: anywhere; }
 @media (scripting: none) { [data-part="undo"] { display: none !important; } }</style>
 <style data-look="rcl" media="all">:host {
 --bg: #efeee9;
@@ -207,8 +207,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-sign][aria-label]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="back"]:dir(rtl))::before, [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="forward"]:dir(ltr))::before { scale: -1 1; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-el="forward"]) { margin-inline-end: calc(8 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { min-height: calc(2.7em - 1.35em * var(--a-dense)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-style: dashed; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
 --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
@@ -577,8 +577,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-sign][aria-label]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="back"]:dir(rtl))::before, [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="forward"]:dir(ltr))::before { scale: -1 1; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-el="forward"]) { margin-inline-end: calc(8 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { min-height: calc(2.7em - 1.35em * var(--a-dense)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-style: dashed; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
 --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), linear-gradient(var(--b1), var(--b2));
@@ -838,8 +838,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-sign][aria-label]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="back"]:dir(rtl))::before, [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="forward"]:dir(ltr))::before { scale: -1 1; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-el="forward"]) { margin-inline-end: calc(8 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { min-height: calc(2.7em - 1.35em * var(--a-dense)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-style: dashed; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
 --a-ground: var(--ground); --a-ink: var(--ink); --a-quiet: var(--quiet); --a-line: var(--ink); --a-hair: var(--row-rule); --a-control-line: var(--band-rule);
@@ -1108,8 +1108,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-sign][aria-label]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="back"]:dir(rtl))::before, [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-sign="forward"]:dir(ltr))::before { scale: -1 1; }
 [data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][data-el="forward"]) { margin-inline-end: calc(8 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
-[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { min-height: calc(2.7em - 1.35em * var(--a-dense)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-part="button"][aria-disabled="true"]) { opacity: 1; border-style: dashed; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-cell]:has(> [data-place]) :where([data-part="undo"] > [data-el="said"]) { font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
 --a-ground: var(--body); --a-over: var(--body); --a-control: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: transparent; --a-edge-box: var(--ink); --a-hair: var(--stroke-hair);
@@ -1548,11 +1548,11 @@ function draw(el) {
 /** The oldest ones go. */
 function cut(el) { const { back } = worldOf(el), most = Math.floor(Number(el.dataset.most)); back.splice(0, Math.max(0, back.length - (most > 0 ? most : MOST))); }
 
-/** The app did something: `words` say what ("Move the title"), back() takes it back, forward() does it again. What was taken back before cannot be done again then. A call from inside a back() or a forward() is no new step. */
+/** The app did something: `words` say what ("Move the title"), back() takes it back, forward() does it again. What was taken back before cannot be done again then. A call from inside a back() or a forward() is no new step, up to the first await in it. */
 function did(el, step) {
   const w = worldOf(el);
   if (w.runs) return;
-  w.back.push(step);
+  w.back.push({ words: step.words, back: () => step.back(), forward: () => step.forward() }); // its own object: an app can give one step more than one time
   w.forward.length = 0;
   w.since++;
   cut(el);
@@ -1587,8 +1587,8 @@ function go(el, way) {
     }
     say(el, good ? SAID[way] : 'failed', step);
     draw(el);
-    // the thing that had the focus went with the step: the focus is not left nowhere
-    if (held && !held.isConnected && [null, document.body].includes(focused())) own(el, way)?.focus({ preventScroll: true });
+    // the thing that had the focus went with the step, or is hidden now: the focus is not left nowhere
+    if (held && !(held.isConnected && isSeen(held)) && [null, document.body, held].includes(focused())) own(el, way)?.focus({ preventScroll: true });
     return good;
   };
   let answer;

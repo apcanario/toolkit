@@ -462,7 +462,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['chart: weak words at the axis', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="tick"] { color: var(--line); }']], ['contrast / chart / as it opens', 'contrast / chart / points along a scale', 'contrast / chart / rows with no place', 'contrast / chart / scale not from 0']],
   // step AR-23.6
   ['undo', ['undo'], [], []],
-  ['undo: a button with no step left looks as the other', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / undo / at an end']],
+  ['undo: a button with no step left looks as the other', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"][aria-disabled="true"] { border-style: solid; --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / undo / at an end']],
   ['undo: no focus mark', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"]:focus-visible { outline: none; }']], ['focus / undo / dense, focus', 'focus / undo / focus']],
   ['undo: weak words of what went back', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-el="said"] { color: var(--line); }']], ['contrast / undo / as it opens']],
   ['undo: buttons that are too small for a finger', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"] { min-height: 30px; }']], ['hit size / undo']],

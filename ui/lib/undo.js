@@ -33,11 +33,11 @@ function draw(el) {
 /** The oldest ones go. */
 function cut(el) { const { back } = worldOf(el), most = Math.floor(Number(el.dataset.most)); back.splice(0, Math.max(0, back.length - (most > 0 ? most : MOST))); }
 
-/** The app did something: `words` say what ("Move the title"), back() takes it back, forward() does it again. What was taken back before cannot be done again then. A call from inside a back() or a forward() is no new step. */
+/** The app did something: `words` say what ("Move the title"), back() takes it back, forward() does it again. What was taken back before cannot be done again then. A call from inside a back() or a forward() is no new step, up to the first await in it. */
 export function did(el, step) {
   const w = worldOf(el);
   if (w.runs) return;
-  w.back.push(step);
+  w.back.push({ words: step.words, back: () => step.back(), forward: () => step.forward() }); // its own object: an app can give one step more than one time
   w.forward.length = 0;
   w.since++;
   cut(el);
@@ -72,8 +72,8 @@ function go(el, way) {
     }
     say(el, good ? SAID[way] : 'failed', step);
     draw(el);
-    // the thing that had the focus went with the step: the focus is not left nowhere
-    if (held && !held.isConnected && [null, document.body].includes(focused())) own(el, way)?.focus({ preventScroll: true });
+    // the thing that had the focus went with the step, or is hidden now: the focus is not left nowhere
+    if (held && !(held.isConnected && isSeen(held)) && [null, document.body, held].includes(focused())) own(el, way)?.focus({ preventScroll: true });
     return good;
   };
   let answer;
