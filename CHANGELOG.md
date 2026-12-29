@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — TK-37: the front check does no work two times (no version)
+@TIME@
+- **The check of all 16 looks takes @AFTER@ and not @BEFORE@,** in the middle of three runs each on one machine: @PCT@ %. It says the same lines: 65 without the list of known faults, none with it.
+- **A tab waited most of its time.** Each picture waits for two frames of a screen, so the machine stood half idle. Three tabs share a processor now (`jobs`), and each wait is as long as before.
+- **What was done two times is done once:** a page that nobody touched is not opened again and not taken again, a smaller picture is cut out of the larger one, the selectors of a look are asked for once and not for each part, and steps that follow each other go in one trip.
+- **A page opens with less work:** the sheets of a look stand in it as `<style>`, so the browser reads only what it needs.
+- **No part, look, state, width, rule or limit changed.** One wait is longer: on a new page the check waits 120 ms for the first line of a region, which it met by luck before.
+- One planted fault more, an `@import` with a semicolon in its address, and a test that a piece of a picture is the picture.
+
 ## 2026-12-29 — AR-18.38: any colour, and stars (no version)
 AR-18.38 · 2026-12-29 · 00:00 to 00:55 UTC · 55 min
 - **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.
