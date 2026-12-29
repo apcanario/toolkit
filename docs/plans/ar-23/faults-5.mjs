@@ -79,7 +79,7 @@ export const FAULTS = [
   sign('one draws while one types', " || wayOf(el) === 'type' || isOut(el)) return;\n      const d", " || isOut(el)) return;\n      const d", 'loses neither'),
   sign('the drawing stands under the words', '[data-el="line"] { visibility: hidden; }', '[data-el="line"] { }', 'loses neither', 'signature.css'),
   sign('what is under the paper moves with the way', '[data-el="hint"] { visibility: hidden; }', '[data-el="hint"] { display: none; }', 'loses neither', 'signature.css'),
-  sign('the ink is that of the page', "strokeStyle: ink, fillStyle: ink", 'strokeStyle: getComputedStyle(el).color, fillStyle: getComputedStyle(el).color', 'the picture of a drawing'),
+  sign('the ink is that of the page', 'else g.fillStyle = g.strokeStyle;', 'else g.fillStyle = g.strokeStyle = getComputedStyle(el).color;', 'the picture of a drawing'),
   sign('the picture is not cut', 'box = [Math.min(...x) - line / 2, Math.min(...y) - line / 2, Math.max(...x) + line / 2, Math.max(...y) + line / 2];', 'box = [0, 0, WIDE, HIGH];', 'the picture of a drawing'),
   sign('no ground', 'if (ground) {', 'if (false) {', 'the picture of a drawing'),
   sign('the letters are cut at the side', '-m.actualBoundingBoxLeft', 'm.actualBoundingBoxLeft + 20', 'the picture of typed words'),

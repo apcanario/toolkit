@@ -2149,7 +2149,7 @@ function letters(el, words) {
   return { font: face(size), size };
 }
 /** A picture of it, cut to its ink: a PNG with nothing behind it, or null when it is empty. The ink is black, for it goes on paper, also when the page is dark. wide: px for the whole paper; ground: a colour behind it; type: of the file. */
-async function picture(el, { wide = 1200, ink = '#000', ground = '', type = 'image/png', air = 12 } = {}) {
+async function picture(el, { wide = 1200, ink = '', ground = '', type = 'image/png', air = 12 } = {}) {
   const { is, words, path } = signatureOf(el);
   if (is === 'empty') return null;
   const line = parseFloat(getComputedStyle(lineOf(el)).strokeWidth) || 4, canvas = document.createElement('canvas'), g = canvas.getContext('2d');
@@ -2168,7 +2168,8 @@ async function picture(el, { wide = 1200, ink = '#000', ground = '', type = 'ima
   canvas.width = Math.ceil((box[2] - box[0] + 2 * air) * by); canvas.height = Math.ceil((box[3] - box[1] + 2 * air) * by);
   if (ground) { g.fillStyle = ground; g.fillRect(0, 0, canvas.width, canvas.height); }
   g.scale(by, by); g.translate(air - box[0], air - box[1]);
-  Object.assign(g, { lineWidth: line, lineCap: 'round', lineJoin: 'round', strokeStyle: ink, fillStyle: ink });
+  Object.assign(g, { lineWidth: line, lineCap: 'round', lineJoin: 'round' });
+  if (ink) Object.assign(g, { strokeStyle: ink, fillStyle: ink }); else g.fillStyle = g.strokeStyle; // a new canvas has black ink, and the ground can have changed one of the two
   if (font) { g.font = font; g.fillText(words, 0, 0); } else g.stroke(new Path2D(path));
   return new Promise((done, failed) => canvas.toBlob(blob => blob ? done(blob) : failed(new Error('signature: the browser gave no picture')), type));
 }

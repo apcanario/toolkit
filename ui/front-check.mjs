@@ -867,7 +867,7 @@ async function look(tab, job) {
     await contrast(await tab.do('words'), area, state);
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
     if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 700 }); await tab.do('size', w, tall + 60); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
-    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(['input']); await tight(`, ${state}`);
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); if (first) { await states(state, ['input']); await tight(`, ${state}`); } else asked(state); // by night its field is that of each other part
     await tab.load(front, part, mode);
   }
   if (part === 'stage') for (const which of ['down', 'across']) { // the two lines that say which piece one sees, each beside its place with none
