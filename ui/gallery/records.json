@@ -4,12 +4,12 @@
  "parts": 102,
  "libraries": 1,
  "library": {
-  "lines": 548,
-  "kB": 35.1
+  "lines": 560,
+  "kB": 36.3
  },
  "fronts": {
   "esc": {
-   "kB": 72.7,
+   "kB": 75.0,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -37,15 +37,15 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 99.2,
+   "kB": 101.0,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 86.5,
+   "kB": 87.6,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 114.2,
+   "kB": 82.2,
    "fonts_kB": 60.1
   },
   "minimal": {
