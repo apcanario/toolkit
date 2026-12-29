@@ -1007,6 +1007,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
 
+### AR-22.1: twenty components that each theme had drawn by hand
+- **Changed:** 20 of the 66 components that each theme still drew by hand have one markup and a drawing in the base. The same page goes from one theme to another in 14 themes, with a table, a drawer, a reader and a list to edit in it.
+- **Decision:** rcl's drawing is the default, and the other three say what is theirs. The layout stands beside the drawing and not in the CSS of the library, for that one reaches old pages. Lost: to keep the buttons in these components as they were, in portfolio in narrow capitals; they are the buttons of the theme now, as in the 63.
+- **Numbers:** 2,208 pairs of pictures before and after (`docs/plans/ar-22/same.json`). In rcl 12 of the 20 differ in less than 3 of a hundred pixels at rest; in esc `table` differs in 68.
+- **Went wrong:** in the first pictures each row of portfolio was orange. A rule for a press had four brackets in each other, and the program that weighs the rules cut its beginning off and said nothing. It counts them now.
+- **Picture:** `docs/plans/ar-22/portfolio-light.jpg`, `docs/plans/ar-22/grv-light.jpg`, `docs/plans/ar-22/esc-dark-dense.jpg`, `docs/plans/ar-22/rcl-light.jpg`
+
 ### TK-47: two touch tests that came and went
 - **Changed:** two tests, and no component. The pinch and the finger that stops a page no longer hang on when a frame comes, or on a delay under 1.7 s.
 - **Decision:** to take the clock and the frames out of the stroke. Lost: a wait after each move of the pinch, which still hangs on when a frame comes; a wider limit for the size of the page; and to try again when it is red.

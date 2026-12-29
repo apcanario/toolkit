@@ -49,7 +49,7 @@ class Kit(unittest.TestCase):
         for (name, parts), ours in zip(some, got):
             with self.subTest(look=name, parts=parts):
                 parts = take.made_of([*parts, *(["dial"] if "meter" in parts else [])], source)
-                look = take.look_of(name, parts, source)
+                look = take.look_of(name, parts, source, by_hand=True)
                 css = look.pop("look/look.css").decode()
                 self.assertEqual(ours["imports"], [n.replace('"../', '"../lib/') for n in re.findall(r"^@import .*$", css, re.M)])
                 # the values stand before the first sheet: a kit writes its own

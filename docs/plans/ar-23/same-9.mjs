@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // AR-23.9: doors, compare and file-preview before and after, pixel by pixel and with no tolerance, at rest and at a quarter, the half and three quarters of each movement; and what moves, how long and with which curve.
-//   git worktree add --detach /tmp/before a0520151; node docs/plans/ar-23/same-9.mjs /tmp/before .     exit 1 when one picture or one movement differs     VERIFY_CHROMIUM: another Chromium
+//   git worktree add --detach /tmp/before c85b3923; node docs/plans/ar-23/same-9.mjs /tmp/before .     exit 1 when one picture or one movement differs     VERIFY_CHROMIUM: another Chromium
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';

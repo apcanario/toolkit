@@ -39,15 +39,15 @@ MODULES = ["core", "slider", "tick-row", "grouped-list", "edit-list", "long-pres
 
 
 def dressed(folder: Path, part: str) -> str:
-    kind, own = ("instruments", "instruments") if part in PLAYED else ("parts", "markup")
+    kind = "instruments" if part in PLAYED else "parts"
     line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
-    return board.board_still.dress(line(UI / "lib" / kind / f"{part}.html"), line(folder / own / f"{part}.html"))
+    return board.in_cell(part, board.board_still.dress(line(UI / "lib" / kind / f"{part}.html"), board.drawn_by(folder, [part])[0][part]))
 
 
 def look(path: str) -> dict:
     folder = UI / path
-    sheets = [folder / "components.css", folder / "extra.css", *(folder / "instruments" / f"{n}.css" for n in ("breath-ring", "bands", "scenes"))]
-    return {"name": WORDS.get(folder.name, folder.name), "css": board.small(board.tokens_css(folder, True) + "".join(board.for_document(f.read_text("utf-8"))[1] for f in sheets)), "html": {p: dressed(folder, p) for p in PARTS}}
+    sheets = [folder / "components.css", folder / "extra.css", *(folder / "instruments" / f"{n}.css" for n in ("breath-ring", "bands", "scenes") if (folder / "instruments" / f"{n}.css").exists())]
+    return {"name": WORDS.get(folder.name, folder.name), "css": board.small(board.tokens_css(folder, True) + "".join(board.for_document(f.read_text("utf-8"))[1] for f in sheets)) + board.drawn_by(folder, [*PARTS])[1], "html": {p: dressed(folder, p) for p in PARTS}}
 
 
 def faces(path: str) -> str:

@@ -463,7 +463,7 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['a sign that moves for a person who asked for less', ['waiting'], [['theme.css', null, '[data-part="waiting"] > [data-el="sign"] { animation: a-beat 1.2s steps(3) infinite !important; }']], ['motion / waiting / rest']],
   ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
   ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
-  ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
+  ['a dense size in a part that has no such state', ['breath-ring'], [['extra.css', null, `${DENSE}[data-part="breath-ring"] > [data-el="ring"] { height: 26px; }`]], ['state / breath-ring / dense']],
   ['a target under 24 px, dense', ['button'], [css(null, `${DENSE}.keys > .btn.rep { min-height: 20px; height: 20px; }`)], ['hit size / button / dense']],
   ['a target under 24 px, dense, in a tile of the board that is no part', ['form-buttons'], [css(null, `${DENSE}.form-keys > .btn { min-height: 20px; height: 20px; }`)], ['hit size / form-buttons / dense']],
   ['a dense size that is as high as the other', ['button'], [css(null, `${DENSE}{ --hit: 44px; } ${DENSE}.planet { width: 48px; height: 48px; }`)], ['state / button / dense']],
@@ -541,10 +541,10 @@ const STANDS: Moves[] = [
 sideBySide(STANDS, name => `desk: ${name}`, ([, , begin], browser, dir) => begin(browser, dir), ([, , , judge], answer) => judge(answer));
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
-  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); rmSync(join(dir, 'markup/tick-row.html'));
-  const look = (undrawn?: string[]) => check([dir], { parts: ['menu', 'tick-row'], jobs: 1, browser, modes: ['light'], undrawn });
-  expect((await look([])).faults.map(short)).toEqual(['missing / menu', 'missing / tick-row']);
-  const said = await look(['menu', 'tick-row']); expect([said.faults, said.notes]).toEqual([[], ['rcl does not draw yet: menu; tick-row']]);
+  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); rmSync(join(dir, 'markup/tiles.html')); // one that the base does not draw yet: AR-22
+  const look = (undrawn?: string[]) => check([dir], { parts: ['menu', 'tiles'], jobs: 1, browser, modes: ['light'], undrawn });
+  expect((await look([])).faults.map(short)).toEqual(['missing / menu', 'missing / tiles']);
+  const said = await look(['menu', 'tiles']); expect([said.faults, said.notes]).toEqual([[], ['rcl does not draw yet: menu; tiles']]);
   expect((await look()).faults, 'a look from outside').toEqual([]);
 });
 
