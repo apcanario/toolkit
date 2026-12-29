@@ -8,6 +8,7 @@
 - Backlog: the front check looks at `link` and `table` of these 20 alone. The other 18 are in the test of the app and in their own tests.
 - Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
 - Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
+- Backlog, a find: "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then, also on 400b744e (3 of 10 runs there, at the first test of a worker). The cause is not known.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
 **One app, 14 themes (2026-12-29, step AR-21.8):** the last part of AR-21. An example app of 20 components in `ui/example/`, ten themes from values alone (`values.css`), and one test in all 14. The report: `docs/plans/ar-21/report.md`. No version.
