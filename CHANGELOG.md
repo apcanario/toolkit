@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
-AR-23.2 · 2026-12-29 · 12:23 to TIME
+AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
 - **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.
 - **`upload` got four things, each only when the markup asks for it:** one file fills the whole place, when its row stands in the area; `data-paste` takes files that are pasted, in the part or from anywhere in the page where nobody writes; `saves(part, one, all)` gives the function of the app to "Save" at each file and to "Save all"; `data-progress` names a progress that stands outside its row.
 - **`progress` writes its share as `--at`,** 0 to 1, on the part, as `slider` does. With no known end it is `initial`.
