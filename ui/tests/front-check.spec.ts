@@ -485,7 +485,7 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['undo: a button with no step left looks as the other', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"][aria-disabled="true"] { border-style: solid; --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / undo / at an end']],
   ['undo: no focus mark', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"]:focus-visible { outline: none; }']], ['focus / undo / dense, focus', 'focus / undo / focus']],
   ['undo: weak words of what went back', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-el="said"] { color: var(--line); }']], ['contrast / undo / as it opens']],
-  ['undo: buttons that are too small for a finger', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"] { min-height: 30px; }']], ['hit size / undo']],
+  ['undo: buttons that are too small for a finger', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"] { min-height: calc(30px - 4px * var(--a-dense)); }']], ['hit size / undo']],
   // step AR-23.2
   ['a file preview, and an upload that is filled and saves', ['file-preview', 'upload'], [], []],
   ['file preview: broken looks as no picture', ['file-preview'], [['theme.css', null, '[data-part="file-preview"][data-is="broken"] [data-el="kind"] { clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%); } [data-part="file-preview"] [data-el="broken"] { visibility: hidden; }']], ['state / file-preview / broken']],

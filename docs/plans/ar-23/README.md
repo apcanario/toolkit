@@ -106,6 +106,6 @@ Step AR-23.6, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **One step at a time.** While one waits for a server the other presses do nothing. What the app does meanwhile lies over it, and what went back then does not come again.
 - **The limit is 100, or `data-most`.** The oldest go, and what they did stays done.
 - **Two tools in one page:** `data-of` names the tool, and the keys are of the one that has the focus. Behind an open dialog, and where nobody can see it, the component hears no key.
-- **The last step of `edit-list`, `several-notes` and `text-editor` is as it was.** Not one line of theirs changed.
+- **The last step of `edit-list`, `several-notes` and `text-editor` is as it was.** Not one line of their code changed.
 - **The arrow has corners,** and its mirror is the way forward. From right to left the two change.
 - From memory, for `www.w3.org` was not asked in this step: that a message is said without the focus (WCAG 2.2, 4.1.3).

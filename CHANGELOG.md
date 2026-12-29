@@ -7,7 +7,7 @@ AR-23.6 · 2026-12-29 · 16:00 to END UTC · DUR
 - **What went back is said aloud,** and stands beside the buttons. The same sentence two times is heard two times.
 - **A limit:** 100 steps, or `data-most`. The oldest go.
 - A step can give a promise: its button is busy so long, no second one starts, and one that fails stays where it was.
-- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of them changed.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of their code changed.
 - 17 tests in `lib-undo.spec.ts`. None opens the board. 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look.
 
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)

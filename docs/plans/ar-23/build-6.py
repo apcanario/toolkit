@@ -4,7 +4,7 @@
     python3 docs/plans/ar-23/build-6.py            writes
     python3 docs/plans/ar-23/build-6.py --check    exit 1 when the page is not what this script gives
 
-The address picks: undo.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&long=1 (look: rcl, esc, portfolio, grv; old: before this step, the tool with no way back; long: words that are longer by 40 percent). The pictures: node docs/plans/ar-23/pictures-6.mjs
+The address picks: undo.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&long=1&wait=900 (look: rcl, esc, portfolio, grv; old: before this step, the tool with no way back; long: words that are longer by 40 percent; wait: ms that a step of the second tool takes). The pictures: node docs/plans/ar-23/pictures-6.mjs
 """
 import base64
 import re
@@ -57,7 +57,7 @@ floor.addEventListener('keydown', e => { const way = { ArrowLeft: [-1, 0], Arrow
 $('away').addEventListener('click', () => { const one = picked; if (!one) return; goes(one); did(steps, { words: 'Take ' + word(one) + ' away', back: () => comes(one), forward: () => goes(one) }); });
 let old = name.value;
 name.addEventListener('change', () => { const from = old, to = name.value, set = value => { name.value = old = value; }; old = to; did(steps, { words: 'Call the room ' + to, back: () => set(from), forward: () => set(to) }); });
-const later = good => () => new Promise(done => setTimeout(done, 900, good));
+const later = good => () => new Promise(done => setTimeout(done, Number(asked.get('wait') ?? 900), good));
 $('book').addEventListener('click', () => did(slow, { words: 'Order a shelf', back: later(true), forward: later(true) })); $('stuck').addEventListener('click', () => did(slow, { words: 'Order one that cannot go back', back: later(false), forward: later(true) }));
 """
 

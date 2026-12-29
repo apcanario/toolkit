@@ -1691,7 +1691,7 @@ floor.addEventListener('keydown', e => { const way = { ArrowLeft: [-1, 0], Arrow
 $('away').addEventListener('click', () => { const one = picked; if (!one) return; goes(one); did(steps, { words: 'Take ' + word(one) + ' away', back: () => comes(one), forward: () => goes(one) }); });
 let old = name.value;
 name.addEventListener('change', () => { const from = old, to = name.value, set = value => { name.value = old = value; }; old = to; did(steps, { words: 'Call the room ' + to, back: () => set(from), forward: () => set(to) }); });
-const later = good => () => new Promise(done => setTimeout(done, 900, good));
+const later = good => () => new Promise(done => setTimeout(done, Number(asked.get('wait') ?? 900), good));
 $('book').addEventListener('click', () => did(slow, { words: 'Order a shelf', back: later(true), forward: later(true) })); $('stuck').addEventListener('click', () => did(slow, { words: 'Order one that cannot go back', back: later(false), forward: later(true) }));
 host.dataset.ready = '';
 }

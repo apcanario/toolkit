@@ -21,7 +21,7 @@ async function piece({ ask = '', wide, high, act = PLAY, keys = [], late = false
     return { fits: document.documentElement.scrollWidth <= innerWidth, small: seen.filter(e => parseFloat(getComputedStyle(e).fontSize) < 14).map(e => e.textContent), cut: seen.filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1 && e.localName !== 'h1' && e.localName !== 'h2').map(e => e.textContent) };
   });
   must(is.fits, `${name}: the page is wider than the window`); must(!is.small.length, `${name}: letters under 14 px: ${is.small}`); must(!is.cut.length, `${name}: cut: ${is.cut}`); must(await floor() === before, `${name}: the tool under it moved`);
-  const png = await (clip ? page.locator(clip).screenshot() : page.screenshot()); await page.close();
+  const png = await (clip ? page.locator(clip).screenshot() : page.screenshot()); if (late) must(await page.locator('#slow > [aria-busy]').count() === 1, `${name}: the step has ended before the picture`); await page.close();
   return `<img src="data:image/png;base64,${png.toString('base64')}">`;
 }
 /** A row: [words, what]. */
@@ -35,7 +35,7 @@ async function sheet(name, wide, rows) {
 const at = (wide, high, ask, more) => ({ wide, high, ask, ...more }), looks = ['esc', 'portfolio', 'grv'], keys = ['Control+z'], TOP = '#steps';
 await Promise.all([
   sheet('phone-6', 2400, [['Before, at 390 px: what is moved stays moved', at(390, 1120, 'old=1')], ['After: the last step went back, by key', at(390, 1120, '', { keys })], ['Words that are 40 percent longer', at(390, 1120, 'long=1', { keys })],
-    ['At rest, with no step yet', at(390, 700, '', { act: [], clip: TOP })], ['No step is left', at(390, 700, '', { keys: Array(5).fill('Control+z'), clip: TOP })], ['A step that takes time', at(390, 700, '', { act: [], late: true, clip: '#slow' })]]),
+    ['At rest, with no step yet', at(390, 700, '', { act: [], clip: TOP })], ['No step is left', at(390, 700, '', { keys: Array(5).fill('Control+z'), clip: TOP })], ['A step that takes time', at(390, 700, 'wait=60000', { act: [], late: true, clip: '#slow' })]]),
   sheet('desktop-6', 1500, [['Before, at 1440 px', at(1440, 900, 'old=1&size=dense')], ['After, at 1440 px, for a mouse', at(1440, 900, 'size=dense', { keys })], ['At 1024 px, for a finger', at(1024, 800, '', { keys })]]),
   sheet('themes-6', 1500, [['The same page in esc, portfolio and grv: 1440 px, light', { ...at(1440, 900, 'size=dense', { keys }), looks }], ['1024 px, dark', { ...at(1024, 800, '', { keys }), looks, modes: ['dark'] }], ['390 px, light, words that are 40 percent longer', { ...at(390, 1120, 'long=1', { keys }), looks }], ['390 px, dark', { ...at(390, 1120, '', { keys }), looks, modes: ['dark'] }]]),
 ]);
