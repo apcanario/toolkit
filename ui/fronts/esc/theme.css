@@ -36,3 +36,10 @@
 [data-part="time-field"] > [data-el="input"] { font-weight: var(--control-weight); }
 /* the tile of the board has the corner of its cards */
 [data-cell] > [data-place] { border-radius: var(--card-radius); } [data-cell] > [data-place]::before { border-color: transparent; }
+/* AR-21.6: the frame. The name of the app has the letters of its titles */
+:root { --a-quiet-soft: var(--fg); }
+[data-part="top-bar"] > [data-el="name"] { font-size: calc(24px - 5px * var(--a-dense)); font-weight: var(--display-weight); } [data-part="product-menu"] [data-el="name"] { font-size: calc(23px - 3px * var(--a-dense)); font-weight: var(--display-weight); }
+/* what hangs over the page, and a menu that lies over it, is the glass of the sheet */
+:is([data-part="product-menu"], [data-part="pick-in-levels"]) > [data-el="box"], [data-part="commands"], [data-part="tour"], [data-part="side-nav"][popover], [data-part="side-nav"] [data-el="body"][popover], [data-part="top-bar"] > [data-el="fold"][popover], [data-part="breadcrumbs"] [data-el="fold"][popover], [data-part="page-head"] [data-el="fold"][popover] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
+/* its light and its shade would fall on the thing that it speaks of */
+[data-part="tour"][data-lit] { box-shadow: none; }

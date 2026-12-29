@@ -273,6 +273,7 @@ Two more forms of `design/gallery.json`:
 - **A theme that marks a wrong value** has names for it: `--a-field-wrong` and `--a-on-field-wrong`, the ground and the ink. What one has chosen is `--a-chosen`. The names of a form stand in a block of their own in `draw/names.css`.
 - **A button says what it is:** `data-kind="main"` goes on, `"danger"` costs something and has the thick line, `"quiet"` is less than the rest.
 - **A rule of a look for each button** is stronger than the base, also in a toolbar or at the foot of a dialog. So give it a name where there is one (`--a-leading-control`, `--a-edge-main`), or leave those out: `:not([data-part="toolbar"] > *)`.
+- **What is pressed or open stands on the full tone.** So such a rule gives `--a-focus` and `--a-mark` the ink of it too: `--a-focus: var(--a-on-full); --a-mark: var(--a-on-full)`. Else the frame of the focus and the point go away on their own colour, as they did in the frame of an app before its review.
 - **To move a part:** write `draw/<part>.css`, delete its markup in rcl, `python3 docs/plans/ar-21/dead.py ui/fronts/rcl desk.css`, a line in `board_places.css` when it does not stand in the middle, a line in `WENT` of `ui/test_undrawn.py`, its name out of `undrawn.json` for esc, portfolio and grv. Then `docs/plans/ar-21/same.mjs` compares rcl with `main`, pixel by pixel, and `node ui/front-check.mjs ui/fronts/{rcl,esc,portfolio,grv} --part <part>`.
 
 ```css

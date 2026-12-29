@@ -25,3 +25,9 @@
 @container (max-width: 340px) { [data-place]:is([data-place="checkbox"], [data-place="radio"]) { padding-block: 10px; } }
 /* on the board alone, the same as in frame.css for the fields drawn by hand: a layer for each, or Chromium paints a part of the tile again, one step of colour beside the rest */
 @media (prefers-reduced-motion: reduce) { [data-board-tiles] [data-place] :is(input:not([type="range"]), textarea) { will-change: transform; } }
+/* AR-21.6, the parts of the frame. A bar, a menu at the side and the way back up stand at the edge of their tile, as at the edge of a page */
+[data-place]:is([data-place="top-bar"], [data-place="side-nav"], [data-place="breadcrumbs"]) { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0; }
+[data-place="side-nav"] { grid-template-rows: minmax(0, 1fr); } [data-place="side-nav"] > [data-part="side-nav"]:not([popover]) { height: 100%; }
+[data-place]:is([data-place="many-tabs"], [data-place="tree"], [data-place="list-to-select"], [data-place="move-by-hand"], [data-place="two-panes"], [data-place="page-head"]) { grid-template-columns: minmax(0, 1fr); } [data-place]:is([data-place="many-tabs"], [data-place="tree"], [data-place="list-to-select"], [data-place="move-by-hand"]) { align-content: start; }
+[data-place="many-tabs"] { padding: 12px; } [data-place="tree"] { padding: calc(12px - max(0px, var(--a-hit) - 44px) / 2) 12px; } [data-place="two-panes"] { grid-template-rows: minmax(0, 1fr); align-content: stretch; } [data-place="two-panes"] p { margin: 0; }
+[data-place]:is([data-place="product-menu"], [data-place="commands"], [data-place="tour"]) { place-content: center; grid-auto-flow: column; gap: 12px; padding: 0; }

@@ -127,7 +127,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .icon:active:not([aria-disabled="true"], :disabled) { background: var(--fg); color: var(--bg); } .icon:focus-visible { outline-offset: -4px; } @media (hover: hover) { .icon:hover:not([aria-disabled="true"], :active, :disabled) { background: var(--soft); } }
 
 /* ---- Field. The line of the search: thin letters on one hairline. What is wrong has the red line and the red point ---- */
-.wrong { color: var(--fg); letter-spacing: 0; } .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--red); }
+
 /* ---- Card. The picked point and what is said of it. The sphere comes up behind the words, and thin lines go from the picked point to other points ---- */
 .peek { position: relative; padding: var(--edge) var(--edge) 0; } .peek > .k { display: flex; align-items: center; gap: 8px; } .peek > .k > .sq { order: -1; } .peek > .h { margin: 7px 0 5px; font-size: min(26px, 15.500cqw); white-space: nowrap; } .peek > .mu { font-size: 14px; }
 .in-view { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); } .world { position: relative; overflow: hidden; margin-top: 8px; } .world > .globe { position: absolute; left: 50%; top: 2px; width: 104cqw; translate: -50% 0; }

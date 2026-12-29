@@ -51,7 +51,7 @@ def page() -> str:
     css = lambda f: board_build.for_document((LOOK / f).read_text("utf-8"))
     faces = re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode((LOOK / m[1]).read_bytes()).decode(), "".join(css(f)[0] for f in SHEETS))
     lib = "\n".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "dialog.css", "side-panel.css"))
-    look = "\n".join([(LOOK / "design" / "tokens.css").read_text("utf-8"), *(css(f)[1] for f in SHEETS)])
+    look = "\n".join([(LOOK / "design" / "tokens.css").read_text("utf-8"), *(css(f)[1] for f in SHEETS), (HERE / "frame-by-hand.css").read_text("utf-8")])
     files = [UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in PARTS)]
     return f"""<!doctype html>
 <html lang="en">

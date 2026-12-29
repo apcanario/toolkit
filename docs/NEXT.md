@@ -1,5 +1,14 @@
 # Next
 
+**The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-6.jpg`, `phone-6.jpg`, `desktop-6.jpg` and `open-6.jpg`, and the merge.
+- Next: AR-21.7, the seven that say how it goes.
+- For AR-21.8: `docs/plans/ar-21/frame.mjs` puts a page together from eleven of these with `take.py`. The example app can begin there.
+- Backlog, a find: an app with `p { text-transform: uppercase }` changes the hint and the error of a `field`: they have no `text-transform` of their own in `ui/lib/draw/field.css`.
+- Backlog, a find: with one level at a time `pick-in-levels` keeps the line at the side of a level that has none beside it. rcl had it before.
+- For who compares with `same.mjs`: `pick-in-levels` with the views 8 and 9 in one call can stop at a line that is not there. One call for each of the two goes through.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge.
 - Next: AR-21.5, the ten of tables.

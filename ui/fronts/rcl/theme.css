@@ -65,3 +65,15 @@
 [data-part="time-field"] > [data-el="input"] { font-weight: 400; } [data-part="search"] > [data-el="input"]:focus-visible { outline-offset: 4px; }
 @media (hover: hover) { [data-part="edit-in-place"] [data-el="save"]:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } } [data-part="edit-in-place"] [data-el="save"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--red); color: var(--bg); box-shadow: none; }
 :is([data-part="checkbox"], [data-part="radio"]) > [data-el="item"]:active:not(:has(:disabled)) > [data-el="box"] { background: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+/* AR-21.6: the frame */
+:root { --a-quiet-soft: color-mix(in srgb, var(--fg) 70%, var(--bg)); } [data-part="list-to-select"] { --a-quiet-soft: color-mix(in srgb, var(--fg) 68%, var(--bg)); }
+/* the large name of a page and the line that one writes a command in have the thin letters, set close */
+[data-part="page-head"] [data-el="title"] { line-height: 1.1; letter-spacing: -.02em; } [data-part="commands"] > [data-el="head"] > [data-el="input"] { font-size: calc(24px - 6px * var(--a-dense)); font-weight: 300; }
+/* what one reads in a tour stays as large in the dense size, as in a dialog */
+[data-part="tour"] { --a-size: 16px; } [data-part="tour"] > [data-el="foot"] > [data-kind="main"]:is(:hover, :active):focus-visible { outline-color: var(--red); }
+/* a row behind the button "More" is that of a menu: a hand gives it the soft ground and does not fill it */
+@media (hover: hover) { [data-part="page-head"] [data-el="fold"][popover] > [data-part="button"]:hover:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--soft); --on-fill: var(--fg); } }
+/* a field is one line, also in the bar and for levels */
+@media (hover: hover) { [data-part="top-bar"] > form > [data-el="input"]:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } [data-part="top-bar"] > form > [data-el="input"]:focus-visible { outline-offset: calc(4px - 3px * var(--a-dense)); }
+@media (hover: hover) { [data-part="pick-in-levels"] > [data-el="opener"]:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--soft); } }
+[data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); } [data-part="pick-in-levels"] { --a-off-field: .5; }

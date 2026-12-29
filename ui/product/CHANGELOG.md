@@ -14,6 +14,10 @@ What is new for a person who uses the library, the newest version first. The for
   - A class of the theme, as `.d-tag`, is not there any more, if your CSS used one.
 
 - **`rcl`: the same for the 13 of forms:** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Copy them into your page again. The one that sends or goes on says `data-kind="main"`.
+- **`rcl`: the same for the 13 of the frame:** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour`. Copy them into your page again. Three things are new in the markup:
+  - The first action of a `page-head`, and the last buttons of a `tour`, say `data-kind="main"`.
+  - The button "More" of a `page-head` has `data-part="button"`.
+  - A button in a `top-bar` that is a lens and no word says `data-sign="lens"`. With words it needs nothing.
 - **`field`, `select`, `checkbox`, `radio` and `search` have new markup in `rcl`, `esc`, `portfolio` and `grv`,** with no class and no box round the input. Copy them again. What you see too:
   - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
   - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
@@ -22,6 +26,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 - **One markup for each theme.** The 20 components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
 - **The 13 of forms in `esc`, `portfolio` and `grv`,** with the same markup as in `rcl`, and `field`, `select`, `checkbox`, `radio` and `search` with one markup in the four.
+- **The 13 of the frame in `esc`, `portfolio` and `grv`,** with the same markup as in `rcl`: the bar at the top, the menu at the side, the way back up, tabs, the head of a page, and what goes with them. A whole page changes its theme with one line.
 - **`any-colour`,** a field for any colour. A person types a code or a name, or picks by hand in a box with an area, the hue and your own colours; all of it goes by key. Your form gets `#rrggbb`, and what is no colour is held back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`stars`,** one to five stars to give, as native radio buttons with a way to take them back, or a score that others gave, full to a part of a star. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`floating-button`,** the main action of a page, always in reach at the foot of the window. It is one button, or a button with a small menu. Its words can go while a person reads down, and come back on the way up; the keyboard reaches it before the page, and what has the focus is not under it. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.

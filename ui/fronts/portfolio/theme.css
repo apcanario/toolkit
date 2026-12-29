@@ -31,3 +31,16 @@
 [data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
 /* layout: the orange begins at the margin, where the words begin */
 [data-part="stars"] [data-el="row"] { margin-inline-start: 0; }
+/* AR-21.6: the frame. The name stands in the narrow letters on the ink, the pages beside it are light, and the one where one is stands on the orange */
+[data-part="top-bar"] { --a-weight-control: 400; --a-size: calc(15px - 1px * var(--a-dense)); border-bottom-width: var(--band-rule); } [data-part="top-bar"] > [data-el="name"], [data-part="product-menu"] [data-el="name"] { font-weight: 900; font-size: calc(22px - 4px * var(--a-dense)); }
+[data-part="side-nav"] { --a-weight-control: 400; border-inline-end-width: var(--band-rule); }
+:is([data-part="top-bar"], [data-part="side-nav"], [data-part="product-menu"]) [data-el="link"][aria-current]:not([aria-current="false"], :active), [data-part="many-tabs"] [data-el="tab"][aria-selected="true"]:not(:active) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); --a-quiet: var(--on-orange); --a-quiet-soft: var(--on-orange); }
+/* heavy under a finger too, so a press moves nothing */
+:is([data-part="top-bar"], [data-part="side-nav"]) [data-el="link"][aria-current]:not([aria-current="false"]), [data-part="many-tabs"] [data-el="tab"][aria-selected="true"] { font-weight: 700; }
+[data-part="page-head"], [data-part="many-tabs"] { border-bottom-width: var(--band-rule); }
+/* four rows stand in the tile of a phone */
+[data-part="list-to-select"] { --a-size: calc(16px - 2px * var(--a-dense)); }
+/* a wrong value stands on the orange, and all in it is in the ink of that */
+[data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]:not(:active) { --a-quiet: var(--on-orange); --a-quiet-soft: var(--on-orange); }
+/* layout: the orange begins at the margin of the page, and not the words on it */
+[data-part="many-tabs"] > [data-part="tabs"] { margin-inline-start: 0; }
