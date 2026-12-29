@@ -65,17 +65,21 @@ function usersOfPlans(root) {
 
 /** Does the layout of a component stay in it? The page of another one can have this sheet on it, so each rule must be for the component or for what stands inside of it. In doubt: no. */
 export function staysIn(css, name) {
-  const code = css.replace(/\/\*[\s\S]*?\*\//g, ' '), own = `[data-part="${name}"]`;
-  if (/@(?:property|import|layer|font-face|namespace|page|counter-style)\b/.test(code)) return false;
+  // one pass for both: a string can hold the sign of a comment, and a comment a quote. Then no bracket of a text or an address is left; an address with no quotes that holds one is a doubt
+  const code = css.replace(/\/\*[\s\S]*?\*\/|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/g, m => m[0] === '/' ? ' ' : /[{};]|\/\*/.test(m) ? '""' : m), own = `[data-part="${name}"]`;
+  if (/url\([^)"']*[{};]/.test(code) || /@(?:property|import|layer|font-face|namespace|page|counter-style)\b/.test(code)) return false;
   // a list, a selector or a row of compounds, cut where no bracket is open
   const cut = (text, at) => { const out = ['']; let depth = 0; for (const c of text) { if (c === '(' || c === '[') depth++; if (c === ')' || c === ']') depth--; if (!depth && at.includes(c)) out.push(c, ''); else out[out.length - 1] += c; } return out; };
   const each = list => cut(list, ',').filter((_, i) => !(i % 2)).map(one => one.trim());
-  // is each element that this compound can be the component? :is() and :where() are, when each of their list is; what stands in :not() and :has() is not
-  const is = compound => { const groups = [...compound.matchAll(/:(?:is|where)\(((?:[^()]|\([^()]*\))*)\)/g)]; return compound.replace(/:[\w-]+\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, '').includes(own) || groups.some(([, list]) => each(list).every(inside)); };
+  // what stands in :not() and :has(), with all brackets in it, is another element
+  const without = text => { let out = '', depth = 0; for (let i = 0; i < text.length; i++) { if (!depth && /^:(?:not|has)\(/.test(text.slice(i))) { depth = 1; i += 4; continue; } if (depth) { if (text[i] === '(') depth++; if (text[i] === ')') depth--; } else out += text[i]; } return out; };
+  // is each element that this compound can be the component? :is() and :where() are, when each of their list is
+  const is = whole => { const compound = without(whole), groups = [...compound.matchAll(/:(?:is|where)\(((?:[^()]|\([^()]*\))*)\)/g)]; return compound.replace(/:[\w-]+\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, '').includes(own) || groups.some(([, list]) => each(list).every(inside)); };
   const inside = one => {
     const row = cut(one.replace(/\s*([>~+])\s*/g, '$1').trim().replace(/\s+/g, ' '), ' >~+'), at = row.findIndex((c, i) => !(i % 2) && is(c));
     return at >= 0 && !['~', '+'].includes(row[at + 1]);
   };
+  const beside = one => { const row = cut(one.replace(/\s*([>~+])\s*/g, '$1').trim().replace(/\s+/g, ' '), ' >~+').filter(Boolean), at = row[0]?.startsWith('&') ? 1 : 0; return ['~', '+'].includes(row[at]) || one.includes('&') && !/^&[^&]*$/.test(one); };
   const stack = [];
   for (const [, head, sign] of code.matchAll(/([^{};]*)([{};])/g)) {
     if (sign === '}') { stack.pop(); continue; }
@@ -85,7 +89,7 @@ export function staysIn(css, name) {
     if (/^@(?:-webkit-)?keyframes\b/.test(text)) { if (!new RegExp(`^@\\S+\\s+${name}(?:-|$)`).test(text)) return false; stack.push('keys'); continue; }
     if (text.startsWith('@')) { if (!/^@(?:media|supports|container|starting-style)\b/.test(text)) return false; stack.push(up); continue; }
     // inside of a rule for the component: what stands in it, and itself, and not what stands beside it
-    if (up === 'own' ? each(text).some(one => /^&?\s*[~+]/.test(one) || one.includes('&') && !/^&[^&]*$/.test(one)) : !each(text).every(inside)) return false;
+    if (up === 'own' ? each(text).some(beside) : !each(text).every(inside)) return false;
     stack.push('own');
   }
   return true;

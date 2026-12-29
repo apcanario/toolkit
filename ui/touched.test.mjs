@@ -68,7 +68,9 @@ test('a style sheet that can reach another component starts all', () => {
   assert.ok(staysIn('[data-part="a"] { b: c } @media (x) { [data-part="a"] [data-el="b"], :is([data-part="a"] p, [data-part="a"][open]) i { d: e; &:hover { f: g } } } @keyframes a-in { from { x: y } to { x: z } }', 'a'));
   for (const css of ['p { a: b }', '[data-part="a"], button { a: b }', '[data-part="ab"] { a: b }', ':host { a: b }', '@media (x) { [data-el="b"] { c: d } }', '@layer x { [data-part="a"] { b: c } } * { d: e }', '@keyframes a { to { x: y } } p { a: b }',
     ':not([data-part="a"]) > button { c: d }', '[data-part="a"] ~ * { c: d }', '[data-part="a"] + [data-part="b"] { c: d }', 'body:has([data-part="a"]) button { c: d }', '[data-part="a"] { & ~ button { c: d } }', '[data-part="a"] { + b { c: d } }', '[data-part="a"] { p & { c: d } }',
-    ':is([data-part="a"], button) { c: d }', '@keyframes spin { to { x: y } }', '@property --gap { syntax: "*" }', '@media (x) { [data-part="a"] { b: c } } p { d: e }']) assert.equal(staysIn(css, 'a'), false, css);
+    ':is([data-part="a"], button) { c: d }', '@keyframes spin { to { x: y } }', '@property --gap { syntax: "*" }', '@media (x) { [data-part="a"] { b: c } } p { d: e }',
+    ':not(:is([data-part="a"])) > button { c: d }', 'body:has(:where([data-part="a"])) button { c: d }', '[data-part="a"] { &:is(p) ~ q { c: d } }', '[data-part="a"] { &[open] + p { c: d } }',
+    '[data-part="a"]::before { content: "/*" } p { c: d } q::before { content: "*/" }', '[data-part="a"] { x: url("a;b{c") } p { c: d }', '[data-part="a"] { x: url(a;b{c) } p { c: d }']) assert.equal(staysIn(css, 'a'), false, css);
   assert.equal(M('ui/lib/drawer.css').all, true); // it has a rule for what stands beside a drawer
 });
 
