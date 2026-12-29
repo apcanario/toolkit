@@ -19,12 +19,13 @@ import board_build  # noqa: E402
 
 LOOKS, PARTS = ("rcl", "esc", "portfolio", "grv"), ("button", "menu", "floating-button", "two-lists")
 bare = lambda part: (UI / "lib" / "parts" / f"{part}.html").read_text("utf-8").strip()
+MORE = '<li data-el="item" data-value="currency"><span data-el="words">Currency</span></li><li data-el="item" data-value="reminder"><span data-el="words">Last reminder</span></li><li data-el="item" data-value="by"><span data-el="words">Made by</span></li><li data-el="item" data-value="note"><span data-el="words">Note</span></li>'  # so the first list scrolls
 ORDERS = (("Mill Bakery", "Twelve rye loaves", "Friday"), ("Harbour School", "Forty rolls", "Friday"), ("North Garage", "Two butter cakes", "Saturday"), ("West Clinic", "Twenty oat loaves", "Saturday"), ("Old Mill Hotel", "Sixty rolls, cut", "Sunday"), ("River Kindergarten", "Eight spelt loaves", "Monday"), ("Town Hall", "One large cake", "Monday"), ("Station Kiosk", "Thirty rolls", "Tuesday"), ("Print Shop", "Six rye loaves", "Tuesday"), ("Garden Centre", "Four fruit cakes", "Wednesday"), ("Night Shift", "Ten oat loaves", "Thursday"), ("Lake Camping", "Fifty rolls", "Thursday"))
 SWITCH = "".join(f'<button type="button" data-part="button" data-look-to="{n}">{n}</button>' for n in LOOKS)
 BODY = f"""<div class="new">{bare("floating-button")}</div><main data-place="page"><div class="over"><p>Bakery</p></div>
 <div class="looks" role="group" aria-label="Theme">{SWITCH}</div>
 <section id="orders"><h2>Orders</h2><ul class="flat">{"".join(f"<li><b>{who}</b><span>{day}</span><em>{what}</em></li>" for who, what, day in ORDERS)}</ul><button type="button" data-part="button" class="old">New order</button></section>
-<section id="columns"><h2>Columns of the invoice list</h2><div class="new">{bare("two-lists")}</div>
+<section id="columns"><h2>Columns of the invoice list</h2><div class="new">{bare("two-lists").replace("</ul>", MORE + "</ul>", 1)}</div>
 <div class="old ticks">{"".join(f'<label><input type="checkbox"{" checked" if on else ""}> {name}</label>' for name, on in (("Invoice number", 1), ("Customer", 1), ("Address", 0), ("Sum", 1), ("Due date", 0), ("State", 1), ("Tax", 0), ("Phone", 0), ("Order number", 0)))}</div></section></main>"""
 OWN = """[data-place="page"] { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(40px - 12px * var(--a-dense)); min-height: 100vh; padding: 32px 32px 96px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; align-items: center; min-height: var(--a-hit); padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over > p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }

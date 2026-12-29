@@ -3,7 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
 
-const PART = bare('two-lists').replace('data-el="two-lists"', 'data-el="two-lists" id="part"'), HTML = `<button type="button" id="before">Before</button>${PART}`, CLEAN = HTML.replaceAll(' aria-selected="true"', ''), CSS = 'button, input { min-width: 44px; min-height: 44px; font: inherit; } [data-el="item"] { min-height: 44px; } h3 { font-size: 16px; }';
+// four more than the markup has, so the first list scrolls
+const MORE = [['currency', 'Currency'], ['reminder', 'Last reminder'], ['by', 'Made by'], ['note', 'Note']].map(([v, w]) => `<li data-el="item" data-value="${v}"><span data-el="words">${w}</span></li>`).join('');
+const PART = bare('two-lists').replace('</ul>', `${MORE}</ul>`).replace('data-el="two-lists"', 'data-el="two-lists" id="part"'), HTML = `<button type="button" id="before">Before</button>${PART}`, CLEAN = HTML.replaceAll(' aria-selected="true"', ''), CSS = 'button, input { min-width: 44px; min-height: 44px; font: inherit; } [data-el="item"] { min-height: 44px; } h3 { font-size: 16px; }';
 const FROM = ['address', 'due', 'tax', 'phone', 'order', 'currency', 'reminder', 'by', 'note'], TO = ['number', 'customer', 'sum', 'state'];
 /** The two lists; * is a tick. */
 const lists = (page: Page) => page.evaluate(() => ['from', 'to'].map(n => [...(window as any).one(`[data-el="${n}"]`).querySelectorAll('[data-el="item"]')].map((i: any) => i.dataset.value + (i.getAttribute('aria-selected') === 'true' ? '*' : ''))));

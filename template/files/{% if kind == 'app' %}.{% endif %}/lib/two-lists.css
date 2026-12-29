@@ -19,5 +19,5 @@
 :where([data-part="two-lists"]) [hidden] { display: none; }
 @container (max-width: 560px) {
   :where([data-part="two-lists"] > [data-el="lists"]) { grid-template-columns: minmax(0, 1fr); }
-  :where([data-part="two-lists"] [data-el="ways"]) { flex-direction: row; justify-content: start; }
+  :where([data-part="two-lists"] [data-el="ways"]) { flex-flow: row wrap; justify-content: start; }
 }

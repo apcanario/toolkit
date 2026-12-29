@@ -43,7 +43,7 @@
 :where([data-part="two-lists"]) [hidden] { display: none; }
 @container (max-width: 560px) {
 :where([data-part="two-lists"] > [data-el="lists"]) { grid-template-columns: minmax(0, 1fr); }
-:where([data-part="two-lists"] [data-el="ways"]) { flex-direction: row; justify-content: start; }
+:where([data-part="two-lists"] [data-el="ways"]) { flex-flow: row wrap; justify-content: start; }
 }</style>
 <style data-look="rcl" media="all">:host {
 --bg: #efeee9;
@@ -161,6 +161,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-sign="plus"]) { --sign: var(--a-sign-plus); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"])::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] [data-el="words"]) { margin-inline-start: var(--floating-gap); }
+[data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] > [data-part="button"]) { width: var(--floating-high); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] [data-el="words"]) { margin: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"]))::before { background: currentColor; }
@@ -207,6 +208,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"])::placeholder { color: var(--a-quiet); opacity: 1; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover) { --tint: var(--a-soft); --box: var(--a-ink); }
+[data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover)::placeholder { color: var(--a-ink); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="item"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); padding: calc((6 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -269,6 +271,11 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="cut-words"] > [data-el="all"]:focus-visible) { outline-offset: 2px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-place]), [data-cell][data-cell]:has(> [data-place]) :where([data-part]) { -webkit-font-smoothing: antialiased; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]) { --a-mark-main: oklch(from var(--dot) min(l, .58) c h); }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:hover) { --fill: var(--bg); --on-fill: var(--fg); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:active) { --fill: var(--bg); --on-fill: var(--fg); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="comments"] [data-el="field"]) { border-color: transparent transparent var(--fg); background: transparent; }
 @media (hover: hover) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="comments"] [data-el="field"]:hover) { box-shadow: 0 1px 0 var(--fg); }
@@ -476,6 +483,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-sign="plus"]) { --sign: var(--a-sign-plus); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"])::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] [data-el="words"]) { margin-inline-start: var(--floating-gap); }
+[data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] > [data-part="button"]) { width: var(--floating-high); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] [data-el="words"]) { margin: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"]))::before { background: currentColor; }
@@ -522,6 +530,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"])::placeholder { color: var(--a-quiet); opacity: 1; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover) { --tint: var(--a-soft); --box: var(--a-ink); }
+[data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover)::placeholder { color: var(--a-ink); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="item"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); padding: calc((6 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -687,6 +696,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-sign="plus"]) { --sign: var(--a-sign-plus); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"])::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] [data-el="words"]) { margin-inline-start: var(--floating-gap); }
+[data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] > [data-part="button"]) { width: var(--floating-high); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] [data-el="words"]) { margin: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"]))::before { background: currentColor; }
@@ -733,6 +743,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"])::placeholder { color: var(--a-quiet); opacity: 1; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover) { --tint: var(--a-soft); --box: var(--a-ink); }
+[data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover)::placeholder { color: var(--a-ink); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="item"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); padding: calc((6 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -917,6 +928,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-sign="plus"]) { --sign: var(--a-sign-plus); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"])::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] [data-el="words"]) { margin-inline-start: var(--floating-gap); }
+[data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] > [data-part="button"]) { width: var(--floating-high); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"][data-small] [data-el="words"]) { margin: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"]))::before { background: currentColor; }
@@ -963,6 +975,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"])::placeholder { color: var(--a-quiet); opacity: 1; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover) { --tint: var(--a-soft); --box: var(--a-ink); }
+[data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:hover)::placeholder { color: var(--a-ink); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="search"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="two-lists"] [data-el="item"]) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); padding: calc((6 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1058,7 +1071,7 @@ button.old { margin-top: 16px; } .ticks { display: grid; gap: 0; } .ticks label 
 <section id="columns"><h2>Columns of the invoice list</h2><div class="new"><div data-part="two-lists" data-el="two-lists" role="group" aria-label="Columns of the invoice list">
 <div data-el="lists">
 <div data-el="from">
-<div data-el="head"><h3 data-el="name">Not in the list</h3><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">2 of 9 ticked</span></div>
+<div data-el="head"><h3 data-el="name">Not in the list</h3><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">2 of 5 ticked</span></div>
 <input type="search" data-el="search" aria-label="Find one that is not in the list" placeholder="Find" autocomplete="off" data-text="{count} found">
 <ul data-el="list">
 <li data-el="item" data-value="address"><span data-el="words">Address</span></li>
@@ -1066,11 +1079,7 @@ button.old { margin-top: 16px; } .ticks { display: grid; gap: 0; } .ticks label 
 <li data-el="item" data-value="tax"><span data-el="words">Tax</span></li>
 <li data-el="item" data-value="phone"><span data-el="words">Phone</span></li>
 <li data-el="item" data-value="order" aria-selected="true"><span data-el="words">Order number</span></li>
-<li data-el="item" data-value="currency"><span data-el="words">Currency</span></li>
-<li data-el="item" data-value="reminder"><span data-el="words">Last reminder</span></li>
-<li data-el="item" data-value="by"><span data-el="words">Made by</span></li>
-<li data-el="item" data-value="note"><span data-el="words">Note</span></li>
-</ul>
+<li data-el="item" data-value="currency"><span data-el="words">Currency</span></li><li data-el="item" data-value="reminder"><span data-el="words">Last reminder</span></li><li data-el="item" data-value="by"><span data-el="words">Made by</span></li><li data-el="item" data-value="note"><span data-el="words">Note</span></li></ul>
 <p data-el="none" hidden>All of them are in the list</p>
 <p data-el="nothing" hidden>Nothing has these letters</p>
 </div>

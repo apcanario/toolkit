@@ -763,6 +763,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="floating-button"] > [data-sign="plus"]):where(:not([class])) { --sign: var(--a-sign-plus); }
 :root:root :where([data-part="floating-button"] > [data-part="button"]):where(:not([class]))::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
 :root:root :where([data-part="floating-button"] [data-el="words"]):where(:not([class])) { margin-inline-start: var(--floating-gap); }
+:root:root :where([data-part="floating-button"][data-small] > [data-part="button"]):where(:not([class])) { width: var(--floating-high); padding: 0; }
 :root:root :where([data-part="floating-button"][data-small] [data-el="words"]):where(:not([class])) { margin: 0; }
 :root:root :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])):where(:not([class])) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
 :root:root :where([data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])):where(:not([class]))::before { background: currentColor; }
@@ -1261,6 +1262,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="two-lists"] [data-el="search"]):where(:not([class]))::placeholder { color: var(--a-quiet); opacity: 1; }
 @media (hover: hover) {
 :root:root :where([data-part="two-lists"] [data-el="search"]:hover):where(:not([class])) { --tint: var(--a-soft); --box: var(--a-ink); }
+:root:root :where([data-part="two-lists"] [data-el="search"]:hover):where(:not([class]))::placeholder { color: var(--a-ink); }
 }
 :root:root :where([data-part="two-lists"] [data-el="search"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 :root:root :where([data-part="two-lists"] [data-el="item"]):where(:not([class])) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); padding: calc((6 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }

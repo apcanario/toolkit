@@ -5,7 +5,7 @@
 [data-part="floating-button"] > [data-part="button"]::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
 [data-part="floating-button"] [data-el="words"] { margin-inline-start: var(--floating-gap); }
 /* the words went: the sign stands in the middle */
-[data-part="floating-button"][data-small] [data-el="words"] { margin: 0; }
+[data-part="floating-button"][data-small] > [data-part="button"] { width: var(--floating-high); padding: 0; } [data-part="floating-button"][data-small] [data-el="words"] { margin: 0; }
 /* on the tone of a press the sign has the ink of the words. While the menu is open the plus is a cross: the same button closes it */
 [data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"]) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); } [data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])::before { background: currentColor; }
 [data-part="floating-button"] > [data-sign="plus"][aria-expanded="true"]::before { rotate: 45deg; }
