@@ -1693,6 +1693,44 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.45: charts, points
+
+To press: `points.html`, one file (`build-45.py`). A bakery again: cold and hot drinks by the degrees of the day, with one day that stands apart, two days at one point and one day whose degrees nobody wrote down; how long a delivery takes by its way; and the weight of a loaf, day by day. A switch for the four themes that the base draws. The address picks: `points.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=11&open=1&grey=1` (what each does: the head of `build-45.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px, light and dark: with no colour, by key, two at one point, a scale that is not from 0, the table open, from right to left, at 320 px and dense | `phone-45.jpg` |
+| Before and after at 1440 px, dense, with no colour too, and at 1024 px for a finger | `desktop-45.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-45.jpg` |
+
+No new page was read for it: the sources stand under AR-18.43.
+
+## Decided
+
+- **A third kind, `data-kind="points"`,** on the table, the words over the plot, the hand and the states of the lines.
+- **The place along the foot is a column of the table,** with `data-kind="along"` on its head. So a row keeps its name ("Friday 12 June"), and the table shows both numbers of it. Lost: the number in the `th` alone, as AR-18.43 thought. It works too, but then "30 degrees" is the name of the day.
+- **The name under the scale is the head of that column.** Nothing new to write, and it cannot say something else than the table.
+- **The scale along the foot begins near the first point,** also when that is not 0. A point says where it stands and not how long it is, and the words of the scale say where that is. The scale at the side keeps the rule of the lines, with its sentence and its broken foot.
+- **A row with no place is not drawn, and is counted in words** (`lost`): "Not drawn, for nobody wrote down the degrees: 1". Lost: to put it at 0, or to leave it out and say nothing.
+- **Two rows at one point make a larger one.** Its area is that of two, three, or four and more; the arrows go to each. Lost: to move one aside, for then it stands at a number that is not in the table.
+- **The main one is full and lies below, the others are open forms:** circle, square, triangle, a square on its corner. So what lies under a point is seen, and nobody needs the colour.
+- **A mouse finds the nearest point,** and not only the nearest row along the foot: two days with nearly the same degrees can stand far apart.
+- **No line through the points,** and no number for how well they go together. Points do not say that one thing makes the other, and the guide asks for a sentence that does not say it.
+- **Orange in portfolio and grv,** with an edge of ink, as their bars.
+
+## Left out, with its reason
+
+- The name of a point beside it, for the one that stands apart: in the backlog. The sentence and the words over the plot name it.
+- A third number as the size of a point: people compare areas badly, and the size says here how many rows there are.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-chart
+cd ui && npx playwright test front-check -g "chart"
+node docs/plans/ar-18/faults-45.mjs                             # 25 planted faults of the library, each is found
+```
+
 # AR-18.44: charts, bars
 
 To press: `bars.html`, one file (`build-44.py`). A bakery again: orders beside each other, with a month that has no number and one that has 0; what was sold, with long names, as bars that lie; all orders in a pile; and money that goes under 0. A switch for the four themes that the base draws. The address picks: `bars.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=May&open=1&grey=1&lying=1` (what each does: the head of `build-44.py`).

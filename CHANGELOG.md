@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-18.45: charts, points (no version)
+AR-18.45 · 2026-12-29 · 08:28 to TIME
+- **`chart` with `data-kind="points"`:** the third kind, for two numbers of each thing. A column with `data-kind="along"` on its head says where each row stands along the foot, and gives that scale its name.
+- **Honest:** no line joins the points. A row with no place is not drawn and is counted in words. Two rows at one point make a larger one.
+- **Right with no colour:** four forms, the main one full and the others open. The front check measures it.
+- **By mouse** one reads the nearest point, by key each row, also two at one point.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/points.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.44: charts, bars (no version)
 AR-18.44 · 2026-12-29 · 07:22 to 08:19 UTC · 57 min
 - **`chart` with `data-kind="bars"`:** the second kind, on the table, scale, words and keys of the lines. Beside each other, in a pile (`data-pile`), or lying (`data-lying`), where a long name is whole.

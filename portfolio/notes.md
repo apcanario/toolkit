@@ -880,6 +880,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.45: charts, points
+- **Changed:** `chart` draws points too, with a scale of numbers along the foot.
+- **Decision:** the place of a row is a column of its table, so the row keeps its name and the scale takes its name from the head of the column. Lost: the number in the name of the row. Two rows at one point make a larger one. Lost: to move one aside, which would show a number that is not in the table. A row with no place is counted in words over the plot.
+- **Numbers:** 25 planted faults in the code (`docs/plans/ar-18/faults-45.mjs`) and one in the look (`ui/tests/front-check.spec.ts`), each found.
+- **Went wrong:** four of the 25 planted faults were not found at first. One was that nothing says that a row is not drawn: the test read the words of an element that was hidden. On the first pictures full points that touch were one spot, and a circle looked smaller than a square of the same size.
+- **Picture:** `docs/plans/ar-18/phone-45.jpg`, `docs/plans/ar-18/desktop-45.jpg`, `docs/plans/ar-18/themes-45.jpg`
+
 ### AR-18.44: charts, bars
 - **Changed:** `chart` draws bars too: beside each other, in a pile, or lying.
 - **Decision:** a second kind of one component, with one table and the same keys. Lost: a component of its own. Bars begin at 0 and no setting changes it. No number is an empty place and 0 a thick line, so nobody takes one for the other. The fillings are lines drawn in each bar. Lost: patterns of SVG, which need an `id` that two charts would share.
