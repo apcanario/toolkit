@@ -327,6 +327,7 @@ function find() {
     if (!states || !el.getClientRects().length || LISTS && !seen(el)) continue; // a closed drawer and a closed list have a place, and nobody sees them
     if (MANY && el.dataset.el === 'said') { if (!el.closest('[data-bare][data-part="act-on-many"]')) continue; put(el, 'tabindex', -1); } // the words take the focus with none ticked
     if (part === 'stars' && el.type === 'radio' && !el.checked && el.value < cell.querySelector(':checked').value) continue; // it is full, as the chosen one: the first empty one shows what a press does
+    if (part === 'plan' && cell.querySelector('[data-held]') && !el.closest('[data-el="tools"]') && !el.hasAttribute('data-held')) continue; // with one in the hand: that one and its buttons. The others were looked at before, as they are
     if (part === 'move-by-hand' && !seen(el)) continue; // the two buttons keep their place, and are there in the row that is in the hand
     if (part === 'picture-row' && el.dataset.el === 'link' && !inSight(el)) continue; // the ones in view show it, and there is no picture of one that is not
     if (part === 'large-number' && !el.matches('a')) continue; // one that is no link takes no press
@@ -340,6 +341,7 @@ function find() {
     if (part === 'tree') { const open = el.closest('[data-el="line"]').getAttribute('aria-expanded'); if (el.dataset.el === 'turn' && !open) continue; if (open !== 'false') states = states.filter(s => !['open', 'holds the chosen', 'on its way'].includes(s)); }
     if (part === 'pick-in-levels' && el.dataset.el === 'option') states = states.filter(s => has(el, 'aria-expanded') ? s !== 'chosen' && (s !== 'branch open' || el.ariaExpanded === 'false') && (s !== 'holds the chosen' || !has(el, 'data-holds')) : !['branch open', 'holds the chosen'].includes(s) && (s !== 'chosen' || el.ariaSelected === 'false'));
     if (part === 'any-colour' && el.dataset.el === 'option' && el.ariaChecked === 'true' || part === 'stars' && el.checked) states = states.filter(s => s !== 'chosen');
+    if (part === 'plan' && el.hasAttribute('data-held')) states = ['focus']; // it is filled already, as what is pressed
     if (part === 'foot-bar' && el.ariaCurrent) states = states.filter(s => s !== 'current');
     if (part === 'menu' && own) states = states.filter(s => s !== 'on' || has(el, 'aria-checked')).filter(s => s !== 'level below open' || has(el, 'popovertarget'));
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
@@ -712,7 +714,7 @@ const check = window.check = {
     if (state === 'no work') items.forEach(li => li.remove());
     if (state === 'open') one('facts').open = true;
     await settled();
-    return { held: [one('when').textContent, one('put').textContent], open: [items[0].querySelector('[data-el="days"]').textContent], 'no work': [one('none').textContent], fixed: [bars().find(b => b.hasAttribute('data-fixed'))?.querySelector('[data-el="word"]').textContent] }[state];
+    return { held: [one('when').textContent, one('put').textContent], open: [items[0].querySelector('[data-el="days"]').textContent, bars().find(b => b.hasAttribute('data-fixed'))?.querySelector('[data-el="word"]').textContent], 'no work': [one('none').textContent] }[state];
   },
   /** The chart with four lines: the places of their signs over the plot. Or in one state: the words that must say it. */
   chartIs: async state => {

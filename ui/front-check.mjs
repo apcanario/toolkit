@@ -820,7 +820,7 @@ async function look(tab, job) {
       for (let n = 0; n < i; n++) if (greyed(seen[i], seen[n]) < DRAWN) say('state', `with no colour it looks as one that is ${sorts[n]}`, { state: sorts[i], element: 'way', box: b });
     }
     await tab.load(front, part, mode);
-    for (const state of ['fixed', 'open', 'no work', 'held']) {
+    for (const state of ['open', 'no work', 'held']) { // open: the word of one that is fixed is there too
       const row = await tab.do('planIs', 'row'), clip = grow(row, 0), still = await tab.shot(clip), words = await tab.do('planIs', state), now = await tab.do('words');
       for (const text of words) if (!now.some(w => w.text.toLowerCase().includes(text.toLowerCase()) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
       for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
