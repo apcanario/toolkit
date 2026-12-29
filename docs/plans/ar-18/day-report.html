@@ -1625,7 +1625,7 @@ function address(text) {
   try { url = new URL(String(text ?? '').trim()); } catch { return ''; }
   return WAYS.includes(url.protocol) && (url.protocol[0] !== 'h' || url.hostname) ? url.href : '';
 }
-/** The same for what a person types: "mill.example" and "mail@mill.example" are whole ones too. */
+/** The same for what a person types: "mill.example" is a whole one too, and so is one for a mail. */
 function typedAddress(text) {
   const words = text.trim();
   if (/\s/.test(words)) return '';
