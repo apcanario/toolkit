@@ -36,6 +36,16 @@
   "events": {
     "partchange": "{does, rules, sentence}. does: \"change\", when the rules that count are other ones: rules is a list for each group, [[{what, test, value}]], and sentence the words. A letter that is typed counts after 600 ms, or when one leaves the field. does: \"remove\", with {group, rule} too, before one goes: rules and sentence are those without it. does: \"add\", with {group}, before an empty rule comes: it does not count until it has a value. does: \"what\", with data-controlled alone and with {group, rule, what}: the rule is about another thing now. Draw its tests; until then it does not count. preventDefault() on add and remove keeps things as they are; a value that is typed stays typed"
   },
+  "types": {
+    "names": { "FilterRule": "{ what: string, test: string, value?: string }" },
+    "partchange": [
+      "{ does: 'change', rules: FilterRule[][], sentence: string }",
+      "{ does: 'remove', group: number, rule: number, rules: FilterRule[][], sentence: string }",
+      "{ does: 'add', group: number }",
+      "{ does: 'what', group: number, rule: number, what: string, rules: FilterRule[][], sentence: string }"
+    ],
+    "calls": { "read": "(el: Element) => FilterRule[][]", "say": "(el: Element) => string", "fill": "(el: Element, rules: FilterRule[][]) => FilterRule[]" }
+  },
   "calls": {
     "read(el)": "the rules of now, [[{what, test, value}]]: those that are ready",
     "say(el)": "the same as a sentence",

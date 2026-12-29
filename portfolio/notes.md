@@ -1181,6 +1181,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first probe said that the tile is there at once after a jump, which is true, and the right cause was nearly thrown away. Only the log of one silent press, 1 in 229 rounds, showed that the tile goes away again one frame later.
 - **Picture:** none.
 
+### AR-24.1: types that no hand writes
+- **Changed:** each component has types for TypeScript beside its script, 165 files. An app builds in strict mode with nothing switched off, and a wrong name is marked while one types.
+- **Decision:** one more entry in each contract, and a script that writes the files. Lost: to read the types out of the sentences of the contracts, for a sentence says `value` and not that it is a text; files by hand, which would be old after a month; and `any` for all that is not known.
+- **Numbers:** 136 contracts have the entry, 165 files are made from them in under a second (`ui/types.mjs`). Ten planted faults and an app with 19 faults, each found (`ui/tests/types-kit.spec.ts`).
+- **Went wrong:** the first types were written from reading the code, and all checks were green. Then the browser tests ran with a copy of the library that wrote down what each component really sends, and `tsc` compared it: 1,082 different details from all 123 components, and four components were wrong. An id that can be a number, an opener that can be nothing, words that can be missing, a file that is not there yet. Nobody had read those cases out of the code.
+- **Picture:** none, for nothing on a page changed.
+
 ### TK-50: the board answers at once in Safari
 - **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is not green as a whole yet: five of six parts in the best run.
 - **Decision:** the tiles are away only while the sheets change, and come back four at a time. Lost: to keep them away for good, which is faster still, for then no search, no Tab and no screen reader finds them. Lost too: all of them back in one frame, for the hand would wait 1.4 s for it.

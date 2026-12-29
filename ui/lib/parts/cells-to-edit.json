@@ -44,6 +44,12 @@
   "events": {
     "partchange": "{open, row, column, cell}, before a cell opens, and before it closes with the old value; preventDefault() leaves it. {row, column, value, was, words, cell}, before a new value is taken: was is the last one that was saved. preventDefault() keeps the cell open with what was typed; write why with setCustomValidity() on its field. Set e.detail.words when the cell shows other words than the value, and e.detail.until to the promise of the write: the person types on meanwhile, and when it fails, or gives false, the cell says so. The events of the table come up too: look at e.target"
   },
+  "types": {
+    "partchange": ["{ open: boolean, row: string, column: string, cell: HTMLTableCellElement }", "{ row: string, column: string, value: string, was: string, words: string, cell: HTMLTableCellElement }"],
+    "of": ["work-table"],
+    "listener": "{ until?: PromiseLike<unknown>, words?: string }",
+    "calls": { "isUnsaved": "(el: Element) => boolean" }
+  },
   "calls": {
     "isUnsaved(el)": "is something typed and not saved, on its way, or refused by the server? Ask it before a person leaves the page"
   },

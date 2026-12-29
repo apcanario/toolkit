@@ -11,6 +11,7 @@
   "layout": "hang.css: the box is fixed, and never outside the window",
   "states": { "closed": ":not(:popover-open)", "open": ":popover-open", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
   "events": { "partchange": "{open}, before the words come and before they go. preventDefault() stops the first one" },
+  "types": { "partchange": ["{ open: boolean }"], "calls": { "show": "(el: HTMLElement, at: HTMLElement) => void", "close": "() => void" } },
   "keys": { "Tab": "to the control: the words come at once; away from it: they go", "Escape": "takes the words away, and nothing that is under them; the focus stays where it is" },
   "rule": "the mouse rests half a second on the control, then the words come; for the next control at once. They stay while the mouse is on the control or on the words, and while the control has the focus of the keyboard. A press on the control takes them away. One at a time",
   "sets": ["role tooltip", "left, top, --hang-wide and --hang-high on the box", "data-hangs: the side that it took"],

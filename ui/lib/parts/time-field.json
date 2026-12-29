@@ -41,6 +41,7 @@
     "input, change": "native, and the same two after a time was taken from the box",
     "sync(part)": "the app calls it after it writes value, min, max, step or readOnly in code"
   },
+  "types": { "partchange": ["{ value: string }", "{ open: boolean }"], "of": ["field"] },
   "keys": {
     "Tab": "native: through the hour and the minutes of the input, and to the button. In the box one stop; when the focus leaves the box, it closes",
     "Enter, Space": "on the button: opens the box, with the focus on the time of the input, on the last one before it, or on the first that is free. On a time: takes it, and the box closes",

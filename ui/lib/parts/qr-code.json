@@ -40,6 +40,13 @@
   "events": {
     "partchange": "{ again: true } on the part, after a press on the button. The part waits then, until the app has brought a new address or text and taken data-is away; it can do so at once, in the listener. One that draws the whole part again there gives it an id, or the focus is lost. preventDefault() keeps the old state"
   },
+  "types": {
+    "partchange": ["{ again: true }"],
+    "calls": {
+      "codeOf": "(text: string, level?: 'L' | 'M' | 'Q' | 'H') => { rows: (0 | 1)[][], version: number, level: 'L' | 'M' | 'Q' | 'H', mask: number } | null",
+      "pathOf": "(code: { rows: (0 | 1)[][] }) => { d: string, box: string, count: number }"
+    }
+  },
   "calls": {
     "codeOf(text, level)": "the code of a text as rows of 0 and 1, or null when it is too long",
     "pathOf(code)": "the same as a path of an svg, with its viewBox"

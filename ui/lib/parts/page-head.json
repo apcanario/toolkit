@@ -32,6 +32,7 @@
     "click": "native, at each action, in the line and in the box: it is the same button",
     "partchange": "{open}, at the fold, before its box opens and before it closes. preventDefault() stops the opening"
   },
+  "types": { "partchange": ["{ open: boolean }"] },
   "keys": {
     "Tab": "native: the way up, the main action, the others or their button, and into the open box",
     "Enter, Space": "native: does what the button says; on the button of the box: opens and closes it",

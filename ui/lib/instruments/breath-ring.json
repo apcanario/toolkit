@@ -7,6 +7,11 @@
   "layout": "breath-ring.css, the same in each look: the ring in the middle, as wide as the smaller side of the box at --at: 1 and half of that at --at: 0, moved with a transform; the word in the middle, the line under it. The halo has its place and its size from the app",
   "states": { "rest": "--at: 0 on the ring, no word", "runs": "--at on the ring, 0 to 1, in steps of 0.0002; the word of the phase", "halo: phase": "data-phase=\"in\", \"out\" or \"hold\" on the part; none at rest", "focus": "ring:focus-visible", "pressed": "of the look, as a button" },
   "events": { "partchange": "{ phase, word } at each new phase of a run, in the frame that shows it, before the word is written. Not for the first phase of a run. phase: the key that the app gave", "click": "native, on the ring" },
+  "types": {
+    "partchange": ["{ phase: string, word?: string }"],
+    "names": { "BreathNow": "{ at?: number, key?: string, word?: string, text?: string, run?: unknown }" },
+    "calls": { "follow": "(part: Element, read: () => BreathNow) => void", "phase": "(part: Element, kind: 'in' | 'out' | 'hold' | null) => void" }
+  },
   "calls": { "follow(part, read)": "the clock of the app, and a look at it now. read() gives { at, key, word, text, run } while the breath runs: at 0 to 1, key a name of the phase that differs from the last one, run a value that changes when a new run begins. At rest it gives { text }. The app calls follow() again at each change of its own state: a ring at rest reads then, a ring that runs goes on", "phase(part, kind)": "the halo: the phase that begins now; null: rest" },
   "sets": ["--at on the ring", "the text of word and of text, only when it is new; a word of a new phase is written also when it is the same word", "aria-live=\"polite\" on word", "data-phase on a halo"],
   "controlled": "data-controlled changes nothing: the app gives each value already",

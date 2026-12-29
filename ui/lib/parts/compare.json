@@ -48,6 +48,7 @@
     "change": "native, on the line, when the finger leaves or a second one comes, and after a press",
     "partchange": "{on}, at a name with data-part=\"button\": the component button says that it was pressed. It stops nothing: to hold the line, disable the range"
   },
+  "types": { "of": ["button"], "calls": { "place": "(el: Element, value: number) => void" } },
   "calls": {
     "place(el, value)": "puts the line there in code, and sends nothing",
     "sync(el)": "of core.js, after the app wrote the value of the range itself"

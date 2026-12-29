@@ -24,6 +24,7 @@
   },
   "order": { "before, input": "as one reads: the unit is over the input or before it", "input, after": "as one reads: the unit is after the input or under it", "input, show": "as one reads: the button is after the input or under it" },
   "events": { "partchange": "{shown}, before the password is seen or hidden. preventDefault() leaves it as it is. Not when it is hidden because its form is sent. {valid} comes from the field" },
+  "types": { "partchange": ["{ shown: boolean }"], "of": ["field"] },
   "keys": { "Tab": "to the input, then to the button (native). A unit is no stop", "Enter, Space": "on the button: the password is seen, or hidden (native)" },
   "rule": "the unit is no part of the value. The label or the hint says it in words, for a screen reader gets it from there. The name of the button stays the same: on or off says the rest. When the form is sent or reset the password is hidden first",
   "sets": [

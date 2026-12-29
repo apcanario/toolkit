@@ -45,6 +45,11 @@
     "partchange": "at the part: {from, to, by}, the values of the two steps, before the step changes. by: next, back, step. preventDefault() stays where one is: call open() when your server has said yes. At the fold: {open}",
     "submit": "native, one time: on the last step, when all answers are right. A button with formnovalidate sends the form from each step, as it is"
   },
+  "types": {
+    "partchange": ["{ from: string, to: string, by: 'next' | 'back' | 'step' }", "{ open: boolean }"],
+    "of": ["form"],
+    "calls": { "open": "(part: Element, value: string, how?: { focus?: boolean }) => boolean" }
+  },
   "calls": { "open(part, value, {focus})": "go to a step in code. It asks nothing and sends no event. focus: false leaves the focus where it is. False: there is no such step" },
   "keys": {
     "Tab": "native: each step that one can go to, then the form",

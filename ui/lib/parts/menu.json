@@ -16,6 +16,7 @@
     "rest": "", "hover": ":hover, and the item has the focus then", "focus": ":focus-visible", "pressed": ":active", "off": "[aria-disabled=\"true\"]", "on": "[aria-checked=\"true\"]", "level below open": "[aria-expanded=\"true\"] on its item", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": { "partchange": "{value, on, item} for an item that a person chose: the menu is closed and the button has the focus. on: what the tick becomes; with no tick true. preventDefault() leaves the tick to the app. And {open}, before a menu opens and before it closes; preventDefault() stops the opening. Do not take the menu out of the page in answer to {open: false}: the value comes after it" },
+  "types": { "partchange": ["{ value: string, on: boolean, item: HTMLElement }", "{ open: boolean }"], "calls": { "openMenu": "(el: HTMLElement, at?: Place, end?: boolean) => void" } },
   "keys": {
     "Enter, Space": "on the button: opens it, the focus on the first item. On an item: does it, or opens its level below",
     "ArrowDown, ArrowUp": "on the button: opens it, the focus on the first item or on the last. In the menu: the next one, the one before, and round",

@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
-TK-50 · 2026-12-29 · 18:12 to 22:36 UTC · 4 h 24 min
+TK-50 · 2026-12-29 · 18:12 to 22:46 UTC · 4 h 34 min
 - **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
 - **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
 - **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
@@ -10,6 +10,14 @@ TK-50 · 2026-12-29 · 18:12 to 22:36 UTC · 4 h 24 min
 - **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
 - **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
 - **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
+
+## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)
+AR-24.1 · 2026-12-29 · 21:24 to 22:24 UTC · 1 h 0 min
+- **Each component has its types beside its script,** as `ui/lib/tabs.d.ts`: what `detail` of `partchange` has, and each function that a page calls. `core.d.ts` has `mount` and `sync`. An app builds in strict mode with no `allowJs`, and `tsc` marks a wrong name of a component, an event, a function or a value.
+- **A script writes them from the contracts** (`node ui/types.mjs`). 136 contracts have one entry more, `types`; no other word of them is changed, but for the `events` of three: `sheet` says that it sends `partchange` with `data-controlled` (before, only its `controlled` said it), `error-page` that `message` is in it, and `pick-rows` that `span` comes round a `huge-table`.
+- **`node ui/check.mjs` is red when these part:** the words of a contract, its types, and the file; and when the code sends a name, or lacks a function, that the types do not say. A name that the code sends no more, and a new function, it does not see. It takes 0.3 s more. `ui/tests/types-kit.spec.ts` plants ten faults and finds each, and builds a small app; it runs in the job `ui`, and nothing is new in `units (ui drift release)` but one short test.
+- **`take.py`, the folder of a version and a kit of "Make your kit" bring the types,** also for the script with which a look draws an instrument.
+- **Looked at against what is really sent:** the browser tests ran on a copy of the library that wrote down each `detail`, 1,082 different ones from all 123 components that send `partchange`, and `tsc` compared them with the types. Four components had a wrong type and are right now: `commands`, `filter-rail`, `multiselect` and `upload`. What is left is in `docs/NEXT.md`.
 
 ## 2026-12-29 — TK-55: a press on the pad that made no sound, one time in many runs (no version)
 TK-55 · 2026-12-29 · 21:54 to 22:15 UTC · 21 min

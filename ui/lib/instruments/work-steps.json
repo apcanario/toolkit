@@ -8,6 +8,20 @@
   "layout": "work-steps.css, the same in each look: a line of 44 px, and the answer under it. The step of now and the fold stand in the same place",
   "states": { "at work": "data-is=\"work\"; aria-busy=\"true\" on answer", "done": "data-is=\"done\"", "a step failed": "data-is=\"failed\", data-failed on the step", "stopped by a person": "data-is=\"stopped\"", "open": "details[open]" },
   "events": { "partchange": "{ phase: \"stop\", by }: before a tap on stop does it; preventDefault() lets the work go on. The fold sends the event of the disclosure, { open }: look at e.target" },
+  "types": {
+    "names": { "WorkWords": "{ lang: string, steps: Plural, failed: Plural, begins: string, stopped: Plural, bad: string }" },
+    "partchange": ["{ phase: 'stop', by: 'hand' | 'key' }"],
+    "of": ["disclosure"],
+    "calls": {
+      "WORDS": "WorkWords",
+      "step": "(part: Element, words: string) => void",
+      "failed": "(part: Element, why?: string) => void",
+      "done": "(part: Element) => void",
+      "stopped": "(part: Element) => void",
+      "start": "(part: Element) => void",
+      "fill": "(part: Element, data?: { steps?: (string | { text: string, failed?: true | string })[], stopped?: boolean, words?: Partial<WorkWords> }) => void"
+    }
+  },
   "calls": { "step(part, words)": "the step of now; the first one begins the work, and one after done() begins new work: so none may come late", "failed(part, why)": "the step of now failed; the work goes on", "done(part)": "the answer is there; the steps fold away", "stopped(part)": "the app stopped the work for a person", "start(part)": "new work; needed only after a stop, for a late step does not begin it again", "fill(part, data)": "steps that were done before, and the words" },
   "gestures": { "tap": "on the line: the steps, and away again" },
   "keys": { "Enter, Space": "open and close (native)", "Tab": "to stop while it works, then to the fold" },

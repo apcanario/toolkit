@@ -65,6 +65,18 @@
     "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: \"save\", items}, before they are saved. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
     "input, change": "native, at the input, when it has all files that are kept"
   },
+  "types": {
+    "names": { "UploadItem": "{ file: File | null, row: HTMLElement | null, why: string }", "UploadShare": "(share?: number) => void" },
+    "partchange": ["{ what: 'add', items: UploadItem[], refused: UploadItem[], left: number, replaces: UploadItem[] }", "{ what: 'save', items: UploadItem[] }", "{ what: 'remove' | 'again', item: UploadItem }"],
+    "calls": {
+      "went": "(item: UploadItem, share?: number) => boolean",
+      "arrived": "(item: UploadItem) => boolean",
+      "failed": "(item: UploadItem, why?: string) => boolean",
+      "itemsOf": "(part: Element) => UploadItem[]",
+      "saves": "(part: Element, one: ((item: UploadItem, share: UploadShare, signal: AbortSignal) => PromiseLike<unknown>) | null, all?: ((items: UploadItem[], share: UploadShare, signal: AbortSignal) => PromiseLike<unknown>) | null) => void",
+      "saveAll": "(part: Element) => void"
+    }
+  },
   "calls": {
     "went(item, share)": "so much of it is sent, 0 to 1; with no share nobody knows how much there is",
     "arrived(item)": "it is there",

@@ -34,6 +34,7 @@
   "events": {
     "partchange": "{open: false, message} when the cross is pressed, {action: true, message} when the button is, each before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it is good the message goes, when it fails or gives false the message says so. An app that draws the page again after the listener sets the focus itself"
   },
+  "types": { "partchange": ["{ open: false, message: HTMLElement }", "{ action: true, message: HTMLElement }"], "listener": "{ until?: PromiseLike<unknown> }" },
   "keys": {
     "Tab": "to the button and to the cross",
     "Enter, Space": "on the cross: closes the message, and the focus goes on to the next thing, as Tab does. On the button: tries again"

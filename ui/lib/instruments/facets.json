@@ -8,6 +8,26 @@
   "layout": "facets.css, the same in each look. Narrow: the button and how many are left, the chips, the list. From 680 px of its own width: the groups in a column of 288 px, and at its right the line, the chips and the list. The groups are the same elements in both",
   "states": { "wide": "data-wide on the part", "on": "aria-pressed=\"true\", or aria-checked=\"true\" in a group of one", "leads to nothing": "aria-disabled=\"true\" on a choice with 0 that is not on; it says so in words", "nothing left": "data-none on the part", "counting": "aria-busy=\"true\" on left: the app has not said yet how many", "how many are on": "data-on on opener" },
   "events": { "partchange": "one kind, before the change; preventDefault() keeps all as it is. { phase: \"change\", state, ids, left, group, choice, on, by }: the whole state, the ids and how many are left when the part counts, and what the person did. group: null is clear all. by: hand, key. What a person wrote and what was not told yet is in the same event" },
+  "types": {
+    "names": {
+      "FacetsState": "{ [group: string]: string | string[] }",
+      "FacetsCounts": "{ [group: string]: { [choice: string]: number } }",
+      "FacetsGroup": "{ id: Id, name: string, choices?: { id: Id, name: string }[], one?: boolean, every?: boolean, search?: boolean, any?: string }",
+      "FacetsItem": "{ id: Id, in?: { [group: string]: Id | Id[] }, text?: string }",
+      "FacetsWords": "{ lang: string, left: Plural, none: string, blank: string, any: string, item: string, empty: string, off: string, found: string, opener: Plural, see: Plural, clear: string, count: string }"
+    },
+    "partchange": ["{ phase: 'change', state: FacetsState, ids?: Id[], left?: number, group: string | null, choice?: string | null, on?: boolean, by: 'hand' | 'key' }"],
+    "calls": {
+      "WORDS": "FacetsWords",
+      "fill": "(part: Element, data: { groups: FacetsGroup[], items?: FacetsItem[], state?: FacetsState, left?: number, all?: number, counts?: FacetsCounts, words?: Partial<FacetsWords> }) => void",
+      "choose": "(part: Element, state: FacetsState) => void",
+      "count": "(part: Element, answer: { left: number, all: number, counts?: FacetsCounts, state?: FacetsState }) => void",
+      "state": "(part: Element) => FacetsState",
+      "ids": "(part: Element) => Id[] | undefined",
+      "write": "(state: FacetsState) => string",
+      "read": "(groups: FacetsGroup[], text: string) => FacetsState"
+    }
+  },
   "calls": { "fill(part, data)": "the groups and the things; the same call again keeps what is on, when it has no state", "choose(part, state)": "the whole state, by the app; no event. In the listener it wins over what the person did", "count(part, { left, all, counts, state })": "what the app counted, in the listener or later. With state, the one that it counted, an answer for an old state is left away", "state(part), ids(part)": "what is on; what is left", "write(state), read(groups, text)": "the state as the words of an address, and back. What the groups do not have is left away" },
   "gestures": { "tap": "on a choice: on or off. On a chip: it goes. On the dark place round the sheet: it closes" },
   "keys": { "Tab": "each choice of a group of many; one stop in a group of one", "ArrowRight, ArrowLeft, ArrowDown, ArrowUp": "from choice to choice; in a group of one they choose. A choice that leads to nothing is stepped over", "Enter, Space": "on or off; Enter in the field shows the list", "Escape": "closes the sheet" },

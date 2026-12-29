@@ -31,6 +31,7 @@
     "input, submit": "native, of the search",
     "click": "native, of a tool"
   },
+  "types": { "partchange": ["{ clear: true, values: string[], item: HTMLElement }"], "of": ["tag", "search"] },
   "keys": {
     "Tab": "the search, its button, the tools as one stop, each filter that can go, all-off",
     "Escape": "in the search: empties it, as `search` says",

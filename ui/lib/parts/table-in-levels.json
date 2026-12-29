@@ -30,6 +30,7 @@
   "events": {
     "partchange": "{value, open, item}, at the part, before a row opens or closes. preventDefault() keeps it as it is. To bring its rows when it opens: put the promise into detail.until and write the rows after item, each with its aria-level. While it runs the row is on its way; when it fails or gives false, the row is closed again and says so, and the next opening asks once more. late: true, when the row is closed or opened again while its rows are on their way: they are asked for already, so do not ask again"
   },
+  "types": { "partchange": ["{ value: string, open: boolean, item: HTMLTableRowElement, late?: true }"], "listener": "{ until?: PromiseLike<unknown> }" },
   "keys": {
     "Tab": "one stop: at the row where one was, or at the first one. From a row it goes on to the buttons and links in it, and then out",
     "ArrowDown, ArrowUp": "the next row that is in view, and the one before; from a cell, the cell under it and over it",

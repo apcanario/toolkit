@@ -8,6 +8,21 @@
   "layout": "task-cards.css, the same in each look: a card is 64 px high or more, the sign and the name, under it the length, the level and the tags. In a wide place there are columns of 320 px or more (--cards-wide). The head of an open card stays at the top as long as one sees the card, --cards-head under it: a look gives it a ground that one cannot see through. With data-scroll the cards scroll in the box that the part stands in; without it the page scrolls",
   "states": { "closed": "details:not([open])", "open": "details[open]", "opening": "data-opening on the details, until its motion ends", "away": "hidden on the card: show() took it out of the list" },
   "events": { "partchange": "before the change; preventDefault() keeps the card as it is. { phase: \"open\", id, on, by }. by: hand, key", "toggle": "native, after each change" },
+  "types": {
+    "names": {
+      "TaskCard": "{ id: Id, name: string, length?: string, level?: number, tags?: string[], group?: Id, text?: string | string[], warnings?: string[], steps?: (string | { text: string, who?: string, length?: string })[], roles?: { name: string, does?: string, at: number }[], links?: { name: string, href: string }[] }",
+      "TaskWords": "{ step: string, key: string, steps: string, roles: string, warning: string, links: string }"
+    },
+    "partchange": ["{ phase: 'open', id: string, on: boolean, by: 'hand' | 'key' }"],
+    "calls": {
+      "WORDS": "TaskWords",
+      "fill": "(part: Element, data: { tasks: TaskCard[], groups?: { id: Id, name: string, role?: Role }[], levels?: string[], scale?: { name: string, about?: string }[], open?: Id[], words?: Partial<TaskWords> }) => void",
+      "open": "(part: Element, id: Id, how?: { near?: boolean }) => void",
+      "close": "(part: Element, id: Id) => void",
+      "opened": "(part: Element) => string[]",
+      "show": "(part: Element, ids: Iterable<Id> | null) => void"
+    }
+  },
   "calls": { "fill(part, data)": "the data; the same call again brings other data, and what is open stays", "open(part, id, { near })": "opens a card, no event. near: it comes to the top and has the focus", "close(part, id)": "no event", "opened(part)": "the ids that are open", "show(part, ids)": "only these are in the list; null: all" },
   "gestures": { "tap": "on the head: it opens, or closes. The head stays under the finger, also when the page is shorter after it: the part gets empty room at its end (--place-room), and it goes as the person scrolls away" },
   "keys": { "Tab": "from card to card, and into an open one", "Enter, Space": "open and close (native)" },

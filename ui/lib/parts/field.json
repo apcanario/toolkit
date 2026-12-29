@@ -5,6 +5,7 @@
   "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled", "read only": "input:read-only", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "order": {"label, input": "as one reads: the name is over the input or at its left"},
   "events": {"input": "native", "change": "native", "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app"},
+  "types": { "partchange": ["{ valid: boolean }"] },
   "rule": "a native one (required, pattern, type), or the app's own with setCustomValidity(). The error shows when the person leaves the field or sends the form, and goes while they type",
   "sets": ["for on the label, id where one is missing", "aria-describedby from the hint and the error that show", "aria-invalid, only with an error element", "role alert on the error", "hidden on the error"],
   "controlled": "the app writes all of these",
