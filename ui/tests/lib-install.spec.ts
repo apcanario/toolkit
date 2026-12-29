@@ -106,18 +106,19 @@ test('first-component.md, the first one: the tabs stand in their look, change wi
   await expect(page.getByRole('tab', { name: 'Year', selected: true })).toBeFocused();
   await expect(page.getByRole('tabpanel', { name: 'Year' })).toBeVisible();
   expect(said).toEqual(['week', 'year']);
-  expect(await page.locator('[data-cell]').evaluate(e => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e.querySelector('.page')!).fontFamily.includes('Inter Tight')])).toEqual([230, true]);
-  await page.locator('html').evaluate(e => { e.dataset.mode = 'dark'; });
-  await expect(page.locator('.page')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  // one markup for all themes: no box, and as high as what is in it
+  await expect(page.locator('[data-cell]')).toHaveCount(0); expect(await page.getByRole('tab', { name: 'Year' }).evaluate(e => getComputedStyle(e).fontFamily)).toContain('Inter Tight');
+  const ink = () => page.getByRole('tab', { name: 'Year' }).evaluate(e => getComputedStyle(e).color), byDay = await ink();
+  await page.locator('html').evaluate(e => { e.dataset.mode = 'dark'; }); await expect.poll(ink, 'the dark mode has another ink').not.toBe(byDay);
   // the page has a style for each of its buttons and paragraphs, before the look: the drawing stays
   await page.mouse.move(700, 700);
   await page.emulateMedia({ reducedMotion: 'reduce' }); // no way there: the end at once
   const drawn = () => page.locator('[data-el="tab"], [data-el="text"]').evaluateAll(all => all.map(e => { const s = getComputedStyle(e); return [s.background, s.padding, s.margin, s.border, s.fontFamily].join(); })), before = await drawn();
   await page.evaluate(() => document.head.insertAdjacentHTML('afterbegin', '<style>button { background: red; border: 9px solid; padding: 30px; font: 40px serif; } p { margin: 50px; }</style>'));
   expect(await drawn()).toEqual(before);
-  // and a colour of the look is a line in the CSS of the page, in the dark mode too
-  await page.evaluate(() => document.head.insertAdjacentHTML('afterbegin', '<style>[data-cell] { --paper: rgb(1, 2, 3); }</style>'));
-  await expect(page.locator('.page')).toHaveCSS('background-color', 'rgb(1, 2, 3)');
+  // and a colour is one line in the CSS of the page, after the look, in the dark mode too
+  await page.evaluate(() => document.head.insertAdjacentHTML('beforeend', '<style>:root, [data-mode], [data-size] { --a-ink: rgb(1, 2, 3) }</style>'));
+  await expect(page.getByRole('tab', { name: 'Year' })).toHaveCSS('color', 'rgb(1, 2, 3)');
   expect(lost).toEqual([]);
 });
 test('first-component.md, the instrument: a hit is heard and drawn', async ({ page }) => {
@@ -149,9 +150,9 @@ test('install.md: each name on the page is there, and the versions of the browse
   expect(row('with an instrument')).toEqual(most(of('standard', 'instruments')));
   expect(row('with a theme to take')).toEqual(most(groups));
 });
-test('first-component.md, a sheet: a button of the page opens it when its tile is deleted and its box has no height', async ({ page }) => {
+test('first-component.md, a sheet: a button of the page opens it when the one of the demo is deleted', async ({ page }) => {
   const { lost } = await follow(page, ['tabs', 'sheet'], blocks('html')[0].replace("import './lib/tabs.js';", "import './lib/tabs.js'; import './lib/sheet.js';").replace('<script', '<button data-opens="settings">Mine</button><div id="here"></div>\n<script'));
-  const sheet = readFileSync(join(folder, 'lib/look/markup/sheet.html'), 'utf8').replace(/(?<=<\/dialog>)[\s\S]*(?=\n<\/div>)/, '').replace('id="sheet"', 'id="settings"').replace('<div data-cell="sheet">', '<div data-cell="sheet" style="height: 0">');
+  const sheet = readFileSync(join(folder, 'lib/look/markup/sheet.html'), 'utf8').replace(/^<button[^\n]*Open sheet<\/button>\n/, '').replace('id="sheet"', 'id="settings"');
   expect(sheet).not.toContain('Open sheet');
   await page.locator('#here').evaluate((e, html) => { e.innerHTML = html; }, sheet);
   await page.getByRole('button', { name: 'Mine' }).click();

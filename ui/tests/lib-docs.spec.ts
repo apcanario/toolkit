@@ -511,8 +511,8 @@ for (const theme of ['minimal', 'eightbit', 'fantasy', 'scifi', 'tube']) test(`t
   await page.keyboard.press('ArrowLeft'); await expect(page.locator('#view-day')).toBeVisible();
   const one = page.getByRole('switch', { name: 'Haptics' }); await one.click(); await expect(one).toHaveAttribute('aria-checked', 'false'); await page.keyboard.press('Space'); await expect(one).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('slider').focus(); await page.keyboard.press('ArrowRight'); await expect(page.locator('output')).toHaveText('71 %');
-  // each tab and its word are whole in the low box
-  expect(await page.evaluate(() => { const box = document.querySelector('[data-cell="tabs"]')!.getBoundingClientRect(); return [...document.querySelectorAll('[role="tab"]')].every(t => { const r = t.getBoundingClientRect(); return r.height >= 44 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }); })).toBe(true);
+  // each tab and its word are whole in the row, which has no box round it
+  expect(row).not.toContain('data-cell'); expect(await page.evaluate(() => { const box = document.querySelector('[data-part="tabs"]')!.getBoundingClientRect(); return [...document.querySelectorAll('[role="tab"]')].every(t => { const r = t.getBoundingClientRect(); return r.height >= 44 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }); })).toBe(true);
 });
 // the script lines are those of the steps too: with one of them missing the pan sends its event and draws no hit
 test('the steps for an agent draw an instrument that answers', async ({ page }) => {
