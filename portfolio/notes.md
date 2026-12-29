@@ -1187,3 +1187,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 136 contracts have the entry, 165 files are made from them in under a second (`ui/types.mjs`). Ten planted faults and an app with 19 faults, each found (`ui/tests/types-kit.spec.ts`).
 - **Went wrong:** the first types were written from reading the code, and all checks were green. Then the browser tests ran with a copy of the library that wrote down what each component really sends, and `tsc` compared it: 1,082 different details from all 123 components, and four components were wrong. An id that can be a number, an opener that can be nothing, words that can be missing, a file that is not there yet. Nobody had read those cases out of the code.
 - **Picture:** none, for nothing on a page changed.
+
+### AR-28: a code in six boxes that is one field
+- **Changed:** three components that other kits have: the field for a code from a message, the link past the navigation, and the row of menus of a program.
+- **Decision:** one input, unseen, over a row of cells that the library fills. Lost: six inputs, of which a screen reader hears six and a phone fills one; and one input with wide letters over a drawn row, for each theme has another typeface and a letter would leave its box. The link was in the top bar already, so both share one file. The menu bar uses the menu that was there: two lines of it changed.
+- **Numbers:** 53 tests, 43 planted faults, 4 themes with no line of their own for the three (`CHANGELOG.md`).
+- **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did.
+- **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`

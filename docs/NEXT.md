@@ -1,5 +1,16 @@
 # Next
 
+**One-time code, skip link, menu bar (2026-12-29, step AR-28):** three new components in four themes. What was decided and what lost: `docs/plans/ar-28/README.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/ar-28/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.
+- **Next of AR-24.9:** coloured code, layout, chat. The ten other themes draw the three from their values when the board knows them.
+- **For AR-24.5 (forced colours):** in esc a menu has a picture as its ground, and forced colours leave it none: a level that lies over another one shows the words of both. In a `menu-bar` it is repaired (`ui/lib/draw/menu-bar.css`, with `!important`); a plain `menu` with a level below, and the other boxes in that rule of `ui/fronts/esc/theme.css`, are not.
+- **For a table of planted faults of a new step:** the tests take it with `require()`, so it has no `import.meta` and no `await` outside of a function (`docs/plans/ar-18/faults-ar28.mjs` is a model). With either one each fault is "missed".
+- Backlog, a find: `docs/plans/ar-18/faults-4.mjs` misses its faults 13 and 63: what they change stands no more as they say. Not looked at.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `prove.mjs` still want the markup that themes had before the one markup, so the page of `guides.html` cannot be made again. The pairs in `which.md` are read as before.
+- Backlog, a find: `docs/plans/ds-4/theming.html` and `ds-5a/install.html` are older than their sources on `main`, and no test says so.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real phone that offers a code, a person with a screen reader, Safari and Firefox. WebKit runs the new tests in the nightly run.
+
 **Types for TypeScript (2026-12-29, step AR-24.1):** each component has a `.d.ts` beside its script, made from its contract by `node ui/types.mjs`. No version.
 - **Waits for Pedro:** the merge.
 - **After a change of `events` or `calls` in a contract,** change its `types` too and run `node ui/types.mjs`. `node ui/check.mjs` names each line that is missing. A new component needs the same.
