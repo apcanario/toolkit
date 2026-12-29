@@ -8,7 +8,6 @@
 - For the later parts: run the front check over the moved components in the four (`node front-check.mjs fronts/<look> --part <name>`) before the push. The contract of a moved component needs its state `dense`, and `HANDLED` in `ui/front-check.mjs` its name.
 - Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
 - Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
-- Backlog, a find: "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then, also on 400b744e (3 of 10 runs there, at the first test of a worker). The cause is not known.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
