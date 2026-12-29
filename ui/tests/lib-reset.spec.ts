@@ -49,6 +49,8 @@ test('combobox: words that a script writes after a reset with no event stay, and
     expect(await run(page, `${PUT} ${NOW}`), where).toEqual(['Porto', 'opo', true]);
     expect(await run(page, `${PUT} input.value = 'x'; value.value = 'bga'; ${NOW}`), `${where}: the app wrote the value too`).toEqual(['Braga', 'bga', true]);
   }
+  // the markup has the first value and no words, and the app writes both again
+  await start(page, form(FIRST.replace('value="Porto"', ''))); expect(await run(page, `${PUT} input.value = 'Porto'; value.value = 'opo'; sync(one('[data-part="combobox"]')); ${NOW}`)).toEqual(['Porto', 'opo', true]);
   await start(page, out(NONE)); expect(await run(page, `${PUT} write(input, 'Braga'); await rest(); return [input.value, value.value];`)).toEqual(['Braga', '']);
 });
 test('upload: the file of before the reset does not come back, and the new one is there', async ({ page }) => {

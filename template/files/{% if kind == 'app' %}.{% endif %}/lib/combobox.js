@@ -86,10 +86,10 @@ define(PART, {
       // taken now: in a shadow root the event has no target any more when the timer runs
       const { target } = e;
       afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) {
-        const input = inputOf(el), carrier = carrierOf(el), first = carrier.defaultValue;
+        const input = inputOf(el), carrier = carrierOf(el), first = carrier.defaultValue, option = pickedOf(el);
         unasked(el);
         // a script has written other words since: they stay, and the first value is not theirs
-        if (!isControlled(el) && input.value !== input.defaultValue && carrier.value === first) carrier.value = '';
+        if (!isControlled(el) && input.value !== input.defaultValue && carrier.value === first && !(option && plainOf(option) === plain(input.value))) carrier.value = '';
         // the words of the old pick mean nothing now, also when the same ones stand there again
         Object.assign(worldOf(el), { value: undefined, words: first && input.defaultValue });
         sync(el);
