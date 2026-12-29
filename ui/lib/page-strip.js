@@ -15,7 +15,7 @@ let drag = null, skip = false, over = null; // the click that ends a drag is no 
 let holder = null; // { el, id, value }: the page with the focus, for an app that draws it again
 
 /** What is ticked, by value, in the order of the pages. */
-export const ticked = el => pagesOf(el).filter(page => tickOf(page)?.checked).map(valueOf);
+export const ticked = el => pagesOf(el).filter(page => isFree(page) && tickOf(page).checked).map(valueOf);
 /** Tick these and no others. In code: no event. */
 export function tick(el, values = []) { const on = new Set(values); for (const page of pagesOf(el)) tickOf(page).checked = on.has(valueOf(page)); draw(el); }
 /** The pages as they stand: { order, turned }, turned: value -> 90, 180 or 270, for those that are turned. The app writes its document from this. */
@@ -65,7 +65,7 @@ function say(el, key, count, more = {}) {
 
 // ---- how it looks
 function draw(el) {
-  const w = worldOf(el), pages = pagesOf(el), ticks = pages.filter(page => tickOf(page)?.checked), total = pages.length, line = named(el, 'said');
+  const w = worldOf(el), pages = pagesOf(el), ticks = pages.filter(page => isFree(page) && tickOf(page).checked), total = pages.length, line = named(el, 'said');
   pages.forEach((page, i) => {
     const number = named(page, 'number'), name = el.dataset.name?.replace('{at}', i + 1);
     if (number && number.textContent !== String(i + 1)) number.textContent = i + 1;
@@ -134,9 +134,9 @@ function change(el, what, next, values, words, more = {}) {
       if (!el.isConnected || one.undone !== !!back) return; // it was taken back in the meantime, or done again
       if (back) { write(el, without(stateOf(el), { ...one, was: was.order }, true), moving); one.undone = false; w.undo.push(one); }
       else {
-        // a page that was moved again since then stays there, and that step knows now where it stood before
+        // a page that was moved again since then stays there, and each later step forgets the place that was refused
         const at = w.undo.indexOf(one), later = new Set();
-        if (what === 'move' && at >= 0) for (const step of w.undo.slice(at + 1)) if (step.what === 'move') { const both = step.values.filter(value => moving.has(value) && !later.has(value)); step.was = placed(step.was, both, one.was); for (const value of both) later.add(value); }
+        if (what === 'move' && at >= 0) for (const step of w.undo.slice(at + 1)) if (step.what === 'move') { step.was = placed(step.was, values.filter(value => !later.has(value)), one.was); for (const value of step.values) if (moving.has(value)) later.add(value); }
         write(el, without(stateOf(el), { ...one, values: values.filter(value => !later.has(value)) }), moving);
         w.undo = w.undo.filter(other => other !== one); tickAgain();
       }
@@ -183,7 +183,7 @@ function pick(el, pages, on) {
   draw(el);
 }
 /** A page that is ticked brings all that are; one that is not goes alone. */
-const withIt = (el, page) => tickOf(page)?.checked ? ticked(el) : [valueOf(page)];
+const withIt = (el, page) => isFree(page) && tickOf(page).checked ? ticked(el) : [valueOf(page)];
 function focusOn(el, page) { if (!page) return; const w = worldOf(el); w.stop = valueOf(page); w.at = pagesOf(el).indexOf(page); draw(el); tickOf(page).focus({ preventScroll: true }); page.scrollIntoView({ block: 'nearest' }); }
 
 const go = el => { const place = toolOf(el, 'place'), n = place?.valueAsNumber; if (n >= 1) { moveTo(el, ticked(el), Math.round(n) - 1); place.value = ''; } else place?.focus(); };

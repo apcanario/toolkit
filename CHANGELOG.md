@@ -7,7 +7,7 @@ AR-23.5 · 2026-12-29 · 15:19 to @READY@ UTC · @LONG@
 - **200 pages, measured** at CPU 6x: `docs/plans/ar-23/frames-5.mjs`. Each act takes 92 to 250 ms until it is painted, and 1 of about 170 frames of a drag with a scroll takes over 50 ms.
 - `rcl`, `esc`, `portfolio` and `grv` draw both, with no rule in a theme; the other looks say "not drawn yet".
 - `wordsFor()` of `ui/lib/plural.js` takes a key, for an element with more than one group of words.
-- 31 tests in `lib-page-strip.spec.ts` and `lib-signature.spec.ts`. None opens the board. 80 planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found.
+- 32 tests in `lib-page-strip.spec.ts` and `lib-signature.spec.ts`. None opens the board. 81 planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found.
 - The tests of the board ask for the button "<name> in all looks" by its whole name: "Page strip" has "Strip" in it.
 
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)

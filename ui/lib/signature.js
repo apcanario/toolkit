@@ -1,6 +1,6 @@
 // Signature: a person writes their name with a finger, a pen or the mouse, or types it. What is drawn and what is typed stay apart, so to change the way loses neither.
 // The app asks for the picture when it wants it: picture(part). The library stores nothing and sends nothing. The rule: parts/signature.json.
-import { afterReset, define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { afterReset, define, isControlled, isOff, named, partOf, send, set } from './core.js';
 import { noThrow } from './strokes.js';
 
 const PART = 'signature', PAPER = '[data-el="paper"]', WIDE = 600, HIGH = 300, FULL = 500, SIZE = 92; // the paper in units of its own, whatever its size on the screen: so what is drawn on a phone is the same on a large screen. FULL: how wide typed words may be, SIZE: how high their letters are at the most
@@ -23,7 +23,7 @@ export function put(el, that) {
   const input = named(el, 'input'), way = el.querySelector(`[data-el="way"][value="${is === 'typed' ? 'type' : 'draw'}"]`);
   if (input) input.value = words ?? '';
   if (is !== 'empty' && way) way.checked = true;
-  lineOf(el).setAttribute('d', /^M[MLQ\d .-]*\d$/.test(path ?? '') ? path : ''); // what is no path of ours is none
+  lineOf(el).setAttribute('d', /^M[\d.]+ [\d.]+[MLQ\d .-]*$/.test(path ?? '') ? path : ''); // what is no path of ours is none
   draw(el);
 }
 /** The letters as the look has them, as large as there is room for all of them. */
@@ -105,18 +105,21 @@ const leave = el => { if (hand?.el === el) { hand = null; el.removeAttribute('da
 
 const faces = new WeakSet(); // the roots that are heard: a face that came late has another width
 const waysOf = el => [...el.querySelectorAll('[data-el="way"]')];
-/** Two of them in one page are two groups, also when the app wrote the same name: else the second takes the choice of the first. */
-function apart(el, root) {
-  const ways = waysOf(el), name = ways[0]?.name;
-  if (![...root.querySelectorAll(`[data-part="${PART}"]`)].some(other => other !== el && waysOf(other)[0]?.name === name)) return;
-  const own = `${name}-${idOf(el, root)}`, on = ways.find(way => way.checked) ?? ways.find(way => way.defaultChecked);
-  for (const way of ways) way.name = own;
+const apart = new WeakSet(); // the parts whose radios have a name of their own
+let names = 0;
+/** Two of them in one page are two groups, also when the app wrote one name: else the one that comes takes the choice of the other. */
+function own(el) {
+  if (apart.has(el)) return;
+  apart.add(el);
+  const ways = waysOf(el), on = ways.find(way => way.checked) ?? ways.find(way => way.defaultChecked);
+  names += 1;
+  for (const way of ways) way.name = `${way.name}-${names}`;
   if (on) on.checked = true;
 }
 define(PART, {
   strokes(el) { noThrow(el, `[data-part="${PART}"]:not([data-way="type"]) ${PAPER}`); },
   sync(el, root) {
-    apart(el, root);
+    own(el);
     if (!faces.has(root)) { faces.add(root); document.fonts.addEventListener('loadingdone', () => { for (const one of root.querySelectorAll(`[data-part="${PART}"][data-is="typed"]`)) if (!isControlled(one)) draw(one); }); }
     if (hand?.el !== el) draw(el);
   },
