@@ -65,5 +65,6 @@
 /* the line for many is a window too, and its tools are keys in it */
 [data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--orange); }
 [data-part="act-on-many"]:not([data-bare]) > [data-part="toolbar"] > [data-part="button"] { --a-ink: var(--ink); --a-focus: var(--ink); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-faint: color-mix(in srgb, var(--wtx) 38%, var(--win)); }
+[data-part="table-bar"] [data-part="toolbar"] > [data-kind="main"]:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--orange); --on-fill: var(--on); }
 /* words that one presses are printed in small letters, as those on a key */
 [data-part="work-table"] > [data-el="foot"] > button, [data-part="own-columns"] :is([data-el="open"], [data-el="reset"]), [data-part="act-on-many"] > button, [data-part="table-bar"] [data-el="all-off"] { text-transform: var(--a-case-control); }
