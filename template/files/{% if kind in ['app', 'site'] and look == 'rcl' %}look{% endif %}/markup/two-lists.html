@@ -1,0 +1,39 @@
+<div data-part="two-lists" data-el="two-lists" role="group" aria-label="Columns of the invoice list">
+<div data-el="lists">
+<div data-el="from">
+<div data-el="head"><h3 data-el="name">Not in the list</h3><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">2 of 5 ticked</span></div>
+<input type="search" data-el="search" aria-label="Find one that is not in the list" placeholder="Find" autocomplete="off" data-text="{count} found">
+<ul data-el="list">
+<li data-el="item" data-value="address"><span data-el="words">Address</span></li>
+<li data-el="item" data-value="due" aria-selected="true"><span data-el="words">Due date</span></li>
+<li data-el="item" data-value="tax"><span data-el="words">Tax</span></li>
+<li data-el="item" data-value="phone"><span data-el="words">Phone</span></li>
+<li data-el="item" data-value="order" aria-selected="true"><span data-el="words">Order number</span></li>
+</ul>
+<p data-el="none" hidden>All of them are in the list</p>
+<p data-el="nothing" hidden>Nothing has these letters</p>
+</div>
+<div data-el="ways">
+<button type="button" data-part="button" data-sign="plus" data-el="add" data-text="{count} added">Add</button>
+<button type="button" data-part="button" data-sign="minus" data-el="take" data-text="{count} taken out">Take out</button>
+<div data-el="order">
+<button type="button" data-part="button" data-sign="up" data-el="up" aria-label="Up" data-one="{name} is number {at} of {all}" data-text="{count} went up"></button>
+<button type="button" data-part="button" data-sign="down" data-el="down" aria-label="Down" data-one="{name} is number {at} of {all}" data-text="{count} went down"></button>
+</div>
+</div>
+<div data-el="to">
+<div data-el="head"><h3 data-el="name">In the list</h3><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">4 in all</span></div>
+<input type="search" data-el="search" aria-label="Find one that is in the list" placeholder="Find" autocomplete="off" data-text="{count} found">
+<ul data-el="list">
+<li data-el="item" data-value="number" aria-disabled="true"><span data-el="words">Invoice number</span></li>
+<li data-el="item" data-value="customer"><span data-el="words">Customer</span></li>
+<li data-el="item" data-value="sum"><span data-el="words">Sum</span></li>
+<li data-el="item" data-value="state"><span data-el="words">State</span></li>
+</ul>
+<p data-el="none" hidden>Nothing is in the list yet</p>
+<p data-el="nothing" hidden>Nothing has these letters</p>
+</div>
+</div>
+<p data-el="said" role="status"></p>
+<input type="hidden" data-el="value" name="columns">
+</div>

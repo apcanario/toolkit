@@ -1,0 +1,75 @@
+{
+  "part": "stars",
+  "group": "inputs",
+  "source": "The line \"Stars\" of docs/plans/ar-17/README.md, and the radio group for a rating of WAI-ARIA. No app has it yet",
+  "elements": {
+    "stars": "to give: a fieldset. To show: any element with data-kind=\"shown\". It is the part",
+    "label": "to give: the legend, a question",
+    "row": "to give: round the five",
+    "item": "in row: a label, one for each star, from one to five",
+    "box": "in item: a native input of the type radio, first in it. All five have one name, and the values 1 to 5",
+    "words": "in item: its name, \"4 stars: good\". In a small score: what one hears after the number. Heard and not seen",
+    "line": "to give: under the row, round says and clear",
+    "says": "to give: a native output. It shows the words of the one that is chosen",
+    "clear": "optional, to give: a native button with type=\"button\" that takes the stars back",
+    "score": "to show: the number in words, \"4.3 of 5\"",
+    "votes": "optional, to show: who gave them, \"128 opinions\", as a native link or as words"
+  },
+  "takes": {
+    "data-kind=\"shown\"": "on the part: a score to read, which takes no key and no press",
+    "data-at": "with data-kind=\"shown\": the score as a number, \"4.3\". With none no star is full",
+    "data-small": "with data-kind=\"shown\": one star beside the number, for a row of a list",
+    "data-none": "on says: the words when nothing is chosen, \"No stars yet\""
+  },
+  "layout": "stars.css: the five in a row with no gap, the radio over all of its star, and under them the words and the way back",
+  "states": {
+    "rest": "",
+    "hover": "item:hover, and those before it; votes:hover",
+    "focus": "box:focus-visible, clear:focus-visible, votes:focus-visible",
+    "pressed": "item:active, and those before it; votes:active",
+    "empty": "no box is checked",
+    "chosen": "box:checked, and those before it",
+    "disabled": "the fieldset is disabled",
+    "shown": "[data-kind=\"shown\"]",
+    "small": "[data-kind=\"shown\"][data-small]",
+    "no score": "[data-kind=\"shown\"] with no data-at",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "row, line": "as one reads: the words of the choice are under the stars"
+  },
+  "events": {
+    "input, change": "native, and the same two after the stars were taken back",
+    "partchange": "{value: \"\"}, before the stars are taken back. preventDefault() keeps them",
+    "sync(part)": "the app calls it after it writes checked in code"
+  },
+  "keys": {
+    "Tab": "native: one stop, at the chosen star or at the first; then the button that takes them back",
+    "ArrowRight, ArrowDown": "native: one star more; after the fifth the first. From right to left ArrowRight gives one less",
+    "ArrowLeft, ArrowUp": "native: one star less; before the first the fifth. From right to left ArrowLeft gives one more",
+    "Space": "native: takes the star that has the focus, when none is chosen",
+    "Enter, Space": "on the button: takes the stars back, and the focus goes to the first star"
+  },
+  "rule": "the value is that of native radios: it goes with the form, required asks for it, a reset brings the first one back. Whole stars alone are given, and a part of a star is only shown: a score of 4.3 fills three tenths of the fifth star. The number always stands beside a score in words",
+  "sets": [
+    "the words of says",
+    "hidden on clear",
+    "checked on a box, when the stars are taken back",
+    "--whole and --piece on a score: the full stars, and how much of the next one"
+  ],
+  "controlled": "with data-controlled on the part the app writes checked, the words and hidden, and the two numbers of a score. The library sends partchange when a person takes the stars back",
+  "front_draws": [
+    "a star that is chosen, told from one that is not with no colour",
+    "the stars up to the hand",
+    "a place of 44 by 44 px or more for each star, 24 or more when dense, with nothing between two",
+    "a score as five stars, or as one when it is small, with 3:1 against the ground",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node",
+    "counts votes, or works out the middle of them",
+    "rounds a score",
+    "takes a star back when one presses it a second time"
+  ]
+}

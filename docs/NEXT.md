@@ -22,6 +22,24 @@
 - Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click` and `several-notes`: their `li` has no margin and no padding of its own in `ui/lib/draw/`. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
 - Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
+**Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-38.jpg`, `desktop-38.jpg` and `themes-38.jpg`, and the merge.
+- Backlog: a colour that is seen through, a gradient, and a way to take a colour from the screen (`EyeDropper`, in Chromium alone).
+- Backlog: `oklch()` and the other newer ways to write a colour are "no colour" today.
+- Backlog: stars in a cell of a `work-table`. It was not tried there.
+- A find for a new part: a script that writes `disabled = true` on what is off already counts as a change for the observer of `ui/lib/core.js`, which looks again without end, and the page hangs. Write it only when it is another. `faults-38.mjs` holds it.
+- **The rules (a) to (g) of AR-18** stand in no file of this repo, as AR-18.15 found. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Floating button, and two lists (2026-12-29, step AR-18.37):** the components `floating-button` and `two-lists`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.37. Built on AR-18.35. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-37.jpg`, `desktop-37.jpg` and `themes-37.jpg`, and the merge.
+- Backlog: a button in `two-lists` that takes all that the search shows. By key Ctrl+A does it; with a finger one ticks each.
+- Backlog: a drag from one list to the other, and in the right one, with `strokes.js` as in `move-by-hand`.
+- Backlog: a search in `two-lists` that asks the server, for more than 200 things.
+- Backlog: `floating-button` in a wide window. Material puts it in the rail at the side; `side-nav` has no place for it.
+- Backlog, a find: `hangs()` of `ui/front-check.mjs` sees `hang.js` only in the file of the part itself. A part that gets it through another one, as `floating-button` through `menu`, must stand in `MADE_OF`, or its box has no layout in the check.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-35.jpg`, `desktop-35.jpg` and `themes-35.jpg`, and the merge.

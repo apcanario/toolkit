@@ -1,0 +1,93 @@
+{
+  "part": "two-lists",
+  "group": "inputs",
+  "source": "docs/plans/ar-17/README.md, the line \"Two lists, move between them\", and of WAI-ARIA the pattern listbox with its example of two lists. No app has it yet",
+  "limit": {
+    "items": 200,
+    "why": "All of them are in the page. With more: a table with ticks, or a search that asks the server"
+  },
+  "elements": {
+    "two-lists": "a div with role=\"group\" and a name (aria-label or aria-labelledby); it is the part",
+    "lists": "round the two sides and what stands between them",
+    "from": "a div: what is there and not chosen. In it: head, search, list, none, nothing",
+    "to": "the same for what is chosen, in its order",
+    "head": "round name and count",
+    "name": "a heading: it names the list",
+    "count": "optional: how many are ticked. data-text and data-none are its words, with {count} and {all}",
+    "search": "optional, in each side: a native input of type search with an aria-label. data-text and data-one: what is said of how many it found",
+    "list": "a ul",
+    "item": "an li with data-value, and words in it. aria-selected=\"true\": it is ticked. aria-disabled=\"true\": it stays in its list, and keeps its place unless others go past it",
+    "words": "a span in the item: its name",
+    "none": "a p with hidden: words for a list with nothing in it",
+    "nothing": "optional: with search, a p with hidden: words for a search that found nothing",
+    "ways": "round the buttons",
+    "add": "a native button: the ticked ones go over. data-one and data-text: what is said after it, with {count}",
+    "take": "optional: a native button, the way back. Without it nothing goes back",
+    "order": "optional: round up and down",
+    "up": "optional: a native button: the ticked ones go one place up. data-one can have {name}, {at} and {all}",
+    "down": "optional: the same, down",
+    "said": "a p with role=\"status\": what was done",
+    "value": "optional: a native input of type hidden with a name: the values that are chosen, one on each line"
+  },
+  "layout": "two-lists.css: beside each other with the buttons between them, and under each other in 560 px or less. Both are equally high (--lists-high), and each scrolls by itself",
+  "states": {
+    "rest": "",
+    "hover": "an item, a button or a search: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "ticked": "item[aria-selected=\"true\"]",
+    "off": "item[aria-disabled=\"true\"]: it takes the focus and no tick. A button[aria-disabled=\"true\"]: nothing is ticked, or it is at the end. It keeps the focus",
+    "new": "item[data-new]: it went over with the last move",
+    "nothing in it": "none has no hidden, and the list has",
+    "none found": "nothing has no hidden",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "before it changes. \"tick\": {values, on}. \"add\" and \"take\": {values, value}. \"up\" and \"down\": {values, value}. All with {does}. values: the ones that go; value: all that is chosen after it, in its order. preventDefault() stops it"
+  },
+  "keys": {
+    "Tab": "one stop for each list, at the item where one was, else at the first ticked one; then the searches and the buttons",
+    "ArrowDown, ArrowUp": "the next item, the one before",
+    "Home, End": "the first, the last",
+    "PageDown, PageUp": "ten on, ten back",
+    "a letter": "the next one whose name begins with it; letters that come soon are one word",
+    "Space": "ticks the item, or takes the tick away",
+    "Shift+Space": "ticks all from the last tick to here",
+    "Shift+ArrowDown, Shift+ArrowUp": "goes there and ticks it",
+    "Ctrl+Shift+Home, Ctrl+Shift+End": "ticks all from here to the first, or the last",
+    "Ctrl+A, Cmd+A": "ticks all that the search shows, or takes these ticks away when all have one",
+    "Enter": "in from: adds the ticked ones, or this one when none is ticked",
+    "Delete, Backspace": "in to: takes them out, in the same way",
+    "Alt+ArrowUp, Alt+ArrowDown": "in to: one place up, one place down"
+  },
+  "gestures": {
+    "press": "on an item: ticks it, or takes the tick away",
+    "press with Shift": "ticks all from the last tick to here"
+  },
+  "rule": "a tick stays while a search hides its item, the count has it, and it goes over with the others. What was added stands at the end of to; what goes back stands where it was, and one that began in to at the end of from. After a move by key the focus is on the next item that stayed, or the one before; when none stayed, on the item that went. After a button it stays on the button. While to has letters in its search nothing changes its order, for one does not see what it would go past. A reset of the form brings the lists and their ticks back to how the page began; what the app put there later stays where it is. In a fieldset that is disabled nothing changes, and a button with disabled turns off its key too. When the app draws the lists again in its listener, that is the state: the focus goes to the item with the same data-value. An app that puts a whole new part there gives it the same id",
+  "sets": [
+    "role, name and aria-multiselectable on the lists; role, aria-selected and tabindex on the items",
+    "aria-disabled and aria-keyshortcuts on the buttons",
+    "hidden on items, lists, none and nothing",
+    "data-new on what went over",
+    "the words of count and said",
+    "the value of value, and an id on a name"
+  ],
+  "controlled": "the library sends partchange, and draws nothing: the app writes the ticks, moves the items and writes the words",
+  "front_draws": [
+    "a ticked item, in more than colour",
+    "one that stays where it is, told from one that can be ticked",
+    "what went over just now, in more than colour",
+    "that a list goes on under its edge",
+    "the edge of a search, with 3:1",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes an item",
+    "sorts a list",
+    "sends the form",
+    "asks a server for what a search finds"
+  ]
+}

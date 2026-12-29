@@ -1,0 +1,84 @@
+{
+  "part": "any-colour",
+  "group": "inputs",
+  "source": "The line \"Pick any colour\" of docs/plans/ar-17/README.md, and the patterns slider and radio group of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+    "any-colour": "any element in the field, round the button, the box and the input; it is the part",
+    "opener": "a native button with type=\"button\", popovertarget and a name. It shows the colour",
+    "box": "a native popover (the attribute popover) right after the button, with an aria-label",
+    "area": "in the box: an element with role=\"slider\", tabindex=\"0\" and a name. To the side the colour gets stronger, up it gets lighter",
+    "hue": "in the box: a native range from 0 to 359 with a name, and no name for the form",
+    "ready": "optional, in the box: role=\"radiogroup\" with a name, round the colours that the app offers",
+    "option": "in ready: a native button with type=\"button\", the code as its value and its name in words",
+    "input": "after the box: a native input with type=\"text\" and dir=\"ltr\". Its value is the colour, and goes with the form"
+  },
+  "takes": {
+    "data-text": "on the area: what a screen reader hears, \"{strength} percent strong, {light} percent light\"",
+    "data-from=\"end\"": "on the box, with data-side: as in `popover`"
+  },
+  "layout": "any-colour.css: the input takes the room that the button leaves; in the box the area, the hue and the ready colours have one width. hang.css: the place of the box",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of each control",
+    "pressed": ":active, of a button, the area and the hue",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "empty": "data-none on the part: no colour, or a code that nobody can read",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled; the opener has aria-disabled",
+    "read only": "input:read-only; the opener has aria-disabled",
+    "chosen": "option[aria-checked=\"true\"]: the colour of the input is this one",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "opener, input": "as one reads: the colour, and its code after it"
+  },
+  "events": {
+    "partchange": "{value, hue, strength, light}, before the library writes a value: value as \"#2f6f8f\", hue from 0 to 360, the two others from 0 to 1. preventDefault() leaves the input as it is. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+    "input, change": "native on the input, and the same two after a colour from the box: input at each step of a finger, change when it lets go. A name or a short code that was typed is written as a code when one leaves the field, and then the two come once more. The range sends its own two too: ask e.target",
+    "sync(part)": "the app calls it after it writes value or readOnly in code"
+  },
+  "calls": {
+    "read(text)": "\"#rrggbb\" for each text that is a colour, or null"
+  },
+  "keys": {
+    "Tab": "native: the button, the code. With the box open: the area, the hue, one stop in the ready colours, and out; then the box closes",
+    "Enter, Space": "on the button: opens the box and closes it. On a ready colour: takes it, and the box stays",
+    "ArrowRight, ArrowLeft": "on the area: one percent stronger or weaker, with Shift ten; from right to left they change places. On the hue: native. In the ready colours: the next one, and it is taken",
+    "ArrowUp, ArrowDown": "on the area: one percent lighter or darker, with Shift ten. On the hue: native. In the ready colours: the one before, and the next one",
+    "PageUp, PageDown": "on the area: ten percent lighter or darker",
+    "Home, End": "on the area: no strength, and all of it",
+    "Escape": "closes the box; the colour stays as it is now, and the focus goes back to the button"
+  },
+  "rule": "the value is that of the native input, always #rrggbb in small letters when a person left it, as a native input of the type color sends it. Typed can be: a code of 3 or 6 letters with # or without, rgb(), hsl(), and the names of CSS, but for those that stand for a colour of the page or of the system, as currentcolor or Canvas. What is seen through is no colour here. A grey keeps the hue that a person picked, and black keeps its strength too, as long as the page is open. A code that is no colour is not valid: the browser holds the form back, and the error of the field shows. Empty is no colour, and right unless the input has required",
+  "sets": [
+    "value on the input; setCustomValidity on it, with the words of the error, when the app has said nothing of its own",
+    "--now, --hue, --strength, --light and data-none on the part, --own on each option",
+    "aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext and aria-disabled on the area; the value and disabled on the hue",
+    "role radio, aria-checked and tabindex on the options",
+    "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
+    "what hang.js sets on the box: left, top, data-hangs"
+  ],
+  "controlled": "with data-controlled on the part the app writes the value and all that is in `sets`. The library sends partchange with the new value and where the area and the hue would stand",
+  "front_draws": [
+    "what `field` asks for",
+    "the colour on the button, with an edge that tells it from the ground, and a sign that something opens",
+    "no colour, told from white",
+    "the area: white to --hue in the way one reads, black from below, with an edge",
+    "the place on the area and on the hue with 3:1 on each colour: a line of the ink and one of the ground",
+    "the chosen ready colour in more than its colour",
+    "a focus mark with 3:1 against the ground",
+    "buttons and the hue 44 px high or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node",
+    "changes a code while a person types it",
+    "judges if words can be read on the colour",
+    "keeps the colours that were used before"
+  ]
+}
