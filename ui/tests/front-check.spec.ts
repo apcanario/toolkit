@@ -441,6 +441,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['picture row: no focus mark on a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / picture-row / focus']],
   ['picture row: weak words under a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="more"] { color: var(--line); }']], ['contrast / picture-row / rest']],
   ['picture row: buttons that are too small for a finger', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"] { width: 30px; min-width: 0; }']], ['hit size / picture-row']],
+  ['picture row: a picture that is cut at the side', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="list"] { --many: 2.4; }']], ['fit / picture-row']],
   ['a name with @, and a foot bar', ['at-name', 'foot-bar'], [], []],
   ['at name: the marked name looks as the others', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="option"][data-now]:not(:active, :hover) { background: none; } [data-part="at-name"] [data-el="option"][data-now]::before { display: none; } [data-part="at-name"] [data-el="option"]:not(:active, :hover) > [data-el="more"] { color: var(--a-quiet) !important; }']], ['state / at-name / marked']],
   ['at name: nothing says that nobody was found', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="none"] { display: none; }']], ['state / at-name / none found']],

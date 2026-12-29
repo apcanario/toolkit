@@ -73,6 +73,8 @@ const all = selector => [...cell.querySelectorAll(selector)];
 // a sheet or a note that is open lies over the rest: what is under it is looked at while it is closed
 const over = () => cell.querySelector('dialog[open], :popover-open, [data-part="drawer"][data-open], [data-part="reader"] [data-el="menu"][open]') ?? cell;
 const up = el => { const list = []; for (let e = el; e && e !== cell; e = e.parentElement) list.push(e); return list; };
+/** It is in a row of pictures, wholly beside what is in view: one goes there. An item of which a piece is in view is not aside, so one that is cut is found. */
+const aside = el => { const item = el.closest('[data-part="picture-row"] [data-el="item"]'); if (!item) return false; const a = item.getBoundingClientRect(), b = item.parentElement.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) <= 5; }; // 5: the row has 4 px more at its sides, for the mark of the focus
 /** What can cut an element: all round it up to an open popover, which lies over the page. What holds that one in the markup does not cut it. */
 const cutters = el => { const list = up(el), top = list.findIndex(e => e.matches(':popover-open, dialog:modal')); // what lies over the page is cut by nothing round it
   return top < 0 ? list : list.slice(0, top + 1); };
@@ -271,6 +273,7 @@ const clear = el => {
   if (part === 'menu' && el.dataset.el === 'item') { put(el, 'aria-disabled', null); if (has(el, 'popovertarget')) put(el, 'aria-expanded', false); }
   if (part === 'toolbar' || part === 'act-on-many' && el.localName === 'button') { put(el, 'aria-disabled', null); if (el.dataset.el === 'more') put(el, 'aria-expanded', false); }
   if (part === 'commands' && el.dataset.el === 'option') { put(el, 'data-now', null); if (!OFF.has(el)) put(el, 'aria-disabled', null); return; }
+  if (part === 'picture-row') { if (el.localName === 'button') put(el, 'aria-disabled', false); return; }
   if (part === 'tour' && el.dataset.el === 'back') { put(el, 'aria-disabled', false); return; }
   if (PICKS && el.dataset.el === 'option') { put(el, 'data-now', null); if (!OFF.has(el)) put(el, 'aria-disabled', null); picks(cell.querySelector('[data-el="value"]').defaultValue); }
   if (PICKS && ['all', 'clear'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
@@ -315,6 +318,7 @@ function find() {
     if (MANY && el.dataset.el === 'said') { if (!el.closest('[data-bare][data-part="act-on-many"]')) continue; put(el, 'tabindex', -1); } // the words take the focus with none ticked
     if (part === 'stars' && el.type === 'radio' && !el.checked && el.value < cell.querySelector(':checked').value) continue; // it is full, as the chosen one: the first empty one shows what a press does
     if (part === 'move-by-hand' && !seen(el)) continue; // the two buttons keep their place, and are there in the row that is in the hand
+    if (part === 'picture-row' && el.dataset.el === 'link' && !inSight(el)) continue; // the ones in view show it, and there is no picture of one that is not
     if (part === 'large-number' && !el.matches('a')) continue; // one that is no link takes no press
     if (part === 'history' && el.dataset.el === 'event') put(el, 'tabindex', -1); // the first one that came takes the focus
     if (part === 'date-range' && el.matches('[data-el="day"][hidden]')) continue; // the place of a day of another month: nobody sees it
@@ -376,7 +380,7 @@ function fits(limit, where) {
   const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
   const inPane = el => ['wide', 'contents', 'reader'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"]');
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
-  const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')); // it is cut on purpose: opened, it is asked
+  const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')).filter(w => !aside(w.el)); // it is cut on purpose: opened, it is asked
   for (const w of list) {
     if (w.el.matches('select')) { if (w.full.w > w.el.clientWidth - 40) bad(w.el, `"${w.text}" is wider than its place`); continue; }
     if (TABLES.includes(part) && w.el.closest('table')) { if (w.rect.w > 2 && !w.el.closest('caption') && (!w.el.closest('[data-long]') || w.el.closest('[data-whole]')) && w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its column`); continue; } // the box of a table scrolls
@@ -394,7 +398,7 @@ function fits(limit, where) {
   }
   const gone = [];
   for (const el of where.querySelectorAll('[data-el]')) {
-    if (gone.some(g => g.contains(el)) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (TABLES.includes(part) && el.closest('table')) || (inPane(el) && el !== inPane(el))) continue;
+    if (gone.some(g => g.contains(el)) || aside(el) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (TABLES.includes(part) && el.closest('table')) || (inPane(el) && el !== inPane(el))) continue;
     const scrolls = up(el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), room = box(limit), a = box(el);
     if (scrolls && limit !== cell) { a.y = room.y; a.h = 0; }
     if (part === 'large-picture' && el.dataset.el === 'picture') continue; // nearer it is larger than its place, which cuts it on purpose: one moves it
@@ -425,7 +429,7 @@ function hits() {
     const w = r.w >= least - .5 || (own(cx - half, cy) && own(cx + half, cy)), h = r.h >= least - .5 || (own(cx, cy - half) && own(cx, cy + half));
     if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not ${least} by ${least}`, box: box(el) });
   }
-  for (const el of all('[data-part="table"]')) el.scrollTo(0, 0);
+  for (const el of all('[data-part="table"], [data-part="picture-row"] > [data-el="list"]')) el.scrollTo(0, 0);
   return out;
 }
 
@@ -550,7 +554,7 @@ async function around(on) {
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
 /** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
-const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="tree"] [aria-expanded="false"] ~ [data-el="group"], [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"], [data-part="side-nav"] [data-el="head"][aria-expanded="false"] ~ [data-el="body"], [data-part="side-nav"]:not([popover]) :is([data-el="close"], [data-el="title"])') && !el.matches(UNSEEN) && !el.closest('[data-part="person"][data-alone] [data-el="text"]') && !el.matches('[data-part="person"][data-is="picture"] [data-el="letters"]') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], [data-away], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="tree"] [aria-expanded="false"] ~ [data-el="group"], [data-part="drawer"]:not([data-open]), [data-part="reader"] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"], [data-part="side-nav"] [data-el="head"][aria-expanded="false"] ~ [data-el="body"], [data-part="side-nav"]:not([popover]) :is([data-el="close"], [data-el="title"])') && !el.matches(UNSEEN) && !aside(el) && !el.closest('[data-part="person"][data-alone] [data-el="text"]') && !el.matches('[data-part="person"][data-is="picture"] [data-el="letters"]') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
 /** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
 function dropped(css) {
   const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
