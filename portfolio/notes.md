@@ -1131,6 +1131,14 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
 
+### AR-23.9: a theme sets how three parts move
+- **Changed:** `doors`, `compare` and `file-preview` take the kind, the time and the curve of their movement from one name each. The base looks and moves as before.
+- **Decision:** one name that is a whole CSS transition, as two newer parts had it. Lost: a name for the kind, one for the time and one for the curve.
+- **Decision:** `file-preview` still does not move by itself. Lost: a fade for all themes, for the movement of the base stays.
+- **Numbers:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
+- **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
+- **Picture:** none, for no pixel changed.
+
 ### TK-49: a chart that asked for each word by itself
 - **Changed:** `chart`. It puts all its words into the page, measures them together, and puts the picture in whole. In a change of look the browser lays out 3 times, and before 9 times; one of the three is the plot alone.
 - **Decision:** the picture is drawn in the frame of the change, as before. Lost: to draw it one frame later, which was a smaller change, for then a person sees the old picture in the new look for a moment.

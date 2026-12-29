@@ -15,7 +15,9 @@
   },
   "takes": {
     "data-letters": "on the part: other letters than the end of the name, five at the most",
-    "data-broken": "on the part: the app knows that the file itself is broken. After mount(): then call sync(part)"
+    "data-broken": "on the part: the app knows that the file itself is broken. After mount(): then call sync(part)",
+    "--preview-come": "how the picture comes, as a transition of opacity and scale: of the look. With none it is there at once",
+    "--preview-from-ink, --preview-from-size": "from which opacity and which scale the picture comes, for --preview-come: of the look. With none it is whole from the beginning"
   },
   "layout": "file-preview.css: the picture stands whole in the middle of a place of one shape, 6 to 5. --preview-air: what is free round it",
   "states": {

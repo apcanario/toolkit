@@ -184,3 +184,19 @@ At CPU 6x in Chromium here, a window of 1200 by 900 px: `node docs/plans/ar-23/f
 - **Only what moves leaves the page.** One page that goes from one end to the other is one element that is taken out and put in; a test counts it.
 - **Where the pages stand is read one time,** when they are taken up: that is the one long frame. Then a step of the hand changes one or two elements.
 - The pictures here are small drawings. Real ones cost more; `loading="lazy"` brings them when they are near.
+
+# How doors, compare and file preview move
+
+Step AR-23.9, 2026-12-29. The three parts of AR-23.1 and AR-23.2 were read for movement.
+
+| Part | What moves | Name | With no value |
+|---|---|---|---|
+| `doors` | the width of a door, or its height under each other; the air in it, and when what is in it goes | `--doors-slide` | twice `--a-fast`, 400 ms at the most, with `--a-ease` |
+| `compare` | the pictures, for a step of the zoom or of the four ways | `--compare-glide` | `--a-fast` with `--a-ease` |
+| `file-preview` | the picture, when it comes | `--preview-come`, `--preview-from-ink`, `--preview-from-size` | nothing |
+
+- **One name for kind, time and curve,** as `--stage-glide` and `--strip-turn` have it. Lost: three names for each part, for then a theme could not move two things in two ways.
+- **The doors and what is in them have one name,** with another second value each. So the base is as it was, and a theme writes one value.
+- **A theme has to say where a picture comes from,** or there is nothing to move: a fade begins at an opacity, and growing at a size. The base says "whole" for both.
+- **A picture moves only when it comes.** When it goes nobody sees it. In the first try it went slowly out of sight, and one that came soon after had 50 of its 600 ms.
+- **A sharp ring is no shadow.** The focus on the grip of `compare` and the press on a tile stay as they are.

@@ -14,6 +14,7 @@
 [data-part="compare"] [data-el="size"] { min-width: calc(60 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-part="compare"] [data-sign="plus"] { --sign: var(--a-sign-plus); } [data-part="compare"] [data-sign="minus"] { --sign: var(--a-sign-minus); } [data-part="compare"] [data-el="moves"] > [data-sign] { --sign: var(--a-sign-next); }
 [data-part="compare"] [data-sign="left"]::before { rotate: 180deg; } [data-part="compare"] [data-sign="up"]::before { rotate: -90deg; } [data-part="compare"] [data-sign="down"]::before { rotate: 90deg; }
-[data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > * { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+/* how a step of the zoom or of a way goes there: kind, time and curve are one name, that a theme can set, also to none */
+[data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > * { transition: var(--compare-glide, scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease)); }
 @media (prefers-reduced-motion: reduce) { [data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > * { transition: none !important; } }
 @media (forced-colors: active) { [data-part="compare"] > [data-el="stage"]::before, [data-part="compare"] > [data-el="stage"]::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-full: Highlight; --a-on-full: HighlightText; --a-focus: Highlight; } }
