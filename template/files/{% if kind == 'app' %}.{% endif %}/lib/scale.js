@@ -11,8 +11,8 @@ export function numberOf(cell) {
   if (/\d/.test(text)) console.error(`toolkit parts: "${text}" in a table of a chart is no plain number. Write <data value="1204.5">1,204.50</data>`, cell);
   return null;
 }
-/** The table as it is: { lines: [{ name, main }], rows: [{ name, short, at, along, cells: [{ value, text }], el }], along, own, lost }. A line is a column, but for one with data-kind="along" on its head: it says where each row stands, and `row.along` is its text. `along`: what the places of the rows count, when they are numbers, or ''. `own`: it has a column of its own. `lost`: so many rows have no number there, so no place, and are not in `rows`. `most`: more lines than that cannot be told apart, so the rest stands in the table alone. The rows come in the order of `at`: the time or the number of the row, and with none its number in the table. */
-export function numbersOf(table, most = Infinity) {
+/** The table as it is: { lines: [{ name, main }], rows: [{ name, short, at, along, cells: [{ value, text }], el }], along, counts, own, lost }. A line is a column, but for one with data-kind="along" on its head: it says where each row stands, and `row.along` is its text. `counts`: the places of the rows are numbers, and `along` says of what, or ''. `own`: they have a column of their own. `lost`: so many rows have no number there, so no place, and are not in `rows`; with `every` they stay, and all rows are equally far apart, in the order of the table. `most`: more lines than that cannot be told apart, so the rest stands in the table alone. The rows come in the order of `at`: the time or the number of the row, and with none its number in the table. */
+export function numbersOf(table, most = Infinity, every = false) {
   const words = el => el.textContent.trim().replace(/\s+/g, ' ');
   const [first, ...heads] = table?.tHead?.rows[0]?.cells ?? [], own = heads.findIndex(h => h.dataset.kind === 'along'), all = heads.filter((_, i) => i !== own), loud = Math.max(0, all.findIndex(h => h.dataset.kind === 'main')), main = Math.min(loud, most - 1);
   // which columns: the first ones, and the main one always
@@ -23,11 +23,11 @@ export function numbersOf(table, most = Infinity) {
     const [head, ...rest] = el.cells, cells = rest.filter((_, i) => i !== own), place = own < 0 ? undefined : rest[own], time = head.querySelector('time')?.getAttribute('datetime'), n = head.querySelector('data')?.getAttribute('value');
     return { name: words(head), short: head.getAttribute('abbr') || words(head), at: own >= 0 ? numberOf(place) ?? NaN : time ? Date.parse(time) : n ? Number(n) : NaN, along: place ? words(place) : '', time: own < 0 && !!time, el, cells: columns.map(c => ({ value: numberOf(cells[c]), text: cells[c] ? words(cells[c]) : '' })) };
   });
-  const many = rows.length; if (own >= 0) rows = rows.filter(r => Number.isFinite(r.at));
+  const many = rows.length; if (own >= 0 && !every) rows = rows.filter(r => Number.isFinite(r.at));
   const by = rows.length > 0 && rows.every(r => Number.isFinite(r.at) && !r.time) ? own < 0 ? first : heads[own] : null;
   // one row with no time: then all of them stand equally far from each other
   if (rows.some(r => !Number.isFinite(r.at))) rows.forEach((r, i) => { r.at = i; }); else rows.sort((a, b) => a.at - b.at);
-  return { lines, rows, along: by ? words(by) : '', own: own >= 0, lost: many - rows.length };
+  return { lines, rows, along: by ? words(by) : '', counts: !!by, own: own >= 0, lost: many - rows.length };
 }
 
 /** 1, 2 or 5 with noughts: the smallest of these that is not under `rough`. */

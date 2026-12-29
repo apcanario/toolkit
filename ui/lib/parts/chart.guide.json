@@ -104,6 +104,8 @@
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
     "of rows at one place one sees by the size of the point that there are more, up to four. By key one reads each of them, by mouse the first",
+    "a year as a number is written as 2,020 along the foot: write years as time in the head of the row",
+    "a row that has a place and no other number is not seen, and the scale along the foot reaches it: by key one hears that there is no number",
     "it draws no line through the points and counts no measure of how well two numbers go together",
     "only the scale at the side says in words that it does not start at 0. The one along the foot begins near the first point, as its words show",
     "with three bars for each row there is room for some 12 rows on a phone and 30 on a wide page. For more take lines, or let the bars lie",

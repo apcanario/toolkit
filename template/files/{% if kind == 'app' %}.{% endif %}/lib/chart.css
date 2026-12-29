@@ -3,7 +3,9 @@
 :where([data-part="chart"]) { container-type: inline-size; min-width: 0; margin: 0; }
 :where([data-part="chart"]) :where([data-el="heading"], [data-el="text"], [data-el="at"], [data-el="unit"], [data-el="none"], [data-el="said"]) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="chart"] [data-el="key"]) { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-:where([data-part="chart"] :is([data-el="one"], [data-el="place"])) { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: start; min-width: 0; }
+:where([data-part="chart"] :is([data-el="one"], [data-el="place"])) { display: grid; grid-template-columns: auto minmax(0, auto) auto; align-items: center; justify-content: start; min-width: 0; }
+:where([data-part="chart"] [data-el="place"]) { grid-template-columns: minmax(0, auto) auto; }
+:where([data-part="chart"] [data-el="of"]) { min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="chart"] [data-el="one"] > svg) { display: block; overflow: visible; }
 /* a minus stands before its number, also on a page from right to left */
 :where([data-part="chart"]) :where([data-el="tick"], [data-el="value"]) { unicode-bidi: plaintext; } :where([data-part="chart"] [data-el="value"]:dir(rtl)) { text-align: right; }

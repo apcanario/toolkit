@@ -1728,7 +1728,7 @@ No new page was read for it: the sources stand under AR-18.43.
 ```
 cd ui && npx playwright test lib-chart
 cd ui && npx playwright test front-check -g "chart"
-node docs/plans/ar-18/faults-45.mjs                             # 25 planted faults of the library, each is found
+node docs/plans/ar-18/faults-45.mjs                             # 29 planted faults of the library, each is found
 ```
 
 # AR-18.44: charts, bars

@@ -89,10 +89,10 @@ function read(el) {
   const put = (at, text) => { if (at && at.textContent !== text) at.textContent = text; };
   put(named(el, 'at'), rows[n].name);
   // where the row stands along the foot, when that is a number in a column of its own
-  const own = named(key, 'place'); if (own) put(named(own, 'value'), rows[n].along);
+  const own = named(key, 'place'); if (own) put(named(own, 'value'), rows[n].along || none);
   [...key.children].filter(li => li !== own).forEach((li, i) => put(named(li, 'value'), words(rows[n], i)));
   const row = rows[Math.min(+hand.value, rows.length - 1)];
-  set(hand, 'aria-valuetext', `${row.name}. ${v.data.own ? `${v.data.along}: ${row.along}, ` : ''}${lines.map((l, i) => `${l.name}: ${words(row, i)}`).join(', ')}`);
+  set(hand, 'aria-valuetext', `${row.name}. ${v.data.own ? `${v.data.along && `${v.data.along}: `}${row.along || none}, ` : ''}${lines.map((l, i) => `${l.name}: ${words(row, i)}`).join(', ')}`);
   const cross = named(el, 'cross'), shown = v.hover !== null || !v.rest || hand === el.getRootNode().activeElement;
   if (!cross) return;
   if (cross.dataset.at !== `${n}`) {
@@ -144,14 +144,15 @@ function flat(el, v, wide) {
 /** The axes, their words and the marks. All words are measured first, and then each has its place. */
 function frame(el, v, wide, high) {
   if (lies(el)) flat(el, v, wide); else stand(el, v, wide, high);
-  const lost = named(el, 'lost'), many = v.data.lost; if (lost) { hideIt(lost, !many); const words = many ? (lost.dataset.text ?? '').replace('{n}', many) : ''; if (lost.textContent !== words) lost.textContent = words; }
+  const lost = named(el, 'lost'), many = v.data.lost; if (many && !lost) console.error(`toolkit parts: ${many} rows of a chart have no number that says where they stand, so they are not drawn, and nothing says so. Write <span data-el="lost" data-text=". Not drawn: {n}" hidden></span> beside its unit`, el);
+  if (lost) { hideIt(lost, !many); const words = many ? (lost.dataset.text ?? '').replace('{n}', many) : ''; if (lost.textContent !== words) lost.textContent = words; }
   const from = named(el, 'from'); if (from) { const { scale, tell } = v.frame, says = scale.from > 0; hideIt(from, !says); const words = says ? (from.dataset.text ?? '').replace('{n}', tell(scale.from)) : ''; if (from.textContent !== words) from.textContent = words; }
 }
 function stand(el, v, wide, high) {
   const plot = named(el, 'plot'), { lines, rows } = v.data, rtl = isRtl(plot), text = (name, words, more) => make('span', { 'data-el': name, ...more }, words);
-  const bars = isBars(el), dots = isPoints(el), counts = dots && v.data.along, values = reachOf(el, rows), least = parseFloat(el.dataset.from);
+  const bars = isBars(el), dots = isPoints(el), counts = dots && v.data.counts, values = reachOf(el, rows), least = parseFloat(el.dataset.from);
   const ends = lines.map((_, i) => rows.at(-1).cells[i].value), names = !bars && !dots && wide >= BESIDE && lines.length > 1 ? lines.map((l, i) => ends[i] === null ? null : text('name', l.name)) : [];
-  let days = counts ? [] : rows.map(r => text('day', r.short)); const title = counts ? text('along', counts, { style: `max-width: ${wide}px` }) : null, svg = mark('svg', { width: wide, height: high }), layer = lay(el, svg, ...days, ...title ? [title] : [], ...names.filter(Boolean));
+  let days = counts ? [] : rows.map(r => text('day', r.short)); const title = counts && v.data.along ? text('along', v.data.along, { style: `max-width: ${wide}px` }) : null, svg = mark('svg', { width: wide, height: high }), layer = lay(el, svg, ...days, ...title ? [title] : [], ...names.filter(Boolean));
   let sizes = days.map(size), line = Math.max(0, ...sizes.map(s => s[1])); const under = title ? size(title) : [0, 0]; if (title) { const word = text('day', '0'); layer.append(word); line = size(word)[1]; word.remove(); }
   const top = Math.ceil(line / 2), foot = Math.floor(high - line - AIR - (title ? under[1] + AIR / 2 : 0)) - .5;
   const scale = scaleOf(values, { many: Math.max(2, Math.min(MOST, Math.floor((foot - top) / TICK))), least: bars ? 0 : least }), tell = wordsOf(scale, langOf(el)), ticks = scale.ticks.map(n => text('tick', tell(n))); layer.append(...ticks);
@@ -211,7 +212,7 @@ function reach(el) { const box = named(el, 'scroll'); if (!box?.clientWidth) ret
 function draw(el) {
   const v = viewOf(el), stage = named(el, 'stage'), plot = named(el, 'plot'), hand = named(el, 'hand'), numbers = named(el, 'numbers'), key = named(el, 'key');
   if (!plot || !hand || !key) return;
-  const data = numbersOf(named(el, 'table'), FORMS.length), empty = !data.rows.some(r => r.cells.some(c => c.value !== null));
+  const data = numbersOf(named(el, 'table'), FORMS.length, isBars(el)), empty = !data.rows.some(r => r.cells.some(c => c.value !== null));
   say(el, WAIT);
   // words where numbers should be are not "no numbers": then there is no picture, and the table stays there
   const bare = empty && !data.rows.some(r => [...r.el.cells].slice(1).some(c => c.textContent.trim())) && !data.lost;
