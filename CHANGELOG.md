@@ -11,6 +11,17 @@ AR-23.2 · 2026-12-29 · 12:23 to TIME
 - One line of `lib-docs.spec.ts` asks no more what a line meets that lies on the last pixel of the window: its end is under it, and the next window has all of it.
 - **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
 
+## 2026-12-29 — TR-2: a train of three, TK-45, TK-47 and AR-23.1 (no version)
+TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
+- Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
+
+## Unreleased — TK-45: a change of look with the thread in view (no version)
+TK-45 · 2026-12-29 · 09:56 to 12:15 UTC · 139 min
+- **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
+- **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
+- 360 to 545 elements for one change and not 594 to 742. At the speed of a normal runner the middle of five runs is 99 to 131 ms for each look (a single run had up to 165 in one look or another), and five runs in a row were green at 1.32 to 1.61 times slower. The limit of 200, the cap and the fixed work are the same.
+- No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
+
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)
 AR-23.1 · 2026-12-29 · 10:38 to 12:03 UTC · 1 h 25 min
 - **`doors`:** panels side by side of which one is open. The others stay in view as strips with their names, and a press slides them. What is in a door is as wide as the open one from the beginning, so no word breaks anew on the way. With less than 220 px for the open one they lie under each other: in 358 px that is so for 5, and not for 2 or 3.
@@ -20,6 +31,12 @@ AR-23.1 · 2026-12-29 · 10:38 to 12:03 UTC · 1 h 25 min
 - **The front check reads words that stand on their side,** and takes a line over a picture as something that must have 3:1 on dark and on light.
 - `rcl`, `esc`, `portfolio` and `grv` draw both; the other looks say "not drawn yet". Two rules in the file of rcl, none in the others.
 - `lib-doors.spec.ts` and `lib-compare.spec.ts` test the two alone, 31 tests in 12 s here. 50 planted faults in the code and 6 in the look are found. No new test opens the board.
+
+## Unreleased — TK-47: two touch tests that came and went (no version)
+TK-47 · 2026-12-29 · 11:33 to 11:56 UTC · 23 min
+- **Both were faults of the test; no component changed.** Chromium multiplies the places of a test's fingers by the size of the page in its last frame, so a pinch was larger or smaller with each frame between two moves (`lib-steps.spec.ts`). And the page ran for 0.3 s after the stroke of the test, so on a busy machine the finger came to a page that stood, and that is a tap (`lib-radar.spec.ts`).
+- **Now:** the page grows in the last move of the pinch alone, 1.600 times with any wait; and the stroke is always a throw of 2 s, with the radar under the finger and a line that says when the page ran no more. No limit changed.
+- `LATE=1` makes the machine late at the right place in both tests. Two planted faults are new: a pinch that is held, and a mark that turns when a finger stops the page. The causes: `docs/plans/tk-47/README.md`.
 
 ## 2026-12-29 — AR-18.46: a plan with bars (no version)
 AR-18.46 · 2026-12-29 · 08:19 to 11:17 UTC · 2 h 58 min (58 min of it a wait for the checks)
