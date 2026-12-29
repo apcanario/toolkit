@@ -13,9 +13,15 @@ What is new for a person who uses the library, the newest version first. The for
   - Those with a button in them bring the drawing of a button, for each `data-part="button"` outside a `data-cell`. `help-button` and `dialog` bring the one of a field too. A rule of your own for such a button wins with names, `.mine { --a-control: gold; --a-corner-control: 8px }`, and not with `background`.
   - A class of the theme, as `.d-tag`, is not there any more, if your CSS used one.
 
+- **`rcl`: the same for the 13 of forms:** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Copy them into your page again. The one that sends or goes on says `data-kind="main"`.
+- **`field`, `select`, `checkbox`, `radio` and `search` have new markup in `rcl`, `esc`, `portfolio` and `grv`,** with no class and no box round the input. Copy them again. What you see too:
+  - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
+  - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
+
 ### Added
 
 - **One markup for each theme.** The 20 components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
+- **The 13 of forms in `esc`, `portfolio` and `grv`,** with the same markup as in `rcl`, and `field`, `select`, `checkbox`, `radio` and `search` with one markup in the four.
 - **`any-colour`,** a field for any colour. A person types a code or a name, or picks by hand in a box with an area, the hue and your own colours; all of it goes by key. Your form gets `#rrggbb`, and what is no colour is held back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`stars`,** one to five stars to give, as native radio buttons with a way to take them back, or a score that others gave, full to a part of a star. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`floating-button`,** the main action of a page, always in reach at the foot of the window. It is one button, or a button with a small menu. Its words can go while a person reads down, and come back on the way up; the keyboard reaches it before the page, and what has the focus is not under it. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
@@ -33,6 +39,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
+- **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.
 - **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
 
 ## [0.5.0] - 2026-12-28

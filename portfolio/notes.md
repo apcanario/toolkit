@@ -852,6 +852,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 121 components in 15 looks, taken with 0.4.0 and updated: 0 files gone, 0 markups changed, 13 of 15 style sheets the same (`CHANGELOG.md`).
 - **Went wrong:** the first text said "Nothing breaks", as in 0.4.0, and again a fresh reviewer read a script and found one: a repair of `message.js` frees a button that an app with progress in its message wants busy. The first trial of the update said that no file at all had changed. It had compared 0.4.0 with itself, for `take.py` in a clone takes the files of the commit and not of the folder. Two repairs that a user sees stood in no line of the changelog of the library.
 
+### AR-21.4: the thirteen of forms, and the five that each theme drew by hand
+- **Changed:** form, combobox, multiselect, tag field, number field, field with extras, switch in a form, two-end slider, date range, time field, upload, edit in place and form in steps have one markup and a default drawing. So have field, select, checkbox, radio and search, which four themes had drawn by hand, each with other boxes.
+- **Decision:** one file draws all that asks for something, and the parts bring it. Lost: a drawing for each part alone, where a select and a field beside each other had two heights. And the field with one large number, a showpiece of the board in each theme, went away for the field that an app has.
+- **Numbers:** lines of the theme file: rcl 54, esc 36, portfolio 29, grv 80. Lines of `ui/fronts/rcl/desk.css` that are not blank: 596 before, 458 now. The pictures of rcl before and after: 9,944 pairs for fifteen of the eighteen, 3,004 differ (`field`, `select` and `search` have another size on purpose), all of them named in `CHANGELOG.md` (`docs/plans/ar-21/same.mjs`).
+- **Went wrong:** the comparison found faults in the old drawing. A list had a second line inside its box, for two parts shared one class. Three fields stayed large in the dense size, for a rule of the first sheet was stronger. The time stood 8 px beside its name, for the closed box stood before it. Nobody had seen them. And faults in the new one: on the board a change of theme from the base to a drawing by hand threw the input away with the box round it, and in the view of one part the field had no drawing at all; a test of the board and the eye found the two. The review found four more: words that nobody could read in a wrong field of portfolio and in a window of grv, and with forced colours in the dark a minus that was not there. The comparison had drawn forced colours in the light alone.
+- **Picture:** `docs/plans/ar-21/before-4.jpg`, `docs/plans/ar-21/phone-4.jpg`, `docs/plans/ar-21/desktop-4.jpg`
+
 ### AR-18.36: machine mark, and old notes
 - **Changed:** `machine-mark`, which says that a machine made these words or this value, and from what; and `old-notes`, where one reads again what the app has told.
 - **Decision:** the mark is a strip of points along the words and an M of the same points, as a machine prints it, with plain words beside it. Lost: stars, which say magic and not machine. A note stays new until a person had it in view. Lost: all of them seen as the box opens.
@@ -873,9 +880,18 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first gap round the button was its border, and pushed it 3 px off the grid. In esc the tick could not be seen, for its colour of "picked" is a pale light. The red sign had 2.4:1 by night, where the button is light. The front check called the menu wrong one time in two: it had no layout of a box that hangs, because it looks for that in the file of the part alone, and the browser put the menu in the middle. The review found the worst one: with an app that draws the lists again in its listener, each thing that went over was there two times, and went out so with the form.
 - **Picture:** `docs/plans/ar-18/phone-37.jpg`, `docs/plans/ar-18/desktop-37.jpg`, `docs/plans/ar-18/themes-37.jpg`
 
+## 2026-12-29
+
+### TK-36: the board does not move when its letters come late
+- **Changed:** the board of the library, and no component. The first look is drawn in stand-in letters as wide as its own until those come, and the first picture waits until all switches are there.
+- **Decision:** letters of the same width, for they help however late the real ones come. Lost: to ask for the letters first, which makes the time shorter and leaves the fault; and to let the script wait for them, for then no part answers a hand on a slow line. For the switches lost: a width kept free in the CSS, which helps at one width of the page alone.
+- **Numbers:** with the letters 700 ms late 80 of 80 loads over the limit of 0.01 before, 0 of 80 after; the largest 0.01255 before and 0.00166 after (`CHANGELOG.md`). The limit is the same.
+- **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
+- **Picture:** none, for the last picture is the same to the pixel.
+
 ### TK-37: the front check does no work two times
-- **Changed:** the check of all looks. It says the same and takes @PCT@ % of the time.
+- **Changed:** the check of all looks. It says the same and takes 55 % of the time.
 - **Decision:** more tabs that wait side by side, and less work in each. Lost: to draw with no clock, which is faster for one tab and burns a third of the processor in empty frames; and a server for the files, for 5 %.
-- **Numbers:** 16 looks, 117 parts and tiles, two modes, four processors: @BEFORES@ before, @AFTERS@ after. The same 65 lines in the same order, and the same 5,415 comparisons of two looks. All planted faults of `ui/tests/front-check.spec.ts` and `front-check-outside.spec.ts` found.
+- **Numbers:** 16 looks, 117 parts and tiles, two modes, four processors: 866 s before, 475 s after. The same 65 lines in the same order, and the same 5,415 comparisons of two looks. All planted faults of `ui/tests/front-check.spec.ts` and `front-check-outside.spec.ts` found.
 - **Went wrong:** the faster check called a line missing that comes 100 ms after its region: the old one had been slow enough to see it, and nobody knew that it had to wait. The first good number, 59 %, was wrong: the copy that was measured had no `portfolio` in it. A fresh reviewer found two faults that the 16 looks do not have: an address with a semicolon took the next rule of a look with it, and the answer of WebKit could stand for that of Chromium.
 - **Picture:** none, for nothing that a person sees changed.
