@@ -22,7 +22,8 @@
 :where([data-part="qr-code"]) { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0; min-width: 0; }
 :where([data-part="qr-code"] > [data-el="place"]) { --count: var(--qr-count, 37); --wide: var(--qr-size, calc(240px - 60px * var(--a-dense, 0))); --code: max(round(down, var(--wide), var(--count) * 1px), var(--count) * 3px); box-sizing: content-box; flex: none; display: grid; place-content: center; justify-items: center; width: max(var(--wide), var(--code)); max-width: calc(100% - 2px); aspect-ratio: 1; }
 :where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))) { grid-template-columns: 100%; place-content: start; justify-items: start; }
-:where([data-part="qr-code"] [data-el="code"]) { display: block; width: min(100%, var(--code)); margin: max(0px, round(down, (100% - var(--code)) / 2, 1px)); aspect-ratio: 1; shape-rendering: crispEdges; }
+:where([data-part="qr-code"] [data-el="code"]) { display: block; width: min(100%, var(--code)); aspect-ratio: 1; shape-rendering: crispEdges; }
+[data-part="qr-code"] > [data-el="place"] > [data-el="code"] { margin: max(0px, round(down, (100% - var(--code)) / 2, 1px)); }
 :where([data-part="qr-code"] > [data-el="words"]) { flex: 1 1 12em; min-width: 0; display: grid; justify-items: start; overflow-wrap: anywhere; }
 :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; text-align: center; text-wrap: balance; }
 [data-part="qr-code"] [data-el][hidden] { display: none; }
@@ -155,7 +156,7 @@
 }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"]:focus-visible), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; padding: 0 calc(16 * var(--a-unit)); }
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0 calc(16 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto calc(8 * var(--a-unit)); background: var(--a-mark); clip-path: var(--a-sign-work); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="old"])::before { clip-path: var(--a-sign-none); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="read"])::before { clip-path: var(--a-sign-good); }
@@ -427,7 +428,7 @@
 }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"]:focus-visible), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; padding: 0 calc(16 * var(--a-unit)); }
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0 calc(16 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto calc(8 * var(--a-unit)); background: var(--a-mark); clip-path: var(--a-sign-work); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="old"])::before { clip-path: var(--a-sign-none); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="read"])::before { clip-path: var(--a-sign-good); }
@@ -584,7 +585,7 @@
 }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"]:focus-visible), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; padding: 0 calc(16 * var(--a-unit)); }
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0 calc(16 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto calc(8 * var(--a-unit)); background: var(--a-mark); clip-path: var(--a-sign-work); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="old"])::before { clip-path: var(--a-sign-none); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="read"])::before { clip-path: var(--a-sign-good); }
@@ -765,7 +766,7 @@
 }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"]:focus-visible), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="link"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; padding: 0 calc(16 * var(--a-unit)); }
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0 calc(16 * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto calc(8 * var(--a-unit)); background: var(--a-mark); clip-path: var(--a-sign-work); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="old"])::before { clip-path: var(--a-sign-none); }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > [data-el="read"])::before { clip-path: var(--a-sign-good); }

@@ -1099,7 +1099,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 }
 :root:root :where([data-part="qr-code"] [data-el="link"]:active):where(:not([class])) { text-decoration: underline 2px var(--a-mark); }
 :root:root :where([data-part="qr-code"]:focus-visible):where(:not([class])), :root:root :where([data-part="qr-code"] [data-el="link"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-:root:root :where([data-part="qr-code"] [data-el="said"] > p):where(:not([class])) { margin: 0; padding: 0 calc(16 * var(--a-unit)); }
+:root:root :where([data-part="qr-code"] [data-el="said"] > p):where(:not([class])) { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0 calc(16 * var(--a-unit)); }
 :root:root :where([data-part="qr-code"] [data-el="said"] > p):where(:not([class]))::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto calc(8 * var(--a-unit)); background: var(--a-mark); clip-path: var(--a-sign-work); }
 :root:root :where([data-part="qr-code"] [data-el="said"] > [data-el="old"]):where(:not([class]))::before { clip-path: var(--a-sign-none); }
 :root:root :where([data-part="qr-code"] [data-el="said"] > [data-el="read"]):where(:not([class]))::before { clip-path: var(--a-sign-good); }
