@@ -234,7 +234,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     await page.getByRole('switch', { name: 'Motion' }).click();
     await page.getByRole('tab', { name: 'Week' }).click();
     await page.locator('summary').nth(1).click();
-    await page.getByRole('button', { name: 'Page after' }).click();
+    await page.locator('#grid [data-part="pager"]').getByRole('button', { name: 'Page after' }).click();
     await page.getByRole('textbox', { name: 'Day', exact: true }).fill('99');
     // the note has no end here: on a slow machine 28 looks take longer than its time
     await page.locator('#grid [data-part="toast"]').evaluate(e => { (e as HTMLElement).dataset.time = '0'; });

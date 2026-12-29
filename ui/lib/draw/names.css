@@ -50,6 +50,13 @@
 }
 /* AR-18.17, month and date: these names stand apart, for this row only. What one has chosen, and a point on it; a chevron of 9 by 16, and a calendar on a square of 18 */
 :root { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+/* AR-21.5, tables: these names stand apart, for this row only */
+:root {
+  /* signs of a head that sorts: both ways, and the way that it is sorted */
+  --a-sign-sort: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); --a-sign-sorted: polygon(50% 0, 100% 100%, 0 100%);
+  /* how far a tool stands out of the edge, so that its word begins at the edge; 0 where a tool has a ground of its own */
+  --a-tool-out: calc(12px - 4px * var(--a-dense));
+}
 /* AR-21.4, what one fills in: these names stand apart, for this row only */
 :root {
   /* the name over a field and the line under it */

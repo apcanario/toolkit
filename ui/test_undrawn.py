@@ -14,7 +14,8 @@ BEGAN = {"AR-18.1": ({"*.dense", "menu", "popover", "tooltip"}, OTHERS), "AR-18.
 # What went out of those lines: step -> the parts that the base draws since then (ui/lib/draw/), and the looks that have a theme.css for it. A new row of the base adds its line
 WENT = {"AR-21.2": ({"count", "cut-words", "large-number", "nothing-here", "person", "record-facts", "state", "tag"}, {"esc", "portfolio", "grv"}), "AR-21.3": ({"button-group", "split-button", "menu", "popover", "tooltip", "dialog", "help-button", "right-click", "several-notes", "side-panel", "small-question", "toolbar"}, {"esc", "portfolio", "grv"}),
         # the parts of a form. field, select, checkbox, radio and search were drawn in all looks before there was a list
-        "AR-21.4": ({"form", "combobox", "multiselect", "tag-field", "number-field", "field-extras", "switch-field", "range-slider", "date-range", "time-field", "upload", "edit-in-place", "form-steps"}, {"esc", "portfolio", "grv"})}
+        "AR-21.4": ({"form", "combobox", "multiselect", "tag-field", "number-field", "field-extras", "switch-field", "range-slider", "date-range", "time-field", "upload", "edit-in-place", "form-steps"}, {"esc", "portfolio", "grv"}),
+        "AR-21.5": ({"act-on-many", "cells-to-edit", "history", "huge-table", "open-rows", "own-columns", "pagination", "pick-rows", "table-bar", "work-table"}, {"esc", "portfolio", "grv"})}
 # drawn in all looks before there was a list: such a part never comes in, only a new state of it (as "tabs.more")
 OLD = set("alert button card checkbox choice contents continue copy danger disclosure drawer edit-list field fit gallery grouped-list hidden-controls link long-press pager questions radio reader row search select sheet slider switch table tabs theme tick-row tiles toast wide".split())
 

@@ -14,6 +14,10 @@ What is new for a person who uses the library, the newest version first. The for
   - A class of the theme, as `.d-tag`, is not there any more, if your CSS used one.
 
 - **`rcl`: the same for the 13 of forms:** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Copy them into your page again. The one that sends or goes on says `data-kind="main"`.
+- **`rcl`: the same for the ten of tables:** `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history`. Copy them into your page again.
+  - The tools of `act-on-many` and `pick-rows` have `data-part="button"`.
+  - The main action in the tools of a `table-bar` says `data-kind="main"`, and is full.
+  - In a box with a height of its own a table scrolls by itself, and the line under it stays. You need no rule for it.
 - **`field`, `select`, `checkbox`, `radio` and `search` have new markup in `rcl`, `esc`, `portfolio` and `grv`,** with no class and no box round the input. Copy them again. What you see too:
   - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
   - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
@@ -27,6 +31,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **`month`,** the days of one month in the page, to pick one from. The arrows go through the days, the months and the years. A day that is not free is struck out, and nobody can pick it. The names of the months and days and the first day of the week come from your app, and the day goes out with a form. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`date`,** one day that a person types, or picks from a month beside the field. A day that is not free, or out of your first and last day, stops the form. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **The 13 of forms in `esc`, `portfolio` and `grv`,** with the same markup as in `rcl`, and `field`, `select`, `checkbox`, `radio` and `search` with one markup in the four.
+- **The ten of tables in `esc`, `portfolio` and `grv`,** with the same markup as in `rcl`.
 - **`any-colour`,** a field for any colour. A person types a code or a name, or picks by hand in a box with an area, the hue and your own colours; all of it goes by key. Your form gets `#rrggbb`, and what is no colour is held back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`stars`,** one to five stars to give, as native radio buttons with a way to take them back, or a score that others gave, full to a part of a star. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`floating-button`,** the main action of a page, always in reach at the foot of the window. It is one button, or a button with a small menu. Its words can go while a person reads down, and come back on the way up; the keyboard reaches it before the page, and what has the focus is not under it. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
@@ -41,6 +46,9 @@ What is new for a person who uses the library, the newest version first. The for
 ### Fixed
 
 - **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.
+- **`history` in `rcl`:** a line that begins with a name had it at its end, as in "paid 240.00Mill Bakery". Copy the markup again.
+- **`open-rows` in `rcl`:** the words below an open row stood in one line on a page of an app, and were cut on a phone. They take more lines now.
+- **`own-columns` in `rcl`:** the word on the button "Columns" went away under the mouse while its box was open.
 - **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
 
 ## [0.5.0] - 2026-12-28

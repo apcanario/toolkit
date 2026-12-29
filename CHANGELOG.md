@@ -29,6 +29,30 @@ AR-18.17 · 2026-12-29 · 01:07 to 01:49 UTC · 42 min
 - **The front check** knows both. One measure of the board changed (`ui/tests/swap-layout.spec.ts`): a day of `month` in a tile of 288 px may be 36 px wide or more, for seven stand in a row. Its height stays 44 px.
 - To press, with a switch for the four themes: `docs/plans/ar-18/one-day.html`. No version, no tag.
 
+## 2026-12-29 — AR-21.5: the ten of tables (no version)
+AR-21.5 · 2026-12-29 · 00:02 to 04:38 UTC · 276 min (about 160 min of it a wait for checks and for AR-21.4)
+- **One markup in rcl, esc, portfolio and grv** for `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history`. Until now rcl alone drew them. Ten files of markup went out of rcl, and 157 lines of its CSS.
+- **Each theme keeps the character of its app.** esc: a table is a plate of glass, and the page that is open is pressed in. portfolio: the heads are labels in capitals over the thick line, and orange is what is on: the head that sorts, a tick, the page that is open. grv: a table is a dark window with a yellow head where it sorts, ticks are teal, and pages and tools are keys.
+- **A table scrolls by itself** in a place with a height of its own, and the line under it stays. That was a rule of the tile of rcl, so an app had to write it. It is in the layout now (`ui/lib/work-table.css` and the five round it; `pick-rows.css` is new).
+- **The order of the CSS:** what stands in other parts comes first, so the part round it has the last word (`INNER` in `ui/take.py`). A work table stands in five others, and by the alphabet it came after them.
+- **Three new names for a theme:** `--a-sign-sort` and `--a-sign-sorted`, the arrows of a head, and `--a-tool-out`, how far a tool stands out of the edge so that its word begins at the edge.
+- **The main action in a bar over a table** says `data-kind="main"`, and is the one loud key among the words.
+- **rcl, pixel by pixel** (`docs/plans/ar-21/same.mjs`): 9,775 pairs of pictures in each state of the contracts, light, dark, dense, right to left, with forced colours, and in a window as narrow as a phone. 2,868 differ, all of them for one of these reasons:
+  - `table-bar`: the lens and the cross of the search are those of the base since AR-21.4: the cross is 12 px and not 14, the lens differs at its edge, and so does the place of the mark of the focus. With the focus in it the grounds of the tags differ by 1 or 2 of 255;
+  - `own-columns`: the button "Columns" keeps its words under the mouse while its box is open. They had the colour of the ground there. In the dense size it ends at the edge; it stood 8 px outside;
+  - `act-on-many`, dense, also in `pick-rows`: the line is 30 px high, as the bar whose place it takes. It was 32, from a rule for another toolbar. Its cross is as wide as high; it was squeezed to 12 by 14 px;
+  - the menu of `act-on-many` has the mark of the focus and the soft ground of each other menu. They were mixed for the dark line that it opens from;
+  - with forced colours the signs, the ticks and the points have the colours of the system, and the line for many is a frame on the ground of the page.
+  - With these put back (`OLD=1`) and without forced colours: 7,889 pairs, and only the search of `table-bar` differs (72). In some runs the columns of `work-table` stand less than a pixel elsewhere; the old drawing against itself does the same.
+- **A find, repaired:** the words below a row of `open-rows` did not wrap in an app, for its style sheet has `table.css` after `open-rows.css`. The board has them the other way round, so nobody saw it. A test at 390 px holds it.
+- **A find, repaired:** in the markup of rcl a line of `history` that begins with a name had it at its end: "paid 240.00Mill Bakery". An app that copied it had that too. The new one is right.
+- **Tests:** one page with the tables, the same hands on it in each theme, light and dark (`ui/tests/lib-base.spec.ts`): tick, open, edit, take a column away, turn a page, and all words at 4.5 to 1. The signs of the tables are in the test with forced colours. The faults that a test plants in the ten stand in `theme.css` now, with the same results. No limit changed.
+- **The review found two errors, both in grv by day:** a button, a field or a switch in a table, and the pages of a list in a box that opens, had light words on light keys (1.08 to 1). It also found that a table in a popover was 0 px wide in each theme, that rules of a page for `th`, `td`, `li`, `label` and headings moved the ten, and two weak hovers in grv. All are repaired, and the tests measure them now.
+- **The tile of `pagination`** on the board is 38 px higher, for the fields of esc and the keys of grv.
+- **The front check** took the tools of the line for many as controls of `pick-rows` too, for they say `data-part="button"` now: a quarter more pictures, and on a slow runner three planted faults passed their 30 s. In `pick-rows` it looks at the first of them, with the focus, which is new; `act-on-many` has all of them in each state, as before. No limit changed.
+- **The guides of the ten** say that four themes draw them.
+- **The pages of the older rows** (`docs/plans/ar-18/`) keep the old drawing in `table-by-hand.css` there.
+
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
 AR-21.4 · 2026-12-28 · 22:30 to 02:33 UTC (29 December) · 4 h 03 min (in it about 1 h 50 min of wait for checks and for the rows before it)
 - **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.

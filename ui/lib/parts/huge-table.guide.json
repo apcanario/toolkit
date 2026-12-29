@@ -66,7 +66,7 @@
     "nobody ticks a row that is out of view: it comes back into view first"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "the search of the browser, a print and a copy of all have only the rows that are drawn: give a search, and a file to take out",
     "all rows are of one height, so long words are cut and no row opens under itself: not for `open-rows`",
     "a screen reader that goes through the cells with its own keys comes to the end of the drawn rows, and new ones come only when the box scrolls with it. No person has tried that: for people who need all of it, offer pages",

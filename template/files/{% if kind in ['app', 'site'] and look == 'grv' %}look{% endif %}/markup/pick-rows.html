@@ -1,0 +1,47 @@
+<div data-part="pick-rows" data-el="pick-rows" data-total="214">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Open invoices</caption>
+<thead><tr><td data-tick><input type="checkbox" aria-label="Tick all on this page"></td><th scope="col"><button type="button">Customer</button></th><th scope="col" aria-sort="descending"><button type="button">Number</button></th><th scope="col">For what</th><th scope="col" data-number><button type="button">Price</button></th></tr></thead>
+<tbody>
+<tr><td data-tick><input type="checkbox" value="1042" aria-label="Tick invoice 1042" checked></td><th scope="row">Mill Bakery</th><td>1042</td><td data-long>Oven mitts, four trays and the long shelf for the shop window</td><td data-number data-value="240.00">240.00</td></tr>
+<tr><td data-tick><input type="checkbox" value="1041" aria-label="Tick invoice 1041"></td><th scope="row">Harbour School</th><td>1041</td><td data-long>Chairs</td><td data-number data-value="75.50">75.50</td></tr>
+<tr><td data-tick><input type="checkbox" value="1039" aria-label="Tick invoice 1039" checked></td><th scope="row">North Garage</th><td>1039</td><td data-long>Paint for the doors and the gate, in two colours</td><td data-number data-value="1180.00">1,180.00</td></tr>
+<tr><td data-tick><input type="checkbox" value="1036" aria-label="Tick invoice 1036"></td><th scope="row">Old Mill Press</th><td>1036</td><td data-long>Paper</td><td data-number data-value="310.00">310.00</td></tr>
+<tr><td data-tick><input type="checkbox" value="1034" aria-label="Tick invoice 1034"></td><th scope="row">West Clinic</th><td>1034</td><td data-long>Lamps for the hall</td><td data-number data-value="96.20">96.20</td></tr>
+</tbody>
+</table>
+</div>
+<div data-part="nothing-here" data-el="none" hidden>
+<h3 data-el="title">No open invoices</h3>
+<p data-el="text">All of them are paid.</p>
+</div>
+<div data-el="foot">
+<div data-part="waiting" data-el="waiting">
+<span data-el="sign" aria-hidden="true" hidden></span>
+<p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>5 invoices are there</span><span data-el="failed" hidden>The invoices did not come</span></p>
+</div>
+<button type="button" data-el="whole" aria-pressed="false">Whole words</button>
+</div>
+</div>
+<textarea data-el="value" name="invoices" autocomplete="off" hidden>1042
+1039</textarea>
+<input type="checkbox" data-el="entire" name="all-invoices" autocomplete="off" hidden>
+<div data-part="act-on-many" data-el="acts" data-count="2" data-none="Tick rows to act on them" data-one="1 ticked" data-text="{count} ticked">
+<p data-el="said" role="status">2 ticked</p>
+<button type="button" data-el="clear" aria-label="Take all ticks away"></button>
+<button type="button" data-el="every" hidden>All 214</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices">
+<button type="button" data-part="button" data-el="tool" value="remind">Remind</button>
+<button type="button" data-part="button" data-el="tool" value="paid">Mark as paid</button>
+<button type="button" data-part="button" data-el="tool" value="void">Make void</button>
+<button type="button" data-part="button" data-el="more" popovertarget="pick-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="pick-rest" popover>
+<button type="button" data-el="item" value="remind">Remind</button>
+<button type="button" data-el="item" value="paid">Mark as paid</button>
+<button type="button" data-el="item" value="void">Make void</button>
+</div>
+</div>
+</div>
+</div>

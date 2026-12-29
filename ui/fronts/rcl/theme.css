@@ -69,3 +69,12 @@
 [data-part="time-field"] > [data-el="input"] { font-weight: 400; } [data-part="search"] > [data-el="input"]:focus-visible { outline-offset: 4px; }
 @media (hover: hover) { [data-part="edit-in-place"] [data-el="save"]:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } } [data-part="edit-in-place"] [data-el="save"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--red); color: var(--bg); box-shadow: none; }
 :is([data-part="checkbox"], [data-part="radio"]) > [data-el="item"]:active:not(:has(:disabled)) > [data-el="box"] { background: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+/* AR-21.5, tables. The name of a table is one size larger than its words and no more, and a name in a history is not stronger */
+[data-part="work-table"] caption { font: var(--w-text) calc(var(--t-text) + 1px - 1px * var(--a-dense))/1.3 var(--sans); letter-spacing: normal; }
+[data-part="history"] > [data-el="title"] { font-weight: var(--w-text); }
+/* the loud line has the point of the look, and its red is lighter, for it stands on the ink */
+[data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--dot); --a-focus: color-mix(in srgb, var(--dot) 72%, var(--bg)); }
+[data-part="act-on-many"] > [data-el="clear"]::before { clip-path: polygon(0 7%, 7% 0, 50% 43%, 93% 0, 100% 7%, 57% 50%, 100% 93%, 93% 100%, 50% 57%, 7% 100%, 0 93%, 43% 50%); }
+/* it did not come, or was not saved: the red point, as each fault has it here */
+[data-part="work-table"] [data-el="waiting"] [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; } [data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]::before, [data-part="cells-to-edit"] > [data-el="error"]::before, [data-part="cells-to-edit"] tbody [aria-invalid="true"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
+@media (hover: hover) { [data-part="pagination"] :is([data-el="input"], [data-el="size"]):hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } }

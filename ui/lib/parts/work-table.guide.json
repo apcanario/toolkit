@@ -80,7 +80,7 @@
     "when a row goes, the focus is at the row that has its place"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "500 rows of 20 columns: it draws each row that it gets, and more rows are slower",
     "no filter: those stand over it, in `table-bar`. Rows that one ticks are `pick-rows`, a frame round this one",
     "the pattern of the W3C has a stop for each button in a table. Here a person must know that the arrows go from row to row",

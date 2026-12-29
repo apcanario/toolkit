@@ -1,0 +1,34 @@
+<div data-part="work-table" data-el="work-table" data-fixed="2">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Invoices of this year</caption>
+<thead><tr><th scope="col"><button type="button">Customer</button></th><th scope="col"><button type="button">Number</button></th><th scope="col">For what</th><th scope="col" aria-sort="descending"><button type="button">Day</button></th><th scope="col" data-number><button type="button">Price</button></th><td data-act></td></tr></thead>
+<tbody>
+<tr><th scope="row">Mill Bakery</th><td>1042</td><td data-long>Oven mitts, four trays and the long shelf for the shop window</td><td data-value="20260304">4 Mar</td><td data-number data-value="240.00">240.00</td><td data-act><button type="button" value="1042" aria-label="Actions for invoice 1042"></button></td></tr>
+<tr><th scope="row">Harbour School</th><td>1041</td><td data-long>Chairs</td><td data-value="20260228">28 Feb</td><td data-number data-value="75.50">75.50</td><td data-act><button type="button" value="1041" aria-label="Actions for invoice 1041"></button></td></tr>
+<tr><th scope="row">North Garage</th><td>1039</td><td data-long>Paint for the doors and the gate, in two colours</td><td data-value="20260221">21 Feb</td><td data-number data-value="1180.00">1,180.00</td><td data-act><button type="button" value="1039" aria-label="Actions for invoice 1039"></button></td></tr>
+<tr><th scope="row">Old Mill Press</th><td>1036</td><td data-long>Paper</td><td data-value="20260209">9 Feb</td><td data-number data-value="310.00">310.00</td><td data-act><button type="button" value="1036" aria-label="Actions for invoice 1036"></button></td></tr>
+<tr><th scope="row">West Clinic</th><td>1034</td><td data-long>Lamps for the hall</td><td data-value="20260202">2 Feb</td><td data-number data-value="96.20">96.20</td><td data-act><button type="button" value="1034" aria-label="Actions for invoice 1034"></button></td></tr>
+</tbody>
+</table>
+</div>
+<div data-part="nothing-here" data-el="none" hidden>
+<h3 data-el="title">No invoices this year</h3>
+<p data-el="text">The first one comes with the first order.</p>
+<button type="button" data-part="button" data-el="offer">Write an invoice</button>
+</div>
+<div data-el="foot">
+<div data-part="waiting" data-el="waiting">
+<span data-el="sign" aria-hidden="true" hidden></span>
+<p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>5 invoices are there</span><span data-el="failed" hidden>The invoices did not come</span></p>
+</div>
+<button type="button" data-el="again" hidden>Load again</button>
+<button type="button" data-el="whole" aria-pressed="false">Whole words</button>
+</div>
+<div data-part="menu" data-el="menu" id="row-actions" popover>
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="remind">Send a reminder</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="void">Make it void</button>
+</div>
+</div>
