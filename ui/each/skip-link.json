@@ -1,0 +1,12 @@
+{
+  "word": "Skip link",
+  "height": 96,
+  "states": "rest hover focus pressed dense",
+  "takes": { "skip-link": ["PRESS"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "place": "contain: layout",
+  "unseen": "[data-part=\"skip-link\"]:not(:focus)",
+  "away": "[data-part=\"skip-link\"]",
+  "search": "skip to content main navigation bypass blocks jump keyboard landmark",
+  "access": { "file": "lib-skip-link", "wcag": "a screen reader hears a link, and axe finds nothing", "keys": {} }
+}

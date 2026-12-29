@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/one-time-code.css">
+<style>[data-el="cells"] { gap: 6px; max-width: 340px } [data-el="cell"] { display: grid; place-items: center; min-height: 52px; border: 1px solid; font-size: 24px } [data-el="cell"][data-now] { outline: 2px solid }</style>
+
+<form>
+<div data-part="field" data-el="field">
+<label data-el="label" for="code">Code from the message</label>
+<div data-part="one-time-code" data-el="one-time-code">
+<input data-el="input" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+<span data-el="cells" aria-hidden="true"><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span></span>
+</div>
+<p data-el="hint">6 digits, sent to the number that ends in 21. Here 482913 is the right one</p>
+<p data-el="error" hidden>Write all 6 digits</p>
+</div>
+<button>Sign in</button>
+<button type="button" id="again">Send a new code</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import { refuse } from './lib/one-time-code.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const form = document.querySelector('form'), code = document.querySelector('[data-part="one-time-code"]'), told = document.querySelector('[role="status"]');
+// your server answers this
+const isRight = async value => value === '482913';
+
+// the code is whole: nobody has to press the button
+code.addEventListener('partchange', e => { if (e.detail.value) form.requestSubmit(); });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (await isRight(new FormData(form).get('code'))) told.textContent = 'You are signed in';
+  else refuse(code, 'This is not the code of the last message. Look at it again');
+});
+document.getElementById('again').addEventListener('click', () => { told.textContent = 'A new code is on its way'; });
+</script>

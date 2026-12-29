@@ -1,0 +1,14 @@
+<style>input { width: 40px; height: 52px; font-size: 24px; text-align: center }</style>
+
+<p>Code from the message</p>
+<input aria-label="Digit 1" maxlength="1" inputmode="numeric">
+<input aria-label="Digit 2" maxlength="1" inputmode="numeric">
+<input aria-label="Digit 3" maxlength="1" inputmode="numeric">
+<input aria-label="Digit 4" maxlength="1" inputmode="numeric">
+<input aria-label="Digit 5" maxlength="1" inputmode="numeric">
+<input aria-label="Digit 6" maxlength="1" inputmode="numeric">
+
+<script type="module">
+const all = [...document.querySelectorAll('input')];
+all.forEach((one, i) => one.addEventListener('input', () => { if (one.value) all[i + 1]?.focus(); }));
+</script>

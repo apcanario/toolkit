@@ -1,0 +1,9 @@
+{
+  "word": "One-time code",
+  "height": 150,
+  "states": "rest hover focus empty disabled dense|marked|not valid|read only",
+  "takes": { "input": ["hover", "focus", "empty", "not valid", "disabled", "read only"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "search": "otp pin sms two factor 2fa verification authenticator passcode digits sign in login",
+  "access": { "file": "lib-one-time-code", "wcag": "a screen reader hears one field, and axe finds nothing", "keys": {} }
+}
