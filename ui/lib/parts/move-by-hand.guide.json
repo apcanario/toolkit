@@ -41,6 +41,11 @@
       "say": "files come from outside the page",
       "instead": "upload",
       "why": "it takes what is dropped from another window"
+    },
+    {
+      "say": "the rows are pages, and one knows them by how they look",
+      "instead": "page-strip",
+      "why": "small pages stand beside each other there, and are turned and deleted too"
     }
   ],
   "app_gives": [
@@ -87,7 +92,8 @@
     "own-columns",
     "two-lists",
     "list-to-select",
-    "work-table"
+    "work-table",
+    "page-strip"
   ],
   "status": {
     "state": "progress",
