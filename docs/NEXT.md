@@ -219,6 +219,7 @@
 - Not taken, on purpose: a third worker for `board`. The parts were a sixth shorter, and two tests that measure a time or wait for a scroll were red.
 - **A component that waits with its drawing until a person comes near,** as `chart`, stands in `WAIT` of `ui/tests/other-width.ts`. Without it the tests of the board at each width are red, and the component is right.
 - **"run it again" in a job of `board`:** it could not fetch the base of the pull request. Run that job again.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine. (Done: TK-51.)
 
 **Charts: bars (2026-12-29, step AR-18.44):** the component `chart` with `data-kind="bars"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.44. Built on AR-18.43. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-44.jpg`, `desktop-44.jpg` and `themes-44.jpg`, and the merge.
@@ -266,6 +267,7 @@
 - Backlog: a paste in a page with the rule `require-trusted-types-for 'script'`. The browser refuses to read HTML there, so nothing comes in.
 - Backlog: `text-editor` in the field of `comments`, and names with `@` in it. They were not tried together.
 - Backlog, a find: the bold of rcl is made by the browser, for its fonts have no bold letters.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is red one time in six or so on a busy machine, also at the commit this step began from. (Done: TK-51.)
 - Backlog, a find: the job `board 4/4` is near its limit of 20 minutes: 16 as a rule, and on a slow machine it was cut off with 901 of its 904 tests green. `ui` is near it too.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
