@@ -403,7 +403,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="names"] > [aria-pressed="true"]) { --a-focus: var(--bg); }
 [data-cell]:has(> [data-place]) { --a-fault: var(--red); --a-on-fault: var(--bg); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="progress"] > [data-el="said"] > [data-el="failed"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"])::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
-[data-cell]:has(> [data-place]) { --a-row-high: calc(54px - 22px * var(--a-dense)); --a-weight-lead: 300; --a-size-tick: 18px; --a-weight-here: 400; --a-weight-caption: var(--w-text); --a-font-row: var(--sans); --a-slide: .5s; --a-group-pad: 26px; --a-steps: radial-gradient(circle at 1.500px 50%, var(--fg) 1.500px, transparent 2px) 0 0 / calc((100% - 3px) / 10) 100%; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="tick-row"], [data-part="long-press"])) { --a-row-high: calc(54px - 22px * var(--a-dense)); }
+[data-cell]:has(> [data-place]) { --a-weight-lead: 300; --a-size-tick: 18px; --a-weight-here: 400; --a-weight-caption: var(--w-text); --a-font-row: var(--sans); --a-slide: .5s; --a-group-pad: 26px; --a-steps: radial-gradient(circle at 1.500px 50%, var(--fg) 1.500px, transparent 2px) 0 0 / calc((100% - 3px) / 10) 100%; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="reader"] > [data-el="step"]) { --a-size-read: calc(17px - 3px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="hidden-controls"]) { --a-size-large: calc(31px - 9px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="breath-ring"] > [data-el="text"]) { max-width: 12ch; }
@@ -415,7 +416,6 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"] > [data-el="box"]) { border-width: 1px; border-radius: 50%; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"] > [data-el="box"])::before { content: none; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"]:active > [data-el="box"]) { border-color: var(--red); background: var(--red); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-list"]) { --a-field-line: 1px; --a-row-high: calc(48px - 16px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="grouped-list"] > [data-el="group"]) { --a-mark: var(--a3); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="grouped-list"] > [data-el="group"] + [data-el="group"]) { --a-mark: var(--a6); }</style>
 <style data-look="esc" media="not all">:host {
@@ -836,7 +836,9 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] > [data-el="heading"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="reader"] > [data-el="bar"] [data-el="title"]) { font-style: italic; font-family: var(--font-display); text-transform: lowercase; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"])::before { width: 8px; height: 8px; border-color: transparent; }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="contents"], [data-part="drawer"] [data-el="body"]) > [data-el="link"][aria-current]:not([aria-current="false"]):not(:active)) { background: var(--chip-on-bg); color: var(--accent); }
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"][aria-current]:not([aria-current="false"]))::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"][aria-current]:not([aria-current="false"]))::before { border: 0; background: var(--slider-fill); box-shadow: var(--chip-glow); scale: 1; }
+}
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"] + [data-el="link"]) { border-top-width: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="reader"] > [data-el="bar"] > [data-el="track"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="reader"] > [data-el="bar"] [data-el="progress"]) { background: var(--slider-track); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="reader"] > [data-el="bar"] [data-el="progress"]) { background: var(--slider-fill); box-shadow: 0 0 10px var(--ring); }
@@ -1179,7 +1181,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="tick-row"], [data-part="long-press"], [data-part="fit"], [data-part="button"][data-fit], [data-part="grouped-list"] [data-el="row"] > :is(button, a), [data-part="grouped-list"] [data-el="more"], [data-part="edit-list"] :is([data-el="up"], [data-el="down"], [data-el="remove"]), [data-part="copy"] > [data-el="button"], [data-part="drawer"] > [data-el="close"], [data-part="hidden-controls"] > button, [data-part="reader"] > [data-el="step"] > [data-el="link"], [data-part="theme"], [data-part="contents"] > [data-el="link"], [data-part="drawer"] [data-el="head"], [data-part="drawer"] [data-el="body"] > [data-el="link"], [data-part="questions"] [data-el="summary"], [data-part="reader"] > [data-el="bar"] [data-el="summary"], [data-part="link"]):active:not(:disabled, [aria-disabled="true"])) { --fill: var(--orange); --on-fill: var(--on-orange); background: var(--orange); color: var(--on-orange); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="continue"] > a, [data-part="edit-list"] [data-el="add"], [data-part="reader"] > [data-el="step"]:not(:nth-last-of-type(1)) > [data-el="link"]:last-child):active:not(:disabled, [aria-disabled="true"])) { --fill: var(--ink); --on-fill: var(--ground); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"] > [data-el="box"]) { border-width: var(--band-rule); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"][aria-pressed="true"] > [data-el="box"]) { border-color: currentColor; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"][aria-pressed="true"] > [data-el="box"]) { border-color: var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"] > [data-el="box"])::before { content: none; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-list"] [data-el="row"]) { border-bottom: var(--row-rule) solid var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-list"] :is([data-el="up"], [data-el="down"], [data-el="remove"])) { border-inline-start: var(--row-rule) solid var(--ink); }
@@ -1199,7 +1201,9 @@
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="contents"], [data-part="drawer"] [data-el="body"]) > [data-el="link"]) { border-top: var(--row-rule) solid var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"])::before { inset-inline-start: 4px; border: 0; border-radius: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="contents"], [data-part="drawer"] [data-el="body"]) > [data-el="link"][aria-current]:not([aria-current="false"]):not(:active)) { --a-focus: var(--ground); background: var(--ink); color: var(--ground); }
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"][aria-current]:not([aria-current="false"]))::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"][aria-current]:not([aria-current="false"]))::before { width: 12px; height: 12px; background: var(--orange); scale: 1; }
+}
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"]:active)::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"]:active)::before { background: currentColor; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"]) { border-inline-end-width: var(--band-rule); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] > [data-el="group"]) { border-top-width: var(--band-rule); }
@@ -1694,6 +1698,7 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="tick-row"], [data-part="long-press"], [data-part="fit"], [data-part="button"][data-fit], [data-part="grouped-list"] [data-el="row"] > :is(button, a), [data-part="grouped-list"] [data-el="more"], [data-part="edit-list"] :is([data-el="up"], [data-el="down"], [data-el="remove"]), [data-part="copy"] > [data-el="button"], [data-part="drawer"] > [data-el="close"], [data-part="hidden-controls"] > button, [data-part="reader"] > [data-el="step"] > [data-el="link"], [data-part="theme"]):active:not(:disabled, [aria-disabled="true"])) { --fill: var(--key); --on-fill: var(--ink); box-shadow: inset 0 0 0 4px var(--orange); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="continue"] > a, [data-part="edit-list"] [data-el="add"], [data-part="reader"] > [data-el="step"]:not(:nth-last-of-type(1)) > [data-el="link"]:last-child):active:not(:disabled, [aria-disabled="true"])) { --tint: none; --fill: var(--orange); --on-fill: var(--on); box-shadow: inset 0 0 0 4px var(--cap); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is(:is([data-part="tick-row"], [data-part="long-press"], [data-part="fit"], [data-part="button"][data-fit], [data-part="grouped-list"] [data-el="row"] > :is(button, a), [data-part="grouped-list"] [data-el="more"], [data-part="edit-list"] :is([data-el="up"], [data-el="down"], [data-el="remove"])), [data-part="bands"] > [data-el="field"]):is(:disabled, [aria-disabled="true"])) { opacity: 1; background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"][aria-pressed="true"]:not(:active)) { --fill: var(--teal); --on-fill: var(--on); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"]:nth-of-type(3n + 2)[aria-pressed="true"]:not(:active)) { --fill: var(--yellow); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="tick-row"]:nth-of-type(3n)[aria-pressed="true"]:not(:active)) { --fill: var(--blue); }
@@ -1711,7 +1716,9 @@
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="contents"], [data-part="drawer"] [data-el="body"]) > [data-el="link"]) { font-weight: 500; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"])::before { width: 8px; height: 8px; border-color: transparent; }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="contents"], [data-part="drawer"] [data-el="body"]) > [data-el="link"][aria-current]:not([aria-current="false"]):not(:active)) { --a-focus: var(--on); background: var(--teal); color: var(--on); }
+@media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="contents"] > [data-el="link"][aria-current]:not([aria-current="false"]))::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] [data-el="body"] > [data-el="link"][aria-current]:not([aria-current="false"]))::before { border: 0; background: var(--on); scale: 1; }
+}
 @media (hover: hover) {
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="contents"] > [data-el="link"], [data-part="drawer"] [data-el="head"], [data-part="drawer"] [data-el="body"] > [data-el="link"], [data-part="questions"] [data-el="summary"], [data-part="reader"] > [data-el="bar"] [data-el="summary"]):hover:not([aria-current]:not([aria-current="false"]))) { background: color-mix(in srgb, var(--ink) 9%, var(--key)); }
 }
@@ -1727,7 +1734,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="hidden-controls"]) { padding: 12px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="reader"] > [data-el="step"]) { margin: 4px 6px 6px; padding: calc(14px - 4px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="slider"][data-ticks]) { --a-way: var(--track); --a-way-full: var(--amount); --a-way-high: 8px; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="table"]:not([data-part="work-table"] *)) { --a-line: var(--wline); --a-hit: calc(44px - 16px * var(--a-dense)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="table"]:not([data-part="work-table"] *)) { --a-line: var(--wline); --a-soft: color-mix(in srgb, var(--wtx) 5%, transparent); --a-hit: calc(44px - 16px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place="table"]) { --a-focus: var(--wtx); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-list"]) { --a-field: var(--body); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="grouped-list"] [data-el="rows"]) { --a-line: var(--wline); }
