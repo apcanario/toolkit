@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-18.43: charts, lines (no version)
+AR-18.43 · 2026-12-29 · 03:49 to TIME
+- **`chart`:** the numbers of a table as lines. The native table stands in the component, closed under the picture, and is the only place of the numbers. With no script it is there, open.
+- **Honest:** an empty cell is a gap in the line. The scale begins at 0; where that would make all lines flat it begins later, says so in words beside the unit, and its foot is a broken line. Rows with a date stand where the date is.
+- **Right with no colour:** each line has a stroke, a point and a name of its own, and the main one is thick. The front check measures it.
+- **By mouse, finger and key:** one stop, the arrows go from row to row, and the row with its numbers stands over the plot, so nothing covers the lines. A screen reader hears the same.
+- **For bars, points and a plan over time:** scale, axes, table and keys stand ready, `ui/lib/scale.js` and `docs/plans/ar-18/README.md`.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. The 11 others and the starter say "not drawn yet". No limit of a check changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/chart.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.40: a picture row (no version)
 AR-18.40 · 2026-12-29 · 02:34 to 03:06 UTC · 32 min
 - **`picture-row`:** pictures or cards beside each other, as many whole ones as there is room for, and the rest one step away. The row is a list that the browser scrolls, so a finger, a wheel and the Tab key work with no script.

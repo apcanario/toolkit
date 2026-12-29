@@ -16,7 +16,7 @@ export const FAULTS = [
   { name: "a change of the table is not seen", in: CHART, file: "chart.js", from: "was === v.was && named(el, 'frame')", to: "v.was && named(el, 'frame')", test: "a number that changes" },
   { name: "a new row takes the person to the end", in: CHART, file: "chart.js", from: "v.rest ? -1 : data.rows.findIndex(r => r.name === v.name)", to: "-1", test: "a number that changes" },
   { name: "at the end one does not stay at the end", in: CHART, file: "chart.js", from: "v.rest ? -1 : data.rows", to: "data.rows", test: "a number that changes" },
-  { name: "it draws each time", in: CHART, file: "chart.js", from: "if (!wide || was === v.was && named(el, 'frame')) return;", to: "if (!wide) return;", test: "it draws one time" },
+  { name: "it draws each time", in: CHART, file: "chart.js", from: "if (!wide || was === v.was && named(el, 'frame') && letterOf(el) === v.letter) return;", to: "if (!wide) return;", test: "it draws one time" },
   { name: "no word about the scale", in: CHART, file: "chart.js", from: "says = scale.from > 0", to: "says = false", test: "the scale: from 0" },
   { name: "the foot is always whole", in: CHART, file: "chart.js", from: "...n === scale.from && n > 0 && { 'data-broken': '' }, ", to: "", test: "the scale: from 0" },
   { name: "data-from is not read", in: CHART, file: "chart.js", from: "least = parseFloat(el.dataset.from)", to: "least = NaN", test: "the scale: from 0" },

@@ -859,6 +859,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.43: charts, lines
+- **Changed:** `chart`, the numbers of a table as lines, with the table in it.
+- **Decision:** the picture is drawn from the cells of the native table that stands under it, so the two cannot say different things, and with no script the table is there. Lost: numbers in the script and a table beside them. What is read stands over the plot. Lost: a box at the mouse, which covers the lines. Bars and points become two more kinds of the same component. Lost: three components with one table each.
+- **Numbers:** 68 planted faults in the code (`docs/plans/ar-18/faults-43.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. No theme adds a rule over the base.
+- **Went wrong:** three of the first 66 planted faults were not found, and one of them was a plot upside down: the test read the numbers back by the words of the axis, which were upside down too. The front check found that the axis kept its places when the letters got another size, and that the triangle of the browser before "The numbers as a table" could not be measured, so the base draws its own. In portfolio the grid was as black as the lines.
+- **Picture:** `docs/plans/ar-18/phone-43.jpg`, `docs/plans/ar-18/desktop-43.jpg`, `docs/plans/ar-18/themes-43.jpg`
+
 ### AR-18.40: a picture row
 - **Changed:** `picture-row`, pictures or cards beside each other of which some are in view.
 - **Decision:** only whole pictures stand in the row, so it begins and ends where the page does. Lost: a piece of the next one at the edge, which says that there is more, and breaks the grid; a line, the words "1 to 2 of 7" and two buttons say it here. It scrolls as a native list. Lost: slides that hide each other, for then a screen reader and a page with no script lose the rest. It never moves by itself. Lost: a row that turns, with its button to stop it.

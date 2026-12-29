@@ -237,6 +237,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
+- **chart**: Numbers of a table as lines: a person sees how they went, and reads each one.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **comments**: What people said about one thing, with the answers under it, and a field to say something.
