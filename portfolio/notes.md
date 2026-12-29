@@ -1187,3 +1187,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 136 contracts have the entry, 165 files are made from them in under a second (`ui/types.mjs`). Ten planted faults and an app with 19 faults, each found (`ui/tests/types-kit.spec.ts`).
 - **Went wrong:** the first types were written from reading the code, and all checks were green. Then the browser tests ran with a copy of the library that wrote down what each component really sends, and `tsc` compared it: 1,082 different details from all 123 components, and four components were wrong. An id that can be a number, an opener that can be nothing, words that can be missing, a file that is not there yet. Nobody had read those cases out of the code.
 - **Picture:** none, for nothing on a page changed.
+
+### AR-24.5: what a theme says by colour alone
+- **Changed:** in the high contrast of Windows a button that is on, a tab that is chosen and a field that is wrong are seen again, in each component and in four themes. With letters of the double size the words of the base are whole.
+- **Decision:** one file with one rule for each state, by the names of the components, and it wins over each theme. Lost: a rule in each theme for each component, which is where the gaps came from; and a box that grows, for it changed the look of two components.
+- **Numbers:** 47 to 60 kinds of control in each theme had a state that was not seen, and none after it. About 2,170 states are asked in each theme (`node ui/forced.mjs`).
+- **Went wrong:** the first measure was green for a button whose on and off were the same: its word had moved by a few dots, for a point beside it was gone. Then a whole round of pictures was in the normal colours, for the browser had dropped the high contrast and said nothing. The check counts ink now, and asks before each answer in which colours the page is.
+- **Picture:** `docs/plans/ar-24-5/grv.jpg`.

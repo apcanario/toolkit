@@ -10,7 +10,13 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **High contrast.** With the forced colours of Windows each state is seen: on, chosen, open, off, focus and wrong, in each component. It comes with `look.css`; you add nothing. Tried in Chromium, with `rcl`, `esc`, `portfolio` and `grv`.
+
 - **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
+
+### Fixed
+
+- **Large text.** With text at 200 % no word is cut in `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
 
 ## [0.6.0] - 2026-12-29
 

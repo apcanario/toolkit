@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
+TIMELINE
+- **What is on, chosen, open, off or wrong is seen in the high contrast of Windows,** in each component and in rcl, esc, portfolio and grv. Before, 47 to 60 kinds of control in each theme lost a state there. `ui/lib/forced.css` has one rule for each state, by names, and `take.py` puts it last in `look.css`. A theme says only its own signs, in `<look>/forced.css`.
+- **Gone at rest, and back:** the track of the slider in rcl, the arrows and play in portfolio, play in esc and grv, the plus on `tiles`, the points of the handle of `move-by-hand`, the edge of the buttons in grv, and the ground of `trail-reader` in esc.
+- **With text at 200 % no word of a component of the base is cut:** `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, and of the instruments `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
+- **Still cut at 200 %,** in one theme or more: 15 components that the themes draw by hand, in tiles of a fixed size. They get right with AR-22 (`docs/plans/ar-24-5/README.md`). The box of 230 px is there only for these; the base has none.
+- **`ui/forced.test.mjs`** asks each component in each of the four themes for each state and each word, and finds six planted faults. It runs with the unit tests of `ui`, not on the board.
+- **With no high contrast and text at 100 % the look is the same,** dot by dot.
+
 ## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)
 AR-24.1 · 2026-12-29 · 21:24 to 22:24 UTC · 1 h 0 min
 - **Each component has its types beside its script,** as `ui/lib/tabs.d.ts`: what `detail` of `partchange` has, and each function that a page calls. `core.d.ts` has `mount` and `sync`. An app builds in strict mode with no `allowJs`, and `tsc` marks a wrong name of a component, an event, a function or a value.
