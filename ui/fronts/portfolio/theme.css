@@ -58,5 +58,5 @@
 /* as large as the words of its bar: three tabs stand in the row of a small tile with room to spare, and do not just fit */
 [data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"]) { --a-size: calc(15px - 1px * var(--a-dense)); }
 /* the loud bar is orange with an edge of ink: a line in orange has under 3:1 by day, and a ground with this edge has it */
-[data-part="chart"] svg [data-main][data-el="bar"] { fill: var(--orange); stroke: var(--a-ink); }
-@media (forced-colors: active) { [data-part="chart"] svg [data-main][data-el="bar"] { fill: Highlight; stroke: CanvasText; } }
+:is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"]) { fill: var(--orange); stroke: var(--a-ink); }
+@media (forced-colors: active) { :is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"]) { fill: Highlight; stroke: CanvasText; } }

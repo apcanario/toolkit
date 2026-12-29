@@ -3,7 +3,7 @@
 :where([data-part="chart"]) { container-type: inline-size; min-width: 0; margin: 0; }
 :where([data-part="chart"]) :where([data-el="heading"], [data-el="text"], [data-el="at"], [data-el="unit"], [data-el="none"], [data-el="said"]) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 :where([data-part="chart"] [data-el="key"]) { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-:where([data-part="chart"] [data-el="one"]) { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: start; min-width: 0; }
+:where([data-part="chart"] :is([data-el="one"], [data-el="place"])) { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: start; min-width: 0; }
 :where([data-part="chart"] [data-el="one"] > svg) { display: block; overflow: visible; }
 /* a minus stands before its number, also on a page from right to left */
 :where([data-part="chart"]) :where([data-el="tick"], [data-el="value"]) { unicode-bidi: plaintext; } :where([data-part="chart"] [data-el="value"]:dir(rtl)) { text-align: right; }
@@ -18,6 +18,8 @@
 /* lying bars: the script says how high all rows are, and a long name takes some lines */
 :where([data-part="chart"][data-kind="bars"][data-lying] [data-el="plot"]) { height: var(--chart-rows, 220px); }
 :where([data-part="chart"] [data-el="frame"] > [data-wraps]) { white-space: normal; overflow-wrap: anywhere; }
+/* what the scale along the foot counts: whole, on as many lines as it needs */
+:where([data-part="chart"] [data-el="frame"] > [data-el="along"]) { width: max-content; overflow-wrap: anywhere; white-space: normal; text-align: end; }
 /* a name longer than the whole plot */
 :where([data-part="chart"] [data-el="day"][style*="max-width"]) { overflow: hidden; text-overflow: ellipsis; }
 /* the hand is a native range over the plot: it has the keys and the focus, and the mouse goes to the plot */

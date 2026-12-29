@@ -3,15 +3,16 @@
   "group": "lists",
   "source": "The line \"Charts: line, bar, points\" of docs/plans/ar-17/README.md, and the WAI-ARIA pattern slider for the way by key. No app has it yet",
   "elements": {
-    "chart": "a figure with data-kind=\"lines\" or data-kind=\"bars\", named by aria-labelledby or aria-label; it is the part",
+    "chart": "a figure with data-kind=\"lines\", \"bars\" or \"points\", named by aria-labelledby or aria-label; it is the part",
     "head": "a figcaption round the name and what it says",
     "heading": "a native heading, the name: what is counted, and of when",
     "text": "optional: one or two sentences that say what one sees in it. For many people this is the chart",
     "stage": "with `hidden` in the markup: round all that needs the script",
     "at": "empty: the library writes the row that is read now",
-    "key": "an empty ul with role=\"list\": the library writes a line for each column, with its stroke or its bar, its name and its number at that row",
+    "key": "an empty ul with role=\"list\": the library writes a line for each column, with its stroke, its bar or its point, its name and its number at that row. For points, first where the row stands along the foot",
     "unit": "what the scale counts, in words: \"Orders\", \"Euros for a kilogram\"",
     "from": "in unit, with `hidden`: the library shows it when the scale does not start at 0",
+    "lost": "optional, in unit, with `hidden`: the library shows it when some rows have no number for their place along the foot, so they stand in the table alone",
     "plot": "the place of the picture. The library draws in it",
     "hand": "in plot: a native input type=\"range\" with aria-label, the word for what a row is: \"Month\". It lies over the plot and nobody sees it, but for its focus",
     "none": "with `hidden`: what stands here when there is no number at all",
@@ -25,22 +26,23 @@
     "table": "a native table, and the only place of the numbers. A row is a place along the chart, its th scope=\"row\" is its name; a column is a line or a kind of bar, its th scope=\"col\" is its name"
   },
   "takes": {
-    "data-kind on the part": "lines: each column is a line. bars: each cell is a bar, and the bars of one row stand beside each other. Points are not drawn yet",
+    "data-kind on the part": "lines: each column is a line. bars: each cell is a bar, and the bars of one row stand beside each other. points: each cell is a point, and no line joins them: for two numbers of one thing, as the degrees of a day and what was sold on it",
     "data-pile": "on the part, for bars: the bars of one row stand on each other, the main one on the ground. What is under 0 goes the other way. For parts of one whole alone: the height is their sum",
     "data-lying": "on the part, for bars: they lie, a row under the other. A long name has room beside its bars, or over them, and is never cut. Each row has the same height, so --chart-high is not read",
     "data-kind=\"main\" on a head": "the line or the bars that the page is about: the line is thick, in the loud colour, on top; the bars are full. With none it is the first",
+    "data-kind=\"along\" on a head": "for points: the numbers of this column say where each row stands along the foot, and its name stands under the scale. The column is not drawn itself. A row with no number there is not drawn, and lost says how many. With no such column a point stands at the time or the number in the th of its row, or as far from the next as each other one",
     "a cell": "a plain number, as 1204.5. Any other writing stands in native data with its value: <data value=\"1204.5\">1.204,50 €</data>, or data-value on the cell as in the component table. The text is what a person reads",
-    "an empty cell, or one with a word": "there is no number: the line has a gap, and no bar stands there. The word says why: \"closed\". 0 is a number, and as a bar a thick line on the ground",
+    "an empty cell, or one with a word": "there is no number: the line has a gap, and no bar stands there. The word says why: \"closed\". 0 is a number, and as a bar a thick line on the ground, as a point one at the foot. For points that word or that empty cell is no point",
     "abbr on the th of a row": "its short name, for the words under the plot: \"Jan\"",
     "native time with datetime in the th of a row": "when all rows have it, each stands where its time is, also when a week is missing. With native data and a value: where its number is. With neither all are equally far apart. Bars come in this order and are always equally far apart: a week that is missing needs a row with an empty cell",
     "data-from": "on the part: the number where the scale starts, 0 in most cases. A smaller number in the table wins. Bars do not read it: they begin at 0",
-    "data-text": "on from: the words, with {n}",
+    "data-text": "on from: the words, with {n}. On lost too: there {n} is how many rows are not drawn, so write it for one and for many: \"Not drawn, with no degrees: {n}\"",
     "data-none": "on key: the words for a cell that is empty, \"no number\"",
     "data-open": "on numbers: the table stays open",
     "data-is": "on the part, from the app: work while new numbers are on their way, done, failed",
     "--chart-high": "how high the plot is. With none 220 px, and 300 from 560 px of its own width on"
   },
-  "layout": "chart.css: the name and what it says, the row that is read with a number for each line, the unit, the plot, the table. The words of the scale stand at the side where a line of text begins, on their line. Under the plot stand as many names of rows as have room. From 560 px on the name of each line stands at its end too. Bars have no names at their ends. When they lie, the names of the rows stand at the side where a line of text begins, or over the bars when they are longer than four tenths of the width, and the scale stands under the plot. From right to left all of it is turned round",
+  "layout": "chart.css: the name and what it says, the row that is read with a number for each line, the unit, the plot, the table. The words of the scale stand at the side where a line of text begins, on their line. Under the plot stand as many names of rows as have room. From 560 px on the name of each line stands at its end too. Bars have no names at their ends. When they lie, the names of the rows stand at the side where a line of text begins, or over the bars when they are longer than four tenths of the width, and the scale stands under the plot. Points that have a place by number have a scale along the foot too, with thin lines going up from it, and under it its name, at the end. From right to left all of it is turned round",
   "states": {
     "rest": "",
     "hover": "a mouse over the plot: a line stands at the nearest row",
@@ -49,6 +51,8 @@
     "open": "numbers[open]",
     "a row is read": "[data-shown] on the line in the plot, or on the box round the bars of one row",
     "scale not from 0": "the foot of the plot is a broken line, and from is shown",
+    "more rows at one place": "a larger point: its area is that of two, three, or four and more. The arrows go to each of them",
+    "rows with no place": "for points: lost is shown",
     "a gap": "the line ends and begins again; no bar stands there; a pile that lacks a number, or a fifth column, has a broken line over it",
     "on its way": "data-is=\"work\": the old numbers stay",
     "failed": "data-is=\"failed\"",
@@ -75,10 +79,10 @@
     "Escape": "back to the last row. There it is left for what is round the chart, as a dialog",
     "Enter, Space": "native, on the words over the table: it opens and closes"
   },
-  "rule": "the table is the only place of the numbers, and the picture is drawn from it. So the two never say different things. A gap in the numbers is a gap in the line, and no bar of 0. A bar begins at 0, always. A scale that does not start at 0 says so in words and with its foot",
+  "rule": "the table is the only place of the numbers, and the picture is drawn from it. So the two never say different things. A gap in the numbers is a gap in the line, and no bar of 0. A bar begins at 0, always. Points are never joined, and a row that has no place is counted in words. A scale that does not start at 0 says so in words and with its foot",
   "sets": [
-    "hidden on stage, from, none, numbers and the lines of said",
-    "the text of at, key and from",
+    "hidden on stage, from, lost, none, numbers and the lines of said",
+    "the text of at, key, from and lost",
     "the drawing in plot, with aria-hidden",
     "min, max, step, value, aria-valuetext and, when the bars lie, aria-orientation on hand, the focus on it after a press, and its place",
     "role=\"status\" on said",
@@ -90,7 +94,8 @@
     "each line with 3:1 against the ground",
     "lines that one tells apart with no colour: by their stroke, their point and their thickness",
     "bars that one tells apart with no colour: the loud one full, the others with an edge and a filling of their own",
-    "one loud line, or one loud kind of bar",
+    "points that one tells apart with no colour: by their form, the loud ones full and the others open, so one sees what lies under them",
+    "one loud line, or one loud kind of bar or point",
     "a weak grid and a full foot",
     "a line at the row that is read",
     "a focus mark with 3:1 against the ground",
@@ -100,10 +105,12 @@
   "library_never": [
     "draws a number that is not in the table",
     "joins a line over a gap",
+    "draws a line through points, or says that one thing makes the other",
+    "moves a point aside so that another one is seen",
     "makes a line round between two points",
     "puts two scales in one chart",
     "begins a bar at another number than 0",
     "writes a sum or a mean: a pile shows its sum by its height alone",
-    "draws more than four lines, or four bars for a row"
+    "draws more than four lines, or four bars or points for a row"
   ]
 }

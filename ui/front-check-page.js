@@ -696,17 +696,18 @@ const check = window.check = {
     const line = lines[state](); sync(el); root.activeElement?.blur(); await new Promise(done => setTimeout(done, 450)); await settled(); return line.textContent.trim();
   },
   /** Where the map of the large picture is; false: the piece in it goes. */
-  /** The chart with four lines, or with bars of four kinds: the places of their signs over the plot. Or in one state: the words that must say it. */
+  /** The chart with four lines, or with bars or points of four kinds: the places of their signs over the plot. Or in one state: the words that must say it. */
   chartIs: async state => {
     const el = cell.querySelector('[data-part="chart"]'), one = name => el.querySelector(`[data-el="${name}"]`), rows = [...one('table').rows];
-    if (state === 'four bars') el.dataset.kind = 'bars';
+    if (state === 'four bars' || state === 'four points') el.dataset.kind = state.slice(5);
+    if (state === 'points along a scale') { el.dataset.kind = 'points'; rows[0].cells[1].dataset.kind = 'along'; }
     if (state === 'four lines') for (const n of [3, 4]) for (const row of rows) { const last = row.cells[2].cloneNode(true); last.textContent = row.parentElement.localName === 'thead' ? `Line ${n}` : 100 * n; row.append(last); }
     if (state === 'scale not from 0') for (const row of rows) for (const td of row.querySelectorAll('td')) td.textContent = 1000 + (Number(td.textContent) || 0) / 10;
     if (state === 'open') { rows.slice(4).forEach(row => row.remove()); one('numbers').open = true; }
     if (state === 'no numbers') rows.slice(1).forEach(row => row.remove());
     if (state === 'on its way' || state === 'failed') { el.dataset.is = state === 'failed' ? 'failed' : 'work'; await new Promise(done => setTimeout(done, 600)); }
-    if (state === 'four bars') sync(cell); await settled(); if (state.startsWith('four')) return [...one('key').querySelectorAll('svg')].map(box);
-    return { 'scale not from 0': one('from').textContent, 'on its way': one('start').textContent, failed: one('failed').textContent, 'no numbers': one('none').textContent, open: 'The numbers as a table' }[state];
+    if (state.includes('bars') || state.includes('points')) sync(cell); await settled(); if (state.startsWith('four')) return [...one('key').querySelectorAll('svg')].map(box);
+    return { 'scale not from 0': one('from').textContent, 'on its way': one('start').textContent, failed: one('failed').textContent, 'no numbers': one('none').textContent, 'points along a scale': one('along')?.textContent, open: 'The numbers as a table' }[state];
   },
   chartPlot: async () => { await settled(); return box(cell.querySelector('[data-part="chart"] [data-el="plot"]')); },
   chartLine: async (i, on) => { cell.querySelectorAll('[data-part="chart"] [data-el="key"] svg')[i].style.visibility = on ? '' : 'hidden'; await settled(); return true; },

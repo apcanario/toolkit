@@ -1,9 +1,10 @@
 {
   "part": "chart",
-  "is": "Numbers of a table as lines or as bars: a person sees their shape, and reads each one.",
+  "is": "Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.",
   "forms": [
     { "name": "lines", "is": "How some numbers went over a time: each column is a line." },
-    { "name": "bars", "is": "How much of each: bars that stand, that lie when the names are long, or that stand on each other as parts of a whole." }
+    { "name": "bars", "is": "How much of each: bars that stand, that lie when the names are long, or that stand on each other as parts of a whole." },
+    { "name": "points", "is": "Two numbers of each thing: if one goes with the other, and which thing stands apart." }
   ],
   "use_when": [
     {
@@ -17,6 +18,10 @@
     {
       "say": "things with no order are compared, as five shops: take bars, and let them lie when the names are long",
       "seen": "docs/plans/ar-18/README.md, AR-18.44: bars for things, lines for a time"
+    },
+    {
+      "say": "a person asks if two numbers go together, as the degrees of a day and the drinks sold on it, or looks for the one that stands apart: take points",
+      "seen": "docs/plans/ar-18/README.md, AR-18.45: points for two numbers of one thing"
     }
   ],
   "not_when": [
@@ -52,6 +57,7 @@
     "the unit, in words",
     "one or two sentences that say what one sees",
     "the time of each row, when the rows of a line are not equally far apart; for bars a row for each month, also for one with no number",
+    "for points a column that says where each row stands, with data-kind=\"along\" on its head, and a name for each row",
     "the words of the scale, of a gap, of no numbers, and of a try that failed"
   ],
   "words": [
@@ -59,7 +65,8 @@
     "the sentence says what one sees: \"From May on the shop has more orders than the market\", and not \"The chart shows orders\"",
     "the unit is written out: \"Euros for a kilogram\", and not \"Price\"",
     "the name of a line is short, one or two words",
-    "the names of things that bars compare are whole: let the bars lie, and nothing is cut"
+    "the names of things that bars compare are whole: let the bars lie, and nothing is cut",
+    "the sentence under points says what one sees and not why: \"The warmer the day, the more cold drinks\". Points show that two numbers go together, and not that one makes the other"
   ],
   "examples": [
     {
@@ -75,6 +82,12 @@
       "why": "things with long names, so the bars lie and each name is whole; the largest first; one that nobody bought has 0, and a line on the ground"
     },
     {
+      "name": "drinks of a bakery and the weather",
+      "good": true,
+      "markup": "chart.drinks.html",
+      "why": "each day has two numbers and a name: one sees that they go together, and the one day that stands apart is named in the sentence and found by key. A day with no degrees is counted, and stands in the table"
+    },
+    {
       "name": "a gap that is a zero",
       "good": false,
       "markup": "chart.bad-zero.html",
@@ -84,13 +97,15 @@
   "access": [
     "the sentence and the table say all of it with no picture",
     "the plot is one stop of the keyboard, a slider with the name of what a row is: with each step a screen reader hears the row and the number of each line",
-    "a line has a stroke, a point and a name of its own, and a bar a filling, so nobody needs the colours",
+    "a line has a stroke, a point and a name of its own, a bar a filling, and a point a form, so nobody needs the colours",
     "what a mouse finds, the keyboard and a finger find too, and it stands over the plot, so it covers nothing",
     "with forced colours the lines have the colours of the system"
   ],
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
-    "it draws lines and bars: points come later",
+    "of rows at one place one sees by the size of the point that there are more, up to four. By key one reads each of them, by mouse the first",
+    "it draws no line through the points and counts no measure of how well two numbers go together",
+    "only the scale at the side says in words that it does not start at 0. The one along the foot begins near the first point, as its words show",
     "with three bars for each row there is room for some 12 rows on a phone and 30 on a wide page. For more take lines, or let the bars lie",
     "standing bars show as many names of rows as have room, as each second month. Things with no order need all of their names: let the bars lie",
     "a piece of a pile that is under 4 px high shows no filling, so only the words over the plot say which one it is",

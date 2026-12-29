@@ -809,8 +809,8 @@ async function look(tab, job) {
       await tab.load(front, part, mode);
     }
   }
-  if (part === 'chart') { // four lines and then the same as bars, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does
-    for (const kind of ['line', 'bar']) { const lines = [], signs = await tab.do('chartIs', `four ${kind}s`); for (const [i, sign] of signs.entries()) {
+  if (part === 'chart') { // four lines and then the same as bars and as points, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does
+    for (const kind of ['line', 'bar', 'point']) { const lines = [], signs = await tab.do('chartIs', `four ${kind}s`); for (const [i, sign] of signs.entries()) {
       const one = grow(sign, 0), there = await tab.shot(one), gone = await tab.do('chartLine', i, false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA); await tab.do('chartLine', i, true);
       if (r < SHAPE - ROUND) say('contrast', `${kind} ${i + 1} has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: kind, box: sign });
       for (const [n, other] of lines.entries()) if (greyed(there, other) < DRAWN) say('state', `with no colour ${kind} ${i + 1} looks as ${kind} ${n + 1}`, { state: 'rest', element: kind, box: sign });
@@ -822,7 +822,7 @@ async function look(tab, job) {
     await tab.page.mouse.move(0, 0);
     const at = await tab.do('chartFoot'), foot = grow(at, 0), full = await tab.shot(foot); await tab.do('chartFoot', true);
     if (changed(await tab.shot(foot), full, whole(foot)) < DRAWN) say('state', 'the foot looks as one at 0', { state: 'scale not from 0', element: 'base', box: at });
-    for (const state of ['scale not from 0', 'open', 'on its way', 'failed', 'no numbers']) {
+    for (const state of ['scale not from 0', 'points along a scale', 'open', 'on its way', 'failed', 'no numbers']) {
       await tab.load(front, part, mode); const words = await tab.do('chartIs', state), now = await tab.do('words');
       if (words && !now.some(w => words.includes(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
       for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });

@@ -1108,9 +1108,9 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]:not(:active)) { --a-quiet: var(--on-orange); --a-quiet-soft: var(--on-orange); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="many-tabs"] > [data-part="tabs"]) { margin-inline-start: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"])) { --a-size: calc(15px - 1px * var(--a-dense)); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: var(--orange); stroke: var(--a-ink); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"])) { fill: var(--orange); stroke: var(--a-ink); }
 @media (forced-colors: active) {
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: Highlight; stroke: CanvasText; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"])) { fill: Highlight; stroke: CanvasText; }
 }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
@@ -1548,9 +1548,9 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="top-bar"] > [data-el="open"]:not([data-sign])) { padding-inline: 8px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="top-bar"] > [data-el="name"]) { padding-inline: 8px; }
 }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: var(--orange); stroke: var(--a-ink); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"])) { fill: var(--orange); stroke: var(--a-ink); }
 @media (forced-colors: active) {
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: Highlight; stroke: CanvasText; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="chart"] svg [data-main][data-el="bar"], [data-part="chart"][data-kind="points"] svg [data-main][data-el="point"])) { fill: Highlight; stroke: CanvasText; }
 }</style>
 <style>[data-place="page"] { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 16px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
