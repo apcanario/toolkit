@@ -20,9 +20,10 @@
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="qr-code"]) { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0; min-width: 0; }
-:where([data-part="qr-code"] > [data-el="place"]) { --count: var(--qr-count, 37); --wide: var(--qr-size, calc(240px - 60px * var(--a-dense, 0))); --code: max(round(down, var(--wide), var(--count) * 1px), var(--count) * 3px); box-sizing: content-box; flex: none; display: grid; place-content: center; justify-items: center; width: max(var(--wide), var(--code)); max-width: calc(100% - 2px); aspect-ratio: 1; }
+:where([data-part="qr-code"] > [data-el="place"]) { --count: var(--qr-count, 37); --wide: var(--qr-size, calc(240px - 60px * var(--a-dense, 0))); --code: max(round(down, var(--wide), var(--count) * 1px), var(--count) * 3px); flex: none; display: grid; place-content: center; justify-items: center; width: max(var(--wide), var(--code)); max-width: calc(100% - 2px); aspect-ratio: 1; }
 :where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))) { grid-template-columns: 100%; place-content: start; justify-items: start; }
 :where([data-part="qr-code"] [data-el="code"]) { display: block; width: min(100%, var(--code)); aspect-ratio: 1; shape-rendering: crispEdges; }
+[data-part="qr-code"] > [data-el="place"] { box-sizing: content-box; }
 [data-part="qr-code"] > [data-el="place"] > [data-el="code"] { margin: max(0px, round(down, (100% - var(--code)) / 2, 1px)); }
 :where([data-part="qr-code"] > [data-el="words"]) { flex: 1 1 12em; min-width: 0; display: grid; justify-items: start; overflow-wrap: anywhere; }
 :where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; text-align: center; text-wrap: balance; }
@@ -164,6 +165,9 @@
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="code"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { forced-color-adjust: none; background: CanvasText; }
+}
+@media print {
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"]), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] :is([data-el="more"], [data-el="link"])) { color: var(--a-code); }
 }
 [data-cell]:has(> [data-place]) {
 --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
@@ -437,6 +441,9 @@
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="code"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { forced-color-adjust: none; background: CanvasText; }
 }
+@media print {
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"]), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] :is([data-el="more"], [data-el="link"])) { color: var(--a-code); }
+}
 [data-cell]:has(> [data-place]) {
 --a-ground: var(--b1); --a-over: color-mix(in srgb, var(--c2) 22%, var(--b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), linear-gradient(var(--b1), var(--b2));
 --a-ink: var(--fg); --a-quiet: color-mix(in srgb, var(--fg) 88%, var(--b1)); --a-line: var(--line-sunk); --a-edge: var(--line); --a-control: var(--surface-calm); --a-soft: color-mix(in srgb, var(--fg) 5%, transparent);
@@ -593,6 +600,9 @@
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="code"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { forced-color-adjust: none; background: CanvasText; }
+}
+@media print {
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"]), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] :is([data-el="more"], [data-el="link"])) { color: var(--a-code); }
 }
 [data-cell]:has(> [data-place]) {
 --a-ground: var(--ground); --a-ink: var(--ink); --a-quiet: var(--quiet); --a-line: var(--ink); --a-hair: var(--row-rule); --a-control-line: var(--band-rule);
@@ -774,6 +784,9 @@
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="code"]) { forced-color-adjust: none; }
 [data-cell]:has(> [data-place]) :where([data-part="qr-code"] [data-el="said"] > p)::before { forced-color-adjust: none; background: CanvasText; }
+}
+@media print {
+[data-cell]:has(> [data-place]) :where([data-part="qr-code"]), [data-cell]:has(> [data-place]) :where([data-part="qr-code"] :is([data-el="more"], [data-el="link"])) { color: var(--a-code); }
 }
 [data-cell]:has(> [data-place]) {
 --a-ground: var(--body); --a-over: var(--body); --a-control: var(--key); --a-ink: var(--ink); --a-quiet: var(--mut); --a-line: var(--led); --a-edge: transparent; --a-edge-box: var(--ink); --a-hair: var(--stroke-hair);
@@ -1002,7 +1015,7 @@ const $qr_code = (() => {
 // QR code: what a link or a text says, as a code that the camera of a phone reads. The code is made here, in the page: no request, and nobody else sees the text.
 // Written from the tables and rules of ISO/IEC 18004 (model 2, bytes). All 20 sizes, four levels and eight masks were compared with another encoder, segno, and three decoders read the drawn component: docs/plans/ar-18/read-42.py. The rule: parts/qr-code.json.
 //   import './qr-code.js'; import { mount } from './core.js'; mount(document);
-const { define, isControlled, isOff, named, partOf, send, set } = $core;
+const { define, isControlled, isOff, named, partOf, redrawn, send, set } = $core;
 
 const PART = 'qr-code', QUIET = 4; // the free ground round it, in squares: a camera needs it
 // for each size from 1 to 20: how many bytes repair a block, and how many blocks there are. More than 20 is too fine for a phone in front of a screen
@@ -1089,7 +1102,7 @@ function pathOf({ rows }) {
   return { d: rows.map((row, y) => [...row.join('').matchAll(/1+/g)].map(run => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`).join('')).join(''), box: `${-QUIET} ${-QUIET} ${count} ${count}`, count };
 }
 
-const LINES = ['waits', 'old', 'read', 'long'], made = new WeakMap(), watched = new WeakSet();
+const LINES = ['waits', 'old', 'read', 'long'], made = new WeakMap(), watched = new WeakMap();
 /** The code of this part, made again only for another text. */
 function drawingOf(el, text) {
   const key = `${el.dataset.level ?? ''} ${text}`, was = made.get(el);
@@ -1098,35 +1111,42 @@ function drawingOf(el, text) {
   made.set(el, { key, path });
   return path;
 }
-/** An app that changes the address alone gets another code too: core.js does not look at href. */
-function watch(link) {
-  if (!link || watched.has(link)) return;
-  watched.add(link);
-  new MutationObserver(() => { const el = link.closest(`[data-part="${PART}"]`); if (el && !isControlled(el)) sync(el); }).observe(link, { attributeFilter: ['href'] });
+/** An app that changes the address or the level alone gets another code too: core.js does not look at these two. */
+function watch(el) {
+  if (watched.has(el)) return;
+  const seen = new MutationObserver(() => { if (el.isConnected && !isControlled(el)) sync(el); });
+  seen.observe(el, { subtree: true, attributeFilter: ['href', 'data-level'] }); watched.set(el, seen);
+}
+/** What has the focus when the button or the link is away: what took its place, or the part itself. */
+function stop(el) {
+  const to = ['again', 'link'].map(name => named(el, name)).find(e => e && !e.hidden) ?? el;
+  if (to === el) set(el, 'tabindex', -1);
+  return to;
 }
 function sync(el) {
   const [place, code, dots, link, more, again] = ['place', 'code', 'dots', 'link', 'more', 'again'].map(name => named(el, name));
-  watch(link);
+  watch(el);
   const text = el.dataset.text ?? link?.href ?? '', app = LINES.includes(el.dataset.is) ? el.dataset.is : text ? '' : 'waits', path = !app && drawingOf(el, text), is = app || (path ? '' : 'long');
   const at = el.getRootNode().activeElement, hide = (e, off) => e?.toggleAttribute('hidden', off), shut = ['waits', 'old', 'read'].includes(is);
   if (path) { set(code, 'viewBox', path.box); set(dots, 'd', path.d); if (el.style.getPropertyValue('--qr-count') !== String(path.count)) el.style.setProperty('--qr-count', path.count); }
   else dots.removeAttribute('d'); // one that holds no longer is not in the page either
   hide(code, !path); hide(place, false); hide(again, is !== 'old'); hide(link, shut); hide(more, shut);
   for (const line of LINES) hide(named(el, line), line !== is);
-  // what had the focus is away: it goes to what took its place
-  if (at && (at === el || (at === link || at === again) && at.hidden)) {
-    const to = [again, link].find(e => e && !e.hidden) ?? el;
-    if (to === el) set(el, 'tabindex', -1);
-    if (to !== at) to.focus();
-  }
+  if (at && (at === el || (at === link || at === again) && at.hidden)) { const to = stop(el); if (to !== at) to.focus(); }
 }
 define(PART, {
   sync,
+  gone(el) { watched.get(el)?.disconnect(); watched.delete(el); },
   on: {
-    click(e) {
+    click(e, root) {
       const el = partOf(e, PART), again = el && e.target.closest('[data-el="again"]');
-      if (again && !isOff(again) && send(el, { again: true })) { set(el, 'data-is', 'waits'); sync(el); }
+      if (!again || isOff(again)) return;
+      const focused = again === root.activeElement, id = el.id, go = send(el, { again: true }), now = el.isConnected ? el : id && root.getElementById(id);
+      if (go && now?.dataset.is === 'old') set(now, 'data-is', 'waits'); // an app that answered in its listener has taken "old" away
+      if (!redrawn(el, again, id, root, focused, stop) && go) sync(el);
     },
+    // it takes the focus only in the place of something else, and not from a press on its words later
+    focusout(e) { if (e.target.dataset?.part === PART && e.target.getAttribute('tabindex') === '-1') e.target.removeAttribute('tabindex'); },
   },
 });
 return { codeOf, pathOf };
