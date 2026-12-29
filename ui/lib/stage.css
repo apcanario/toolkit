@@ -5,7 +5,7 @@
 [data-part="stage"] > [data-el="view"] { box-sizing: border-box; grid-area: 1 / 1; min-width: 0; height: var(--stage-high, var(--stage-own)); overflow: auto; }
 /* contain: a work of 5,000 px says nothing to the page about its size, and a step of a finger is worked out in here alone */
 [data-part="stage"] > [data-el="view"][data-laid] { contain: strict; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; }
-[data-part="stage"] > [data-laid] > [data-el="work"] { grid-area: 1 / 1; box-sizing: border-box; width: max-content; height: max-content; margin: 0; padding: 0; pointer-events: none; cursor: default; } /* a hand that closes on the place would go down to each word of a page: it stops here */
+[data-part="stage"] > [data-laid] > [data-el="work"] { grid-area: 1 / 1; box-sizing: border-box; display: grid; place-items: start; width: max-content; height: max-content; margin: 0; padding: 0; pointer-events: none; cursor: default; } /* the closed hand of a pull would go down to each word of a page: it stops here */
 /* the work is of the app: only what would change its size or its place is taken from it */
 [data-part="stage"] > [data-laid] > [data-el="work"] > :is(img, svg, canvas, picture) { display: block; } [data-part="stage"] > [data-laid] > [data-el="work"] > * { max-width: none; max-height: none; margin: 0; transform-origin: 50% 50%; -webkit-user-drag: none; }
 /* a sheet of its own for the graphics chip: a finger moves it, and no word is painted again */

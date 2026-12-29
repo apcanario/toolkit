@@ -6,6 +6,7 @@
 - Backlog: links that can be pressed and words that can be marked on the work.
 - Backlog: more than one page under each other on one stage, of which those that one sees are drawn.
 - Backlog: a turn by 90 degrees, as `large-picture` has it.
+- Backlog, a find: `bloom: a swipe that begins on the live part` in `ui/tests/lib-docs.spec.ts` is red now and then, on the commit before this row too. The page ends 61 to 109 px under the place where the test begins, and it asks for 100.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run, but for the one that counts elements, which only Chromium tells.
 

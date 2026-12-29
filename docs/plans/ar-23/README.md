@@ -65,17 +65,19 @@ Step AR-23.3, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **The four ways are always there,** and off when there is nowhere to go. In `compare` they come and go. Under a stage the page would jump each time.
 - **Two lines in the frame say which piece one sees.** Lost: the small map of `large-picture`, which lies on the work.
 - **Zoom is `ui/lib/zoom.js`,** as in `large-picture` and `compare`. The two taps moved there from `large-picture`, so they stand one time too.
-- **The app draws the work.** It hears `{zoom, x, y, scale}` when the work rests, and can draw a canvas sharper then. The library opens no PDF.
+- **The app draws the work.** It hears `{zoom, x, y, scale}` when the work rests, and can draw a canvas sharper then. The library opens no PDF. The words of the size come at rest too, 180 ms after the last step of two fingers or of the wheel.
 - **What lies on the work cannot be pressed or marked.** A finger on a link would be a press and the begin of a pull at once.
 
 ## How a large page moves
 
-A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans/ar-23/frames-3.mjs`. One run; other work of this machine is in it.
+A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans/ar-23/frames-3.mjs`. Three runs with nothing beside them, 2026-12-29.
 
 | Way | Pulled: longest frame, frames over 50 ms | Nearer and further with the wheel |
 |---|---|---|
-@@TABLE@@
+| As `stage.js` writes it | 17 to 50 ms, 0 of about 143 | 50 to 67 ms, 1 of 368 |
+| By the names of `zoom.js` on the work | 950 to 2,117 ms, 15 of 52 | 300 to 483 ms, 30 of 43 |
+| With no sheet of its own | 133 to 150 ms, 44 of 187 | 167 to 200 ms, 7 of 282 |
 
 - **Written on two elements, by no name.** `large-picture` and `compare` write four names (`--picture-x`) on an img, which has nothing in it. On a page each word hears of them, for each step of a finger.
 - **A sheet of its own for the graphics chip,** and the size in it: a pull paints nothing anew. While a hand comes nearer the sheet is made larger as it is, and it is painted sharp when the hand rests.
-- **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements.
+- **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements. The hand of the mouse that closes went down to each word too: 83 to 100 ms at the begin and at the end of a pull, until it stopped at the work.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
+AR-23.3 · 2026-12-29 · 13:44 to @@END@@ UTC · @@DUR@@
+- **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
+- **One finger has a way out:** it moves the work while there is more of it on that side, and else it scrolls the page. So does the wheel, and an arrow key.
+- **Zoom stands one time,** in `ui/lib/zoom.js`: `large-picture`, `compare` and `stage` use it. The two taps moved there from `large-picture`, which does what it did.
+- **A large page moves with no stop:** 12,000 words at CPU 6x, pulled: no frame over 50 ms in three runs, and 950 to 2,117 ms with the way that `large-picture` writes its place. `docs/plans/ar-23/frames-3.mjs`.
+- The app hears `{zoom, x, y, scale}` when the work rests, to draw a canvas sharper. `place()` puts it there.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- 16 tests in `lib-stage.spec.ts`. None opens the board. 44 planted faults in the code (`docs/plans/ar-23/faults-3.mjs`) and 4 in the look. The front check asks for 3:1 of the two lines that say which piece one sees.
+
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
 AR-23.2 · 2026-12-29 · 12:23 to 13:31 UTC · 1 h 8 min
 - **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.

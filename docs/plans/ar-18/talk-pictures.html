@@ -1872,7 +1872,7 @@ return { isOf, anew, hideIt, say };
 const $zoom = (() => {
 // Zoom: a picture nearer and further away in a place that cuts it, moved over it, by wheel, by mouse and by one or two fingers. No part of its own: `large-picture`, `compare` and `stage` use it, and ui/take.py brings it with them.
 // The place of the picture is a view, { zoom, turn, x, y }: 1 is all of it, degrees, and px of its middle from the middle of the stage. The style sheet of the part reads it from --picture-zoom, --picture-turn, --picture-x and --picture-y.
-const STEPS = [1, 1.5, 2, 3, 4, 6, 8], TWICE = 2.5; // TWICE: the size that two taps give
+const STEPS = [1, 1.5, 2, 3, 4, 6, 8], TWICE = 2.5, STILL = 8; // TWICE: the size that two taps give; STILL: px that a tap may tremble
 const between = (low, n, high) => Math.min(high, Math.max(low, n));
 const fresh = () => ({ zoom: 1, turn: 0, x: 0, y: 0 });
 /** The next size of the list, or the one before. */
@@ -2295,7 +2295,7 @@ const { all, define, give, isControlled, isOff, named, partOf, send, set } = $co
 const { hideIt, say } = $said;
 const { begin, drawnAgain } = $sheet;
 const { noThrow } = $strokes;
-const { between, fresh, hands, lay, STEPS, stepOf, twice, TWICE, zoomed } = $zoom;
+const { between, fresh, hands, lay, STEPS, stepOf, STILL, twice, TWICE, zoomed } = $zoom;
 
 const PART = 'large-picture', SHORT = 400; // ms: a file that comes quicker is not told as one that is on its way
 const views = new WeakMap(); // part -> { item: the small one, its view (zoom.js), small: the small file stands in the place of the large one }
@@ -2392,7 +2392,7 @@ function listen(el, stage) {
     by: (x, y) => move(el, x, y),
     one: (e, now, was) => move(el, now.x - was.x, now.y - was.y),
     up(e, at, from) {
-      const x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < 8;
+      const x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < STILL;
       // a finger that wipes over a whole picture goes to the next one
       if (!still) { second(); if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
       // two taps at one place: nearer there, or all of it again

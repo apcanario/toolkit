@@ -5,7 +5,7 @@ import { all, define, give, isControlled, isOff, named, partOf, send, set } from
 import { hideIt, say } from './said.js';
 import { begin, drawnAgain } from './sheet.js';
 import { noThrow } from './strokes.js';
-import { between, fresh, hands, lay, STEPS, stepOf, twice, TWICE, zoomed } from './zoom.js';
+import { between, fresh, hands, lay, STEPS, stepOf, STILL, twice, TWICE, zoomed } from './zoom.js';
 
 const PART = 'large-picture', SHORT = 400; // ms: a file that comes quicker is not told as one that is on its way
 const views = new WeakMap(); // part -> { item: the small one, its view (zoom.js), small: the small file stands in the place of the large one }
@@ -102,7 +102,7 @@ function listen(el, stage) {
     by: (x, y) => move(el, x, y),
     one: (e, now, was) => move(el, now.x - was.x, now.y - was.y),
     up(e, at, from) {
-      const x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < 8;
+      const x = at.x - from.x, y = at.y - from.y, still = Math.hypot(x, y) < STILL;
       // a finger that wipes over a whole picture goes to the next one
       if (!still) { second(); if (!('moves' in stage.dataset) && e.pointerType !== 'mouse' && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) step(el, x < 0 !== isRtl(stage) ? 1 : -1); return; }
       // two taps at one place: nearer there, or all of it again

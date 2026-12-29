@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 export const FAULTS = [
   { name: "a work is stretched or cut", in: 'lib-stage', file: "stage.js", from: "Math.min(W / wide, H / high)", to: "Math.max(W / wide, H / high)", test: "all of the work lies" },
   { name: "a small work stays small", in: 'lib-stage', file: "stage.js", from: "fit = Math.min(W / wide, H / high)", to: "fit = Math.min(1, W / wide, H / high)", test: "all of the work lies" },
-  { name: "the place is as high as its work", in: 'lib-stage', file: "stage.css", from: "min-width: 0; height: var(--stage-high, var(--stage-own));", to: "min-width: 0;", test: "all of the work lies" },
+  { name: "the place is higher than its frame", in: 'lib-stage', file: "stage.css", from: "height: calc(var(--stage-high, var(--stage-own)) - 2 * var(--stage-room, 10px));", to: "", test: "all of the work lies" },
   { name: "left is right", in: 'lib-stage', file: "stage.js", from: "left: by(.25, 0)", to: "left: by(-.25, 0)", test: "by single presses" },
   { name: "it goes past its edge", in: 'lib-stage', file: "zoom.js", from: "v.x = between(-farX, v.x, farX);", to: "", test: "by single presses" },
   { name: "a button at its end is not off", in: 'lib-stage', file: "stage.js", from: "if (button) set(button, 'aria-disabled', off);", to: "if (button) set(button, 'aria-disabled', false);", test: "by single presses" },
@@ -45,8 +45,14 @@ export const FAULTS = [
   { name: "the lines stand at the wrong end", in: 'lib-stage', file: "stage.js", from: "(farY - v.y) / (v.high * v.zoom)", to: "(farY + v.y) / (v.high * v.zoom)", test: "the two lines" },
   { name: "each word hears of a hand on the place", in: 'lib-stage', file: "stage.css", from: "[data-el=\"seen\"] + [data-el=\"view\"] {", to: "[data-el=\"view\"]:is([data-part=\"stage\"]:has(> [data-el=\"seen\"]) > *) {", test: "6,000 words" },
   { name: "each word hears of a glide", in: 'lib-stage', file: "stage.css", from: "/* the work is of the app", to: "[data-part=\"stage\"]:has(> [data-held]) * { cursor: grabbing; } /* the work is of the app", test: "6,000 words" },
-  { name: "the closed hand goes down to each word", in: 'lib-stage', file: "stage.css", from: "pointer-events: none; cursor: default; }", to: "pointer-events: none; }", test: "6,000 words" },
+  { name: "the closed hand goes down to each word", in: 'lib-stage', file: "stage.css", from: " cursor: default; }", to: " }", test: "6,000 words" },
   { name: "the names of the zoom go down to each word", in: 'lib-stage', file: "stage.js", from: "v.wide, v.high, [])", to: "v.wide, v.high, [work])", test: "6,000 words" },
+  { name: "the browser scrolls the place away", in: 'lib-stage', file: "stage.js", from: "if (scrollLeft || scrollTop) {", to: "if (false) {", test: "the browser scrolls" },
+  { name: "a link with the focus is not seen", in: 'lib-stage', file: "stage.js", from: "v.x -= scrollLeft; v.y -= scrollTop;", to: "", test: "the browser scrolls" },
+  { name: "a margin goes out of the work", in: 'lib-stage', file: "stage.css", from: "display: grid; place-items: start; width: max-content;", to: "width: max-content;", test: "the browser scrolls" },
+  { name: "the app hears of a place that waited", in: 'lib-stage', file: "stage.js", from: "|| !was || put)", to: "|| !was)", test: "that is not seen" },
+  { name: "place() glides", in: 'lib-stage', file: "stage.js", from: "v.full = false; glide(el, false);", to: "v.full = false;", test: "that is not seen" },
+  { name: "each box that scrolls holds the wheel", in: 'lib-stage', file: "stage.js", from: "if (e.target === document) scrolled", to: "scrolled", test: "that is not seen" },
   { name: "no script, and the work is cut", in: 'lib-stage', file: "stage.css", from: "overflow: auto; }", to: "overflow: hidden; }", test: "with no script" },
 ];
 

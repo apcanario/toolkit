@@ -2,9 +2,9 @@
 // How it comes nearer is zoom.js, the same as in large-picture and in compare. The library measures the work and lays all of it into the place; it draws nothing of it.
 // One finger moves the work as long as there is more of it on that side. Where there is none, and where all of it is in view, the finger is the page's, which scrolls. A wheel does the same. The rule: parts/stage.json.
 import { all, define, give, isOff, partOf, send, set } from './core.js';
-import { fresh, hands, lay, STEPS, stepOf, twice, TWICE, zoomed } from './zoom.js';
+import { fresh, hands, lay, STEPS, stepOf, STILL, twice, TWICE, zoomed } from './zoom.js';
 
-const PART = 'stage', REST = 180, STILL = 5; // ms with no change until the app hears of it, and until a turn of the wheel is a new one; px that a tap may tremble
+const PART = 'stage', REST = 180; // ms with no change until the app hears of it, and until a turn of the wheel is a new one
 const views = new WeakMap(); // part -> its view (zoom.js), wide, high: the work at 1, fit: how large it is there against its own size; full: it stays as wide as the place; want: a place that waits for the size of the work; told: what the app knows
 const viewOf = el => views.get(el) ?? views.set(el, { ...fresh(), wide: 0, high: 0, fit: 1, farX: 0, farY: 0, full: false, want: null, told: '', wait: 0, nears: 0 }).get(el);
 const inIt = (el, name) => el.querySelector(`:scope > [data-el="${name}"]`), inFoot = (el, name) => el.querySelector(`:scope > [data-el="foot"] [data-el="${name}"]`); // the work can have parts of its own, with the same names
@@ -14,7 +14,7 @@ const widest = (v, view) => Math.min(STEPS.at(-1), Math.max(1, view.clientWidth 
 /** Where one is: zoom, 1 is all of it; x and y, 0 to 1, the point of the work that is in the middle of the place; scale: how large it is against its own size, for an app that draws it sharper. */
 export function placeOf(el) { const v = viewOf(el); return { zoom: v.zoom, x: v.wide ? .5 - v.x / (v.wide * v.zoom) : .5, y: v.high ? .5 - v.y / (v.high * v.zoom) : .5, scale: v.fit * v.zoom }; }
 /** The app puts it there, as placeOf() says it. With nothing all of it is in view. No event comes. */
-export function place(el, { zoom = 1, x = .5, y = .5 } = {}) { const v = viewOf(el); v.want = { zoom, x, y }; v.full = false; draw(el); quiet(el); }
+export function place(el, { zoom = 1, x = .5, y = .5 } = {}) { const v = viewOf(el); v.want = { zoom, x, y }; v.full = false; glide(el, false); draw(el); quiet(el); if (v.want) requestAnimationFrame(() => { if (v.want) draw(el); }); } // not seen now: it can be there again before its size has changed for the browser
 
 const now = el => { const { x, y, scale } = placeOf(el); return [x, y, scale].map(n => n.toFixed(4)).join(); };
 const quiet = el => { const v = viewOf(el); clearTimeout(v.wait); v.told = now(el); };
@@ -33,12 +33,16 @@ function draw(el) {
   if (first) view.setAttribute('data-laid', ''); // before it is measured: until then the work lies in a box that scrolls
   const wide = work.offsetWidth, high = work.offsetHeight, W = view.clientWidth, H = view.clientHeight;
   if (!wide || !high || !W || !H) return; // on its way, or not seen
+  // the browser scrolls the place too: to a link that gets the focus, or to a #name. That is a way over the work as each other one
+  const { scrollLeft, scrollTop } = view;
+  if (scrollLeft || scrollTop) { view.scrollTo({ left: 0, top: 0, behavior: 'instant' }); if (!first) { v.x -= scrollLeft; v.y -= scrollTop; } }
   const fit = Math.min(W / wide, H / high), was = v.wide;
   // another room, or another work: what was in the middle stays there
   if (was) { v.x *= wide * fit / was; v.y *= high * fit / v.high; }
   Object.assign(v, { wide: wide * fit, high: high * fit, fit });
   if (v.full) zoomed(v, widest(v, view));
-  if (v.want) { const { zoom, x, y } = v.want; v.want = null; Object.assign(v, fresh()); zoomed(v, zoom); v.x = (.5 - x) * v.wide * v.zoom; v.y = (.5 - y) * v.high * v.zoom; }
+  const put = !!v.want;
+  if (put) { const { zoom, x, y } = v.want; v.want = null; Object.assign(v, fresh()); zoomed(v, zoom); v.x = (.5 - x) * v.wide * v.zoom; v.y = (.5 - y) * v.high * v.zoom; }
   const { farX, farY } = Object.assign(v, lay(v, view, v.wide, v.high, []));
   // on the two elements themselves, and by no name: a name goes down to each word of a page, for each step of a finger
   work.style.translate = `${v.x}px ${v.y}px`;
@@ -50,7 +54,7 @@ function draw(el) {
     seen.toggleAttribute('data-across', farX > .5); seen.toggleAttribute('data-down', farY > .5);
     for (const [name, value] of [['--seen-wide', Math.min(1, W / (v.wide * v.zoom))], ['--seen-high', Math.min(1, H / (v.high * v.zoom))], ['--seen-left', (farX - v.x) / (v.wide * v.zoom)], ['--seen-top', (farY - v.y) / (v.high * v.zoom)]]) seen.style.setProperty(name, value);
   }
-  if (first || !was) quiet(el); else if (now(el) !== v.told) soon(el);
+  if (first || !was || put) quiet(el); else if (now(el) !== v.told) soon(el);
 }
 function buttons(el, v, view) {
   const { farX, farY } = v, size = inFoot(el, 'size'), text = (size?.dataset.text ?? '{n} %').replace('{n}', Math.round(v.zoom * 100));
@@ -86,15 +90,16 @@ let scrolled = -Infinity; // when the page moved last
 const heard = new WeakSet(), sizes = new ResizeObserver(list => { for (const el of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) if (el) { glide(el, false); draw(el); } });
 function listen(el, view) {
   if (heard.has(view)) return;
-  if (scrolled < 0) { scrolled = 0; addEventListener('scroll', e => { scrolled = e.timeStamp; }, { capture: true, passive: true }); }
+  if (scrolled < 0) { scrolled = 0; addEventListener('scroll', e => { if (e.target === document) scrolled = e.timeStamp; }, { capture: true, passive: true }); }
   heard.add(view);
   sizes.observe(view);
+  view.addEventListener('scroll', () => { if (view.scrollTop || view.scrollLeft) { glide(el, false); draw(el); } }, { passive: true });
   let mine = null, came = null; // whose the finger is: true, the work's; false, the page's; null, nobody knows yet. Where it came down
   // it is said with the first move, or the browser asks no more. What is held back here scrolls no page and is no throw
-  view.addEventListener('touchstart', e => { if (e.touches.length === 1) { mine = null; came = e.touches[0]; } }, { passive: true });
+  view.addEventListener('touchstart', e => { if (e.targetTouches.length === 1) { mine = null; came = e.targetTouches[0]; } }, { passive: true });
   view.addEventListener('touchmove', e => {
-    const [one] = e.touches;
-    if (e.touches.length > 1) mine = true; else mine ??= !!came && goes(el, one.clientX - came.clientX, one.clientY - came.clientY);
+    const [one] = e.targetTouches; // a finger that rests beside the place is none of ours
+    if (e.targetTouches.length > 1) mine = true; else mine ??= !!came && goes(el, one.clientX - came.clientX, one.clientY - came.clientY);
     if (mine && e.cancelable) e.preventDefault();
   }, { passive: false });
   let turned = -Infinity, own = false; // the last turn of the wheel, and if it is the work's
@@ -113,7 +118,7 @@ function listen(el, view) {
     by: (x, y) => move(el, x, y),
     down: () => { if (view.hasAttribute('data-moves')) view.setAttribute('data-held', ''); },
     one(e, at, was) { if (e.pointerType === 'mouse' || mine) move(el, at.x - was.x, at.y - was.y); },
-    up(e, at, from) { if (Math.hypot(at.x - from.x, at.y - from.y) > STILL) second(); else if (second(at, e.timeStamp)) zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at); },
+    up(e, at, from) { if (Math.hypot(at.x - from.x, at.y - from.y) >= STILL) second(); else if (second(at, e.timeStamp)) zoomTo(el, viewOf(el).zoom > 1 ? 1 : TWICE, at); },
     gone: () => view.removeAttribute('data-held'),
   });
 }

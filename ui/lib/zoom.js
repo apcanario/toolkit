@@ -1,6 +1,6 @@
 // Zoom: a picture nearer and further away in a place that cuts it, moved over it, by wheel, by mouse and by one or two fingers. No part of its own: `large-picture`, `compare` and `stage` use it, and ui/take.py brings it with them.
 // The place of the picture is a view, { zoom, turn, x, y }: 1 is all of it, degrees, and px of its middle from the middle of the stage. The style sheet of the part reads it from --picture-zoom, --picture-turn, --picture-x and --picture-y.
-export const STEPS = [1, 1.5, 2, 3, 4, 6, 8], TWICE = 2.5; // TWICE: the size that two taps give
+export const STEPS = [1, 1.5, 2, 3, 4, 6, 8], TWICE = 2.5, STILL = 8; // TWICE: the size that two taps give; STILL: px that a tap may tremble
 export const between = (low, n, high) => Math.min(high, Math.max(low, n));
 export const fresh = () => ({ zoom: 1, turn: 0, x: 0, y: 0 });
 /** The next size of the list, or the one before. */
