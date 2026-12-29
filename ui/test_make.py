@@ -61,6 +61,7 @@ class Kit(unittest.TestCase):
                 boxed = lambda n, html: f'<div data-cell="{n}"><div data-place="{n}">\n{html.strip()}\n</div></div>\n' if "data-cell" not in html else html
                 self.assertEqual(ours["look"], {n: boxed(Path(n).stem, b.decode()) if n.endswith(".html") else b.decode() for n, b in look.items() if n.endswith((".html", ".js"))})
                 self.assertEqual(sorted(ours["lib"]), sorted(take.files_of(parts, source)))
+                self.assertEqual([n for n in look if n.endswith(".d.ts") and n not in ours["names"]], [], "the types of its scripts")
                 if name != "starter":
                     self.assertEqual([n for n in look if n.endswith((".txt", ".woff2")) and n not in ours["names"]], [])
 

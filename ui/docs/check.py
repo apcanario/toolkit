@@ -214,7 +214,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
             say(page, "is not there")
             continue
         for name, words in ((page, flat(" ".join(ours[page].words))), (twin, flat(re.sub(r"\]\([^)]*\)", "]", text[twin]).replace("\\", "")))):
-            for value, of in (({k: v for k, v in contract.items() if k not in ("group", "tile")}, "contract"), (guide, "guide")):
+            for value, of in (({k: v for k, v in contract.items() if k not in ("group", "tile", "types")}, "contract"), (guide, "guide")):
                 for line in lines_of(value) if value else []:
                     if flat(changed(line)) not in words:
                         say(name, f'the line of the {of} is not there: "{line}"')

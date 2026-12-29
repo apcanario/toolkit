@@ -115,7 +115,7 @@ class Good(WithServer):
     def test_two_parts_then_one_more_then_an_update_then_one_less(self):
         self.ok("tabs", "slider", "--tag", ONE, "--into", "lib")
         lock = json.loads((self.app / "lib/lock.json").read_text())
-        names = ["core.js", "slider.js", "tabs.js", "lib.css", *(n for n in ("slider.json", "slider.guide.json", "tabs.json", "tabs.guide.json") if (HERE / "lib/parts" / n).exists()), "LICENSE"]
+        names = ["core.js", "slider.js", "tabs.js", "core.d.ts", "slider.d.ts", "tabs.d.ts", "lib.css", *(n for n in ("slider.json", "slider.guide.json", "tabs.json", "tabs.guide.json") if (HERE / "lib/parts" / n).exists()), "LICENSE"]
         self.assertEqual(sorted(lock["files"]), sorted(names))
         self.assertEqual((lock["tag"], lock["repo"], lock["path"]), (ONE, "apcanario/toolkit", "ui/lib"))
         self.assertRegex(lock["commit"], r"^[0-9a-f]{40}$")
