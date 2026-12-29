@@ -1,9 +1,12 @@
 """What a look does not draw yet (ui/lib/undrawn.json): the one list, and it only gets shorter. Each look and the starter draws each part of ui/lib/parts/, or stands in the list with it."""
 import json
+import sys
 import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI / "gallery"))
+import board_each  # noqa: E402
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
 FOLDERS = {n: UI / "fronts" / n for n in ORDER["looks"]} | {n: UI / "concepts" / n for n in [*ORDER["concepts"], *ORDER["starters"]]}
 PARTS = {f.stem: json.loads(f.read_text("utf-8")) for f in (UI / "lib" / "parts").glob("*.json") if not f.name.endswith(".guide.json")}
@@ -45,7 +48,7 @@ def faults(listed: dict, drawn) -> list:
     return out
 
 
-LIST = json.loads((UI / "lib" / "undrawn.json").read_text("utf-8"))["looks"]
+LIST = board_each.undrawn(UI)  # with the looks that a component names in its own file
 BASED = {f.stem for f in (UI / "lib" / "draw").glob("*.css")} - {"names"}
 there = lambda look, part: (FOLDERS[look] / "markup" / f"{part}.html").is_file() or part in BASED and (FOLDERS[look] / "theme.css").is_file()
 

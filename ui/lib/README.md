@@ -11,7 +11,35 @@ node ui/times.mjs                                         # where the time of th
 TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request with your changes looks at, what it leaves out, and why
 ```
 
-**Keep your tests cheap.** The tests of a component stand in `ui/tests/lib-<its name>.spec.ts`, and nowhere else: then a pull request that does not reach the component leaves them out (`ui/touched.mjs`), and main runs them. A loop over all components inside of another file asks `runs(name)`, or it makes each pull request longer with each component. The files that start everything are those that all share: `ui/lib/draw`, the tokens and the style sheet of a look, `core.js` and the other helpers, the check, the helpers of the tests, and each file that is new. So a repair of one component stays in its own files where it can. Before a new test, look if a fault that you plant is found already: then the test is there. After a slice with many tests: `node ui/times.mjs --write`, which cuts the four parts of `board` again so that they end together.
+**A new component** brings files of its own and changes no list. They all have its name, `<name>`:
+
+| File | What it is |
+|---|---|
+| `ui/lib/<name>.js`, `<name>.css`, `parts/<name>.json`, `.html`, `.guide.json`, `.<an example>.html` | what it does, its layout, its contract, its markup, its guide |
+| `ui/lib/draw/<name>.css` | how the base draws it. Each rule begins with `[data-part="<name>"]`, or it could reach another component |
+| `ui/each/<name>.json` | what the board, the check, the site and the tests ask of each component. Before it was a line in ten shared lists |
+| `ui/each/<name>.check.mjs`, `<name>.page.js` | only when the check asks more of it than of all: `export default async ({ tab, say, snap, … }) => {}` in Node, and `export default ({ cell, settled, … }) => ({ name: () => {} })` in the browser, for `tab.do('name')` |
+| `ui/tests/lib-<name>.spec.ts` | its tests |
+
+`ui/each/<name>.json`, for example `{ "word": "Night light", "height": 200, "states": "rest hover focus pressed|asleep", "takes": { "button": ["PRESS"] }, "undrawn": ["ram", "wado"] }`. A key that nobody reads is an error. The first five are needed (`takes` when it has a control):
+
+| Key | What it says |
+|---|---|
+| `word` | its name on the board |
+| `height` | px of its tile in the check, 342 px wide |
+| `states` | each state of its contract: those that the check puts on a control, and after the first `\|` those that it only knows |
+| `takes` | for each control the states that it can be in; `PRESS` is hover, focus and pressed |
+| `undrawn` | the looks that do not draw it yet. `ui/test_undrawn.py` has their line in `BEGAN` too, for this list only gets shorter |
+| `is` | `room`, `modal`, `layer`, `pick`, `fits`, `hangs`: the lists of `ui/front-check.mjs` and `front-check-page.js` with these names say what each means; `late`: it draws only when a person comes near; `opens`: the selector of what opens |
+| `made_of`, `unseen` | the layouts of others that it stands on; selectors of what is for the ear only |
+| `tile`, `place` | px of its tile on the board when that is not the usual one; declarations for its place in the tile |
+| `by_script`, `away` | selectors: what its script draws, so a page with no script lacks it; controls that have no box until they are used |
+| `search`, `access` | the words that other kits have for it; `{ "file": its test, "wcag": the test with axe, "keys": { key of the contract: name of a test } }` |
+| `planted` | the faults that the check must find in it, as those in `DESK` of `ui/tests/front-check.spec.ts` |
+
+A new shared helper beside it (as `scale.js`) is free too, as long as only new or changed components take it. Then the pull request runs its tests, the check of it in each look, its page, and one pass of the shared tests over a board with this tile and a few others. A line in one of the old lists still works; it starts all, and the log says so. To see it: `TOUCHED_BASE=origin/main node ui/touched.mjs`.
+
+**Keep your tests cheap.** The tests of a component stand in `ui/tests/lib-<its name>.spec.ts`, and nowhere else: then a pull request that does not reach the component leaves them out (`ui/touched.mjs`), and main runs them. A file that tests some components together and has the name of none stands in `TOGETHER` of `ui/touched.mjs`. A loop over all components inside of another file asks `runs(name)`, or it makes each pull request longer with each component. **A test that opens the board** takes `WHOLE` or `FEW` of `ui/tests/looks.ts`: `WHOLE` only when it looks at each tile, for a tile costs time each time that a page with it is opened. The files that start everything are those that all share: the tokens and the style sheet of a look, `core.js` and the other helpers, the lists, the check, the helpers of the tests, a rule that can reach another component, and each new file with no name of a component. So a repair of one component stays in its own files where it can. Before a new test, look if a fault that you plant is found already: then the test is there. After a slice with many tests: `node ui/times.mjs --write`, which cuts the four parts of `board` again so that they end together.
 
 | Part | The library does | State is in |
 |---|---|---|

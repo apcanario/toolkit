@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { each } from '../each.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '..'), OUT = join(HERE, 'data', 'access.json');
 export const COLUMNS = {
@@ -299,6 +300,9 @@ export const HELD = {
   'filter-rail': { ...group, contrast: partly(T('lib-world2'), 'under the small ball, and in the list on and off', 'the words are measured in each look; that a mark is on or off is seen in grey, and its 3:1 is not measured'), focus: none(), size: held(T('lib-filter-rail'), 'its targets have 44 px'), motion: none('nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion'),
     keys: { 'Enter, Space': RAIL_KEYS, Tab: RAIL_KEYS, 'ArrowDown, ArrowUp, Home, End': [RAIL_KEYS, 'ArrowUp, Home, End'], Escape: 'a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail' }, file: 'lib-filter-rail' },
 };
+
+// a component with a file of its own (ui/each/) says it there: { file: its test, wcag: the name of the test with axe, keys: { key of the contract: name of a test } }
+for (const [part, { access }] of Object.entries(each())) if (access) { if (part in HELD) throw new Error(`${part} has "access" in ui/each/${part}.json, so it goes out of HELD`); HELD[part] = { ...fits(access.file, access.wcag), keys: access.keys, file: access.file }; }
 
 /** The contracts, {part: {contract, reviewed}}. */
 export function contracts() {

@@ -2,9 +2,10 @@
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
 import { paintedWhole } from './drawn';
+import { FEW } from './looks';
 
 test.describe.configure({ timeout: 90_000 });
-const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
+const FILE = FEW;
 test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); });
 const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`${FILE}?theme=rstr&mode=${mode}${more}`); await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); };

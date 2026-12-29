@@ -112,12 +112,15 @@ for (const mode of ['light', 'dark'] as const) test(`${mode}: each word has 4.5:
 
 /** How much two pictures are not the same in grey, in dots of the window. */
 const unlike = (page: Page, a: Buffer, b: Buffer) => page.evaluate(async ([a, b]) => { const get = async (s: string) => { const i = new Image(); i.src = `data:image/png;base64,${s}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d')!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }, [p, q] = [await get(a), await get(b)]; let n = 0; for (let j = 0; j < p.length; j += 4) if (Math.abs([0, 1, 2].reduce((s, k) => s + (p[j + k] - q[j + k]) * [0.3, 0.59, 0.11][k], 0)) > 28) n++; return n; }, [a.toString('base64'), b.toString('base64')]);
-test('each look, light and dark: the four states of a point are four forms, also in grey; and so is a mark, and a row of the list, that is on and off', async ({ page }) => {
+test('each look, light and dark: the four states of a point are four forms, also in grey; and so is a mark, and a row of the list, that is on and off', async ({ browser }) => {
   test.setTimeout(150_000);
-  for (const mode of ['light', 'dark'] as const) {
+  // most of it waits until the page is at rest: so four pages, each with half of the looks in one mode, wait at the same time
+  const half = Math.ceil(LOOKS.length / 2), four = (['light', 'dark'] as const).flatMap(mode => [[mode, LOOKS.slice(0, half)], [mode, LOOKS.slice(half)]] as const);
+  await Promise.all(four.map(async ([mode, looks]) => {
+    const page = await browser.newPage(), wrong = errorsOf(page);
     await open(page, { mode, height: 900 });
     await pause(page, 800);
-    for (const look of LOOKS) {
+    for (const look of looks) {
       await show(page, look);
       const rail = host(page, look, 'filter-rail'), button = rail.locator('[data-el="rail"]'), marks = (await rail.locator('[data-el="marks"]').boundingBox())!;
       const on = await page.screenshot({ clip: { ...marks }, scale: 'css' });
@@ -142,7 +145,9 @@ test('each look, light and dark: the four states of a point are four forms, also
       }
       for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) expect.soft(await unlike(page, shots[a], shots[b]), `${look} ${mode}: state ${a} and ${b}`).toBeGreaterThanOrEqual(6);
     }
-  }
+    expect(wrong).toEqual([]);
+    await page.close();
+  }));
 });
 test('each look draws the quiet arcs, those behind the ball weaker than those in front, and all of them weaker than a strong one', async ({ page }) => {
   await open(page);

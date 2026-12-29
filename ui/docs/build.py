@@ -202,6 +202,7 @@ class Library:
         far = json.loads((self.lib / "states.json").read_text("utf-8"))
         self.states, self.coming = far["states"], [c for c in far["coming"] if c["part"] not in self.by]  # one that is built has its contract, and its line counts no more
         engines = next((f for f in (ui / "engines", ui.parent / "engines") if f.is_dir()), None)
+        self.each = {f.stem: json.loads(f.read_text("utf-8")) for f in (ui / "each").glob("*.json")}  # what a component says of itself
         self.engines = [json.loads(f.read_text("utf-8")) for f in sorted(engines.glob("*/*.json")) if f.stem == f.parent.name] if engines else []
         self.changes = changelog(ui)
         by_hand = next(f for f in (ui / "docs" / "pages", HERE / "pages") if f.is_dir())
@@ -747,7 +748,7 @@ def index_of(lib: Library, pages: dict) -> list:
     for p in lib.parts:
         g, c = p.guide or {}, p.contract
         needs = [plain(said(u["say"])) for u in g.get("use_when", [])] + [plain(said(n["say"])) for _, n in lib.sent.get(p.name, [])]
-        out.append({"name": p.word, "to": p.page, "group": lib.groups[p.group], "is": changed(p.one), "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", ""), ALSO.get(p.name, "")], "needs": needs,
+        out.append({"name": p.word, "to": p.page, "group": lib.groups[p.group], "is": changed(p.one), "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", ""), ALSO.get(p.name, ""), lib.each.get(p.name, {}).get("search", "")], "needs": needs,
                     # each word of the guide and the contract one time: they count little
                     "words": " ".join(sorted(set(re.findall(r"[^\W\d_]{3,}", json.dumps([g, {k: v for k, v in c.items() if k != "source"}], ensure_ascii=False).lower()))))})
     for path, (title, blocks) in pages.items():

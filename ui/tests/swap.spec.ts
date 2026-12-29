@@ -1,11 +1,13 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { DESK, FORM, LOOKS, MODES, PARTS, drawnNew } from './looks';
+import { DESK, FEW, FORM, LOOKS, MODES, PARTS, WHOLE, drawnNew } from './looks';
+import { selector } from './each';
 import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, judgeRounds, type Again } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
 test.describe.configure({ timeout: 90_000 });
+// all tiles, on each machine: the time of a change of look is asked of the page that people have. The other tests take the page that has what they look at (looks.ts)
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 // each look comes up seven times
 const RUNS = 7 * LOOKS.length;
@@ -23,7 +25,7 @@ test.beforeEach(async ({ page }) => {
   noise = [];
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); });
   page.on('pageerror', e => noise.push(String(e)));
-  page.on('request', r => { if (!r.url().startsWith('data:') && r.url().split('?')[0] !== FILE) noise.push(`request ${r.url()}`); });
+  page.on('request', r => { if (!r.url().startsWith('data:') && ![FILE, FEW, WHOLE].includes(r.url().split('?')[0])) noise.push(`request ${r.url()}`); });
 });
 test.afterEach(() => { expect(noise, 'no console error, and no request that leaves the file').toEqual([]); });
 
@@ -165,13 +167,13 @@ test('the judge of the tests with a part in view: a stall is forgiven when it is
 
 test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {
   await page.addInitScript(() => { const was = Element.prototype.attachShadow; Element.prototype.attachShadow = function (init) { (window as any).copy = [this, init.mode]; return was.call(this, init); }; });
-  await page.goto(`${FILE}?theme=esc`);
+  await page.goto(`${FEW}?theme=esc`);
   await expect.poll(() => page.evaluate(() => (window as any).copy?.[0].isConnected)).toBe(false);
   expect(await page.evaluate(() => { const [el, mode] = (window as any).copy; return [el.inert, el.ariaHidden, mode]; })).toEqual([true, 'true', 'closed']);
 });
 
 test('the swap changes its sheets together', async ({ page }) => {
-  await page.goto(`${FILE}?theme=esc`);
+  await page.goto(`${FEW}?theme=esc`);
   const look = () => page.locator('#grid').evaluate(host => [host.shadowRoot!.adoptedStyleSheets.length, getComputedStyle(host.shadowRoot!.querySelector('[data-el="button"]')!).borderRadius]);
   // the library, the frame, the look and its plain set. One more is the cut: it is there until the first frame of the new look is on the screen
   await expect.poll(look).toEqual([4, '99px']);
@@ -180,7 +182,7 @@ test('the swap changes its sheets together', async ({ page }) => {
 });
 
 test('value, a pressed button and the focus stay, on the same nodes', async ({ page }) => {
-  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  await page.goto(`${FEW}?theme=esc&mode=dark`);
   const range = page.getByRole('slider', { name: 'Background' }), repeat = page.getByRole('button', { name: 'Repeat' });
   await repeat.click();
   await range.focus();
@@ -202,7 +204,7 @@ test('value, a pressed button and the focus stay, on the same nodes', async ({ p
 for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   test(`an open sheet, its typed text and the caret stay: ${way}`, async ({ page }) => {
     if (way !== 'moveBefore') await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
-    await page.goto(`${FILE}?theme=esc&mode=light`);
+    await page.goto(`${FEW}?theme=esc&mode=light`);
     await page.getByRole('button', { name: 'Open sheet' }).click();
     const sheet = page.getByRole('dialog', { name: 'Settings' }), field = sheet.getByLabel('The words');
     await field.fill('Ring twice');
@@ -226,16 +228,19 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
 }
 
 // the nodes of the markup. The drawing of a chart is no markup: another look has other letters, and then the script draws it again
-const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]))';
+const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]), ' + selector('by_script') + ')';
 for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   test(`the state of each other part stays, on the same nodes: ${way}`, async ({ page }) => {
     if (way !== 'moveBefore') await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
-    await page.goto(`${FILE}?theme=esc`);
+    await page.goto(`${WHOLE}?theme=esc`);
     await page.getByRole('radio', { name: 'High' }).click();
     await page.getByRole('button', { name: 'Wind' }).click();
     await page.getByRole('switch', { name: 'Motion' }).click();
     await page.getByRole('tab', { name: 'Week' }).click();
+    const folds = () => page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open)), before = await folds();
     await page.locator('summary').nth(1).click();
+    const open = await folds();
+    expect(open, 'the second of the two disclosures, and no other').toEqual(before.map((was, i) => i < 2 ? i === 1 : was)); // one of the two is open at a time
     await page.locator('#grid [data-part="pager"]').getByRole('button', { name: 'Page after' }).click();
     await page.getByRole('textbox', { name: 'Day', exact: true }).fill('99');
     // the note has no end here: on a slow machine 28 looks take longer than its time
@@ -248,7 +253,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('switch', { name: 'Motion' })).toBeChecked();
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
-      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false]); // the two disclosures, and the table of a chart
+      expect(await folds()).toEqual(open);
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveAttribute('aria-invalid', 'true');
@@ -260,7 +265,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
 }
 
 test('a page rule does not reach the grid', async ({ page }) => {
-  await page.goto(`${FILE}?theme=ram&mode=light`);
+  await page.goto(`${WHOLE}?theme=ram&mode=light`);
   const paint = () => page.locator('#grid').evaluate(host => [...host.shadowRoot!.querySelectorAll('button, label, input, output, h2, h3, p, li, summary')].map(el => { const s = getComputedStyle(el); return [s.color, s.outline, s.font, s.letterSpacing, s.padding].join(); }));
   const before = await paint();
   // no rule that makes the board narrower: a look takes the size of its words from its tile
@@ -269,7 +274,7 @@ test('a page rule does not reach the grid', async ({ page }) => {
 });
 
 test('a second mount is refused, also from another copy of the library', async ({ page }) => {
-  await page.goto(FILE);
+  await page.goto(FEW);
   const said = await page.evaluate(() => {
     // the page is one script: the same text again is a second copy
     const copy = [...document.scripts].at(-1)!.textContent!, core = copy.slice(copy.indexOf('const $core'), copy.indexOf('const $button'));
@@ -283,7 +288,7 @@ test('a second mount is refused, also from another copy of the library', async (
 
 test('the address names the look and the mode; a wrong name falls back to the first look', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto(`${FILE}?theme=nobody&mode=grey`);
+  await page.goto(`${FEW}?theme=nobody&mode=grey`);
   await expect(theme(page, 'esc')).toBeChecked();
   expect(new URL(page.url()).search).toBe('?theme=esc&mode=dark');
   await page.getByRole('button', { name: 'Dark' }).click();
@@ -295,7 +300,7 @@ test('the address names the look and the mode; a wrong name falls back to the fi
 test('a look opens in the mode that its app has, on any system; the mode that a person picks for a look stays with it', async ({ page }) => {
   for (const colorScheme of ['dark', 'light'] as const) {
     await page.emulateMedia({ colorScheme });
-    await page.goto(FILE);
+    await page.goto(FEW);
     expect(new URL(page.url()).search).toBe('?theme=esc&mode=dark');
     await theme(page, 'ram').click();
     expect(new URL(page.url()).search).toBe('?theme=ram&mode=light');
@@ -307,7 +312,7 @@ test('a look opens in the mode that its app has, on any system; the mode that a 
 });
 
 test('the keys 1 to n are the looks, but not while a person types', async ({ page }) => {
-  await page.goto(FILE);
+  await page.goto(FEW);
   await page.keyboard.press('2');
   expect(now(page)).toBe('ram');
   await page.keyboard.press('0');
@@ -324,7 +329,7 @@ test('the keys 1 to n are the looks, but not while a person types', async ({ pag
 
 test('the switches: one tab stop, arrow keys, then the mode, the ways to the groups, then the grid', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'Tab reaches buttons in Safari only with a system setting');
-  await page.goto(`${FILE}?theme=esc&mode=light`);
+  await page.goto(`${FEW}?theme=esc&mode=light`);
   await page.keyboard.press('Tab');
   await expect(theme(page, 'esc')).toBeFocused();
   await page.keyboard.press('ArrowRight');
@@ -340,8 +345,11 @@ test('the switches: one tab stop, arrow keys, then the mode, the ways to the gro
 test('what is drawn for the gallery is known to us (app.toml), and no word on the page says it', async ({ page }) => {
   expect(drawnNew('esc')).toEqual({ modes: ['light'], parts: ['switch', 'pager', 'field', 'row', 'toast'] });
   const names = [...PARTS.map(p => p[0].toUpperCase() + p.slice(1)), ...Object.values(FORM), ...Object.values(DESK)];
+  await page.goto(WHOLE); // one time: the names stand in the page and not in a look, so each look is put on by its switch
   for (const look of LOOKS) for (const mode of MODES) {
-    await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
+    await swapTo(page, look);
+    if (await page.locator('#grid').getAttribute('data-mode') !== mode) await page.locator('#mode').evaluate((e: HTMLElement) => e.click());
+    expect([now(page), await page.locator('#grid').getAttribute('data-mode')]).toEqual([look, mode]);
     // not innerText: WebKit gives none for a caption that is not near the screen
     expect(await page.locator('.cap').evaluateAll(all => all.map(e => [...e.childNodes].filter(n => n.nodeName !== 'NOSCRIPT').map(n => n.textContent).join('').trim()).sort()), `${look} ${mode}`).toEqual(names.sort());
   }
@@ -349,7 +357,7 @@ test('what is drawn for the gallery is known to us (app.toml), and no word on th
 
 test('the tile of the toast answers when its note opens, in each look', async ({ page }) => {
   for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}`);
+    await page.goto(`${FEW}?theme=${look}`);
     await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
     // all but the button, which has a hover and a focus of its own
     const paint = () => page.locator('[data-cell="toast"]').evaluate(cell => [...cell.querySelectorAll('*:not([data-el="toast"], [data-el="toast"] *, [data-el="opener"])')].map(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p || null); return [s.fill, s.stroke, s.backgroundColor, s.borderColor, s.opacity, s.transform, s.translate, s.rotate, s.scale, s.left].join(); }).join()).join());
@@ -363,7 +371,7 @@ test('the tile of the toast answers when its note opens, in each look', async ({
 test('reduced motion: no slide, no spring, no fade of the palette', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
-    await page.goto(`${FILE}?theme=${look}&mode=light`);
+    await page.goto(`${WHOLE}?theme=${look}&mode=light`);
     // what is in a closed box (the items of a menu), in a tile that waits for its drawing, away for want of room (a tab, whose item is in the menu), or off (also a label whose input is off, and an item with aria-disabled) cannot be clicked; the motion of a box is judged by ui/front-check.mjs
     for (const el of await page.locator('#grid [data-board-tiles] :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled], [data-el="item"][aria-disabled="true"], :has(> :disabled), [popover] *, [data-board-waits] *, [data-away])').all()) await el.click();
     await page.locator('[data-opens="sheet"]').click();

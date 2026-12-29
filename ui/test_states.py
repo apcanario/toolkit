@@ -1,10 +1,13 @@
 """How far each part is: one field, `status.state` of its guide; and the parts that are planned. The names and what they mean: lib/states.json. How to choose one: guide.md."""
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI / "gallery"))
+import board_each  # noqa: E402
 LIB = UI / "lib"
 PLAN = UI.parent / "docs" / "plans" / "ar-17" / "README.md"
 
@@ -37,7 +40,7 @@ class States(unittest.TestCase):
     def setUpClass(cls):
         read = lambda f: json.loads(f.read_text("utf-8"))
         cls.far, cls.groups, cls.plan = read(LIB / "states.json"), read(LIB / "groups.json"), PLAN.read_text("utf-8")
-        cls.undrawn = {n for names in read(LIB / "undrawn.json")["looks"].values() for n in names}
+        cls.undrawn = {n for names in board_each.undrawn(LIB.parent).values() for n in names}
         contracts = [f for d in ("parts", "instruments") for f in sorted((LIB / d).glob("*.json")) if not f.name.endswith(".guide.json")]
         cls.plans = {f.relative_to(UI.parent).as_posix(): f.read_text("utf-8") for f in [UI / "product" / "BACKLOG.md", *(UI.parent / "docs" / "plans").rglob("*.md")]}
         cls.guides = {f.stem: read(g) if (g := f.with_name(f"{f.stem}.guide.json")).exists() else None for f in contracts}
