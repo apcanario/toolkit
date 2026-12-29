@@ -1,5 +1,5 @@
-// The front check of the looks of the playground (ui/concepts), one test for each look: every part, state, mode and rule, as `node ui/front-check.mjs ui/fronts/* ui/concepts/*` has it on one machine.
-// On GitHub the job `front` checks the looks of the apps, and compares all looks with those; here the looks of the playground are compared with each other. So each look is checked one time, and each pair compared one time.
+// The front check of each look that the base does not draw, one test for each: every part, state, mode and rule, as `node ui/front-check.mjs ui/fronts/* ui/concepts/*` has it on one machine.
+// On GitHub the job `front` checks the other looks, and compares all with those; here these are compared with each other. So each look is checked one time, and each pair is compared one time.
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';

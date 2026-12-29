@@ -77,29 +77,32 @@ const read = ({ look: board, room, more, view }: { look: string; room: number; m
 
 const settle = (page: Page) => page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); });
 
-for (const width of WIDTHS) test(`room for the words at ${width} px, each look and mode`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 900 });
+// a page is opened one time for all widths: opening it takes longer than reading it. The looks begin at one width after the other, so each width is one that a page was opened with too
+for (const look of LOOKS) test(`room for the words in ${look}, each width and mode`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const faults: string[] = [];
-  for (const look of LOOKS) for (const mode of MODES) {
-    await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
-    // all tiles are laid out, also those that are not near the screen
-    await page.locator('#grid').evaluate(host => { for (const e of host.shadowRoot!.querySelectorAll<HTMLElement>('[data-item]')) e.style.contentVisibility = 'visible'; });
+  const faults: string[] = [], from = LOOKS.indexOf(look);
+  for (const [m, mode] of MODES.entries()) for (let i = 0; i < WIDTHS.length; i++) {
+    await page.setViewportSize({ width: WIDTHS[(from + m + i) % WIDTHS.length], height: 900 });
+    if (!i) {
+      await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
+      // all tiles are laid out, also those that are not near the screen
+      await page.locator('#grid').evaluate(host => { for (const e of host.shadowRoot!.querySelectorAll<HTMLElement>('[data-item]')) e.style.contentVisibility = 'visible'; });
+    }
     await settle(page);
-    faults.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode})`));
+    faults.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${page.viewportSize()!.width} px)`));
   }
   expect(faults).toEqual([]);
 });
 
-for (const width of [390, 1440]) test(`room for the words in the view of one part at ${width} px`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 900 });
+// the view of one part, at a phone and at a wide screen, in the same way
+for (const mode of MODES) test(`room for the words in the view of one part, ${mode}, at 390 and 1440 px`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const faults: string[] = [];
-  for (const part of PARTS) for (const mode of MODES) {
-    await page.goto(`${FILE}?part=${part}&mode=${mode}`);
-    await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+  for (const [n, part] of PARTS.entries()) for (const [i, width] of (n % 2 ? [390, 1440] : [1440, 390]).entries()) {
+    await page.setViewportSize({ width, height: 900 });
+    if (!i) { await page.goto(`${FILE}?part=${part}&mode=${mode}`); await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length); }
     await settle(page);
-    faults.push(...(await page.evaluate(read, { look: '', room: ROOM, more: MORE, view: true })).map(f => `${f} (${mode})`));
+    faults.push(...(await page.evaluate(read, { look: '', room: ROOM, more: MORE, view: true })).map(f => `${f} (${mode}, ${width} px)`));
   }
   expect(faults).toEqual([]);
 });

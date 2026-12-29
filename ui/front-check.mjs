@@ -1388,7 +1388,7 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
   const out = merge(kept).sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1]);
   const portraits = page ? fronts.flatMap(front => [...parts, ...played].flatMap(part => modes.map(mode => ({ look: front.look, part, mode, png: results.get(`${front.folder} ${part} ${mode}`)?.portrait })))).filter(p => p.png) : undefined;
   const states = page ? fronts.flatMap(front => [...parts, ...played].map(part => ({ look: front.look, part, seen: results.get(`${front.folder} ${part} ${modes[0]}`)?.seen ?? [] }))) : undefined;
-  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], silent: [...results.values()].some(r => r.silent?.length), faults: out, alike: shares, notes, full: fronts.every(f => f.full), ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
+  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, full: fronts.every(f => f.full), ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
 }
 
 /** Each look beside each other one. Most parts are those of one other look: that is a tint of it, in other colours or another face, and it is said one time and in words. */
@@ -1421,17 +1421,17 @@ export function sift(faults, known, looks, parts) {
   return { fresh, known: faults.length - (fresh.length - left.filter(k => !hit.has(k)).length) };
 }
 
-/** The looks of the playground: on GitHub their check runs in the jobs `board`, on four machines, for `front` is one. A person who runs the command has all in one run. */
-export const APART = { looks: () => lookFolders(join(UI, 'concepts')), test: join(UI, 'tests/lib-concepts.spec.ts') };
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
+/** The looks that the base does not draw (no theme.css): the smaller ones, for they wait with most parts. On GitHub their check runs in the jobs `board`, on four machines, for `front` is one. A person who runs the command has all in one run. */
+export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css'))), test: join(UI, 'tests/lib-looks.spec.ts') };
 /** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. */
 export async function reached(folders, more = {}, now = answer()) {
   if (now.all) return check(folders, more);
-  const parts = contract().parts.concat(Object.keys(FORM)).filter(p => p in FORM ? now.parts.length : now.parts.includes(partOf(p)) || now.parts.includes(p)), result = await check(folders, { ...more, parts });
-  if (!result.silent) return result;
-  // how many pictures of a look say nothing is counted over all of its parts
-  console.error('  a picture says nothing about its value, and those are counted over all parts: so all are looked at');
-  return check(folders, more);
+  // a tile of the group "Form" is reached by the parts that stand in it
+  const every = [...contract().parts, ...Object.keys(FORM)], met = every.filter(p => (p in FORM ? [...bareOf(p).matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]) : [p, partOf(p)]).some(n => now.parts.includes(n)));
+  // how many pictures of a look say nothing is counted over all parts that are not in BESIDE (drawings()): with one of these come the others. A new component is in BESIDE
+  const counts = p => !(p in BESIDE), parts = met.some(counts) ? every.filter(p => counts(p) || met.includes(p)) : met;
+  return check(folders, { ...more, parts });
 }
 const sameFolders = (a, b) => { const [one, two] = [a, b].map(l => l.map(f => realpathSync(f)).sort().join('\n')); return one === two; };
 

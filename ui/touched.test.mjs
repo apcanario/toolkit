@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { choose, components, leftOut, runs, staysIn, users } from './touched.mjs';
 import { byFile, tests, weights } from './times.mjs';
+import { APART, contract } from './front-check.mjs';
 
 const LIB = fileURLToPath(new URL('lib/', import.meta.url)), M = (...paths) => choose(paths.map(p => ['M', p])), all = components();
 
@@ -107,4 +108,15 @@ test('the parts of the board are cut by their time, and a file that nobody measu
   assert.deepEqual(weights({ a: [10, 300], b: [10, 100] }, ['a', 'b', 'c'], 4).map(Math.round), [3, 3, 3, 11]);
   const log = '2026-12-29T06:32:19.2Z   ✓  808 [chromium] › tests/lib-a.spec.ts:1:3 › words (with these) (1.5s)\n  -  809 [chromium] › tests/lib-a.spec.ts:2:3 › left out\n  ✓   1 tests/b.spec.ts:1:1 › c (500ms)\n';
   assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
+});
+
+test('each look has its check in the job front or in the jobs board, and a pull request asks for the parts that it reaches', () => {
+  const looks = ['fronts', 'concepts'].flatMap(f => readdirSync(new URL(f, import.meta.url)).map(n => fileURLToPath(new URL(`${f}/${n}`, import.meta.url)))), apart = APART.looks();
+  assert.ok(apart.length && apart.length < looks.length && apart.every(f => looks.includes(f)));
+  // front takes what is not in this list, and the tests are made from the same list
+  assert.match(readFileSync(APART.test, 'utf8'), /const LOOKS = APART\.looks\(\)[^]*for \(const \[i, look\] of LOOKS\.entries\(\)\) test\(/);
+  assert.match(readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8'), /playwright test swap board lib /, 'the jobs board run the files that begin with lib');
+  // each component is a part that the front check knows, or an instrument, whose own tests are in lib-<name>.spec.ts
+  const parts = contract().parts;
+  assert.deepEqual(all.filter(p => !parts.includes(p) && !readdirSync(join(LIB, 'instruments')).includes(`${p}.json`)), []);
 });

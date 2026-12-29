@@ -19,8 +19,6 @@ if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS && !process.env.UI_WEBKIT) {
 
 const exe = process.env.VERIFY_CHROMIUM;
 export default defineConfig({
-  // on GitHub Playwright takes half of the four processors, and with two workers the machine is 40 % idle: a test waits for frames of a screen. Not four, for the instruments are looked at by the clock. WebKit is slower, and stays as it was
-  ...process.env.CI && !process.env.UI_WEBKIT ? { workers: 3 } : {},
   testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },

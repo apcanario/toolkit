@@ -111,8 +111,10 @@ for (const one of PARTS) {
   const guide = guideOf(one);
   test(`${one.part}: live in each look, by day and by night, and nothing of the page moves`, async ({ page }) => {
     test.slow();
+    // two of three parts are on no board: their page says so in its text, and nobody opens a browser for that
+    if (!/\bid="live"/.test(readFileSync(join(OUT, 'parts', `${one.part}.html`), 'utf8'))) { expect(Object.keys(PLAYS)).not.toContain(one.part); test.skip(true, 'no board has it yet'); }
     await page.goto(`${SITE}parts/${one.part}.html`);
-    if (!await page.locator('#live').count()) { expect(Object.keys(PLAYS)).not.toContain(one.part); test.skip(true, 'no board has it yet'); }
+    await expect(page.locator('#live')).toHaveCount(1);
     await page.locator('#live').scrollIntoViewIfNeeded();
     // one form of the part at a time on a phone: each comes by its name
     for (const form of await page.locator('.forms button').all()) {

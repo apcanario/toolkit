@@ -1,5 +1,15 @@
 # Next
 
+**The checks do not grow with each component (2026-12-29, step TK-40):** `ui/touched.mjs` says what a pull request must look at, `ui/times.mjs` where the time goes. No version.
+- **Waits for Pedro:** two more machines for `board`, and the limit of 20 minutes again. The exact lines are in the pull request.
+- **How to keep tests cheap:** `ui/lib/README.md`, "Keep your tests cheap".
+- **After a slice with many tests:** `node ui/times.mjs --write`. A time that is wrong makes one part of `board` longer, and leaves out no test.
+- **A new kind of file starts all** until it has a line in `CONCERNS` of `ui/touched.mjs`. Before you write one: who reads this file? A line that is wrong lets a fault into main.
+- Not taken, on purpose: a third worker for `board`. The parts were a sixth shorter, and two tests that measure a time or wait for a scroll were red.
+- Not taken: one load for all widths in `swap-layout.spec.ts`, as `board-text.spec.ts` has it. There the measuring is the work, and not the load.
+- Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
+
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.

@@ -938,6 +938,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first gain, 59 %, was only just under the 60 % that were asked for, and the next run, with the long ones first, was slower: by the change or by the machine, that was not looked at. The waits were gone, so what was left was work, and half of that in Node was the test runner writing down each call.
 - **Picture:** none, for nothing that a person sees changed.
 
+### TK-40: the checks do not grow with each component
+- **Changed:** what a pull request looks at, and on which machine. main looks at all, as before.
+- **Decision:** a list of files that are known to concern one component or none, and for each other file all is checked. Lost: a list of files that concern all, for a file that nobody thought of would be left out without a word; and a third worker for the board, which was faster and turned two tests red.
+- **Numbers:** @NUM@
+- **Went wrong:** the first graph of who takes what from whom was too wide, for a word like `date` or `row` stands in many files, and then one was missing, which its own test found. A page that is opened one time for all widths helped where the load is the work, and not where the measuring is.
+- **Picture:** none, for nothing that a person sees changed.
+
 ### TK-37: the front check does no work two times
 - **Changed:** the check of all looks. It says the same and takes 55 % of the time.
 - **Decision:** more tabs that wait side by side, and less work in each. Lost: to draw with no clock, which is faster for one tab and burns a third of the processor in empty frames; and a server for the files, for 5 %.

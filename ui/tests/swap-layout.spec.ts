@@ -167,7 +167,12 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
       await page.locator('#group-inputs').evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
     }
     await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });
-    const found = await page.evaluate(async () => (await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
+    // All of the page is read while all is closed. With the three open the rest is the same page, so there the sheet, the note and the field with its error are read, and each must be there
+    const found = await page.evaluate(async open => {
+      const grid = document.getElementById('grid')!.shadowRoot!, three = ['dialog[open]', '[data-el="note"]:popover-open', '[data-cell="field"]:has([data-el="error"]:not([hidden]))'].map(s => grid.querySelector(s)), lost = three.findIndex(e => !e);
+      if (open && lost >= 0) return [`not open: ${['the sheet', 'the note', 'the error'][lost]}`];
+      return (await (window as any).axe.run(open ? { include: three } : document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`);
+    }, open);
     expect(found, `${look} ${mode}${open ? ', open' : ''}`).toEqual([]);
   }
 });
