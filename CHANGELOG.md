@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — TR-4: a train of four, AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2 and the end of TK-45 (no version)
+TR-4 · 2026-12-29 · 14:13 to READY UTC · DURATION
+- Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
+- **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`.
+- **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
+
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
 AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
 - **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.

@@ -1,5 +1,10 @@
 # Next
 
+**A train of four (2026-12-29, step TR-4):** AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2 and the end of TK-45 come to main in one pull request. Nothing new was built; what is next stands in their blocks, just below.
+- **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before its last run on GitHub: the pull request #190 says that run had 104 to 124 ms in all 15 themes, under the aim of 140, and that the question is not needed now.
+- **A case of the front check with an upload** can name the scenes `saves` and `fills`.
+- **For the next train:** git joins the lists of `ui/product/CHANGELOG.md` and the blocks of `portfolio/notes.md` without a word, and here one line was lost and two stood twice. Compare the lines of each branch with the result, and look for lines that stand twice.
+
 **File preview, and what upload and progress got (2026-12-29, step AR-23.2):** the component `file-preview`, drawn by the base in rcl, esc, portfolio and grv; one file that fills an `upload`, a paste, a function that saves, a progress outside its row; and `--at` on `progress`. What was decided: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-2.jpg`, `desktop-2.jpg` and `themes-2.jpg`, and the merge.
 - **A number or a size in the words of the page** comes from `number()` and `sizeOf()` of `ui/lib/file-preview.js`. `upload` takes them there, so `take.py upload` brings that component too.

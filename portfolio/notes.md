@@ -1055,3 +1055,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 76 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found. Eight pictures of two older pages are the same pixel by pixel as before. One rule in the theme of grv.
 - **Went wrong:** the link of a tile did not cover its picture, for the picture comes later in the markup; the front check named it as a target of 20 px. The reason of a file that failed was written in its row and not in the progress that stands outside, and the first picture showed a sign with no word. In a list with "Save" the bars ended at three places until all rows shared one column. The first planted "broken looks as no picture" was not found: the words under the sheet always differ, so the check compares the sheets with no word. In grv by night the sheet was nearly as dark as its ground; it has the ink of the theme now. A fresh reviewer found two errors and eight smaller things. "Save all" waited for ever for a file that a person had taken away, when the app did not look at the signal, and my test had taken away the wrong file. What came in while it was at work was left out with no word.
 - **Picture:** `docs/plans/ar-23/phone-2.jpg`, `docs/plans/ar-23/desktop-2.jpg`, `docs/plans/ar-23/themes-2.jpg`
+
+### TR-4: a train of four
+- **Changed:** nothing new. AR-21.8, TR-3, AR-23.2 and the end of TK-45 come to main together, so the long tests run one time for all.
+- **Decision:** where two rows had given one function of the front check a new argument each, it takes both. Lost: to leave the name of the scene out for an upload, for then a case that names its scenes would stop there.
+- **Went wrong:** git joined two lists of the records without a conflict, and one line was lost and two stood twice. A comparison of the lines found it, and no test does.
+- **Picture:** none of its own.
