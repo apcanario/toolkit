@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The pictures of AR-18.41 from day-report.html, in rcl by day and by night, and of each other theme: node docs/plans/ar-18/pictures-41.mjs [<folder>]     VERIFY_CHROMIUM: another Chromium
-// The script stops when the page is wider than the window, when the box that was asked for is not open or goes out of the window, when something foreign of a paste is in the text, and when a letter is smaller than 14 px.
+// The script stops when the page is wider than the window, when the box that was asked for is not open or goes out of the window, when something foreign of a paste is in the text, and when a letter of rcl is smaller than 14 px: portfolio has names of fields of 12 px since AR-21.4.
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +18,7 @@ async function piece({ ask = '', wide, high, open = false, has, keys = [], hand 
     const root = document.getElementById('host').shadowRoot, area = root.querySelector('[data-el="area"]'), texts = [...root.querySelectorAll('main *')].filter(e => e.getClientRects().length > 0 && e.localName !== 'textarea' && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())), box = root.querySelector(':popover-open')?.getBoundingClientRect();
     return { box: !!box, inside: !box || box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight, words: area.textContent, foreign: area.querySelectorAll('img, script, div, [style], [onclick], a:not([href^="https:"])').length, small: texts.map(e => [parseFloat(getComputedStyle(e).fontSize), e.textContent.trim().slice(0, 30)]).filter(([n]) => n < 14), fits: document.documentElement.scrollWidth <= innerWidth };
   });
-  must(is.fits, `${name}: the page is wider than the window`); must(!is.small.length, `${name}: letters under 14 px: ${JSON.stringify(is.small[0])}`); must(is.box === open && is.inside, `${name}: the box is ${is.box ? '' : 'not '}open, or goes out of the window`); must(!is.foreign, `${name}: something foreign is in the text`); if (has) must(is.words.includes(has), `${name}: "${is.words}" has no "${has}"`);
+  must(is.fits, `${name}: the page is wider than the window`); must(/look=(?!rcl)/.test(ask) || !is.small.length, `${name}: letters under 14 px: ${JSON.stringify(is.small[0])}`); must(is.box === open && is.inside, `${name}: the box is ${is.box ? '' : 'not '}open, or goes out of the window`); must(!is.foreign, `${name}: something foreign is in the text`); if (has) must(is.words.includes(has), `${name}: "${is.words}" has no "${has}"`);
   const png = await page.screenshot(); await page.close();
   return `<img src="data:image/png;base64,${png.toString('base64')}">`;
 }
