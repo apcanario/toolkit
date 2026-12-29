@@ -57,21 +57,27 @@ test('a planted movement that is fixed in the drawing is found: the trial does n
   }
 });
 
-/** What is fixed in a sheet: a movement that is not of a name, a time in what a name falls back to, a shadow that is not sharp, a blur. */
+const TIMED = /(?<![\w-])(?:[\d.]+m?s\b|cubic-bezier\(|steps\(|linear\(|(?:ease(?:-in)?(?:-out)?|linear|step-(?:start|end))(?![\w-]))/; // a time or a curve that is written out; var(--a-ease) is none
+const BASE = ['--slide: min(var(--a-fast) * 2, 400ms) var(--a-ease)']; // what the base falls back to in --doors-slide: a theme that sets that name does not meet it
+/** What is fixed in a sheet: a movement that is not of a name, a time or a curve in what a name falls back to or in a name of the sheet itself, a shadow that is not a thin sharp ring, a blur. */
 function fixed(css: string) {
   const all: string[] = [];
-  for (const [, name, said] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?<=[{;\s])(transition|animation|box-shadow|text-shadow|filter|backdrop-filter|scroll-behavior)(?:-[a-z]+)?\s*:\s*([^;}]+)/g)) {
-    const value = said.replace(/\s*!important\s*$/, '').trim();
-    if (value === 'none') continue;
-    if (name === 'transition' || name === 'animation') { if (!/^var\(--[a-z-]+(,.*)?\)$/s.test(value) || /(?<![\w-])[\d.]+m?s\b|cubic-bezier|steps\(/.test(value)) all.push(`${name}: ${value}`); }
-    else if (name !== 'box-shadow' || !/^(?:inset )?0 0 0 \S+ \S+$/.test(value)) all.push(`${name}: ${value}`); // a ring with no blur is a mark, and no shadow
+  for (const [, name, said] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?<=[{;\s])(--[\w-]+|[a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
+    const value = said.replace(/\s*!important\s*$/, '').trim(), says = `${name}: ${value}`;
+    if (value === 'none' || BASE.includes(says)) continue;
+    if (name.startsWith('--')) { if (TIMED.test(value)) all.push(says); }
+    else if (/^(?:transition|animation)/.test(name)) { if (!/^var\(--[a-z-]+(,.*)?\)$/s.test(value) || TIMED.test(value)) all.push(says); }
+    else if (name === 'box-shadow') { if (!/^(?:inset )?0 0 0 [1-4]px \S+$/.test(value)) all.push(says); } // a ring of some px with no blur is a mark, and no shadow
+    else if (/^(?:text-shadow|filter|backdrop-filter|scroll-behavior)$/.test(name)) all.push(says);
   }
   if (/@keyframes|@starting-style/.test(css)) all.push('@keyframes or @starting-style');
   return all;
 }
+const PLANTS = ['transition: opacity 200ms ease', 'transition: var(--own, opacity 200ms)', 'transition: var(--own, opacity var(--a-fast) ease-in)', 'transition: var(--own, opacity var(--a-fast) linear(0, 1.2, 1))', 'transition-duration: .2s', 'transition-timing-function: ease-in-out', 'animation: come 1s', 'animation-iteration-count: 3',
+  '--own: opacity 200ms', '--own: opacity var(--a-fast) step-end', '--slide: 400ms ease', 'box-shadow: 0 4px 12px #000', 'box-shadow: 0 0 0 40px #000', 'filter: blur(2px)', 'scroll-behavior: smooth'];
 test('no movement, shadow, fade or bounce is fixed in the two sheets of each part; a planted one is found', () => {
   for (const part of ['doors', 'compare', 'file-preview']) {
     const css = read(`lib/${part}.css`) + drawingOf(part); expect(fixed(css), part).toEqual([]);
-    for (const plant of ['transition: opacity 200ms ease', 'transition: var(--own, opacity 200ms ease)', 'transition-duration: .2s', 'animation: come 1s', 'box-shadow: 0 4px 12px #000', 'filter: blur(2px)', 'scroll-behavior: smooth']) expect(fixed(`${css} [data-part="${part}"] { ${plant} }`), `${part}: ${plant}`).toHaveLength(1);
+    for (const plant of PLANTS) expect(fixed(`${css} [data-part="${part}"] { ${plant} }`), `${part}: ${plant}`).toEqual([plant]);
   }
 });

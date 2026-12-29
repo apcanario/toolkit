@@ -1128,6 +1128,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Changed:** `doors`, `compare` and `file-preview` take the kind, the time and the curve of their movement from one name each. The base looks and moves as before.
 - **Decision:** one name that is a whole CSS transition, as two newer parts had it. Lost: a name for the kind, one for the time and one for the curve.
 - **Decision:** `file-preview` still does not move by itself. Lost: a fade for all themes, for the movement of the base stays.
-- **Numbers:** @@SAME@@ (`docs/plans/ar-23/same-9.mjs`).
+- **Numbers:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
 - **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
 - **Picture:** none, for no pixel changed.
