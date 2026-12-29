@@ -37,7 +37,7 @@ def page() -> str:
     for path in ten.LOOKS:
         folder = UI / path
         css = "".join(board.for_document((folder / f).read_text("utf-8"))[1] for f in ("components.css", "extra.css"))
-        looks[folder.name] = {"name": ten.WORDS.get(folder.name, folder.name), "css": board.small(board.tokens_css(folder, True) + css), "html": {p: PICTURE.sub(once, ten.dressed(folder, p)) for p in PARTS}}
+        looks[folder.name] = {"name": ten.WORDS.get(folder.name, folder.name), "css": board.small(board.tokens_css(folder, True) + css) + board.drawn_by(folder, [*PARTS])[1], "html": {p: PICTURE.sub(once, ten.dressed(folder, p)) for p in PARTS}}
     option = lambda value, text: f'<option value="{value}">{text}</option>'
     group = lambda name, places: f'<optgroup label="{name}">{"".join(option(n, ten.WORDS.get(n, n)) for n in places)}</optgroup>'
     data = {"lib": board.small((UI / "lib" / "lib.css").read_text("utf-8")), "looks": looks, "pictures": pictures, "parts": {k: {"name": n, "high": h, "say": s} for k, (n, h, s) in PARTS.items()}}

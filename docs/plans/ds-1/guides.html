@@ -403,7 +403,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 --a-choice-gap: calc((6 - 2 * var(--a-dense)) * var(--a-unit)); --a-choice-join: 0px; --a-corner-choice: var(--a-corner-group); --a-choice-mark: currentColor;
 --a-switch-way: calc(52px - 14px * var(--a-dense)); --a-switch-knob: calc(22px - 6px * var(--a-dense)); --a-switch-off: var(--a-over); --a-switch-on: var(--a-on-chosen); --a-now: transparent; --a-on-now: var(--a-ink); --a-mark-now: var(--a-mark); --a-corner-now: 50%; --a-size-list: var(--a-size-row);
 --a-alert: transparent; --a-alerts-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-alert-sign: 1.25; --a-corner-note: var(--a-corner-box); --a-note: 240ms var(--a-ease); --a-note-from: 0 18px; --a-note-ink: 0; --a-fold-ink: 0;
---a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-gallery-mark: var(--a-mark);
+--a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-tile-room: calc((30 - 5 * var(--a-dense)) * var(--a-unit)); --a-gallery-mark: var(--a-mark);
 --a-busy: 2.4s ease;
 }
 [data-cell]:where(:has(> [data-place])) [data-part="tabs"]:where([data-part="tabs"]:not([data-part="many-tabs"] > *)) { box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; gap: var(--a-tabs-gap); min-width: 0; margin: 0; padding: var(--a-tabs-pad); border: 0 solid var(--a-line); border-bottom-width: var(--a-tabs-line); border-radius: var(--a-corner-tabs); background: var(--a-tabs); box-shadow: var(--a-tabs-shade); color: var(--a-ink); }
@@ -580,7 +580,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 [data-cell][data-cell]:where(:has(> [data-place])) [data-kind="danger"]:where([data-part="danger"] > [data-kind="danger"][data-kind]) { border: 5px double var(--alert); }
 [data-cell][data-cell]:where(:has(> [data-place])) [data-el="tile"]:where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]:not(:active)) { box-shadow: var(--shadow-sunk); }
 [data-cell][data-cell]:where(:has(> [data-place])) [data-el="tile"]:where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"])::after { background: linear-gradient(currentColor 0 0) 50% / 12px 2px no-repeat, var(--lit); color: var(--on-lit); }
-[data-cell][data-cell]:where(:has(> [data-place])) [data-el="panel"]:where([data-part="tiles"] > [data-el="place"] > [data-el="panel"]) { box-shadow: var(--shadow-sunk); }
+[data-cell][data-cell]:where(:has(> [data-place])) [data-el="panel"]:where(:is([data-part="tiles"], [data-part="tiles"] > [data-el="place"]) > [data-el="panel"]) { box-shadow: var(--shadow-sunk); }
 [data-cell][data-cell]:where(:has(> [data-place])) [data-el="item"]:where([data-part="gallery"] > [data-part="choice"] > [data-el="item"][aria-checked="true"]) { box-shadow: inset 0 0 0 3px var(--lit); }
 [data-cell][data-cell]:where(:has(> [data-place])) [data-el="item"]:where([data-part="gallery"] > [data-part="choice"] > [data-el="item"]) { padding: 5px; }
 [data-cell][data-cell]:where(:has(> [data-place])) [data-part="sheet"]:where([data-part="sheet"]:not([data-el="view"])), [data-cell][data-cell]:where(:has(> [data-place])) [data-el="note"]:where([data-part="toast"] > [data-el="note"]) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c3) 20%, var(--b2))); border-color: var(--line); }

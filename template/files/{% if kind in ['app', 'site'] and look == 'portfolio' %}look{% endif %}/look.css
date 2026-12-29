@@ -372,8 +372,8 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
   --a-switch-way: calc(52px - 14px * var(--a-dense)); --a-switch-knob: calc(22px - 6px * var(--a-dense)); --a-switch-off: var(--a-over); --a-switch-on: var(--a-on-chosen); --a-now: transparent; --a-on-now: var(--a-ink); --a-mark-now: var(--a-mark); --a-corner-now: 50%; --a-size-list: var(--a-size-row);
   /* an alert: its ground, the air between two, how large its sign is. A note that goes by itself: its corners, its time and its curve, from where it comes, and how much of it is seen then; the same of the words that open in a disclosure */
   --a-alert: transparent; --a-alerts-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-alert-sign: 1.25; --a-corner-note: var(--a-corner-box); --a-note: 240ms var(--a-ease); --a-note-from: 0 18px; --a-note-ink: 0; --a-fold-ink: 0;
-  /* tiles: the air between two, their edge, and the ground of what opens under them. The line under the small picture that is large now */
-  --a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-gallery-mark: var(--a-mark);
+  /* tiles: the air between two, their edge, the ground of what opens under them, and what a name with no picture leaves free for the sign. The line under the small picture that is large now */
+  --a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-tile-room: calc((30 - 5 * var(--a-dense)) * var(--a-unit)); --a-gallery-mark: var(--a-mark);
   /* a button that works: how long its point goes one way, and how */
   --a-busy: 2.4s ease;
 }
@@ -398,15 +398,16 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root :where([data-part="button"][data-sign="play"][aria-pressed="true"]):where(:not([class])) { --sign: var(--a-sign-pause); }
 :root:root :where([data-part="button"][data-sign="cross"]):where(:not([class])) { --sign: var(--a-sign-cross); }
 :root:root :where([data-part="button"][aria-busy="true"]):where(:not([class])) { position: relative; cursor: progress; }
-:root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--a-mark); animation: var(--button-work, a-travel var(--a-busy) infinite alternate); }
-:root:root :where([data-part="button"][data-kind="main"][aria-busy="true"]):where(:not([class]))::after { background: var(--a-mark-main); }
-@keyframes a-travel { to { left: calc(100% - 19px); } }
+:root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { --point: var(--a-mark); content: ""; position: absolute; inset: auto 6px 3px; height: 7px; background: radial-gradient(circle closest-side, var(--point) 92%, transparent) 0 50% / 7px 7px no-repeat; animation: var(--button-work, a-travel var(--a-busy) infinite alternate); }
+:root:root :where([data-part="button"][data-kind="main"][aria-busy="true"]):where(:not([class]))::after { --point: var(--a-mark-main); }
+@keyframes a-travel { to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) {
 :root:root :where([data-part="button"]):where(:not([class])) { transition: none; }
 :root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { animation: none; }
 }
 @media (forced-colors: active) {
-:root:root :where([data-part="button"][data-sign]):where(:not([class]))::before, :root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
+:root:root :where([data-part="button"][data-sign]):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
+:root:root :where([data-part="button"][aria-busy="true"]):where(:not([class]))::after { --point: ButtonText; forced-color-adjust: none; }
 }
 :root:root :where(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"])):where(:not([class])) { box-sizing: border-box; display: grid; grid-template: auto auto minmax(20px, auto) / minmax(0, 1fr); align-content: start; min-width: 0; margin: 0; color: var(--a-ink); }
 :root:root :where(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"]) > [data-el="label"]):where(:not([class])) { margin-bottom: var(--a-field-air); color: var(--a-ink-label); font: var(--a-style-label) var(--a-weight-label) var(--a-size-label)/1.3 var(--a-font-label); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); overflow-wrap: anywhere; }
@@ -3498,7 +3499,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class])) { box-sizing: border-box; position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: calc((7 - 2 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-tile-edge); border-radius: var(--a-corner-field); background: var(--tint), var(--fill); box-shadow: var(--a-row-raise); color: var(--on-fill); font: var(--a-weight-row) var(--a-size-row)/var(--a-leading-row) var(--a-font-row); font-stretch: var(--a-stretch-row); letter-spacing: var(--a-track-row); text-transform: var(--a-case-row); text-align: start; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: var(--tiles-open, background-color var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease)); --tint: none; --fill: var(--a-row); --on-fill: var(--a-ink); }
 :root:root :where([data-part="tiles"] > [data-el="tile"] > img):where(:not([class])) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: max(0px, var(--a-corner-field) - 6px); }
 :root:root :where([data-part="tiles"] > [data-el="tile"] > [data-el="name"]):where(:not([class])) { display: block; min-width: 0; padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) calc(2 * var(--a-unit)) calc(2 * var(--a-unit)); overflow-wrap: anywhere; hyphens: auto; }
-:root:root :where([data-part="tiles"] > [data-el="tile"]:not(:has(> img)) > [data-el="name"]):where(:not([class])) { padding-inline-end: calc(34 * var(--a-unit)); }
+:root:root :where([data-part="tiles"] > [data-el="tile"]:not(:has(> img)) > [data-el="name"]):where(:not([class])) { padding-inline-end: var(--a-tile-room); }
 :root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class]))::after { --bar: linear-gradient(currentColor 0 0); content: ""; position: absolute; inset-block-start: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); inset-inline-end: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); width: calc(24px - 4px * var(--a-dense)); height: calc(24px - 4px * var(--a-dense)); border-radius: min(var(--a-corner), 50%); background: var(--bar) 50% / 12px 2px no-repeat, var(--bar) 50% / 2px 12px no-repeat, var(--a-over); color: var(--a-ink); }
 :root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class])) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
 :root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class]))::after { background: var(--bar) 50% / 12px 2px no-repeat, var(--a-over); }
@@ -3992,7 +3993,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root:root :where([data-part="wide"] > ol[data-el="drawing"] > li):where(:not([class]))::before, :root:root:root :where([data-part="wide"] > ol[data-el="drawing"] > li):where(:not([class]))::after { content: none; }
 :root:root:root :where([data-part="wide"] > ol[data-el="drawing"] b):where(:not([class])) { font-weight: 900; font-stretch: 70%; text-transform: uppercase; }
 :where(:root, [data-mode], [data-size]) { --a-tabs-line: var(--band-rule); --a-tab-on: var(--ink); --a-on-tab: var(--ground); --a-tab-mark: 0px; --a-sheet: var(--unroll) cubic-bezier(.2, .8, .2, 1); --a-sheet-from: 0 0; --a-sheet-what: clip-path; --a-sheet-wide: 100%; --a-size-sheet: calc(44px - 18px * var(--a-dense)); --a-choice-gap: 0px; --a-choice-join: calc(-1 * var(--row-rule)); --a-now: var(--orange); --a-on-now: var(--on-orange); --a-mark-now: transparent; --a-weight-here: 900;
-  --a-size-list: calc(30px - 12px * var(--a-dense)); --a-size-panel: calc(44px - 18px * var(--a-dense)); --a-switch-off: var(--ground); --a-switch-on: var(--orange); --a-alerts-gap: 0px; --a-tiles-gap: 0px; --a-tile-edge: transparent; --a-tile-panel: transparent; --a-gallery-mark: var(--orange); --a-note: var(--unroll) cubic-bezier(.2, .8, .2, 1); }
+  --a-size-list: calc(30px - 12px * var(--a-dense)); --a-size-panel: calc(44px - 18px * var(--a-dense)); --a-switch-off: var(--ground); --a-switch-on: var(--orange); --a-alerts-gap: 0px; --a-tiles-gap: 0px; --a-tile-edge: transparent; --a-tile-panel: transparent; --a-tile-room: calc(20 * var(--a-unit)); --a-gallery-mark: var(--orange); --a-note: var(--unroll) cubic-bezier(.2, .8, .2, 1); }
 :root:root:root :where([data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"]):where(:not([class])), :root:root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]):where(:not([class])) { font: 700 14px/1.2 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
 :root:root:root :where([data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"] + [data-el="tab"]):where(:not([class])) { border-inline-start: var(--row-rule) solid var(--ink); }
 :root:root:root :where([data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"][aria-selected="true"]:not(:active)):where(:not([class])) { --a-focus: var(--ground); }
@@ -4022,10 +4023,11 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root:root :where([data-part="alert"][data-kind="warning"]):where(:not([class])) { background: var(--orange); color: var(--on-orange); }
 :root:root:root :where([data-part="alert"][data-kind="fault"]):where(:not([class])) { background: var(--ink); color: var(--ground); }
 :root:root:root :where([data-part="danger"] > [data-kind="danger"][data-kind]):where(:not([class])) { box-shadow: inset 0 0 0 3px var(--ground), inset 0 0 0 5px var(--ink); font: 900 calc(19px - 4px * var(--a-dense))/1.1 var(--sans); font-stretch: 70%; text-transform: uppercase; }
+:root:root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]:not(:active)):where(:not([class])) { --a-focus: var(--ground); }
 :root:root:root :where([data-part="tiles"] > [data-el="tile"] + [data-el="tile"]):where(:not([class])) { border-inline-start: var(--row-rule) solid var(--ink); }
 :root:root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class]))::after { inset-block-start: 0; inset-inline-end: 0; }
 :root:root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class]))::after { background: linear-gradient(currentColor 0 0) 50% / 12px 3px no-repeat, var(--orange); color: var(--on-orange); }
-:root:root:root :where([data-part="tiles"] > [data-el="place"] > [data-el="panel"]):where(:not([class])) { border-block: var(--band-rule) solid var(--ink); }
+:root:root:root :where(:is([data-part="tiles"], [data-part="tiles"] > [data-el="place"]) > [data-el="panel"]):where(:not([class])) { border-block: var(--band-rule) solid var(--ink); }
 :root:root:root :where([data-part="sheet"]:not([data-el="view"])):where(:not([class])) { inset: 0 0 auto; border-width: 0 0 var(--band-rule); clip-path: inset(0 0 100% 0); padding: env(safe-area-inset-top) 0 0; }
 :root:root:root :where([data-part="sheet"]:not([data-el="view"])[open]):where(:not([class])) { clip-path: inset(0); }
 @starting-style {

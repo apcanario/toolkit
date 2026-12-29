@@ -18,11 +18,11 @@
 /* a sign alone: a square */ [data-part="button"][data-sign]:empty { padding: 0; }
 [data-part="button"][data-sign="play"] { --sign: var(--a-sign-play); } [data-part="button"][data-sign="play"][aria-pressed="true"] { --sign: var(--a-sign-pause); }
 [data-part="button"][data-sign="cross"] { --sign: var(--a-sign-cross); }
-/* it works: a point goes along its foot */
+/* it works: a point goes along its foot. It is painted there and moves no box, or the browser counts each step as a page that jumps */
 [data-part="button"][aria-busy="true"] { position: relative; cursor: progress; }
-[data-part="button"][aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--a-mark); animation: var(--button-work, a-travel var(--a-busy) infinite alternate); }
+[data-part="button"][aria-busy="true"]::after { --point: var(--a-mark); content: ""; position: absolute; inset: auto 6px 3px; height: 7px; background: radial-gradient(circle closest-side, var(--point) 92%, transparent) 0 50% / 7px 7px no-repeat; animation: var(--button-work, a-travel var(--a-busy) infinite alternate); }
 /* on the loud ground the point has the ink of the words: the mark is of the same colour as that ground */
-[data-part="button"][data-kind="main"][aria-busy="true"]::after { background: var(--a-mark-main); }
-@keyframes a-travel { to { left: calc(100% - 19px); } }
+[data-part="button"][data-kind="main"][aria-busy="true"]::after { --point: var(--a-mark-main); }
+@keyframes a-travel { to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { [data-part="button"] { transition: none; } [data-part="button"][aria-busy="true"]::after { animation: none; } }
-@media (forced-colors: active) { [data-part="button"][data-sign]::before, [data-part="button"][aria-busy="true"]::after { forced-color-adjust: none; background: ButtonText; } }
+@media (forced-colors: active) { [data-part="button"][data-sign]::before { forced-color-adjust: none; background: ButtonText; } [data-part="button"][aria-busy="true"]::after { --point: ButtonText; forced-color-adjust: none; } }
