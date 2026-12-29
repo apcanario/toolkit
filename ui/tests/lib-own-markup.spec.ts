@@ -127,12 +127,19 @@ test('axe finds nothing in the three, with the dialog open and shut', async ({ p
 
 // as an app gets it: take.py reads a commit, so a change in ui/ is here after `git commit`
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-/** Where two pictures differ: the largest step, of 255, and how many pixels. Chromium smooths a round corner now and then by one step: the same page by hand, opened two times, has that too, in up to 23 pixels. A colour or an edge that is another one is more than that. */
-const apart = (page: Page, ...two: Buffer[]) => page.evaluate(async two => {
-  const [a, b] = await Promise.all(two.map(async one => { const i = new Image(); i.src = `data:image/png;base64,${one}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
-  let step = 0; const pixels = new Set<number>(); a.forEach((v, i) => { if (v !== b[i]) { step = Math.max(step, Math.abs(v - b[i])); pixels.add(i >> 2); } });
-  return { step, pixels: pixels.size };
-}, two.map(one => one.toString('base64')));
+// the mouse goes to the edge before each look: a field under it is drawn as hovered a moment sooner or later
+/** All that decides the picture: each element that is drawn, with its words, its box to the last fraction of a pixel, and each style of it and of what stands before and after it. Not the pixels: Chromium smooths letters and corners now and then in another way, also for the same page opened two times. */
+const drawing = (page: Page) => page.evaluate(() => {
+  const out: string[] = [], styles = (e: Element, of?: string) => { const s = getComputedStyle(e, of); return [...s].map(n => `${n}: ${s.getPropertyValue(n)}`); };
+  document.querySelectorAll('body, body *:not(script)').forEach((e, i) => {
+    const at = `${i} ${e.localName}[${e.getAttribute('data-el')}]`, r = e.getBoundingClientRect(), words = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue!.trim()).join('');
+    out.push(`${at} box ${[r.x, r.y, r.width, r.height].join()}`, `${at} words ${words} ${(e as HTMLInputElement).value ?? ''}`, `${at} has the focus: ${document.activeElement === e}`, `${at} on top: ${e.matches(':modal, :popover-open')}`);
+    if (!e.checkVisibility()) { out.push(`${at} is not drawn`); return; }
+    const beside = ['::before', '::after'].filter(of => getComputedStyle(e, of).content !== 'none');
+    for (const of of [undefined, ...beside, ...e.matches('dialog') ? ['::backdrop'] : [], ...e.matches('input') ? ['::placeholder'] : []]) for (const one of styles(e, of)) out.push(`${at}${of ?? ''} ${one}`);
+  });
+  return out;
+});
 for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with what take.py brings, the three are drawn as the markup by hand`, async ({ page }) => {
   const to = mkdtempSync(join(tmpdir(), 'own-markup-'));
   try {
@@ -143,22 +150,19 @@ for (const theme of ['rcl', 'minimal']) test(`${theme}: in an empty page with wh
       return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>own</title><link rel="stylesheet" href="/look/look.css"><style>*, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; caret-color: transparent !important }</style>${made ? '' : BY_HAND.breadcrumbs + BY_HAND.combobox + BY_HAND.dialog}
         <script type="module">import * as dialog from './dialog.js'; import * as combobox from './combobox.js'; import * as breadcrumbs from './breadcrumbs.js'; import { mount } from './core.js'; mount(document); window.lib = { dialog, combobox, breadcrumbs }; ${made ? `document.body.append(${[PATH, TOWN, CUSTOMER, QUESTION].join(', ')});` : ''} window.ready = true;</script></html>` });
     });
-    const seen: Record<string, Buffer[]> = {};
+    const seen: Record<string, string[][]> = {};
     for (const way of ['hand', 'made']) {
       seen[way] = [];
       for (const width of [390, 1024, 1440]) {
         await page.setViewportSize({ width, height: 600 }); await page.goto(`http://own.test/${way}`); await page.waitForFunction(() => (window as any).ready); await page.evaluate(() => document.fonts.ready.then(() => null)); await drawn(page);
-        const snap = async () => { seen[way].push(await page.screenshot()); };
+        const snap = async () => { await page.mouse.move(1, 599); await drawn(page); seen[way].push(await drawing(page)); };
         await snap(); await page.locator('#town').click(); await snap(); await page.keyboard.press('Escape');
         for (const id of ['new-customer', 'delete-customer']) { await page.evaluate(`lib.dialog.show(document.getElementById('${id}'))`); await snap(); await page.evaluate(`document.getElementById('${id}').close()`); }
       }
     }
-    expect(seen.made.length).toBe(12); for (const [i, one] of seen.made.entries()) {
-      if (one.equals(seen.hand[i])) continue;
-      const far = await apart(page, one, seen.hand[i]); if (process.env.APART) console.log(theme, i + 1, JSON.stringify(far));
-      expect(far.step, `picture ${i + 1}`).toBeLessThanOrEqual(1); expect(far.pixels, `picture ${i + 1}`).toBeLessThanOrEqual(40);
-    }
-    expect(new Set(seen.made.map(String)).size, 'each picture is another one').toBe(12);
+    expect(seen.made.length).toBe(12); expect(seen.made[0].length, 'each style of each element').toBeGreaterThan(5000);
+    for (const [i, one] of seen.made.entries()) { expect(one.length, `state ${i + 1}`).toBe(seen.hand[i].length); expect(one.filter((line, n) => line !== seen.hand[i][n]).slice(0, 8), `state ${i + 1}`).toEqual([]); }
+    expect(new Set(seen.made.map(one => one.join('\n'))).size, 'each state is another one').toBe(12);
   } finally { rmSync(to, { recursive: true }); }
 });
 
