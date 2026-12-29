@@ -270,6 +270,7 @@ test('a part in the panel of tabs, in a tile, an alert or a sheet can be read; a
       for (const e of document.querySelectorAll<HTMLElement>('#one :is([data-part="switch"], summary, [data-el="tile"], [data-el="item"], [data-part="button"])')) {
         if (!e.checkVisibility() || (e as HTMLButtonElement).disabled) continue; e.focus({ focusVisible: true }); const s = getComputedStyle(e), under: string[] = [];
         for (let n: HTMLElement | null = parseFloat(s.outlineOffset) < 0 ? e : e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; under.unshift(c); if (px([c])[3] === 255) break; }
+        if (px(under)[3] < 255) continue; // a drawn ground: ui/front-check.mjs reads its pixels
         const [x, y] = [light(px(under)), light(px([...under, s.outlineColor]))].sort((p, q) => q - p); if ((x + .05) / (y + .05) < 3) weak.push(`the focus of ${e.dataset.part ?? e.dataset.el} ${((x + .05) / (y + .05)).toFixed(1)}`); e.blur();
       }
       const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect(), [a, b] = [...document.querySelectorAll('#two > [data-el="close"]')].map(e => e.getBoundingClientRect());
