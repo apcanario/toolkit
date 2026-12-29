@@ -10,6 +10,6 @@
     "machine-mark": "Machine mark", "old-notes": "Old notes", "comments": "Comments", "large-picture": "Large picture",
     "month": "Month", "date": "Date",
     "any-colour": "Any colour", "stars": "Stars",
-    "at-name": "Name with @", "foot-bar": "Foot bar", "picture-row": "Picture row"},
+    "at-name": "Name with @", "foot-bar": "Foot bar", "picture-row": "Picture row", "qr-code": "QR code"},
   "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "fader", "number-drag", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "picked-card", "thread", "filter-rail", "sphere-swap", "task-cards", "role-rows", "facets", "ladder", "glossary", "picture-dictionary", "film", "language", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps"]
 }
