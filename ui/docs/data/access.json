@@ -943,6 +943,57 @@
    }
   },
   {
+   "part": "date",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-date.spec.ts",
+     "test": [
+      "one stop for the days: Tab goes from the days out of the box, which closes",
+      "all by key: the button opens the month at the day, the arrows go, Enter takes it, the box closes, and the form has it",
+      "in the field Space, F4 and Alt with the arrow open this calendar, and the focus goes back to the field",
+      "in the box the keys of the days: a week, the ends of the week, a year",
+      "Escape closes it and changes nothing; it begins at the day of the field again"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-date.spec.ts",
+     "test": "axe finds nothing: closed, open and wrong",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "dialog",
    "kind": "part",
    "cells": {
@@ -2229,6 +2280,54 @@
      "state": "partly",
      "by": "ui/tests/lib-message-to-close.spec.ts",
      "test": "axe finds nothing: with four of them, after a bad end, and with an empty place",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "month",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-month.spec.ts",
+     "test": [
+      "all by key: one stop for the days, the arrows go to a day, Enter and Space take it, and the form has it",
+      "the keys of the days: a day, a week, the ends of the week, a month, a year"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-month.spec.ts",
+     "test": "axe finds nothing: a day, today, one that is not free, and off",
      "say": "on the bare part, with no look"
     },
     "person": {
