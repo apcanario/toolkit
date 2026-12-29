@@ -1,14 +1,14 @@
-// front-check.mjs: one planted fault for each rule, and those that a component has in its own file (ui/each/<name>.json, "planted"). The rest of the check: front-check.spec.ts, in the job `ui`, which is one machine.
-// Here for the time: the jobs `board` take the files that begin with lib, and are cut by their time. So the faults of a new component make `ui` no longer.
-import { expect, test } from '@playwright/test';
+// front-check.mjs of ui/ with planted faults: one fault for each rule, those that a component has in its own file (ui/each/<name>.json, "planted"), and the second half of those in the parts of a desktop app (ui/tests/front-check/desk.ts). The rest of the check: ui/tests/front-check.spec.ts, in the job `ui`.
+// Here for the time: `ui` and the jobs `board` were over theirs, and the job of verify/ ended after three minutes (docs/plans/tk-53/README.md). A pull request runs those of the components that it reaches (ui/touched.mjs), and main all.
+import { expect } from '@playwright/test';
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { check, lineFor } from '../front-check.mjs';
-import { EACH } from './each';
-import { PLANTED, copy, desk, short } from './front-check/planted';
-import { sideBySide } from './front-check/side-by-side';
+import { check, lineFor } from '../../ui/front-check.mjs';
+import { EACH } from '../../ui/tests/each';
+import { plantDesk } from '../../ui/tests/front-check/desk';
+import { PLANTED, copy, desk, short } from '../../ui/tests/front-check/planted';
+import { sideBySide } from '../../ui/tests/front-check/side-by-side';
 
-test.skip(({ browserName }) => browserName !== 'chromium', 'the check opens Chromium');
 sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, faults, , scenes], browser, out) => {
   const dir = copy(out, changes);
   if (name === 'a part with no markup') rmSync(join(dir, 'markup/row.html'));
@@ -22,3 +22,4 @@ sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, fa
 sideBySide(Object.values(EACH).flatMap(own => own.planted ?? []), name => `planted in one component: ${name}`, ([, parts, changes], browser, out) => desk(browser, join(out, 'rcl'), changes, parts), ([, , , want], found) => {
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual([...want].sort());
 });
+plantDesk(1);

@@ -94,6 +94,39 @@ test('the words of the axes stand clear of each other and in the part, at each w
 test('larger letters while it stands: the axis gives them their room', async ({ page }) => {
   await open(page, PART, { css: CSS }); const start = () => hand(page).boundingBox().then(b => b!.x), was = await start(); await page.addStyleTag({ content: '[data-el="tick"] { font-size: 28px !important }' }); await expect.poll(start).toBeGreaterThan(was + 15);
 });
+// a change of look with a chart in view took 220 ms and more at CPU 6x: each word was measured by itself, after something new in the picture (step TK-49)
+for (const [name, html, css, most] of [['lines', PART, CSS, 3], ['lines with their names at the ends', PART, wide, 3], ['bars', bare('chart.orders'), CSS, 3], ['lying bars', bare('chart.sold'), CSS, 4], ['points', bare('chart.drinks'), CSS, 4]] as const) test(`other letters: the browser lays the words out ${most} times at the most, and not once for each word: ${name}`, async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium says how often it lays out');
+  await open(page, html, { css }); await page.waitForTimeout(150);
+  const cdp = await page.context().newCDPSession(page), layouts = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount')!.value; await cdp.send('Performance.enable');
+  const again = (px: number) => page.evaluate(px => { const w = window as any, was = w.one('[data-el="frame"]'), sheet = new CSSStyleSheet(); sheet.replaceSync(`:is([data-el="tick"], [data-el="day"], [data-el="name"], [data-el="plot"]) { font-size: ${px}px !important }`); w.root.adoptedStyleSheets = [...w.root.adoptedStyleSheets, sheet]; w.sync(w.one('[data-part]')); return was !== w.one('[data-el="frame"]'); }, px);
+  await page.evaluate(() => { const w = window as any; w.marks = 0; w.first = w.one('[data-el="key"]').firstElementChild; new MutationObserver(list => { w.marks += list.filter(m => (m.target as Element).localName === 'svg').length; }).observe(w.one('[data-part]'), { childList: true, subtree: true }); });
+  const from = await layouts(); expect(await again(15), 'it is drawn again').toBe(true); expect(await layouts() - from).toBeLessThanOrEqual(most);
+  expect(await page.evaluate(() => (window as any).marks), 'the picture comes into the page whole, and not mark by mark').toBe(0);
+  expect(await page.evaluate(() => { const w = window as any; return w.first === w.one('[data-el="key"]').firstElementChild; }), 'the key has the same names, so it stays').toBe(true);
+});
+test('the key is made again when the table has another name for a line, a longer number, or the app has another word for no number', async ({ page }) => {
+  await open(page, PART, { css: CSS }); const names = page.locator('[data-el="one"] [data-el="of"]'), wideOf = () => page.locator('[data-el="key"]').evaluate(e => (e as HTMLElement).style.getPropertyValue('--wide')); await expect(names).toHaveText(['Shop', 'Market']);
+  await page.evaluate(() => { (window as any).one('thead th:nth-child(3)').textContent = 'Stall'; }); await expect(names).toHaveText(['Shop', 'Stall']);
+  const was = await wideOf(); await page.evaluate(() => { (window as any).one('tbody').rows[2].cells[1].textContent = '2510000'; }); await expect.poll(wideOf).toBe('7'); expect(was).toBe('6');
+  await page.evaluate(() => { const w = window as any; w.one('tbody').rows[7].cells[2].textContent = ''; w.one('[data-el="key"]').dataset.none = 'nothing written'; w.sync(w.one('[data-part]')); }); await expect.poll(wideOf).toBe('15');
+});
+test('on paper the plot counts for the page, so a picture that is wider than the paper is not cut', async ({ page }) => {
+  await open(page, PART, { css: CSS }); const contain = () => page.locator('[data-el="plot"]').evaluate(e => getComputedStyle(e).contain); expect(await contain(), 'on the screen it is laid out alone').toBe('size layout');
+  await page.emulateMedia({ media: 'print' }); expect(await contain()).toBe('none');
+});
+test('the first guess of the scale is not the last word: with high letters or a high plot it has the steps that have room', async ({ page }) => {
+  const steps = async (css: string) => { await open(page, PART, { css }); await page.waitForTimeout(100); const n = (await ticks(page)).length; await page.unrouteAll(); return n; };
+  const small = await steps(CSS), large = await steps(`${CSS} [data-el="tick"], [data-el="day"] { font-size: 60px !important }`);
+  expect(small, 'the letters are the reason').toBeGreaterThan(large);
+  await open(page, PART, { css: `${CSS} [data-el="tick"], [data-el="day"] { font-size: 60px }` }); await page.addStyleTag({ content: '[data-el="tick"], [data-el="day"] { font-size: 14px !important }' }); await expect.poll(async () => (await ticks(page)).length, 'and back').toBe(small);
+});
+test('a table that is closed is not laid out for a new picture; when it opens it is asked if it scrolls', async ({ page }) => {
+  const rows = Array.from({ length: 40 }, (_, i) => [`Day ${i + 1}`, i * 7 % 50]); await open(page, table(['Shop'], rows), { css: CSS });
+  // clientWidth of a box in a closed <details> makes the browser lay out what is in it
+  const asked = await page.evaluate(() => { const w = window as any, box = w.one('[data-el="scroll"]'); let n = 0; for (const name of ['clientWidth', 'scrollWidth', 'clientHeight', 'scrollHeight']) { const { get } = Object.getOwnPropertyDescriptor(Element.prototype, name)!; Object.defineProperty(box, name, { get() { n++; return get!.call(this); } }); } w.one('[data-el="table"]').tBodies[0].rows[3].cells[1].textContent = '49'; w.sync(w.one('[data-part]')); return n; });
+  expect(asked).toBe(0); await expect(page.locator('[data-el="scroll"]')).not.toHaveAttribute('tabindex'); await page.locator('summary').click(); await expect(page.locator('[data-el="scroll"]')).toHaveAttribute('tabindex', '0');
+});
 test('far out of view: it is measured again only when a person comes near, and new numbers are there at once', async ({ page }) => {
   await open(page, `<div style="height: 4000px"></div>${PART}`, { css: CSS }); await page.waitForTimeout(150); const start = () => page.locator('[data-el="hand"]').evaluate(e => parseFloat((e as HTMLElement).style.left)), was = await start();
   await page.addStyleTag({ content: '[data-el="tick"] { font-size: 28px !important }' }); await page.evaluate(() => { const w = window as any; w.sync(w.one('[data-part]')); }); await page.waitForTimeout(150); expect(await start(), 'it waits').toBe(was);

@@ -1139,6 +1139,27 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
 - **Picture:** none, for no pixel changed.
 
+### AR-24: eleven strangers, three kits
+- **Changed:** nothing in the library. A measure of how one begins with it, beside Carbon and Material, and the plan that comes from it.
+- **Decision:** one markup for `button`, `sheet` and `tabs` before a package on npm. Lost: npm first, which is what one misses at once; it saves one step, and the markup and the page cost up to five.
+- **Decision:** no components for Vue and Svelte. Lost: a set for each framework. Plain markup passed the check there at the first go, with 92 and 95 lines against 94 in React.
+- **Numbers:** 11 tries, 22 states, all pass (`docs/plans/ar-24/tries.json`). Steps to put three components in: React 5, MUI 3; an app that exists 7, MUI 4. To change the theme 2 to 6, the others 1 to 2. Weight: armory 7.6 kB, Carbon 52.1 kB with the styles in use, MUI 73.8 kB.
+- **Went wrong:** the first draft weighed Carbon only with all its styles, 147.7 kB, and the reviewer found it unfair. None of the five tries used `dialog`, for one theme of 15 drew it. On two pages a lone "Save" was cut to a line or had its head cut off, for its box was made for the four buttons of the demo. The first pictures of `main` seemed to show that the page takes the ground of the theme; it was the veil behind the dialog.
+
+### TK-53: the checks hold their times
+- **Changed:** nothing that a person sees. The check of 13 looks is one run in the place of 14 tests, and the planted faults run on machines that had room.
+- **Decision:** to take away work that was done two times, and no test. Lost: three tests at a time, which overfilled the machine; fewer tiles for two long tests, for nothing else would see what they see; and more machines, which cost more in each run.
+- **Numbers:** each look was opened up to 13 times to be compared, and is opened one time (`esc` two times). 4,627 tests before, and the same ones after but for the 14 that are one run (`docs/plans/tk-53/README.md`).
+- **Went wrong:** the first idea was wrong and looked right: here three tests at a time gained 30 %, and on GitHub almost nothing. A slow part was then taken for a slow machine and its times were corrected by hand; the next run had the same part 6 minutes over the others and two red tests. Only the same tests in two runs beside each other showed it.
+- **Picture:** none.
+
+### TK-49: a chart that asked for each word by itself
+- **Changed:** `chart`. It puts all its words into the page, measures them together, and puts the picture in whole. In a change of look the browser lays out 3 times, and before 9 times; one of the three is the plot alone.
+- **Decision:** the picture is drawn in the frame of the change, as before. Lost: to draw it one frame later, which was a smaller change, for then a person sees the old picture in the new look for a moment.
+- **Numbers:** from one of the four looks that draw a chart to another, the middle of all twelve ways, in turns on one noisy machine at the speed of a normal runner: 258 ms before and 182 after (`docs/plans/tk-49/README.md`). There is not much room on that machine: grv had 189 to 197, and 204 in one red run of five. The limit of 200 ms is the same. 210 pictures as markup and 70 of them and 16 pairs of the tile dot by dot: none differs (`docs/plans/tk-49/same.mjs`).
+- **Went wrong:** the first repair, all words in one round, took the rounds of layout from 9 to 5 and was still red, 212 to 231 ms. Two costs were left that nobody had written down: a closed table that was laid out to ask if it scrolls, twice, and marks that went into the page one by one. The list of the rounds, each with the line that asked for it, showed both. The new test then timed two of the four looks alone, and a fresh reviewer found it: after a look with no chart, the chart comes one frame later, and no time held it. A second one printed the chart: a line of CSS for the speed had cut it off on paper. No test of the screen could see that.
+- **Picture:** none, for no drawing changed.
+
 ### AM-9: armory 0.6.0
 - **Changed:** the number of the version, and the public folder: the check of a look starts in it again, and the page of the example app names the right folder. No component.
 - **Decision:** the release comes from `main`, with one markup for 115 components in 14 themes. Lost: to wait for the last three parts of AR-22, with which a user copies the markup of some components again in a later version.
