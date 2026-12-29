@@ -88,7 +88,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .rep::before, .tab::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); scale: 0; margin-right: -14px; transition: scale 900ms var(--e), margin 900ms var(--e); } .rep[aria-pressed="true"]::before { scale: 1; margin-right: 0; } .rep[aria-pressed="false"], .rep:not([aria-pressed]) { border-color: var(--line); }
 .btn[aria-busy="true"] { position: relative; cursor: progress; } .btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--dot); animation: travel 2.4s var(--e) infinite alternate; }
 @keyframes travel { to { left: calc(100% - 19px); } }
-@keyframes d-march { to { background-position: calc(100% + 4px) 0, 0 0; } } @keyframes d-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } } @keyframes d-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .keys { padding: var(--edge); display: grid; grid-template: var(--hit) var(--hit) minmax(0, 1fr) / 1.4fr 1fr; gap: 6px; }
 .keys > .btn { padding: 0 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } .keys > .pri { grid-area: 1 / 1 / 2 / 3; letter-spacing: .08em; }
 .planet, .way-round { grid-area: 3 / 1 / 4 / 3; place-self: center; } .planet { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background var(--ease) var(--e); }
@@ -291,347 +290,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 
 :root[data-size="dense"] .p-alone { min-height: 28px; } :root[data-size="dense"] .p-danger > button { min-height: 28px; padding: 0 10px; } :root[data-size="dense"] .p-act { border-width: 2px; }
 :root[data-size="dense"] .p-grid caption { padding: 8px 10px 5px; font-size: 14px; } :root[data-size="dense"] .p-grid :is(th, td) { height: 28px; padding: 0 8px; } :root[data-size="dense"] .p-grid thead th { padding: 0; } :root[data-size="dense"] .p-grid button { min-height: 28px; gap: 5px; padding: 0 8px; } :root[data-size="dense"] .p-grid button:focus-visible { outline-offset: -3px; }
-/* The parts of a desktop app in rcl. First what opens beside its button. A box on the ground of the page with one full hairline, as the status line has: near is in front, and there is no shadow.
-   In a menu the item of now has the soft ground, and a press fills it. The tick is that of the checkbox: the red point says which one of many, and a menu asks yes or no. The words of a tooltip stand on the full tone, so nobody takes them for a box to press. */
-
-
-
-
-
-/* ---- Menu ---- */
-
-
-/* with a tick in it all words of the menu stand in one line, clear of the tick */
-
-
-
-
-
-/* by its ink and not by an opacity: it takes the focus too, and the mark of that stays strong */
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---- The field in a part that is still drawn by hand (table bar, top bar, pick in levels, cells to edit). The others have the one of the base: ui/lib/draw/field.css ---- */
-
-
-
-
-/* ---- The ground of a tile that holds a field, and the words of a list that waits ---- */
-.d-seek { display: grid; align-content: center; padding: 16px; }
-
-
-/* ---- Dialog and side panel: one box in two places, on the ground of the page. The name and the cross stand on a hairline, and the buttons fill the foot from edge to edge, each as wide as the next. The dialog has the full hairline all round, as each box that is in front has;
-   the panel has it to the page alone. The act that costs something has the thick line of danger. The row that the panel is open for has the soft ground and the red point ---- */
-
-
-
-
-
-
-
-
-
-/* ---- Progress and waiting: flat squares and no ring that turns. A known way is one full bar on a hairline, with the red at its head: so far it is. With no known end the way is cut into squares, and the red goes from one to the next;
-   waiting has three of them. It stands still for a person who asked for that, and it is told from a full bar all the same. The moves are in components.css, as each part of the look has them ---- */
-.d-ways { gap: 20px; } .d-tell { margin: 0; color: var(--fg); font: var(--w-text) var(--t-text)/22px var(--sans); overflow-wrap: anywhere; }
-.d-way { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 16px; color: var(--fg); } .d-what { font: 400 var(--t-row)/22px var(--sans); overflow-wrap: anywhere; } .d-far { font: 400 var(--t-mono)/18px var(--mono); } /* whole lines: the bar stands on whole pixels, whatever is said under it */
-.d-way > .d-tell { grid-column: 1 / -1; }
-.d-fill { --to: 90deg; --head: var(--fg); grid-column: 1 / -1; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 10px; border: 0; background: linear-gradient(var(--mut), var(--mut)) 0 100% / 100% 1px no-repeat; }
-.d-fill:dir(rtl) { --to: 270deg; } .d-way[data-is="work"] > .d-fill { --head: var(--dot); }
-.d-fill::-webkit-progress-bar { background: none; } .d-fill::-webkit-progress-value { background: linear-gradient(var(--to), var(--fg) calc(100% - 10px), var(--head) 0); } .d-fill::-moz-progress-bar { background: linear-gradient(var(--to), var(--fg) calc(100% - 10px), var(--head) 0); }
-/* at 0 the red stands at the beginning */
-.d-way[data-is="work"] > .d-fill::-webkit-progress-value { min-width: 10px; } .d-way[data-is="work"] > .d-fill::-moz-progress-bar { min-width: 10px; }
-.d-fill:indeterminate { --cut: calc((100% + 4px) / 12) 100%; background: linear-gradient(90deg, var(--mut) calc(100% - 4px), transparent 0) 0 0 / var(--cut) repeat-x; } .d-fill:indeterminate::-webkit-progress-value { background: none; } .d-fill:indeterminate::-moz-progress-bar { background: none; }
-.d-way[data-is="work"] > .d-fill:indeterminate { background: linear-gradient(90deg, var(--dot) calc(100% - 4px), transparent 0) 0 0 / var(--cut) no-repeat, linear-gradient(90deg, var(--mut) calc(100% - 4px), transparent 0) 0 0 / var(--cut) repeat-x; }
-.d-wait { display: flex; align-items: center; gap: 12px; }
-.d-beat { --s: 8px; flex: none; width: calc(var(--s) * 4); height: var(--s); background: linear-gradient(var(--dot), var(--dot)) 0 0 / var(--s) 100% no-repeat, repeating-linear-gradient(90deg, var(--mut) 0 var(--s), transparent 0 calc(var(--s) * 1.5)); animation: d-beat 1.2s steps(3) infinite; } .d-beat:dir(rtl) { animation-direction: reverse; }
-.d-wait[data-area] { padding-block: 20px; border-block: var(--hair) solid var(--line); gap: 14px; flex-direction: column; align-items: start; } .d-wait[data-area] > .d-beat { --s: 16px; } .d-wait[data-area] > .d-tell { text-wrap: balance; font-size: var(--t-head); line-height: 1.15; letter-spacing: -.01em; }
-.d-wait[data-area]:not([data-is="work"], [data-is="failed"]) { padding: 0; border: 0; }
-/* a bad end: the red point stands before its words, as at the errors of a form, and the bar is in stripes where it stopped. A good one has a tick */
-.d-bad:not([hidden]) { display: flex; align-items: baseline; gap: 9px; } .d-bad::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
-.d-way[data-is="failed"] > .d-fill::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 0 6px); } .d-way[data-is="failed"] > .d-fill::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 0 6px); }
-.d-way[data-is="done"] > .d-tell::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 9px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }
-/* high contrast of the system: a bar and a sign that are only grounds would go away */
-@media (forced-colors: active) { .d-fill, .d-beat, .d-bad::before, .d-way > .d-tell::before { forced-color-adjust: none; --fg: CanvasText; --mut: GrayText; --dot: Highlight; --red: Highlight; } .d-fill, .d-beat { color: CanvasText; } }
-.d-way[data-is="work"] > .d-fill:indeterminate { animation: d-march 3.6s steps(12, jump-none) infinite; } .d-way[data-is="work"] > .d-fill:indeterminate:dir(rtl) { animation-direction: reverse; }
-
-/* ---- Nothing here: words in the place of the thing, between the two hairlines that it would have. No picture: the empty place is the picture ---- */
-
-
-
-
-/* ---- Work table: hairlines, one ground and the full ink. What stays at its side has a hairline towards what goes under it. The menu of a row is three points; its row keeps the soft ground while the menu is open ---- */
-
-
-
-
-/* the look takes each least width away (*), so the columns of words get theirs again */
-
-
- /* 1 px more: on a screen with parts of a pixel words showed at the edge */
-
-
-
-
-
-
-
-
-/* in a place of its own height the box scrolls, and the line under it stays */
-
-/* one line under the table is always there, so a wait or a bad end moves nothing. With no rows it is the place where they come */
-
-
-
-
-
-/* ---- Ticks, and the line for many: the tick is that of a checkbox, in the middle of its place, so it stands as far from the edge as the three points at the other end. A ticked row has the soft ground. The line under the table is always there: quiet with nothing ticked, and with some the full ink with the red point, the one loud part ---- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---- Table bar: no box and no ground. The search is a line, the tools are words, and one button with a frame is the main action. Under them how many there are, then the filters that are on ---- */
- /* as high as the line for the ticked rows, which can stand in its place */
-
-
-/* as high with no filter as with one, so the first one moves nothing */
-
-
-
-
-
-.d-notice[data-kind="info"] > .d-seal::before { clip-path: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM7 3h2v2H7zM7 6.5h2V13H7z"); }
-
-.d-notice[data-kind="success"] > .d-seal::before { clip-path: path(evenodd, "M6 14.2.2 8.4l2-2L6 10.2l7.8-7.8 2 2z"); }
-.d-notice[data-kind="warning"] > .d-seal::before { clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
- .d-notice[data-kind="fault"] > .d-seal::before { clip-path: path(evenodd, "M4.7 0h6.6L16 4.7v6.6L11.3 16H4.7L0 11.3V4.7zM5.2 3.8 3.8 5.2 6.6 8l-2.8 2.8 1.4 1.4L8 9.4l2.8 2.8 1.4-1.4L9.4 8l2.8-2.8-1.4-1.4L8 6.6z"); }
-
-
-/* ---- Pick in levels: the line of a field with the sign of a list. The way is quiet and the end has the full ink. Each level is a column behind a hairline with its name in the counted letters. The open branches are the full tone, so the way reads as one dark track through the columns, and the end that is chosen has the red bar, as a time has it ---- */
-
- /* clear of the mark of the focus */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---- Product menu: nine small squares, and a cross on the full tone while the box is open. The products stand in a grid of hairlines, the name large and what it is for quiet under it. The one of now has the soft ground and the red point, as the current page has it ---- */
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---- Commands: the box of a dialog, high up. One line to type in, in large thin letters. The answers are rows between hairlines, with the name of their group in the counted letters; the one that Enter runs is the full tone with the red bar at its edge, as the chosen time is, and its keys stand at the end of the line ---- */
-
-
-
-
-
-
-
-
-
-/* the line under the list is there from the first letter on, so nothing moves when the number comes */
-
-
-
-/* ---- Tour: a small box on the ground of the page, and a line in the loud colour round the thing that it speaks of. The rest of the page is under the veil of a dialog. The buttons fill the foot, so Next stays under the hand from step to step ---- */
-
-
-
-
-
-/* ---- What became of a cell that was edited: in one line, a tick or the red point before it ---- */
-
-
-
-
-/* ---- Head of a page: the name in thin letters, large, with how it stands beside it. The first act is the full tone and the one loud thing, the others stand on their hairline. What has no room goes behind one more button, and is a row there as in a menu ---- */
- /* the first word of the way stands on the margin of the page */
-
-
-
-
-
-
-/* ---- Tree: lines with the arrow of the side menu, and a hairline down from the arrow of each open branch, so the levels stand on a grid. The chosen one has the soft ground and the red point, as the current page there; a closed branch that holds it has an empty ring in the same place ---- */
-
-
-
-
-
-
-
-
-
-
-
-/* ---- Two panes: a hairline between them, and on it a grip that is a thicker piece of the same line. The place of the bar is the margin of both panes, so they stand equally far from the line. Held, the grip is red: it is what moves now. With the first pane closed it is the arrow that opens it ---- */
-
-
-
-
-
-
-
-
-
-
-
-/* ---- List to select: rows between hairlines. The chosen one has the soft ground, and a red bar at the edge where one begins to read ---- */
-
-
-
-
-
-
-
-
-
-/* ---- Move by hand: rows between hairlines, with six points to take each one by. The row in the hand is filled, as all that is pressed, so nobody loses it among the others ---- */
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---- Grey forms: the rows of a list in the grey of a hairline, on its lines. On the line over them a red piece goes from field to field; with less motion it stands at the first one ---- */
-.d-soon { color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); } .d-ghosts { position: relative; border-top: var(--hair) solid var(--line); }
-.d-ghosts::before { content: ""; position: absolute; inset: -1px 0 auto; height: 4px; background: linear-gradient(var(--dot), var(--dot)) 0 0 / 12.5% 100% no-repeat; animation: d-along 2.4s steps(8, jump-none) infinite; } .d-ghosts:dir(rtl)::before { background-position-x: 100%; animation-direction: reverse; }
-.d-ghost { gap: 12px; padding: 14px 0; border-bottom: var(--hair) solid var(--line); } .d-slab { width: 44px; height: 44px; background: var(--line); } .d-streak { background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 10px no-repeat; }
-@media (prefers-reduced-motion: reduce) { .d-ghosts::before { animation: none; } } @media (forced-colors: active) { .d-slab, .d-streak, .d-ghosts::before { forced-color-adjust: none; --line: GrayText; --dot: Highlight; } }
-
-/* ---- A message, in the page and over the whole app: a strip of squares on one grid. First the square with the sign, then the words, the one button, the cross, each cell as high as the strip, with a hairline between. News and what went well are quiet lines; a warning has its square full; a fault has it red, the one loud thing.
-   Over the whole app the strip goes from edge to edge, and a warning and a fault stand on the full tone, so nobody takes them for a part of the page ---- */
-.d-notices { display: grid; gap: 8px; padding: 16px; }
-.d-notice { --under: var(--bg); --ink: var(--fg); --rule: var(--line); border: var(--hair) solid var(--rule); background: var(--under); color: var(--ink); font: var(--w-text) var(--t-text)/1.35 var(--sans); }
-.d-notice:is([data-kind="fault"], [data-kind="warning"]) { --rule: var(--fg); }
-.d-seal { box-sizing: border-box; width: var(--hit); padding-top: calc(var(--hit) / 2 - 8px); border-inline-end: var(--hair) solid var(--rule); } .d-seal::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto; background: currentColor; }
-.d-notice[data-kind="warning"] > .d-seal { background: var(--ink); color: var(--under); } .d-notice[data-kind="fault"] > .d-seal { background: var(--red); color: var(--bg); border-color: var(--red); }
-.d-notice > [data-el="body"] { overflow: hidden; } .d-news { padding: calc(var(--hit) / 2 - .675em) 14px; } .d-detail { color: color-mix(in srgb, var(--ink) 70%, var(--under)); }
-/* the line of the button is round it, and the box cuts it: one sees it at the side where the button stands beside the words, and over it where it stands under them */
-.d-retry { box-sizing: border-box; display: grid; place-items: center; min-width: var(--hit); min-height: var(--hit); padding: 0 16px; border: 0; box-shadow: 0 0 0 1px var(--rule); background: none; color: inherit; font: 400 var(--t-mono)/1.2 var(--mono); text-align: center; text-decoration: none; }
-.d-out { display: flex; justify-content: center; box-sizing: border-box; width: var(--hit); min-height: var(--hit); padding: calc(var(--hit) / 2 - 6px) 0 0; border: 0 solid var(--rule); border-inline-start-width: 1px; background: none; color: inherit; }
-.d-out::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
-.d-notice :is(.d-retry, .d-out):active { background: var(--ink); color: var(--under); } .d-notice :is(.d-retry, .d-out):focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
-@media (hover: hover) { .d-notice :is(.d-retry, .d-out):hover:not(:active) { background: color-mix(in srgb, var(--ink) 12%, var(--under)); } .d-retry:hover:not(:active) { text-decoration: underline var(--hair); text-underline-offset: 5px; } }
-.d-retry[aria-busy="true"] { cursor: progress; text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px) 0 calc(100% - 6px) / 100% 2px no-repeat; }
-.d-overall > .d-notice { border-width: 0 0 1px; } .d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) { --under: var(--fg); --ink: var(--bg); --rule: color-mix(in srgb, var(--bg) 40%, var(--fg)); border-color: var(--fg); }
-.d-overall > .d-notice:is([data-kind="fault"], [data-kind="warning"]) :is(.d-retry, .d-out):focus-visible { outline-color: currentColor; } .d-overall > .d-notice > .d-out { width: calc(var(--hit) + 8px); }
-@media (forced-colors: active) { .d-retry { border: 1px solid; } .d-seal::before, .d-out::before { forced-color-adjust: none; background: CanvasText; } .d-notice > .d-seal.d-seal { background: Canvas; } }
-
-/* ---- Error page: a wall of twelve blocks from edge to edge, six on a phone and more on a very wide screen, and the one that is wrong is red. Not found: one block is not there, and its place has a red edge. No right: a red block shuts the way, and what is behind it is pale. A fault: one block fell out of the row. The three have three forms, so nobody needs the colour.
-   Under it large thin words, and the first way on is the full button ---- */
-.d-halt { --under: 24px; --n: 12; --at: 8; --step: calc((100% + 4px) / var(--n)); --block: calc(var(--step) - 4px); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }
-.d-wall { position: relative; aspect-ratio: var(--n) / 1; margin-bottom: var(--under); background: linear-gradient(90deg, var(--on, var(--fg)) calc(100% - 4px), transparent 0) 0 0 / var(--step) calc(100% - 4px) repeat-x; }
-.d-wall::before, .d-wall::after { content: ""; position: absolute; top: 0; inset-inline-start: calc(var(--step) * var(--at)); box-sizing: border-box; width: var(--block); height: calc(100% - 4px); }
-.d-halt[data-kind="missing"] > .d-wall::before { background: var(--bg); border: 3px solid var(--red); }
-.d-halt[data-kind="closed"] > .d-wall { --on: color-mix(in srgb, var(--fg) 22%, var(--bg)); } .d-halt[data-kind="closed"] > .d-wall::before { inset-inline-start: 0; width: calc(var(--step) * var(--at) - 4px); background: linear-gradient(90deg, var(--fg) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--at)) 100% repeat-x; }
-.d-halt[data-kind="closed"] > .d-wall::after { top: -50%; height: calc(200% - 4px); background: linear-gradient(var(--red) 0 0), var(--bg); } .d-halt[data-kind="closed"] > .d-wall { margin-block: calc(50% / var(--n)) calc(50% / var(--n) + var(--under)); }
-.d-halt[data-kind="fault"] > .d-wall::before { width: calc(var(--block) + 4px); margin-inline-start: -2px; background: var(--bg); } .d-halt[data-kind="fault"] > .d-wall::after { top: 60%; background: linear-gradient(var(--red) 0 0), var(--bg); } .d-halt[data-kind="fault"] > .d-wall { margin-bottom: calc(60% / var(--n) + var(--under)); }
-@container (max-width: 560px) { .d-halt { --n: 6; --at: 4; } } @container (min-width: 1500px) { .d-halt { --n: 18; --at: 12; } } @container (min-width: 2300px) { .d-halt { --n: 27; --at: 18; } }
-.d-fact { font: 300 clamp(26px, 5cqw, 48px)/1.08 var(--sans); letter-spacing: -.02em; text-wrap: balance; } .d-fact:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-.d-because { max-width: 52ch; padding-top: 10px; text-wrap: pretty; } .d-ahead { gap: 8px; padding-top: 20px; } .d-ahead > .btn { height: auto; padding-block: 8px; line-height: 1.2; text-align: center; text-decoration: none; white-space: normal; } .d-ahead > .btn + .btn:not(:hover, :active) { color: inherit; }
-.d-trace { margin-top: 24px; padding-top: 12px; border-top: var(--hair) solid var(--line); color: var(--mut); } .d-cipher { color: var(--fg); font: 400 var(--t-mono)/1.4 var(--mono); white-space: nowrap; }
-@media (forced-colors: active) { .d-wall, .d-wall::before, .d-wall::after { forced-color-adjust: none; --fg: CanvasText; --bg: Canvas; --red: Highlight; } }
-
-/* ---- Used space: the same blocks, twenty of them in a row, and full ones are what is used. While there is room it is all ink. Nearly full, the room that is left gets an edge. Full is red. Over the limit the gaps are gone too: one red slab. The sign before the words, and after the number of a small one, says it with no colour ---- */
-.d-stores { gap: 28px; }
-.d-store { gap: 6px 16px; color: var(--fg); font: var(--w-text) var(--t-text)/1.35 var(--sans); }
-.d-so-much { font: 300 var(--t-head)/1.1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; text-align: end; }
-.d-blocks { --gap: 4px; --many: 20; --used: var(--fg); --left: var(--line); height: 28px; border: 0; -webkit-appearance: none; appearance: none; --each: calc((100% + var(--gap)) / var(--many)) 100%; background: linear-gradient(90deg, var(--edge-of, transparent) 1px, transparent 0 calc(100% - var(--gap) - 1px), var(--edge-of, transparent) 0) 0 0 / var(--each) repeat-x, linear-gradient(var(--edge-of, transparent) 0 0) 0 0 / 100% 1px no-repeat, linear-gradient(var(--mut), var(--mut)) 0 100% / 100% 1px no-repeat, var(--left);
-  -webkit-mask: linear-gradient(90deg, #000 calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; mask: linear-gradient(90deg, #000 calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; }
-.d-blocks::-webkit-meter-inner-element { display: block; height: 100%; } /* Chromium puts the bar in the middle of a grid of its own */ .d-blocks::-webkit-meter-bar { position: static; height: 100%; border: 0; border-radius: 0; background: none; }
-.d-blocks::-webkit-meter-optimum-value { background: var(--used); } .d-blocks::-webkit-meter-suboptimum-value { background: var(--used); } .d-blocks::-webkit-meter-even-less-good-value { background: var(--used); } .d-blocks::-moz-meter-bar { background: var(--used); }
-.d-store[data-is="near"] > .d-blocks { --edge-of: var(--fg); --mut: var(--fg); --left: var(--bg); } .d-store:is([data-is="full"], [data-is="over"]) > .d-blocks { --used: var(--red); }
-.d-store[data-is="over"] > .d-blocks { -webkit-mask: none; mask: none; } .d-store[data-is="none"] > .d-blocks { --left: transparent; } .d-store[data-is="none"] > .d-so-much { color: var(--mut); font: var(--w-text) var(--t-text)/1.35 var(--sans); letter-spacing: 0; }
-.d-tight:not([hidden]) { position: relative; display: block; padding-inline-start: 24px; }
-.d-tight::before, .d-store[data-small] > .d-so-much::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: var(--red); }
-.d-tight:not(.d-shut-in, .d-too-much)::before, .d-store[data-small][data-is="near"] > .d-so-much::after { background: currentColor; clip-path: path(evenodd, "M8 .5 16 15.5H0zM7 5.5h2V10H7zM7 11.5h2v2H7z"); }
-.d-too-much::before, .d-store[data-small][data-is="over"] > .d-so-much::after { clip-path: path(evenodd, "M8 0 16 8H12V16H4V8H0z"); }
-.d-make-room { display: flex; align-items: center; min-height: var(--hit); margin: -6px -8px -10px; padding-inline: 8px; color: inherit; text-decoration: underline var(--hair); text-underline-offset: 4px; }
-.d-make-room:active { background: var(--fg); color: var(--bg); } .d-make-room:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; } @media (hover: hover) { .d-make-room:hover:not(:active) { text-decoration-thickness: 3px; } }
-.d-store[data-small] > .d-so-much { position: relative; padding-inline-end: 24px; font: var(--w-text) var(--t-text)/1.35 var(--sans); letter-spacing: 0; text-align: start; } .d-store[data-small] > .d-so-much::after { inset-inline: auto 0; } .d-store[data-small]:is([data-is="good"], [data-is="none"]) > .d-so-much::after { content: none; }
-.d-store[data-small] > .d-blocks { --many: 10; --gap: 2px; height: 12px; }
-@media (forced-colors: active) { .d-blocks, .d-tight::before, .d-store > .d-so-much::after { forced-color-adjust: none; --fg: CanvasText; --mut: GrayText; --line: Canvas; --red: Highlight; --bg: Canvas; } }
-
-
-
-
-
-:root[data-size="dense"] .d-seek { padding: 12px; }
-
-
-
-:root[data-size="dense"] .d-ways { gap: 14px; } :root[data-size="dense"] .d-way > .d-tell { line-height: 18px; } :root[data-size="dense"] .d-what { line-height: 18px; } :root[data-size="dense"] .d-wait:not([data-area]) > .d-tell { line-height: 18px; } :root[data-size="dense"] .d-way { gap: 5px 12px; } :root[data-size="dense"] .d-fill { height: 8px; } :root[data-size="dense"] .d-wait { gap: 8px; } :root[data-size="dense"] .d-beat { --s: 6px; } :root[data-size="dense"] .d-wait[data-area] { padding-block: 12px; } :root[data-size="dense"] .d-wait[data-area] > .d-beat { --s: 12px; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-:root[data-size="dense"] .d-ghost { gap: 8px; padding: 8px 0; } :root[data-size="dense"] .d-slab { width: 32px; height: 32px; } :root[data-size="dense"] .d-soon { line-height: 1.3; } :root[data-size="dense"] .d-streak { background-size: 100% 8px; }
-:root[data-size="dense"] .d-notices { gap: 6px; padding: 12px; } :root[data-size="dense"] .d-news { padding-inline: 10px; } :root[data-size="dense"] .d-retry { padding: 0 10px; }
-
-
-:root[data-size="dense"] .d-halt { --under: 16px; } :root[data-size="dense"] .d-fact { font-size: clamp(22px, 4cqw, 36px); } :root[data-size="dense"] .d-because { padding-top: 6px; } :root[data-size="dense"] .d-ahead { padding-top: 14px; } :root[data-size="dense"] .d-ahead > .btn { padding-block: 2px; } :root[data-size="dense"] .d-trace { margin-top: 16px; padding-top: 8px; }
-:root[data-size="dense"] .d-stores { gap: 18px; } :root[data-size="dense"] .d-store { gap: 4px 12px; } :root[data-size="dense"] .d-so-much { font-size: 20px; } :root[data-size="dense"] .d-blocks { height: 16px; } :root[data-size="dense"] .d-store[data-small] > .d-blocks { height: 8px; } :root[data-size="dense"] .d-store:is([data-small], [data-is="none"]) > .d-so-much { font-size: var(--t-text); } :root[data-size="dense"] .d-make-room { margin-block: -2px; } :root[data-size="dense"] .d-make-room:focus-visible { outline-offset: -2px; }
 
 /* The base: parts with one markup for all looks, as in markup/. It draws no element that has a class, for those are of the look above: put a class of yours on a box round a part. */
 :where(:root, [data-size]) { --a-dense: 0; }
@@ -713,6 +371,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
   --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
   --a-sign-nine: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); --a-sign-rise: polygon(50% 18%, 100% 68%, 90% 78%, 50% 38%, 10% 78%, 0 68%);
 }
+:where(:root, [data-mode], [data-size]) { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); --a-used: var(--a-ink); --a-used-over: var(--a-fault); --a-weak: 70%; }
 :root:root :where([data-part="button"]):where(:not([class])) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
 :root:root :where([data-part="button"][data-kind="danger"]):where(:not([class])) { border: 3px solid var(--a-ink); }
@@ -807,6 +466,37 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (forced-colors: active) {
 :root:root :where([data-part="menu"] > [data-el="item"][aria-checked="true"]):where(:not([class]))::before, :root:root :where([data-part="menu"] > [data-el="item"][popovertarget]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 }
+:root:root :where([data-el="group"]:has(> [data-part="message-to-close"])):where(:not([class])) { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class])) { --under: var(--a-over); --ink: var(--a-ink); --rule: var(--a-line); --cell: transparent; --on-cell: var(--ink); --sign: var(--a-sign-info); position: relative; box-sizing: border-box; margin: 0; overflow: clip; border: var(--a-hair) solid var(--rule); border-radius: var(--a-corner-box); background: var(--under); color: var(--ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="success"]):where(:not([class])) { --sign: var(--a-sign-good); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="warning"]):where(:not([class])) { --rule: var(--a-ink); --cell: var(--ink); --on-cell: var(--under); --sign: var(--a-sign-warn); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="fault"]):where(:not([class])) { --rule: var(--a-ink); --cell: var(--a-fault); --on-cell: var(--a-on-fault); --sign: var(--a-sign-bad); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::before { content: ""; box-sizing: border-box; flex: none; width: var(--a-hit); border-inline-end: var(--a-hair) solid var(--rule); background: var(--cell); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"][data-kind="fault"]):where(:not([class]))::before { border-color: var(--cell); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::after { content: ""; position: absolute; inset-inline-start: calc((var(--a-hit) - var(--a-hair)) / 2 - 8px); top: calc(var(--a-hit) / 2 - 8px); width: 16px; height: 16px; background: var(--on-cell); clip-path: var(--sign); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="body"]):where(:not([class])) { overflow: hidden; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="words"]):where(:not([class])) { padding: calc(var(--a-hit) / 2 - .675em) calc((14 - 4 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="title"], [data-el="text"], [data-el="again"])):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="title"]):where(:not([class])) { font-weight: var(--a-weight-control); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="text"], [data-el="again"])):where(:not([class])) { color: color-mix(in srgb, var(--ink) var(--a-weak), var(--under)); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"])):where(:not([class])) { box-sizing: border-box; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"]):where(:not([class])) { display: grid; place-items: center; min-width: var(--a-hit); min-height: var(--a-hit); padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); box-shadow: 0 0 0 var(--a-hair) var(--rule); font: 400 var(--a-size-small)/1.2 var(--a-font-data); text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="shut"]):where(:not([class])) { display: flex; justify-content: center; min-width: 0; width: var(--a-hit); min-height: var(--a-hit); padding: calc(var(--a-hit) / 2 - 6px) 0 0; border: 0 solid var(--rule); border-inline-start-width: var(--a-hair); font: inherit; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="shut"]):where(:not([class]))::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: var(--a-sign-cross); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):active):where(:not([class])) { background: var(--ink); color: var(--under); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -4px; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):active:focus-visible):where(:not([class])) { outline-color: currentColor; }
+@media (hover: hover) {
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) :is([data-el="action"], [data-el="shut"]):hover:not(:active)):where(:not([class])) { background: color-mix(in srgb, var(--ink) 12%, var(--under)); }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"]:hover:not(:active)):where(:not([class])) { text-decoration: underline 1px; text-underline-offset: 5px; }
+}
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"][aria-busy="true"]):where(:not([class])) { cursor: progress; text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px) 0 calc(100% - 6px) / 100% 2px no-repeat; }
+@media (forced-colors: active) {
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"]):where(:not([class])) { border: 1px solid; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"][aria-busy="true"]):where(:not([class])) { outline: 1px dashed; outline-offset: -4px; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::after, :root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="shut"]):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
+:root:root :where(:is([data-part="message-to-close"], [data-part="app-message"]) [data-el="message"]):where(:not([class]))::before { background: Canvas; }
+}
 :root:root :where([data-part="nothing-here"]):where(:not([class])) { box-sizing: border-box; display: grid; align-content: center; justify-items: start; gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); min-width: 0; padding-block: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); border-block: var(--a-hair) solid var(--a-line); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 :root:root :where([data-part="nothing-here"] > [data-el="title"]):where(:not([class])) { min-width: 0; margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); text-wrap: balance; overflow-wrap: anywhere; }
 :root:root :where([data-part="nothing-here"] > [data-el="text"]):where(:not([class])) { min-width: 0; max-width: 46ch; margin: 0; color: inherit; overflow-wrap: anywhere; }
@@ -824,6 +514,35 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="popover"] > [data-el="heading"]):where(:not([class])) { margin: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.15 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 :root:root :where([data-part="popover"] > [data-el="text"]):where(:not([class])) { margin: 0; color: inherit; }
 :root:root :where([data-part="popover"] > [data-el="close"]):where(:not([class])) { margin-top: calc(6 * var(--a-unit)); }
+:root:root :where([data-part="progress"]):where(:not([class])) { box-sizing: border-box; gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0; color: var(--a-ink); }
+:root:root :where([data-part="progress"] > [data-el="label"]):where(:not([class])) { justify-self: start; margin: 0; padding: 0; color: inherit; font: 400 calc(17px - 2px * var(--a-dense))/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="progress"] > [data-el="value"]):where(:not([class])) { color: inherit; font: 400 var(--a-size-small)/18px var(--a-font-data); }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class])) { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: calc(10px - 2px * var(--a-dense)); margin: 0; border: 0; border-radius: 0; background: linear-gradient(var(--a-quiet) 0 0) 0 100% / 100% 1px no-repeat; --to: 90deg; --head: var(--a-way-full); }
+:root:root :where([data-part="progress"] > [data-el="bar"]:dir(rtl)):where(:not([class])) { --to: 270deg; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]):where(:not([class])) { --head: var(--a-mark); }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-bar { background: none; }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { min-width: 10px; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { min-width: 10px; }
+:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class])) { --cut: calc((100% + 4px) / 12) 100%; background: linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / var(--cut) repeat-x; }
+:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class]))::-webkit-progress-value { background: none; }
+:root:root :where([data-part="progress"] > [data-el="bar"]:indeterminate):where(:not([class]))::-moz-progress-bar { background: none; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { background: linear-gradient(90deg, var(--a-mark) calc(100% - 4px), transparent 0) 0 0 / var(--cut) no-repeat, linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / var(--cut) repeat-x; animation: a-steps 3.6s steps(12, jump-none) infinite; }
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]:indeterminate:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
+:root:root :where([data-part="progress"][data-is="failed"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
+:root:root :where([data-part="progress"][data-is="failed"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
+@keyframes a-steps { to { background-position: calc(100% + 4px) 0, 0 0; } }
+:root:root :where([data-part="progress"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="progress"][data-is="done"] > [data-el="said"]):where(:not([class]))::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 9px; background: currentColor; clip-path: var(--a-sign-tick); }
+:root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
+:root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="progress"][data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { animation: none; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="progress"] > [data-el="bar"]):where(:not([class])), :root:root :where([data-part="progress"] > [data-el="said"]):where(:not([class]))::before, :root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; color: CanvasText; --a-way-full: CanvasText; --a-quiet: GrayText; --a-mark: Highlight; --a-bad: Highlight; }
+}
 :root:root :where([data-el="tags"]:has(> [data-part="tag"])):where(:not([class])) { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--a-dense)) calc((8 - 2 * var(--a-dense)) * var(--a-unit)); min-width: 0; margin: 0; padding: 0; list-style: none; }
 :root:root :where([data-el="tags"]:has(> [data-part="tag"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 4px; }
 :root:root :where([data-part="tag"]):where(:not([class])) { position: relative; isolation: isolate; box-sizing: border-box; display: inline-flex; align-items: center; min-width: 0; min-height: var(--a-hit); max-width: 100%; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.2 var(--a-font); }
@@ -860,6 +579,23 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (forced-colors: active) {
 :root:root :where([data-part="toolbar"] > [data-part="button"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="toolbar"] > [data-part="button"][aria-pressed="true"]):where(:not([class]))::after { background: Highlight; }
+}
+:root:root :where([data-part="waiting"]):where(:not([class])) { box-sizing: border-box; gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); margin: 0; color: var(--a-ink); }
+:root:root :where([data-part="waiting"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])) { --s: calc(8px - 2px * var(--a-dense)); width: calc(var(--s) * 4); height: var(--s); background: linear-gradient(var(--a-mark), var(--a-mark)) 0 0 / var(--s) 100% no-repeat, repeating-linear-gradient(90deg, var(--a-quiet) 0 var(--s), transparent 0 calc(var(--s) * 1.5)); animation: a-beat 1.2s steps(3) infinite; }
+:root:root :where([data-part="waiting"] > [data-el="sign"]:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
+@keyframes a-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } }
+:root:root :where([data-part="waiting"][data-area]):where(:not([class])) { gap: calc((14 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="waiting"][data-area]:is([data-is="work"], [data-is="failed"])):where(:not([class])) { padding-block: calc((20 - 8 * var(--a-dense)) * var(--a-unit)); border-block: var(--a-hair) solid var(--a-line); }
+:root:root :where([data-part="waiting"][data-area] > [data-el="sign"]):where(:not([class])) { --s: calc(16px - 4px * var(--a-dense)); }
+:root:root :where([data-part="waiting"][data-area] > [data-el="said"]):where(:not([class])) { font-size: var(--a-size-head); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+:root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
+:root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 1px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])) { animation: none; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="waiting"] > [data-el="sign"]):where(:not([class])), :root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; --a-mark: Highlight; --a-quiet: GrayText; --a-bad: Highlight; }
 }
 :root:root :where([data-part="work-table"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); --table-side: calc((12 - 3 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="work-table"] > [data-part="table"]):where(:not([class])) { border-bottom: var(--a-hair) solid var(--a-ink); background: var(--a-over); color: var(--a-ink); --table-row: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); }
@@ -930,13 +666,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where(:is([data-part="work-table"] > [data-el="foot"] > :is([data-el="again"], [data-el="whole"]), [data-part="own-columns"] :is([data-el="open"], [data-el="reset"])):is(:disabled, [aria-disabled="true"])):where(:not([class])) { color: var(--a-faint-over); cursor: default; }
 :root:root :where(:is([data-part="work-table"] > [data-el="foot"] > :is([data-el="again"], [data-el="whole"]), [data-part="own-columns"] :is([data-el="open"], [data-el="reset"]))[aria-busy="true"]):where(:not([class])) { outline: 1px dashed; outline-offset: -4px; cursor: progress; }
 :root:root :where(:is([data-part="work-table"] > [data-el="foot"] > :is([data-el="again"], [data-el="whole"]), [data-part="own-columns"] :is([data-el="open"], [data-el="reset"])):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
-:root:root :where([data-part="work-table"] [data-el="waiting"]):where(:not([class])) { display: flex; align-items: center; gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="said"]):where(:not([class])) { margin: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); overflow-wrap: anywhere; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]):where(:not([class])) { --s: calc(8px - 2px * var(--a-dense)); flex: none; width: calc(var(--s) * 4); height: var(--s); background: linear-gradient(var(--a-mark), var(--a-mark)) 0 0 / var(--s) 100% no-repeat, repeating-linear-gradient(90deg, var(--a-quiet) 0 var(--s), transparent 0 calc(var(--s) * 1.5)); animation: a-beat 1.2s steps(3) infinite; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
-@keyframes a-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } }
-:root:root :where([data-part="work-table"] [data-el="waiting"] [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 1px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 :root:root :where([data-part="work-table"][data-bare] > [data-el="foot"]):where(:not([class])) { box-sizing: border-box; flex-direction: column; align-items: start; justify-content: center; gap: 8px; min-height: 176px; border-bottom: var(--a-hair) solid var(--a-line); }
 :root:root :where([data-part="work-table"][data-bare]:not([data-is="work"], [data-is="failed"]) > [data-el="foot"]):where(:not([class])) { display: none; }
 :root:root :where([data-part="work-table"] > [data-part="nothing-here"]):where(:not([class])) { min-height: 220px; }
@@ -944,9 +673,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="work-table"][data-bare] > [data-el="foot"] [data-el="sign"]):where(:not([class])) { --s: calc(16px - 4px * var(--a-dense)); }
 :root:root :where([data-part="work-table"][data-bare] > [data-el="foot"] [data-el="said"]):where(:not([class])) { font-size: var(--a-size-head); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 :root:root :where([data-part="work-table"][data-bare] [data-el="again"]):where(:not([class])) { margin-inline-start: calc((4 * var(--a-dense) - 12) * var(--a-unit)); }
-@media (prefers-reduced-motion: reduce) {
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]):where(:not([class])) { animation: none; }
-}
 @media (forced-colors: active) {
 :root:root :where([data-part="work-table"] :is(thead th, [data-act]) > button):where(:not([class]))::before, :root:root :where([data-part="work-table"] thead th > button):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="work-table"] [data-act] > button):where(:not([class]))::before { background: linear-gradient(ButtonText, ButtonText) 0 0 / 4px 4px no-repeat, linear-gradient(ButtonText, ButtonText) 50% 0 / 4px 4px no-repeat, linear-gradient(ButtonText, ButtonText) 100% 0 / 4px 4px no-repeat; }
@@ -954,7 +680,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:disabled):where(:not([class])) { --tick-edge: GrayText; --tick-full: GrayText; }
 :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input):where(:not([class]))::before, :root:root :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input):where(:not([class]))::after { forced-color-adjust: none; }
 :root:root :where([data-part="work-table"] [data-el="whole"][aria-pressed="true"]):where(:not([class]))::after, :root:root :where([data-part="work-table"] [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
-:root:root :where([data-part="work-table"] [data-el="waiting"] > [data-el="sign"]):where(:not([class])) { forced-color-adjust: none; --a-mark: Highlight; --a-quiet: GrayText; }
 }
 :root:root :where([data-part="act-on-many"]):where(:not([class])) { min-height: calc(var(--a-hit) + 2px); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); --loud: var(--a-full); --on-loud: var(--a-on-full); --page-ink: var(--a-ink); --page-over: var(--a-over); --page-line: var(--a-line); --page-soft: var(--a-soft); --page-faint: var(--a-faint-over); --page-focus: var(--a-focus); --page-mark: var(--a-mark); }
 :root:root :where([data-part="act-on-many"]:not([data-bare])):where(:not([class])) { border-radius: var(--a-corner-group); background: var(--loud); color: var(--on-loud); }
@@ -1039,6 +764,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]):where(:not([class])) { background: Highlight; color: HighlightText; }
 :root:root :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible):where(:not([class])) { outline-color: Highlight; }
 }
+:root:root :where([data-part="app-message"] > [data-el="message"]):where(:not([class])) { border-width: 0 0 var(--a-hair); border-radius: 0; }
+:root:root :where([data-part="app-message"] > [data-el="message"]:is([data-kind="fault"], [data-kind="warning"])):where(:not([class])) { --under: var(--a-full); --ink: var(--a-on-full); --rule: color-mix(in srgb, var(--a-on-full) 40%, var(--a-full)); border-color: var(--a-full); }
+:root:root :where([data-part="app-message"] > [data-el="message"]:is([data-kind="fault"], [data-kind="warning"]) :is([data-el="action"], [data-el="shut"]):focus-visible):where(:not([class])) { outline-color: currentColor; }
+:root:root :where([data-part="app-message"] > [data-el="message"] > [data-el="shut"]):where(:not([class])) { width: calc(var(--a-hit) + 8px); }
 :root:root :where([data-part="at-name"]):where(:not([class])) { --pick-high: calc(5.5 * var(--a-hit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 :root:root :where([data-part="at-name"] > [data-el="input"]):where(:not([class])) { min-height: var(--a-hit); margin: 4px 0 0; padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.4 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: var(--a-field-shadow); caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
 :root:root :where([data-part="at-name"] > textarea):where(:not([class])) { resize: vertical; }
@@ -1147,11 +876,13 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="chart"] > [data-el="stage"]):where(:not([class])) { margin-block-start: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="chart"] [data-el="at"]):where(:not([class])) { font-weight: var(--a-weight-control); }
 :root:root :where([data-part="chart"] [data-el="key"]):where(:not([class])) { gap: calc(4 * var(--a-unit)) calc((24 - 8 * var(--a-dense)) * var(--a-unit)); margin: calc(4 * var(--a-unit)) 0 0; padding: 0; }
-:root:root :where([data-part="chart"] [data-el="one"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); margin: 0; padding: 0; }
+:root:root :where([data-part="chart"] :is([data-el="one"], [data-el="place"])):where(:not([class])) { gap: calc(8 * var(--a-unit)); margin: 0; padding: 0; }
 :root:root :where([data-part="chart"] [data-el="value"]):where(:not([class])) { font: var(--a-weight-control) var(--a-size)/1.4 var(--a-font-data); font-variant-numeric: tabular-nums; }
 :root:root :where([data-part="chart"] [data-el="unit"]):where(:not([class])) { margin-block: calc((20 - 8 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); color: var(--a-quiet); font-size: var(--a-size-small); }
+:root:root :where([data-part="chart"] [data-el="along"]):where(:not([class])) { color: var(--a-quiet); font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
 :root:root :where([data-part="chart"] :is([data-el="tick"], [data-el="day"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); font-variant-numeric: tabular-nums; }
 :root:root :where([data-part="chart"] [data-el="name"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
+:root:root :where([data-part="chart"][data-lying] [data-el="day"]):where(:not([class])) { color: inherit; font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
 :root:root :where([data-part="chart"] svg [data-el]):where(:not([class])) { fill: none; stroke: var(--a-line); stroke-width: 1px; }
 :root:root :where([data-part="chart"] svg [data-el="grid"]):where(:not([class])) { stroke: color-mix(in srgb, var(--a-ink) 22%, transparent); }
 :root:root :where([data-part="chart"] svg :is([data-el="base"], [data-el="notch"])):where(:not([class])) { stroke: var(--a-ink); }
@@ -1167,6 +898,14 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="chart"] svg [data-el="point"][data-main]):where(:not([class])) { fill: var(--ink); }
 :root:root :where([data-part="chart"] svg [data-el="cross"] > path:not([data-el])):where(:not([class])) { fill: none; stroke: var(--a-ink); stroke-width: 1px; }
 :root:root :where([data-part="chart"] svg [data-el="cross"] [data-el="point"]):where(:not([class])) { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
+:root:root :where([data-part="chart"][data-kind="points"] svg > [data-el="point"][data-main]):where(:not([class])) { stroke: var(--a-ground); stroke-width: 1px; }
+:root:root :where([data-part="chart"][data-kind="points"] svg > [data-el="point"]:not([data-main])):where(:not([class])) { fill: transparent; }
+:root:root :where([data-part="chart"] svg [data-el="bar"]):where(:not([class])) { fill: var(--a-ground); stroke-linejoin: miter; }
+:root:root :where([data-part="chart"] svg [data-main][data-el="bar"]):where(:not([class])) { fill: var(--ink); }
+:root:root :where([data-part="chart"] svg [data-el="hatch"]):where(:not([class])) { stroke-width: 1px; }
+:root:root :where([data-part="chart"] svg [data-el="dots"]):where(:not([class])) { stroke-width: 2px; stroke-linecap: round; }
+:root:root :where([data-part="chart"] svg [data-el="zero"]):where(:not([class])) { stroke-width: 3px; }
+:root:root :where([data-part="chart"] svg [data-el="lack"]):where(:not([class])) { stroke: var(--a-ink); stroke-width: 1.500px; stroke-dasharray: 3 3; }
 :root:root :where([data-part="chart"] [data-el="hand"]):where(:not([class])) { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; }
 :root:root :where([data-part="chart"] [data-el="hand"]):where(:not([class]))::-moz-range-track { background: none; }
 :root:root :where([data-part="chart"] [data-el="hand"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
@@ -1195,11 +934,12 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="chart"] svg):where(:not([class])) { forced-color-adjust: none; }
 :root:root :where([data-part="chart"] [data-el="summary"]):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
 :root:root :where([data-part="chart"] svg [data-el]):where(:not([class])) { stroke: GrayText; }
-:root:root :where([data-part="chart"] svg :is([data-el="base"], [data-el="notch"], [data-el="lead"], [data-el="cross"] > path)):where(:not([class])) { stroke: CanvasText; }
+:root:root :where([data-part="chart"] svg :is([data-el="base"], [data-el="notch"], [data-el="lead"], [data-el="lack"], [data-el="cross"] > path)):where(:not([class])) { stroke: CanvasText; }
 :root:root :where([data-part="chart"] svg [data-line]):where(:not([class])) { --ink: CanvasText; stroke: var(--ink); }
 :root:root :where([data-part="chart"] svg [data-main]):where(:not([class])) { --ink: Highlight; }
-:root:root :where([data-part="chart"] svg [data-el="point"]):where(:not([class])) { fill: Canvas; }
-:root:root :where([data-part="chart"] svg [data-el="point"][data-main]):where(:not([class])) { fill: var(--ink); }
+:root:root :where([data-part="chart"] svg :is([data-el="point"], [data-el="bar"])):where(:not([class])) { fill: Canvas; }
+:root:root :where([data-part="chart"] svg :is([data-el="point"], [data-el="bar"])[data-main]):where(:not([class])) { fill: var(--ink); }
+:root:root :where([data-part="chart"][data-kind="points"] svg > [data-el="point"]:not([data-main])):where(:not([class])) { fill: transparent; }
 }
 :root:root :where([data-part="checkbox"]):where(:not([class])) { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="checkbox"] > [data-el="label"]):where(:not([class])) { margin: 0 0 4px; padding: 0; color: var(--a-ink-label); font: var(--a-style-label) var(--a-weight-label) var(--a-size-label)/1.3 var(--a-font-label); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
@@ -1536,6 +1276,36 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="edit-in-place"] :is([data-el="sign"], [data-el="done"])):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="edit-in-place"] [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
 }
+:root:root :where([data-part="error-page"]):where(:not([class])) { --under: calc((24 - 8 * var(--a-dense)) * var(--a-unit)); --n: 12; --at: 8; --step: calc((100% + 4px) / var(--n)); --block: calc(var(--step) - 4px); box-sizing: border-box; margin: 0; padding: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class])) { position: relative; box-sizing: border-box; aspect-ratio: var(--n) / 1; margin-bottom: var(--under); padding-inline-start: calc(var(--step) * (var(--at) + 1)); background: linear-gradient(90deg, var(--wall, var(--a-ink)) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / (var(--n) - var(--at) - 1)) calc(100% - 4px) repeat-x content-box; }
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::before, :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { content: ""; position: absolute; top: 0; box-sizing: border-box; height: calc(100% - 4px); }
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::before { inset-inline-start: 0; width: calc(var(--step) * var(--at) - 4px); background: linear-gradient(90deg, var(--a-ink) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--at)) 100% repeat-x; }
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { inset-inline-start: calc(var(--step) * var(--at)); width: var(--block); }
+:root:root :where([data-part="error-page"][data-kind="missing"] > [data-el="sign"]):where(:not([class]))::after { border: 3px solid var(--a-fault); }
+:root:root :where([data-part="error-page"][data-kind="closed"] > [data-el="sign"]):where(:not([class])) { --wall: color-mix(in srgb, var(--a-ink) 22%, var(--a-over)); margin-block: calc(50% / var(--n)) calc(50% / var(--n) + var(--under)); }
+:root:root :where([data-part="error-page"][data-kind="closed"] > [data-el="sign"]):where(:not([class]))::after { top: -50%; height: calc(200% - 4px); background: linear-gradient(var(--a-fault) 0 0), var(--a-over); }
+:root:root :where([data-part="error-page"][data-kind="fault"] > [data-el="sign"]):where(:not([class])) { margin-bottom: calc(60% / var(--n) + var(--under)); }
+:root:root :where([data-part="error-page"][data-kind="fault"] > [data-el="sign"]):where(:not([class]))::after { top: 60%; background: linear-gradient(var(--a-fault) 0 0), var(--a-over); }
+@container (max-width: 560px) {
+:root:root :where([data-part="error-page"]):where(:not([class])) { --n: 6; --at: 4; }
+}
+@container (min-width: 1500px) {
+:root:root :where([data-part="error-page"]):where(:not([class])) { --n: 18; --at: 12; }
+}
+@container (min-width: 2300px) {
+:root:root :where([data-part="error-page"]):where(:not([class])) { --n: 27; --at: 18; }
+}
+:root:root :where([data-part="error-page"] > [data-el="title"]):where(:not([class])) { min-width: 0; margin: 0; padding: 0; color: inherit; font: var(--a-weight-head) clamp(26px - 4px * var(--a-dense), 5cqw - 1cqw * var(--a-dense), 48px - 12px * var(--a-dense))/min(1.08, var(--a-leading-head)) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: -.02em; text-transform: var(--a-case-head); text-wrap: balance; }
+:root:root :where([data-part="error-page"] > [data-el="title"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+:root:root :where([data-part="error-page"] > [data-el="said"]):where(:not([class])) { max-width: 52ch; padding-top: calc((10 - 4 * var(--a-dense)) * var(--a-unit)); text-wrap: pretty; }
+:root:root :where([data-part="error-page"] :is([data-el="text"], [data-el="again"])):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="error-page"] > [data-el="ways"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); padding-top: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="error-page"] > [data-el="ways"] > [data-part="button"]):where(:not([class])) { --a-wrap-control: normal; --a-leading-control: 1.2; padding-block: calc((8 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="error-page"] > [data-el="trace"]):where(:not([class])) { margin: calc((24 - 8 * var(--a-dense)) * var(--a-unit)) 0 0; padding: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; border-top: var(--a-hair) solid var(--a-line); color: var(--a-quiet); font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="error-page"] [data-el="number"]):where(:not([class])) { color: var(--a-ink); font: 400 var(--a-size-small)/1.4 var(--a-font-data); white-space: nowrap; }
+@media (forced-colors: active) {
+:root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class])), :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::before, :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-fault: Highlight; }
+}
 :root:root :where([data-part="field-extras"] > :is([data-el="before"], [data-el="after"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-field)/1 var(--a-font); }
 :root:root :where([data-part="field-extras"] > [data-el="before"]):where(:not([class])) { padding-inline-start: var(--a-field-pad); }
 :root:root :where([data-part="field-extras"] > [data-el="after"]):where(:not([class])) { padding-inline: 8px var(--a-field-pad); }
@@ -1670,6 +1440,23 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="form-steps"] [data-el="open"]):where(:not([class]))::after, :root:root :where([data-part="form-steps"] [data-el="go"]):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="form-steps"] [data-is="now"] > [data-el="go"]):where(:not([class]))::before { background: Highlight; }
 :root:root :where([data-part="form-steps"] [data-el="go"]:disabled):where(:not([class]))::before { background: GrayText; }
+}
+:root:root :where([data-part="grey-forms"]):where(:not([class])) { box-sizing: border-box; min-width: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/calc(1.4 - .1 * var(--a-dense)) var(--a-font); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class])) { position: relative; margin: 0; border-top: var(--a-hair) solid var(--a-line); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class]))::before { content: ""; position: absolute; inset: calc(0px - var(--a-hair)) 0 auto; height: 4px; background: linear-gradient(var(--a-mark) 0 0) 0 0 / 12.5% 100% no-repeat; animation: a-along 2.4s steps(8, jump-none) infinite; }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]:dir(rtl)):where(:not([class]))::before { background-position-x: 100%; animation-direction: reverse; }
+@keyframes a-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] [data-el="shape"]):where(:not([class])) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); padding: calc((14 - 6 * var(--a-dense)) * var(--a-unit)) 0; border-bottom: var(--a-hair) solid var(--a-line); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] [data-el="block"]):where(:not([class])) { width: calc(44px - 12px * var(--a-dense)); height: calc(44px - 12px * var(--a-dense)); border-radius: var(--a-corner-field); background: var(--a-empty); }
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] [data-el="line"]):where(:not([class])) { background: linear-gradient(var(--a-empty) 0 0) 0 50% / 100% calc(10px - 2px * var(--a-dense)) no-repeat; }
+:root:root :where([data-part="grey-forms"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
+:root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
+:root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class]))::before { animation: none; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="grey-forms"] > [data-el="forms"] :is([data-el="block"], [data-el="line"])):where(:not([class])), :root:root :where([data-part="grey-forms"] > [data-el="forms"]):where(:not([class]))::before, :root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; --a-empty: GrayText; --a-mark: Highlight; --a-bad: Highlight; }
 }
 :root:root :where([data-part="help-button"]):where(:not([class])) { display: inline-block; vertical-align: middle; --ring: calc(24px - 4px * var(--a-dense)); --at: calc((var(--a-hit) - var(--ring)) / 2); }
 :root:root :where([data-part="help-button"] > [data-el="opener"]):where(:not([class])) { min-width: 0; border-radius: 0; box-shadow: none; letter-spacing: normal; text-transform: none; box-sizing: border-box; position: relative; isolation: isolate; display: grid; place-items: center; width: var(--a-hit); height: var(--a-hit); padding: 0; margin: 0; border: 0; background: none; color: inherit; color: var(--a-ink); font: 400 var(--a-size-small)/1 var(--a-font-data); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -2283,6 +2070,96 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (forced-colors: active) {
 :root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class])) { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; }
 :root:root :where([data-part="picture-row"] [data-el="line"]):where(:not([class]))::before { background: Highlight; }
+}
+:root:root :where([data-part="plan"]):where(:not([class])) { position: relative; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="plan"] [data-el="heading"]):where(:not([class])) { padding: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+:root:root :where([data-part="plan"] :is([data-el="text"], [data-el="now"], [data-el="none"], [data-el="told"])):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; }
+:root:root :where([data-part="plan"] [data-el="text"]):where(:not([class])) { max-width: 60ch; margin-block-start: calc(4 * var(--a-unit)); }
+:root:root :where([data-part="plan"] > [data-el="stage"]):where(:not([class])) { margin-block-start: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="plan"] [data-el="plot"]):where(:not([class])) { padding: 28px 0 24px; --day: color-mix(in srgb, var(--a-ink) 22%, transparent); --now: var(--a-mark); }
+:root:root :where([data-part="plan"] [data-el="way"]):where(:not([class]))::after { background: var(--lines); }
+:root:root :where([data-part="plan"] [data-el="scale"]):where(:not([class])) { color: var(--a-quiet-soft); font: 400 var(--a-size-small)/20px var(--a-font-data); font-variant-numeric: tabular-nums; }
+:root:root :where([data-part="plan"] [data-el="tick"]):where(:not([class])) { padding-inline-start: 5px; }
+:root:root :where([data-part="plan"] [data-el="tick"]):where(:not([class]))::before { height: 28px; border-inline-start: 1px solid var(--day); }
+:root:root :where([data-part="plan"] [data-el="today"]):where(:not([class])) { padding-inline: 7px; color: var(--a-ink); }
+:root:root :where([data-part="plan"] [data-el="today"]):where(:not([class]))::before { height: 24px; inset-block-start: auto; border-inline-start: 2px solid var(--now); }
+:root:root :where([data-part="plan"] [data-el="bar"]):where(:not([class])) { min-width: 0; min-height: calc((60 - 28 * var(--a-dense)) * var(--a-unit)); border: 0; border-radius: 0; background: none; box-shadow: 0 calc(-1 * var(--a-hair)) var(--a-line); color: inherit; font: inherit; line-height: 1.3; letter-spacing: normal; text-transform: none; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+:root:root :where([data-part="plan"] [data-el="label"]):where(:not([class])) { padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) 8px calc((4 - 2 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="plan"] [data-el="word"]):where(:not([class])) { margin-inline-start: 6px; color: var(--a-quiet-soft); font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
+:root:root :where([data-part="plan"] [data-el="way"]):where(:not([class])) { min-height: calc((28 - 10 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="plan"] [data-el="way"]):where(:not([class]))::before { inset-block-start: 0; height: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: 1px solid var(--ink); border-radius: min(var(--a-corner), 6px); background: var(--fill); --ink: var(--a-ink); --fill: var(--a-ground); }
+@container (min-width: 560px) {
+:root:root :where([data-part="plan"] [data-el="bar"]):where(:not([class])) { min-height: calc((48 - 18 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="plan"] [data-el="label"]):where(:not([class])) { padding-block: calc((6 - 4 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="plan"] [data-el="way"]):where(:not([class]))::before { inset-block-start: 50%; translate: 0 -50%; }
+}
+:root:root :where([data-part="plan"] [data-el="bar"][data-is="done"] [data-el="way"]):where(:not([class]))::before { --fill: var(--a-ink); }
+:root:root :where([data-part="plan"] [data-el="bar"][data-is="late"] [data-el="way"]):where(:not([class]))::before { border-width: 2px; --ink: var(--a-mark); --fill: repeating-linear-gradient(135deg, var(--a-mark) 0 2px, var(--a-ground) 2px 6px); }
+:root:root :where([data-part="plan"] [data-el="bar"][data-point] [data-el="way"]):where(:not([class]))::before { width: 14px; height: 14px; margin-inline-start: -7px; border-radius: 0; rotate: 45deg; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-fixed] [data-el="word"]):where(:not([class]))::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 4px; vertical-align: -1px; background: currentColor; clip-path: var(--a-sign-lock); scale: .8; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-shown]):where(:not([class])) { background: var(--a-soft); }
+@media (hover: hover) {
+:root:root :where([data-part="plan"] [data-el="bar"]:hover):where(:not([class])) { background: var(--a-soft); }
+}
+:root:root :where([data-part="plan"] [data-el="bar"]:active):where(:not([class])) { background: var(--a-soft-more); }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held]):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); --a-focus: var(--a-on-full); }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held] [data-el="word"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held] [data-el="way"]):where(:not([class]))::after { background: none; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held] [data-el="way"]):where(:not([class]))::before { --ink: var(--a-on-full); --fill: var(--a-on-full); }
+:root:root :where([data-part="plan"] [data-el="bar"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held]:focus-visible):where(:not([class])) { outline-offset: -4px; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-grip="bar"]):where(:not([class])) { cursor: grab; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-grip="end"]):where(:not([class])) { cursor: ew-resize; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held]):where(:not([class])) { cursor: grabbing; }
+:root:root :where([data-part="plan"] [data-el="now"] > *):where(:not([class])) { display: inline-block; unicode-bidi: plaintext; }
+:root:root :where([data-part="plan"] [data-el="desk"]):where(:not([class])) { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); min-height: var(--a-hit); padding-block: calc(6 * var(--a-unit)); border-block-start: var(--a-hair) solid var(--a-ink); }
+:root:root :where([data-part="plan"] [data-el="desk"]:has(> [data-el="tools"]:not([hidden]))):where(:not([class])) { background: var(--a-over); }
+:root:root :where([data-part="plan"] [data-el="what"]):where(:not([class])) { font-weight: var(--a-weight-control); margin-inline-end: 8px; }
+:root:root :where([data-part="plan"] :is([data-el="when"], [data-el="long"])):where(:not([class])) { margin-inline-end: 8px; }
+:root:root :where([data-part="plan"] :is([data-el="long"], [data-el="more"])):where(:not([class])) { color: var(--a-quiet); }
+:root:root :where([data-part="plan"] [data-el="tools"]):where(:not([class])) { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); }
+:root:root :where([data-part="plan"] [data-el="tools"] [data-el="word"]):where(:not([class])) { margin: 0; margin-inline-end: 4px; }
+:root:root :where([data-part="plan"] [data-el="ends"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); }
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"])):where(:not([class])) { box-sizing: border-box; display: grid; place-items: center; width: var(--a-hit); min-width: 0; height: var(--a-hit); min-height: 0; margin: 0; padding: 0; border: var(--a-hair) solid var(--a-edge); border-radius: var(--a-corner-group); background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+:root:root :where([data-part="plan"] :is([data-el="later"], [data-el="longer"])):where(:not([class])) { margin-inline-start: calc(-1 * var(--a-hair)); }
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"])):where(:not([class]))::before { content: ""; width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-next); }
+:root:root :where([data-part="plan"] [data-el="earlier"]):where(:not([class]))::before { scale: -1 1; }
+:root:root :where([data-part="plan"] [data-el="earlier"]:dir(rtl)):where(:not([class]))::before { scale: 1 1; }
+:root:root :where([data-part="plan"] [data-el="later"]:dir(rtl)):where(:not([class]))::before { scale: -1 1; }
+:root:root :where([data-part="plan"] [data-el="shorter"]):where(:not([class]))::before { clip-path: var(--a-sign-minus); }
+:root:root :where([data-part="plan"] [data-el="longer"]):where(:not([class]))::before { clip-path: var(--a-sign-plus); }
+@media (hover: hover) {
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"]):hover:not([aria-disabled="true"])):where(:not([class])) { background: var(--a-soft); }
+}
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"]):active:not([aria-disabled="true"])):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"])[aria-disabled="true"]):where(:not([class])) { color: color-mix(in srgb, currentColor 34%, transparent); cursor: default; }
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; z-index: 1; }
+:root:root :where([data-part="plan"] > [data-el="none"]):where(:not([class])) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); color: var(--a-quiet); }
+:root:root :where([data-part="plan"] [data-el="summary"]):where(:not([class])) { box-sizing: border-box; display: flex; align-items: center; gap: calc(8 * var(--a-unit)); width: fit-content; list-style: none; min-height: var(--a-hit); padding: calc((var(--a-hit) - 1.4em) / 2) 0; color: inherit; font: inherit; line-height: 1.4; cursor: pointer; text-decoration: underline 1px; text-underline-offset: 4px; -webkit-tap-highlight-color: transparent; }
+:root:root :where([data-part="plan"] [data-el="summary"]):where(:not([class]))::-webkit-details-marker { display: none; }
+:root:root :where([data-part="plan"] [data-el="summary"]):where(:not([class]))::before { content: ""; flex: none; width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); }
+:root:root :where([data-part="plan"] [data-el="summary"]:dir(rtl)):where(:not([class]))::before { scale: -1 1; }
+:root:root :where([data-part="plan"] [open] > [data-el="summary"]):where(:not([class]))::before { rotate: 90deg; scale: 1 1; }
+@media (hover: hover) {
+:root:root :where([data-part="plan"] [data-el="summary"]:hover):where(:not([class])) { text-decoration-thickness: 2px; }
+}
+:root:root :where([data-part="plan"] [data-el="summary"]:active):where(:not([class])) { text-decoration: underline 2px var(--a-mark); }
+:root:root :where([data-part="plan"] [data-el="summary"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+:root:root :where([data-part="plan"] [data-el="list"]):where(:not([class])) { margin: 0; padding: 0; font: inherit; }
+:root:root :where([data-part="plan"] [data-el="item"]):where(:not([class])) { margin: 0; padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); color: inherit; list-style: none; }
+:root:root :where([data-part="plan"] [data-el="name"]):where(:not([class])) { font-weight: var(--a-weight-control); }
+:root:root :where([data-part="plan"] [data-el="item"] > :is([data-el="days"], [data-el="who"], [data-el="state"])):where(:not([class])) { margin-inline-start: 8px; }
+:root:root :where([data-part="plan"] [data-el="item"] > :is([data-el="who"], [data-el="state"])):where(:not([class])) { color: var(--a-quiet); }
+@media (forced-colors: active) {
+:root:root :where([data-part="plan"] :is([data-el="way"], [data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"], [data-el="summary"], [data-el="word"])):where(:not([class]))::before { forced-color-adjust: none; }
+:root:root :where([data-part="plan"] [data-el="way"]):where(:not([class]))::before { --ink: ButtonText; --fill: ButtonFace; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-is="done"] [data-el="way"]):where(:not([class]))::before { --fill: ButtonText; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-is="late"] [data-el="way"]):where(:not([class]))::before { --ink: ButtonText; --fill: repeating-linear-gradient(135deg, ButtonText 0 2px, ButtonFace 2px 6px); }
+:root:root :where([data-part="plan"] :is([data-el="earlier"], [data-el="later"], [data-el="shorter"], [data-el="longer"], [data-el="summary"])):where(:not([class]))::before { background: CanvasText; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-shown]):where(:not([class])) { outline: 1px solid GrayText; outline-offset: -1px; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held]):where(:not([class])) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+:root:root :where([data-part="plan"] [data-el="bar"][data-held] [data-el="way"]):where(:not([class]))::before { --ink: HighlightText; --fill: HighlightText; }
+:root:root :where([data-part="plan"] [data-el="bar"]:focus-visible):where(:not([class])) { outline: 2px solid CanvasText; }
 }
 :root:root :where([data-part="product-menu"] > [data-el="opener"]):where(:not([class])) { box-sizing: border-box; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; letter-spacing: normal; text-transform: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; position: relative; width: var(--a-hit); height: var(--a-hit); padding: 0; color: var(--a-ink); font: inherit; }
 :root:root :where([data-part="top-bar"] [data-part="product-menu"] > [data-el="opener"]):where(:not([class])) { width: max(var(--bar), var(--a-hit)); height: var(--bar); }
@@ -3043,37 +2920,48 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="upload"] [data-el="row"] > button:active:not([aria-disabled="true"])):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
 :root:root :where([data-part="upload"] [data-el="row"] > button:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -3px; }
 :root:root :where([data-part="upload"] [data-el="row"] > button[aria-disabled="true"]):where(:not([class])) { opacity: var(--a-off); cursor: default; }
-:root:root :where([data-part="upload"] [data-part="progress"]):where(:not([class])) { grid-area: 1 / 1 / 3 / 2; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)) 12px; min-width: 0; margin-inline-end: calc((12 + 16 * var(--a-dense)) * var(--a-unit)); padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) 0; color: inherit; }
-:root:root :where([data-part="upload"] [data-part="progress"] > [data-el="label"]):where(:not([class])) { justify-self: start; font: 400 calc(17px - 2px * var(--a-dense))/calc(22px - 4px * var(--a-dense)) var(--a-font); }
-:root:root :where([data-part="upload"] [data-part="progress"] > [data-el="value"]):where(:not([class])) { font: 400 var(--a-size-small)/18px var(--a-font-data); }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class])) { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: calc(6px - 1px * var(--a-dense)); border: 0; background: linear-gradient(var(--a-quiet) 0 0) 0 100% / 100% 1px no-repeat; --to: 90deg; --head: var(--a-way-full); }
-:root:root :where([data-part="upload"] [data-el="bar"]:dir(rtl)):where(:not([class])) { --to: 270deg; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]):where(:not([class])) { --head: var(--a-mark); }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class]))::-webkit-progress-bar { background: none; }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: linear-gradient(var(--to), var(--a-way-full) calc(100% - 10px), var(--head) 0); }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { min-width: 10px; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { min-width: 10px; }
-:root:root :where([data-part="upload"] [data-el="bar"]:indeterminate):where(:not([class])) { background: linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / 12) 100% repeat-x; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { background: linear-gradient(90deg, var(--a-mark) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / 12) 100% no-repeat, linear-gradient(90deg, var(--a-quiet) calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / 12) 100% repeat-x; animation: a-steps 3.6s steps(12, jump-none) infinite; }
-:root:root :where([data-part="upload"] [data-el="bar"]:indeterminate):where(:not([class]))::-webkit-progress-value { background: none; }
-:root:root :where([data-part="upload"] [data-el="bar"]:indeterminate):where(:not([class]))::-moz-progress-bar { background: none; }
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]:indeterminate:dir(rtl)):where(:not([class])) { animation-direction: reverse; }
-:root:root :where([data-part="upload"] [data-is="failed"] > [data-el="bar"]):where(:not([class]))::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
-:root:root :where([data-part="upload"] [data-is="failed"] > [data-el="bar"]):where(:not([class]))::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--a-way-full) 0 2px, transparent 0 6px); }
-@keyframes a-steps { to { background-position: 100% 0, 0 0; } }
-:root:root :where([data-part="upload"] [data-el="said"]):where(:not([class])) { grid-column: 1 / -1; margin: 0; color: inherit; font: var(--a-weight) var(--a-size)/calc(22px - 4px * var(--a-dense)) var(--a-font); overflow-wrap: anywhere; }
-:root:root :where([data-part="upload"] [data-is="done"] > [data-el="said"]):where(:not([class]))::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 5px; background: currentColor; clip-path: var(--a-sign-tick); }
-:root:root :where([data-part="upload"] [data-el="failed"]:not([hidden])):where(:not([class])) { display: flex; align-items: baseline; gap: 9px; }
-:root:root :where([data-part="upload"] [data-el="failed"]):where(:not([class]))::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
-@media (prefers-reduced-motion: reduce) {
-:root:root :where([data-part="upload"] [data-is="work"] > [data-el="bar"]:indeterminate):where(:not([class])) { animation: none; }
-}
+:root:root :where([data-part="upload"] [data-part="progress"]):where(:not([class])) { grid-area: 1 / 1 / 3 / 2; gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)) 12px; margin-inline-end: calc((12 + 16 * var(--a-dense)) * var(--a-unit)); padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) 0; color: inherit; }
+:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class])) { height: calc(6px - 1px * var(--a-dense)); }
+:root:root :where([data-part="upload"] [data-is="done"] > [data-el="said"]):where(:not([class]))::before { margin-inline-end: 5px; }
 @media (forced-colors: active) {
 :root:root :where([data-part="upload"] [data-el="call"]):where(:not([class]))::before, :root:root :where([data-part="upload"] [data-el="row"] > button):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="upload"] [data-el="area"][data-over]):where(:not([class])) { outline: 3px solid Highlight; }
-:root:root :where([data-part="upload"] [data-el="bar"]):where(:not([class])), :root:root :where([data-part="upload"] [data-el="said"]):where(:not([class]))::before, :root:root :where([data-part="upload"] [data-el="failed"]):where(:not([class]))::before { forced-color-adjust: none; --a-way-full: CanvasText; --a-quiet: GrayText; --a-mark: Highlight; --a-bad: Highlight; }
-:root:root :where([data-part="upload"] [data-el="said"]):where(:not([class]))::before { background: CanvasText; }
+}
+:root:root :where([data-part="used-space"]):where(:not([class])) { box-sizing: border-box; gap: calc((6 - 2 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+:root:root :where([data-part="used-space"] > [data-el="label"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="used-space"] > [data-el="value"]):where(:not([class])) { color: inherit; font: var(--a-weight-number) calc(var(--a-size-head) - 1px * var(--a-dense))/1.1 var(--a-font-head); letter-spacing: -.01em; font-variant-numeric: tabular-nums; text-align: end; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class])) { --gap: 4px; --many: 20; --used: var(--a-used); --left: var(--a-empty); --foot: var(--a-quiet); box-sizing: border-box; height: calc(28px - 12px * var(--a-dense)); margin: 0; border: 0; -webkit-appearance: none; appearance: none; --each: calc((100% + var(--gap)) / var(--many)) 100%; background: linear-gradient(90deg, var(--edge-of, transparent) 1px, transparent 0 calc(100% - var(--gap) - 1px), var(--edge-of, transparent) 0) 0 0 / var(--each) repeat-x, linear-gradient(var(--edge-of, transparent) 0 0) 0 0 / 100% 1px no-repeat, linear-gradient(var(--foot) 0 0) 0 100% / 100% 1px no-repeat, var(--left);
+  -webkit-mask: linear-gradient(90deg, currentColor calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; mask: linear-gradient(90deg, currentColor calc(100% - var(--gap)), transparent 0) 0 0 / var(--each) repeat-x; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-inner-element { display: block; height: 100%; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-bar { position: static; height: 100%; border: 0; border-radius: 0; background: none; }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-optimum-value { background: var(--used); }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-suboptimum-value { background: var(--used); }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-webkit-meter-even-less-good-value { background: var(--used); }
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class]))::-moz-meter-bar { background: var(--used); }
+:root:root :where([data-part="used-space"][data-is="near"] > [data-el="bar"]):where(:not([class])) { --edge-of: var(--a-ink); --foot: var(--a-ink); --left: var(--a-over); }
+:root:root :where([data-part="used-space"][data-is="full"] > [data-el="bar"]):where(:not([class])) { --used: var(--a-fault); }
+:root:root :where([data-part="used-space"][data-is="over"] > [data-el="bar"]):where(:not([class])) { --used: var(--a-used-over); }
+:root:root :where([data-part="used-space"][data-is="over"] > [data-el="bar"]):where(:not([class])) { -webkit-mask: none; mask: none; }
+:root:root :where([data-part="used-space"][data-is="none"] > [data-el="bar"]):where(:not([class])) { --left: transparent; }
+:root:root :where([data-part="used-space"][data-is="none"] > [data-el="value"]):where(:not([class])) { color: var(--a-quiet); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; }
+:root:root :where([data-part="used-space"] > [data-el="said"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"]):not([hidden])):where(:not([class])) { position: relative; display: block; padding-inline-start: 24px; }
+:root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"])):where(:not([class]))::before, :root:root :where([data-part="used-space"][data-small] > [data-el="value"]):where(:not([class]))::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: var(--a-bad); }
+:root:root :where([data-part="used-space"] > [data-el="said"] > [data-el="near"]):where(:not([class]))::before, :root:root :where([data-part="used-space"][data-small][data-is="near"] > [data-el="value"]):where(:not([class]))::after { background: currentColor; clip-path: var(--a-sign-warn); }
+:root:root :where([data-part="used-space"] > [data-el="said"] > [data-el="over"]):where(:not([class]))::before, :root:root :where([data-part="used-space"][data-small][data-is="over"] > [data-el="value"]):where(:not([class]))::after { clip-path: path(evenodd, "M8 0 16 8H12V16H4V8H0z"); }
+:root:root :where([data-part="used-space"] > [data-el="offer"]):where(:not([class])) { box-sizing: border-box; display: flex; align-items: center; min-width: 0; min-height: var(--a-hit); margin: calc((4 * var(--a-dense) - 6) * var(--a-unit)) -8px calc((8 * var(--a-dense) - 10) * var(--a-unit)); padding: 0 8px; border: 0; border-radius: var(--a-corner-control); background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; text-decoration: underline 1px; text-underline-offset: 4px; overflow-wrap: anywhere; cursor: pointer; }
+:root:root :where([data-part="used-space"] > [data-el="offer"]:active):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
+:root:root :where([data-part="used-space"] > [data-el="offer"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: calc(2px * var(--a-dense) - 4px); }
+:root:root :where([data-part="used-space"] > [data-el="offer"]:active:focus-visible):where(:not([class])) { outline-color: currentColor; }
+@media (hover: hover) {
+:root:root :where([data-part="used-space"] > [data-el="offer"]:hover:not(:active)):where(:not([class])) { text-decoration-thickness: 3px; }
+}
+:root:root :where([data-part="used-space"][data-small] > [data-el="value"]):where(:not([class])) { position: relative; padding-inline-end: 24px; font: var(--a-weight) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; text-align: start; }
+:root:root :where([data-part="used-space"][data-small] > [data-el="value"]):where(:not([class]))::after { inset-inline: auto 0; }
+:root:root :where([data-part="used-space"][data-small]:is([data-is="good"], [data-is="none"]) > [data-el="value"]):where(:not([class]))::after { content: none; }
+:root:root :where([data-part="used-space"][data-small] > [data-el="bar"]):where(:not([class])) { --many: 10; --gap: 2px; height: calc(12px - 4px * var(--a-dense)); }
+@media (forced-colors: active) {
+:root:root :where([data-part="used-space"] > [data-el="bar"]):where(:not([class])), :root:root :where([data-part="used-space"] > [data-el="said"] > :is([data-el="near"], [data-el="full"], [data-el="over"])):where(:not([class]))::before, :root:root :where([data-part="used-space"] > [data-el="value"]):where(:not([class]))::after { forced-color-adjust: none; color: CanvasText; --a-ink: CanvasText; --a-used: CanvasText; --a-used-over: Highlight; --a-quiet: GrayText; --a-empty: Canvas; --a-fault: Highlight; --a-bad: Highlight; --a-over: Canvas; }
 }
 :where(:root, [data-mode], [data-size]) {
   --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
@@ -3139,7 +3027,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where(:is([data-part="switch-field"] > [data-el="item"]:hover:not(:has(:disabled)), [data-part="date-range"] > [data-el="opener"]:hover:not(:active, [aria-expanded="true"], :disabled, [aria-disabled="true"]))):where(:not([class])) { background: var(--soft); }
 }
 :root:root:root :where([data-el="error"]):where(:not([class]))::before, :root:root:root :where([data-part="edit-in-place"] [data-el="failed"]):where(:not([class]))::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
-:root:root:root :where([data-part="form"] > [data-el="errors"] > [data-el="heading"]):where(:not([class]))::before, :root:root:root :where([data-part="upload"] [data-el="failed"]):where(:not([class]))::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+:root:root:root :where([data-part="form"] > [data-el="errors"] > [data-el="heading"]):where(:not([class]))::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 :root:root:root :where([data-part="switch-field"] [data-el="input"]):where(:not([class])) { border-radius: 0; background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; box-shadow: none; }
 :root:root:root :where([data-part="switch-field"] [data-el="input"]):where(:not([class]))::before { border-radius: 50%; background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%) 100% 0 / 200% 100%; transition: translate 900ms var(--e), rotate 900ms var(--e), background-position 900ms var(--e); }
 :root:root:root :where([data-part="switch-field"] [data-el="input"]:checked):where(:not([class]))::before { rotate: 180deg; background-position: 0 0; }
@@ -3162,7 +3050,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where([data-part="history"] > [data-el="title"]):where(:not([class])) { font-weight: var(--w-text); }
 :root:root:root :where([data-part="act-on-many"]:not([data-bare]) > *):where(:not([class])) { --a-mark: var(--dot); --a-focus: color-mix(in srgb, var(--dot) 72%, var(--bg)); }
 :root:root:root :where([data-part="act-on-many"] > [data-el="clear"]):where(:not([class]))::before { clip-path: polygon(0 7%, 7% 0, 50% 43%, 93% 0, 100% 7%, 57% 50%, 100% 93%, 93% 100%, 50% 57%, 7% 100%, 0 93%, 43% 50%); }
-:root:root:root :where([data-part="work-table"] [data-el="waiting"] [data-el="failed"]):where(:not([class]))::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 :root:root:root :where([data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]):where(:not([class]))::before, :root:root:root :where([data-part="cells-to-edit"] > [data-el="error"]):where(:not([class]))::before, :root:root:root :where([data-part="cells-to-edit"] tbody [aria-invalid="true"]):where(:not([class]))::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
 @media (hover: hover) {
 :root:root:root :where([data-part="pagination"] :is([data-el="input"], [data-el="size"]):hover:not(:focus-visible)):where(:not([class])) { box-shadow: 0 1px 0 var(--fg); }
@@ -3185,6 +3072,8 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 }
 :root:root:root :where([data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]):where(:not([class])) { box-shadow: inset 0 -1px var(--red); }
 :root:root:root :where([data-part="pick-in-levels"]):where(:not([class])) { --a-off-field: .5; }
+:where(:root, [data-mode], [data-size]) { --a-fault: var(--red); --a-on-fault: var(--bg); }
+:root:root:root :where([data-part="progress"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before, :root:root:root :where([data-part="waiting"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before, :root:root:root :where([data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]):where(:not([class]))::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }

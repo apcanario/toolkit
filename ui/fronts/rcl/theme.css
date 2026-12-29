@@ -55,7 +55,7 @@
 @media (hover: hover) { :is([data-part="switch-field"] > [data-el="item"]:hover:not(:has(:disabled)), [data-part="date-range"] > [data-el="opener"]:hover:not(:active, [aria-expanded="true"], :disabled, [aria-disabled="true"])) { background: var(--soft); } }
 /* the red point says what is wrong, as each fault has it here */
 [data-el="error"]::before, [data-part="edit-in-place"] [data-el="failed"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
-[data-part="form"] > [data-el="errors"] > [data-el="heading"]::before, [data-part="upload"] [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+[data-part="form"] > [data-el="errors"] > [data-el="heading"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 /* the half-filled circle rolls along its thread and is full when it is on */
 [data-part="switch-field"] [data-el="input"] { border-radius: 0; background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; box-shadow: none; } [data-part="switch-field"] [data-el="input"]::before { border-radius: 50%; background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%) 100% 0 / 200% 100%; transition: translate 900ms var(--e), rotate 900ms var(--e), background-position 900ms var(--e); } [data-part="switch-field"] [data-el="input"]:checked::before { rotate: 180deg; background-position: 0 0; }
 [data-part="switch-field"] [data-el="input"][aria-invalid="true"] { background: linear-gradient(var(--red) 0 0) 50% / 100% 3px no-repeat; }
@@ -71,8 +71,8 @@
 /* the loud line has the point of the look, and its red is lighter, for it stands on the ink */
 [data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--dot); --a-focus: color-mix(in srgb, var(--dot) 72%, var(--bg)); }
 [data-part="act-on-many"] > [data-el="clear"]::before { clip-path: polygon(0 7%, 7% 0, 50% 43%, 93% 0, 100% 7%, 57% 50%, 100% 93%, 93% 100%, 50% 57%, 7% 100%, 0 93%, 43% 50%); }
-/* it did not come, or was not saved: the red point, as each fault has it here */
-[data-part="work-table"] [data-el="waiting"] [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; } [data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]::before, [data-part="cells-to-edit"] > [data-el="error"]::before, [data-part="cells-to-edit"] tbody [aria-invalid="true"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
+/* it was not saved: the red point, as each fault has it here */
+[data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]::before, [data-part="cells-to-edit"] > [data-el="error"]::before, [data-part="cells-to-edit"] tbody [aria-invalid="true"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
 @media (hover: hover) { [data-part="pagination"] :is([data-el="input"], [data-el="size"]):hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } }
 /* AR-21.6: the frame */
 :root { --a-quiet-soft: color-mix(in srgb, var(--fg) 70%, var(--bg)); } [data-part="list-to-select"] { --a-quiet-soft: color-mix(in srgb, var(--fg) 68%, var(--bg)); }
@@ -86,3 +86,6 @@
 @media (hover: hover) { [data-part="top-bar"] > form > [data-el="input"]:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } [data-part="top-bar"] > form > [data-el="input"]:focus-visible { outline-offset: calc(4px - 3px * var(--a-dense)); }
 @media (hover: hover) { [data-part="pick-in-levels"] > [data-el="opener"]:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--soft); } }
 [data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); } [data-part="pick-in-levels"] { --a-off-field: .5; }
+/* AR-21.7: how it goes. A fault has the red, and its sign the ground of the page; a bad end has the red point, as each fault has it here */
+:root { --a-fault: var(--red); --a-on-fault: var(--bg); }
+[data-part="progress"] > [data-el="said"] > [data-el="failed"]::before, [data-part="waiting"] > [data-el="said"] > [data-el="failed"]::before, [data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }

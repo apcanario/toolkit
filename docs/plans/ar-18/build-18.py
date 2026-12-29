@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "form", "slider", "date-range", "range-slider")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in (("finger", "For a finger"), ("dense", "Dense")))
 MONTHS = "January, February, March, April, May, June, July, August, September, October, November, December"
 WEEK = (("1", "Mo", "Monday"), ("2", "Tu", "Tuesday"), ("3", "We", "Wednesday"), ("4", "Th", "Thursday"), ("5", "Fr", "Friday"), ("6", "Sa", "Saturday"), ("7", "Su", "Sunday"))

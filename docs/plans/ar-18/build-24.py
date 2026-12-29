@@ -18,7 +18,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "table", "menu", "popover", "waiting", "work-table", "toolbar", "act-on-many", "pick-rows", "own-columns", "huge-table", "list-to-select")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 SIZE = '<div data-part="choice" data-el="choice" class="sizes" id="size" aria-label="Size of the controls"><button type="button" data-el="item" class="btn" value="finger">For a finger</button><button type="button" data-el="item" class="btn" value="dense">Dense</button></div>'
 # column, its words, the longest thing in it, and is it a number?
 COLUMNS = (("customer", "Customer", "Harbour School", False), ("order", "Order", "10,000", True), ("what", "For what", "Lamps for the hall and the stairs", False), ("day", "Day", "24 Dec", False), ("state", "State", "In part", False), ("town", "Town", "Harbourtown", False), ("price", "Price", "1,019.75", True), ("open", "Open", "1,019.75", True))
