@@ -9,6 +9,7 @@
 - Backlog: `text-editor` in the field of `comments`, and names with `@` in it. They were not tried together.
 - Backlog, a find: the bold of rcl is made by the browser, for its fonts have no bold letters.
 - Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is red one time in six or so on a busy machine, also at the commit this step began from.
+- Backlog, a find: the job `board 4/4` is near its limit of 20 minutes: 16 as a rule, and on a slow machine it was cut off with 901 of its 904 tests green. `ui` is near it too.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
 
