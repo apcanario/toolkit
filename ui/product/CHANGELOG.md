@@ -32,7 +32,7 @@ What is new for a person who uses the library, the newest version first. The for
   - A colour of the new markup is changed with a name that begins with `--a-`, and not on `[data-cell]`.
   - A `breath-ring` fills a box of yours that says `container-type: size`, and has a height. The small form is as large as its outer line now, and not as its ring.
 - **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes.** Your old markup stays as it is there too.
-- **All themes but `rcl` and `rstr` draw the 63 components now** that only `rcl` drew before. If you wrote CSS of your own for one of them, or for a `data-part="button"`, a field or a box to tick outside a `data-cell`, the theme draws over it. Say it with the names that begin with `--a-`, or take the components with `--look none` and keep your CSS.
+- **All themes but `rcl` and `rstr` draw the 63 components now** that only `rcl` drew before. If you wrote CSS of your own for one of them, or for a `data-part="button"`, a field or a box to tick outside a `data-cell`, the theme draws over it. Say it with the names that begin with `--a-`, or write `!important` in your rule.
 - Nothing else breaks since 0.5.0.
 
 ### Added

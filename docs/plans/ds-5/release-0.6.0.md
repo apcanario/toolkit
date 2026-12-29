@@ -10,7 +10,7 @@ Each sentence but the known limits stands in `ui/product/CHANGELOG.md`, word for
 - **Many components need their markup in your page again, one time:** 88 in `rcl`, 25 in each other theme, none in `rstr`. `python3 take.py --tag ui-v0.6.0 --into lib` updates the files and names each markup that is another one. Your script stays as it is, unless it asks for a class of the theme.
 - Until you copy it: in `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is; in `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing.
 - A colour of the new markup is changed with a name that begins with `--a-`, and not on `[data-cell]`.
-- **All themes but `rcl` and `rstr` draw the 63 components now** that only `rcl` drew before. If you wrote CSS of your own for one of them, or for a `data-part="button"`, a field or a box to tick outside a `data-cell`, the theme draws over it. Say it with the names that begin with `--a-`, or take the components with `--look none` and keep your CSS.
+- **All themes but `rcl` and `rstr` draw the 63 components now** that only `rcl` drew before. If you wrote CSS of your own for one of them, or for a `data-part="button"`, a field or a box to tick outside a `data-cell`, the theme draws over it. Say it with the names that begin with `--a-`, or write `!important` in your rule.
 - Nothing else breaks since 0.5.0.
 
 ### Added
